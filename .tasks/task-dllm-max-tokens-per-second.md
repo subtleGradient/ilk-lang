@@ -1,7 +1,7 @@
 ---
 id: task-dllm-max-tokens-per-second
 level: low
-status: pending
+status: done
 blocked_by: []
 ---
 
@@ -49,3 +49,24 @@ ranked shortlist with prototype timings are committed under
 `proto/notes/`. Each shortlisted idea that should be built gets its own
 follow-up task. Contract-changing ideas go on that day's needs-attention
 checklist for the intent holder.
+
+## Evidence (2026-12-06, lane/dllm-toks)
+
+Report: `proto/notes/2026-12-06-dllm-tokens-per-second.md`. Coronagraph (Standard, isolated `claude -p` lanes,
+2 rounds, 140 glimpses): `log/2026/12/2026-12-06-1129-coronagraph-dllm-tokens-per-second/`. Harnesses and raw
+logs: `proto/bench/dllm_toks/`.
+
+- **Profile (gold, L = 291, 4 threads, 464–521 ms/step):** linear AMX gemms 70–78 %, head 7–8 %, attention 6–9 %,
+  swiglu 4–7 %. The gemms scale only 1.0–1.5× from 1 to 4 threads (one AMX per P-cluster); 8 threads is slower
+  than 4. In-model AMX rate 0.55–0.81 TFLOP/s against 1.16–1.36 demonstrated on resident blocks.
+- **Ceilings (256-token generation):** gold AMX ≈ 4.2 tok/s (today 2.25), gold agx ≈ 6–9, AMX + agx ≈ 9–13;
+  tosh 1080 ≈ 20–29 (today 12.2); cake M4 GPU ≈ 14 (today 7.5). Full-row steps are compute-bound everywhere.
+- **Prototypes:** dual K/V cache 2.3× (R = 8) to 3.2× (block start) on the 256-token chat-dfs generation (7.15
+  tok/s), good text but not golden tokens (CONTRACT); k = 2 commits 2.0× with visibly worse text (CONTRACT); exact
+  trims bit-identical but ≤ 2 %; Horizon Constant dead (0.3 % of head rows); runner-up speculation hits 62 % but
+  loses to splitting a step across engines.
+- **Follow-ups:** `task-dllm-amx-gemm-peak`, `task-dllm-gold-gpu-route`, `task-dllm-cpu-gpu-split`
+  (implementation-only); `task-dllm-dual-cache`, `task-dllm-parallel-commit` (contract, on needs-attention
+  2026-12-06). Model changes (BD3LM, step distillation, quantization) recorded, not tasked.
+- Not run: tosh and cake profiles (their tiers' speeds are quoted from lane/dllm-gpu); agx timing on gold (its GPU
+  slot was busy; `task-dllm-gold-gpu-route`). All gold timings carry the load they ran at; most ran at load 8–10.

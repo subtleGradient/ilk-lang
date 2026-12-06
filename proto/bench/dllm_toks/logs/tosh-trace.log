@@ -1,0 +1,13 @@
+== tosh: load average: 8.20, 7.92, 5.51, 8 cpus
+== gpu: NVIDIA GeForce GTX 1080, 0 %, 1029 MiB, 8192 MiB
+== lane-dllm-toks$ sh -c mkdir\ -p\ proto/bench/dllm_toks/out\;\ cd\ proto\ \&\&\ DLLM_WEIGHTS=/home/tom/dllm-gpu-w/weights.f32\ DLLM_THREADS=4\ ~/ilk-lanes/.venv-ref/bin/python\ -I\ bench/dllm_toks/trace.py\ dllm.ilk/bin/linux-x86_64-x86-64-v3/libdllm.so\ bench/dllm_toks/out/traces-tosh.npz 
+prose-short: P=16 steps=128 median step 2952 ms; tokens match golden: True
+prose-story: P=18 steps=128 median step 4059 ms; tokens match golden: True
+prose-explain: P=8 steps=128 median step 3319 ms; tokens match golden: True
+prose-list: P=14 steps=128 median step 3422 ms; tokens match golden: True
+code-python: P=13 steps=128 median step 3433 ms; tokens match golden: True
+code-c: P=25 steps=128 median step 3615 ms; tokens match golden: True
+chat-dfs: P=35 steps=128 median step 3859 ms; tokens match golden: True
+chat-math: P=63 steps=128 median step 3949 ms; tokens match golden: True
+== ledger unchanged on tosh
+== fetched proto/bench/dllm_toks/out

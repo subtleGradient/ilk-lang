@@ -1,0 +1,33 @@
+L=291 threads=1: step median 609 ms (min 606); load 2.7->2.7
+   rmsnorm×2                      20.8 ms   3.4%
+   qkv gemm                       99.8 ms  16.3%
+   heads (qknorm, rope, vT)       38.8 ms   6.3%
+   attention                      49.0 ms   8.0%
+   o gemm                         46.4 ms   7.6%
+   gate|up gemm                  154.6 ms  25.3%
+   swiglu                         58.0 ms   9.5%
+   down gemm                      65.0 ms  10.6%
+   vocab head                     78.0 ms  12.8%
+   (embed, mask, merge, ...)       0.8 ms   0.1%
+L=291 threads=4: step median 521 ms (min 511); load 3.2->3.2
+   rmsnorm×2                       8.9 ms   1.7%
+   qkv gemm                      106.6 ms  20.3%
+   heads (qknorm, rope, vT)       14.9 ms   2.8%
+   attention                      31.7 ms   6.1%
+   o gemm                         57.9 ms  11.1%
+   gate|up gemm                  166.4 ms  31.8%
+   swiglu                         23.1 ms   4.4%
+   down gemm                      78.4 ms  15.0%
+   vocab head                     35.3 ms   6.7%
+   (embed, mask, merge, ...)       0.6 ms   0.1%
+L=291 threads=8: step median 545 ms (min 527); load 3.0->3.0
+   rmsnorm×2                       7.8 ms   1.4%
+   qkv gemm                      104.8 ms  18.3%
+   heads (qknorm, rope, vT)       16.7 ms   2.9%
+   attention                      36.9 ms   6.4%
+   o gemm                         79.9 ms  14.0%
+   gate|up gemm                  156.2 ms  27.3%
+   swiglu                         23.5 ms   4.1%
+   down gemm                     111.5 ms  19.5%
+   vocab head                     34.2 ms   6.0%
+   (embed, mask, merge, ...)       0.7 ms   0.1%

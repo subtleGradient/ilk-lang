@@ -1,0 +1,27 @@
+== Sun Dec  6 01:13:14 PM EST 2026  13:13:14 up  2:12,  1 user,  load average: 4.49, 5.71, 7.21
+L=291 threads=4: step median 464 ms (min 463); load 4.5->4.7
+   rmsnorm×2                       7.5 ms   1.6%
+   qkv gemm                       82.1 ms  17.7%
+   heads (qknorm, rope, vT)       16.1 ms   3.5%
+   attention                      39.9 ms   8.6%
+   o gemm                         44.6 ms   9.6%
+   gate|up gemm                  130.5 ms  28.0%
+   swiglu                         33.9 ms   7.3%
+   down gemm                      72.3 ms  15.5%
+   vocab head                     37.3 ms   8.0%
+   (embed, mask, merge, ...)       1.0 ms   0.2%
+L=291 threads=1: step median 776 ms (min 771); load 4.7->4.5
+   rmsnorm×2                      17.6 ms   2.3%
+   qkv gemm                      129.0 ms  16.5%
+   heads (qknorm, rope, vT)       38.9 ms   5.0%
+   attention                      70.4 ms   9.0%
+   o gemm                         64.7 ms   8.3%
+   gate|up gemm                  196.1 ms  25.1%
+   swiglu                         71.6 ms   9.2%
+   down gemm                      94.9 ms  12.1%
+   vocab head                     98.5 ms  12.6%
+   (embed, mask, merge, ...)       0.8 ms   0.1%
+chat-dfs     exact k=1 refresh=block new=256:  113.7 s   2.25 tok/s    444 ms/step  golden agreement   1.6% of 128 (first divergence 0)  load 4.5->5.0
+chat-dfs     cache k=1 refresh=block new=256:   35.8 s   7.15 tok/s    140 ms/step  golden agreement   2.3% of 128 (first divergence 0)  load 5.0->5.1
+chat-dfs     cache k=1 refresh=8 new=256:   48.9 s   5.23 tok/s    191 ms/step  golden agreement   1.6% of 128 (first divergence 0)  load 5.1->5.7
+== Sun Dec  6 01:16:46 PM EST 2026  13:16:46 up  2:16,  1 user,  load average: 5.71, 5.61, 6.86
