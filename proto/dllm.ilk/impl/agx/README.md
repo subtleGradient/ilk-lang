@@ -11,10 +11,14 @@ but for their first comment line), the same `_step.c`, `denoise_gpu.c` and `gene
 - **`_gpu.h` and `_gpu.c` use unified memory.** The weights are copied once into device-local, host-visible
   buffers, and the io slots at the arena's tail are written and read in place, with no staging copies.
 
-**Memory.** A handle holds the host panels of `dllm_open` (1.76 GB) and its own device copy (1.76 + 0.62 GB), plus
-a 0.17 GB arena, all in the M1's 16 GB. On gold, run anything that opens one through the gold slot.
+**Memory: the handle borrows the model's panels.** The M1 commits device memory when it is allocated. On a
+loaded gold, a handle holding `dllm_open`'s host panels (1.76 GB) and a device copy of them failed to open. So
+`dllm_gpu_open` works layer by layer:
+1. It allocates one device buffer for the layer and copies the layer in.
+2. It points `m`'s layer pointers at that copy. The copy is host-visible, so CPU calls on `m` read the same values.
+3. It drops the host pages (`madvise`).
 
-**Spare buffers.** On the M1 Air (2026-12-06), Asahi did not reliably give a freed 1.76 GB allocation back within
-the process. vkAllocateMemory right after closing a handle failed with VK_ERROR_OUT_OF_DEVICE_MEMORY for seconds,
-across retries, with 5 GB available. The same sizes allocated side by side succeed. So `dllm_gpu_close` keeps the
-three buffers for the process's next open, which reuses them when the sizes match.
+`dllm_gpu_close` copies each layer back and points `m` at it again. At any moment the extra memory is one layer
+(63 MB), plus the embedding's copy (0.62 GB) and the arena (0.17 GB). The cost is one GPU handle per model. Asahi
+gives a freed buffer's memory back some time after vkFreeMemory, so each allocation is retried for up to 10 s.
+On gold, run anything that opens a model through the gold slot.

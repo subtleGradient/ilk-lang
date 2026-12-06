@@ -29,9 +29,9 @@ plus rope_heads (common.ilk has no GPU cell for it):
 ## Host code
 
 - **`_gpu.h`, `_gpu.c`**: the GPU handle, `dllm_gpu_open(m)`:
-  - device buffers `w` (the packed matrices, copied 1:1 from `m->packed`, so a CPU pointer maps by its offset),
-    `e` (embedding, norms, rope tables) and the arena `a`, which holds every activation for L ≤ 1024: one score
-    buffer per head, the vocabulary partials, and nine io slots
+  - device buffers: one per layer, holding that layer's packed matrices as `m->packed` lays them out, so a CPU
+    pointer maps by its offset (`dllm_w`); `e` (embedding, norms, rope tables); and the arena `a`, which holds
+    every activation for L ≤ 1024: one score buffer per head, the vocabulary partials, and nine io slots
   - host staging `io`
   - the weights go up in 64 MB pieces through one staging buffer
   - Qwen3-0.6B takes 1.76 + 0.62 GB of weights and 0.17 GB of arena on the device
@@ -45,12 +45,19 @@ plus rope_heads (common.ilk has no GPU cell for it):
   Each step is maskcols, the encoder, the head and commit. The host never reads anything back mid-call. It knows
   each step's masked count from the schedule: the block's count at the call's canvas, less min(k, n) per step.
   Steps go out 8 per submit, and the canvas comes back once at the end.
-- **Spare buffers.** `dllm_gpu_close` keeps the three device buffers for the process's next open. Asahi (gold, where
-  this tier also runs) could not give a freed 1.76 GB allocation back within the process.
+- **Allocation retries.** On Asahi (gold, where this tier also runs), a freed buffer's memory comes back some time
+  after vkFreeMemory, so each allocation is retried for up to 10 s.
 
 ## Evidence
 
 - **tosh** (GTX 1080, NVIDIA 580): denoise_gpu passes golden 8 / poisoned 8 / pairs 12, with max |Δ top-1 logit|
   3.2e-5 against the float64 oracle. generate_gpu reproduces all 8 golden generations exactly, plus the poisoned
-  step-by-step run. A 128-token generation (128 steps, L 136 to 191) takes about 6 s, about 21 tokens/s.
+  step-by-step run. Warm timings, 2026-12-06:
+
+  | workload | time |
+  | --- | --- |
+  | one denoising step, L = 128, 64 masked | 42 ms (c99: 6.3 s) |
+  | one denoising step, L = 512, 64 masked | 139 ms |
+  | 128-token generation from chat-dfs (128 steps, block 64, L = 163) | 6.7 s: 19.0 tokens/s |
+  | 256-token generation from chat-dfs (256 steps, block 64, L = 291) | 21.0 s: 12.2 tokens/s |
 - **gold**: the M1's Asahi driver also offers this tier. agx holds the binding there.
