@@ -10,8 +10,8 @@ Metal Shading Language, doing the same arithmetic in the same order. Each `<col>
 size. `_step.c`, `denoise_gpu.c` and `generate_gpu.c` are the vulkan tier's. `_gpu.h` and `_gpu.c` use unified
 memory, as agx's do. Read `../vulkan/README.md` for what each one does.
 
-`_gpu.c` borrows the model's host panels layer by layer, as agx's does (`../agx/README.md`). Here that is for
-memory alone: metal keeps no device copy that must coexist with the host's.
+`_gpu.c` borrows the model's host panels layer by layer, as agx's does (`../agx/README.md`). Shared storage is
+the same memory the CPU uses, so this keeps one copy of the panels instead of two.
 
 ## Evidence
 
