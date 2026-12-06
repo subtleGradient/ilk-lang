@@ -4374,6 +4374,76 @@
    "checked": "2026-12-06 07:50",
    "toolchain": "0a81476bc686",
    "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
+  },
+  "dllm:denoise_gpu/agx@linux-aarch64": {
+   "status": "pass",
+   "hash": "e469adb00ec63b66",
+   "cases": 28,
+   "worst_excess": -0.0009339758191183592,
+   "evidence": [
+    "golden 8: rows.jsonl, L 32 to 1024, 1 to 64 masks (tail, middle, scattered) · tol abs 1e-3, rel 0",
+    "golden-poisoned 8: the same rows, with the CPU and GPU arenas set to NaN before every call · tol abs 1e-3, rel 0",
+    "pairs 12: every ordered pair of the rows with L ≤ 128 on one handle (the second checked) · tol abs 1e-3, rel 0"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 11:41",
+   "toolchain": "d26d86b18443",
+   "driver": "vulkan: libvulkan_asahi.so (api 1.4.363) · 87d6901eabf6e77b",
+   "units": {
+    "linux-aarch64-aarch64_amx-aarch64": "b03b8f82a9a58ebf"
+   }
+  },
+  "dllm:denoise_gpu/vulkan@linux-aarch64": {
+   "status": "pass",
+   "hash": "ac70696c52c2e338",
+   "cases": 28,
+   "worst_excess": -0.0009613431428748811,
+   "evidence": [
+    "golden 8: rows.jsonl, L 32 to 1024, 1 to 64 masks (tail, middle, scattered) · tol abs 1e-3, rel 0",
+    "golden-poisoned 8: the same rows, with the CPU and GPU arenas set to NaN before every call · tol abs 1e-3, rel 0",
+    "pairs 12: every ordered pair of the rows with L ≤ 128 on one handle (the second checked) · tol abs 1e-3, rel 0"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 11:42",
+   "toolchain": "d26d86b18443",
+   "driver": "vulkan: libvulkan_asahi.so (api 1.4.363) · 87d6901eabf6e77b",
+   "units": {
+    "linux-aarch64-aarch64_amx-aarch64": "b03b8f82a9a58ebf"
+   }
+  },
+  "dllm:generate_gpu/agx@linux-aarch64": {
+   "status": "pass",
+   "hash": "a433c8b3577c7832",
+   "cases": 9,
+   "worst_excess": -Infinity,
+   "evidence": [
+    "golden 8: generations.jsonl, 128 new tokens, steps 128, block 64, exact tokens; near-tie rule: conf_margin < 1e-4, logit_margin < 1e-3, at most 2 replays · tol abs 0, rel 0",
+    "golden-poisoned 1: prose-short (the oracle's closest tie), run step by step with both arenas NaN before every step; near-tie rule: conf_margin < 1e-4, logit_margin < 1e-3, at most 2 replays · tol abs 0, rel 0"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 11:50",
+   "toolchain": "d26d86b18443",
+   "driver": "vulkan: libvulkan_asahi.so (api 1.4.363) · 87d6901eabf6e77b",
+   "units": {
+    "linux-aarch64-aarch64_amx-aarch64": "b03b8f82a9a58ebf"
+   }
+  },
+  "dllm:generate_gpu/vulkan@linux-aarch64": {
+   "status": "pass",
+   "hash": "b80329cd825df468",
+   "cases": 9,
+   "worst_excess": -Infinity,
+   "evidence": [
+    "golden 8: generations.jsonl, 128 new tokens, steps 128, block 64, exact tokens; near-tie rule: conf_margin < 1e-4, logit_margin < 1e-3, at most 2 replays · tol abs 0, rel 0",
+    "golden-poisoned 1: prose-short (the oracle's closest tie), run step by step with both arenas NaN before every step; near-tie rule: conf_margin < 1e-4, logit_margin < 1e-3, at most 2 replays · tol abs 0, rel 0"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 12:00",
+   "toolchain": "d26d86b18443",
+   "driver": "vulkan: libvulkan_asahi.so (api 1.4.363) · 87d6901eabf6e77b",
+   "units": {
+    "linux-aarch64-aarch64_amx-aarch64": "b03b8f82a9a58ebf"
+   }
   }
  },
  "history": [
@@ -5716,6 +5786,20 @@
    "unit": "3daac97e738d91e3",
    "platform": "linux-x86_64-x86_64_v3",
    "toolchain": "0a81476bc686"
+  },
+  {
+   "at": "2026-12-06 12:00:00",
+   "cmd": "check",
+   "package": "dllm",
+   "only": [
+    "denoise_gpu",
+    "generate_gpu"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-06 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "b03b8f82a9a58ebf",
+   "platform": "linux-aarch64-aarch64_amx-aarch64",
+   "toolchain": "d26d86b18443"
   }
  ],
  "bud": {
