@@ -1,0 +1,28 @@
+# tosh (i7-7700K, GTX 1080, 7.3.6-11-omarchy, NVIDIA 580.196.11), 2026-12-06 00:41; the vulkan tier on the GTX 1080 (inputs and logits copied across PCIe in every call)
+# mayaz_open: 52.7 ms (read 70.7 MB f32, pack panels, tables, arena)
+# GPU: the vulkan tier; mayaz_gpu_open 96.2 ms (device, weights into GPU memory)
+# engine gpu
+item               L   K median µs    min µs    p90 µs  max|dlogit|
+synthetic/000    149   4     1347.5     1230.8     1358.6     1.91e-06
+synthetic/001     84   4     1106.2      989.8     1118.9     2.38e-06
+synthetic/002     81   2     1108.1      991.1     1115.0     1.19e-06
+synthetic/003    153   5     1249.4     1132.3     1260.1     9.54e-07
+synthetic/004     23   2      872.1      733.6      885.4     2.86e-06
+synthetic/005     30   3      869.6      756.3      876.0     2.15e-06
+synthetic/006     34   2      890.9      773.5      905.8     4.05e-06
+synthetic/007     62  12      900.7      757.1      907.9     5.72e-06
+synthetic/008    146  27     1191.7     1091.0     1199.5     7.63e-06
+synthetic/009     30   2      841.3      713.4      851.6     2.38e-06
+synthetic/010     54   4      896.3      779.6      906.3     2.86e-06
+synthetic/011     93   3      994.1      877.6     1002.3     2.86e-06
+synthetic/012     71   5      985.7      869.1      990.5     2.15e-06
+synthetic/013     64   2      900.0      781.6      911.2     2.38e-06
+synthetic/014     36   2      892.1      765.5      898.6     1.19e-06
+synthetic/015     48   2      891.9      771.7      899.8     1.19e-06
+synthetic/016    121   2     1056.3      948.7     1067.2     7.15e-07
+synthetic/017    164  33     1328.1     1198.8     1334.0     2.62e-06
+synthetic/018    272  64     1678.4     1566.0     1687.0     4.77e-06
+synthetic/019     66  13      990.4      901.0      996.1     2.32e-06
+synthetic/020    565   6     3453.6     3332.0     3471.6     1.91e-06
+synthetic/021     42   3      888.5      751.7      902.7     2.15e-06
+# worst |dlogit| over all items: 7.63e-06

@@ -1,0 +1,26 @@
+# tosh (i7-7700K, GTX 1080, 7.3.6-11-omarchy, NVIDIA 580.196.11), 2026-12-06 00:41: decide_auto crossover
+# mayaz_open: 52.7 ms (read 70.7 MB f32, pack panels, tables, arena)
+# GPU: the vulkan tier; mayaz_gpu_open 83.8 ms (device, weights into GPU memory)
+item               L   K    cpu µs    gpu µs   faster  decide_auto picks
+synthetic/000    149   4    22526.5     1190.8      gpu  gpu
+synthetic/001     84   4    12709.8      995.7      gpu  gpu
+synthetic/002     81   2    12631.5     1109.1      gpu  gpu
+synthetic/003    153   5    22502.2     1342.1      gpu  gpu
+synthetic/004     23   2     4887.7      924.1      gpu  gpu
+synthetic/005     30   3     4903.5      928.8      gpu  gpu
+synthetic/006     34   2     6343.6      982.0      gpu  gpu
+synthetic/007     62  12     8379.7      990.4      gpu  gpu
+synthetic/008    146  27    22521.6     1774.2      gpu  gpu
+synthetic/009     30   2     4885.7     1028.4      gpu  gpu
+synthetic/010     54   4     8384.3     1119.0      gpu  gpu
+synthetic/011     93   3    12671.0     1270.1      gpu  gpu
+synthetic/012     71   5    11073.3     1258.7      gpu  gpu
+synthetic/013     64   2     8358.4     1110.6      gpu  gpu
+synthetic/014     36   2     6325.4     1107.5      gpu  gpu
+synthetic/015     48   2     6379.5     1112.2      gpu  gpu
+synthetic/016    121   2    17615.5     1366.0      gpu  gpu
+synthetic/017    164  33    25429.0     1753.0      gpu  gpu
+synthetic/018    272  64    43697.3     2016.9      gpu  gpu
+synthetic/019     66  13    11064.4     1005.8      gpu  gpu
+synthetic/020    565   6   121927.0     3514.8      gpu  gpu
+synthetic/021     42   3     6326.7      893.0      gpu  gpu
