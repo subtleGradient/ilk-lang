@@ -2,7 +2,7 @@
 id: task-nuclear-physics
 level: high
 status: pending
-blocked_by: ["task-nuclear-upstream", "task-nuclear-calibration", "task-nuclear-coverage", "task-nuclear-inference"]
+blocked_by: ["task-nuclear-upstream", "task-nuclear-calibration", "task-nuclear-coverage", "task-nuclear-inference", "task-nuclear-exploration"]
 ---
 
 # Make atomic and nuclear physics problems solvable on available hardware
