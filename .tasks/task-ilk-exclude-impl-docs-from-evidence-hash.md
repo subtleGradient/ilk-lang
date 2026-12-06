@@ -53,7 +53,7 @@ that could not be verified.
 - **Checks run.** `ilk.py align proto/mayaz.ilk` passes. A focused
   `.venv-ref/bin/python ilk/ilk.py check mayaz.ilk --col colscale` passed for t8103, c99, agx and vulkan (5 s). It
   wrote to `ledger.json`, which was restored afterwards; ledger changes are not committed.
-- **Migration / recheck path.** This is documented in `proto/mayaz.ilk/bin/README.md` ("When the identity
+- **Migration / recheck path.** This is documented in [`proto/mayaz.ilk/bin/README.md`](../proto/mayaz.ilk/bin/README.md) ("When the identity
   changes"). Any `ilk.py` edit, including this one, changes every cell hash and unit, so `build` refuses on every
   platform until it is checked again. On each machine (M1 `linux-aarch64`, M4 `darwin-arm64`, tosh
   `linux-x86_64`), run `ilk/ilk.py check mayaz.ilk && ilk/ilk.py build mayaz.ilk` (plus any `--target` builds that

@@ -2,7 +2,7 @@ Source: [[00-frame]] · [[02-catalog]] · [[03-slices]] · [[04-mask-r1]] · [[0
 
 # Decay, round 1
 
-88 glimpses from 5 lanes: distant-organ 18, empty-cell 17, fish-water-flip 17, rorys-six 16, wrong-medium 20. All 88 are placed under `[glimpses]` in `sky.toml` on S1–S17. S17 is new this round; see "New slices". The darkness report is `04-mask-r1-glimpses.md`.
+88 glimpses from 5 lanes: distant-organ 18, empty-cell 17, fish-water-flip 17, rorys-six 16, wrong-medium 20. All 88 are placed under `[glimpses]` in `sky.toml` on S1–S17. S17 is new this round; see "New slices". The darkness report is [`04-mask-r1-glimpses.md`](04-mask-r1-glimpses.md).
 
 Totals: 59 satellites, 15 halos, 2 ghosts, 3 hot pixels, 9 candidates (8 of them in 3 stacks), and 1 new slice (S17).
 All lanes are one model lineage (Opus 5.5), so a stack here counts as "same weights" evidence. It is not independent confirmation.

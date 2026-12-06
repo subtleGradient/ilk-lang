@@ -24,7 +24,7 @@ around 23:50 on 2026-12-05 to 01:05 on 2026-12-06. The implementing lane was opu
 
 The NPU beats both the CPU and Metal at every golden length except 272 tokens (bucket 384), where Metal is 1% faster.
 At short lengths it is roughly 3× faster than Metal, whose launch overhead dominates. The numbers are in
-`proto/notes/bench-latency-m4-npu.txt`, and the evidence is in `.tasks/task-mayaz-m4-ane.md`.
+`proto/notes/bench-latency-m4-npu.txt`, and the evidence is in [`.tasks/task-mayaz-m4-ane.md`](../../../../.tasks/task-mayaz-m4-ane.md).
 
 Commits:
 - On `master`: `489eb62`, the routing task.

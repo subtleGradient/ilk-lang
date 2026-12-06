@@ -37,7 +37,7 @@ as browser evidence.
     correct)
   - keyboard: Tab order reaches submit, Enter runs it, the focused element is rendered
   - no horizontal overflow at 390×844 and at 1280
-- **Results matrix:** in `proto/mayaz.ilk/web/README.md`, "Demo validation".
+- **Results matrix:** in [`proto/mayaz.ilk/web/README.md`](../proto/mayaz.ilk/web/README.md), "Demo validation".
   - gold, Chromium 158: GPU flags on 8/8 (webgpu on `Apple M1 (G13G B1)`, cross-engine max |Δp| 1.1e-6); flags
     off 7/7 (webgpu unsupported → wasm-simd128)
   - tosh, Chromium 158 and Chrome 158: 14/14 each (webgpu unsupported: SwiftShader refused, or null adapter;

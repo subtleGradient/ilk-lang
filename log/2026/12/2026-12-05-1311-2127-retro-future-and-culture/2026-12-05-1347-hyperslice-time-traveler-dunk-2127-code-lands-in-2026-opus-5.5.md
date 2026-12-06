@@ -8,7 +8,7 @@ Source: [[log/2026/12/2026-12-05-1311-2127-retro-future-and-culture/2026-12-05-1
 - Lineage: sixth note in the series. Its parent is the 2127 note linked above, and this note **reframes** it:
   - **Before:** the 2127 hobbyist's code stayed in 2127, and the relic OS was kept in its own era.
   - **Now:** the code travels *back* to 2026 and has to live in 2026's world. The generator (the 2127 AI pals) stays home.
-- Independence: I still haven't opened any sol-6.2 note (including `2026-12-05-1311-retro-future-code-2127-sol-6.2.md`) or the two `m1-open-weight-model` notes.
+- Independence: I still haven't opened any sol-6.2 note (including [`2026-12-05-1311-retro-future-code-2127-sol-6.2.md`](2026-12-05-1311-retro-future-code-2127-sol-6.2.md)) or the two `m1-open-weight-model` notes.
 - Seed (user): "part of the fun is imagining being a time traveler and just completely dunking on everybody in the past. nobody in the past would be excited about a totally new alien tech stack with all new protocols and stuff that's just totally incompatible with the reality of the world of 2026. and we don't want to bring 2127 era AI models back to 2026 … so the fun is imagining how Twitter/X or hackernews geeks from the ancient past would wet themselves and be irrationally pissed off by how weird the software is but then can't argue with the results. it's a fun sci-fi writing experiment"
 
 ## 0. The game

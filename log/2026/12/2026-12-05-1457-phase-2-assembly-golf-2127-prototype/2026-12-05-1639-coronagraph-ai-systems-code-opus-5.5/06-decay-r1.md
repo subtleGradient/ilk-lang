@@ -2,7 +2,7 @@ Source: [[log/2026/12/2026-12-05-1457-phase-2-assembly-golf-2127-prototype/2026-
 
 # Decay log, round 1 (spectroscopist)
 
-All 106 glimpses from five lanes are placed in `sky.toml`, which now has 18 slices: S17 and S18 were added this round (see New slices). Distances and nearest stars below come from `05-darkness-r1.md`, which is the output of `darkness.py --top 20` on that sky.
+All 106 glimpses from five lanes are placed in `sky.toml`, which now has 18 slices: S17 and S18 were added this round (see New slices). Distances and nearest stars below come from [`05-darkness-r1.md`](05-darkness-r1.md), which is the output of `darkness.py --top 20` on that sky.
 
 **Tally (106):** 63 satellites · 5 halos · 5 ghosts · 9 hot pixels · 2 new slices · 15 candidates · 7 stacked candidates (the hot pixels include 2 hallways).
 

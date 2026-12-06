@@ -7,7 +7,7 @@ blocked_by: []
 
 # Inventory what is shareable in mayaz.ilk and ilk.py
 
-Write `proto/notes/ilk-sharing-inventory.md`, classifying every column,
+Write [`proto/notes/ilk-sharing-inventory.md`](../proto/notes/ilk-sharing-inventory.md), classifying every column,
 shared file, and tool path as one of three kinds: **generic** (usable as
 is), **parametrizable** (generic once a fixed size becomes an argument), or
 **model-specific**. For each generic or parametrizable item, also say
@@ -57,7 +57,7 @@ appears in it exactly once.
 
 ## Outcome (2026-12-06)
 
-`proto/notes/ilk-sharing-inventory.md`: columns, every tier file, the files beside the package and 14
+[`proto/notes/ilk-sharing-inventory.md`](../proto/notes/ilk-sharing-inventory.md): columns, every tier file, the files beside the package and 14
 ilk.py couplings, each once. Law helpers: 7 general (`ln0`, `gelu`, `softmax0`, `blk`, `ceil32`, `inf`,
 `null`), 3 Mayaz (`spec`, `rope_rows`, `mask_bias`). Found beyond the starting list: the ledger's keys and
 single `store` do not name the package (two packages in `proto/` would collide), and `closure()` misses includes

@@ -2,11 +2,11 @@ Source: [[log/2026/12/2026-12-05-1457-phase-2-assembly-golf-2127-prototype/2026-
 
 # Spot survey: service design, UX and market research, civic participation
 
-The round-1 spectroscopist (`06-decay-r1.md`, Biases revealed, item 2) found that this bright region
+The round-1 spectroscopist ([`06-decay-r1.md`](06-decay-r1.md), Biases revealed, item 2) found that this bright region
 was never surveyed, so most round-1 satellites came back as false discoveries. This lane cataloged
 **30 stars** from it, chosen to differ from one another as much as possible: 10 from service design
 and UX, 10 from market research, and 10 from civic participation and deliberation. None duplicates a star
-in `02-catalog.md`. Each star is in `sky.json` with a placement on all 18 slices. Only one of those
+in [`02-catalog.md`](02-catalog.md). Each star is in `sky.json` with a placement on all 18 slices. Only one of those
 placements is `?`: Diary study and experience sampling on S18, because signal-contingent and event-contingent diaries
 sit on opposite sides.
 

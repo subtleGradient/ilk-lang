@@ -27,7 +27,7 @@ use other verified engines as they become available.
 - Demos: `proto/mayaz.ilk/web/decide.html` (question/context/choices playground) and
   `proto/mayaz.ilk/web/triage.html` (support-ticket triage from `demo/triage.py`), on the shared API
   (`loadInWorker`), shared status/probability UI in `apps.js`/`apps.css`, landing page `index.html`. Documented in
-  `proto/mayaz.ilk/web/README.md#demos` (serving, assets, what stays local, network requests).
+  [`proto/mayaz.ilk/web/README.md#demos`](../proto/mayaz.ilk/web/README.md#demos) (serving, assets, what stays local, network requests).
 - `bun proto/mayaz.ilk/web/demos.ts` in Chromium 158 headless (390 px window): ALL PASS. decide: 3 examples +
   1 refused input on one loaded model (billing 0.741, false 0.885, score flagged low-confidence 0.37);
   triage: sample twice on one model, same queues as the CLI sample (#5 to Needs review at 51%), injected

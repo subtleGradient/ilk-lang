@@ -461,7 +461,7 @@ paperwork as legitimacy, and humans in rooms. Items 1 to 4 report on those; item
 ## New slices
 
 Both slices are now in `sky-r2.json`, and every one of the 248 stars and 54 glimpses is placed on them explicitly
-(no `?`). `03-slices.md` hasn't been edited, so the controller should add these two rows and items O25 and O26.
+(no `?`). [`03-slices.md`](03-slices.md) hasn't been edited, so the controller should add these two rows and items O25 and O26.
 
 | ID | Razor | Heads (lit) | Tails (dark) | Star tails | Star `?` | Glimpse T | Trigger glimpse |
 |---|---|---|---|---|---|---|---|

@@ -7,7 +7,7 @@ blocked_by: ["task-needs-attention-2026-12-06"]
 
 # Several commits per step and stopping at the answer's end (CONTRACT changes: await the intent holder)
 
-Two sampler changes from `proto/notes/2026-12-06-dllm-tokens-per-second.md`, each multiplying tokens/s without
+Two sampler changes from [`proto/notes/2026-12-06-dllm-tokens-per-second.md`](../proto/notes/2026-12-06-dllm-tokens-per-second.md), each multiplying tokens/s without
 touching the encoder:
 
 - **k > 1 commits per step.** The README's `steps` knob already allows it (k = new / steps). Measured on gold with

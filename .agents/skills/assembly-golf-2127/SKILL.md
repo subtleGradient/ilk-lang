@@ -104,7 +104,7 @@ Write these down before scoring:
 ## Step 2: Era envelope (gate)
 
 Check each alternative against E1–E6. Full criteria and facts are in
-`references/02-era-envelope.md`.
+[`references/02-era-envelope.md`](references/02-era-envelope.md).
 
 | Check | In bounds if everything it *requires* to run, or to make its headline claim true, is… |
 |---|---|
@@ -137,7 +137,7 @@ The firewall is neutral both ways:
 Take each objection to either alternative and route it to an axis anchor or an
 envelope check. If it can't be routed, discard it as comfort and record it in
 the firewall line. Routed objections are scored once, on their axis. The full
-catalog is in `references/03-comfort-firewall.md`.
+catalog is in [`references/03-comfort-firewall.md`](references/03-comfort-firewall.md).
 
 **Boring edges aren't comfort.** B2 scores adapters and rational risk at the
 boundary, never how familiar the middle looks. A mutation that makes the
@@ -146,7 +146,7 @@ mutation actually changes; usually that's R1, R2, or J2 drift.
 
 ## Step 4: Score the 12 axes
 
-Anchors, evil twins, and sources are in `references/01-axes.md`. Score one
+Anchors, evil twins, and sources are in [`references/01-axes.md`](references/01-axes.md). Score one
 axis at a time across both alternatives, not one alternative at a time. Give
 each score a **bite**, one concrete feature that justifies it. If you can't
 name a bite, score `?`. Don't guess.
@@ -214,7 +214,7 @@ then by strong-tier strokes.
 - **Hinge axes**: the 1–3 axes with the largest stroke gap.
 - **Mutations**: for each alternative, the single highest-leverage change that
   stays in bounds, isn't comfort creep, and moves a hinge axis toward par.
-  Each axis's "Move" line in `references/01-axes.md` lists candidates.
+  Each axis's "Move" line in [`references/01-axes.md`](references/01-axes.md) lists candidates.
 
 To keep a comparison, record it with `dated-log-notes` in the active phase
 bundle.
@@ -349,13 +349,13 @@ Mutations:
 
 ## References
 
-- `references/01-axes.md`: anchors 0–5, evil twins, moves, and sources for
+- [`references/01-axes.md`](references/01-axes.md): anchors 0–5, evil twins, moves, and sources for
   every axis
-- `references/02-era-envelope.md`: E1–E6 facts, OB rules, and the gray zone
-- `references/03-comfort-firewall.md`: the objection catalog (discard or route)
-- `references/04-superposition-provenance.md`: how par was derived, the
+- [`references/02-era-envelope.md`](references/02-era-envelope.md): E1–E6 facts, OB rules, and the gray zone
+- [`references/03-comfort-firewall.md`](references/03-comfort-firewall.md): the objection catalog (discard or route)
+- [`references/04-superposition-provenance.md`](references/04-superposition-provenance.md): how par was derived, the
   inter-rater map, divergences, alternate futures, and corrections
-- `references/05-casebook.md`: 15 pairwise cases (12, some with variants)
+- [`references/05-casebook.md`](references/05-casebook.md): 15 pairwise cases (12, some with variants)
   with expected orientations, plus 5 behavioral forward tests; used as the
   eval set
 - `scripts/orient.py`: the orientation calculator (`python3 scripts/orient.py scripts/example.json`)

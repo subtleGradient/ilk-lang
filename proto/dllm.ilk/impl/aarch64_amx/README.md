@@ -1,7 +1,7 @@
 # aarch64_amx: the Apple AMX tier (dllm's cells; AArch64 with Apple's matrix coprocessor)
 
 Keep this heading's form: ilk names the published folder from it (`apple-amx`, as common.ilk's). The tier's rules,
-probe and support matrix are in `../../../common.ilk/impl/aarch64_amx/README.md`; this folder adds dllm's own cells:
+probe and support matrix are in [`../../../common.ilk/impl/aarch64_amx/README.md`](../../../common.ilk/impl/aarch64_amx/README.md); this folder adds dllm's own cells:
 
 - **`gemm.s`** overrides common's AMX gemm for dllm. It uses the same 32×32 `GEMM_BLOCK` (from common's `_amx.inc`)
   in another loop order: weight blocks outer, tokens inner, in chunks of 256 tokens. Each weight panel is then read

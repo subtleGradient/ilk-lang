@@ -2,10 +2,10 @@ Source: [[log/2026/12/2026-12-05-1457-phase-2-assembly-golf-2127-prototype/2026-
 
 # Slices: ideation methods
 
-The spectrograph cut the 103 stars of `02-catalog.md` into 16 binary slices,
+The spectrograph cut the 103 stars of [`02-catalog.md`](02-catalog.md) into 16 binary slices,
 one or two "of course" items per slice (O-numbers in the razor column).
 Round 1 added S17 and S18 (O23 and O24, from the spectroscopist's decay log).
-Before round 2, the spot survey in `02a-spot-survey.md` added 30 stars from service design,
+Before round 2, the spot survey in [`02a-spot-survey.md`](02a-spot-survey.md) added 30 stars from service design,
 market research, and civic participation, and resolved most `?` placements. The counts and
 lists below cover all 133 stars on all 18 slices.
 **Heads is the lit side**, where most stars sit; **tails is the dark side**.
@@ -90,7 +90,7 @@ All 22 items are covered. To stay within 16 slices, six slices carry two items e
 
 ## "Of course" items added in round 1
 
-Both came from the round-1 spectroscopist (`06-decay-r1.md`, Biases revealed, item 7).
+Both came from the round-1 spectroscopist ([`06-decay-r1.md`](06-decay-r1.md), Biases revealed, item 7).
 
 | # | Assumption | Slice |
 |---|---|---|

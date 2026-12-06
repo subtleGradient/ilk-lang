@@ -1,7 +1,7 @@
 # x86_64_v3: the x86-64-v3 tier (dllm's cells; AVX2, FMA, BMI; Linux)
 
 Keep this heading's form: ilk names the published folder from it (`x86-64-v3`, as common.ilk's). The tier's rules are
-in `../../../mayaz.ilk/impl/x86_64_v3/README.md`. common.ilk's AVX2 `gemm`, `softmax` and `expneg` serve dllm as
+in [`../../../mayaz.ilk/impl/x86_64_v3/README.md`](../../../mayaz.ilk/impl/x86_64_v3/README.md). common.ilk's AVX2 `gemm`, `softmax` and `expneg` serve dllm as
 they are. This folder adds:
 
 - **`vocab_top1.c`**: tiles of 6 vocabulary rows by 16 hidden columns, with 12 FMA accumulators and broadcasts of

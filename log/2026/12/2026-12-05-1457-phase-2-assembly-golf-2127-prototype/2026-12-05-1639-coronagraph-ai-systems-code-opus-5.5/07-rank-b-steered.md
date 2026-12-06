@@ -2,12 +2,12 @@ Source: [[log/2026/12/2026-12-05-1457-phase-2-assembly-golf-2127-prototype/2026-
 
 # Rank B, steered: Assembly Golf 2127 over the r3s candidates
 
-This is rater lane B (opus-5.5), scored without seeing lane A's work. It uses the same frame, skill, and calibration as the first pass (`07-rank-b.md`). The scores are in `.rank-b-steered.json`, and every pairwise orientation is in `07-rank-b-steered.orient.txt`.
+This is rater lane B (opus-5.5), scored without seeing lane A's work. It uses the same frame, skill, and calibration as the first pass ([`07-rank-b.md`](07-rank-b.md)). The scores are in `.rank-b-steered.json`, and every pairwise orientation is in `07-rank-b-steered.orient.txt`.
 
 **What's in the field:**
 
 - **Controls.** C1 is empty-cell: Δ-ISA Phylogeny (A25 in the first pass), and C2 is rorys-six: Lemma Bounty Board (A19). Their scores, bites, `ob`, and vetoes are copied byte for byte from `.rank-b.json`; a script checked that they match and nothing was re-scored. In the first pass C2 ≻ C1 was only *slight*, and that holds here.
-- **Candidates.** `06-decay-r3s.md` lists two, and they're keyed in reverse order: S01 is r3s-alien-eye: Interlinear Kernel (candidate 2), and S02 is r3s-narrowband: Delta Task Chain (candidate 1).
+- **Candidates.** [`06-decay-r3s.md`](06-decay-r3s.md) lists two, and they're keyed in reverse order: S01 is r3s-alien-eye: Interlinear Kernel (candidate 2), and S02 is r3s-narrowband: Delta Task Chain (candidate 1).
 - **Stacks.** None of the seven stacks (O–U) has a stacked-candidate verdict. The decay log says all seven "stand on satellites or catalog stars, so none produces a stacked candidate", and each one's core is a par line restated. So no stack enters the field, and there are no stack slots to put last.
 - **Steering.** The observers had seen the rubric. Each "Beats the leaders on:" line is treated as a claim, and only the specimen was scored.
 

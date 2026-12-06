@@ -47,7 +47,7 @@ through that day's needs-attention checklist to ratify the contract.
 
 `proto/dllm.ilk/spec.ilk` declares 17 columns in 6 sentences; `ilk align` passes and `ilk view` reads as a walk
 through one denoising step. Everything is drafted and marked UNRATIFIED; `@intent` and `\in` carry none of the
-intent holder's words yet. Ratification is asked in `.tasks/blocked-by-user/needs-attention-2026-12-06.md`.
+intent holder's words yet. Ratification is asked in [`.tasks/blocked-by-user/needs-attention-2026-12-06.md`](blocked-by-user/needs-attention-2026-12-06.md).
 
 - **Imported** (`@uses common.ilk gemm softmax colscale expneg rope_heads`), tightened with `-- col` blocks: gemm
   gets dllm's shapes (K = 1024 into panels; the K = 128 attention product), rope_heads gets head_dim 128 with 8 and

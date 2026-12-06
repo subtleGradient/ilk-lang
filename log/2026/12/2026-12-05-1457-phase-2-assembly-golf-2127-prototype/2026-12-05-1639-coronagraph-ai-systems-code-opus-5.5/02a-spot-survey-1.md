@@ -8,7 +8,7 @@ Region: algorithm-based fault tolerance, N-version programming and TMR, checker 
 
 ## How this list was built
 
-- **Seen-list reasons.** Several of these works are cited in `02b-seen-r1.md`, but only as *reasons* for classing a glimpse as a satellite: ABFT, Blum-Kannan, Freivalds, N-version/TMR, DIVA, Rely, ACCEPT, Precimonious, CADNA, ReproBLAS, FTZ/DAZ, and codec bit-exactness. None of them was ever a catalog star, so they're catalogued here.
+- **Seen-list reasons.** Several of these works are cited in [`02b-seen-r1.md`](02b-seen-r1.md), but only as *reasons* for classing a glimpse as a satellite: ABFT, Blum-Kannan, Freivalds, N-version/TMR, DIVA, Rely, ACCEPT, Precimonious, CADNA, ReproBLAS, FTZ/DAZ, and codec bit-exactness. None of them was ever a catalog star, so they're catalogued here.
 - **Glimpses skipped.** The glimpses themselves (Amnesia ECC, Argmax Quorum, Canonized Bug, and the rest) are not repeated.
 - **Near neighbors skipped because they're already stars:**
   - Bit-true fixed-point conversion

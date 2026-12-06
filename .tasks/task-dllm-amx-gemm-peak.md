@@ -7,7 +7,7 @@ blocked_by: []
 
 # dllm's AMX gemm toward its demonstrated peak (implementation-only)
 
-From `proto/notes/2026-12-06-dllm-tokens-per-second.md`: on gold the four linear gemms are 78 % of a 4-thread step
+From [`proto/notes/2026-12-06-dllm-tokens-per-second.md`](../proto/notes/2026-12-06-dllm-tokens-per-second.md): on gold the four linear gemms are 78 % of a 4-thread step
 at L = 291 and do not speed up with threads (one P-core saturates the P-cluster's one AMX unit). In the model they
 run at 0.65–0.73 TFLOP/s; `proto/bench/dllm_toks/gemm_peak.c` shows the same 32×32 block at 1.25 TFLOP/s on a
 cache-resident 256×256×1024 problem. Close that gap in `proto/dllm.ilk/impl/aarch64_amx/gemm.s` (or common's, with

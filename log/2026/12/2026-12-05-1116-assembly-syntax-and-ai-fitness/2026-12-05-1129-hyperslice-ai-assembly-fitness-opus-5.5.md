@@ -5,7 +5,7 @@ Source: [[log/2026/12/2026-12-05-1116-assembly-syntax-and-ai-fitness/2026-12-05-
 - Date: 2026-12-05 11:29
 - Model: claude-opus-5-5 (suffix `opus-5.5`)
 - Variant: Junior speed with Pro hooks (§12). Same format as the parent note.
-- Independence: a sibling run on this same question (`2026-12-05-1122-assembly-ai-fitness-hyperslice-sol-6.2.md`) is in the folder. I didn't read it, or the earlier sol-6.2 note.
+- Independence: a sibling run on this same question ([`2026-12-05-1122-assembly-ai-fitness-hyperslice-sol-6.2.md`](2026-12-05-1122-assembly-ai-fitness-hyperslice-sol-6.2.md)) is in the folder. I didn't read it, or the earlier sol-6.2 note.
 - Seed (user): "hyperslice all the stuff where writing it in assembly with AI is least unfit and most unfit … include all the honey pots and hobby toy ideas, etc"
 
 ## 0. Hyperblob
@@ -419,7 +419,7 @@ What the T-cells here need from a syntax:
 - **P4 Compiler race.** For 10 kernels, compare AI blank-page asm, AI edits of `-O3` output, plain `-O3`, and intrinsics. Tests S15 and S21.
 - **P5 Byte-length prediction.** Have the AI predict encoded instruction lengths and compare with the assembler. Decides whether size-coding needs the loop (S19) or can be done in one shot.
 - **P6 Stale-prior detection.** Prompt for RVV 1.0 kernels and count draft-era idioms (e.g. width-less vector loads). Tests the S09 "poisoned" sub-cut.
-- **P7 Inter-rater.** Compare against `2026-12-05-1122-assembly-ai-fitness-hyperslice-sol-6.2.md` once both runs are frozen. Cells and razors found independently get Pro credit.
+- **P7 Inter-rater.** Compare against [`2026-12-05-1122-assembly-ai-fitness-hyperslice-sol-6.2.md`](2026-12-05-1122-assembly-ai-fitness-hyperslice-sol-6.2.md) once both runs are frozen. Cells and razors found independently get Pro credit.
 
 ## 13. Open threads
 

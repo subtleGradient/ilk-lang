@@ -1,6 +1,6 @@
 # AOP interview pilot: a LoRA adapter for one Mayaz decision
 
-Task: `.tasks/task-mayaz-aop-interview-finetune.md` (pre-registration, audit, results).
+Task: [`.tasks/task-mayaz-aop-interview-finetune.md`](../../../.tasks/task-mayaz-aop-interview-finetune.md) (pre-registration, audit, results).
 Mechanism: `../mayaz_torch.py` (trainable MayaZ-17M, LoRA), `../lora.py` (adapter format and in-memory merge),
 `mayaz_ctypes.Model(adapter=DIR)` (the normal entry point).
 

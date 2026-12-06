@@ -3,8 +3,8 @@ Source: [[log/2026/12/2026-12-05-1457-phase-2-assembly-golf-2127-prototype/2026-
 # Catalog: bright stars of ideation methods
 
 The controller merged three surveyor lanes into this catalog: canon (c), fringe
-(f), and glare (g). Raw responses are in `lanes/s1-canon.response.md`,
-`lanes/s2-fringe.response.md`, and `lanes/s3-glare.response.md`.
+(f), and glare (g). Raw responses are in [`lanes/s1-canon.response.md`](lanes/s1-canon.response.md),
+[`lanes/s2-fringe.response.md`](lanes/s2-fringe.response.md), and [`lanes/s3-glare.response.md`](lanes/s3-glare.response.md).
 
 - 120 surveyed entries became **103 stars**. Only true duplicates were merged.
   Near neighbors stay separate, because every star kept here is one an

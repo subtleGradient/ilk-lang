@@ -1,6 +1,6 @@
 # Near-instant Mayaz law checks (2026-12-06)
 
-Task: `.tasks/task-ilk-near-instant-law-checks.md`. Tools: `ilk/lawprof.py` (phase timer, diagnostic) and
+Task: [`.tasks/task-ilk-near-instant-law-checks.md`](../../.tasks/task-ilk-near-instant-law-checks.md). Tools: `ilk/lawprof.py` (phase timer, diagnostic) and
 `ilk/lawfast.py` (prototype: `quick` and `sweep`). Neither writes `ledger.json`; `ilk.py` is unchanged.
 Hosts: **gold** (M1 Air, Asahi, 8 cores, shared with ~8 other agent lanes, load 3–11 during runs) and
 **tosh** (i7-7700K, 4C/8T, idle at the start, load 0.07). Timings on gold are noisy; tosh numbers are clean.

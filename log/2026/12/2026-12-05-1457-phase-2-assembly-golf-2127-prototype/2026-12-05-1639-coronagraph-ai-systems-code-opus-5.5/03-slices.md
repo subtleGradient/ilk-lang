@@ -2,7 +2,7 @@ Source: [[log/2026/12/2026-12-05-1457-phase-2-assembly-golf-2127-prototype/2026-
 
 # Slices: spectrograph lane
 
-16 binary slices over all 118 stars in `02-catalog.md`, hyperslice-jr style. Heads is the lit (crowded) side on every slice; lit doesn't mean good. Each slice turns one or more "of course" assumptions (O#) into a razor, so its dark side is the negation of that assumption. Placements live in `sky.toml`.
+16 binary slices over all 118 stars in [`02-catalog.md`](02-catalog.md), hyperslice-jr style. Heads is the lit (crowded) side on every slice; lit doesn't mean good. Each slice turns one or more "of course" assumptions (O#) into a razor, so its dark side is the negation of that assumption. Placements live in `sky.toml`.
 
 | id | razor | heads (lit) | tails (dark) | heads examples | tails examples |
 |---|---|---|---|---|---|
@@ -53,14 +53,14 @@ Source: [[log/2026/12/2026-12-05-1457-phase-2-assembly-golf-2127-prototype/2026-
 
 Swapped so heads is lit: S4.
 
-## Slices added in round 1 by the spectroscopist (see 06-decay-r1.md, New slices)
+## Slices added in round 1 by the spectroscopist (see [06-decay-r1.md](06-decay-r1.md), New slices)
 
 | ID | Razor | Heads (lit) | Tails (dark) |
 |---|---|---|---|
 | S17 | what the optimizer edits | the instructions: code, schedule, or compiler output | the data: weight layout, format, residency, or parameters, while the code stays put |
 | S18 | physics of fast | time on a cool, unthrottled machine; heat, power, and energy left out | heat, power, or energy is in the objective: sustained under throttling, per watt, or per joule |
 
-## Slices added in round 2 by the spectroscopist (see 06-decay-r2.md, New slices)
+## Slices added in round 2 by the spectroscopist (see [06-decay-r2.md](06-decay-r2.md), New slices)
 
 | ID | Razor | Heads (lit) | Tails (dark) |
 |---|---|---|---|
