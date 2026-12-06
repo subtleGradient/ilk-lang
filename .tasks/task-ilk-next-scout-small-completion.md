@@ -1,7 +1,7 @@
 ---
 id: task-ilk-next-scout-small-completion
 level: low
-status: pending
+status: stale
 blocked_by: ["task-ilk-next-rubric"]
 ---
 
@@ -29,3 +29,6 @@ greedy continuations of plain prose and code prompts.
 Done when both rubric rows, the samples, and the timings are in this task's
 Evidence section, with a note on whether either would make a good stepping
 stone to Malama.
+
+Stale (2026-12-06): the intent holder chose the dllm-hub Qwen MDLM family
+directly (`task-dllm`), so this scouting step is superseded.

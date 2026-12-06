@@ -1,7 +1,7 @@
 ---
 id: task-ilk-next-scout-decision
 level: low
-status: pending
+status: stale
 blocked_by: ["task-ilk-next-rubric"]
 ---
 
@@ -28,3 +28,6 @@ Fill one rubric row for each shortlisted model:
 Done when the shortlisted rows and the one-line triage are in this task's
 Evidence section, with a recommended decision model to pair with or follow
 Mayaz.
+
+Stale (2026-12-06): the intent holder chose the dllm-hub Qwen MDLM family
+directly (`task-dllm`), so this scouting step is superseded.

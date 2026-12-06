@@ -11,16 +11,19 @@ Write `proto/notes/ilk-sharing-inventory.md`, classifying every column,
 shared file, and tool path as one of three kinds: **generic** (usable as
 is), **parametrizable** (generic once a fixed size becomes an argument), or
 **model-specific**. For each generic or parametrizable item, also say
-whether DDPM would use it. These are starting points to confirm:
+whether dllm (a bidirectional Qwen3 encoder pass, `task-dllm`) would use
+it. These are starting points to confirm:
 
 - **Columns.**
-  - `gemm`: 32-wide blocks and a feature-major layout. DDPM is also
-    channels × pixels, so convolution by im2col and spatial attention could
-    both land on it.
+  - `gemm`: 32-wide blocks and a feature-major layout. dllm's projections,
+    GQA attention, and vocabulary head could all land on it.
   - `softmax`, `colscale`, `expneg`, `gelu`: look generic.
   - `ln`: hard-codes 256 features in every tier (`impl/c99/ln.c`).
-  - `geglu`, `rope`, `rope_gather`, `embed`, `bias`, `pool`, `bilin`: fixed
-    384, 512, or 256 sizes, or Mayaz semantics.
+  - `rope` and `rope_gather` (64-wide heads; Qwen3 uses 128), `bias` (masks;
+    dllm needs padding-only and block-staircase masks), and `embed` (fused
+    with a norm): candidates once their sizes become arguments.
+  - `geglu`, `pool`, `bilin`: fixed 384, 512, or 256 sizes, or Mayaz
+    semantics.
   - `decide*`: model-specific.
 - **Tier shared code.**
   - `impl/c99/_prelude.h` hard-codes `D 256`, `NV`, the `mayaz_model`

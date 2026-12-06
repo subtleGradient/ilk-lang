@@ -1,7 +1,7 @@
 ---
 id: task-ilk-next-scout-dhara
 level: low
-status: pending
+status: stale
 blocked_by: ["task-ilk-next-rubric"]
 ---
 
@@ -32,3 +32,6 @@ them as samples.
 Done when the rubric row, the reference script under `proto/ref/` (or a
 note of why it is not there), the continuation samples, and the timings are
 recorded in this task's Evidence section.
+
+Stale (2026-12-06): the intent holder chose the dllm-hub Qwen MDLM family
+directly (`task-dllm`), so this scouting step is superseded.

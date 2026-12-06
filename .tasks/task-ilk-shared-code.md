@@ -8,7 +8,7 @@ blocked_by: ["task-ilk-share-inventory", "task-ilk-share-design", "task-ilk-pack
 # Share code across .ilk packages
 
 ILK has one package so far, and the tool assumes it. A second package
-(DDPM, `task-ddpm`) should reuse what Mayaz already proves without copying
+(the dllm-hub text diffusion models, `task-dllm`) should reuse what Mayaz already proves without copying
 it or weakening its evidence. That reuse covers the matrix product, the
 softmax family, the exp and GELU cells, the GPU runtimes, and the assembly
 include files.

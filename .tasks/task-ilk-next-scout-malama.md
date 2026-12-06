@@ -1,7 +1,7 @@
 ---
 id: task-ilk-next-scout-malama
 level: low
-status: pending
+status: stale
 blocked_by: ["task-ilk-next-rubric"]
 ---
 
@@ -42,3 +42,6 @@ why not, because the samples file may not be local.
 Done when the rubric row, the status of the tokenizer and reference, the
 license note, and any samples or timings are in this task's Evidence
 section.
+
+Stale (2026-12-06): the intent holder chose the dllm-hub Qwen MDLM family
+directly (`task-dllm`), so this scouting step is superseded.

@@ -1,7 +1,7 @@
 ---
 id: task-ilk-next-package
 level: high
-status: pending
+status: stale
 blocked_by: ["task-ilk-next-choice"]
 ---
 
@@ -21,3 +21,6 @@ Done when the intent holder has chosen a package from the comparable scout
 evidence and the chosen package has its own task graph under `.tasks/`. That
 graph starts with an oracle and a golden fixture, then a c99 tier. Its
 `@intent` should be in the user's own words.
+
+Stale (2026-12-06): the intent holder chose the dllm-hub Qwen MDLM family
+directly (`task-dllm`), so this scouting step is superseded.

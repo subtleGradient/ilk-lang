@@ -1,7 +1,7 @@
 ---
 id: task-ilk-next-rubric
 level: low
-status: pending
+status: stale
 blocked_by: []
 ---
 
@@ -37,3 +37,6 @@ Criteria:
 
 Done when the rubric file exists and every scout task can fill one row
 without inventing new criteria.
+
+Stale (2026-12-06): the intent holder chose the dllm-hub Qwen MDLM family
+directly (`task-dllm`), so this scouting step is superseded.

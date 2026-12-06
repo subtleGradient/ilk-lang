@@ -1,7 +1,7 @@
 ---
 id: task-ilk-next-scout-dllm
 level: low
-status: pending
+status: stale
 blocked_by: ["task-ilk-next-rubric"]
 ---
 
@@ -31,3 +31,6 @@ quantized-kernel experiment.
 Done when the rubric row, the mask comparison across the three contracts,
 the raw-completion samples, and the timings are in this task's Evidence
 section.
+
+Stale (2026-12-06): the intent holder chose the dllm-hub Qwen MDLM family
+directly (`task-dllm`), so this scouting step is superseded.
