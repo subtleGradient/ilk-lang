@@ -1,0 +1,22 @@
+---
+id: task-nuclear-physics
+level: high
+status: pending
+blocked_by: ["task-nuclear-upstream", "task-nuclear-calibration", "task-nuclear-coverage", "task-nuclear-inference"]
+---
+
+# Make atomic and nuclear physics problems solvable on available hardware
+
+Use [asymmetric-tensor](../repos/asymmetric-tensor/) as an upstream research
+source. Compare its applicable predictions with conventional ones on the same
+observables. Record which claims are conditional mathematical results, which
+are fitted, and which survive independent measurements.
+
+Start one case at a time. Then decide how far the same contracts can cover
+nuclides, energy levels and half-lives, and rank explanations for measurements.
+Use a portable baseline on available hardware and measure both gas and time.
+
+Done when the calibration cases can be replayed and compared, and the forward
+coverage and inverse inference reports make their tested domains, limits and
+unresolved cases explicit. The domain for calling the project “solved” comes
+from `task-nuclear-define-solved`.

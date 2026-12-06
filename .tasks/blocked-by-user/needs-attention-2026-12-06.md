@@ -143,3 +143,10 @@ Blocker ID: `task-needs-attention-2026-12-06`
 - [ ] FYI `task-dllm-max-tokens-per-second`: you asked for dllm threads to default to the fastest. On gold, 4
   threads (today's default, min(4, CPUs)) beat 8: the E-cores' slower AMX makes their gemm tasks finish last
   (521 vs 545 ms per L = 291 step). Nothing to change on gold. Not measured beyond 4 on tosh.
+- [ ] `task-nuclear-define-solved`: Ratify or revise the proposed “solved”
+  rule: a scoped observable with a reproducible answer and a predeclared
+  tolerance or uncertainty criterion against independent evidence. Should
+  derivation, benchmark agreement, and successful prediction be separate
+  claims, or all required for a single “solved” label?
+- [ ] `task-nuclear-asymmetric-tensor-updates`: Give the go-ahead to set up
+  recurring squashed subtree pulls. Proposed cadence: weekly.

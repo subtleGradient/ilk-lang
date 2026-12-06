@@ -1,0 +1,21 @@
+---
+id: task-nuclear-solution-standard
+level: low
+status: pending
+blocked_by: ["task-nuclear-define-solved"]
+---
+
+# Standardize solution documents
+
+Choose a durable location and publish one versioned Markdown template shared
+by all cases. Include problem ID and revision, observable and domain, inputs,
+units and conventions, model and assumptions, derivation or algorithm,
+reference provenance, fit versus held-out data, accepted output form and
+tolerance, and known limitations. Record the reproducible command, code and
+data revisions, observed error, uncertainty, gas schedule and gas used,
+wall-clock timing protocol, and hardware and software details. Link to the
+contract, raw results and checker evidence. Put each alternative in its own
+receipt under the same case ID; report missing or incomparable results.
+
+Done when a filled example and a blank template show how to reproduce a result
+and compare different theories or algorithms under the same question.
