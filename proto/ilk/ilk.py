@@ -17,10 +17,15 @@ Conventions (no manifest, no registry: names and extensions are the configuratio
   impl/c99/      the base tier, complete: <col>.c defines `ilk_<col>__c99`. _*.h are shared headers, _*.c shared
                  code compiled into the library (the model handle lives in _model.c).
   impl/<cpu>/    a CPU tier: overrides c99 column by column. <col>.s (or .c) defines `ilk_<col>__<cpu>`; a column
-                 without a file here uses c99. A CPU tier is used on a host whose identity includes its name: the
+                 without a file here uses c99. Name a tier for what it requires, not for one chip, so one tier
+                 serves every CPU that has it. A CPU tier is used on a host whose identity includes its name: the
                  device tree's compatible strings (vendor dropped, e.g. t8103 for "apple,t8103"), on x86-64 the
                  psABI levels the CPU meets (x86_64_v3: AVX2, FMA, BMI and the rest; x86_64_v2), or the machine
-                 (uname -m, e.g. aarch64). `--target T[,T2]` overrides the choice.
+                 (uname -m; aarch64 also on macOS, which says arm64). A tier holding _probe.c is a feature tier
+                 instead: ilk builds that program alone and runs it in a child, and the tier is used (first in the
+                 chain) where it exits 0 (aarch64_amx: Apple's AMX runs here, with gemm's semantics). An assembly
+                 cell serving ELF and Mach-O tests ILK_MACHO, which the unity build sets on macOS (impl/aarch64/
+                 _abi.inc). `--target T[,T2]` overrides the choice, probes included.
   impl/<device>/ a device tier: any tier holding shaders; the extension names its backend: <col>.comp is Vulkan
                  GLSL (built where glslc is, not macOS), <col>.metal is Metal (built on macOS, compiled at run time
                  from embedded source). A kernel is the shader plus <col>.c, which defines its dispatch
@@ -41,9 +46,10 @@ Conventions (no manifest, no registry: names and extensions are the configuratio
   demo/<name>.c  a native demo program: `ilk build` compiles it against the platform's libraries into
                  bin/<platform>/<name>. demo/<name>.sh and demo/<name>.py are demos the runner starts by name.
   bin/<folder>/  one published build, named <os>-<arch>-<CPU build> for browsing: macos for darwin, then each
-                 CPU tier's label from its README heading ("# t8103: the Apple M1 tier" -> apple-m1), or generic for
-                 the portable c99 build (linux-aarch64-apple-m1, macos-arm64-generic). Its identity, for evidence and
-                 MAYAZ_PLATFORM, stays <os>-<arch> and the CPU tiers (linux-aarch64-t8103). Device libraries are
+                 CPU tier's label from its README heading ("# aarch64_amx: the Apple AMX tier" -> apple-amx), or
+                 generic for the portable c99 build (linux-aarch64-apple-amx-neon, macos-arm64-generic). Its identity,
+                 for evidence and MAYAZ_PLATFORM, stays <os>-<arch> and the CPU tiers (linux-aarch64-aarch64_amx-
+                 aarch64; older builds: linux-aarch64-t8103). Device libraries are
                  lib<NAME>_<tier>.<gpu|npu>.so|.dylib. Its platform.toml (TOML) says what it needs ([host]), how
                  each engine is reached ([engine.<name>]: library, driver, tier, handle calls, admitting self-test),
                  where it came from ([provenance]) and the sha256 of every file. Consumers read it only through their
@@ -362,11 +368,48 @@ def host_tokens() -> list:
                 toks += x86_levels(set(flags.group(1).split()) if flags else set())
             except OSError:
                 pass
+    if platform.machine() == "arm64":          # macOS says arm64 for the architecture Linux calls aarch64
+        toks.append("aarch64")
     return toks + [platform.machine()]
 
 
+def cpu_probe(prog: Program, tier: str) -> tuple:
+    """Does this CPU have what a probed CPU tier needs? The tier's _probe.c is a program: ilk builds it alone and runs
+    it in a child process; exit 0 is yes, and anything else (a compile error, SIGILL, a wrong answer) is no.
+    Returns (usable, why)."""
+    src = prog.tiers[tier].dir / "_probe.c"
+    key = ("cpu-probe", str(src))
+    if key in _ONCE:
+        return _ONCE[key]
+    out = prog.root / "build" / "probe" / tier
+    out.mkdir(parents=True, exist_ok=True)
+    exe, stamp = out / "probe", out / "ident"
+    cc = subprocess.run(["gcc", "--version"], capture_output=True, text=True).stdout
+    ident = _sha(src.read_bytes() + platform.machine().encode() + cc.encode())    # rebuilt when either changes
+    r = None
+    if not (exe.exists() and stamp.exists() and stamp.read_text() == ident):
+        stamp.unlink(missing_ok=True)
+        r = subprocess.run(["gcc", "-O1", "-o", str(exe), str(src)], capture_output=True, text=True)
+        if r.returncode == 0:
+            stamp.write_text(ident)
+    if r is not None and r.returncode:
+        res = (False, f"its probe does not build here ({r.stderr.strip().splitlines()[-1] if r.stderr.strip() else 'gcc failed'})")
+    else:
+        try:
+            p = subprocess.run([str(exe)], capture_output=True, text=True, timeout=60)
+            res = (p.returncode == 0, "its probe passed" if p.returncode == 0 else
+                   f"its probe failed ({'signal ' + str(-p.returncode) if p.returncode < 0 else 'exit ' + str(p.returncode)}"
+                   + (f": {p.stderr.strip()}" if p.stderr.strip() else "") + ")")
+        except subprocess.TimeoutExpired:
+            res = (False, "its probe did not finish in 60 s")
+    _ONCE[key] = res
+    return res
+
+
 def cpu_chain(prog: Program) -> list:
-    """The CPU tiers used for this build, most specific first, ending in the base tier."""
+    """The CPU tiers used for this build, most specific first, ending in the base tier. A tier holding _probe.c is a
+    feature tier: it is used where its probe passes, and goes first (its feature is measured, not named). Any other
+    CPU tier is used where the host's identity (host_tokens) names it, in that order."""
     cpu = [t for t, T in prog.tiers.items() if T.kind == "cpu"]
     if TARGET is not None:
         bad = [t for t in TARGET if t != BASE and t not in cpu]
@@ -375,7 +418,9 @@ def cpu_chain(prog: Program) -> list:
         chain = [t for t in TARGET if t != BASE]
     else:
         toks = host_tokens()
-        chain = sorted((t for t in cpu if t in toks), key=toks.index)
+        probed = [t for t in cpu if (prog.tiers[t].dir / "_probe.c").is_file()]
+        chain = [t for t in probed if cpu_probe(prog, t)[0]]
+        chain += sorted((t for t in cpu if t in toks and t not in probed), key=toks.index)
     return chain + [BASE]
 
 
@@ -769,7 +814,7 @@ def lkey(c, tier: str) -> str:
 
 
 def platform_name(prog) -> str:
-    """A build's platform identity: os-arch, then the CPU tiers it binds (linux-aarch64-t8103). Driver evidence is
+    """A build's platform identity: os-arch, then the CPU tiers it binds (linux-aarch64-aarch64_amx-aarch64). Driver evidence is
     kept per identity (a record's units), and the manifest records it as `id`; the folder name is for browsing
     (platform_folder)."""
     return os_arch() + "".join(f"-{t}" for t in cpu_chain(prog)[:-1])
@@ -805,6 +850,8 @@ def write_build(prog, bind: dict, out: Path, profile: bool = False, devices: lis
     chain, base = cpu_chain(prog), prog.tiers[BASE]
     head = f"/* generated by ilk from {prog.path.name}: a unity build. Do not edit; edit the package. */\n"
     c_src, s_src = [head + '#include "ilk.h"'], [head.replace("/*", "//").replace(" */", "") + ".text"]
+    if DARWIN:                             # the object format, for cells that serve both (.ifdef ILK_MACHO)
+        s_src.append(".set ILK_MACHO, 1")
     for t in reversed(chain):              # the base tier's cells first, then each override tier's
         for c in prog.columns:
             imp = c.impl(t)
@@ -1255,7 +1302,7 @@ def engine_routes(prog, bind: dict, device_libs: dict, cpu_lib: str) -> dict:
     kinds, out = handle_kinds(prog), {}
     for c, e in drivers(prog):
         t = bind.get(c.name)
-        if t is None or (t not in device_libs and prog.tiers[t].kind == "device"):
+        if t is None or (t not in device_libs and t in prog.tiers and prog.tiers[t].kind == "device"):
             continue
         tol = [ev["tol"]["abs"] for ev in parse_ev(c.cell("ev") or "") if ev["kind"].split()[0] == "golden"]
         out[e] = {"column": c.name, "driver": f"ilk_{c.name}", "tier": t,
@@ -1297,9 +1344,15 @@ def defining_object(lib, sym: str):
     return info.fname.decode() if dladdr(addr, ctypes.byref(info)) and info.fname else None
 
 
+RETIRED_LABELS = {"t8103": "apple-m1", "t8132": "apple-m4"}   # CPU tiers since merged into aarch64 and aarch64_amx;
+                                                                # folders published with them keep their names
+
+
 def tier_label(prog, tier: str) -> str:
     """A CPU tier's name for browsing: its README's heading says `# <tier>: the <Label> tier ...`, slugged
-    (t8103 -> apple-m1, x86_64_v3 -> x86-64-v3); else the tier's own name."""
+    (aarch64_amx -> apple-amx, x86_64_v3 -> x86-64-v3); a retired tier's recorded label; else the tier's own name."""
+    if tier not in prog.tiers:
+        return RETIRED_LABELS.get(tier, tier)
     readme = prog.tiers[tier].dir / "README.md"
     head = readme.read_text().splitlines()[0] if readme.exists() else ""
     m = re.match(rf"#\s*{re.escape(tier)}\s*:\s*the\s+(.+?)\s+tier\b", head, re.I)
@@ -1308,8 +1361,8 @@ def tier_label(prog, tier: str) -> str:
 
 def folder_name(prog, osname: str, arch: str, cpu_tiers: list) -> str:
     """<os>-<arch>-<CPU build>: os as people say it (macos for darwin), then the CPU tiers' labels, or generic for
-    the portable c99 build (linux-aarch64-apple-m1, macos-arm64-generic)."""
-    label = "-".join(tier_label(prog, t) if t in prog.tiers else t for t in cpu_tiers) or "generic"
+    the portable c99 build (linux-aarch64-apple-amx-neon, macos-arm64-generic)."""
+    label = "-".join(tier_label(prog, t) for t in cpu_tiers) or "generic"
     return f"{'macos' if osname == 'darwin' else osname}-{arch}-{label}"
 
 
@@ -1932,6 +1985,17 @@ def cmd_cap(prog):
         m = re.match(r"^\s*[0-9a-f]+:\s+(.*)$", line)
         if cur and m:
             funcs[cur].append(m.group(1).replace("\t", " ").strip())
+    words, cur = {}, None                  # AArch64: each function's raw 32-bit words, to count AMX by its encoding
+    if platform.machine() != "x86_64":
+        for line in subprocess.run(["objdump", "-d", str(libs["cpu"])], capture_output=True, text=True).stdout.splitlines():
+            m = re.match(r"^[0-9a-f]+ <([^>]+)>:", line)
+            if m:
+                cur = m.group(1).removeprefix(SYM)
+                words[cur] = []
+                continue
+            m = re.match(r"^\s*[0-9a-f]+:\s+([0-9a-f]{8})\b", line)
+            if cur and m:
+                words[cur].append(int(m.group(1), 16))
     bad_any = 0
     x86 = platform.machine() == "x86_64"
     for t in cpu_chain(prog)[:-1]:
@@ -1966,7 +2030,10 @@ def cmd_cap(prog):
             if x86:                                # what the cell is made of: 256-bit (AVX) instructions
                 wide, unit = sum(1 for i in ins if "%ymm" in i), "ymm insns"
             else:
-                wide, unit = sum(1 for i in ins if i.startswith((".inst 0x0020", "udf", "<unknown>")) or "0x00201" in i), "AMX words"
+                # AMX: 0x00201000 + (op << 5) + register (corsix/amx); a cell's constant tables are not AMX words
+                wide, unit = sum(1 for w in words.get(sym) or words.get(f"ilk_{c.name}") or [] if w & 0xFFFFFC00 == 0x00201000), "AMX words"
+                if wide and "amx" not in t.split("_"):   # a tier's name is its requirement: only an amx tier needs AMX
+                    bad.append(f"{wide} AMX words in the {t} tier, whose requirement does not include AMX")
             bad_any += bool(bad)
             led["cells"].setdefault(lkey(c, t), {})["cap"] = {
                 "status": "fail" if bad else "pass", "hash": cell_hash(prog, c, t), "insns": len(ins),
@@ -2071,6 +2138,8 @@ def summary(prog) -> str:
             what = "no cells"
         else:
             what = f"{len(cells)} cells" + ("; used here" if t in chain and T.kind == "cpu" else "")
+            if T.kind == "cpu" and (T.dir / "_probe.c").is_file() and TARGET is None:
+                what += f"; {cpu_probe(prog, t)[1]}"
         parts.append(f"{t} ({T.kind}: {what})")
     return (f"{prog.path.name}: {len(prog.columns)} columns in {len(prog.sentences)} sentences, aligned\n"
             f"  tiers: {', '.join(parts)}\n  CPU chain on this host: {' > '.join(chain)}"

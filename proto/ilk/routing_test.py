@@ -262,7 +262,7 @@ def main(argv):
     prog = ilk.parse(argv[1])
     bindir = prog.path / "bin"
     names = argv[2:] or [d.name for d in sorted(bindir.iterdir()) if ilk.read_manifest(d)]
-    here = ilk.host_tokens()
+    here = ilk.host_tokens() + ilk.cpu_chain(prog)[:-1]     # names, plus the feature tiers whose probe passed
     sysname, mach = ilk.platform.system().lower(), ilk.platform.machine()
     picked = []
     for n in names:

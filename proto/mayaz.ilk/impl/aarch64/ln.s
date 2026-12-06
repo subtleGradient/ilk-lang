@@ -1,10 +1,6 @@
-// ln: the M1 tier (AArch64, NEON and AMX). The contract is in ../../spec.ilk.
-.include "_prelude.inc"
-.text
-.globl ilk_ln__t8103
-.type ilk_ln__t8103, %function
-.p2align 6
-ilk_ln__t8103:
+// ln: the aarch64 tier (AArch64, NEON only). The contract is in ../../spec.ilk.
+.include "_neon.inc"
+CELL ilk_ln__aarch64
         // LayerNorm down the 256 rows of each column, 8 columns per group: sum · squared deviations · scale.
         // x0 y · x1 x · x2 g · x3 b (or 0) · x4 L · x5 ld
         lsl     x5, x5, #2
@@ -113,4 +109,4 @@ ilk_ln__t8103:
         cmp     x6, x4
         b.lt    1b
         ret
-.size ilk_ln__t8103, .-ilk_ln__t8103
+ENDCELL ilk_ln__aarch64

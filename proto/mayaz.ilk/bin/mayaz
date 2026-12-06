@@ -11,7 +11,8 @@
 # How it picks: a folder's manifest names an os, an arch, and host names (the CPU tiers it binds). The folder
 # matches when uname agrees and every host name is in this machine's identity: the device tree's compatible strings
 # with the vendor dropped ("t8103" for "apple,t8103"; on macOS, the arm-io node's: "t8132"), on x86-64 the psABI
-# levels the CPU meets ("x86_64_v3" when /proc/cpuinfo lists AVX2, FMA, BMI and the rest), and the machine. The
+# levels the CPU meets ("x86_64_v3" when /proc/cpuinfo lists AVX2, FMA, BMI and the rest), on AArch64 "aarch64"
+# (also on macOS's arm64) and, on Apple silicon, "aarch64_amx" (a hint the self-test confirms), and the machine. The
 # most specific match goes first (then the one routing more engines), and it must pass its native self-test (one
 # golden decision against onnxruntime); the verdict is cached per kernel. So an M1 whose kernel lacks AMX falls
 # back to the portable build instead of dying on the first AMX instruction. Each other engine the manifest routes
@@ -71,12 +72,20 @@ x86_levels() {   # the x86-64 psABI levels this CPU meets, highest first (as ilk
   done
   echo $met
 }
+apple=          # Apple silicon: macOS on arm64, or an apple, device tree on Linux (discovery for aarch64_amx)
 if [ "$os" = darwin ]; then
   ids=$(ioreg -p IODeviceTree -n arm-io -r -d 0 2>/dev/null | sed -n 's/.*"compatible" = <"arm-io,\([^"]*\)">.*/\1/p')
+  [ "$arch" = arm64 ] && apple=1
 else
-  ids=$(tr '\0' '\n' 2>/dev/null </proc/device-tree/compatible | sed 's/^[^,]*,//')   # 2> first: a missing file is quiet
+  dt=$(tr '\0' '\n' 2>/dev/null </proc/device-tree/compatible)   # 2> first: a missing file is quiet
+  ids=$(echo "$dt" | sed 's/^[^,]*,//')
+  case "$dt" in apple,* | *"
+apple,"*) apple=1 ;; esac
   if [ "$arch" = x86_64 ]; then ids="$ids $(x86_levels)"; fi
 fi
+# AArch64 by either name (macOS says arm64). aarch64_amx is a hint, not a check: ilk runs that tier's probe, but here
+# the folder's self-test decides, and a failure falls back to the next folder (aarch64 alone, then generic).
+case "$arch" in arm64 | aarch64) ids="$ids ${apple:+aarch64_amx} aarch64" ;; esac
 tokens=" $(echo $ids) $arch "
 
 # ---- ROUTING RESOLVER: the only code in this file that reads a folder's manifest or names an engine's library,

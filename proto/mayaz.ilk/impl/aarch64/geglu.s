@@ -1,10 +1,6 @@
-// geglu: the M4 tier (AArch64, NEON and AMX; macOS, Mach-O). The code is ../t8103/geglu.s's; the
-// contract is in ../../spec.ilk. Mach-O names carry a leading underscore and take no .type or .size.
-.include "_prelude.inc"
-.text
-.globl _ilk_geglu__t8132
-.p2align 6
-_ilk_geglu__t8132:
+// geglu: the aarch64 tier (AArch64, NEON only). The contract is in ../../spec.ilk.
+.include "_neon.inc"
+CELL ilk_geglu__aarch64
         // g = gelu(gu[0:384]) * gu[384:768], 4 columns per step (GELUV: erf by A&S 7.1.26)
         // x0 g · x1 gu · x2 L · x3 ld
         EXP_SETUP 9f, x9
@@ -34,3 +30,4 @@ _ilk_geglu__t8132:
         EXP_TABLE
 8:
         GELU_TABLE
+ENDCELL ilk_geglu__aarch64

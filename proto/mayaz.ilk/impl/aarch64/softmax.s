@@ -1,10 +1,6 @@
-// softmax: the M1 tier (AArch64, NEON and AMX). The contract is in ../../spec.ilk.
-.include "_prelude.inc"
-.text
-.globl ilk_softmax__t8103
-.type ilk_softmax__t8103, %function
-.p2align 6
-ilk_softmax__t8103:
+// softmax: the aarch64 tier (AArch64, NEON only). The contract is in ../../spec.ilk.
+.include "_neon.inc"
+CELL ilk_softmax__aarch64
         // 16 columns per group (a 64-byte half of a 128-byte line per row): max · exp and sum; then r = 1/sum
         // x0 s · x1 r · x2 M · x3 L · x4 ld
         cbz     x2, 7f                        // M = 0 or L = 0: nothing to do (counsel F9)
@@ -62,4 +58,4 @@ ilk_softmax__t8103:
 7:      ret
 9:
         EXP_TABLE
-.size ilk_softmax__t8103, .-ilk_softmax__t8103
+ENDCELL ilk_softmax__aarch64

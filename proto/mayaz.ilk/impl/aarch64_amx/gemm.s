@@ -1,10 +1,6 @@
-// gemm: the M4 tier (AArch64, NEON and AMX; macOS, Mach-O). The code is ../t8103/gemm.s's; the
-// contract is in ../../spec.ilk. Mach-O names carry a leading underscore and take no .type or .size.
-.include "_prelude.inc"
-.text
-.globl _ilk_gemm__t8132
-.p2align 6
-_ilk_gemm__t8132:
+// gemm: the aarch64_amx tier (AArch64 with Apple's AMX). The contract is in ../../spec.ilk.
+.include "_amx.inc"
+CELL ilk_gemm__aarch64_amx
         // AMX fp32. Output in 32x32 blocks = four interleaved 16x16 Z tiles: z[4j+t][i] += x[i]*y[j], t = xi + 2yj;
         // an edge block of 16 drops the tiles it does not need (GEMM_BLOCK in the prelude).
         // Tokens (ib) outer so the P block stays in L1 while Q blocks stream; k unrolled by 2 over X/Y pairs 0-1, 2-3.
@@ -78,3 +74,4 @@ _ilk_gemm__t8132:
         ldp     x21, x22, [sp, #16]
         ldp     x19, x20, [sp], #96
         ret
+ENDCELL ilk_gemm__aarch64_amx
