@@ -156,6 +156,7 @@
         trace is then replayed through that step and every later token must match, up to the \ev line's count
 \ev     golden 8: generations.jsonl, 128 new tokens, steps 128, block 64, exact tokens; near-tie rule: conf_margin < 1e-4, logit_margin < 1e-3, at most 2 replays · tol abs 0, rel 0
         golden-poisoned 1: prose-short (the oracle's closest tie), run step by step with the arena NaN before every step; near-tie rule: conf_margin < 1e-4, logit_margin < 1e-3, at most 2 replays · tol abs 0, rel 0
+\bud    golden gen128:prose-short ×3 ≤ 600000 ms · golden gen256:chat-dfs ×3 ≤ 3600000 ms
 \cap    calls ilk_denoise only (and its threads) · its own state lives in the handle's arena after denoise's · no
         allocation · one call at a time per handle · returns -1 for a schedule the README rejects ((L - P) % bs,
         steps % blocks), -2 for bad ids, -3 for s0, s1 outside 0 ≤ s0 ≤ s1 ≤ steps

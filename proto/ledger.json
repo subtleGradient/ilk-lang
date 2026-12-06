@@ -3003,7 +3003,14 @@
    ],
    "fails": [],
    "checked": "2026-12-06 08:30",
-   "toolchain": "d26d86b18443"
+   "toolchain": "d26d86b18443",
+   "cap": {
+    "status": "pass",
+    "hash": "a38da8eca1713a87",
+    "insns": 392,
+    "amx": 78,
+    "violations": []
+   }
   },
   "dllm:softmax/aarch64@linux-aarch64": {
    "status": "pass",
@@ -3015,7 +3022,14 @@
    ],
    "fails": [],
    "checked": "2026-12-06 08:30",
-   "toolchain": "d26d86b18443"
+   "toolchain": "d26d86b18443",
+   "cap": {
+    "status": "pass",
+    "hash": "f1d537c18c6c6062",
+    "insns": 176,
+    "amx": 0,
+    "violations": []
+   }
   },
   "dllm:colscale/aarch64@linux-aarch64": {
    "status": "pass",
@@ -3027,7 +3041,14 @@
    ],
    "fails": [],
    "checked": "2026-12-06 08:30",
-   "toolchain": "d26d86b18443"
+   "toolchain": "d26d86b18443",
+   "cap": {
+    "status": "pass",
+    "hash": "e227a3a593a510ec",
+    "insns": 32,
+    "amx": 0,
+    "violations": []
+   }
   },
   "dllm:expneg/aarch64@linux-aarch64": {
    "status": "pass",
@@ -3040,7 +3061,14 @@
    ],
    "fails": [],
    "checked": "2026-12-06 08:31",
-   "toolchain": "d26d86b18443"
+   "toolchain": "d26d86b18443",
+   "cap": {
+    "status": "pass",
+    "hash": "46e62de9ff2422d9",
+    "insns": 64,
+    "amx": 0,
+    "violations": []
+   }
   },
   "dllm:vocab_top1/aarch64_amx@linux-aarch64": {
    "status": "pass",
