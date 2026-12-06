@@ -92,6 +92,69 @@ threads (`routes` lists the drivers' own tier, c99, because `denoise` and `gener
 
 The portable c99 build (one core) also reproduced prose-short and chat-math, at 5 to 11 s per step.
 
+### The Coder weights (`--model coder`)
+
+`bin/dllm ... --model coder`, or `DLLM_MODEL=coder`, runs Qwen2.5-Coder-0.5B-Instruct MDLM through the same libraries.
+It uses its model dir and weights, its tokenizer, its chat template (Qwen2.5: no `<think>` block), its mask id (the
+engine checks it against the weights) and `proto/dllm/golden/coder/` for `--golden`. `bench` recognizes the Coder
+weights by their mask id and self-tests them against the Coder's own golden row and step. Measured on the same
+folder, on 2026-12-06 13:45, with gold shared:
+
+| what | Qwen3-0.6B | Coder-0.5B |
+|---|---|---|
+| `bench selftest` (denoise / generate) | ok / ok | ok (top 220, conf 0.094691 vs 0.094688) / ok |
+| `bench step cpu 128 512` | 222 / 798 ms | 179 / 642 ms |
+| `bench gen generate 256` | 109.4 s, 2.34 tokens/s | 89.3 s, 2.87 tokens/s |
+| `complete --golden` | 3/3 run here (prose-short, chat-math, chat-dfs; 8/8 earlier) | **10/10**, 25 to 37 s each (196 to 292 ms/step) |
+
+**Neither model is good for code completion without the chat template.** Every raw prompt in both golden sets
+degenerates into repetition: function bodies from a signature, the next lines of a Python or C file, and plain code.
+Qwen3 on the Coder's prompts is in `golden/coder/qwen3-code.jsonl`. With the template, both write usable short code,
+but neither is reliable:
+- The Coder's chat-pytest asserts `fibonacci(2) == 2`.
+- Its chat-bfs answer is only comments.
+- Its merge_intervals assigns into a tuple.
+- Qwen3's BFS has no visited set, and its pytest is a list of contradictory asserts.
+
+At 128 new tokens, longer answers get cut off: the Coder's `is_prime` below stops before `return True`. Use
+`--max-new 256` for code.
+
+`complete --model coder "Complete this Python function and output only code: def is_prime(n):"` (106 tokens, 3.6
+tokens/s; Qwen3's answer to the same prompt is above)
+
+````
+Here is the Python function that checks if a number is prime:
+
+```python
+def is_prime(n):
+    if n <= 1:
+        return False
+    if n == 2:
+        return True
+    if n % 2 == 0:
+        return False
+    if n % 3 == 0:
+        return False
+    i = 5
+    while i * i <= n:
+        if n % i == 0:
+            return False
+        i += 6
+```
+````
+
+`complete --model coder --raw 'def is_prime(n):\n    """Return True if n is a prime number."""\n'` (raw: degenerate)
+
+```
+ 1
+
+def ordered_list(n):
+    """Returns a list of numbers in the ordered list order."""
+    if [10, 1, 2, 3, 4, 5, 6, 7, 8, 9, 7, 8, 9, 9, 9, 9, 9, 9, 8, 8, 8, 9, 9, 9, 9, 9, 8, 8, 8, 8, 8, 8, 8, 5, 8
+```
+
+Qwen3 with the same raw prompt repeats fragments of the docstring (`` `n`, `n`, `defdef is_prime(n): ``).
+
 ## Samples
 
 All of these are temperature 0 with the default 128 positions, steps 128 and block 64. The chat ones are verbatim
