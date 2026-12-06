@@ -64,3 +64,16 @@ Blocker ID: `task-needs-attention-2026-12-06`
     not a column yet.
   - Coder weights are expected to add `layers.N.attn.bqkv.bias` to weights.toml and omit q/k norm; BD3LM's
     staircase is `denoise`'s `bs` argument (`mask` column: key block ≤ query block).
+- [ ] `task-dllm-coder` (lane dllm-coder): decisions taken while you slept, all UNRATIFIED:
+  - The Coder weights are a second set run through the same columns, selected per evidence line: `\ev golden 8:
+    model coder ...` on `denoise` and `generate` (spec.ilk). `hooks.py` resolves those lines to `proto/dllm/golden/coder/`
+    and to the Coder's packed weights, which must hash to the committed `golden/coder/weights.sha256` (a unit
+    source). ilk's own `weights_file` stays Qwen3's, and ilk.py is unchanged. Alternative: a per-package list of
+    weight sets in ilk itself.
+  - Extra shape evidence for the imported columns: gemm with K 896, 4864 and 64, and rope_heads with hd 64. These
+    change those cells' hashes, so they were re-checked.
+  - Both models' plain (no chat template) code completion is unusable; see `proto/dllm/golden/coder/`. The demo's
+    `bin/dllm complete --model coder` should therefore default to the Coder's chat template, which has no `<think>`
+    block (README system message), as recommended for Qwen3.
+  - Gold rebooted at about 11:00 and killed an in-flight `ilk check`, and `/tmp/claude-1000/gold-slot.sh` was lost
+    with /tmp. The dllm-coder lane recreated the script with the same content.
