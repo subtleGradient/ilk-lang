@@ -1,0 +1,195 @@
+{
+ "question": "nuclear/questions/gas-schedule.md",
+ "sides": {
+  "A": "claude-agent/fable",
+  "B": "openai/gpt-6.2-astra"
+ },
+ "effort": "high",
+ "rounds": [
+  {
+   "round": 1,
+   "verdict_on": {
+    "A": "BLOCKING",
+    "B": "BLOCKING"
+   }
+  },
+  {
+   "round": 2,
+   "verdict_on": {
+    "A": "BLOCKING",
+    "B": "BLOCKING"
+   }
+  }
+ ],
+ "calls": [
+  {
+   "name": "00-gpt-6.2-astra-proposal",
+   "side": "B",
+   "model": "openai/gpt-6.2-astra#high",
+   "role": "propose",
+   "session": "ses_db2fa117bffeDMOnFRutPPd17u",
+   "seconds": 116,
+   "tokens": {
+    "input": 38542,
+    "output": 2331,
+    "reasoning": 454
+   },
+   "rc": 0
+  },
+  {
+   "name": "00-fable-proposal",
+   "side": "A",
+   "model": "claude-agent/fable#high",
+   "role": "propose",
+   "session": "ses_db2fa117fffeLbK1DDAS3LTqwK",
+   "seconds": 437,
+   "tokens": {
+    "input": 24,
+    "output": 16336,
+    "reasoning": 25630
+   },
+   "rc": 0
+  },
+  {
+   "name": "01a-gpt-6.2-astra-attacks-fable",
+   "side": "B",
+   "model": "openai/gpt-6.2-astra#high",
+   "role": "attack",
+   "session": "ses_db2f367b0ffecC179eORdLOjdx",
+   "seconds": 122,
+   "tokens": {
+    "input": 47635,
+    "output": 2453,
+    "reasoning": 387
+   },
+   "rc": 0
+  },
+  {
+   "name": "01a-fable-attacks-gpt-6.2-astra",
+   "side": "A",
+   "model": "claude-agent/fable#high",
+   "role": "attack",
+   "session": "ses_db2f36789ffetc7YvSxsD6HKGr",
+   "seconds": 306,
+   "tokens": {
+    "input": 22,
+    "output": 14452,
+    "reasoning": 16456
+   },
+   "rc": 0
+  },
+  {
+   "name": "01b-gpt-6.2-astra-revision",
+   "side": "B",
+   "model": "openai/gpt-6.2-astra#high",
+   "role": "revise",
+   "session": "ses_db2eebc22ffeCnyqjkwIJ4gPe5",
+   "seconds": 115,
+   "tokens": {
+    "input": 35745,
+    "output": 2820,
+    "reasoning": 460
+   },
+   "rc": 0
+  },
+  {
+   "name": "01b-fable-revision",
+   "side": "A",
+   "model": "claude-agent/fable#high",
+   "role": "revise",
+   "session": "ses_db2eebc21ffeaZO8yufOIBEygN",
+   "seconds": 200,
+   "tokens": {
+    "input": 12,
+    "output": 10536,
+    "reasoning": 9748
+   },
+   "rc": 0
+  },
+  {
+   "name": "02a-gpt-6.2-astra-attacks-fable",
+   "side": "B",
+   "model": "openai/gpt-6.2-astra#high",
+   "role": "attack",
+   "session": "ses_db2ebb02effeaDAVGdo4RIoTBn",
+   "seconds": 97,
+   "tokens": {
+    "input": 60834,
+    "output": 2466,
+    "reasoning": 558
+   },
+   "rc": 0
+  },
+  {
+   "name": "02a-fable-attacks-gpt-6.2-astra",
+   "side": "A",
+   "model": "claude-agent/fable#high",
+   "role": "attack",
+   "session": "ses_db2ebb047ffe1y6EWPx5lzROy6",
+   "seconds": 355,
+   "tokens": {
+    "input": 28,
+    "output": 15235,
+    "reasoning": 20774
+   },
+   "rc": 0
+  },
+  {
+   "name": "02b-gpt-6.2-astra-revision",
+   "side": "B",
+   "model": "openai/gpt-6.2-astra#high",
+   "role": "revise",
+   "session": "ses_db2e64564ffeqV54MhKIOp0Bu8",
+   "seconds": 70,
+   "tokens": {
+    "input": 32171,
+    "output": 2466,
+    "reasoning": 53
+   },
+   "rc": 0
+  },
+  {
+   "name": "02b-fable-revision",
+   "side": "A",
+   "model": "claude-agent/fable#high",
+   "role": "revise",
+   "session": "ses_db2e3e562ffe3iEoTfwOq4QAZI",
+   "seconds": 156,
+   "tokens": {
+    "input": 10,
+    "output": 5169,
+    "reasoning": 10674
+   },
+   "rc": 1
+  },
+  {
+   "name": "03a-fable-attacks-gpt-6.2-astra",
+   "side": "A",
+   "model": "claude-agent/fable#high",
+   "role": "attack",
+   "session": "ses_db2e3df55ffeQtlhn7bW7KMHrU",
+   "seconds": 1,
+   "tokens": {
+    "input": 0,
+    "output": 0,
+    "reasoning": 0
+   },
+   "rc": 1
+  },
+  {
+   "name": "03a-gpt-6.2-astra-attacks-fable",
+   "side": "B",
+   "model": "openai/gpt-6.2-astra#high",
+   "role": "attack",
+   "session": "ses_db2e3e21cffelMHJg2KETj3fsA",
+   "seconds": 79,
+   "tokens": {
+    "input": 52083,
+    "output": 2040,
+    "reasoning": 283
+   },
+   "rc": 0
+  }
+ ],
+ "started": "2026-12-06T15:22:43"
+}
