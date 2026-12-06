@@ -1,0 +1,107 @@
+{
+ "question": "nuclear/questions/radius-wide.md",
+ "sides": {
+  "A": "openai/gpt-6.2-astra",
+  "B": "openai/gpt-6.2-astra"
+ },
+ "effort": "high",
+ "rounds": [
+  {
+   "round": 1,
+   "verdict_on": {
+    "A": "NO-BLOCKING-OBJECTIONS",
+    "B": "NO-BLOCKING-OBJECTIONS"
+   }
+  }
+ ],
+ "calls": [
+  {
+   "name": "00-astra-B-proposal",
+   "side": "B",
+   "model": "openai/gpt-6.2-astra#high",
+   "role": "propose",
+   "session": "ses_db267b6dfffe13mhqQpy9tknZr",
+   "seconds": 62,
+   "tokens": {
+    "input": 14427,
+    "output": 1987,
+    "reasoning": 33
+   },
+   "rc": 0
+  },
+  {
+   "name": "00-astra-A-proposal",
+   "side": "A",
+   "model": "openai/gpt-6.2-astra#high",
+   "role": "propose",
+   "session": "ses_db267b70bffeVVXMeFdcnoNiCt",
+   "seconds": 82,
+   "tokens": {
+    "input": 23190,
+    "output": 2023,
+    "reasoning": 43
+   },
+   "rc": 0
+  },
+  {
+   "name": "01a-astra-B-attacks-astra-A",
+   "side": "B",
+   "model": "openai/gpt-6.2-astra#high",
+   "role": "attack",
+   "session": "ses_db2667866ffeIj3hGcdUn7fdMU",
+   "seconds": 96,
+   "tokens": {
+    "input": 58508,
+    "output": 2610,
+    "reasoning": 513
+   },
+   "rc": 0
+  },
+  {
+   "name": "01a-astra-A-attacks-astra-B",
+   "side": "A",
+   "model": "openai/gpt-6.2-astra#high",
+   "role": "attack",
+   "session": "ses_db2667880ffeP5h7HpgOjuFoTI",
+   "seconds": 119,
+   "tokens": {
+    "input": 72857,
+    "output": 2597,
+    "reasoning": 938
+   },
+   "rc": 0
+  },
+  {
+   "name": "90-synthesis",
+   "side": "A",
+   "model": "openai/gpt-6.2-astra#high",
+   "role": "synthesize",
+   "session": "ses_db264a7e8ffeMt8YnBW3Qwbfbo",
+   "seconds": 56,
+   "tokens": {
+    "input": 18839,
+    "output": 2130,
+    "reasoning": 7
+   },
+   "rc": 0
+  },
+  {
+   "name": "91-audit",
+   "side": "B",
+   "model": "openai/gpt-6.2-astra#high",
+   "role": "audit",
+   "session": "ses_db263ce6dffefBkMKdt3OASNP5",
+   "seconds": 63,
+   "tokens": {
+    "input": 27762,
+    "output": 1291,
+    "reasoning": 107
+   },
+   "rc": 0
+  }
+ ],
+ "started": "2026-12-06T18:02:35",
+ "converged": true,
+ "final_audit_ok": true,
+ "finished": "2026-12-06T18:07:54"
+}
