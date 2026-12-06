@@ -1,0 +1,9 @@
+{
+  "case": "H-A6-replay-v1",
+  "placement": "each-qualified-host",
+  "jobs": [
+    {"method":"C","requires":"c99"},
+    {"method":"F","requires":"c99"},
+    {"method":"U","requires":"c99"}
+  ]
+}

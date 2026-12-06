@@ -1,0 +1,4 @@
+[
+  {"node":"tosh","ssh":"tosh","concurrency":1,"command_seconds":90},
+  {"node":"cake","ssh":"lila@cake","concurrency":1,"command_seconds":90}
+]
