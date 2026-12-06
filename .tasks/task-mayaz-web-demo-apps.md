@@ -1,7 +1,7 @@
 ---
 id: task-mayaz-web-demo-apps
 level: low
-status: pending
+status: done
 blocked_by: ["task-mayaz-web-wasm"]
 ---
 
@@ -21,3 +21,17 @@ what stays local, and any network requests needed for initial assets.
 
 Done when both demos work in a real browser with the Wasm baseline and can
 use other verified engines as they become available.
+
+## Evidence (2026-12-06, gold)
+
+- Demos: `proto/mayaz.ilk/web/decide.html` (question/context/choices playground) and
+  `proto/mayaz.ilk/web/triage.html` (support-ticket triage from `demo/triage.py`), on the shared API
+  (`loadInWorker`), shared status/probability UI in `apps.js`/`apps.css`, landing page `index.html`. Documented in
+  `proto/mayaz.ilk/web/README.md#demos` (serving, assets, what stays local, network requests).
+- `bun proto/mayaz.ilk/web/demos.ts` in Chromium 158 headless (390 px window): ALL PASS. decide: 3 examples +
+  1 refused input on one loaded model (billing 0.741, false 0.885, score flagged low-confidence 0.37);
+  triage: sample twice on one model, same queues as the CLI sample (#5 to Needs review at 51%), injected
+  `<img onerror>`/`<b>` rendered as text (0 elements); missing weights → `asset-missing` with URL in the panel.
+  Engine actually used: wasm-simd128 (auto); the selector switches to wasm or falls back from webgpu with the reason.
+- Not done here: other browsers, real-device small screens and screen-reader passes (task-mayaz-web-demo-validation);
+  WebGPU engine (task-mayaz-web-webgpu) plugs into the same selector once it has evidence.

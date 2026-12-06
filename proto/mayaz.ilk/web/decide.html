@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mayaz decision playground</title>
+<link rel="stylesheet" href="apps.css">
+</head>
+<body>
+<main>
+<p class="note"><a href="./">Mayaz in the browser</a></p>
+<h1>Decision playground</h1>
+<p>Give a context, a question and the options. MayaZ-17M returns a calibrated probability for every option,
+computed in this tab: nothing you type leaves your device.</p>
+<p class="draft">Output is a draft for a person to review: a confident answer can still be wrong.</p>
+<div id="status"></div>
+<form id="form">
+  <div class="row">
+    <div><label for="type">Question type</label>
+      <select id="type">
+        <option value="choice">choice: pick one option</option>
+        <option value="noul">noul: true or false</option>
+        <option value="score">score: an ordinal scale</option>
+      </select></div>
+    <div><label for="example">Example</label>
+      <select id="example"></select></div>
+  </div>
+  <label for="state">Context</label>
+  <textarea id="state" maxlength="20000"></textarea>
+  <label for="question">Question</label>
+  <input type="text" id="question" maxlength="2000" required>
+  <label for="options">Options, one per line: <code>key</code> or <code>key: description</code></label>
+  <textarea id="options" maxlength="20000" aria-describedby="opthelp" required></textarea>
+  <p id="opthelp" class="note">At least two, with distinct keys. Over 64 options run as a tournament of several passes.
+    For <em>noul</em>, use <code>true</code> and <code>false</code> (or give your own descriptions).</p>
+  <button id="go" type="submit" disabled>Decide</button>
+</form>
+<section id="result" aria-live="polite"></section>
+</main>
+<script type="module">
+import { modelPanel, probTable, uncertainty, el, SELFTEST, report } from "./apps.js";
+
+const EXAMPLES = {
+  "Support ticket routing": ["choice", "Customer says the invoice total is wrong after the plan upgrade; they were charged twice.",
+    "Which team should handle this ticket?",
+    "billing: charges, invoices, refunds\ntechnical: bugs, outages, integrations\nsales: upgrades, quotes, new contracts\nsecurity: account takeover, suspicious access"],
+  "Release go/no-go": ["noul", "All 412 tests pass, the changelog is written, but the migration was not tried on a copy of production.",
+    "Is it safe to tag the release?", "true\nfalse"],
+  "Reply quality": ["score", "The reply was polite but missed the customer's actual question about refunds.",
+    "Rate the support reply from 0 (useless) to 4 (perfect).", "0\n1\n2\n3\n4"],
+};
+const $ = (id) => document.getElementById(id);
+for (const k of Object.keys(EXAMPLES)) $("example").append(el("option", { value: k, textContent: k }));
+const fill = () => { const [t, s, q, o] = EXAMPLES[$("example").value]; $("type").value = t; $("state").value = s; $("question").value = q; $("options").value = o; };
+$("example").addEventListener("change", fill);
+fill();
+
+let busy = false;
+let tested = false;
+const panel = modelPanel($("status"), (m, err) => {
+  $("go").disabled = !m || busy;
+  if (SELFTEST && err) report({ demo: "decide", error: err.code, shown: $("status").textContent });
+  if (SELFTEST && m && !tested) { tested = true; selftest(m); }
+});
+
+function parseOptions(text) {
+  return text.split("\n").map((l) => l.trim()).filter(Boolean).map((l) => {
+    const i = l.search(/[:=]/);
+    return i > 0 ? [l.slice(0, i).trim(), l.slice(i + 1).trim() || null] : [l, null];
+  });
+}
+
+$("form").addEventListener("submit", (ev) => { ev.preventDefault(); run(); });
+async function run() {
+  const m = panel.model;
+  if (!m || busy) return;
+  busy = true;
+  $("go").disabled = true;
+  $("go").textContent = "Deciding…";
+  const out = $("result");
+  try {
+    const r = await m.decide($("type").value, $("state").value, $("question").value, parseOptions($("options").value));
+    out.replaceChildren(el("h2", { textContent: `Draft answer: ${r.choice}` }),
+      el("p", { className: "note", textContent: uncertainty(r) }),
+      ...(r.confidence < 0.6 ? [el("p", { className: "draft", textContent: "Low confidence: the options are close; treat this as unsure." })] : []),
+      probTable(r.probabilities));
+    out.querySelector("h2").tabIndex = -1;
+  } catch (e) {
+    out.replaceChildren(el("p", { className: "draft", role: "alert", textContent: `${e.code ?? "error"}: ${e.message}` }));
+  } finally {
+    busy = false;
+    $("go").disabled = !panel.model;
+    $("go").textContent = "Decide";
+  }
+}
+
+// demos.ts: every example on one loaded model (repeated decisions without reloading), plus a refused input
+async function selftest(m) {
+  const outputs = [];
+  for (const k of Object.keys(EXAMPLES)) {
+    $("example").value = k;
+    fill();
+    await run();
+    outputs.push($("result").textContent);
+  }
+  $("options").value = "only-one";
+  await run();
+  outputs.push($("result").textContent);
+  report({ demo: "decide", engine: m.info.engine, status: $("status").textContent, outputs });
+}
+</script>
+</body>
+</html>

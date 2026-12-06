@@ -1,7 +1,7 @@
 ---
 id: task-mayaz-web-contract
 level: low
-status: pending
+status: done
 blocked_by: []
 ---
 
@@ -26,3 +26,14 @@ assuming their completion.
 
 Done when the design and commands are documented and the implementation tasks
 have a common API, asset strategy, and verifiable acceptance criteria.
+
+## Evidence (2026-12-06, gold)
+
+- Contract: `proto/mayaz.ilk/web/README.md` (API: `load`/`loadInWorker`, `decide`/`logits`/`render`/`tokenize`/
+  `poison`/`close`, `info.engine {requested, actual, fallback}`, `MayazError` codes; asset manifest
+  `proto/mayaz.ilk/web/assets.json` with URL, bytes, sha256, source, license; memory/download costs; the test table
+  with tolerances = `decide`'s `\ev` (abs 1e-4, no flips) plus exact tokenizer/render parity and probs abs 2e-4;
+  browser evidence kept in `web/evidence/`, never in `ledger.json`, valid only for the recorded wasm/asset hashes).
+- The implementation tasks share it: `task-mayaz-web-wasm` implements it (done), `task-mayaz-web-webgpu` plugs in
+  as engine `webgpu` (currently reported unavailable with a reason, not in `AUTO` until its own browser evidence),
+  demos use `loadInWorker`.

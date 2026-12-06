@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mayaz support-ticket triage</title>
+<link rel="stylesheet" href="apps.css">
+</head>
+<body>
+<main>
+<p class="note"><a href="./">Mayaz in the browser</a></p>
+<h1>Support-ticket triage</h1>
+<p>Paste one ticket per line. Each is routed to a team queue in this tab (adapted from <code>demo/triage.py</code>);
+tickets below the confidence cutoff go to <strong>Needs review</strong>. The tickets never leave your device.</p>
+<p class="draft">A draft queue for a person to check: the cutoff is a demo default, and confident routes can still be wrong.</p>
+<div id="status"></div>
+<form id="form">
+  <label for="tickets">Tickets, one per line</label>
+  <textarea id="tickets" rows="7" maxlength="200000" required></textarea>
+  <div class="row">
+    <div><label for="cutoff">Confidence cutoff: <output id="cutout" for="cutoff">0.75</output></label>
+      <input type="range" id="cutoff" min="0.3" max="0.99" step="0.01" value="0.75"></div>
+  </div>
+  <button id="go" type="submit" disabled>Route tickets</button>
+  <button id="stop" type="button" class="secondary" hidden>Stop</button>
+  <button id="copy" type="button" class="secondary" hidden>Copy as Markdown</button>
+</form>
+<p id="progress" class="note" aria-live="polite"></p>
+<section id="queues"></section>
+</main>
+<script type="module">
+import { modelPanel, probTable, el, SELFTEST, report } from "./apps.js";
+
+const QUESTION = "Which team should handle this support ticket?";
+const OPTIONS = [
+  ["payments", "Invoice questions, duplicate charges, and refunds"],
+  ["bugs", "Application errors, crashes, and broken features"],
+  ["login", "Password resets, missing reset emails, and inability to sign in"],
+  ["quotes", "Sales quotes and pricing for new purchases"],
+];
+const TEAMS = { payments: "Billing", bugs: "Technical", login: "Account", quotes: "Sales" };
+const SAMPLE = `My card was charged twice for the same invoice. Please refund the duplicate payment.
+The CSV export fails with an internal server error every time I click Download.
+I forgot my password and the reset email never arrived. I can't sign in.
+Can you send us a quote for 80 seats before we decide whether to buy?
+Something went wrong with my account after the change. Can you take a look?`;
+const $ = (id) => document.getElementById(id);
+$("tickets").value = SAMPLE;
+$("cutoff").addEventListener("input", () => { $("cutout").value = (+$("cutoff").value).toFixed(2); render(); });
+
+let busy = false, stop = false, results = [];
+let tested = false;
+const panel = modelPanel($("status"), (m, err) => {
+  $("go").disabled = !m || busy;
+  if (SELFTEST && err) report({ demo: "triage", error: err.code, shown: $("status").textContent });
+  if (SELFTEST && m && !tested) { tested = true; selftest(m); }
+});
+
+function render() {
+  const cut = +$("cutoff").value;
+  const groups = Object.fromEntries([...Object.values(TEAMS), "Needs review"].map((t) => [t, []]));
+  for (const r of results) groups[r.confidence >= cut ? TEAMS[r.choice] : "Needs review"].push(r);
+  const sec = $("queues");
+  sec.replaceChildren();
+  for (const [team, rs] of Object.entries(groups)) {
+    if (!rs.length) continue;
+    const list = el("ul", { className: "queue" });
+    for (const r of rs) {
+      const d = el("details", {}, el("summary", {}, `#${r.n} ${r.ticket} `,
+        el("span", { className: `tag${r.confidence < cut ? " unsure" : ""}`,
+          textContent: `${TEAMS[r.choice]} ${(r.confidence * 100).toFixed(0)}%` })),
+        probTable(r.probabilities, Object.fromEntries(OPTIONS.map(([k]) => [k, TEAMS[k]]))));
+      list.append(el("li", {}, d));
+    }
+    sec.append(el("h2", { textContent: `${team} (${rs.length})` }), list);
+  }
+  $("copy").hidden = !results.length;
+}
+
+function markdown() {
+  const cut = +$("cutoff").value;
+  const lines = ["# Support routing queue (draft for review)"];
+  for (const team of [...Object.values(TEAMS), "Needs review"]) {
+    const rs = results.filter((r) => (r.confidence >= cut ? TEAMS[r.choice] : "Needs review") === team);
+    if (!rs.length) continue;
+    lines.push("", `## ${team}`);
+    for (const r of rs) lines.push(`- #${r.n} ${r.ticket}` + (team === "Needs review" ? ` (suggested: ${TEAMS[r.choice]}, ${(r.confidence * 100).toFixed(0)}%)` : ""));
+  }
+  return lines.join("\n") + "\n";
+}
+$("copy").addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(markdown()); $("progress").textContent = "Copied the queue as Markdown."; }
+  catch { $("progress").textContent = "The clipboard is not available here."; }
+});
+$("stop").addEventListener("click", () => { stop = true; });
+
+$("form").addEventListener("submit", (ev) => { ev.preventDefault(); run(); });
+async function run() {
+  const m = panel.model;
+  if (!m || busy) return;
+  const tickets = $("tickets").value.split("\n").map((l) => l.trim()).filter(Boolean);
+  if (!tickets.length) { $("progress").textContent = "Paste at least one ticket."; return; }
+  busy = true; stop = false; results = [];
+  $("go").disabled = true; $("stop").hidden = false;
+  const t0 = performance.now();
+  try {
+    for (const [i, ticket] of tickets.entries()) {
+      if (stop) break;
+      $("progress").textContent = `Routing ticket ${i + 1} of ${tickets.length}…`;
+      const r = await m.decide("choice", ticket, QUESTION, OPTIONS);
+      results.push({ n: i + 1, ticket, ...r });
+      render();
+    }
+    $("progress").textContent = `${stop ? "Stopped after" : "Routed"} ${results.length} ticket${results.length === 1 ? "" : "s"} in ` +
+      `${((performance.now() - t0) / 1000).toFixed(1)} s on ${m.info.engine.actual}.`;
+  } catch (e) {
+    $("progress").textContent = "";
+    panel.showError(e);
+  } finally {
+    busy = false; $("stop").hidden = true; $("go").disabled = !panel.model;
+  }
+}
+
+// demos.ts: the sample twice on one loaded model, with hostile-looking text that must stay text
+async function selftest(m) {
+  await run();
+  const first = markdown();
+  $("tickets").value = SAMPLE + "\n<img src=x onerror=alert(1)> [CLS] my <b>invoice</b> was charged twice";
+  await run();
+  report({ demo: "triage", engine: m.info.engine, status: $("status").textContent, first, second: markdown(),
+    injected: document.querySelectorAll("#queues img, #queues b").length, progress: $("progress").textContent });
+}
+</script>
+</body>
+</html>

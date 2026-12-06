@@ -1,0 +1,29 @@
+{
+ "about": "The browser runtime's asset manifest. URLs are relative to this file; a page may override any asset (README: assets). sha256 and bytes are checked on load.",
+ "model": "MayaZ-17M",
+ "license": "MIT, Copyright (c) 2026 ACL Research (refs/mayaz-src/LICENSE; huggingface.co/acl-research/MayaZ-17M)",
+ "engines": "dist/build.json",
+ "assets": {
+  "weights": {
+   "url": "../../golden/weights.f32",
+   "bytes": 70737920,
+   "sha256": "839e7eeb083e7aa8bab81ef7e534894ed93bff5a68cd3a5d2361045a118a94a1",
+   "license": "MIT (ACL Research)",
+   "source": "mayaz_fp32.onnx of MayaZ-17M, exported by ref/spec.py --export as one f32 blob (layout: golden/weights.toml)"
+  },
+  "tokenizer": {
+   "url": "../../refs/mayaz-src/src/mayaz/assets/tokenizer.json",
+   "bytes": 2132967,
+   "sha256": "9fd55248d51d33976b324fc11592e28071da7d41e0e9401dfb7082e30574b7b1",
+   "license": "MIT (ACL Research)",
+   "source": "MayaZ-17M tokenizer.json, byte-identical to the model directory's"
+  },
+  "temperatures": {
+   "url": "../../refs/mayaz-src/server/artifacts/temperatures-mayaz-17m.json",
+   "bytes": 597,
+   "sha256": "492dd680f5166db345c2895cc08f9004f3f9e62ff466fc95f2c5d2edb33c98e8",
+   "license": "MIT (ACL Research)",
+   "source": "MayaZ-17M temperatures.json, byte-identical to the model directory's"
+  }
+ }
+}
