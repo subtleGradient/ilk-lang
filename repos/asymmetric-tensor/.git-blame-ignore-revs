@@ -1,0 +1,29 @@
+# PR88: preserve the origin of ten inherited scientific/prose lines.
+# Only this existing-line reference repair is ignored; its diff stays available.
+# Binyamin supplied the science. Label/reference tokens restore Tom Aylott's
+# accepted PR83 repair, 0431e690915a8fd8d53311ff4fb03eae958624f1.
+# East performed the restoration; line-level blame cannot assign token authors.
+38bb8da48c6f4cfa0b42a2cce20b7707cf596c0b
+# The separate terminator repair and this metadata remain attributed to East.
+# Never ignore the old mixed candidate d2792fb4d23829054ee9847edd21f3203474ee32.
+# Local use: git blame --ignore-revs-file .git-blame-ignore-revs -- <path>
+# Enable blame.markIgnoredLines and blame.markUnblamableLines to expose guesses.
+# See PR88 for the tested source mappings and the preserved old candidate.
+
+# v5.7: pure whitespace normalization and author-line wrapping only.
+# Full default/copy-aware origin-content and scaffold-invariance checks:
+# docs/v5.7-provenance.md and docs/v5.7-source-map.json.
+6717bf0bb7be3a6ab867b3c241d84dd0f4276395
+74d2bb4de6532bf82ae63c90cc40a6d1e15f7c67
+# Keep the deletion-only split visible: ignoring it guesses wrong source lines.
+# Keep scaffolding, summary repair, tests and documentation attributed normally.
+
+# v5.8: wrap only the newly copied author lines; no semantic or steward additions.
+# Full original-line content and scaffold-invariance audit: docs/v5.8-provenance.md.
+206cb1f15980895454b5700a3932c9b9a4ebdb02
+# Keep the v5.8 copying, scaffolding, tests and documentation commits visible.
+
+# v5.9: wrap five newly copied author lines only; no new contributor content.
+# Original-line and scaffold-invariance audit: docs/v5.9-provenance.md.
+e9d7c922bd5d4fc80d850600af774f670108bdf6
+# Keep source copying, wrappers, tests and documentation attributed normally.

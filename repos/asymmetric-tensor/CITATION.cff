@@ -1,0 +1,43 @@
+abstract: '<p>This Unified Tensor marks the transition to a Forward Modelling framework.<br>While
+  the reverse modelling was invaluable in establishing this tensor, it can now stand
+  on its own two feet and confidently re-derive all of physics.<br><br>Reverse modelling
+  document:<br><a href="https://doi.org/10.5281/zenodo.20466167">https://doi.org/10.5281/zenodo.20466167&nbsp;</a><br><br>Version
+  update:&nbsp; Added Lean Code to formalize the mathematics</p>
+
+  <p><br>Abstract:</p>
+
+  <p>This document resumes Einstein''s effort to unify gravitation and electromagnetism
+  by generalizing the classical symmetric metric into a complete Asymmetric Metric-Tensor
+  ($\hat{U}_{\mu\nu}$). By relaxing the assumption of an irrotational vacuum baseline,
+  the tensor forward-models both macroscopic spacetime curvature (General Relativity)
+  and discrete quantum kinematics (Electromagnetism and Mass) as orthogonal, coupled
+  strain components of a continuous fluid manifold.&nbsp;</p>
+
+  <p>The scope of this manuscript constructs the primary tensor, computes its principal
+  eigenvalues, and applies symmetry-breaking Lie derivatives to resolve the trace
+  contractions of the matrix. These operations derive the four fundamental forces
+  as boundary conditions of a single continuous pressure gradient. Beyond recovering
+  the admittance-modified Navier-Stokes equation, the Kinematic Lagrangian and the
+  Schwarzschild metric, the tensor extracts the cosmological constant ($\Lambda$),
+  the physical Planck mass yield limit, the Compton cavitation boundary, anomalous
+  galactic kinematics without dark matter, and cosmological redshift via thermodynamic
+  metric capacity.</p>
+
+  <p>The capability of a single tensor to reproduce these scale invariant phenomena
+  validates the asymmetric continuous baseline. Advanced phenomenological applications
+  emerge as predictive corollaries. By formalizing the operational methodology of
+  these extensions, the tensor establishes itself as a unified forward-modeling engine
+  for continuous physics, validating Einstein''s historical intuition that physical
+  unification requires an asymmetric geometric extension.&nbsp;</p>'
+authors:
+- family-names: Bair Mosheh
+  given-names: Binyamin Tsadik
+  orcid: 0000-0003-4329-7740
+cff-version: 1.2.0
+date-released: '2026-10-19'
+doi: 10.5281/zenodo.23472554
+license:
+- cc-by-4.0
+message: If you use this work, please cite it using the metadata from this file.
+title: Formalization of the Asymmetric Metric-Tensor and the Thermodynamic Equation
+  of State

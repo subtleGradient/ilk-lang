@@ -1,0 +1,147 @@
+{
+  "version": 1,
+  "description": "Reviewed v5.7 imports and section context: retain prior dependency/variable repairs; add MatrixAlgebra to Optics for tensor_four_effects_unification. Full elaborated reference API comparison remains separate.",
+  "modules": {
+    "AsymmetricTensor/Applications/Electromagnetism.lean": {
+      "imports": [
+        "public import AsymmetricTensor.Model",
+        "public import AsymmetricTensor.MatrixAlgebra"
+      ],
+      "context": [
+        "variable (gamma_val : ℝ)",
+        "variable (E_val m_val : ℝ)"
+      ]
+    },
+    "AsymmetricTensor/Applications/Geometry.lean": {
+      "imports": [
+        "public import AsymmetricTensor.Model",
+        "public import AsymmetricTensor.FieldCalculus"
+      ],
+      "context": [
+        "variable {V_3D : Type} [AddCommGroup V_3D] [Module ℝ V_3D]",
+        "variable (a_grav a_kin grad_P_static grad_P_dyn : V_3D)",
+        "variable (U_00 U_ii U_0i U_ij : ℝ)",
+        "variable (Phi_r R_h : ℝ)",
+        "variable (k_shear R_max : ℝ)",
+        "variable (a_0 M_bar : ℝ)",
+        "variable (L_Tot L_EH L_Spin tension_limit R_tilde K_trace_1 K_trace_2 : ℝ)"
+      ]
+    },
+    "AsymmetricTensor/Applications/MechanicsMass.lean": {
+      "imports": [
+        "public import AsymmetricTensor.Model",
+        "public import AsymmetricTensor.MatrixAlgebra"
+      ],
+      "context": [
+        "variable (S_ii P_static P_dyn_val v_val : ℝ)",
+        "variable (v_vev P_ambient : ℝ)",
+        "variable (L_kin P_shear_val A_anti_trace : ℝ)",
+        "variable (v_macro_scalar : ℝ)",
+        "variable (M_val : ℝ)"
+      ]
+    },
+    "AsymmetricTensor/Applications/Optics.lean": {
+      "imports": [
+        "public import AsymmetricTensor.Model",
+        "public import AsymmetricTensor.MatrixAlgebra"
+      ],
+      "context": [
+        "variable (mu_obs mu_lin r_opt r_true z_val : ℝ)"
+      ]
+    },
+    "AsymmetricTensor/Applications/WavesForces.lean": {
+      "imports": [
+        "public import AsymmetricTensor.Model",
+        "public import AsymmetricTensor.MatrixAlgebra"
+      ],
+      "context": [
+        "variable {V_3D : Type} [AddCommGroup V_3D] [Module ℝ V_3D]",
+        "variable {Forms_0D : Type} [AddCommGroup Forms_0D] [Module ℝ Forms_0D]",
+        "variable {Forms_1D : Type} [AddCommGroup Forms_1D] [Module ℝ Forms_1D]",
+        "variable {Forms_2D : Type} [AddCommGroup Forms_2D] [Module ℝ Forms_2D]",
+        "variable (d0 : Forms_0D →ₗ[ℝ] Forms_1D)",
+        "variable (d1 : Forms_1D →ₗ[ℝ] Forms_2D)",
+        "variable (smul_form : Forms_0D → Forms_1D → Forms_1D)",
+        "variable (smul_2form : Forms_0D → Forms_2D → Forms_2D)",
+        "variable (wedge : Forms_1D →ₗ[ℝ] Forms_1D →ₗ[ℝ] Forms_2D)",
+        "variable (v_val : ℝ)",
+        "variable (a_0 : ℝ)",
+        "variable (v_perp_accel v_perp_laplace : V_3D)",
+        "variable (P_dyn_trans P_dyn_0 theta : ℝ)",
+        "variable (lambda_D L_0 P_dyn_val : ℝ)",
+        "variable (C : ℝ)",
+        "variable (E_val T_val : ℝ)",
+        "variable (kappa r m : ℝ)",
+        "variable (m_W m_e alpha_em : ℝ)",
+        "variable (F_R_h m_h h_val R_h_0 : ℝ)",
+        "variable (F_macro M_1 M_2 M_P_val : ℝ)"
+      ]
+    },
+    "AsymmetricTensor/FieldCalculus.lean": {
+      "imports": [
+        "public import AsymmetricTensor.Model",
+        "public import AsymmetricTensor.MatrixAlgebra"
+      ],
+      "context": [
+        "variable {V_3D : Type} [AddCommGroup V_3D] [Module ℝ V_3D]",
+        "variable {Forms_0D : Type} [AddCommGroup Forms_0D] [Module ℝ Forms_0D]",
+        "variable {Forms_1D : Type} [AddCommGroup Forms_1D] [Module ℝ Forms_1D]",
+        "variable (d0 : Forms_0D →ₗ[ℝ] Forms_1D)",
+        "variable (smul_form : Forms_0D → Forms_1D → Forms_1D)",
+        "variable (v_esc : ℝ)",
+        "variable (v_parallel v_perp_mag v_circ : ℝ)",
+        "variable (P_static P_shear : ℝ)",
+        "variable (Inc : T2 →ₗ[ℝ] T2)",
+        "variable (a_lambda g_lambda F_surf_lambda : V_3D)",
+        "variable (P : ℝ)",
+        "variable (M : ℝ)",
+        "variable (alpha_s_val : ℝ)",
+        "variable (x_i a_i grad_P_dyn : ℝ)"
+      ]
+    },
+    "AsymmetricTensor/FutureTargets.lean": {
+      "imports": [
+        "public import AsymmetricTensor.Model",
+        "public import AsymmetricTensor.MatrixAlgebra",
+        "public import AsymmetricTensor.Applications.Electromagnetism",
+        "public import AsymmetricTensor.Applications.WavesForces"
+      ],
+      "context": [
+        "variable {Force3D : Type} [AddCommGroup Force3D] [Module ℝ Force3D]",
+        "variable (De : ℝ)"
+      ]
+    },
+    "AsymmetricTensor/MatrixAlgebra.lean": {
+      "imports": [
+        "public import AsymmetricTensor.Model"
+      ],
+      "context": [
+        "variable {V_3D : Type} [AddCommGroup V_3D] [Module ℝ V_3D]",
+        "variable {Forms_2D : Type} [AddCommGroup Forms_2D] [Module ℝ Forms_2D]",
+        "variable {Forms_1D : Type} [AddCommGroup Forms_1D] [Module ℝ Forms_1D]",
+        "variable (wedge : Forms_1D →ₗ[ℝ] Forms_1D →ₗ[ℝ] Forms_2D)",
+        "variable (M : ℝ)",
+        "variable (r_c : ℝ)",
+        "variable (Phi : ℝ)",
+        "variable (Laplacian Biharmonic : ℝ → ℝ)",
+        "omit [Module ℝ V_3D] [Module ℝ Forms_2D] in"
+      ]
+    },
+    "AsymmetricTensor/Model.lean": {
+      "imports": [],
+      "context": [
+        "variable {V_3D : Type} [AddCommGroup V_3D] [Module ℝ V_3D]",
+        "variable {Forms_0D : Type} [AddCommGroup Forms_0D] [Module ℝ Forms_0D]",
+        "variable {Forms_1D : Type} [AddCommGroup Forms_1D] [Module ℝ Forms_1D]",
+        "variable {Forms_2D : Type} [AddCommGroup Forms_2D] [Module ℝ Forms_2D]",
+        "variable (d0 : Forms_0D →ₗ[ℝ] Forms_1D)",
+        "variable (d1 : Forms_1D →ₗ[ℝ] Forms_2D)",
+        "variable (smul_form : Forms_0D → Forms_1D → Forms_1D)",
+        "variable (smul_2form : Forms_0D → Forms_2D → Forms_2D)",
+        "variable (wedge : Forms_1D →ₗ[ℝ] Forms_1D →ₗ[ℝ] Forms_2D)",
+        "variable (v_esc : ℝ)",
+        "variable (v_parallel v_perp_mag v_circ : ℝ)"
+      ]
+    }
+  }
+}
