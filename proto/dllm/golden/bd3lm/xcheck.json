@@ -1,0 +1,225 @@
+{
+ "torch": "2.15.0+cu132",
+ "transformers": "4.57.6",
+ "numpy": "2.5.5",
+ "threads": 4,
+ "flex_attention_available": true,
+ "modeling": "BD3LM model dir modeling_qwen3.py (A2DQwen3LMHeadModel), sdpa; README generate() verbatim",
+ "mask": {
+  "mask_type": "Tensor",
+  "mask_dtype": "torch.bool",
+  "mask_shape": [
+   1,
+   1,
+   14,
+   14
+  ],
+  "reaches_layers_unchanged": true,
+  "equals_spec_staircase": true,
+  "positions_equal_spec": true,
+  "earlier_blocks_change_when_last_block_changes": 0.0,
+  "last_block_change": 18.160301208496094
+ },
+ "fp32_max_abs_dlogit": 2.6531616141411973e-05,
+ "fp32_steps": [
+  {
+   "id": "chat-first",
+   "T0": 63,
+   "T1": 64,
+   "masked": 1,
+   "max_abs_dlogit": 1.20468003177443e-05,
+   "top1_same": true
+  },
+  {
+   "id": "chat-second",
+   "T0": 64,
+   "T1": 96,
+   "masked": 32,
+   "max_abs_dlogit": 1.845294126923136e-05,
+   "top1_same": true
+  },
+  {
+   "id": "chat-second-mid",
+   "T0": 64,
+   "T1": 96,
+   "masked": 11,
+   "max_abs_dlogit": 1.7954942599374135e-05,
+   "top1_same": true
+  },
+  {
+   "id": "prose-aligned",
+   "T0": 64,
+   "T1": 96,
+   "masked": 32,
+   "max_abs_dlogit": 2.291661898023989e-05,
+   "top1_same": true
+  },
+  {
+   "id": "prose-small-block",
+   "T0": 21,
+   "T1": 24,
+   "masked": 3,
+   "max_abs_dlogit": 2.6531616141411973e-05,
+   "top1_same": true
+  }
+ ],
+ "fp32_gens": [
+  {
+   "id": "prose-short",
+   "match": true,
+   "first_diff": null,
+   "len": 128,
+   "golden_len": 128
+  },
+  {
+   "id": "prose-story",
+   "match": true,
+   "first_diff": null,
+   "len": 128,
+   "golden_len": 128
+  },
+  {
+   "id": "prose-explain",
+   "match": true,
+   "first_diff": null,
+   "len": 128,
+   "golden_len": 128
+  },
+  {
+   "id": "prose-list",
+   "match": true,
+   "first_diff": null,
+   "len": 128,
+   "golden_len": 128
+  },
+  {
+   "id": "code-python",
+   "match": true,
+   "first_diff": null,
+   "len": 128,
+   "golden_len": 128
+  },
+  {
+   "id": "code-c",
+   "match": true,
+   "first_diff": null,
+   "len": 128,
+   "golden_len": 128
+  },
+  {
+   "id": "chat-dfs",
+   "match": true,
+   "first_diff": null,
+   "len": 128,
+   "golden_len": 128
+  },
+  {
+   "id": "chat-math",
+   "match": true,
+   "first_diff": null,
+   "len": 128,
+   "golden_len": 128
+  }
+ ],
+ "f64_max_abs_dlogit": 4.973799150320701e-14,
+ "f64_steps": [
+  {
+   "id": "chat-first",
+   "T0": 63,
+   "T1": 64,
+   "masked": 1,
+   "max_abs_dlogit": 2.5757174171303632e-14,
+   "top1_same": true
+  },
+  {
+   "id": "chat-second",
+   "T0": 64,
+   "T1": 96,
+   "masked": 32,
+   "max_abs_dlogit": 3.197442310920451e-14,
+   "top1_same": true
+  },
+  {
+   "id": "chat-second-mid",
+   "T0": 64,
+   "T1": 96,
+   "masked": 11,
+   "max_abs_dlogit": 3.2862601528904634e-14,
+   "top1_same": true
+  },
+  {
+   "id": "prose-aligned",
+   "T0": 64,
+   "T1": 96,
+   "masked": 32,
+   "max_abs_dlogit": 4.618527782440651e-14,
+   "top1_same": true
+  },
+  {
+   "id": "prose-small-block",
+   "T0": 21,
+   "T1": 24,
+   "masked": 3,
+   "max_abs_dlogit": 4.973799150320701e-14,
+   "top1_same": true
+  }
+ ],
+ "f64_gens": [
+  {
+   "id": "prose-short",
+   "match": true,
+   "first_diff": null,
+   "len": 128,
+   "golden_len": 128
+  },
+  {
+   "id": "prose-story",
+   "match": true,
+   "first_diff": null,
+   "len": 128,
+   "golden_len": 128
+  },
+  {
+   "id": "prose-explain",
+   "match": true,
+   "first_diff": null,
+   "len": 128,
+   "golden_len": 128
+  },
+  {
+   "id": "prose-list",
+   "match": true,
+   "first_diff": null,
+   "len": 128,
+   "golden_len": 128
+  },
+  {
+   "id": "code-python",
+   "match": true,
+   "first_diff": null,
+   "len": 128,
+   "golden_len": 128
+  },
+  {
+   "id": "code-c",
+   "match": true,
+   "first_diff": null,
+   "len": 128,
+   "golden_len": 128
+  },
+  {
+   "id": "chat-dfs",
+   "match": true,
+   "first_diff": null,
+   "len": 128,
+   "golden_len": 128
+  },
+  {
+   "id": "chat-math",
+   "match": true,
+   "first_diff": null,
+   "len": 128,
+   "golden_len": 128
+  }
+ ]
+}
