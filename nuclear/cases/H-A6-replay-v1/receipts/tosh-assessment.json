@@ -1,0 +1,89 @@
+{
+  "C": {
+    "assessment": {
+      "label": "public replay; pilot-selected 1 GHz budget",
+      "fidelity": "pass",
+      "accuracy": "miss",
+      "signed_residual_hz": "-22989500720",
+      "model_hz": "2265244541423276221243687500/918576336713",
+      "numerical_error_hz": "20886495095/918576336713",
+      "margin_hz": "4610318209374411193055402715/843782486369074751644369",
+      "method": "C"
+    },
+    "gas": {
+      "setup": 9,
+      "solve": 3
+    },
+    "gas_pass": true,
+    "time_ns": [
+      958755,
+      149,
+      60,
+      29,
+      43,
+      28
+    ],
+    "time_pass": true,
+    "dependency": "target-adjusted",
+    "exposure": "lookup/replay",
+    "group": "Parthey-2011-A6"
+  },
+  "F": {
+    "assessment": {
+      "label": "public replay; pilot-selected 1 GHz budget",
+      "fidelity": "pass",
+      "accuracy": "miss",
+      "signed_residual_hz": "-22995525012",
+      "model_hz": "2265244541423276221243687500/918576336713",
+      "numerical_error_hz": "5533772055762937101/918576336713",
+      "margin_hz": "5087802362211020182647928568993/843782486369074751644369",
+      "method": "F"
+    },
+    "gas": {
+      "setup": 132645,
+      "solve": 14772617
+    },
+    "gas_pass": true,
+    "time_ns": [
+      7150970,
+      6165799,
+      6145168,
+      6167132,
+      6146834,
+      6156596
+    ],
+    "time_pass": true,
+    "dependency": "target-adjusted",
+    "exposure": "lookup/replay",
+    "group": "Parthey-2011-A6"
+  },
+  "U": {
+    "assessment": {
+      "label": "public replay; pilot-selected 1 GHz budget",
+      "fidelity": "pass",
+      "accuracy": "miss",
+      "signed_residual_hz": "1320057000465",
+      "model_hz": "2467381470187500",
+      "numerical_error_hz": "0",
+      "margin_hz": "5420",
+      "method": "U"
+    },
+    "gas": {
+      "setup": 2,
+      "solve": 2
+    },
+    "gas_pass": true,
+    "time_ns": [
+      882889,
+      107,
+      46,
+      25,
+      35,
+      30
+    ],
+    "time_pass": true,
+    "dependency": "target-adjusted",
+    "exposure": "lookup/replay",
+    "group": "Parthey-2011-A6"
+  }
+}
