@@ -206,7 +206,7 @@ class Packed:
         if c.qk_norm:
             W.update({"self_attn.q_norm.weight": g("attn.q_norm.weight"), "self_attn.k_norm.weight": g("attn.k_norm.weight")})
         if c.qkv_bias:
-            b = g("attn.bqkv")
+            b = g("attn.bqkv.bias")
             W.update({"self_attn.q_proj.bias": b[:q], "self_attn.k_proj.bias": b[q:k], "self_attn.v_proj.bias": b[k:]})
         return W
 
@@ -409,7 +409,7 @@ def encode_text(tok, text: str) -> list:
 def export(out: Path, w: Weights | None = None):
     """Packed fp32 weights in the kernels' layout: matrices (in, out) row-major (feature-major, like Mayaz), q|k|v and
     gate|up fused, every tensor offset aligned to 32 floats (all dims are already multiples of 32: no padding inside).
-    Coder: no q/k norm tensors; the q|k|v biases are one fused vector attn.bqkv [q | k | v] after attn.Wqkv."""
+    Coder: no q/k norm tensors; the q|k|v biases are one fused vector attn.bqkv.bias [q | k | v] after attn.Wqkv."""
     w = w or Weights()
     c = w.cfg
     D, NL, NH, NKV, HD, FF, V = c.D, c.NL, c.NH, c.NKV, c.HD, c.FF, c.V
@@ -438,7 +438,7 @@ def export(out: Path, w: Weights | None = None):
                 [g("self_attn.q_proj.weight").T, g("self_attn.k_proj.weight").T, g("self_attn.v_proj.weight").T], 1),
                 f"[D, {NH * HD} q | {NKV * HD} k | {NKV * HD} v]")
             if c.qkv_bias:
-                put(f"layers.{l}.attn.bqkv", np.concatenate(
+                put(f"layers.{l}.attn.bqkv.bias", np.concatenate(
                     [g("self_attn.q_proj.bias"), g("self_attn.k_proj.bias"), g("self_attn.v_proj.bias")]),
                     f"[{NH * HD} q | {NKV * HD} k | {NKV * HD} v] added after the projection")
             if c.qk_norm:
