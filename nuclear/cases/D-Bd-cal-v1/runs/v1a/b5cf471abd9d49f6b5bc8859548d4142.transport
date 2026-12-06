@@ -1,0 +1,7 @@
+{"start_ns": 1796594338892414500, "cmd": ["tools/ilk-remote", "--no-merge", "--lane", "dbd-b5cf471abd9d49f6b5bc8859548d4142", "--fetch", "nuclear/cases/D-Bd-cal-v1/runs/v1a/b5cf471abd9d49f6b5bc8859548d4142", "cake", "--", "nuclear/cases/D-Bd-cal-v1/replay.sh", "P", "b5cf471abd9d49f6b5bc8859548d4142", "nuclear/cases/D-Bd-cal-v1/runs/v1a/b5cf471abd9d49f6b5bc8859548d4142"], "lane": "dbd-b5cf471abd9d49f6b5bc8859548d4142", "host": "cake"}
+{"reserved_ns": 1796594339156605886}
+1796594371763084407 == cake: load averages: 1.40 1.55 1.77, 10 cpus
+1796594373891082826 == dbd-b5cf471abd9d49f6b5bc8859548d4142$ nuclear/cases/D-Bd-cal-v1/replay.sh P b5cf471abd9d49f6b5bc8859548d4142 nuclear/cases/D-Bd-cal-v1/runs/v1a/b5cf471abd9d49f6b5bc8859548d4142
+1796594376102458105 == ledger unchanged on cake
+1796594376404383377 == fetched nuclear/cases/D-Bd-cal-v1/runs/v1a/b5cf471abd9d49f6b5bc8859548d4142
+{"transport_rc": 2, "finished_ns": 1796594376406055828}

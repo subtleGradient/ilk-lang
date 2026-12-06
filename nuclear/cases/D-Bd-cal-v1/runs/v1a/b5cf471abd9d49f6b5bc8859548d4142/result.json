@@ -1,0 +1,23 @@
+{
+  "attempt": "b5cf471abd9d49f6b5bc8859548d4142",
+  "complete": false,
+  "gaps": [
+    "identity: rc=1, timeout=False; Traceback (most recent call last):\n  File \"/Users/lila/ilk-lanes/dbd-b5cf471abd9d49f6b5bc8859548d4142/nuclear/cases/D-Bd-cal-v1/stages.py\", line 114, in <module>\n    result = env_identity()\n  File \"/Users/lila/ilk-lanes/dbd-b5cf471abd9d49f6b5bc8859548d4142/nuclear/cases/D-Bd-cal-v1/stages.py\", line 62, in env_identity\n    libraries = sorted((Path(p).name, digest_file(p) if Path(p).is_file() else None)\n                       for p in paths if \".so\" in p or \".dylib\" in p or \".framework/\" in p)\nTypeError: '<' not supported between instances of 'NoneType' and 'str'\n"
+  ],
+  "gas": null,
+  "host": "cake",
+  "identity_ok": false,
+  "local_verification": null,
+  "method": "P",
+  "plan": "28cf9010e0528f3baf19b4ab66e525872bc732e0b4b2105a378b6acc75f9be03",
+  "seal": null,
+  "stages": {
+    "identity": {
+      "elapsed_s": 1.5440461670077639,
+      "peak_rss_bytes": 57737216,
+      "rc": 1,
+      "signal": null,
+      "timed_out": false
+    }
+  }
+}

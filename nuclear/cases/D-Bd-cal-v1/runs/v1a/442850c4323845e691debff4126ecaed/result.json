@@ -1,0 +1,70 @@
+{
+  "attempt": "442850c4323845e691debff4126ecaed",
+  "complete": true,
+  "gaps": [],
+  "gas": {
+    "cap": 100000000,
+    "cap_certified": null,
+    "fit": "historical",
+    "reason": "unmetered setup and opaque BLAS/LAPACK; no gas ranking",
+    "total": null
+  },
+  "host": "tosh",
+  "identity_ok": true,
+  "local_verification": {
+    "B_MeV": "4503599627370497/4503599627370496",
+    "E_MeV": -1.0000000000000002,
+    "E_hex": "-0x1.0000000000001p+0",
+    "b_a_MeV": "0",
+    "b_s_MeV": "18014399/4503599627370496",
+    "independent_energy_ok": true,
+    "sign": "bound"
+  },
+  "method": "P",
+  "plan": "28cf9010e0528f3baf19b4ab66e525872bc732e0b4b2105a378b6acc75f9be03",
+  "seal": null,
+  "stages": {
+    "compiler": {
+      "elapsed_s": 1.3081441410031402,
+      "peak_rss_bytes": 166916096,
+      "rc": 0,
+      "signal": null,
+      "timed_out": false
+    },
+    "forward": {
+      "elapsed_s": 3.436948665010277,
+      "peak_rss_bytes": 58101760,
+      "rc": 0,
+      "signal": null,
+      "timed_out": false
+    },
+    "identity": {
+      "elapsed_s": 0.5445131010055775,
+      "peak_rss_bytes": 56897536,
+      "rc": 0,
+      "signal": null,
+      "timed_out": false
+    },
+    "prepare": {
+      "elapsed_s": 0.04172531700169202,
+      "peak_rss_bytes": 18128896,
+      "rc": 0,
+      "signal": null,
+      "timed_out": false
+    },
+    "verify": {
+      "elapsed_s": 0.14218734599126037,
+      "peak_rss_bytes": 13193216,
+      "rc": 0,
+      "signal": null,
+      "timed_out": false
+    },
+    "watchdog": {
+      "elapsed_s": 0.1630345060111722,
+      "peak_rss_bytes": 13160448,
+      "rc": -9,
+      "signal": 9,
+      "timed_out": true
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/tmp/dbd-je551ege/verify",
+    "P",
+    "19198",
+    "/tmp/dbd-je551ege/band.bin",
+    "-0x1.0000000000001p+0",
+    "/tmp/dbd-je551ege/bank.bin",
+    "production"
+  ],
+  "cap_s": 120,
+  "time_ns": 1796594393443486627
+}
