@@ -2,7 +2,7 @@
 id: task-mayaz-iphone-sideload
 level: low
 status: pending
-blocked_by: []
+blocked_by: ["task-needs-attention-2026-12-06"]
 ---
 
 # Investigate Mayaz in a sideloaded iPhone app

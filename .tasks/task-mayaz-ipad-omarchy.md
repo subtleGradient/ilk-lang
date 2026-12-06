@@ -2,7 +2,7 @@
 id: task-mayaz-ipad-omarchy
 level: low
 status: pending
-blocked_by: []
+blocked_by: ["task-needs-attention-2026-12-06"]
 ---
 
 # Run Mayaz on the iPad's Omarchy setup
