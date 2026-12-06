@@ -1,7 +1,7 @@
 /* Vulkan probe on the Asahi driver: device facts, then the costs that decide whether a ~1 ms decision can win on the
    GPU: a submit round trip, and N dependent dispatches with and without barriers.
    Build: glslc -O --target-env=vulkan1.3 -o vk_probe.spv vk_probe.comp
-          gcc -O2 -I../third_party/vulkan-headers-1.4.363/include -o vk_probe vk_probe.c -lvulkan */
+          gcc -O2 -I../../ilk/third_party/vulkan-headers-1.4.363/include -o vk_probe vk_probe.c -lvulkan */
 #include <vulkan/vulkan.h>
 #include <stdio.h>
 #include <stdlib.h>

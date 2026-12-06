@@ -142,9 +142,9 @@ that have not run them explicitly untested.
 
 ```sh
 cd proto
-ilk/ilk.py check mayaz.ilk && ilk/ilk.py build mayaz.ilk     # gold: publishes linux-aarch64-apple-amx-neon
-ilk/ilk.py check mayaz.ilk && ilk/ilk.py build mayaz.ilk     # cake: publishes macos-arm64-apple-amx-neon (incl. exhaustive expneg/gelu)
-.venv-ref/bin/python ilk/routing_test.py mayaz.ilk           # both: the new folders route and self-test
+../ilk/ilk.py check mayaz.ilk && ../ilk/ilk.py build mayaz.ilk     # gold: publishes linux-aarch64-apple-amx-neon
+../ilk/ilk.py check mayaz.ilk && ../ilk/ilk.py build mayaz.ilk     # cake: publishes macos-arm64-apple-amx-neon (incl. exhaustive expneg/gelu)
+.venv-ref/bin/python ../ilk/routing_test.py mayaz.ilk           # both: the new folders route and self-test
 bin/mayaz platforms                                          # both: the new folder is picked
 ```
 

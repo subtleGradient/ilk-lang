@@ -74,13 +74,13 @@ a full `check` before publishing binaries.
 ### Remaining on omnik (from a lane checkout)
 
 ```sh
-rsync -a --delete --exclude .venv-ref --exclude build/ proto/ omnik:ilk-mayaz/proto/
+rsync -a --delete --exclude .venv-ref --exclude build/ ilk proto omnik:ilk-mayaz/
 ssh omnik 'cd ~/ilk-mayaz/proto && uv venv -q .venv-ref && uv pip install -q -p .venv-ref numpy scipy onnxruntime tokenizers pyyaml ml_dtypes onnx'
 ssh omnik 'cd ~/ilk-mayaz/proto && P=.venv-ref/bin/python &&
-  $P ilk/ilk.py align mayaz.ilk &&            # expect CPU chain x86_64_v3 > c99; device tiers used here: vulkan
-  $P ilk/ilk.py check mayaz.ilk --col decide_gpu,decide_auto,gemm,bias,bilin,colscale,embed,geglu,ln,pool,rope,rope_gather,softmax &&
-  $P ilk/ilk.py check mayaz.ilk --col decide && $P ilk/ilk.py cap mayaz.ilk &&
-  $P ilk/ilk.py check mayaz.ilk --target c99 --col decide'      # C99 fallback
+  $P ../ilk/ilk.py align mayaz.ilk &&            # expect CPU chain x86_64_v3 > c99; device tiers used here: vulkan
+  $P ../ilk/ilk.py check mayaz.ilk --col decide_gpu,decide_auto,gemm,bias,bilin,colscale,embed,geglu,ln,pool,rope,rope_gather,softmax &&
+  $P ../ilk/ilk.py check mayaz.ilk --col decide && $P ../ilk/ilk.py cap mayaz.ilk &&
+  $P ../ilk/ilk.py check mayaz.ilk --target c99 --col decide'      # C99 fallback
 ssh omnik 'cd ~/ilk-mayaz/proto && for i in 1 2 3; do mayaz.ilk/bin/mayaz engines; done'   # crossover (tosh bin, same vulkan/x86_64_v3 code)
 ```
 

@@ -75,5 +75,5 @@ Document the overrides and search order.
     `ilk` already follow `MAYAZ_WEIGHTS`.
   - `mayaz_ctypes.py` is part of the unit hash, so this change stales the driver evidence until a full check.
   - Remaining, from the repo root on each platform, with the NumPy environment:
-    `proto/.venv-ref/bin/python proto/ilk/ilk.py check proto/mayaz.ilk && proto/.venv-ref/bin/python proto/ilk/ilk.py build proto/mayaz.ilk`.
+    `proto/.venv-ref/bin/python ilk/ilk.py check proto/mayaz.ilk && proto/.venv-ref/bin/python ilk/ilk.py build proto/mayaz.ilk`.
     Then mark this task done.

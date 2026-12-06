@@ -42,7 +42,7 @@
   publish `linux-aarch64-neon` for AArch64 machines without AMX.
 
   Folders published before `platform.toml` still carry their platform id as their name and hold a `PLATFORM` file.
-  The runner and `mayaz_ctypes.py` still read those. Each such folder keeps its own `bench`, which reads `PLATFORM`; a `bench` built from today's `bench.c` refuses a folder without a manifest. `ilk/ilk.py migrate mayaz.ilk`
+  The runner and `mayaz_ctypes.py` still read those. Each such folder keeps its own `bench`, which reads `PLATFORM`; a `bench` built from today's `bench.c` refuses a folder without a manifest. `ilk migrate proto/mayaz.ilk`
   adds the manifest and renames the folder without touching a binary (`--dry-run` shows the plan). `ilk build`
   publishes the new layout and removes the old folder that had the same id.
 - **A folder holds:**
@@ -65,14 +65,15 @@
     - `[sha256]`: every file
 - **Routing has one reader per language.** The `ROUTING RESOLVER` sections of `bin/mayaz` (sh), `demo/bench.c` (C)
   and `../mayaz_ctypes.py` (Python) are the only code that reads a manifest or names a library, a device driver or a
-  handle call. Every `ilk` command lints for it, and `ilk/routing_test.py mayaz.ilk` checks every engine through
+  handle call. Every `ilk` command lints for it, and `ilk/routing_test.py proto/mayaz.ilk` checks every engine through
   every reader on this host's published folders. It also runs the wrong routes, which must refuse: a dummy tier
   that sorts first, a missing library, an unknown engine, and a handle passed across engines.
 
-**To add a platform:** check and publish on that machine, then bring its folder and its evidence home:
+**To add a platform:** check and publish on that machine, then bring its folder and its evidence home (from the
+repository root; `ilk` is `nix run .#ilk --`, an installed `ilk`, or `python3 ilk/ilk.py` in the NumPy environment):
 ```sh
-ilk/ilk.py check mayaz.ilk && ilk/ilk.py build mayaz.ilk     # there; or with --target T
-ilk/ilk.py merge mayaz.ilk /path/to/its/ledger.json           # here, after copying bin/<folder>/ back
+ilk check proto/mayaz.ilk && ilk build proto/mayaz.ilk     # there; or with --target T
+ilk merge proto/mayaz.ilk /path/to/its/ledger.json           # here, after copying bin/<folder>/ back
 ```
 Each platform's records are keyed by its os and arch, so `merge` takes the other machine's records for its own
 platforms and never touches this machine's. That is how `darwin-arm64` evidence (checked on an M4 mini) and
@@ -82,7 +83,7 @@ on an M1 Air. It takes a platform's records only when they were checked more rec
 another machine's still holds that copy's records, and merging it must not put them back over fresher ones. Merge
 each machine's ledger in any order; merging one twice changes nothing. The rule trusts the machines' clocks.
 
-**When the identity changes.** Any edit to `ilk/ilk.py` (or `ref/spec.py`, the golden data or the toolchain)
+**When the identity changes.** Any edit to `ilk/ilk.py` at the repository root (or `proto/ref/spec.py`, the golden data or the toolchain)
 changes every cell hash and unit, so the ledger's records no longer match and `build` refuses until each
 platform is checked again: run `check` then `build` on every machine, then `merge` each ledger here, as above.
 Folders already in `bin/` keep working; their manifest names the unit they were published from. Since the unit

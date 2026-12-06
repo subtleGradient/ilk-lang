@@ -195,7 +195,7 @@ pick() {
     die "no platform folder bin/$MAYAZ_PLATFORM, and no folder whose platform id is $MAYAZ_PLATFORM (bin/$name platforms lists them)"
   fi
   d=$(candidates | while IFS= read -r c; do if selftest "$c" cpu "$(route "$c" cpu tier)"; then echo "$c"; break; fi; done)
-  [ -n "$d" ] || die "no checked platform build works here ($os $arch,$tokens). From $pkg/.., run 'ilk/ilk.py check mayaz.ilk' then 'ilk/ilk.py build mayaz.ilk' with the checker Python environment (see $bin/README.md)."
+  [ -n "$d" ] || die "no checked platform build works here ($os $arch,$tokens). Run 'ilk check $pkg' then 'ilk build $pkg' (ilk: ilk/ilk.py at the repository root with the checker Python environment, or 'nix run .#ilk --') (see $bin/README.md)."
   echo "$d"
 }
 

@@ -2,7 +2,7 @@
 """routing_test: every engine x every consumer reaches the library, driver and handle its platform folder's manifest
 names, and wrong routes refuse instead of running somewhere else.
 
-    python ilk/routing_test.py PKG [FOLDER...]      (from proto/, in the numpy environment)
+    python ilk/routing_test.py PKG [FOLDER...]      (in the numpy environment; e.g. PKG = proto/mayaz.ilk)
 
 For each published folder under PKG/bin/ that matches this host (or each FOLDER named), in a scratch copy:
 
@@ -22,6 +22,7 @@ Exit 0 when every assertion holds; prints one line per check.
 from __future__ import annotations
 
 import json
+import re
 import os
 import shutil
 import subprocess
@@ -162,7 +163,7 @@ def run(prog, legacy: Path, scratch: Path):
     shutil.copytree(legacy, probe)
     build_bench(prog, probe)
     rc, out, err = sh([probe / "bench", "route", "cpu"], env=env)
-    check(rc == 2 and "ilk/ilk.py migrate" in err, "legacy: today's bench refuses a folder without platform.toml, naming the migration", err)
+    check(rc == 2 and re.search(r"ilk(/ilk\.py)? migrate", err) is not None, "legacy: today's bench refuses a folder without platform.toml, naming the migration", err)
 
     # manifest: the folder as published from now on
     new = pkg / "bin" / (legacy.name + ".new")
@@ -252,14 +253,16 @@ def run(prog, legacy: Path, scratch: Path):
         print("  note one usable engine here: no handle to pass across")
 
 
-PROTO = HERE.parent
+PROTO = None                 # the package root (PKG/..): mayaz_ctypes.py, golden/; set by main
 
 
 def main(argv):
     if len(argv) < 2:
         print(__doc__)
         return 2
+    global PROTO
     prog = ilk.parse(argv[1])
+    PROTO = prog.root
     bindir = prog.path / "bin"
     names = argv[2:] or [d.name for d in sorted(bindir.iterdir()) if ilk.read_manifest(d)]
     here = ilk.host_tokens() + ilk.cpu_chain(prog)[:-1]     # names, plus the feature tiers whose probe passed

@@ -2,7 +2,7 @@
 judged outputs and what invalidates it, and that a violation at a single float is caught by the check path and
 recorded in the ledger. Needs NumPy and gcc (skipped without them):
 
-    proto/.venv-ref/bin/python proto/ilk/test_check.py        # from the repository root
+    proto/.venv-ref/bin/python ilk/test_check.py        # from the repository root (or: nix develop -c python ...)
 
 Each test builds a small package (one column, a 1/1000-wide float domain, two CPU tiers) in a temporary folder
 and runs the real cmd_check on it; its ledger and memo stay in that folder."""

@@ -27,7 +27,7 @@ ONNX = mayaz_paths.model_dir() / "mayaz_fp32.onnx"
 TOKENIZER = mayaz_paths.model_dir() / "tokenizer.json"
 MAYAZ_SRC = PROTO / "refs" / "mayaz-src" / "src"
 
-for p in (str(PROTO / "ilk"), str(PROTO / "ref"), str(MAYAZ_SRC)):
+for p in (str(PROTO.parent / "ilk"), str(PROTO / "ref"), str(MAYAZ_SRC)):
     if p not in sys.path:
         sys.path.insert(0, p)
 

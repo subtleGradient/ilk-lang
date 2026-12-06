@@ -1,6 +1,6 @@
 # Working on ILK
 
-The prototype lives under `proto/`. `proto/ilk/ilk.py` is the package tool and documents the format. `proto/mayaz.ilk/spec.ilk` is the Mayaz contract. Read the relevant README under `proto/mayaz.ilk/impl/` before changing a native tier.
+The tool lives in `ilk/` (`ilk/ilk.py` is the CLI and documents the format; `flake.nix` packages it). The worked example lives under `proto/`. `proto/mayaz.ilk/spec.ilk` is the Mayaz contract. Read the relevant README under `proto/mayaz.ilk/impl/` before changing a native tier.
 
 ## Git workflow
 
@@ -18,7 +18,7 @@ The prototype lives under `proto/`. `proto/ilk/ilk.py` is the package tool and d
 From the repository root, check package structure first:
 
 ```sh
-python3 proto/ilk/ilk.py align proto/mayaz.ilk
+python3 ilk/ilk.py align proto/mayaz.ilk      # or: nix run .#ilk -- align proto/mayaz.ilk
 ```
 
-For native changes, run `check` in the NumPy environment on the relevant platform. Use `--col NAME` for a focused check and `cap` for CPU assembly capability checks. Run a full `check` before `build` when publishing binaries. State which tiers you verified and which you could not run on your hardware. Demo output is useful for inspection; the checker records the evidence used by `build`.
+For native changes, run `check` in the NumPy environment (`proto/.venv-ref`, or `nix run .#ilk --`) on the relevant platform. Use `--col NAME` for a focused check and `cap` for CPU assembly capability checks. Run a full `check` before `build` when publishing binaries. State which tiers you verified and which you could not run on your hardware. Demo output is useful for inspection; the checker records the evidence used by `build`.

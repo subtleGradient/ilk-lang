@@ -1,7 +1,7 @@
 ---
 id: task-ilk-repo-layout-and-nix
 level: low
-status: pending
+status: in-progress
 blocked_by: []
 ---
 

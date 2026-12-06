@@ -1,9 +1,9 @@
 """Regression tests for ilk.py's evidence identity and `merge`. Stdlib only (no NumPy, no native build):
 
-    python3 proto/ilk/test_ilk.py            # from the repository root
-    python3 -m unittest discover -s proto/ilk -p 'test_*.py'
+    python3 ilk/test_ilk.py            # from the repository root
+    python3 -m unittest discover -s ilk -p 'test_*.py'
 
-Each test builds a small package in a temporary folder; nothing in proto/ is read or written but ilk.py itself."""
+Each test builds a small package in a temporary folder; nothing outside it is read or written but ilk.py itself."""
 from __future__ import annotations
 
 import contextlib

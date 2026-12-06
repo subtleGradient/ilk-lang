@@ -2,7 +2,7 @@
 
 A device tier: it holds shaders, so it builds into its own library, `libmayaz_agx.so` (in `bin/<platform>/`), which links
 `libmayaz.so`.
-- **When it builds:** whenever `glslc` and the Vulkan headers (`../../../third_party/`) are present.
+- **When it builds:** whenever `glslc` and the Vulkan headers (`ilk/third_party/` at the repository root) are present.
 - **Who calls its kernels:** only its own drivers. They are never mixed into the CPU binding.
 
 ## Kernels

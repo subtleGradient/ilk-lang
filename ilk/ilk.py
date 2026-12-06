@@ -63,7 +63,7 @@ arrays pc.has_<name>) or ilk_<col>.h for Metal (struct ilk_<col>_pc: arrays pc.<
 Linux and macOS: on macOS libraries are .dylib, a column's name is bound with the linker's -alias (Mach-O has no
 symbol aliases), and assembly names carry Mach-O's leading underscore.
 
-Commands (check, bud and profile need the numpy venv):
+Commands (check, bud and profile need NumPy and SciPy: `nix run .#ilk --`, or the proto/.venv-ref Python):
   ilk.py align   PKG                  the package is well formed: every file names a column, every column is implemented
   ilk.py view    PKG [--tier T]       a lens: one tier's reading of the whole package (default: \\in)
   ilk.py across  PKG SENTENCE         a lens: each column of a sentence with its law, evidence and implementations
@@ -83,6 +83,9 @@ package's sources (spec.ilk and impl/, but not a tier's own docs that no source 
 binds a column only to a cell that passed at its current hash, and refuses unless every driver's evidence is for
 the unit it is about to publish, on that platform.
 Exit codes: 0 ok, 1 a check failed or build refused, 2 usage or format error.
+Paths. PKG is explicit. Everything ilk writes goes beside it, in the package root (PKG/..): build/ (scratch),
+ledger.json (evidence), and PKG/bin/ (published binaries, `build` only); the package's executable spec is read from
+PKG/../ref/spec.py. Nothing is written beside ilk.py, so it runs from a read-only install (the Nix store).
 Tests (stdlib only): python3 ilk/test_ilk.py
 """
 from __future__ import annotations
@@ -224,7 +227,9 @@ def parse_sig(text: str, where: str):
 
 
 def parse(path: str | Path) -> Program:
+    global ROOT
     path = Path(path).resolve()
+    ROOT = path.parent
     if path.is_file():
         die(f"{path} is a single-file ILK 0.1 store; convert it with ilk/migrate01.py")
     spec = path / "spec.ilk"
@@ -434,11 +439,11 @@ def buildable_device_tiers(prog: Program) -> list:
 
 def coreml_python(root: "Path | None" = None) -> tuple | None:
     """A Python with coremltools, for a coreml tier's graph builder: $ILK_COREML_PYTHON, this interpreter, or
-    .venv-coreml beside the package. -> (path, coremltools version), or None."""
+    .venv-coreml in the package root. -> (path, coremltools version), or None."""
     if "coreml" not in _ONCE:
         _ONCE["coreml"] = None
         for py in [os.environ.get("ILK_COREML_PYTHON"), sys.executable,
-                   str((root or HERE.parent) / ".venv-coreml" / "bin" / "python")]:
+                   str((root or ROOT or Path.cwd()) / ".venv-coreml" / "bin" / "python")]:
             if not py or not Path(py).exists():
                 continue
             r = subprocess.run([py, "-I", "-c", "import coremltools; print(coremltools.__version__)"], capture_output=True,
@@ -578,8 +583,14 @@ def across(prog: Program, sentence: str) -> str:
 
 # ----------------------------------------------------------------------------------------------- the generated ABI
 
-HERE = Path(__file__).resolve().parent
-VK_INCLUDE = HERE.parent / "third_party" / "vulkan-headers-1.4.363" / "include"
+HERE = Path(__file__).resolve().parent         # the tool: ilk.py, its helpers and the headers it vendors
+VK_INCLUDE = HERE / "third_party" / "vulkan-headers-1.4.363" / "include"
+ROOT: "Path | None" = None                      # the package root parse() last read: build/, golden/, ref/, ledger.json
+
+
+def ref_dir() -> Path:
+    """The package's executable reference, <root>/ref (spec.py), beside its golden data. Set by parse()."""
+    return (ROOT or Path.cwd()) / "ref"
 GLSLC = ["glslc", "-O", "--target-env=vulkan1.3"]
 GEN_VERSION = ("ilk-gen 3 (ILK 0.2): unity builds per library; kernels are native .comp files with a C grid; push "
                "constants pc.<name> (buffer references, readonly inputs, has_ flags); canary-guarded sync wrappers")
@@ -1028,7 +1039,8 @@ def checker_identity() -> bytes:
         src = (HERE / "ilk.py").read_text()
         a = src.index("\n# ---- the glossing checker")          # the markers at line starts, not the quotes here
         b = src.index("\n# ---- end of the glossing checker", a)
-        _ONCE["checker"] = (src[a:b] + (HERE.parent / "ref" / "spec.py").read_text()).encode()
+        spec = ref_dir() / "spec.py"         # a package without an executable spec contributes nothing here
+        _ONCE["checker"] = (src[a:b] + (spec.read_text() if spec.is_file() else "")).encode()
     return _ONCE["checker"]
 
 
@@ -1162,7 +1174,7 @@ def unit_hash(prog, bind: dict) -> str:
         h.update(device_identity(prog, t).encode())
     if any(prog.tiers[t].backend == "coreml" for t in devs):
         h.update(str(toolchain().get("coremltools")).encode())
-    for f in (HERE / "ilk.py", HERE.parent / "ref" / "spec.py", prog.root / "mayaz_ctypes.py", prog.root / "golden" / "items.jsonl"):
+    for f in (HERE / "ilk.py", prog.root / "ref" / "spec.py", prog.root / "mayaz_ctypes.py", prog.root / "golden" / "items.jsonl"):
         if f.exists():
             h.update(f.name.encode() + b"\0" + f.read_bytes())
     w = weights_file(prog)
@@ -1559,7 +1571,7 @@ def routing_lint(prog) -> list:
     words = [ROUTING_WORDS, rf"\blib{prog.name}_", *[rf"\bilk_{c}\b" for c, k in kinds.items() if k],
              *[rf"\b{prog.name}_{k}_(?:open|close|poison)\b" for k in set(kinds.values()) if k]]
     pat = re.compile("|".join(words))
-    skip = {"ilk", "ref", "refs", "third_party", "build", "notes"}   # the tool itself, references, vendored code
+    skip = {"ref", "refs", "third_party", "build", "notes"}   # references, vendored code (the tool lives outside)
     files = [prog.path / "bin" / prog.name, *sorted((prog.path / "demo").glob("*")), *sorted(prog.root.glob("*.py")),
              *sorted(f for f in prog.root.glob("*/*.py") if f.parent.name not in skip and not f.parent.name.startswith("."))]
     errs = []
@@ -1622,8 +1634,10 @@ class Arr:
 
 def law_namespace():
     import numpy as np
-    sys.path.insert(0, str(HERE.parent / "ref"))
-    import spec  # the executable spec: the same functions the golden set was checked with
+    spec = None
+    if (ref_dir() / "spec.py").is_file():
+        sys.path.insert(0, str(ref_dir()))
+        import spec  # the executable spec: the same functions the golden set was checked with
 
     def ln0(x, g, b=None, eps=1e-5):
         mu = x.mean(0, keepdims=True)
