@@ -175,10 +175,20 @@ def run_gen(w, tok, gid, kind, text, chat, f, ft, **kw):
           f"{rec['text_clean']!r}\n", flush=True)
 
 
-def build_gens(w, tok):
+def build_gens(w, tok, resume=False):
+    """resume: keep the generations (and their traces) already in the files, run only the missing prompts."""
+    keep, keep_tr = [], []
+    if resume and (G / "generations.jsonl").is_file():
+        keep = (G / "generations.jsonl").read_text().splitlines()
+        done = {json.loads(l)["id"] for l in keep}
+        keep_tr = [l for l in (G / "traces.jsonl").read_text().splitlines() if json.loads(l)["id"] in done]
+    done = {json.loads(l)["id"] for l in keep}
     with open(G / "generations.jsonl", "w") as f, open(G / "traces.jsonl", "w") as ft:
+        f.writelines(l + "\n" for l in keep)
+        ft.writelines(l + "\n" for l in keep_tr)
         for gid, kind, text, chat in golden.PROMPTS:
-            run_gen(w, tok, gid, kind, text, chat, f, ft)
+            if gid not in done:
+                run_gen(w, tok, gid, kind, text, chat, f, ft)
 
 
 def build_seeded(w, tok):
@@ -229,7 +239,7 @@ def main(argv):
         build_mask(tok)
     w = spec.Weights(dllm_paths.bd3lm_model_dir(), cache=True) if what & {"steps", "gens", "seeded"} else None
     if "gens" in what:
-        build_gens(w, tok)
+        build_gens(w, tok, resume="resume" in what)
     if "steps" in what:
         build_steps(w, tok)
     if "seeded" in what:
