@@ -330,8 +330,9 @@ def run(argv):
     ok = [k for k, v in verd.items() if "self-test ok" in v]
     portable = next((k for k in ok if k.count("-") == 1), None)
     for d in {native, portable} - {None}:
-        unit = sh(["sh", "-c", f"grep -E '^(unit|binding)=' {BIN / d / 'PLATFORM'}"])
-        res.setdefault("folders", {})[d] = unit
+        import mayaz_ctypes as mz                   # provenance through the resolver, not by reading the manifest
+        m = mz.manifest(BIN / d)
+        res.setdefault("folders", {})[d] = {k: m[k] for k in ("id", "unit", "binding", "legacy") if k in m}
     v = verd.get(native, "")
     gpu = re.search(r"gpu: (\S+)", v).group(1) if native else "none"
     npu = re.search(r"npu: (\S+)", v).group(1) if native else "none"
