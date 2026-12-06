@@ -19,7 +19,7 @@
       # macOS: the CPU tiers, Metal and Core ML need Apple's toolchain and SDK (Xcode command line tools,
       # /usr/bin/gcc = clang), which Nix does not replace; Core ML also needs a Python with coremltools
       # ($ILK_COREML_PYTHON or PKG/../.venv-coreml).
-      nativeFor = pkgs: pkgs.lib.optionals pkgs.stdenv.isLinux (with pkgs; [ gcc binutils shaderc ]);
+      nativeFor = pkgs: pkgs.lib.optionals pkgs.stdenv.hostPlatform.isLinux (with pkgs; [ gcc binutils shaderc ]);
 
       ilkFor = pkgs:
         let python = pythonFor pkgs;
