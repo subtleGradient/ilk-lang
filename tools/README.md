@@ -110,11 +110,12 @@ GOLD_SLOT_GPU=1 GOLD_SLOT_ETA="~2 min" tools/gold-slot ...   # GPU-heavy (agx, v
 ## Hard decisions: `tools/gan`
 
 `tools/gan QUESTION.md [--context FILE ...] [--effort high] [--rounds 3]` runs an adversarial planning debate:
-Claude Fable 5.2 (`claude-agent/fable`) and GPT-6.2 Astra (`openai/gpt-6.2-astra`) answer blind, attack each other's
+Claude Opus 5.5 (`claude-agent/opus`) and GPT-6.2 Astra (`openai/gpt-6.2-astra`) answer blind, attack each other's
 plans, revise until neither has a blocking objection, then one synthesizes and the other audits. Results go to
 `log/YYYY/MM/...-gan-SLUG/` (`FINAL.md`, `DISSENT.md` if disagreement remains, `run.json`). Debaters run as the
-read-only `gan-debater` agent (`.opencode/agent/`). Override the sides with `GAN_A`/`GAN_B`. It calls hosted models
-only, so it doesn't load any machine. See `tools/gan --help`.
+read-only `gan-debater` agent (`.opencode/agent/`). Override the sides with `GAN_A`/`GAN_B`. If one model is unavailable,
+its side switches to the other model for the rest of the run. The sides still use separate sessions and turn files,
+and `run.json` records the switch. It calls hosted models only, so it doesn't load any machine. See `tools/gan --help`.
 
 ## Markdown navigation
 
