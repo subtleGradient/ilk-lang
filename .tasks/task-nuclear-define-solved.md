@@ -49,3 +49,7 @@ radius extracted from it, predict it, and report the isotope shift (related evid
 Done when the intent holder ratifies or revises this rule, including whether
 `solved` is a single gate or separate claims for those evidence types. Record
 the decision in the solution-document standard.
+
+## Evidence (partial; UNRATIFIED)
+
+Question at `9f54f93`; `tools/gan nuclear/questions/define-solved.md --context .tasks/task-nuclear-define-solved.md --effort xhigh --rounds 3` ran both proposals and round-one revisions. Round two stopped on the provider quota before synthesis or audit (transcripts `3c23185`, `log/2026/12/2026-12-06-1520-gan-*/`). Neither side won. The checklist proposal takes both sides' separation of calibration from prediction and leaves the disputed domain threshold unset. No empirical receipt or domain has passed.

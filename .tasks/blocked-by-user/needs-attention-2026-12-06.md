@@ -148,5 +148,13 @@ Blocker ID: `task-needs-attention-2026-12-06`
   tolerance or uncertainty criterion against independent evidence. Should
   derivation, benchmark agreement, and successful prediction be separate
   claims, or all required for a single “solved” label?
+  **Working proposal (UNRATIFIED):** label each method on one observable and roster, not an entire nucleus.
+  Keep derivation and same-model numerical checks separate from agreement with measurement.
+  Count a target used to adjust any input as fitted; label known-data replays reproduced, not blind predictions.
+  Reserve “predicted and tested” for a frozen method, target-excluded inputs, and a held-out result within
+  the predeclared use tolerance and cost. Report misses, ambiguities and missing routes explicitly.
+  Approve this separation or revise it? The xhigh debate stopped before final audit; domain minimum is unresolved.
 - [ ] `task-nuclear-asymmetric-tensor-updates`: Give the go-ahead to set up
   recurring squashed subtree pulls. Proposed cadence: weekly.
+  Update: recommend a daily clean-worktree check while upstream is changing this quickly, or retain weekly.
+  One manual pull verified; no recurring job installed.

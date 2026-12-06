@@ -32,3 +32,5 @@ are recorded and a dry run or no-change pull verifies the procedure.
 - Not done: no recurring job is installed. That needs the go-ahead in
   `blocked-by-user/needs-attention-2026-12-06.md`. One-off pulls are run by the orchestrator at quiet points and
   recorded here.
+
+Manual pull `37cc9ff` on gold at 20:52 UTC imported `d2bda8d83b861568d0b79c8ab5d3c7d25769c766`; `git rev-parse HEAD:repos/asymmetric-tensor 'd2bda8d^{tree}'` gave `bfe7a5107f5a5f1a29df1c7b2af3bed1f601fcef` twice. Subsequent `tools/subtree-pull --dry-run`: no change. The command now squash-merges the fetched SHA (not a second fetch of mutable main) and skips untracked files too. No scheduler installed for subtree pulls.
