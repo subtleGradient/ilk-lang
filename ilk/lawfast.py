@@ -138,8 +138,8 @@ def cmd_quick(prog, only, tiers):
                 counts["partial-cached"] += 1
                 print(f"PARTIAL pass (cached) {key:28s} pending: {', '.join(partial[pk]['pending'])}")
                 continue
-            if ns is None:
-                ns = ilk.law_namespace()
+            if ns is None or ns.get("__home__") != c.home:    # law helpers belong to the contract's package
+                ns = dict(ilk.law_namespace(c.home), __home__=c.home)
             if prog.tiers[tier].kind == "device" or ilk.end_to_end(c):   # drivers call the bound cells
                 if devlibs is None:
                     eff = eff or ilk.effective(prog, ilk.binding(prog, led))

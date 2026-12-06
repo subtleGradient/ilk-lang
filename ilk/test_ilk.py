@@ -141,7 +141,7 @@ class Identity(unittest.TestCase):
     def test_build_refuses_stale_evidence(self):
         prog = self.pkg.prog()
         plat = ilk.platform_name(prog)
-        led = {"cells": {ilk.lkey("drive", "c99"): {"status": "pass", "units": {plat: self.unit0}}}, "history": []}
+        led = {"cells": {ilk.lkey(prog.col("drive"), "c99"): {"status": "pass", "units": {plat: self.unit0}}}, "history": []}
         self.assertEqual(ilk.stale_drivers(prog, led, self.bind, self.unit0), [])
         self.pkg.write("c99/README.md", "docs only\n")
         prog = self.pkg.prog()
@@ -202,6 +202,61 @@ def rec(checked, h="h"):
     return {"status": "pass", "hash": h, "checked": checked}
 
 
+class Hooks(unittest.TestCase):
+    """NAME.ilk/hooks.py is the package's own Python: its law helpers and the files that define its laws are part of
+    every cell's identity, and two packages' hooks never shadow each other."""
+
+    def setUp(self):
+        self.pkg = Pkg()
+        self.addCleanup(self.pkg.tmp.cleanup)
+        self.ref = self.pkg.root / "ref.txt"
+        self.ref.write_text("law source v1\n")
+        (self.pkg.path / "hooks.py").write_text(
+            "from pathlib import Path\n"
+            f"def law_sources(): return [Path({str(self.ref)!r})]\n"
+            "def law_helpers(np): return {'twice': lambda x: 2 * x}\n")
+        self.addCleanup(self.forget)
+
+    def forget(self):
+        for k in [k for k in ilk._ONCE if isinstance(k, tuple) and k[0] in ("hooks", "checker")]:
+            del ilk._ONCE[k]
+
+    def leaf_hash(self):
+        self.forget()
+        prog = self.pkg.prog()
+        return ilk.cell_hash(prog, prog.col("leaf"), "c99")
+
+    def test_law_sources_and_hooks_are_identity(self):
+        h0 = self.leaf_hash()
+        self.ref.write_text("law source v2\n")
+        h1 = self.leaf_hash()
+        self.assertNotEqual(h0, h1, "an edit to a law source")
+        with open(self.pkg.path / "hooks.py", "a") as f:
+            f.write("# edited\n")
+        self.assertNotEqual(self.leaf_hash(), h1, "an edit to hooks.py")
+
+    def test_two_packages_keep_their_own_hooks(self):
+        other = self.pkg.root / "u.ilk"
+        other.mkdir()
+        (other / "hooks.py").write_text("def law_helpers(np): return {'twice': lambda x: 3 * x}\n")
+        self.forget()
+        mine, theirs = ilk.hook(self.pkg.path, "law_helpers"), ilk.hook(other, "law_helpers")
+        self.assertEqual(mine(None)["twice"](1), 2)
+        self.assertEqual(theirs(None)["twice"](1), 3)
+        self.assertIsNone(ilk.hook(self.pkg.root / "none.ilk", "law_helpers"))
+
+    def test_ledger_keys_name_the_package(self):
+        prog = self.pkg.prog()
+        self.assertTrue(ilk.lkey(prog.col("leaf"), "c99").startswith("t:leaf/c99@"))
+        led = ilk.ledger_v2({"store": {"package": "old.ilk"}, "cells": {"leaf/c99@x": {}}, "history": [{}],
+                             "bud": {"leaf w @x": {}}}, "t")
+        self.assertEqual(list(led["cells"]), ["old:leaf/c99@x"])
+        self.assertEqual(list(led["bud"]), ["old:leaf w @x"])
+        self.assertEqual(led["packages"], {"old": {"package": "old.ilk"}})
+        self.assertNotIn("store", led)
+        self.assertEqual(ilk.ledger_v2(led, "t")["cells"], led["cells"], "a qualified ledger is read as it is")
+
+
 class Merge(unittest.TestCase):
     """Here is the M1 (linux-aarch64). The M4 (darwin-arm64) was merged earlier; tosh's (linux-x86_64) ledger began
     as a copy of an older M1 ledger, so it still holds old darwin-arm64 and linux-aarch64 records."""
@@ -237,12 +292,12 @@ class Merge(unittest.TestCase):
                         "leaf w @linux-x86_64": {"us": {"c99": 2.0}, "at": "2026-12-06 11:00"}}}
         led, out = self.merge(tosh)
         cells = led["cells"]
-        self.assertEqual(cells["drive/c99@darwin-arm64"]["hash"], "m4-fresh")
-        self.assertEqual(cells["drive/metal@darwin-arm64"]["hash"], "m4-fresh")
-        self.assertEqual(cells["drive/c99@linux-aarch64"]["hash"], "m1")
-        self.assertEqual(cells["drive/c99@linux-x86_64"]["hash"], "tosh")
-        self.assertEqual(led["bud"]["leaf w @darwin-arm64"]["us"]["c99"], 1.0)
-        self.assertEqual(led["bud"]["leaf w @linux-x86_64"]["us"]["c99"], 2.0)
+        self.assertEqual(cells["t:drive/c99@darwin-arm64"]["hash"], "m4-fresh")
+        self.assertEqual(cells["t:drive/metal@darwin-arm64"]["hash"], "m4-fresh")
+        self.assertEqual(cells["t:drive/c99@linux-aarch64"]["hash"], "m1")
+        self.assertEqual(cells["t:drive/c99@linux-x86_64"]["hash"], "tosh")
+        self.assertEqual(led["bud"]["t:leaf w @darwin-arm64"]["us"]["c99"], 1.0)
+        self.assertEqual(led["bud"]["t:leaf w @linux-x86_64"]["us"]["c99"], 2.0)
         self.assertIn("merged 2 records for linux-x86_64", out)
         self.assertIn("skipped darwin-arm64", out)
         self.assertEqual(len(led["history"]), 1)
@@ -250,20 +305,20 @@ class Merge(unittest.TestCase):
     def test_fresh_records_replace_wholesale(self):
         m4 = {"cells": {"drive/c99@darwin-arm64": rec("2026-12-06 12:00", "m4-newer")}, "history": []}
         led, out = self.merge(m4)
-        self.assertEqual(led["cells"]["drive/c99@darwin-arm64"]["hash"], "m4-newer")
-        self.assertNotIn("drive/metal@darwin-arm64", led["cells"], "their platform's records are replaced wholesale")
+        self.assertEqual(led["cells"]["t:drive/c99@darwin-arm64"]["hash"], "m4-newer")
+        self.assertNotIn("t:drive/metal@darwin-arm64", led["cells"], "their platform's records are replaced wholesale")
         self.assertIn("merged 1 records for darwin-arm64", out)
 
     def test_remerge_is_a_noop(self):
         m4 = {"cells": {k: v for k, v in self.ours["cells"].items() if k.endswith("@darwin-arm64")}, "history": []}
         led, out = self.merge(m4)
-        self.assertEqual(led["cells"], self.ours["cells"])
+        self.assertEqual(led["cells"], {"t:" + k: v for k, v in self.ours["cells"].items()})
         self.assertIn("skipped darwin-arm64", out)
 
     def test_never_takes_this_hosts_records(self):
         other = {"cells": {"drive/c99@linux-aarch64": rec("2027-01-01 00:00", "imposter")}, "history": []}
         led, _ = self.merge(other)
-        self.assertEqual(led["cells"]["drive/c99@linux-aarch64"]["hash"], "m1")
+        self.assertEqual(led["cells"]["t:drive/c99@linux-aarch64"]["hash"], "m1")
 
 
 class FeatureTiers(unittest.TestCase):

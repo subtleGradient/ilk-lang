@@ -89,12 +89,13 @@ def main(argv):
     t1 = time.perf_counter(); print(f"setup  unit_hash {t1 - t:6.2f}s"); t = t1
     libs = ilk.write_build(prog, eff, prog.root / "build" / "lawprof")
     t1 = time.perf_counter(); print(f"setup  write_build {t1 - t:6.2f}s"); t = t1
-    ns = ilk.law_namespace()
+    spaces = {}                                      # law namespaces per package owning a contract
     t1 = time.perf_counter(); print(f"setup  law_namespace {t1 - t:6.2f}s"); t = t1
     rows = []
     for c in prog.columns:
         if only and c.name not in only:
             continue
+        ns = spaces.get(c.home) or spaces.setdefault(c.home, ilk.law_namespace(c.home))
         for tier in ilk.checked_tiers(prog):
             if c.impl(tier) is None or (tiers and tier not in tiers):
                 continue

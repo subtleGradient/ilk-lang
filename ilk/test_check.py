@@ -86,7 +86,7 @@ class ExhaustiveCheck(unittest.TestCase):
         return rc, dict(zip(("references", "judged", "reused"), map(int, m.groups()))), led, text
 
     def rec(self, led, tier):
-        return led["cells"][ilk.lkey("f", tier)]
+        return led["cells"][ilk.lkey(ilk.parse(self.path).col("f"), tier)]
 
     def test_shared_reference_and_figures(self):
         rc, n, led, _ = self.check()
