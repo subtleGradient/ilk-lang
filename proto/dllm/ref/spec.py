@@ -550,7 +550,7 @@ def encode_text(tok, text: str) -> list:
 
 # ---------------------------------------------------------------- export
 
-def export(out: Path, w: Weights | None = None):
+def export(out: Path, w: Weights | None = None, block_diffusion: bool = False):
     """Packed fp32 weights in the kernels' layout: matrices (in, out) row-major (feature-major, like Mayaz), q|k|v and
     gate|up fused, every tensor offset aligned to 32 floats (all dims are already multiples of 32: no padding inside)."""
     w = w or Weights()
@@ -585,7 +585,7 @@ def export(out: Path, w: Weights | None = None):
                 [g("mlp.gate_proj.weight").T, g("mlp.up_proj.weight").T], 1), "[D, 3072 gate | 3072 up]")
             put(f"layers.{l}.mlp.Wo.weight", g("mlp.down_proj.weight").T, "[3072, D]")
         put("final_norm.weight", w.f32("model.norm.weight"))
-    kind = "BD3LM" if "bd3lm" in w.path.parent.name else "MDLM"
+    kind = "BD3LM" if block_diffusion else "MDLM"   # the caller says so (--bd3lm): a copied model dir may be renamed
     lines = [f"# dllm-hub Qwen3-0.6B {kind} weights as one f32 blob ({out.name}); bf16 upcast exactly. Offsets are in",
              "# floats, each aligned to 32. Matrices are (in, out), row-major. Written by proto/dllm/ref/spec.py --export.",
              f"floats = {off}", f"bytes = {off * 4}", f"source = \"{w.path.parent.name}/model.safetensors\"",
@@ -713,7 +713,7 @@ def main_bd3lm(argv):
         out = (Path(argv[i + 1]) if len(argv) > i + 1 and not argv[i + 1].startswith("--")
                else dllm_paths.bd3lm_model_dir() / "weights.f32")
         t = time.time()
-        n = export(out, Weights(dllm_paths.bd3lm_model_dir()))
+        n = export(out, Weights(dllm_paths.bd3lm_model_dir()), block_diffusion=True)
         print(f"wrote {out} ({n} floats, {n * 4 / 1e9:.2f} GB) and {out.with_suffix('.toml')} in {time.time() - t:.0f}s")
         return 0
     w = Packed(dllm_paths.bd3lm_weights_file()) if "--packed" in argv else Weights(dllm_paths.bd3lm_model_dir())
