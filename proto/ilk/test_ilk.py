@@ -152,6 +152,52 @@ class Identity(unittest.TestCase):
         self.assertEqual(ilk.stale_drivers(prog, led, self.bind, ilk.unit_hash(prog, self.bind)), ["drive"])
 
 
+class DeviceIdentity(unittest.TestCase):
+    """A GPU driver update must stale a device tier's evidence, and only a device tier's."""
+
+    def setUp(self):
+        self.pkg = Pkg()
+        self.addCleanup(self.pkg.tmp.cleanup)
+        self.pkg.write("vk/leaf.comp", "#version 450\nvoid main() {}\n")      # a vulkan tier with one kernel
+        self.pkg.write("vk/leaf.c", "void ilk_grid_leaf(void) {}\n")
+        self.drv = self.pkg.root / "libvulkan_fake.so"
+        self.drv.write_bytes(b"driver 1.0")
+        icd = self.pkg.root / "fake_icd.json"
+        icd.write_text(json.dumps({"file_format_version": "1.0.1",
+                                   "ICD": {"library_path": str(self.drv), "api_version": "1.3.0"}}))
+        for p in (mock.patch.dict("os.environ", {"VK_DRIVER_FILES": str(icd)}),
+                  mock.patch.object(ilk, "_find_lib", side_effect=lambda n: Path(n) if Path(n).is_file() else None),
+                  mock.patch.object(ilk, "device_tiers", return_value=["vk"])):
+            p.start()
+            self.addCleanup(p.stop)
+        self.forget()
+
+    def forget(self):                         # a new process: identities are read once per run
+        for k in [k for k in ilk._ONCE if isinstance(k, tuple) and k[0] in ("device", "lib")]:
+            del ilk._ONCE[k]
+
+    def ids(self):
+        prog = self.pkg.prog()
+        self.assertEqual(self.pkg.errors, [])
+        self.assertEqual(prog.tiers["vk"].backend, "vulkan")
+        bind = ilk.effective(prog, {})
+        return (ilk.cell_hash(prog, prog.col("leaf"), "vk"), ilk.cell_hash(prog, prog.col("leaf"), "c99"),
+                ilk.unit_hash(prog, bind), ilk.device_identity(prog, "vk"))
+
+    def test_driver_update_stales_device_cells_only(self):
+        vk0, cpu0, unit0, ident0 = self.ids()
+        self.assertIn("libvulkan_fake.so (api 1.3.0)", ident0)
+        self.forget()
+        self.assertEqual(self.ids(), (vk0, cpu0, unit0, ident0), "same driver, same identity")
+        self.drv.write_bytes(b"driver 1.1")   # the driver library changes: same manifest, same sources
+        self.forget()
+        vk1, cpu1, unit1, ident1 = self.ids()
+        self.assertNotEqual(vk1, vk0, "a device cell's evidence must not survive a driver update")
+        self.assertNotEqual(unit1, unit0, "nor a unit that ran through that driver")
+        self.assertEqual(cpu1, cpu0, "a CPU cell does not run through the GPU driver")
+        self.assertNotEqual(ident1, ident0)
+
+
 def rec(checked, h="h"):
     return {"status": "pass", "hash": h, "checked": checked}
 
