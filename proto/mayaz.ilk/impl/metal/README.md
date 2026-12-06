@@ -5,7 +5,7 @@
 (`mayaz_gpu_open`, `_close`, `_poison`, `METAL_IO`) is Mayaz's own, in `_gpu.c` and `_gpu.h` here. Not yet rebuilt
 on macOS after the move (cake must re-check). The rules below apply to both folders.
 
-A device tier: it holds shaders (`.metal`), so it builds into its own library, `libmayaz_metal.dylib`, which links
+A device tier: it holds shaders (`.metal`), so it builds into its own library, `libmayaz_metal.gpu.dylib`, which links
 `libmayaz.dylib`. It is built on macOS only. Only its own drivers call its kernels; they never mix into the CPU
 binding. It is the agx tier's design, translated: the 13 kernels compute the same things in the same order, so the
 two GPU tiers can be read side by side.

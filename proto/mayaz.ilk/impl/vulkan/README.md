@@ -5,7 +5,7 @@
 (`mayaz_gpu_open`, `_close`, `_poison`, `VULKAN_IO`) is Mayaz's own, in `_gpu.c` and `_gpu.h` here. The rules below
 apply to both folders.
 
-A device tier: it holds shaders, so it builds into its own library, `libmayaz_vulkan.so`, which links `libmayaz.so`.
+A device tier: it holds shaders, so it builds into its own library, `libmayaz_vulkan.gpu.so`, which links `libmayaz.so`.
 - **Where it builds:** wherever `glslc` and the Vulkan headers (`ilk/third_party/` at the repository root) are present.
 - **Where it is used:** where its runtime finds a device for it. `vulkan_default()` takes the best Vulkan 1.2
   device with buffer device addresses and 64-bit shader integers: a discrete GPU first, then an integrated one, never

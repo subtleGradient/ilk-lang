@@ -1,7 +1,7 @@
 # ane: the Apple Neural Engine tier, through Core ML (macOS)
 
 A device tier of backend `coreml`. Its shared code holds a graph builder (`_graph.py`) rather than shaders. It builds
-into its own library, `libmayaz_ane.dylib`, which links `libmayaz.dylib`. It holds one driver, `decide_npu`. There
+into its own library, `libmayaz_ane.npu.dylib`, which links `libmayaz.dylib`. It holds one driver, `decide_npu`. There
 are no kernels: the Neural Engine runs a compiled graph, not functions we dispatch, so no column below `decide_npu`
 has an `ane` cell.
 

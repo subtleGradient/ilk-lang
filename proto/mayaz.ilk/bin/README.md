@@ -26,20 +26,18 @@
 
   | folder | platform id | what it holds |
   |---|---|---|
-  | `linux-aarch64-apple-m1` | `linux-aarch64-t8103` | the M1 tier (NEON and AMX) over c99, and the agx GPU library (Asahi Vulkan) |
-  | `linux-aarch64-generic` | `linux-aarch64` | the portable c99 build for any aarch64 Linux (`ilk build --target c99`), and the agx library |
-  | `macos-arm64-apple-m4` | `darwin-arm64-t8132` | the M4 tier (NEON and AMX) over c99, the metal GPU library, and the ane library (the encoder on the Neural Engine through Core ML) |
-  | `macos-arm64-generic` | `darwin-arm64` | the portable c99 build for any Apple silicon Mac, and the metal library |
-  | `linux-x86_64-x86-64-v3` | `linux-x86_64-x86_64_v3` | the x86-64-v3 tier (AVX2 and FMA) over c99, and the vulkan GPU library (any Vulkan 1.2 GPU; checked on a GTX 1080) |
+  | `linux-aarch64-apple-amx-neon` | `linux-aarch64-aarch64_amx-aarch64` | the AMX gemm and the NEON cells over c99, and the agx GPU library (Asahi Vulkan); checked on an M1 Air (gold) |
+  | `linux-aarch64` | `linux-aarch64` | the portable c99 build for any aarch64 Linux, and the agx library; published before platform.toml (a `PLATFORM` folder from an older unit) until gold runs `ilk build --target c99`, which publishes `linux-aarch64-generic` and removes it |
+  | `macos-arm64-apple-amx-neon` | `darwin-arm64-aarch64_amx-aarch64` | the AMX gemm and the NEON cells over c99, the metal GPU library, and the ane library (the encoder on the Neural Engine through Core ML); checked on an M4 mini (cake) |
+  | `macos-arm64-generic` | `darwin-arm64` | the portable c99 build for any Apple silicon Mac, and the metal and ane libraries |
+  | `linux-x86_64-x86-64-v3` | `linux-x86_64-x86_64_v3` | the x86-64-v3 tier (AVX2 and FMA) over c99, and the vulkan GPU library (any Vulkan 1.2 GPU; checked on a GTX 1080, tosh) |
   | `linux-x86_64-generic` | `linux-x86_64` | the portable c99 build for any x86-64 Linux, and the vulkan library |
 
-  The M1 and M4 rows predate the shared AArch64 tiers. Since then `impl/t8103` and `impl/t8132`, one copy of the
-  same kernels per chip, have been replaced by `aarch64` (NEON cells; any AArch64) and `aarch64_amx` (the AMX gemm;
-  admitted by its probe). The next `ilk build` on each machine publishes `linux-aarch64-apple-amx-neon` (id
-  `linux-aarch64-aarch64_amx-aarch64`) and `macos-arm64-apple-amx-neon` (id `darwin-arm64-aarch64_amx-aarch64`).
-  Those ids differ from the old ones, so `build` leaves the old folders in place. The runner prefers the new folder
-  (two host names to one), so remove the old ones once the new folders pass. `ilk build --target aarch64` would
-  publish `linux-aarch64-neon` for AArch64 machines without AMX.
+  The chip tiers `impl/t8103` and `impl/t8132` (one copy of the same kernels per chip) were replaced by `aarch64`
+  (NEON cells; any AArch64) and `aarch64_amx` (the AMX gemm; admitted by its probe), so their folders
+  (`linux-aarch64-t8103`, `linux-aarch64-cpu-t8103`, `darwin-arm64-t8132`) are gone, and `MAYAZ_PLATFORM` values
+  naming those ids no longer resolve: use the folder name or the new id. `ilk build --target aarch64` would publish
+  `linux-aarch64-neon` for AArch64 machines without AMX.
 
   Folders published before `platform.toml` still carry their platform id as their name and hold a `PLATFORM` file.
   The runner and `mayaz_ctypes.py` still read those. Each such folder keeps its own `bench`, which reads `PLATFORM`; a `bench` built from today's `bench.c` refuses a folder without a manifest. `ilk migrate proto/mayaz.ilk`

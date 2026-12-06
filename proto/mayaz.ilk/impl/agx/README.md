@@ -5,7 +5,7 @@
 (`mayaz_gpu_open`, `_close`, `_poison`, `AGX_IO`) is Mayaz's own, in `_gpu.c` and `_gpu.h` here. The rules below
 apply to both folders.
 
-A device tier: it holds shaders, so it builds into its own library, `libmayaz_agx.so` (in `bin/<platform>/`), which links
+A device tier: it holds shaders, so it builds into its own library, `libmayaz_agx.gpu.so` (in `bin/<platform>/`), which links
 `libmayaz.so`.
 - **When it builds:** whenever `glslc` and the Vulkan headers (`ilk/third_party/` at the repository root) are present.
 - **Who calls its kernels:** only its own drivers. They are never mixed into the CPU binding.
