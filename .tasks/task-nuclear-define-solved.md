@@ -1,7 +1,7 @@
 ---
 id: task-nuclear-define-solved
 level: low
-status: pending
+status: in-progress
 blocked_by: ["task-needs-attention-2026-12-06"]
 ---
 
