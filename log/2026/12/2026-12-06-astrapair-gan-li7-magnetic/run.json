@@ -1,0 +1,233 @@
+{
+ "question": "nuclear/questions/li7-magnetic-screen.md",
+ "sides": {
+  "A": "openai/gpt-6.2-astra",
+  "B": "openai/gpt-6.2-astra"
+ },
+ "effort": "high",
+ "rounds": [
+  {
+   "round": 1,
+   "verdict_on": {
+    "A": "BLOCKING",
+    "B": "NO-BLOCKING-OBJECTIONS"
+   }
+  },
+  {
+   "round": 2,
+   "verdict_on": {
+    "A": "NO-BLOCKING-OBJECTIONS",
+    "B": "BLOCKING"
+   }
+  },
+  {
+   "round": 3,
+   "verdict_on": {
+    "A": "NO-BLOCKING-OBJECTIONS",
+    "B": "NO-BLOCKING-OBJECTIONS"
+   }
+  }
+ ],
+ "calls": [
+  {
+   "name": "00-astra-A-proposal",
+   "side": "A",
+   "model": "openai/gpt-6.2-astra#high",
+   "role": "propose",
+   "session": "ses_db2744eb0ffeUHFwQApNdYUbFH",
+   "seconds": 102,
+   "tokens": {
+    "input": 52678,
+    "output": 3220,
+    "reasoning": 242
+   },
+   "rc": 0
+  },
+  {
+   "name": "00-astra-B-proposal",
+   "side": "B",
+   "model": "openai/gpt-6.2-astra#high",
+   "role": "propose",
+   "session": "ses_db2744e95ffeKwdfO3frWzwqS2",
+   "seconds": 109,
+   "tokens": {
+    "input": 52835,
+    "output": 3589,
+    "reasoning": 201
+   },
+   "rc": 0
+  },
+  {
+   "name": "01a-astra-A-attacks-astra-B",
+   "side": "A",
+   "model": "openai/gpt-6.2-astra#high",
+   "role": "attack",
+   "session": "ses_db272a404ffeVMqFyywSJZgMKY",
+   "seconds": 92,
+   "tokens": {
+    "input": 104255,
+    "output": 2473,
+    "reasoning": 218
+   },
+   "rc": 0
+  },
+  {
+   "name": "01a-astra-B-attacks-astra-A",
+   "side": "B",
+   "model": "openai/gpt-6.2-astra#high",
+   "role": "attack",
+   "session": "ses_db272a424ffeqqxyKjV2x0RXHv",
+   "seconds": 135,
+   "tokens": {
+    "input": 88841,
+    "output": 3568,
+    "reasoning": 256
+   },
+   "rc": 0
+  },
+  {
+   "name": "01b-astra-B-revision",
+   "side": "B",
+   "model": "openai/gpt-6.2-astra#high",
+   "role": "revise",
+   "session": "ses_db2709337ffea4sdwkbBCEJgk7",
+   "seconds": 79,
+   "tokens": {
+    "input": 47699,
+    "output": 3111,
+    "reasoning": 15
+   },
+   "rc": 0
+  },
+  {
+   "name": "01b-astra-A-revision",
+   "side": "A",
+   "model": "openai/gpt-6.2-astra#high",
+   "role": "revise",
+   "session": "ses_db2709371ffeXt8JIEaX42cAsn",
+   "seconds": 88,
+   "tokens": {
+    "input": 70143,
+    "output": 3622,
+    "reasoning": 28
+   },
+   "rc": 0
+  },
+  {
+   "name": "02a-astra-B-attacks-astra-A",
+   "side": "B",
+   "model": "openai/gpt-6.2-astra#high",
+   "role": "attack",
+   "session": "ses_db26f3bccffeh8gdSJci3gl2Ya",
+   "seconds": 75,
+   "tokens": {
+    "input": 49361,
+    "output": 2379,
+    "reasoning": 218
+   },
+   "rc": 0
+  },
+  {
+   "name": "02a-astra-A-attacks-astra-B",
+   "side": "A",
+   "model": "openai/gpt-6.2-astra#high",
+   "role": "attack",
+   "session": "ses_db26f3ba2ffeg96YMBP4rVIfqV",
+   "seconds": 89,
+   "tokens": {
+    "input": 79707,
+    "output": 3149,
+    "reasoning": 54
+   },
+   "rc": 0
+  },
+  {
+   "name": "02b-astra-B-revision",
+   "side": "B",
+   "model": "openai/gpt-6.2-astra#high",
+   "role": "revise",
+   "session": "ses_db26de158ffeECqhdAd0qk6gPr",
+   "seconds": 68,
+   "tokens": {
+    "input": 16368,
+    "output": 2918,
+    "reasoning": 6
+   },
+   "rc": 0
+  },
+  {
+   "name": "02b-astra-A-revision",
+   "side": "A",
+   "model": "openai/gpt-6.2-astra#high",
+   "role": "revise",
+   "session": "ses_db26de191ffePjsRbO7VtnivL1",
+   "seconds": 75,
+   "tokens": {
+    "input": 57000,
+    "output": 3208,
+    "reasoning": 8
+   },
+   "rc": 0
+  },
+  {
+   "name": "03a-astra-B-attacks-astra-A",
+   "side": "B",
+   "model": "openai/gpt-6.2-astra#high",
+   "role": "attack",
+   "session": "ses_db26cbb1dffeWuLwWYpAjzAT8m",
+   "seconds": 64,
+   "tokens": {
+    "input": 48614,
+    "output": 1975,
+    "reasoning": 99
+   },
+   "rc": 0
+  },
+  {
+   "name": "03a-astra-A-attacks-astra-B",
+   "side": "A",
+   "model": "openai/gpt-6.2-astra#high",
+   "role": "attack",
+   "session": "ses_db26cbb50ffeBg8bUPWds8JdM0",
+   "seconds": 83,
+   "tokens": {
+    "input": 62982,
+    "output": 2413,
+    "reasoning": 107
+   },
+   "rc": 0
+  },
+  {
+   "name": "90-synthesis",
+   "side": "A",
+   "model": "openai/gpt-6.2-astra#high",
+   "role": "synthesize",
+   "session": "ses_db26b7522ffeb49YhdFKcxxj89",
+   "seconds": 83,
+   "tokens": {
+    "input": 50623,
+    "output": 3437,
+    "reasoning": 23
+   },
+   "rc": 0
+  },
+  {
+   "name": "91-audit",
+   "side": "B",
+   "model": "openai/gpt-6.2-astra#high",
+   "role": "audit",
+   "session": "ses_db26a2f49ffeuZr826t5oZxg5B",
+   "seconds": 76,
+   "tokens": {
+    "input": 53180,
+    "output": 2194,
+    "reasoning": 62
+   },
+   "rc": 0
+  }
+ ],
+ "started": "2026-12-06T17:48:50",
+ "converged": true,
+ "final_audit_ok": true,
+ "finished": "2026-12-06T18:01:09"
+}
