@@ -5,7 +5,7 @@
    Threads (_pool.c): each stage is cut into tasks by the sizes alone, never by the thread count, and every task
    computes its outputs exactly as one call over the whole would (gemm by 128 output features, attention by head,
    norms and the gate by 32 columns, the head by DLLM_SLICES vocabulary slices merged in slice order), so the
-   result has the same bits for any DLLM_THREADS. */
+   result has the same bits for any thread count (dllm_open_threads). */
 #include "_prelude.h"
 #include "ilk.h"
 

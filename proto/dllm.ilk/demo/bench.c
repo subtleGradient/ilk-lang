@@ -30,7 +30,7 @@
 #endif
 
 typedef struct dllm_model dllm_model;     /* the model handle (impl/c99/_model.c, the public API _dllm.h) */
-dllm_model *dllm_open(const char *weights_f32);
+dllm_model *dllm_open_threads(const char *weights_f32, int threads);
 void dllm_close(dllm_model *m);
 long dllm_info(const dllm_model *m, const char *key);
 
@@ -191,9 +191,13 @@ int main(int argc, char **argv) {
   resolve(engine, &r);
   const char *w = getenv("DLLM_WEIGHTS");
   if (!w || !*w) { fprintf(stderr, "bench: set DLLM_WEIGHTS to the packed weights.f32 (bin/dllm does)\n"); return 2; }
+  /* the runner chooses the thread count (the library reads no environment): $DLLM_THREADS, else min(4, cores) */
+  const char *te = getenv("DLLM_THREADS");
+  long cores = sysconf(_SC_NPROCESSORS_ONLN), threads = te && *te ? strtol(te, NULL, 10) : (cores > 0 && cores < 4 ? cores : 4);
+  if (threads < 1) threads = 1;
   double t0 = now();
-  dllm_model *m = dllm_open(w);
-  if (!m) { fprintf(stderr, "bench: dllm_open(%s) failed (weights.toml beside it?)\n", w); return 2; }
+  dllm_model *m = dllm_open_threads(w, (int)threads);
+  if (!m) { fprintf(stderr, "bench: dllm_open_threads(%s, %ld) failed (weights.toml beside it?)\n", w, threads); return 2; }
   double t_open = now() - t0;
   void *h = r.open_fn ? r.open_fn(m) : NULL;
   if (r.handle[0] && !h) { fprintf(stderr, "bench: engine %s: %s failed\n", engine, r.open); return 2; }

@@ -15,7 +15,7 @@
 #define DLLM_MAXL DLLM_MAX_LEN            /* longest row */
 #define DLLM_MAXP (DLLM_MAXL + 32)        /* rope table rows: positions 0 .. MAXP - 1 */
 #define DLLM_MAXLAYERS 64
-#define DLLM_MAXT 16                      /* worker threads per handle, the caller included (DLLM_THREADS) */
+#define DLLM_MAXT 16                      /* worker threads per handle, the caller included (dllm_open_threads) */
 #define DLLM_SLICES 8                     /* vocabulary slices of the head: fixed, so no result depends on threads */
 
 typedef struct {
@@ -56,10 +56,10 @@ struct dllm_model {
   void *map; size_t map_bytes;            /* the weights file, mapped read-only */
   float *ws; size_t ws_floats;            /* the arena: one allocation, reused by every call */
   size_t gen_off;                         /* generate's state: the arena after denoise's */
-  dllm_pool pool;                         /* worker threads (dllm_open starts them) */
+  dllm_pool pool;                         /* worker threads (dllm_open_threads starts them) */
 };
 
-int dllm_pool_start(dllm_model *m);
+int dllm_pool_start(dllm_model *m, int threads);
 void dllm_pool_stop(dllm_model *m);
 void dllm_pool_active(dllm_model *m, int on);
 void dllm_par(dllm_model *m, long n, dllm_task_fn fn, void *ctx);

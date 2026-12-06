@@ -96,10 +96,56 @@ def _jsonl(p: Path) -> list:
     return [json.loads(l) for l in p.read_text().splitlines() if l.strip()]
 
 
-def _model(lib, symbol, weights):
+def _model(lib, symbol, weights, threads=None):
+    """threads: None for the binding's default (workloads: what a runner would choose); evidence passes it."""
     col = "generate" if "generate" in symbol else "denoise"
     kw = {col: symbol}
-    return col, _ctypes().Model(lib, weights, **kw)
+    return col, _ctypes().Model(lib, weights, threads=threads, **kw)
+
+
+def _threads_n(line):
+    m = re.search(r"threads\s*=\s*(\d+)\s+and", line)
+    return int(m.group(1)) if m else 4
+
+
+def _golden_threads(lib, symbol, weights, ev, np):
+    """golden-threads: the named items on a handle with threads = 1, then on one with threads = N (the arena NaN
+    before every call or step); every output must have the same bits. One handle at a time (memory)."""
+    kind, line = ev["kind"].split()[0], ev["line"]
+    n = _threads_n(line)
+    col = "generate" if "generate" in symbol else "denoise"
+    items = _named(_jsonl(GENS if col == "generate" else ROWS), line.split("·")[0])
+
+    def run(threads, poison):
+        _, m = _model(lib, symbol, weights, threads)
+        try:
+            if m.threads != threads:
+                raise RuntimeError(f"the library opened {m.threads} threads, not {threads} (no dllm_open_threads?)")
+            out = []
+            for it in items:
+                if col == "denoise":
+                    if poison:
+                        m.poison()
+                    out.append([np.asarray(a).view(np.uint32).copy() for a in m.denoise(it["ids"])])
+                else:
+                    P, steps, bs = len(it["prompt_ids"]), it["steps"], it["block_size"]
+                    x = np.array(it["prompt_ids"] + [m.mask_id] * it["max_new_tokens"], np.int32)
+                    at = np.full(len(x), -1, np.int32)
+                    for st in range(steps):
+                        if poison:
+                            m.poison()
+                        m.generate_canvas(x, P, steps, bs, st, st + 1, at)
+                    out.append([x, at])
+            return out
+        finally:
+            m.close()
+
+    one, many = run(1, False), run(n, True)
+    fails = [f"{it['id']}: threads = {n} differs from threads = 1 in {('top conf zl lse' if col == 'denoise' else 'x at').split()[k]}"
+             for it, a, b in zip(items, one, many) for k in range(len(a)) if not np.array_equal(a[k], b[k])]
+    print(f"     {kind}: {len(items)} {'rows' if col == 'denoise' else 'generations'} · threads 1 vs {n} (poisoned) · "
+          f"bit-identical {len(items) - len({f.split(':')[0] for f in fails})} · failures {len(fails)}")
+    return {"cases": len(items), "worst": 0.0 if fails else -math.inf, "fails": fails[:5]}
 
 
 def _named(items, line):
@@ -251,8 +297,11 @@ def _golden_generate(m, ev, np):
 
 
 def golden(lib, symbol, handle, ev, weights) -> dict:
+    """golden, golden-poisoned, pairs: on a handle with threads = 1 (dllm_open's cage); golden-threads: 1 vs N."""
     import numpy as np
-    col, m = _model(lib, symbol, weights)
+    if ev["kind"].split()[0] == "golden-threads":
+        return _golden_threads(lib, symbol, weights, ev, np)
+    col, m = _model(lib, symbol, weights, threads=1)
     try:
         return (_golden_generate if col == "generate" else _golden_denoise)(m, ev, np)
     finally:

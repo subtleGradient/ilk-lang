@@ -77,17 +77,21 @@ Blocker ID: `task-needs-attention-2026-12-06`
     not a column yet.
   - Coder weights are expected to add `layers.N.attn.bqkv.bias` to weights.toml and omit q/k norm; BD3LM's
     staircase is `denoise`'s `bs` argument (`mask` column: key block ≤ query block).
-- [ ] `task-dllm-cpu-tiers` (lane `lane/dllm-cpu`): **dllm's `denoise` and `generate` now use worker threads.**
-  This loosens the drafted `\cap` ("no syscalls, no threads"), so it is marked UNRATIFIED in `spec.ilk` and
-  `_dllm.h`. The lane went ahead because speed was the priority. What it does:
-  - `dllm_open` starts `DLLM_THREADS` workers, by default min(4, online CPUs). `DLLM_THREADS=1` restores the old
-    single-threaded behavior.
-  - Workers sleep on a condition variable between calls and spin during one. That costs one futex wake per step.
-  - Every stage is partitioned by sizes, not by thread count, so the outputs have the same bits for any count.
-    This was checked: 1, 3 and 4 threads give identical bits.
-  - Cost: the 8 vocabulary slices of the head change c99's summation order slightly, but the result stays within
-    the same tolerance.
-  - Gain on gold was only about 1.3× while other lanes loaded the machine, because the M1's P cluster shares one
-    AMX unit.
-  - To revert: set `DLLM_THREADS=1` by default, or drop `_pool.c`.
-  - Mayaz's `\cap` is untouched.
+- [ ] `task-dllm-cpu-tiers` (lane `lane/dllm-cpu`): **worker threads in dllm: decided by golf scoring (option D');
+  ratify or reject.** You answered "no opinion; do whatever works and is best by golf scoring". The coordinator
+  scored the options on Thing Golf:
+  - A, the library starts workers from an env var: about 7 badness.
+  - B, drop threads: about -4, but it gives up 1.3× on gold and about 3× on x86.
+  - C, a caller-run pool: about 4.
+  - D', chosen: about 3.
+
+  What D' means:
+  - Threads are an explicit open-time argument, `dllm_open_threads(path, n)`. `dllm_open(path)` is n = 1 and keeps
+    the original cage: no threads and no syscalls per call. The library reads no environment.
+  - Runners and bindings choose the count: `dllm_ctypes.Model(threads=None)`, then `bench`, then the engines that
+    use them. Each defaults to min(4, cores), and `DLLM_THREADS` overrides it at that level only.
+  - `\cap` of `denoise` and `generate` states the one exception: workers exist only on a handle opened with
+    n > 1, and its results must be bit-identical to n = 1.
+  - `\ev` adds `golden-threads` lines: the rows (and 2 generations) at threads = 1, then at 4 with the arena NaN
+    before every call or step, compared bit for bit. The other golden lines run at threads = 1.
+  - The text stays UNRATIFIED. To reject, drop `_pool.c` and `dllm_open_threads`.

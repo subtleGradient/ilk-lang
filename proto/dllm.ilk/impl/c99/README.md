@@ -26,9 +26,10 @@ correct, not fast.
   gate|up gemm, swiglu, down gemm into the residual. Final rmsnorm, gather the masked columns, vocab_top1.
 - **`generate.c`** runs the README schedule over `ilk_denoise`, keeping its per-block top and confidence in the
   arena after denoise's.
-- **`_pool.c`** holds the handle's worker threads (UNRATIFIED, 2026-12-06; see `denoise`'s `\cap`). `dllm_open`
-  starts `DLLM_THREADS - 1` workers, by default min(4, online CPUs) in all. `dllm_par(m, n, fn, ctx)` runs n tasks
-  on them and the caller. Tasks are claimed from one counter that packs the dispatch number, so a late worker can
+- **`_pool.c`** holds the handle's worker threads (UNRATIFIED, 2026-12-06; see `denoise`'s `\cap`).
+  `dllm_open_threads(path, n)` starts n - 1 workers; `dllm_open` is n = 1 (no threads, no syscalls per call). The
+  library reads no environment: runners and bindings pass min(4, cores), or `$DLLM_THREADS`.
+  `dllm_par(m, n, fn, ctx)` runs n tasks on them and the caller. Tasks are claimed from one counter that packs the dispatch number, so a late worker can
   only take tasks of the current dispatch. Workers spin during a denoise call and sleep on a condition variable
   between calls.
   - `denoise` cuts every stage by the sizes alone: gemm by 128 output features, attention by head, q/k norm and

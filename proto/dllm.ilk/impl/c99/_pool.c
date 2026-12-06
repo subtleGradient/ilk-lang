@@ -1,6 +1,6 @@
 /* The handle's worker threads (UNRATIFIED, 2026-12-06: dllm.ilk's \cap for denoise and generate allows them; see
-   spec.ilk). dllm_open starts n - 1 workers (DLLM_THREADS, default min(4, online CPUs); 1 = none); the calling
-   thread is worker 0. dllm_par(m, n, fn, ctx) runs fn(ctx, i, tid) for i = 0 .. n - 1 on every worker and returns
+   spec.ilk). dllm_open_threads(path, n) starts n - 1 workers (dllm_open: n = 1, none, and then nothing here makes
+   a syscall); the calling thread is worker 0. The library reads no environment: the caller chooses n. dllm_par(m, n, fn, ctx) runs fn(ctx, i, tid) for i = 0 .. n - 1 on every worker and returns
    when all n are done. Which thread runs which i varies, so a task's result must not depend on tid (tid only picks
    per-thread scratch): every partition in denoise is fixed by the sizes, so the bits never depend on the count.
    - Tasks are claimed from one 64-bit counter packing (dispatch number, n, next i): a worker that wakes late can
@@ -9,7 +9,6 @@
      a condition variable, so an idle handle costs no CPU. Waking them is one futex call per denoise. */
 #include "_prelude.h"
 #include <pthread.h>
-#include <unistd.h>
 
 static inline void relax(void)
 {
@@ -52,13 +51,10 @@ static void *worker(void *a)
   }
 }
 
-int dllm_pool_start(dllm_model *m)
+int dllm_pool_start(dllm_model *m, int threads)
 {
   dllm_pool *p = &m->pool;
-  long n = 4, cpus = sysconf(_SC_NPROCESSORS_ONLN);
-  const char *e = getenv("DLLM_THREADS");
-  if (e && *e) n = strtol(e, NULL, 10);
-  else if (cpus > 0 && cpus < n) n = cpus;
+  long n = threads;
   if (n < 1) n = 1;
   if (n > DLLM_MAXT) n = DLLM_MAXT;
   p->n = (int)n;

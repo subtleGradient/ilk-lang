@@ -74,7 +74,9 @@ void dllm_close(dllm_model *m) {
   free(m->packed); free(m->ws); free(m->rope_cos); free(m);
 }
 
-dllm_model *dllm_open(const char *path) {
+dllm_model *dllm_open(const char *path) { return dllm_open_threads(path, 1); }
+
+dllm_model *dllm_open_threads(const char *path, int threads) {
   char idx[4096];
   size_t pl = strlen(path);
   if (pl < 4 || pl + 8 > sizeof idx || strcmp(path + pl - 4, ".f32")) return NULL;
@@ -174,7 +176,7 @@ dllm_model *dllm_open(const char *path) {
       m->rope_sin[p * h2 + j] = (float)sin(ang);
     }
   }
-  dllm_pool_start(m);                     /* before the arena: its size depends on the thread count */
+  dllm_pool_start(m, threads);            /* before the arena: its size depends on the thread count */
   /* the arena: denoise's layout at the longest row, then generate's state (top and conf of one block) */
   m->gen_off = dllm_layout(m, DLLM_MAXL).end;
   m->ws_floats = m->gen_off + 2 * (size_t)DLLM_MAXL + 64;

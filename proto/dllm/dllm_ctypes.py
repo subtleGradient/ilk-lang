@@ -1,6 +1,7 @@
 """ctypes binding for libdllm (dllm.ilk's C library): the model handle and the two drivers. NumPy only.
 
-    m = Model("path/to/libdllm.so", weights_f32)            # dllm_open
+    m = Model("path/to/libdllm.so", weights_f32)            # dllm_open_threads(weights, default_threads())
+    m = Model(lib, weights_f32, threads=1)                   # no worker threads (dllm_open's cage)
     top, conf, zl, lse = m.denoise(ids, lo, hi)              # ilk_denoise (or the symbol given)
     x, at = m.generate(prompt_ids, max_new=128, steps=128, block=64)   # ilk_generate, whole or s0..s1
     m.close()
@@ -12,6 +13,7 @@ consumers use; this binding reaches the column symbols so evidence names the cel
 from __future__ import annotations
 
 import ctypes
+import os
 
 import numpy as np
 
@@ -20,12 +22,19 @@ _f32p = ctypes.POINTER(ctypes.c_float)
 _L = ctypes.c_long
 
 
+def default_threads() -> int:
+    """The thread count a caller passes when it has no opinion: $DLLM_THREADS, else min(4, cores). The library
+    itself reads no environment (dllm_open_threads takes the count explicitly)."""
+    e = os.environ.get("DLLM_THREADS", "").strip()
+    return max(1, int(e)) if e else max(1, min(4, os.cpu_count() or 1))
+
+
 def _p(a, t):
     return None if a is None else a.ctypes.data_as(t)
 
 
 class Model:
-    def __init__(self, lib, weights, denoise="ilk_denoise", generate="ilk_generate"):
+    def __init__(self, lib, weights, denoise="ilk_denoise", generate="ilk_generate", threads=None):
         self.lib = lib if isinstance(lib, ctypes.CDLL) else ctypes.CDLL(str(lib))
         L = self.lib
         L.dllm_open.restype = ctypes.c_void_p
@@ -34,7 +43,14 @@ class Model:
         L.dllm_poison.argtypes = [ctypes.c_void_p]
         L.dllm_info.restype = _L
         L.dllm_info.argtypes = [ctypes.c_void_p, ctypes.c_char_p]
-        self.h = L.dllm_open(str(weights).encode())
+        self.threads = default_threads() if threads is None else int(threads)
+        if hasattr(L, "dllm_open_threads"):
+            L.dllm_open_threads.restype = ctypes.c_void_p
+            L.dllm_open_threads.argtypes = [ctypes.c_char_p, ctypes.c_int]
+            self.h = L.dllm_open_threads(str(weights).encode(), self.threads)
+        else:                                   # a library published before dllm_open_threads: one thread
+            self.threads = 1
+            self.h = L.dllm_open(str(weights).encode())
         if not self.h:
             raise RuntimeError(f"dllm_open failed for {weights} (needs weights.toml beside it)")
         self._den = getattr(L, denoise)
