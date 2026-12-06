@@ -64,3 +64,23 @@ Blocker ID: `task-needs-attention-2026-12-06`
     not a column yet.
   - Coder weights are expected to add `layers.N.attn.bqkv.bias` to weights.toml and omit q/k norm; BD3LM's
     staircase is `denoise`'s `bs` argument (`mask` column: key block ≤ query block).
+- [ ] `task-dllm-gpu-tiers` (lane `lane/dllm-gpu`): GPU columns and drivers added to `proto/dllm.ilk/spec.ilk`,
+  all UNRATIFIED. Decisions the lane took so it could keep going:
+  - **New columns.** The tied head runs on a GPU as two passes, `vocab_part` (per chunk of 64 ids: best logit, its
+    id, the chunk's log-sum-exp) and `vocab_merge`, because a device kernel is one dispatch and vocab_top1 is one
+    sequential online pass. The sampler's device steps are `maskcols` (the block's masked positions, ascending)
+    and `commit` (the k most confident, written in rank order). All four have c99 cells and rand evidence.
+  - **Drivers** `denoise_gpu` and `generate_gpu` take a GPU handle `ag` after the model (handle kind `gpu`:
+    `dllm_gpu_open|close|poison`; engines `gpu` and `generate_gpu`). Evidence lines are denoise's and generate's.
+  - **`generate_gpu` counts masks on the host from the schedule** (the block's count at the call's canvas, less
+    min(k, n) per step), so nothing is read back mid-call. Labeled precondition in `\cap`: the model never chooses
+    the mask token at a masked position. If it ever did, c99 would treat that position as still masked and the GPU
+    would not.
+  - **agx and metal borrow the model's host panels.** The M1 commits device memory at allocation, and an agx handle
+    holding the host panels and a device copy (4.3 GB) failed to open on a loaded gold. So `dllm_gpu_open` moves
+    each layer into its own device buffer, points `m`'s layer pointers at the host-visible copy (CPU calls on `m`
+    still work) and drops the host pages. `dllm_gpu_close` copies them back. One GPU handle per model on those tiers.
+  - **ctypes binding** (`proto/dllm/dllm_ctypes.py`): `Model(..., handle={open, close, poison})`.
+  - **Build.** Any edit under impl/ changes the dllm unit, so `denoise`/`generate` (c99, CPU tiers) need
+    re-checking on each platform at the merged unit before `ilk build proto/dllm.ilk`. That includes this lane's and
+    the cpu lane's edits. c99's generate check takes about 80 min on gold.
