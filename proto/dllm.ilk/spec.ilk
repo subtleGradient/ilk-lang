@@ -9,6 +9,8 @@
 # hooks.py. Tier markers fill an 8-character field. Continuation lines start with 8 spaces.
 # EVERYTHING BELOW IS DRAFTED AND UNRATIFIED (2026-12-06, the dllm-c99 lane, while the intent holder slept). \in has
 # no quoted words of the intent holder's yet; \law was drafted from proto/dllm/ref/spec.py (the float64 oracle).
+# \bud: drafted from the c99 tier on gold (M1 Air, one core, warm, via ctypes; 2026-12-06): one step 6.3 s at
+# L = 128 and 36.7 s at L = 512, each with 64 masked positions. A faster bound tier should tighten them.
 
 @generator   opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-06 · no sampling seed (interactive)
 @source      /var/lib/shared-models/diffusion/dllm-hub/Qwen3-0.6B-diffusion-mdlm-v0.1 (Apache-2.0, bf16) ·
@@ -131,6 +133,7 @@
         pairs 12: every ordered pair of the rows with L ≤ 128 on one handle (the second checked) · tol abs 1e-3, rel 0
         rule: tol bounds |Δ top-1 logit|, |Δ logsumexp| and |Δ conf| against the oracle; top must be the oracle's
         top-1, except where the oracle's top-1 and top-2 logits are within tol and top is its top-2
+\bud    golden L128 ≤ 8000 ms · golden L512 ≤ 46000 ms
 \cap    calls the bound cells only · uses the arena made by dllm_open (sized for L ≤ 1024) · no syscalls, no
         allocation · one call at a time per handle; separate handles share nothing · reads no arena value it did
         not write in the same call (golden-poisoned, pairs) · returns -1 for bad sizes, -2 for an id out of range
