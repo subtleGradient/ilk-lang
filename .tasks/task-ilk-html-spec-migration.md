@@ -20,5 +20,7 @@ never treat stale evidence as passing for a new identity.
 
 Done when the ILK tests and `align` pass for all three packages, a focused
 `check` runs through the HTML input on an available tier, and the converted
-pages open directly from the checkout with the offline viewer. Report
-evidence and tier coverage and any remaining rechecks.
+pages open via `file://` both offline in the checkout and online from a
+standalone `.ilk` folder. Use a published viewer tag for the CDN fallback
+in the migrated specs. Report evidence and tier coverage and any
+remaining rechecks.
