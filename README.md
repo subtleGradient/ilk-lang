@@ -4,7 +4,7 @@ ILK is an experimental format and toolchain for interlinear kernel packages. A `
 
 ## Explore the prototype
 
-[Mayaz](proto/mayaz.ilk/spec.ilk) is the worked example: a text classifier with a C99 baseline, Apple M1 assembly overrides, and an Apple GPU implementation using Vulkan compute shaders.
+[Mayaz](proto/mayaz.ilk/spec.ilk) is the worked example: a text classifier with a C99 baseline, assembly overrides for the Apple M1 and M4 and for x86-64-v3 CPUs (AVX2 and FMA), and GPU implementations: Vulkan compute shaders for the M1 under Asahi Linux and for any Vulkan 1.2 GPU, and Metal on macOS.
 
 From the repository root:
 
