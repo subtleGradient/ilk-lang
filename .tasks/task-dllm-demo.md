@@ -51,3 +51,24 @@ completion and code samples, and the measured speeds.
   identically. It also reproduces all 8 golden `prompt_ids` and texts.
 - **Runner.** `proto/common.ilk/runner.sh` is the shared runner body. `bin/mayaz` and `bin/dllm` set their name,
   environment prefix, weights order and Python needs, then source it.
+
+## Status (2026-12-06 ~05:40)
+
+Built and tested:
+- `_bpe.py --verify`: 2584/2584 strings identical to `tokenizers` for both encode and decode. All 8 golden
+  `prompt_ids` reproduce.
+- `bin/mayaz` behaves the same on the shared `runner.sh`, and `ilk/routing_test.py proto/mayaz.ilk` reports 0
+  failed. `ilk align proto/dllm.ilk` passes, including its routing lint.
+- `complete --engine oracle` works end to end, both in-process and through a `serve` worker, including streamed
+  `--watch` steps ("What is 2+2?" gives `4<|im_end|>`; "Say hi" gives `Hello!`).
+- `bench` builds against the c99 library in an unofficial scratch folder laid out like `ilk build`'s (ilk's own
+  `write_build` and `engine_routes`). `bench route cpu|generate` reaches `ilk_denoise` and `ilk_generate` in
+  `libdllm.so`, and refuses `gpu`.
+
+Left:
+1. Integrate against the real library once gold has memory to spare. The c99 lane's `ilk check` is using about 4 GB,
+   and one model copy at a time is the rule. Run `bench selftest`, `bench step`, and the runner's pick with a
+   published (or scratch) folder.
+2. Run `bin/dllm complete --golden`: the 8 golden prompts, token for token. On c99 one step takes about 6.3 s
+   (L 128), so this is about 15 minutes per prompt and about 2 hours for all 8. A CPU tier will be faster.
+3. Fill the README's "Measured on gold" section, and add samples (plain, chat and code).
