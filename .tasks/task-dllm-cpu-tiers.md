@@ -39,3 +39,6 @@ at the commit that adds this note). Bound: gemm and vocab_top1 → aarch64_amx (
   re-reads every panel per 32 tokens). ~2× on dllm's shapes; a candidate to move into common.ilk later (that would
   stale Mayaz's gemm evidence, so not done here).
 - Profile, one warm step (in C): L128 0.32 s (c99 6.3 s), L512 1.26 s (c99 36.7 s).
+- Published `proto/dllm.ilk/bin/linux-aarch64-apple-amx-neon/` (commit 9237669, unit 54b495fbf40462d1).
+  Next in this lane: NEON rmsnorm/qknorm/swiglu/transpose, threads (UNRATIFIED contract change), bf16 measurement,
+  x86_64_v3 on tosh, cap, bud.
