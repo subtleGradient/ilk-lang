@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""gan: two models from different labs argue a planning question until neither has a blocking objection.
+
+    tools/gan QUESTION.md [--context FILE ...] [--rounds 3] [--effort high] [--out DIR] [--synth a|b]
+    tools/gan --text "Which hydrogen line first?" ...
+
+Inspired by quads-prep's adversarial pairs: every proposal gets an external stress test from the other side.
+
+  1. propose   Both sides answer the question blind, in parallel (no anchoring on each other).
+  2. attack    Each side attacks the other's latest plan: evidence that falsifies it, stress tests, practical
+               and stakeholder failure. Ends with VERDICT: BLOCKING or VERDICT: NO-BLOCKING-OBJECTIONS.
+  3. revise    Each side revises its own plan against the attack it received: concede, rebut, or fix.
+               Rounds 2-3 repeat until both attacks are non-blocking or --rounds is reached.
+  4. synthesize  The synthesizer (side A by default) merges both final plans into one.
+  5. audit     The other side audits the synthesis. A blocking audit gets one repair pass; whatever is still
+               contested goes to DISSENT.md instead of being papered over.
+
+Output directory (default log/YYYY/MM/YYYY-MM-DD-HHMM-gan-SLUG/): numbered turn files, FINAL.md, DISSENT.md
+(when disagreement remains), and run.json (models, timing, tokens, session IDs, verdicts per round).
+Debaters run as the read-only `gan-debater` agent (.opencode/agent/gan-debater.md): they can read the repo, search
+the web and compute, but not edit. Defaults: A = claude-agent/fable (Claude Fable 5.2), B = openai/gpt-6.2-astra;
+override with GAN_A / GAN_B (provider/model, optionally #variant). Exit: 0 converged, 3 finished with dissent,
+1 a model call failed, 2 usage.
+"""
+import argparse, concurrent.futures as cf, datetime as dt, json, os, re, subprocess, sys, time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+VERDICT = re.compile(r"VERDICT:\s*(BLOCKING|NO-BLOCKING-OBJECTIONS)", re.I)
+
+ROLES = {
+"propose": """ROLE: proposer (round 0, blind; the other side is answering the same question independently).
+Answer the question in QUESTION below with a concrete plan or decision. State assumptions, what would falsify the
+plan, the cheapest first step, and how success is checked. End with the line: VERDICT: PROPOSAL""",
+"attack": """ROLE: attacker. Below is the QUESTION and the OTHER SIDE'S current plan. Attack it, quads-prep style:
+1. Falsification: facts, files or published measurements that contradict it (check them; cite them).
+2. Stress test: what-ifs and edge cases that break it (be creative, then judge which are real).
+3. Practical and stakeholder audit: will it actually run on the available hardware and budget, and will the intent
+   holder accept it? Name unstated fears or trust objections if they would sink it.
+Rank objections as BLOCKING (the plan is wrong or unsafe to act on until fixed) or MINOR. Say what the plan gets
+right too, briefly. End with exactly one line: VERDICT: BLOCKING  or  VERDICT: NO-BLOCKING-OBJECTIONS""",
+"revise": """ROLE: reviser. Below is the QUESTION, YOUR current plan, and the OTHER SIDE'S attack on it. Produce your
+complete revised plan (it must stand alone; it replaces your previous one). Before it, a short ledger: each
+objection -> conceded / rebutted (why) / fixed (how). You may adopt the other side's ideas. End with the line:
+VERDICT: REVISED""",
+"synthesize": """ROLE: synthesizer. Below is the QUESTION and both sides' final plans plus the last attacks. Write the
+single plan both sides could act on: keep what survived attack, drop what did not, and where they still disagree,
+choose with a reason and list the disagreement under a final heading "Open disagreements". The result must stand
+alone as the deliverable. End with the line: VERDICT: SYNTHESIS""",
+"audit": """ROLE: auditor. Below is the QUESTION and the SYNTHESIS written by the other side from both plans. Audit it
+as an attacker would (falsification, stress test, practical/stakeholder audit), and also check that it did not drop
+a correct objection or misrepresent your side's plan. End with exactly one line:
+VERDICT: BLOCKING  or  VERDICT: NO-BLOCKING-OBJECTIONS""",
+"repair": """ROLE: synthesizer, repair pass. Below is the QUESTION, your SYNTHESIS, and the other side's AUDIT. Produce the
+complete corrected synthesis (it replaces the previous one). Fix what is right in the audit; for anything you still
+reject, list it under "Open disagreements" with both positions stated fairly. End with the line: VERDICT: SYNTHESIS""",
+}
+
+def slug(s): return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:48] or "question"
+
+class Gan:
+    def __init__(self, a):
+        self.a, self.out = a, Path(a.out)
+        self.sides = {"A": os.environ.get("GAN_A", "claude-agent/fable"), "B": os.environ.get("GAN_B", "openai/gpt-6.2-astra")}
+        self.short = {k: v.split("/")[-1].split("#")[0] for k, v in self.sides.items()}
+        self.run = {"question": a.question_path, "sides": self.sides, "effort": a.effort, "rounds": [], "calls": [],
+                    "started": dt.datetime.now().isoformat(timespec="seconds")}
+        self.n = 0
+
+    def save_run(self): (self.out / "run.json").write_text(json.dumps(self.run, indent=1) + "\n")
+
+    def call(self, side, role, name, sections):
+        """One debater turn. Builds the turn file, runs opencode, saves the reply, returns its text."""
+        model = self.sides[side] if "#" in self.sides[side] else f"{self.sides[side]}#{self.a.effort}"
+        body = [f"You are side {side} ({self.short[side]}); the other side is {self.short['B' if side == 'A' else 'A']}.",
+                ROLES[role], f"Repository root: {ROOT}. Run directory (read-only for you): {self.out}.",
+                "Your final message must contain your complete reply; it is saved verbatim."]
+        for title, text in sections: body.append(f"\n===== {title} =====\n{text}")
+        turn = self.out / "turns" / f"{name}.prompt.md"; turn.parent.mkdir(exist_ok=True); turn.write_text("\n\n".join(body))
+        cmd = ["opencode", "run", "--archived", "--agent", "gan-debater", "-m", model, "--format", "json",
+               "--title", f"gan {self.out.name} {name}", "-f", str(turn),
+               "Follow the instructions in the attached turn file exactly."]
+        t0 = time.time(); text, sid, tok = "", None, {"input": 0, "output": 0, "reasoning": 0}
+        for attempt in (1, 2):
+            p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=self.a.timeout)
+            msgs = {}
+            for line in p.stdout.splitlines():
+                try: ev = json.loads(line)
+                except ValueError: continue
+                sid = ev.get("sessionID", sid); part = ev.get("part", {})
+                if ev.get("type") == "text": msgs.setdefault(part.get("messageID"), []).append(part.get("text", ""))
+                if ev.get("type") == "step_finish":
+                    for k in tok: tok[k] += (part.get("tokens") or {}).get(k, 0) or 0
+            if msgs: text = "".join(list(msgs.values())[-1]).strip()
+            if p.returncode == 0 and text: break
+        rec = {"name": name, "side": side, "model": model, "role": role, "session": sid, "seconds": round(time.time() - t0),
+               "tokens": tok, "rc": p.returncode}
+        self.run["calls"].append(rec); self.save_run()
+        if not text:
+            (self.out / f"{name}.error.txt").write_text(p.stdout[-4000:] + "\n--- stderr\n" + p.stderr[-4000:])
+            raise RuntimeError(f"{name}: no reply from {model} (rc {p.returncode}); see {name}.error.txt")
+        (self.out / f"{name}.md").write_text(f"<!-- {model} · {role} · {sid} · {rec['seconds']} s -->\n\n{text}\n")
+        print(f"  {name}: {self.short[side]} {role} {rec['seconds']} s", flush=True)
+        return text
+
+    def both(self, jobs):
+        with cf.ThreadPoolExecutor(2) as ex: return list(ex.map(lambda j: self.call(*j), jobs))
+
+    def go(self):
+        q = [("QUESTION", self.a.question)] + [(f"CONTEXT FILE {c}", Path(c).read_text()) for c in self.a.context]
+        print(f"gan: {self.out}  A={self.sides['A']}  B={self.sides['B']}  effort={self.a.effort}", flush=True)
+        plan = dict(zip("AB", self.both([(s, "propose", f"00-{self.short[s]}-proposal", q) for s in "AB"])))
+        attacks, converged = {}, False
+        for r in range(1, self.a.rounds + 1):
+            att = self.both([(s, "attack", f"{r:02d}a-{self.short[s]}-attacks-{self.short[o]}", q + [("OTHER SIDE'S PLAN", plan[o])])
+                             for s, o in (("A", "B"), ("B", "A"))])
+            attacks = {"B": att[0], "A": att[1]}  # attacks[X] = the attack on X's plan
+            v = {s: (VERDICT.findall(attacks[s]) or ["BLOCKING"])[-1].upper() for s in "AB"}
+            self.run["rounds"].append({"round": r, "verdict_on": v}); self.save_run()
+            print(f"  round {r}: on A {v['A']}, on B {v['B']}", flush=True)
+            if all(x == "NO-BLOCKING-OBJECTIONS" for x in v.values()): converged = True; break
+            new = self.both([(s, "revise", f"{r:02d}b-{self.short[s]}-revision",
+                              q + [("YOUR PLAN", plan[s]), ("OTHER SIDE'S ATTACK ON YOUR PLAN", attacks[s])]) for s in "AB"])
+            plan = dict(zip("AB", new))
+        S = self.a.synth.upper(); O = "B" if S == "A" else "A"
+        final = self.call(S, "synthesize", "90-synthesis", q + [(f"PLAN A ({self.short['A']})", plan["A"]), (f"PLAN B ({self.short['B']})", plan["B"]),
+                          ("LAST ATTACK ON A", attacks.get("A", "")), ("LAST ATTACK ON B", attacks.get("B", ""))])
+        audit = self.call(O, "audit", "91-audit", q + [("SYNTHESIS", final)])
+        ok = (VERDICT.findall(audit) or ["BLOCKING"])[-1].upper() == "NO-BLOCKING-OBJECTIONS"
+        if not ok:
+            final = self.call(S, "repair", "92-repair", q + [("SYNTHESIS", final), ("AUDIT", audit)])
+            audit = self.call(O, "audit", "93-audit", q + [("SYNTHESIS", final)])
+            ok = (VERDICT.findall(audit) or ["BLOCKING"])[-1].upper() == "NO-BLOCKING-OBJECTIONS"
+        head = (f"# GAN result: {self.a.title}\n\nSides: A = {self.sides['A']}, B = {self.sides['B']} (effort {self.a.effort}). "
+                f"Rounds: {len(self.run['rounds'])}; plans {'converged' if converged else 'did not converge'}; "
+                f"final audit by {self.short[O]}: {'no blocking objections' if ok else 'BLOCKING (see DISSENT.md)'}.\n\n")
+        (self.out / "FINAL.md").write_text(head + final + "\n")
+        if not ok: (self.out / "DISSENT.md").write_text(f"# Unresolved audit objections ({self.short[O]})\n\n{audit}\n")
+        self.run.update(converged=converged, final_audit_ok=ok, finished=dt.datetime.now().isoformat(timespec="seconds"))
+        self.save_run(); print(f"gan: {'ok' if ok else 'dissent'} -> {self.out / 'FINAL.md'}", flush=True)
+        return 0 if ok else 3
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("question", nargs="?", help="Markdown file holding the question")
+    p.add_argument("--text", help="the question as a string instead of a file")
+    p.add_argument("--context", action="append", default=[], help="file to include verbatim (repeatable); debaters can also read the repo")
+    p.add_argument("--rounds", type=int, default=3); p.add_argument("--effort", default="high", choices=["low", "medium", "high", "xhigh", "max"])
+    p.add_argument("--synth", default="a", choices=["a", "b", "A", "B"]); p.add_argument("--out")
+    p.add_argument("--timeout", type=int, default=3600, help="seconds per model call")
+    a = p.parse_args()
+    if bool(a.question) == bool(a.text): p.error("give exactly one of QUESTION or --text")
+    a.question_path = a.question
+    a.question = Path(a.question).read_text() if a.question else a.text
+    a.title = (re.search(r"^#\s+(.+)$", a.question, re.M) or re.match(r"(.{1,60})", a.question.strip())).group(1).strip()
+    now = dt.datetime.now()
+    a.out = a.out or str(ROOT / f"log/{now:%Y/%m/%Y-%m-%d-%H%M}-gan-{slug(a.title)}")
+    Path(a.out).mkdir(parents=True, exist_ok=True); (Path(a.out) / "question.md").write_text(a.question + "\n")
+    try: return Gan(a).go()
+    except (RuntimeError, subprocess.TimeoutExpired) as e: print(f"gan: {e}", file=sys.stderr); return 1
+
+if __name__ == "__main__": sys.exit(main())

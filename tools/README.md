@@ -71,3 +71,12 @@ GOLD_SLOT_GPU=1 GOLD_SLOT_ETA="~2 min" tools/gold-slot ...   # GPU-heavy (agx, v
   `~/.config/omarchy/plugins`, so it is proposed in needs-attention and not installed.
 - **System-wide cgroup or GPU limits** and **quiet hours** need system configuration or the user's schedule, so
   they are not used. The per-job user scope gives most of the benefit without them.
+
+## Hard decisions: `tools/gan`
+
+`tools/gan QUESTION.md [--context FILE ...] [--effort high] [--rounds 3]` runs an adversarial planning debate:
+Claude Fable 5.2 (`claude-agent/fable`) and GPT-6.2 Astra (`openai/gpt-6.2-astra`) answer blind, attack each other's
+plans, revise until neither has a blocking objection, then one synthesizes and the other audits. Results go to
+`log/YYYY/MM/...-gan-SLUG/` (`FINAL.md`, `DISSENT.md` if disagreement remains, `run.json`). Debaters run as the
+read-only `gan-debater` agent (`.opencode/agent/`). Override the sides with `GAN_A`/`GAN_B`. It calls hosted models
+only, so it doesn't load any machine. See `tools/gan --help`.

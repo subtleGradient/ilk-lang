@@ -2,7 +2,7 @@
 id: task-nuclear-forward-coverage
 level: low
 status: pending
-blocked_by: ["task-nuclear-pilot-nucleus"]
+blocked_by: ["task-nuclear-pilot-nucleus", "task-nuclear-worker-pool"]
 ---
 
 # Test what generalizes beyond the calibration cases
