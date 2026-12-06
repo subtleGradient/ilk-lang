@@ -1,0 +1,248 @@
+{
+ "torch": "2.15.0+cu132",
+ "transformers": "4.57.6",
+ "numpy": "2.5.5",
+ "threads": 4,
+ "model": "coder",
+ "modeling": "model dir modeling_qwen2.py (A2DQwen2LMHeadModel)",
+ "chat": {
+  "chat_prompt_matches_template": true,
+  "mask_token_id": 151665,
+  "mask_id_matches": true
+ },
+ "mask": {
+  "mask_type": "Tensor",
+  "mask_shape": [
+   1,
+   1,
+   14,
+   14
+  ],
+  "mask_all_zero": true,
+  "same_mask_every_layer": true,
+  "pos0_change_when_last_changes": 6.366479873657227,
+  "causal_control_pos0_change": 0.0
+ },
+ "fp32_max_abs_dlogit": 0.00018959834104048667,
+ "fp32_rows": [
+  {
+   "id": "prose-32",
+   "L": 32,
+   "masked": 1,
+   "max_abs_dlogit": 4.3944761725533965e-05,
+   "top1_same": true
+  },
+  {
+   "id": "prose-64",
+   "L": 64,
+   "masked": 8,
+   "max_abs_dlogit": 6.93436462189112e-05,
+   "top1_same": true
+  },
+  {
+   "id": "gen-128",
+   "L": 128,
+   "masked": 64,
+   "max_abs_dlogit": 5.406019659526251e-05,
+   "top1_same": true
+  },
+  {
+   "id": "chat-tail",
+   "L": 65,
+   "masked": 37,
+   "max_abs_dlogit": 3.026879548662098e-05,
+   "top1_same": true
+  },
+  {
+   "id": "code-200",
+   "L": 200,
+   "masked": 5,
+   "max_abs_dlogit": 4.486915011803205e-05,
+   "top1_same": true
+  },
+  {
+   "id": "license-256",
+   "L": 256,
+   "masked": 16,
+   "max_abs_dlogit": 4.1188211266529606e-05,
+   "top1_same": true
+  },
+  {
+   "id": "license-512",
+   "L": 512,
+   "masked": 32,
+   "max_abs_dlogit": 0.00012935454294016324,
+   "top1_same": true
+  },
+  {
+   "id": "license-1024",
+   "L": 1024,
+   "masked": 64,
+   "max_abs_dlogit": 0.00018959834104048667,
+   "top1_same": true
+  }
+ ],
+ "fp32_gens": [
+  {
+   "id": "code-python",
+   "match": true,
+   "first_diff": null
+  },
+  {
+   "id": "code-c",
+   "match": true,
+   "first_diff": null
+  },
+  {
+   "id": "fn-body-py",
+   "match": true,
+   "first_diff": null
+  },
+  {
+   "id": "fn-body-js",
+   "match": true,
+   "first_diff": null
+  },
+  {
+   "id": "next-lines-py",
+   "match": true,
+   "first_diff": null
+  },
+  {
+   "id": "next-lines-c",
+   "match": true,
+   "first_diff": null
+  },
+  {
+   "id": "chat-bfs",
+   "match": true,
+   "first_diff": null
+  },
+  {
+   "id": "chat-pytest",
+   "match": true,
+   "first_diff": null
+  },
+  {
+   "id": "chat-fn-body-py",
+   "match": true,
+   "first_diff": null
+  },
+  {
+   "id": "chat-next-lines-py",
+   "match": true,
+   "first_diff": null
+  }
+ ],
+ "f64_max_abs_dlogit": 2.5579538487363607e-13,
+ "f64_rows": [
+  {
+   "id": "prose-32",
+   "L": 32,
+   "masked": 1,
+   "max_abs_dlogit": 1.1324274851176597e-13,
+   "top1_same": true
+  },
+  {
+   "id": "prose-64",
+   "L": 64,
+   "masked": 8,
+   "max_abs_dlogit": 1.0302869668521453e-13,
+   "top1_same": true
+  },
+  {
+   "id": "gen-128",
+   "L": 128,
+   "masked": 64,
+   "max_abs_dlogit": 8.615330671091215e-14,
+   "top1_same": true
+  },
+  {
+   "id": "chat-tail",
+   "L": 65,
+   "masked": 37,
+   "max_abs_dlogit": 4.618527782440651e-14,
+   "top1_same": true
+  },
+  {
+   "id": "code-200",
+   "L": 200,
+   "masked": 5,
+   "max_abs_dlogit": 9.514611321037592e-14,
+   "top1_same": true
+  },
+  {
+   "id": "license-256",
+   "L": 256,
+   "masked": 16,
+   "max_abs_dlogit": 8.58202398035246e-14,
+   "top1_same": true
+  },
+  {
+   "id": "license-512",
+   "L": 512,
+   "masked": 32,
+   "max_abs_dlogit": 1.509903313490213e-13,
+   "top1_same": true
+  },
+  {
+   "id": "license-1024",
+   "L": 1024,
+   "masked": 64,
+   "max_abs_dlogit": 2.5579538487363607e-13,
+   "top1_same": true
+  }
+ ],
+ "f64_gens": [
+  {
+   "id": "code-python",
+   "match": true,
+   "first_diff": null
+  },
+  {
+   "id": "code-c",
+   "match": true,
+   "first_diff": null
+  },
+  {
+   "id": "fn-body-py",
+   "match": true,
+   "first_diff": null
+  },
+  {
+   "id": "fn-body-js",
+   "match": true,
+   "first_diff": null
+  },
+  {
+   "id": "next-lines-py",
+   "match": true,
+   "first_diff": null
+  },
+  {
+   "id": "next-lines-c",
+   "match": true,
+   "first_diff": null
+  },
+  {
+   "id": "chat-bfs",
+   "match": true,
+   "first_diff": null
+  },
+  {
+   "id": "chat-pytest",
+   "match": true,
+   "first_diff": null
+  },
+  {
+   "id": "chat-fn-body-py",
+   "match": true,
+   "first_diff": null
+  },
+  {
+   "id": "chat-next-lines-py",
+   "match": true,
+   "first_diff": null
+  }
+ ]
+}
