@@ -325,7 +325,9 @@ def seeded_noise(seed: int):
 #   nothing and are skipped here, no forward pass, no noise). Each step encodes ONLY the block rows, at their
 #   positions, reading the cached prefix K/V plus the block itself (mask rows T0..T1 of the full staircase); then
 #   the MDLM step rule: x0 = argmax (or Gumbel), confidence, commit the k most confident still-masked positions
-#   (ties: lower position first). Stopping at <|im_end|> (stop=):
+#   (ties: lower position first). Stopping at <|im_end|> (stop=; references disagree, AGENTS.md "When references
+#   disagree": the rule here is the dllm framework's, _refs/dllm rev ca17675 dllm/core/samplers/bd3lm.py:431-434;
+#   the model card README rev 60f77bb, generate() L220-223, breaks mid-block and is kept only for comparison):
 #     "block"  (default) after the block is fully denoised, stop if it holds <|im_end|>: the dllm framework's
 #              BD3LMSampler rule ("per-sequence EOS stopping (after finishing denoising the block)");
 #     "readme" the README's rule: after EACH step, stop if the block holds <|im_end|> (`finished |= ...; break`),
@@ -338,6 +340,13 @@ def seeded_noise(seed: int):
 # The prefix K/V is NOT the same as a staircase pass over the whole canvas when the prompt ends mid-block: then the
 # prompt's tail shares a block id with the new block, but its cached K/V were computed before the block existed, so
 # the tail never reads the block. cache="none" makes that explicit on the full canvas (rows < T0 lose columns >= T0).
+# Kept deliberately (references disagree): training (_refs/dllm rev ca17675, trainers/bd3lm.py) would encode the tail
+# inside the noisy block, and the framework sampler (samplers/bd3lm.py:234-246) avoids the case by left-padding the
+# prompt to a block boundary. Neither is the README, which is the only reference with a verbatim torch cross-check
+# here; the effect is at most bs - 1 prompt tokens that do not read the first new block, and the outputs are good.
+# Also unlike the framework: its per-step counts are round(n0 / (spb - j)) from the block's INITIAL mask count
+# (samplers/utils.py:28-39, linear alpha), which over-commits late steps and ends blocks early; the README's even
+# split (num_transfer_tokens) is used here, the one that makes `steps` the number of denoising steps.
 #
 # cache modes (all must give the same tokens; logits agree to float64 rounding):
 #   "readme"       re-encode the whole prefix at every block start, as the README does (O(T^2) per block);

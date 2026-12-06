@@ -1,7 +1,9 @@
 /* BD3LM (Qwen3-0.6B block diffusion): the finished-block K/V cache and the README's block schedule, for the
    portable tier. The oracle is proto/dllm/ref/spec.py (bd3lm_generate, BlockCache, bd3lm_block_logits).
 
-   denoise with bs > 0 and the cache on: rows [0, lo) are the prefix, rows [lo, L) the block. The prefix's K/V come
+   denoise with bs > 0 and the cache on: rows [0, lo) are the prefix, rows [lo, L) the block. The prefix never
+   reads the block, even a prompt tail sharing its physical block: the model card README's cache (rev 60f77bb),
+   kept on purpose and noted in proto/dllm/ref/spec.py (the framework left-pads instead; training would not cut). The prefix's K/V come
    from the cache: the longest reusable part is kept and the rest encoded once (reading the cache), then only the
    block's rows are encoded, reading the cached K/V and themselves. The result equals the uncached denoise (a full
    row whose rows before lo never read rows from lo on), to float32 rounding; the evidence checks both.
@@ -227,7 +229,11 @@ long dllm_bd3lm_denoise(dllm_model *m, const int32_t *ids, int32_t *top, float *
    (the first one may be shorter), steps per block spb = ceil(steps / ceil((L - P) / bs)), a block of cur rows runs
    min(cur, spb) steps committing base + (i < rem) each (base, rem = divmod(cur, spb)). Steps are numbered over the
    whole generation, so s0 .. s1 can resume or watch it. A block starts only if no earlier generated block holds
-   <|im_end|> (the framework's stop rule): after that every step is a no-op and the masks stay. Each step is one
+   <|im_end|>: after that every step is a no-op and the masks stay. This is the dllm framework's stop rule (_refs/dllm
+   rev ca17675, samplers/bd3lm.py:431-434), not the model card README's (rev 60f77bb, generate() L220-223), which
+   stops after the first step that commits <|im_end|> and so returns a block of masks for short answers ("What is
+   the capital of France?" -> 27 masks + <|im_end|>, golden chat-short-readme-stop; the oracle keeps it as
+   stop="readme" for comparison only). Each step is one
    denoise over x[0, T1) with lo = T0 (the block), bs > 0. */
 long dllm_bd3lm_steps(long L, long P, long steps, long bs)
 {

@@ -88,6 +88,11 @@ of `ref/spec.py` follows the model README:
     only the finished block, plus any prompt tail that shares that block, reading the cache.
   - `"readme"` re-encodes the whole prefix at every block.
   - `"none"` encodes the cut canvas at every step.
+- **References disagree** (AGENTS.md rule): the stop rule follows the framework (`_refs/dllm` rev ca17675,
+  `samplers/bd3lm.py:431-434`), not the model card README (rev 60f77bb, `generate()` L220-223); the prefix cache
+  follows the README (the framework left-pads prompts to a block boundary instead, `samplers/bd3lm.py:234-246`); the
+  per-step counts follow the README's even split, not the framework's `round(n0 / (spb - j))` from the initial mask
+  count (`samplers/utils.py:28-39`), which over-commits late steps. Reasons at the code in `ref/spec.py`.
 - **`stop`.** The README stops after the first step that leaves `<|im_end|>` in the block. The model commits
   `<|im_end|>` at the block's last slot first, so short answers come back as masks: `chat-short-readme-stop` is 27
   masks and then `<|im_end|>`. The default `stop="block"` is the dllm framework `BD3LMSampler`'s rule: finish the

@@ -129,7 +129,8 @@
         top = -1 and conf = -1. bs = 0 lets every token see every other; bs > 0 is BD3LM's block step: rows
         [0, lo) are the prefix and see the blocks up to their own (q // bs ≤ p // bs) but never a row from lo
         on, even one in their own block (the README encodes the prefix before the block exists); rows from lo
-        see every row whose block is at most theirs. With the handle's kv_cache on, the prefix's K/V come from
+        see every row whose block is at most theirs (the model card README's cache, rev 60f77bb; kept rather
+        than the framework's left padding, see proto/dllm/ref/spec.py). With the handle's kv_cache on, the prefix's K/V come from
         the finished-block cache and only the rows from lo are encoded; the result is the same
 \law    top, conf, zl, lse = the float64 oracle proto/dllm/ref/spec.py (logits_at, softmax_stats) at the masked
         positions of golden/rows.jsonl; for bs > 0 (BD3LM weights), bd3lm_block_logits at the masked positions
@@ -165,7 +166,9 @@
         A handle opened on BD3LM weights (block_diffusion) runs the BD3LM README schedule instead: physical blocks
         of bs (the first fills the prompt's last block), ceil(steps / ceil((L - P) / bs)) steps per block, each a
         denoise of x[0, T1) with lo = T0 (the block) and bs, so the finished blocks come from the K/V cache; after
-        a block that holds <|im_end|> the generation stops and the rest of x stays masked
+        a block that holds <|im_end|> the generation stops and the rest of x stays masked (the dllm framework's
+        rule, _refs/dllm rev ca17675 samplers/bd3lm.py:431-434; the model card README's generate(), rev 60f77bb
+        L220-223, stops mid-block at the first <|im_end|> and returns masks for short answers, so it is not used)
 \law    x[P:L] = the oracle's tokens (proto/dllm/ref/spec.py generate) for golden/generations.jsonl, and for BD3LM
         (bd3lm_generate, stop "block") for golden/bd3lm/generations.jsonl, the masks after a stop kept. Near-tie rule:
         a divergence is accepted only at a step whose oracle conf_margin is below the \ev line's bound (the cell
