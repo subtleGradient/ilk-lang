@@ -1,0 +1,49 @@
+{
+  "counts": "3558/908; 33/30/28/13",
+  "files": {
+    "log/2026/12/2026-12-06-astrapair-gan-radius-wide/FINAL.md": "4c7b02b3e92b65a62052fedb1030e56f06475242486efda80a84f9e0a4a91e63",
+    "nuclear/atlas/charge-radii/census.py": "559e975e416273b25d201ae00130fb51eba1a841d73a2dd878d0934cd52599ab",
+    "nuclear/atlas/charge-radii/charge_radii.csv": "683d028dae93235376ddf7a345f736561ee7c0dba070091912c034bdf740eee6",
+    "nuclear/atlas/charge-radii/compare.py": "a8cddd2b2cbd4002d8a9c06f114141a30d2e48a43ab5ae7b6277191882e0219f",
+    "nuclear/atlas/charge-radii/coverage.csv": "6b55b1a74b49a7d0ba6fbce431c095e1ada842e5a9546c334219587eaeae1b28",
+    "nuclear/atlas/charge-radii/decision.md": "ecab7a536e0aa5240503066b1f759935fdc70b318e375e3c7f452265fa19e67f",
+    "nuclear/atlas/charge-radii/fixtures.py": "7371e77cf6412adc6889f8683d6287d6bd0da1b899a09c30eecee807c01ca09c",
+    "nuclear/atlas/charge-radii/freeze.py": "d55685ebbce08261841923061921385130f0c70390b64842f25ea7a7aa11a75f",
+    "nuclear/atlas/charge-radii/plots.py": "0c5c00413fa18c0f7d01a2a306d4c10c7ce18650327fe02be62e43fd4f33a19c",
+    "nuclear/atlas/charge-radii/protocol.md": "52fa748a14ee98873c61608eab0226a509a37574d892d3f9908fd85e553e1e04",
+    "nuclear/atlas/charge-radii/upstream-radius-variants.csv": "d6a3f7db724572f6a27ed03bb12b09e3652521fff6c2ac3ae22a35ee3a9917c3",
+    "nuclear/atlas/ground-states.csv": "c942d8c12143c3454fc7f84e731ae28b9561646903fe8e60643f3d0f47227135",
+    "nuclear/atlas/upstream/observations.csv": "89eab0c0d12ded0f84ad0b93054af7e7437ef856df48bc4bff81dc0993a0e103",
+    "nuclear/upstream/replay/cb149d3/cake/trefoil_00_build_step12_bank.out": "d1a11c5f11833dc9380950fa71736428c4540fa0de9c132be5b607b5bc4ad071",
+    "nuclear/upstream/replay/cb149d3/cake/trefoil_00_build_step12_bank.receipt.txt": "9fd0301921b8fde0130518c3990737698e33f0d6158354ef640617c0526913de",
+    "nuclear/upstream/replay/cb149d3/cake/trefoil_01_part1_hadron_and_static_suite.out": "7ed54707e4f5db11adfc78946ec374e8da7418a3204615ecb7f7ca0fc3f6bfe9",
+    "nuclear/upstream/replay/cb149d3/cake/trefoil_01_part1_hadron_and_static_suite.receipt.txt": "e78e9a886be46c3ae78624a5d2ace6ac9955e4f944c4238f81f8db2be6d4d3c8",
+    "nuclear/upstream/replay/cb149d3/cake/trefoil_03_part2_fewbody_quantum_a1_to_a5.out": "5be4843c5d5fde4fea1863de1399b2d9e13181e358339e5d1ce43d2accb815d9",
+    "nuclear/upstream/replay/cb149d3/cake/trefoil_03_part2_fewbody_quantum_a1_to_a5.receipt.txt": "c5f3f767e2e121bb9584b141a0fba201469efa82287302b841264a49e850fd9e",
+    "nuclear/upstream/replay/cb149d3/cake/trefoil_04_part2_quantum_gcm_z3_to_z7.out": "dbc71d91a0e219e2376cf3371d74e93b5e6a62e64f25b17362efba506ae1cccc",
+    "nuclear/upstream/replay/cb149d3/cake/trefoil_04_part2_quantum_gcm_z3_to_z7.receipt.txt": "3d1403f7bc2941a3954ed8c7244b442b8ffab2dadf1b5ffbb512c039311cf868",
+    "repos/asymmetric-tensor/Nuclear Geometry/trefoil_00_build_step12_bank.py": "ab554c72c8e4728187c83c03c342c331822bdc17851225acc9600f297a986b5f",
+    "repos/asymmetric-tensor/Nuclear Geometry/trefoil_01_part1_hadron_and_static_suite.py": "d5a0761088abe17581c13d42398a50de2557b8405518cef5bf5ed27525474062",
+    "repos/asymmetric-tensor/Nuclear Geometry/trefoil_03_part2_fewbody_quantum_a1_to_a5.py": "6cdebff4e825d0caae28c0acb7830b6dbe7b209b3e99e884c962ec2b550fdd6a",
+    "repos/asymmetric-tensor/Nuclear Geometry/trefoil_04_part2_quantum_gcm_z3_to_z7.py": "7ab92882d445889ce1db83bb1d7c76150ce3b5f1567a0c0ede73b90f80543709"
+  },
+  "fixtures": [
+    "sign and crossing zero",
+    "bins",
+    "quantiles",
+    "same-line distinct model fields",
+    "nearest print bound",
+    "visible fit exclusion",
+    "missing, unit, state, proxy exclusion"
+  ],
+  "host": "tosh",
+  "manifest_sha256": "ba88c837324288236424f8d4730cddb9aa571a38c778c4a2febb81c00588074f",
+  "python": "3.14.10",
+  "revision": "c4a269c01ee17a429d5d16a8a418b3b6bb48374d",
+  "scoring": [
+    "python3",
+    "nuclear/atlas/charge-radii/compare.py",
+    "score"
+  ],
+  "utc": "2026-12-06T23:11:11.360087+00:00"
+}
