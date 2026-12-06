@@ -128,5 +128,7 @@ Test (33 held-out people, 528 windows; scored once per arm; 95% CIs by bootstrap
     transient); steady RSS is 175 MB vs 172 MB.
   - decide() p50 is 57 ms for both (merged weights add no per-decision cost).
   - The adapter moves golden logits by up to 9.6, so it is task-specific. The base stays the default.
+- **Reproducibility:** a full rerun on tosh (`--tag rerun`) produced a byte-identical `lora.npz` (sha256
+  `1f2c6c19…a4ad4`) and the same valid history and test metrics.
 - **Shipping:** the dataset has no license. The adapter is kept on tosh with its base identity recorded and is
   not committed (needs-attention-2026-12-06).

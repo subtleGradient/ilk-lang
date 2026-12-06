@@ -25,8 +25,8 @@ python -I proto/adapters/aop/run.py run golden proto/refs/mayaz-src/src --epochs
 python -I proto/adapters/aop/entry_check.py run run/adapter-lora 64                        # through mayaz_ctypes
 ```
 
-`run/windows.jsonl` must hash to `windows_sha256` in `results/split_manifest.json`. Training is seeded; CUDA
-kernels are not bit-deterministic, so a rerun moves the numbers slightly (see the task's evidence).
+`run/windows.jsonl` must hash to `windows_sha256` in `results/split_manifest.json`. Training is seeded; a rerun on the
+same host (GTX 1080, torch 2.14.1+cu126) gave a byte-identical `lora.npz`. Other GPUs or torch versions may differ slightly.
 
 ## Use
 
