@@ -1,0 +1,100 @@
+# Coronagraph sky for "near-instant feedback that a native cell satisfies its Mayaz law".
+# Quick run: one controller doing separated passes (not isolated). Stars = the obvious approaches;
+# glimpses = the observer passes. Run: python3 .agents/skills/coronagraph/scripts/darkness.py <this file>
+category = "ways to get near-instant feedback that a native ILK cell satisfies its spec.ilk law"
+
+[[slices]]
+id = "S1"
+razor = "unit of reuse"
+heads = "a whole cell or test"
+tails = "a fragment of the domain, or the output bits"
+
+[[slices]]
+id = "S2"
+razor = "what the key hashes"
+heads = "the inputs (sources, flags)"
+tails = "the behaviour (outputs)"
+
+[[slices]]
+id = "S3"
+razor = "reference"
+heads = "recomputed by each check"
+tails = "computed once, shared or persisted"
+
+[[slices]]
+id = "S4"
+razor = "when it runs"
+heads = "after the edit, on demand"
+tails = "before or during the edit, speculatively"
+
+[[slices]]
+id = "S5"
+razor = "domain"
+heads = "the same inputs every time"
+tails = "inputs chosen from history or from the edit"
+
+[[slices]]
+id = "S6"
+razor = "verdict"
+heads = "pass or fail"
+tails = "graded, partial, or with stated confidence"
+
+[[slices]]
+id = "S7"
+razor = "execution"
+heads = "runs the binary"
+tails = "no execution (proof, static analysis)"
+
+[[slices]]
+id = "S8"
+razor = "machines"
+heads = "this host"
+tails = "other hosts or the fleet"
+
+[[slices]]
+id = "S9"
+razor = "checker"
+heads = "trusted as is"
+tails = "itself checked (mutants, planted faults)"
+
+[[slices]]
+id = "S10"
+razor = "tiers"
+heads = "each tier checked alone against the law"
+tails = "tiers checked against each other"
+
+[stars]
+"status quo: ilk check reruns every cell"      = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H" }
+"Bazel/Nix content-hash cache of cells"        = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H" }
+"remote cache shared by hosts"                 = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H" }
+"thread/process pool over chunks"              = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H" }
+"move the comparison into C / SIMD"            = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H" }
+"exhaustive sweep on the GPU"                  = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H" }
+"QuickCheck random sampling"                   = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "T", S6 = "T", S7 = "H", S8 = "H", S9 = "H", S10 = "H" }
+"edge-case / boundary sampling"                = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "H", S9 = "H", S10 = "H" }
+"watch mode: run tests affected by the edit"   = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H" }
+"Gappa/FPTaylor/Flocq error-bound proof"       = { S1 = "H", S2 = "H", S3 = "T", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "H", S9 = "H", S10 = "H" }
+"Sollya/RLIBM certified polynomial bound"      = { S1 = "H", S2 = "H", S3 = "T", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "H", S9 = "H", S10 = "H" }
+"Bend/BendTT law proof"                        = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "H", S9 = "H", S10 = "H" }
+"translation validation of the compiled cell"  = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "H", S9 = "T", S10 = "T" }
+"golden-output regression diff"                = { S1 = "H", S2 = "T", S3 = "T", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H" }
+"differential test against another impl"       = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "T" }
+"mutation testing of the evidence lines"       = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "H", S9 = "T", S10 = "H" }
+"precomputed reference lookup table"           = { S1 = "H", S2 = "H", S3 = "T", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H" }
+"profile the checker, drop numpy temporaries"  = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H" }
+"CI sharding across runners"                   = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H" }
+"statistical confidence bound from samples"    = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "H", S9 = "H", S10 = "H" }
+
+[glimpses]
+"Output-digest memo (prototyped: lawfast sweep)"        = { S1 = "T", S2 = "T", S3 = "T", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "T" }
+"Near-miss witness replay (prototyped: lawfast quick)"   = { S1 = "T", S2 = "T", S3 = "H", S4 = "H", S5 = "T", S6 = "T", S7 = "H", S8 = "H", S9 = "H", S10 = "H" }
+"One reference, every tier (prototyped)"                 = { S1 = "T", S2 = "H", S3 = "T", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "T" }
+"Keystroke sweeper: sweep while typing, cancel on edit"  = { S1 = "T", S2 = "T", S3 = "T", S4 = "T", S5 = "T", S6 = "T", S7 = "H", S8 = "H", S9 = "H", S10 = "H" }
+"Equivalence certificate: identical bits = same evidence" = { S1 = "H", S2 = "T", S3 = "T", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "T" }
+"Envelope atlas: per-x accepted [lo,hi] bit interval"    = { S1 = "T", S2 = "T", S3 = "T", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H" }
+"Planted-fault canary in every quick run"                = { S1 = "T", S2 = "H", S3 = "H", S4 = "H", S5 = "T", S6 = "T", S7 = "H", S8 = "H", S9 = "T", S10 = "H" }
+"Monotone-segment proof + endpoint sweep"                = { S1 = "T", S2 = "T", S3 = "T", S4 = "H", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H" }
+"Edit-diff domain: rerun floats whose code path changed" = { S1 = "T", S2 = "H", S3 = "H", S4 = "H", S5 = "T", S6 = "T", S7 = "T", S8 = "H", S9 = "H", S10 = "H" }
+"Guard-band reference in C, numpy only at the edge"      = { S1 = "T", S2 = "H", S3 = "T", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H" }
+"Fleet idle sweep: tosh/M4 fill memo chunks overnight"   = { S1 = "T", S2 = "T", S3 = "T", S4 = "T", S5 = "H", S6 = "T", S7 = "H", S8 = "T", S9 = "H", S10 = "T" }
+"Law-text diff: only tolerance tightened, rejudge stored errors" = { S1 = "T", S2 = "T", S3 = "T", S4 = "H", S5 = "T", S6 = "H", S7 = "T", S8 = "H", S9 = "H", S10 = "H" }
