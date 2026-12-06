@@ -1,0 +1,91 @@
++ export TMPDIR=/tmp/tmpwhko0quf/2/fortran.sUcPxy3y HOME=/tmp/tmpwhko0quf/2/fortran.sUcPxy3y LC_ALL=C SOURCE_DATE_EPOCH=1 ZERO_AR_DATE=1
++ TMPDIR=/tmp/tmpwhko0quf/2/fortran.sUcPxy3y
++ HOME=/tmp/tmpwhko0quf/2/fortran.sUcPxy3y
++ LC_ALL=C
++ SOURCE_DATE_EPOCH=1
++ ZERO_AR_DATE=1
++ case $(uname -sm) in
+++ uname -sm
++ hashcmd=(shasum -a 256)
++ . /Users/lila/ilk-lanes/av-pow-90d4-cake/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/cake.sh
+++ fc=/nix/store/zy51mpwg8z2xflsn18a2n5s3fh1cc267-gfortran-16.2.0/bin/gfortran
++++ /nix/store/zy51mpwg8z2xflsn18a2n5s3fh1cc267-gfortran-16.2.0/bin/gfortran -print-prog-name=f951
+++ front=/nix/store/zy51mpwg8z2xflsn18a2n5s3fh1cc267-gfortran-16.2.0/libexec/gcc/arm64-apple-darwin/16.2.0/f951
+++ cc=/usr/bin/clang
++++ xcrun --show-sdk-path
+++ export SDKROOT=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk
+++ SDKROOT=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk
+++ prefix=()
+++ mpfr=/nix/store/kdi9q602pw91xw6kqr1bb2a19cysx449-mpfr-4.2.2-dev/include
+++ gmp=/nix/store/6yynffqby3ldiks7rbaki0l6myxvnb1k-gmp-with-cxx-6.3.0-dev/include
+++ includes=(-I"$mpfr" -I"$gmp")
+++ libs=(/nix/store/scd8wybixid48wgj4wmry0m8n2lckh3l-mpfr-4.2.2/lib/libmpfr.6.dylib /nix/store/lqvnlskh76m97xz81fz4mxh0ajcbhiqv-gmp-with-cxx-6.3.0/lib/libgmp.10.dylib)
+++ shasum -a 256 -c
+/nix/store/kdi9q602pw91xw6kqr1bb2a19cysx449-mpfr-4.2.2-dev/include/mpfr.h: OK
+/nix/store/6yynffqby3ldiks7rbaki0l6myxvnb1k-gmp-with-cxx-6.3.0-dev/include/gmp.h: OK
+++ link=(-dynamiclib -Wl,-undefined,error)
++ curl -q --proto =https -fsSL https://www.phy.anl.gov/theory/research/av18/av18pot.f -o av18pot.f
++ echo '5afca12695a8899b58f88144b209ce0cacc624b58dc674d7579ecce9f2cc9675  av18pot.f'
++ shasum -a 256 -c -
+av18pot.f: OK
+++ wc -c
++ [[    19939 -eq 19939 ]]
++ /nix/store/zy51mpwg8z2xflsn18a2n5s3fh1cc267-gfortran-16.2.0/bin/gfortran --version
+GNU Fortran (GCC) 16.2.0
+Copyright (C) 2026 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
++ /usr/bin/clang --version
+Apple clang version 21.0.0 (clang-2100.3.34.2)
+Target: arm64-apple-darwin27.0.0
+Thread model: posix
+InstalledDir: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin
++ shasum -a 256 /nix/store/zy51mpwg8z2xflsn18a2n5s3fh1cc267-gfortran-16.2.0/bin/gfortran /nix/store/zy51mpwg8z2xflsn18a2n5s3fh1cc267-gfortran-16.2.0/libexec/gcc/arm64-apple-darwin/16.2.0/f951 /usr/bin/clang /nix/store/scd8wybixid48wgj4wmry0m8n2lckh3l-mpfr-4.2.2/lib/libmpfr.6.dylib /nix/store/lqvnlskh76m97xz81fz4mxh0ajcbhiqv-gmp-with-cxx-6.3.0/lib/libgmp.10.dylib /Users/lila/ilk-lanes/av-pow-90d4-cake/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/build.sh /Users/lila/ilk-lanes/av-pow-90d4-cake/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/cake.sh /Users/lila/ilk-lanes/av-pow-90d4-cake/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/tosh.sh /Users/lila/ilk-lanes/av-pow-90d4-cake/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/sanity.c /Users/lila/ilk-lanes/av-pow-90d4-cake/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/shim.c /Users/lila/ilk-lanes/av-pow-90d4-cake/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/abi.f90 /Users/lila/ilk-lanes/av-pow-90d4-cake/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/audit.py
+9d87f76ef0b93b899bb106332d1031eb6fbf04fed5a682773270967369daf187  /nix/store/zy51mpwg8z2xflsn18a2n5s3fh1cc267-gfortran-16.2.0/bin/gfortran
+ea48d446eab668c4321dee2025d36a4b33fb57c36acc1cb6abfc313449a6bd1f  /nix/store/zy51mpwg8z2xflsn18a2n5s3fh1cc267-gfortran-16.2.0/libexec/gcc/arm64-apple-darwin/16.2.0/f951
+34129c71a01a74f7f3b2443521519b2e5447553fa187f5fcafaaf8c42cc192e2  /usr/bin/clang
+abff983097080b6240c0b0fb40a61c1766f482e078515f9bebd7ed38e305f663  /nix/store/scd8wybixid48wgj4wmry0m8n2lckh3l-mpfr-4.2.2/lib/libmpfr.6.dylib
+f6d207ffcdb84699ed39866c9cad69de51aa7404f126cdd238445b9e6c51939a  /nix/store/lqvnlskh76m97xz81fz4mxh0ajcbhiqv-gmp-with-cxx-6.3.0/lib/libgmp.10.dylib
+118ae14b8baf61e161fb6c6ef8606ef566e0c82bbbd2947f215021448eec492f  /Users/lila/ilk-lanes/av-pow-90d4-cake/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/build.sh
+c14ee50f9c5f8db05dbdf67935a63a4d5e5115418b21c8ea14105eafd4f5133d  /Users/lila/ilk-lanes/av-pow-90d4-cake/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/cake.sh
+77ba1f96e2719c33680e5ae489b99e75e8f9b6dfb96f3eb16b7d4a6a956c1a9b  /Users/lila/ilk-lanes/av-pow-90d4-cake/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/tosh.sh
+575f34ead3b7b50461313473c5bad86bfbd8c6988dd77089e68f53a09cbc7584  /Users/lila/ilk-lanes/av-pow-90d4-cake/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/sanity.c
+cafd31acdc6d88fb9b0c21f31b64c8ee274e3ab6b952610074b21b9317cc9630  /Users/lila/ilk-lanes/av-pow-90d4-cake/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/shim.c
+e8448344f00f5c38703bbe5817fbee16c3e183dfa5af8b7a45d9616f78ffd67d  /Users/lila/ilk-lanes/av-pow-90d4-cake/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/abi.f90
+0dc3f866099f6d97fdbb1cb4706e1af07fc3bbf970a00dfebba3afceebf777e8  /Users/lila/ilk-lanes/av-pow-90d4-cake/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/audit.py
++ flags=(-std=legacy -fdefault-real-8 -fdefault-double-8 -fno-fast-math -ffp-contract=off -shared -fPIC)
++ /nix/store/zy51mpwg8z2xflsn18a2n5s3fh1cc267-gfortran-16.2.0/bin/gfortran -std=legacy -fdefault-real-8 -fdefault-double-8 -fno-fast-math -ffp-contract=off -shared -fPIC -v -c av18pot.f -o av.o
++ /nix/store/zy51mpwg8z2xflsn18a2n5s3fh1cc267-gfortran-16.2.0/bin/gfortran -std=legacy -fdefault-real-8 -fdefault-double-8 -fno-fast-math -ffp-contract=off -shared -fPIC -v -c /Users/lila/ilk-lanes/av-pow-90d4-cake/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/abi.f90 -o abi.o
++ python3 /Users/lila/ilk-lanes/av-pow-90d4-cake/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/audit.py object
++ wrappers=()
++ IFS=
++ read -r flag
++ wrappers+=("$flag")
++ IFS=
++ read -r flag
++ wrappers+=("$flag")
++ IFS=
++ read -r flag
++ wrappers+=("$flag")
++ IFS=
++ read -r flag
++ /usr/bin/clang -std=c11 -fPIC -fno-builtin -fno-fast-math -ffp-contract=off -I/nix/store/kdi9q602pw91xw6kqr1bb2a19cysx449-mpfr-4.2.2-dev/include -I/nix/store/6yynffqby3ldiks7rbaki0l6myxvnb1k-gmp-with-cxx-6.3.0-dev/include -DWRAP___powidf2 -DWRAP_exp -DWRAP_log -c /Users/lila/ilk-lanes/av-pow-90d4-cake/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/shim.c -o shim.o
++ /usr/bin/clang -v -dynamiclib -Wl,-undefined,error av.o abi.o shim.o /nix/store/scd8wybixid48wgj4wmry0m8n2lckh3l-mpfr-4.2.2/lib/libmpfr.6.dylib /nix/store/lqvnlskh76m97xz81fz4mxh0ajcbhiqv-gmp-with-cxx-6.3.0/lib/libgmp.10.dylib -o av18.so
+++ uname
++ [[ Darwin == Darwin ]]
+++ xcrun --find ld
++ linker=/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld
+++ xcrun --find clang
++ ccbin=/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang
++ shasum -a 256 /nix/store/zy51mpwg8z2xflsn18a2n5s3fh1cc267-gfortran-16.2.0/bin/gfortran /nix/store/zy51mpwg8z2xflsn18a2n5s3fh1cc267-gfortran-16.2.0/libexec/gcc/arm64-apple-darwin/16.2.0/f951 /usr/bin/clang /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld /nix/store/scd8wybixid48wgj4wmry0m8n2lckh3l-mpfr-4.2.2/lib/libmpfr.6.dylib /nix/store/lqvnlskh76m97xz81fz4mxh0ajcbhiqv-gmp-with-cxx-6.3.0/lib/libgmp.10.dylib
++ python3 /Users/lila/ilk-lanes/av-pow-90d4-cake/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/audit.py linked /nix/store/scd8wybixid48wgj4wmry0m8n2lckh3l-mpfr-4.2.2/lib/libmpfr.6.dylib /nix/store/lqvnlskh76m97xz81fz4mxh0ajcbhiqv-gmp-with-cxx-6.3.0/lib/libgmp.10.dylib
++ shasum -a 256 av.o abi.o shim.o av18.so
+5c9b36c83b6127cfa8601142c0fef3dbc4d9eb5aad000eb52977e1692622030a  av.o
+8df847ec2b0af37ccfd9f145f080da27cf7a12c1e05df7635d38eb8b55911bef  abi.o
+3f8293c48e2b5900214bedd72a62cb939c99144f661875025ce0c6312ab37d74  shim.o
+af1fa1352c5112ab8661f6faa9899cf275c2eeaca82578b74d78859ee952831e  av18.so
++ /usr/bin/clang -std=c11 -fno-builtin /Users/lila/ilk-lanes/av-pow-90d4-cake/nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/sanity.c shim.o /nix/store/scd8wybixid48wgj4wmry0m8n2lckh3l-mpfr-4.2.2/lib/libmpfr.6.dylib /nix/store/lqvnlskh76m97xz81fz4mxh0ajcbhiqv-gmp-with-cxx-6.3.0/lib/libgmp.10.dylib -o sanity
++ ./sanity
++ python3 -c 'import ctypes, sys; sys.exit(ctypes.CDLL("./av18.so").dbd_abi_ok() != 1)'
++ touch COMPLETE

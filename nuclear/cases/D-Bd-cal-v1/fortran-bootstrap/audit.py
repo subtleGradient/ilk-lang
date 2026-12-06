@@ -7,7 +7,7 @@ import subprocess
 import sys
 
 darwin = platform.system() == "Darwin"
-math = {"exp", "log", "sqrt", "acos"}
+math = {"exp", "log", "sqrt", "acos", "__powidf2"}
 
 
 def listing(name, *cmd):
@@ -42,7 +42,7 @@ if sys.argv[1] == "object":
     wrappers = math & undef
     unknown = undef - wrappers - {"_GLOBAL_OFFSET_TABLE_", "__stack_chk_fail", "__stack_chk_guard"}
     require(not unknown, f"unreviewed imports: {sorted(unknown)}")
-    require({"exp", "log"} <= wrappers, "expected scalar exp and log calls")
+    require({"exp", "log", "__powidf2"} <= wrappers, "expected scalar exp/log/powi calls")
     asm = listing("av.disassembly", *(["otool", "-tvV"] if darwin else ["objdump", "-dr"]), "av.o")
     require(not any(re.search(r"\b(?:vfn?m(?:add|sub)\w*|fn?m(?:add|sub)|fml[as])\b", line)
                     for line in asm), "fused operation in Fortran object")
@@ -55,7 +55,8 @@ else:
     require(expected <= local, "shim not locally bound")
     undef = names(listing("image.undefined", "nm", "-u", "av18.so"))
     require(not (math & {s.split("@")[0] for s in undef}), "libm call remains")
-    require({"mpfr_" + s for s in expected} <= undef, "missing MPFR imports")
+    operations = (expected - {"__powidf2"}) | {"sqr", "mul", "ui_div"}
+    require({"mpfr_" + s for s in operations} <= undef, "missing MPFR imports")
     deps = listing("image.linkage", *(["otool", "-L"] if darwin else ["ldd"]), "av18.so")
     paths = [Path(word) for line in deps for word in line.split() if word.startswith("/")]
     # GMP may be indirect. Audit MPFR's dependency listing as well.

@@ -8,7 +8,7 @@ echo "scratch: $out"
 cd "$out"
 exec >build.log 2>&1
 set -x
-export TMPDIR=$PWD HOME=$PWD LC_ALL=C
+export TMPDIR=$PWD HOME=$PWD LC_ALL=C SOURCE_DATE_EPOCH=1 ZERO_AR_DATE=1
 case $(uname -sm) in
   'Linux x86_64') hashcmd=(sha256sum); . "$src/tosh.sh";;
   'Darwin arm64') hashcmd=(shasum -a 256); . "$src/cake.sh";;
@@ -28,7 +28,15 @@ wrappers=()
 while IFS= read -r flag; do wrappers+=("$flag"); done <wrap.flags
 "$cc" -std=c11 -fPIC -fno-builtin -fno-fast-math -ffp-contract=off "${includes[@]}" \
     "${wrappers[@]}" -c "$src/shim.c" -o shim.o
-"$cc" "${link[@]}" av.o abi.o shim.o "${libs[@]}" -o av18.so
+"$cc" -v "${link[@]}" av.o abi.o shim.o "${libs[@]}" -o av18.so 2>link-driver.log
+if [[ $(uname) == Darwin ]]; then
+    linker=$(xcrun --find ld)
+    ccbin=$(xcrun --find clang)
+else
+    linker=$(command -v "$("$cc" -print-prog-name=ld)")
+    ccbin=$("$cc" -print-prog-name=cc1)
+fi
+"${hashcmd[@]}" "$fc" "$front" "$cc" "$ccbin" "$linker" "${libs[@]}" > toolchain.sha256
 python3 "$src/audit.py" linked "${libs[@]}"
 "${hashcmd[@]}" av.o abi.o shim.o av18.so
 "$cc" -std=c11 -fno-builtin "$src/sanity.c" shim.o "${libs[@]}" -o sanity
