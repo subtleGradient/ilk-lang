@@ -1,7 +1,7 @@
 ---
 id: task-nuclear-ilk-gas
 level: low
-status: pending
+status: in-progress
 blocked_by: ["task-nuclear-working-rule", "task-nuclear-solution-standard"]
 ---
 
