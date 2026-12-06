@@ -124,12 +124,14 @@ def _manifest(folder: Path) -> dict:
 
 
 def routes(folder: Path, engine: str) -> dict:
-    """-> {"denoise": (tier, lib path, driver, handle), "generate": (...) or None} for the demo's engine name."""
+    """-> {"denoise": (tier, lib path, driver, handle, handle calls), "generate": (...) or None} for the demo's engine
+    name; handle calls are {"open", "close", "poison"} (the manifest's symbols) for a device engine, else None."""
     eng = _manifest(folder).get("engine", {})
     if engine not in eng:
         raise ValueError(f"{folder.name}: no engine {engine!r} (it routes: {', '.join(eng) or 'none'})")
     gen = "generate" if engine == "cpu" else f"generate_{engine}"
-    pick = lambda r: (r["tier"], folder / r["lib"], r["driver"], r.get("handle", ""))  # noqa: E731
+    pick = lambda r: (r["tier"], folder / r["lib"], r["driver"], r.get("handle", ""),  # noqa: E731
+                      {k: r[k] for k in ("open", "close", "poison")} if r.get("handle") else None)
     return {"denoise": pick(eng[engine]), "generate": pick(eng[gen]) if gen in eng else None}
 # ---- END ROUTING RESOLVER
 
@@ -160,12 +162,11 @@ class Native:
         self.folder = platform_dir()
         r = routes(self.folder, engine)
         den, gen = r["denoise"], r["generate"]
-        if den[3] or (gen and gen[3]):
-            raise NotImplementedError(f"engine {engine} takes a device handle; the demo opens CPU engines only so far")
         if gen and gen[1] != den[1]:
             raise NotImplementedError(f"engine {engine}: denoise and generate in different libraries")
         self.weights = dllm_paths.weights_file(weights)
-        self.m = dllm_ctypes.Model(den[1], self.weights, denoise=den[2], generate=gen[2] if gen else "ilk_generate")
+        self.m = dllm_ctypes.Model(den[1], self.weights, denoise=den[2], generate=gen[2] if gen else "ilk_generate",
+                                   handle=den[4])          # a device engine opens its handle from the model
         self.has_generate = gen is not None
         self.engine, self.tier = engine, den[0]
         self.label = f"{engine} on {den[0]} ({self.folder.name})"

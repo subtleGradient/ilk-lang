@@ -35,12 +35,38 @@ poison = ""
 selftest = "cpu"
 tol = 0.0
 
+[engine.gpu]
+column = "denoise_gpu"
+driver = "ilk_denoise_gpu"
+tier = "agx"
+lib = "libdllm_agx.gpu.so"
+handle = "gpu"
+open = "dllm_gpu_open"
+close = "dllm_gpu_close"
+poison = "dllm_gpu_poison"
+selftest = "gpu"
+tol = 0.001
+
+[engine.generate_gpu]
+column = "generate_gpu"
+driver = "ilk_generate_gpu"
+tier = "agx"
+lib = "libdllm_agx.gpu.so"
+handle = "gpu"
+open = "dllm_gpu_open"
+close = "dllm_gpu_close"
+poison = "dllm_gpu_poison"
+selftest = "gpu"
+tol = 0.0
+
 [provenance]
-unit = "b3ac4810c03b42a6"
-binding = "gemm=aarch64_amx softmax=aarch64 colscale=aarch64 expneg=aarch64 rope_heads=c99 rmsnorm=aarch64 qknorm=aarch64 addbias=c99 transpose=aarch64 mask=c99 swiglu=aarch64 embed=c99 rope_gather=c99 gather=c99 vocab_top1=aarch64_amx denoise=c99 generate=c99"
-built = "2026-12-06 11:06"
+unit = "1d3731eaf3a07850"
+binding = "gemm=aarch64_amx softmax=aarch64 colscale=aarch64 expneg=aarch64 rope_heads=c99 rmsnorm=aarch64 qknorm=aarch64 addbias=c99 transpose=aarch64 mask=c99 swiglu=aarch64 embed=c99 rope_gather=c99 gather=c99 vocab_top1=aarch64_amx vocab_part=c99 vocab_merge=c99 maskcols=c99 commit=c99 denoise=c99 generate=c99 denoise_gpu=agx generate_gpu=agx"
+built = "2026-12-06 13:54"
 gcc = "gcc (GCC) 16.1.1 20260430"
 glslc = "2026.4"
 
 [sha256]
-"libdllm.so" = "e0cdd5dac38b45fb587394b1c3d1c5da10ac5613ad42cecbf01875cf1fad4dc5"
+"libdllm.so" = "848f44d962fc611f709274e0517abe2f9cd81413478700e0d838393630b2fb95"
+"libdllm_agx.gpu.so" = "49d1801cab6ee5595ea437967bbc816f67897e0ea9400f7648881bf8b10471e2"
+bench = "5f6539d0f8a17bc3c42254e01ba22ec4d5b7cd02382d7ec1fef2bfa3a6e1c0eb"
