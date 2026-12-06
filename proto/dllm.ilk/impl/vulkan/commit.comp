@@ -1,0 +1,28 @@
+// commit: the vulkan tier (plain fp32, no subgroup operations: the agx tier runs the same source). The contract is in
+// ../../spec.ilk; the dispatch grid is in commit.c. The push constants `pc` are generated from the signature.
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#include "ilk_commit.glsl"
+#include "_prelude.glsl"
+layout(local_size_x = 64, local_size_y = 1, local_size_z = 1) in;
+// one workgroup: every choice's rank (more confident, or as confident at a lower j), then one invocation writes
+// ranks 0 .. min(k, n) - 1 in order (a later write to the same position wins). pre: n ≤ 1024, conf not NaN
+
+shared int sel[1024];
+
+void main() {
+  const int t = int(gl_LocalInvocationID.x), kk = min(pc.k, pc.n);
+  for (int j = t; j < pc.n; j += 64) {
+    const float cj = pc.conf.v[j];
+    int rank = 0;
+    for (int i = 0; i < pc.n; i++) { const float ci = pc.conf.v[i]; rank += ci > cj || (ci == cj && i < j) ? 1 : 0; }
+    if (rank < kk) sel[rank] = j;
+  }
+  barrier();
+  if (t != 0) return;
+  for (int r = 0; r < kk; r++) {
+    const int j = sel[r], p = pc.cols.v[j];
+    pc.x.v[p] = pc.top.v[j];
+    pc.at.v[p] = pc.step;
+  }
+}

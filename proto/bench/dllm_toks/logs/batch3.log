@@ -1,0 +1,19 @@
+== Sun Dec  6 01:08:59 PM EST 2026  13:08:59 up  2:08,  1 user,  load average: 8.11, 8.29, 8.33
+last-layer pruning: bit-identical on 8/8 golden rows (top, conf, zl, lse)
+one-division swiglu: bit-identical on 8/8 golden rows (top, conf, zl, lse)
+both: bit-identical on 8/8 golden rows (top, conf, zl, lse)
+L=291 (threads 1, load 6.0->4.5, 9 interleaved rounds, thread CPU time):
+   shipped                median   752.4 ms   min   533.2   ratio to shipped 1.000
+   last-layer pruning     median   740.2 ms   min   513.5   ratio to shipped 0.984
+   one-division swiglu    median   740.8 ms   min   701.8   ratio to shipped 0.985
+   both trims             median   751.3 ms   min   503.7   ratio to shipped 0.999
+   cache: refresh step    median   892.6 ms   min   812.9   ratio to shipped 1.186
+   cache: cached step     median   224.7 ms   min   186.1   ratio to shipped 0.299
+L=163 (threads 1, load 4.3->3.5, 9 interleaved rounds, thread CPU time):
+   shipped                median   449.7 ms   min   446.2   ratio to shipped 1.000
+   last-layer pruning     median   447.0 ms   min   437.1   ratio to shipped 0.994
+   one-division swiglu    median   451.1 ms   min   442.4   ratio to shipped 1.003
+   both trims             median   447.0 ms   min   436.3   ratio to shipped 0.994
+   cache: refresh step    median   589.5 ms   min   575.7   ratio to shipped 1.311
+   cache: cached step     median   218.0 ms   min   208.2   ratio to shipped 0.485
+== Sun Dec  6 01:10:50 PM EST 2026  13:10:50 up  2:10,  1 user,  load average: 3.54, 6.70, 7.75

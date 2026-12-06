@@ -1,0 +1,53 @@
+// vocab_part: the vulkan tier (plain fp32, no subgroup operations: the agx tier runs the same source). The contract is in
+// ../../spec.ilk; the dispatch grid is in vocab_part.c. The push constants `pc` are generated from the signature.
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#include "ilk_vocab_part.glsl"
+#include "_prelude.glsl"
+layout(local_size_x = 256, local_size_y = 1, local_size_z = 1) in;
+// One chunk of 64 ids (gl_WorkGroupID.x) by 64 columns (gl_WorkGroupID.y) per workgroup: 4 ids x 4 columns per
+// invocation, D in steps of 16 through shared memory (E's rows are read 16 floats at a time). Then one invocation
+// per column scans the chunk's 64 logits in id order: the best (the first, so the lowest id, among equal ones),
+// then Σ exp(z - best) in id order (deterministic). pre: C = 64.
+shared float se[16][68];
+shared float sh[16][68];
+shared float sz[64][65];
+
+void main() {
+  const int t = int(gl_LocalInvocationID.x), tx = t & 15, ty = t >> 4;
+  const int v0 = int(gl_WorkGroupID.x) * 64, c0 = int(gl_WorkGroupID.y) * 64;
+  vec4 a0 = vec4(0.0), a1 = vec4(0.0), a2 = vec4(0.0), a3 = vec4(0.0);   // a<i>: id v0 + 4 ty + i, columns 4 tx ..
+  for (int k0 = 0; k0 < pc.D; k0 += 16) {
+    for (int r = 0; r < 4; r++) {
+      const int e = t + 256 * r, row = e >> 4, kk = e & 15, cc = e & 63, kh = e >> 6;
+      se[kk][row] = v0 + row < pc.V && k0 + kk < pc.D ? pc.E.v[(v0 + row) * pc.D + k0 + kk] : 0.0;
+      sh[kh][cc] = c0 + cc < pc.n && k0 + kh < pc.D ? pc.h.v[(k0 + kh) * pc.ld + c0 + cc] : 0.0;
+    }
+    barrier();
+    for (int kk = 0; kk < 16; kk++) {
+      const vec4 b = vec4(sh[kk][4 * tx], sh[kk][4 * tx + 1], sh[kk][4 * tx + 2], sh[kk][4 * tx + 3]);
+      a0 += se[kk][4 * ty] * b;
+      a1 += se[kk][4 * ty + 1] * b;
+      a2 += se[kk][4 * ty + 2] * b;
+      a3 += se[kk][4 * ty + 3] * b;
+    }
+    barrier();
+  }
+  for (int j = 0; j < 4; j++) {
+    sz[4 * ty][4 * tx + j] = a0[j];
+    sz[4 * ty + 1][4 * tx + j] = a1[j];
+    sz[4 * ty + 2][4 * tx + j] = a2[j];
+    sz[4 * ty + 3][4 * tx + j] = a3[j];
+  }
+  barrier();
+  const int c = c0 + t, nr = min(64, pc.V - v0);
+  if (t >= 64 || c >= pc.n) return;
+  float mx = sz[0][t];
+  int arg = 0;
+  for (int r = 1; r < nr; r++) if (sz[r][t] > mx) { mx = sz[r][t]; arg = r; }
+  float s = 0.0;
+  for (int r = 0; r < nr; r++) s += exp_neg(sz[r][t] - mx);
+  pc.pz.v[int(gl_WorkGroupID.x) * pc.ld + c] = mx;
+  pc.pi.v[int(gl_WorkGroupID.x) * pc.ld + c] = v0 + arg;
+  pc.ls.v[int(gl_WorkGroupID.x) * pc.ld + c] = log(s);
+}

@@ -1,0 +1,32 @@
+ 11:39:58 up 39 min,  1 user,  load average: 5.40, 4.08, 3.83
+[0;93m2026-12-06 11:40:04.251663240 [W:onnxruntime:Default, device_discovery.cc:455 GetNpuDevices] Failed to detect devices under "/sys/class/accel/accel0": device_discovery.cc:41 ReadFileContents Failed to open file: "/sys/class/accel/accel0/device/vendor"[m
+L291: one step, L=291, 64 masked · denoise 636038.2 µs per call (in C)
+   gemm         aarch64_amx 3584 calls  408904.5 µs   64.3%
+   vocab_top1   aarch64_amx    8 calls   82915.8 µs   13.0%
+   swiglu       aarch64  280 calls   59587.4 µs    9.4%
+   softmax      aarch64  448 calls   26587.6 µs    4.2%
+   rmsnorm      aarch64  570 calls   17543.9 µs    2.8%
+   rope_heads   c99     672 calls   14309.5 µs    2.2%
+   qknorm       aarch64  672 calls   13575.8 µs    2.1%
+   transpose    aarch64  224 calls    9580.5 µs    1.5%
+   colscale     aarch64  448 calls    1940.8 µs    0.3%
+   embed        c99       1 calls     448.1 µs    0.1%
+   mask         c99       1 calls      60.2 µs    0.0%
+   rope_gather  c99       1 calls      55.6 µs    0.0%
+   gather       c99       1 calls      26.2 µs    0.0%
+   (driver)                           502.2 µs    0.1%
+L128: one step, L=128, 64 masked · denoise 287013.5 µs per call (in C)
+   gemm         aarch64_amx 3584 calls  162859.1 µs   56.7%
+   vocab_top1   aarch64_amx    8 calls   83102.3 µs   29.0%
+   swiglu       aarch64  112 calls   11239.9 µs    3.9%
+   rmsnorm      aarch64  228 calls    9138.6 µs    3.2%
+   rope_heads   c99     672 calls    6196.3 µs    2.2%
+   softmax      aarch64  448 calls    4849.5 µs    1.7%
+   qknorm       aarch64  672 calls    4400.5 µs    1.5%
+   transpose    aarch64  224 calls    3743.8 µs    1.3%
+   colscale     aarch64  448 calls     873.3 µs    0.3%
+   embed        c99       1 calls     103.9 µs    0.0%
+   gather       c99       1 calls      58.0 µs    0.0%
+   rope_gather  c99       1 calls      12.9 µs    0.0%
+   (driver)                           435.4 µs    0.2%
+ 11:40:19 up 39 min,  1 user,  load average: 5.09, 4.10, 3.84

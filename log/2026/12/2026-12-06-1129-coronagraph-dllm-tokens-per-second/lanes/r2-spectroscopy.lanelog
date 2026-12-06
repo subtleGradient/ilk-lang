@@ -1,0 +1,4 @@
+/home/tom/Work/tries/2026-12-05-assembly-code-wt/dllm-toks/log/2026/12/2026-12-06-1129-coronagraph-dllm-tokens-per-second/06-decay-r2.md
+
+Round 2 sorted 52 glimpses: 33 satellites, 15 halos, 3 hot pixels, 0 ghosts, 1 candidate (Horizon Constant, which keeps the golden tokens bit-exact), and no stacks. 19 glimpses re-found round-1 ideas (flagged ECHO). I added one new slice, S18 "commit selection", to `sky-r2.toml` and wrote the darkness report to `04-mask-r2-glimpses.md`.
+exit 0

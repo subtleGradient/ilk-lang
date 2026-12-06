@@ -1,0 +1,19 @@
+// transpose: the vulkan tier (plain fp32, no subgroup operations: the agx tier runs the same source). The contract is in
+// ../../spec.ilk; the dispatch grid is in transpose.c. The push constants `pc` are generated from the signature.
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#include "ilk_transpose.glsl"
+#include "_prelude.glsl"
+layout(local_size_x = 32, local_size_y = 8, local_size_z = 1) in;
+// 32 x 32 tiles through shared memory: reads along x's rows, writes along y's
+shared float t[32][33];
+
+void main() {
+  const int tx = int(gl_LocalInvocationID.x), ty = int(gl_LocalInvocationID.y);
+  const int c0 = int(gl_WorkGroupID.x) * 32, r0 = int(gl_WorkGroupID.y) * 32;
+  for (int k = ty; k < 32; k += 8)
+    if (r0 + k < pc.R && c0 + tx < pc.C) t[k][tx] = pc.x.v[(r0 + k) * pc.ldx + c0 + tx];
+  barrier();
+  for (int k = ty; k < 32; k += 8)
+    if (c0 + k < pc.C && r0 + tx < pc.R) pc.y.v[(c0 + k) * pc.ldy + r0 + tx] = t[tx][k];
+}

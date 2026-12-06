@@ -1,0 +1,7 @@
+The sky is written and `darkness.py` validates it with no errors: 77 stars across 16 slices, no star with 3 or more `?`, and `[glimpses]` empty.
+
+- `/home/tom/Work/tries/2026-12-05-assembly-code-wt/dllm-toks/log/2026/12/2026-12-06-1129-coronagraph-dllm-tokens-per-second/03-slices.md`
+- `/home/tom/Work/tries/2026-12-05-assembly-code-wt/dllm-toks/log/2026/12/2026-12-06-1129-coronagraph-dllm-tokens-per-second/sky.toml`
+
+Every "of course" item became a slice. `darkness.py` found S4 (output fidelity) crowded on tails, so I swapped it: heads is now "output tokens may change". I left out #78–80 because they are printed filter examples, not stars of this category. Four `?` placements remain: #20 (S3, S4), #11 (S4) and #26 (S11).
+exit 0
