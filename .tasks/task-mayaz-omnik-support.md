@@ -7,10 +7,11 @@ blocked_by: []
 
 # Add Mayaz CPU and GPU support on `omnik`
 
-SSH inventory on 2026-12-06: Omarchy 4.6.0, x86-64 Linux
-`7.2.11-arch1-1`, Ryzen 7 8840U (8 cores / 16 threads), and integrated
+SSH inventory rechecked after the 2026-12-06 update: Omarchy 4.6.0, x86-64
+Linux `7.3.6-arch1-2`, Ryzen 7 8840U (8 cores / 16 threads), and integrated
 Radeon 780M. The CPU exposes AVX2, FMA, and AVX-512. The GPU uses `amdgpu`
-and Mesa RADV 26.3.1. `vulkaninfo` reports Vulkan 1.4.363, compute queues,
+and Mesa RADV 26.3.1 (`26.3.1-arch1.3` in the driver report).
+`vulkaninfo` reports Vulkan 1.4.363, compute queues,
 buffer device addresses, 64-bit shader integers, and a default subgroup
 size of 64. It also reports FP16 and cooperative matrices; supported matrix
 shapes and precisions need separate verification. `cc` and `glslc` are
