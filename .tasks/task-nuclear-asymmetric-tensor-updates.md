@@ -15,3 +15,20 @@ local-commit workflow.
 
 Done when the cadence, pull command, and last imported upstream revision
 are recorded and a dry run or no-change pull verifies the procedure.
+
+## Evidence (procedure verified; the recurring job still waits on the human)
+
+- Pull command: `tools/subtree-pull` (commit `9b169c8`). `--dry-run` fetches and reports without changing
+  anything. A real run does `git subtree pull --prefix=repos/asymmetric-tensor
+  https://github.com/lilalittle/asymmetric-tensor.git main --squash` as one local commit. It skips a worktree with
+  modified tracked files, aborts on conflict (exit 3), reports an unreachable upstream (exit 75), never pushes.
+  The fetched tip is kept as the local ref `refs/upstream/asymmetric-tensor/main`.
+- Dry run on gold, 2026-12-06T20:23Z: imported `cb149d3ba7d35b41749ba769be4ae56bf76b13db`; upstream `main` is
+  `d2bda8d83b861568d0b79c8ab5d3c7d25769c766`, 4 commits ahead, all dated 2026-12-06 (`Nuclear Geometry.tex`
+  rewritten: 1879 lines changed; preprint 202 lines; a new `Cavitation Mechanics.tex`; the cheat sheet). Exit 0,
+  worktree unchanged.
+- Proposed cadence: weekly (unratified). Upstream moved on the same day as the import, so a claim inventory must
+  name its revision, and a comparison between revisions is itself evidence about which numbers are stable.
+- Not done: no recurring job is installed. That needs the go-ahead in
+  `blocked-by-user/needs-attention-2026-12-06.md`. One-off pulls are run by the orchestrator at quiet points and
+  recorded here.
