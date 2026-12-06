@@ -1,0 +1,222 @@
+{
+ "torch": "2.15.0+cu132",
+ "transformers": "4.57.6",
+ "numpy": "2.5.5",
+ "threads": 4,
+ "modeling": "model dir modeling_qwen3.py (A2DQwen3LMHeadModel)",
+ "mask": {
+  "mask_type": "Tensor",
+  "mask_shape": [
+   1,
+   1,
+   14,
+   14
+  ],
+  "mask_all_zero": true,
+  "same_mask_every_layer": true,
+  "pos0_change_when_last_changes": 9.607081413269043,
+  "causal_control_pos0_change": 0.0
+ },
+ "fp32_max_abs_dlogit": 9.378695109329982e-05,
+ "fp32_rows": [
+  {
+   "id": "prose-32",
+   "L": 32,
+   "masked": 1,
+   "max_abs_dlogit": 1.7073838789016804e-05,
+   "top1_same": true
+  },
+  {
+   "id": "prose-64",
+   "L": 64,
+   "masked": 8,
+   "max_abs_dlogit": 3.318341772828859e-05,
+   "top1_same": true
+  },
+  {
+   "id": "gen-128",
+   "L": 128,
+   "masked": 64,
+   "max_abs_dlogit": 2.790387510032133e-05,
+   "top1_same": true
+  },
+  {
+   "id": "chat-tail",
+   "L": 69,
+   "masked": 37,
+   "max_abs_dlogit": 1.4961414624536928e-05,
+   "top1_same": true
+  },
+  {
+   "id": "code-200",
+   "L": 200,
+   "masked": 5,
+   "max_abs_dlogit": 3.420573973667018e-05,
+   "top1_same": true
+  },
+  {
+   "id": "license-256",
+   "L": 256,
+   "masked": 16,
+   "max_abs_dlogit": 2.494931480967466e-05,
+   "top1_same": true
+  },
+  {
+   "id": "license-512",
+   "L": 512,
+   "masked": 32,
+   "max_abs_dlogit": 4.809003472683315e-05,
+   "top1_same": true
+  },
+  {
+   "id": "license-1024",
+   "L": 1024,
+   "masked": 64,
+   "max_abs_dlogit": 9.378695109329982e-05,
+   "top1_same": true
+  }
+ ],
+ "fp32_gens": [
+  {
+   "id": "prose-short",
+   "match": true,
+   "first_diff": null
+  },
+  {
+   "id": "prose-story",
+   "match": true,
+   "first_diff": null
+  },
+  {
+   "id": "prose-explain",
+   "match": true,
+   "first_diff": null
+  },
+  {
+   "id": "prose-list",
+   "match": true,
+   "first_diff": null
+  },
+  {
+   "id": "code-python",
+   "match": true,
+   "first_diff": null
+  },
+  {
+   "id": "code-c",
+   "match": true,
+   "first_diff": null
+  },
+  {
+   "id": "chat-dfs",
+   "match": true,
+   "first_diff": null
+  },
+  {
+   "id": "chat-math",
+   "match": true,
+   "first_diff": null
+  }
+ ],
+ "f64_max_abs_dlogit": 7.993605777301127e-14,
+ "f64_rows": [
+  {
+   "id": "prose-32",
+   "L": 32,
+   "masked": 1,
+   "max_abs_dlogit": 4.707345624410664e-14,
+   "top1_same": true
+  },
+  {
+   "id": "prose-64",
+   "L": 64,
+   "masked": 8,
+   "max_abs_dlogit": 7.460698725481052e-14,
+   "top1_same": true
+  },
+  {
+   "id": "gen-128",
+   "L": 128,
+   "masked": 64,
+   "max_abs_dlogit": 5.240252676230739e-14,
+   "top1_same": true
+  },
+  {
+   "id": "chat-tail",
+   "L": 69,
+   "masked": 37,
+   "max_abs_dlogit": 3.019806626980426e-14,
+   "top1_same": true
+  },
+  {
+   "id": "code-200",
+   "L": 200,
+   "masked": 5,
+   "max_abs_dlogit": 7.993605777301127e-14,
+   "top1_same": true
+  },
+  {
+   "id": "license-256",
+   "L": 256,
+   "masked": 16,
+   "max_abs_dlogit": 5.417888360170764e-14,
+   "top1_same": true
+  },
+  {
+   "id": "license-512",
+   "L": 512,
+   "masked": 32,
+   "max_abs_dlogit": 6.039613253960852e-14,
+   "top1_same": true
+  },
+  {
+   "id": "license-1024",
+   "L": 1024,
+   "masked": 64,
+   "max_abs_dlogit": 7.638334409421077e-14,
+   "top1_same": true
+  }
+ ],
+ "f64_gens": [
+  {
+   "id": "prose-short",
+   "match": true,
+   "first_diff": null
+  },
+  {
+   "id": "prose-story",
+   "match": true,
+   "first_diff": null
+  },
+  {
+   "id": "prose-explain",
+   "match": true,
+   "first_diff": null
+  },
+  {
+   "id": "prose-list",
+   "match": true,
+   "first_diff": null
+  },
+  {
+   "id": "code-python",
+   "match": true,
+   "first_diff": null
+  },
+  {
+   "id": "code-c",
+   "match": true,
+   "first_diff": null
+  },
+  {
+   "id": "chat-dfs",
+   "match": true,
+   "first_diff": null
+  },
+  {
+   "id": "chat-math",
+   "match": true,
+   "first_diff": null
+  }
+ ]
+}

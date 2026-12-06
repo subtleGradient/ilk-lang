@@ -54,11 +54,18 @@ The README sampler (`generate` in `spec.py`) runs with `max_new_tokens = 128`, `
 `MDLMSampler` schedule (linear alpha) gives the same per-step counts as the README's.
 
 `traces.jsonl` records each step's committed position and token, plus two margins: `conf_margin`, the gap between the
-committed confidence and the best one left masked, and `logit_margin`, the top-1 minus top-2 logit. Some margins are
-close to fp32 rounding (see `min_conf_margin` in `generations.jsonl`). An fp32 kernel can then commit a different
-position, and from that step on its generation diverges legitimately. The golden check for generations should
-therefore compare tokens exactly only where the margins allow it, or replay the oracle's committed positions (teacher
-forcing via the trace) and compare per step. The decision is the spec task's.
+committed confidence and the best one left masked, and `logit_margin`, the top-1 minus top-2 logit. The smallest
+confidence margin is 2.3e-7 (`prose-short`), and the others are between 2e-6 and 5e-5 (see `min_conf_margin` in
+`generations.jsonl`). Stock fp32 transformers, whose logits differ by up to 9.4e-5, still reproduced all 8 generations
+token for token. So fp32 kernels can be expected to match, but a mismatch at a step with a margin near fp32 rounding
+is a legitimate divergence and not a bug. When a generation fails, replay the trace (force the oracle's committed
+positions) to see whether the first difference is a near-tie. Whether to compare tokens exactly is the spec task's
+decision.
+
+Plain completion without the chat template does not produce usable text: all 6 plain prompts degenerate into runs
+of `,`, `1,`, ` the itself` or a repeated line. With the chat template the output is good (correct DFS code, and the
+right arithmetic for the README's word problem). Wrapping a completion in the template ("Continue this text ...")
+works: see the task's Evidence section.
 
 ## Running
 
