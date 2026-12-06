@@ -1,7 +1,7 @@
 ---
 id: task-ilk-near-instant-law-checks
 level: low
-status: pending
+status: done
 blocked_by: []
 ---
 
@@ -30,3 +30,23 @@ For each candidate, state which evidence is recomputed, reused, proved, or
 still pending. Demonstrate that a deliberate violation of the covered law
 is caught and that changing relevant inputs invalidates reused evidence.
 Keep partial feedback distinct from the evidence required for `ilk build`.
+
+## Evidence (2026-12-06, gold + tosh)
+
+Report: [`proto/notes/2026-12-06-near-instant-law-checks.md`](../proto/notes/2026-12-06-near-instant-law-checks.md);
+Coronagraph sky (quick, not isolated): `proto/notes/2026-12-06-near-instant-law-checks.sky.toml`.
+Tools: `proto/ilk/lawprof.py` (phase timer), `proto/ilk/lawfast.py` (prototype; `ilk.py` untouched, no ledger writes).
+
+- Breakdown (gold, per-phase, exh extrapolated from 1/16): exh sweeps 730 s (gelu 597, expneg 133) of ≈761 s;
+  pairs 22.7 s; rand 1.1 s; build 3.7 s. The native cell is ~7% of a sweep; the NumPy reference/compare/stats are 93%.
+  tosh: exh 770 s sequential.
+- `lawfast quick`: unchanged rerun 0.17–0.26 s (53/53 reused at cell hash); one-column edit of c99/gelu.c 0.94–1.5 s;
+  deliberate violation (×1.00002 for x < −5) PARTIAL FAIL in 0.81 s (gold) / 0.94 s (tosh); tolerance tightened in
+  spec.ilk → 4 gelu cells invalidated and failing in 1.3 s. A single-float violation passes `quick` (labelled
+  PARTIAL, exh pending) and is caught by `sweep`.
+- `lawfast sweep` (exact, same figures as the ledger's run_exh strings): fresh expneg+gelu all tiers 262 s gold
+  (load 5→12) / 264 s tosh vs 730/770 s; memo warm 114 s / 64 s; after the broad violation 26.7 s on tosh,
+  12 chunks re-judged, 6,481,735 floats out of tolerance.
+- Bend: F32 operations are postulated (bodiless laws) in base.bend; BendTT cannot prove the fp laws about the native
+  cells; the cap column and drivers still require execution.
+- Partial feedback goes to build/lawfast/partial.json only; ledger.json is unchanged.
