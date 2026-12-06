@@ -1,5 +1,13 @@
 # ILK
 
+We’re using ILK to help Binyamin Tsadik Bair-Mosheh test his [asymmetric-tensor approach](repos/asymmetric-tensor/README.md) to atomic and nuclear physics. His research scripts sometimes contain a calculation before it appears in the manuscript. We [trace the equation and code to a specific revision](nuclear/upstream/history-light-results.md), replay the calculation as written, and compare it with conventional physics on the same observable. If a measurement helped set a model parameter, reproducing it is a calibration check, not an independent prediction.
+
+**ILK checks whether the code computes the equation. Experiment checks whether the equation describes nature.** The [hydrogen pilot](nuclear/cases/H-A6-replay-v1/contract.md) asks for the frequency between the 1S and 2S levels. We check a numerical solver against the closed-form answer for the same reduced-mass model. Separately, we compare that model and Binyamin’s formula, which treats the nucleus as infinitely heavy, against the same measured line.
+
+The point of writing the numerical law first is that we can keep a [checked portable baseline](proto/hatom.ilk/spec.ilk) while making individual operations faster on the CPUs and GPUs we have. Each hardware-specific implementation has to pass the same law, and a speedup has to be measured on the hardware that delivers it.
+
+## How ILK works
+
 ILK is an experimental format and toolchain for interlinear kernel packages. A `.ilk/` package puts each operation's signature, plain-language intent, executable NumPy law, evidence, and capability limits in `spec.ilk`. Implementations live alongside the spec in their native formats. A complete C99 tier provides the baseline; hardware-specific tiers can override individual operations.
 
 ## Explore the prototype
