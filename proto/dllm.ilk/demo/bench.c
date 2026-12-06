@@ -13,6 +13,10 @@
      bench gen [ENGINE] [N]      a temperature-0 generation of N new tokens (default 128; steps N, block 64) after the
                                  prose-short prompt: total s, ms/step, tokens/s
 
+   The Coder weights (Qwen2.5-Coder-0.5B MDLM, mask id 151665) are recognised by their mask id: the self-test then
+   uses their own golden data (golden/coder: row prose-32, top-1 220, conf 0.0947; generation code-python, whose
+   step 0 puts 262 at position 13), and step/gen use the code-python prompt.
+
    Weights: $DLLM_WEIGHTS (the runner resolves and exports it; proto/dllm/dllm_paths.py has the full order), with
    weights.toml beside it. Each mode opens the model once (dllm_open packs about 1.8 GB). */
 #define _GNU_SOURCE
@@ -169,6 +173,14 @@ static const double ROW_CONF = 0.29868407596938995;
 static const int32_t PROMPT[16] = {785, 18484, 3493, 572, 35492, 553, 54105, 51586, 2163, 220, 16, 19, 19, 15, 13, 1084};
 static const long STEP0_POS = 17;
 static const int32_t STEP0_TOK = 264;
+/* the same for the Coder weights: golden/coder rows.jsonl prose-32 (the same text; its mask is 151665) and
+   generations.jsonl code-python */
+#define CODER_MASK 151665
+static const int32_t CODER_TOP = 220;
+static const double CODER_CONF = 0.09468805901460009;
+static const int32_t CODER_PROMPT[13] = {750, 75698, 1445, 982, 262, 4210, 5598, 279, 308, 7563, 79683, 1372, 14442};
+static const long CODER_STEP0_POS = 13;
+static const int32_t CODER_STEP0_TOK = 262;
 
 int main(int argc, char **argv) {
   const char *mode = argc > 1 ? argv[1] : "selftest";
@@ -198,27 +210,34 @@ int main(int argc, char **argv) {
   void *h = r.open_fn ? r.open_fn(m) : NULL;
   if (r.handle[0] && !h) { fprintf(stderr, "bench: engine %s: %s failed\n", engine, r.open); return 2; }
   const int32_t MASK = (int32_t)dllm_info(m, "mask_id");
+  const int coder = MASK == CODER_MASK;
+  int32_t row[32];
+  for (int i = 0; i < 32; i++) row[i] = i == 31 ? MASK : ROW[i];
+  const int32_t row_top = coder ? CODER_TOP : ROW_TOP, step0_tok = coder ? CODER_STEP0_TOK : STEP0_TOK;
+  const double row_conf = coder ? CODER_CONF : ROW_CONF;
+  const int32_t *prompt = coder ? CODER_PROMPT : PROMPT;
+  const long NP = coder ? 13 : 16, step0_pos = coder ? CODER_STEP0_POS : STEP0_POS;
   int rc = 0;
 
   if (!strcmp(mode, "selftest")) {
     if (!is_gen(&r)) {
       int32_t top[1] = {-7};
       float conf[1] = {NAN};
-      long n = denoise(&r, m, h, ROW, top, conf, 32, 31, 32);
-      double d = fabs(conf[0] - ROW_CONF);
-      rc = !(n == 1 && top[0] == ROW_TOP && d <= r.tol);
+      long n = denoise(&r, m, h, row, top, conf, 32, 31, 32);
+      double d = fabs(conf[0] - row_conf);
+      rc = !(n == 1 && top[0] == row_top && d <= r.tol);
       printf("selftest %s: engine=%s tier=%s top=%d conf=%.6f (golden %d %.6f, tol %g) open %.1f s\n",
-             rc ? "FAIL" : "ok", engine, r.tier, top[0], conf[0], ROW_TOP, ROW_CONF, r.tol, t_open);
+             rc ? "FAIL" : "ok", engine, r.tier, top[0], conf[0], row_top, row_conf, r.tol, t_open);
     } else {
-      long P = 16, L = P + 128;
+      long P = NP, L = P + 128;
       int32_t x[16 + 128], at[16 + 128];
-      for (long i = 0; i < L; i++) x[i] = i < P ? PROMPT[i] : MASK;
+      for (long i = 0; i < L; i++) x[i] = i < P ? prompt[i] : MASK;
       long g = generate(&r, m, h, x, at, L, P, 128, 64, 0, 1);
       long changed = 0;
       for (long i = P; i < L; i++) changed += x[i] != MASK;
-      rc = !(g >= 0 && changed == 1 && x[STEP0_POS] == STEP0_TOK);
+      rc = !(g >= 0 && changed == 1 && x[step0_pos] == step0_tok);
       printf("selftest %s: engine=%s tier=%s step 0 committed %ld (x[%ld] = %d; golden 1, %d) open %.1f s\n",
-             rc ? "FAIL" : "ok", engine, r.tier, changed, STEP0_POS, x[STEP0_POS], STEP0_TOK, t_open);
+             rc ? "FAIL" : "ok", engine, r.tier, changed, step0_pos, x[step0_pos], step0_tok, t_open);
     }
   } else if (!strcmp(mode, "step")) {
     if (is_gen(&r)) { fprintf(stderr, "bench step: %s is a generate engine; name a denoise engine\n", engine); return 2; }
@@ -230,7 +249,7 @@ int main(int argc, char **argv) {
       long L = Ls[k], nm = L < 64 ? L : 64;
       int32_t *ids = malloc(L * sizeof *ids), *top = malloc(nm * sizeof *top);
       float *conf = malloc(nm * sizeof *conf);
-      for (long i = 0; i < L; i++) ids[i] = i >= L - nm ? MASK : PROMPT[i % 16];
+      for (long i = 0; i < L; i++) ids[i] = i >= L - nm ? MASK : prompt[i % NP];
       double t[6];
       for (int it = 0; it < 6; it++) {
         double a = now();
@@ -244,9 +263,9 @@ int main(int argc, char **argv) {
     }
   } else {
     if (!is_gen(&r)) { fprintf(stderr, "bench gen: name a generate engine (generate, generate_<engine>)\n"); return 2; }
-    long N = ai < argc ? atol(argv[ai]) : 128, P = 16, L = P + N, bs = N < 64 ? N : 64;
+    long N = ai < argc ? atol(argv[ai]) : 128, P = NP, L = P + N, bs = N < 64 ? N : 64;
     int32_t *x = malloc(L * sizeof *x);
-    for (long i = 0; i < L; i++) x[i] = i < P ? PROMPT[i] : MASK;
+    for (long i = 0; i < L; i++) x[i] = i < P ? prompt[i] : MASK;
     double a = now();
     long g = generate(&r, m, h, x, NULL, L, P, N, bs, 0, N);
     double s = now() - a;

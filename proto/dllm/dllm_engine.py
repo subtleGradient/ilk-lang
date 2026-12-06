@@ -16,12 +16,16 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
-MASK_ID, EOS_ID, PAD_ID = 151669, 151645, 151643        # <|mask|>, <|im_end|>, <|endoftext|>
-STOP_IDS = (EOS_ID, PAD_ID)                              # an answer ends at <|im_end|>; a raw text at <|endoftext|>
-
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE / "ref"))
+import dllm_paths  # noqa: E402
+
+# the weight set this process runs (dllm_paths.model_key: --model / $DLLM_MODEL, default qwen3); only <|mask|> differs
+MODEL = dllm_paths.model_key()
+MASK_ID = {"qwen3": 151669, "coder": 151665}[MODEL]      # <|mask|>
+EOS_ID, PAD_ID = 151645, 151643                          # <|im_end|>, <|endoftext|> (both models)
+STOP_IDS = (EOS_ID, PAD_ID)                              # an answer ends at <|im_end|>; a raw text at <|endoftext|>
 
 
 class Oracle:
@@ -31,6 +35,8 @@ class Oracle:
         import spec
         self.spec = spec
         self.w = spec.Packed(weights)
+        if self.w.cfg.MASK_ID != MASK_ID:
+            raise ValueError(f"{self.w.path} holds {self.w.cfg.name} weights, but the model is {MODEL} (--model)")
         self.label = f"oracle (float64 NumPy, {self.w.path.name})"
         self.tier = "oracle"
         self.engine = "oracle"
@@ -166,6 +172,10 @@ class Native:
             raise NotImplementedError(f"engine {engine}: denoise and generate in different libraries")
         self.weights = dllm_paths.weights_file(weights)
         self.m = dllm_ctypes.Model(den[1], self.weights, denoise=den[2], generate=gen[2] if gen else "ilk_generate")
+        if self.m.mask_id != MASK_ID:
+            self.m.close()
+            raise ValueError(f"{self.weights} has mask id {self.m.mask_id}, but the model is {MODEL} ({MASK_ID}): "
+                             f"pass --model, or the matching weights")
         self.has_generate = gen is not None
         self.engine, self.tier = engine, den[0]
         self.label = f"{engine} on {den[0]} ({self.folder.name})"

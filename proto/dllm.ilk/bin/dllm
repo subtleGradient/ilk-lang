@@ -3,6 +3,8 @@
 # demo from demo/ with them. Qwen3-0.6B MDLM: text by masked diffusion.
 #
 #   bin/dllm complete "PROMPT" [FLAGS]   generate an answer (chat template on; --raw for plain completion)
+#   bin/dllm ... --model coder           the second weight set, Qwen2.5-Coder-0.5B-Instruct MDLM (also DLLM_MODEL=coder):
+#                                        its model dir, weights and golden/coder data; the same libraries
 #   bin/dllm serve [start|status|stop]    a worker that keeps the weights loaded between completions
 #   bin/dllm                    the platform it picked, and the demos
 #   bin/dllm DEMO [ARGS...]     run demo/DEMO.sh (as is) or demo/DEMO.py (under a Python with numpy)
@@ -24,7 +26,26 @@
 # DLLM_PKG and DLLM_WEIGHTS (the effective weights file).
 set -eu
 
+# --model NAME anywhere in the arguments (taken out before the demo sees them) or DLLM_MODEL: qwen3 (default), coder
+DLLM_MODEL=${DLLM_MODEL:-}
+n=$#
+while [ "$n" -gt 0 ]; do
+  a=$1; shift; n=$((n - 1))
+  case "$a" in
+    --model=*) DLLM_MODEL=${a#--model=} ;;
+    --model) [ "$n" -gt 0 ] || { echo "dllm: --model needs a name (qwen3, coder)" >&2; exit 2; }
+             DLLM_MODEL=$1; shift; n=$((n - 1)) ;;
+    *) set -- "$@" "$a" ;;
+  esac
+done
 golden=$(cd "$(dirname "$0")/../.." && pwd)/dllm/golden
+case "${DLLM_MODEL:-qwen3}" in
+  qwen3) model_dir=/var/lib/shared-models/diffusion/dllm-hub/Qwen3-0.6B-diffusion-mdlm-v0.1 ;;
+  coder) model_dir=/var/lib/shared-models/diffusion/dllm-hub/Qwen2.5-Coder-0.5B-Instruct-diffusion-mdlm-v0.1
+         golden=$golden/coder ;;
+  *) echo "dllm: unknown model $DLLM_MODEL (qwen3, coder)" >&2; exit 2 ;;
+esac
+[ -z "$DLLM_MODEL" ] || export DLLM_MODEL
 weights_from=     # where the weights came from: DLLM_WEIGHTS, DLLM_DATA, golden or model dir
 ilk_weights() {   # sets and exports DLLM_WEIGHTS by the order above (dllm_paths.weights_source)
   if [ -n "${DLLM_WEIGHTS:-}" ]; then
@@ -35,7 +56,7 @@ ilk_weights() {   # sets and exports DLLM_WEIGHTS by the order above (dllm_paths
       die "no weights.f32 in DLLM_DATA=$DLLM_DATA: set DLLM_WEIGHTS to the file, or DLLM_DATA to the folder holding it"
     DLLM_WEIGHTS=$DLLM_DATA/weights.f32 weights_from=DLLM_DATA
   else
-    md=${DLLM_MODEL_DIR:-/var/lib/shared-models/diffusion/dllm-hub/Qwen3-0.6B-diffusion-mdlm-v0.1}
+    md=${DLLM_MODEL_DIR:-$model_dir}
     if [ -f "$golden/weights.f32" ]; then DLLM_WEIGHTS=$golden/weights.f32 weights_from=golden
     elif [ -f "$md/weights.f32" ]; then DLLM_WEIGHTS=$md/weights.f32 weights_from="model dir"
     else die "no packed weights in $golden or $md: set DLLM_WEIGHTS to weights.f32 (write it with: python -I proto/dllm/ref/spec.py --export)"; fi
@@ -44,7 +65,7 @@ ilk_weights() {   # sets and exports DLLM_WEIGHTS by the order above (dllm_paths
   export DLLM_WEIGHTS
 }
 ilk_ready() { :; }      # the self-test's golden step is built into bench; nothing else to find
-ilk_info() { echo "model:    ${DLLM_MODEL_DIR:-/var/lib/shared-models/diffusion/dllm-hub/Qwen3-0.6B-diffusion-mdlm-v0.1}"; }
+ilk_info() { echo "model:    ${DLLM_MODEL:-qwen3}: ${DLLM_MODEL_DIR:-$model_dir}"; }
 ilk_name=dllm ilk_env=DLLM ilk_py_needs="numpy"
 
 # The host identity, the routing resolver, the pick and the dispatch are shared with every package's runner.

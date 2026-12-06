@@ -23,13 +23,15 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent.parent / "dllm"))     # proto/dllm: dllm_paths
 import dllm_paths  # noqa: E402
 
-from dllm_engine import EOS_ID, MASK_ID, PAD_ID, STOP_IDS  # noqa: E402,F401
+from dllm_engine import EOS_ID, MASK_ID, MODEL, PAD_ID, STOP_IDS  # noqa: E402,F401
 SYSTEM = "You are a helpful AI assistant."
 
 
 def chat(user: str, system: str = SYSTEM) -> str:
+    """Qwen3's template ends with an empty think block; the Coder's (Qwen2.5) has none (spec.chat_prompt)."""
     head = f"<|im_start|>system\n{system}<|im_end|>\n" if system else ""
-    return head + f"<|im_start|>user\n{user}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+    tail = "<think>\n\n</think>\n\n" if MODEL == "qwen3" else ""
+    return head + f"<|im_start|>user\n{user}<|im_end|>\n<|im_start|>assistant\n" + tail
 
 
 class Tokenizer:

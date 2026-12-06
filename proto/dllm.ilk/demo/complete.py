@@ -7,6 +7,7 @@
     bin/dllm complete - < prompt.txt      the prompt from stdin
     bin/dllm complete --golden [ID ...]   run the oracle's golden prompts and compare token for token
 
+--model coder runs the Qwen2.5-Coder-0.5B-Instruct MDLM weights (its tokenizer, chat template and golden data).
 Flags: --max-new N (default 128) new positions, in blocks of --block B (64) filled left to right; --steps N (128)
 denoising steps in all (the README's: steps a multiple of the blocks, one token per step by default);
 --temperature T --seed S (T > 0 needs an engine with its own sampler); --engine cpu|gpu|auto|oracle (default: the
@@ -20,6 +21,12 @@ platform folder and weights does the work with its weights already loaded ("via 
 """
 import os
 import sys
+
+for _i, _a in enumerate(sys.argv):                 # --model NAME: the weight set, for every module below (DLLM_MODEL)
+    if _a == "--model" or _a.startswith("--model="):
+        os.environ["DLLM_MODEL"] = _a.split("=", 1)[1] if "=" in _a else sys.argv[_i + 1]
+        del sys.argv[_i:_i + (1 if "=" in _a else 2)]
+        break
 
 if "DLLM_BIN" not in os.environ and "--engine=oracle" not in sys.argv and not (
         "--engine" in sys.argv and sys.argv[sys.argv.index("--engine") + 1:][:1] == ["oracle"]):
@@ -153,7 +160,7 @@ def report(res, n_new):
 # ---------------------------------------------------------------- golden: the oracle's prompts, token for token
 
 if a.golden is not None:
-    rows = [json.loads(l) for l in (dllm_paths.GOLDEN / "generations.jsonl").read_text().splitlines()]
+    rows = [json.loads(l) for l in (dllm_paths.golden_dir() / "generations.jsonl").read_text().splitlines()]
     if a.golden:
         unknown = set(a.golden) - {r["id"] for r in rows}
         if unknown:
