@@ -108,8 +108,9 @@ static void resolve(const char *engine, route *r) {
   snprintf(r->name, sizeof r->name, "%s", engine);
   snprintf(probe, sizeof probe, "%splatform.toml", dir);
   if (access(probe, R_OK)) {
-    fprintf(stderr, "bench: no platform.toml in %s: a folder from before the manifest. From proto/, run "
-            "`ilk/ilk.py migrate mayaz.ilk` (keeps its binaries), or publish it again with `ilk/ilk.py build mayaz.ilk`\n", dir);
+    fprintf(stderr, "bench: no platform.toml in %s: a folder from before the manifest. Run "
+            "`ilk migrate PKG` (keeps its binaries), or publish it again with `ilk build PKG` (ilk: ilk/ilk.py at the "
+            "repository root or `nix run .#ilk --`; PKG: the package, e.g. proto/mayaz.ilk)\n", dir);
     exit(2);
   }
   snprintf(t, sizeof t, "engine.%s", engine);

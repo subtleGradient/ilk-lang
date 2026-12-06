@@ -27,7 +27,7 @@ from pathlib import Path
 
 WEB = Path(__file__).resolve().parent
 PKG = WEB.parent
-sys.path.insert(0, str(PKG.parent / "ilk"))
+sys.path.insert(0, str(PKG.parent.parent / "ilk"))   # the tool, at the repository root
 import ilk  # noqa: E402
 
 ZIG = shlex.split(os.environ.get("MAYAZ_ZIG", "uv run --no-project --with ziglang==0.15.1 python -m ziglang"))

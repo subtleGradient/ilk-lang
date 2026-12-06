@@ -100,7 +100,8 @@ def manifest(d: Path) -> dict:
             k = "npu" if e == "npu" else "gpu"
             eng[e] = {"tier": t, "lib": f"libmayaz_{t}{so}", "driver": f"ilk_{col}", "handle": k, "selftest": k,
                       "tol": 5e-2 if k == "npu" else 1e-4, **{x: f"mayaz_{k}_{x}" for x in ("open", "close", "poison")}}
-    return {"id": d.name, "legacy": True, "host": {"os": kv.get("os"), "arch": kv.get("arch")}, "engine": eng}
+    return {"id": d.name, "legacy": True, "unit": kv.get("unit"), "binding": kv.get("binding"),
+            "host": {"os": kv.get("os"), "arch": kv.get("arch")}, "engine": eng}
 
 
 def route(d: Path, engine: str) -> Route:

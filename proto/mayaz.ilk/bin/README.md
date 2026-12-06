@@ -6,7 +6,9 @@
   - **Match:** the folder's os and arch must be this machine's, and each of its host names must appear in the
     machine's identity: the device tree's compatible strings with the vendor dropped (`t8103`; on macOS, the
     `arm-io` node read through `ioreg`: `t8132`), on x86-64 the psABI levels the CPU meets (`x86_64_v3`, from the
-    flags in `/proc/cpuinfo`), and the machine (`uname -m`).
+    flags in `/proc/cpuinfo`), on AArch64 `aarch64` (macOS's `arm64` too) and, on Apple silicon, `aarch64_amx`, and
+    the machine (`uname -m`). `aarch64_amx` is a hint: ilk admits that tier by running its probe, and here the
+    self-test confirms it, so a Mac or Asahi machine without user-space AMX falls through to the next folder.
   - **Order:** the most specific match goes first; among equals, the one that routes more engines.
   - **Self-test:** the pick must pass `bench selftest`, one golden decision against onnxruntime. The verdict is cached
     per kernel. An M1 whose kernel lacks AMX therefore falls back to the portable folder instead of crashing.
@@ -18,7 +20,7 @@
   - **Overrides:** `MAYAZ_PLATFORM=<folder>` forces a folder. Its platform id works too (`linux-aarch64-t8103`, the
     folder's name before the manifest), so old values keep working. `bin/mayaz platforms` shows every verdict.
 - **A folder is named `<os>-<arch>-<CPU build>`:** `macos` for Darwin, then each CPU tier's label from the first line
-  of its README (`# t8103: the Apple M1 tier` gives `apple-m1`), or `generic` for the portable c99 build. Its platform
+  of its README (`# aarch64_amx: the Apple AMX tier` gives `apple-amx`), or `generic` for the portable c99 build. Its platform
   id stays `<os>-<arch>` plus the CPU tiers. Driver evidence in `ledger.json`, `ilk merge` and `MAYAZ_PLATFORM` all
   key on that id, so renaming a folder never moves evidence.
 
@@ -31,8 +33,16 @@
   | `linux-x86_64-x86-64-v3` | `linux-x86_64-x86_64_v3` | the x86-64-v3 tier (AVX2 and FMA) over c99, and the vulkan GPU library (any Vulkan 1.2 GPU; checked on a GTX 1080) |
   | `linux-x86_64-generic` | `linux-x86_64` | the portable c99 build for any x86-64 Linux, and the vulkan library |
 
+  The M1 and M4 rows predate the shared AArch64 tiers. Since then `impl/t8103` and `impl/t8132`, one copy of the
+  same kernels per chip, have been replaced by `aarch64` (NEON cells; any AArch64) and `aarch64_amx` (the AMX gemm;
+  admitted by its probe). The next `ilk build` on each machine publishes `linux-aarch64-apple-amx-neon` (id
+  `linux-aarch64-aarch64_amx-aarch64`) and `macos-arm64-apple-amx-neon` (id `darwin-arm64-aarch64_amx-aarch64`).
+  Those ids differ from the old ones, so `build` leaves the old folders in place. The runner prefers the new folder
+  (two host names to one), so remove the old ones once the new folders pass. `ilk build --target aarch64` would
+  publish `linux-aarch64-neon` for AArch64 machines without AMX.
+
   Folders published before `platform.toml` still carry their platform id as their name and hold a `PLATFORM` file.
-  The runner and `mayaz_ctypes.py` still read those. Each such folder keeps its own `bench`, which reads `PLATFORM`; a `bench` built from today's `bench.c` refuses a folder without a manifest. `ilk/ilk.py migrate mayaz.ilk`
+  The runner and `mayaz_ctypes.py` still read those. Each such folder keeps its own `bench`, which reads `PLATFORM`; a `bench` built from today's `bench.c` refuses a folder without a manifest. `ilk migrate proto/mayaz.ilk`
   adds the manifest and renames the folder without touching a binary (`--dry-run` shows the plan). `ilk build`
   publishes the new layout and removes the old folder that had the same id.
 - **A folder holds:**
@@ -55,14 +65,15 @@
     - `[sha256]`: every file
 - **Routing has one reader per language.** The `ROUTING RESOLVER` sections of `bin/mayaz` (sh), `demo/bench.c` (C)
   and `../mayaz_ctypes.py` (Python) are the only code that reads a manifest or names a library, a device driver or a
-  handle call. Every `ilk` command lints for it, and `ilk/routing_test.py mayaz.ilk` checks every engine through
+  handle call. Every `ilk` command lints for it, and `ilk/routing_test.py proto/mayaz.ilk` checks every engine through
   every reader on this host's published folders. It also runs the wrong routes, which must refuse: a dummy tier
   that sorts first, a missing library, an unknown engine, and a handle passed across engines.
 
-**To add a platform:** check and publish on that machine, then bring its folder and its evidence home:
+**To add a platform:** check and publish on that machine, then bring its folder and its evidence home (from the
+repository root; `ilk` is `nix run .#ilk --`, an installed `ilk`, or `python3 ilk/ilk.py` in the NumPy environment):
 ```sh
-ilk/ilk.py check mayaz.ilk && ilk/ilk.py build mayaz.ilk     # there; or with --target T
-ilk/ilk.py merge mayaz.ilk /path/to/its/ledger.json           # here, after copying bin/<folder>/ back
+ilk check proto/mayaz.ilk && ilk build proto/mayaz.ilk     # there; or with --target T
+ilk merge proto/mayaz.ilk /path/to/its/ledger.json           # here, after copying bin/<folder>/ back
 ```
 Each platform's records are keyed by its os and arch, so `merge` takes the other machine's records for its own
 platforms and never touches this machine's. That is how `darwin-arm64` evidence (checked on an M4 mini) and
@@ -72,7 +83,7 @@ on an M1 Air. It takes a platform's records only when they were checked more rec
 another machine's still holds that copy's records, and merging it must not put them back over fresher ones. Merge
 each machine's ledger in any order; merging one twice changes nothing. The rule trusts the machines' clocks.
 
-**When the identity changes.** Any edit to `ilk/ilk.py` (or `ref/spec.py`, the golden data or the toolchain)
+**When the identity changes.** Any edit to `ilk/ilk.py` at the repository root (or `proto/ref/spec.py`, the golden data or the toolchain)
 changes every cell hash and unit, so the ledger's records no longer match and `build` refuses until each
 platform is checked again: run `check` then `build` on every machine, then `merge` each ledger here, as above.
 Folders already in `bin/` keep working; their manifest names the unit they were published from. Since the unit

@@ -6,3 +6,5 @@ __pycache__/
 /proto/probes/*
 !/proto/probes/*.c
 /proto/mayaz.ilk/web/build/
+/repos/ane
+/proto/ane/build/

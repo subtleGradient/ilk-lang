@@ -74,13 +74,13 @@ Remaining, on each host after the coordinator merges (needs the full check this 
 
 ```sh
 cd proto
-ilk/ilk.py check mayaz.ilk && ilk/ilk.py build mayaz.ilk                       # gold, cake, tosh
-ilk/ilk.py check --target c99 mayaz.ilk && ilk/ilk.py build --target c99 mayaz.ilk   # the generic folders
-ilk/ilk.py merge mayaz.ilk /path/to/other/ledger.json                         # bring evidence home, as before
-.venv-ref/bin/python ilk/routing_test.py mayaz.ilk                             # republished folders: the runner and resolvers
+../ilk/ilk.py check mayaz.ilk && ../ilk/ilk.py build mayaz.ilk                       # gold, cake, tosh
+../ilk/ilk.py check --target c99 mayaz.ilk && ../ilk/ilk.py build --target c99 mayaz.ilk   # the generic folders
+../ilk/ilk.py merge mayaz.ilk /path/to/other/ledger.json                         # bring evidence home, as before
+.venv-ref/bin/python ../ilk/routing_test.py mayaz.ilk                             # republished folders: the runner and resolvers
 ```
 
-Until then, `ilk/ilk.py migrate mayaz.ilk` on master gives every published folder its readable name and manifest
+Until then, `../ilk/ilk.py migrate mayaz.ilk` on master gives every published folder its readable name and manifest
 without rebuilding (dry run: `--dry-run`). Its device libraries keep their old names until the next `build`.
 Leftover `linux-aarch64-cpu-t8103` becomes `linux-aarch64-apple-m1-cpu`; delete it if it is no longer wanted.
 Also refresh the live examples in `impl/*/README.md` (`libmayaz_agx.so` becomes `libmayaz_agx.gpu.so`) once
