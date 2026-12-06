@@ -1,7 +1,7 @@
 ---
 id: task-nuclear-chart-residuals
 level: low
-status: pending
+status: in-progress
 blocked_by: ["task-nuclear-atlas"]
 ---
 
