@@ -1,0 +1,72 @@
+# macos-arm64-apple-amx-neon (darwin-arm64-aarch64_amx-aarch64): published by `ilk build` from checked cells only. TOML (`ilk-platform/1`):
+# bin/dllm matches [host], and every consumer reaches an engine through its [engine.<name>] route.
+format = "ilk-platform/1"
+package = "dllm"
+id = "darwin-arm64-aarch64_amx-aarch64"
+folder = "macos-arm64-apple-amx-neon"
+
+[host]
+os = "darwin"
+arch = "arm64"
+names = ["aarch64_amx", "aarch64"]
+macos = "27.0"
+
+[engine.cpu]
+column = "denoise"
+driver = "ilk_denoise"
+tier = "c99"
+lib = "libdllm.dylib"
+handle = ""
+open = ""
+close = ""
+poison = ""
+selftest = "cpu"
+tol = 0.001
+
+[engine.generate]
+column = "generate"
+driver = "ilk_generate"
+tier = "c99"
+lib = "libdllm.dylib"
+handle = ""
+open = ""
+close = ""
+poison = ""
+selftest = "cpu"
+tol = 0.0
+
+[engine.gpu]
+column = "denoise_gpu"
+driver = "ilk_denoise_gpu"
+tier = "metal"
+lib = "libdllm_metal.gpu.dylib"
+handle = "gpu"
+open = "dllm_gpu_open"
+close = "dllm_gpu_close"
+poison = "dllm_gpu_poison"
+selftest = "gpu"
+tol = 0.001
+
+[engine.generate_gpu]
+column = "generate_gpu"
+driver = "ilk_generate_gpu"
+tier = "metal"
+lib = "libdllm_metal.gpu.dylib"
+handle = "gpu"
+open = "dllm_gpu_open"
+close = "dllm_gpu_close"
+poison = "dllm_gpu_poison"
+selftest = "gpu"
+tol = 0.0
+
+[provenance]
+unit = "834849ef73611c46"
+binding = "gemm=aarch64_amx softmax=aarch64 colscale=aarch64 expneg=aarch64 rope_heads=c99 rmsnorm=aarch64 qknorm=aarch64 addbias=c99 transpose=aarch64 mask=c99 swiglu=aarch64 embed=c99 rope_gather=c99 gather=c99 vocab_top1=aarch64_amx vocab_part=c99 vocab_merge=c99 maskcols=c99 commit=c99 denoise=c99 generate=c99 denoise_gpu=metal generate_gpu=metal"
+built = "2026-12-06 13:29"
+gcc = "Apple clang version 21.0.0 (clang-2100.3.34.2)"
+glslc = ""
+
+[sha256]
+"libdllm.dylib" = "ca8abc46d1fab3a974cb0c8f0069079de21754909aa6f1d4e52c47d49af90c97"
+"libdllm_metal.gpu.dylib" = "d5b51f2362a6668422b691d7ed5b1fed7fd54f3b8d1ce681f9f53e4e46913019"
+bench = "688f894ef822e8e23b60233582ecea8fa940425e2d9f1dab3aba3ab990ce4e1e"
