@@ -2657,7 +2657,7 @@
   },
   "dllm:rmsnorm/c99@linux-aarch64": {
    "status": "pass",
-   "hash": "80ed8b82fccb2df7",
+   "hash": "00dc442bc856b357",
    "cases": 24,
    "worst_excess": -1.0000041067535726e-06,
    "evidence": [
@@ -2666,60 +2666,60 @@
     "rand 4: D ∈ {64, 1024}; L ∈ {16}; ld = 32; x ~ N(0, 0.0001); w ~ U(0.5, 1.5) · tol abs 1e-6, rel 1e-5  [2 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-06 08:31",
+   "checked": "2026-12-06 13:24",
    "toolchain": "d26d86b18443"
   },
   "dllm:qknorm/c99@linux-aarch64": {
    "status": "pass",
-   "hash": "b15b4bb9b4dbf52a",
+   "hash": "e7aa74488b6ef733",
    "cases": 16,
    "worst_excess": -1.0000069568478944e-06,
    "evidence": [
     "rand 16: H ∈ {1, 8, 16}; hd ∈ {64, 128}; L ∈ {1, 16, 33}; ld = ceil32(L); x ~ N(0, 3); w ~ U(0.5, 1.5) · tol abs 1e-6, rel 4e-6  [16 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-06 08:31",
+   "checked": "2026-12-06 13:24",
    "toolchain": "d26d86b18443"
   },
   "dllm:addbias/c99@linux-aarch64": {
    "status": "pass",
-   "hash": "fc3639fc9acb475b",
+   "hash": "dfc580af8c40feae",
    "cases": 8,
    "worst_excess": -5.695223808288574e-13,
    "evidence": [
     "rand 8: R ∈ {1, 64, 1024}; L ∈ {1, 16, 48}; ld = ceil32(L) · tol abs 0, rel 6e-8  [8 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-06 08:31",
+   "checked": "2026-12-06 13:24",
    "toolchain": "d26d86b18443"
   },
   "dllm:transpose/c99@linux-aarch64": {
    "status": "pass",
-   "hash": "2b6cb073491f6127",
+   "hash": "0b878c94e38f1bad",
    "cases": 8,
    "worst_excess": 0.0,
    "evidence": [
     "rand 8: R ∈ {1, 64, 1024}; C ∈ {1, 16, 48}; ldx = ceil32(C); ldy = ceil32(R) · tol abs 0, rel 0  [8 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-06 08:31",
+   "checked": "2026-12-06 13:24",
    "toolchain": "d26d86b18443"
   },
   "dllm:mask/c99@linux-aarch64": {
    "status": "pass",
-   "hash": "c4d7da8cd4c66076",
+   "hash": "c67640d86c538001",
    "cases": 12,
    "worst_excess": 0.0,
    "evidence": [
     "rand 12: M ∈ {1, 16, 48, 128}; N ∈ {1, 16, 48}; ld = ceil32(N); kb ~ ints(0, 3); qb ~ ints(0, 3) · tol abs 0, rel 0  [12 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-06 08:31",
+   "checked": "2026-12-06 13:24",
    "toolchain": "d26d86b18443"
   },
   "dllm:swiglu/c99@linux-aarch64": {
    "status": "pass",
-   "hash": "a3e9b4fa0d4a5f76",
+   "hash": "f5c9d309ba34b9da",
    "cases": 13,
    "worst_excess": -1e-06,
    "evidence": [
@@ -2727,55 +2727,55 @@
     "rand 8: F ∈ {64}; L ∈ {16}; ld = 32; gu ~ N(0, 40) · tol abs 1e-6, rel 3e-6  [1 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-06 08:31",
+   "checked": "2026-12-06 13:24",
    "toolchain": "d26d86b18443"
   },
   "dllm:embed/c99@linux-aarch64": {
    "status": "pass",
-   "hash": "16745fd27f1dc61c",
+   "hash": "4a284de01c08c3b2",
    "cases": 12,
    "worst_excess": 0.0,
    "evidence": [
     "rand 12: D ∈ {32, 1024}; L ∈ {1, 9, 32, 71}; ld = ceil32(L); V ∈ {50, 1000}; ids ~ ints(0, 49) · tol abs 0, rel 0  [12 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-06 08:31",
+   "checked": "2026-12-06 13:24",
    "toolchain": "d26d86b18443"
   },
   "dllm:rope_gather/c99@linux-aarch64": {
    "status": "pass",
-   "hash": "e1b67142df537720",
+   "hash": "2e3e11b2c1106cf3",
    "cases": 12,
    "worst_excess": 0.0,
    "evidence": [
     "rand 12: hd ∈ {64, 128}; L ∈ {1, 31, 96}; p0 ∈ {0, 5, 100}; P = 300; ld = ceil32(L) · tol abs 0, rel 0  [12 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-06 08:31",
+   "checked": "2026-12-06 13:24",
    "toolchain": "d26d86b18443"
   },
   "dllm:gather/c99@linux-aarch64": {
    "status": "pass",
-   "hash": "b54533c1a3e2958a",
+   "hash": "5e8a56d470a2730d",
    "cases": 8,
    "worst_excess": 0.0,
    "evidence": [
     "rand 8: R ∈ {1, 64, 1024}; n ∈ {1, 5, 16, 33}; ldx = 64; ldy = ceil32(n); cols ~ ints(0, 63) · tol abs 0, rel 0  [8 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-06 08:31",
+   "checked": "2026-12-06 13:24",
    "toolchain": "d26d86b18443"
   },
   "dllm:vocab_top1/c99@linux-aarch64": {
    "status": "pass",
-   "hash": "06700685b02bea84",
+   "hash": "456cc6c722c73c2b",
    "cases": 12,
    "worst_excess": -1.9571293920966964e-05,
    "evidence": [
     "rand 12: D ∈ {32, 128}; V ∈ {1, 3, 1000, 2051}; n ∈ {1, 5, 16, 33}; ld = ceil32(n); E ~ N(0, 0.3); h ~ N(0, 3) · tol abs 2e-5, rel 2e-6  [12 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-06 08:31",
+   "checked": "2026-12-06 13:24",
    "toolchain": "d26d86b18443"
   },
   "dllm:gemm/c99@linux-aarch64": {
@@ -2792,7 +2792,7 @@
     "rand 4: I ∈ {48, 128}; J ∈ {48, 128}; K ∈ {64}; ldc = ceil32(I); ldz = ceil32(I); ldp = ceil32(I); pb = 32; ldq = ceil32(J); qb = 32; Z0 ∈ {null, rand} · tol abs 2e-4, rel 2e-5  [4 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-06 12:54",
+   "checked": "2026-12-06 13:24",
    "toolchain": "d26d86b18443"
   },
   "dllm:gemm/agx@linux-aarch64": {
@@ -2809,7 +2809,7 @@
     "rand 4: I ∈ {48, 128}; J ∈ {48, 128}; K ∈ {64}; ldc = ceil32(I); ldz = ceil32(I); ldp = ceil32(I); pb = 32; ldq = ceil32(J); qb = 32; Z0 ∈ {null, rand} · tol abs 2e-4, rel 2e-5  [4 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-06 12:54",
+   "checked": "2026-12-06 13:24",
    "toolchain": "d26d86b18443",
    "driver": "vulkan: libvulkan_asahi.so (api 1.4.363) · 87d6901eabf6e77b"
   },
@@ -2827,7 +2827,7 @@
     "rand 4: I ∈ {48, 128}; J ∈ {48, 128}; K ∈ {64}; ldc = ceil32(I); ldz = ceil32(I); ldp = ceil32(I); pb = 32; ldq = ceil32(J); qb = 32; Z0 ∈ {null, rand} · tol abs 2e-4, rel 2e-5  [4 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-06 12:54",
+   "checked": "2026-12-06 13:24",
    "toolchain": "d26d86b18443",
    "driver": "vulkan: libvulkan_asahi.so (api 1.4.363) · 87d6901eabf6e77b"
   },
@@ -2840,7 +2840,7 @@
     "rand 25: M ∈ {1, 2, 32, 96, 300}; L ∈ {1, 4, 17, 32, 96}; ld = (L + 15) // 16 * 16; s ~ Nmask(0, 4, 0.4) · tol abs 1e-7, rel 3e-6  [25 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-06 08:30",
+   "checked": "2026-12-06 13:24",
    "toolchain": "d26d86b18443"
   },
   "dllm:softmax/agx@linux-aarch64": {
@@ -2852,7 +2852,7 @@
     "rand 25: M ∈ {1, 2, 32, 96, 300}; L ∈ {1, 4, 17, 32, 96}; ld = (L + 15) // 16 * 16; s ~ Nmask(0, 4, 0.4) · tol abs 1e-7, rel 3e-6  [25 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-06 08:30",
+   "checked": "2026-12-06 13:24",
    "toolchain": "d26d86b18443",
    "driver": "vulkan: libvulkan_asahi.so (api 1.4.363) · 87d6901eabf6e77b"
   },
@@ -2865,7 +2865,7 @@
     "rand 25: M ∈ {1, 2, 32, 96, 300}; L ∈ {1, 4, 17, 32, 96}; ld = (L + 15) // 16 * 16; s ~ Nmask(0, 4, 0.4) · tol abs 1e-7, rel 3e-6  [25 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-06 08:30",
+   "checked": "2026-12-06 13:24",
    "toolchain": "d26d86b18443",
    "driver": "vulkan: libvulkan_asahi.so (api 1.4.363) · 87d6901eabf6e77b"
   },
@@ -2878,7 +2878,7 @@
     "rand 12: R ∈ {1, 64, 256}; L ∈ {1, 17, 96}; ld = (L + 15) // 16 * 16 · tol abs 0, rel 1.2e-7  [9 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-06 08:30",
+   "checked": "2026-12-06 13:24",
    "toolchain": "d26d86b18443"
   },
   "dllm:colscale/agx@linux-aarch64": {
@@ -2890,7 +2890,7 @@
     "rand 12: R ∈ {1, 64, 256}; L ∈ {1, 17, 96}; ld = (L + 15) // 16 * 16 · tol abs 0, rel 1.2e-7  [9 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-06 08:30",
+   "checked": "2026-12-06 13:24",
    "toolchain": "d26d86b18443",
    "driver": "vulkan: libvulkan_asahi.so (api 1.4.363) · 87d6901eabf6e77b"
   },
@@ -2903,7 +2903,7 @@
     "rand 12: R ∈ {1, 64, 256}; L ∈ {1, 17, 96}; ld = (L + 15) // 16 * 16 · tol abs 0, rel 1.2e-7  [9 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-06 08:30",
+   "checked": "2026-12-06 13:24",
    "toolchain": "d26d86b18443",
    "driver": "vulkan: libvulkan_asahi.so (api 1.4.363) · 87d6901eabf6e77b"
   },
@@ -2917,7 +2917,7 @@
     "rand 8: n ∈ {0, 4, 64, 4096}; x ~ U(-200, 0) · tol abs 1e-38, rel 3e-7  [4 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-06 08:31",
+   "checked": "2026-12-06 13:24",
    "toolchain": "d26d86b18443"
   },
   "dllm:expneg/agx@linux-aarch64": {
@@ -2930,7 +2930,7 @@
     "rand 8: n ∈ {0, 4, 64, 4096}; x ~ U(-200, 0) · tol abs 1e-38, rel 3e-7  [4 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-06 08:31",
+   "checked": "2026-12-06 13:24",
    "toolchain": "d26d86b18443",
    "driver": "vulkan: libvulkan_asahi.so (api 1.4.363) · 87d6901eabf6e77b"
   },
@@ -2944,7 +2944,7 @@
     "rand 8: n ∈ {0, 4, 64, 4096}; x ~ U(-200, 0) · tol abs 1e-38, rel 3e-7  [4 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-06 08:31",
+   "checked": "2026-12-06 13:24",
    "toolchain": "d26d86b18443",
    "driver": "vulkan: libvulkan_asahi.so (api 1.4.363) · 87d6901eabf6e77b"
   },
@@ -2959,7 +2959,7 @@
     "rand 4: H ∈ {2, 14}; hd ∈ {64}; L ∈ {16, 128}; ld = ceil32(L); cs ~ U(-1, 1); sn ~ U(-1, 1) · tol abs 2e-6, rel 1e-6  [4 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-06 12:54",
+   "checked": "2026-12-06 13:24",
    "toolchain": "d26d86b18443"
   },
   "dllm:denoise/c99@linux-aarch64": {
@@ -2975,7 +2975,7 @@
     "golden-poisoned 8: model coder, the same rows, with the whole arena set to NaN before every call · tol abs 1e-3, rel 0"
    ],
    "fails": [],
-   "checked": "2026-12-06 12:55",
+   "checked": "2026-12-06 13:25",
    "toolchain": "d26d86b18443",
    "units": {
     "linux-aarch64": "f3d69ee8cc3cceb0",
@@ -2994,7 +2994,7 @@
     "golden-poisoned 1: model coder, chat-fn-body-py (its closest tie), step by step with the arena NaN before every step; near-tie rule: conf_margin < 1e-4, logit_margin < 1e-3, at most 2 replays · tol abs 0, rel 0"
    ],
    "fails": [],
-   "checked": "2026-12-06 13:05",
+   "checked": "2026-12-06 13:34",
    "toolchain": "d26d86b18443",
    "units": {
     "linux-aarch64": "17106527eca1370e",
@@ -3015,7 +3015,7 @@
     "rand 4: I ∈ {48, 128}; J ∈ {48, 128}; K ∈ {64}; ldc = ceil32(I); ldz = ceil32(I); ldp = ceil32(I); pb = 32; ldq = ceil32(J); qb = 32; Z0 ∈ {null, rand} · tol abs 2e-4, rel 2e-5  [4 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-06 12:54",
+   "checked": "2026-12-06 13:24",
    "toolchain": "d26d86b18443"
   },
   "dllm:softmax/aarch64@linux-aarch64": {
@@ -3027,15 +3027,8 @@
     "rand 25: M ∈ {1, 2, 32, 96, 300}; L ∈ {1, 4, 17, 32, 96}; ld = (L + 15) // 16 * 16; s ~ Nmask(0, 4, 0.4) · tol abs 1e-7, rel 3e-6  [25 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-06 08:30",
-   "toolchain": "d26d86b18443",
-   "cap": {
-    "status": "pass",
-    "hash": "f1d537c18c6c6062",
-    "insns": 176,
-    "amx": 0,
-    "violations": []
-   }
+   "checked": "2026-12-06 13:24",
+   "toolchain": "d26d86b18443"
   },
   "dllm:colscale/aarch64@linux-aarch64": {
    "status": "pass",
@@ -3046,15 +3039,8 @@
     "rand 12: R ∈ {1, 64, 256}; L ∈ {1, 17, 96}; ld = (L + 15) // 16 * 16 · tol abs 0, rel 1.2e-7  [9 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-06 08:30",
-   "toolchain": "d26d86b18443",
-   "cap": {
-    "status": "pass",
-    "hash": "e227a3a593a510ec",
-    "insns": 32,
-    "amx": 0,
-    "violations": []
-   }
+   "checked": "2026-12-06 13:24",
+   "toolchain": "d26d86b18443"
   },
   "dllm:expneg/aarch64@linux-aarch64": {
    "status": "pass",
@@ -3066,31 +3052,24 @@
     "rand 8: n ∈ {0, 4, 64, 4096}; x ~ U(-200, 0) · tol abs 1e-38, rel 3e-7  [4 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-06 08:31",
-   "toolchain": "d26d86b18443",
-   "cap": {
-    "status": "pass",
-    "hash": "46e62de9ff2422d9",
-    "insns": 64,
-    "amx": 0,
-    "violations": []
-   }
+   "checked": "2026-12-06 13:24",
+   "toolchain": "d26d86b18443"
   },
   "dllm:vocab_top1/aarch64_amx@linux-aarch64": {
    "status": "pass",
-   "hash": "d307f702f1949385",
+   "hash": "7c29483948b8aaca",
    "cases": 12,
    "worst_excess": -1.794076972498593e-05,
    "evidence": [
     "rand 12: D ∈ {32, 128}; V ∈ {1, 3, 1000, 2051}; n ∈ {1, 5, 16, 33}; ld = ceil32(n); E ~ N(0, 0.3); h ~ N(0, 3) · tol abs 2e-5, rel 2e-6  [12 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-06 08:31",
+   "checked": "2026-12-06 13:24",
    "toolchain": "d26d86b18443"
   },
   "dllm:rmsnorm/aarch64@linux-aarch64": {
    "status": "pass",
-   "hash": "2f65c6a7e7e2ebcb",
+   "hash": "ebc47c79c9eb334c",
    "cases": 24,
    "worst_excess": -1.0000041067535726e-06,
    "evidence": [
@@ -3099,36 +3078,36 @@
     "rand 4: D ∈ {64, 1024}; L ∈ {16}; ld = 32; x ~ N(0, 0.0001); w ~ U(0.5, 1.5) · tol abs 1e-6, rel 1e-5  [2 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-06 08:31",
+   "checked": "2026-12-06 13:24",
    "toolchain": "d26d86b18443"
   },
   "dllm:qknorm/aarch64@linux-aarch64": {
    "status": "pass",
-   "hash": "701990436796a5ec",
+   "hash": "e98108731b9c078e",
    "cases": 16,
    "worst_excess": -1.0000069568478944e-06,
    "evidence": [
     "rand 16: H ∈ {1, 8, 16}; hd ∈ {64, 128}; L ∈ {1, 16, 33}; ld = ceil32(L); x ~ N(0, 3); w ~ U(0.5, 1.5) · tol abs 1e-6, rel 4e-6  [16 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-06 08:31",
+   "checked": "2026-12-06 13:24",
    "toolchain": "d26d86b18443"
   },
   "dllm:transpose/aarch64@linux-aarch64": {
    "status": "pass",
-   "hash": "621fb589f2950918",
+   "hash": "bd416d92b88f5391",
    "cases": 8,
    "worst_excess": 0.0,
    "evidence": [
     "rand 8: R ∈ {1, 64, 1024}; C ∈ {1, 16, 48}; ldx = ceil32(C); ldy = ceil32(R) · tol abs 0, rel 0  [8 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-06 08:31",
+   "checked": "2026-12-06 13:24",
    "toolchain": "d26d86b18443"
   },
   "dllm:swiglu/aarch64@linux-aarch64": {
    "status": "pass",
-   "hash": "4e7f252b06aad6b2",
+   "hash": "7b88c60b94608106",
    "cases": 13,
    "worst_excess": -1e-06,
    "evidence": [
@@ -3136,7 +3115,7 @@
     "rand 8: F ∈ {64}; L ∈ {16}; ld = 32; gu ~ N(0, 40) · tol abs 1e-6, rel 3e-6  [1 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-06 08:31",
+   "checked": "2026-12-06 13:24",
    "toolchain": "d26d86b18443"
   },
   "dllm:gemm/x86_64_v3@linux-x86_64": {
@@ -4936,6 +4915,17 @@
    "only": [
     "generate"
    ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-06 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "10f841de3ef94a10",
+   "platform": "linux-aarch64-aarch64_amx-aarch64",
+   "toolchain": "d26d86b18443"
+  },
+  {
+   "at": "2026-12-06 13:34:52",
+   "cmd": "check",
+   "package": "dllm",
+   "only": null,
    "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-06 · no sampling seed (interactive)",
    "failed": 0,
    "unit": "10f841de3ef94a10",
