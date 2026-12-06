@@ -22,13 +22,13 @@ typedef struct { agx_buf b; uint64_t addr; size_t bytes; int owned; } agx_tmp;
 extern const uint32_t *ilk_agx_spv[]; extern const size_t ilk_agx_spv_bytes[]; extern const char *ilk_agx_names[];
 extern const int ilk_agx_count;
 
-extern long agx_guard_violations;        /* GPU writes outside a checker buffer: read by ilk check */
+extern long ilk_guard_violations;        /* GPU writes outside a checker buffer: read by ilk check */
 extern double agx_last_gpu_us;           /* GPU time of the last submit (timestamps; this driver reports 0) */
 
 agx_ctx *agx_default(void);
 int agx_alloc(agx_ctx *g, agx_buf *b, size_t bytes);
 void agx_release(agx_ctx *g, agx_buf *b);
-/* checker buffers: 4 KB canary guards on both sides */
+/* checker buffers: 4 KB guards of NaN bytes on both sides: a write there is counted, a read poisons the result */
 #define AGX_GUARD 4096
 void agx_tmp_in(agx_ctx *g, agx_tmp *t, const void *src, size_t bytes, int copy);
 void agx_tmp_out(agx_tmp *t, void *dst);
@@ -39,9 +39,9 @@ void agx_barrier(agx_cmd *k);
 void agx_submit_wait(agx_cmd *k);
 
 /* the model on the GPU: the packed weights copied once into unified memory, and a GPU arena */
-typedef struct mayaz_agx { agx_ctx *g; agx_buf w, a; const float *host_w; size_t a_floats; } mayaz_agx;
+typedef struct mayaz_gpu { agx_ctx *g; agx_buf w, a; const float *host_w; size_t a_floats; } mayaz_gpu;
 #define AGX_IO 8192                       /* floats at the arena's end: ids, pos, seg, os, oe, z */
-mayaz_agx *mayaz_agx_open(mayaz_model *m);
-void mayaz_agx_close(mayaz_agx *G);
-void mayaz_agx_poison(mayaz_agx *G);
+mayaz_gpu *mayaz_gpu_open(mayaz_model *m);
+void mayaz_gpu_close(mayaz_gpu *G);
+void mayaz_gpu_poison(mayaz_gpu *G);
 #endif

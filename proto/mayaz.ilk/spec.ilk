@@ -166,24 +166,26 @@
         one call at a time per handle: the arena belongs to the handle (no locks); separate handles share nothing
         reads no arena value it did not write in the same call (checked by golden-poisoned and pairs)
 
--- col decide_agx : ptr m · ptr ag · in i32 ids[L] · in i32 pos[L] · in i32 seg[L] · in i32 os[K] · in i32 oe[K] · out z[K] · int L · int qs · int qe · int K -> long
-\in     the same decision on the GPU (Apple G13 through the Asahi Vulkan driver): one command buffer of \agx
-        cells over weights and an arena resident in unified memory; barriers only between dependent stages
+-- col decide_gpu : ptr m · ptr ag · in i32 ids[L] · in i32 pos[L] · in i32 seg[L] · in i32 os[K] · in i32 oe[K] · out z[K] · int L · int qs · int qe · int K -> long
+\in     the same decision on the GPU: one command buffer of a device tier's kernels over weights and an arena
+        resident in unified memory; barriers only between dependent stages. ag is that tier's GPU handle
+        (mayaz_gpu_open): agx is the M1's G13 through the Asahi Vulkan driver, metal is an Apple GPU through Metal
 \law    z[:K] = golden logits of mayaz_fp32.onnx under onnxruntime 1.32 (fp32, CPU)
 \ev     golden 22: items.jsonl, every type and bucket, 23 to 565 tokens, 2 to 64 options · tol abs 1e-4, rel 0
         golden-poisoned 22: the same items, with the whole GPU arena set to NaN before every call · tol abs 1e-4, rel 0
         pairs 462: every ordered pair of golden items on one handle (the second item checked) · tol abs 1e-4, rel 0
 \bud    golden synthetic/004 ≤ 1 ms · golden synthetic/012 ≤ 2.5 ms · golden synthetic/020 ≤ 25 ms
-\cap    records the \agx cells only · weights and arena made by mayaz_agx_open · one call at a time per process
-        (one GPU command buffer) · reads no arena value it did not write in the same call (golden-poisoned, pairs)
+\cap    records its own tier's kernels only · weights and arena made by mayaz_gpu_open · reads no arena value it
+        did not write in the same call (golden-poisoned, pairs) · one call at a time per handle
+        pre (agx): one call at a time per process (one Vulkan command buffer)
 
 -- col decide_auto : ptr m · ptr ag · in i32 ids[L] · in i32 pos[L] · in i32 seg[L] · in i32 os[K] · in i32 oe[K] · out z[K] · int L · int qs · int qe · int K -> long
-\in     one entry point that uses the engine that is faster for this length: the CPU (NEON + AMX) below the
-        crossover, the GPU from it. Measured crossover ~300 tokens: CPU 6.45 ms vs GPU 7.49 ms at 272, GPU 1.06x at
-        307, 1.43x at 506, 2.08x at 1015, 2.39x at 1535 (notes/bench-latency-*.txt and the 2026-12-05 GPU note)
+\in     one entry point that uses the engine that is faster for this length: the CPU below the crossover, the
+        GPU from it. The crossover is a property of the machine, so each GPU tier's decide_auto holds its own
+        measured constant (agx: 289 tokens on the M1 Air; metal: measured on the M4 mini)
 \law    z[:K] = golden logits of mayaz_fp32.onnx under onnxruntime 1.32 (fp32, CPU)
 \ev     golden 22: items.jsonl, every type and bucket, 23 to 565 tokens, 2 to 64 options · tol abs 1e-4, rel 0
         golden-poisoned 22: the same items, with both arenas set to NaN before every call · tol abs 1e-4, rel 0
         pairs 462: every ordered pair of golden items on one handle (the second item checked) · tol abs 1e-4, rel 0
 \bud    golden synthetic/004 ≤ 1 ms · golden synthetic/012 ≤ 2.5 ms · golden synthetic/020 ≤ 16 ms
-\cap    calls ilk_decide or ilk_decide_agx and nothing else · ag may be NULL (CPU only)
+\cap    calls ilk_decide or ilk_decide_gpu and nothing else · ag may be NULL (CPU only)

@@ -1,6 +1,6 @@
 # agx: the Apple GPU tier (G13, through Mesa's Asahi Vulkan driver)
 
-A device tier: it holds shaders, so it builds into its own library, `build/libmayaz_agx.so`, which links
+A device tier: it holds shaders, so it builds into its own library, `libmayaz_agx.so` (in `bin/<platform>/`), which links
 `libmayaz.so`.
 - **When it builds:** whenever `glslc` and the Vulkan headers (`../../../third_party/`) are present.
 - **Who calls its kernels:** only its own drivers. They are never mixed into the CPU binding.
@@ -22,14 +22,15 @@ wrapper with the column's C signature that the checker runs against the same law
 ## Host code
 
 A lone **`<column>.c`** defines `ilk_<column>__agx` directly:
-- `decide_agx`: the whole decision as one command buffer
-- `decide_auto`: the CPU below 289 tokens, the GPU from there
+- `decide_gpu`: the whole decision as one command buffer. It refuses a model and GPU handle that don't belong
+  together (−5).
+- `decide_auto`: the CPU below 289 tokens (the M1 Air's measured crossover), the GPU from there
 
 ## Shared files
 
 - **`_prelude.glsl`:** exp and erfc, by the same methods as the t8103 macros.
 - **`_runtime.h` and `_runtime.c`:** the device, memory, pipelines, the command buffer, and the GPU model handle
-  (`mayaz_agx_open`, `_close`, `_poison`).
+  (`mayaz_gpu_open`, `_close`, `_poison`).
 
 ## Assumptions to keep
 
@@ -38,4 +39,5 @@ A lone **`<column>.c`** defines `ilk_<column>__agx` directly:
 - unified memory
 - one call at a time per process (one command buffer)
 
-Any Vulkan error aborts the process. The review's GPU1 and GPU2 are still open.
+Any Vulkan error aborts the process. The review's GPU1 and GPU2 are still open here; the metal tier doesn't
+have them. The checker's GPU canaries are NaN bytes, so an over-read poisons its result (review C3).

@@ -9,13 +9,14 @@
 #
 # How it picks: a folder's PLATFORM file names an os, an arch, and host names (the CPU tiers it binds). The folder
 # matches when uname agrees and every host name is in this machine's identity: the device tree's compatible strings
-# with the vendor dropped ("t8103" for "apple,t8103"). The most specific match goes first, and it must pass its
-# native self-test (one golden decision against onnxruntime); the verdict is cached per kernel. So an M1 whose
-# kernel lacks AMX falls back to the portable build instead of dying on the first AMX instruction.
+# with the vendor dropped ("t8103" for "apple,t8103"; on macOS, the arm-io node's: "t8132"), and the machine. The
+# most specific match goes first, and it must pass its native self-test (one golden decision against onnxruntime);
+# the verdict is cached per kernel. So an M1 whose kernel lacks AMX falls back to the portable build instead of
+# dying on the first AMX instruction. The folder's GPU tier is offered only if its own self-test passes too.
 #
 # Environment: MAYAZ_PLATFORM forces a folder; MAYAZ_DATA is the folder with weights.f32 and items.bin (default
 # ../../golden from here); MAYAZ_PYTHON is a Python with numpy and tokenizers, for the text demos.
-# The demos get MAYAZ_BIN (the platform folder), MAYAZ_DEVICES (device tiers usable here, e.g. "agx"), MAYAZ_PKG,
+# The demos get MAYAZ_BIN (the platform folder), MAYAZ_GPU (its GPU tier if usable here, e.g. "agx" or "metal"), MAYAZ_PKG,
 # MAYAZ_DATA and, for Python demos, the Python they run under.
 set -eu
 bin=$(cd "$(dirname "$0")" && pwd)
@@ -27,8 +28,12 @@ MAYAZ_DATA=${MAYAZ_DATA:-$(cd "$pkg/.." && pwd)/golden}
 export MAYAZ_DATA
 os=$(uname -s | tr '[:upper:]' '[:lower:]')
 arch=$(uname -m)
-tokens=" $(tr '\0' '\n' </proc/device-tree/compatible 2>/dev/null | sed 's/^[^,]*,//' | tr '\n' ' ')"
-gpus=" $(cat /proc/device-tree/soc/gpu*/compatible 2>/dev/null | tr '\0' '\n' | sed 's/^[^,]*,//' | tr '\n' ' ')"
+if [ "$os" = darwin ]; then
+  ids=$(ioreg -p IODeviceTree -n arm-io -r -d 0 2>/dev/null | sed -n 's/.*"compatible" = <"arm-io,\([^"]*\)">.*/\1/p')
+else
+  ids=$(tr '\0' '\n' </proc/device-tree/compatible 2>/dev/null | sed 's/^[^,]*,//')
+fi
+tokens=" $(echo $ids) $arch "
 
 field() { sed -n "s/^$2=//p" "$1/PLATFORM"; }
 
@@ -39,19 +44,19 @@ matches() {
   done
 }
 
-selftest() {
-  key=$(printf '%s\n%s\n' "$1" "$(uname -r)" | cat - "$1/PLATFORM" | cksum | cut -d' ' -f1)
+selftest() {     # $1 a platform folder, $2 "gpu" for its GPU tier: one golden decision, in a child process
+  key=$(printf '%s\n%s\n%s\n' "$1" "${2:-cpu}" "$(uname -r)" | cat - "$1/PLATFORM" | cksum | cut -d' ' -f1)
   cache=${XDG_CACHE_HOME:-$HOME/.cache}/mayaz-ilk
   if [ -f "$cache/$key" ]; then [ "$(cat "$cache/$key")" = ok ]; return; fi
   mkdir -p "$cache"
-  if "$1/bench" selftest >/dev/null 2>&1; then echo ok >"$cache/$key"; else echo fail >"$cache/$key"; return 1; fi
+  if "$1/bench" selftest ${2:-} >/dev/null 2>&1; then echo ok >"$cache/$key"; else echo fail >"$cache/$key"; return 1; fi
 }
 
 candidates() {   # matching folders, most host names first
   for p in "$bin"/*/PLATFORM; do
     [ -f "$p" ] || continue
     d=$(dirname "$p")
-    if matches "$d"; then echo "$(echo $(field "$d" host) | wc -w) $d"; fi
+    if matches "$d"; then echo "$(echo $(field "$d" host) | wc -w | tr -d ' ') $d"; fi
   done | sort -rn | cut -d' ' -f2-
 }
 
@@ -68,10 +73,9 @@ pick() {
   echo "$d"
 }
 
-devices() {      # the platform's device tiers that this host has hardware for (a GPU named <tier>-...)
-  for t in $(field "$1" devices); do
-    case "$gpus" in *" $t-"* | *" $t "*) printf '%s ' "$t" ;; esac
-  done
+gpu() {          # the platform's GPU tier, if its self-test passes on this machine
+  dev=$(field "$1" devices | cut -d' ' -f1)
+  if [ -n "$dev" ] && selftest "$1" gpu; then echo "$dev"; fi
 }
 
 python() {
@@ -94,7 +98,7 @@ case "${1:-}" in
   "")
     d=$(pick)
     echo "platform: $(basename "$d")   (os $os, arch $arch, host:$tokens)"
-    echo "devices:  $(devices "$d")"
+    echo "gpu:      $(gpu "$d" | grep . || echo none)"
     echo "data:     $MAYAZ_DATA"
     echo "demos (bin/$name DEMO [ARGS]):"
     demos
@@ -104,7 +108,7 @@ case "${1:-}" in
     for p in "$bin"/*/PLATFORM; do
       d=$(dirname "$p")
       if ! matches "$d"; then v="does not match this host"
-      elif selftest "$d"; then v="matches; self-test ok"
+      elif selftest "$d"; then v="matches; self-test ok; gpu: $(gpu "$d" | grep . || echo none)"
       else v="matches; self-test FAILED"; fi
       printf '%-24s %s\n' "$(basename "$d")" "$v"
     done
@@ -116,8 +120,8 @@ case "${1:-}" in
     for e in sh py; do [ -x "$pkg/demo/$demo.$e" ] && f=$pkg/demo/$demo.$e && break; done
     [ -n "$f" ] || { echo "$name: no demo $demo. The demos:" >&2; demos >&2; exit 2; }
     d=$(pick)
-    MAYAZ_BIN=$d MAYAZ_DEVICES=$(devices "$d") MAYAZ_PKG=$pkg
-    export MAYAZ_BIN MAYAZ_DEVICES MAYAZ_PKG
+    MAYAZ_BIN=$d MAYAZ_GPU=$(gpu "$d") MAYAZ_PKG=$pkg
+    export MAYAZ_BIN MAYAZ_GPU MAYAZ_PKG
     case "$f" in
       *.py) exec "$(python)" "$f" "$@" ;;
       *) exec "$f" "$@" ;;

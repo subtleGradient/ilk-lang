@@ -4,21 +4,26 @@
 
 - **The runner, `mayaz`, picks a folder:**
   - **Match:** the folder's os and arch must be this machine's, and each of its host names must appear in the
-    machine's identity (the device tree's compatible strings with the vendor dropped, e.g. `t8103`).
+    machine's identity: the device tree's compatible strings with the vendor dropped (`t8103`; on macOS, the
+    `arm-io` node read through `ioreg`: `t8132`), and the machine (`uname -m`).
   - **Order:** the most specific match goes first.
   - **Self-test:** the pick must pass `bench selftest`, one golden decision against onnxruntime. The verdict is cached
     per kernel. An M1 whose kernel lacks AMX therefore falls back to the portable folder instead of crashing.
+  - **GPU:** the folder's GPU tier is offered (as `MAYAZ_GPU`) only if `bench selftest gpu` also passes. It runs
+    in a child process, so even a driver that aborts can't take the runner down.
   - **Overrides:** `MAYAZ_PLATFORM=<folder>` forces a folder; `bin/mayaz platforms` shows every verdict.
 - **A folder is named `<os>-<arch>`, then the CPU tiers it binds:**
-  - `linux-aarch64-t8103`: the M1 tier (NEON and AMX) over c99, and the GPU library
-  - `linux-aarch64`: the portable c99 build for any aarch64 Linux (`ilk build --target c99`), and the GPU library
+  - `linux-aarch64-t8103`: the M1 tier (NEON and AMX) over c99, and the agx GPU library (Asahi Vulkan)
+  - `linux-aarch64`: the portable c99 build for any aarch64 Linux (`ilk build --target c99`), and the agx library
+  - `darwin-arm64-t8132`: the M4 tier (NEON and AMX) over c99 on macOS, and the metal GPU library
+  - `darwin-arm64`: the portable c99 build for any Apple silicon Mac, and the metal library
 - **A folder holds:**
-  - `libmayaz.so`
-  - `libmayaz_agx.so` (the GPU tier, loaded only by the GPU engines; it links `libmayaz.so`)
+  - `libmayaz.so` (`.dylib` on macOS)
+  - `libmayaz_<gpu tier>.so` or `.dylib`: the GPU tier, loaded only by the GPU engines; it links `libmayaz`
   - `bench`, built from `demo/bench.c`
   - `PLATFORM`: the first block is what the runner reads (`os`, `arch`, `host`, `devices`, the oldest `glibc` it
-    needs). Then where it came from: the unit hash its driver evidence pins, the binding, the toolchain, and the
-    sha256 of every file.
+    needs, or on macOS the oldest `macos`). Then where it came from: the unit hash its driver evidence pins, the
+    binding, the toolchain, and the sha256 of every file.
 
 **To add a platform:** check and publish on that machine:
 ```sh

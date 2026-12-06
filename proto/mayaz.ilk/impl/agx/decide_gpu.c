@@ -1,14 +1,15 @@
-/* decide_agx: host code of the GPU tier. The contract (signature, law, evidence, cage) is in ../../spec.ilk. */
+/* decide_gpu: host code of the agx tier (the whole decision on the GPU). The contract (signature, law, evidence, cage) is in ../../spec.ilk. */
 #include "_prelude.h"
 #include "_runtime.h"
 #include "ilk.h"
 #include "ilk_agx.h"
 
-long ilk_decide_agx__agx(void *m, void *ag, const int32_t *ids, const int32_t *pos, const int32_t *seg,
+long ilk_decide_gpu__agx(void *m, void *ag, const int32_t *ids, const int32_t *pos, const int32_t *seg,
                          const int32_t *os, const int32_t *oe, float *z, long L, long qs, long qe, long K)
 {
   mayaz_model *M = (mayaz_model *)m;
-  mayaz_agx *G = (mayaz_agx *)ag;
+  mayaz_gpu *G = (mayaz_gpu *)ag;
+  if (!G || G->host_w != M->packed) return -5;     /* ag must be opened from this m (review C5) */
   if (L < 1 || L > MAXL || K < 1 || K > MAXK || qs < 0 || qe > L || qs > qe) return -1;
   for (long i = 0; i < L; i++) if (ids[i] < 0 || ids[i] >= NV || pos[i] < 0 || pos[i] >= MAXP) return -2;
   for (long o = 0; o < K; o++) if (os[o] < 0 || os[o] >= L || oe[o] < 0 || oe[o] >= L) return -3;

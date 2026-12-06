@@ -8,6 +8,6 @@ long ilk_decide_auto__agx(void *m, void *ag, const int32_t *ids, const int32_t *
                           const int32_t *os, const int32_t *oe, float *z, long L, long qs, long qe, long K)
 {
   #define MAYAZ_GPU_FROM 289                 /* tokens: the first 16-token step past 272, where the CPU still won */
-  if (ag && L >= MAYAZ_GPU_FROM) return ilk_decide_agx(m, ag, ids, pos, seg, os, oe, z, L, qs, qe, K);
+  if (ag && L >= MAYAZ_GPU_FROM) return ilk_decide_gpu(m, ag, ids, pos, seg, os, oe, z, L, qs, qe, K);
   return ilk_decide(m, ids, pos, seg, os, oe, z, L, qs, qe, K);
 }

@@ -1,5 +1,5 @@
 """Boundary for the interlinear MayaZ-17M primitive: the pre-built libraries in mayaz.ilk/bin/<platform>/
-(libmayaz.so; the GPU engines: libmayaz_agx.so, which links it). The platform folder is $MAYAZ_BIN when the runner
+(libmayaz.so; the GPU engines: libmayaz_<device>.so or .dylib, which links it). The platform folder is $MAYAZ_BIN when the runner
 (mayaz.ilk/bin/mayaz) started this process, otherwise the runner is asked which folder fits this machine.
 
     m = Model()                                      # loads libmayaz.so and golden/weights.f32
@@ -23,8 +23,26 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 MODEL_DIR = Path("/var/lib/shared-models/decision/MayaZ-17M")
+SO = ".dylib" if sys.platform == "darwin" else ".so"
 I32P = ctypes.POINTER(ctypes.c_int32)
 UPSTREAM = HERE / "refs" / "mayaz-src" / "src"
+
+
+def model_file(name):
+    """The model directory's tokenizer.json and temperatures.json, or the vendored, byte-identical copies when the
+    model directory isn't on this machine (refs/mayaz-src ships both)."""
+    if (MODEL_DIR / name).exists():
+        return MODEL_DIR / name
+    return {"tokenizer.json": UPSTREAM / "mayaz" / "assets" / "tokenizer.json",
+            "temperatures.json": HERE / "refs" / "mayaz-src" / "server" / "artifacts" / "temperatures-mayaz-17m.json"}[name]
+
+
+def gpu_device(d: Path) -> str:
+    """The platform's GPU tier, from the PLATFORM file of its folder (devices=...)."""
+    for line in (d / "PLATFORM").read_text().splitlines():
+        if line.startswith("devices=") and line[8:].split():
+            return line[8:].split()[0]
+    raise RuntimeError(f"{d.name} has no GPU tier")
 
 
 def platform_dir() -> Path:
@@ -65,11 +83,12 @@ def _i32(a, name="array"):
 
 class Model:
     def __init__(self, lib=None, weights=HERE / "golden" / "weights.f32", symbol=None, engine="cpu"):
-        """engine: "cpu" (NEON + AMX), "agx" (the GPU), or "auto" (by length; GPU from 289 tokens)"""
-        symbol = symbol or {"cpu": "ilk_decide", "agx": "ilk_decide_agx", "auto": "ilk_decide_auto"}[engine]
-        gpu = "agx" in symbol or "auto" in symbol      # these drivers take the GPU state as a second handle
+        """engine: "cpu", "gpu" (the platform's GPU tier), or "auto" (by length, at the GPU tier's crossover)"""
+        symbol = symbol or {"cpu": "ilk_decide", "gpu": "ilk_decide_gpu", "auto": "ilk_decide_auto"}[engine]
+        gpu = "gpu" in symbol or "auto" in symbol      # these drivers take the GPU state as a second handle
         if not isinstance(lib, ctypes.CDLL) and lib is None:          # the GPU library links the CPU one
-            lib = platform_dir() / ("libmayaz_agx.so" if gpu else "libmayaz.so")
+            d = platform_dir()
+            lib = d / (f"libmayaz_{gpu_device(d)}{SO}" if gpu else f"libmayaz{SO}")
         self.lib = lib if isinstance(lib, ctypes.CDLL) else ctypes.CDLL(str(lib))
         self.lib.mayaz_open.restype = ctypes.c_void_p
         self.lib.mayaz_open.argtypes = [ctypes.c_char_p]
@@ -82,16 +101,16 @@ class Model:
         self.gpu = gpu
         self.ag = None
         if self.gpu:
-            self.lib.mayaz_agx_open.restype = ctypes.c_void_p
-            self.lib.mayaz_agx_open.argtypes = [ctypes.c_void_p]
-            self.lib.mayaz_agx_close.argtypes = [ctypes.c_void_p]
-            self.lib.mayaz_agx_poison.argtypes = [ctypes.c_void_p]
-            self.ag = self.lib.mayaz_agx_open(self.m)
+            self.lib.mayaz_gpu_open.restype = ctypes.c_void_p
+            self.lib.mayaz_gpu_open.argtypes = [ctypes.c_void_p]
+            self.lib.mayaz_gpu_close.argtypes = [ctypes.c_void_p]
+            self.lib.mayaz_gpu_poison.argtypes = [ctypes.c_void_p]
+            self.ag = self.lib.mayaz_gpu_open(self.m)
             if not self.ag:
-                raise RuntimeError("mayaz_agx_open failed")
+                raise RuntimeError("mayaz_gpu_open failed")
         self.fn.argtypes = [ctypes.c_void_p] + ([ctypes.c_void_p] if self.gpu else []) + \
             [I32P, I32P, I32P, I32P, I32P, ctypes.POINTER(ctypes.c_float), ctypes.c_long, ctypes.c_long, ctypes.c_long, ctypes.c_long]
-        self.temps = json.loads((MODEL_DIR / "temperatures.json").read_text())
+        self.temps = json.loads(model_file("temperatures.json").read_text())
         self._enc = None
 
     def poison(self):
@@ -101,11 +120,11 @@ class Model:
         self.lib.mayaz_poison.argtypes = [ctypes.c_void_p]
         self.lib.mayaz_poison(self.m)
         if self.ag:
-            self.lib.mayaz_agx_poison(self.ag)
+            self.lib.mayaz_gpu_poison(self.ag)
 
     def close(self):
         if self.ag:
-            self.lib.mayaz_agx_close(self.ag)
+            self.lib.mayaz_gpu_close(self.ag)
             self.ag = None
         if self.m:
             self.lib.mayaz_close(self.m)
@@ -141,7 +160,7 @@ class Model:
                 sys.path.insert(0, str(UPSTREAM))
             from mayaz.model.render import TextEncoder, render_item  # noqa: F401
             from mayaz.text import option_text  # noqa: F401
-            self._enc = TextEncoder(MODEL_DIR / "tokenizer.json")
+            self._enc = TextEncoder(model_file("tokenizer.json"))
         return self._enc
 
     def decide(self, qtype, state, question, options):

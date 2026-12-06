@@ -6,7 +6,7 @@
 #include "_prelude.h"
 #include "_runtime.h"
 
-long agx_guard_violations = 0;          /* GPU writes outside a checker buffer: read by ilk check */
+long ilk_guard_violations = 0;          /* GPU writes outside a checker buffer: read by ilk check */
 double agx_last_gpu_us = 0;             /* GPU time of the last submit (timestamps) */
 static agx_cmd agx_k;
 #define AGX_CK(x) do { VkResult r_ = (x); if (r_) { fprintf(stderr, "agx: %s -> %d\n", #x, r_); abort(); } } while (0)
@@ -69,14 +69,14 @@ void agx_tmp_in(agx_ctx *g, agx_tmp *t, const void *src, size_t bytes, int copy)
   if (!src) return;
   if (agx_alloc(g, &t->b, bytes + 2 * AGX_GUARD)) abort();
   t->owned = 1; t->bytes = bytes; t->addr = t->b.addr + AGX_GUARD;
-  memset(t->b.host, 0xA5, AGX_GUARD); memset(t->b.host + AGX_GUARD + bytes, 0xA5, AGX_GUARD);
+  memset(t->b.host, 0xFF, AGX_GUARD); memset(t->b.host + AGX_GUARD + bytes, 0xFF, AGX_GUARD);
   if (copy) memcpy(t->b.host + AGX_GUARD, src, bytes); else memset(t->b.host + AGX_GUARD, 0xFF, bytes);
 }
 void agx_tmp_out(agx_tmp *t, void *dst) { if (t->owned && dst) memcpy(dst, t->b.host + AGX_GUARD, t->bytes); }
 void agx_tmp_free(agx_ctx *g, agx_tmp *t) {
   if (!t->owned) return;
   for (size_t i = 0; i < AGX_GUARD; i++)
-    if (t->b.host[i] != 0xA5 || t->b.host[AGX_GUARD + t->bytes + i] != 0xA5) { agx_guard_violations++; break; }
+    if (t->b.host[i] != 0xFF || t->b.host[AGX_GUARD + t->bytes + i] != 0xFF) { ilk_guard_violations++; break; }
   agx_release(g, &t->b); t->owned = 0;
 }
 agx_cmd *agx_begin(agx_ctx *g) {
@@ -125,8 +125,8 @@ void agx_submit_wait(agx_cmd *k) {
   if (!vkGetQueryPoolResults(g->dev, g->ts, 0, 2, sizeof t, t, 8, VK_QUERY_RESULT_64_BIT | VK_QUERY_RESULT_WAIT_BIT))
     agx_last_gpu_us = (t[1] - t[0]) * g->ts_period / 1000.0;
 }
-mayaz_agx *mayaz_agx_open(mayaz_model *m) {
-  mayaz_agx *G = calloc(1, sizeof *G);
+mayaz_gpu *mayaz_gpu_open(mayaz_model *m) {
+  mayaz_gpu *G = calloc(1, sizeof *G);
   G->g = agx_default(); G->host_w = m->packed;
   const long Lp = MAXL;
   G->a_floats = 256 * Lp * 4 + 512 * Lp + Lp * 256 + 768 * Lp + 384 * Lp + 6 * Lp * Lp + 64 * Lp + 4 * Lp
@@ -136,5 +136,5 @@ mayaz_agx *mayaz_agx_open(mayaz_model *m) {
   memset(G->a.host, 0, G->a_floats * 4);
   return G;
 }
-void mayaz_agx_close(mayaz_agx *G) { if (G) { agx_release(G->g, &G->w); agx_release(G->g, &G->a); free(G); } }
-void mayaz_agx_poison(mayaz_agx *G) { float *a = (float *)G->a.host; for (size_t i = 0; i < G->a_floats; i++) a[i] = NAN; }
+void mayaz_gpu_close(mayaz_gpu *G) { if (G) { agx_release(G->g, &G->w); agx_release(G->g, &G->a); free(G); } }
+void mayaz_gpu_poison(mayaz_gpu *G) { float *a = (float *)G->a.host; for (size_t i = 0; i < G->a_floats; i++) a[i] = NAN; }

@@ -20,10 +20,13 @@ Conventions (no manifest, no registry: names and extensions are the configuratio
                  without a file here uses c99. A CPU tier is used on a host whose identity includes its name: the
                  device tree's compatible strings (vendor dropped, e.g. t8103 for "apple,t8103") or the machine
                  (uname -m, e.g. aarch64). `--target T[,T2]` overrides the choice.
-  impl/<device>/ a device tier: any tier holding shaders (<col>.comp). A kernel is <col>.comp plus <col>.c, which
-                 defines its grid `ilk_grid_<col>`; a lone <col>.c is host code defining `ilk_<col>__<device>`
-                 (a driver of that tier, e.g. decide_agx). Device tiers build into their own library,
-                 lib<NAME>_<device>.so, linked to the CPU library; the CPU library never needs the device's toolchain.
+  impl/<device>/ a device tier: any tier holding shaders; the extension names its backend: <col>.comp is Vulkan
+                 GLSL (built where glslc is, not macOS), <col>.metal is Metal (built on macOS, compiled at run time
+                 from embedded source). A kernel is the shader plus <col>.c, which defines its dispatch
+                 `ilk_grid_<col>`; a lone <col>.c is host code defining `ilk_<col>__<device>` (a driver of that tier,
+                 e.g. decide_gpu). A device tier's _runtime (.c, or .m for Objective-C) provides <device>_* calls for
+                 the generated code. Device tiers build into their own library, lib<NAME>_<device>.so|.dylib, linked
+                 to the CPU library; the CPU library never needs the device's toolchain.
   impl/<tier>/README.md and other docs are ignored; a tier with no sources is declared but empty (e.g. ane).
   demo/<name>.c  a native demo program: `ilk build` compiles it against the platform's libraries into
                  bin/<platform>/<name>. demo/<name>.sh and demo/<name>.py are demos the runner starts by name.
@@ -33,8 +36,11 @@ Conventions (no manifest, no registry: names and extensions are the configuratio
   bin/NAME       the runner: picks the most specific platform folder this host matches, confirms it with the native
                  program's self-test (cached), and runs demo/<name> with it.
 Every C file sees its own tier's folder, then impl/c99, then the generated headers: ilk.h (every column's C ABI)
-and, for a device tier, ilk_<device>.h (push-constant structs, recorders) and ilk_<col>.glsl (a kernel's push
-constants `pc`, generated from its signature: arrays are pc.<name>.v, integers pc.<name>, optional arrays pc.has_<name>).
+and, for a device tier, ilk_<device>.h (argument structs, grid and recorder prototypes) and a header per kernel,
+generated from its signature: ilk_<col>.glsl (push constants `pc`: arrays pc.<name>.v, integers pc.<name>, optional
+arrays pc.has_<name>) or ilk_<col>.h for Metal (struct ilk_<col>_pc: arrays pc.<name>, as GPU addresses).
+Linux and macOS: on macOS libraries are .dylib, a column's name is bound with the linker's -alias (Mach-O has no
+symbol aliases), and assembly names carry Mach-O's leading underscore.
 
 Commands (check, bud and profile need the numpy venv):
   ilk.py align   PKG                  the package is well formed: every file names a column, every column is implemented
@@ -77,7 +83,11 @@ MARK = 8                                  # width of the tier-marker field
 TEXT_TIERS = ["in", "law", "ev", "bud", "cap"]
 REQUIRED = ["in", "law", "ev", "cap"]
 BASE = "c99"
-SHADER_EXT = {".comp"}                    # a tier holding shaders is a device tier
+SHADER_EXT = {".comp": "vulkan", ".metal": "metal"}   # a tier holding shaders is a device tier; the extension names its backend
+DARWIN = platform.system() == "Darwin"
+SO = ".dylib" if DARWIN else ".so"
+ORIGIN = "@loader_path" if DARWIN else "$ORIGIN"
+SYM = "_" if DARWIN else ""               # the object format's prefix for C symbol names
 CPU_EXT = {".c": "c", ".s": "asm", ".S": "asm"}
 DOC_EXT = {".md", ".txt"}
 TARGET: list | None = None                # --target
@@ -130,6 +140,7 @@ class Tier:
     dir: Path
     kind: str            # base | cpu | device | empty
     support: list        # the _-prefixed shared files
+    backend: str = ""    # device tiers: vulkan (.comp) or metal (.metal)
 
 
 @dataclass
@@ -263,7 +274,8 @@ def discover(prog: Program):
         srcs = [f for f in files if not f.name.startswith("_") and f.suffix not in DOC_EXT]
         kind = ("base" if d.name == BASE else "device" if any(f.suffix in SHADER_EXT for f in srcs)
                 else "cpu" if srcs else "empty")
-        prog.tiers[d.name] = Tier(d.name, d, kind, support)
+        backend = next((SHADER_EXT[f.suffix] for f in srcs if f.suffix in SHADER_EXT), "")
+        prog.tiers[d.name] = Tier(d.name, d, kind, support, backend)
         groups: dict = {}
         for f in srcs:
             groups.setdefault(f.stem, []).append(f)
@@ -275,16 +287,17 @@ def discover(prog: Program):
                 continue
             exts = sorted(f.suffix for f in fs)
             if kind == "device":
-                k = {(".c", ".comp"): "kernel", (".c",): "host"}.get(tuple(exts))
+                k = "host" if exts == [".c"] else "kernel" if len(exts) == 2 and ".c" in exts and \
+                    next(e for e in exts if e != ".c") in SHADER_EXT else None
                 if k is None:
-                    prog.errors.append(f"{where}: a device column is <col>.comp + <col>.c (its grid) or a lone <col>.c")
+                    prog.errors.append(f"{where}: a device column is <col>.<shader> + <col>.c (its grid) or a lone <col>.c")
                     continue
             else:
                 if len(fs) != 1 or fs[0].suffix not in CPU_EXT:
                     prog.errors.append(f"impl/{d.name}: column {stem} needs exactly one .c, .s or .S file, found {exts}")
                     continue
                 k = CPU_EXT[fs[0].suffix]
-            c.impls[d.name] = Impl(d.name, sorted(fs, key=lambda f: f.suffix != ".comp"), k)
+            c.impls[d.name] = Impl(d.name, sorted(fs, key=lambda f: f.suffix not in SHADER_EXT), k)
     if BASE not in prog.tiers:
         prog.errors.append(f"impl/{BASE}: missing (the base tier is required)")
     rank = {"base": 0, "cpu": 1, "device": 2, "empty": 3}
@@ -292,12 +305,19 @@ def discover(prog: Program):
 
 
 def host_tokens() -> list:
-    """Who this host is, most specific first: the device tree's compatible strings, then the machine."""
+    """Who this host is, most specific first: the device tree's compatible strings with the vendor dropped, then the
+    machine. Linux reads /proc/device-tree; macOS reads the same Apple device tree through ioreg (the SoC is the
+    arm-io node's compatible string, "arm-io,t8132")."""
     toks = []
-    try:
-        toks += [s.split(",")[-1] for s in Path("/proc/device-tree/compatible").read_text().split("\0") if s]
-    except OSError:
-        pass
+    if DARWIN:
+        out = subprocess.run(["ioreg", "-p", "IODeviceTree", "-n", "arm-io", "-r", "-d", "0"], capture_output=True,
+                             text=True).stdout
+        toks += re.findall(r'"compatible" = <"arm-io,([^"]+)">', out)
+    else:
+        try:
+            toks += [s.split(",")[-1] for s in Path("/proc/device-tree/compatible").read_text().split("\0") if s]
+        except OSError:
+            pass
     return toks + [platform.machine()]
 
 
@@ -316,10 +336,10 @@ def cpu_chain(prog: Program) -> list:
 
 
 def device_tiers(prog: Program) -> list:
-    """Device tiers that can be built here (their toolchain is present)."""
-    if not (shutil.which("glslc") and (VK_INCLUDE / "vulkan" / "vulkan.h").exists()):
-        return []
-    return [t for t, T in prog.tiers.items() if T.kind == "device"]
+    """Device tiers that can be built here: Vulkan where glslc and the headers are (not macOS), Metal on macOS."""
+    vulkan = not DARWIN and bool(shutil.which("glslc")) and (VK_INCLUDE / "vulkan" / "vulkan.h").exists()
+    ok = {"vulkan": vulkan, "metal": DARWIN}
+    return [t for t, T in prog.tiers.items() if T.kind == "device" and ok.get(T.backend)]
 
 
 def checked_tiers(prog: Program) -> list:
@@ -446,9 +466,9 @@ def pc_parts(c: Column):
     return arrays, ints, [p for p in arrays if p.optional]
 
 
-def rec_proto(c: Column) -> str:
+def rec_proto(c: Column, tier: str = "agx") -> str:
     arrays, ints, _ = pc_parts(c)
-    ps = ["agx_cmd *ilk__k"] + [f"uint64_t {p.name}" for p in arrays] + [f"long {p.name}" for p in ints]
+    ps = [f"{tier}_cmd *ilk__k"] + [f"uint64_t {p.name}" for p in arrays] + [f"long {p.name}" for p in ints]
     return f"void ilk_rec_{c.name}({', '.join(ps)})"
 
 
@@ -456,18 +476,22 @@ def kernels(prog, tier):
     return [c for c in prog.columns if c.impl(tier) and c.impl(tier).kind == "kernel"]
 
 
+def grid_proto(c: Column, backend: str) -> str:
+    """Vulkan kernels declare their workgroup size in the shader; Metal takes the threadgroup size at dispatch."""
+    extra = ", uint32_t t[3]" if backend == "metal" else ""
+    return f"void ilk_grid_{c.name}(const ilk_{c.name}_pc *p, uint32_t g[3]{extra})"
+
+
 def gen_device_h(prog, tier) -> str:
-    g = f"ILK_{tier.upper()}_H"
-    out = [f"/* generated by ilk from {prog.path.name}/spec.ilk: the {tier} tier's kernel ABI. Do not edit. */",
-           f"#ifndef {g}", f"#define {g}", "#include <stdint.h>", "typedef struct agx_cmd agx_cmd;"]
+    g, be = f"ILK_{tier.upper()}_H", prog.tiers[tier].backend
+    out = [f"/* generated by ilk from {prog.path.name}/spec.ilk: the {tier} tier's kernel ABI ({be}). Do not edit. */",
+           f"#ifndef {g}", f"#define {g}", "#include <stdint.h>", f"typedef struct {tier}_cmd {tier}_cmd;"]
     for c in kernels(prog, tier):
         arrays, ints, opts = pc_parts(c)
         fields = [f"uint64_t {p.name};" for p in arrays] + [f"int32_t {p.name};" for p in ints] + \
                  [f"int32_t has_{p.name};" for p in opts]
-        out += [f"\n/* {c.name}: push constants (as in ilk_{c.name}.glsl), grid ({c.name}.c), recorder */",
-                f"typedef struct {{ {' '.join(fields)} }} ilk_{c.name}_pc;",
-                f"void ilk_grid_{c.name}(const ilk_{c.name}_pc *p, uint32_t g[3]);",
-                rec_proto(c) + ";"]
+        out += [f"\n/* {c.name}: push constants (as in its generated shader header), grid ({c.name}.c), recorder */",
+                f"typedef struct {{ {' '.join(fields)} }} ilk_{c.name}_pc;", grid_proto(c, be) + ";", rec_proto(c, tier) + ";"]
     return "\n".join(out + ["#endif", ""])
 
 
@@ -490,41 +514,82 @@ def gen_glsl_h(prog, c: Column) -> str:
     return "\n".join(out + ["} pc;", ""])
 
 
-def gen_device_c(prog, tier, spv: dict) -> str:
-    """The Vulkan backend's generated code: SPIR-V of every kernel, a recorder ilk_rec_<col> per kernel (push
-    constants, the hand-written grid, one dispatch), and a synchronous wrapper ilk_<col>__<tier> with the column's C
-    ABI for the checker: it copies the arrays into canary-guarded GPU buffers, runs the kernel, copies out/io back."""
-    ks = kernels(prog, tier)
-    out = [f"/* ---- generated by ilk: the {tier} tier ({GEN_VERSION.split(':')[0]}) ---- */"]
-    for c in ks:
-        w = spv[c.name]
-        arr = ", ".join(f"0x{int.from_bytes(w[i:i + 4], 'little'):08x}u" for i in range(0, len(w), 4))
-        out.append(f"static const uint32_t ilk_spv_{c.name}[] = {{ {arr} }};")
-    out.append(f"enum {{ {', '.join(f'ILK_AGX_{c.name.upper()} = {i}' for i, c in enumerate(ks))}, ILK_AGX_N = {len(ks)} }};")
-    out.append("const uint32_t *ilk_agx_spv[] = { " + ", ".join(f"ilk_spv_{c.name}" for c in ks) + " };")
-    out.append("const size_t ilk_agx_spv_bytes[] = { " + ", ".join(f"sizeof ilk_spv_{c.name}" for c in ks) + " };")
-    out.append("const char *ilk_agx_names[] = { " + ", ".join(f'"{c.name}"' for c in ks) + " };")
-    out.append("const int ilk_agx_count = ILK_AGX_N;")
+def gen_metal_h(prog, c: Column) -> str:
+    """A Metal kernel's arguments: one struct of GPU addresses and integers, bound at buffer(0) with setBytes."""
+    arrays, ints, opts = pc_parts(c)
+    out = [f"// generated by ilk from {prog.path.name}/spec.ilk: the arguments of {c.name}.metal. Do not edit.",
+           f"struct ilk_{c.name}_pc {{"]
+    out += [f"  device {'const ' if p.kind == 'in' else ''}{'int' if p.dtype == 'i32' else 'float'} *{p.name};" for p in arrays]
+    out += [f"  int {p.name};" for p in ints] + [f"  int has_{p.name};" for p in opts]
+    return "\n".join(out + ["};", ""])
+
+
+def inline_includes(f: Path, dirs: list, seen=None) -> str:
+    """Metal compiles source at run time, where no file system is visible: resolve the package's quoted includes."""
+    seen = set() if seen is None else seen
+    out = []
+    for line in f.read_text().splitlines():
+        m = re.match(r'\s*#\s*include\s+"([^"]+)"', line)
+        if not m:
+            out.append(line)
+            continue
+        src = next((d / m.group(1) for d in [f.parent, *dirs] if (d / m.group(1)).is_file()), None)
+        if src is None:
+            die(f"{f}: cannot find include {m.group(1)}", 1)
+        if src not in seen:
+            seen.add(src)
+            out.append(f"// ---- {m.group(1)}\n" + inline_includes(src, dirs, seen))
+    return "\n".join(out)
+
+
+def c_string(text: str) -> str:
+    return "\n".join('  "' + l.replace("\\", "\\\\").replace('"', '\\"') + '\\n"' for l in text.splitlines())
+
+
+def gen_device_c(prog, tier, payload: dict) -> str:
+    """The backend's generated code. Per kernel: the compiled shader (Vulkan: SPIR-V words; Metal: source, compiled
+    at run time), a recorder ilk_rec_<col> (arguments, the hand-written grid, one dispatch) for drivers, and a
+    synchronous wrapper ilk_<col>__<tier> with the column's C ABI for the checker: it copies the arrays into
+    canary-guarded GPU buffers, runs the kernel, and copies out/io back. The tier's _runtime provides <tier>_*."""
+    ks, p, P, be = kernels(prog, tier), tier, tier.upper(), prog.tiers[tier].backend
+    out = [f"/* ---- generated by ilk: the {tier} tier ({be}; {GEN_VERSION.split(':')[0]}) ---- */", '#include "_runtime.h"']
+    if be == "vulkan":
+        for c in ks:
+            w = payload[c.name]
+            arr = ", ".join(f"0x{int.from_bytes(w[i:i + 4], 'little'):08x}u" for i in range(0, len(w), 4))
+            out.append(f"static const uint32_t ilk_spv_{c.name}[] = {{ {arr} }};")
+        out.append(f"const uint32_t *ilk_{p}_spv[] = {{ " + ", ".join(f"ilk_spv_{c.name}" for c in ks) + " };")
+        out.append(f"const size_t ilk_{p}_spv_bytes[] = {{ " + ", ".join(f"sizeof ilk_spv_{c.name}" for c in ks) + " };")
+    else:
+        for c in ks:
+            out.append(f"static const char ilk_src_{c.name}[] =\n{c_string(payload[c.name])};")
+        out.append(f"const char *ilk_{p}_src[] = {{ " + ", ".join(f"ilk_src_{c.name}" for c in ks) + " };")
+    out.append(f"enum {{ {', '.join(f'ILK_{P}_{c.name.upper()} = {i}' for i, c in enumerate(ks))}, ILK_{P}_N = {len(ks)} }};")
+    out.append(f"const char *ilk_{p}_names[] = {{ " + ", ".join(f'"{c.name}"' for c in ks) + " };")
+    out.append(f"const int ilk_{p}_count = ILK_{P}_N;")
     for c in ks:
         arrays, ints, opts = pc_parts(c)
-        init = [p.name for p in arrays] + [f"(int32_t){p.name}" for p in ints] + [f"{p.name} != 0" for p in opts]
-        out.append(f"{rec_proto(c)} {{\n  ilk_{c.name}_pc ilk__pc = {{ {', '.join(init)} }};\n  uint32_t ilk__g[3];\n"
-                   f"  ilk_grid_{c.name}(&ilk__pc, ilk__g);\n  agx_dispatch(ilk__k, ILK_AGX_{c.name.upper()}, &ilk__pc, sizeof ilk__pc, "
-                   f"ilk__g[0], ilk__g[1], ilk__g[2]);\n}}")
-        w = [f"{c_proto(c, f'ilk_{c.name}__{tier}')} {{", "  agx_ctx *ilk__g = agx_default();",
-             f"  agx_tmp ilk__t[{max(len(arrays), 1)}]; int ilk__n = 0;"]
-        for i, p in enumerate(arrays):
-            size = " * ".join(f"(size_t)({d.replace('//', '/')})" for d in p.dims) + " * 4"
-            alias = " else ".join(f"if ((const void *){p.name} == (const void *){q.name}) ilk__t[{i}] = ilk__t[{j}];"
+        init = [p_.name for p_ in arrays] + [f"(int32_t){p_.name}" for p_ in ints] + [f"{p_.name} != 0" for p_ in opts]
+        tg = ", ilk__t" if be == "metal" else ""
+        out.append(f"{rec_proto(c, tier)} {{\n  ilk_{c.name}_pc ilk__pc = {{ {', '.join(init)} }};\n"
+                   f"  uint32_t ilk__g[3]{', ilk__t[3]' if be == 'metal' else ''};\n  ilk_grid_{c.name}(&ilk__pc, ilk__g{tg});\n"
+                   f"  {p}_dispatch(ilk__k, ILK_{P}_{c.name.upper()}, &ilk__pc, sizeof ilk__pc, ilk__g[0], ilk__g[1], ilk__g[2]"
+                   + (", ilk__t[0], ilk__t[1], ilk__t[2]" if be == "metal" else "") + ");\n}")
+        w = [f"{c_proto(c, f'ilk_{c.name}__{tier}')} {{", f"  {p}_ctx *ilk__g = {p}_default();",
+             f"  if (!ilk__g) {{ fprintf(stderr, \"ilk: no {tier} device\\n\"); abort(); }}",
+             f"  {p}_tmp ilk__t[{max(len(arrays), 1)}]; int ilk__n = 0;"]
+        for i, p_ in enumerate(arrays):
+            size = " * ".join(f"(size_t)({d.replace('//', '/')})" for d in p_.dims) + " * 4"
+            alias = " else ".join(f"if ((const void *){p_.name} == (const void *){q.name}) ilk__t[{i}] = ilk__t[{j}];"
                                   for j, q in enumerate(arrays[:i]))
-            w.append(f"  {{ {alias + ' else ' if alias else ''}agx_tmp_in(ilk__g, &ilk__t[{i}], {p.name}, {size}, 1); ilk__n = {i + 1}; }}")
-        args = ", ".join([f"ilk__t[{i}].addr" for i in range(len(arrays))] + [p.name for p in ints])
-        w.append(f"  agx_cmd *ilk__k = agx_begin(ilk__g);\n  ilk_rec_{c.name}(ilk__k{', ' + args if args else ''});\n  agx_submit_wait(ilk__k);")
-        w += [f"  agx_tmp_out(&ilk__t[{i}], (void *){p.name});" for i, p in enumerate(arrays) if p.kind in ("out", "io")]
+            w.append(f"  {{ {alias + ' else ' if alias else ''}{p}_tmp_in(ilk__g, &ilk__t[{i}], {p_.name}, {size}, 1); ilk__n = {i + 1}; }}")
+        args = ", ".join([f"ilk__t[{i}].addr" for i in range(len(arrays))] + [p_.name for p_ in ints])
+        w.append(f"  {p}_cmd *ilk__k = {p}_begin(ilk__g);\n  ilk_rec_{c.name}(ilk__k{', ' + args if args else ''});\n  {p}_submit_wait(ilk__k);")
+        w += [f"  {p}_tmp_out(&ilk__t[{i}], (void *){p_.name});" for i, p_ in enumerate(arrays) if p_.kind in ("out", "io")]
         w.append(f"  int ilk__dup[{max(len(arrays), 1)}] = {{0}};")       # mark aliases first, then free each buffer once
         w.append("  for (int ilk__i = 0; ilk__i < ilk__n; ilk__i++) for (int ilk__j = 0; ilk__j < ilk__i; ilk__j++) "
                  "if (ilk__t[ilk__i].owned && ilk__t[ilk__j].b.buf == ilk__t[ilk__i].b.buf) ilk__dup[ilk__i] = 1;")
-        w.append("  for (int ilk__i = 0; ilk__i < ilk__n; ilk__i++) if (!ilk__dup[ilk__i]) agx_tmp_free(ilk__g, &ilk__t[ilk__i]);")
+        w.append(f"  for (int ilk__i = 0; ilk__i < ilk__n; ilk__i++) if (!ilk__dup[ilk__i]) {p}_tmp_free(ilk__g, &ilk__t[ilk__i]);")
         w.append("}")
         out.append("\n".join(w))
     return "\n".join(out) + "\n"
@@ -536,17 +601,26 @@ CFLAGS = ["-O2", "-ffp-contract=off", "-fno-math-errno"]   # portable: no -march
 
 
 def cflags() -> list:
-    return [*CFLAGS, "-shared", "-fPIC"]
+    return [*CFLAGS, "-dynamiclib"] if DARWIN else [*CFLAGS, "-shared", "-fPIC"]
+
+
+def os_arch() -> str:
+    return f"{platform.system().lower()}-{platform.machine()}"
+
+
+def lkey(c, tier: str) -> str:
+    """A ledger record's key: a PASS holds for one build identity, so records are kept per os and arch."""
+    return f"{c.name if isinstance(c, Column) else c}/{tier}@{os_arch()}"
 
 
 def platform_name(prog) -> str:
     """The folder a build publishes to: os-arch, then the CPU tiers it binds (bin/linux-aarch64-t8103)."""
-    return f"{platform.system().lower()}-{platform.machine()}" + "".join(f"-{t}" for t in cpu_chain(prog)[:-1])
+    return os_arch() + "".join(f"-{t}" for t in cpu_chain(prog)[:-1])
 
 
 def build_identity() -> bytes:
     """What turns a cell's text into machine code: the architecture, the flags and the compilers."""
-    tools = {k: v for k, v in toolchain().items() if k in ("gcc", "as", "glslc")}
+    tools = {k: v for k, v in toolchain().items() if k in ("gcc", "as", "glslc") or (k == "metal" and v)}
     return json.dumps({"machine": platform.machine(), "cflags": CFLAGS, "tools": tools, "gen": GEN_VERSION},
                       sort_keys=True).encode()
 
@@ -563,9 +637,10 @@ def _run(cmd, what):
 
 
 def write_build(prog, bind: dict, out: Path, profile: bool = False) -> dict:
-    """Build every library of the package into `out` from the binding {column: tier}: lib<NAME>.so (the CPU chain)
-    and lib<NAME>_<device>.so per buildable device tier. Each library is one unity translation unit per language that
-    #includes / .includes the package's files, so a column's name can alias its bound cell. Returns the paths."""
+    """Build every library of the package into `out` from the binding {column: tier}: lib<NAME>.so|.dylib (the CPU
+    chain) and lib<NAME>_<device> per buildable device tier. Each library is one unity translation unit per language
+    that #includes / .includes the package's files, so a column's name can alias its bound cell (ELF: alias
+    attributes and .set; Mach-O: the linker's -alias). Returns the paths."""
     out.mkdir(parents=True, exist_ok=True)
     gen = out / "gen"
     gen.mkdir(exist_ok=True)
@@ -581,6 +656,7 @@ def write_build(prog, bind: dict, out: Path, profile: bool = False) -> dict:
             (c_src if imp.kind == "c" else s_src).append(f'{"#" if imp.kind == "c" else "."}include "{imp.files[0]}"')
     c_src += [f'#include "{f}"' for f in base.support if f.suffix == ".c"]
     cpu_cols = [c for c in prog.columns if bind.get(c.name) in chain]
+    links = []                             # Mach-O has no symbol aliases: the linker makes them
     if profile:
         c_src += ["#include <time.h>", "/* profile lens: each bound name times its cell. Not a shipped build. */",
                   f"double ilk_prof_ns[{len(cpu_cols)}]; long ilk_prof_calls[{len(cpu_cols)}];",
@@ -597,7 +673,9 @@ def write_build(prog, bind: dict, out: Path, profile: bool = False) -> dict:
         s_src.append("// the binding: each column's name aliases its checked cell")
         for c in cpu_cols:
             t = bind[c.name]
-            if c.impl(t).kind == "c":
+            if DARWIN:
+                links.append(f"-Wl,-alias,_ilk_{c.name}__{t},_ilk_{c.name}")
+            elif c.impl(t).kind == "c":
                 c_src.append(f'{c_proto(c, f"ilk_{c.name}")} __attribute__((alias("ilk_{c.name}__{t}")));')
             else:
                 s_src.append(f".globl ilk_{c.name}\n.type ilk_{c.name}, %function\n.set ilk_{c.name}, ilk_{c.name}__{t}")
@@ -607,9 +685,11 @@ def write_build(prog, bind: dict, out: Path, profile: bool = False) -> dict:
     if any(l.startswith(".include") for l in s_src):
         (out / f"{stem}.s").write_text("\n".join(s_src) + "\n")
         srcs.append(out / f"{stem}.s")
-    inc = [f"-I{gen}"] + [f"-I{prog.tiers[t].dir}" for t in chain] + [f"-Wa,-I{prog.tiers[t].dir}" for t in chain]
-    libs = {"cpu": out / f"lib{stem}.so", "device": {}}
-    _run(["gcc", *cflags(), *inc, "-o", libs["cpu"], *srcs, "-lm"], f"{stem} build")
+    inc = [f"-I{gen}"] + [f"-I{prog.tiers[t].dir}" for t in chain]
+    inc += [] if DARWIN else [f"-Wa,-I{prog.tiers[t].dir}" for t in chain]
+    libs = {"cpu": out / f"lib{stem}{SO}", "device": {}}
+    name = ["-Wl,-install_name,@rpath/" + libs["cpu"].name] if DARWIN else []
+    _run(["gcc", *cflags(), *inc, "-o", libs["cpu"], *srcs, *links, *name, "-lm"], f"{stem} build")
     (out / "binding.json").write_text(json.dumps({c.name: bind.get(c.name) for c in prog.columns}, indent=1) + "\n")
     if profile:
         return libs
@@ -619,27 +699,46 @@ def write_build(prog, bind: dict, out: Path, profile: bool = False) -> dict:
         dgen.mkdir(exist_ok=True)
         (gen / f"ilk_{t}.h").write_text(gen_device_h(prog, t))
         (out / t).mkdir(exist_ok=True)
-        spv = {}
+        payload = {}
         for c in kernels(prog, t):
-            (dgen / f"ilk_{c.name}.glsl").write_text(gen_glsl_h(prog, c))
-            _run(GLSLC + [f"-I{T.dir}", f"-I{dgen}", "-o", out / t / f"{c.name}.spv", c.impl(t).files[0]],
-                 f"glslc on {rel(prog, c.impl(t).files[0])}")
-            spv[c.name] = (out / t / f"{c.name}.spv").read_bytes()
-        d_src = [head + f'#include "ilk.h"\n#include "ilk_{t}.h"']
+            src = c.impl(t).files[0]
+            if T.backend == "vulkan":
+                (dgen / f"ilk_{c.name}.glsl").write_text(gen_glsl_h(prog, c))
+                _run(GLSLC + [f"-I{T.dir}", f"-I{dgen}", "-o", out / t / f"{c.name}.spv", src], f"glslc on {rel(prog, src)}")
+                payload[c.name] = (out / t / f"{c.name}.spv").read_bytes()
+            else:
+                (dgen / f"ilk_{c.name}.h").write_text(gen_metal_h(prog, c))
+                payload[c.name] = inline_includes(src, [T.dir, dgen])
+                (out / t / f"{c.name}.metal").write_text(payload[c.name])
+        d_src = [head + f'#include <stdio.h>\n#include <stdlib.h>\n#include "ilk.h"\n#include "ilk_{t}.h"']
         d_src += [f'#include "{f}"' for f in T.support if f.suffix == ".c"]
-        d_src.append(gen_device_c(prog, t, spv))
+        d_src.append(gen_device_c(prog, t, payload))
         for c in prog.columns:
             imp = c.impl(t)
             if imp is not None:
                 d_src.append(f'#include "{[f for f in imp.files if f.suffix == ".c"][0]}"')
-        d_src.append("/* the binding: each driver's name aliases its checked cell */")
-        d_src += [f'{c_proto(c, f"ilk_{c.name}")} __attribute__((alias("ilk_{c.name}__{t}")));'
-                  for c in prog.columns if bind.get(c.name) == t and c.impl(t).kind == "host"]
+        hosts = [c for c in prog.columns if bind.get(c.name) == t and c.impl(t).kind == "host"]
+        d_links = [f"-Wl,-alias,_ilk_{c.name}__{t},_ilk_{c.name}" for c in hosts] if DARWIN else []
+        if not DARWIN:
+            d_src.append("/* the binding: each driver's name aliases its checked cell */")
+            d_src += [f'{c_proto(c, f"ilk_{c.name}")} __attribute__((alias("ilk_{c.name}__{t}")));' for c in hosts]
         (out / f"{prog.name}_{t}.c").write_text("\n".join(d_src) + "\n")
-        libs["device"][t] = out / f"lib{prog.name}_{t}.so"
-        _run(["gcc", *cflags(), f"-I{gen}", f"-I{T.dir}", f"-I{base.dir}", f"-I{VK_INCLUDE}", "-o", libs["device"][t],
-              out / f"{prog.name}_{t}.c", f"-L{out}", f"-l{prog.name}", "-Wl,-rpath,$ORIGIN", "-lvulkan", "-lm"],
+        libs["device"][t] = out / f"lib{prog.name}_{t}{SO}"
+        objc = [f for f in T.support if f.suffix == ".m"]
+        sys_libs = (["-fobjc-arc", "-framework", "Metal", "-framework", "Foundation"] if T.backend == "metal"
+                    else [f"-I{VK_INCLUDE}", "-lvulkan"])
+        _run(["gcc", *cflags(), f"-I{gen}", f"-I{T.dir}", f"-I{base.dir}", "-o", libs["device"][t],
+              out / f"{prog.name}_{t}.c", *objc, *d_links, f"-L{out}", f"-l{prog.name}", f"-Wl,-rpath,{ORIGIN}", *sys_libs, "-lm"],
              f"{prog.name}_{t} build")
+        if T.backend == "metal":           # compile every kernel now, with the runtime's own options, to fail here
+            chk = out / t / "metalcheck"
+            (out / t / "metalcheck.c").write_text(
+                '#include <stdio.h>\nint metal_compile_check(const char *path, char *msg, unsigned long n);\n'
+                'int main(int argc, char **argv) { int bad = 0; char m[8192];\n'
+                '  for (int i = 1; i < argc; i++) if (metal_compile_check(argv[i], m, sizeof m)) { fprintf(stderr, "%s:\\n%s\\n", argv[i], m); bad = 1; }\n'
+                '  return bad; }\n')
+            _run(["gcc", "-O1", "-o", chk, out / t / "metalcheck.c", libs["device"][t], f"-Wl,-rpath,{out}"], "metalcheck build")
+            _run([chk, *[out / t / f"{c.name}.metal" for c in kernels(prog, t)]], f"Metal compile of the {t} kernels")
     return libs
 
 
@@ -711,6 +810,8 @@ def toolchain() -> dict:
             return None
     pin = {"gcc": first(["gcc", "--version"]), "as": first(["as", "--version"]), "glslc": first(["glslc", "--version"]),
            "kernel": first(["uname", "-r"]), "host": " ".join(host_tokens()), "python": sys.version.split()[0]}
+    if DARWIN:                                # Metal compiles shaders at run time, inside the OS
+        pin["metal"] = f"macOS {platform.mac_ver()[0]} runtime compiler, MSL 3.1, safe math"
     for mod in ("numpy", "scipy", "onnxruntime"):
         try:
             pin[mod] = __import__(mod).__version__
@@ -765,7 +866,7 @@ def candidates(prog, c: Column) -> list:
 
 
 def passed(prog, led, c: Column, tier: str) -> bool:
-    rec = led["cells"].get(f"{c.name}/{tier}")
+    rec = led["cells"].get(lkey(c, tier))
     return bool(rec and rec.get("status") == "pass" and rec.get("hash") == cell_hash(prog, c, tier))
 
 
@@ -796,7 +897,7 @@ def cmd_build(prog):
                for c in kernels(prog, t) if not passed(prog, led, c, t)]
     unit = unit_hash(prog, bind)
     stale = [c.name for c in prog.columns if c.name in bind and end_to_end(c)
-             and led["cells"].get(f"{c.name}/{bind[c.name]}", {}).get("units", {}).get(plat) != unit]
+             and led["cells"].get(lkey(c, bind[c.name]), {}).get("units", {}).get(plat) != unit]
     if stale:
         tgt = f" --target {','.join(cpu_chain(prog))}" if TARGET else ""
         refuse.append(f"the end-to-end evidence of {', '.join(stale)} is not for this unit on {plat} (the sources, the "
@@ -808,7 +909,7 @@ def cmd_build(prog):
     files = [libs["cpu"], *libs["device"].values()]
     for src in sorted((prog.path / "demo").glob("*.c")):
         exe = stage / src.stem
-        _run(["gcc", *CFLAGS, f"-I{stage / 'gen'}", "-o", exe, src, f"-L{stage}", f"-l{prog.name}", "-Wl,-rpath,$ORIGIN",
+        _run(["gcc", *CFLAGS, f"-I{stage / 'gen'}", "-o", exe, src, f"-L{stage}", f"-l{prog.name}", f"-Wl,-rpath,{ORIGIN}",
               "-lm", "-lpthread", "-ldl"], f"demo {src.name}")
         files.append(exe)
     dest = prog.path / "bin" / plat
@@ -817,16 +918,18 @@ def cmd_build(prog):
     tmp.mkdir(parents=True)
     for f in files:
         shutil.copy2(f, tmp / f.name)
-    glibc = sorted({tuple(map(int, v.split("."))) for f in files for v in
+    glibc = [] if DARWIN else sorted({tuple(map(int, v.split("."))) for f in files for v in
                     re.findall(r"GLIBC_(\d+\.\d+(?:\.\d+)?)", subprocess.run(["objdump", "-T", str(f)], capture_output=True, text=True).stdout)})
     pin = toolchain()
     info = {"os": platform.system().lower(), "arch": platform.machine(), "host": " ".join(cpu_chain(prog)[:-1]),
             "devices": " ".join(libs["device"]), "glibc": ".".join(map(str, glibc[-1])) if glibc else "",
+            "macos": (re.findall(r"minos (\S+)", subprocess.run(["otool", "-l", str(libs["cpu"])], capture_output=True,
+                                                                 text=True).stdout) or [""])[0] if DARWIN else "",
             "unit": unit, "binding": " ".join(f"{c}={t}" for c, t in bind.items()),
             "built": time.strftime("%Y-%m-%d %H:%M"), "gcc": pin["gcc"], "glslc": pin.get("glslc") or ""}
     lines = [f"# {plat}: published by `ilk build` from checked cells only. The runner (bin/{prog.name}) reads the first",
              "# block: this folder runs on a host with this os and arch whose identity includes every `host` name.",
-             *[f"{k}={info[k]}" for k in ("os", "arch", "host", "devices", "glibc")], "",
+             *[f"{k}={info[k]}" for k in ("os", "arch", "host", "devices", "macos" if DARWIN else "glibc")], "",
              "# where it came from", *[f"{k}={info[k]}" for k in ("unit", "binding", "built", "gcc", "glslc")], "",
              "# sha256 of every file", *[f"sha256 {_sha((tmp / f.name).read_bytes())}  {f.name}" for f in files]]
     (tmp / "PLATFORM").write_text("\n".join(lines) + "\n")
@@ -836,7 +939,8 @@ def cmd_build(prog):
         dest.rename(old)
     tmp.rename(dest)
     shutil.rmtree(old, ignore_errors=True)
-    print(f"published {rel_root(prog, dest)}/: " + ", ".join(f.name for f in files) + f" (unit {unit}, glibc ≥ {info['glibc']})")
+    floor = f"macOS ≥ {info['macos']}" if DARWIN else f"glibc ≥ {info['glibc']}"
+    print(f"published {rel_root(prog, dest)}/: " + ", ".join(f.name for f in files) + f" (unit {unit}, {floor})")
     for c in prog.columns:
         print(f"  ilk_{c.name:14s} <- {bind.get(c.name, '(none: kernel only)')}")
     return 0
@@ -1060,9 +1164,9 @@ def run_cell(lib, c: Column, impl: str, ev: dict, ns: dict, seed: int, guarded: 
         for k, a in arrs.items():
             if a is not None:
                 before[k] = a.a.copy()
-        viol0 = ctypes.c_long.in_dll(lib, "agx_guard_violations").value if guarded else 0
+        viol0 = ctypes.c_long.in_dll(lib, "ilk_guard_violations").value if guarded else 0
         ret = fn(*args)
-        if guarded and ctypes.c_long.in_dll(lib, "agx_guard_violations").value != viol0:
+        if guarded and ctypes.c_long.in_dll(lib, "ilk_guard_violations").value != viol0:
             fails.append(f"case {case} {ints}: the GPU cell wrote outside a buffer (canary)")
         lenv = dict(env)
         for k, a in arrs.items():
@@ -1128,9 +1232,9 @@ def run_exh(lib, c: Column, impl: str, ev: dict, ns: dict, guarded: bool = False
         xa.a[:n] = xs
         if pad:
             xa.a[n:] = xs[0]
-        viol0 = ctypes.c_long.in_dll(lib, "agx_guard_violations").value if guarded else 0
+        viol0 = ctypes.c_long.in_dll(lib, "ilk_guard_violations").value if guarded else 0
         fn(y.ptr(), xa.ptr(), ctypes.c_long(n + pad))
-        if guarded and ctypes.c_long.in_dll(lib, "agx_guard_violations").value != viol0:
+        if guarded and ctypes.c_long.in_dll(lib, "ilk_guard_violations").value != viol0:
             fails.append("the GPU cell wrote outside a buffer (canary)")
         got = y.a[:n].astype(np.float64)
         want = np.asarray(eval(rhs.strip().replace("[:n]", ""), {}, dict(ns, x=xs.astype(np.float64))), np.float64)
@@ -1189,7 +1293,7 @@ def cmd_check(prog, only=None):
             lib = lib_for(libs, tier)
             guarded = c.impl(tier).kind == "kernel"
             h = cell_hash(prog, c, tier)
-            key = f"{c.name}/{tier}"
+            key = lkey(c, tier)
             cases, worst, fails, kinds = 0, -math.inf, [], []
             t0 = time.time()
             for i, ev in enumerate(evs):
@@ -1231,13 +1335,14 @@ def cmd_check(prog, only=None):
                 prev = led["cells"].get(key, {}).get("units", {})
                 rec["units"] = {**prev, platform_name(prog): unit}
             led["cells"][key] = rec
-            print(f"{'PASS' if not fails else 'FAIL'} {key:22s} {cases:5d} cases  worst excess over tol {worst:+.2e}"
+            print(f"{'PASS' if not fails else 'FAIL'} {key:34s} {cases:5d} cases  worst excess over tol {worst:+.2e}"
                   f"  ({time.time() - t0:.1f}s)")
             for f in fails[:3]:
                 print(f"     {f}")
     if only is None:                          # a full check forgets cells whose implementation no longer exists
-        live = {f"{c.name}/{t}" for c in prog.columns for t in c.impls}
-        for k in [k for k in led["cells"] if k not in live]:
+        live = {lkey(c, t) for c in prog.columns for t in c.impls}
+        here = f"@{os_arch()}"                # another platform's records are its own evidence: keep them
+        for k in [k for k in led["cells"] if k not in live and (k.endswith(here) or "@" not in k)]:
             del led["cells"][k]
     led["history"].append({"at": time.strftime("%Y-%m-%d %H:%M:%S"), "cmd": "check", "only": only,
                            "generator": prog.meta.get("generator"), "failed": total_fail, "unit": unit, "platform": platform_name(prog),
@@ -1298,10 +1403,12 @@ def cmd_cap(prog):
     for line in dis.splitlines():
         m = re.match(r"^[0-9a-f]+ <([^>]+)>:", line)
         if m:
-            cur = m.group(1)
+            cur = m.group(1).removeprefix(SYM)
             funcs[cur] = []
-        elif cur and "\t" in line:
-            funcs[cur].append(line.split("\t", 1)[1].strip())
+            continue
+        m = re.match(r"^\s*[0-9a-f]+:\s+(.*)$", line)
+        if cur and m:
+            funcs[cur].append(m.group(1).replace("\t", " ").strip())
     bad_any = 0
     for t in cpu_chain(prog)[:-1]:
         for c in prog.columns:
@@ -1311,7 +1418,7 @@ def cmd_cap(prog):
             sym = f"ilk_{c.name}__{t}"
             ins = funcs.get(sym) or funcs.get(f"ilk_{c.name}") or []
             cap = c.cell("cap") or ""
-            own = re.compile(rf"<(?:{re.escape(sym)}|ilk_{re.escape(c.name)})[+>]")
+            own = re.compile(rf"<{SYM}(?:{re.escape(sym)}|ilk_{re.escape(c.name)})[+>]")
             bad = []
             for i in ins:
                 op = i.split()[0] if i.split() else ""
@@ -1321,9 +1428,9 @@ def cmd_cap(prog):
                     bad.append(i + "   (global reach)")
                 if op == "b" and "<" in i and not own.search(i):
                     bad.append(i + "   (tail call out)")
-            amx = sum(1 for i in ins if i.startswith((".inst\t0x0020", ".inst 0x0020", "udf")) or "0x00201" in i)
+            amx = sum(1 for i in ins if i.startswith((".inst 0x0020", "udf", "<unknown>")) or "0x00201" in i)
             bad_any += bool(bad)
-            led["cells"].setdefault(f"{c.name}/{t}", {})["cap"] = {
+            led["cells"].setdefault(lkey(c, t), {})["cap"] = {
                 "status": "fail" if bad else "pass", "hash": cell_hash(prog, c, t), "insns": len(ins), "amx": amx,
                 "violations": bad[:5]}
             print(f"{'PASS' if not bad else 'FAIL'} cap {c.name:16s} {len(ins):5d} insns, {amx:4d} AMX words, leaf" +

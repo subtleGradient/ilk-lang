@@ -2,7 +2,7 @@
 
 A CPU tier: it overrides `../c99/` column by column. It is used on a host whose device tree names `apple,t8103`
 (the M1), or with `--target t8103`. Other Apple chips (M1 Pro `t6000`, M2 `t8112`, …) don't match the name. Use
-`--target t8103` there, or add a tier named after the chip.
+`--target t8103` there, or add a tier named after the chip, as `../t8132/` does for the M4 under macOS.
 
 - **`<column>.s`** defines `ilk_<column>__t8103` in GNU as. A column without a file here runs from c99.
 - **`_prelude.inc`** holds the AMX encodings (from corsix/amx), `GEMM_BLOCK`, and the NEON exp and GELU macros. Each

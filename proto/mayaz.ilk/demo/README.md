@@ -42,7 +42,7 @@ Run them through the runner, which picks this machine's pre-built binaries (`../
 ```sh
 bin/mayaz                      # the platform it picked, and these demos
 bin/mayaz decide               # text in, probability distribution out (a worked example; --help for your own)
-bin/mayaz golden [cpu|agx|auto]
+bin/mayaz golden [cpu|gpu|auto]
 ```
 
 Or run one directly (`demo/decide.py …`): a demo started without the runner hands itself to it first.
@@ -52,8 +52,8 @@ Or run one directly (`demo/decide.py …`): a demo started without the runner ha
 | `decide` | one decision from text you type, as a probability distribution, with its end-to-end time | Python with numpy and tokenizers |
 | `compare` | three text decisions beside the onnxruntime reference: probabilities and time | the same, plus onnxruntime |
 | `golden` | the 22 golden items: latency, and \|Δlogit\| against onnxruntime | nothing beyond the binaries |
-| `engines` | each golden item on the CPU and the GPU, and which one `decide_auto` picks | an Apple GPU |
-| `duo` | the CPU and the GPU deciding at the same time | an Apple GPU |
+| `engines` | each golden item on the CPU and the GPU, and which one `decide_auto` picks | a working GPU tier |
+| `duo` | the CPU and the GPU deciding at the same time | a working GPU tier |
 
 ## Conventions
 
@@ -68,7 +68,7 @@ Or run one directly (`demo/decide.py …`): a demo started without the runner ha
   it is also the runner's self-test.
 - **The environment the runner gives a demo:**
   - `MAYAZ_BIN`: the platform folder
-  - `MAYAZ_DEVICES`: the device tiers this machine has hardware for, e.g. `agx`
+  - `MAYAZ_GPU`: the platform's GPU tier if its self-test passes here (`agx`, `metal`), else empty
   - `MAYAZ_PKG`: this package
   - `MAYAZ_DATA`: the folder holding `weights.f32` and `items.bin`
 - **Demos are not evidence.** They consume the library, so they are outside the unit that driver evidence pins, and
