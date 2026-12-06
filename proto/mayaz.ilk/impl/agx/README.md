@@ -1,0 +1,41 @@
+# agx: the Apple GPU tier (G13, through Mesa's Asahi Vulkan driver)
+
+A device tier: it holds shaders, so it builds into its own library, `build/libmayaz_agx.so`, which links
+`libmayaz.so`.
+- **When it builds:** whenever `glslc` and the Vulkan headers (`../../../third_party/`) are present.
+- **Who calls its kernels:** only its own drivers. They are never mixed into the CPU binding.
+
+## Kernels
+
+A kernel is two files: **`<column>.comp`** (a GLSL 4.50 compute shader) and **`<column>.c`** (its grid,
+`ilk_grid_<column>`, which sets the workgroup counts from the push constants).
+
+The shader includes `ilk_<column>.glsl`, generated from the column's signature:
+- push constants `pc`
+- arrays as `pc.<name>.v` (buffer device addresses; inputs are readonly)
+- integers as `pc.<name>`
+- optional arrays as `pc.has_<name>`
+
+ilk also generates `ilk_rec_<column>`, which records one dispatch for a driver, and `ilk_<column>__agx`, a synchronous
+wrapper with the column's C signature that the checker runs against the same law as c99.
+
+## Host code
+
+A lone **`<column>.c`** defines `ilk_<column>__agx` directly:
+- `decide_agx`: the whole decision as one command buffer
+- `decide_auto`: the CPU below 289 tokens, the GPU from there
+
+## Shared files
+
+- **`_prelude.glsl`:** exp and erfc, by the same methods as the t8103 macros.
+- **`_runtime.h` and `_runtime.c`:** the device, memory, pipelines, the command buffer, and the GPU model handle
+  (`mayaz_agx_open`, `_close`, `_poison`).
+
+## Assumptions to keep
+
+- subgroups of 32
+- 8×8×8 fp32 cooperative matrices
+- unified memory
+- one call at a time per process (one command buffer)
+
+Any Vulkan error aborts the process. The review's GPU1 and GPU2 are still open.
