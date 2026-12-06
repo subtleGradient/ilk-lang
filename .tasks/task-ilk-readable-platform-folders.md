@@ -1,7 +1,7 @@
 ---
 id: task-ilk-readable-platform-folders
 level: low
-status: pending
+status: in-progress
 blocked_by: []
 ---
 
@@ -32,3 +32,56 @@ or migration path. Check that `check`, `build`, and ledger `merge` agree on
 the platform identity without applying old evidence to a different binding.
 Update the [platform README](../proto/mayaz.ilk/bin/README.md) and live
 examples that use the old paths.
+
+## The naming convention (decided 2026-12-06, shared with the readable folders and bin/impl naming tasks)
+
+- **One folder per CPU build, named for browsing:** `bin/<os>-<arch>-<CPU build>`.
+  - `<os>` is `linux` or `macos` (Darwin). `<CPU build>` joins each bound CPU tier's label, or is `generic` for the
+    portable c99 build. A tier's label is the first line of its README (`# t8103: the Apple M1 tier` gives
+    `apple-m1`). Examples: `linux-aarch64-apple-m1`, `linux-aarch64-generic`, `macos-arm64-apple-m4`,
+    `macos-arm64-generic`, `linux-x86_64-x86-64-v3`, `linux-x86_64-generic`.
+  - The folder still bundles one CPU base with the device libraries that link it (`$ORIGIN` or `@loader_path`), so a
+    GPU or NPU engine always finds its compatible CPU base. Engines are not split into folders.
+- **Platform identity is unchanged:** `<os>-<arch>` plus the CPU tier names (`linux-aarch64-t8103`). It is stored
+  as `id` in `platform.toml`. Ledger `units`, `ilk merge` (keyed by os-arch) and `MAYAZ_PLATFORM` all use the id, so
+  a rename moves no evidence. Old `MAYAZ_PLATFORM` values still resolve by id.
+- **Device libraries name their tier and engine kind:** `lib<NAME>_<tier>.<gpu|npu>.so|.dylib`
+  (`libmayaz_agx.gpu.so`, `libmayaz_metal.gpu.dylib`, `libmayaz_ane.npu.dylib`). The kind is the handle kind of the
+  drivers bound to the tier. The CPU library stays `libmayaz.so|.dylib`, because `bench` and the device libraries
+  link it by name. Nothing links a device library by name; the manifest names it for every consumer.
+- **`impl/` tier names stay as they are** (`t8103`, `agx`, `ane`, ...). They are cell symbols (`ilk_gemm__t8103`),
+  ledger keys and spec tier markers, so renaming them would invalidate every PASS for no routing gain. A listing
+  reads the source tier from the library name and the readable CPU label from the folder name. The README heading
+  links the two.
+- **Collisions:** `ilk build` refuses to overwrite a folder that holds a different id. `ilk migrate` gives the clean
+  name to the full build and a suffix to strays (`linux-aarch64-cpu-t8103` becomes `linux-aarch64-apple-m1-cpu`).
+
+## Evidence (2026-12-06, `gold`; branch `lane/platform-routing`)
+
+- **Implemented in `ilk build`:** `platform_folder()` and `folder_name()`, and the same-id cleanup. The runner
+  (`MAYAZ_PLATFORM` by folder name or id; ties broken by engine count) and `ilk migrate` follow the convention, and
+  the bin README documents it.
+- On gold, a scratch `ilk build` published `linux-aarch64-apple-m1/` (id `linux-aarch64-t8103`) and removed the old
+  `linux-aarch64-t8103/`. The runner picked it, falls back by the same self-test rule, and resolved
+  `MAYAZ_PLATFORM=linux-aarch64-t8103` to it.
+- `ilk migrate --dry-run` on the seven published folders gives: `macos-arm64-apple-m4`, `macos-arm64-generic`,
+  `linux-aarch64-apple-m1`, `linux-aarch64-generic`, `linux-aarch64-apple-m1-cpu`, `linux-x86_64-x86-64-v3` and
+  `linux-x86_64-generic`.
+- **Identity agreement:** `check` records units under `platform_name()` (the id), `build` gates on the same key, and
+  `merge` is keyed by os-arch. None of these changed, so no evidence moves to a different binding.
+
+Remaining, on each host after the coordinator merges (needs the full check this lane may not run):
+
+```sh
+cd proto
+ilk/ilk.py check mayaz.ilk && ilk/ilk.py build mayaz.ilk                       # gold, cake, tosh
+ilk/ilk.py check --target c99 mayaz.ilk && ilk/ilk.py build --target c99 mayaz.ilk   # the generic folders
+ilk/ilk.py merge mayaz.ilk /path/to/other/ledger.json                         # bring evidence home, as before
+.venv-ref/bin/python ilk/routing_test.py mayaz.ilk                             # republished folders: the runner and resolvers
+```
+
+Until then, `ilk/ilk.py migrate mayaz.ilk` on master gives every published folder its readable name and manifest
+without rebuilding (dry run: `--dry-run`). Its device libraries keep their old names until the next `build`.
+Leftover `linux-aarch64-cpu-t8103` becomes `linux-aarch64-apple-m1-cpu`; delete it if it is no longer wanted.
+Also refresh the live examples in `impl/*/README.md` (`libmayaz_agx.so` becomes `libmayaz_agx.gpu.so`) once
+inert docs leave the unit hash.
