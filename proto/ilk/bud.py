@@ -12,7 +12,12 @@ import json
 import re
 import statistics
 import sys
+import platform
 import time
+
+
+def ilk_os_arch():
+    return f"{platform.system().lower()}-{platform.machine()}"
 
 
 def _workloads(text):
@@ -129,6 +134,6 @@ def _report(led, c, label, row, budget, chain, bound):
     if budget is not None:
         flag = f"≤ {budget:g} µs " + ("ok" if best <= budget else "OVER")
     print(f"{c.name:12s} {label:28s} {cells}   {flag}" + (f"  (bound {row['bound']:.1f}µ)" if "bound" in row else ""))
-    led.setdefault("bud", {})[f"{c.name} {label}"] = {"us": row, "budget_us": budget,
+    led.setdefault("bud", {})[f"{c.name} {label} @{ilk_os_arch()}"] = {"us": row, "budget_us": budget,
                                                       "at": time.strftime("%Y-%m-%d %H:%M")}
     return int(budget is not None and best > budget)

@@ -25,9 +25,13 @@
     needs, or on macOS the oldest `macos`). Then where it came from: the unit hash its driver evidence pins, the
     binding, the toolchain, and the sha256 of every file.
 
-**To add a platform:** check and publish on that machine:
+**To add a platform:** check and publish on that machine, then bring its folder and its evidence home:
 ```sh
-ilk/ilk.py check mayaz.ilk && ilk/ilk.py build mayaz.ilk     # or with --target T
+ilk/ilk.py check mayaz.ilk && ilk/ilk.py build mayaz.ilk     # there; or with --target T
+ilk/ilk.py merge mayaz.ilk /path/to/its/ledger.json           # here, after copying bin/<platform>/ back
 ```
+Each platform's records are keyed by its os and arch, so `merge` takes the other machine's records for its own
+platforms and never touches this machine's. That is how `darwin-*` evidence, checked on an M4 mini, sits beside
+`linux-*` evidence, checked on an M1 Air.
 A build is only as portable as its flags and its C library. The flags carry no `-march`, and `PLATFORM` names the
 oldest glibc the binaries need.

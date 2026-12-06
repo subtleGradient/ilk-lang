@@ -51,6 +51,7 @@ Commands (check, bud and profile need the numpy venv):
   ilk.py cap     PKG                  static cage lint of every CPU-tier assembly cell (objdump)
   ilk.py bud     PKG                  measure every \\bud workload warm; compare with the budget
   ilk.py profile PKG ID...            a lens: time every bound cell inside real decisions (golden item ids)
+  ilk.py merge   PKG LEDGER           keep another machine's evidence: its records for its own platforms, its pins
 All commands take `--target T`. check, cap, bud and profile build into build/scratch/; only build writes bin/.
 
 Identity. A cell's PASS (ledger.json) holds for its hash: the column's signature, \\law, \\ev and \\cap, the cell's
@@ -1174,7 +1175,8 @@ def run_cell(lib, c: Column, impl: str, ev: dict, ns: dict, seed: int, guarded: 
         lenv["ret"] = ret
         for lhs, rhs in laws:
             try:
-                want = np.asarray(eval(rhs, {}, lenv), np.float64)
+                with np.errstate(over="ignore", divide="ignore", invalid="ignore"):   # Accelerate's matmul raises
+                    want = np.asarray(eval(rhs, {}, lenv), np.float64)                # spurious flags on macOS
             except Exception as e:  # noqa: BLE001
                 return case, worst, [f"law '{lhs} = {rhs}' did not evaluate: {e!r}"]
             name = re.match(r"[A-Za-z_]\w*", lhs).group(0)
@@ -1474,6 +1476,29 @@ def cmd_profile(prog, ids):
     return 0
 
 
+# ----------------------------------------------------------------------------------------------- merging evidence
+
+def cmd_merge(prog, other: str):
+    """Bring another machine's evidence into this ledger: its records for platforms other than this host's (keys
+    end in @<os>-<arch>), its toolchain pins, its bud measurements and its history. This host's records are never
+    replaced: each platform's evidence is its own, and only that platform's checker writes it."""
+    led, oth = load_ledger(prog), json.loads(Path(other).read_text())
+    here = os_arch()
+    theirs = {k.rsplit("@", 1)[1] for k in oth.get("cells", {}) if "@" in k} - {here}
+    for k in [k for k in led["cells"] if "@" in k and k.rsplit("@", 1)[1] in theirs]:
+        del led["cells"][k]                   # their platform's old records: replaced wholesale by theirs
+    took = {k: v for k, v in oth.get("cells", {}).items() if "@" in k and k.rsplit("@", 1)[1] in theirs}
+    led["cells"].update(took)
+    led.setdefault("toolchains", {}).update(oth.get("toolchains", {}))
+    led.setdefault("bud", {}).update({k: v for k, v in oth.get("bud", {}).items() if "@" in k and not k.endswith("@" + here)})
+    seen = {json.dumps(h, sort_keys=True) for h in led["history"]}
+    led["history"] += [h for h in oth.get("history", []) if json.dumps(h, sort_keys=True) not in seen]
+    led["history"].sort(key=lambda h: h.get("at", ""))
+    save_ledger(prog, led)
+    print(f"merged {len(took)} records for {', '.join(sorted(theirs)) or 'no other platform'}")
+    return 0
+
+
 # ----------------------------------------------------------------------------------------------- main
 
 def summary(prog) -> str:
@@ -1527,6 +1552,8 @@ def main(argv):
         return cmd_cap(prog)
     if cmd == "profile":
         return cmd_profile(prog, argv[3:])
+    if cmd == "merge":
+        return cmd_merge(prog, argv[3])
     if cmd == "bud":
         sys.path.insert(0, str(HERE))
         import bud
