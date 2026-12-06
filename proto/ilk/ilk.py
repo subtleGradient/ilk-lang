@@ -655,10 +655,16 @@ def coreml_graph(prog, tier) -> dict:
     builders = [f for f in T.support if f.suffix in GRAPH_EXT]
     if len(builders) != 1:
         die(f"impl/{tier}: a coreml tier holds one graph builder (_*.py), found {len(builders)}", 1)
-    golden = prog.root / "golden"
+    golden, w = prog.root / "golden", weights_file(prog)
     key = _sha(builders[0].read_bytes() + ver.encode() + (golden / "weights.toml").read_bytes()
-               + _ONCE.setdefault(golden / "weights.f32", _sha((golden / "weights.f32").read_bytes())).encode())[:16]
+               + weights_id(w).encode())[:16]
     out = prog.root / "build" / "graph" / tier / key
+    if w != (golden / "weights.f32").resolve():     # the builder reads GOLDEN/weights.f32: stage the weights in use
+        golden = prog.root / "build" / "graph" / tier / f"golden-{key}"
+        golden.mkdir(parents=True, exist_ok=True)
+        for name, src in (("weights.toml", prog.root / "golden" / "weights.toml"), ("weights.f32", w)):
+            (golden / name).unlink(missing_ok=True)
+            (golden / name).symlink_to(src)
     if not (out / "graph.txt").exists():
         shutil.rmtree(out, ignore_errors=True)
         r = subprocess.run([py, "-I", str(builders[0]), str(golden), str(out)], capture_output=True, text=True)
@@ -888,7 +894,7 @@ def write_build(prog, bind: dict, out: Path, profile: bool = False, devices: lis
                 '  return 0; }\n')
             _run(["gcc", "-O1", "-o", chk, out / t / "weightcheck.c", libs["device"][t], libs["cpu"], f"-Wl,-rpath,{out}"],
                  "weightcheck build")
-            _run([chk, prog.root / "golden" / "weights.f32", payload["weight.bin"]],
+            _run([chk, weights_file(prog), payload["weight.bin"]],
                  f"the {t} tier's weight file against coremltools' (weightcheck)")
         if T.backend == "metal":           # compile every kernel now, with the runtime's own options, to fail here
             chk = out / t / "metalcheck"
@@ -916,6 +922,33 @@ _ONCE: dict = {}
 
 def _sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
+
+
+def _paths(prog):
+    """The package's weights resolver (mayaz_paths.py beside golden/), if it has one."""
+    if not (prog.root / "mayaz_paths.py").exists():
+        return None
+    if str(prog.root) not in sys.path:
+        sys.path.insert(0, str(prog.root))
+    import mayaz_paths
+    return mayaz_paths
+
+
+def weights_file(prog) -> Path:
+    """The packed weights the checks run on: the package resolver's pick ($MAYAZ_WEIGHTS, $MAYAZ_DATA, golden/, ...)
+    or golden/weights.f32. A bad override is an error here, not a silent fall-back."""
+    mp = _paths(prog)
+    if mp is None:
+        return prog.root / "golden" / "weights.f32"
+    try:
+        return mp.weights_file()
+    except mp.WeightsNotFound as e:
+        die(str(e), 2)
+
+
+def weights_id(w: Path) -> str:
+    """The weights' identity for evidence: the sha256 of their bytes, so it follows the content, not the path."""
+    return _ONCE.setdefault(("weights", str(w), w.stat().st_size, w.stat().st_mtime_ns), _sha(w.read_bytes()))
 
 
 def closure(prog, files) -> list:
@@ -1004,9 +1037,9 @@ def unit_hash(prog, bind: dict) -> str:
     for f in (HERE / "ilk.py", HERE.parent / "ref" / "spec.py", prog.root / "mayaz_ctypes.py", prog.root / "golden" / "items.jsonl"):
         if f.exists():
             h.update(f.name.encode() + b"\0" + f.read_bytes())
-    w = prog.root / "golden" / "weights.f32"
+    w = weights_file(prog)
     if w.exists():
-        h.update(_ONCE.setdefault(w, _sha(w.read_bytes())).encode())
+        h.update(weights_id(w).encode())
     return h.hexdigest()[:16]
 
 
@@ -1530,7 +1563,7 @@ def golden_check(lib, prog, c, tier, ev):
     import mayaz_ctypes as mz
     items = [json.loads(l) for l in (prog.root / "golden" / "items.jsonl").read_text().splitlines()]
     tol = ev["tol"]
-    m = mz.Model(lib, prog.root / "golden" / "weights.f32", symbol=f"ilk_{c.name}__{tier}")
+    m = mz.Model(lib, weights_file(prog), symbol=f"ilk_{c.name}__{tier}")
     worst, fails, flips, maxerr = -math.inf, [], 0, 0.0
     poison = ev["kind"].startswith("golden-poisoned")
     runs = [(None, it) for it in items]
@@ -1638,7 +1671,7 @@ def cmd_profile(prog, ids):
     import mayaz_ctypes as mz
     names = [c.name for c in prog.columns if bind.get(c.name) in cpu_chain(prog)]
     items = {json.loads(l)["id"]: json.loads(l) for l in (prog.root / "golden" / "items.jsonl").read_text().splitlines()}
-    m = mz.Model(lib, prog.root / "golden" / "weights.f32", symbol="ilk_decide")
+    m = mz.Model(lib, weights_file(prog), symbol="ilk_decide")
     ns = (ctypes.c_double * len(names)).in_dll(lib, "ilk_prof_ns")
     calls = (ctypes.c_long * len(names)).in_dll(lib, "ilk_prof_calls")
     for ident in ids:

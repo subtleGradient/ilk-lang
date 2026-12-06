@@ -17,17 +17,41 @@
 # self-tests pass too. Which device tier serves an engine is the bench program's answer (`bench route gpu|npu`: the
 # tier whose library exports that engine's driver), not the order of the PLATFORM file's devices= list.
 #
-# Environment: MAYAZ_PLATFORM forces a folder; MAYAZ_DATA is the folder with weights.f32 and items.bin (default
-# ../../golden from here); MAYAZ_PYTHON is a Python with numpy and tokenizers, for the text demos.
+# Environment: MAYAZ_PLATFORM forces a folder; MAYAZ_DATA is the folder with items.bin (default ../../golden from
+# here); MAYAZ_PYTHON is a Python with numpy and tokenizers, for the text demos. The packed weights are the first of:
+# MAYAZ_WEIGHTS (the file), $MAYAZ_DATA/weights.f32 (when MAYAZ_DATA is set), ../../golden/weights.f32, then
+# weights.f32 in MAYAZ_MODEL_DIR (default /var/lib/shared-models/decision/MayaZ-17M); a file named by MAYAZ_WEIGHTS
+# or MAYAZ_DATA must exist (proto/mayaz_paths.py is the same order, for Python).
 # The demos get MAYAZ_BIN (the platform folder), MAYAZ_GPU (its GPU tier if usable here: "agx", "metal" or "vulkan"),
-# MAYAZ_NPU (its NPU tier if usable here: "ane"), MAYAZ_PKG, MAYAZ_DATA and, for Python demos, the Python they run under.
+# MAYAZ_NPU (its NPU tier if usable here: "ane"), MAYAZ_PKG, MAYAZ_DATA, MAYAZ_WEIGHTS (the effective weights file)
+# and, for Python demos, the Python they run under.
 set -eu
 bin=$(cd "$(dirname "$0")" && pwd)
 pkg=$(dirname "$bin")
 name=$(basename "$0")
 die() { echo "$name: $*" >&2; exit 2; }
 
-MAYAZ_DATA=${MAYAZ_DATA:-$(cd "$pkg/.." && pwd)/golden}
+golden=$(cd "$pkg/.." && pwd)/golden
+weights_from=     # where the weights came from: MAYAZ_WEIGHTS, MAYAZ_DATA, golden or model dir
+resolve_weights() {   # sets and exports MAYAZ_WEIGHTS by the order above (mayaz_paths.weights_source)
+  if [ -n "${MAYAZ_WEIGHTS:-}" ]; then
+    [ -f "$MAYAZ_WEIGHTS" ] || die "MAYAZ_WEIGHTS=$MAYAZ_WEIGHTS is not a file: point it at the packed weights.f32, or unset it"
+    weights_from=MAYAZ_WEIGHTS
+  elif [ -n "${MAYAZ_DATA:-}" ]; then
+    [ -f "$MAYAZ_DATA/weights.f32" ] ||
+      die "no weights.f32 in MAYAZ_DATA=$MAYAZ_DATA: set MAYAZ_WEIGHTS to the file, or MAYAZ_DATA to the folder holding it"
+    MAYAZ_WEIGHTS=$MAYAZ_DATA/weights.f32 weights_from=MAYAZ_DATA
+  else
+    md=${MAYAZ_MODEL_DIR:-/var/lib/shared-models/decision/MayaZ-17M}
+    if [ -f "$golden/weights.f32" ]; then MAYAZ_WEIGHTS=$golden/weights.f32 weights_from=golden
+    elif [ -f "$md/weights.f32" ]; then MAYAZ_WEIGHTS=$md/weights.f32 weights_from="model dir"
+    else die "no packed weights in $golden or $md: set MAYAZ_WEIGHTS to weights.f32"; fi
+  fi
+  case "$MAYAZ_WEIGHTS" in /*) ;; *) MAYAZ_WEIGHTS=$(pwd)/$MAYAZ_WEIGHTS ;; esac
+  export MAYAZ_WEIGHTS
+}
+case "${1:-}" in -h | --help) ;; *) resolve_weights ;; esac
+MAYAZ_DATA=${MAYAZ_DATA:-$golden}
 export MAYAZ_DATA
 os=$(uname -s | tr '[:upper:]' '[:lower:]')
 arch=$(uname -m)
@@ -62,7 +86,8 @@ matches() {
 }
 
 selftest() {     # $1 a platform folder, $2 "gpu" or "npu" for that tier: one golden decision, in a child process
-  key=$(printf '%s\n%s\n%s\n' "$1" "${2:-cpu}" "$(uname -r)" | cat - "$1/PLATFORM" | cksum | cut -d' ' -f1)
+  key=$(printf '%s\n%s\n%s\n%s\n' "$1" "${2:-cpu}" "$(uname -r)" "$(ls -lLn "$MAYAZ_WEIGHTS")" | cat - "$1/PLATFORM" |
+        cksum | cut -d' ' -f1)
   cache=${XDG_CACHE_HOME:-$HOME/.cache}/mayaz-ilk
   if [ -f "$cache/$key" ]; then [ "$(cat "$cache/$key")" = ok ]; return; fi
   mkdir -p "$cache"
@@ -78,8 +103,7 @@ candidates() {   # matching folders, most host names first
 }
 
 pick() {
-  [ -f "$MAYAZ_DATA/weights.f32" ] && [ -f "$MAYAZ_DATA/items.bin" ] ||
-    die "no weights.f32 and items.bin in $MAYAZ_DATA (set MAYAZ_DATA)"
+  [ -f "$MAYAZ_DATA/items.bin" ] || die "no items.bin in $MAYAZ_DATA (set MAYAZ_DATA)"
   if [ -n "${MAYAZ_PLATFORM:-}" ]; then
     [ -f "$bin/$MAYAZ_PLATFORM/PLATFORM" ] || die "no platform folder bin/$MAYAZ_PLATFORM"
     echo "$bin/$MAYAZ_PLATFORM"
@@ -127,6 +151,7 @@ case "${1:-}" in
     echo "gpu:      $(gpu "$d" | grep . || echo none)"
     echo "npu:      $(npu "$d" | grep . || echo none)"
     echo "data:     $MAYAZ_DATA"
+    echo "weights:  $MAYAZ_WEIGHTS   ($weights_from)"
     echo "demos (bin/$name DEMO [ARGS]):"
     demos
     ;;
@@ -144,7 +169,7 @@ case "${1:-}" in
     done
     [ -n "$found" ] || echo "No platform builds in $bin"
     ;;
-  -h | --help) sed -n '2,23p' "$0" | sed 's/^# \{0,1\}//' ;;
+  -h | --help) sed -n '2,27p' "$0" | sed 's/^# \{0,1\}//' ;;
   *)
     demo=$1; shift
     f=

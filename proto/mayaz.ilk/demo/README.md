@@ -29,8 +29,30 @@ These produce drafts for a person to review. The cutoffs are demo defaults; conf
 
 The text demos run locally. They need a [checked platform build](../bin/README.md), Python with `numpy` and `tokenizers`
 (`MAYAZ_PYTHON` can point to your virtual environment), and `tokenizer.json` and `temperatures.json` from
-[MayaZ-17M](https://huggingface.co/acl-research/MayaZ-17M) in `/var/lib/shared-models/decision/MayaZ-17M`.
-The runtime uses the native weights under `proto/golden/`; these demos do not run ONNX Runtime.
+[MayaZ-17M](https://huggingface.co/acl-research/MayaZ-17M) in the model directory (`MAYAZ_MODEL_DIR`, default
+`/var/lib/shared-models/decision/MayaZ-17M`; without it, the copies vendored in `refs/mayaz-src` serve).
+The runtime uses the packed native weights (`weights.f32`); these demos do not run ONNX Runtime.
+
+### Where the weights are
+
+Every entry point (the runner, `bench`, the Python loader `mayaz_ctypes.Model`, `ilk check`/`bud`/`profile`, and
+the reference tools) takes the packed weights from the first of:
+
+1. an explicit path from the caller (`Model(weights=...)`)
+2. `MAYAZ_WEIGHTS`: the weights file itself, anywhere (items.bin can stay where it is)
+3. `$MAYAZ_DATA/weights.f32`, when `MAYAZ_DATA` is set
+4. `proto/golden/weights.f32`, the checkout's copy (`ref/spec.py --export` writes it)
+5. `weights.f32` in the model directory
+
+A path named by 1-3 must exist; a missing or wrong one is an error that says which setting to fix, never a silent
+fall-back. The model directory (the source `mayaz_fp32.onnx`, `tokenizer.json`, `temperatures.json`, read by
+`ref/spec.py`, `ref/golden.py`, `ref/baseline.py`) is `MAYAZ_MODEL_DIR`, else `/var/lib/shared-models/decision/MayaZ-17M`.
+`bin/mayaz` prints the effective weights file and where it came from; `python3 proto/mayaz_paths.py` prints both
+paths and the weights' sha256. The rules live in `proto/mayaz_paths.py` (the runner and `bench.c` follow them in
+sh and C, and the runner exports the effective `MAYAZ_WEIGHTS` to every demo).
+
+Evidence names the weights by content: `ilk` folds the sha256 of the weights' bytes into the unit identity, so a
+moved copy of the same bytes keeps every PASS, and changed bytes stale the end-to-end evidence that used the old ones.
 
 For another language or a shell pipeline, `mayaz decide --json QUESTION OPTION... --state TEXT` emits one
 object with `choice`, `probabilities`, and `confidence`. Benchmark timings are omitted in JSON mode.
@@ -72,6 +94,7 @@ Or run one directly (`demo/decide.py …`): a demo started without the runner ha
   - `MAYAZ_NPU`: the platform's NPU tier if its self-test passes here (`ane`), else empty. The `npu` engine is
     opt-in: it computes in fp16, so its logits sit within about 1e-2 of the other engines'.
   - `MAYAZ_PKG`: this package
-  - `MAYAZ_DATA`: the folder holding `weights.f32` and `items.bin`
+  - `MAYAZ_DATA`: the folder holding `items.bin` (and, by default, `weights.f32`)
+  - `MAYAZ_WEIGHTS`: the effective packed weights file (see "Where the weights are")
 - **Demos are not evidence.** They consume the library, so they are outside the unit that driver evidence pins, and
   editing them doesn't stale a PASS. The numbers they print are measurements, not checks; `ilk check` is the check.

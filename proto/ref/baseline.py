@@ -13,7 +13,10 @@ import numpy as np
 import onnxruntime as ort
 
 PROTO = Path(__file__).resolve().parent.parent
-MODEL = "/var/lib/shared-models/decision/MayaZ-17M/mayaz_fp32.onnx"
+sys.path.insert(0, str(PROTO))
+import mayaz_paths  # noqa: E402
+
+MODEL = str(mayaz_paths.onnx_file())
 
 
 def feed(it):

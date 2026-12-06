@@ -2,7 +2,8 @@
 (libmayaz.so; the GPU and NPU engines: libmayaz_<device>.so or .dylib, which links it). The platform folder is $MAYAZ_BIN when the runner
 (mayaz.ilk/bin/mayaz) started this process, otherwise the runner is asked which folder fits this machine.
 
-    m = Model()                                      # loads libmayaz.so and golden/weights.f32
+    m = Model()                                      # loads libmayaz.so and the weights (mayaz_paths: explicit path,
+                                                     # $MAYAZ_WEIGHTS, $MAYAZ_DATA/weights.f32, golden/weights.f32, ...)
     m.decide("choice", state, question, [(key, desc), ...])   -> {"choice", "probabilities", "confidence"}
     m.logits(item)                                   # a golden item (rendered ids) -> logits
 
@@ -22,19 +23,20 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-MODEL_DIR = Path("/var/lib/shared-models/decision/MayaZ-17M")
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+import mayaz_paths  # noqa: E402  the one search order for the weights and the model directory
+
+MODEL_DIR = mayaz_paths.model_dir()
 SO = ".dylib" if sys.platform == "darwin" else ".so"
 I32P = ctypes.POINTER(ctypes.c_int32)
 UPSTREAM = HERE / "refs" / "mayaz-src" / "src"
 
 
 def model_file(name):
-    """The model directory's tokenizer.json and temperatures.json, or the vendored, byte-identical copies when the
-    model directory isn't on this machine (refs/mayaz-src ships both)."""
-    if (MODEL_DIR / name).exists():
-        return MODEL_DIR / name
-    return {"tokenizer.json": UPSTREAM / "mayaz" / "assets" / "tokenizer.json",
-            "temperatures.json": HERE / "refs" / "mayaz-src" / "server" / "artifacts" / "temperatures-mayaz-17m.json"}[name]
+    """The model directory's tokenizer.json and temperatures.json ($MAYAZ_MODEL_DIR, then the shared models folder),
+    or the vendored, byte-identical copies when the model directory isn't on this machine (refs/mayaz-src ships both)."""
+    return mayaz_paths.model_file(name)
 
 
 # engine -> driver symbol, and driver -> the handle it takes beside the model (mayaz_<kind>_open), if any
@@ -99,9 +101,11 @@ def _i32(a, name="array"):
 
 
 class Model:
-    def __init__(self, lib=None, weights=HERE / "golden" / "weights.f32", symbol=None, engine="cpu"):
-        """engine: "cpu", "gpu" (the platform's GPU tier), "auto" (by length, at the GPU tier's crossover) or "npu"
+    def __init__(self, lib=None, weights=None, symbol=None, engine="cpu"):
+        """weights: the packed weights file; None takes mayaz_paths' search order (self.weights is the one used).
+        engine: "cpu", "gpu" (the platform's GPU tier), "auto" (by length, at the GPU tier's crossover) or "npu"
         (the platform's neural-accelerator tier). symbol: a driver by name (ilk_decide_npu__ane: one tier's cell)."""
+        self.weights, self.weights_from = mayaz_paths.weights_source(weights)   # first: a bad path fails here
         symbol = symbol or ENGINES[engine]
         driver = symbol.split("__")[0]
         if driver not in HANDLES:
@@ -114,9 +118,9 @@ class Model:
         self.lib.mayaz_open.restype = ctypes.c_void_p
         self.lib.mayaz_open.argtypes = [ctypes.c_char_p]
         self.lib.mayaz_close.argtypes = [ctypes.c_void_p]
-        self.m = self.lib.mayaz_open(str(weights).encode())
+        self.m = self.lib.mayaz_open(str(self.weights).encode())
         if not self.m:
-            raise RuntimeError(f"mayaz_open failed for {weights}")
+            raise RuntimeError(f"mayaz_open failed for {self.weights} ({self.weights_from}): not MayaZ-17M packed weights?")
         self.fn = getattr(self.lib, symbol)
         self.fn.restype = ctypes.c_long
         self.ag = None
