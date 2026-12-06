@@ -1,0 +1,18 @@
+{
+ "load_base_s": 0.08479141299903858,
+ "base_vs_golden_max_dlogit": 6.67572021484375e-06,
+ "load_adapter_s": 0.316202293999595,
+ "adapter_on_golden_max_dlogit_vs_base": 9.599252700805664,
+ "decide_ms_p50": {
+  "base": 57.65427100050147,
+  "adapter": 57.24828950042138
+ },
+ "windows": 64,
+ "adapter_ctypes_vs_torch_max_dlogit": 6.628036499023438e-05,
+ "decide_vs_torch_max_dprob": 1.4191436330523999e-06,
+ "mismatched_base": "rejected: run/adapter-lora: trained on base 839e7eeb083e\u2026, but /tmp/tmprrkw7cqp/weights.f32 is 12a0a21ff0bb\u2026",
+ "tampered_adapter": "rejected: /tmp/tmprrkw7cqp/ad: lora.npz does not match adapter.json",
+ "peak_rss_mb": 1288.28125,
+ "adapter_bytes": 889078,
+ "adapter_params": 217088
+}

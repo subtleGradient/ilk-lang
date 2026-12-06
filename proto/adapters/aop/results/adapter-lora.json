@@ -1,0 +1,67 @@
+{
+ "format": "mayaz-lora-v1",
+ "base": {
+  "weights.f32_sha256": "839e7eeb083e7aa8bab81ef7e534894ed93bff5a68cd3a5d2361045a118a94a1",
+  "floats": 17684480
+ },
+ "rank": 8,
+ "alpha": 16.0,
+ "targets": [
+  "encoder.layers.0.attn.Wo.weight",
+  "encoder.layers.0.attn.Wqkv.weight",
+  "encoder.layers.0.mlp.Wi.weight",
+  "encoder.layers.0.mlp.Wo.weight",
+  "encoder.layers.1.attn.Wo.weight",
+  "encoder.layers.1.attn.Wqkv.weight",
+  "encoder.layers.1.mlp.Wi.weight",
+  "encoder.layers.1.mlp.Wo.weight",
+  "encoder.layers.2.attn.Wo.weight",
+  "encoder.layers.2.attn.Wqkv.weight",
+  "encoder.layers.2.mlp.Wi.weight",
+  "encoder.layers.2.mlp.Wo.weight",
+  "encoder.layers.3.attn.Wo.weight",
+  "encoder.layers.3.attn.Wqkv.weight",
+  "encoder.layers.3.mlp.Wi.weight",
+  "encoder.layers.3.mlp.Wo.weight",
+  "encoder.layers.4.attn.Wo.weight",
+  "encoder.layers.4.attn.Wqkv.weight",
+  "encoder.layers.4.mlp.Wi.weight",
+  "encoder.layers.4.mlp.Wo.weight",
+  "encoder.layers.5.attn.Wo.weight",
+  "encoder.layers.5.attn.Wqkv.weight",
+  "encoder.layers.5.mlp.Wi.weight",
+  "encoder.layers.5.mlp.Wo.weight",
+  "encoder.layers.6.attn.Wo.weight",
+  "encoder.layers.6.attn.Wqkv.weight",
+  "encoder.layers.6.mlp.Wi.weight",
+  "encoder.layers.6.mlp.Wo.weight",
+  "head_layer.attn.Wo.weight",
+  "head_layer.attn.Wqkv.weight",
+  "head_layer.mlp.Wi.weight",
+  "head_layer.mlp.Wo.weight",
+  "proj_q.weight",
+  "proj_v.weight"
+ ],
+ "temperature": 12.236332630416575,
+ "task": {
+  "name": "aop-di-de",
+  "type": "choice",
+  "question": "Judging only from how this person talks, do they mainly decide from their own inner values and reasoning, or by attending to other people and shared standards?",
+  "options": {
+   "inner": "decides from their own personal values or private reasoning",
+   "outer": "decides by attending to other people, the group, or what is accepted and works"
+  }
+ },
+ "trained": {
+  "epochs": 6,
+  "best_epoch": 6,
+  "lr": 0.0005,
+  "bs": 16,
+  "seed": 0,
+  "windows_sha256": "0087374b5c927d1137248978e512542df37e820b5e5acac8266eecaadce04158",
+  "device": "NVIDIA GeForce GTX 1080",
+  "train_seconds": 143.2
+ },
+ "params": 217088,
+ "lora_npz_sha256": "1f2c6c19c6782ee372074c08d8e3138ec0dddcc31f6ed73bd5bacf563b6a4ad4"
+}
