@@ -81,3 +81,33 @@ thread and 1.31 s on 4 (c99: 5.45 s single). Every timing on tosh is unreliable 
 - Note: a full `check` builds with the binding from when it starts. A cell whose record went stale before the run
   (here, after removing an override) leaves the drivers checked under c99 for that column, so `build` then
   refuses. Re-run `check --col <drivers>`.
+
+## Threads: the intent holder's decision (2026-12-06, after merge)
+
+The intent holder decided: "should default to max threads to be fast by default". Before that, option D' had
+been chosen by golf scoring.
+- `dllm_open_threads(path, n)`: n ≤ 0 is auto, and `dllm_open` is auto too. The library reads no environment.
+  `DLLM_THREADS` is read only by runners and bindings: `dllm_ctypes`, `bench`, and the engines that use them.
+- Auto means one thread per physical core of the fastest class (`dllm_auto_threads`, in `_pool.c`).
+- n = 1 keeps the no-threads, no-syscalls-per-call behavior, with bit-identical results.
+- The drafted "no threads" came from mayaz.ilk's primitive `\in`; dllm's task never asked for it. Noted in
+  `spec.ilk`, per AGENTS.md "When references disagree".
+
+Measured, best of rounds, one denoise step, L128 / L512 in ms:
+- gold, M1 4P+4E, aarch64_amx, under load: 1 thread 421 / 1583; 4 threads 239 / 946; 6 threads 393 / 1079;
+  8 threads 443 / 1103. Workers on E-cores slow the lock-step stages.
+- tosh, i7-7700K 4C/8T, x86_64_v3, load 12 to 19: 1 thread 4832 / 23680; 4 threads 3213 / 14534; 6 threads
+  3708 / 16975; 8 threads 4471 / 16805. Hyperthreads share the FMA units.
+- Auto resolves to 4 on gold and on tosh. On cake (M4, hw.perflevel0.physicalcpu) it resolves to 4 as well.
+
+`\ev golden-threads` compares 1 thread with auto (poisoned) bit for bit: 8 rows and 2 generations. It passes on
+gold, cake and tosh.
+
+Consolidated publish after merging master (GPU tiers):
+- gold: a full `ilk check` gives 70 PASS, 0 FAIL. `bin/linux-aarch64-apple-amx-neon` holds bench, libdllm and
+  libdllm_agx. `bin/dllm routes` shows 4 ok, and `complete --golden chat-math` matches on cpu and on gpu.
+- cake: a full check gives 54 PASS, and cap passes. `bin/macos-arm64-apple-amx-neon` holds bench, libdllm and
+  libdllm_metal.
+- tosh: see the next commit.
+- Fixed in passing: `dllm_engine.Native` refused device engines. It now passes the manifest's handle calls to the
+  binding.
