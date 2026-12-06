@@ -1,0 +1,25 @@
+{
+  "frame": {
+    "intent": "GGUF decoder runtime",
+    "targets": "M1 MacBook Air 16 GB (Asahi) + Late 2014 Mac mini (Linux)",
+    "cutoff": "cutoff late 2026",
+    "track": "implementation parity",
+    "landing": "2026-landing"
+  },
+  "alternatives": {
+    "X": {
+      "label": "hand-kept C++ runtime",
+      "ob": [],
+      "vetoes": [],
+      "scores": {"R1": 4, "R2": 4, "R3": 3, "J1": 3, "J2": 3, "J3": 4,
+                 "M1": 3, "M2": 3, "M3": 3, "B1": 3, "B2": 1, "B3": 1}
+    },
+    "Y": {
+      "label": "laws + per-SKU generated binaries",
+      "ob": [],
+      "vetoes": [],
+      "scores": {"R1": 1, "R2": 1, "R3": 2, "J1": 1, "J2": 1, "J3": 0,
+                 "M1": 0, "M2": 1, "M3": 0, "B1": 0, "B2": 1, "B3": 1}
+    }
+  }
+}
