@@ -1,0 +1,52 @@
+#!/bin/sh
+# dllm: the package's entrypoint. Picks the pre-built binaries for this machine from bin/<platform>/ and runs a
+# demo from demo/ with them. Qwen3-0.6B MDLM: text by masked diffusion.
+#
+#   bin/dllm complete "PROMPT" [FLAGS]   generate an answer (chat template on; --raw for plain completion)
+#   bin/dllm serve [start|status|stop]    a worker that keeps the weights loaded between completions
+#   bin/dllm                    the platform it picked, and the demos
+#   bin/dllm DEMO [ARGS...]     run demo/DEMO.sh (as is) or demo/DEMO.py (under a Python with numpy)
+#   bin/dllm which              print the picked platform folder (for programs)
+#   bin/dllm platforms          every platform folder: whether it matches this host and passes its self-test
+#   bin/dllm routes             the picked folder's engines: each one's tier, library, driver and self-test verdict
+#
+# How it picks a folder, and which engines it offers, is shared with every ILK package's runner
+# (proto/common.ilk/runner.sh; the rules are in proto/mayaz.ilk/bin/README.md): os, arch and CPU tier names must
+# match, the most specific folder goes first, and it must pass its `bench selftest` (one golden denoising step,
+# cached per kernel). DLLM_PLATFORM forces a folder (its name or platform id).
+#
+# Weights (packed fp32, from `proto/dllm/ref/spec.py --export`), the first of: DLLM_WEIGHTS (the file),
+# $DLLM_DATA/weights.f32, proto/dllm/golden/weights.f32, then weights.f32 in DLLM_MODEL_DIR (default
+# /var/lib/shared-models/diffusion/dllm-hub/Qwen3-0.6B-diffusion-mdlm-v0.1); a file named by DLLM_WEIGHTS or
+# DLLM_DATA must exist (proto/dllm/dllm_paths.py is the same order, for Python). The tokenizer is the model dir's
+# tokenizer.json. DLLM_PYTHON is a Python with numpy (the `tokenizers` library is used when it is there).
+# The demos get DLLM_BIN (the platform folder), DLLM_ENGINES (the engines usable here, in the manifest's order),
+# DLLM_PKG and DLLM_WEIGHTS (the effective weights file).
+set -eu
+
+golden=$(cd "$(dirname "$0")/../.." && pwd)/dllm/golden
+weights_from=     # where the weights came from: DLLM_WEIGHTS, DLLM_DATA, golden or model dir
+ilk_weights() {   # sets and exports DLLM_WEIGHTS by the order above (dllm_paths.weights_source)
+  if [ -n "${DLLM_WEIGHTS:-}" ]; then
+    [ -f "$DLLM_WEIGHTS" ] || die "DLLM_WEIGHTS=$DLLM_WEIGHTS is not a file: point it at the packed weights.f32, or unset it"
+    weights_from=DLLM_WEIGHTS
+  elif [ -n "${DLLM_DATA:-}" ]; then
+    [ -f "$DLLM_DATA/weights.f32" ] ||
+      die "no weights.f32 in DLLM_DATA=$DLLM_DATA: set DLLM_WEIGHTS to the file, or DLLM_DATA to the folder holding it"
+    DLLM_WEIGHTS=$DLLM_DATA/weights.f32 weights_from=DLLM_DATA
+  else
+    md=${DLLM_MODEL_DIR:-/var/lib/shared-models/diffusion/dllm-hub/Qwen3-0.6B-diffusion-mdlm-v0.1}
+    if [ -f "$golden/weights.f32" ]; then DLLM_WEIGHTS=$golden/weights.f32 weights_from=golden
+    elif [ -f "$md/weights.f32" ]; then DLLM_WEIGHTS=$md/weights.f32 weights_from="model dir"
+    else die "no packed weights in $golden or $md: set DLLM_WEIGHTS to weights.f32 (write it with: python -I proto/dllm/ref/spec.py --export)"; fi
+  fi
+  case "$DLLM_WEIGHTS" in /*) ;; *) DLLM_WEIGHTS=$(pwd)/$DLLM_WEIGHTS ;; esac
+  export DLLM_WEIGHTS
+}
+ilk_ready() { :; }      # the self-test's golden step is built into bench; nothing else to find
+ilk_info() { echo "model:    ${DLLM_MODEL_DIR:-/var/lib/shared-models/diffusion/dllm-hub/Qwen3-0.6B-diffusion-mdlm-v0.1}"; }
+ilk_name=dllm ilk_env=DLLM ilk_py_needs="numpy"
+
+# The host identity, the routing resolver, the pick and the dispatch are shared with every package's runner.
+. "$(cd "$(dirname "$0")" && pwd)/../../common.ilk/runner.sh"
+ilk_main "$@"
