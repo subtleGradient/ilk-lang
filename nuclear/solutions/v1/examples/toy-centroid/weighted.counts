@@ -1,0 +1,6 @@
+# authored fixture — not a host run
+# weighted-01 | weighted recipe | in.txt | one ab | weighted.stdout
+phase precision operation count
+kernel binary64 multiply 1
+kernel binary64 add 1
+kernel binary64 divide 1
