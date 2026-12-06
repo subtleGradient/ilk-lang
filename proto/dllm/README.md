@@ -67,6 +67,60 @@ of `,`, `1,`, ` the itself` or a repeated line. With the chat template the outpu
 right arithmetic for the README's word problem). Wrapping a completion in the template ("Continue this text ...")
 works: see the task's Evidence section.
 
+## BD3LM (Qwen3-0.6B block diffusion)
+
+`/var/lib/shared-models/diffusion/dllm-hub/Qwen3-0.6B-diffusion-bd3lm-v0.1` uses the MDLM shapes, the same tokenizer,
+chat template and A2D modeling file (byte-identical), but different weights. Only decoding differs. The BD3LM section
+of `ref/spec.py` follows the model README:
+
+- `staircase_mask(ids, bs)`. This is the README's `build_staircase_attention_mask`. Row q reads column k when
+  `k // bs <= q // bs` and both tokens are valid. `<|endoftext|>` (pad) tokens are read by no row, read nothing
+  themselves, and are skipped when positions are counted.
+- `bd3lm_generate`. This is the README sampler. Each new block fills the current physical block. The prefix is
+  encoded once with the staircase and its K/V are kept. Each step encodes only the block's rows, which read the cached
+  K/V and the block itself. The step rule is MDLM's. The defaults are block 32 and `ceil(steps / ceil(new / bs))` steps
+  per block. Steps whose count is 0 are skipped.
+- **The prefix cache is not a plain staircase pass.** When the prompt ends mid-block, its tail shares the new block's
+  id. The tail's K/V were cached before the block existed, so the tail never reads it. `cache="none"` reproduces
+  this on the full canvas by cutting rows `< T0` off from columns `>= T0`.
+- There are three `cache` modes, and they give identical tokens:
+  - `"incremental"` (the package's design) keeps the K/V of complete physical blocks. At a block start it encodes
+    only the finished block, plus any prompt tail that shares that block, reading the cache.
+  - `"readme"` re-encodes the whole prefix at every block.
+  - `"none"` encodes the cut canvas at every step.
+- **`stop`.** The README stops after the first step that leaves `<|im_end|>` in the block. The model commits
+  `<|im_end|>` at the block's last slot first, so short answers come back as masks: `chat-short-readme-stop` is 27
+  masks and then `<|im_end|>`. The default `stop="block"` is the dllm framework `BD3LMSampler`'s rule: finish the
+  block, then stop. `"readme"` and `"never"` are also available. They agree wherever `<|im_end|>` is never committed.
+
+Packed weights come from `spec.py --bd3lm --export`, in the same layout as MDLM. On gold they sit in the BD3LM model
+dir: 2,384,199,680 bytes, sha256 `4606bc54a223a7d9…`. The resolver keeps a separate search order
+(`dllm_paths.bd3lm_weights_file()`: explicit, `$DLLM_BD3LM_WEIGHTS`, then `<bd3lm model dir>/weights.f32`), so the
+MDLM copy in `golden/weights.f32` can never shadow it.
+
+Golden data lives in `golden/bd3lm/`, built by `ref/golden_bd3lm.py` on tosh:
+
+| file | content |
+| --- | --- |
+| `mask.jsonl` | staircase and cut masks of 4 small canvases (aligned, mid-block, pads, chat at block 32) |
+| `steps.jsonl`, `steps.npz` | 5 single steps with a cache (first block after a mid-block chat prompt; second block after the finished first; a mid-block state; an aligned prose prompt; block 8). Each has top-1, confidence, logsumexp and top-16 at every masked row, the three cache modes' agreement, full logits at the first and last row, 29 residual taps, and the first item's cached K/V at layers 0 and 27 |
+| `generations.jsonl`, `traces.jsonl` | the 8 MDLM golden prompts at block 32, 128 new tokens and 128 steps; plus `chat-short` and `chat-wrap` (stop "block"), and `chat-short-readme-stop` |
+| `seeded.jsonl` | chat-math at T = 0.7, `seeded_noise(1234)` (oracle only) |
+| `compare.jsonl` | the MDLM oracle at the same prompt, block 32 and 128 steps, for the MDLM-vs-BD3LM table |
+| `xcheck.json` | the torch and transformers cross-check (`ref/xcheck_bd3lm_torch.py`) |
+
+Plain completion without the chat template is **not usable** with BD3LM either. All 6 plain prompts degenerate into
+loops: `It was the same around 1440.` repeated, runs of `,` or `, the`, counting `1, 2, 3, …`, `return n` repeated,
+and `* * *`. With the template, the output is good. chat-math gets 12 × 4 = 48 and 10 × 6 = 60 right. chat-dfs
+writes a documented DFS. chat-short answers `Paris`. chat-wrap ("Continue this text with two more sentences: …") gives
+two good sentences and then `<|im_end|>`.
+
+```sh
+proto/.venv-ref/bin/python -I proto/dllm/ref/spec.py --bd3lm [--packed] [--quick] [--rows] [--cache none|readme|incremental]
+proto/.venv-ref/bin/python -I proto/dllm/ref/spec.py --bd3lm --complete "PROMPT" --chat [--block 32]
+proto/.venv-ref/bin/python -I proto/dllm/ref/spec.py --bd3lm --export [OUT]
+```
+
 ## Running
 
 ```sh
