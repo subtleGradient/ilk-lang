@@ -76,4 +76,12 @@ and `generate` (and `generate_gpu`, ...) run the whole sampler. `bin/dllm routes
 
 ## Measured on gold
 
-(M1 Air, Linux aarch64, 16 GB, shared with other lanes; see below.)
+M1 Air, Linux aarch64, 16 GB. Gold was shared with other lanes while these ran, so the times are upper bounds.
+
+| engine | what | result |
+|---|---|---|
+| c99 (portable, one core) | `bench selftest` (golden prose-32 step) | ok: top 22708, conf 0.298696 vs 0.298684; open 2.3 to 4.1 s |
+| c99 | `complete --max-new 8 --steps 8 --block 8 "What is 2+2? ..."` | `4`; 3.7 s/step |
+| c99 | `complete --golden prose-short chat-math` | both match the oracle token for token. prose-short: 128 tokens, 11.3 s/step (contended). chat-math: 96 tokens through `<|im_end|>`, 5.1 s/step |
+
+The fast CPU tiers (aarch64, aarch64_amx) come from the dllm-cpu lane; their speeds and the full 8-prompt run go here.

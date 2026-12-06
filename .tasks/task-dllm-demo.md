@@ -72,3 +72,16 @@ Left:
 2. Run `bin/dllm complete --golden`: the 8 golden prompts, token for token. On c99 one step takes about 6.3 s
    (L 128), so this is about 15 minutes per prompt and about 2 hours for all 8. A CPU tier will be faster.
 3. Fill the README's "Measured on gold" section, and add samples (plain, chat and code).
+
+## Evidence (2026-12-06, after c99 merged to master)
+
+These runs used the real c99 library in an unofficial scratch platform folder laid out like `ilk build`'s, placed
+in `bin/` only for the test and never committed. Every model process ran under `/tmp/claude-1000/gold-slot.sh`.
+- `bench selftest`: ok (cpu: top 22708, conf 0.298696 against the golden 0.298684). `bench selftest generate`: ok
+  (step 0 commits position 17 = 264).
+- The runner picks the folder, and `routes` shows `cpu` (`ilk_denoise`) and `generate` (`ilk_generate`) on c99,
+  both ok.
+- `bin/dllm complete --golden prose-short chat-math` gives `2/2 golden generations reproduced on cpu`. prose-short
+  matches all 128 tokens, including the closest tie (conf margin 2.3e-7), in 1441 s (11.3 s/step, contended).
+  chat-math matches its 96 tokens through `<|im_end|>` in 647 s (5.1 s/step).
+- Left: all 8 prompts on a fast CPU tier once lane/dllm-cpu has one passing, then the README speeds and samples.
