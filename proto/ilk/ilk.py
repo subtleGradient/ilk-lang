@@ -32,6 +32,11 @@ Conventions (no manifest, no registry: names and extensions are the configuratio
                  tiers build into their own library, lib<NAME>_<device>.so|.dylib, linked to the CPU library; the CPU
                  library never needs the device's toolchain. `build` ships the library of each tier that holds a
                  bound driver; when two tiers drive one GPU, drivers bind to the first, in name order, that passed.
+                 A tier whose shared code holds a graph builder (_*.py) is a device tier of backend coreml (macOS,
+                 a Python with coremltools: $ILK_COREML_PYTHON, this one, or .venv-coreml beside the package): its
+                 columns are host code only; `ilk build` runs `python _<graph>.py GOLDEN OUT` and embeds OUT/pkg/
+                 (the Core ML package, without weights) and OUT/graph.txt in the library, which writes the weights
+                 itself at run time. The build checks that file against the one coremltools wrote (OUT/weight.bin).
   impl/<tier>/README.md and other docs are ignored; a tier with no sources is declared but empty (e.g. ane).
   demo/<name>.c  a native demo program: `ilk build` compiles it against the platform's libraries into
                  bin/<platform>/<name>. demo/<name>.sh and demo/<name>.py are demos the runner starts by name.
@@ -91,6 +96,7 @@ TEXT_TIERS = ["in", "law", "ev", "bud", "cap"]
 REQUIRED = ["in", "law", "ev", "cap"]
 BASE = "c99"
 SHADER_EXT = {".comp": "vulkan", ".metal": "metal"}   # a tier holding shaders is a device tier; the extension names its backend
+GRAPH_EXT = {".py": "coreml"}             # ... and so is a tier whose shared code builds a graph (_*.py), run at build
 DARWIN = platform.system() == "Darwin"
 SO = ".dylib" if DARWIN else ".so"
 ORIGIN = "@loader_path" if DARWIN else "$ORIGIN"
@@ -147,7 +153,7 @@ class Tier:
     dir: Path
     kind: str            # base | cpu | device | empty
     support: list        # the _-prefixed shared files
-    backend: str = ""    # device tiers: vulkan (.comp) or metal (.metal)
+    backend: str = ""    # device tiers: vulkan (.comp), metal (.metal) or coreml (a _*.py graph builder)
 
 
 @dataclass
@@ -279,9 +285,9 @@ def discover(prog: Program):
         files = sorted(f for f in d.iterdir() if f.is_file() and not f.name.startswith("."))
         support = [f for f in files if f.name.startswith("_")]
         srcs = [f for f in files if not f.name.startswith("_") and f.suffix not in DOC_EXT]
-        kind = ("base" if d.name == BASE else "device" if any(f.suffix in SHADER_EXT for f in srcs)
-                else "cpu" if srcs else "empty")
-        backend = next((SHADER_EXT[f.suffix] for f in srcs if f.suffix in SHADER_EXT), "")
+        backend = next((SHADER_EXT[f.suffix] for f in srcs if f.suffix in SHADER_EXT), "") or \
+            next((GRAPH_EXT[f.suffix] for f in support if f.suffix in GRAPH_EXT), "")
+        kind = "base" if d.name == BASE else "device" if backend else "cpu" if srcs else "empty"
         prog.tiers[d.name] = Tier(d.name, d, kind, support, backend)
         groups: dict = {}
         for f in srcs:
@@ -295,9 +301,10 @@ def discover(prog: Program):
             exts = sorted(f.suffix for f in fs)
             if kind == "device":
                 k = "host" if exts == [".c"] else "kernel" if len(exts) == 2 and ".c" in exts and \
-                    next(e for e in exts if e != ".c") in SHADER_EXT else None
+                    next(e for e in exts if e != ".c") in SHADER_EXT and backend != "coreml" else None
                 if k is None:
-                    prog.errors.append(f"{where}: a device column is <col>.<shader> + <col>.c (its grid) or a lone <col>.c")
+                    prog.errors.append(f"{where}: a device column is <col>.<shader> + <col>.c (its grid) or a lone <col>.c"
+                                       + (" (a coreml tier holds host code only)" if backend == "coreml" else ""))
                     continue
             else:
                 if len(fs) != 1 or fs[0].suffix not in CPU_EXT:
@@ -367,10 +374,34 @@ def cpu_chain(prog: Program) -> list:
 
 
 def buildable_device_tiers(prog: Program) -> list:
-    """Device tiers that can be built here: Vulkan where glslc and the headers are (not macOS), Metal on macOS."""
+    """Device tiers that can be built here: Vulkan where glslc and the headers are (not macOS), Metal on macOS, Core
+    ML on macOS with a Python that has coremltools."""
     vulkan = not DARWIN and bool(shutil.which("glslc")) and (VK_INCLUDE / "vulkan" / "vulkan.h").exists()
-    ok = {"vulkan": vulkan, "metal": DARWIN}
+    ok = {"vulkan": vulkan, "metal": DARWIN, "coreml": DARWIN and coreml_python(prog.root) is not None}
     return [t for t, T in prog.tiers.items() if T.kind == "device" and ok.get(T.backend)]
+
+
+def coreml_python(root: "Path | None" = None) -> tuple | None:
+    """A Python with coremltools, for a coreml tier's graph builder: $ILK_COREML_PYTHON, this interpreter, or
+    .venv-coreml beside the package. -> (path, coremltools version), or None."""
+    if "coreml" not in _ONCE:
+        _ONCE["coreml"] = None
+        for py in [os.environ.get("ILK_COREML_PYTHON"), sys.executable,
+                   str((root or HERE.parent) / ".venv-coreml" / "bin" / "python")]:
+            if not py or not Path(py).exists():
+                continue
+            r = subprocess.run([py, "-I", "-c", "import coremltools; print(coremltools.__version__)"], capture_output=True,
+                               text=True)
+            if r.returncode == 0:
+                _ONCE["coreml"] = (py, r.stdout.strip())
+                break
+    return _ONCE["coreml"]
+
+
+def device_sys_libs(T: Tier) -> list:
+    return {"metal": ["-fobjc-arc", "-framework", "Metal", "-framework", "Foundation"],
+            "coreml": ["-fobjc-arc", "-framework", "CoreML", "-framework", "Foundation"]}.get(
+                T.backend, [f"-I{VK_INCLUDE}", "-lvulkan"])
 
 
 def device_tiers(prog: Program) -> list:
@@ -388,15 +419,16 @@ def device_probe(prog: Program, tier: str) -> tuple:
     T, base = prog.tiers[tier], prog.tiers[BASE]
     out = prog.root / "build" / "probe" / tier
     out.mkdir(parents=True, exist_ok=True)
-    tabs = ([f"const uint32_t *ilk_{tier}_spv[1]; const size_t ilk_{tier}_spv_bytes[1];"] if T.backend == "vulkan"
-            else [f"const char *ilk_{tier}_src[1];"])
+    tabs = {"vulkan": [f"const uint32_t *ilk_{tier}_spv[1]; const size_t ilk_{tier}_spv_bytes[1];"],
+            "metal": [f"const char *ilk_{tier}_src[1];"],
+            "coreml": [f"const unsigned char *ilk_{tier}_data[1]; const size_t ilk_{tier}_sizes[1]; "
+                       f"const char ilk_{tier}_graph[1];"]}[T.backend]
     stub = "\n".join([f"/* generated by ilk: is there a device for the {tier} tier here? (exit 0: yes) */",
                       "#include <stdio.h>", '#include "_runtime.h"', *tabs,
                       f"const char *ilk_{tier}_names[1]; const int ilk_{tier}_count = 0;",
                       f"int main(void) {{ return {tier}_default() ? 0 : 3; }}", ""])
     srcs = [f for f in T.support if f.suffix in (".c", ".m")]
-    sys_libs = (["-fobjc-arc", "-framework", "Metal", "-framework", "Foundation"] if T.backend == "metal"
-                else [f"-I{VK_INCLUDE}", "-lvulkan"])
+    sys_libs = device_sys_libs(T)
     ident = _sha(stub.encode() + b"".join(f.read_bytes() for f in closure(prog, srcs)) + json.dumps(sys_libs).encode())
     exe, stamp = out / "probe", out / "ident"
     if not (exe.exists() and stamp.exists() and stamp.read_text() == ident):     # compile once per runtime source
@@ -615,6 +647,34 @@ def inline_includes(f: Path, dirs: list, seen=None) -> str:
     return "\n".join(out)
 
 
+def coreml_graph(prog, tier) -> dict:
+    """Run a coreml tier's graph builder (cached by its source, the golden weights and coremltools' version) and
+    return what the library embeds: the package's files, graph.txt, and coremltools' weight file (for weightcheck)."""
+    T = prog.tiers[tier]
+    py, ver = coreml_python(prog.root)
+    builders = [f for f in T.support if f.suffix in GRAPH_EXT]
+    if len(builders) != 1:
+        die(f"impl/{tier}: a coreml tier holds one graph builder (_*.py), found {len(builders)}", 1)
+    golden = prog.root / "golden"
+    key = _sha(builders[0].read_bytes() + ver.encode() + (golden / "weights.toml").read_bytes()
+               + _ONCE.setdefault(golden / "weights.f32", _sha((golden / "weights.f32").read_bytes())).encode())[:16]
+    out = prog.root / "build" / "graph" / tier / key
+    if not (out / "graph.txt").exists():
+        shutil.rmtree(out, ignore_errors=True)
+        r = subprocess.run([py, "-I", str(builders[0]), str(golden), str(out)], capture_output=True, text=True)
+        if r.returncode or not (out / "graph.txt").exists():
+            print(r.stdout[-2000:] + r.stderr[-4000:], file=sys.stderr)
+            shutil.rmtree(out, ignore_errors=True)
+            die(f"the {tier} graph builder ({rel(prog, builders[0])}) failed", 1)
+    pkg = out / "pkg"
+    files = [(str(f.relative_to(pkg)), f.read_bytes()) for f in sorted(pkg.rglob("*")) if f.is_file()]
+    return {"files": files, "graph": (out / "graph.txt").read_text(), "weight.bin": out / "weight.bin"}
+
+
+def c_bytes(b: bytes) -> str:
+    return "\n".join("  " + ",".join(str(x) for x in b[i:i + 64]) + "," for i in range(0, len(b), 64))
+
+
 def c_string(text: str) -> str:
     return "\n".join('  "' + l.replace("\\", "\\\\").replace('"', '\\"') + '\\n"' for l in text.splitlines())
 
@@ -626,6 +686,16 @@ def gen_device_c(prog, tier, payload: dict) -> str:
     canary-guarded GPU buffers, runs the kernel, and copies out/io back. The tier's _runtime provides <tier>_*."""
     ks, p, P, be = kernels(prog, tier), tier, tier.upper(), prog.tiers[tier].backend
     out = [f"/* ---- generated by ilk: the {tier} tier ({be}; {GEN_VERSION.split(':')[0]}) ---- */", '#include "_runtime.h"']
+    if be == "coreml":                     # the graph: the package's files (no weights) and graph.txt
+        fs = payload["files"]
+        for i, (_, data) in enumerate(fs):
+            out.append(f"static const unsigned char ilk_{p}_f{i}[] = {{\n{c_bytes(data)}\n}};")
+        out.append(f"const char *ilk_{p}_names[] = {{ " + ", ".join(f'"{n}"' for n, _ in fs) + " };")
+        out.append(f"const unsigned char *ilk_{p}_data[] = {{ " + ", ".join(f"ilk_{p}_f{i}" for i in range(len(fs))) + " };")
+        out.append(f"const size_t ilk_{p}_sizes[] = {{ " + ", ".join(f"sizeof ilk_{p}_f{i}" for i in range(len(fs))) + " };")
+        out.append(f"const int ilk_{p}_count = {len(fs)};")
+        out.append(f"const char ilk_{p}_graph[] =\n{c_string(payload['graph'])};")
+        return "\n".join(out) + "\n"
     if be == "vulkan":
         for c in ks:
             w = payload[c.name]
@@ -773,6 +843,8 @@ def write_build(prog, bind: dict, out: Path, profile: bool = False, devices: lis
         (gen / f"ilk_{t}.h").write_text(gen_device_h(prog, t))
         (out / t).mkdir(exist_ok=True)
         payload = {}
+        if T.backend == "coreml":
+            payload = coreml_graph(prog, t)
         for c in kernels(prog, t):
             src = c.impl(t).files[0]
             if T.backend == "vulkan":
@@ -798,11 +870,26 @@ def write_build(prog, bind: dict, out: Path, profile: bool = False, devices: lis
         (out / f"{prog.name}_{t}.c").write_text("\n".join(d_src) + "\n")
         libs["device"][t] = out / f"lib{prog.name}_{t}{SO}"
         objc = [f for f in T.support if f.suffix == ".m"]
-        sys_libs = (["-fobjc-arc", "-framework", "Metal", "-framework", "Foundation"] if T.backend == "metal"
-                    else [f"-I{VK_INCLUDE}", "-lvulkan"])
+        sys_libs = device_sys_libs(T)
         _run(["gcc", *cflags(), f"-I{gen}", f"-I{T.dir}", f"-I{base.dir}", "-o", libs["device"][t],
               out / f"{prog.name}_{t}.c", *objc, *d_links, f"-L{out}", f"-l{prog.name}", f"-Wl,-rpath,{ORIGIN}", *sys_libs, "-lm"],
              f"{prog.name}_{t} build")
+        if T.backend == "coreml":          # the weight file the library writes must be the one coremltools wrote
+            chk = out / t / "weightcheck"
+            (out / t / "weightcheck.c").write_text(
+                '#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n'
+                'typedef struct mayaz_model mayaz_model; mayaz_model *mayaz_open(const char *path);\n'
+                f'long {t}_weights(const mayaz_model *m, unsigned char **out);\n'
+                'int main(int argc, char **argv) {\n  mayaz_model *m = mayaz_open(argv[1]); unsigned char *w = NULL;\n'
+                f'  long n = m ? {t}_weights(m, &w) : -9;\n  FILE *f = fopen(argv[2], "rb"); if (n <= 0 || !f) return 2;\n'
+                '  unsigned char *r = malloc(n + 1); long got = (long)fread(r, 1, n + 1, f);\n'
+                '  if (got != n || memcmp(r, w, n)) { long i = 0; while (i < n && i < got && r[i] == w[i]) i++;\n'
+                '    fprintf(stderr, "%ld bytes written, %ld expected; first difference at byte %ld\\n", n, got, i); return 1; }\n'
+                '  return 0; }\n')
+            _run(["gcc", "-O1", "-o", chk, out / t / "weightcheck.c", libs["device"][t], libs["cpu"], f"-Wl,-rpath,{out}"],
+                 "weightcheck build")
+            _run([chk, prog.root / "golden" / "weights.f32", payload["weight.bin"]],
+                 f"the {t} tier's weight file against coremltools' (weightcheck)")
         if T.backend == "metal":           # compile every kernel now, with the runtime's own options, to fail here
             chk = out / t / "metalcheck"
             (out / t / "metalcheck.c").write_text(
@@ -866,6 +953,8 @@ def cell_hash(prog, c: Column, tier: str) -> str:
     if prog.tiers[tier].kind == "device":            # a kernel runs through its tier's runtime and generated code
         files = sorted(set(files) | set(closure(prog, prog.tiers[tier].support)))
         h.update(GEN_VERSION.encode())
+        if prog.tiers[tier].backend == "coreml":       # ... and a graph runs as coremltools built it
+            h.update(str(toolchain().get("coremltools")).encode())
     for f in files:
         h.update(rel(prog, f).encode() + b"\0" + f.read_bytes() + b"\0")
     return h.hexdigest()[:16]
@@ -885,6 +974,8 @@ def toolchain() -> dict:
            "kernel": first(["uname", "-r"]), "host": " ".join(host_tokens()), "python": sys.version.split()[0]}
     if DARWIN:                                # Metal compiles shaders at run time, inside the OS
         pin["metal"] = f"macOS {platform.mac_ver()[0]} runtime compiler, MSL 3.1, safe math"
+        if coreml_python():                   # a coreml tier's graph comes from coremltools; Core ML compiles it in the OS
+            pin["coremltools"] = f"{coreml_python()[1]} (graph builder); Core ML of macOS {platform.mac_ver()[0]}"
     for mod in ("numpy", "scipy", "onnxruntime"):
         try:
             pin[mod] = __import__(mod).__version__
@@ -906,7 +997,10 @@ def unit_hash(prog, bind: dict) -> str:
     h = hashlib.sha256(build_identity())
     for f in [prog.spec] + sorted(p for p in (prog.path / "impl").rglob("*") if p.is_file()):
         h.update(rel(prog, f).encode() + b"\0" + f.read_bytes() + b"\0")
-    h.update(json.dumps({"bind": bind, "chain": cpu_chain(prog), "devices": device_tiers(prog)}, sort_keys=True).encode())
+    devs = device_tiers(prog)
+    h.update(json.dumps({"bind": bind, "chain": cpu_chain(prog), "devices": devs}, sort_keys=True).encode())
+    if any(prog.tiers[t].backend == "coreml" for t in devs):
+        h.update(str(toolchain().get("coremltools")).encode())
     for f in (HERE / "ilk.py", HERE.parent / "ref" / "spec.py", prog.root / "mayaz_ctypes.py", prog.root / "golden" / "items.jsonl"):
         if f.exists():
             h.update(f.name.encode() + b"\0" + f.read_bytes())

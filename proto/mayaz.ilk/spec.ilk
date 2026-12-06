@@ -189,6 +189,28 @@
         did not write in the same call (golden-poisoned, pairs) · one call at a time per handle
         pre (agx): one call at a time per process (one Vulkan command buffer)
 
+-- col decide_npu : ptr m · ptr an · in i32 ids[L] · in i32 pos[L] · in i32 seg[L] · in i32 os[K] · in i32 oe[K] · out z[K] · int L · int qs · int qe · int K -> long
+\in     the same decision with the encoder on a neural accelerator: the input columns and the head run on the CPU
+        as bound, and the seven encoder layers, final_norm, the head layer and head_norm run as one compiled graph
+        on the accelerator, padded to the smallest of its fixed lengths that holds the row. an is that tier's
+        handle (mayaz_npu_open), holding the graph with the weights of m: ane is the Apple Neural Engine through
+        Core ML (fp16 throughout the graph)
+\law    z[:K] = golden logits of mayaz_fp32.onnx under onnxruntime 1.32 (fp32, CPU)
+\ev     golden 22: items.jsonl, every type and bucket, 23 to 565 tokens, 2 to 64 options · tol abs 5e-2, rel 0
+        golden-poisoned 22: the same items, with the CPU arena and the accelerator's arena set to NaN before every call · tol abs 5e-2, rel 0
+        pairs 462: every ordered pair of golden items on one handle (the second item checked) · tol abs 5e-2, rel 0
+\bud    golden synthetic/004 ≤ 0.6 ms · golden synthetic/012 ≤ 0.8 ms · golden synthetic/020 ≤ 6 ms
+        drafted, UNRATIFIED: warm, via ctypes, with the handle open (its graph loaded); on the M4 mini 0.42, 0.51
+        and 4.94 ms (the CPU 0.60, 1.31, 12.3; metal 1.19, 1.30, 5.38)
+\cap    calls the bound CPU cells and its own tier's graph only · graph and arena made by mayaz_npu_open · reads no
+        arena value it did not write in the same call (golden-poisoned, pairs) · one call at a time per handle
+        labeled approximation (ane): the Neural Engine computes in fp16 (weights, activations, the residual
+        stream, softmax and layer norms), so logits differ from fp32 by about 1e-2 (golden: 1.3e-2 at most, with
+        no argmax flips; the checker also fails on any flip). Not interchangeable with decide at abs 1e-4
+        pre (ane): L ≤ 576, the longest compiled length (returns -1 above it) · macOS 15 or later · the first
+        mayaz_npu_open for a weights file compiles the graph for the Neural Engine (seconds); later opens load it
+        from the user's cache. Core ML allocates inside each call: not the CPU tiers' no-allocation cage
+
 -- col decide_auto : ptr m · ptr ag · in i32 ids[L] · in i32 pos[L] · in i32 seg[L] · in i32 os[K] · in i32 oe[K] · out z[K] · int L · int qs · int qe · int K -> long
 \in     one entry point that uses the engine that is faster for this length: the CPU below the crossover, the
         GPU from it. The crossover is a property of the machine, so each GPU tier's decide_auto holds its own

@@ -3,8 +3,10 @@
    the demos call it. The GPU library (the platform's device tier, named in the PLATFORM file beside this program)
    is loaded only when a GPU mode asks for it, so the CPU build needs no GPU stack. Linux and macOS.
 
-     bench selftest [gpu]              one golden decision against onnxruntime, on the CPU (or the GPU): exit 0 if it matches
-     bench latency [cpu|gpu|auto]      every golden item: median / min / p90 µs over 50 warm calls, max |dlogit|
+     bench selftest [gpu|npu]          one golden decision against onnxruntime, on the CPU (or the GPU, or the NPU at
+                                       its fp16 tolerance): exit 0 if it matches
+     bench route gpu|npu               the device tier whose library holds that engine's driver (exit 1: none)
+     bench latency [cpu|gpu|auto|npu]  every golden item: median / min / p90 µs over 50 warm calls, max |dlogit|
      bench engines                     every golden item on the CPU and on the GPU, and what decide_auto picks
      bench duo [SECONDS] [ID]          CPU and GPU decisions at the same time, on separate handles
      bench sustain SECONDS ID          one item in a tight loop: per-second decisions, median µs, P-core MHz, power
@@ -35,11 +37,15 @@ typedef struct mayaz_model mayaz_model;   /* the model handle (impl/c99/_model.c
 mayaz_model *mayaz_open(const char *path);
 void mayaz_close(mayaz_model *m);
 
-/* the GPU tier, resolved at run time from lib<NAME>_<device> beside this program */
+/* the device tiers, resolved at run time from lib<NAME>_<device> beside this program: each engine's library is the
+   one device tier (PLATFORM devices=) that exports its driver, whatever the order of the list */
 static __typeof__(ilk_decide_gpu) *decide_gpu;
 static __typeof__(ilk_decide_auto) *decide_auto;
+static __typeof__(ilk_decide_npu) *decide_npu;
 static void *(*gpu_open)(mayaz_model *m);
-static char device[64];
+static void *(*npu_open)(mayaz_model *m);
+static char device[64], npu_device[64];
+#define NPU_TOL 5e-2                      /* spec.ilk, decide_npu \ev: fp16 on the Neural Engine */
 
 static int exe_dir(char *dir, size_t n) {           /* this program's folder, with a trailing slash */
 #ifdef __APPLE__
@@ -55,27 +61,48 @@ static int exe_dir(char *dir, size_t n) {           /* this program's folder, wi
   return 0;
 }
 
-static int load_gpu(void) {
-  char dir[PATH_MAX], path[PATH_MAX + 64], line[256];
-  if (exe_dir(dir, sizeof dir)) return -1;
+/* the device library holding `sym`: dlopen each tier named in devices= and keep the one that exports it */
+static void *load_device(const char *sym, char *tier) {
+  char dir[PATH_MAX], path[PATH_MAX + 64], line[512], *found = NULL;
+  void *hit = NULL;
+  if (exe_dir(dir, sizeof dir)) return NULL;
   snprintf(path, sizeof path, "%sPLATFORM", dir);
   FILE *f = fopen(path, "r");
   while (f && fgets(line, sizeof line, f))
-    if (!strncmp(line, "devices=", 8) && sscanf(line + 8, "%63s", device) == 1) break;
+    if (!strncmp(line, "devices=", 8)) { found = line + 8; break; }
   if (f) fclose(f);
-  if (!device[0]) { fprintf(stderr, "this platform has no GPU tier (%s)\n", path); return -1; }
-  snprintf(path, sizeof path, "%slibmayaz_%s" SO, dir, device);
-  void *h = dlopen(path, RTLD_NOW);
-  if (!h) { fprintf(stderr, "no GPU library: %s\n", dlerror()); return -1; }
+  for (char *t = found ? strtok(found, " \n") : NULL; t; t = strtok(NULL, " \n")) {
+    snprintf(path, sizeof path, "%slibmayaz_%s" SO, dir, t);
+    void *h = dlopen(path, RTLD_NOW);
+    if (h && dlsym(h, sym)) {
+      if (hit) { fprintf(stderr, "two device tiers hold %s\n", sym); return NULL; }
+      hit = h; snprintf(tier, 64, "%s", t);
+    }
+  }
+  if (!hit) fprintf(stderr, "no device tier here holds %s (%sPLATFORM)\n", sym, dir);
+  return hit;
+}
+
+static int load_gpu(void) {
+  void *h = load_device("ilk_decide_gpu", device);
+  if (!h) return -1;
   decide_gpu = (__typeof__(decide_gpu))dlsym(h, "ilk_decide_gpu");
   decide_auto = (__typeof__(decide_auto))dlsym(h, "ilk_decide_auto");
   gpu_open = (void *(*)(mayaz_model *))dlsym(h, "mayaz_gpu_open");
   return decide_gpu && decide_auto && gpu_open ? 0 : -1;
 }
 
+static int load_npu(void) {
+  void *h = load_device("ilk_decide_npu", npu_device);
+  if (!h) return -1;
+  decide_npu = (__typeof__(decide_npu))dlsym(h, "ilk_decide_npu");
+  npu_open = (void *(*)(mayaz_model *))dlsym(h, "mayaz_npu_open");
+  return decide_npu && npu_open ? 0 : -1;
+}
+
 typedef struct { char id[32]; int32_t L, K, qs, qe; int32_t *ids, *pos, *seg, *os, *oe; float *ref; } item;
-typedef enum { CPU, GPU, AUTO } engine;
-static const char *ENGINE[] = { "cpu", "gpu", "auto" };
+typedef enum { CPU, GPU, AUTO, NPU } engine;
+static const char *ENGINE[] = { "cpu", "gpu", "auto", "npu" };
 
 static double now_us(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return t.tv_sec * 1e6 + t.tv_nsec / 1e3; }
 static int cmpd(const void *a, const void *b) { double x = *(const double *)a, y = *(const double *)b; return (x > y) - (x < y); }
@@ -104,6 +131,7 @@ static double run(engine e, mayaz_model *m, void *ag, item *t, float *z) {
   double t0 = now_us();
   long r = e == GPU ? decide_gpu(m, ag, t->ids, t->pos, t->seg, t->os, t->oe, z, t->L, t->qs, t->qe, t->K)
          : e == AUTO ? decide_auto(m, ag, t->ids, t->pos, t->seg, t->os, t->oe, z, t->L, t->qs, t->qe, t->K)
+         : e == NPU ? decide_npu(m, ag, t->ids, t->pos, t->seg, t->os, t->oe, z, t->L, t->qs, t->qe, t->K)
          : ilk_decide(m, t->ids, t->pos, t->seg, t->os, t->oe, z, t->L, t->qs, t->qe, t->K);
   double dt = now_us() - t0;
   if (r) { fprintf(stderr, "decide refused %s (code %ld)\n", t->id, r); exit(1); }
@@ -147,6 +175,12 @@ static item *find(item *items, int n, const char *id) {
 
 int main(int argc, char **argv) {
   const char *mode = argc > 1 ? argv[1] : "latency";
+  if (!strcmp(mode, "route")) {                     /* for the runner: which tier serves this engine here */
+    int npu = argc > 2 && !strcmp(argv[2], "npu");
+    if (npu ? load_npu() : load_gpu()) return 1;
+    printf("%s\n", npu ? npu_device : device);
+    return 0;
+  }
   const char *data = getenv("MAYAZ_DATA") ? getenv("MAYAZ_DATA") : "../golden";
   char items_path[PATH_MAX], weights[PATH_MAX];
   snprintf(items_path, sizeof items_path, "%s/items.bin", data);
@@ -155,8 +189,9 @@ int main(int argc, char **argv) {
   for (int i = 2; i < argc; i++) {
     if (!strcmp(argv[i], "gpu")) e = GPU;
     if (!strcmp(argv[i], "auto")) e = AUTO;
+    if (!strcmp(argv[i], "npu")) e = NPU;
   }
-  int gpu_mode = e != CPU || !strcmp(mode, "engines") || !strcmp(mode, "duo");
+  int gpu_mode = e == GPU || e == AUTO || !strcmp(mode, "engines") || !strcmp(mode, "duo");
   int n; item *items = load_items(items_path, &n);
   double t0 = now_us();
   mayaz_model *m = mayaz_open(weights);
@@ -165,9 +200,11 @@ int main(int argc, char **argv) {
   if (!strcmp(mode, "selftest")) {                  /* the runner's probe: it runs this in a child process */
     void *ag = NULL;
     if (e == GPU && (load_gpu() || !(ag = gpu_open(m)))) { printf("FAIL: no usable GPU\n"); return 1; }
+    if (e == NPU && (load_npu() || !(ag = npu_open(m)))) { printf("FAIL: no usable NPU\n"); return 1; }
+    const double tol = e == NPU ? NPU_TOL : 1e-4;
     double d = (run(e, m, ag, &items[0], z), dlogit(&items[0], z));
-    printf("%s %s on the %s: |dlogit| %.2e\n", d <= 1e-4 ? "ok" : "FAIL", items[0].id, ENGINE[e], d);
-    return d <= 1e-4 ? 0 : 1;
+    printf("%s %s on the %s: |dlogit| %.2e (tol %.0e)\n", d <= tol ? "ok" : "FAIL", items[0].id, ENGINE[e], d, tol);
+    return d <= tol ? 0 : 1;
   }
   printf("# mayaz_open: %.1f ms (read 70.7 MB f32, pack panels, tables, arena)\n", (now_us() - t0) / 1e3);
   void *ag = NULL;
@@ -176,6 +213,13 @@ int main(int argc, char **argv) {
     t0 = now_us(); ag = gpu_open(m);
     if (!ag) { fprintf(stderr, "mayaz_gpu_open failed (%s)\n", device); return 2; }
     printf("# GPU: the %s tier; mayaz_gpu_open %.1f ms (device, weights into GPU memory)\n", device, (now_us() - t0) / 1e3);
+  }
+  if (e == NPU) {
+    if (load_npu()) return 2;
+    t0 = now_us(); ag = npu_open(m);
+    if (!ag) { fprintf(stderr, "mayaz_npu_open failed (%s)\n", npu_device); return 2; }
+    printf("# NPU: the %s tier; mayaz_npu_open %.1f ms (fp16 weights, the compiled graph, every length loaded)\n",
+           npu_device, (now_us() - t0) / 1e3);
   }
   if (!strcmp(mode, "latency")) {
     printf("# engine %s\n%-14s %5s %3s %10s %10s %10s %12s\n", ENGINE[e], "item", "L", "K", "median µs", "min µs", "p90 µs", "max|dlogit|");

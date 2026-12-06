@@ -1,0 +1,73 @@
+# decide_npu on the Neural Engine: cake (Mac mini, M4, macOS 27.0.1), 2026-12-06. Measured at unit 304b30d793ade150;
+# re-checked and republished after merging master (the c99 gemm rewrite) as unit daee8ddce17e190c: the full check
+# passed again (39 cells), golden npu gave the same |dlogit| per item and medians within 1%, and the trace again
+# counted 1218 ANE prediction intervals for 1218 calls, bucket by bucket.
+# Published folder bin/darwin-arm64-t8132 (devices=ane metal). Warm, one process, nothing else running.
+
+## bin/mayaz golden npu  (bench latency npu: 5 warm + 50 timed calls per item, C, no Python)
+# mayaz_open: 12.7 ms (read 70.7 MB f32, pack panels, tables, arena)
+# NPU: the ane tier; mayaz_npu_open 500.2 ms (fp16 weights, the compiled graph, every length loaded)
+# engine npu
+item               L   K median µs    min µs    p90 µs  max|dlogit|
+synthetic/000    149   4      826.0      817.0      837.0     4.06e-03
+synthetic/001     84   4      495.0      481.0      509.0     5.43e-03
+synthetic/002     81   2      495.0      475.0      504.0     1.04e-03
+synthetic/003    153   5      831.0      818.0      839.0     7.33e-03
+synthetic/004     23   2      402.0      384.0      405.0     8.31e-03
+synthetic/005     30   3      394.0      383.0      398.0     1.39e-03
+synthetic/006     34   2      415.0      400.0      426.0     1.26e-02
+synthetic/007     62  12      429.0      413.0      437.0     1.34e-02
+synthetic/008    146  27      824.0      809.0      834.0     1.17e-02
+synthetic/009     30   2      398.0      379.0      406.0     1.18e-03
+synthetic/010     54   4      412.0      401.0      420.0     6.14e-03
+synthetic/011     93   3      475.0      458.0      490.0     7.82e-03
+synthetic/012     71   5      475.0      449.0      482.0     6.25e-03
+synthetic/013     64   2      425.0      412.0      436.0     3.06e-03
+synthetic/014     36   2      412.0      397.0      422.0     2.26e-03
+synthetic/015     48   2      419.0      398.0      426.0     7.64e-03
+synthetic/016    121   2      618.0      609.0      626.0     6.67e-03
+synthetic/017    164  33      830.0      814.0      839.0     6.48e-03
+synthetic/018    272  64     2557.0     2526.0     2570.0     1.32e-02
+synthetic/019     66  13      487.0      476.0      494.0     4.63e-03
+synthetic/020    565   6     4859.0     4832.0     4885.0     6.72e-03
+synthetic/021     42   3      429.0      410.0      438.0     3.03e-03
+# worst |dlogit| over all items: 1.34e-02
+
+## The three engines through ctypes (the \bud harness: 20 warm + 200 timed calls, median ms)
+item           L    cpu (c99+t8132)   gpu (metal)   npu (ane)
+synthetic/004   23       0.597          1.186         0.424
+synthetic/012   71       1.305          1.298         0.514
+synthetic/018  272       4.693          2.567         2.595
+synthetic/020  565      12.321          5.382         4.938
+
+## Where the time goes: live xctrace (Neural Engine + Core ML instruments) over `bench latency npu`
+# ane-hw-intervals, the ANE hardware track. 1218 Prediction intervals = 8 warm-ups in mayaz_npu_open + 22 items x 55
+# calls; per bucket, exactly the items routed there (L32: 3 items, L64: 7, L96: 5, L128: 1, L192: 4, L256: 0,
+# L384: 1, L576: 1, each x 55, + 1). Each prediction is one ANE program (Op0): no part of the graph left the ANE.
+count  ANE busy    per call   interval
+  166    29.3 ms   0.18 ms    model_L32__Op0_AneInference Prediction
+  386    74.9 ms   0.19 ms    model_L64__Op0_AneInference Prediction
+  276    67.1 ms   0.24 ms    model_L96__Op0_AneInference Prediction
+   56    21.2 ms   0.38 ms    model_L128__Op0_AneInference Prediction
+  221   118.5 ms   0.54 ms    model_L192__Op0_AneInference Prediction
+    1     1.1 ms              model_L256__Op0_AneInference Prediction   (the warm-up only)
+   56   120.3 ms   2.15 ms    model_L384__Op0_AneInference Prediction
+   56   237.6 ms   4.24 ms    model_L576__Op0_AneInference Prediction
+    8                         model_L*__Op0_AneInference Load: cached   (the OS's compiled ANE programs)
+# End to end minus ANE busy time is the CPU partition (embed, rope_gather, bias; pool and the head) plus Core ML's
+# dispatch: about 0.22 ms at 23 tokens, 0.6 ms at 565.
+
+## Compute plan (MLComputePlan, CPU_AND_NE, the compiled model in ~/Library/Caches/mayaz-ane/)
+# L32 (the default function; the API plans only that one): 289 of 289 non-const ops on the Neural Engine, est. cost
+# share 1.000, including the fp32<->fp16 casts, exact GELU, layer_norm over channels, softmax and the matmuls.
+# Before committing to the partition, single-function token-major spikes at L64 and L576 planned 287 of 287 on the NE.
+
+## Opening the engine (Model(engine="npu"): mayaz_open + mayaz_npu_open)
+# cold, empty ~/Library/Caches/mayaz-ane (Core ML compile, then ANE compile of 8 functions): 11006 ms
+# warm (compiled graph cached; ANE programs cached by the OS): 498-521 ms
+# The weight file is written from the model handle at every open (11.0 MB fp16); the cache key is (graph, weights, OS).
+
+## Precision (ilk check, decide_npu/ane, tol abs 5e-2): golden 22, golden-poisoned 22, pairs 462
+# max |dlogit| 1.34e-02 vs onnxruntime fp32, 0 argmax flips; decide/c99 8.94e-06, decide_gpu/metal 1.45e-05.
+# Text demo (bin/mayaz decide, worked example): npu billing 0.7389, metal billing 0.7408: same choice, fp16 visible
+# in the third decimal. 0.54 ms end to end (tokenizing included) against 1.36 ms on metal.
