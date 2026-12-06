@@ -3,6 +3,10 @@ code (modeling_qwen3.py, trust_remote_code). Run it in a separate venv that has 
 (not proto/.venv-ref), on a host with RAM for both models (about 12 GB; tosh):
 
     DLLM_MODEL_DIR=~/dllm-oracle/model python -I proto/dllm/ref/xcheck_torch.py [--gen] [--out FILE]
+    DLLM_MODEL_DIR=~/dllm-oracle/coder-model python -I proto/dllm/ref/xcheck_torch.py --gen --out golden/coder/xcheck.json
+
+The model (qwen3 or coder, dllm_paths.model_key) comes from DLLM_MODEL_DIR's config.json; for the Coder the
+modeling file is modeling_qwen2.py (A2DQwen2LMHeadModel) and the stock classes are Qwen2's.
 
 What it does:
   1. mask:   confirms the bidirectional mask directly. The 4-D mask reaching every decoder layer is captured with a
@@ -14,6 +18,7 @@ What it does:
              (b) transformers in float64 with the two places stock Qwen3 forces float32 even in a float64 model
                  (Qwen3RMSNorm upcasts to fp32 then casts back; Qwen3RotaryEmbedding computes cos/sin in fp32)
                  patched to float64. (b) isolates the model math from precision; (a) is the honest stock number.
+  2b. chat:  spec.chat_prompt() tokenizes to the same ids as AutoTokenizer.apply_chat_template (README's messages).
   3. --gen:  the README's generate() (copied verbatim below, batch 1) with the float64 model and with fp32,
              compared token for token with proto/dllm/golden/generations.jsonl.
 """
@@ -107,9 +112,14 @@ def generate(model, prompt, prompt_lens, pad_id, steps=128, max_new_tokens=128, 
 
 # ---------------------------------------------------------------- float64 patches
 
-def patch_float64():
-    """Make the two fp32-forcing spots of stock Qwen3 compute in the model's dtype (float64)."""
-    from transformers.models.qwen3 import modeling_qwen3 as mq
+def patch_float64(c=spec.QWEN3):
+    """Make the two fp32-forcing spots of stock Qwen3 (Qwen2 for the Coder) compute in the model's dtype (float64)."""
+    if c.name == "qwen3":
+        from transformers.models.qwen3 import modeling_qwen3 as mq
+        Norm, Rope = "Qwen3RMSNorm", "Qwen3RotaryEmbedding"
+    else:
+        from transformers.models.qwen2 import modeling_qwen2 as mq
+        Norm, Rope = "Qwen2RMSNorm", "Qwen2RotaryEmbedding"
 
     def rms_forward(self, hidden_states):
         v = hidden_states.pow(2).mean(-1, keepdim=True)
@@ -117,13 +127,13 @@ def patch_float64():
 
     @torch.no_grad()
     def rope_forward(self, x, position_ids):
-        inv = 1.0 / (self.config.rope_theta ** (torch.arange(0, spec.HD, 2, dtype=torch.float64) / spec.HD))
+        inv = 1.0 / (self.config.rope_theta ** (torch.arange(0, c.HD, 2, dtype=torch.float64) / c.HD))
         freqs = position_ids[:, :, None].to(torch.float64) * inv[None, None, :]
         emb = torch.cat((freqs, freqs), dim=-1)
         return emb.cos().to(x.dtype), emb.sin().to(x.dtype)
 
-    mq.Qwen3RMSNorm.forward = rms_forward
-    mq.Qwen3RotaryEmbedding.forward = rope_forward
+    getattr(mq, Norm).forward = rms_forward
+    getattr(mq, Rope).forward = rope_forward
 
 
 def _allow_dllm_import():
@@ -154,11 +164,11 @@ def load(dtype):
 
 # ---------------------------------------------------------------- checks
 
-def check_mask(model, tok):
+def check_mask(model, tok, c=spec.QWEN3):
     seen = []
     hooks = [lyr.register_forward_pre_hook(lambda mod, a, kw: seen.append(kw.get("attention_mask")), with_kwargs=True)
              for lyr in model.model.layers]
-    ids = spec.encode_text(tok, "The quick brown fox jumps over the lazy dog.") + [spec.MASK_ID] * 4
+    ids = spec.encode_text(tok, "The quick brown fox jumps over the lazy dog.") + [c.MASK_ID] * 4
     with torch.no_grad():
         a = model(torch.tensor([ids])).logits[0]
         ids2 = ids[:-1] + [tok.token_to_id("Hello")]
@@ -171,7 +181,7 @@ def check_mask(model, tok):
            "same_mask_every_layer": all(s is m or torch.equal(s, m) for s in seen),
            "pos0_change_when_last_changes": float((a[0] - b[0]).abs().max())}
     # the same model with the stock (causal) Qwen3Model forward: position 0 must NOT change
-    stock = transformers.Qwen3Model.forward
+    stock = (transformers.Qwen3Model if c.name == "qwen3" else transformers.Qwen2Model).forward
     with torch.no_grad():
         h1 = stock(model.model, input_ids=torch.tensor([ids])).last_hidden_state[0, 0]
         h2 = stock(model.model, input_ids=torch.tensor([ids2])).last_hidden_state[0, 0]
@@ -179,8 +189,23 @@ def check_mask(model, tok):
     return out
 
 
+def check_chat(c):
+    """spec.chat_prompt (what golden.py tokenizes) against the model's own chat_template.jinja via transformers."""
+    from transformers import AutoTokenizer
+    at = AutoTokenizer.from_pretrained(str(dllm_paths.model_dir()))
+    tok = spec.tokenizer()
+    out = []
+    for user in ("Implement a BFS traversal in Python with clear inline comments.", "hi"):
+        msgs = [{"role": "system", "content": spec.SYSTEM}, {"role": "user", "content": user}]
+        kw = {"enable_thinking": False} if c.think else {}
+        ref = at.apply_chat_template(msgs, add_generation_prompt=True, tokenize=True, **kw)
+        out.append(list(ref) == spec.encode_text(tok, spec.chat_prompt(user, c=c)))
+    return {"chat_prompt_matches_template": all(out), "mask_token_id": at.mask_token_id,
+            "mask_id_matches": at.mask_token_id == c.MASK_ID}
+
+
 def rows_for_check():
-    G = dllm_paths.GOLDEN / "rows.jsonl"
+    G = dllm_paths.golden_dir() / "rows.jsonl"
     if G.is_file():
         return [json.loads(l) for l in G.read_text().splitlines()]
     raise SystemExit("run ref/golden.py first (rows.jsonl)")
@@ -203,13 +228,14 @@ def compare_logits(model, w, rows, max_L=None):
     return worst, res
 
 
-def compare_gens(model, gens):
+def compare_gens(model, gens, c=spec.QWEN3):
     res = []
     for g in gens:
         t = time.time()
         p = torch.tensor([g["prompt_ids"]])
-        x = generate(model, p, torch.tensor([len(g["prompt_ids"])]), spec.PAD_ID, steps=g["steps"],
-                     max_new_tokens=g["max_new_tokens"], block_size=g["block_size"], remasking="low_confidence")
+        x = generate(model, p, torch.tensor([len(g["prompt_ids"])]), c.PAD_ID, steps=g["steps"],
+                     max_new_tokens=g["max_new_tokens"], block_size=g["block_size"], remasking="low_confidence",
+                     mask_id=c.MASK_ID)
         out = x[0, len(g["prompt_ids"]):].tolist()
         first = next((i for i, (a, b) in enumerate(zip(out, g["gen_ids"])) if a != b), None)
         res.append({"id": g["id"], "match": out == g["gen_ids"], "first_diff": first})
@@ -222,28 +248,33 @@ def main(argv):
     torch.set_grad_enabled(False)
     out_path = Path(argv[argv.index("--out") + 1]) if "--out" in argv else None
     tok = spec.tokenizer()
+    w = spec.Weights(cache=True)
+    c = w.cfg
     rows = rows_for_check()
     max_L = 512 if "--short" in argv else None
     report = {"torch": torch.__version__, "transformers": transformers.__version__, "numpy": np.__version__,
-              "threads": torch.get_num_threads(), "modeling": "model dir modeling_qwen3.py (A2DQwen3LMHeadModel)"}
-    w = spec.Weights(cache=True)
+              "threads": torch.get_num_threads(), "model": c.name,
+              "modeling": ("model dir modeling_qwen3.py (A2DQwen3LMHeadModel)" if c.name == "qwen3"
+                           else "model dir modeling_qwen2.py (A2DQwen2LMHeadModel)")}
+    report["chat"] = check_chat(c)
+    print(" chat:", report["chat"], flush=True)
 
     print("fp32 stock transformers", flush=True)
     m32 = load(torch.float32)
-    report["mask"] = check_mask(m32, tok)
+    report["mask"] = check_mask(m32, tok, c)
     print(" mask:", report["mask"], flush=True)
     report["fp32_max_abs_dlogit"], report["fp32_rows"] = compare_logits(m32, w, rows, max_L)
     if "--gen" in argv:
-        gens = [json.loads(l) for l in (dllm_paths.GOLDEN / "generations.jsonl").read_text().splitlines()]
-        report["fp32_gens"] = compare_gens(m32, gens)
+        gens = [json.loads(l) for l in (dllm_paths.golden_dir() / "generations.jsonl").read_text().splitlines()]
+        report["fp32_gens"] = compare_gens(m32, gens, c)
     del m32
 
     print("float64 transformers (RMSNorm and RoPE patched to float64)", flush=True)
-    patch_float64()
+    patch_float64(c)
     m64 = load(torch.float64)
     report["f64_max_abs_dlogit"], report["f64_rows"] = compare_logits(m64, w, rows, max_L)
     if "--gen" in argv:
-        report["f64_gens"] = compare_gens(m64, gens)
+        report["f64_gens"] = compare_gens(m64, gens, c)
     print(json.dumps({k: v for k, v in report.items() if not k.endswith(("_rows", "_gens"))}, indent=1))
     if out_path:
         out_path.write_text(json.dumps(report, indent=1) + "\n")

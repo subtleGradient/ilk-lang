@@ -2,6 +2,13 @@
 (about 5 GB of float64 weights; tosh took the times recorded in golden/README.md).
 
     DLLM_MODEL_DIR=... python -I proto/dllm/ref/golden.py [rows] [gens] [seeded]     (default: all three)
+    DLLM_MODEL_DIR=<coder dir> python -I proto/dllm/ref/golden.py --model coder [rows] [gens] [seeded]
+    DLLM_MODEL_DIR=<qwen3 dir> python -I proto/dllm/ref/golden.py compare     Qwen3 on the Coder's code prompts
+
+The Coder set (golden/coder/) has the same rows (re-tokenized with its tokenizer, its own <|mask|> and chat template)
+and its own prompts: CODER_PROMPTS, code completion with and without the chat template. `compare` runs the Coder's
+code prompts through Qwen3 into golden/coder/qwen3-code.jsonl: oracle-only samples for the "is either model good
+for code completion without a chat template" question, not golden items.
 
 Outputs (all small enough to commit):
   rows.jsonl         fixed rows (L 32..1024, 1..64 masked): ids, masked positions, top-1 id and confidence,
@@ -32,7 +39,7 @@ sys.path.insert(0, str(HERE.parent))
 import dllm_paths  # noqa: E402
 import spec  # noqa: E402
 
-G = dllm_paths.GOLDEN
+G = dllm_paths.GOLDEN        # main() points this at golden_dir(model)
 TOPK = 16
 
 PROSE = ("The lighthouse keeper climbed the spiral stairs every evening at dusk, carrying a small lamp and a notebook. "
@@ -57,6 +64,31 @@ PROMPTS = [  # id, kind, text, chat
 ]
 GEN = dict(max_new_tokens=128, steps=128, block_size=64)
 
+FN_PY = ('def merge_intervals(intervals: list[tuple[int, int]]) -> list[tuple[int, int]]:\n'
+         '    """Merge overlapping closed intervals and return them sorted by start."""\n')
+FN_JS = ("function debounce(fn, ms) {\n"
+         "  // Return a function that calls fn only after ms milliseconds have passed without another call.\n")
+FILE_PY = ('import argparse\nimport csv\nimport sys\n\n\ndef read_rows(path):\n    with open(path, newline="") as f:\n'
+           '        return list(csv.DictReader(f))\n\n\ndef main(argv=None):\n'
+           '    parser = argparse.ArgumentParser(description="Sum a numeric column of a CSV file.")\n'
+           '    parser.add_argument("path")\n    parser.add_argument("column")\n')
+FILE_C = ("#include <stdlib.h>\n\nstruct node {\n    int value;\n    struct node *next;\n};\n\n"
+          "/* Push value onto the front of the list and return the new head (NULL if out of memory). */\n"
+          "struct node *push(struct node *head, int value) {\n")
+CODER_PROMPTS = [  # id, kind, text, chat
+    ("code-python", "code", PROMPTS[4][2], False),
+    ("code-c", "code", PROMPTS[5][2], False),
+    ("fn-body-py", "code", FN_PY, False),
+    ("fn-body-js", "code", FN_JS, False),
+    ("next-lines-py", "code", FILE_PY, False),
+    ("next-lines-c", "code", FILE_C, False),
+    ("chat-bfs", "chat", "Implement a BFS traversal in Python with clear inline comments.", True),
+    ("chat-pytest", "chat", "Write a concise pytest that checks a Fibonacci implementation.", True),
+    ("chat-fn-body-py", "chat", "Complete this Python function and output only code:\n\n```python\n" + FN_PY + "```", True),
+    ("chat-next-lines-py", "chat", "Continue this Python file and output only code:\n\n```python\n" + FILE_PY + "```",
+     True),
+]
+
 
 def corpus(tok):
     """The row texts: PROSE, the dllm framework's Apache-2.0 LICENSE and its MDLM sampler source
@@ -70,10 +102,10 @@ def corpus(tok):
     return spec.encode_text(tok, PROSE), spec.encode_text(tok, lic.read_text()), spec.encode_text(tok, code.read_text())
 
 
-def make_rows(tok):
+def make_rows(tok, c=spec.QWEN3):
     prose, lic, code = corpus(tok)
     rng = np.random.default_rng(20261206)
-    M = spec.MASK_ID
+    M = c.MASK_ID
 
     def scatter(ids, n, lo=1):
         ids = list(ids)
@@ -94,7 +126,7 @@ def make_rows(tok):
     add("prose-64", ids, pos, "prose, 8 scattered masks")
     ids = prose[:64] + [M] * 64
     add("gen-128", ids, list(range(64, 128)), "first denoising step of a 64-token block after a 64-token prose prompt")
-    chat = spec.encode_text(tok, spec.chat_prompt("Write a haiku about the sea."))
+    chat = spec.encode_text(tok, spec.chat_prompt("Write a haiku about the sea.", c=c))
     ids = chat + [M] * 37
     add("chat-tail", ids, list(range(len(chat), len(ids))), "chat template prompt + 37 masks (L not a multiple of 32)")
     ids, pos = scatter(code[:200], 5)
@@ -110,7 +142,7 @@ def make_rows(tok):
 
 
 def build_rows(w, tok):
-    rows = make_rows(tok)
+    rows = make_rows(tok, w.cfg)
     taps_out, logits_out = {}, {}
     with open(G / "rows.jsonl", "w") as f:
         for r in rows:
@@ -147,17 +179,18 @@ def clean(tok, ids):
     return tok.decode(ids[:cut], skip_special_tokens=True)
 
 
-def build_gens(w, tok):
-    with open(G / "generations.jsonl", "w") as f, open(G / "traces.jsonl", "w") as ft:
-        for gid, kind, text, chat in PROMPTS:
+def build_gens(w, tok, prompts=None, out="generations.jsonl", traces="traces.jsonl"):
+    prompts = prompts or (PROMPTS if w.cfg.name == "qwen3" else CODER_PROMPTS)
+    with open(G / out, "w") as f, open(G / traces, "w") as ft:
+        for gid, kind, text, chat in prompts:
             t = time.time()
-            pids = spec.encode_text(tok, spec.chat_prompt(text) if chat else text)
+            pids = spec.encode_text(tok, spec.chat_prompt(text, c=w.cfg) if chat else text)
             trace = []
             out = spec.generate(w, pids, **GEN, trace=trace)
             gen = out[len(pids):]
             cm = [s["conf_margin"] for s in trace if s["conf_margin"] is not None]
             lm = [m for s in trace for m in s["logit_margin"]]
-            rec = {"id": gid, "kind": kind, "chat_template": chat, "prompt": text, "prompt_ids": pids, **GEN,
+            rec = {"id": gid, "model": w.cfg.name, "kind": kind, "chat_template": chat, "prompt": text, "prompt_ids": pids, **GEN,
                    "temperature": 0.0, "remasking": "low_confidence", "gen_ids": gen,
                    "text": tok.decode(gen, skip_special_tokens=False), "text_clean": clean(tok, gen),
                    "min_conf_margin": min(cm) if cm else None, "min_logit_margin": min(lm)}
@@ -171,11 +204,11 @@ def build_gens(w, tok):
 
 
 def build_seeded(w, tok):
-    gid, kind, text, chat = PROMPTS[0]
+    gid, kind, text, chat = (PROMPTS if w.cfg.name == "qwen3" else CODER_PROMPTS)[0]
     pids = spec.encode_text(tok, text)
     seed, temp = 1234, 0.7
     g = dict(max_new_tokens=64, steps=64, block_size=64)
-    out = spec.generate(w, pids, **g, temperature=temp, noise=spec.seeded_noise(seed))
+    out = spec.generate(w, pids, **g, temperature=temp, noise=spec.seeded_noise(seed, w.cfg.V))
     gen = out[len(pids):]
     rec = {"id": gid + "-seeded", "prompt": text, "prompt_ids": pids, **g, "temperature": temp, "seed": seed,
            "noise": "spec.seeded_noise(seed): numpy PCG64 uniforms [n_masked_in_block, V] per step, in step order",
@@ -185,10 +218,22 @@ def build_seeded(w, tok):
 
 
 def main(argv):
+    global G
+    model = argv[argv.index("--model") + 1] if "--model" in argv else None
+    if model:
+        argv = argv[:argv.index("--model")] + argv[argv.index("--model") + 2:]
     what = set(argv) or {"rows", "gens", "seeded"}
+    if "compare" in what:   # Qwen3 on the Coder's code prompts: samples next to the Coder's golden data
+        G = dllm_paths.golden_dir("coder")
+        G.mkdir(parents=True, exist_ok=True)
+        w = spec.Weights(cache=True, model="qwen3")
+        build_gens(w, spec.tokenizer(model="qwen3"), [p for p in CODER_PROMPTS if p[0] not in ("code-python", "code-c")],
+                   out="qwen3-code.jsonl", traces="qwen3-code-traces.jsonl")
+        return 0
+    w = spec.Weights(cache=True, model=model)
+    G = dllm_paths.golden_dir(w.cfg.name)
     G.mkdir(parents=True, exist_ok=True)
-    w = spec.Weights(cache=True)
-    tok = spec.tokenizer()
+    tok = spec.tokenizer(model=w.cfg.name)
     if "rows" in what:
         build_rows(w, tok)
     if "gens" in what:

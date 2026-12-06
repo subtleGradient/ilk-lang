@@ -1,3 +1,5 @@
 # packed weights (about 2.4 GB) are exported, never committed: proto/dllm/ref/spec.py --export
 /golden/weights.f32
 /golden/weights.toml
+/golden/coder/weights.f32
+/golden/coder/weights.toml

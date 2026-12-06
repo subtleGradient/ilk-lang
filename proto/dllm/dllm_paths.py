@@ -3,11 +3,16 @@ independent check, the golden tools, later the dllm.ilk hooks). It mirrors proto
 anything of Mayaz's: dllm's reference, golden data and packed weights live under proto/dllm/, Mayaz's under proto/.
 No numpy: ilk may import it for evidence identity.
 
+Two weight sets, by key: "qwen3" (Qwen3-0.6B MDLM, the default) and "coder" (Qwen2.5-Coder-0.5B-Instruct MDLM).
+The key is: the caller's explicit model, else $DLLM_MODEL, else the model_type in $DLLM_MODEL_DIR's config.json,
+else "qwen3". Each key has its own default model dir and golden dir (golden_dir: proto/dllm/golden for qwen3,
+proto/dllm/golden/coder for coder); every rule below applies to the selected key.
+
 Packed weights (weights.f32 + weights.toml, written by `ref/spec.py --export`; about 2.4 GB, never committed):
   1. the caller's explicit path          weights_file(explicit)
   2. $DLLM_WEIGHTS                        the file itself
   3. $DLLM_DATA/weights.f32               a data folder
-  4. proto/dllm/golden/weights.f32        the checkout's copy (gitignored)
+  4. <golden dir>/weights.f32             the checkout's copy (gitignored)
   5. <model dir>/weights.f32              beside the source model (below); one copy shared by every checkout
 A path named in 1-3 must exist: it is an error, not a fall-through, when it doesn't.
 weights.toml (the index) always sits beside weights.f32.
@@ -15,15 +20,17 @@ weights.toml (the index) always sits beside weights.f32.
 Model directory (config.json, model.safetensors, tokenizer.json, chat_template.jinja):
   1. the caller's explicit path
   2. $DLLM_MODEL_DIR
-  3. /var/lib/shared-models/diffusion/dllm-hub/Qwen3-0.6B-diffusion-mdlm-v0.1
+  3. /var/lib/shared-models/diffusion/dllm-hub/Qwen3-0.6B-diffusion-mdlm-v0.1 (qwen3) or
+     /var/lib/shared-models/diffusion/dllm-hub/Qwen2.5-Coder-0.5B-Instruct-diffusion-mdlm-v0.1 (coder)
 
 Evidence names the weights by their content (weights_id: sha256 of the bytes), never by their path.
 
-    python3 proto/dllm/dllm_paths.py        print the effective paths and where each came from
+    python3 proto/dllm/dllm_paths.py [--model coder] [--no-hash]   print the effective paths and where each came from
 """
 from __future__ import annotations
 
 import hashlib
+import json
 import os
 import sys
 from pathlib import Path
@@ -32,6 +39,11 @@ HERE = Path(__file__).resolve().parent          # proto/dllm
 GOLDEN = HERE / "golden"
 REF = HERE / "ref"
 SHARED_MODEL_DIR = Path("/var/lib/shared-models/diffusion/dllm-hub/Qwen3-0.6B-diffusion-mdlm-v0.1")
+SHARED_MODEL_DIRS = {
+    "qwen3": SHARED_MODEL_DIR,
+    "coder": Path("/var/lib/shared-models/diffusion/dllm-hub/Qwen2.5-Coder-0.5B-Instruct-diffusion-mdlm-v0.1"),
+}
+MODEL_TYPES = {"a2d-qwen3": "qwen3", "a2d-qwen2": "coder"}
 
 
 class WeightsNotFound(FileNotFoundError):
@@ -47,7 +59,25 @@ def _named(path, how: str, fix: str) -> Path:
     return p.resolve()
 
 
-def model_dir_source(explicit=None) -> tuple:
+def model_key(model=None) -> str:
+    """-> "qwen3" or "coder": explicit, $DLLM_MODEL, the model_type of $DLLM_MODEL_DIR's config.json, "qwen3"."""
+    key = model or os.environ.get("DLLM_MODEL")
+    if not key and os.environ.get("DLLM_MODEL_DIR"):
+        cfg = Path(os.environ["DLLM_MODEL_DIR"]).expanduser() / "config.json"
+        if cfg.is_file():
+            key = MODEL_TYPES.get(json.loads(cfg.read_text()).get("model_type"))
+    key = key or "qwen3"
+    if key not in SHARED_MODEL_DIRS:
+        raise ValueError(f"unknown dllm model {key!r}; known: {', '.join(SHARED_MODEL_DIRS)}")
+    return key
+
+
+def golden_dir(model=None) -> Path:
+    key = model_key(model)
+    return GOLDEN if key == "qwen3" else GOLDEN / key
+
+
+def model_dir_source(explicit=None, model=None) -> tuple:
     """-> (model directory, where it came from). An explicit or $DLLM_MODEL_DIR directory must exist."""
     for val, how in ((explicit, "explicit model dir"), (os.environ.get("DLLM_MODEL_DIR"), "DLLM_MODEL_DIR")):
         if val:
@@ -56,21 +86,21 @@ def model_dir_source(explicit=None) -> tuple:
                 raise WeightsNotFound(f"{how} {p} is not a directory; point it at the folder holding "
                                       f"model.safetensors and tokenizer.json, or unset it")
             return p.resolve(), how
-    return SHARED_MODEL_DIR, "default"
+    return SHARED_MODEL_DIRS[model_key(model)], "default"
 
 
-def model_dir(explicit=None) -> Path:
-    return model_dir_source(explicit)[0]
+def model_dir(explicit=None, model=None) -> Path:
+    return model_dir_source(explicit, model)[0]
 
 
-def model_file(name: str, explicit_dir=None) -> Path:
-    p = model_dir(explicit_dir) / name
+def model_file(name: str, explicit_dir=None, model=None) -> Path:
+    p = model_dir(explicit_dir, model) / name
     if not p.is_file():
-        raise WeightsNotFound(f"no {name} in {p.parent}; set DLLM_MODEL_DIR to the Qwen3-0.6B-diffusion-mdlm folder")
+        raise WeightsNotFound(f"no {name} in {p.parent}; set DLLM_MODEL_DIR to the dllm-hub model folder")
     return p
 
 
-def weights_source(explicit=None) -> tuple:
+def weights_source(explicit=None, model=None) -> tuple:
     """-> (the packed weights file, where it came from), by the search order above."""
     if explicit:
         return _named(explicit, "the weights path", "pass the packed weights.f32 file"), "explicit"
@@ -80,24 +110,24 @@ def weights_source(explicit=None) -> tuple:
     if os.environ.get("DLLM_DATA"):
         return _named(Path(os.environ["DLLM_DATA"]) / "weights.f32", "DLLM_DATA's",
                       "set DLLM_WEIGHTS to the file, or DLLM_DATA to the folder holding it"), "DLLM_DATA"
-    cands = [(GOLDEN / "weights.f32", "golden")]
+    cands = [(golden_dir(model) / "weights.f32", "golden")]
     try:
-        cands.append((model_dir() / "weights.f32", "model dir"))
+        cands.append((model_dir(None, model) / "weights.f32", "model dir"))
     except WeightsNotFound:
         pass
     for p, how in cands:
         if p.is_file():
             return p.resolve(), how
     raise WeightsNotFound("no packed weights found (looked in " + ", ".join(str(p) for p, _ in cands) +
-                          "); set DLLM_WEIGHTS, or write them with `python -I proto/dllm/ref/spec.py --export [OUT]`")
+                          "); set DLLM_WEIGHTS, or write them with `python -I proto/dllm/ref/spec.py [--model coder] --export [OUT]`")
 
 
-def weights_file(explicit=None) -> Path:
-    return weights_source(explicit)[0]
+def weights_file(explicit=None, model=None) -> Path:
+    return weights_source(explicit, model)[0]
 
 
-def weights_index(explicit=None) -> Path:
-    return weights_file(explicit).with_suffix(".toml")
+def weights_index(explicit=None, model=None) -> Path:
+    return weights_file(explicit, model).with_suffix(".toml")
 
 
 _IDS: dict = {}
@@ -117,24 +147,24 @@ def weights_id(path=None) -> str:
     return _IDS[key]
 
 
-def describe(hash_weights: bool = True) -> str:
-    out = []
+def describe(hash_weights: bool = True, model=None) -> str:
+    out = [f"model:     {model_key(model)}"]
     try:
-        w, how = weights_source()
+        w, how = weights_source(None, model)
         sha = f"; sha256 {weights_id(w)[:16]}" if hash_weights else ""
         out.append(f"weights:   {w}   ({how}{sha})")
     except WeightsNotFound as e:
         out.append(f"weights:   ERROR: {e}")
     try:
-        d, how = model_dir_source()
+        d, how = model_dir_source(None, model)
         out.append(f"model dir: {d}   ({how}{'' if d.is_dir() else '; MISSING'})")
     except WeightsNotFound as e:
         out.append(f"model dir: ERROR: {e}")
-    out.append(f"golden:    {GOLDEN}")
+    out.append(f"golden:    {golden_dir(model)}")
     return "\n".join(out)
 
 
 if __name__ == "__main__":
-    s = describe("--no-hash" not in sys.argv)
+    s = describe("--no-hash" not in sys.argv, sys.argv[sys.argv.index("--model") + 1] if "--model" in sys.argv else None)
     print(s)
     sys.exit(0 if "ERROR" not in s else 2)
