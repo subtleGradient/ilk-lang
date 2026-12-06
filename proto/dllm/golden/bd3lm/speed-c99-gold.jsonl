@@ -1,0 +1,4 @@
+{"model": "bd3lm", "id": "chat-math", "kv_cache": true, "block": 32, "steps": 128, "new": 128, "prompt_len": 63, "seconds": 147.6, "steps_run": 128, "s_per_step": 1.15, "matches_oracle": true}
+{"model": "bd3lm", "id": "chat-dfs", "kv_cache": true, "block": 32, "steps": 128, "new": 128, "prompt_len": 35, "seconds": 145.4, "steps_run": 128, "s_per_step": 1.14, "matches_oracle": true}
+{"model": "bd3lm", "id": "chat-math", "kv_cache": false, "block": 32, "steps": 128, "new": 128, "prompt_len": 63, "seconds": 478.8, "steps_run": 128, "s_per_step": 3.74, "matches_oracle": true}
+{"model": "mdlm", "id": "chat-math", "kv_cache": false, "block": 32, "steps": 128, "new": 128, "prompt_len": 63, "seconds": 639.1, "steps_run": 128, "s_per_step": 4.99, "matches_oracle": true}

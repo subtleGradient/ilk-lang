@@ -33,6 +33,7 @@ def main(argv):
     lib.dllm_set.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_long]
     ids = argv[argv.index("--ids") + 1].split(",") if "--ids" in argv else ["chat-math", "chat-dfs"]
     nocache = argv[argv.index("--nocache") + 1].split(",") if "--nocache" in argv else ["chat-math"]
+    nocache = [g for g in nocache if g]
     out = open(argv[argv.index("--out") + 1], "a") if "--out" in argv else None
     tok = spec.tokenizer()
     bd = {json.loads(l)["id"]: json.loads(l) for l in (G / "generations.jsonl").read_text().splitlines()}
