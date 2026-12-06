@@ -1,0 +1,2296 @@
+{
+ "date": "2026-12-06 01:50 EST",
+ "host": {
+  "hostname": "cake",
+  "uname": "Darwin cake 27.0.0 Darwin Kernel Version 27.0.0: Tue Aug 11 21:02:57 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T8132 arm64 arm",
+  "python": "3.9.6",
+  "cpu_count_logical": 10,
+  "numpy": "2.0.2",
+  "onnxruntime": "1.19.2",
+  "cpu": "Apple M4",
+  "physical_cores": 4,
+  "os": "macOS 27.0.1",
+  "mem_gb": 24.0,
+  "weights": "/Users/lila/perf-matrix-scratch/proto/golden/weights.f32",
+  "weights_sha256": "839e7eeb083e7aa8bab81ef7e534894ed93bff5a68cd3a5d2361045a118a94a1"
+ },
+ "load_start": [
+  1.86,
+  1.57,
+  1.46
+ ],
+ "paths": {
+  "c99-cpu": {
+   "kind": "lib",
+   "engine": "cpu",
+   "folder": "darwin-arm64",
+   "load_before": [
+    1.86,
+    1.57,
+    1.46
+   ],
+   "noload": [
+    {
+     "mode": "single",
+     "kind": "lib",
+     "engine": "cpu",
+     "t_imports_ms": 97.15154099999998,
+     "open_ms": 11.423249999999996,
+     "first_call_total_ms": 64.35112500000001,
+     "first_decision_ms": 52.927875000000014,
+     "rest_ms": 0,
+     "elapsed_ms": 64.38662500000001,
+     "n": 1,
+     "max_dlogit": 1.1920928955078125e-06,
+     "ok": true,
+     "tier": null,
+     "t_child_total_ms": 161.550208,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 230.77787500000008,
+     "load": [
+      1.86,
+      1.57,
+      1.46
+     ],
+     "item": "synthetic/004"
+    },
+    {
+     "mode": "single",
+     "kind": "lib",
+     "engine": "cpu",
+     "t_imports_ms": 95.31087500000001,
+     "open_ms": 11.167208000000011,
+     "first_call_total_ms": 63.833417000000004,
+     "first_decision_ms": 52.666208999999995,
+     "rest_ms": 0,
+     "elapsed_ms": 63.85891700000001,
+     "n": 1,
+     "max_dlogit": 1.1920928955078125e-06,
+     "ok": true,
+     "tier": null,
+     "t_child_total_ms": 159.181541,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 228.45079200000006,
+     "load": [
+      1.86,
+      1.57,
+      1.46
+     ],
+     "item": "synthetic/004"
+    },
+    {
+     "mode": "single",
+     "kind": "lib",
+     "engine": "cpu",
+     "t_imports_ms": 94.03908399999999,
+     "open_ms": 11.342833999999996,
+     "first_call_total_ms": 64.0945,
+     "first_decision_ms": 52.751666,
+     "rest_ms": 0,
+     "elapsed_ms": 64.12387500000003,
+     "n": 1,
+     "max_dlogit": 1.1920928955078125e-06,
+     "ok": true,
+     "tier": null,
+     "t_child_total_ms": 158.17504200000002,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 226.46604199999987,
+     "load": [
+      1.86,
+      1.57,
+      1.46
+     ],
+     "item": "synthetic/004"
+    },
+    {
+     "mode": "single",
+     "kind": "lib",
+     "engine": "cpu",
+     "t_imports_ms": 94.13720799999999,
+     "open_ms": 11.002917,
+     "first_call_total_ms": 1306.719375,
+     "first_decision_ms": 1295.7164579999999,
+     "rest_ms": 0,
+     "elapsed_ms": 1306.755334,
+     "n": 1,
+     "max_dlogit": 2.384185791015625e-06,
+     "ok": true,
+     "tier": null,
+     "t_child_total_ms": 1400.9044579999997,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 1469.9538329999998,
+     "load": [
+      1.86,
+      1.57,
+      1.46
+     ],
+     "item": "synthetic/020"
+    },
+    {
+     "mode": "single",
+     "kind": "lib",
+     "engine": "cpu",
+     "t_imports_ms": 97.05604199999999,
+     "open_ms": 11.118875000000001,
+     "first_call_total_ms": 1306.798959,
+     "first_decision_ms": 1295.680084,
+     "rest_ms": 0,
+     "elapsed_ms": 1306.842458,
+     "n": 1,
+     "max_dlogit": 2.384185791015625e-06,
+     "ok": true,
+     "tier": null,
+     "t_child_total_ms": 1403.911667,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 1474.1063330000004,
+     "load": [
+      1.86,
+      1.57,
+      1.46
+     ],
+     "item": "synthetic/020"
+    },
+    {
+     "mode": "single",
+     "kind": "lib",
+     "engine": "cpu",
+     "t_imports_ms": 94.933125,
+     "open_ms": 11.158208000000002,
+     "first_call_total_ms": 1313.1039170000001,
+     "first_decision_ms": 1301.945709,
+     "rest_ms": 0,
+     "elapsed_ms": 1313.143208,
+     "n": 1,
+     "max_dlogit": 2.384185791015625e-06,
+     "ok": true,
+     "tier": null,
+     "t_child_total_ms": 1408.0894580000001,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 1478.012208,
+     "load": [
+      1.87,
+      1.58,
+      1.46
+     ],
+     "item": "synthetic/020"
+    },
+    {
+     "mode": "many",
+     "kind": "lib",
+     "engine": "cpu",
+     "t_imports_ms": 95.05391600000002,
+     "open_ms": 11.380416999999976,
+     "first_call_total_ms": 309.5673330000001,
+     "first_decision_ms": 298.1869160000001,
+     "rest_ms": 4408.2630850000005,
+     "elapsed_ms": 4718.021167,
+     "n": 22,
+     "max_dlogit": 5.4836273193359375e-06,
+     "ok": true,
+     "tier": null,
+     "t_child_total_ms": 4813.089833,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 4882.481167000001,
+     "load": [
+      1.8,
+      1.57,
+      1.46
+     ],
+     "item": "all22"
+    },
+    {
+     "mode": "many",
+     "kind": "lib",
+     "engine": "cpu",
+     "t_imports_ms": 97.36049999999999,
+     "open_ms": 11.290500000000009,
+     "first_call_total_ms": 310.075959,
+     "first_decision_ms": 298.785459,
+     "rest_ms": 4432.763962,
+     "elapsed_ms": 4743.110833999999,
+     "n": 22,
+     "max_dlogit": 5.4836273193359375e-06,
+     "ok": true,
+     "tier": null,
+     "t_child_total_ms": 4840.486,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 4911.615416,
+     "load": [
+      1.81,
+      1.57,
+      1.46
+     ],
+     "item": "all22"
+    }
+   ],
+   "preloaded": {
+    "mode": "preloaded",
+    "kind": "lib",
+    "engine": "cpu",
+    "t_imports_ms": 96.29712500000001,
+    "preload": {
+     "open_ms": 11.265999999999998,
+     "first_call_ms": 298.469791,
+     "rss_mb_before": 31.359375,
+     "rss_mb_after": 144.328125
+    },
+    "tier": null,
+    "latency_us": {
+     "synthetic/004": {
+      "n": 30,
+      "median": 48473.957999999984,
+      "p90": 48954.63269999984,
+      "p99": 49021.841069999995,
+      "min": 48062.99999999996,
+      "max": 49029.792000000016,
+      "mean": 48506.623566666654,
+      "L": 23,
+      "K": 2
+     },
+     "synthetic/012": {
+      "n": 12,
+      "median": 122521.89549999981,
+      "p90": 123956.09999999992,
+      "p99": 124253.84000000035,
+      "min": 122204.6670000001,
+      "max": 124288.87500000041,
+      "mean": 122873.13883333343,
+      "L": 71,
+      "K": 5
+     },
+     "synthetic/018": {
+      "n": 10,
+      "median": 517614.4589999998,
+      "p90": 520548.2165999995,
+      "p99": 521378.19605999964,
+      "min": 515558.6659999987,
+      "max": 521470.4159999997,
+      "mean": 517857.0416999996,
+      "L": 272,
+      "K": 64
+     },
+     "synthetic/020": {
+      "n": 10,
+      "median": 1312518.3125,
+      "p90": 1315382.916100002,
+      "p99": 1325576.76691,
+      "min": 1309064.124999999,
+      "max": 1326709.417,
+      "mean": 1313507.7374999993,
+      "L": 565,
+      "K": 6
+     }
+    },
+    "many": {
+     "passes": 2,
+     "decisions": 44,
+     "elapsed_s": 9.544526417,
+     "per_s": 4.609972048652982,
+     "call_us": {
+      "n": 44,
+      "median": 123759.47950000211,
+      "p90": 325423.83740000246,
+      "p99": 1314425.004939997,
+      "min": 48569.87499999832,
+      "max": 1314760.2079999957,
+      "mean": 216920.2434090906
+     },
+     "mean_L": 108.54545454545455
+    },
+    "sustain": {
+     "item": "synthetic/012",
+     "L": 71,
+     "decisions": 17,
+     "per_s": 8.074389985690527
+    },
+    "max_dlogit": 5.4836273193359375e-06,
+    "ok": true,
+    "tol": 0.0001,
+    "stats": {
+     "tier": null,
+     "loads": 1,
+     "unloads": 0,
+     "calls": 165
+    },
+    "cache": "asfound",
+    "incore": 1.0,
+    "process_wall_ms": 48164.897750000004,
+    "load": [
+     1.85,
+     1.62,
+     1.48
+    ]
+   },
+   "load_after": [
+    1.85,
+    1.62,
+    1.48
+   ]
+  },
+  "native-cpu": {
+   "kind": "lib",
+   "engine": "cpu",
+   "folder": "darwin-arm64-t8132",
+   "load_before": [
+    1.85,
+    1.62,
+    1.48
+   ],
+   "noload": [
+    {
+     "mode": "single",
+     "kind": "lib",
+     "engine": "cpu",
+     "t_imports_ms": 102.75974999999998,
+     "open_ms": 10.995332999999995,
+     "first_call_total_ms": 17.435166000000002,
+     "first_decision_ms": 6.439833000000007,
+     "rest_ms": 0,
+     "elapsed_ms": 17.468417000000013,
+     "n": 1,
+     "max_dlogit": 1.1920928955078125e-06,
+     "ok": true,
+     "tier": null,
+     "t_child_total_ms": 120.241084,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 194.9183750000003,
+     "load": [
+      1.85,
+      1.62,
+      1.48
+     ],
+     "item": "synthetic/004"
+    },
+    {
+     "mode": "single",
+     "kind": "lib",
+     "engine": "cpu",
+     "t_imports_ms": 96.68533400000001,
+     "open_ms": 11.077833000000009,
+     "first_call_total_ms": 17.243832999999988,
+     "first_decision_ms": 6.165999999999979,
+     "rest_ms": 0,
+     "elapsed_ms": 17.27425000000002,
+     "n": 1,
+     "max_dlogit": 1.1920928955078125e-06,
+     "ok": true,
+     "tier": null,
+     "t_child_total_ms": 113.972,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 184.32529200000403,
+     "load": [
+      1.85,
+      1.62,
+      1.48
+     ],
+     "item": "synthetic/004"
+    },
+    {
+     "mode": "single",
+     "kind": "lib",
+     "engine": "cpu",
+     "t_imports_ms": 99.26895800000001,
+     "open_ms": 11.028040999999988,
+     "first_call_total_ms": 17.184832999999983,
+     "first_decision_ms": 6.156791999999996,
+     "rest_ms": 0,
+     "elapsed_ms": 17.21429200000002,
+     "n": 1,
+     "max_dlogit": 1.1920928955078125e-06,
+     "ok": true,
+     "tier": null,
+     "t_child_total_ms": 116.49562500000002,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 186.92300000000728,
+     "load": [
+      1.85,
+      1.62,
+      1.48
+     ],
+     "item": "synthetic/004"
+    },
+    {
+     "mode": "single",
+     "kind": "lib",
+     "engine": "cpu",
+     "t_imports_ms": 99.852583,
+     "open_ms": 11.059874999999996,
+     "first_call_total_ms": 29.232792000000007,
+     "first_decision_ms": 18.172917000000012,
+     "rest_ms": 0,
+     "elapsed_ms": 29.264415999999986,
+     "n": 1,
+     "max_dlogit": 2.86102294921875e-06,
+     "ok": true,
+     "tier": null,
+     "t_child_total_ms": 129.130291,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 201.1760000000038,
+     "load": [
+      1.85,
+      1.62,
+      1.48
+     ],
+     "item": "synthetic/020"
+    },
+    {
+     "mode": "single",
+     "kind": "lib",
+     "engine": "cpu",
+     "t_imports_ms": 96.72941700000001,
+     "open_ms": 11.237458000000005,
+     "first_call_total_ms": 29.319208999999987,
+     "first_decision_ms": 18.081750999999983,
+     "rest_ms": 0,
+     "elapsed_ms": 29.35275000000001,
+     "n": 1,
+     "max_dlogit": 2.86102294921875e-06,
+     "ok": true,
+     "tier": null,
+     "t_child_total_ms": 126.095292,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 195.8929999999981,
+     "load": [
+      1.85,
+      1.62,
+      1.48
+     ],
+     "item": "synthetic/020"
+    },
+    {
+     "mode": "single",
+     "kind": "lib",
+     "engine": "cpu",
+     "t_imports_ms": 97.39745799999999,
+     "open_ms": 11.282542000000007,
+     "first_call_total_ms": 29.282083000000014,
+     "first_decision_ms": 17.999541000000008,
+     "rest_ms": 0,
+     "elapsed_ms": 29.31524999999999,
+     "n": 1,
+     "max_dlogit": 2.86102294921875e-06,
+     "ok": true,
+     "tier": null,
+     "t_child_total_ms": 126.72479200000001,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 197.26666600000442,
+     "load": [
+      1.85,
+      1.62,
+      1.48
+     ],
+     "item": "synthetic/020"
+    },
+    {
+     "mode": "many",
+     "kind": "lib",
+     "engine": "cpu",
+     "t_imports_ms": 99.90937500000001,
+     "open_ms": 11.154666000000008,
+     "first_call_total_ms": 19.406375000000004,
+     "first_decision_ms": 8.251708999999996,
+     "rest_ms": 45.32650100000008,
+     "elapsed_ms": 64.91691700000001,
+     "n": 22,
+     "max_dlogit": 8.940696716308594e-06,
+     "ok": true,
+     "tier": null,
+     "t_child_total_ms": 164.84529199999997,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 236.552875000001,
+     "load": [
+      1.85,
+      1.62,
+      1.48
+     ],
+     "item": "all22"
+    },
+    {
+     "mode": "many",
+     "kind": "lib",
+     "engine": "cpu",
+     "t_imports_ms": 98.609084,
+     "open_ms": 11.011833,
+     "first_call_total_ms": 19.234082999999984,
+     "first_decision_ms": 8.222249999999985,
+     "rest_ms": 45.096251,
+     "elapsed_ms": 64.50537499999997,
+     "n": 22,
+     "max_dlogit": 8.940696716308594e-06,
+     "ok": true,
+     "tier": null,
+     "t_child_total_ms": 163.13241699999998,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 234.3888749999934,
+     "load": [
+      1.85,
+      1.62,
+      1.48
+     ],
+     "item": "all22"
+    }
+   ],
+   "preloaded": {
+    "mode": "preloaded",
+    "kind": "lib",
+    "engine": "cpu",
+    "t_imports_ms": 96.88974999999999,
+    "preload": {
+     "open_ms": 10.991458000000009,
+     "first_call_ms": 3.3891669999999987,
+     "rss_mb_before": 31.453125,
+     "rss_mb_after": 144.4375
+    },
+    "tier": null,
+    "latency_us": {
+     "synthetic/004": {
+      "n": 200,
+      "median": 661.333000000014,
+      "p90": 671.8253000000062,
+      "p99": 701.7787500000011,
+      "min": 648.2080000000112,
+      "max": 1019.6249999999685,
+      "mean": 664.8760399999982,
+      "L": 23,
+      "K": 2
+     },
+     "synthetic/012": {
+      "n": 200,
+      "median": 1355.1460000000015,
+      "p90": 1370.4791000000216,
+      "p99": 1409.8812500000045,
+      "min": 1340.5410000000284,
+      "max": 1566.7920000000945,
+      "mean": 1358.4537550000043,
+      "L": 71,
+      "K": 5
+     },
+     "synthetic/018": {
+      "n": 200,
+      "median": 4741.06250000006,
+      "p90": 4756.050299999914,
+      "p99": 4798.5482499998525,
+      "min": 4713.833000000056,
+      "max": 4861.707999999964,
+      "mean": 4742.002509999996,
+      "L": 272,
+      "K": 64
+     },
+     "synthetic/020": {
+      "n": 122,
+      "median": 12342.999999999993,
+      "p90": 12430.320900000092,
+      "p99": 12466.127069999928,
+      "min": 12176.332999999762,
+      "max": 12480.000000000047,
+      "mean": 12318.410147540964,
+      "L": 565,
+      "K": 6
+     }
+    },
+    "many": {
+     "passes": 65,
+     "decisions": 1430,
+     "elapsed_s": 3.0383625419999998,
+     "per_s": 470.64824563651433,
+     "call_us": {
+      "n": 1430,
+      "median": 1358.4165000002367,
+      "p90": 2993.586900000179,
+      "p99": 12454.117500000157,
+      "min": 622.208000000235,
+      "max": 12850.6659999994,
+      "mean": 2124.387075524489
+     },
+     "mean_L": 108.54545454545455
+    },
+    "sustain": {
+     "item": "synthetic/012",
+     "L": 71,
+     "decisions": 1451,
+     "per_s": 725.0105120528297
+    },
+    "max_dlogit": 8.940696716308594e-06,
+    "ok": true,
+    "tol": 0.0001,
+    "stats": {
+     "tier": null,
+     "loads": 1,
+     "unloads": 0,
+     "calls": 3645
+    },
+    "cache": "asfound",
+    "incore": 1.0,
+    "process_wall_ms": 8257.207249999994,
+    "load": [
+     1.88,
+     1.63,
+     1.49
+    ]
+   },
+   "c_bench_latency": "# mayaz_open: 10.5 ms (read 70.7 MB f32, pack panels, tables, arena)\n# engine cpu\nitem               L   K median \u00b5s    min \u00b5s    p90 \u00b5s  max|dlogit|\nsynthetic/000    149   4     2560.0     2530.0     2598.0     3.34e-06\nsynthetic/001     84   4     1482.0     1415.0     1562.0     3.10e-06\nsynthetic/002     81   2     1556.0     1511.0     1576.0     1.19e-06\nsynthetic/003    153   5     2586.0     2481.0     2625.0     3.10e-06\nsynthetic/004     23   2      584.0      579.0      595.0     1.19e-06\nsynthetic/005     30   3      588.0      580.0      597.0     1.04e-06\nsynthetic/006     34   2      954.0      924.0      978.0     2.86e-06\nsynthetic/007     62  12     1070.0     1021.0     1091.0     2.86e-06\nsynthetic/008    146  27     2589.0     2564.0     2600.0     8.94e-06\nsynthetic/009     30   2      579.0      572.0      587.0     9.54e-07\nsynthetic/010     54   4     1028.0     1019.0     1036.0     5.01e-06\nsynthetic/011     93   3     1424.0     1416.0     1438.0     4.05e-06\nsynthetic/012     71   5     1279.0     1274.0     1284.0     5.48e-06\nsynthetic/013     64   2     1029.0     1021.0     1037.0     4.77e-07\nsynthetic/014     36   2      928.0      915.0      935.0     3.34e-06\nsynthetic/015     48   2      935.0      926.0      940.0     1.43e-06\nsynthetic/016    121   2     2061.0     2037.0     2082.0     2.86e-06\nsynthetic/017    164  33     2905.0     2878.0     2917.0     3.47e-06\nsynthetic/018    272  64     4642.0     4628.0     4655.0     5.96e-06\nsynthetic/019     66  13     1254.0     1247.0     1257.0     2.15e-06\nsynthetic/020    565   6    12257.0    12051.0    12305.0     2.86e-06\nsynthetic/021     42   3      897.0      881.0      904.0     4.05e-06\n# worst |dlogit| over all items: 8.94e-06",
+   "c_bench_wall_s": 2.4991439160000084,
+   "load_after": [
+    1.89,
+    1.63,
+    1.49
+   ]
+  },
+  "gpu": {
+   "kind": "lib",
+   "engine": "gpu",
+   "folder": "darwin-arm64-t8132",
+   "load_before": [
+    1.89,
+    1.63,
+    1.49
+   ],
+   "noload": [
+    {
+     "mode": "single",
+     "kind": "lib",
+     "engine": "gpu",
+     "t_imports_ms": 101.11254199999999,
+     "open_ms": 37.93899999999997,
+     "first_call_total_ms": 50.866041,
+     "first_decision_ms": 12.927041000000031,
+     "rest_ms": 0,
+     "elapsed_ms": 50.91854099999998,
+     "n": 1,
+     "max_dlogit": 1.9073486328125e-06,
+     "ok": true,
+     "tier": "metal",
+     "t_child_total_ms": 152.043667,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 225.64133299999867,
+     "load": [
+      1.89,
+      1.63,
+      1.49
+     ],
+     "item": "synthetic/004"
+    },
+    {
+     "mode": "single",
+     "kind": "lib",
+     "engine": "gpu",
+     "t_imports_ms": 97.92979100000001,
+     "open_ms": 35.5055,
+     "first_call_total_ms": 47.810292000000004,
+     "first_decision_ms": 12.304792000000006,
+     "rest_ms": 0,
+     "elapsed_ms": 47.84870899999999,
+     "n": 1,
+     "max_dlogit": 1.9073486328125e-06,
+     "ok": true,
+     "tier": "metal",
+     "t_child_total_ms": 145.79179100000002,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 217.87087500000268,
+     "load": [
+      1.89,
+      1.63,
+      1.49
+     ],
+     "item": "synthetic/004"
+    },
+    {
+     "mode": "single",
+     "kind": "lib",
+     "engine": "gpu",
+     "t_imports_ms": 99.43050000000001,
+     "open_ms": 35.913374999999995,
+     "first_call_total_ms": 47.76487499999998,
+     "first_decision_ms": 11.851499999999987,
+     "rest_ms": 0,
+     "elapsed_ms": 47.80679199999999,
+     "n": 1,
+     "max_dlogit": 1.9073486328125e-06,
+     "ok": true,
+     "tier": "metal",
+     "t_child_total_ms": 147.249167,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 220.08900000000153,
+     "load": [
+      1.89,
+      1.63,
+      1.49
+     ],
+     "item": "synthetic/004"
+    },
+    {
+     "mode": "single",
+     "kind": "lib",
+     "engine": "gpu",
+     "t_imports_ms": 97.971292,
+     "open_ms": 36.092291000000024,
+     "first_call_total_ms": 54.87587500000002,
+     "first_decision_ms": 18.783583999999998,
+     "rest_ms": 0,
+     "elapsed_ms": 54.908874999999995,
+     "n": 1,
+     "max_dlogit": 2.384185791015625e-06,
+     "ok": true,
+     "tier": "metal",
+     "t_child_total_ms": 152.892042,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 225.09775000000332,
+     "load": [
+      1.89,
+      1.63,
+      1.49
+     ],
+     "item": "synthetic/020"
+    },
+    {
+     "mode": "single",
+     "kind": "lib",
+     "engine": "gpu",
+     "t_imports_ms": 98.82804200000001,
+     "open_ms": 36.02245799999998,
+     "first_call_total_ms": 54.88041699999999,
+     "first_decision_ms": 18.857959000000008,
+     "rest_ms": 0,
+     "elapsed_ms": 54.905666999999994,
+     "n": 1,
+     "max_dlogit": 2.384185791015625e-06,
+     "ok": true,
+     "tier": "metal",
+     "t_child_total_ms": 153.74500000000003,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 225.9063749999939,
+     "load": [
+      1.89,
+      1.63,
+      1.49
+     ],
+     "item": "synthetic/020"
+    },
+    {
+     "mode": "single",
+     "kind": "lib",
+     "engine": "gpu",
+     "t_imports_ms": 99.23783399999999,
+     "open_ms": 35.73912500000001,
+     "first_call_total_ms": 54.47633300000002,
+     "first_decision_ms": 18.73720800000001,
+     "rest_ms": 0,
+     "elapsed_ms": 54.501542000000015,
+     "n": 1,
+     "max_dlogit": 2.384185791015625e-06,
+     "ok": true,
+     "tier": "metal",
+     "t_child_total_ms": 153.750625,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 226.5861249999972,
+     "load": [
+      1.89,
+      1.63,
+      1.49
+     ],
+     "item": "synthetic/020"
+    },
+    {
+     "mode": "many",
+     "kind": "lib",
+     "engine": "gpu",
+     "t_imports_ms": 98.02712500000001,
+     "open_ms": 35.54512500000001,
+     "first_call_total_ms": 47.75949999999998,
+     "first_decision_ms": 12.214374999999968,
+     "rest_ms": 35.39762399999996,
+     "elapsed_ms": 83.48183399999998,
+     "n": 22,
+     "max_dlogit": 1.4543533325195312e-05,
+     "ok": true,
+     "tier": "metal",
+     "t_child_total_ms": 181.528625,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 253.443333000007,
+     "load": [
+      1.89,
+      1.63,
+      1.49
+     ],
+     "item": "all22"
+    },
+    {
+     "mode": "many",
+     "kind": "lib",
+     "engine": "gpu",
+     "t_imports_ms": 98.521417,
+     "open_ms": 36.318709000000005,
+     "first_call_total_ms": 48.828292,
+     "first_decision_ms": 12.509582999999992,
+     "rest_ms": 41.96970800000003,
+     "elapsed_ms": 91.14970799999999,
+     "n": 22,
+     "max_dlogit": 1.4543533325195312e-05,
+     "ok": true,
+     "tier": "metal",
+     "t_child_total_ms": 189.691125,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 262.0150829999943,
+     "load": [
+      1.89,
+      1.63,
+      1.49
+     ],
+     "item": "all22"
+    }
+   ],
+   "preloaded": {
+    "mode": "preloaded",
+    "kind": "lib",
+    "engine": "gpu",
+    "t_imports_ms": 100.64016699999999,
+    "preload": {
+     "open_ms": 35.33662500000001,
+     "first_call_ms": 7.065666999999998,
+     "rss_mb_before": 31.359375,
+     "rss_mb_after": 294.59375
+    },
+    "tier": "metal",
+    "latency_us": {
+     "synthetic/004": {
+      "n": 200,
+      "median": 1045.688000000017,
+      "p90": 1138.445800000004,
+      "p99": 1485.0063400000038,
+      "min": 969.5419999999899,
+      "max": 1589.5830000000055,
+      "mean": 1078.256444999999,
+      "L": 23,
+      "K": 2
+     },
+     "synthetic/012": {
+      "n": 200,
+      "median": 1406.5005000000187,
+      "p90": 1442.9210999999832,
+      "p99": 1518.864489999994,
+      "min": 1199.4590000000694,
+      "max": 1571.7089999999212,
+      "mean": 1392.308985,
+      "L": 71,
+      "K": 5
+     },
+     "synthetic/018": {
+      "n": 200,
+      "median": 2604.688000000022,
+      "p90": 2644.9541999998937,
+      "p99": 2743.190920000017,
+      "min": 2518.583000000074,
+      "max": 2771.083000000063,
+      "mean": 2607.284999999993,
+      "L": 272,
+      "K": 64
+     },
+     "synthetic/020": {
+      "n": 200,
+      "median": 5526.02099999977,
+      "p90": 5599.221400000287,
+      "p99": 5667.921990000024,
+      "min": 5386.874999999902,
+      "max": 5739.999999999856,
+      "mean": 5530.341684999999,
+      "L": 565,
+      "K": 6
+     }
+    },
+    "many": {
+     "passes": 89,
+     "decisions": 1958,
+     "elapsed_s": 3.0005183330000005,
+     "per_s": 652.553919923008,
+     "call_us": {
+      "n": 1958,
+      "median": 1279.791500000016,
+      "p90": 1759.321199999908,
+      "p99": 5609.523619999992,
+      "min": 948.082999999933,
+      "max": 5742.62499999989,
+      "mean": 1532.002977017362
+     },
+     "mean_L": 108.54545454545455
+    },
+    "sustain": {
+     "item": "synthetic/012",
+     "L": 71,
+     "decisions": 1528,
+     "per_s": 763.6911663470939
+    },
+    "max_dlogit": 1.4543533325195312e-05,
+    "ok": true,
+    "tol": 0.0001,
+    "stats": {
+     "tier": "metal",
+     "loads": 1,
+     "unloads": 0,
+     "calls": 4328
+    },
+    "cache": "asfound",
+    "incore": 1.0,
+    "process_wall_ms": 7468.697290999998,
+    "load": [
+     3.26,
+     1.92,
+     1.59
+    ]
+   },
+   "c_bench_latency": "# mayaz_open: 10.5 ms (read 70.7 MB f32, pack panels, tables, arena)\n# GPU: the metal tier; mayaz_gpu_open 20.9 ms (device, weights into GPU memory)\n# engine gpu\nitem               L   K median \u00b5s    min \u00b5s    p90 \u00b5s  max|dlogit|\nsynthetic/000    149   4     1505.0     1409.0     1928.0     1.67e-06\nsynthetic/001     84   4     1193.0     1141.0     1247.0     1.43e-06\nsynthetic/002     81   2     1191.0     1138.0     1227.0     1.43e-06\nsynthetic/003    153   5     1503.0     1423.0     1543.0     2.86e-06\nsynthetic/004     23   2      945.0      870.0      983.0     1.91e-06\nsynthetic/005     30   3     1057.0      953.0     1137.0     8.34e-07\nsynthetic/006     34   2     1013.0      944.0     1092.0     5.01e-06\nsynthetic/007     62  12     1043.0      981.0     1076.0     5.96e-06\nsynthetic/008    146  27     1487.0     1419.0     1519.0     1.45e-05\nsynthetic/009     30   2     1010.0      911.0     1067.0     1.67e-06\nsynthetic/010     54   4     1069.0      993.0     1124.0     4.29e-06\nsynthetic/011     93   3     1225.0     1155.0     1259.0     4.53e-06\nsynthetic/012     71   5     1222.0     1158.0     1260.0     2.62e-06\nsynthetic/013     64   2     1050.0      986.0     1094.0     1.91e-06\nsynthetic/014     36   2     1019.0      959.0     1059.0     2.62e-06\nsynthetic/015     48   2     1022.0      951.0     1074.0     9.54e-07\nsynthetic/016    121   2     1349.0     1302.0     1396.0     1.97e-06\nsynthetic/017    164  33     1672.0     1615.0     1710.0     3.64e-06\nsynthetic/018    272  64     2474.0     2447.0     2498.0     3.34e-06\nsynthetic/019     66  13     1184.0     1110.0     1228.0     3.10e-06\nsynthetic/020    565   6     5396.0     5321.0     5444.0     2.38e-06\nsynthetic/021     42   3      996.0      942.0     1083.0     2.38e-06\n# worst |dlogit| over all items: 1.45e-05",
+   "c_bench_wall_s": 1.7893464999999935,
+   "load_after": [
+    4.36,
+    2.17,
+    1.68
+   ]
+  },
+  "auto": {
+   "kind": "lib",
+   "engine": "auto",
+   "folder": "darwin-arm64-t8132",
+   "load_before": [
+    4.36,
+    2.17,
+    1.68
+   ],
+   "noload": [
+    {
+     "mode": "single",
+     "kind": "lib",
+     "engine": "auto",
+     "t_imports_ms": 100.550708,
+     "open_ms": 36.437,
+     "first_call_total_ms": 43.75725,
+     "first_decision_ms": 7.3202500000000015,
+     "rest_ms": 0,
+     "elapsed_ms": 43.790417,
+     "n": 1,
+     "max_dlogit": 1.1920928955078125e-06,
+     "ok": true,
+     "tier": "metal",
+     "t_child_total_ms": 144.35391600000003,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 219.1852919999917,
+     "load": [
+      4.36,
+      2.17,
+      1.68
+     ],
+     "item": "synthetic/004"
+    },
+    {
+     "mode": "single",
+     "kind": "lib",
+     "engine": "auto",
+     "t_imports_ms": 101.96591699999999,
+     "open_ms": 35.787917,
+     "first_call_total_ms": 42.565750000000016,
+     "first_decision_ms": 6.777833000000015,
+     "rest_ms": 0,
+     "elapsed_ms": 42.597790999999994,
+     "n": 1,
+     "max_dlogit": 1.1920928955078125e-06,
+     "ok": true,
+     "tier": "metal",
+     "t_child_total_ms": 144.57720799999998,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 219.80787500000076,
+     "load": [
+      4.36,
+      2.17,
+      1.68
+     ],
+     "item": "synthetic/004"
+    },
+    {
+     "mode": "single",
+     "kind": "lib",
+     "engine": "auto",
+     "t_imports_ms": 99.34783399999999,
+     "open_ms": 36.46391599999998,
+     "first_call_total_ms": 43.506332999999984,
+     "first_decision_ms": 7.042417,
+     "rest_ms": 0,
+     "elapsed_ms": 43.54087500000001,
+     "n": 1,
+     "max_dlogit": 1.1920928955078125e-06,
+     "ok": true,
+     "tier": "metal",
+     "t_child_total_ms": 142.902042,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 216.80958299999986,
+     "load": [
+      4.36,
+      2.17,
+      1.68
+     ],
+     "item": "synthetic/004"
+    },
+    {
+     "mode": "single",
+     "kind": "lib",
+     "engine": "auto",
+     "t_imports_ms": 100.19683300000001,
+     "open_ms": 36.236416999999996,
+     "first_call_total_ms": 54.941666,
+     "first_decision_ms": 18.705249000000002,
+     "rest_ms": 0,
+     "elapsed_ms": 54.97666699999998,
+     "n": 1,
+     "max_dlogit": 2.384185791015625e-06,
+     "ok": true,
+     "tier": "metal",
+     "t_child_total_ms": 155.186208,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 228.64308299999436,
+     "load": [
+      4.36,
+      2.17,
+      1.68
+     ],
+     "item": "synthetic/020"
+    },
+    {
+     "mode": "single",
+     "kind": "lib",
+     "engine": "auto",
+     "t_imports_ms": 101.66270899999999,
+     "open_ms": 35.832333999999996,
+     "first_call_total_ms": 56.343375,
+     "first_decision_ms": 20.511041000000006,
+     "rest_ms": 0,
+     "elapsed_ms": 56.3745,
+     "n": 1,
+     "max_dlogit": 2.384185791015625e-06,
+     "ok": true,
+     "tier": "metal",
+     "t_child_total_ms": 158.04875,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 232.51891599998942,
+     "load": [
+      4.36,
+      2.17,
+      1.68
+     ],
+     "item": "synthetic/020"
+    },
+    {
+     "mode": "single",
+     "kind": "lib",
+     "engine": "auto",
+     "t_imports_ms": 99.08187499999998,
+     "open_ms": 36.310166,
+     "first_call_total_ms": 55.722833,
+     "first_decision_ms": 19.412667,
+     "rest_ms": 0,
+     "elapsed_ms": 55.76008299999999,
+     "n": 1,
+     "max_dlogit": 2.384185791015625e-06,
+     "ok": true,
+     "tier": "metal",
+     "t_child_total_ms": 154.854333,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 227.62645900000678,
+     "load": [
+      4.36,
+      2.17,
+      1.68
+     ],
+     "item": "synthetic/020"
+    },
+    {
+     "mode": "many",
+     "kind": "lib",
+     "engine": "auto",
+     "t_imports_ms": 99.06491700000001,
+     "open_ms": 36.531624999999984,
+     "first_call_total_ms": 49.486792,
+     "first_decision_ms": 12.955167000000017,
+     "rest_ms": 36.08237599999989,
+     "elapsed_ms": 85.887041,
+     "n": 22,
+     "max_dlogit": 1.4543533325195312e-05,
+     "ok": true,
+     "tier": "metal",
+     "t_child_total_ms": 184.96937499999999,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 258.2619169999987,
+     "load": [
+      4.36,
+      2.17,
+      1.68
+     ],
+     "item": "all22"
+    },
+    {
+     "mode": "many",
+     "kind": "lib",
+     "engine": "auto",
+     "t_imports_ms": 100.75995800000001,
+     "open_ms": 36.07179199999999,
+     "first_call_total_ms": 49.77833300000001,
+     "first_decision_ms": 13.706541000000023,
+     "rest_ms": 36.32033499999998,
+     "elapsed_ms": 86.42012500000001,
+     "n": 22,
+     "max_dlogit": 1.4543533325195312e-05,
+     "ok": true,
+     "tier": "metal",
+     "t_child_total_ms": 187.197,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 261.27820899999676,
+     "load": [
+      4.36,
+      2.17,
+      1.68
+     ],
+     "item": "all22"
+    }
+   ],
+   "preloaded": {
+    "mode": "preloaded",
+    "kind": "lib",
+    "engine": "auto",
+    "t_imports_ms": 102.017791,
+    "preload": {
+     "open_ms": 36.36283299999998,
+     "first_call_ms": 17.86420800000002,
+     "rss_mb_before": 31.4375,
+     "rss_mb_after": 294.625
+    },
+    "tier": "metal",
+    "latency_us": {
+     "synthetic/004": {
+      "n": 200,
+      "median": 649.7704999999937,
+      "p90": 664.6621999999962,
+      "p99": 707.4137500000099,
+      "min": 618.6670000000172,
+      "max": 1029.9590000000246,
+      "mean": 650.6598150000003,
+      "L": 23,
+      "K": 2
+     },
+     "synthetic/012": {
+      "n": 200,
+      "median": 1317.3545000000063,
+      "p90": 1374.4747000000057,
+      "p99": 2228.325000000013,
+      "min": 1222.7089999999885,
+      "max": 2335.917000000021,
+      "mean": 1337.2581299999993,
+      "L": 71,
+      "K": 5
+     },
+     "synthetic/018": {
+      "n": 200,
+      "median": 2607.6039999999302,
+      "p90": 2632.1336000000088,
+      "p99": 2740.2924099999227,
+      "min": 2557.1659999999997,
+      "max": 2744.791999999996,
+      "mean": 2611.7612550000044,
+      "L": 272,
+      "K": 64
+     },
+     "synthetic/020": {
+      "n": 200,
+      "median": 5381.395500000052,
+      "p90": 5416.399699999874,
+      "p99": 5508.646250000044,
+      "min": 5351.9170000000395,
+      "max": 5510.790999999848,
+      "mean": 5388.780830000002,
+      "L": 565,
+      "K": 6
+     }
+    },
+    "many": {
+     "passes": 89,
+     "decisions": 1958,
+     "elapsed_s": 3.025117,
+     "per_s": 647.2476932297164,
+     "call_us": {
+      "n": 1958,
+      "median": 1293.4579999999141,
+      "p90": 2159.345599999751,
+      "p99": 5486.006249999944,
+      "min": 638.6659999995104,
+      "max": 5565.208000000155,
+      "mean": 1544.5798140960176
+     },
+     "mean_L": 108.54545454545455
+    },
+    "sustain": {
+     "item": "synthetic/012",
+     "L": 71,
+     "decisions": 1439,
+     "per_s": 719.2800801155048
+    },
+    "max_dlogit": 1.4543533325195312e-05,
+    "ok": true,
+    "tol": 0.0001,
+    "auto_used": {
+     "synthetic/000": "gpu",
+     "synthetic/001": "gpu",
+     "synthetic/002": "gpu",
+     "synthetic/003": "gpu",
+     "synthetic/004": "cpu",
+     "synthetic/005": "cpu",
+     "synthetic/006": "cpu",
+     "synthetic/007": "cpu",
+     "synthetic/008": "gpu",
+     "synthetic/009": "cpu",
+     "synthetic/010": "cpu",
+     "synthetic/011": "gpu",
+     "synthetic/012": "gpu",
+     "synthetic/013": "cpu",
+     "synthetic/014": "cpu",
+     "synthetic/015": "cpu",
+     "synthetic/016": "gpu",
+     "synthetic/017": "gpu",
+     "synthetic/018": "gpu",
+     "synthetic/019": "gpu",
+     "synthetic/020": "gpu",
+     "synthetic/021": "cpu"
+    },
+    "stats": {
+     "tier": "metal",
+     "loads": 1,
+     "unloads": 0,
+     "calls": 4239
+    },
+    "cache": "asfound",
+    "incore": 1.0,
+    "process_wall_ms": 7516.581875,
+    "load": [
+     4.0,
+     2.17,
+     1.68
+    ]
+   },
+   "c_bench_latency": "# mayaz_open: 11.5 ms (read 70.7 MB f32, pack panels, tables, arena)\n# GPU: the metal tier; mayaz_gpu_open 21.3 ms (device, weights into GPU memory)\n# engine auto\nitem               L   K median \u00b5s    min \u00b5s    p90 \u00b5s  max|dlogit|\nsynthetic/000    149   4     1610.0     1492.0     1965.0     1.67e-06\nsynthetic/001     84   4     1264.0     1170.0     1326.0     1.43e-06\nsynthetic/002     81   2     1271.0     1146.0     1322.0     1.43e-06\nsynthetic/003    153   5     1542.0     1510.0     1619.0     2.86e-06\nsynthetic/004     23   2      600.0      586.0      628.0     1.19e-06\nsynthetic/005     30   3      594.0      583.0      602.0     1.04e-06\nsynthetic/006     34   2      935.0      926.0      942.0     2.86e-06\nsynthetic/007     62  12     1033.0     1017.0     1044.0     2.86e-06\nsynthetic/008    146  27     1634.0     1544.0     1690.0     1.45e-05\nsynthetic/009     30   2      599.0      586.0      607.0     9.54e-07\nsynthetic/010     54   4     1037.0     1027.0     1046.0     5.01e-06\nsynthetic/011     93   3     1309.0     1190.0     1394.0     4.53e-06\nsynthetic/012     71   5     1357.0     1241.0     1382.0     2.62e-06\nsynthetic/013     64   2     1043.0     1030.0     1049.0     4.77e-07\nsynthetic/014     36   2      942.0      935.0      947.0     3.34e-06\nsynthetic/015     48   2      950.0      940.0      956.0     1.43e-06\nsynthetic/016    121   2     1513.0     1397.0     1667.0     1.97e-06\nsynthetic/017    164  33     1758.0     1721.0     1820.0     3.64e-06\nsynthetic/018    272  64     2592.0     2499.0     2650.0     3.34e-06\nsynthetic/019     66  13     1339.0     1212.0     1383.0     3.10e-06\nsynthetic/020    565   6     5403.0     5310.0     5429.0     2.38e-06\nsynthetic/021     42   3      950.0      940.0      975.0     4.05e-06\n# worst |dlogit| over all items: 1.45e-05",
+   "c_bench_wall_s": 1.7863114999999965,
+   "load_after": [
+    4.0,
+    2.17,
+    1.68
+   ]
+  },
+  "npu": {
+   "kind": "lib",
+   "engine": "npu",
+   "folder": "darwin-arm64-t8132",
+   "load_before": [
+    4.0,
+    2.17,
+    1.68
+   ],
+   "noload": [
+    {
+     "mode": "single",
+     "kind": "lib",
+     "engine": "npu",
+     "t_imports_ms": 100.69683299999998,
+     "open_ms": 534.283875,
+     "first_call_total_ms": 541.162375,
+     "first_decision_ms": 6.878500000000031,
+     "rest_ms": 0,
+     "elapsed_ms": 541.183791,
+     "n": 1,
+     "max_dlogit": 0.008309364318847656,
+     "ok": true,
+     "tier": "ane",
+     "t_child_total_ms": 641.8925409999999,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 718.8364579999984,
+     "load": [
+      4.0,
+      2.17,
+      1.68
+     ],
+     "item": "synthetic/004"
+    },
+    {
+     "mode": "single",
+     "kind": "lib",
+     "engine": "npu",
+     "t_imports_ms": 102.410375,
+     "open_ms": 500.30495800000006,
+     "first_call_total_ms": 507.30670900000007,
+     "first_decision_ms": 7.001751000000013,
+     "rest_ms": 0,
+     "elapsed_ms": 507.32854199999997,
+     "n": 1,
+     "max_dlogit": 0.008309364318847656,
+     "ok": true,
+     "tier": "ane",
+     "t_child_total_ms": 609.749208,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 687.3230409999991,
+     "load": [
+      4.0,
+      2.17,
+      1.68
+     ],
+     "item": "synthetic/004"
+    },
+    {
+     "mode": "single",
+     "kind": "lib",
+     "engine": "npu",
+     "t_imports_ms": 99.75120799999999,
+     "open_ms": 500.46425000000005,
+     "first_call_total_ms": 508.286083,
+     "first_decision_ms": 7.82183299999997,
+     "rest_ms": 0,
+     "elapsed_ms": 508.307375,
+     "n": 1,
+     "max_dlogit": 0.008309364318847656,
+     "ok": true,
+     "tier": "ane",
+     "t_child_total_ms": 608.070375,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 683.9168329999978,
+     "load": [
+      4.0,
+      2.17,
+      1.68
+     ],
+     "item": "synthetic/004"
+    },
+    {
+     "mode": "single",
+     "kind": "lib",
+     "engine": "npu",
+     "t_imports_ms": 99.529125,
+     "open_ms": 504.52200000000005,
+     "first_call_total_ms": 516.146125,
+     "first_decision_ms": 11.624124999999935,
+     "rest_ms": 0,
+     "elapsed_ms": 516.178625,
+     "n": 1,
+     "max_dlogit": 0.006720542907714844,
+     "ok": true,
+     "tier": "ane",
+     "t_child_total_ms": 615.719333,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 692.0672079999974,
+     "load": [
+      3.84,
+      2.16,
+      1.69
+     ],
+     "item": "synthetic/020"
+    },
+    {
+     "mode": "single",
+     "kind": "lib",
+     "engine": "npu",
+     "t_imports_ms": 102.678667,
+     "open_ms": 504.0969580000001,
+     "first_call_total_ms": 515.772208,
+     "first_decision_ms": 11.675249999999892,
+     "rest_ms": 0,
+     "elapsed_ms": 515.8009590000001,
+     "n": 1,
+     "max_dlogit": 0.006720542907714844,
+     "ok": true,
+     "tier": "ane",
+     "t_child_total_ms": 618.491958,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 696.4555419999954,
+     "load": [
+      3.84,
+      2.16,
+      1.69
+     ],
+     "item": "synthetic/020"
+    },
+    {
+     "mode": "single",
+     "kind": "lib",
+     "engine": "npu",
+     "t_imports_ms": 99.63887499999998,
+     "open_ms": 502.0773750000001,
+     "first_call_total_ms": 513.652583,
+     "first_decision_ms": 11.575207999999975,
+     "rest_ms": 0,
+     "elapsed_ms": 513.6815839999999,
+     "n": 1,
+     "max_dlogit": 0.006720542907714844,
+     "ok": true,
+     "tier": "ane",
+     "t_child_total_ms": 613.3315,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 689.4379590000028,
+     "load": [
+      3.84,
+      2.16,
+      1.69
+     ],
+     "item": "synthetic/020"
+    },
+    {
+     "mode": "many",
+     "kind": "lib",
+     "engine": "npu",
+     "t_imports_ms": 102.61187500000001,
+     "open_ms": 505.75087499999995,
+     "first_call_total_ms": 513.745042,
+     "first_decision_ms": 7.994167000000061,
+     "rest_ms": 20.076457999999796,
+     "elapsed_ms": 533.989959,
+     "n": 22,
+     "max_dlogit": 0.013411760330200195,
+     "ok": true,
+     "tier": "ane",
+     "t_child_total_ms": 636.613583,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 715.9278330000092,
+     "load": [
+      3.84,
+      2.16,
+      1.69
+     ],
+     "item": "all22"
+    },
+    {
+     "mode": "many",
+     "kind": "lib",
+     "engine": "npu",
+     "t_imports_ms": 104.55095799999998,
+     "open_ms": 512.295208,
+     "first_call_total_ms": 519.8288749999999,
+     "first_decision_ms": 7.533666999999923,
+     "rest_ms": 19.70029100000037,
+     "elapsed_ms": 539.635916,
+     "n": 22,
+     "max_dlogit": 0.013411760330200195,
+     "ok": true,
+     "tier": "ane",
+     "t_child_total_ms": 644.1997079999999,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 724.5279159999995,
+     "load": [
+      3.84,
+      2.16,
+      1.69
+     ],
+     "item": "all22"
+    }
+   ],
+   "preloaded": {
+    "mode": "preloaded",
+    "kind": "lib",
+    "engine": "npu",
+    "t_imports_ms": 101.76791700000001,
+    "preload": {
+     "open_ms": 513.735584,
+     "first_call_ms": 1.791915999999949,
+     "rss_mb_before": 31.5,
+     "rss_mb_after": 192.75
+    },
+    "tier": "ane",
+    "latency_us": {
+     "synthetic/004": {
+      "n": 200,
+      "median": 470.1664999999799,
+      "p90": 481.86220000003834,
+      "p99": 517.665499999933,
+      "min": 448.4579999999294,
+      "max": 806.0000000000845,
+      "mean": 472.9281449999989,
+      "L": 23,
+      "K": 2
+     },
+     "synthetic/012": {
+      "n": 200,
+      "median": 567.8124999999867,
+      "p90": 577.691699999927,
+      "p99": 619.2712499999262,
+      "min": 509.4170000000675,
+      "max": 723.6250000000055,
+      "mean": 568.8901850000034,
+      "L": 71,
+      "K": 5
+     },
+     "synthetic/018": {
+      "n": 200,
+      "median": 2624.1254999999073,
+      "p90": 2639.0919999999765,
+      "p99": 2658.316840000144,
+      "min": 2597.4159999999633,
+      "max": 2675.7079999999432,
+      "mean": 2624.9562549999887,
+      "L": 272,
+      "K": 64
+     },
+     "synthetic/020": {
+      "n": 200,
+      "median": 4966.833500000156,
+      "p90": 4999.799400000149,
+      "p99": 5013.169499999985,
+      "min": 4933.333999999956,
+      "max": 5015.3750000001555,
+      "mean": 4968.877090000002,
+      "L": 565,
+      "K": 6
+     }
+    },
+    "many": {
+     "passes": 150,
+     "decisions": 3300,
+     "elapsed_s": 3.0154161659999996,
+     "per_s": 1094.3763044082586,
+     "call_us": {
+      "n": 3300,
+      "median": 576.5630000000855,
+      "p90": 947.0086000002098,
+      "p99": 4967.709259999684,
+      "min": 425.45900000012796,
+      "max": 5205.249999999939,
+      "mean": 913.5815639393946
+     },
+     "mean_L": 108.54545454545455
+    },
+    "sustain": {
+     "item": "synthetic/012",
+     "L": 71,
+     "decisions": 3547,
+     "per_s": 1773.0137873156114
+    },
+    "max_dlogit": 0.013411760330200195,
+    "ok": true,
+    "tol": 0.05,
+    "stats": {
+     "tier": "ane",
+     "loads": 1,
+     "unloads": 0,
+     "calls": 7689
+    },
+    "cache": "asfound",
+    "incore": 1.0,
+    "process_wall_ms": 7542.403792000002,
+    "load": [
+     3.48,
+     2.14,
+     1.68
+    ]
+   },
+   "c_bench_latency": "# mayaz_open: 10.5 ms (read 70.7 MB f32, pack panels, tables, arena)\n# NPU: the ane tier; mayaz_npu_open 481.0 ms (fp16 weights, the compiled graph, every length loaded)\n# engine npu\nitem               L   K median \u00b5s    min \u00b5s    p90 \u00b5s  max|dlogit|\nsynthetic/000    149   4      836.0      827.0      841.0     4.06e-03\nsynthetic/001     84   4      504.0      494.0      511.0     5.43e-03\nsynthetic/002     81   2      504.0      483.0      511.0     1.04e-03\nsynthetic/003    153   5      836.0      831.0      842.0     7.33e-03\nsynthetic/004     23   2      410.0      398.0      415.0     8.31e-03\nsynthetic/005     30   3      404.0      397.0      411.0     1.39e-03\nsynthetic/006     34   2      424.0      413.0      431.0     1.26e-02\nsynthetic/007     62  12      438.0      418.0      443.0     1.34e-02\nsynthetic/008    146  27      825.0      811.0      832.0     1.17e-02\nsynthetic/009     30   2      401.0      392.0      407.0     1.18e-03\nsynthetic/010     54   4      430.0      418.0      436.0     6.14e-03\nsynthetic/011     93   3      491.0      481.0      496.0     7.82e-03\nsynthetic/012     71   5      484.0      468.0      489.0     6.25e-03\nsynthetic/013     64   2      434.0      417.0      442.0     3.06e-03\nsynthetic/014     36   2      424.0      394.0      437.0     2.26e-03\nsynthetic/015     48   2      430.0      412.0      436.0     7.64e-03\nsynthetic/016    121   2      628.0      613.0      640.0     6.67e-03\nsynthetic/017    164  33      840.0      825.0      845.0     6.48e-03\nsynthetic/018    272  64     2569.0     2533.0     2583.0     1.32e-02\nsynthetic/019     66  13      501.0      483.0      509.0     4.63e-03\nsynthetic/020    565   6     4867.0     4826.0     4895.0     6.72e-03\nsynthetic/021     42   3      437.0      419.0      449.0     3.03e-03\n# worst |dlogit| over all items: 1.34e-02",
+   "c_bench_wall_s": 1.4973384580000015,
+   "load_after": [
+    3.48,
+    2.14,
+    1.68
+   ]
+  },
+  "ref-ort-1t": {
+   "kind": "ref",
+   "engine": "1",
+   "folder": null,
+   "load_before": [
+    3.48,
+    2.14,
+    1.68
+   ],
+   "noload": [
+    {
+     "mode": "single",
+     "kind": "ref",
+     "engine": "1",
+     "t_imports_ms": 106.392417,
+     "ort": "1.19.2",
+     "open_ms": 60.144500000000015,
+     "first_decision_ms": 3.3892499999999828,
+     "first_call_total_ms": 63.53375,
+     "rest_ms": 0,
+     "elapsed_ms": 63.53375,
+     "n": 1,
+     "max_dlogit": 1.9073486328125e-06,
+     "ok": true,
+     "tier": "onnxruntime-cpu",
+     "t_child_total_ms": 169.958125,
+     "cache": "asfound",
+     "incore": 0.0,
+     "process_wall_ms": 244.16079099999877,
+     "load": [
+      3.48,
+      2.14,
+      1.68
+     ],
+     "item": "synthetic/004"
+    },
+    {
+     "mode": "single",
+     "kind": "ref",
+     "engine": "1",
+     "t_imports_ms": 105.926791,
+     "ort": "1.19.2",
+     "open_ms": 44.66941699999999,
+     "first_decision_ms": 3.155374999999988,
+     "first_call_total_ms": 47.824791999999974,
+     "rest_ms": 0,
+     "elapsed_ms": 47.824791999999974,
+     "n": 1,
+     "max_dlogit": 1.9073486328125e-06,
+     "ok": true,
+     "tier": "onnxruntime-cpu",
+     "t_child_total_ms": 153.781416,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 227.02587499999538,
+     "load": [
+      3.48,
+      2.14,
+      1.68
+     ],
+     "item": "synthetic/004"
+    },
+    {
+     "mode": "single",
+     "kind": "ref",
+     "engine": "1",
+     "t_imports_ms": 109.250917,
+     "ort": "1.19.2",
+     "open_ms": 45.07845799999999,
+     "first_decision_ms": 3.198292000000019,
+     "first_call_total_ms": 48.27675000000001,
+     "rest_ms": 0,
+     "elapsed_ms": 48.27675000000001,
+     "n": 1,
+     "max_dlogit": 1.9073486328125e-06,
+     "ok": true,
+     "tier": "onnxruntime-cpu",
+     "t_child_total_ms": 157.55841700000002,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 233.07700000000864,
+     "load": [
+      3.48,
+      2.14,
+      1.68
+     ],
+     "item": "synthetic/004"
+    },
+    {
+     "mode": "single",
+     "kind": "ref",
+     "engine": "1",
+     "t_imports_ms": 107.573041,
+     "ort": "1.19.2",
+     "open_ms": 45.014499999999984,
+     "first_decision_ms": 88.82916599999999,
+     "first_call_total_ms": 133.84366599999998,
+     "rest_ms": 0,
+     "elapsed_ms": 133.84366599999998,
+     "n": 1,
+     "max_dlogit": 1.1920928955078125e-06,
+     "ok": true,
+     "tier": "onnxruntime-cpu",
+     "t_child_total_ms": 241.452291,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 316.0543749999931,
+     "load": [
+      3.48,
+      2.14,
+      1.68
+     ],
+     "item": "synthetic/020"
+    },
+    {
+     "mode": "single",
+     "kind": "ref",
+     "engine": "1",
+     "t_imports_ms": 105.78987500000001,
+     "ort": "1.19.2",
+     "open_ms": 43.98945900000001,
+     "first_decision_ms": 88.06312499999999,
+     "first_call_total_ms": 132.052584,
+     "rest_ms": 0,
+     "elapsed_ms": 132.052584,
+     "n": 1,
+     "max_dlogit": 1.1920928955078125e-06,
+     "ok": true,
+     "tier": "onnxruntime-cpu",
+     "t_child_total_ms": 237.877916,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 311.04895800000065,
+     "load": [
+      3.48,
+      2.14,
+      1.68
+     ],
+     "item": "synthetic/020"
+    },
+    {
+     "mode": "single",
+     "kind": "ref",
+     "engine": "1",
+     "t_imports_ms": 107.19974999999998,
+     "ort": "1.19.2",
+     "open_ms": 45.11295899999998,
+     "first_decision_ms": 90.96816700000002,
+     "first_call_total_ms": 136.081126,
+     "rest_ms": 0,
+     "elapsed_ms": 136.081126,
+     "n": 1,
+     "max_dlogit": 1.1920928955078125e-06,
+     "ok": true,
+     "tier": "onnxruntime-cpu",
+     "t_child_total_ms": 243.31370800000002,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 317.04033300000845,
+     "load": [
+      3.48,
+      2.14,
+      1.68
+     ],
+     "item": "synthetic/020"
+    },
+    {
+     "mode": "many",
+     "kind": "ref",
+     "engine": "1",
+     "t_imports_ms": 107.20674999999999,
+     "ort": "1.19.2",
+     "open_ms": 44.933584000000025,
+     "first_decision_ms": 17.178750000000022,
+     "first_call_total_ms": 62.11233400000005,
+     "rest_ms": 277.3657479999998,
+     "elapsed_ms": 339.47808199999986,
+     "n": 22,
+     "max_dlogit": 6.4373016357421875e-06,
+     "ok": true,
+     "tier": "onnxruntime-cpu",
+     "t_child_total_ms": 446.878417,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 522.0171249999908,
+     "load": [
+      3.48,
+      2.14,
+      1.68
+     ],
+     "item": "all22"
+    },
+    {
+     "mode": "many",
+     "kind": "ref",
+     "engine": "1",
+     "t_imports_ms": 105.51412499999999,
+     "ort": "1.19.2",
+     "open_ms": 46.532458999999996,
+     "first_decision_ms": 17.229708999999982,
+     "first_call_total_ms": 63.762167999999974,
+     "rest_ms": 273.7097489999999,
+     "elapsed_ms": 337.4719169999999,
+     "n": 22,
+     "max_dlogit": 6.4373016357421875e-06,
+     "ok": true,
+     "tier": "onnxruntime-cpu",
+     "t_child_total_ms": 443.173375,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 516.8853750000011,
+     "load": [
+      3.48,
+      2.14,
+      1.68
+     ],
+     "item": "all22"
+    }
+   ],
+   "preloaded": {
+    "mode": "preloaded",
+    "kind": "ref",
+    "engine": "1",
+    "t_imports_ms": 108.79999999999998,
+    "ort": "1.19.2",
+    "preload": {
+     "open_ms": 45.237416,
+     "first_call_ms": 17.15770800000002
+    },
+    "tier": "onnxruntime-cpu",
+    "latency_us": {
+     "synthetic/004": {
+      "n": 200,
+      "median": 2647.333499999988,
+      "p90": 2684.071199999996,
+      "p99": 2802.482420000001,
+      "min": 2502.6660000000425,
+      "max": 2816.3749999999823,
+      "mean": 2647.074600000003,
+      "L": 23,
+      "K": 2
+     },
+     "synthetic/012": {
+      "n": 195,
+      "median": 7613.250000000126,
+      "p90": 7657.524999999987,
+      "p99": 7671.7105200001615,
+      "min": 7183.082999999923,
+      "max": 7676.000000000016,
+      "mean": 7598.169841025648,
+      "L": 71,
+      "K": 5
+     },
+     "synthetic/018": {
+      "n": 45,
+      "median": 33372.79100000012,
+      "p90": 33673.76699999997,
+      "p99": 34230.62204000017,
+      "min": 32758.08400000013,
+      "max": 34375.584000000184,
+      "mean": 33417.454755555555,
+      "L": 272,
+      "K": 64
+     },
+     "synthetic/020": {
+      "n": 17,
+      "median": 87217.37499999983,
+      "p90": 87787.32499999985,
+      "p99": 87836.83028000002,
+      "min": 86496.91699999984,
+      "max": 87845.9170000001,
+      "mean": 87213.70347058814,
+      "L": 565,
+      "K": 6
+     }
+    },
+    "many": {
+     "passes": 11,
+     "decisions": 242,
+     "elapsed_s": 3.1875857079999994,
+     "per_s": 75.91952724365774,
+     "call_us": {
+      "n": 242,
+      "median": 7253.687500000438,
+      "p90": 18504.257699999638,
+      "p99": 87767.78533999983,
+      "min": 2660.4999999992883,
+      "max": 88148.62500000054,
+      "mean": 13171.382900826422
+     },
+     "mean_L": 108.54545454545455
+    },
+    "sustain": {
+     "item": "synthetic/012",
+     "L": 71,
+     "decisions": 263,
+     "per_s": 131.29227920276625
+    },
+    "max_dlogit": 6.4373016357421875e-06,
+    "ok": true,
+    "tol": 0.0001,
+    "cache": "asfound",
+    "incore": 1.0,
+    "process_wall_ms": 11143.024458,
+    "load": [
+     3.09,
+     2.12,
+     1.68
+    ]
+   },
+   "load_after": [
+    3.09,
+    2.12,
+    1.68
+   ]
+  },
+  "ref-ort-4t": {
+   "kind": "ref",
+   "engine": "4",
+   "folder": null,
+   "load_before": [
+    3.09,
+    2.12,
+    1.68
+   ],
+   "noload": [
+    {
+     "mode": "single",
+     "kind": "ref",
+     "engine": "4",
+     "t_imports_ms": 107.367875,
+     "ort": "1.19.2",
+     "open_ms": 44.94541700000001,
+     "first_decision_ms": 1.7372499999999957,
+     "first_call_total_ms": 46.68266700000001,
+     "rest_ms": 0,
+     "elapsed_ms": 46.68266700000001,
+     "n": 1,
+     "max_dlogit": 1.9073486328125e-06,
+     "ok": true,
+     "tier": "onnxruntime-cpu",
+     "t_child_total_ms": 154.08129200000002,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 228.61145800000315,
+     "load": [
+      3.09,
+      2.12,
+      1.68
+     ],
+     "item": "synthetic/004"
+    },
+    {
+     "mode": "single",
+     "kind": "ref",
+     "engine": "4",
+     "t_imports_ms": 108.26129100000001,
+     "ort": "1.19.2",
+     "open_ms": 45.28041600000002,
+     "first_decision_ms": 1.7411659999999884,
+     "first_call_total_ms": 47.021582,
+     "rest_ms": 0,
+     "elapsed_ms": 47.021582,
+     "n": 1,
+     "max_dlogit": 1.9073486328125e-06,
+     "ok": true,
+     "tier": "onnxruntime-cpu",
+     "t_child_total_ms": 155.31116600000001,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 230.40116599999294,
+     "load": [
+      3.09,
+      2.12,
+      1.68
+     ],
+     "item": "synthetic/004"
+    },
+    {
+     "mode": "single",
+     "kind": "ref",
+     "engine": "4",
+     "t_imports_ms": 105.913125,
+     "ort": "1.19.2",
+     "open_ms": 44.56791599999998,
+     "first_decision_ms": 1.7136660000000026,
+     "first_call_total_ms": 46.281581999999986,
+     "rest_ms": 0,
+     "elapsed_ms": 46.281581999999986,
+     "n": 1,
+     "max_dlogit": 1.9073486328125e-06,
+     "ok": true,
+     "tier": "onnxruntime-cpu",
+     "t_child_total_ms": 152.223625,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 225.71800000000053,
+     "load": [
+      3.09,
+      2.12,
+      1.68
+     ],
+     "item": "synthetic/004"
+    },
+    {
+     "mode": "single",
+     "kind": "ref",
+     "engine": "4",
+     "t_imports_ms": 106.19474999999997,
+     "ort": "1.19.2",
+     "open_ms": 44.75716700000002,
+     "first_decision_ms": 33.06562499999999,
+     "first_call_total_ms": 77.822792,
+     "rest_ms": 0,
+     "elapsed_ms": 77.822792,
+     "n": 1,
+     "max_dlogit": 1.1920928955078125e-06,
+     "ok": true,
+     "tier": "onnxruntime-cpu",
+     "t_child_total_ms": 184.053417,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 258.61879200000715,
+     "load": [
+      3.09,
+      2.12,
+      1.68
+     ],
+     "item": "synthetic/020"
+    },
+    {
+     "mode": "single",
+     "kind": "ref",
+     "engine": "4",
+     "t_imports_ms": 108.29170799999999,
+     "ort": "1.19.2",
+     "open_ms": 44.994666999999986,
+     "first_decision_ms": 32.86212499999999,
+     "first_call_total_ms": 77.85679199999998,
+     "rest_ms": 0,
+     "elapsed_ms": 77.85679199999998,
+     "n": 1,
+     "max_dlogit": 1.1920928955078125e-06,
+     "ok": true,
+     "tier": "onnxruntime-cpu",
+     "t_child_total_ms": 186.185375,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 263.5540839999919,
+     "load": [
+      3.09,
+      2.12,
+      1.68
+     ],
+     "item": "synthetic/020"
+    },
+    {
+     "mode": "single",
+     "kind": "ref",
+     "engine": "4",
+     "t_imports_ms": 109.17175000000002,
+     "ort": "1.19.2",
+     "open_ms": 45.645583000000016,
+     "first_decision_ms": 33.10370800000001,
+     "first_call_total_ms": 78.74929100000003,
+     "rest_ms": 0,
+     "elapsed_ms": 78.74929100000003,
+     "n": 1,
+     "max_dlogit": 1.1920928955078125e-06,
+     "ok": true,
+     "tier": "onnxruntime-cpu",
+     "t_child_total_ms": 187.956042,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 264.87758399997574,
+     "load": [
+      3.09,
+      2.12,
+      1.68
+     ],
+     "item": "synthetic/020"
+    },
+    {
+     "mode": "many",
+     "kind": "ref",
+     "engine": "4",
+     "t_imports_ms": 106.33575,
+     "ort": "1.19.2",
+     "open_ms": 44.118709,
+     "first_decision_ms": 6.6127919999999785,
+     "first_call_total_ms": 50.73150099999998,
+     "rest_ms": 105.24608100000007,
+     "elapsed_ms": 155.97758200000007,
+     "n": 22,
+     "max_dlogit": 6.4373016357421875e-06,
+     "ok": true,
+     "tier": "onnxruntime-cpu",
+     "t_child_total_ms": 262.479042,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 339.1240420000088,
+     "load": [
+      3.09,
+      2.12,
+      1.68
+     ],
+     "item": "all22"
+    },
+    {
+     "mode": "many",
+     "kind": "ref",
+     "engine": "4",
+     "t_imports_ms": 111.077875,
+     "ort": "1.19.2",
+     "open_ms": 45.456499999999984,
+     "first_decision_ms": 6.570083000000004,
+     "first_call_total_ms": 52.02658299999999,
+     "rest_ms": 103.09808500000015,
+     "elapsed_ms": 155.12466800000016,
+     "n": 22,
+     "max_dlogit": 6.4373016357421875e-06,
+     "ok": true,
+     "tier": "onnxruntime-cpu",
+     "t_child_total_ms": 266.359125,
+     "cache": "asfound",
+     "incore": 1.0,
+     "process_wall_ms": 344.5951670000227,
+     "load": [
+      3.09,
+      2.12,
+      1.68
+     ],
+     "item": "all22"
+    }
+   ],
+   "preloaded": {
+    "mode": "preloaded",
+    "kind": "ref",
+    "engine": "4",
+    "t_imports_ms": 109.851375,
+    "ort": "1.19.2",
+    "preload": {
+     "open_ms": 45.38266699999999,
+     "first_call_ms": 6.596624999999995
+    },
+    "tier": "onnxruntime-cpu",
+    "latency_us": {
+     "synthetic/004": {
+      "n": 200,
+      "median": 1089.146499999999,
+      "p90": 1111.1667000000436,
+      "p99": 1120.8866700000208,
+      "min": 1066.0829999999955,
+      "max": 1125.3340000000333,
+      "mean": 1091.029334999998,
+      "L": 23,
+      "K": 2
+     },
+     "synthetic/012": {
+      "n": 200,
+      "median": 2761.749999999952,
+      "p90": 2779.2378000000895,
+      "p99": 2868.6675900000355,
+      "min": 2749.458000000038,
+      "max": 2885.6250000000027,
+      "mean": 2766.725840000003,
+      "L": 71,
+      "K": 5
+     },
+     "synthetic/018": {
+      "n": 125,
+      "median": 11779.957999999979,
+      "p90": 11853.28339999998,
+      "p99": 12144.741920000053,
+      "min": 11724.540999999977,
+      "max": 13658.457999999873,
+      "mean": 11810.411648000007,
+      "L": 272,
+      "K": 64
+     },
+     "synthetic/020": {
+      "n": 48,
+      "median": 30425.020999999884,
+      "p90": 30480.937600000103,
+      "p99": 30932.928749999763,
+      "min": 30364.54099999997,
+      "max": 31034.624999999316,
+      "mean": 30448.750062499956,
+      "L": 565,
+      "K": 6
+     }
+    },
+    "many": {
+     "passes": 29,
+     "decisions": 638,
+     "elapsed_s": 3.071013959,
+     "per_s": 207.7489742859225,
+     "call_us": {
+      "n": 638,
+      "median": 2814.395999999775,
+      "p90": 6559.421099999874,
+      "p99": 30750.655540000116,
+      "min": 1138.9590000003836,
+      "max": 32821.79099999993,
+      "mean": 4813.083221003119
+     },
+     "mean_L": 108.54545454545455
+    },
+    "sustain": {
+     "item": "synthetic/012",
+     "L": 71,
+     "decisions": 724,
+     "per_s": 361.64547442085683
+    },
+    "max_dlogit": 6.4373016357421875e-06,
+    "ok": true,
+    "tol": 0.0001,
+    "cache": "asfound",
+    "incore": 1.0,
+    "process_wall_ms": 9297.373874999977,
+    "load": [
+     3.38,
+     2.21,
+     1.72
+    ]
+   },
+   "load_after": [
+    3.38,
+    2.21,
+    1.72
+   ]
+  }
+ },
+ "unavailable": {
+  "batch": "no batched entry point: decide takes one row (its K options side by side); many = sequential calls"
+ },
+ "platforms": {
+  "darwin-arm64-t8132": "matches; self-test ok; gpu: metal; npu: ane",
+  "darwin-arm64": "matches; self-test ok; gpu: metal; npu: none",
+  "linux-aarch64-cpu-t8103": "does not match this host",
+  "linux-aarch64-t8103": "does not match this host",
+  "linux-aarch64": "does not match this host",
+  "linux-x86_64-x86_64_v3": "does not match this host",
+  "linux-x86_64": "does not match this host"
+ },
+ "folders": {
+  "darwin-arm64": "unit=80aa83aa416a3615\nbinding=gemm=c99 ln=c99 rope=c99 softmax=c99 colscale=c99 geglu=c99 expneg=c99 gelu=c99 embed=c99 rope_gather=c99 bias=c99 pool=c99 bilin=c99 decide=c99 decide_gpu=metal decide_auto=metal",
+  "darwin-arm64-t8132": "unit=daee8ddce17e190c\nbinding=gemm=t8132 ln=t8132 rope=t8132 softmax=t8132 colscale=t8132 geglu=t8132 expneg=t8132 gelu=t8132 embed=c99 rope_gather=c99 bias=t8132 pool=c99 bilin=c99 decide=c99 decide_gpu=metal decide_npu=ane decide_auto=metal"
+ },
+ "parallel": {
+  "path": "native-cpu",
+  "processes": 4,
+  "item": "synthetic/012",
+  "decisions": 4292,
+  "per_s": 1429.6661206302667,
+  "load": [
+   3.43,
+   2.24,
+   1.73
+  ]
+ },
+ "load_end": [
+  3.43,
+  2.24,
+  1.73
+ ]
+}
