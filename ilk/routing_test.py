@@ -6,8 +6,9 @@ names, and wrong routes refuse instead of running somewhere else.
 
 For each published folder under PKG/bin/ that matches this host (or each FOLDER named), in a scratch copy:
 
-  legacy    the folder as published (a PLATFORM file): the runner and mayaz_ctypes still read it, and today's bench
-            refuses it with the migration step.
+  legacy    a folder published before platform.toml (a PLATFORM file): the runner and mayaz_ctypes still read it,
+            and today's bench refuses it with the migration step. A folder `ilk build` published with its manifest
+            skips this stage and is tested as it is under manifest.
   manifest  the folder as `ilk build` now publishes it: its manifest from `ilk migrate`'s derivation, device
             libraries under their new names (lib<NAME>_<tier>.<gpu|npu>), today's bench, no PLATFORM. Then, per
             engine, the consumers: the runner (`bin/<NAME> routes`), bench (`bench route E`, `bench selftest E`, which
@@ -150,32 +151,39 @@ def run(prog, legacy: Path, scratch: Path):
     runner = pkg / "bin" / prog.name
     env = {"MAYAZ_DATA": str(PROTO / "golden"), "XDG_CACHE_HOME": str(scratch / "cache")}
 
-    # legacy: as published
-    old = pkg / "bin" / legacy.name
-    shutil.copytree(legacy, old)
-    rows = runner_routes(runner, old, env)
-    want = ilk.migrate_folder(prog, old, set())["engine"]
-    check(set(rows) == set(want) and all(rows[e]["tier"] == r["tier"] and rows[e]["lib"] == r["lib"] for e, r in want.items()),
-          "legacy: the runner reads PLATFORM: the engines and tiers of its binding", f"{rows} vs {want}")
-    rc, out, err = py(f"d = mz.Path({str(old)!r}); print(' '.join(e + '=' + mz.route(d, e).tier for e in mz.engines(d)))", env)
-    check(rc == 0 and out.split() == [f"{e}={r['tier']}" for e, r in want.items()], "legacy: mayaz_ctypes reads PLATFORM", out + err)
-    probe = scratch / "probe-legacy"
-    shutil.copytree(legacy, probe)
-    build_bench(prog, probe)
-    rc, out, err = sh([probe / "bench", "route", "cpu"], env=env)
-    check(rc == 2 and re.search(r"ilk(/ilk\.py)? migrate", err) is not None, "legacy: today's bench refuses a folder without platform.toml, naming the migration", err)
+    # legacy: as published, when it was published before platform.toml (today's `ilk build` writes the manifest)
+    published = (legacy / ilk.MANIFEST).is_file()
+    if not published:
+        old = pkg / "bin" / legacy.name
+        shutil.copytree(legacy, old)
+        rows = runner_routes(runner, old, env)
+        want = ilk.migrate_folder(prog, old, set())["engine"]
+        check(set(rows) == set(want) and all(rows[e]["tier"] == r["tier"] and rows[e]["lib"] == r["lib"] for e, r in want.items()),
+              "legacy: the runner reads PLATFORM: the engines and tiers of its binding", f"{rows} vs {want}")
+        rc, out, err = py(f"d = mz.Path({str(old)!r}); print(' '.join(e + '=' + mz.route(d, e).tier for e in mz.engines(d)))", env)
+        check(rc == 0 and out.split() == [f"{e}={r['tier']}" for e, r in want.items()], "legacy: mayaz_ctypes reads PLATFORM", out + err)
+        probe = scratch / "probe-legacy"
+        shutil.copytree(legacy, probe)
+        build_bench(prog, probe)
+        rc, out, err = sh([probe / "bench", "route", "cpu"], env=env)
+        check(rc == 2 and re.search(r"ilk(/ilk\.py)? migrate", err) is not None, "legacy: today's bench refuses a folder without platform.toml, naming the migration", err)
 
-    # manifest: the folder as published from now on
+    # manifest: the folder as published from now on (a published one as it is; a legacy one as `build` would write it)
     new = pkg / "bin" / (legacy.name + ".new")
-    rec = new_style(prog, legacy, new)
-    shutil.rmtree(old)
+    if published:
+        shutil.copytree(legacy, new)
+        want_id = ilk.read_manifest(legacy)["id"]
+    else:
+        new_style(prog, legacy, new)
+        shutil.rmtree(old)
+        want_id = legacy.name
     parsed = ilk.toml_loads((new / ilk.MANIFEST).read_text())
     try:
         import tomllib
         check(tomllib.loads((new / ilk.MANIFEST).read_text()) == parsed, "manifest: tomllib reads it as the subset reader does")
     except ImportError:
         print("  note this Python has no tomllib (3.11+): the subset reader alone was used")
-    check(parsed["id"] == legacy.name and parsed["host"]["os"] and parsed["sha256"], "manifest: id, host and file hashes round-trip")
+    check(parsed["id"] == want_id and parsed["host"]["os"] and parsed["sha256"], "manifest: id, host and file hashes round-trip")
     exp = expect(prog, parsed)
     check(all(parsed["engine"][e][k] == v for e, x in exp.items() for k, v in x.items()),
           "manifest: every route agrees with the binding and the spec's driver signatures", f"{parsed['engine']} vs {exp}")
