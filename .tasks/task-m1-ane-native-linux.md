@@ -1,7 +1,7 @@
 ---
 id: task-m1-ane-native-linux
 level: low
-status: in-progress
+status: done
 blocked_by: []
 ---
 
@@ -36,3 +36,22 @@ Done when:
   license allows; keep the rest in a gitignored location with a fetch recipe.
 - A short report records what exists, what was reused, the commands, versions
   and results, and what the next step toward an ILK tier would be.
+
+## Evidence (2026-12-06, gold)
+
+- Proof mark: `proto/ane/run.sh --seeds 20261206 7 1 --repeat 10` → `PROOF MARK: PASS`.
+  `relu(a*b + c)` on 64 fp16 lanes, compiled from `proto/ane/fmarelu.mil` by the
+  packaged `mil-hwxc` 0.1.0-1 (sha256-verified extract, not installed) into three
+  H13 ANEC programs, run by `omarchy-ane-run` 0.5.14 on `/dev/accel/accel0`
+  (in-tree `ane.ko`). Each seed: 64/64 lanes bit-exact vs an exact ties-away
+  fp16 reference, intermediates bit-exact, padding zero; 26/27/27 lanes differ
+  from the IEEE ties-to-even result a CPU/GPU fallback would produce; driver
+  `ane_stats` jobs +30 (expected 30), busy_ns ≈ +0.85 ms; 30 traced
+  `DRM_IOCTL_ANE_SUBMIT` (LD_PRELOAD tracer) all rc 0; `wedged 0`; median
+  exec 0.05–0.07 ms per program. Record: `proto/ane/evidence/2026-12-06-gold-proofmark.json`.
+- `omarchy-ane-check --smoke` afterwards: ready, add-fixture 20/20 bit-exact.
+- References: `proto/refs/ane/` + `SOURCES.md` (sources, revisions, licenses);
+  `proto/ane/fetch.sh` refetches clones into gitignored `repos/ane/`.
+- Report: `proto/ane/README.md`; note `proto/notes/2026-12-06-m1-ane-native-linux.md`.
+- Left for the user (optional, non-blocking): `omarchy-ane-dkms` removal and
+  `mil-hwx-compiler` install, in `blocked-by-user/needs-attention-2026-12-06.md`.

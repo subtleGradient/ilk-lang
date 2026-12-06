@@ -21,3 +21,15 @@ Blocker ID: `task-needs-attention-2026-12-06`
   research artifact. The pilot itself is finished, so this does not block the task.
 - [ ] `task-mayaz-omnik-support`: Bring `omnik` back online (Tailscale showed it
   offline all session; ssh timed out). The remaining commands are in the task.
+- [ ] `task-m1-ane-native-linux` (optional, not blocking): `omarchy-ane-dkms`
+  0.5.14 is installed although `omarchy-ane-check` says not to install it on an
+  in-tree kernel. It is harmless today (`dkms status`: `added`, not built; no
+  `updates/` module; the running `ane.ko` is the in-tree one). Decide whether to
+  `sudo pacman -R omarchy-ane-dkms` (that also removes nothing else; `omarchy-ane`
+  stays as it was installed as a dependency, so mark it explicit first:
+  `sudo pacman -D --asexplicit omarchy-ane`). Not done by the agent.
+- [ ] `task-m1-ane-native-linux` (optional, not blocking): `mil-hwx-compiler`
+  0.1.0-1 is in the omarchy repo but not installed. The proof mark uses a
+  sha256-verified extract under `repos/ane/pkg/` instead. To use the system copy:
+  `omarchy pkg add mil-hwx-compiler` (then `proto/ane/run.sh` picks up
+  `/usr/bin/mil-hwxc`).
