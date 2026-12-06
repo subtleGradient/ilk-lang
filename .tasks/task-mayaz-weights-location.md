@@ -1,7 +1,7 @@
 ---
 id: task-mayaz-weights-location
 level: low
-status: in-progress
+status: done
 blocked_by: []
 ---
 
@@ -77,3 +77,16 @@ Document the overrides and search order.
   - Remaining, from the repo root on each platform, with the NumPy environment:
     `proto/.venv-ref/bin/python ilk/ilk.py check proto/mayaz.ilk && proto/.venv-ref/bin/python ilk/ilk.py build proto/mayaz.ilk`.
     Then mark this task done.
+
+## Re-check on cake and tosh (2026-12-06, branch `lane/recheck-remote`)
+
+Evidence: [the re-check log](../log/2026/12/2026-12-05-1457-phase-2-assembly-golf-2127-prototype/2026-12-06-0346-recheck-cake-tosh-after-share-extract-opus-5.5.md). In short:
+- cake (M4, macOS, through `nix run .#ilk`): common 16 and mayaz 39 PASS, cap 9/9.
+- tosh (i7-7700K + GTX 1080): common 15 and mayaz 34 PASS, cap 5/5 x86_64_v3.
+- Published: `macos-arm64-apple-amx-neon`, `macos-arm64-generic`, `linux-x86_64-x86-64-v3` and `linux-x86_64-generic`.
+- routing_test: 0 failed on cake, tosh and gold.
+- The chip-tier and pre-manifest folders are removed, except gold's legacy `linux-aarch64`.
+
+**Done.** The full check and build ran on every host. Every published folder except gold's legacy
+`linux-aarch64` has a `bench` built from today's `bench.c`. On cake and tosh, `MAYAZ_WEIGHTS=<copy in /tmp>
+bin/mayaz golden cpu` opened the copy and gave the same worst \|dlogit\|. A missing file names the fix.

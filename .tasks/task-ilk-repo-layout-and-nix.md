@@ -85,3 +85,18 @@ Verified on cake (macOS 27, M4, Nix 2.30), a fresh clone of this branch (clean t
 - Full `check` + `build` through the Nix `ilk` on gold, cake and tosh (skipped here by the lane's speed rule; the
   ledger is stale anyway). The Nix Python (3.14, numpy/scipy from nixpkgs) differs from `.venv-ref` (3.12), so
   exhaustive memo keys differ; cell hashes do not depend on the Python.
+
+## Re-check on cake and tosh (2026-12-06, branch `lane/recheck-remote`)
+
+Evidence: [the re-check log](../log/2026/12/2026-12-05-1457-phase-2-assembly-golf-2127-prototype/2026-12-06-0346-recheck-cake-tosh-after-share-extract-opus-5.5.md). In short:
+- cake (M4, macOS, through `nix run .#ilk`): common 16 and mayaz 39 PASS, cap 9/9.
+- tosh (i7-7700K + GTX 1080): common 15 and mayaz 34 PASS, cap 5/5 x86_64_v3.
+- Published: `macos-arm64-apple-amx-neon`, `macos-arm64-generic`, `linux-x86_64-x86-64-v3` and `linux-x86_64-generic`.
+- routing_test: 0 failed on cake, tosh and gold.
+- The chip-tier and pre-manifest folders are removed, except gold's legacy `linux-aarch64`.
+
+**Still in progress; one gap left: Linux Nix.** The full `check` and `build` through the Nix `ilk` now pass on
+cake (Python 3.14 from nixpkgs). Gold and tosh ran the same check and build with `proto/.venv-ref`, because
+neither has Nix. Scratch, evidence and binaries went to the clone (`proto/build`, `proto/ledger.json`,
+`proto/mayaz.ilk/bin`), not to the store. Still needed: a Linux host with Nix, or approval to install it there,
+for `nix run .#ilk` and `nix profile install`.

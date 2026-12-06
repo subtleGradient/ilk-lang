@@ -1,7 +1,7 @@
 ---
 id: task-ilk-readable-platform-folders
 level: low
-status: in-progress
+status: done
 blocked_by: []
 ---
 
@@ -85,3 +85,18 @@ without rebuilding (dry run: `--dry-run`). Its device libraries keep their old n
 Leftover `linux-aarch64-cpu-t8103` becomes `linux-aarch64-apple-m1-cpu`; delete it if it is no longer wanted.
 Also refresh the live examples in `impl/*/README.md` (`libmayaz_agx.so` becomes `libmayaz_agx.gpu.so`) once
 inert docs leave the unit hash.
+
+## Re-check on cake and tosh (2026-12-06, branch `lane/recheck-remote`)
+
+Evidence: [the re-check log](../log/2026/12/2026-12-05-1457-phase-2-assembly-golf-2127-prototype/2026-12-06-0346-recheck-cake-tosh-after-share-extract-opus-5.5.md). In short:
+- cake (M4, macOS, through `nix run .#ilk`): common 16 and mayaz 39 PASS, cap 9/9.
+- tosh (i7-7700K + GTX 1080): common 15 and mayaz 34 PASS, cap 5/5 x86_64_v3.
+- Published: `macos-arm64-apple-amx-neon`, `macos-arm64-generic`, `linux-x86_64-x86-64-v3` and `linux-x86_64-generic`.
+- routing_test: 0 failed on cake, tosh and gold.
+- The chip-tier and pre-manifest folders are removed, except gold's legacy `linux-aarch64`.
+
+**Done.** `ilk build` publishes the readable names on all three hosts. The runner lists and picks them, and the
+generic folders match and self-test as the fallback. Old ids keep a path: the legacy `linux-aarch64` folder
+(`PLATFORM`) is still read, and `ilk migrate` remains. The ledger units match each manifest's id. The one leftover
+is gold's `linux-aarch64`. `ilk check --target c99` then `build --target c99` on gold replaces it with
+`linux-aarch64-generic`.

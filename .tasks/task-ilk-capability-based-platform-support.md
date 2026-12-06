@@ -1,7 +1,7 @@
 ---
 id: task-ilk-capability-based-platform-support
 level: low
-status: in-progress
+status: done
 blocked_by: []
 ---
 
@@ -152,3 +152,20 @@ Then remove `bin/linux-aarch64-t8103`, `bin/linux-aarch64-cpu-t8103` and `bin/da
 names). `build` removes only same-id folders, and the ids changed. After that, old `MAYAZ_PLATFORM=…-t8103` values
 no longer resolve; use the folder name or the new id. Leave the M2, M3, Pro/Max/Ultra parts and AArch64 boards
 untested until an ILK check runs on them.
+
+## Re-check on cake and tosh (2026-12-06, branch `lane/recheck-remote`)
+
+Evidence: [the re-check log](../log/2026/12/2026-12-05-1457-phase-2-assembly-golf-2127-prototype/2026-12-06-0346-recheck-cake-tosh-after-share-extract-opus-5.5.md). In short:
+- cake (M4, macOS, through `nix run .#ilk`): common 16 and mayaz 39 PASS, cap 9/9.
+- tosh (i7-7700K + GTX 1080): common 15 and mayaz 34 PASS, cap 5/5 x86_64_v3.
+- Published: `macos-arm64-apple-amx-neon`, `macos-arm64-generic`, `linux-x86_64-x86-64-v3` and `linux-x86_64-generic`.
+- routing_test: 0 failed on cake, tosh and gold.
+- The chip-tier and pre-manifest folders are removed, except gold's legacy `linux-aarch64`.
+
+**Done.** The shared `aarch64` and `aarch64_amx` tiers are checked on hardware on two devices:
+- gold: M1, Linux
+- cake: M4, macOS, now including the exhaustive expneg and gelu sweeps (1.9 ulp and 110.7 ulp, 0 NaN)
+
+Both are published from the same sources. The chip-tier folders (`linux-aarch64-t8103`, `linux-aarch64-cpu-t8103`,
+`darwin-arm64-t8132`) are removed. The C99 fallback is the generic folder on each host. Untested devices stay as
+listed under *Expected compatible*.
