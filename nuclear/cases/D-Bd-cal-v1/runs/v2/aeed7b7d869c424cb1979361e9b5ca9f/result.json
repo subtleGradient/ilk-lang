@@ -1,0 +1,98 @@
+{
+  "attempt": "aeed7b7d869c424cb1979361e9b5ca9f",
+  "complete": true,
+  "gaps": [],
+  "gas": {
+    "cap": 100000000,
+    "cap_certified": null,
+    "fit": "not applicable",
+    "per_completed_evaluation": {
+      "forward/cold": {
+        "band_words_copied": 57594,
+        "spectral_bounds": {
+          "add": 19199,
+          "comparisons": 38396,
+          "sub": 19199
+        }
+      },
+      "forward/warm1": {
+        "band_words_copied": 57594,
+        "spectral_bounds": {
+          "add": 19199,
+          "comparisons": 38396,
+          "sub": 19199
+        }
+      },
+      "forward/warm2": {
+        "band_words_copied": 57594,
+        "spectral_bounds": {
+          "add": 19199,
+          "comparisons": 38396,
+          "sub": 19199
+        }
+      },
+      "forward/warm3": {
+        "band_words_copied": 57594,
+        "spectral_bounds": {
+          "add": 19199,
+          "comparisons": 38396,
+          "sub": 19199
+        }
+      }
+    },
+    "reason": "No full primitive meter for setup, scalar rotations, selection or library internals.",
+    "total": null,
+    "verification": "separate"
+  },
+  "host": "cake",
+  "identity_ok": true,
+  "local_verification": {
+    "B_MeV": "1125899906843017/1125899906842624",
+    "E_MeV": -1.000000000000349,
+    "E_hex": "-0x1.0000000000624p+0",
+    "b_a_MeV": "0",
+    "b_s_MeV": "18014399/4503599627370496",
+    "independent_energy_ok": true,
+    "sign": "bound"
+  },
+  "method": "P",
+  "plan": "2d17aa1b6f45640b4c91f92d407164e495ff3699b97aa87b5883d244de8c6e22",
+  "seal": null,
+  "stages": {
+    "forward": {
+      "elapsed_s": 0.0620005420059897,
+      "peak_rss_bytes": 24051712,
+      "rc": 0,
+      "signal": null,
+      "timed_out": false
+    },
+    "identity": {
+      "elapsed_s": 0.8874909579899395,
+      "peak_rss_bytes": 119488512,
+      "rc": 0,
+      "signal": null,
+      "timed_out": false
+    },
+    "prepare": {
+      "elapsed_s": 0.06319737499870826,
+      "peak_rss_bytes": 26083328,
+      "rc": 0,
+      "signal": null,
+      "timed_out": false
+    },
+    "verify": {
+      "elapsed_s": 0.1516782079997938,
+      "peak_rss_bytes": 6291456,
+      "rc": 0,
+      "signal": null,
+      "timed_out": false
+    },
+    "watchdog": {
+      "elapsed_s": 0.15147120799520053,
+      "peak_rss_bytes": 14909440,
+      "rc": -9,
+      "signal": 9,
+      "timed_out": true
+    }
+  }
+}

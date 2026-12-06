@@ -1,0 +1,49 @@
++ set -eu -o pipefail
++ [[ 1 == 1 ]]
+++ uname -sm
++ [[ Darwin arm64 == \D\a\r\w\i\n\ \a\r\m\6\4 ]]
++++ dirname /Users/lila/ilk-lanes/dbd-aeed7b7d869c424cb1979361e9b5ca9f/nuclear/cases/D-Bd-cal-v1/header-bootstrap/build-cake.sh
+++ cd /Users/lila/ilk-lanes/dbd-aeed7b7d869c424cb1979361e9b5ca9f/nuclear/cases/D-Bd-cal-v1/header-bootstrap/..
+++ pwd
++ case_dir=/Users/lila/ilk-lanes/dbd-aeed7b7d869c424cb1979361e9b5ca9f/nuclear/cases/D-Bd-cal-v1
++ mpfr=/nix/store/scd8wybixid48wgj4wmry0m8n2lckh3l-mpfr-4.2.2
++ gmp=/nix/store/lqvnlskh76m97xz81fz4mxh0ajcbhiqv-gmp-with-cxx-6.3.0
++ mpfr_dev=/nix/store/kdi9q602pw91xw6kqr1bb2a19cysx449-mpfr-4.2.2-dev
++ gmp_dev=/nix/store/6yynffqby3ldiks7rbaki0l6myxvnb1k-gmp-with-cxx-6.3.0-dev
++ mpfr_lib=/nix/store/scd8wybixid48wgj4wmry0m8n2lckh3l-mpfr-4.2.2/lib/libmpfr.6.dylib
++ gmp_lib=/nix/store/lqvnlskh76m97xz81fz4mxh0ajcbhiqv-gmp-with-cxx-6.3.0/lib/libgmp.10.dylib
++ [[ -r /nix/store/scd8wybixid48wgj4wmry0m8n2lckh3l-mpfr-4.2.2/lib/libmpfr.6.dylib ]]
++ [[ -r /nix/store/lqvnlskh76m97xz81fz4mxh0ajcbhiqv-gmp-with-cxx-6.3.0/lib/libgmp.10.dylib ]]
++ /usr/bin/otool -L /nix/store/scd8wybixid48wgj4wmry0m8n2lckh3l-mpfr-4.2.2/lib/libmpfr.6.dylib
++ awk 'NR>1 {print $1}'
++ grep -Fx /nix/store/lqvnlskh76m97xz81fz4mxh0ajcbhiqv-gmp-with-cxx-6.3.0/lib/libgmp.10.dylib
++ [[ ! -r /nix/store/kdi9q602pw91xw6kqr1bb2a19cysx449-mpfr-4.2.2-dev/include/mpfr.h ]]
++ [[ ! -r /nix/store/6yynffqby3ldiks7rbaki0l6myxvnb1k-gmp-with-cxx-6.3.0-dev/include/gmp.h ]]
++ /usr/bin/shasum -a 256 -c
+/nix/store/kdi9q602pw91xw6kqr1bb2a19cysx449-mpfr-4.2.2-dev/include/mpfr.h: OK
+/nix/store/6yynffqby3ldiks7rbaki0l6myxvnb1k-gmp-with-cxx-6.3.0-dev/include/gmp.h: OK
++ flags=(-std=c++17 -O2 -fno-fast-math -ffp-contract=off -I "$mpfr_dev/include" -I "$gmp_dev/include")
++ [[ 1 == 2 ]]
++ /usr/bin/c++ -std=c++17 -O2 -fno-fast-math -ffp-contract=off -I /nix/store/kdi9q602pw91xw6kqr1bb2a19cysx449-mpfr-4.2.2-dev/include -I /nix/store/6yynffqby3ldiks7rbaki0l6myxvnb1k-gmp-with-cxx-6.3.0-dev/include /Users/lila/ilk-lanes/dbd-aeed7b7d869c424cb1979361e9b5ca9f/nuclear/cases/D-Bd-cal-v1/verify.cpp /nix/store/scd8wybixid48wgj4wmry0m8n2lckh3l-mpfr-4.2.2/lib/libmpfr.6.dylib /nix/store/lqvnlskh76m97xz81fz4mxh0ajcbhiqv-gmp-with-cxx-6.3.0/lib/libgmp.10.dylib -o /var/folders/v0/07v9f0493rn2f81zvnlj8rmh0000gp/T/dbd-2dqe1n6q/verify
++ /usr/bin/otool -L /var/folders/v0/07v9f0493rn2f81zvnlj8rmh0000gp/T/dbd-2dqe1n6q/verify
+/var/folders/v0/07v9f0493rn2f81zvnlj8rmh0000gp/T/dbd-2dqe1n6q/verify:
+	/nix/store/scd8wybixid48wgj4wmry0m8n2lckh3l-mpfr-4.2.2/lib/libmpfr.6.dylib (compatibility version 9.0.0, current version 9.2.0)
+	/nix/store/lqvnlskh76m97xz81fz4mxh0ajcbhiqv-gmp-with-cxx-6.3.0/lib/libgmp.10.dylib (compatibility version 16.0.0, current version 16.0.0)
+	/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2200.27.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.0.0)
++ set -eu -o pipefail
++ [[ 1 == 1 ]]
++++ dirname /Users/lila/ilk-lanes/dbd-aeed7b7d869c424cb1979361e9b5ca9f/nuclear/cases/D-Bd-cal-v1/strict-forward/build.sh
+++ cd /Users/lila/ilk-lanes/dbd-aeed7b7d869c424cb1979361e9b5ca9f/nuclear/cases/D-Bd-cal-v1/strict-forward
+++ pwd
++ src=/Users/lila/ilk-lanes/dbd-aeed7b7d869c424cb1979361e9b5ca9f/nuclear/cases/D-Bd-cal-v1/strict-forward/primary.cpp
++ flags=(-std=c++17 -O2 -fPIC -fno-fast-math -fno-math-errno -ffp-contract=off)
++ case "$(uname -sm)" in
+++ uname -sm
++ mp=/nix/store/scd8wybixid48wgj4wmry0m8n2lckh3l-mpfr-4.2.2
++ gm=/nix/store/lqvnlskh76m97xz81fz4mxh0ajcbhiqv-gmp-with-cxx-6.3.0
++ md=/nix/store/kdi9q602pw91xw6kqr1bb2a19cysx449-mpfr-4.2.2-dev
++ gd=/nix/store/6yynffqby3ldiks7rbaki0l6myxvnb1k-gmp-with-cxx-6.3.0-dev
++ [[ -r /nix/store/kdi9q602pw91xw6kqr1bb2a19cysx449-mpfr-4.2.2-dev/include/mpfr.h ]]
++ [[ -r /nix/store/6yynffqby3ldiks7rbaki0l6myxvnb1k-gmp-with-cxx-6.3.0-dev/include/gmp.h ]]
++ /usr/bin/c++ -std=c++17 -O2 -fPIC -fno-fast-math -fno-math-errno -ffp-contract=off -fno-vectorize -fno-slp-vectorize -dynamiclib -I/nix/store/kdi9q602pw91xw6kqr1bb2a19cysx449-mpfr-4.2.2-dev/include -I/nix/store/6yynffqby3ldiks7rbaki0l6myxvnb1k-gmp-with-cxx-6.3.0-dev/include /Users/lila/ilk-lanes/dbd-aeed7b7d869c424cb1979361e9b5ca9f/nuclear/cases/D-Bd-cal-v1/strict-forward/primary.cpp /nix/store/scd8wybixid48wgj4wmry0m8n2lckh3l-mpfr-4.2.2/lib/libmpfr.6.dylib /nix/store/lqvnlskh76m97xz81fz4mxh0ajcbhiqv-gmp-with-cxx-6.3.0/lib/libgmp.10.dylib -o primary.so
