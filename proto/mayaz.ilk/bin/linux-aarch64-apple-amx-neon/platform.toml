@@ -1,0 +1,60 @@
+# linux-aarch64-apple-amx-neon (linux-aarch64-aarch64_amx-aarch64): published by `ilk build` from checked cells only. TOML (`ilk-platform/1`):
+# bin/mayaz matches [host], and every consumer reaches an engine through its [engine.<name>] route.
+format = "ilk-platform/1"
+package = "mayaz"
+id = "linux-aarch64-aarch64_amx-aarch64"
+folder = "linux-aarch64-apple-amx-neon"
+
+[host]
+os = "linux"
+arch = "aarch64"
+names = ["aarch64_amx", "aarch64"]
+glibc = "2.38"
+
+[engine.cpu]
+column = "decide"
+driver = "ilk_decide"
+tier = "c99"
+lib = "libmayaz.so"
+handle = ""
+open = ""
+close = ""
+poison = ""
+selftest = "cpu"
+tol = 0.0001
+
+[engine.gpu]
+column = "decide_gpu"
+driver = "ilk_decide_gpu"
+tier = "agx"
+lib = "libmayaz_agx.gpu.so"
+handle = "gpu"
+open = "mayaz_gpu_open"
+close = "mayaz_gpu_close"
+poison = "mayaz_gpu_poison"
+selftest = "gpu"
+tol = 0.0001
+
+[engine.auto]
+column = "decide_auto"
+driver = "ilk_decide_auto"
+tier = "agx"
+lib = "libmayaz_agx.gpu.so"
+handle = "gpu"
+open = "mayaz_gpu_open"
+close = "mayaz_gpu_close"
+poison = "mayaz_gpu_poison"
+selftest = "gpu"
+tol = 0.0001
+
+[provenance]
+unit = "6cd2523854c5a28b"
+binding = "gemm=aarch64_amx softmax=aarch64 colscale=aarch64 expneg=aarch64 gelu=aarch64 ln=aarch64 rope=aarch64 geglu=aarch64 embed=c99 rope_gather=c99 bias=aarch64 pool=c99 bilin=c99 decide=c99 decide_gpu=agx decide_auto=agx"
+built = "2026-12-06 03:16"
+gcc = "gcc (GCC) 16.1.1 20260430"
+glslc = "2026.4"
+
+[sha256]
+"libmayaz.so" = "a37b62481881d11cccc2b9f4e793996bac09fdbd265e005b7c992b8cd1c2633e"
+"libmayaz_agx.gpu.so" = "585ea71a7c0b4a9859ac65c4192171c584df355d82ec3c8feb371afc87f8056f"
+bench = "98486fb1ba9562316dcbcf0d8ec5d7615d2b360b8ff8b05dfb78b72643669254"

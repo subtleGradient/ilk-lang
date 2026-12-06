@@ -10,6 +10,7 @@ A package is a folder, NAME.ilk/, holding one contract and its implementations:
   NAME.ilk/impl/<tier>/_*           that tier's shared code (headers, macros, runtime); not columns
   NAME.ilk/demo/                    executable demo scripts (<name>.sh, <name>.py) and native demo programs (<name>.c)
   NAME.ilk/bin/<platform>/          checked binaries per platform, published by `ilk build`; bin/NAME runs the demos
+  NAME.ilk/hooks.py                 optional: the package's own Python for ilk (law helpers, weights, golden harness)
 
 In spec.ilk every tier marker occupies a fixed 8-character field; continuation lines start with 8 spaces.
 
@@ -48,7 +49,7 @@ Conventions (no manifest, no registry: names and extensions are the configuratio
   bin/<folder>/  one published build, named <os>-<arch>-<CPU build> for browsing: macos for darwin, then each
                  CPU tier's label from its README heading ("# aarch64_amx: the Apple AMX tier" -> apple-amx), or
                  generic for the portable c99 build (linux-aarch64-apple-amx-neon, macos-arm64-generic). Its identity,
-                 for evidence and MAYAZ_PLATFORM, stays <os>-<arch> and the CPU tiers (linux-aarch64-aarch64_amx-
+                 for evidence and <NAME>_PLATFORM, stays <os>-<arch> and the CPU tiers (linux-aarch64-aarch64_amx-
                  aarch64; older builds: linux-aarch64-t8103). Device libraries are
                  lib<NAME>_<tier>.<gpu|npu>.so|.dylib. Its platform.toml (TOML) says what it needs ([host]), how
                  each engine is reached ([engine.<name>]: library, driver, tier, handle calls, admitting self-test),
@@ -56,7 +57,8 @@ Conventions (no manifest, no registry: names and extensions are the configuratio
                  language's ROUTING RESOLVER section (a lint in every command enforces it).
   bin/NAME       the runner: picks the most specific platform folder this host matches, confirms it with the native
                  program's self-test (cached), and runs demo/<name> with it.
-Every C file sees its own tier's folder, then impl/c99, then the generated headers: ilk.h (every column's C ABI)
+Every C file sees its own tier's folder, then the build's tier folders (each tier's own before a shared package's,
+impl/c99's included), then the generated headers: ilk.h (every column's C ABI)
 and, for a device tier, ilk_<device>.h (argument structs, grid and recorder prototypes) and a header per kernel,
 generated from its signature: ilk_<col>.glsl (push constants `pc`: arrays pc.<name>.v, integers pc.<name>, optional
 arrays pc.has_<name>) or ilk_<col>.h for Metal (struct ilk_<col>_pc: arrays pc.<name>, as GPU addresses).
@@ -74,18 +76,46 @@ Commands (check, bud and profile need NumPy and SciPy: `nix run .#ilk --`, or th
   ilk.py profile PKG ID...            a lens: time every bound cell inside real decisions (golden item ids)
   ilk.py merge   PKG LEDGER           keep another machine's evidence: its records for its platforms, when newer
   ilk.py migrate PKG [--dry-run]      give bin/ folders published before platform.toml their manifest and readable name
-All commands take `--target T`. check, cap, bud and profile build into build/scratch/; only build writes bin/.
+All commands take `--target T`. check, cap, bud and profile build into build/<NAME>/scratch/; only build writes bin/.
 
+Sharing (UNRATIFIED, 2026-12-06; proto/notes/ilk-sharing-design.md). `@uses OTHER.ilk col col ...` in spec.ilk
+imports those columns from the sibling package PKG/../OTHER.ilk (proto/common.ilk: gemm, softmax, colscale, expneg,
+gelu, rope_heads), with the signature and text tiers OTHER declares (its laws see OTHER's law helpers) and its
+cells. A block `-- col <imported>` without a signature may add \\ev lines and replace \\bud; nothing else (a
+consumer tightens, never loosens). A tier is the union of the package's impl/<tier>/ and OTHER's: the package's own
+file for an imported column overrides OTHER's in that tier, and the chain applies after that; a tier only OTHER has
+(aarch64_amx) serves the imported cells alone. _ files of the two must not share a name. Each consumer checks the
+imported cells in its own build, under its own name in the ledger; OTHER checks them alone too. A device tier's
+_runtime names no model (ilk's device probe compiles it alone); a package's GPU handle (<NAME>_<kind>_open|close|
+poison) is its own _ code in its own tier folder. ELF libraries link with -Bsymbolic, so two packages (both defining
+ilk_gemm) can share a process.
+Hooks. NAME.ilk/hooks.py, when present, is the only Python of a package that ilk loads (by path, as ilk_hooks_<NAME>);
+it keeps the package's files where it likes (Mayaz: proto/ref, proto/golden, proto/mayaz_*.py), and ilk resolves no
+other package file by convention. Every function is optional:
+  law_helpers(np) -> dict      names added to the \\law namespace of the package's columns, over the general ones
+                               (ln0 gelu softmax0 blk rope_heads_rows ceil32 inf null)
+  law_sources() -> [Path]      files that define the laws (an executable spec): hashed, with hooks.py, into every cell
+  unit_sources() -> [Path]     files a driver's end-to-end evidence runs through (binding, golden items): in the unit
+  weights_file() -> Path       the weights checks run on (FileNotFoundError for a bad override)
+  weights_index() -> Path      their layout (weights.toml), for a coreml graph builder
+  golden(lib, symbol, handle, ev, weights) -> {cases, worst, fails}   one golden/golden-poisoned/pairs line
+  workload(lib, symbol, ident, weights) -> (label, run, close)          one item to time (profile, bud)
+Names are derived, never configured: lib<NAME>, lib<NAME>_<tier>, bin/<NAME>, the handle <NAME>_open|close|poison
+(struct <NAME>_model; the coreml weightcheck is generated from them), <NAME>_<kind>_open|close|poison per handle kind.
 Identity. A cell's PASS (ledger.json) holds for its hash: the column's signature, \\law, \\ev and \\cap, the cell's
-files, every file they include, the law helpers, and the build identity (architecture, flags, compilers); a device
-kernel adds its tier's runtime. A driver's end-to-end evidence (golden, pairs) holds for a unit on a platform: the
-package's sources (spec.ilk and impl/, but not a tier's own docs that no source includes), the binding, the golden data, the harness and the build identity. `build`
+files, every file they include, the law helpers (the checker, the package's hooks.py and law_sources), and the build
+identity (architecture, flags, compilers); a device kernel adds its tier's runtime. A driver's end-to-end evidence
+(golden, pairs) holds for a unit on a platform: the package's sources (spec.ilk and impl/, but not a tier's own docs
+that no source includes), the binding, the golden data, the harness and the build identity. Records are keyed
+<NAME>:<col>/<tier>@<os>-<arch>, so packages sharing a root keep their own evidence (a ledger written before that is
+read as its `store`'s package). `build`
 binds a column only to a cell that passed at its current hash, and refuses unless every driver's evidence is for
 the unit it is about to publish, on that platform.
 Exit codes: 0 ok, 1 a check failed or build refused, 2 usage or format error.
-Paths. PKG is explicit. Everything ilk writes goes beside it, in the package root (PKG/..): build/ (scratch),
-ledger.json (evidence), and PKG/bin/ (published binaries, `build` only); the package's executable spec is read from
-PKG/../ref/spec.py. Nothing is written beside ilk.py, so it runs from a read-only install (the Nix store).
+Paths. PKG is explicit. Everything ilk writes goes beside it, in the package root (PKG/..): build/<NAME>/ (scratch,
+publish staging; probes and sweep memos are shared, keyed by content), ledger.json (every package's evidence), and
+PKG/bin/ (published binaries, `build` only). A package's own data is wherever its hooks.py says. Nothing is written
+beside ilk.py, so it runs from a read-only install (the Nix store).
 Tests (stdlib only): python3 ilk/test_ilk.py
 """
 from __future__ import annotations
@@ -153,6 +183,9 @@ class Column:
     line: int
     tiers: dict = field(default_factory=dict)   # text tier -> text
     impls: dict = field(default_factory=dict)   # tier -> Impl
+    pkg: str = ""        # the package whose evidence this is (ledger keys): the one being parsed
+    home: "Path | None" = None   # the package folder whose contract and law helpers it is (an import's: its owner)
+    origin: "tuple | None" = None   # an imported column: (the shared Program, its Column there)
 
     def cell(self, tier):
         t = self.tiers.get(tier)
@@ -165,10 +198,14 @@ class Column:
 @dataclass
 class Tier:
     name: str
-    dir: Path
+    dir: Path            # the first of dirs: the package's own folder for the tier, else a shared package's
     kind: str            # base | cpu | device | empty
-    support: list        # the _-prefixed shared files
+    support: list        # the _-prefixed shared files (the package's, then each shared package's)
     backend: str = ""    # device tiers: vulkan (.comp), metal (.metal) or coreml (a _*.py graph builder)
+    dirs: list = field(default_factory=list)   # every folder of the tier: the package's, then the shared packages'
+
+    def find(self, name: str) -> "Path | None":
+        return next((d / name for d in self.dirs if (d / name).is_file()), None)
 
 
 @dataclass
@@ -179,6 +216,7 @@ class Program:
     columns: list
     tiers: dict = field(default_factory=dict)
     errors: list = field(default_factory=list)
+    uses: list = field(default_factory=list)    # the shared packages (Programs) it imports columns from (@uses)
 
     @property
     def spec(self):
@@ -226,7 +264,7 @@ def parse_sig(text: str, where: str):
     return params, ret
 
 
-def parse(path: str | Path) -> Program:
+def parse(path: str | Path, _stack: tuple = ()) -> Program:
     global ROOT
     path = Path(path).resolve()
     ROOT = path.parent
@@ -235,7 +273,7 @@ def parse(path: str | Path) -> Program:
     spec = path / "spec.ilk"
     if not spec.is_file():
         die(f"{path}: no spec.ilk (an ILK package is a folder holding spec.ilk and impl/)")
-    meta, sentences, columns = {}, {}, []
+    meta, sentences, columns, uses, tighten = {}, {}, [], [], []
     sentence, col, tier, last_meta = None, None, None, None
     for n, raw in enumerate(spec.read_text(encoding="utf-8").splitlines(), 1):
         line = raw.rstrip()
@@ -246,10 +284,14 @@ def parse(path: str | Path) -> Program:
         if line.startswith("@"):
             k, _, v = line[1:].partition(" ")
             meta[k.strip()] = v.strip()
+            if k.strip() == "uses":            # @uses OTHER.ilk col col ...: one line (and its continuations) each
+                uses.append([n, v.strip()])
             tier, last_meta = None, k.strip()
             continue
         if last_meta and col is None and sentence is None and line[:1].isspace():
             meta[last_meta] += " " + line.strip()
+            if last_meta == "uses":
+                uses[-1][1] += " " + line.strip()
             continue
         if line.startswith("== "):
             sentence = line[3:].strip().removeprefix("sentence").strip()
@@ -258,10 +300,10 @@ def parse(path: str | Path) -> Program:
             continue
         if line.startswith("-- "):
             head = line[3:].strip().removeprefix("col").strip()
-            name, _, sig = head.partition(":")
+            name, colon, sig = head.partition(":")
             params, ret = parse_sig(sig, f"{spec}:{n}")
-            col = Column(name.strip(), sentence or "", params, ret, n)
-            columns.append(col)
+            col = Column(name.strip(), sentence or "", params, ret, n, pkg=path.name.removesuffix(".ilk"), home=path)
+            (columns if colon else tighten).append(col)   # no signature: a tightening block for an imported column
             tier = None
             continue
         if line.startswith("\\"):
@@ -288,24 +330,105 @@ def parse(path: str | Path) -> Program:
             continue
         die(f"{spec}:{n}: line belongs to no tier (continuations start with {MARK} spaces)")
     prog = Program(path, meta, sentences, columns)
+    imports(prog, uses, tighten, _stack + (path,))
     discover(prog)
     return prog
 
 
+def imports(prog: Program, uses: list, tighten: list, stack: tuple):
+    """@uses OTHER.ilk col ...: the columns join this package, before its own, with the signature and text tiers
+    OTHER.ilk declares (its \\law is evaluated with OTHER's law helpers: Column.home). A block `-- col <imported>`
+    without a signature tightens one: its \\ev lines are added, its \\bud replaces the shared one; nothing else.
+    OTHER.ilk is the sibling folder PKG/../OTHER.ilk: no search path. UNRATIFIED (2026-12-06)."""
+    own = {c.name for c in prog.columns}
+    got = []
+    for n, text in uses:
+        words = text.split()
+        if len(words) < 2 or not words[0].endswith(".ilk") or "/" in words[0]:
+            prog.errors.append(f"spec.ilk:{n}: @uses OTHER.ilk col col ... (OTHER.ilk is a sibling package folder)")
+            continue
+        where = prog.path.parent / words[0]
+        if where.resolve() in stack:
+            prog.errors.append(f"spec.ilk:{n}: @uses {words[0]}: a cycle ({' -> '.join(p.name for p in stack)} -> {words[0]})")
+            continue
+        if not (where / "spec.ilk").is_file():
+            prog.errors.append(f"spec.ilk:{n}: @uses {words[0]}: no package {where}")
+            continue
+        other = parse(where, stack)
+        prog.uses.append(other)
+        prog.errors += [f"{words[0]}: {e}" for e in align(other)]
+        for name in words[1:]:
+            src = next((c for c in other.columns if c.name == name), None)
+            if src is None:
+                prog.errors.append(f"spec.ilk:{n}: @uses {words[0]}: it has no column {name}")
+            elif name in own:
+                prog.errors.append(f"spec.ilk:{n}: column {name} is both imported from {words[0]} and declared here")
+            elif any(c.name == name for c in got):
+                prog.errors.append(f"spec.ilk:{n}: column {name} imported twice")
+            else:
+                c = Column(src.name, other.name, list(src.sig), src.ret, src.line, dict(src.tiers), {}, pkg=prog.name,
+                           home=src.home)
+                c.origin = (other, src)
+                got.append(c)
+                prog.sentences.setdefault(other.name, f"imported from {words[0]} (@uses)")
+    by = {c.name: c for c in got}
+    for t in tighten:
+        c = by.get(t.name)
+        if c is None:
+            prog.errors.append(f"spec.ilk:{t.line}: column {t.name} has no signature, and is not imported (@uses)")
+            continue
+        bad = sorted(set(t.tiers) - {"ev", "bud"})
+        if bad or t.sig or t.ret:
+            found = ", ".join("\\" + b for b in bad) or "a signature"
+            prog.errors.append(f"spec.ilk:{t.line}: the block for imported column {t.name} may only add \\ev and "
+                               f"replace \\bud (found {found})")
+            continue
+        if "ev" in t.tiers:
+            c.tiers["ev"] = c.tiers["ev"].rstrip("\n") + "\n" + t.tiers["ev"]
+        if "bud" in t.tiers:
+            c.tiers["bud"] = t.tiers["bud"]
+    prog.columns[:0] = got
+
+
 def discover(prog: Program):
-    """Tiers and implementations from the file tree alone."""
+    """Tiers and implementations from the file tree alone. A tier is the union of the package's impl/<tier>/ and
+    each shared package's (@uses): an imported column takes the shared package's cell in a tier unless the package
+    has its own file for it there (an override)."""
     impl = prog.path / "impl"
     if not impl.is_dir():
         die(f"{prog.path}: no impl/ folder")
     by = {c.name: c for c in prog.columns}
-    for d in sorted(p for p in impl.iterdir() if p.is_dir()):
-        files = sorted(f for f in d.iterdir() if f.is_file() and not f.name.startswith("."))
+    shared: dict = {}                          # tier -> the shared packages' Tiers of that name
+    for other in prog.uses:
+        for t, T in other.tiers.items():
+            shared.setdefault(t, []).append(T)
+    names = sorted({p.name for p in impl.iterdir() if p.is_dir()} | set(shared))
+    for name in names:
+        d = impl / name
+        files = sorted(f for f in d.iterdir() if f.is_file() and not f.name.startswith(".")) if d.is_dir() else []
         support = [f for f in files if f.name.startswith("_")]
         srcs = [f for f in files if not f.name.startswith("_") and f.suffix not in DOC_EXT]
+        dirs = ([d] if d.is_dir() else []) + [x for T in shared.get(name, []) for x in T.dirs]
+        sup_all = list(support)
+        for T in shared.get(name, []):
+            for f in T.support:
+                if any(g.name == f.name for g in sup_all):
+                    prog.errors.append(f"impl/{name}/{f.name}: the same shared-file name here and in "
+                                       f"{rel(prog, f)} (a quoted include must mean one file)")
+                else:
+                    sup_all.append(f)
+        imported = [c.origin[1].impls.get(name) for c in prog.columns if c.origin]
         backend = next((SHADER_EXT[f.suffix] for f in srcs if f.suffix in SHADER_EXT), "") or \
-            next((GRAPH_EXT[f.suffix] for f in support if f.suffix in GRAPH_EXT), "")
-        kind = "base" if d.name == BASE else "device" if backend else "cpu" if srcs else "empty"
-        prog.tiers[d.name] = Tier(d.name, d, kind, support, backend)
+            next((GRAPH_EXT[f.suffix] for f in support if f.suffix in GRAPH_EXT), "") or \
+            next((T.backend for T in shared.get(name, []) if T.backend), "")
+        kind = "base" if name == BASE else "device" if backend else \
+            "cpu" if srcs or any(imported) or any(T.kind == "cpu" for T in shared.get(name, [])) else "empty"
+        prog.tiers[name] = Tier(name, dirs[0], kind, sup_all, backend, dirs)
+        for c in prog.columns:                 # imported cells first; the package's own files override them
+            if c.origin and c.origin[1].impls.get(name):
+                c.impls[name] = c.origin[1].impls[name]
+        if not d.is_dir():
+            continue
         groups: dict = {}
         for f in srcs:
             groups.setdefault(f.stem, []).append(f)
@@ -382,7 +505,7 @@ def cpu_probe(prog: Program, tier: str) -> tuple:
     """Does this CPU have what a probed CPU tier needs? The tier's _probe.c is a program: ilk builds it alone and runs
     it in a child process; exit 0 is yes, and anything else (a compile error, SIGILL, a wrong answer) is no.
     Returns (usable, why)."""
-    src = prog.tiers[tier].dir / "_probe.c"
+    src = prog.tiers[tier].find("_probe.c")
     key = ("cpu-probe", str(src))
     if key in _ONCE:
         return _ONCE[key]
@@ -423,7 +546,7 @@ def cpu_chain(prog: Program) -> list:
         chain = [t for t in TARGET if t != BASE]
     else:
         toks = host_tokens()
-        probed = [t for t in cpu if (prog.tiers[t].dir / "_probe.c").is_file()]
+        probed = [t for t in cpu if prog.tiers[t].find("_probe.c")]
         chain = [t for t in probed if cpu_probe(prog, t)[0]]
         chain += sorted((t for t in cpu if t in toks and t not in probed), key=toks.index)
     return chain + [BASE]
@@ -483,13 +606,13 @@ def device_probe(prog: Program, tier: str) -> tuple:
                       "#include <stdio.h>", '#include "_runtime.h"', *tabs,
                       f"const char *ilk_{tier}_names[1]; const int ilk_{tier}_count = 0;",
                       f"int main(void) {{ return {tier}_default() ? 0 : 3; }}", ""])
-    srcs = [f for f in T.support if f.suffix in (".c", ".m")]
+    srcs = [f for f in T.support if f.suffix in (".c", ".m") and f.stem == "_runtime"]   # the runtime alone
     sys_libs = device_sys_libs(T)
     ident = _sha(stub.encode() + b"".join(f.read_bytes() for f in closure(prog, srcs)) + json.dumps(sys_libs).encode())
     exe, stamp = out / "probe", out / "ident"
     if not (exe.exists() and stamp.exists() and stamp.read_text() == ident):     # compile once per runtime source
         (out / "probe.c").write_text(stub)
-        _run(["gcc", "-O1", f"-I{T.dir}", f"-I{base.dir}", "-o", exe, out / "probe.c", *srcs, *sys_libs, "-lm", "-lpthread"],
+        _run(["gcc", "-O1", *[f"-I{d}" for d in T.dirs + base.dirs], "-o", exe, out / "probe.c", *srcs, *sys_libs, "-lm", "-lpthread"],
              f"the {tier} runtime's device probe")
         stamp.write_text(ident)
     try:
@@ -527,7 +650,15 @@ def align(prog: Program) -> list[str]:
 # ----------------------------------------------------------------------------------------------- lenses
 
 def rel(prog, f: Path) -> str:
-    return str(f.relative_to(prog.path))
+    """A file's name for messages and identities: relative to the package; a shared package's as ../OTHER.ilk/...,
+    by the package's name, wherever it sits on disk."""
+    todo = [prog]
+    while todo:
+        p = todo.pop(0)
+        if p.path == f or p.path in f.parents:
+            return str(f.relative_to(p.path)) if p is prog else f"../{p.path.name}/{f.relative_to(p.path)}"
+        todo += p.uses
+    return os.path.relpath(f, prog.path)
 
 
 def lens(prog: Program, tier: str) -> str:
@@ -585,12 +716,7 @@ def across(prog: Program, sentence: str) -> str:
 
 HERE = Path(__file__).resolve().parent         # the tool: ilk.py, its helpers and the headers it vendors
 VK_INCLUDE = HERE / "third_party" / "vulkan-headers-1.4.363" / "include"
-ROOT: "Path | None" = None                      # the package root parse() last read: build/, golden/, ref/, ledger.json
-
-
-def ref_dir() -> Path:
-    """The package's executable reference, <root>/ref (spec.py), beside its golden data. Set by parse()."""
-    return (ROOT or Path.cwd()) / "ref"
+ROOT: "Path | None" = None                      # the package root parse() last read: build/, ledger.json
 GLSLC = ["glslc", "-O", "--target-env=vulkan1.3"]
 GEN_VERSION = ("ilk-gen 3 (ILK 0.2): unity builds per library; kernels are native .comp files with a C grid; push "
                "constants pc.<name> (buffer references, readonly inputs, has_ flags); canary-guarded sync wrappers")
@@ -717,14 +843,17 @@ def coreml_graph(prog, tier) -> dict:
     builders = [f for f in T.support if f.suffix in GRAPH_EXT]
     if len(builders) != 1:
         die(f"impl/{tier}: a coreml tier holds one graph builder (_*.py), found {len(builders)}", 1)
-    golden, w = prog.root / "golden", weights_file(prog)
-    key = _sha(builders[0].read_bytes() + ver.encode() + (golden / "weights.toml").read_bytes()
-               + weights_id(w).encode())[:16]
+    w, index = weights_file(prog), hook(prog, "weights_index")
+    if w is None or index is None:
+        die(f"the {tier} graph builder needs the package's weights_file and weights_index hooks ({prog.path.name}/{HOOKS})", 1)
+    index = Path(index())
+    key = _sha(builders[0].read_bytes() + ver.encode() + index.read_bytes() + weights_id(w).encode())[:16]
     out = prog.root / "build" / "graph" / tier / key
-    if w != (golden / "weights.f32").resolve():     # the builder reads GOLDEN/weights.f32: stage the weights in use
+    golden = index.parent                           # the builder reads GOLDEN/weights.toml and GOLDEN/weights.f32
+    if index.name != "weights.toml" or w != (golden / "weights.f32").resolve():   # stage the weights in use
         golden = prog.root / "build" / "graph" / tier / f"golden-{key}"
         golden.mkdir(parents=True, exist_ok=True)
-        for name, src in (("weights.toml", prog.root / "golden" / "weights.toml"), ("weights.f32", w)):
+        for name, src in (("weights.toml", index), ("weights.f32", w)):
             (golden / name).unlink(missing_ok=True)
             (golden / name).symlink_to(src)
     if not (out / "graph.txt").exists():
@@ -809,19 +938,24 @@ def gen_device_c(prog, tier, payload: dict) -> str:
 # ----------------------------------------------------------------------------------------------- building
 
 CFLAGS = ["-O2", "-ffp-contract=off", "-fno-math-errno"]   # portable: no -march, so a build runs on the whole arch
+# ELF: a library's own calls bind to its own definitions, so two packages' libraries (both defining ilk_gemm, agx_*)
+# can share a process even when one was loaded with global scope. Mach-O's two-level namespace does this already.
+LDFLAGS = [] if DARWIN else ["-Wl,-Bsymbolic"]
 
 
 def cflags() -> list:
-    return [*CFLAGS, "-dynamiclib"] if DARWIN else [*CFLAGS, "-shared", "-fPIC"]
+    return [*CFLAGS, "-dynamiclib"] if DARWIN else [*CFLAGS, "-shared", "-fPIC", *LDFLAGS]
 
 
 def os_arch() -> str:
     return f"{platform.system().lower()}-{platform.machine()}"
 
 
-def lkey(c, tier: str) -> str:
-    """A ledger record's key: a PASS holds for one build identity, so records are kept per os and arch."""
-    return f"{c.name if isinstance(c, Column) else c}/{tier}@{os_arch()}"
+def lkey(c: "Column", tier: str) -> str:
+    """A ledger record's key: <package>:<col>/<tier>@<os>-<arch>. A PASS holds for one build identity, so records are
+    kept per os and arch; and for the package that earned it, so packages sharing a root (and a column name, such as
+    an imported gemm) keep separate evidence."""
+    return f"{c.pkg}:{c.name}/{tier}@{os_arch()}"
 
 
 def platform_name(prog) -> str:
@@ -834,12 +968,12 @@ def platform_name(prog) -> str:
 def build_identity() -> bytes:
     """What turns a cell's text into machine code: the architecture, the flags and the compilers."""
     tools = {k: v for k, v in toolchain().items() if k in ("gcc", "as", "glslc") or (k == "metal" and v)}
-    return json.dumps({"machine": platform.machine(), "cflags": CFLAGS, "tools": tools, "gen": GEN_VERSION},
+    return json.dumps({"machine": platform.machine(), "cflags": CFLAGS, "ldflags": LDFLAGS, "tools": tools, "gen": GEN_VERSION},
                       sort_keys=True).encode()
 
 
 def scratch(prog) -> Path:
-    return prog.root / "build" / "scratch"
+    return prog.root / "build" / prog.name / "scratch"
 
 
 def _run(cmd, what):
@@ -900,8 +1034,8 @@ def write_build(prog, bind: dict, out: Path, profile: bool = False, devices: lis
     if any(l.startswith(".include") for l in s_src):
         (out / f"{stem}.s").write_text("\n".join(s_src) + "\n")
         srcs.append(out / f"{stem}.s")
-    inc = [f"-I{gen}"] + [f"-I{prog.tiers[t].dir}" for t in chain]
-    inc += [] if DARWIN else [f"-Wa,-I{prog.tiers[t].dir}" for t in chain]
+    inc = [f"-I{gen}"] + [f"-I{d}" for d in tier_dirs(prog, chain)]
+    inc += [] if DARWIN else [f"-Wa,-I{d}" for d in tier_dirs(prog, chain)]
     libs = {"cpu": out / f"lib{stem}{SO}", "device": {}}
     name = ["-Wl,-install_name,@rpath/" + libs["cpu"].name] if DARWIN else []
     _run(["gcc", *cflags(), *inc, "-o", libs["cpu"], *srcs, *links, *name, "-lm"], f"{stem} build")
@@ -921,11 +1055,11 @@ def write_build(prog, bind: dict, out: Path, profile: bool = False, devices: lis
             src = c.impl(t).files[0]
             if T.backend == "vulkan":
                 (dgen / f"ilk_{c.name}.glsl").write_text(gen_glsl_h(prog, c))
-                _run(GLSLC + [f"-I{T.dir}", f"-I{dgen}", "-o", out / t / f"{c.name}.spv", src], f"glslc on {rel(prog, src)}")
+                _run(GLSLC + [f"-I{d}" for d in T.dirs] + [f"-I{dgen}", "-o", out / t / f"{c.name}.spv", src], f"glslc on {rel(prog, src)}")
                 payload[c.name] = (out / t / f"{c.name}.spv").read_bytes()
             else:
                 (dgen / f"ilk_{c.name}.h").write_text(gen_metal_h(prog, c))
-                payload[c.name] = inline_includes(src, [T.dir, dgen])
+                payload[c.name] = inline_includes(src, [*T.dirs, dgen])
                 (out / t / f"{c.name}.metal").write_text(payload[c.name])
         d_src = [head + f'#include <stdio.h>\n#include <stdlib.h>\n#include "ilk.h"\n#include "ilk_{t}.h"']
         d_src += [f'#include "{f}"' for f in T.support if f.suffix == ".c"]
@@ -943,16 +1077,16 @@ def write_build(prog, bind: dict, out: Path, profile: bool = False, devices: lis
         libs["device"][t] = out / f"lib{prog.name}_{t}{SO}"
         objc = [f for f in T.support if f.suffix == ".m"]
         sys_libs = device_sys_libs(T)
-        _run(["gcc", *cflags(), f"-I{gen}", f"-I{T.dir}", f"-I{base.dir}", "-o", libs["device"][t],
+        _run(["gcc", *cflags(), f"-I{gen}", *[f"-I{d}" for d in T.dirs + base.dirs], "-o", libs["device"][t],
               out / f"{prog.name}_{t}.c", *objc, *d_links, f"-L{out}", f"-l{prog.name}", f"-Wl,-rpath,{ORIGIN}", *sys_libs, "-lm"],
              f"{prog.name}_{t} build")
         if T.backend == "coreml":          # the weight file the library writes must be the one coremltools wrote
             chk = out / t / "weightcheck"
             (out / t / "weightcheck.c").write_text(
                 '#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n'
-                'typedef struct mayaz_model mayaz_model; mayaz_model *mayaz_open(const char *path);\n'
-                f'long {t}_weights(const mayaz_model *m, unsigned char **out);\n'
-                'int main(int argc, char **argv) {\n  mayaz_model *m = mayaz_open(argv[1]); unsigned char *w = NULL;\n'
+                f'typedef struct {prog.name}_model {prog.name}_model; {prog.name}_model *{prog.name}_open(const char *path);\n'
+                f'long {t}_weights(const {prog.name}_model *m, unsigned char **out);\n'
+                f'int main(int argc, char **argv) {{\n  {prog.name}_model *m = {prog.name}_open(argv[1]); unsigned char *w = NULL;\n'
                 f'  long n = m ? {t}_weights(m, &w) : -9;\n  FILE *f = fopen(argv[2], "rb"); if (n <= 0 || !f) return 2;\n'
                 '  unsigned char *r = malloc(n + 1); long got = (long)fread(r, 1, n + 1, f);\n'
                 '  if (got != n || memcmp(r, w, n)) { long i = 0; while (i < n && i < got && r[i] == w[i]) i++;\n'
@@ -990,31 +1124,64 @@ def _sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def _paths(prog):
-    """The package's weights resolver (mayaz_paths.py beside golden/), if it has one."""
-    if not (prog.root / "mayaz_paths.py").exists():
+HOOKS = "hooks.py"                        # NAME.ilk/hooks.py: the package's own Python for ilk (optional)
+
+
+def hooks(pkg) -> "object | None":
+    """The package's hooks module (NAME.ilk/hooks.py), or None. `pkg` is a Program or a package folder. Loaded by path
+    under a name of its own (ilk_hooks_<name>), so two packages' hooks never shadow each other; ilk loads no other
+    Python of a package. Every hook is optional: law_helpers(np), law_sources(), unit_sources(), weights_file(),
+    weights_index(), golden(lib, symbol, handle, ev, weights), workload(lib, symbol, ident, weights)."""
+    path = Path(getattr(pkg, "path", pkg))
+    key = ("hooks", str(path))
+    if key not in _ONCE:
+        f = path / HOOKS
+        mod = None
+        if f.is_file():
+            import importlib.util
+            name = "ilk_hooks_" + re.sub(r"\W", "_", path.name.removesuffix(".ilk"))
+            spec_ = importlib.util.spec_from_file_location(name, f)
+            mod = importlib.util.module_from_spec(spec_)
+            sys.modules[name] = mod
+            spec_.loader.exec_module(mod)
+        _ONCE[key] = mod
+    return _ONCE[key]
+
+
+def hook(pkg, name: str):
+    """One hook of the package, or None."""
+    return getattr(hooks(pkg), name, None)
+
+
+def weights_file(prog) -> "Path | None":
+    """The weights the checks run on: the package's weights_file hook (its own search order and overrides), or None
+    for a package without weights. A bad override is an error here, not a silent fall-back."""
+    fn = hook(prog, "weights_file")
+    if fn is None:
         return None
-    if str(prog.root) not in sys.path:
-        sys.path.insert(0, str(prog.root))
-    import mayaz_paths
-    return mayaz_paths
-
-
-def weights_file(prog) -> Path:
-    """The packed weights the checks run on: the package resolver's pick ($MAYAZ_WEIGHTS, $MAYAZ_DATA, golden/, ...)
-    or golden/weights.f32. A bad override is an error here, not a silent fall-back."""
-    mp = _paths(prog)
-    if mp is None:
-        return prog.root / "golden" / "weights.f32"
     try:
-        return mp.weights_file()
-    except mp.WeightsNotFound as e:
+        return Path(fn())
+    except FileNotFoundError as e:
         die(str(e), 2)
+
+
+def hook_files(pkg, name: str) -> list:
+    """The files a package's law_sources or unit_sources hook names (existing ones, in its order)."""
+    fn = hook(pkg, name)
+    return [Path(f) for f in (fn() if fn else []) if Path(f).is_file()]
 
 
 def weights_id(w: Path) -> str:
     """The weights' identity for evidence: the sha256 of their bytes, so it follows the content, not the path."""
     return _ONCE.setdefault(("weights", str(w), w.stat().st_size, w.stat().st_mtime_ns), _sha(w.read_bytes()))
+
+
+def tier_dirs(prog, tiers) -> list:
+    """The include folders of these tiers, in order, each tier's own folder before a shared package's."""
+    out = []
+    for t in tiers:
+        out += [d for d in prog.tiers[t].dirs if d not in out]
+    return out
 
 
 def closure(prog, files) -> list:
@@ -1026,26 +1193,35 @@ def closure(prog, files) -> list:
             continue
         seen.append(f)
         for name in INCLUDE.findall(f.read_text(errors="replace")):
-            for d in (f.parent, prog.tiers[BASE].dir):
+            for d in [f.parent] + tier_dirs(prog, [t for t in prog.tiers if f.parent in prog.tiers[t].dirs] + [BASE]) + \
+                    tier_dirs(prog, list(prog.tiers)):
                 if (d / name).is_file():
                     todo.append(d / name)
                     break
     return sorted(seen)
 
 
-def checker_identity() -> bytes:
-    """What a law means and how evidence runs: the glossing checker's source and the executable spec."""
+def checker_identity(home=None) -> bytes:
+    """What a law means and how evidence runs: the glossing checker's source, then, for a column of the package
+    `home` (its contract's owner), that package's hooks.py and the files its law_sources hook names (Mayaz: its
+    executable spec)."""
     if "checker" not in _ONCE:
         src = (HERE / "ilk.py").read_text()
         a = src.index("\n# ---- the glossing checker")          # the markers at line starts, not the quotes here
         b = src.index("\n# ---- end of the glossing checker", a)
-        spec = ref_dir() / "spec.py"         # a package without an executable spec contributes nothing here
-        _ONCE["checker"] = (src[a:b] + (spec.read_text() if spec.is_file() else "")).encode()
-    return _ONCE["checker"]
+        _ONCE["checker"] = src[a:b].encode()
+    if home is None:
+        return _ONCE["checker"]
+    key = ("checker", str(home))
+    if key not in _ONCE:
+        f = Path(home) / HOOKS
+        _ONCE[key] = b"".join(x.name.encode() + b"\0" + x.read_bytes() + b"\0"
+                              for x in ([f] if f.is_file() else []) + hook_files(home, "law_sources"))
+    return _ONCE["checker"] + _ONCE[key]
 
 
 def cell_hash(prog, c: Column, tier: str) -> str:
-    h = hashlib.sha256(checker_identity())
+    h = hashlib.sha256(checker_identity(c.home))
     h.update(build_identity())
     for t in ("law", "ev", "cap"):
         h.update((t + "\0" + (c.cell(t) or "") + "\0").encode())
@@ -1157,7 +1333,11 @@ def unit_sources(prog) -> list:
     every = sorted(p for p in (prog.path / "impl").rglob("*") if p.is_file())
     docs = {f for f in every if f.suffix in DOC_EXT and not f.name.startswith("_") and f.parent.parent == prog.path / "impl"}
     used = set(closure(prog, [f for f in every if f not in docs]))
-    return [f for f in every if f not in docs or f in used]
+    own = [f for f in every if f not in docs or f in used]
+    # a shared package's (@uses): its spec, and the files of it this package builds (imported cells, tier code)
+    theirs = [o.spec for o in prog.uses] + closure(prog, [f for c in prog.columns if c.origin for i in c.impls.values()
+                                                         for f in i.files] + [f for T in prog.tiers.values() for f in T.support])
+    return own + sorted({f for f in theirs if prog.path not in f.parents})
 
 
 def unit_hash(prog, bind: dict) -> str:
@@ -1174,11 +1354,12 @@ def unit_hash(prog, bind: dict) -> str:
         h.update(device_identity(prog, t).encode())
     if any(prog.tiers[t].backend == "coreml" for t in devs):
         h.update(str(toolchain().get("coremltools")).encode())
-    for f in (HERE / "ilk.py", prog.root / "ref" / "spec.py", prog.root / "mayaz_ctypes.py", prog.root / "golden" / "items.jsonl"):
-        if f.exists():
-            h.update(f.name.encode() + b"\0" + f.read_bytes())
+    hk = prog.path / HOOKS                    # the harness: ilk, the package's hooks and the files they name
+    for f in [HERE / "ilk.py"] + ([hk] if hk.is_file() else []) + hook_files(prog, "law_sources") + \
+            hook_files(prog, "unit_sources"):
+        h.update(f.name.encode() + b"\0" + f.read_bytes())
     w = weights_file(prog)
-    if w.exists():
+    if w is not None and w.exists():
         h.update(weights_id(w).encode())
     return h.hexdigest()[:16]
 
@@ -1189,7 +1370,28 @@ def ledger_path(prog):
 
 def load_ledger(prog):
     p = ledger_path(prog)
-    return json.loads(p.read_text()) if p.exists() else {"cells": {}, "history": []}
+    return ledger_v2(json.loads(p.read_text()) if p.exists() else {"cells": {}, "history": []}, prog.name)
+
+
+def ledger_v2(led: dict, default: str) -> dict:
+    """A ledger with package-qualified records (<package>:<col>/<tier>@<platform>; bud keys <package>:<col> ...;
+    `packages` holding each package's store). A ledger written before (unqualified keys and a single `store`) holds
+    one package's evidence: its store's, else `default` (the package reading it)."""
+    if "store" not in led and all(":" in k.split("/")[0] for k in led.get("cells", {})):
+        led.setdefault("packages", {})
+        return led
+    store = led.pop("store", None) or {}
+    name = (store.get("package") or default + ".ilk").removesuffix(".ilk")
+    q = lambda k: k if ":" in k.split("/")[0].split(" ")[0] else f"{name}:{k}"
+    led["cells"] = {q(k): v for k, v in led.get("cells", {}).items()}
+    if "bud" in led:
+        led["bud"] = {q(k): v for k, v in led["bud"].items()}
+    for h in led.get("history", []):
+        h.setdefault("package", name)
+    led.setdefault("packages", {})
+    if store:
+        led["packages"].setdefault(name, store)
+    return led
 
 
 def save_ledger(prog, led):
@@ -1252,7 +1454,7 @@ def cmd_build(prog):
                       f"binding, the golden data or the toolchain changed since): run `ilk check{tgt} --col {','.join(stale)}`")
     if refuse:
         die("refusing to publish:\n  " + "\n  ".join(refuse), 1)
-    stage = prog.root / "build" / "publish" / plat
+    stage = prog.root / "build" / prog.name / "publish" / plat
     libs = write_build(prog, bind, stage, devices=shipped)
     # a device library is published as lib<NAME>_<tier>.<engine class><SO> (libmayaz_agx.gpu.so): its tier and the
     # kind of engine it serves at a glance. Nothing links it by name; the manifest names it for every consumer.
@@ -1328,6 +1530,8 @@ def drivers(prog) -> list:
     model handle is the base driver (engine cpu); every other is <base>_<engine> and takes the base driver's
     arguments plus one handle after the model. -> [(column, engine)]"""
     cols = [c for c in prog.columns if end_to_end(c)]
+    if not cols:                              # a package of cells only (common.ilk): no drivers, no engines
+        return []
     ptrs = {c.name: [p for p in c.sig if p.kind == "ptr"] for c in cols}
     base = [c for c in cols if len(ptrs[c.name]) == 1]
     if len(base) != 1:
@@ -1427,8 +1631,8 @@ def tier_label(prog, tier: str) -> str:
     (aarch64_amx -> apple-amx, x86_64_v3 -> x86-64-v3); a retired tier's recorded label; else the tier's own name."""
     if tier not in prog.tiers:
         return RETIRED_LABELS.get(tier, tier)
-    readme = prog.tiers[tier].dir / "README.md"
-    head = readme.read_text().splitlines()[0] if readme.exists() else ""
+    readme = prog.tiers[tier].find("README.md")
+    head = readme.read_text().splitlines()[0] if readme else ""
     m = re.match(rf"#\s*{re.escape(tier)}\s*:\s*the\s+(.+?)\s+tier\b", head, re.I)
     return re.sub(r"[^a-z0-9]+", "-", (m.group(1) if m else tier).lower()).strip("-")
 
@@ -1559,7 +1763,7 @@ def cmd_migrate(prog, dry: bool = False):
     return 0
 
 
-ROUTING_WORDS = r"\bPLATFORM\b|platform\.toml|devices=|\bMAYAZ_GPU\b|\bMAYAZ_NPU\b"
+ROUTING_WORDS = r"\bPLATFORM\b|platform\.toml|devices="   # and <NAME>_<KIND> for each handle kind (MAYAZ_GPU)
 
 
 def routing_lint(prog) -> list:
@@ -1569,6 +1773,7 @@ def routing_lint(prog) -> list:
     folders beside that (<root>/*/*.py: servers, checks, adapters), not ilk itself, references or vendored code."""
     kinds = handle_kinds(prog)
     words = [ROUTING_WORDS, rf"\blib{prog.name}_", *[rf"\bilk_{c}\b" for c, k in kinds.items() if k],
+             *[rf"\b{prog.name.upper()}_{k.upper()}\b" for k in set(kinds.values()) if k],
              *[rf"\b{prog.name}_{k}_(?:open|close|poison)\b" for k in set(kinds.values()) if k]]
     pat = re.compile("|".join(words))
     skip = {"ref", "refs", "third_party", "build", "notes"}   # references, vendored code (the tool lives outside)
@@ -1632,12 +1837,11 @@ class Arr:
         return bool((self.full[:g] == self.canary()).all() and (self.full[-g:] == self.canary()).all())
 
 
-def law_namespace():
+def law_namespace(home=None):
+    """The names a \\law and an \\ev line may use: the general helpers below, then, for a column whose contract the
+    package `home` owns, whatever that package's law_helpers hook adds (Mayaz: its executable spec, rope_rows,
+    mask_bias). A package's own names win over the general ones."""
     import numpy as np
-    spec = None
-    if (ref_dir() / "spec.py").is_file():
-        sys.path.insert(0, str(ref_dir()))
-        import spec  # the executable spec: the same functions the golden set was checked with
 
     def ln0(x, g, b=None, eps=1e-5):
         mu = x.mean(0, keepdims=True)
@@ -1656,29 +1860,22 @@ def law_namespace():
         x = np.asarray(x, np.float64)
         if _erfc is not None:
             return 0.5 * x * _erfc(-x / np.sqrt(2.0))
-        return spec.gelu(x)
+        return 0.5 * x * (1.0 + np.vectorize(math.erf)(x / np.sqrt(2.0)))
 
     def softmax0(s):
         s = s - s.max(0, keepdims=True)
         e = np.exp(s)
         return e / e.sum(0, keepdims=True)
 
-    def rope_rows(x, cos, sin, heads):
-        """x: [heads*64, L] feature-major; cos, sin: [32, L]. Rotate-half per head."""
+    def rope_heads_rows(x, cos, sin, heads, hd):
+        """x: [heads*hd, L] feature-major; cos, sin: [hd/2, L]. Rotate-half within each head of hd features."""
         y = x.copy()
+        h2 = hd // 2
         for h in range(heads):
-            a, b = x[h * 64: h * 64 + 32], x[h * 64 + 32: h * 64 + 64]
-            y[h * 64: h * 64 + 32] = a * cos - b * sin
-            y[h * 64 + 32: h * 64 + 64] = b * cos + a * sin
+            a, b = x[h * hd: h * hd + h2], x[h * hd + h2: h * hd + hd]
+            y[h * hd: h * hd + h2] = a * cos - b * sin
+            y[h * hd + h2: h * hd + hd] = b * cos + a * sin
         return y
-
-    def mask_bias(pos, seg, L, Lp, local):
-        """[Lp, Lp] additive bias: 0 where allowed, -inf elsewhere; pad tokens see only themselves."""
-        p = np.zeros(Lp, np.int64); s = np.full(Lp, -1, np.int64)
-        p[:L], s[:L] = pos[:L], seg[:L]
-        g, l = spec.masks(p, s)
-        m = l if local else g
-        return np.where(m, 0.0, -np.inf)
 
     def blk(A, K, N, ld, b):
         """the K x N matrix held in 32-wide blocks: element (k, j) at j//32*b + k*ld + j%32"""
@@ -1690,8 +1887,10 @@ def law_namespace():
             out[:, j0:j0 + w] = A[(j0 // 32) * b + k][:, :w]
         return out
 
-    return dict(np=np, spec=spec, ln0=ln0, blk=blk, gelu=gelu, softmax0=softmax0, rope_rows=rope_rows, mask_bias=mask_bias,
-                ceil32=ceil32, inf=np.inf, null=None)
+    ns = dict(np=np, ln0=ln0, blk=blk, gelu=gelu, softmax0=softmax0, rope_heads_rows=rope_heads_rows, ceil32=ceil32,
+              inf=np.inf, null=None)
+    own = hook(home, "law_helpers") if home is not None else None
+    return {**ns, **(own(np) if own else {})}
 
 
 DIST = {
@@ -1939,7 +2138,7 @@ def exh_memo_key(c: Column, ev) -> str:
         libs["scipy"] = scipy.__version__
     except ImportError:  # pragma: no cover
         pass
-    h = hashlib.sha256(checker_identity())
+    h = hashlib.sha256(checker_identity(c.home))
     for part in ("exh memo 1", c.cell("law") or "", ev["line"], str(EXH_CHUNK), json.dumps(libs, sort_keys=True)):
         h.update(part.encode() + b"\0")
     return h.hexdigest()[:16]
@@ -2054,10 +2253,10 @@ def cmd_check(prog, only=None, fresh=False):
     bind = binding(prog, led)
     eff = effective(prog, bind)
     unit = unit_hash(prog, eff)
-    led["store"] = {"package": prog.path.name, "spec_sha256": _sha(prog.spec.read_bytes())[:16],
-                    "generator": prog.meta.get("generator"), "ratified": prog.meta.get("ratified")}
+    led["packages"][prog.name] = {"package": prog.path.name, "spec_sha256": _sha(prog.spec.read_bytes())[:16],
+                                  "generator": prog.meta.get("generator"), "ratified": prog.meta.get("ratified")}
     libs = write_build(prog, eff, scratch(prog))
-    ns = law_namespace()
+    spaces = {}                                      # law namespaces, per package owning a contract
     total_fail = 0
     unknown = sorted(set(only or []) - {c.name for c in prog.columns})
     if unknown:
@@ -2066,6 +2265,7 @@ def cmd_check(prog, only=None, fresh=False):
         if only and c.name not in only:
             continue
         evs = parse_ev(c.cell("ev"))
+        ns = spaces.get(c.home) or spaces.setdefault(c.home, law_namespace(c.home))
         sweeps = {}                                  # exh lines: one sweep for every tier, the reference shared
         here = {t: (lib_for(libs, t), c.impl(t).kind == "kernel", prog.tiers[t].kind == "device")
                 for t in checked_tiers(prog) if c.impl(t) is not None}
@@ -2132,10 +2332,11 @@ def cmd_check(prog, only=None, fresh=False):
                 print(f"     {f}")
     if only is None:                          # a full check forgets cells whose implementation no longer exists
         live = {lkey(c, t) for c in prog.columns for t in c.impls}
-        here = f"@{os_arch()}"                # another platform's records are its own evidence: keep them
-        for k in [k for k in led["cells"] if k not in live and (k.endswith(here) or "@" not in k)]:
+        here = f"@{os_arch()}"                # another platform's records, and another package's, are their own
+        for k in [k for k in led["cells"] if k.startswith(prog.name + ":") and k not in live
+                  and (k.endswith(here) or "@" not in k)]:
             del led["cells"][k]
-    led["history"].append({"at": time.strftime("%Y-%m-%d %H:%M:%S"), "cmd": "check", "only": only,
+    led["history"].append({"at": time.strftime("%Y-%m-%d %H:%M:%S"), "cmd": "check", "package": prog.name, "only": only,
                            "generator": prog.meta.get("generator"), "failed": total_fail, "unit": unit, "platform": platform_name(prog),
                            "toolchain": pin_id})
     save_ledger(prog, led)
@@ -2143,42 +2344,17 @@ def cmd_check(prog, only=None, fresh=False):
 
 
 def golden_check(lib, prog, c, tier, ev):
-    """End-to-end evidence for the driver column, against onnxruntime fp32 logits.
-    golden N: the items in file order on one handle · golden-poisoned N: the arena is NaN before every call ·
-    pairs N: every ordered pair (a, b) on one handle, b checked (a decision must not depend on the one before)."""
-    import numpy as np
-    sys.path.insert(0, str(prog.root))
-    import mayaz_ctypes as mz
-    items = [json.loads(l) for l in (prog.root / "golden" / "items.jsonl").read_text().splitlines()]
-    tol = ev["tol"]
+    """End-to-end evidence for a driver column, run by the package's golden hook (its binding, its golden data, its
+    comparison): golden N, golden-poisoned N (every arena NaN before each call), pairs N (one handle, back to back).
+    The hook gets the cell's symbol, its handle calls ({kind, open, close, poison} or None), the evidence line and
+    the weights, and returns {cases, worst, fails}."""
+    fn = hook(prog, "golden")
+    if fn is None:
+        return {"cases": 0, "worst": -math.inf,
+                "fails": [f"{ev['kind'].split()[0]}: the package has no golden hook ({prog.path.name}/{HOOKS})"]}
     kind = handle_kinds(prog)[c.name]
-    m = mz.Model(lib, weights_file(prog), symbol=f"ilk_{c.name}__{tier}",
-                 handle={"kind": kind, **handle_syms(prog, kind)} if kind else None)
-    worst, fails, flips, maxerr = -math.inf, [], 0, 0.0
-    poison = ev["kind"].startswith("golden-poisoned")
-    runs = [(None, it) for it in items]
-    if ev["kind"].startswith("pairs"):
-        runs = [(a, b) for a in items for b in items if a is not b]
-    for prev, it in runs:
-        if prev is not None:
-            m.logits(prev)
-        if poison:
-            m.poison()
-        z = m.logits(it)
-        ref = np.asarray(it["logits"])
-        err = np.abs(z - ref)
-        exc = float((err - (tol["abs"] + tol["rel"] * np.abs(ref))).max())
-        worst = max(worst, exc)
-        maxerr = max(maxerr, float(err.max()))
-        flips += int(np.argmax(z) != np.argmax(ref))
-        if not (exc <= 0):
-            fails.append(f"{(prev or {}).get('id', '-')} then {it['id']}: max |dlogit| {err.max():.2e}")
-    if flips:
-        fails.append(f"argmax flips {flips}/{len(runs)}")
-    print(f"     {ev['kind'].split()[0]}: {len(runs)} checked decisions · max |dlogit| {maxerr:.2e} vs onnxruntime fp32 · "
-          f"argmax flips {flips} · failures {len(fails)}")
-    m.close()
-    return {"cases": len(runs), "worst": worst, "fails": fails[:5]}
+    return fn(lib, f"ilk_{c.name}__{tier}", {"kind": kind, **handle_syms(prog, kind)} if kind else None, ev,
+              weights_file(prog))
 
 
 # ----------------------------------------------------------------------------------------------- cage lint
@@ -2271,31 +2447,31 @@ def cmd_profile(prog, ids):
     bind = effective(prog, binding(prog, led))
     libs = write_build(prog, bind, scratch(prog) / "prof", profile=True)
     lib = ctypes.CDLL(str(libs["cpu"]))
-    sys.path.insert(0, str(prog.root))
-    import mayaz_ctypes as mz
+    work = hook(prog, "workload")
+    if work is None:
+        die(f"profile: the package has no workload hook ({prog.path.name}/{HOOKS})")
+    base = next(c.name for c, e in drivers(prog) if e == "cpu")
     names = [c.name for c in prog.columns if bind.get(c.name) in cpu_chain(prog)]
-    items = {json.loads(l)["id"]: json.loads(l) for l in (prog.root / "golden" / "items.jsonl").read_text().splitlines()}
-    m = mz.Model(lib, weights_file(prog), symbol="ilk_decide")
     ns = (ctypes.c_double * len(names)).in_dll(lib, "ilk_prof_ns")
     calls = (ctypes.c_long * len(names)).in_dll(lib, "ilk_prof_calls")
     for ident in ids:
-        it = items[ident]
+        label, run, close = work(lib, f"ilk_{base}", ident, weights_file(prog))
         for _ in range(3):
-            m.logits(it)
+            run()
         for i in range(len(names)):
             ns[i], calls[i] = 0.0, 0
         reps = 10
         for _ in range(reps):
-            m.logits(it)
-        tot = ns[names.index("decide")] / reps
-        print(f"{ident}: {it['n']} tokens, {it['k']} options · decide {tot / 1000:.1f} µs per call (in C)")
-        rows = sorted(((ns[i] / reps, calls[i] // reps, names[i]) for i in range(len(names)) if names[i] != "decide"), reverse=True)
+            run()
+        close()
+        tot = ns[names.index(base)] / reps
+        print(f"{ident}: {label} · {base} {tot / 1000:.1f} µs per call (in C)")
+        rows = sorted(((ns[i] / reps, calls[i] // reps, names[i]) for i in range(len(names)) if names[i] != base), reverse=True)
         for t, n, name in rows:
             if n:
                 print(f"   {name:12s} {bind[name]:6s} {n:4d} calls {t / 1000:9.1f} µs  {100 * t / tot:5.1f}%")
         rest = tot - sum(r[0] for r in rows)
         print(f"   {'(driver)':12s} {'':6s} {'':4s}       {rest / 1000:9.1f} µs  {100 * rest / tot:5.1f}%")
-    m.close()
     return 0
 
 
@@ -2305,8 +2481,13 @@ def _plat(k: str) -> str | None:
     return k.rsplit("@", 1)[1].strip() if "@" in k else None
 
 
-def _newest(cells: dict, plat: str) -> str:
-    return max((v.get("checked", "") for k, v in cells.items() if _plat(k) == plat), default="")
+def _scope(k: str) -> tuple:
+    """(package, platform) of a qualified ledger or bud key."""
+    return k.split(":", 1)[0], _plat(k)
+
+
+def _newest(cells: dict, scope: tuple) -> str:
+    return max((v.get("checked", "") for k, v in cells.items() if _scope(k) == scope), default="")
 
 
 def cmd_merge(prog, other: str):
@@ -2316,21 +2497,23 @@ def cmd_merge(prog, other: str):
     come over only when theirs were checked more recently than ours (the newest `checked` time of each side): a
     ledger that began as a copy of this one, or of a third machine's, still holds that copy's records, and they must
     not return over fresher ones. Skipped platforms are reported. The rule trusts the machines' clocks."""
-    led, oth = load_ledger(prog), json.loads(Path(other).read_text())
+    led, oth = load_ledger(prog), ledger_v2(json.loads(Path(other).read_text()), prog.name)
     here = os_arch()
-    offered = {_plat(k) for k in oth.get("cells", {}) if "@" in k} - {here}
+    offered = {_scope(k) for k in oth.get("cells", {}) if "@" in k and _plat(k) != here}
     theirs, skipped = set(), {}
-    for p in offered:
+    for p in offered:                         # per package and platform
         ours_t, theirs_t = _newest(led["cells"], p), _newest(oth["cells"], p)
         if theirs_t > ours_t:
             theirs.add(p)
         else:
             skipped[p] = (theirs_t, ours_t)
-    for k in [k for k in led["cells"] if _plat(k) in theirs]:
+    for k in [k for k in led["cells"] if _scope(k) in theirs]:
         del led["cells"][k]                   # their platform's old records: replaced wholesale by theirs
-    took = {k: v for k, v in oth.get("cells", {}).items() if _plat(k) in theirs}
+    took = {k: v for k, v in oth.get("cells", {}).items() if _scope(k) in theirs}
     led["cells"].update(took)
     led.setdefault("toolchains", {}).update(oth.get("toolchains", {}))
+    for name, st in oth.get("packages", {}).items():
+        led["packages"].setdefault(name, st)
     bud = led.setdefault("bud", {})           # a measurement comes over when it is newer than ours
     bud.update({k: v for k, v in oth.get("bud", {}).items() if _plat(k) not in (None, here)
                 and v.get("at", "") > bud.get(k, {}).get("at", "")})
@@ -2338,9 +2521,9 @@ def cmd_merge(prog, other: str):
     led["history"] += [h for h in oth.get("history", []) if json.dumps(h, sort_keys=True) not in seen]
     led["history"].sort(key=lambda h: h.get("at", ""))
     save_ledger(prog, led)
-    print(f"merged {len(took)} records for {', '.join(sorted(theirs)) or 'no other platform'}")
-    for p, (t, o) in sorted(skipped.items()):
-        print(f"skipped {p}: theirs checked {t or 'never'}, ours {o} (theirs is not newer: a copy, or already merged)")
+    print(f"merged {len(took)} records for {', '.join(f'{p} ({n})' for n, p in sorted(theirs)) or 'no other platform'}")
+    for (n, p), (t, o) in sorted(skipped.items()):
+        print(f"skipped {p} ({n}): theirs checked {t or 'never'}, ours {o} (theirs is not newer: a copy, or already merged)")
     return 0
 
 
@@ -2358,7 +2541,7 @@ def summary(prog) -> str:
             what = "no cells"
         else:
             what = f"{len(cells)} cells" + ("; used here" if t in chain and T.kind == "cpu" else "")
-            if T.kind == "cpu" and (T.dir / "_probe.c").is_file() and TARGET is None:
+            if T.kind == "cpu" and T.find("_probe.c") and TARGET is None:
                 what += f"; {cpu_probe(prog, t)[1]}"
         parts.append(f"{t} ({T.kind}: {what})")
     return (f"{prog.path.name}: {len(prog.columns)} columns in {len(prog.sentences)} sentences, aligned\n"

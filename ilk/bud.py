@@ -35,7 +35,7 @@ def _workloads(text):
 def _args(ilk, c, ints, rng):
     import numpy as np
     ev = next(e for e in ilk.parse_ev(c.cell("ev")) if e["kind"].startswith("rand"))
-    env = dict(ilk.law_namespace())
+    env = dict(ilk.law_namespace(c.home))
     dists, derived, picks = {}, [], {}
     for d in ev["domain"]:
         if "∈" in d:
@@ -102,18 +102,17 @@ def run(prog, ilk):
         for label, ints, budget in _workloads(c.cell("bud")):
             row = {}
             if label.startswith("golden"):
-                sys.path.insert(0, str(prog.root))
-                import mayaz_ctypes as mz
-                items = {json.loads(l)["id"]: json.loads(l)
-                         for l in (prog.root / "golden" / "items.jsonl").read_text().splitlines()}
-                for ident in re.findall(r"synthetic/\d+", label):
-                    it = items[ident]
+                work = ilk.hook(prog, "workload")      # the package's own items and binding (NAME.ilk/hooks.py)
+                if work is None or c.name not in bind:
+                    print(f"{c.name:12s} {label:28s} (no workload hook, or no bound cell: not measured)")
+                    continue
+                for ident in re.findall(r"golden\s+(\S+)", label):
                     # the driver has one tier and calls the bound cells, so its only honest row is "the bound
                     # build" (opposing counsel F21); Python call overhead is included, bench/bench.c is the C figure
-                    m = mz.Model(ilk.lib_for(libs, bind[c.name]), ilk.weights_file(prog), symbol=f"ilk_{c.name}")
-                    row = {"bound": _time(lambda: m.logits(it), [], n=31, warm=20)}   # a fresh handle copies 70 MB: warm up
-                    m.close()
-                    over += _report(led, c, f"{ident} ({it['n']} tok)", row, budget, chain, bind.get(c.name))
+                    what, fn, close = work(ilk.lib_for(libs, bind[c.name]), f"ilk_{c.name}", ident, ilk.weights_file(prog))
+                    row = {"bound": _time(fn, [], n=31, warm=20)}   # a fresh handle copies 70 MB: warm up
+                    close()
+                    over += _report(led, c, f"{ident} ({what})", row, budget, chain, bind.get(c.name))
                 continue
             keep, args = _args(ilk, c, dict(ints), rng)
             for t in impls:
@@ -134,6 +133,6 @@ def _report(led, c, label, row, budget, chain, bound):
     if budget is not None:
         flag = f"≤ {budget:g} µs " + ("ok" if best <= budget else "OVER")
     print(f"{c.name:12s} {label:28s} {cells}   {flag}" + (f"  (bound {row['bound']:.1f}µ)" if "bound" in row else ""))
-    led.setdefault("bud", {})[f"{c.name} {label} @{ilk_os_arch()}"] = {"us": row, "budget_us": budget,
+    led.setdefault("bud", {})[f"{c.pkg}:{c.name} {label} @{ilk_os_arch()}"] = {"us": row, "budget_us": budget,
                                                       "at": time.strftime("%Y-%m-%d %H:%M")}
     return int(budget is not None and best > budget)

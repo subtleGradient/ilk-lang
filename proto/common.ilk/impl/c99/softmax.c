@@ -1,5 +1,5 @@
 /* softmax: the portable tier. The contract (signature, law, evidence, cage) is in ../../spec.ilk. */
-#include "_prelude.h"
+#include "_common.h"
 #include "ilk.h"
 
 void ilk_softmax__c99(float *s, float *r, long M, long L, long ld)

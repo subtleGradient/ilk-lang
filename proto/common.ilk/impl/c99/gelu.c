@@ -1,5 +1,5 @@
 /* gelu: the portable tier. The contract (signature, law, evidence, cage) is in ../../spec.ilk. */
-#include "_prelude.h"
+#include "_common.h"
 #include "ilk.h"
 
 void ilk_gelu__c99(float *y, const float *x, long n)

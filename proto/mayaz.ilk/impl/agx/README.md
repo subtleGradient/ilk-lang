@@ -1,5 +1,10 @@
 # agx: the Apple GPU tier (G13, through Mesa's Asahi Vulkan driver)
 
+**Shared code.** Since 2026-12-06 the runtime (`_runtime.c`, `_runtime.h`), `_prelude.glsl` and the `gemm`, `softmax`, `colscale`,
+`expneg` and `gelu` kernels live in `../../../common.ilk/impl/agx/` (imported with `@uses`). The GPU model handle
+(`mayaz_gpu_open`, `_close`, `_poison`, `AGX_IO`) is Mayaz's own, in `_gpu.c` and `_gpu.h` here. The rules below
+apply to both folders.
+
 A device tier: it holds shaders, so it builds into its own library, `libmayaz_agx.so` (in `bin/<platform>/`), which links
 `libmayaz.so`.
 - **When it builds:** whenever `glslc` and the Vulkan headers (`ilk/third_party/` at the repository root) are present.

@@ -1,5 +1,10 @@
 # aarch64: the NEON tier (AArch64, baseline Advanced SIMD; Linux and macOS)
 
+**Shared code.** Since 2026-12-06 `_abi.inc`, `_neon.inc` and the `softmax`, `colscale`, `expneg` and `gelu` cells live in
+`../../../common.ilk/impl/aarch64/`, and `gemm` with `_amx.inc` and `_probe.c` in
+`../../../common.ilk/impl/aarch64_amx/` (imported with `@uses`). This folder keeps Mayaz's `ln`, `rope`, `bias` and
+`geglu`; they include the shared macros from there. The rules below apply to both folders.
+
 A CPU tier: it overrides `../c99/` column by column. **It requires only AArch64.** Advanced SIMD (NEON) is part of
 the architecture's baseline, so the tier needs no probe. It is used wherever the machine is AArch64: `uname -m`
 reads `aarch64` on Linux, and on macOS, which reports `arm64`, ilk adds the `aarch64` token. Use `--target

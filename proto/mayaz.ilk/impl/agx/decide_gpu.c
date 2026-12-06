@@ -1,6 +1,6 @@
 /* decide_gpu: host code of the agx tier (the whole decision on the GPU). The contract (signature, law, evidence, cage) is in ../../spec.ilk. */
 #include "_prelude.h"
-#include "_runtime.h"
+#include "_gpu.h"
 #include "ilk.h"
 #include "ilk_agx.h"
 

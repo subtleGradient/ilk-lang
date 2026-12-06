@@ -2,12 +2,11 @@
    sets), one pipeline layout, pipelines made on first use, one command buffer. Unified memory: every buffer is
    device-local and host-visible, so weights and inputs are written in place. Not reentrant: one call at a time per
    process. */
-#ifndef MAYAZ_AGX_RUNTIME_H
-#define MAYAZ_AGX_RUNTIME_H
+#ifndef ILK_AGX_RUNTIME_H
+#define ILK_AGX_RUNTIME_H
 #include <stddef.h>
 #include <stdint.h>
 #include <vulkan/vulkan.h>
-#include "_prelude.h"
 
 typedef struct { VkBuffer buf; VkDeviceMemory mem; unsigned char *host; uint64_t addr; size_t size; } agx_buf;
 typedef struct agx_ctx {
@@ -38,10 +37,4 @@ void agx_dispatch(agx_cmd *k, int pipe, const void *pc, uint32_t size, uint32_t 
 void agx_barrier(agx_cmd *k);
 void agx_submit_wait(agx_cmd *k);
 
-/* the model on the GPU: the packed weights copied once into unified memory, and a GPU arena */
-typedef struct mayaz_gpu { agx_ctx *g; agx_buf w, a; const float *host_w; size_t a_floats; } mayaz_gpu;
-#define AGX_IO 8192                       /* floats at the arena's end: ids, pos, seg, os, oe, z */
-mayaz_gpu *mayaz_gpu_open(mayaz_model *m);
-void mayaz_gpu_close(mayaz_gpu *G);
-void mayaz_gpu_poison(mayaz_gpu *G);
 #endif

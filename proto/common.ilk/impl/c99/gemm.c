@@ -5,7 +5,7 @@
    - a tile of TJ × TI outputs is summed in locals, so every p feeds TJ outputs and every q feeds TI;
    - TI and TJ divide 32, so a tile never straddles a 32-wide block of P or Q, and its p's sit side by side;
    - columns i are taken CI at a time, so that slice of P is reused from cache by every tile of a pass over Q. */
-#include "_prelude.h"
+#include "_common.h"
 #include "ilk.h"
 
 enum { TI = 16, TJ = 4, CI = 128 };

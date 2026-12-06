@@ -1,5 +1,10 @@
 # metal: the Apple GPU tier, through Metal (macOS)
 
+**Shared code.** Since 2026-12-06 the runtime (`_runtime.m`, `_runtime.h`), `_prelude.metal` and the `gemm`, `softmax`, `colscale`,
+`expneg` and `gelu` kernels live in `../../../common.ilk/impl/metal/` (imported with `@uses`). The GPU model handle
+(`mayaz_gpu_open`, `_close`, `_poison`, `METAL_IO`) is Mayaz's own, in `_gpu.c` and `_gpu.h` here. Not yet rebuilt
+on macOS after the move (cake must re-check). The rules below apply to both folders.
+
 A device tier: it holds shaders (`.metal`), so it builds into its own library, `libmayaz_metal.dylib`, which links
 `libmayaz.dylib`. It is built on macOS only. Only its own drivers call its kernels; they never mix into the CPU
 binding. It is the agx tier's design, translated: the 13 kernels compute the same things in the same order, so the

@@ -3,6 +3,9 @@
 # beside it, one native file per column: impl/c99/gemm.c, impl/t8103/gemm.s, impl/agx/gemm.comp (+ gemm.c, its
 # grid). impl/c99 is complete; every other tier overrides it column by column. Files starting with _ hold a
 # tier's shared code. ilk/ilk.py documents the conventions.
+# gemm, softmax, colscale, expneg and gelu come from ../common.ilk (@uses below): their contract text and cells live
+# there, and this package checks them in its own build. The sharing mechanism is UNRATIFIED (2026-12-06,
+# proto/notes/ilk-sharing-design.md).
 # Tier markers fill an 8-character field. Continuation lines start with 8 spaces.
 # \in is the intent holder's tier: quotes in “ ” are the user's own words; the rest is drafted and UNRATIFIED.
 # \law was drafted from mayaz_fp32.onnx by the opus-5.5 lane and is UNRATIFIED until the intent holder signs it.
@@ -13,30 +16,13 @@
              “taking a question, context and candidate choices and returning a probability distribution
              without generating text”
 @ratified    no (\in and \law await the intent holder)
+@uses        common.ilk gemm softmax colscale expneg gelu
 @layout      every matrix is row-major and feature-major: activations are [features][Lp] with Lp = ceil32(L);
              every buffer and every row stride is a multiple of 32 floats (AMX pair loads fault below 128 B)
 
 == encoder
 \in     Read the row once: shared context and question first, then every option side by side, each option
         seeing only the shared text and itself. Seven layers, then one more for the decision head.
-
--- col gemm : out C[J, ldc] · opt in Z0[J, ldz] · in P[((I + 31) // 32 - 1) * pb + (K - 1) * ldp + 32] · in Q[((J + 31) // 32 - 1) * qb + (K - 1) * ldq + 32] · int I · int J · int K · int ldc · int ldz · int ldp · int ldq · int pb · int qb
-\in     one matrix product, the only heavy arithmetic: every projection, every attention score, every mix of
-        values. Z0 is what the sum starts from: nothing, the residual stream, or the attention mask.
-        P and Q come in 32-wide blocks: element (k, j) sits at j/32·qb + k·ld + j%32, so the same cell reads
-        row-major activations (qb = 32) and weights packed into contiguous panels (ld = 32, qb = 32·K).
-\law    C[:J, :I] = (Z0[:J, :I] if Z0 is not None else 0) + blk(Q, K, J, ldq, qb).T @ blk(P, K, I, ldp, pb)
-\ev     rand 40: I ∈ {16, 32, 48, 64, 96, 128}; J ∈ {16, 32, 48, 64, 96, 256}; K ∈ {1, 31, 64, 256, 384}; ldc = ceil32(I) + 32; ldz = ceil32(I) + 32; lp ∈ {0, 1}; lq ∈ {0, 1}; ldp = ceil32(I) + 64 if lp == 0 else 32; pb = 32 if lp == 0 else K * 32; ldq = ceil32(J) + 32 if lq == 0 else 32; qb = 32 if lq == 0 else K * 32; np = (ceil32(I) // 32 - 1) * pb + (K - 1) * ldp + 32; nq = (ceil32(J) // 32 - 1) * qb + (K - 1) * ldq + 32; Z0 ∈ {null, rand, =C} · tol abs 2e-4, rel 2e-5
-        rand 4: I ∈ {576}; J ∈ {768}; K ∈ {256}; ldc = 576; ldz = 576; ldp = 576; pb = 32; ldq = 32; qb = K * 32; np = 17 * pb + 255 * ldp + 32; nq = 23 * qb + 255 * ldq + 32; Z0 ∈ {null, =C} · tol abs 2e-4, rel 2e-5
-\bud    I=96 J=768 K=256 lp=0 lq=1 · I=576 J=768 K=256 lp=0 lq=1 · I=576 J=576 K=64 lp=0 lq=0
-\cap    leaf · reads Z0 P Q · writes C · no syscalls, no globals
-        pre: C does not alias P or Q (only Z0 = C, the residual, is supported; counsel F16)
-        pre (t8103): I, J multiples of 16 · K ≥ 1 · every row and block of C, Z0, P, Q 128-byte aligned (pair
-        loads), and P, Q readable to the next multiple of 32 (an edge block loads 32 and uses 16)
-        pre (x86_64_v3): I a multiple of 8, J a multiple of 4 · labeled approximation (x86_64_v3): subnormal
-        operands and results count as zero (mxcsr: FTZ and DAZ on entry, the caller's MXCSR restored on exit).
-        Masked attention weights (≈1.2e-38) times values underflow, and x86 takes a microcode assist for each
-        such instruction: decisions ran 3.6× slower at 23 tokens without it, with the same logits
 
 -- col ln : out y[256, ld] · in x[256, ld] · in g[256] · opt in b[256] · int L · int ld
 \in     put every token's 256 features on the same footing: mean zero, variance one, then each feature's own
@@ -57,24 +43,6 @@
 \bud    L=96 · L=576
 \cap    leaf · reads cs sn · rewrites x in place · no syscalls, no globals · pre (t8103): ld ≥ ceil8(L); columns to ceil8(L)
 
--- col softmax : io s[M, ld] · out r[ld] · int M · int L · int ld
-\in     turn each query's scores over the keys into weights; masked keys get (almost) none. The weights stay
-        unnormalized here: r carries 1/sum, and colscale applies it to the 64-row output instead of the L×L weights.
-\law    s[:M, :L] = np.exp(np.maximum(s[:M, :L] - s[:M, :L].max(0), -87.33654))
-        r[:L] = 1 / np.exp(np.maximum(s[:M, :L] - s[:M, :L].max(0), -87.33654)).sum(0)
-\ev     rand 25: M ∈ {1, 2, 32, 96, 300}; L ∈ {1, 4, 17, 32, 96}; ld = (L + 15) // 16 * 16; s ~ Nmask(0, 4, 0.4) · tol abs 1e-7, rel 3e-6
-\bud    M=96 L=96 · M=576 L=576
-\cap    leaf · rewrites s in place · writes r · no syscalls, no globals · saves d8-d11 (AAPCS64)
-        pre: M ≥ 1 (t8103 returns at M = 0 or L = 0) · pre (t8103): ld ≥ ceil16(L); writes columns to ceil16(L)
-        labeled approximation: a masked key's weight is exp(-87.33654) ≈ 1.2e-38 relative to the best key, not 0
-
--- col colscale : io y[R, ld] · in r[ld] · int R · int L · int ld
-\in     finish the softmax on the small side: scale each query's mixed values by its 1/sum
-\law    y[:R, :L] = y[:R, :L] * r[None, :L]
-\ev     rand 12: R ∈ {1, 64, 256}; L ∈ {1, 17, 96}; ld = (L + 15) // 16 * 16 · tol abs 0, rel 1.2e-7
-\bud    R=64 L=96 · R=64 L=576
-\cap    leaf · reads r · rewrites y in place · no syscalls, no globals · pre (t8103): ld ≥ ceil16(L); columns to ceil16(L)
-
 -- col geglu : out g[384, ld] · in gu[768, ld] · int L · int ld
 \in     the feed-forward gate: one half of the expanded features, bent by exact GELU, scales the other half
 \law    g[:, :L] = gelu(gu[:384, :L]) * gu[384:, :L]
@@ -85,26 +53,6 @@
 \cap    leaf · reads gu · writes g · no syscalls, no globals · pre (t8103): ld ≥ ceil4(L); writes columns to ceil4(L)
         labeled approximation (x86_64_v3): gelu's erfcc, with subnormals as zero (mxcsr, as in gemm): GELU's
         negative tail falls below FLT_MIN
-
--- col expneg : out y[n] · in x[n] · int n
-\in     the exponential used inside softmax and GELU, on its own so it can be checked on every input
-\law    y[:n] = np.exp(np.maximum(x[:n], -87.33654))
-\ev     exh f32 [-87.33654, 0]: every float32 in the range · tol abs 0, rel 3e-7
-        rand 8: n ∈ {0, 4, 64, 4096}; x ~ U(-200, 0) · tol abs 1e-38, rel 3e-7
-\cap    leaf · reads x · writes y[:n] only · no syscalls, no globals · pre: x ≤ 0 · pre (t8103): n a multiple of 4 (0 ok)
-        labeled approximation: below -87.33654 the result is exp(-87.33654) ≈ 1.2e-38, not smaller
-
--- col gelu : out y[n] · in x[n] · int n
-\in     the exact-erf GELU used inside geglu, on its own so it can be checked on every input
-\law    y[:n] = gelu(x[:n])
-\ev     exh f32 [-3.4028235e38, 3.4028235e38]: every finite float32 · tol abs 1e-20, rel 1e-5
-        rand 4: n ∈ {0, 4, 4096}; x ~ N(0, 10) · tol abs 1e-20, rel 1e-5
-\cap    leaf · reads x · writes y[:n] only · no syscalls, no globals · pre (t8103): n a multiple of 4 (0 ok)
-        labeled approximation (t8103): erfc by Numerical Recipes erfcc, fractional error < 1.2e-7. In the negative
-        tail the fp32 argument -z^2 costs about |z^2|·1.2e-7 relative (3e-6 at x = -11), and glibc's erfcf pays the
-        same; below exp(-87.34) the tail is held at ≈1e-38·t. Hence rel 1e-5, and abs 1e-20 where |gelu| < 1e-20.
-        labeled approximation (x86_64_v3): the same erfcc, with subnormal inputs and results as zero (mxcsr, the
-        arithmetic of its geglu)
 
 == input
 \in     “taking a question, context and candidate choices”: the renderer has already made them one row of

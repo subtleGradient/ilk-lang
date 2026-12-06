@@ -33,3 +33,13 @@ Blocker ID: `task-needs-attention-2026-12-06`
   sha256-verified extract under `repos/ane/pkg/` instead. To use the system copy:
   `omarchy pkg add mil-hwx-compiler` (then `proto/ane/run.sh` picks up
   `/usr/bin/mil-hwxc`).
+- [ ] `task-ilk-share-design`: Approve, or ask for changes to, the sharing design in
+  `proto/notes/ilk-sharing-design.md`. It adds two things to the `spec.ilk` format, both marked UNRATIFIED:
+  - an `@uses OTHER.ilk col ...` header that imports columns from a sibling package (`proto/common.ilk`)
+  - a signature-less `-- col <imported>` block that may only add `\ev` lines and replace `\bud`
+
+  Ledger keys gain the package name. Each package also gets an optional `NAME.ilk/hooks.py` for its law helpers,
+  weights, golden harness and workloads.
+  - Because you asked for the work to go on overnight, the lane went ahead provisionally (`task-ilk-package-hooks`
+    and `task-ilk-share-extract` are built on it).
+  - Reverting means copying `common.ilk`'s files back into `mayaz.ilk` and dropping the `@uses` line.

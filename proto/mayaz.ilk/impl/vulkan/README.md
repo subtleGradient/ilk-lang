@@ -1,5 +1,10 @@
 # vulkan: a GPU tier for any Vulkan 1.2 GPU, in plain fp32
 
+**Shared code.** Since 2026-12-06 the runtime (`_runtime.c`, `_runtime.h`), `_prelude.glsl` and the `gemm`, `softmax`, `colscale`,
+`expneg` and `gelu` kernels live in `../../../common.ilk/impl/vulkan/` (imported with `@uses`). The GPU model handle
+(`mayaz_gpu_open`, `_close`, `_poison`, `VULKAN_IO`) is Mayaz's own, in `_gpu.c` and `_gpu.h` here. The rules below
+apply to both folders.
+
 A device tier: it holds shaders, so it builds into its own library, `libmayaz_vulkan.so`, which links `libmayaz.so`.
 - **Where it builds:** wherever `glslc` and the Vulkan headers (`ilk/third_party/` at the repository root) are present.
 - **Where it is used:** where its runtime finds a device for it. `vulkan_default()` takes the best Vulkan 1.2

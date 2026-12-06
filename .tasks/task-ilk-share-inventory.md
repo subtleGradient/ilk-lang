@@ -1,7 +1,7 @@
 ---
 id: task-ilk-share-inventory
 level: low
-status: pending
+status: done
 blocked_by: []
 ---
 
@@ -54,3 +54,11 @@ Count which law helpers (`ln0`, `gelu`, `softmax0`, `blk`, `mask_bias`,
 
 Done when the inventory exists and every Mayaz file and `ilk.py` coupling
 appears in it exactly once.
+
+## Outcome (2026-12-06)
+
+`proto/notes/ilk-sharing-inventory.md`: columns, every tier file, the files beside the package and 14
+ilk.py couplings, each once. Law helpers: 7 general (`ln0`, `gelu`, `softmax0`, `blk`, `ceil32`, `inf`,
+`null`), 3 Mayaz (`spec`, `rope_rows`, `mask_bias`). Found beyond the starting list: the ledger's keys and
+single `store` do not name the package (two packages in `proto/` would collide), and `closure()` misses includes
+found through another tier's folder.

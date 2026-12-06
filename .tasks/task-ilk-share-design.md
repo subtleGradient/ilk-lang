@@ -1,7 +1,7 @@
 ---
 id: task-ilk-share-design
 level: low
-status: pending
+status: in-progress
 blocked_by: ["task-ilk-share-inventory"]
 ---
 
@@ -48,3 +48,14 @@ before `task-ilk-package-hooks` starts.
 
 Done when the design note is committed and the user has approved it, with
 any changes they asked for applied.
+
+## Progress (2026-12-06)
+
+The design is in `proto/notes/ilk-sharing-design.md`: a shared package `proto/common.ilk`, `@uses` imports with
+tighten-only blocks, parametrized columns, no vendoring, `NAME.ilk/hooks.py`, package-qualified ledger keys,
+and `-Bsymbolic`. The ilk.py docstring text it proposes is at the end of the note.
+
+Proceeding provisionally overnight at the user's instruction (2026-12-06); awaiting ratification. The approval
+item is on `blocked-by-user/needs-attention-2026-12-06.md`. This stays `in-progress` until the user says yes. The
+`task-needs-attention-2026-12-06` blocker is not added to `blocked_by`, so the provisional work downstream is not
+hidden.

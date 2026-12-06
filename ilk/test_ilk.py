@@ -9,6 +9,7 @@ from __future__ import annotations
 import contextlib
 import io
 import json
+import shutil
 import sys
 import tempfile
 import unittest
@@ -141,7 +142,7 @@ class Identity(unittest.TestCase):
     def test_build_refuses_stale_evidence(self):
         prog = self.pkg.prog()
         plat = ilk.platform_name(prog)
-        led = {"cells": {ilk.lkey("drive", "c99"): {"status": "pass", "units": {plat: self.unit0}}}, "history": []}
+        led = {"cells": {ilk.lkey(prog.col("drive"), "c99"): {"status": "pass", "units": {plat: self.unit0}}}, "history": []}
         self.assertEqual(ilk.stale_drivers(prog, led, self.bind, self.unit0), [])
         self.pkg.write("c99/README.md", "docs only\n")
         prog = self.pkg.prog()
@@ -202,6 +203,61 @@ def rec(checked, h="h"):
     return {"status": "pass", "hash": h, "checked": checked}
 
 
+class Hooks(unittest.TestCase):
+    """NAME.ilk/hooks.py is the package's own Python: its law helpers and the files that define its laws are part of
+    every cell's identity, and two packages' hooks never shadow each other."""
+
+    def setUp(self):
+        self.pkg = Pkg()
+        self.addCleanup(self.pkg.tmp.cleanup)
+        self.ref = self.pkg.root / "ref.txt"
+        self.ref.write_text("law source v1\n")
+        (self.pkg.path / "hooks.py").write_text(
+            "from pathlib import Path\n"
+            f"def law_sources(): return [Path({str(self.ref)!r})]\n"
+            "def law_helpers(np): return {'twice': lambda x: 2 * x}\n")
+        self.addCleanup(self.forget)
+
+    def forget(self):
+        for k in [k for k in ilk._ONCE if isinstance(k, tuple) and k[0] in ("hooks", "checker")]:
+            del ilk._ONCE[k]
+
+    def leaf_hash(self):
+        self.forget()
+        prog = self.pkg.prog()
+        return ilk.cell_hash(prog, prog.col("leaf"), "c99")
+
+    def test_law_sources_and_hooks_are_identity(self):
+        h0 = self.leaf_hash()
+        self.ref.write_text("law source v2\n")
+        h1 = self.leaf_hash()
+        self.assertNotEqual(h0, h1, "an edit to a law source")
+        with open(self.pkg.path / "hooks.py", "a") as f:
+            f.write("# edited\n")
+        self.assertNotEqual(self.leaf_hash(), h1, "an edit to hooks.py")
+
+    def test_two_packages_keep_their_own_hooks(self):
+        other = self.pkg.root / "u.ilk"
+        other.mkdir()
+        (other / "hooks.py").write_text("def law_helpers(np): return {'twice': lambda x: 3 * x}\n")
+        self.forget()
+        mine, theirs = ilk.hook(self.pkg.path, "law_helpers"), ilk.hook(other, "law_helpers")
+        self.assertEqual(mine(None)["twice"](1), 2)
+        self.assertEqual(theirs(None)["twice"](1), 3)
+        self.assertIsNone(ilk.hook(self.pkg.root / "none.ilk", "law_helpers"))
+
+    def test_ledger_keys_name_the_package(self):
+        prog = self.pkg.prog()
+        self.assertTrue(ilk.lkey(prog.col("leaf"), "c99").startswith("t:leaf/c99@"))
+        led = ilk.ledger_v2({"store": {"package": "old.ilk"}, "cells": {"leaf/c99@x": {}}, "history": [{}],
+                             "bud": {"leaf w @x": {}}}, "t")
+        self.assertEqual(list(led["cells"]), ["old:leaf/c99@x"])
+        self.assertEqual(list(led["bud"]), ["old:leaf w @x"])
+        self.assertEqual(led["packages"], {"old": {"package": "old.ilk"}})
+        self.assertNotIn("store", led)
+        self.assertEqual(ilk.ledger_v2(led, "t")["cells"], led["cells"], "a qualified ledger is read as it is")
+
+
 class Merge(unittest.TestCase):
     """Here is the M1 (linux-aarch64). The M4 (darwin-arm64) was merged earlier; tosh's (linux-x86_64) ledger began
     as a copy of an older M1 ledger, so it still holds old darwin-arm64 and linux-aarch64 records."""
@@ -237,12 +293,12 @@ class Merge(unittest.TestCase):
                         "leaf w @linux-x86_64": {"us": {"c99": 2.0}, "at": "2026-12-06 11:00"}}}
         led, out = self.merge(tosh)
         cells = led["cells"]
-        self.assertEqual(cells["drive/c99@darwin-arm64"]["hash"], "m4-fresh")
-        self.assertEqual(cells["drive/metal@darwin-arm64"]["hash"], "m4-fresh")
-        self.assertEqual(cells["drive/c99@linux-aarch64"]["hash"], "m1")
-        self.assertEqual(cells["drive/c99@linux-x86_64"]["hash"], "tosh")
-        self.assertEqual(led["bud"]["leaf w @darwin-arm64"]["us"]["c99"], 1.0)
-        self.assertEqual(led["bud"]["leaf w @linux-x86_64"]["us"]["c99"], 2.0)
+        self.assertEqual(cells["t:drive/c99@darwin-arm64"]["hash"], "m4-fresh")
+        self.assertEqual(cells["t:drive/metal@darwin-arm64"]["hash"], "m4-fresh")
+        self.assertEqual(cells["t:drive/c99@linux-aarch64"]["hash"], "m1")
+        self.assertEqual(cells["t:drive/c99@linux-x86_64"]["hash"], "tosh")
+        self.assertEqual(led["bud"]["t:leaf w @darwin-arm64"]["us"]["c99"], 1.0)
+        self.assertEqual(led["bud"]["t:leaf w @linux-x86_64"]["us"]["c99"], 2.0)
         self.assertIn("merged 2 records for linux-x86_64", out)
         self.assertIn("skipped darwin-arm64", out)
         self.assertEqual(len(led["history"]), 1)
@@ -250,20 +306,20 @@ class Merge(unittest.TestCase):
     def test_fresh_records_replace_wholesale(self):
         m4 = {"cells": {"drive/c99@darwin-arm64": rec("2026-12-06 12:00", "m4-newer")}, "history": []}
         led, out = self.merge(m4)
-        self.assertEqual(led["cells"]["drive/c99@darwin-arm64"]["hash"], "m4-newer")
-        self.assertNotIn("drive/metal@darwin-arm64", led["cells"], "their platform's records are replaced wholesale")
+        self.assertEqual(led["cells"]["t:drive/c99@darwin-arm64"]["hash"], "m4-newer")
+        self.assertNotIn("t:drive/metal@darwin-arm64", led["cells"], "their platform's records are replaced wholesale")
         self.assertIn("merged 1 records for darwin-arm64", out)
 
     def test_remerge_is_a_noop(self):
         m4 = {"cells": {k: v for k, v in self.ours["cells"].items() if k.endswith("@darwin-arm64")}, "history": []}
         led, out = self.merge(m4)
-        self.assertEqual(led["cells"], self.ours["cells"])
+        self.assertEqual(led["cells"], {"t:" + k: v for k, v in self.ours["cells"].items()})
         self.assertIn("skipped darwin-arm64", out)
 
     def test_never_takes_this_hosts_records(self):
         other = {"cells": {"drive/c99@linux-aarch64": rec("2027-01-01 00:00", "imposter")}, "history": []}
         led, _ = self.merge(other)
-        self.assertEqual(led["cells"]["drive/c99@linux-aarch64"]["hash"], "m1")
+        self.assertEqual(led["cells"]["t:drive/c99@linux-aarch64"]["hash"], "m1")
 
 
 class FeatureTiers(unittest.TestCase):
@@ -296,6 +352,160 @@ class FeatureTiers(unittest.TestCase):
         self.assertEqual(sorted(prog.col("leaf").impls), ["broken1", "c99", "crash1", "has1", "lacks1", "zz9"])
         ilk.TARGET = ["crash1"]
         self.assertEqual(ilk.cpu_chain(prog), ["crash1", "c99"])
+
+
+COMMON = Path(__file__).resolve().parent.parent / "proto" / "common.ilk"   # the shared package the fixture uses
+
+# The throwaway consumer (task-ilk-share-extract): one column, a scaled matrix product composed from common.ilk's
+# gemm, with nothing from Mayaz. Its c99 cell calls ilk_gemm, which binds to the best tier of the shared gemm here.
+SCALED_SPEC = """\
+@generator   test fixture (throwaway consumer of common.ilk)
+@uses        common.ilk gemm
+
+== s
+-- col scaled_gemm : out C[J, ldc] · in P[K, ldp] · in Q[K, ldq] · in a[1] · int I · int J · int K · int ldc · int ldp · int ldq
+\\in     a scaled matrix product of row-major P and Q, through the shared gemm
+\\law    C[:J, :I] = a[0] * (Q[:K, :J].T @ P[:K, :I])
+\\ev     rand 12: I ∈ {16, 32, 48, 96}; J ∈ {16, 32, 64}; K ∈ {1, 7, 64}; ldc = ceil32(I) + 32; ldp = ceil32(I) + 32; ldq = ceil32(J) + 32 · tol abs 2e-4, rel 2e-5
+\\cap    calls the bound gemm only · no syscalls, no allocation
+
+-- col gemm
+\\ev     rand 4: I ∈ {16, 32}; J ∈ {16, 32}; K ∈ {3}; ldc = 64; ldz = 64; ldp = 64; ldq = 64; pb = 32; qb = 32; np = (ceil32(I) // 32 - 1) * pb + (K - 1) * ldp + 32; nq = (ceil32(J) // 32 - 1) * qb + (K - 1) * ldq + 32; Z0 ∈ {null, rand} · tol abs 2e-4, rel 2e-5
+"""
+SCALED_C99 = """\
+#include "ilk.h"
+void ilk_scaled_gemm__c99(float *C, const float *P, const float *Q, const float *a, long I, long J, long K, long ldc,
+                          long ldp, long ldq)
+{
+  ilk_gemm(C, 0, P, Q, I, J, K, ldc, ldc, ldp, ldq, 32, 32);
+  for (long j = 0; j < J; j++) for (long i = 0; i < I; i++) C[j * ldc + i] *= a[0];
+}
+"""
+
+
+class Consumer:
+    """scaled.ilk beside a link to the real proto/common.ilk, in a temporary root."""
+
+    def __init__(self, spec=SCALED_SPEC):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        (self.root / "common.ilk").symlink_to(COMMON)
+        self.path = self.root / "scaled.ilk"
+        (self.path / "impl" / "c99").mkdir(parents=True)
+        (self.path / "spec.ilk").write_text(spec)
+        (self.path / "impl" / "c99" / "scaled_gemm.c").write_text(SCALED_C99)
+
+    def prog(self):
+        p = ilk.parse(self.path)
+        self.errors = ilk.align(p)
+        return p
+
+
+@unittest.skipUnless(COMMON.is_dir(), "needs proto/common.ilk")
+class Sharing(unittest.TestCase):
+    """@uses: imported columns, their cells and tiers, tightening, and the errors (UNRATIFIED design,
+    proto/notes/ilk-sharing-design.md)."""
+
+    def setUp(self):
+        self.pkg = Consumer()
+        self.addCleanup(self.pkg.tmp.cleanup)
+
+    def test_imported_column_brings_contract_cells_and_tiers(self):
+        prog = self.pkg.prog()
+        self.assertEqual(self.pkg.errors, [])
+        gemm = prog.col("gemm")
+        self.assertEqual([c.name for c in prog.columns], ["gemm", "scaled_gemm"])
+        self.assertEqual(gemm.home, COMMON.resolve(), "its law is common.ilk's")
+        self.assertEqual(gemm.pkg, "scaled", "its evidence is the consumer's")
+        self.assertTrue(ilk.lkey(gemm, "c99").startswith("scaled:gemm/c99@"))
+        self.assertEqual(gemm.impl("c99").files[0], COMMON.resolve() / "impl" / "c99" / "gemm.c")
+        self.assertIn("aarch64_amx", prog.tiers, "a tier only the shared package has")
+        self.assertEqual(prog.tiers["aarch64_amx"].kind, "cpu")
+        self.assertIsNone(prog.col("scaled_gemm").impl("aarch64_amx"), "falls back along the chain to c99")
+        self.assertEqual(ilk.rel(prog, gemm.impl("c99").files[0]), "../common.ilk/impl/c99/gemm.c")
+        self.assertEqual(len(ilk.parse_ev(gemm.cell("ev"))), 3, "two shared lines and the consumer's added one")
+
+    def test_override_and_identity(self):
+        before = ilk.cell_hash(self.pkg.prog(), self.pkg.prog().col("gemm"), "c99")
+        (self.pkg.path / "impl" / "zz8").mkdir()
+        (self.pkg.path / "impl" / "zz8" / "gemm.c").write_text("/* an override in a tier of its own */\n")
+        prog = self.pkg.prog()
+        self.assertEqual(self.pkg.errors, [])
+        self.assertEqual(prog.col("gemm").impl("zz8").files[0].parent, self.pkg.path / "impl" / "zz8")
+        self.assertEqual(ilk.cell_hash(prog, prog.col("gemm"), "c99"), before, "the override is another tier's")
+        units = {f.name for f in ilk.unit_sources(prog)}
+        self.assertTrue({"spec.ilk", "gemm.c", "_common.h"} <= units, "the shared spec and files are in the unit")
+
+    def errors_for(self, spec):
+        (self.pkg.path / "spec.ilk").write_text(spec)
+        self.pkg.prog()
+        return " | ".join(self.pkg.errors)
+
+    def test_tightening_cannot_loosen(self):
+        self.assertIn("may only add", self.errors_for(SCALED_SPEC + "\\law    C = 0\n"))
+        self.assertIn("is not imported", self.errors_for(SCALED_SPEC.replace("@uses        common.ilk gemm\n", "")))
+        self.assertIn("has no column nope", self.errors_for(SCALED_SPEC.replace("ilk gemm", "ilk gemm nope")))
+        self.assertIn("both imported", self.errors_for(SCALED_SPEC.replace("-- col gemm\n", "-- col gemm : int n\n\\in     x\n")))
+        self.assertIn("no package", self.errors_for(SCALED_SPEC.replace("common.ilk gemm", "absent.ilk gemm")))
+
+
+def _numpy():
+    try:
+        import numpy  # noqa: F401
+        return True
+    except ImportError:
+        return False
+
+
+@unittest.skipUnless(COMMON.is_dir() and shutil.which("gcc") and _numpy(), "needs proto/common.ilk, gcc and NumPy")
+class ConsumerCheck(unittest.TestCase):
+    """The throwaway consumer passes `ilk check` here: its own c99 cell, and common.ilk's gemm on every tier this host
+    uses (CPU chain and device tiers), checked in the consumer's build and recorded under the consumer's name."""
+
+    def test_check_passes_and_binds_across_tiers(self):
+        pkg = Consumer()
+        self.addCleanup(pkg.tmp.cleanup)
+        prog = pkg.prog()
+        self.assertEqual(pkg.errors, [])
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rc = ilk.cmd_check(prog)
+        self.assertEqual(rc, 0, out.getvalue())
+        led = ilk.load_ledger(prog)
+        tiers = ilk.checked_tiers(prog)
+        for c, t in [("scaled_gemm", "c99")] + [("gemm", t) for t in tiers if prog.col("gemm").impl(t)]:
+            self.assertEqual(led["cells"][ilk.lkey(prog.col(c), t)]["status"], "pass", (c, t))
+        bind = ilk.binding(prog, led)
+        self.assertEqual(bind["scaled_gemm"], "c99", "no faster tier has it: c99")
+        self.assertEqual(bind["gemm"], next(t for t in ilk.cpu_chain(prog) if prog.col("gemm").impl(t)))
+        self.assertEqual(set(led["packages"]), {"scaled"})
+
+
+@unittest.skipUnless(shutil.which("gcc") and not ilk.DARWIN, "needs gcc (ELF)")
+class TwoPackagesOneProcess(unittest.TestCase):
+    """Two packages both export ilk_f; each library's own call to ilk_f must reach its own cell even when the other
+    was loaded first with global scope (ELF: -Bsymbolic)."""
+
+    def test_each_library_binds_its_own_cells(self):
+        import ctypes
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        libs = []
+        for name, k in (("a", 1), ("b", 2)):
+            path = Path(tmp.name) / f"{name}.ilk"
+            (path / "impl" / "c99").mkdir(parents=True)
+            (path / "spec.ilk").write_text("== s\n-- col f : -> long\n\\in     k\n\\law    ret = 0\n\\ev     rand 1: · tol abs 0\n"
+                                           "\\cap    leaf\n\n-- col g : -> long\n\\in     f\n\\law    ret = 0\n"
+                                           "\\ev     rand 1: · tol abs 0\n\\cap    leaf\n")
+            (path / "impl" / "c99" / "f.c").write_text(f'#include "ilk.h"\nlong ilk_f__c99(void) {{ return {k}; }}\n')
+            (path / "impl" / "c99" / "g.c").write_text('#include "ilk.h"\nlong ilk_g__c99(void) { return ilk_f(); }\n')
+            prog = ilk.parse(path)
+            with mock.patch.object(ilk, "TARGET", ["c99"]), mock.patch.object(ilk, "device_tiers", return_value=[]):
+                libs.append(ilk.write_build(prog, {"f": "c99", "g": "c99"}, Path(tmp.name) / "build" / name)["cpu"])
+        a = ctypes.CDLL(str(libs[0]), mode=ctypes.RTLD_GLOBAL)
+        b = ctypes.CDLL(str(libs[1]))
+        self.assertEqual(a.ilk_g(), 1)
+        self.assertEqual(b.ilk_g(), 2, "b's ilk_g called a's ilk_f: the libraries interpose")
 
 
 if __name__ == "__main__":
