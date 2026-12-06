@@ -1,5 +1,13 @@
 # Ground-state nuclide census (first pass)
 
+**First full-chart benchmark:** the [Geant4 liquid-drop residual map](binding/control/results/chart.svg)
+scores 2,548 non-extrapolated AME binding references. The [per-band table](binding/control/results/summary.csv)
+shows a much wider error tail for light nuclei: 90th-percentile absolute error
+2.336 MeV/nucleon at A=1–19 versus 0.119 overall. This is a cheap conventional
+control, not a precision mass model or an upstream prediction. Importantly,
+the upstream ground-energy candidates lie entirely in this difficult light
+band: use the control on matching keys when comparing methods.
+
 [One row per (Z,A)](ground-states.csv) · [counts](counts.json) · [parser with pinned SHA-256s](census.py).
 
 Universe: all entries with state index 0 in F.G. Kondev et al., *Chinese Physics C* 45, 030001 (2021), [NUBASE2020](https://www-nds.iaea.org/amdc/ame2020/nubase_4.mas20.txt), joined to the neutral atomic masses of [AME2020](https://www-nds.iaea.org/amdc/ame2020/mass_1.mas20.txt), W.J. Huang et al. and M. Wang et al., CPC 45, 030002/030003 (2021). Includes the free neutron as the tables do. Byte hashes freeze the edition. Reproduce by downloading those two files under their original names and running `python3 -B nuclear/atlas/census.py DOWNLOAD_DIR nuclear/atlas`.
