@@ -40,7 +40,7 @@ class Oracle:
         top, conf, _ = self.spec.softmax_stats(lg)
         return [int(t) for t in top], [float(c) for c in conf]
 
-    def generate(self, prompt, max_new, steps, block, temperature=0.0, seed=0):
+    def generate(self, prompt, max_new, steps, block, temperature=0.0, seed=0, on_step=None, stop=False):
         if temperature <= 0:
             return None                 # the shared loop does temperature 0 (and can watch it)
         out = self.spec.generate(self.w, prompt, max_new, steps, block, temperature=temperature,
@@ -110,8 +110,105 @@ def diffuse(denoise, prompt_ids, max_new=128, steps=128, block=64, on_step=None,
     return x[P:], step
 
 
+# ---------------------------------------------------------------- the C engines, through the platform folder
+
+# ---- ROUTING RESOLVER: the only code in this file that reads a platform folder's manifest or names an engine's
+# library or driver. platform.toml is TOML, written by `ilk build`. dllm routes two driver families (ilk.drivers):
+# denoise as cpu, <engine> and generate as generate, generate_<engine>; the demo's engine E takes both.
+def _manifest(folder: Path) -> dict:
+    import tomllib
+    p = folder / "platform.toml"
+    if not p.is_file():
+        raise RuntimeError(f"{folder}: no platform.toml (not a published platform folder)")
+    return tomllib.loads(p.read_text())
+
+
+def routes(folder: Path, engine: str) -> dict:
+    """-> {"denoise": (tier, lib path, driver, handle), "generate": (...) or None} for the demo's engine name."""
+    eng = _manifest(folder).get("engine", {})
+    if engine not in eng:
+        raise ValueError(f"{folder.name}: no engine {engine!r} (it routes: {', '.join(eng) or 'none'})")
+    gen = "generate" if engine == "cpu" else f"generate_{engine}"
+    pick = lambda r: (r["tier"], folder / r["lib"], r["driver"], r.get("handle", ""))  # noqa: E731
+    return {"denoise": pick(eng[engine]), "generate": pick(eng[gen]) if gen in eng else None}
+# ---- END ROUTING RESOLVER
+
+
+def platform_dir() -> Path:
+    """The pre-built platform folder: $DLLM_BIN, or the runner's pick for this machine."""
+    import os
+    import subprocess
+    d = os.environ.get("DLLM_BIN")
+    if not d:
+        runner = HERE.parent / "dllm.ilk" / "bin" / "dllm"
+        d = subprocess.run([str(runner), "which"], capture_output=True, text=True, check=True).stdout.strip()
+    return Path(d)
+
+
+class Native:
+    """A C engine from the platform folder (libdllm and its drivers, through dllm_ctypes). generate runs the
+    column's own sampler a block at a time (s0 .. s1), so it can stop after the answer's block; with on_step it
+    runs one step per call and reports the canvas after each."""
+
+    def __init__(self, engine="cpu", weights=None):
+        import os
+        import dllm_ctypes
+        import dllm_paths
+        usable = os.environ.get("DLLM_ENGINES")
+        if usable is not None and engine not in usable.split():
+            raise ValueError(f"engine {engine!r} did not pass its self-test here (usable: {usable or 'none'})")
+        self.folder = platform_dir()
+        r = routes(self.folder, engine)
+        den, gen = r["denoise"], r["generate"]
+        if den[3] or (gen and gen[3]):
+            raise NotImplementedError(f"engine {engine} takes a device handle; the demo opens CPU engines only so far")
+        if gen and gen[1] != den[1]:
+            raise NotImplementedError(f"engine {engine}: denoise and generate in different libraries")
+        self.weights = dllm_paths.weights_file(weights)
+        self.m = dllm_ctypes.Model(den[1], self.weights, denoise=den[2], generate=gen[2] if gen else "ilk_generate")
+        self.has_generate = gen is not None
+        self.engine, self.tier = engine, den[0]
+        self.label = f"{engine} on {den[0]} ({self.folder.name})"
+
+    def denoise(self, canvas, positions):
+        import numpy as np
+        lo, hi = min(positions), max(positions) + 1
+        top, conf, _, _ = self.m.denoise(np.asarray(canvas, np.int32), lo, hi)
+        return [int(top[p - lo]) for p in positions], [float(conf[p - lo]) for p in positions]
+
+    def generate(self, prompt, max_new, steps, block, temperature=0.0, seed=0, on_step=None, stop=False):
+        """-> the generated ids (all max_new unless stop cut it after the answer's block), or None (the caller's
+        loop over denoise) when this engine has no generate driver."""
+        import numpy as np
+        if not self.has_generate:
+            return None
+        if temperature > 0:
+            raise ValueError("temperature > 0: the C sampler is temperature 0 only (the Gumbel sampler is not a "
+                             "column yet); use --engine oracle for a seeded sample")
+        P = len(prompt)
+        x = np.array(list(prompt) + [MASK_ID] * max_new, np.int32)
+        nb = max_new // block
+        spb = steps // nb
+        self.steps_run = 0
+        for b in range(nb):
+            for s0, s1 in ([(s, s + 1) for s in range(b * spb, (b + 1) * spb)] if on_step else
+                           [(b * spb, (b + 1) * spb)]):
+                before = x.copy() if on_step else None
+                self.m.generate_canvas(x, P, steps, block, s0, s1)
+                self.steps_run = s1
+                if on_step:
+                    on_step(s0, b, x[P:].tolist(), [int(p) for p in np.flatnonzero(x != before)])
+            if stop and any(int(t) in STOP_IDS for t in x[P:P + (b + 1) * block]):
+                return x[P:P + (b + 1) * block].tolist()
+        return x[P:].tolist()
+
+    def close(self):
+        if self.m:
+            self.m.close()
+            self.m = None
+
+
 def open_engine(name: str, weights=None):
     if name == "oracle":
         return Oracle(weights)
-    import dllm_ctypes
-    return dllm_ctypes.Engine(name, weights)
+    return Native(name, weights)

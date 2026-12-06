@@ -68,22 +68,20 @@ def run(engine, req: dict, on_step=None) -> dict:
     if err:
         raise ValueError(err)
     t0 = time.perf_counter()
-    gen = None
-    if temp > 0 or not (req.get("watch") and on_step):
-        gen = engine.generate(prompt, max_new, steps, block, temp, seed)
+    cb = on_step if req.get("watch") else None
+    gen = engine.generate(prompt, max_new, steps, block, temp, seed, on_step=cb, stop=stop)
     if gen is not None:
-        gen, n, path = list(gen), steps, "generate"
-        if stop:   # the whole canvas came back: the answer is the blocks up to the first stop token
+        gen, n, path = list(gen), getattr(engine, "steps_run", steps), "generate"
+        if stop and len(gen) == max_new:    # the whole canvas came back: keep the blocks through the first stop
             for i, t in enumerate(gen):
                 if t in dllm_engine.STOP_IDS:
                     nb = i // block + 1
-                    gen, n = gen[:nb * block], nb * (steps // (max_new // block))
+                    gen, n = gen[:nb * block], min(n, nb * (steps // (max_new // block)))
                     break
     else:
         if temp > 0:
             raise ValueError(f"temperature > 0 needs an engine with its own sampler; {engine.label} has none")
-        gen, n = dllm_engine.diffuse(engine.denoise, prompt, max_new, steps, block,
-                                     on_step=on_step if req.get("watch") else None, stop=stop)
+        gen, n = dllm_engine.diffuse(engine.denoise, prompt, max_new, steps, block, on_step=cb, stop=stop)
         path = "loop"
     dt = time.perf_counter() - t0
     return {"gen_ids": gen, "steps": n, "seconds": dt, "path": path, "engine": engine.engine,
