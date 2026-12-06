@@ -1,0 +1,28 @@
+# bin: pre-built binaries, one folder per platform, and the runner
+
+`ilk build` publishes here, from checked cells only, and nothing else writes here.
+
+- **The runner, `mayaz`, picks a folder:**
+  - **Match:** the folder's os and arch must be this machine's, and each of its host names must appear in the
+    machine's identity (the device tree's compatible strings with the vendor dropped, e.g. `t8103`).
+  - **Order:** the most specific match goes first.
+  - **Self-test:** the pick must pass `bench selftest`, one golden decision against onnxruntime. The verdict is cached
+    per kernel. An M1 whose kernel lacks AMX therefore falls back to the portable folder instead of crashing.
+  - **Overrides:** `MAYAZ_PLATFORM=<folder>` forces a folder; `bin/mayaz platforms` shows every verdict.
+- **A folder is named `<os>-<arch>`, then the CPU tiers it binds:**
+  - `linux-aarch64-t8103`: the M1 tier (NEON and AMX) over c99, and the GPU library
+  - `linux-aarch64`: the portable c99 build for any aarch64 Linux (`ilk build --target c99`), and the GPU library
+- **A folder holds:**
+  - `libmayaz.so`
+  - `libmayaz_agx.so` (the GPU tier, loaded only by the GPU engines; it links `libmayaz.so`)
+  - `bench`, built from `demo/bench.c`
+  - `PLATFORM`: the first block is what the runner reads (`os`, `arch`, `host`, `devices`, the oldest `glibc` it
+    needs). Then where it came from: the unit hash its driver evidence pins, the binding, the toolchain, and the
+    sha256 of every file.
+
+**To add a platform:** check and publish on that machine:
+```sh
+ilk/ilk.py check mayaz.ilk && ilk/ilk.py build mayaz.ilk     # or with --target T
+```
+A build is only as portable as its flags and its C library. The flags carry no `-march`, and `PLATFORM` names the
+oldest glibc the binaries need.

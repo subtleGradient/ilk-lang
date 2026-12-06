@@ -8,6 +8,8 @@ A package is a folder, NAME.ilk/, holding one contract and its implementations:
                                       \\bud budgets · \\cap capability cage and preconditions
   NAME.ilk/impl/<tier>/<col>.<ext>  one native file per column and tier, named after the column
   NAME.ilk/impl/<tier>/_*           that tier's shared code (headers, macros, runtime); not columns
+  NAME.ilk/demo/                    executable demo scripts (<name>.sh, <name>.py) and native demo programs (<name>.c)
+  NAME.ilk/bin/<platform>/          checked binaries per platform, published by `ilk build`; bin/NAME runs the demos
 
 In spec.ilk every tier marker occupies a fixed 8-character field; continuation lines start with 8 spaces.
 
@@ -23,6 +25,13 @@ Conventions (no manifest, no registry: names and extensions are the configuratio
                  (a driver of that tier, e.g. decide_agx). Device tiers build into their own library,
                  lib<NAME>_<device>.so, linked to the CPU library; the CPU library never needs the device's toolchain.
   impl/<tier>/README.md and other docs are ignored; a tier with no sources is declared but empty (e.g. ane).
+  demo/<name>.c  a native demo program: `ilk build` compiles it against the platform's libraries into
+                 bin/<platform>/<name>. demo/<name>.sh and demo/<name>.py are demos the runner starts by name.
+  bin/<platform>/  one published build: <os>-<arch> followed by the CPU tiers it binds (linux-aarch64-t8103; the
+                 portable build is linux-aarch64, from --target c99). Its PLATFORM file says what it needs (os, arch,
+                 host names) and where it came from (unit, binding, toolchain, sha256 of every file).
+  bin/NAME       the runner: picks the most specific platform folder this host matches, confirms it with the native
+                 program's self-test (cached), and runs demo/<name> with it.
 Every C file sees its own tier's folder, then impl/c99, then the generated headers: ilk.h (every column's C ABI)
 and, for a device tier, ilk_<device>.h (push-constant structs, recorders) and ilk_<col>.glsl (a kernel's push
 constants `pc`, generated from its signature: arrays are pc.<name>.v, integers pc.<name>, optional arrays pc.has_<name>).
@@ -32,17 +41,18 @@ Commands (check, bud and profile need the numpy venv):
   ilk.py view    PKG [--tier T]       a lens: one tier's reading of the whole package (default: \\in)
   ilk.py across  PKG SENTENCE         a lens: each column of a sentence with its law, evidence and implementations
   ilk.py check   PKG [--col C]        the glossing checker: every implementation against its \\law, over its \\ev
-  ilk.py build   PKG                  publish build/lib<NAME>.so (and device libraries) from checked cells only
+  ilk.py build   PKG                  publish bin/<platform>/ (libraries, demo programs) from checked cells only
   ilk.py cap     PKG                  static cage lint of every CPU-tier assembly cell (objdump)
   ilk.py bud     PKG                  measure every \\bud workload warm; compare with the budget
   ilk.py profile PKG ID...            a lens: time every bound cell inside real decisions (golden item ids)
-All commands take `--target T`. check, cap, bud and profile build into build/scratch/; only build writes build/.
+All commands take `--target T`. check, cap, bud and profile build into build/scratch/; only build writes bin/.
 
 Identity. A cell's PASS (ledger.json) holds for its hash: the column's signature, \\law, \\ev and \\cap, the cell's
-files, every file they include, and the law helpers; a device kernel adds its tier's runtime and the generator. A
-driver's end-to-end evidence (golden, pairs) holds for the unit: every file of the package, the binding, the golden
-data, the harness and the toolchain. `build` binds a column only to a cell that passed at its current hash, and
-refuses unless every driver's evidence is for the unit it is about to publish.
+files, every file they include, the law helpers, and the build identity (architecture, flags, compilers); a device
+kernel adds its tier's runtime. A driver's end-to-end evidence (golden, pairs) holds for a unit on a platform: the
+package's sources (spec.ilk and impl/), the binding, the golden data, the harness and the build identity. `build`
+binds a column only to a cell that passed at its current hash, and refuses unless every driver's evidence is for
+the unit it is about to publish, on that platform.
 Exit codes: 0 ok, 1 a check failed or build refused, 2 usage or format error.
 """
 from __future__ import annotations
@@ -522,9 +532,23 @@ def gen_device_c(prog, tier, spv: dict) -> str:
 
 # ----------------------------------------------------------------------------------------------- building
 
+CFLAGS = ["-O2", "-ffp-contract=off", "-fno-math-errno"]   # portable: no -march, so a build runs on the whole arch
+
+
 def cflags() -> list:
-    arch = ["-march=armv8.4-a+fp16"] if platform.machine() == "aarch64" else []
-    return ["-O2", *arch, "-ffp-contract=off", "-fno-math-errno", "-shared", "-fPIC"]
+    return [*CFLAGS, "-shared", "-fPIC"]
+
+
+def platform_name(prog) -> str:
+    """The folder a build publishes to: os-arch, then the CPU tiers it binds (bin/linux-aarch64-t8103)."""
+    return f"{platform.system().lower()}-{platform.machine()}" + "".join(f"-{t}" for t in cpu_chain(prog)[:-1])
+
+
+def build_identity() -> bytes:
+    """What turns a cell's text into machine code: the architecture, the flags and the compilers."""
+    tools = {k: v for k, v in toolchain().items() if k in ("gcc", "as", "glslc")}
+    return json.dumps({"machine": platform.machine(), "cflags": CFLAGS, "tools": tools, "gen": GEN_VERSION},
+                      sort_keys=True).encode()
 
 
 def scratch(prog) -> Path:
@@ -662,6 +686,7 @@ def checker_identity() -> bytes:
 
 def cell_hash(prog, c: Column, tier: str) -> str:
     h = hashlib.sha256(checker_identity())
+    h.update(build_identity())
     for t in ("law", "ev", "cap"):
         h.update((t + "\0" + (c.cell(t) or "") + "\0").encode())
     h.update(json.dumps([p.__dict__ for p in c.sig]).encode())
@@ -701,10 +726,11 @@ def end_to_end(c: Column) -> bool:
 
 
 def unit_hash(prog, bind: dict) -> str:
-    """What a driver's end-to-end evidence holds for: the whole package, the binding, the golden data, the harness
-    that runs it, and the toolchain."""
-    h = hashlib.sha256()
-    for f in sorted(p for p in prog.path.rglob("*") if p.is_file()):
+    """What a driver's end-to-end evidence holds for: the package's sources (spec.ilk and every file under impl/;
+    not demo/ or bin/, which consume the library), the binding, the golden data, the harness that runs it, and the
+    build identity."""
+    h = hashlib.sha256(build_identity())
+    for f in [prog.spec] + sorted(p for p in (prog.path / "impl").rglob("*") if p.is_file()):
         h.update(rel(prog, f).encode() + b"\0" + f.read_bytes() + b"\0")
     h.update(json.dumps({"bind": bind, "chain": cpu_chain(prog), "devices": device_tiers(prog)}, sort_keys=True).encode())
     for f in (HERE / "ilk.py", HERE.parent / "ref" / "spec.py", prog.root / "mayaz_ctypes.py", prog.root / "golden" / "items.jsonl"):
@@ -713,8 +739,6 @@ def unit_hash(prog, bind: dict) -> str:
     w = prog.root / "golden" / "weights.f32"
     if w.exists():
         h.update(_ONCE.setdefault(w, _sha(w.read_bytes())).encode())
-    tools = {k: v for k, v in toolchain().items() if k in ("gcc", "as", "glslc")}
-    h.update(json.dumps(tools, sort_keys=True).encode())
     return h.hexdigest()[:16]
 
 
@@ -762,22 +786,57 @@ def effective(prog, bind: dict) -> dict:
 
 
 def cmd_build(prog):
+    """Publish this platform's checked build into the package: bin/<platform>/ holds the libraries, the native demo
+    programs (demo/*.c, linked to them) and a PLATFORM file (what the folder needs, and where it came from)."""
     led = load_ledger(prog)
     bind = binding(prog, led)
+    plat = platform_name(prog)
     refuse = [f"no checked cell for {c.name}" for c in prog.columns if candidates(prog, c) and c.name not in bind]
     refuse += [f"kernel {c.name}/{t} has not passed at its current hash" for t in device_tiers(prog)
                for c in kernels(prog, t) if not passed(prog, led, c, t)]
     unit = unit_hash(prog, bind)
     stale = [c.name for c in prog.columns if c.name in bind and end_to_end(c)
-             and led["cells"].get(f"{c.name}/{bind[c.name]}", {}).get("unit") != unit]
+             and led["cells"].get(f"{c.name}/{bind[c.name]}", {}).get("units", {}).get(plat) != unit]
     if stale:
-        refuse.append(f"the end-to-end evidence of {', '.join(stale)} is for another unit (something in the package, "
-                      f"the binding, the golden data or the toolchain changed since): run `ilk check --col {','.join(stale)}`")
+        tgt = f" --target {','.join(cpu_chain(prog))}" if TARGET else ""
+        refuse.append(f"the end-to-end evidence of {', '.join(stale)} is not for this unit on {plat} (the sources, the "
+                      f"binding, the golden data or the toolchain changed since): run `ilk check{tgt} --col {','.join(stale)}`")
     if refuse:
         die("refusing to publish:\n  " + "\n  ".join(refuse), 1)
-    libs = write_build(prog, bind, prog.root / "build")
-    print(f"built {rel_root(prog, libs['cpu'])}" + "".join(f", {rel_root(prog, p)}" for p in libs["device"].values()) +
-          f" (unit {unit})")
+    stage = prog.root / "build" / "publish" / plat
+    libs = write_build(prog, bind, stage)
+    files = [libs["cpu"], *libs["device"].values()]
+    for src in sorted((prog.path / "demo").glob("*.c")):
+        exe = stage / src.stem
+        _run(["gcc", *CFLAGS, f"-I{stage / 'gen'}", "-o", exe, src, f"-L{stage}", f"-l{prog.name}", "-Wl,-rpath,$ORIGIN",
+              "-lm", "-lpthread", "-ldl"], f"demo {src.name}")
+        files.append(exe)
+    dest = prog.path / "bin" / plat
+    tmp = dest.with_name(dest.name + ".tmp")
+    shutil.rmtree(tmp, ignore_errors=True)
+    tmp.mkdir(parents=True)
+    for f in files:
+        shutil.copy2(f, tmp / f.name)
+    glibc = sorted({tuple(map(int, v.split("."))) for f in files for v in
+                    re.findall(r"GLIBC_(\d+\.\d+(?:\.\d+)?)", subprocess.run(["objdump", "-T", str(f)], capture_output=True, text=True).stdout)})
+    pin = toolchain()
+    info = {"os": platform.system().lower(), "arch": platform.machine(), "host": " ".join(cpu_chain(prog)[:-1]),
+            "devices": " ".join(libs["device"]), "glibc": ".".join(map(str, glibc[-1])) if glibc else "",
+            "unit": unit, "binding": " ".join(f"{c}={t}" for c, t in bind.items()),
+            "built": time.strftime("%Y-%m-%d %H:%M"), "gcc": pin["gcc"], "glslc": pin.get("glslc") or ""}
+    lines = [f"# {plat}: published by `ilk build` from checked cells only. The runner (bin/{prog.name}) reads the first",
+             "# block: this folder runs on a host with this os and arch whose identity includes every `host` name.",
+             *[f"{k}={info[k]}" for k in ("os", "arch", "host", "devices", "glibc")], "",
+             "# where it came from", *[f"{k}={info[k]}" for k in ("unit", "binding", "built", "gcc", "glslc")], "",
+             "# sha256 of every file", *[f"sha256 {_sha((tmp / f.name).read_bytes())}  {f.name}" for f in files]]
+    (tmp / "PLATFORM").write_text("\n".join(lines) + "\n")
+    old = dest.with_name(dest.name + ".old")
+    shutil.rmtree(old, ignore_errors=True)
+    if dest.exists():
+        dest.rename(old)
+    tmp.rename(dest)
+    shutil.rmtree(old, ignore_errors=True)
+    print(f"published {rel_root(prog, dest)}/: " + ", ".join(f.name for f in files) + f" (unit {unit}, glibc ≥ {info['glibc']})")
     for c in prog.columns:
         print(f"  ilk_{c.name:14s} <- {bind.get(c.name, '(none: kernel only)')}")
     return 0
@@ -1168,8 +1227,9 @@ def cmd_check(prog, only=None):
             total_fail += bool(fails)
             rec = {"status": status, "hash": h, "cases": cases, "worst_excess": worst, "evidence": kinds,
                    "fails": fails[:3], "checked": time.strftime("%Y-%m-%d %H:%M"), "toolchain": pin_id}
-            if end_to_end(c):
-                rec["unit"] = unit                   # end-to-end evidence holds for this whole unit only
+            if end_to_end(c):                        # end-to-end evidence holds for one unit, per platform
+                prev = led["cells"].get(key, {}).get("units", {})
+                rec["units"] = {**prev, platform_name(prog): unit}
             led["cells"][key] = rec
             print(f"{'PASS' if not fails else 'FAIL'} {key:22s} {cases:5d} cases  worst excess over tol {worst:+.2e}"
                   f"  ({time.time() - t0:.1f}s)")
@@ -1180,7 +1240,7 @@ def cmd_check(prog, only=None):
         for k in [k for k in led["cells"] if k not in live]:
             del led["cells"][k]
     led["history"].append({"at": time.strftime("%Y-%m-%d %H:%M:%S"), "cmd": "check", "only": only,
-                           "generator": prog.meta.get("generator"), "failed": total_fail, "unit": unit,
+                           "generator": prog.meta.get("generator"), "failed": total_fail, "unit": unit, "platform": platform_name(prog),
                            "toolchain": pin_id})
     save_ledger(prog, led)
     return 1 if total_fail else 0
