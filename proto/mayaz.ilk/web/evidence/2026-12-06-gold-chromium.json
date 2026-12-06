@@ -1,0 +1,561 @@
+{
+ "started": "2026-12-06T06:36:39.221Z",
+ "tolerances": {
+  "logits": {
+   "abs": 0.0001,
+   "rel": 0
+  },
+  "probs": {
+   "abs": 0.0002
+  }
+ },
+ "quick": false,
+ "engines": {
+  "wasm": {
+   "info": {
+    "version": "mayaz-web 1",
+    "model": "MayaZ-17M",
+    "license": "MIT, Copyright (c) 2026 ACL Research (refs/mayaz-src/LICENSE; huggingface.co/acl-research/MayaZ-17M)",
+    "engine": {
+     "requested": "wasm",
+     "actual": "wasm",
+     "fallback": [],
+     "features": {
+      "wasm": true,
+      "simd128": true,
+      "threads": false,
+      "webgpu": true
+     }
+    },
+    "build": {
+     "compiler": "zig cc 0.15.1",
+     "tier": "c99",
+     "cflags": [
+      "-O2",
+      "-ffp-contract=off",
+      "-fno-math-errno",
+      "--target=wasm32-wasi",
+      "-mexec-model=reactor",
+      "-mbulk-memory",
+      "-D_WASI_EMULATED_MMAN"
+     ],
+     "wasm": {
+      "file": "mayaz-wasm.wasm",
+      "sha256": "5078026032eb3f93beb5456aab213cf4c81ce53b96580811dfbcf64cdcd8db64",
+      "verified": true
+     },
+     "sources": {
+      "impl/c99/_model.c": "adac7f3887d98a9f2c5f3386c1b34455859adb31bd3cba48f30d2d3c8fdfe307",
+      "impl/c99/_prelude.h": "815998a0e279f83683d37a5caf85b4a404c1512085da2db8401540d0f0c4720c",
+      "impl/c99/bias.c": "c7566de45060b469ee9114d0e5ea93bca66c872910fbed3571651174dc82d285",
+      "impl/c99/bilin.c": "f68f44cfe1c41be5e8d73c2f4d86cf1fa64c267fef968a63c371be2e3d864622",
+      "impl/c99/colscale.c": "27dffb26d1ed6074fe098fa0f4df262fefec329251e6b2a9e79f0b0b16273a43",
+      "impl/c99/decide.c": "f10930488e8c6206e83fb3c8561c67de1ff0a01ab627a4cbcfa26d1d48de1656",
+      "impl/c99/embed.c": "a9533e942e581d8d380620a926f31364a4f7e890ddbe5517a53772cedf05e3d0",
+      "impl/c99/expneg.c": "bed3d4894ad17526f7471bff45626f55f5ea3f6684b9868b1e572e90d0d2257f",
+      "impl/c99/geglu.c": "d2534557c9ff630698d37a755ead18f108b7b9cc0675358d957f77a66820d211",
+      "impl/c99/gelu.c": "4818d00e38ab1edfcd74b4a79d5c433c8248153e5954f2e6a5ead86b794da96b",
+      "impl/c99/gemm.c": "8055b4867c9305c7a7e5bc8d186aac4ae55875122302b146742f79284198a264",
+      "impl/c99/ln.c": "d642913065cef0f83f81bb0460f3b4fa0bd2a79137c4eff502ca3851888d0144",
+      "impl/c99/pool.c": "6c4960932247624b917e1d70490f7c877ab889742084fc0c2a17177758c9bb4d",
+      "impl/c99/rope.c": "1f8e479084f9ac0e5388c3fe5268082116d070085a69cc64acc0c92606ddc827",
+      "impl/c99/rope_gather.c": "79269b3dfba55a2b4f065fc9aa81638cb5878592bf1e8847d8b63ab7ca5342ec",
+      "impl/c99/softmax.c": "ca7176e24a53f60c5071923965398b508c4338257707d3ac60ec399d93f384dd",
+      "web/_web_io.h": "64aa0d8eccd394e4cc99057266959b49fedaa5adcd1360d9254d108694cc404f",
+      "web/build/ilk.h": "7e8c3c3cbaa6bb405a660094a72a8aaa77495bf0f367ea81db30d6ca418e6a87",
+      "web/build/mayaz_web.c": "48feace95e08a08fa96d6632578d94ee18e4f4e89161c2dfc485d88e6ea2f11f"
+     }
+    },
+    "assets": {
+     "weights": {
+      "url": "http://127.0.0.1:40153/golden/weights.f32",
+      "bytes": 70737920,
+      "fetchMs": 218.10000000149012,
+      "sha256": "839e7eeb083e7aa8bab81ef7e534894ed93bff5a68cd3a5d2361045a118a94a1",
+      "expected": "839e7eeb083e7aa8bab81ef7e534894ed93bff5a68cd3a5d2361045a118a94a1",
+      "verified": true,
+      "license": "MIT (ACL Research)",
+      "source": "mayaz_fp32.onnx of MayaZ-17M, exported by ref/spec.py --export as one f32 blob (layout: golden/weights.toml)",
+      "hashMs": 68.10000000149012
+     },
+     "tokenizer": {
+      "url": "http://127.0.0.1:40153/refs/mayaz-src/src/mayaz/assets/tokenizer.json",
+      "bytes": 2132967,
+      "fetchMs": 14,
+      "sha256": "9fd55248d51d33976b324fc11592e28071da7d41e0e9401dfb7082e30574b7b1",
+      "expected": "9fd55248d51d33976b324fc11592e28071da7d41e0e9401dfb7082e30574b7b1",
+      "verified": true,
+      "license": "MIT (ACL Research)",
+      "source": "MayaZ-17M tokenizer.json, byte-identical to the model directory's",
+      "hashMs": 1.5
+     },
+     "temperatures": {
+      "url": "http://127.0.0.1:40153/refs/mayaz-src/server/artifacts/temperatures-mayaz-17m.json",
+      "bytes": 597,
+      "fetchMs": 3.899999998509884,
+      "sha256": "492dd680f5166db345c2895cc08f9004f3f9e62ff466fc95f2c5d2edb33c98e8",
+      "expected": "492dd680f5166db345c2895cc08f9004f3f9e62ff466fc95f2c5d2edb33c98e8",
+      "verified": true,
+      "license": "MIT (ACL Research)",
+      "source": "MayaZ-17M temperatures.json, byte-identical to the model directory's",
+      "hashMs": 0.10000000149011612
+     }
+    },
+    "memory": {
+     "wasmBytes": 151846912
+    },
+    "timings": {
+     "compileMs": 4.899999998509884,
+     "openMs": 29.899999998509884,
+     "loadMs": 492
+    }
+   },
+   "warmMs": {
+    "synthetic/004 (23 tokens)": 92.7,
+    "synthetic/012 (71 tokens)": 219.6,
+    "synthetic/020 (565 tokens)": 2561
+   }
+  },
+  "wasm-simd128": {
+   "info": {
+    "version": "mayaz-web 1",
+    "model": "MayaZ-17M",
+    "license": "MIT, Copyright (c) 2026 ACL Research (refs/mayaz-src/LICENSE; huggingface.co/acl-research/MayaZ-17M)",
+    "engine": {
+     "requested": "wasm-simd128",
+     "actual": "wasm-simd128",
+     "fallback": [],
+     "features": {
+      "wasm": true,
+      "simd128": true,
+      "threads": false,
+      "webgpu": true
+     }
+    },
+    "build": {
+     "compiler": "zig cc 0.15.1",
+     "tier": "c99",
+     "cflags": [
+      "-O2",
+      "-ffp-contract=off",
+      "-fno-math-errno",
+      "--target=wasm32-wasi",
+      "-mexec-model=reactor",
+      "-mbulk-memory",
+      "-D_WASI_EMULATED_MMAN",
+      "-msimd128"
+     ],
+     "wasm": {
+      "file": "mayaz-wasm-simd128.wasm",
+      "sha256": "a23191650563fe57b4a94297dc70ef04cdbcaaa41472924a10a14d4c1f8a8b5c",
+      "verified": true
+     },
+     "sources": {
+      "impl/c99/_model.c": "adac7f3887d98a9f2c5f3386c1b34455859adb31bd3cba48f30d2d3c8fdfe307",
+      "impl/c99/_prelude.h": "815998a0e279f83683d37a5caf85b4a404c1512085da2db8401540d0f0c4720c",
+      "impl/c99/bias.c": "c7566de45060b469ee9114d0e5ea93bca66c872910fbed3571651174dc82d285",
+      "impl/c99/bilin.c": "f68f44cfe1c41be5e8d73c2f4d86cf1fa64c267fef968a63c371be2e3d864622",
+      "impl/c99/colscale.c": "27dffb26d1ed6074fe098fa0f4df262fefec329251e6b2a9e79f0b0b16273a43",
+      "impl/c99/decide.c": "f10930488e8c6206e83fb3c8561c67de1ff0a01ab627a4cbcfa26d1d48de1656",
+      "impl/c99/embed.c": "a9533e942e581d8d380620a926f31364a4f7e890ddbe5517a53772cedf05e3d0",
+      "impl/c99/expneg.c": "bed3d4894ad17526f7471bff45626f55f5ea3f6684b9868b1e572e90d0d2257f",
+      "impl/c99/geglu.c": "d2534557c9ff630698d37a755ead18f108b7b9cc0675358d957f77a66820d211",
+      "impl/c99/gelu.c": "4818d00e38ab1edfcd74b4a79d5c433c8248153e5954f2e6a5ead86b794da96b",
+      "impl/c99/gemm.c": "8055b4867c9305c7a7e5bc8d186aac4ae55875122302b146742f79284198a264",
+      "impl/c99/ln.c": "d642913065cef0f83f81bb0460f3b4fa0bd2a79137c4eff502ca3851888d0144",
+      "impl/c99/pool.c": "6c4960932247624b917e1d70490f7c877ab889742084fc0c2a17177758c9bb4d",
+      "impl/c99/rope.c": "1f8e479084f9ac0e5388c3fe5268082116d070085a69cc64acc0c92606ddc827",
+      "impl/c99/rope_gather.c": "79269b3dfba55a2b4f065fc9aa81638cb5878592bf1e8847d8b63ab7ca5342ec",
+      "impl/c99/softmax.c": "ca7176e24a53f60c5071923965398b508c4338257707d3ac60ec399d93f384dd",
+      "web/_web_io.h": "64aa0d8eccd394e4cc99057266959b49fedaa5adcd1360d9254d108694cc404f",
+      "web/build/ilk.h": "7e8c3c3cbaa6bb405a660094a72a8aaa77495bf0f367ea81db30d6ca418e6a87",
+      "web/build/mayaz_web.c": "48feace95e08a08fa96d6632578d94ee18e4f4e89161c2dfc485d88e6ea2f11f"
+     }
+    },
+    "assets": {
+     "weights": {
+      "url": "http://127.0.0.1:40153/golden/weights.f32",
+      "bytes": 70737920,
+      "fetchMs": 562.7999999970198,
+      "sha256": "839e7eeb083e7aa8bab81ef7e534894ed93bff5a68cd3a5d2361045a118a94a1",
+      "expected": "839e7eeb083e7aa8bab81ef7e534894ed93bff5a68cd3a5d2361045a118a94a1",
+      "verified": true,
+      "license": "MIT (ACL Research)",
+      "source": "mayaz_fp32.onnx of MayaZ-17M, exported by ref/spec.py --export as one f32 blob (layout: golden/weights.toml)",
+      "hashMs": 68.70000000298023
+     },
+     "tokenizer": {
+      "url": "http://127.0.0.1:40153/refs/mayaz-src/src/mayaz/assets/tokenizer.json",
+      "bytes": 2132967,
+      "fetchMs": 27.600000001490116,
+      "sha256": "9fd55248d51d33976b324fc11592e28071da7d41e0e9401dfb7082e30574b7b1",
+      "expected": "9fd55248d51d33976b324fc11592e28071da7d41e0e9401dfb7082e30574b7b1",
+      "verified": true,
+      "license": "MIT (ACL Research)",
+      "source": "MayaZ-17M tokenizer.json, byte-identical to the model directory's",
+      "hashMs": 2.100000001490116
+     },
+     "temperatures": {
+      "url": "http://127.0.0.1:40153/refs/mayaz-src/server/artifacts/temperatures-mayaz-17m.json",
+      "bytes": 597,
+      "fetchMs": 9.799999997019768,
+      "sha256": "492dd680f5166db345c2895cc08f9004f3f9e62ff466fc95f2c5d2edb33c98e8",
+      "expected": "492dd680f5166db345c2895cc08f9004f3f9e62ff466fc95f2c5d2edb33c98e8",
+      "verified": true,
+      "license": "MIT (ACL Research)",
+      "source": "MayaZ-17M temperatures.json, byte-identical to the model directory's",
+      "hashMs": 0
+     }
+    },
+    "memory": {
+     "wasmBytes": 151846912
+    },
+    "timings": {
+     "compileMs": 8.800000004470348,
+     "openMs": 51.100000001490116,
+     "loadMs": 974
+    }
+   },
+   "warmMs": {
+    "synthetic/004 (23 tokens)": 23,
+    "synthetic/012 (71 tokens)": 48,
+    "synthetic/020 (565 tokens)": 435.9
+   }
+  }
+ },
+ "checks": [
+  {
+   "name": "wasm: engine is the one requested",
+   "cases": 1,
+   "fails": [],
+   "nfails": 0,
+   "pass": true
+  },
+  {
+   "name": "wasm: assets and wasm match the manifest and build.json",
+   "cases": 4,
+   "fails": [],
+   "nfails": 0,
+   "pass": true
+  },
+  {
+   "name": "wasm: tokenizer parity (fixtures/text.json)",
+   "cases": 15,
+   "fails": [],
+   "nfails": 0,
+   "pass": true
+  },
+  {
+   "name": "wasm: render parity (golden items: ids, positions, segments, spans)",
+   "cases": 22,
+   "fails": [],
+   "nfails": 0,
+   "pass": true
+  },
+  {
+   "name": "wasm: golden",
+   "cases": 22,
+   "fails": [],
+   "nfails": 0,
+   "pass": true,
+   "maxerr": 0.000007152557373046875,
+   "flips": 0,
+   "tol": {
+    "abs": 0.0001,
+    "rel": 0
+   }
+  },
+  {
+   "name": "wasm: golden-poisoned",
+   "cases": 22,
+   "fails": [],
+   "nfails": 0,
+   "pass": true,
+   "maxerr": 0.000007152557373046875,
+   "flips": 0,
+   "tol": {
+    "abs": 0.0001,
+    "rel": 0
+   }
+  },
+  {
+   "name": "wasm: pairs",
+   "cases": 462,
+   "fails": [],
+   "nfails": 0,
+   "pass": true,
+   "maxerr": 0.000007152557373046875,
+   "flips": 0,
+   "tol": {
+    "abs": 0.0001,
+    "rel": 0
+   }
+  },
+  {
+   "name": "wasm: golden probabilities at the calibrated temperature",
+   "cases": 22,
+   "fails": [],
+   "nfails": 0,
+   "pass": true,
+   "maxerr": 0.0000017394295500627877,
+   "tol": {
+    "abs": 0.0002
+   }
+  },
+  {
+   "name": "wasm: text decisions (render + logits + tournament + probabilities)",
+   "cases": 5,
+   "fails": [],
+   "nfails": 0,
+   "pass": true,
+   "maxerr": 6.180968001034959e-7,
+   "maxLogit": 0.000006079673767089844,
+   "tol": {
+    "logits": {
+     "abs": 0.0001,
+     "rel": 0
+    },
+    "probs": {
+     "abs": 0.0002
+    }
+   }
+  },
+  {
+   "name": "wasm: text render parity (every pass of every text decision)",
+   "cases": 8,
+   "fails": [],
+   "nfails": 0,
+   "pass": true
+  },
+  {
+   "name": "wasm: close releases the handle; later calls fail with 'closed'",
+   "cases": 1,
+   "fails": [],
+   "nfails": 0,
+   "pass": true
+  },
+  {
+   "name": "wasm-simd128: engine is the one requested",
+   "cases": 1,
+   "fails": [],
+   "nfails": 0,
+   "pass": true
+  },
+  {
+   "name": "wasm-simd128: assets and wasm match the manifest and build.json",
+   "cases": 4,
+   "fails": [],
+   "nfails": 0,
+   "pass": true
+  },
+  {
+   "name": "wasm-simd128: tokenizer parity (fixtures/text.json)",
+   "cases": 15,
+   "fails": [],
+   "nfails": 0,
+   "pass": true
+  },
+  {
+   "name": "wasm-simd128: render parity (golden items: ids, positions, segments, spans)",
+   "cases": 22,
+   "fails": [],
+   "nfails": 0,
+   "pass": true
+  },
+  {
+   "name": "wasm-simd128: golden",
+   "cases": 22,
+   "fails": [],
+   "nfails": 0,
+   "pass": true,
+   "maxerr": 0.000007152557373046875,
+   "flips": 0,
+   "tol": {
+    "abs": 0.0001,
+    "rel": 0
+   }
+  },
+  {
+   "name": "wasm-simd128: golden-poisoned",
+   "cases": 22,
+   "fails": [],
+   "nfails": 0,
+   "pass": true,
+   "maxerr": 0.000007152557373046875,
+   "flips": 0,
+   "tol": {
+    "abs": 0.0001,
+    "rel": 0
+   }
+  },
+  {
+   "name": "wasm-simd128: pairs",
+   "cases": 462,
+   "fails": [],
+   "nfails": 0,
+   "pass": true,
+   "maxerr": 0.000007152557373046875,
+   "flips": 0,
+   "tol": {
+    "abs": 0.0001,
+    "rel": 0
+   }
+  },
+  {
+   "name": "wasm-simd128: golden probabilities at the calibrated temperature",
+   "cases": 22,
+   "fails": [],
+   "nfails": 0,
+   "pass": true,
+   "maxerr": 0.0000017394295500627877,
+   "tol": {
+    "abs": 0.0002
+   }
+  },
+  {
+   "name": "wasm-simd128: text decisions (render + logits + tournament + probabilities)",
+   "cases": 5,
+   "fails": [],
+   "nfails": 0,
+   "pass": true,
+   "maxerr": 6.180968001034959e-7,
+   "maxLogit": 0.000006079673767089844,
+   "tol": {
+    "logits": {
+     "abs": 0.0001,
+     "rel": 0
+    },
+    "probs": {
+     "abs": 0.0002
+    }
+   }
+  },
+  {
+   "name": "wasm-simd128: text render parity (every pass of every text decision)",
+   "cases": 8,
+   "fails": [],
+   "nfails": 0,
+   "pass": true
+  },
+  {
+   "name": "wasm-simd128: close releases the handle; later calls fail with 'closed'",
+   "cases": 1,
+   "fails": [],
+   "nfails": 0,
+   "pass": true
+  },
+  {
+   "name": "missing weights fail with asset-missing",
+   "cases": 1,
+   "fails": [],
+   "nfails": 0,
+   "pass": true,
+   "message": "weights: http://127.0.0.1:40153/golden/nope.f32 answered HTTP 404"
+  },
+  {
+   "name": "wrong temperatures fail with asset-mismatch",
+   "cases": 1,
+   "fails": [],
+   "nfails": 0,
+   "pass": true,
+   "message": "temperatures: sha256 44136fa355b3… is not the manifest's 492dd680f516… ((bytes))"
+  },
+  {
+   "name": "an unavailable engine fails with engine-unavailable",
+   "cases": 1,
+   "fails": [],
+   "nfails": 0,
+   "pass": true,
+   "message": "engine webgpu: no WebGPU engine in this build (task-mayaz-web-webgpu)"
+  },
+  {
+   "name": "requested webgpu with fallback: runs on wasm and reports why",
+   "cases": 1,
+   "fails": [],
+   "nfails": 0,
+   "pass": true,
+   "engineInfo": {
+    "requested": "webgpu",
+    "actual": "wasm-simd128",
+    "fallback": [
+     {
+      "engine": "webgpu",
+      "reason": "no WebGPU engine in this build (task-mayaz-web-webgpu)"
+     }
+    ],
+    "features": {
+     "wasm": true,
+     "simd128": true,
+     "threads": false,
+     "webgpu": true
+    }
+   }
+  },
+  {
+   "name": "worker gives the same decision as the page thread",
+   "cases": 1,
+   "fails": [],
+   "nfails": 0,
+   "pass": true
+  }
+ ],
+ "browser": {
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "hardwareConcurrency": 8,
+  "deviceMemory": 16,
+  "crossOriginIsolated": false,
+  "isSecureContext": true,
+  "features": {
+   "wasm": true,
+   "simd128": true,
+   "threads": false,
+   "webgpu": true
+  },
+  "uaData": {
+   "architecture": "arm",
+   "bitness": "64",
+   "brands": [
+    {
+     "brand": "Not.A/Brand",
+     "version": "24"
+    },
+    {
+     "brand": "Chromium",
+     "version": "158"
+    }
+   ],
+   "fullVersionList": [
+    {
+     "brand": "Not.A/Brand",
+     "version": "24.0.0.0"
+    },
+    {
+     "brand": "Chromium",
+     "version": "158.0.8127.107"
+    }
+   ],
+   "mobile": false,
+   "model": "",
+   "platform": "Linux",
+   "platformVersion": ""
+  }
+ },
+ "finished": "2026-12-06T06:44:53.238Z",
+ "pass": true,
+ "runner": {
+  "browserCommand": "chromium",
+  "browserVersion": "Chromium 158.0.8127.107 Omarchy",
+  "url": "http://127.0.0.1:40153/mayaz.ilk/web/test.html?engines=wasm,wasm-simd128",
+  "quick": false
+ },
+ "host": {
+  "hostname": "gold",
+  "platform": "linux",
+  "arch": "arm64",
+  "kernel": "7.3.0-7-1-ARCH",
+  "cpu": "Apple M1",
+  "cores": 8,
+  "memBytes": 16421732352,
+  "model": "Apple MacBook Air (M1, 2020)"
+ }
+}
