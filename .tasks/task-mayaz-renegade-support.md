@@ -52,14 +52,14 @@ expected capabilities from Mayaz evidence actually produced on Renegade.
 - **First-run cost and memory.** `mayaz_open` takes about 240 ms. A selftest after `drop_caches` takes 15.3 s wall,
   against 13.8 s warm, so a cold read of the 70.7 MB weights from the SD card adds about 1.5 s. Peak RSS is 117 MB
   (114 MiB) at every length; the machine has about 3.7 GB available.
-- **Why it's slow.** c99 `gemm` is deliberately naive. It streams the whole packed weight matrix once per output
-  column (per token), uses scalar loads and `-ffp-contract=off`, and on an in-order A53 with a 512 KB L2 it's bound by
-  memory traffic. On the M1, `gemm` is ~60% of a decision and `geglu` ~23% (`proto/notes/profile.txt`).
+- **Why it's slow.** `ilk profile --target c99` on the M1 puts c99 `gemm` at 98.9% of a decision (23 tokens) and
+  98.4% (149 tokens); nothing else matters. The old c99 `gemm` was the plain triple loop: one scalar multiply-add per
+  load, and it walked the whole `P` operand again for every output column `j`.
 - **Cheapest viable CPU path: a baseline ARMv8.0 NEON tier.** Eight of the nine `t8103` cells (bias, colscale,
   expneg, geglu, gelu, ln, rope, softmax) are plain NEON. Only `gemm.s` uses AMX, and a grep finds no
-  dotprod/fp16/LSE/v8.1+ instructions in the other eight. So the tier is mostly reuse plus one new cell: a NEON `gemm`
-  blocked over tokens, so the weights stream once per call instead of once per token. Run `cap` to confirm the reused
-  cells are ARMv8.0-clean.
+  dotprod/fp16/LSE/v8.1+ instructions in the other eight. So the tier is mostly reuse plus one new cell, a NEON
+  `gemm`. Run `cap` to confirm the reused cells are ARMv8.0-clean. Since the tiled c99 `gemm` below, the remaining
+  headroom is smaller; see the estimate there.
   - Naming is open. The tier binds no chip, so neither `t8103`'s device-tree host name nor `rk3328` fits; `aarch64`
     (the machine token) would match every aarch64 host.
   - The M1 would then have two candidate tiers, and the runner orders folders by specificity.
@@ -78,3 +78,47 @@ expected capabilities from Mayaz evidence actually produced on Renegade.
 - **Open question.** Ledger records are keyed by os and arch, and renegade is `linux-aarch64`, like the M1's portable
   and t8103 folders. Before running `merge`, check how a renegade check of the same unit coexists with the M1's
   `linux-aarch64` records instead of overwriting them.
+
+## c99 gemm, register-tiled (2026-12-06)
+
+- **The change (`impl/c99/gemm.c`).** Plain C, and still the reference:
+  - Each 16 (`i`) × 4 (`j`) tile of outputs is summed in locals, so each loaded `p` feeds four outputs and each `q`
+    feeds sixteen.
+  - Tiles never straddle a 32-wide block, so a tile's 16 `p`s are contiguous.
+  - `i` is taken 128 columns at a time, so that slice of `P` stays in cache across a pass over `Q`.
+  - Edge tiles use the same loop with variable bounds.
+  - `#pragma GCC unroll` on the tile loops lets GCC keep the 64 sums in 16 NEON registers. Without it, `-O2`
+    vectorized the tile but loaded and stored it on the stack every step. Other compilers ignore the pragma.
+  - Every output still sums `Z0` (or 0) + q·p over k in order, with one rounding per product and per sum
+    (`-ffp-contract=off`), so results equal the old loop's bit for bit. `C == Z0` stays safe because a tile reads its
+    `Z0` before it writes.
+- **Evidence (M1 Air, the checker).** `ilk check --target c99` passes every column. `gemm` and `decide` report the
+  same worst excess as before (−1.78e-4 and −9.14e-5): golden 22, golden-poisoned 22, pairs 462.
+  `bin/linux-aarch64` was republished from those cells (unit `7b08e57c988e9ec6`, `libmayaz.so` sha256 `3f1f199a…`).
+  `bench` and `libmayaz_agx.so` came out byte-identical.
+- **Renegade, the published folder** (`bench sustain`, unpinned, `ondemand` at 1.296 GHz, 58–63 °C; not evidence):
+
+  | item | tokens | before | after | speedup |
+  |---|---|---|---|---|
+  | synthetic/004 | 23 | 2.65 s | 183 ms | 14.5× |
+  | synthetic/012 | 71 | 6.44 s | 499 ms | 12.9× |
+  | synthetic/000 | 149 | ~13.5 s | 1.08 s | ~12.5× |
+  | synthetic/020 | 565 | 64.5 s | 7.25 s | 8.9× |
+
+  - The runner still picks `linux-aarch64` and its self-test passes (|dlogit| 3.34e-6, unchanged).
+  - Selftest wall time is 2.95 s after `drop_caches` and 1.37 s warm. Peak RSS is unchanged at 117 MB.
+  - The M1 runs the same portable build 9.5× faster: 86 → 9.4 ms at 23 tokens, 459 → 48 ms at 149.
+- **Chunk size (renegade).** I tried the `i` chunk at 32, 64, 128, 256, and unchunked. From 32 to 128 the timings
+  are within ~3% at every length. At 256 the 565-token item takes 8.7 s; unchunked, 10.9 s. 128 stays.
+  - The 565-token item gains least because the attention gemms (scores and value mix) grow with L², not because of
+    cache misses.
+- **What's left for a NEON tier (estimate, not measured).**
+  - At 23 tokens a decision is about 0.2 GFLOP of gemm (~4.5 M multiply-adds per token over 8 layers). At 183 ms,
+    that's ~1.1 GFLOP/s on one core.
+  - Without FMA, an A53's 128-bit fmul/fadd tops out near 2 flops/cycle, about 2.6 GFLOP/s, so ~40% of that.
+  - A NEON `gemm` with `fmla` (allowed within the law's tolerance, but not in c99's flags) might reach ~2× on one
+    core. Splitting the `j` loop over the four cores might add up to ~4× on top.
+  - The other columns were ~1% of a c99 decision on the M1, so reusing the t8103 NEON cells changes little.
+- **Stale elsewhere.** `impl/` changed, so every other platform's unit is stale. The `c99` gemm cell needs re-checking
+  on darwin-arm64 and linux-x86_64 before their portable folders are rebuilt. The published `linux-aarch64-t8103`
+  folders bind the t8103 gemm and are unaffected at run time, but republishing them needs a re-check first.
