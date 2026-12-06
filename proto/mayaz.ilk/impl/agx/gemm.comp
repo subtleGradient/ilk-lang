@@ -1,0 +1,64 @@
+// gemm: the GPU tier (Apple G13 through the Asahi Vulkan driver). The contract is in ../../spec.ilk;
+// the dispatch grid is in gemm.c. The push constants `pc` are generated from the signature.
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#include "ilk_gemm.glsl"
+#include "_prelude.glsl"
+layout(local_size_x = 128, local_size_y = 1, local_size_z = 1) in;
+// Two paths, chosen from the shape alone (the same test on the host, in grid, and here):
+//   big (64 or more 32x32 tiles): a 64x64 tile per workgroup, one 32x32 tile per subgroup as 4x4 cooperative
+//     8x8x8 fp32 accumulators. A full tile with K % 8 = 0 starts from Z0 by matrix load and goes straight to C
+//     by matrix store: no shared memory, no scalar epilogue.
+//   small: one 32x32 tile per workgroup, its 4 subgroups split K (interleaved 8-steps); the partials are
+//     summed in shared memory in a fixed order (deterministic). Small GEMMs are latency-bound.
+// Every tile is a named variable: arrays of cooperative matrices in loops are not kept in registers.
+#define ACC coopmat<float, gl_ScopeSubgroup, 8, 8, gl_MatrixUseAccumulator>
+#define TA coopmat<float, gl_ScopeSubgroup, 8, 8, gl_MatrixUseA>
+#define TB coopmat<float, gl_ScopeSubgroup, 8, 8, gl_MatrixUseB>
+#define ROW(r) ACC c##r##0 = ACC(0.0), c##r##1 = ACC(0.0), c##r##2 = ACC(0.0), c##r##3 = ACC(0.0);
+#define LDA(t) coopMatLoad(a##t, pc.Q.v, qa + uint(t * 8), uint(pc.ldq), gl_CooperativeMatrixLayoutColumnMajor);
+#define LDB(t) coopMatLoad(b##t, pc.P.v, pa + uint(t * 8), uint(pc.ldp), gl_CooperativeMatrixLayoutRowMajor);
+#define MMA(r) c##r##0 = coopMatMulAdd(a##r, b0, c##r##0); c##r##1 = coopMatMulAdd(a##r, b1, c##r##1); \
+               c##r##2 = coopMatMulAdd(a##r, b2, c##r##2); c##r##3 = coopMatMulAdd(a##r, b3, c##r##3);
+#define ZLD(r, q) coopMatLoad(c##r##q, pc.Z0.v, uint((j0 + r * 8) * pc.ldz + i0 + q * 8), uint(pc.ldz), gl_CooperativeMatrixLayoutRowMajor);
+#define ZROW(r) ZLD(r, 0) ZLD(r, 1) ZLD(r, 2) ZLD(r, 3)
+#define CST(r, q) coopMatStore(c##r##q, pc.C.v, uint((j0 + r * 8) * pc.ldc + i0 + q * 8), uint(pc.ldc), gl_CooperativeMatrixLayoutRowMajor);
+#define CROW(r) CST(r, 0) CST(r, 1) CST(r, 2) CST(r, 3)
+#define ST(r, q) coopMatStore(c##r##q, sh, base + uint(r * 256 + q * 8), 32u, gl_CooperativeMatrixLayoutRowMajor);
+#define STROW(r) ST(r, 0) ST(r, 1) ST(r, 2) ST(r, 3)
+shared float sh[4096];
+
+void main() {
+  const uint sg = gl_SubgroupID, tid = gl_LocalInvocationID.x;
+  const bool big = ((pc.I + 31) / 32) * ((pc.J + 31) / 32) >= 64;
+  const int i0 = big ? int(gl_WorkGroupID.x) * 64 + int(sg & 1u) * 32 : int(gl_WorkGroupID.x) * 32;
+  const int j0 = big ? int(gl_WorkGroupID.y) * 64 + int(sg >> 1u) * 32 : int(gl_WorkGroupID.y) * 32;
+  if (big && (i0 >= pc.I || j0 >= pc.J)) return;
+  const uint pbase = uint((i0 / 32) * pc.pb), qbase = uint((j0 / 32) * pc.qb);
+  const int K8 = pc.K & ~7;
+  const bool fast = big && i0 + 32 <= pc.I && j0 + 32 <= pc.J && K8 == pc.K;
+  ROW(0) ROW(1) ROW(2) ROW(3)
+  if (fast && pc.has_Z0 != 0) { ZROW(0) ZROW(1) ZROW(2) ZROW(3) }
+  TA a0, a1, a2, a3;
+  TB b0, b1, b2, b3;
+  for (int k = big ? 0 : int(sg) * 8; k < K8; k += big ? 8 : 32) {
+    const uint qa = qbase + uint(k * pc.ldq), pa = pbase + uint(k * pc.ldp);
+    LDA(0) LDA(1) LDA(2) LDA(3)
+    LDB(0) LDB(1) LDB(2) LDB(3)
+    MMA(0) MMA(1) MMA(2) MMA(3)
+  }
+  if (fast) { CROW(0) CROW(1) CROW(2) CROW(3) return; }
+  const uint base = big ? sg * 1024u : sg * 1024u;
+  STROW(0) STROW(1) STROW(2) STROW(3)
+  if (big) { subgroupMemoryBarrierShared(); subgroupBarrier(); } else barrier();
+  const uint lane0 = big ? gl_SubgroupInvocationID : tid, step = big ? 32u : 128u;
+  for (uint e = lane0; e < 1024u; e += step) {      // the slow path: partials, the K tail, Z0, the I/J edges
+    const int r = int(e >> 5u), c = int(e & 31u), j = j0 + r, i = i0 + c;
+    if (j < pc.J && i < pc.I) {
+      float v = big ? sh[base + e] : ((sh[e] + sh[1024u + e]) + sh[2048u + e]) + sh[3072u + e];
+      for (int k = K8; k < pc.K; k++) v += pc.Q.v[qbase + uint(k * pc.ldq + r)] * pc.P.v[pbase + uint(k * pc.ldp + c)];
+      if (pc.has_Z0 != 0) v += pc.Z0.v[j * pc.ldz + i];
+      pc.C.v[j * pc.ldc + i] = v;
+    }
+  }
+}

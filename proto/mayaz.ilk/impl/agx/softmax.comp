@@ -1,0 +1,29 @@
+// softmax: the GPU tier (Apple G13 through the Asahi Vulkan driver). The contract is in ../../spec.ilk;
+// the dispatch grid is in softmax.c. The push constants `pc` are generated from the signature.
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#include "ilk_softmax.glsl"
+#include "_prelude.glsl"
+layout(local_size_x = 32, local_size_y = 8, local_size_z = 1) in;
+// 32 columns x 8 interleaved row slices: max and sum meet in shared memory in a fixed order (deterministic)
+shared float red[8][32];
+shared float st[32];
+
+void main() {
+  const int cx = int(gl_LocalInvocationID.x), ry = int(gl_LocalInvocationID.y);
+  const int l = int(gl_WorkGroupID.x) * 32 + cx;
+  const bool on = l < pc.L && pc.M >= 1;
+  float mx = uintBitsToFloat(0xff800000u);
+  if (on) for (int m = ry; m < pc.M; m += 8) mx = max(mx, pc.s.v[m * pc.ld + l]);
+  red[ry][cx] = mx;
+  barrier();
+  if (ry == 0) { float t = red[0][cx]; for (int q = 1; q < 8; q++) t = max(t, red[q][cx]); st[cx] = t; }
+  barrier();
+  const float cm = st[cx];
+  float sum = 0.0;
+  if (on) for (int m = ry; m < pc.M; m += 8) { const float e = exp_neg(pc.s.v[m * pc.ld + l] - cm); pc.s.v[m * pc.ld + l] = e; sum += e; }
+  barrier();
+  red[ry][cx] = sum;
+  barrier();
+  if (ry == 0 && on) { float t = 0.0; for (int q = 0; q < 8; q++) t += red[q][cx]; pc.r.v[l] = 1.0 / t; }
+}

@@ -1,0 +1,15 @@
+// bilin: the GPU tier (Apple G13 through the Asahi Vulkan driver). The contract is in ../../spec.ilk;
+// the dispatch grid is in bilin.c. The push constants `pc` are generated from the signature.
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#include "ilk_bilin.glsl"
+#include "_prelude.glsl"
+layout(local_size_x = 64, local_size_y = 1, local_size_z = 1) in;
+
+void main() {
+  const int o = int(gl_GlobalInvocationID.x);
+  if (o >= pc.K) return;
+  float s = 0.0;
+  for (int e = 0; e < 256; e++) s += pc.vT.v[e * pc.ldv + o] * pc.u.v[e * pc.ldu];
+  pc.z.v[o] = s / 16.0;
+}

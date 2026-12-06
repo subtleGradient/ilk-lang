@@ -1,0 +1,43 @@
+// ln: the GPU tier (Apple G13 through the Asahi Vulkan driver). The contract is in ../../spec.ilk;
+// the dispatch grid is in ln.c. The push constants `pc` are generated from the signature.
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#include "ilk_ln.glsl"
+#include "_prelude.glsl"
+layout(local_size_x = 32, local_size_y = 8, local_size_z = 1) in;
+// 32 columns x 8 row slices of 32: partial sums meet in shared memory in a fixed order (deterministic)
+shared float red[2][8][32];
+shared float st[3][32];
+
+void main() {
+  const int cx = int(gl_LocalInvocationID.x), ry = int(gl_LocalInvocationID.y);
+  const int l = int(gl_WorkGroupID.x) * 32 + cx;
+  const bool on = l < pc.L;
+  float s = 0.0;
+  if (on) for (int k = ry * 32; k < ry * 32 + 32; k++) s += pc.x.v[k * pc.ld + l];
+  red[0][ry][cx] = s;
+  barrier();
+  if (ry == 0) { float t = 0.0; for (int q = 0; q < 8; q++) t += red[0][q][cx]; st[0][cx] = t * (1.0 / 256.0); }
+  barrier();
+  const float m = st[0][cx];
+  float c = 0.0, q2 = 0.0;
+  if (on) for (int k = ry * 32; k < ry * 32 + 32; k++) { const float d = pc.x.v[k * pc.ld + l] - m; c += d; q2 += d * d; }
+  red[0][ry][cx] = c;
+  red[1][ry][cx] = q2;
+  barrier();
+  if (ry == 0) {
+    float tc = 0.0, tq = 0.0;
+    for (int q = 0; q < 8; q++) { tc += red[0][q][cx]; tq += red[1][q][cx]; }
+    tc *= 1.0 / 256.0;
+    st[1][cx] = tc;
+    st[2][cx] = 1.0 / sqrt(tq * (1.0 / 256.0) - tc * tc + 1e-5);
+  }
+  barrier();
+  if (!on) return;
+  const float cc = st[1][cx], r = st[2][cx];
+  for (int k = ry * 32; k < ry * 32 + 32; k++) {
+    float v = ((pc.x.v[k * pc.ld + l] - m) - cc) * r * pc.g.v[k];
+    if (pc.has_b != 0) v += pc.b.v[k];
+    pc.y.v[k * pc.ld + l] = v;
+  }
+}

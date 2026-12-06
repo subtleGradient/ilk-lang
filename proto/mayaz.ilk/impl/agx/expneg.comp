@@ -1,0 +1,12 @@
+// expneg: the GPU tier (Apple G13 through the Asahi Vulkan driver). The contract is in ../../spec.ilk;
+// the dispatch grid is in expneg.c. The push constants `pc` are generated from the signature.
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#include "ilk_expneg.glsl"
+#include "_prelude.glsl"
+layout(local_size_x = 256, local_size_y = 1, local_size_z = 1) in;
+
+void main() {
+  const int i = int(gl_GlobalInvocationID.x);
+  if (i < pc.n) pc.y.v[i] = exp_neg(pc.x.v[i]);
+}
