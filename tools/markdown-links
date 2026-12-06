@@ -1,0 +1,154 @@
+#!/usr/bin/env python3
+"""Link explicit references to tracked Markdown files in repository prose."""
+
+import argparse
+from fnmatch import fnmatchcase
+import os
+from pathlib import Path
+import posixpath
+import re
+import subprocess
+import sys
+from urllib.parse import quote
+
+
+DOC_PATH = r"(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+\.md"
+REFERENCE = rf"{DOC_PATH}(?:\#[A-Za-z0-9_.%-]+)?"
+
+# Keep upstream copies, debate records, and frozen evidence byte-for-byte.
+EXCLUDED_SOURCES = (
+    "ilk/third_party/*",
+    "proto/refs/*",
+    "repos/*",
+    "log/*/lanes/*",
+    "log/*/turns/*",
+    "log/*-gan-*/*",
+    "nuclear/cases/*/attempt-*.md",
+    "nuclear/cases/*/contract.md",
+    "nuclear/solutions/v1/examples/*",
+)
+
+# Match protected Markdown before looking for paths. A code span is a
+# reference only when the entire span is a filename (e.g. Task: `file.md`).
+TOKEN = re.compile(
+    r"""
+    \A---[ \t]*\r?\n.*?^(?:---|\.\.\.)[ \t]*\r?$
+    | ^[ \t]*(?:>[ \t]*)*(?:(?:[-+*]|\d+[.)])[ \t]+)?
+        (?:(?P<backtick>`{3,})(?!`)[^`\r\n]*|(?P<tilde>~{3,})[^\r\n]*)\r?\n
+        .*?(?:^[ \t]*(?:>[ \t]*)*(?(backtick)(?P=backtick)`*|(?P=tilde)~*)[ \t]*\r?$|\Z)
+    | ^(?:[ \t]*>[ \t]?)*(?:[ ]{4}|\t)[^\r\n]*
+    | ^[ \t]*(?:>[ \t]*)*\[[^\]\r\n]+\]:[^\r\n]*
+    | <!--.*?(?:-->|\Z)
+    | <(?P<tag>pre|code|a)\b[^>]*>.*?</(?P=tag)\s*>
+    | <[^<>\r\n]*>
+    | !?\[(?:\\[^\r\n]|[^\[\]\\]|\[[^\[\]]*\])*\]
+        (?:[ \t]*\[[^\]\r\n]*\]|\((?:\\[^\r\n]|[^()\\]|\([^()]*\))*\))?
+    | (?<!`)(?P<ticks>`+)(?!`)(?P<literal>.*?)(?<!`)(?P=ticks)(?!`)
+    | [A-Za-z][A-Za-z0-9+.-]*://[^\s<>()\[\]`]+
+    | (?<![\w./\\:%?&=*#@~+-])(?P<plain>"""
+    + REFERENCE
+    + r""")(?![\w/\\%?&=#@*~-]|\.[\w])""",
+    re.MULTILINE | re.DOTALL | re.VERBOSE,
+)
+
+
+def git(*args, cwd=None):
+    return subprocess.check_output(["git", *args], cwd=cwd)
+
+
+def git_paths(output):
+    return [os.fsdecode(name) for name in output.split(b"\0") if name]
+
+
+def link_target(source, reference, documents):
+    path, anchor, fragment = reference.partition("#")
+    directory = posixpath.dirname(source)
+    local = posixpath.normpath(posixpath.join(directory, path))
+    if "/" not in path and local not in documents:
+        return None
+    candidates = {local}
+    if not path.startswith(("./", "../")):
+        candidates.add(posixpath.normpath(path))
+    found = candidates & documents
+    if len(found) != 1 or source in found:
+        return None
+    relative = posixpath.relpath(found.pop(), directory or ".")
+    return quote(relative) + anchor + quote(fragment, safe="%")
+
+
+def link_prose(source, text, documents):
+    edits = []
+
+    def replace(match):
+        reference = match["plain"]
+        if match["literal"] and re.fullmatch(REFERENCE, match["literal"]):
+            reference = match["literal"]
+        if reference:
+            target = link_target(source, reference, documents)
+            if target:
+                edits.append((text.count("\n", 0, match.start()) + 1, reference, target))
+                return f"[{match[0]}]({target})"
+        return match[0]
+
+    return TOKEN.sub(replace, text), edits
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="report changes without writing")
+    mode.add_argument("--staged", action="store_true", help="check staged changes using Git's index")
+    parser.add_argument("paths", nargs="*", help="limit to these repo-relative files or directories")
+    args = parser.parse_args()
+
+    root = Path(os.fsdecode(git("rev-parse", "--show-toplevel").rstrip(b"\n")))
+    blobs = {}
+    for entry in git_paths(git("ls-files", "--stage", "-z", "--", "*.md", cwd=root)):
+        metadata, name = entry.split("\t", 1)
+        file_mode, blob, stage = metadata.split()
+        if stage == "0" and file_mode in ("100644", "100755"):
+            blobs[name] = blob
+
+    documents = set(blobs)
+    if not args.staged:
+        documents = {
+            name for name in documents
+            if (root / name).is_file() and (root / name).resolve() == root / name
+        }
+
+    sources = documents
+    if args.staged:
+        sources = sources.intersection(git_paths(git(
+            "diff", "--cached", "--name-only", "--no-renames", "--diff-filter=AMT", "-z", cwd=root,
+        )))
+    if args.paths:
+        sources = sources.intersection(git_paths(git("ls-files", "-z", "--", *args.paths, cwd=root)))
+
+    edited = 0
+    for name in sorted(sources):
+        if any(fnmatchcase(name, pattern) for pattern in EXCLUDED_SOURCES):
+            continue
+        path = root / name
+        data = git("cat-file", "blob", blobs[name], cwd=root) if args.staged else path.read_bytes()
+        result, edits = link_prose(name, data.decode("utf-8"), documents)
+        if not edits:
+            continue
+        edited += 1
+        for line, reference, target in edits:
+            print(f"{name}:{line}: {reference} → {target}")
+        if not (args.check or args.staged):
+            path.write_bytes(result.encode("utf-8"))
+
+    if edited and (args.check or args.staged):
+        print("Run tools/markdown-links to add the links, then stage the updated files.", file=sys.stderr)
+        return 1
+    if not (args.check or args.staged):
+        print(f"Updated {edited} Markdown file(s).")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        sys.exit(f"markdown-links: {error}")
