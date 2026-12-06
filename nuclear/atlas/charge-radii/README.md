@@ -22,6 +22,6 @@ The [radius variants](upstream-radius-variants.csv) preserve all original fields
 | Free neutron: signed mean-square only | 2 (1 descriptive; 1 fit target) | 1 |
 | ⁸Be: ground resonance, proxy reference, no evaluated radius in this table | 1 | 1 |
 
-Counts measure identity and observable availability. Variants are not independent measurements. No residuals or accuracy comparisons were computed; those require a separate preregistration.
+Counts measure identity and observable availability. Variants are not independent measurements. The separately [preregistered comparison](protocol.md) reports [residuals and both decision gates](results/README.md).
 
 From the repository root, run `python3 nuclear/atlas/charge-radii/census.py` to verify the source checksum, rebuild both CSVs offline with the standard library, and print the counts.
