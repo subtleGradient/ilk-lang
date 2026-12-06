@@ -30,6 +30,9 @@ ROOT = HERE.parent / "dllm"                          # proto/dllm: ref/, golden/
 SPEC = ROOT / "ref" / "spec.py"
 GOLDEN = ROOT / "golden"
 ROWS, GENS, TRACES = GOLDEN / "rows.jsonl", GOLDEN / "generations.jsonl", GOLDEN / "traces.jsonl"
+# BD3LM (evidence kinds containing "bd3lm"): its own golden folder and weights, pinned by content
+BD3 = GOLDEN / "bd3lm"
+BSTEPS, BGENS, BTRACES, BSHA = BD3 / "steps.jsonl", BD3 / "generations.jsonl", BD3 / "traces.jsonl", BD3 / "weights.sha256"
 
 
 def _module(name: str, path: Path):
@@ -81,7 +84,7 @@ def law_sources() -> list:
 
 
 def unit_sources() -> list:
-    return [ROOT / "dllm_ctypes.py", ROWS, GENS, TRACES]
+    return [ROOT / "dllm_ctypes.py", ROWS, GENS, TRACES, BSTEPS, BGENS, BTRACES, BSHA]
 
 
 def weights_file() -> Path:
@@ -252,9 +255,189 @@ def _golden_generate(m, ev, np):
 
 def golden(lib, symbol, handle, ev, weights) -> dict:
     import numpy as np
+    if "bd3lm" in ev["kind"].split()[0]:
+        return _golden_bd3lm(lib, symbol, ev, np)
     col, m = _model(lib, symbol, weights)
     try:
         return (_golden_generate if col == "generate" else _golden_denoise)(m, ev, np)
+    finally:
+        m.close()
+
+
+# ---------------------------------------------------------------------------------------------------- BD3LM
+
+def _bd3lm_weights():
+    """The BD3LM packed weights (dllm_paths.bd3lm_weights_file), refused unless their sha256 is the one golden/bd3lm
+    pins (weights.sha256 is a unit source, so the evidence holds for these weights' content)."""
+    w = _paths().bd3lm_weights_file()
+    want = BSHA.read_text().split()[0]
+    got = _paths().weights_id(w)
+    if got != want:
+        raise RuntimeError(f"BD3LM weights {w} have sha256 {got[:16]}…, golden/bd3lm pins {want[:16]}…")
+    return w
+
+
+def _kv(m, on: int):
+    import ctypes
+    m.lib.dllm_set.restype = ctypes.c_long
+    m.lib.dllm_set.argtypes = [ctypes.c_void_p, ctypes.c_char_p, ctypes.c_long]
+    if m.lib.dllm_set(m.h, b"kv_cache", on) < 0:
+        raise RuntimeError("dllm_set kv_cache refused: the handle has no K/V cache (weights not opened as BD3LM)")
+
+
+def _bd3lm_step(m, r, tol):
+    """one golden/bd3lm/steps.jsonl item: denoise(ids, T0, T1, bs) -> (excess, errs, failure, flips)"""
+    lo, hi = r["T0"], r["T1"]
+    top, conf, zl, lse = m.denoise(r["ids"], lo, hi, r["block_size"])
+    masked = set(r["masked"])
+    bad = [p for p in range(lo, hi) if p not in masked and (top[p - lo] != -1 or conf[p - lo] != -1)]
+    if bad:
+        return math.inf, {}, f"{r['id']}: position {bad[0]} is not masked but got top {top[bad[0] - lo]}", 0
+    errs = {"zl": 0.0, "lse": 0.0, "conf": 0.0}
+    flips, fail = 0, None
+    for j, p in enumerate(r["masked"]):
+        ids, lg = r["top_ids"][j], r["top_logits"][j]
+        t = int(top[p - lo])
+        if t == r["top1"][j]:
+            ref = lg[0]
+        elif t == ids[1] and lg[0] - lg[1] <= tol:
+            ref, flips = lg[1], flips + 1
+        else:
+            fail = fail or f"{r['id']}: position {p}: top {t}, oracle {r['top1'][j]} (top-1 - top-2 = {lg[0] - lg[1]:.2e})"
+            continue
+        errs["zl"] = max(errs["zl"], abs(float(zl[p - lo]) - ref))
+        errs["lse"] = max(errs["lse"], abs(float(lse[p - lo]) - r["lse"][j]))
+        errs["conf"] = max(errs["conf"], abs(float(conf[p - lo]) - math.exp(ref - r["lse"][j])))
+    exc = max(errs.values()) - tol
+    if fail is None and not exc <= 0:
+        fail = f"{r['id']}: " + ", ".join(f"|Δ{k}| {v:.2e}" for k, v in errs.items()) + f" > tol {tol:g}"
+    return (math.inf if fail and exc <= 0 else exc), errs, fail, flips
+
+
+def _bd3lm_denoise(m, ev, kind):
+    tol, line = ev["tol"]["abs"], ev["line"]
+    items = _jsonl(BSTEPS)
+    _kv(m, 0 if "nocache" in kind else 1)
+    runs = [(None, r) for r in items]
+    if kind.startswith("pairs"):
+        runs = [(a, b) for a in items for b in items if a is not b]
+    worst, fails, mx, flips = -math.inf, [], {"zl": 0.0, "lse": 0.0, "conf": 0.0}, 0
+    for prev, r in runs:
+        if prev is not None:
+            m.denoise(prev["ids"], prev["T0"], prev["T1"], prev["block_size"])
+        if "poisoned" in kind:
+            m.poison()
+        exc, errs, fail, fl = _bd3lm_step(m, r, tol)
+        worst = max(worst, exc)
+        flips += fl
+        for k, v in errs.items():
+            mx[k] = max(mx[k], v)
+        if fail:
+            fails.append((f"{prev['id']} then " if prev else "") + fail)
+    print(f"     {kind}: {len(runs)} block steps · max |Δ top-1 logit| {mx['zl']:.2e}, |Δ lse| {mx['lse']:.2e}, "
+          f"|Δ conf| {mx['conf']:.2e} vs the float64 oracle · near-tie flips {flips} · failures {len(fails)}")
+    return {"cases": len(runs), "worst": worst, "fails": fails[:5]}
+
+
+def bd3lm_steps(L, P, steps, bs):
+    """the number of forward steps of the BD3LM schedule (impl/c99/_bd3lm.c dllm_bd3lm_steps)"""
+    nb = -(-(L - P) // bs)
+    spb = -(-steps // nb)
+    total, T0 = 0, P
+    while T0 < L:
+        cur = min(bs - T0 % bs, L - T0)
+        total += min(cur, spb)
+        T0 += cur
+    return total
+
+
+def _run_gen_bd3lm(m, g, trace, rule, poison_steps, np):
+    """-> (ok, note): as _run_gen, for the BD3LM schedule: the cell's step count comes from the schedule, the oracle
+    may have stopped earlier (its trace is shorter: later steps must commit nothing), the canvas after the golden
+    tokens must still be masks."""
+    P, steps, bs, n = len(g["prompt_ids"]), g["steps"], g["block_size"], len(g["gen_ids"])
+    L = P + g["max_new_tokens"]
+    total = bd3lm_steps(L, P, steps, bs)
+    conf_tie, logit_tie, max_replays = rule
+    x = np.array(g["prompt_ids"] + [m.mask_id] * g["max_new_tokens"], np.int32)
+    at = np.full(len(x), -1, np.int32)
+
+    def run(s0):
+        if poison_steps:
+            for s in range(s0, total):
+                m.poison()
+                m.generate_canvas(x, P, steps, bs, s, s + 1, at)
+        else:
+            m.generate_canvas(x, P, steps, bs, s0, total, at)
+
+    def oracle(s):
+        if s >= len(trace):
+            return [], []
+        t = trace[s]
+        return sorted(t["positions"]), [tk for _, tk in sorted(zip(t["positions"], t["tokens"]))]
+
+    run(0)
+    notes = []
+    for replay in range(max_replays + 1):
+        if x[P:P + n].tolist() == g["gen_ids"] and bool((x[P + n:] == m.mask_id).all()):
+            return True, "; ".join(notes) or "exact"
+        first = next((s for s in range(total) if _commits(at, x, s) != oracle(s)), None)
+        if first is None:
+            return False, "tokens differ but every step's commits match the trace (inconsistent golden data)"
+        if first >= len(trace):
+            return False, f"step {first}: the cell kept going after the oracle stopped at <|im_end|>"
+        t = trace[first]
+        ps, toks = _commits(at, x, first)
+        if ps != sorted(t["positions"]):
+            margin, lim, what = t["conf_margin"], conf_tie, "position"
+        else:
+            margin = min(lm for p, tk, lm in zip(t["positions"], t["tokens"], t["logit_margin"]) if x[p] != tk)
+            lim, what = logit_tie, "token"
+        if margin is None or not margin < lim or replay == max_replays:
+            why = "beyond the replay limit" if margin is not None and margin < lim else f"oracle margin {margin:.2e} ≥ {lim:g}"
+            return False, (f"step {first}: {what} differs (cell {list(zip(ps, toks))}, oracle "
+                           f"{list(zip(t['positions'], t['tokens']))}); {why}")
+        notes.append(f"near-tie at step {first} ({what}, oracle margin {margin:.1e}): replayed")
+        x[P:] = m.mask_id
+        at[:] = -1
+        for s in range(first + 1):
+            for p, tk in zip(trace[s]["positions"], trace[s]["tokens"]):
+                x[p], at[p] = tk, s
+        run(first + 1)
+    return False, "unreachable"
+
+
+def _bd3lm_generate(m, ev, kind, np):
+    import time
+    line = ev["line"]
+    gens = [g for g in _jsonl(BGENS) if g["stop"] == "block"]
+    gens = _named(gens, line.split("·")[0])
+    traces = {}
+    for t in _jsonl(BTRACES):
+        traces.setdefault(t["id"], []).append(t)
+    _kv(m, 0 if "nocache" in kind else 1)
+    rule = _rule(line)
+    fails, exact, replayed = [], 0, 0
+    for g in gens:
+        t0 = time.time()
+        ok, note = _run_gen_bd3lm(m, g, sorted(traces[g["id"]], key=lambda t: t["step"]), rule, "poisoned" in kind, np)
+        print(f"       {'ok  ' if ok else 'FAIL'} {g['id']:14s} {note}  ({time.time() - t0:.0f}s)", flush=True)
+        if ok:
+            exact += note == "exact"
+            replayed += note != "exact"
+        else:
+            fails.append(f"{g['id']}: {note}")
+    print(f"     {kind}: {len(gens)} generations · exact {exact} · near-tie replays {replayed} · failures {len(fails)}")
+    return {"cases": len(gens), "worst": 0.0 if fails else -math.inf, "fails": fails[:5]}
+
+
+def _golden_bd3lm(lib, symbol, ev, np):
+    kind = ev["kind"].split()[0]
+    col, m = _model(lib, symbol, _bd3lm_weights())
+    try:
+        if not m.info("block_diffusion"):
+            raise RuntimeError("the BD3LM weights' index lacks block_diffusion = true (re-export: spec.py --bd3lm --export)")
+        return (_bd3lm_generate(m, ev, kind, np) if col == "generate" else _bd3lm_denoise(m, ev, kind))
     finally:
         m.close()
 

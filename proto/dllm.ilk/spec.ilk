@@ -61,7 +61,8 @@
 -- col mask : out b[M, ld] · in i32 kb[M] · in i32 qb[N] · int M · int N · int ld
 \in     who may look at whom, as an additive bias (keys are rows, queries columns): a query sees a key when the
         key's block number is at most its own. All blocks equal is the bidirectional mask; a pad key in a later
-        block is invisible; block = position // block_size is BD3LM's staircase
+        block is invisible; block = 2 (position // bs) + (position ≥ lo) is BD3LM's staircase, with the
+        prefix before the block start lo unable to see the block even inside its own physical block
 \law    b[:M, :N] = np.where(kb[:M, None] <= qb[None, :N], 0.0, -inf)
 \ev     rand 12: M ∈ {1, 16, 48, 128}; N ∈ {1, 16, 48}; ld = ceil32(N); kb ~ ints(0, 3); qb ~ ints(0, 3) · tol abs 0, rel 0
 \cap    leaf · reads kb qb · writes b · no syscalls, no globals
@@ -124,34 +125,54 @@
 -- col denoise : ptr m · in i32 ids[L] · out i32 top[hi - lo] · out conf[hi - lo] · opt out zl[hi - lo] · opt out lse[hi - lo] · int L · int lo · int hi · int bs -> long
 \in     one denoising step: the whole bidirectional encoder over the row, then the vocabulary head at the
         masked positions in [lo, hi) only. Returns how many there were; a position that is not masked gets
-        top = -1 and conf = -1. bs = 0 lets every token see every other; bs > 0 is the block staircase
-        (position p sees q when q // bs ≤ p // bs), for BD3LM
+        top = -1 and conf = -1. bs = 0 lets every token see every other; bs > 0 is BD3LM's block step: rows
+        [0, lo) are the prefix and see the blocks up to their own (q // bs ≤ p // bs) but never a row from lo
+        on, even one in their own block (the README encodes the prefix before the block exists); rows from lo
+        see every row whose block is at most theirs. With the handle's kv_cache on, the prefix's K/V come from
+        the finished-block cache and only the rows from lo are encoded; the result is the same
 \law    top, conf, zl, lse = the float64 oracle proto/dllm/ref/spec.py (logits_at, softmax_stats) at the masked
-        positions of golden/rows.jsonl. tol bounds |Δ top-1 logit|, |Δ logsumexp| and |Δ conf|; top must be the
+        positions of golden/rows.jsonl; for bs > 0 (BD3LM weights), bd3lm_block_logits at the masked positions
+        of golden/bd3lm/steps.jsonl. tol bounds |Δ top-1 logit|, |Δ logsumexp| and |Δ conf|; top must be the
         oracle's top-1, except where the oracle's top-1 and top-2 logits are within tol and top is its top-2
 \ev     golden 8: rows.jsonl, L 32 to 1024, 1 to 64 masks (tail, middle, scattered) · tol abs 1e-3, rel 0
         golden-poisoned 8: the same rows, with the whole arena set to NaN before every call · tol abs 1e-3, rel 0
         pairs 12: every ordered pair of the rows with L ≤ 128 on one handle (the second checked) · tol abs 1e-3, rel 0
+        golden-bd3lm 5: bd3lm/steps.jsonl, one block step after a prefix (BD3LM weights; prompt ending mid-block, second block, mid-block state, aligned, block 8), kv_cache on · tol abs 1e-3, rel 0
+        golden-bd3lm-nocache 5: the same steps with kv_cache off (the whole row, the prefix cut from the block) · tol abs 1e-3, rel 0
+        golden-bd3lm-poisoned 5: the same steps, kv_cache on, the arena NaN and the cache emptied before every call · tol abs 1e-3, rel 0
+        pairs-bd3lm 20: every ordered pair of the steps on one handle, kv_cache on (the second checked: the cache must notice the prefix changed) · tol abs 1e-3, rel 0
 \bud    golden L128 ≤ 8000 ms · golden L512 ≤ 46000 ms
 \cap    calls the bound cells only · uses the arena made by dllm_open (sized for L ≤ 1024) · no syscalls, no
         allocation · one call at a time per handle; separate handles share nothing · reads no arena value it did
-        not write in the same call (golden-poisoned, pairs) · returns -1 for bad sizes, -2 for an id out of range
+        not write in the same call (golden-poisoned, pairs), except the finished-block K/V cache: handle state,
+        valid for the prefix ids it records (pairs-bd3lm), emptied by dllm_poison (golden-bd3lm-poisoned) ·
+        returns -1 for bad sizes, -2 for an id out of range, -4 for a pad token in a bs > 0 row (BD3LM pads are
+        not a column yet: the README skips them in positions)
 
 -- col generate : ptr m · io i32 x[L] · opt out i32 at[L] · int L · int P · int steps · int bs · int s0 · int s1 -> long
 \in     the README sampler, temperature 0, low-confidence remasking: x holds the prompt (P tokens) then L - P
         masks, cut into blocks of bs; steps are split evenly over the blocks. Each step runs denoise over the
         current block and commits its k most confident choices (k from the README's schedule; ties to the
         lower position), all without returning to the caller. Runs steps s0 .. s1 - 1 of the schedule, so a
-        caller can watch the canvas fill in, or resume from a given canvas; at[p] gets the step that committed p
-\law    x[P:L] = the oracle's tokens (proto/dllm/ref/spec.py generate) for golden/generations.jsonl. Near-tie rule:
+        caller can watch the canvas fill in, or resume from a given canvas; at[p] gets the step that committed p.
+        A handle opened on BD3LM weights (block_diffusion) runs the BD3LM README schedule instead: physical blocks
+        of bs (the first fills the prompt's last block), ceil(steps / ceil((L - P) / bs)) steps per block, each a
+        denoise of x[0, T1) with lo = T0 (the block) and bs, so the finished blocks come from the K/V cache; after
+        a block that holds <|im_end|> the generation stops and the rest of x stays masked
+\law    x[P:L] = the oracle's tokens (proto/dllm/ref/spec.py generate) for golden/generations.jsonl, and for BD3LM
+        (bd3lm_generate, stop "block") for golden/bd3lm/generations.jsonl, the masks after a stop kept. Near-tie rule:
         a divergence is accepted only at a step whose oracle conf_margin is below the \ev line's bound (the cell
         committed another position) or whose logit_margin is (another token at the same position); the oracle's
         trace is then replayed through that step and every later token must match, up to the \ev line's count
 \ev     golden 8: generations.jsonl, 128 new tokens, steps 128, block 64, exact tokens; near-tie rule: conf_margin < 1e-4, logit_margin < 1e-3, at most 2 replays · tol abs 0, rel 0
         golden-poisoned 1: prose-short (the oracle's closest tie), run step by step with the arena NaN before every step; near-tie rule: conf_margin < 1e-4, logit_margin < 1e-3, at most 2 replays · tol abs 0, rel 0
+        golden-bd3lm 10: bd3lm/generations.jsonl with stop block (BD3LM weights, block 32, 128 new tokens, steps 128; 6 plain, 4 chat, two of which stop at <|im_end|>), exact tokens, the rest masked; near-tie rule: conf_margin < 1e-4, logit_margin < 1e-3, at most 2 replays · tol abs 0, rel 0
+        golden-bd3lm-nocache 1: chat-wrap (two blocks, the first after a mid-block prompt, then a stop) with kv_cache off: the same tokens as with the cache; near-tie rule: conf_margin < 1e-4, logit_margin < 1e-3, at most 2 replays · tol abs 0, rel 0
+        golden-bd3lm-poisoned 1: chat-short, run step by step with the arena NaN and the cache emptied before every step; near-tie rule: conf_margin < 1e-4, logit_margin < 1e-3, at most 2 replays · tol abs 0, rel 0
 \cap    calls ilk_denoise only · its own state lives in the handle's arena after denoise's · no syscalls, no
         allocation · one call at a time per handle · returns -1 for a schedule the README rejects ((L - P) % bs,
-        steps % blocks), -2 for bad ids, -3 for s0, s1 outside 0 ≤ s0 ≤ s1 ≤ steps
+        steps % blocks; BD3LM takes any), -2 for bad ids, -3 for s0, s1 outside 0 ≤ s0 ≤ s1 ≤ the schedule's
+        step count (steps; BD3LM: the sum over its blocks of min(rows, steps per block))
         temperature > 0 and random remasking are not columns yet (the demo returns an error for them)
 
 -- col gemm
