@@ -96,7 +96,7 @@ good sentences.
   `mask/c99` was rechecked (its `\in` changed).
 
 **MDLM vs BD3LM** (c99 on gold, M1 Air, one core, all cells c99; the same chat prompt, block 32, 128 steps, 128 new
-tokens, T = 0; `golden/bd3lm/speed-c99-gold.jsonl`, `ref/speed_bd3lm.py`). Every C run reproduced its oracle's tokens.
+tokens, T = 0; `golden/bd3lm/speed-gold.jsonl`, `ref/speed_bd3lm.py`). Every C run reproduced its oracle's tokens.
 
 | prompt | model | cache | time | s/step | output (quality) |
 | --- | --- | --- | --- | --- | --- |
