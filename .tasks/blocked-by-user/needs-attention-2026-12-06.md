@@ -77,21 +77,30 @@ Blocker ID: `task-needs-attention-2026-12-06`
     not a column yet.
   - Coder weights are expected to add `layers.N.attn.bqkv.bias` to weights.toml and omit q/k norm; BD3LM's
     staircase is `denoise`'s `bs` argument (`mask` column: key block ≤ query block).
-- [ ] `task-dllm-cpu-tiers` (lane `lane/dllm-cpu`): **worker threads in dllm: decided by golf scoring (option D');
-  ratify or reject.** You answered "no opinion; do whatever works and is best by golf scoring". The coordinator
-  scored the options on Thing Golf:
-  - A, the library starts workers from an env var: about 7 badness.
-  - B, drop threads: about -4, but it gives up 1.3× on gold and about 3× on x86.
-  - C, a caller-run pool: about 4.
-  - D', chosen: about 3.
-
-  What D' means:
-  - Threads are an explicit open-time argument, `dllm_open_threads(path, n)`. `dllm_open(path)` is n = 1 and keeps
-    the original cage: no threads and no syscalls per call. The library reads no environment.
-  - Runners and bindings choose the count: `dllm_ctypes.Model(threads=None)`, then `bench`, then the engines that
-    use them. Each defaults to min(4, cores), and `DLLM_THREADS` overrides it at that level only.
-  - `\cap` of `denoise` and `generate` states the one exception: workers exist only on a handle opened with
-    n > 1, and its results must be bit-identical to n = 1.
-  - `\ev` adds `golden-threads` lines: the rows (and 2 generations) at threads = 1, then at 4 with the arena NaN
-    before every call or step, compared bit for bit. The other golden lines run at threads = 1.
-  - The text stays UNRATIFIED. To reject, drop `_pool.c` and `dllm_open_threads`.
+- [x] `task-dllm-cpu-tiers` (lane `lane/dllm-cpu`): **worker threads in dllm: resolved by the intent holder.** First
+  answer: "no opinion; do whatever works and is best by golf scoring", which led to option D' (an explicit thread
+  count at open, default 1). Then, on 2026-12-06: "should default to max threads to be fast by default".
+  What is built:
+  - `dllm_open_threads(path, n)`. n = 0 is auto, the fastest count measured: the performance cores on hybrid
+    CPUs, else all cores. See `spec.ilk` and the c99 README for the measurement.
+  - `dllm_open(path)` is auto as well. n = 1 keeps the no-threads behavior, with bit-identical results.
+  - The library reads no environment variable; `DLLM_THREADS` is a runner-level override.
+  - `\ev` `golden-threads` lines check 1 thread against auto, bit for bit.
+  The "no threads" text came from Mayaz's `\in` line, not from dllm's task; `spec.ilk` notes it. Nothing left to ratify.
+- [x] `task-dllm-demo` chat-template default (above): resolved as decided under AGENTS.md's new "When references
+  disagree" rule. The difference from the task text, and the reason, is noted in `proto/dllm.ilk/demo/README.md` and the task file.
+  Nothing for you to ratify.
+- [ ] Coordinator, not the user: after merging `lane/dllm-demo`, re-run `ilk build proto/dllm.ilk` on gold (and on tosh for
+  x86_64_v3). The dllm platform folders were published before `demo/bench.c` existed, so they hold no `bench`, and
+  `bin/dllm` cannot self-test them until they are rebuilt.
+- [ ] `task-dev-hosts-sop` (lane `lane/dev-sop`): **optional status-bar widget for agent load on gold. Not
+  installed.** The SOP's warning on gold is `tools/gold-slot`. While a heavy job runs, a desktop notice stays up
+  naming the job, its slot and its ETA. When the job ends, a short "finished" notice replaces it. Two questions:
+  - Should the running notice stay up until the job ends (`-t 0`, the current behavior), or time out like normal
+    notices?
+  - Do you want a bar widget too? It would be a QML plugin in `~/.config/omarchy/plugins/<you>.agent-load/` that
+    shows "agents: N jobs" while gold-slot locks are held, by reading `/tmp/claude-1000/gold-slot-*.lock` holders.
+    It is user config, so it was not installed. Removing it would mean deleting that folder and its bar entry.
+    Say yes and a lane will build it with the omarchy-make-plugin skill.
+  No system configuration was changed. The wrapper only uses a transient `systemd-run --user --scope` with
+  CPUWeight=20 per job.

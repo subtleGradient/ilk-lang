@@ -1,0 +1,53 @@
+#!/bin/sh
+# gold-slot: run one heavy job on gold (the M1 Air the user works at) politely. See docs/dev-hosts.md.
+#
+#   tools/gold-slot CMD ARGS...                 same CLI as the interim /tmp/claude-1000/gold-slot.sh
+#   GOLD_SLOT_GPU=1 tools/gold-slot CMD...      a GPU-heavy job: also holds gold's single GPU slot
+#   GOLD_SLOT_ETA="~10 min" tools/gold-slot ... names the expected duration in the notice
+#
+# - Concurrency: at most 2 model/heavy processes at once (each dllm model process needs 2-4 GB of the 16 GB),
+#   and at most 1 GPU-heavy one. A job waits (polling every 5 s) for a free slot.
+# - Notice: a desktop notification that stays up while the job holds its slot (job, slot, ETA), replaced by a
+#   short "finished" notice (duration, exit code). Dismissing it early is fine; the job keeps running.
+# - Politeness: nice 10, best-effort I/O class at the lowest priority, and, where the user's systemd allows it, a
+#   transient user scope with CPUWeight=20 (desktop apps run at weight 100, so they win the CPU under contention).
+#   Nothing is configured system-wide; the scope disappears with the job.
+#
+# Locks live in $GOLD_SLOT_DIR (default /tmp/claude-$UID), the same files the interim wrapper uses, so jobs under
+# either wrapper count against the same slots.
+dir=${GOLD_SLOT_DIR:-/tmp/claude-$(id -u)}
+mkdir -p "$dir"
+[ $# -gt 0 ] || { echo "usage: gold-slot CMD ARGS..." >&2; exit 2; }
+what=$(printf '%s ' "$@" | cut -c1-90)
+eta=${GOLD_SLOT_ETA:+, expected $GOLD_SLOT_ETA}
+note() { notify-send -a agents "$@" 2>/dev/null || :; }
+
+if [ -n "${GOLD_SLOT_GPU:-}" ]; then           # the GPU slot first (fd 8), then a model slot
+  exec 8>"$dir/gold-slot-gpu.lock"
+  flock 8
+fi
+while :; do
+  for s in 1 2; do
+    exec 9>"$dir/gold-slot-$s.lock"
+    if flock -n 9; then
+      kind=${GOLD_SLOT_GPU:+GPU+CPU}; kind=${kind:-CPU}
+      id=$(notify-send -a agents -u normal -t 0 -p \
+             "Agent job running on gold ($kind heavy$eta)" \
+             "slot $s: $what
+The desktop may lag until it ends; no need to reboot." 2>/dev/null)
+      t0=$(date +%s)
+      trap 'note ${id:+-r "$id"} -u low -t 8000 "Agent job stopped on gold" "slot $s: $what"; exit 130' INT TERM HUP
+      if systemd-run --user --scope -q -p CPUWeight=20 true 2>/dev/null; then
+        systemd-run --user --scope -q -p CPUWeight=20 nice -n 10 ionice -c2 -n7 "$@"
+      else
+        nice -n 10 ionice -c2 -n7 "$@"
+      fi
+      rc=$?
+      trap - INT TERM HUP
+      note ${id:+-r "$id"} -u low -t 8000 "Agent job finished on gold ($(( $(date +%s) - t0 )) s, exit $rc)" "slot $s: $what"
+      flock -u 9
+      exit $rc
+    fi
+  done
+  sleep 5
+done

@@ -14,6 +14,14 @@ The tool lives in `ilk/` (`ilk/ilk.py` is the CLI and documents the format; `fla
 - Share code by importing it, not by copying it. A package declares what it takes from the shared home with one header in its `spec.ilk`: `@uses common.ilk gemm softmax ...`. To tighten an imported column, add a signature-less `-- col <name>` block. That block may only add `\ev` lines and replace `\bud`. Put shared code in `common.ilk` only when it names no model, and write its sizes as arguments. A package's own data (its executable spec, golden data, binding and weights resolver) is reached only through `NAME.ilk/hooks.py`. The mechanism is UNRATIFIED; see `proto/notes/ilk-sharing-design.md`.
 - Treat `proto/ledger.json` as checker output. Records are keyed `<package>:<col>/<tier>@<platform>`. A passing result applies to the implementation and build identity that produced it. Regenerate evidence with `check`; publish platform binaries with `build`.
 
+## When references disagree
+
+Upstream READMEs, reference code, papers, and earlier task text are evidence, not law. When they conflict with each other or with what actually works, do whatever works and is least dumb and wrong, without waiting for the intent holder. Leave a short note in context, where the next reader will see it (a comment at the code, a line in the README or `spec.ilk`, the task's Evidence), saying where it differs, from which source and revision, and why. Keep the rejected behavior reachable only if it is cheap and useful for comparison.
+
+## Where to run heavy work
+
+`gold`, the M1 Air the user works at, is the last stop, not the workbench. Develop, build, and run heavy checks on `tosh` or `cake` with `tools/ilk-remote HOST -- CMD`. It syncs the worktree, runs the command, and brings the ledger back with `ilk merge`. Come to gold only for gold-specific evidence, builds, and demos. Run every model process or CPU/GPU-heavy job on gold through `tools/gold-slot`. It allows at most 2 heavy jobs and 1 GPU job, runs them at low priority, and shows the user a desktop notice while one runs. See the SOP: [tools/README.md](tools/README.md).
+
 ## Validation
 
 From the repository root, check package structure first:

@@ -32,6 +32,8 @@ changes, so every token up to the stop is exactly what a full run gives.
 
 ## Chat template on by default
 
+This differs from `task-dllm-demo`'s original text ("`--chat`, off by default; plain completion is the point", 2026-12-06). That text guessed before anyone had measured. The measurement below is why the default changed (decided under AGENTS.md's "When references disagree"; `--raw` keeps the plain behavior reachable for comparison).
+
 The checkpoints are chat fine-tunes. Without the template, the oracle's six plain golden prompts all degenerate, into
 runs of `,` and `1,`, ` the itself`, or a repeated line. With it, the answers are good. So `complete` wraps the
 prompt the way `chat_template.jinja` does for one system and one user message, with `add_generation_prompt` and
@@ -76,12 +78,78 @@ and `generate` (and `generate_gpu`, ...) run the whole sampler. `bin/dllm routes
 
 ## Measured on gold
 
-M1 Air, Linux aarch64, 16 GB. Gold was shared with other lanes while these ran, so the times are upper bounds.
+M1 Air, Linux aarch64, 16 GB. Gold was shared with several other lanes throughout, so the times are upper bounds.
+The folder is `bin/linux-aarch64-apple-amx-neon`: the AMX gemm and vocabulary head, NEON cells, and 4 worker
+threads (`routes` lists the drivers' own tier, c99, because `denoise` and `generate` are c99 loops over those cells).
 
-| engine | what | result |
-|---|---|---|
-| c99 (portable, one core) | `bench selftest` (golden prose-32 step) | ok: top 22708, conf 0.298696 vs 0.298684; open 2.3 to 4.1 s |
-| c99 | `complete --max-new 8 --steps 8 --block 8 "What is 2+2? ..."` | `4`; 3.7 s/step |
-| c99 | `complete --golden prose-short chat-math` | both match the oracle token for token. prose-short: 128 tokens, 11.3 s/step (contended). chat-math: 96 tokens through `<|im_end|>`, 5.1 s/step |
+| what | result |
+|---|---|
+| `bench selftest` | ok: top 22708, conf 0.298697 (golden 0.298684, tol 1e-3); open 0.6 s |
+| `bench step cpu 128 512` | L 128: median 182 ms; L 512: median 636 ms per denoising step (64 masks) |
+| `bench gen generate 256` | 256 tokens, steps 256, block 64: 101.7 s, 397 ms/step, 2.52 tokens/s |
+| `complete --golden` | **8/8 golden generations reproduced token for token**, 4 min 32 s for all 8 (30 to 41 s each, 232 to 318 ms/step), including prose-short's near-tie (conf margin 2.3e-7) |
+| `complete` alone vs via worker | the model opens in 0.8 to 1.0 s; via `serve` the client process uses 0.6 s CPU and loads nothing (one load for 7 calls; worker RSS 3.4 GB) |
 
-The fast CPU tiers (aarch64, aarch64_amx) come from the dllm-cpu lane; their speeds and the full 8-prompt run go here.
+The portable c99 build (one core) also reproduced prose-short and chat-math, at 5 to 11 s per step.
+
+## Samples
+
+All of these are temperature 0 with the default 128 positions, steps 128 and block 64. The chat ones are verbatim
+golden outputs, which `complete --golden` reproduced.
+
+`complete "Lily can run 12 kilometers per hour for 4 hours. After that, she runs 10 kilometers per hour. How many kilometers can she run in 10 hours?"`
+
+```
+Lily can run 12 kilometers per hour for 4 hours, so she can run 12 * 4 = 48 kilometers in the first 4 hours.
+
+After that, she runs 10 kilometers per hour. So she can run 10 * 6 = 60 kilometers in the next 6 hours.
+
+Therefore, she can run 48 + 60 = 108 kilometers in 10 hours.
+```
+
+`complete "Complete this Python function and output only code: def is_prime(n):"` (96 tokens)
+
+````
+Here is the code for the `is_prime` function:
+
+```python
+def is_prime(n):
+    if n <= 1:
+        return False
+    for i in range(2, int(n**0.5) + 1):
+        if n % i == 0:
+            return False
+    return True
+```
+
+This function checks if a number `n` is prime by testing divisibility from 2 to the square root of `n`.
+````
+
+`complete "Implement a DFS traversal in Python with clear inline comments."` (golden chat-dfs; note that the recursive
+call drops `graph`)
+
+```python
+def dfs(graph, start):
+    """..."""
+    visited = set()
+    visited.add(start)
+    for node in graph[start]:
+        if node not in visited:
+            dfs(node)
+    return visited
+```
+
+Plain completion through the template: `complete "Continue this text with two more sentences: The printing press was invented by Johannes Gutenberg around 1440. It"`
+gives `revolutionized the way books were printed and distributed. The printing press was designed to reduce the cost
+of printing ...`, four sentences rather than two.
+
+Plain completion without it: `complete --raw "The quick brown fox" --max-new 32 --block 32 --steps 32` gives
+`TheTheOfThe quick brown foxTheTheOfThe quick brown fox...`. The golden plain rows are the same kind of thing
+(`' was a press that,, in the, of,, 1, 1, 1, ...'`).
+
+Small-model limits show up: `complete "Write a haiku about rain."` gives a three-line poem, then repeats it until
+its 128 positions are used up. `--max-new 64` stops sooner.
+
+`--watch` in a terminal redraws the block in place, with `░` for each mask still open, then prints the answer. In a
+pipe it prints one line per step (`step 14 block 0: 38='<|im_end|>'`), which shows the order the masks resolve in:
+the end of the answer often resolves before its middle.
