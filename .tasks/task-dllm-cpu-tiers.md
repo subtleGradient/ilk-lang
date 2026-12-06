@@ -100,14 +100,17 @@ Measured, best of rounds, one denoise step, L128 / L512 in ms:
   3708 / 16975; 8 threads 4471 / 16805. Hyperthreads share the FMA units.
 - Auto resolves to 4 on gold and on tosh. On cake (M4, hw.perflevel0.physicalcpu) it resolves to 4 as well.
 
-`\ev golden-threads` compares 1 thread with auto (poisoned) bit for bit: 8 rows and 2 generations. It passes on
-gold, cake and tosh.
+`\ev golden-threads` compares 1 thread with auto (poisoned) bit for bit: 8 rows and 2 generations. Both comparisons
+passed on gold and cake. On tosh, the denoise comparison passed; the latest captured log had not reached the
+generation comparison.
 
 Consolidated publish after merging master (GPU tiers):
 - gold: a full `ilk check` gives 70 PASS, 0 FAIL. `bin/linux-aarch64-apple-amx-neon` holds bench, libdllm and
   libdllm_agx. `bin/dllm routes` shows 4 ok, and `complete --golden chat-math` matches on cpu and on gpu.
 - cake: a full check gives 54 PASS, and cap passes. `bin/macos-arm64-apple-amx-neon` holds bench, libdllm and
   libdllm_metal.
-- tosh: see the next commit.
+- tosh: the consolidated run reported 42 passing records so far, including the eight denoise rows bit-identical
+  and all eight CPU golden generations exact. The generation thread comparison, Vulkan driver results, and
+  publication were not confirmed in that log.
 - Fixed in passing: `dllm_engine.Native` refused device engines. It now passes the manifest's handle calls to the
   binding.
