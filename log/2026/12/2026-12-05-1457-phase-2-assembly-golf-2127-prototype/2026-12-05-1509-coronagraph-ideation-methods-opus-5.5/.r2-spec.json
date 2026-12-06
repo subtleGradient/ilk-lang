@@ -1,0 +1,24 @@
+[
+ {
+  "lane": "r2-alien-eye",
+  "name": "Alien Eye",
+  "what": "change who or what reads, writes, uses, or survives the thing.",
+  "aim": "Design the method first for a beneficiary who can't attend, speak, vote, or hold a pen: a river catchment, the tenant who moves in in 2127, an aggregate (all 30,000 people in a postcode, none of them individually), someone the category serves against their will, the agent lanes running the method, or the machine that reads its output. No single, named, sympathetic person.",
+  "seed": "Designed first for <reader>, what does the method look like, and how does everyone else cope?",
+  "embers": "Import the neighbouring field's rejects, not its successes (Dry Trap Smell Test). | The vat can refuse: no dipping on sulking days (Indigo Vat Keeping). | Kiln adjacency decides whose premise an idea borrows, and a crack doubles the idea (Anagama Reading). | The compensation needed to reach two unlit cells at once is the idea (Kinesphere Census). | Every \"unable\" must carry an alternative (Unable Log). | Every unmatched item must be cleared to zero by an entry (Counterparty Reconciliation). | Saturate the judge with X until X stops reading as new (Palate Fast). | Discards are typed by how they left, not by why they failed (Flotsam Jetsam Lagan Derelict). | The mask is never read aloud, so you learn it only by hitting it (Stove Session). | Each person follows only their own line, so nobody holds the whole (Blue Line Band). | Every noun cites an observation timestamped today (Provenance Lock). | Every entry ends \"therefore someone could…\" (Lighthouse Clause). | Find the invariant at the zero-amplitude point of the fashion cycle (Amphidrome Hunt). | Long floats, runs of skipped known ideas, read as negative space (Pick-Up Commons Loom). | Low-water slots where the obvious is mandatory (Port Idea Tables). | The idea tag travels with the object to its absent owner (Lost-and-Found Flicker). | A world-state bulletin that forces every idea to be refiled when its letter rolls (Information Kilo)."
+ },
+ {
+  "lane": "r2-wide-field",
+  "name": "Wide Field",
+  "what": "delete one \"of course\" assumption entirely.",
+  "aim": "Remove \"the method returns a nameable idea\" (O7 + O8) and put nothing back: no sentence, no named artifact, no \"Logged: …\" line. The method still has to take a category and leave it changed. Hallways are expected; they mark the edge.",
+  "seed": "Remove 'a candidate is a nameable phrase' and don't put anything back. What's left?"
+ },
+ {
+  "lane": "r2-binary-star",
+  "name": "Binary Star",
+  "what": "anti-hyperslice.",
+  "aim": "Lead-user method (harvest outsiders' hacks: open, user-sourced, fit-seeking) and its farthest star, Closed-season kitchen lab (closed for months, insiders only, every experiment cataloged; 10 differing slices from both Lead-user and JTBD). Infer the dimension that joins them, then mirror both on some other dimension.",
+  "seed": "Lead-user method and Closed-season kitchen lab are opposites along <dimension>. What is their joint opposite?"
+ }
+]

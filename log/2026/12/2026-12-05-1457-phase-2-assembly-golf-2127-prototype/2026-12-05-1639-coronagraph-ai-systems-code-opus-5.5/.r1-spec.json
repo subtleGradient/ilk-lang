@@ -1,0 +1,25 @@
+{
+ "frame": {"category": "approaches to using AI to produce ludicrously high-performance systems code (machine code, assembly, or new syntaxes and notations for systems code)",
+           "unit": "one approach: a repeatable workflow, notation, or toolchain by which people and AI lanes (including local open-weight models) turn intent into fast code that a real machine executes",
+           "boundary": "it no longer yields code that a real machine executes (pure analysis, pure ranking, prose about performance)"},
+ "source": "[[log/2026/12/2026-12-05-1457-phase-2-assembly-golf-2127-prototype/2026-12-05-1639-coronagraph-ai-systems-code-opus-5.5/2026-12-05-1639-coronagraph-ai-systems-code-opus-5.5|coronagraph: AI systems code]]",
+ "quota": 12,
+ "mask": ["02-catalog.md", "03-slices.md", "04-mask-r1.md"],
+ "lanes": [
+  {"lane": "r1-fish-water-flip", "filter": "Fish-water Flip",
+   "aim": "This sky has no strict fish-water edge, so use its three least-visited dark sides: S13 tails (stay general on purpose: interpret, or keep one generic order or form; 6 of 118 stars), S5 tails (during the run: the optimizer ships and adapts to the live workload; 7 of 118), S6 tails (the program is a chart, grid, graph, diagram, weights, or projections, not linear text; 8 of 118). Flip one at a time, then two at once (S13+S5, S5+S6). Name the substrate: the local open-weight models in /var/lib/shared-models and the M1's CPU, GPU, and Neural Engine may do any part of the work.",
+   "testbed": "a Q4_K dequantize-plus-matvec decode kernel for Qwen3.5-0.8B on the M1 (NEON with dotprod, no i8mm), MacBook Air 16 GB on Asahi Linux"},
+  {"lane": "r1-empty-cell", "filter": "Empty Cell",
+   "aim": "Use three surprising cells from 04-mask-r1.md, each on different slices: S4=T x S7=T (generate many then filter, AND performance shapes the design from the first line; observed 0, expected 6.5); S2=T x S10=T (behavior renegotiated: approximated, redefined, or no reference, AND the substrate distrusted: proven, audited, bypassed, rebuilt, or pinned; observed 0, expected 2.1); S1=T x S16=T (the machine is chosen, invented, or reshaped too, AND the derivation is kept as an executable asset: proofs, laws, ledgers, traces). Make each pair travel together.",
+   "testbed": "the Gated DeltaNet recurrent state update in a Qwen3.5 hybrid layer (fixed-size state per head), on the M1 MacBook Air"},
+  {"lane": "r1-distant-organ", "filter": "Distant Organ",
+   "aim": "Compilers, chip design, demoscene, query engines, trading, DSP, and crypto are already stars. Go far from them: maritime pilotage, choral part-writing, cartographic generalization, beekeeping, hot-metal typesetting, tailors' pattern grading. Use at least four. Where it fits, let the borrowed principle bring independent parties into the work (S12 tails: rivals, opposing roles, outside skeptics).",
+   "testbed": "a Q1_0 one-bit matvec for PrismML Bonsai-8B (one sign bit per weight plus an fp16 scale per 128 weights) on the M1"},
+  {"lane": "r1-wrong-medium", "filter": "Wrong Medium",
+   "aim": "The METHOD itself (not just its output) lives in the medium: sound, choreography, a garden across seasons, weaving, a board game, a physical rack of cards, light. Use at least four. The program-as-chart side (S6 tails) is thinly visited, so go there too, but the result must still become code that the M1 runs.",
+   "testbed": "a GGUF loader that maps model weights read-only and must be total over all byte strings (every input loads or is rejected; nothing else happens)"},
+  {"lane": "r1-rorys-six", "filter": "Rory's Six",
+   "aim": "Four surveyors all found these three stars: LLMs trained on compiler IR and assembly; RL instruction-level discovery; Verified low-level code and certified compilation. Use each as a sensible default. Also visit the thinnest cell in the sky, S4=T x S9=T (generate many candidates AND a human's hands on every iteration; observed 1, expected 11.8), with at least three of your forms.",
+   "testbed": "the speculative-decoding verify loop for the Qwen3.5-0.8B multi-token-prediction head (draft k tokens, verify in one pass, accept the longest correct prefix)"}
+ ]
+}

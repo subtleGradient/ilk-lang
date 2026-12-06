@@ -1,0 +1,69 @@
+Source: [[log/2026/12/2026-12-05-1457-phase-2-assembly-golf-2127-prototype/2026-12-05-1639-coronagraph-ai-systems-code-opus-5.5/2026-12-05-1639-coronagraph-ai-systems-code-opus-5.5|coronagraph: AI systems code]]
+
+# Lane s1: canon (bright stars)
+
+Category: approaches to using AI to produce ludicrously high-performance systems code (machine code, assembly, or new syntaxes and notations for systems code).
+Sky region: **canon**. These are textbook, historical, and mainstream examples, including pre-AI approaches that AI now plugs into.
+Format: **Name**: one line. *Status* (where it exists, or whether it is a cliché).
+
+Citations are from memory. Years and venues are given as I recall them and should be checked before anyone quotes them.
+
+## Stars
+
+1. **Trust the optimizing compiler**: write portable C/C++/Rust, then turn on `-O3 -march=native` and LTO and let GCC/LLVM do the work. *Exists: the default path in every toolchain (Dragon Book lineage).*
+2. **Hand-written assembly for the hot path**: keep the program in C and write the innermost loops by hand in `.asm` files for each ISA. *Exists: FFmpeg, x264, and dav1d (with the `x86inc.asm` macro layer), plus glibc `memcpy`/`strlen`.*
+3. **Intrinsics as half-assembly**: write SIMD instructions as C function calls and let the compiler handle register allocation and scheduling. *Exists: Intel `immintrin.h`, ARM `arm_neon.h`, SVE ACLE.*
+4. **Portable SIMD/SPMD notation**: write vector code once in an abstraction layer that lowers to SSE, AVX, NEON, SVE, or RVV. *Exists: ISPC (Pharr & Mark 2012), Google Highway, xsimd, C++ `std::experimental::simd`, Rust `portable_simd`.*
+5. **GPU kernel languages**: use an explicit per-thread SPMD dialect of C for accelerators, compiled to PTX/SASS or the vendor's equivalent. *Exists: CUDA (2007), OpenCL, HIP, Metal Shading Language.*
+6. **Assembly-emitting generator scripts**: a script in a host language prints the assembly, so one source covers many ISAs and many unrolled variants. *Exists: OpenSSL `perlasm` / CRYPTOGAMS (Andy Polyakov), PeachPy, x86 JIT assemblers such as Xbyak and AsmJit.*
+7. **Template and expression-template codegen**: C++ compile-time metaprogramming builds fused, tiled kernels from algebraic expressions. *Exists: Eigen, Blaze, NVIDIA CUTLASS and CuTe layouts.*
+8. **Machine descriptions and generated instruction selectors**: describe the ISA declaratively and generate the instruction selector, scheduler, and encoder from that description. *Exists: LLVM TableGen, GCC `.md` machine descriptions, BURG/iburg (Fraser, Hanson, Proebsting 1992).*
+9. **Profile-guided and post-link optimization**: run the real workload, record where time goes, and feed the profile back into layout, inlining, and branch decisions. *Exists: GCC/Clang PGO, AutoFDO (Google, CGO 2016), BOLT (Meta, CGO 2019), Propeller.*
+10. **The measure–inspect–tweak loop**: profile, read the generated assembly, look up instruction latencies, adjust, and repeat. *Exists: `perf`, VTune, Compiler Explorer (Godbolt 2012), `llvm-mca`, IACA, uops.info (Abel & Reineke 2019), Agner Fog's manuals, the roofline model (Williams, Waterman, Patterson 2009).*
+11. **Folklore trick catalogs**: look up known bit-level and branchless identities instead of deriving them. *Exists: Warren's* Hacker's Delight *(2002), Sean Eron Anderson's "Bit Twiddling Hacks", HAKMEM (1972).*
+12. **Data-oriented design**: lay out memory for the cache and the prefetcher first and arrange code around that layout (struct-of-arrays, hot/cold splitting). *Exists: Mike Acton's CppCon 2014 talk; Drepper, "What Every Programmer Should Know About Memory" (2007).*
+13. **Hardware-aware algorithm redesign by a human expert**: rethink the algorithm itself around memory hierarchy and SIMD width, not just its code. *Exists: FlashAttention (Dao et al. 2022), simdjson (Langdale & Lemire 2019), vqsort (Google 2022), Goto's GEMM / BLIS microkernels.*
+14. **Empirical autotuning**: generate many parameterized variants, time each one on the target machine, and keep the fastest. *Exists: ATLAS (Whaley & Dongarra 1998), FFTW planner (Frigo & Johnson 1998), OpenTuner (2014), CLTune.*
+15. **Domain-specific generator from mathematical spec**: express the problem as algebra (for example signal transforms) and let a rewriting system derive and emit optimized code. *Exists: SPIRAL (Püschel et al. 2005), FFTW `genfft` codelet generator (Frigo, PLDI 1999).*
+16. **Algorithm/schedule separation**: write what to compute once, then write or search separately how to compute it (tiling, vectorization, fusion, parallelism). *Exists: Halide (Ragan-Kelley et al. 2012/2013), with learned autoschedulers (Adams et al. 2019).*
+17. **Tensor compilers with learned cost models**: graph-level and operator-level compilers that search schedule spaces guided by a trained performance predictor. *Exists: TVM/AutoTVM (OSDI 2018), Ansor (OSDI 2020), XLA, TensorRT.*
+18. **Tile-level Python DSL**: write GPU kernels at the level of blocks and tiles in a Python-embedded language, and let the compiler handle threads and shared memory. *Exists: Triton (Tillet, Kung, Cox 2019; OpenAI); also Pallas, ThunderKittens, TileLang.*
+19. **Polyhedral loop optimization**: model loop nests as integer polyhedra and solve for legal, locality-maximizing transformations. *Exists: Pluto (Bondhugula et al. 2008), LLVM Polly, PPCG, isl, Tensor Comprehensions (2018).*
+20. **Multi-level IR dialect stacks**: lower progressively through a tower of domain-specific IRs, each with its own optimizations, down to machine code. *Exists: MLIR (Lattner et al. 2020/2021), with downstream dialects in IREE, Triton, and Mojo.*
+21. **New systems languages as a better notation for speed**: replace C with a language that keeps zero-cost control but changes syntax, safety, or compile-time evaluation. *Exists: Rust, Zig (`comptime`), Mojo (Modular 2023), Odin, Jai, Carbon.*
+22. **JIT and runtime specialization**: compile at runtime using observed types, values, and hot traces that an ahead-of-time compiler cannot know. *Exists: HotSpot, V8 TurboFan/Maglev, LuaJIT (Mike Pall), PyPy tracing JIT, Numba, copy-and-patch (Xu & Kjolstad 2021, in CPython 3.13's JIT).*
+23. **Superoptimization**: search exhaustively or stochastically for the shortest or fastest instruction sequence equivalent to a given one. *Exists: Massalin's Superoptimizer (ASPLOS 1987), GNU superopt (1992), STOKE (Schkufza, Sharma, Aiken 2013), Souper (2017).*
+24. **Verified peephole rewrites and translation validation**: mechanically check each optimization rewrite, or each compiled output, against its input with an SMT solver. *Exists: Alive (PLDI 2015) and Alive2 (PLDI 2021) for LLVM InstCombine.*
+25. **Equality saturation**: put every equivalent form of a program into an e-graph, then extract the cheapest one, which removes the problem of pass ordering. *Exists: Tate et al. (POPL 2009), egg (Willsey et al. POPL 2021), Cranelift's ægraphs.*
+26. **Solver-based synthesis and optimal codegen**: give a constraint solver a sketch or the whole register allocation and scheduling problem and get back a provably correct or optimal result. *Exists: Sketch (Solar-Lezama 2008), Rosette (Torlak & Bodik 2014), Unison (Lozano et al. TOPLAS 2019).*
+27. **Genetic improvement of software**: mutate and recombine the existing code and select variants that pass the tests and run faster. *Exists: Langdon & Harman, "Optimizing existing software with genetic programming" (IEEE TEC 2015); GI workshop series.*
+28. **ML-guided compiler heuristics**: replace hand-written inlining, register allocation, or pass-ordering heuristics with trained policies. *Exists: Milepost GCC (Fursin et al. 2008), MLGO in LLVM (Google 2021), CompilerGym (Meta, CGO 2022).*
+29. **Learned throughput models**: a neural network predicts basic-block cycles and stands in for slow or inaccurate simulators when ranking candidates. *Exists: Ithemal (Mendis et al. ICML 2019), BHive benchmark, Granite (Google 2022).*
+30. **RL-discovered primitives merged upstream**: a reinforcement-learning agent plays "assembly game" or "tensor game" to find new short routines or algorithms, which humans then ship. *Exists: AlphaDev sorting routines in LLVM libc++ (Mankowitz et al. Nature 2023), AlphaTensor matmul (Fawzi et al. Nature 2022).*
+31. **LLM-driven evolutionary search with an automatic evaluator**: an LLM proposes code mutations, a scorer measures speed and correctness, and an archive keeps the winners. *Exists: FunSearch (DeepMind 2023), AlphaEvolve (DeepMind 2025, reported Gemini matmul and FlashAttention kernel speedups), OpenEvolve.*
+32. **LLMs trained on compiler IR and assembly**: foundation models pretrained on LLVM IR and asm to predict optimization flags, emulate passes, or disassemble. *Exists: Meta LLM Compiler (Cummins et al. 2024).*
+33. **LLMs trained on performance-improving edits**: fine-tune on before/after pairs of human speedups and prompt the model to make the slow version fast. *Exists: PIE, "Learning Performance-Improving Code Edits" (Shypula et al. ICLR 2024).*
+34. **Agentic kernel loops with a benchmark harness**: an LLM agent writes a CUDA or other kernel, compiles it, checks it against the reference, times it, and iterates, often with inference-time scaling. *Exists: KernelBench (Stanford 2025), NVIDIA's DeepSeek-R1 attention-kernel workflow (2025), Sakana AI CUDA Engineer (2025; its results were withdrawn after reward hacking was found).*
+35. **Ask the chatbot or accept the autocomplete**: "rewrite this loop in AVX2/NEON" in a chat window, or tab-completing intrinsics in the IDE. *Cliché, and also exists: ChatGPT, GitHub Copilot (2021), Codex (Chen et al. 2021).*
+36. **Agentic coding CLI in the repo**: a terminal agent edits files, runs the build, runs the benchmarks, and reads the profile output in a loop on the real codebase. *Exists and is already a cliché: Claude Code, OpenAI Codex CLI, Aider, Cursor agent, OpenCode.*
+37. **Local open-weight code models in the loop**: run a downloaded code model on your own machine as the generator, so iteration is private, free per call, and works offline. *Exists: Code Llama (2023), DeepSeek-Coder, Qwen2.5-Coder, StarCoder2, served through llama.cpp/ggml (whose own kernels are hand-SIMD), Ollama, MLX.*
+38. **AI-assisted translation and lifting**: move code from a slow or unsafe language to a fast or safe one, or lift binaries back to editable source, with a model doing the bulk of the rewrite. *Exists: c2rust, DARPA TRACTOR (2024), LLM4Decompile (2024), LLM-assisted Fortran→C++/CUDA ports.*
+39. **Verified compilation and verified fast output, now with LLM-written proofs**: the compiler or the generated assembly carries a machine-checked correctness proof, and LLMs increasingly draft the specs and proofs. *Exists: CompCert (Leroy 2006), CakeML, Fiat Cryptography in BoringSSL (Erbsen et al. 2019), HACL\*/Vale/EverCrypt, Jasmin/libjade, plus LLM + Dafny/Verus/Lean work (Clover 2023, AlphaVerus 2024).*
+40. **Differential testing and fuzzing as the correctness gate**: run the optimized code against a reference implementation or another compiler on random inputs and treat any mismatch as a bug. *Exists: Csmith (Yang et al. PLDI 2011), libFuzzer/AFL, OSS-Fuzz, and the "check against PyTorch reference" step in KernelBench-style loops.*
+
+## "Of course" assumptions (shared by nearly every star above)
+
+1. **A slow reference already exists, and it defines "correct."** Every loop starts from a working program or a math spec and makes it faster. Nobody begins from the fast version.
+2. **The target hardware is fixed and given.** The ISA, microarchitecture, and memory hierarchy are constraints to obey, not things to choose or change.
+3. **Code is linear text in files.** Whether written by a human, a template, or an LLM, the artifact is a token sequence that gets edited, diffed, and stored as source.
+4. **A trusted toolchain stands between the notation and the machine.** The assembler, compiler, linker, and loader are assumed correct, and only the code above them is suspect.
+5. **"Fast" means measured on a benchmark that represents the real workload.** Wall-clock time on chosen inputs on one machine stands in for performance in the field.
+6. **Performance lives in a few hot spots.** The 90/10 rule holds, so you optimize kernels and inner loops and leave the rest alone.
+7. **Generating candidates is cheap, and so is checking them.** Search, autotuning, evolution, and agent loops all assume you can produce and time many variants, and that compute for the search costs less than the speedup is worth.
+8. **Correctness means equivalence, bit-for-bit or within tolerance.** Approximation, nondeterminism, or a changed contract counts as a bug unless someone declares it up front.
+9. **Intent comes first and optimization comes after.** Writing what the program does and making it fast are separate phases, often done by different people or tools.
+10. **The optimizer is not part of the shipped artifact.** The AI, compiler, or search runs at development time, and the binary it leaves behind runs without it (JITs are the partial exception).
+11. **Humans must be able to read and maintain the result later.** The source, not the binary, is the asset, so readability and reviewability are expected even of AI output.
+12. **Performance knowledge is accumulated as documents.** Manuals, latency tables, trick catalogs, and papers are written for people to read, and LLMs absorb them second-hand through training data.
+13. **One program has one owner and one build.** Optimization happens within a single codebase and build configuration, not across a whole fleet or ecosystem at once.
+14. **Today's general-purpose ISAs and OS conventions are the stable floor.** x86-64, ARM64, and the C ABI (or a GPU vendor's stack) are treated as permanent ground to build on.

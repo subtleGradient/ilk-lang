@@ -1,0 +1,22 @@
+[
+ {"lane":"r1-fish-water-flip","name":"Fish-water Flip",
+  "what":"live on the dark side of a property every known star shares.",
+  "aim":"take one to three fish-water edges from the mask report. Flip one at a time, then two at once. THIS SKY: no slice is strictly unanimous, so use the three least-visited dark sides instead. S11 tails (6 of 103 stars): the people the idea is for supply it, or the players own and rewrite the rules mid-run. S4 tails (9 of 103): a standing practice or institution with no end. S6 tails (12 of 103): fresh contact (observation, users, matter, accident, or experiment) instead of recombining known material. Flip one at a time, then two at once (S11+S4, S4+S6, S11+S6).",
+  "seed":"Everything known is <lit side>. What is ordinary in a world where it's <dark side>?"},
+ {"lane":"r1-empty-cell","name":"Empty Cell",
+  "what":"fill combinations the mask says are surprisingly empty.",
+  "aim":"take the three most surprising empty cells from the report. For each, make the two properties travel together. Then try the mirror quad, the diagonal opposite cell. THIS SKY: all four empty cells involve S11 tails (the people the idea is for supply it, or the players own and rewrite the rules mid-run): S11=T with S16=T (explicit geometry: axes, grids, distances, sparse regions); S11=T with S13=T (one source dwelt on deeply); S11=T with S12=T (novelty judged against an explicit catalog, archive, or census); S3=T with S11=T (failures and rejects are kept and become material). Use all four.",
+  "seed":"These two properties are never seen together. Make a thing that's unthinkable without both."},
+ {"lane":"r1-distant-organ","name":"Distant Organ",
+  "what":"borrow the organizing principle of a far-off category.",
+  "aim":"pick a domain with no shared vocabulary. THIS SKY: biomimicry, kitchens, patents, plot books, Talmud study, and military or corporate planning are already stars. Go far from them: change ringing (English bell-ringing method composition), double-entry bookkeeping, air-traffic control, seed banking, tide prediction, archival appraisal, maritime salvage law. Use at least four of these.",
+  "seed":"What part of <domain> solves a problem this category also has?"},
+ {"lane":"r1-wrong-medium","name":"Wrong Medium",
+  "what":"move the category into another sense or material.",
+  "aim":"sound, touch, space, gesture, light, scent, textile, choreography, ceramics, a garden. THIS SKY: the METHOD itself (not just its output) should live in the medium. Thinking with the hands, the closed-season kitchen lab, and the derive are already stars, so go elsewhere: scent, choreography, a garden across seasons, weaving, ceramics firing, water and plumbing. Use at least four media.",
+  "seed":"If this had to exist as <medium>, what would its grammar be?"},
+ {"lane":"r1-rorys-six","name":"Rory's Six",
+  "what":"take the sensible default and generate its opposite, sideways, comic, premium, lazy, and status-shifting versions. Then ask what second-order human logic would make each one work.",
+  "aim":"start from the brightest star. THIS SKY: three stars tie as brightest (all three surveyors found them): Incubation and hypnagogia; Bisociation and forced mashup; Imposed constraint. Use each as a sensible default.",
+  "seed":"The sensible default is <star>. Give its opposite, sideways, comic, premium, lazy, and status-shifting forms."}
+]

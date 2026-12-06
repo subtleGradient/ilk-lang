@@ -1,0 +1,143 @@
+{
+ "frame": {
+  "intent": "a way to produce ludicrously high-performance systems code for the M1 MacBook Air (16 GB, Asahi Linux), with AI help, including the local open weights in /var/lib/shared-models",
+  "targets": "M1 MacBook Air 2020, 16 GB, Asahi-family Linux (NEON fp16+dotprod, no i8mm/bf16; AMX usable from userspace; Asahi GPU via Vulkan; ANE via the reverse-engineered accel driver; fanless; 68 GB/s)",
+  "cutoff": "late 2026",
+  "track": "semantic parity",
+  "landing": "2026-landing"
+ },
+ "alternatives": {
+  "S01": {
+   "label": "r3s-alien-eye: Interlinear Kernel",
+   "ob": [],
+   "vetoes": [],
+   "scores": {
+    "R1": 1,
+    "R2": 1,
+    "R3": "?",
+    "J1": 2,
+    "J2": 1,
+    "J3": 1,
+    "M1": 1,
+    "M2": 3,
+    "M3": 1,
+    "B1": 2,
+    "B2": 1,
+    "B3": 1
+   },
+   "bites": {
+    "R1": "household writes \\in; every tier below \\law regenerates",
+    "R2": "one interlinear store; as reads an extracted tier view",
+    "R3": "unknown: no history, generator pin, or undo shown",
+    "J1": "glossing checker validates cells against law and r50k; no opposing counsel",
+    "J2": "\\ev names evidence kind and scope per cell",
+    "J3": "exhaustive checks against period r50k rerun on any machine",
+    "M1": "one tier per SKU from one law; a55 tier adapts",
+    "M2": "no time, RAM, or thermal budget appears",
+    "M3": "cut-equal to r50k reference, exhaustively checked per tier",
+    "B1": "generated cells enter only after the glossing checker passes them",
+    "B2": "one extraction step yields plain .s for as",
+    "B3": "household holds \\in; extracted .s needs nothing remote"
+   }
+  },
+  "S02": {
+   "label": "r3s-narrowband: Delta Task Chain",
+   "ob": [],
+   "vetoes": [],
+   "scores": {
+    "R1": 2,
+    "R2": 2,
+    "R3": "?",
+    "J1": 3,
+    "J2": 2,
+    "J3": 2,
+    "M1": 1,
+    "M2": 2,
+    "M3": 3,
+    "B1": 1,
+    "B2": 4,
+    "B3": 2
+   },
+   "bites": {
+    "R1": "4 KB program budget is the law; reshaping regenerates against it",
+    "R2": "deltas sit beside weights, but each depends on the chain before",
+    "R3": "unknown: no history, generator pin, or undo shown",
+    "J1": "whitelist check covers safety only; no output judge shown",
+    "J2": "fit and whitelist checked; post-reshape accuracy unevidenced",
+    "J3": "byte count and regcheck rerun; ANE runs need the gray driver",
+    "M1": "ANE register map and 61-register whitelist characterize the target",
+    "M2": "4 KB law measured, padding cost declared; no thermal or bandwidth budget",
+    "M3": "reshaped layers never compared against the unpadded model",
+    "B1": "deltas confined to a 61-register whitelist; DART cages DMA",
+    "B2": "model file carries ANE deltas; runs only via a reverse-engineered driver",
+    "B3": "reshaped, padded weights need converting back for other runtimes"
+   }
+  },
+  "C1": {
+   "label": "empty-cell: Δ-ISA Phylogeny",
+   "ob": [],
+   "vetoes": [],
+   "scores": {
+    "R1": 3,
+    "R2": 1,
+    "R3": 2,
+    "J1": 2,
+    "J2": 2,
+    "J3": 1,
+    "M1": 2,
+    "M2": 3,
+    "M3": 1,
+    "B1": 2,
+    "B2": 2,
+    "B3": 2
+   },
+   "bites": {
+    "R1": "a drafter model invents and revises the ISA; no human intent shown",
+    "R2": "proved translators keep every generation's meaning",
+    "R3": "each ISA generation carries its proved translator file",
+    "J1": "Lean checks each translator; chain replayed on the M1",
+    "J2": "translators proved; JIT trusted base unstated",
+    "J3": "translator proofs recheck in Lean 4; replay is scripted",
+    "M1": "portable Δ-ISA laws JIT to the M1; no profile shown",
+    "M2": "one µs/layer figure; no budgets",
+    "M3": "proved translations preserve each kernel's meaning",
+    "B1": "kernels are eight-op bytecode, limited by the ISA",
+    "B2": "edges unchanged; .d8 kernels need their own JIT",
+    "B3": "exit means replaying a bespoke translator chain"
+   }
+  },
+  "C2": {
+   "label": "rorys-six: Lemma Bounty Board",
+   "ob": [],
+   "vetoes": [],
+   "scores": {
+    "R1": 2,
+    "R2": 2,
+    "R3": 2,
+    "J1": 1,
+    "J2": 2,
+    "J3": 1,
+    "M1": 3,
+    "M2": 3,
+    "M3": 1,
+    "B1": 2,
+    "B2": 1,
+    "B3": 1
+   },
+   "bites": {
+    "R1": "invariants are posted laws; the kernel is generated against them",
+    "R2": "each assume links to its checked Lean proof",
+    "R3": "bounty ledger records claimant, checker, merge per invariant",
+    "J1": "any party proves; Lean kernel checks; rival teams included",
+    "J2": "proofs for invariants, cycles measured; Lean-to-binary seam unstated",
+    "J3": "claimed lemmas recheck in period Lean 4",
+    "M1": "cycle prices from one target, unprofiled",
+    "M2": "cycles priced per check; no thermal or RAM budget",
+    "M3": "checks become assumes only after proofs",
+    "B1": "outside parties contribute only kernel-checked proofs",
+    "B2": "ordinary assembly out; Lean 4 alongside",
+    "B3": "any party may claim; nothing remote"
+   }
+  }
+ }
+}

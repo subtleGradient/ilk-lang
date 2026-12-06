@@ -1,0 +1,174 @@
+### Assembly Golf 2127: control C1: empty-cell: Δ-ISA Phylogeny (C1) vs control C2: rorys-six: Lemma Bounty Board (C2)
+
+Frame: a way to produce ludicrously high-performance systems code for the M1 MacBook Air (16 GB, Asahi Linux), with AI help, including the local open weights in /var/lib/shared-models · M1 MacBook Air 2020, 16 GB, Asahi-family Linux (NEON fp16+dotprod, no i8mm/bf16; AMX usable from userspace; Asahi GPU via Vulkan; ANE via the reverse-engineered accel driver; fanless; 68 GB/s) · cutoff late 2026 · semantic parity · 2026-landing
+Envelope: C1 in bounds · C2 in bounds
+
+| Axis | Conf | C1 | C2 | Closer | Bite |
+|---|---|---|---|---|---|
+| R1 Intent Primacy | lean | 3 | 2 | C2 by 1 | micro-ISA kernels are the kept record; M1 code regenerates / invariants stated as lemmas; proofs unlock regenerated code |
+| R2 Faithful Lenses | lean | 2 | 3 | C1 by 1 | micro-ISA is the store; machine code a proved-translation view / kernel text plus board; no checked effect view |
+| R3 Assertion Ledger | strong | 2 | 2 | even | each ISA generation versioned with a proved parent translator / board versions invariants, provers, checks and payouts |
+| J1 Independent Judges | strong | 2 | 1 | C2 by 1 | Lean kernel accepts translators; one drafter writes ISA and proof / any party proves; Lean 4 kernel accepts, not the prover |
+| J2 Fitted Evidence | lean | 2 | 2 | even | translators proved in Lean; JIT trusted but not declared / Lean proofs fit invariants; model-to-binary gap unstated |
+| J3 Witnessability | strong | 2 | 2 | even | Lean proofs check with period tools; JIT run rerunnable / Lean proofs recheck anywhere; cycle prices author-run |
+| M1 Target Specificity | strong | 2 | 3 | C1 by 1 | portable micro-ISA; per-machine JIT emits M1 code; no profile / specimen is x86, not the M1; no target profile |
+| M2 Budgets and Conservation | strong | 3 | 3 | even | single µs/layer figure; no budgets / cycle prices per invariant; no thermal or RSS budget |
+| M3 Determinism and Authenticity | strong | 2 | 3 | C1 by 1 | formal ISA semantics; translations proved to preserve them / no numeric spec; proved assumes replace checks |
+| B1 Caged Capabilities | strong | 1 | 3 | C1 by 2 | kernels confined to an eight-op micro-ISA; no syscall reach / generated kernels run natively; no capability set |
+| B2 Boring Edges | strong | 3 | 1 | C2 by 2 | kernels ship as bespoke .d8 files needing jit-m1 / Lean 4 and plain asm; period tools |
+| B3 Keys and Exit | lean | 1 | 1 | even | old kernels keep running via the translation chain; offline / any party can claim; offline |
+| **Total** (known on both) | | 25 | 26 | C1 by 1 | |
+
+Vetoes: none
+Tiers: strong C1 by 1 · lean even
+Orientation: C1 ≻ C2 · slight · crossings: R1, J1, B2
+Hinge axes: B1, B2, R1
+Unknowns: none
+Release decision: the user's call; not scored.
+
+### Assembly Golf 2127: control C1: empty-cell: Δ-ISA Phylogeny (C1) vs r3s-narrowband: Delta Task Chain (S01)
+
+Frame: a way to produce ludicrously high-performance systems code for the M1 MacBook Air (16 GB, Asahi Linux), with AI help, including the local open weights in /var/lib/shared-models · M1 MacBook Air 2020, 16 GB, Asahi-family Linux (NEON fp16+dotprod, no i8mm/bf16; AMX usable from userspace; Asahi GPU via Vulkan; ANE via the reverse-engineered accel driver; fanless; 68 GB/s) · cutoff late 2026 · semantic parity · 2026-landing
+Envelope: C1 in bounds · S01 in bounds
+
+| Axis | Conf | C1 | S01 | Closer | Bite |
+|---|---|---|---|---|---|
+| R1 Intent Primacy | lean | 3 | 2 | S01 by 1 | micro-ISA kernels are the kept record; M1 code regenerates / 4 KB budget and whitelist are the laws; deltas are generated |
+| R2 Faithful Lenses | lean | 2 | 2 | even | micro-ISA is the store; machine code a proved-translation view / deltas sit beside weights; each delta's meaning depends on prior state |
+| R3 Assertion Ledger | strong | 2 | 3 | C1 by 1 | each ISA generation versioned with a proved parent translator / no history or generator pin shown |
+| J1 Independent Judges | strong | 2 | 2 | even | Lean kernel accepts translators; one drafter writes ISA and proof / regcheck rules on the whitelist; generator doesn't judge; one method |
+| J2 Fitted Evidence | lean | 2 | 2 | even | translators proved in Lean; JIT trusted but not declared / byte, whitelist and FLOP claims each checked; output agreement unshown |
+| J3 Witnessability | strong | 2 | 3 | C1 by 1 | Lean proofs check with period tools; JIT run rerunnable / bespoke regcheck; no bridge for outputs or timing |
+| M1 Target Specificity | strong | 2 | 1 | S01 by 1 | portable micro-ISA; per-machine JIT emits M1 code; no profile / register-level ANE program for this SKU, inside a characterized whitelist |
+| M2 Budgets and Conservation | strong | 3 | 2 | S01 by 1 | single µs/layer figure; no budgets / 4 KB program budget enforced; padding cost declared; no soak |
+| M3 Determinism and Authenticity | strong | 2 | 3 | C1 by 1 | formal ISA semantics; translations proved to preserve them / fp16 ANE path, retiled; no reference or numeric spec shown |
+| B1 Caged Capabilities | strong | 1 | 1 | even | kernels confined to an eight-op micro-ISA; no syscall reach / output is register deltas inside a checked 61-register whitelist |
+| B2 Boring Edges | strong | 3 | 3 | even | kernels ship as bespoke .d8 files needing jit-m1 / runs only via the reverse-engineered ANE driver; bespoke deltas in file |
+| B3 Keys and Exit | lean | 1 | 2 | C1 by 1 | old kernels keep running via the translation chain; offline / padded, ANE-shaped model needs conversion to leave |
+| **Total** (known on both) | | 25 | 26 | C1 by 1 | |
+
+Vetoes: none
+Tiers: strong C1 by 1 · lean even
+Orientation: C1 ≻ S01 · slight · crossings: R1, M1, M2
+Hinge axes: R1, R3, J3
+Unknowns: none
+Release decision: the user's call; not scored.
+
+### Assembly Golf 2127: control C1: empty-cell: Δ-ISA Phylogeny (C1) vs r3s-alien-eye: Interlinear Kernel (S02)
+
+Frame: a way to produce ludicrously high-performance systems code for the M1 MacBook Air (16 GB, Asahi Linux), with AI help, including the local open weights in /var/lib/shared-models · M1 MacBook Air 2020, 16 GB, Asahi-family Linux (NEON fp16+dotprod, no i8mm/bf16; AMX usable from userspace; Asahi GPU via Vulkan; ANE via the reverse-engineered accel driver; fanless; 68 GB/s) · cutoff late 2026 · semantic parity · 2026-landing
+Envelope: C1 in bounds · S02 in bounds
+
+| Axis | Conf | C1 | S02 | Closer | Bite |
+|---|---|---|---|---|---|
+| R1 Intent Primacy | lean | 3 | 1 | S02 by 2 | micro-ISA kernels are the kept record; M1 code regenerates / household writes \in; \law kept; machine tiers regenerate below it |
+| R2 Faithful Lenses | lean | 2 | 1 | S02 by 1 | micro-ISA is the store; machine code a proved-translation view / one interlinear store; each reader extracts its own gloss-checked tier |
+| R3 Assertion Ledger | strong | 2 | 3 | C1 by 1 | each ISA generation versioned with a proved parent translator / no history or generator pin shown |
+| J1 Independent Judges | strong | 2 | 1 | S02 by 1 | Lean kernel accepts translators; one drafter writes ISA and proof / gloss checker plus exhaustive r50k match accept; generator never does |
+| J2 Fitted Evidence | lean | 2 | 1 | S02 by 1 | translators proved in Lean; JIT trusted but not declared / \ev names evidence kind and scope per column; timing unclaimed |
+| J3 Witnessability | strong | 2 | 2 | even | Lean proofs check with period tools; JIT run rerunnable / exhaustive checks against period r50k; rerun needs harness setup |
+| M1 Target Specificity | strong | 2 | 1 | S02 by 1 | portable micro-ISA; per-machine JIT emits M1 code; no profile / one tier per SKU (t8103, ivb, a55) from one portable law |
+| M2 Budgets and Conservation | strong | 3 | 3 | even | single µs/layer figure; no budgets / no budgets or timing shown |
+| M3 Determinism and Authenticity | strong | 2 | 1 | S02 by 1 | formal ISA semantics; translations proved to preserve them / law demands cut-equality with r50k; reference version unpinned |
+| B1 Caged Capabilities | strong | 1 | 3 | C1 by 2 | kernels confined to an eight-op micro-ISA; no syscall reach / generated tiers assembled and run natively; no capability set |
+| B2 Boring Edges | strong | 3 | 1 | S02 by 2 | kernels ship as bespoke .d8 files needing jit-m1 / tier extraction yields plain asm for stock as; standard tokenizer |
+| B3 Keys and Exit | lean | 1 | 1 | even | old kernels keep running via the translation chain; offline / household holds \in; one law, plural tiers; license unstated |
+| **Total** (known on both) | | 25 | 19 | S02 by 6 | |
+
+Vetoes: none
+Tiers: strong S02 by 2 · lean S02 by 4
+Orientation: S02 ≻ C1 · strong tier · crossings: R3, B1
+Hinge axes: R1, B1, B2
+Unknowns: none
+Release decision: the user's call; not scored.
+
+### Assembly Golf 2127: control C2: rorys-six: Lemma Bounty Board (C2) vs r3s-narrowband: Delta Task Chain (S01)
+
+Frame: a way to produce ludicrously high-performance systems code for the M1 MacBook Air (16 GB, Asahi Linux), with AI help, including the local open weights in /var/lib/shared-models · M1 MacBook Air 2020, 16 GB, Asahi-family Linux (NEON fp16+dotprod, no i8mm/bf16; AMX usable from userspace; Asahi GPU via Vulkan; ANE via the reverse-engineered accel driver; fanless; 68 GB/s) · cutoff late 2026 · semantic parity · 2026-landing
+Envelope: C2 in bounds · S01 in bounds
+
+| Axis | Conf | C2 | S01 | Closer | Bite |
+|---|---|---|---|---|---|
+| R1 Intent Primacy | lean | 2 | 2 | even | invariants stated as lemmas; proofs unlock regenerated code / 4 KB budget and whitelist are the laws; deltas are generated |
+| R2 Faithful Lenses | lean | 3 | 2 | S01 by 1 | kernel text plus board; no checked effect view / deltas sit beside weights; each delta's meaning depends on prior state |
+| R3 Assertion Ledger | strong | 2 | 3 | C2 by 1 | board versions invariants, provers, checks and payouts / no history or generator pin shown |
+| J1 Independent Judges | strong | 1 | 2 | C2 by 1 | any party proves; Lean 4 kernel accepts, not the prover / regcheck rules on the whitelist; generator doesn't judge; one method |
+| J2 Fitted Evidence | lean | 2 | 2 | even | Lean proofs fit invariants; model-to-binary gap unstated / byte, whitelist and FLOP claims each checked; output agreement unshown |
+| J3 Witnessability | strong | 2 | 3 | C2 by 1 | Lean proofs recheck anywhere; cycle prices author-run / bespoke regcheck; no bridge for outputs or timing |
+| M1 Target Specificity | strong | 3 | 1 | S01 by 2 | specimen is x86, not the M1; no target profile / register-level ANE program for this SKU, inside a characterized whitelist |
+| M2 Budgets and Conservation | strong | 3 | 2 | S01 by 1 | cycle prices per invariant; no thermal or RSS budget / 4 KB program budget enforced; padding cost declared; no soak |
+| M3 Determinism and Authenticity | strong | 3 | 3 | even | no numeric spec; proved assumes replace checks / fp16 ANE path, retiled; no reference or numeric spec shown |
+| B1 Caged Capabilities | strong | 3 | 1 | S01 by 2 | generated kernels run natively; no capability set / output is register deltas inside a checked 61-register whitelist |
+| B2 Boring Edges | strong | 1 | 3 | C2 by 2 | Lean 4 and plain asm; period tools / runs only via the reverse-engineered ANE driver; bespoke deltas in file |
+| B3 Keys and Exit | lean | 1 | 2 | C2 by 1 | any party can claim; offline / padded, ANE-shaped model needs conversion to leave |
+| **Total** (known on both) | | 26 | 26 | even | |
+
+Vetoes: none
+Tiers: strong even · lean even
+Orientation: C2 ∥ S01 · parallel
+Hinge axes: M1, B1, B2
+Unknowns: none
+Release decision: the user's call; not scored.
+
+### Assembly Golf 2127: control C2: rorys-six: Lemma Bounty Board (C2) vs r3s-alien-eye: Interlinear Kernel (S02)
+
+Frame: a way to produce ludicrously high-performance systems code for the M1 MacBook Air (16 GB, Asahi Linux), with AI help, including the local open weights in /var/lib/shared-models · M1 MacBook Air 2020, 16 GB, Asahi-family Linux (NEON fp16+dotprod, no i8mm/bf16; AMX usable from userspace; Asahi GPU via Vulkan; ANE via the reverse-engineered accel driver; fanless; 68 GB/s) · cutoff late 2026 · semantic parity · 2026-landing
+Envelope: C2 in bounds · S02 in bounds
+
+| Axis | Conf | C2 | S02 | Closer | Bite |
+|---|---|---|---|---|---|
+| R1 Intent Primacy | lean | 2 | 1 | S02 by 1 | invariants stated as lemmas; proofs unlock regenerated code / household writes \in; \law kept; machine tiers regenerate below it |
+| R2 Faithful Lenses | lean | 3 | 1 | S02 by 2 | kernel text plus board; no checked effect view / one interlinear store; each reader extracts its own gloss-checked tier |
+| R3 Assertion Ledger | strong | 2 | 3 | C2 by 1 | board versions invariants, provers, checks and payouts / no history or generator pin shown |
+| J1 Independent Judges | strong | 1 | 1 | even | any party proves; Lean 4 kernel accepts, not the prover / gloss checker plus exhaustive r50k match accept; generator never does |
+| J2 Fitted Evidence | lean | 2 | 1 | S02 by 1 | Lean proofs fit invariants; model-to-binary gap unstated / \ev names evidence kind and scope per column; timing unclaimed |
+| J3 Witnessability | strong | 2 | 2 | even | Lean proofs recheck anywhere; cycle prices author-run / exhaustive checks against period r50k; rerun needs harness setup |
+| M1 Target Specificity | strong | 3 | 1 | S02 by 2 | specimen is x86, not the M1; no target profile / one tier per SKU (t8103, ivb, a55) from one portable law |
+| M2 Budgets and Conservation | strong | 3 | 3 | even | cycle prices per invariant; no thermal or RSS budget / no budgets or timing shown |
+| M3 Determinism and Authenticity | strong | 3 | 1 | S02 by 2 | no numeric spec; proved assumes replace checks / law demands cut-equality with r50k; reference version unpinned |
+| B1 Caged Capabilities | strong | 3 | 3 | even | generated kernels run natively; no capability set / generated tiers assembled and run natively; no capability set |
+| B2 Boring Edges | strong | 1 | 1 | even | Lean 4 and plain asm; period tools / tier extraction yields plain asm for stock as; standard tokenizer |
+| B3 Keys and Exit | lean | 1 | 1 | even | any party can claim; offline / household holds \in; one law, plural tiers; license unstated |
+| **Total** (known on both) | | 26 | 19 | S02 by 7 | |
+
+Vetoes: none
+Tiers: strong S02 by 3 · lean S02 by 4
+Orientation: S02 ≻ C2 · strong tier · crossings: R3
+Hinge axes: R2, M1, M3
+Unknowns: none
+Release decision: the user's call; not scored.
+
+### Assembly Golf 2127: r3s-narrowband: Delta Task Chain (S01) vs r3s-alien-eye: Interlinear Kernel (S02)
+
+Frame: a way to produce ludicrously high-performance systems code for the M1 MacBook Air (16 GB, Asahi Linux), with AI help, including the local open weights in /var/lib/shared-models · M1 MacBook Air 2020, 16 GB, Asahi-family Linux (NEON fp16+dotprod, no i8mm/bf16; AMX usable from userspace; Asahi GPU via Vulkan; ANE via the reverse-engineered accel driver; fanless; 68 GB/s) · cutoff late 2026 · semantic parity · 2026-landing
+Envelope: S01 in bounds · S02 in bounds
+
+| Axis | Conf | S01 | S02 | Closer | Bite |
+|---|---|---|---|---|---|
+| R1 Intent Primacy | lean | 2 | 1 | S02 by 1 | 4 KB budget and whitelist are the laws; deltas are generated / household writes \in; \law kept; machine tiers regenerate below it |
+| R2 Faithful Lenses | lean | 2 | 1 | S02 by 1 | deltas sit beside weights; each delta's meaning depends on prior state / one interlinear store; each reader extracts its own gloss-checked tier |
+| R3 Assertion Ledger | strong | 3 | 3 | even | no history or generator pin shown / no history or generator pin shown |
+| J1 Independent Judges | strong | 2 | 1 | S02 by 1 | regcheck rules on the whitelist; generator doesn't judge; one method / gloss checker plus exhaustive r50k match accept; generator never does |
+| J2 Fitted Evidence | lean | 2 | 1 | S02 by 1 | byte, whitelist and FLOP claims each checked; output agreement unshown / \ev names evidence kind and scope per column; timing unclaimed |
+| J3 Witnessability | strong | 3 | 2 | S02 by 1 | bespoke regcheck; no bridge for outputs or timing / exhaustive checks against period r50k; rerun needs harness setup |
+| M1 Target Specificity | strong | 1 | 1 | even | register-level ANE program for this SKU, inside a characterized whitelist / one tier per SKU (t8103, ivb, a55) from one portable law |
+| M2 Budgets and Conservation | strong | 2 | 3 | S01 by 1 | 4 KB program budget enforced; padding cost declared; no soak / no budgets or timing shown |
+| M3 Determinism and Authenticity | strong | 3 | 1 | S02 by 2 | fp16 ANE path, retiled; no reference or numeric spec shown / law demands cut-equality with r50k; reference version unpinned |
+| B1 Caged Capabilities | strong | 1 | 3 | S01 by 2 | output is register deltas inside a checked 61-register whitelist / generated tiers assembled and run natively; no capability set |
+| B2 Boring Edges | strong | 3 | 1 | S02 by 2 | runs only via the reverse-engineered ANE driver; bespoke deltas in file / tier extraction yields plain asm for stock as; standard tokenizer |
+| B3 Keys and Exit | lean | 2 | 1 | S02 by 1 | padded, ANE-shaped model needs conversion to leave / household holds \in; one law, plural tiers; license unstated |
+| **Total** (known on both) | | 26 | 19 | S02 by 7 | |
+
+Vetoes: none
+Tiers: strong S02 by 3 · lean S02 by 4
+Orientation: S02 ≻ S01 · strong tier · crossings: M2, B1
+Hinge axes: M3, B1, B2
+Unknowns: none
+Release decision: the user's call; not scored.
+
+### Ranking (pairwise wins, then strong-tier strokes)
+
+1. S02: 3 wins, strong-tier strokes 15
+2. C1: 2 wins, strong-tier strokes 17
+3. C2: 0 wins, strong-tier strokes 18
+4. S01: 0 wins, strong-tier strokes 18

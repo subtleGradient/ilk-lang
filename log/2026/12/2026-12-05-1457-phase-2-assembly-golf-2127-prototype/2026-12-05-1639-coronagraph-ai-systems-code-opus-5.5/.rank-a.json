@@ -1,0 +1,551 @@
+{
+  "frame": {
+    "intent": "a way to produce ludicrously high-performance systems code for the M1 MacBook Air (16 GB, Asahi Linux), with AI help, including the local open weights in /var/lib/shared-models",
+    "targets": "M1 MacBook Air 2020, 16 GB, Asahi-family Linux (NEON fp16+dotprod, no i8mm/bf16; AMX usable from userspace; Asahi GPU via Vulkan; ANE via the reverse-engineered accel driver; fanless; 68 GB/s)",
+    "cutoff": "cutoff late 2026",
+    "track": "semantic parity",
+    "landing": "2026-landing"
+  },
+  "alternatives": {
+    "C0": {
+      "label": "control: Agentic kernel benchmark loop",
+      "ob": [],
+      "vetoes": [],
+      "scores": {"R1": 3, "R2": 3, "R3": 3, "J1": 3, "J2": 3, "J3": 3, "M1": 3, "M2": 3, "M3": 3, "B1": 4, "B2": 1, "B3": 1},
+      "bites": {
+        "R1": "kernel text is the record; task prompt sits beside it",
+        "R2": "one blessed source text; costs and effects implicit",
+        "R3": "iteration logs kept; generator named, not pinned; text diffs",
+        "J1": "one agent writes and iterates against a reference it can game",
+        "J2": "allclose on random inputs plus one speedup figure; no scope",
+        "J3": "author-run timings; harness public, rerunnable in principle",
+        "M1": "tuned on whichever machine runs the loop; no target profile",
+        "M2": "peak speedup headline; no fanless soak, RSS or write budget",
+        "M3": "allclose tolerance; no declared numeric spec or reduction order",
+        "B1": "agent holds a shell; generated code runs with ambient authority",
+        "B2": "plain C or asm, ELF, stock toolchain; drops into builds",
+        "B3": "runs offline on local weights; no remote gate"
+      }
+    },
+    "A01": {
+      "label": "stack 1-A: Memory skeleton first; the arithmetic is poured in afterward (on Figured-Bass Realization)",
+      "ob": [],
+      "vetoes": [],
+      "scores": {"R1": 2, "R2": 2, "R3": 3, "J1": 2, "J2": 3, "J3": 3, "M1": 2, "M2": 2, "M3": 3, "B1": 3, "B2": 1, "B3": 1},
+      "bites": {
+        "R1": "person writes load order and figures; upper voices regenerate",
+        "R2": "figured grid shows per-pipe cost; teacher checks the figures",
+        "R3": "no ledger in specimen; realized asm versioned as default",
+        "J1": "realizer never judges; rule-based teacher marks hazards; one method",
+        "J2": "voice-leading rules checked; correctness and timing evidence unshown",
+        "J3": "no reproduce bridge; checks author-run as in default loop",
+        "M1": "realized for Firestorm's four NEON pipes; profile implicit",
+        "M2": "each load carries an op budget; prefetch must resolve within two beats",
+        "M3": "no numeric spec shown; default tolerance assumed",
+        "B1": "realizer output fills fixed slots and passes a checker first",
+        "B2": "plain NEON asm out; standard toolchain",
+        "B3": "offline and local; bass lines shareable"
+      }
+    },
+    "A02": {
+      "label": "stack 1-B: A living, per-machine or per-context kernel culture that keeps feeding on its own traces and is handed on with its lineage (on Starter Share)",
+      "ob": [],
+      "vetoes": [],
+      "scores": {"R1": 4, "R2": 3, "R3": 3, "J1": 3, "J2": 3, "J3": 3, "M1": 2, "M2": 3, "M3": 3, "B1": 4, "B2": 2, "B3": 1},
+      "bites": {
+        "R1": "living population is the only record; no written intent",
+        "R2": "variants are plain asm text; no checked cost view",
+        "R3": "lineage card records ancestry and feeds; generator unpinned",
+        "J1": "checkasm and own traces judge; no separated roles",
+        "J2": "checkasm 64/64 and tok/s share one smell-test line",
+        "J3": "recipient can rerun checkasm; tok/s is author-run",
+        "M1": "each unit's culture adapts to its own chip and room",
+        "M2": "fitness is tok/s on own traces; no soak or RSS budget",
+        "M3": "checkasm vs C reference; kernel shifts daily, no pinned path",
+        "B1": "production kernel mutates itself daily; no declared cage",
+        "B2": "jar is a bespoke population bundle at hand-off",
+        "B3": "owner holds and gives jars freely; no gate"
+      }
+    },
+    "A03": {
+      "label": "stack 1-K: Per-instruction ownership decides what survives (on Explain-or-Delete)",
+      "ob": [],
+      "vetoes": [],
+      "scores": {"R1": 2, "R2": 3, "R3": 2, "J1": 2, "J2": 3, "J3": 3, "M1": 3, "M2": 3, "M3": 3, "B1": 3, "B2": 1, "B3": 1},
+      "bites": {
+        "R1": "every kept line carries a person's one-sentence purpose",
+        "R2": "per-line prose claims are unchecked and could drift",
+        "R3": "per-line claims record who explains why: why-blame",
+        "J1": "model writes; people claim; deletion re-bench judges unclaimed lines",
+        "J2": "tests and bench after deletion; explanations themselves untested",
+        "J3": "author-run bench and tests; no skeptic bridge",
+        "M1": "specimen is AVX2, not the M1; no target profile",
+        "M2": "cycle count only; no soak or RSS budget",
+        "M3": "tests pass after deletion; no numeric spec declared",
+        "B1": "harness builds model text; no capability declaration",
+        "B2": "plain asm out; standard toolchain",
+        "B3": "local; claim record shareable"
+      }
+    },
+    "A04": {
+      "label": "empty-cell: Fog Breeding",
+      "ob": [],
+      "vetoes": [],
+      "scores": {"R1": 3, "R2": 2, "R3": 3, "J1": 3, "J2": 3, "J3": 3, "M1": 1, "M2": 2, "M3": 3, "B1": 3, "B2": 3, "B3": 1},
+      "bites": {
+        "R1": "target µs set first; tolerance floats with each morning's fog",
+        "R2": "compact genome string declares each approximation",
+        "R3": "dated fog and genome lineage logged; generator unpinned",
+        "J1": "substrate noise sets the gate; no person ratifies tolerance",
+        "J2": "drift vs dated fog per genome; tolerance loosens when hot",
+        "J3": "skeptic can remeasure fog; needs ANE driver and AMX",
+        "M1": "fog recalibrated daily on this unit's own engines",
+        "M2": "µs/layer target is line 1; thermal state remeasured daily",
+        "M3": "fog cloud replaces a pinned reference; genomes label approximations",
+        "B1": "bred kernels run natively; genome bounds the search",
+        "B2": "fog needs the reverse-engineered ANE driver",
+        "B3": "offline on local engines; no gate"
+      }
+    },
+    "A05": {
+      "label": "empty-cell: Δ-ISA Phylogeny",
+      "ob": [],
+      "vetoes": [],
+      "scores": {"R1": 3, "R2": 2, "R3": 2, "J1": 2, "J2": 2, "J3": 2, "M1": 2, "M2": 3, "M3": 2, "B1": 1, "B2": 3, "B3": 1},
+      "bites": {
+        "R1": "micro-ISA kernels are the kept record; M1 code regenerates",
+        "R2": "micro-ISA is the store; machine code a proved-translation view",
+        "R3": "each ISA generation versioned with a proved parent translator",
+        "J1": "Lean kernel accepts translators; one drafter writes ISA and proof",
+        "J2": "translators proved in Lean; JIT trusted but not declared",
+        "J3": "Lean proofs check with period tools; JIT run rerunnable",
+        "M1": "portable micro-ISA; per-machine JIT emits M1 code; no profile",
+        "M2": "single µs/layer figure; no budgets",
+        "M3": "formal ISA semantics; translations proved to preserve them",
+        "B1": "kernels confined to an eight-op micro-ISA; no syscall reach",
+        "B2": "kernels ship as bespoke .d8 files needing jit-m1",
+        "B3": "old kernels keep running via the translation chain; offline"
+      }
+    },
+    "A06": {
+      "label": "empty-cell: Fog-Bounded Approximation",
+      "ob": [],
+      "vetoes": [],
+      "scores": {"R1": 3, "R2": 3, "R3": 3, "J1": 2, "J2": 2, "J3": 3, "M1": 2, "M2": 3, "M3": 3, "B1": 3, "B2": 3, "B3": 1},
+      "bites": {
+        "R1": "tolerance comes from hardware noise, not authored intent",
+        "R2": "plain kernels; admission notes kept outside them",
+        "R3": "admissions logged per layer; generator unpinned",
+        "J1": "four engines cross-check; no person ratifies the tolerance",
+        "J2": "admission scoped: layer, 8k tokens, metric named",
+        "J3": "skeptic reruns fog measure; needs Metal plus ANE driver",
+        "M1": "per-layer fog on this M1's engines; Metal is off-frame",
+        "M2": "no performance or thermal budget stated",
+        "M3": "fog centroid stands in for a pinned reference",
+        "B1": "admitted variants run natively; no cage declared",
+        "B2": "needs Metal (macOS) and the reverse-engineered ANE driver",
+        "B3": "offline on local engines; no gate"
+      }
+    },
+    "A07": {
+      "label": "empty-cell: Wanted Poster Profile",
+      "ob": ["E1: profile shows BFMLAL on an M1 P-core; BFMLAL needs FEAT_BF16, which no 2015-2020 Apple core has"],
+      "vetoes": [],
+      "scores": {"R1": 2, "R2": 3, "R3": 3, "J1": 3, "J2": 3, "J3": 3, "M1": 3, "M2": 2, "M3": 3, "B1": 3, "B2": 2, "B3": 1},
+      "bites": {
+        "R1": "drawn target profile is the maintained intent; kernels regenerate",
+        "R2": "kernels are plain text; poster is a separate artifact",
+        "R3": "poster revised first; generator unpinned",
+        "J1": "profiler judges shape; swarm can match shape without correctness",
+        "J2": "shape distance is the claim; correctness evidence absent",
+        "J3": "skeptic can profile, but needs Instruments on macOS",
+        "M1": "profile names BFMLAL, which this M1 lacks",
+        "M2": "poster declares DRAM-bound share as the goal",
+        "M3": "no numeric spec or reference path shown",
+        "B1": "swarm kernels run natively for profiling",
+        "B2": "Instruments at the measurement edge; frame is Asahi",
+        "B3": "local profiling; no remote gate"
+      }
+    },
+    "A08": {
+      "label": "fish-water-flip: Tag-Bit Superblocks (the branch predictor is the specializer)",
+      "ob": [],
+      "vetoes": [],
+      "scores": {"R1": 2, "R2": 4, "R3": 3, "J1": 3, "J2": 3, "J3": 2, "M1": 1, "M2": 2, "M3": 2, "B1": 1, "B2": 4, "B3": 2},
+      "bites": {
+        "R1": "error budget per superblock authored; model edits only tags",
+        "R2": "tags overload Q4_K sign bits; period readers misdecode silently",
+        "R3": "tag rewrites unversioned in specimen; default history",
+        "J1": "tag writer checked only against its own error budget",
+        "J2": "perf shows 0.00% misses; 'free' claimed beyond tested tensors",
+        "J3": "perf stat branch-misses checkable by anyone on Asahi",
+        "M1": "exploits this M1's predictor, characterized with perf counters",
+        "M2": "per-superblock error budget; no soak measure",
+        "M3": "one fixed kernel; mix labeled per superblock by tag",
+        "B1": "model emits only 2-bit tags, never code",
+        "B2": "GGUF tensors overload sign bits; period loaders misread them",
+        "B3": "exit needs reconverting tagged tensors to standard types"
+      }
+    },
+    "A09": {
+      "label": "fish-water-flip: Format Descriptors, Not Kernels",
+      "ob": [],
+      "vetoes": [],
+      "scores": {"R1": 2, "R2": 1, "R3": 3, "J1": 4, "J2": 3, "J3": 3, "M1": 2, "M2": 3, "M3": 2, "B1": 1, "B2": 3, "B3": 1},
+      "bites": {
+        "R1": "formats are declared descriptors; one fixed kernel interprets them",
+        "R2": "32-byte descriptor is canonical; fmt line is its readable view",
+        "R3": "descriptors live in file headers; no ledger shown",
+        "J1": "model's new format goes live next launch; no judge shown",
+        "J2": "'same instruction for every format' asserted, not evidenced",
+        "J3": "skeptic could rerun; no reproduce path shown",
+        "M1": "TBL decode tuned to NEON; formats stay generic",
+        "M2": "no byte or thermal budget stated",
+        "M3": "fixed kernel; each format named in-file by descriptor",
+        "B1": "model emits a 32-byte descriptor; the kernel stays fixed",
+        "B2": "GGUF carries descriptors, but Q3_Kx needs this runtime",
+        "B3": "descriptors let others write independent decoders"
+      }
+    },
+    "A10": {
+      "label": "distant-organ: Foulbrood Order",
+      "ob": [],
+      "vetoes": [],
+      "scores": {"R1": 3, "R2": 3, "R3": 2, "J1": 1, "J2": 2, "J3": 3, "M1": 3, "M2": 3, "M3": 3, "B1": 3, "B2": 1, "B3": 2},
+      "bites": {
+        "R1": "hive population is the record; no written intent",
+        "R2": "plain variant text; no checked views",
+        "R3": "lineage tracked; undo by restocking clean archive frames",
+        "J1": "cross-lineage inspector holds veto; independence assumed from weights",
+        "J2": "inspector hunts bench-gaming; bench hardened against cached outputs",
+        "J3": "standstill notice is author-run; no skeptic bridge",
+        "M1": "per-machine apiary; no target profile",
+        "M2": "no budgets beyond bench speed",
+        "M3": "bench reference only; no numeric spec",
+        "B1": "nothing leaves uninspected; hive code still runs natively",
+        "B2": "standard asm out; local models only",
+        "B3": "inspector can burn lineages; owner runs it locally"
+      }
+    },
+    "A11": {
+      "label": "rorys-six: Lemma Bounty Board",
+      "ob": [],
+      "vetoes": [],
+      "scores": {"R1": 2, "R2": 3, "R3": 2, "J1": 1, "J2": 2, "J3": 2, "M1": 3, "M2": 3, "M3": 3, "B1": 3, "B2": 1, "B3": 1},
+      "bites": {
+        "R1": "invariants stated as lemmas; proofs unlock regenerated code",
+        "R2": "kernel text plus board; no checked effect view",
+        "R3": "board versions invariants, provers, checks and payouts",
+        "J1": "any party proves; Lean 4 kernel accepts, not the prover",
+        "J2": "Lean proofs fit invariants; model-to-binary gap unstated",
+        "J3": "Lean proofs recheck anywhere; cycle prices author-run",
+        "M1": "specimen is x86, not the M1; no target profile",
+        "M2": "cycle prices per invariant; no thermal or RSS budget",
+        "M3": "no numeric spec; proved assumes replace checks",
+        "B1": "generated kernels run natively; no capability set",
+        "B2": "Lean 4 and plain asm; period tools",
+        "B3": "any party can claim; offline"
+      }
+    },
+    "A12": {
+      "label": "empty-cell: Stopwatch Autocomplete",
+      "ob": [],
+      "vetoes": [],
+      "scores": {"R1": 3, "R2": 3, "R3": 3, "J1": 3, "J2": 3, "J3": 3, "M1": 2, "M2": 3, "M3": 3, "B1": 3, "B2": 1, "B3": 1},
+      "bites": {
+        "R1": "person's typed kernel is the record; ghosts carry no intent",
+        "R2": "plain asm text; timings shown, not kept as views",
+        "R3": "accepted ghosts unlogged; default history",
+        "J1": "person accepts by measured µs; correctness unchecked before display",
+        "J2": "timing evidence fits speed; no correctness evidence for ghosts",
+        "J3": "local timings only; no reproduce bridge",
+        "M1": "every ghost timed on this M1's P-cluster",
+        "M2": "model pauses during timing; no soak or budgets",
+        "M3": "no numeric spec; ghosts unchecked for equivalence",
+        "B1": "ghosts auto-built and run by the editor harness",
+        "B2": "plain NEON asm; stock toolchain",
+        "B3": "local model; offline"
+      }
+    },
+    "A13": {
+      "label": "wrong-medium: Juggling the Loads",
+      "ob": [],
+      "vetoes": [],
+      "scores": {"R1": 2, "R2": 2, "R3": 3, "J1": 2, "J2": 3, "J3": 3, "M1": 3, "M2": 3, "M3": 3, "B1": 2, "B2": 1, "B3": 1},
+      "bites": {
+        "R1": "siteswap pattern is kept; the loop is emitted from it",
+        "R2": "siteswap is the schedule store; code is a generated view",
+        "R3": "no ledger shown; default history",
+        "J1": "model proposes; a juggler checks collisions by another method",
+        "J2": "juggling checks beat collisions only; parse correctness unshown",
+        "J3": "siteswap validity checkable by arithmetic; timing author-run",
+        "M1": "beat distances not tied to a measured M1 profile",
+        "M2": "no budgets stated",
+        "M3": "no numeric spec; walker outputs unchecked in specimen",
+        "B1": "model emits only a siteswap; a fixed emitter writes code",
+        "B2": "standard GGUF in; plain asm out",
+        "B3": "offline; notation is public"
+      }
+    },
+    "A14": {
+      "label": "empty-cell: Honest Forecast Breeding",
+      "ob": [],
+      "vetoes": [],
+      "scores": {"R1": 3, "R2": 2, "R3": 3, "J1": 2, "J2": 2, "J3": 3, "M1": 2, "M2": 2, "M3": 3, "B1": 3, "B2": 1, "B3": 1},
+      "bites": {
+        "R1": "kernel text is the record; forecasts sit per kernel",
+        "R2": "each kernel carries a cost forecast that measurement checks",
+        "R3": "judge logs kept; generator unpinned",
+        "J1": "measurement and an output check judge; forecasts can't self-certify",
+        "J2": "each kernel's own speed claim measured; liars culled",
+        "J3": "author-run judging; no skeptic bridge",
+        "M1": "forecasts name the M1 bounding resource and bytes per element",
+        "M2": "per-kernel byte budget forecast and measured; no soak",
+        "M3": "output check exists; no numeric spec declared",
+        "B1": "bred kernels run natively inside the judge",
+        "B2": "plain asm out; stock toolchain",
+        "B3": "local; offline"
+      }
+    },
+    "A15": {
+      "label": "rorys-six: Eval Bar",
+      "ob": [],
+      "vetoes": [],
+      "scores": {"R1": 3, "R2": 3, "R3": 3, "J1": 3, "J2": 3, "J3": 3, "M1": 3, "M2": 3, "M3": 3, "B1": 1, "B2": 1, "B3": 1},
+      "bites": {
+        "R1": "person's typed asm is the record",
+        "R2": "per-move cycle view from a value net; estimate unchecked",
+        "R3": "no ledger; default history",
+        "J1": "value net comments; no acceptance roles defined",
+        "J2": "learned cycle estimates shown as cycles",
+        "J3": "estimates author-side; nothing for a skeptic to rerun",
+        "M1": "specimen is x86, not the M1; no target profile",
+        "M2": "no budgets stated",
+        "M3": "no numeric spec",
+        "B1": "engine only comments; a person types every instruction",
+        "B2": "plain asm out",
+        "B3": "local policy; offline"
+      }
+    },
+    "A16": {
+      "label": "rorys-six: Glance Reward",
+      "ob": [],
+      "vetoes": [],
+      "scores": {"R1": 3, "R2": 3, "R3": 3, "J1": 4, "J2": 4, "J3": 3, "M1": 3, "M2": 3, "M3": 3, "B1": 3, "B2": 1, "B3": 1},
+      "bites": {
+        "R1": "diffs are the record; no written intent",
+        "R2": "plain asm diffs",
+        "R3": "move log kept; generator unpinned",
+        "J1": "agent rewarded for fast human approval; learns the judge",
+        "J2": "glance approval stands in for correctness evidence",
+        "J3": "cycle deltas author-run",
+        "M1": "specimen is x86, not the M1",
+        "M2": "cycle deltas only; no budgets",
+        "M3": "no numeric spec",
+        "B1": "harness runs agent edits; no cage declared",
+        "B2": "plain asm diffs",
+        "B3": "local; offline"
+      }
+    },
+    "A17": {
+      "label": "rorys-six: Grammar Fitted to the Drafter",
+      "ob": [],
+      "vetoes": [],
+      "scores": {"R1": 2, "R2": 2, "R3": 2, "J1": 4, "J2": 3, "J3": 3, "M1": 3, "M2": 3, "M3": 2, "B1": 2, "B2": 2, "B3": 2},
+      "bites": {
+        "R1": "dialect.toml freezes each idiom's machine meaning",
+        "R2": "each idiom means one frozen expansion wherever written",
+        "R3": "dialect entries dated and counted; meanings versioned",
+        "J1": "model writes unedited; legality is its own habit",
+        "J2": "'legal' presented beside no correctness evidence",
+        "J3": "expansions checkable with objdump; no bridge",
+        "M1": "specimen is x86, not the M1",
+        "M2": "no budgets stated",
+        "M3": "frozen expansions: same text, same machine code",
+        "B1": "model output must parse in a frozen grammar",
+        "B2": "house dialect needs its own assembler front end",
+        "B3": "dialect fitted to one model; exit costs a remap"
+      }
+    },
+    "A18": {
+      "label": "rorys-six: Proof Golf",
+      "ob": [],
+      "vetoes": [],
+      "scores": {"R1": 2, "R2": 3, "R3": 3, "J1": 2, "J2": 2, "J3": 2, "M1": 3, "M2": 3, "M3": 3, "B1": 3, "B2": 1, "B3": 1},
+      "bites": {
+        "R1": "posted exchange rate encodes human taste between speed and proof",
+        "R2": "plain candidate text plus proofs",
+        "R3": "score table kept; generator unpinned",
+        "J1": "proof checker accepts; generators can't self-certify",
+        "J2": "machine-checked proofs per candidate; spec fixity not shown",
+        "J3": "proofs recheck with period checkers; cycles author-run",
+        "M1": "no target shown; cycles unanchored to the M1",
+        "M2": "cycle count only; no budgets",
+        "M3": "no numeric spec",
+        "B1": "candidates run natively for timing",
+        "B2": "standard asm; period proof tools",
+        "B3": "offline; public exchange rate"
+      }
+    },
+    "A19": {
+      "label": "stack 2-L: Only the number travels. The author receives performance testimony, never code, and rebuilds the code from it (on Rumor of a Faster Neighbor)",
+      "ob": [],
+      "vetoes": [],
+      "scores": {"R1": 2, "R2": 3, "R3": 3, "J1": 2, "J2": 3, "J3": 1, "M1": 2, "M2": 3, "M3": 3, "B1": 3, "B2": 3, "B3": 1},
+      "bites": {
+        "R1": "only filter and target number travel; each device regenerates code",
+        "R2": "plain local variants",
+        "R3": "rumors carry heard-from count and age only",
+        "J1": "retold only after another owner's device re-achieves it",
+        "J2": "numbers re-achieved; correctness of variants unshown",
+        "J3": "each device must re-achieve the number on its own chip",
+        "M1": "each unit regenerates against a per-SKU number; no profile",
+        "M2": "one ns/pkt figure; no budgets",
+        "M3": "no reference check shown",
+        "B1": "local model's variant runs natively; no cage shown",
+        "B2": "rumors travel by bespoke LAN and Bluetooth gossip",
+        "B3": "no code crosses devices; owners keep their own"
+      }
+    },
+    "A20": {
+      "label": "role-reversal: Found Decoder",
+      "ob": [],
+      "vetoes": [],
+      "scores": {"R1": 4, "R2": 3, "R3": 3, "J1": 3, "J2": 3, "J3": 3, "M1": 2, "M2": 3, "M3": 2, "B1": 1, "B2": 4, "B3": 2},
+      "bites": {
+        "R1": "the found loop is the format; nobody wrote intent",
+        "R2": "format meaning recovered by reading the loop afterwards",
+        "R3": "numbered finds; generator and seed unpinned",
+        "J1": "search times; surjectivity checked by an unnamed method",
+        "J2": "surjectivity asserted 'yes'; method not shown",
+        "J3": "38 GB/s author-run; skeptic can rerun",
+        "M1": "loop found by timing on this M1",
+        "M2": "single GB/s figure; no budgets",
+        "M3": "decoder defines the format; decode bit-exact by construction",
+        "B1": "48-instruction branch-free loop; input stays data",
+        "B2": "compressed format exists only as this loop",
+        "B3": "own format; exit means decoding with this loop"
+      }
+    },
+    "A21": {
+      "label": "zoom: Cross-Family Phrasebook",
+      "ob": [],
+      "vetoes": [],
+      "scores": {"R1": 3, "R2": 2, "R3": 2, "J1": 1, "J2": 3, "J3": 1, "M1": 4, "M2": 3, "M3": 3, "B1": 3, "B2": 2, "B3": 2},
+      "bites": {
+        "R1": "phrasebook of fused ops is the record; no intent file",
+        "R2": "a phrase means its base ops fused; one shared file",
+        "R3": "each admission lists five witnessing chips",
+        "J1": "admission needs five unrelated owners' independent reports",
+        "J2": "speed reports only; fusion correctness unshown",
+        "J3": "any owner times a phrase on their own machine",
+        "M1": "bans per-machine builds; M1-only phrases never ship",
+        "M2": "speed votes only; no budgets",
+        "M3": "semantics preservation of fusions unshown",
+        "B1": "stranger-proposed handlers ship after speed votes",
+        "B2": "phrasebook file beside stock SQLite",
+        "B3": "one shared phrasebook; curator unnamed"
+      }
+    },
+    "A22": {
+      "label": "wide-field: Same-Ears Succession",
+      "ob": [],
+      "vetoes": [],
+      "scores": {"R1": 3, "R2": 3, "R3": 2, "J1": 2, "J2": 3, "J3": 4, "M1": 3, "M2": 3, "M3": 4, "B1": 3, "B2": 1, "B3": 1},
+      "bites": {
+        "R1": "listeners ratify by living with it; no written intent",
+        "R2": "plain kernels",
+        "R3": "succession.toml records carriers, dates, objections",
+        "J1": "people who lived with the parent judge; the writer can't",
+        "J2": "zero objections is the only evidence; scope one house",
+        "J3": "only past listeners can witness; no comparison ever runs",
+        "M1": "no target profile",
+        "M2": "no budgets",
+        "M3": "no reference path; succession by memory only",
+        "B1": "kernels swap only after a week of carrying",
+        "B2": "standard audio path",
+        "B3": "household holds succession; lineage freezes without it"
+      }
+    },
+    "A23": {
+      "label": "wide-field: Hours-on-the-Line Assembly",
+      "ob": [],
+      "vetoes": [],
+      "scores": {"R1": 3, "R2": 3, "R3": 2, "J1": 3, "J2": 3, "J3": 4, "M1": 3, "M2": 3, "M3": 4, "B1": 4, "B2": 1, "B3": 3},
+      "bites": {
+        "R1": "asm lines are the record; hours annotate them",
+        "R2": "hour counts are unchecked annotations",
+        "R3": "per-line hours ledger rations edit rights",
+        "J1": "time in use judges; no checker; person approves old lines",
+        "J2": "listening hours stand in for correctness",
+        "J3": "hours come from player reports nobody can recheck",
+        "M1": "no target profile",
+        "M2": "no budgets",
+        "M3": "nothing is ever compared; no reference path",
+        "B1": "model freely rewrites young production lines",
+        "B2": "plain asm; standard audio path",
+        "B3": "player reports flow to the house"
+      }
+    },
+    "A24": {
+      "label": "wide-field: What-Count",
+      "ob": [],
+      "vetoes": [],
+      "scores": {"R1": 4, "R2": 3, "R3": 3, "J1": 3, "J2": 4, "J3": 4, "M1": 3, "M2": 3, "M3": 4, "B1": 4, "B2": 1, "B3": 1},
+      "bites": {
+        "R1": "intent lives in draft prompts; resampler text is the record",
+        "R2": "plain resampler text",
+        "R3": "versions numbered (r-208); generator unpinned",
+        "J1": "call repairs judge; confounded by train noise",
+        "J2": "one confounded 'what' count stands in for quality",
+        "J3": "counts visible to callers; nothing reproducible",
+        "M1": "NEON instruction cap; no M1 profile",
+        "M2": "40-instruction cap; no thermal budget",
+        "M3": "no reference; resampler changes between calls",
+        "B1": "model rewrites live call code; speech recognizer hears every call",
+        "B2": "standard call audio path",
+        "B3": "local; both ends see the count"
+      }
+    },
+    "A25": {
+      "label": "zoom: Last Rites Bench",
+      "ob": [],
+      "vetoes": [],
+      "scores": {"R1": 3, "R2": 3, "R3": 3, "J1": 2, "J2": 2, "J3": 4, "M1": 2, "M2": 3, "M3": 2, "B1": 2, "B2": 2, "B3": 3},
+      "bites": {
+        "R1": "operator population is the record",
+        "R2": "plain variants",
+        "R3": "per-SKU results logged; quarantines recorded",
+        "J1": "unseen SKUs judge variants against a reference result",
+        "J2": "per-SKU timing plus row-level correctness on real silicon",
+        "J3": "evidence from shredded one-off devices can't be rerun",
+        "M1": "per-core-type builds measured on real units; M1 absent",
+        "M2": "45-second runs; no soak",
+        "M3": "row mismatch against reference quarantines variants",
+        "B1": "tiny 45-second boot image; nothing persists",
+        "B2": "pogo-pin harness and custom images per SKU",
+        "B3": "one steward pulls variants from devices worldwide"
+      }
+    },
+    "A26": {
+      "label": "role-reversal: Bulls and Cows Against the Champion",
+      "ob": [],
+      "vetoes": [],
+      "scores": {"R1": 3, "R2": 3, "R3": 3, "J1": 2, "J2": 3, "J3": 3, "M1": 3, "M2": 3, "M3": 3, "B1": 1, "B2": 1, "B3": 1},
+      "bites": {
+        "R1": "person's reconstruction ships; no written intent",
+        "R2": "plain asm text",
+        "R3": "ships with every guess attached; champion deleted, no undo",
+        "J1": "sealed champion scores a person's rebuild; neither grades itself",
+        "J2": "speed parity shown; correctness evidence unshown",
+        "J3": "1.00x claim; champion deleted, so unrecheckable",
+        "M1": "overnight search target unprofiled",
+        "M2": "speed ratio only; no budgets",
+        "M3": "no numeric spec; zstd reference implied",
+        "B1": "machine champion never ships; only a person's rebuild runs",
+        "B2": "standard zstd stream; plain asm",
+        "B3": "offline; person owns the shipped code"
+      }
+    }
+  }
+}

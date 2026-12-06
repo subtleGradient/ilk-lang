@@ -1,0 +1,38 @@
+{
+ "frame": {
+  "category": "approaches to using AI to produce ludicrously high-performance systems code (machine code, assembly, or new syntaxes and notations for systems code)",
+  "unit": "one approach: a repeatable workflow, notation, or toolchain by which people and AI lanes (including local open-weight models) turn intent into fast code that a real machine executes",
+  "boundary": "it no longer yields code that a real machine executes (pure analysis, pure ranking, prose about performance)"
+ },
+ "source": "[[log/2026/12/2026-12-05-1457-phase-2-assembly-golf-2127-prototype/2026-12-05-1639-coronagraph-ai-systems-code-opus-5.5/2026-12-05-1639-coronagraph-ai-systems-code-opus-5.5|coronagraph: AI systems code]]",
+ "quota": 12,
+ "mask": [
+  "02-catalog.md",
+  "02a-spot-survey-1.md",
+  "02a-spot-survey-2.md",
+  "02b-seen-r1.md",
+  "02b-seen-r2.md",
+  "03-slices.md",
+  "04-mask-r3.md"
+ ],
+ "lanes": [
+  {
+   "lane": "r3s-binary-star",
+   "filter": "Binary Star",
+   "aim": "Seed stars: \"r1 empty-cell: Δ-ISA Phylogeny\" (an AI-invented micro-ISA that keeps evolving, each generation shipping a proved translator from its parent) and \"r1 empty-cell: Honest Forecast Breeding\" (every generated kernel opens with a forecast of its own speed and bounding resource, and any kernel that misses its forecast dies however fast it is). Infer the dimension along which they are opposites, then mirror both of them on some other dimension.",
+   "testbed": "the MayaZ-17M semantic-decision forward pass on the M1 Air: a 7-layer, d=256 ModernBERT-style encoder plus one head layer and a bilinear option scorer, one pass over 23 to 565 tokens with 2 to 64 options, returning a probability per option (no text generation); fp32 reference logits exist for 22 items"
+  },
+  {
+   "lane": "r3s-alien-eye",
+   "filter": "Alien Eye",
+   "aim": "Fill the deepest empty cell, S6=T × S11=T: a program form that is not linear text, fanned out to many ISAs, SKUs, or units. Get there by changing who or what reads the form (pick readers far from the lit side), not by saying \"make it visual\".",
+   "testbed": "a byte-level BPE tokenizer with the GPT-2 regex pre-split and NFC normalization, run on one household's mixed machines: an M1 Air on Asahi Linux, an old Intel Mac mini, and an Android phone"
+  },
+  {
+   "lane": "r3s-narrowband",
+   "filter": "Narrowband",
+   "aim": "Budgets as laws: make an absurd budget the defining constraint (for example: the weights and the code must fit in the 12 MB L2 together; the whole toolchain fits on a receipt; the kernel may spend only the joules a phone charger delivers per second). Aim at the least-visited dark sides S18 (heat, power, or energy is in the objective) and S20 (the code is carried inside, or compiled from, the data it processes).",
+   "testbed": "fp16 matrix work on the M1's Neural Engine through the reverse-engineered Linux accel driver (/dev/accel/accel0), or on its AMX matrix unit from Linux userspace, sustained for an hour on the fanless Air"
+  }
+ ]
+}

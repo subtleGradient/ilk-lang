@@ -1,0 +1,143 @@
+{
+  "frame": {
+    "intent": "a way to produce ludicrously high-performance systems code for the M1 MacBook Air (16 GB, Asahi Linux), with AI help, including the local open weights in /var/lib/shared-models",
+    "targets": "M1 MacBook Air 2020, 16 GB, Asahi-family Linux (NEON fp16+dotprod, no i8mm/bf16; AMX usable from userspace; Asahi GPU via Vulkan; ANE via the reverse-engineered accel driver; fanless; 68 GB/s)",
+    "cutoff": "cutoff late 2026",
+    "track": "semantic parity",
+    "landing": "2026-landing"
+  },
+  "alternatives": {
+    "C1": {
+      "label": "control C1: empty-cell: Δ-ISA Phylogeny",
+      "ob": [],
+      "vetoes": [],
+      "scores": {
+        "R1": 3,
+        "R2": 2,
+        "R3": 2,
+        "J1": 2,
+        "J2": 2,
+        "J3": 2,
+        "M1": 2,
+        "M2": 3,
+        "M3": 2,
+        "B1": 1,
+        "B2": 3,
+        "B3": 1
+      },
+      "bites": {
+        "R1": "micro-ISA kernels are the kept record; M1 code regenerates",
+        "R2": "micro-ISA is the store; machine code a proved-translation view",
+        "R3": "each ISA generation versioned with a proved parent translator",
+        "J1": "Lean kernel accepts translators; one drafter writes ISA and proof",
+        "J2": "translators proved in Lean; JIT trusted but not declared",
+        "J3": "Lean proofs check with period tools; JIT run rerunnable",
+        "M1": "portable micro-ISA; per-machine JIT emits M1 code; no profile",
+        "M2": "single µs/layer figure; no budgets",
+        "M3": "formal ISA semantics; translations proved to preserve them",
+        "B1": "kernels confined to an eight-op micro-ISA; no syscall reach",
+        "B2": "kernels ship as bespoke .d8 files needing jit-m1",
+        "B3": "old kernels keep running via the translation chain; offline"
+      }
+    },
+    "C2": {
+      "label": "control C2: rorys-six: Lemma Bounty Board",
+      "ob": [],
+      "vetoes": [],
+      "scores": {
+        "R1": 2,
+        "R2": 3,
+        "R3": 2,
+        "J1": 1,
+        "J2": 2,
+        "J3": 2,
+        "M1": 3,
+        "M2": 3,
+        "M3": 3,
+        "B1": 3,
+        "B2": 1,
+        "B3": 1
+      },
+      "bites": {
+        "R1": "invariants stated as lemmas; proofs unlock regenerated code",
+        "R2": "kernel text plus board; no checked effect view",
+        "R3": "board versions invariants, provers, checks and payouts",
+        "J1": "any party proves; Lean 4 kernel accepts, not the prover",
+        "J2": "Lean proofs fit invariants; model-to-binary gap unstated",
+        "J3": "Lean proofs recheck anywhere; cycle prices author-run",
+        "M1": "specimen is x86, not the M1; no target profile",
+        "M2": "cycle prices per invariant; no thermal or RSS budget",
+        "M3": "no numeric spec; proved assumes replace checks",
+        "B1": "generated kernels run natively; no capability set",
+        "B2": "Lean 4 and plain asm; period tools",
+        "B3": "any party can claim; offline"
+      }
+    },
+    "S01": {
+      "label": "r3s-narrowband: Delta Task Chain",
+      "ob": [],
+      "vetoes": [],
+      "scores": {
+        "R1": 2,
+        "R2": 2,
+        "R3": 3,
+        "J1": 2,
+        "J2": 2,
+        "J3": 3,
+        "M1": 1,
+        "M2": 2,
+        "M3": 3,
+        "B1": 1,
+        "B2": 3,
+        "B3": 2
+      },
+      "bites": {
+        "R1": "4 KB budget and whitelist are the laws; deltas are generated",
+        "R2": "deltas sit beside weights; each delta's meaning depends on prior state",
+        "R3": "no history or generator pin shown",
+        "J1": "regcheck rules on the whitelist; generator doesn't judge; one method",
+        "J2": "byte, whitelist and FLOP claims each checked; output agreement unshown",
+        "J3": "bespoke regcheck; no bridge for outputs or timing",
+        "M1": "register-level ANE program for this SKU, inside a characterized whitelist",
+        "M2": "4 KB program budget enforced; padding cost declared; no soak",
+        "M3": "fp16 ANE path, retiled; no reference or numeric spec shown",
+        "B1": "output is register deltas inside a checked 61-register whitelist",
+        "B2": "runs only via the reverse-engineered ANE driver; bespoke deltas in file",
+        "B3": "padded, ANE-shaped model needs conversion to leave"
+      }
+    },
+    "S02": {
+      "label": "r3s-alien-eye: Interlinear Kernel",
+      "ob": [],
+      "vetoes": [],
+      "scores": {
+        "R1": 1,
+        "R2": 1,
+        "R3": 3,
+        "J1": 1,
+        "J2": 1,
+        "J3": 2,
+        "M1": 1,
+        "M2": 3,
+        "M3": 1,
+        "B1": 3,
+        "B2": 1,
+        "B3": 1
+      },
+      "bites": {
+        "R1": "household writes \\in; \\law kept; machine tiers regenerate below it",
+        "R2": "one interlinear store; each reader extracts its own gloss-checked tier",
+        "R3": "no history or generator pin shown",
+        "J1": "gloss checker plus exhaustive r50k match accept; generator never does",
+        "J2": "\\ev names evidence kind and scope per column; timing unclaimed",
+        "J3": "exhaustive checks against period r50k; rerun needs harness setup",
+        "M1": "one tier per SKU (t8103, ivb, a55) from one portable law",
+        "M2": "no budgets or timing shown",
+        "M3": "law demands cut-equality with r50k; reference version unpinned",
+        "B1": "generated tiers assembled and run natively; no capability set",
+        "B2": "tier extraction yields plain asm for stock as; standard tokenizer",
+        "B3": "household holds \\in; one law, plural tiers; license unstated"
+      }
+    }
+  }
+}

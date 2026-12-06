@@ -1,0 +1,465 @@
+category = "approaches to using AI to produce ludicrously high-performance systems code: machine code, assembly, or new syntaxes and notations for systems code"
+
+[[slices]]
+id = "S1"
+razor = "machine (O1)"
+heads = "the machine is fixed and given; code bends to it"
+tails = "the machine is chosen, invented, or reshaped too"
+
+[[slices]]
+id = "S2"
+razor = "behavior (O2)"
+heads = "preserved: equivalent to a reference, exactly or within tolerance"
+tails = "renegotiated: approximated, redefined, or with no reference at all"
+
+[[slices]]
+id = "S3"
+razor = "finish line (O3, O16, O18)"
+heads = "none stated: faster or smaller is simply better"
+tails = "a stated target defines enough: byte cap, frame or latency budget, ceiling, pin, proven optimum"
+
+[[slices]]
+id = "S4"
+razor = "how candidates arise (O4)"
+heads = "construct one: derive, solve, prove, or craft it by reasoning"
+tails = "generate many, then filter by check or timing"
+
+[[slices]]
+id = "S5"
+razor = "when it is optimized (O5, O19)"
+heads = "before ship: the artifact and the workload are frozen"
+tails = "during the run: the optimizer ships and adapts to the live workload"
+
+[[slices]]
+id = "S6"
+razor = "form of the program (O6)"
+heads = "linear text or bytes in files"
+tails = "chart, grid, graph, diagram, weights, or projections"
+
+[[slices]]
+id = "S7"
+razor = "sequence (O7)"
+heads = "correct first, fast later as a separate pass"
+tails = "performance shapes the design from the first line"
+
+[[slices]]
+id = "S8"
+razor = "scope (O8)"
+heads = "local: a few hot spots, kernels, or routines"
+tails = "global: whole program, layout, system, or stack"
+
+[[slices]]
+id = "S9"
+razor = "human seat (O9)"
+heads = "outside the loop: humans set it up or ratify it"
+tails = "inside the loop: human hands on every iteration"
+
+[[slices]]
+id = "S10"
+razor = "substrate (O11)"
+heads = "trusted as given: toolchain, OS, hardware, timers"
+tails = "distrusted: proven, audited, bypassed, rebuilt, or pinned deterministic"
+
+[[slices]]
+id = "S11"
+razor = "targets (O12)"
+heads = "one build for one box"
+tails = "one source fanned out to many ISAs, SKUs, or units"
+
+[[slices]]
+id = "S12"
+razor = "parties (O12)"
+heads = "one author or team"
+tails = "independent parties push on it: rivals, opposing roles, public boards, outside skeptics"
+
+[[slices]]
+id = "S13"
+razor = "generality (O14)"
+heads = "specialize: bake in everything known before the run"
+tails = "stay general on purpose: interpret, or keep one generic order or form"
+
+[[slices]]
+id = "S14"
+razor = "notation (O15)"
+heads = "inherited: an existing language, IR, or ISA syntax"
+tails = "designed as part of the approach"
+
+[[slices]]
+id = "S15"
+razor = "who authors the space (O13)"
+heads = "humans author the space; search or people explore inside it"
+tails = "a learned or evolved process authors what gets proposed"
+
+[[slices]]
+id = "S16"
+razor = "what is kept (O10, O17)"
+heads = "the winner; the know-how stays in heads, docs, and code"
+tails = "the derivation: proofs, laws, ledgers, traces, and histories kept as executable assets"
+
+[[slices]]
+id = "S17"
+razor = "what the optimizer edits (r1 new)"
+heads = "the instructions: code, schedule, or compiler output"
+tails = "the data: weight layout, format, residency, or parameters, while the code stays put"
+
+[[slices]]
+id = "S18"
+razor = "physics of fast (r1 new)"
+heads = "time on a cool, unthrottled machine; heat, power, and energy left out"
+tails = "heat, power, or energy is in the objective: sustained under throttling, per watt, or per joule"
+
+[[slices]]
+id = "S19"
+razor = "who serves whom (O9, O13; r2 new)"
+heads = "the machine serves people: it drafts, searches, or measures, and a person or a person's rule decides"
+tails = "people serve the machine: a model, search, game, or the hardware sets the task; people generate, execute, fill in, or guess; the machine decides what is kept"
+
+[[slices]]
+id = "S20"
+razor = "where the code lives (r2 new)"
+heads = "the code ships as its own artifact, apart from the data it processes"
+tails = "the code is carried inside, or compiled from, the particular data it processes: the archive, stream, or model file brings or becomes its own code"
+
+[stars]
+"LLMs trained on compiler IR and assembly" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"RL instruction-level discovery" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Verified low-level code and certified compilation" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "T", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Superoptimization" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Equality saturation" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"LLM-driven evolutionary search" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Agentic kernel benchmark loop" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Algorithm-schedule separation" = { S1 = "H", S2 = "H", S3 = "H", S4 = "?", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "T", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Demoscene size-coding" = { S1 = "H", S2 = "T", S3 = "T", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "T", S9 = "T", S10 = "H", S11 = "H", S12 = "T", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Verified peephole rewrites" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "?", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Solver-aided synthesis and sketching" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Genetic improvement of software" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"ML-guided compiler heuristics" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Tile-level kernel DSL" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Ask the chatbot to rewrite the loop" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Profile-guided and post-link optimization" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Machine descriptions and generated selectors" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "T", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Roofline-first targeting" = { S1 = "H", S2 = "H", S3 = "T", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Folklore trick catalogs" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Data-oriented design" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "T", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "T", S18 = "H", S19 = "H", S20 = "H" }
+"Hardware-aware algorithm redesign" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Empirical autotuning" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "T", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Math-spec-to-code generators" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "T", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Tensor compilers with learned cost models" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "T", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Polyhedral loop optimization" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"JIT and tiered runtime specialization" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Differential testing and fuzzing gate" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Learned systems components" = { S1 = "H", S2 = "T", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "T", S18 = "H", S19 = "H", S20 = "T" }
+"Racing the beam" = { S1 = "H", S2 = "T", S3 = "T", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "T", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"LLM writes HLS or Verilog" = { S1 = "T", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Partial evaluation and whole-program specialization" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "?", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Trust the optimizing compiler" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Hand-written assembly for the hot path" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Intrinsics as half-assembly" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Portable SIMD notation" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "T", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"GPU kernel languages" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Assembly-emitting generator scripts" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "T", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Expression-template codegen" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Measure-inspect-tweak loop" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Multi-level IR dialect stacks" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "T", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"New systems languages" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Learned throughput models" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"LLMs trained on performance-improving edits" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "T", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Agentic coding CLI in the repo" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Local open-weight code models in the loop" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"AI-assisted translation and lifting" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Optimal sorting networks by SAT" = { S1 = "H", S2 = "H", S3 = "T", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Evolved hardware exploiting physics" = { S1 = "T", S2 = "T", S3 = "H", S4 = "T", S5 = "H", S6 = "T", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"LLM emits raw machine-code bytes" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Code golf and golfing languages" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "T", S9 = "T", S10 = "H", S11 = "H", S12 = "T", S13 = "T", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Teensy ELF and boot-sector minimalism" = { S1 = "H", S2 = "H", S3 = "T", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "T", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Shader golf" = { S1 = "H", S2 = "T", S3 = "T", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "T", S9 = "T", S10 = "H", S11 = "H", S12 = "T", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Bytebeat" = { S1 = "H", S2 = "T", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "T", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Fantasy-console token budgets" = { S1 = "T", S2 = "T", S3 = "T", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "T", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Zachtronics assembly games" = { S1 = "T", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "T", S9 = "T", S10 = "H", S11 = "H", S12 = "T", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "T", S20 = "H" }
+"Core War evolvers" = { S1 = "T", S2 = "T", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "T", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Gate-up curricula" = { S1 = "T", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "?", S7 = "H", S8 = "T", S9 = "T", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "T", S20 = "H" }
+"qhasm portable assembly" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "T", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Singeli SIMD metaprogramming" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "T", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"APL K Whitney terse code" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "T", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "T", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"colorForth and GA144 co-design" = { S1 = "T", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "T", S8 = "T", S9 = "T", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"GOAL Lisp with inline vector assembly" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Mov-only and weird-machine compilation" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Optimizing Brainfuck compilers" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Bitslicing" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "?", S18 = "H", S19 = "H", S20 = "H" }
+"Undocumented GPU ISA hacking" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Microcode tinkering" = { S1 = "T", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Community speedrun leaderboards" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "T", S10 = "H", S11 = "H", S12 = "T", S13 = "H", S14 = "H", S15 = "H", S16 = "T", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Bootstrapping from a hex seed" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "T", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"One-person whole systems" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "T", S9 = "T", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Minimal hacker ML compiler" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "T", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "T", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Copy-and-patch stencils" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "T", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Top-down microarchitecture analysis" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Static throughput simulators as oracle" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Hardware construction languages" = { S1 = "T", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "T", S10 = "H", S11 = "T", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"PPA design-space closure loops" = { S1 = "T", S2 = "H", S3 = "T", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "T", S19 = "H", S20 = "H" }
+"Formal equivalence checking across levels" = { S1 = "T", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Golden-model co-simulation" = { S1 = "T", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Model-based design autocoding" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "T", S9 = "H", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Bit-true fixed-point conversion" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "?", S18 = "H", S19 = "H", S20 = "H" }
+"Linear assembly with VLIW optimizer" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Vendor-tuned primitive libraries" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Frame-budget instrumentation" = { S1 = "H", S2 = "H", S3 = "T", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "T", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Data-centric query compilation" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "T", S6 = "H", S7 = "T", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Vectorized interpretation" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "T", S14 = "H", S15 = "H", S16 = "H", S17 = "?", S18 = "H", S19 = "H", S20 = "H" }
+"Kernel-bypass busy-poll hot path" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "T", S9 = "T", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Wire-to-wire measurement and replay" = { S1 = "H", S2 = "H", S3 = "T", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "T", S9 = "H", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"FPGA tick-to-trade pipelines" = { S1 = "T", S2 = "H", S3 = "T", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "T", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Knitting-chart assembly" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Law-driven development" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "T", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"One-token-per-instruction codebook" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Recipe not codebase" = { S1 = "H", S2 = "H", S3 = "T", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "T", S9 = "H", S10 = "T", S11 = "T", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "T", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Effect-ledger syntax" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Oracle first kernel second" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Change the execution contract" = { S1 = "H", S2 = "T", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Run the prompt" = { S1 = "H", S2 = "T", S3 = "H", S4 = "H", S5 = "T", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "T", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Lens store" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Propose-and-prove sequences" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Plural-mind role table" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "T", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Strike where incumbent kernels are young" = { S1 = "H", S2 = "T", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "T", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "?", S18 = "H", S19 = "H", S20 = "H" }
+"Line as a set of encodings" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Edit the compiler's output" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Boring edges alien middle with reproduce" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "T", S11 = "H", S12 = "T", S13 = "H", S14 = "T", S15 = "H", S16 = "T", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Hosted canonical builder" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Divide-and-conquer auto-parallelism" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "T", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Twin-first loop" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "T", S11 = "T", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "T", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Assertion ledger" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "T", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Spec-derived namespaced syntax" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "T", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Weight surgery as optimization" = { S1 = "H", S2 = "T", S3 = "H", S4 = "T", S5 = "H", S6 = "T", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "T", S18 = "H", S19 = "H", S20 = "H" }
+"Human-held semantics AI-written compiler" = { S1 = "H", S2 = "H", S3 = "T", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "T", S11 = "T", S12 = "H", S13 = "H", S14 = "T", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Three diffs read the judge" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "T", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Line-local error-correcting syntax" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Cross-ISA bit-identical numerics" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "T", S11 = "T", S12 = "H", S13 = "T", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"AI writes the generator" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Self-rewriting binary" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Fixture-model ladder" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Spec-in-prompt tiny ISA" = { S1 = "T", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Class-killing ratchet" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "T", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 fish-water-flip: The Hymn Loop" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "T", S14 = "H", S15 = "T", S16 = "H", S17 = "T", S18 = "H", S19 = "H", S20 = "H" }
+"r1 fish-water-flip: Tag-Bit Superblocks (the branch predictor is the specializer)" = { S1 = "H", S2 = "T", S3 = "H", S4 = "H", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "T", S14 = "H", S15 = "?", S16 = "H", S17 = "T", S18 = "H", S19 = "H", S20 = "H" }
+"r1 fish-water-flip: Format Descriptors, Not Kernels" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "T", S14 = "T", S15 = "?", S16 = "H", S17 = "T", S18 = "H", S19 = "H", S20 = "T" }
+"r1 fish-water-flip: The Shape-Blind Lint" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "T", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 fish-water-flip: Specialization Sunset" = { S1 = "H", S2 = "H", S3 = "?", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "T", S14 = "H", S15 = "H", S16 = "T", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 fish-water-flip: Bit-Plane Squint" = { S1 = "H", S2 = "T", S3 = "H", S4 = "H", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "T", S18 = "H", S19 = "H", S20 = "H" }
+"r1 fish-water-flip: Session-Grown Kernel" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "T", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 fish-water-flip: Tide Layout" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "T", S18 = "H", S19 = "H", S20 = "H" }
+"r1 fish-water-flip: Kernel Quartet" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 fish-water-flip: Canvas Is the Schedule" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 fish-water-flip: The Kernel Layer" = { S1 = "H", S2 = "H", S3 = "H", S4 = "?", S5 = "H", S6 = "T", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "T" }
+"r1 fish-water-flip: Whiteboard Repo" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "?", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 fish-water-flip: DRAM Zoning Map" = { S1 = "H", S2 = "H", S3 = "H", S4 = "?", S5 = "H", S6 = "T", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "T", S14 = "H", S15 = "T", S16 = "H", S17 = "T", S18 = "H", S19 = "H", S20 = "H" }
+"r1 fish-water-flip: Superblock Market" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "T", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "T", S11 = "T", S12 = "H", S13 = "T", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "?", S19 = "H", S20 = "H" }
+"r1 fish-water-flip: The Knob Vector" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "?", S13 = "T", S14 = "H", S15 = "T", S16 = "H", S17 = "T", S18 = "H", S19 = "H", S20 = "H" }
+"r1 fish-water-flip: Rosetta Bytes" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "T", S12 = "H", S13 = "T", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 fish-water-flip: Shared-Memory Score" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "T", S6 = "T", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "?", S13 = "H", S14 = "H", S15 = "?", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 fish-water-flip: Conversation Fingerprint Bitmap" = { S1 = "H", S2 = "T", S3 = "H", S4 = "H", S5 = "T", S6 = "T", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "T", S18 = "H", S19 = "H", S20 = "T" }
+"r1 fish-water-flip: The Living Plant" = { S1 = "H", S2 = "H", S3 = "H", S4 = "?", S5 = "T", S6 = "T", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 empty-cell: Hollow Kernel Derby" = { S1 = "H", S2 = "H", S3 = "?", S4 = "T", S5 = "H", S6 = "H", S7 = "T", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 empty-cell: Stopwatch Autocomplete" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "T", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 empty-cell: Reference Derby" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "T", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 empty-cell: Fanless Soak Tournament" = { S1 = "H", S2 = "H", S3 = "T", S4 = "T", S5 = "H", S6 = "H", S7 = "T", S8 = "T", S9 = "H", S10 = "?", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "?", S16 = "H", S17 = "H", S18 = "T", S19 = "H", S20 = "H" }
+"r1 empty-cell: Honest Forecast Breeding" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "T", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 empty-cell: Histogram-First Casting" = { S1 = "H", S2 = "H", S3 = "T", S4 = "T", S5 = "H", S6 = "H", S7 = "T", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 empty-cell: Wanted Poster Profile" = { S1 = "H", S2 = "H", S3 = "T", S4 = "T", S5 = "H", S6 = "T", S7 = "T", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 empty-cell: Fog-Bounded Approximation" = { S1 = "H", S2 = "T", S3 = "T", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "T", S11 = "T", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "?", S18 = "H", S19 = "H", S20 = "H" }
+"r1 empty-cell: Amnesia ECC" = { S1 = "H", S2 = "T", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 empty-cell: Contraction Watchdog" = { S1 = "H", S2 = "T", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 empty-cell: Chip-Bound Weights" = { S1 = "H", S2 = "T", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "T", S18 = "H", S19 = "H", S20 = "H" }
+"r1 empty-cell: Argmax Quorum" = { S1 = "H", S2 = "T", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "T", S11 = "T", S12 = "?", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 empty-cell: Declared Underflow" = { S1 = "H", S2 = "T", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "T", S11 = "T", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 empty-cell: Head Lottery Audit" = { S1 = "H", S2 = "T", S3 = "H", S4 = "H", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "T", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 empty-cell: Canonized Bug" = { S1 = "H", S2 = "T", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "T", S11 = "T", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 empty-cell: m1n1 Session-as-Source" = { S1 = "T", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "T", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "T", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 empty-cell: Wish-ISA Ledger" = { S1 = "T", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "T", S12 = "H", S13 = "H", S14 = "T", S15 = "T", S16 = "T", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 empty-cell: Δ-ISA Phylogeny" = { S1 = "T", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "T", S11 = "T", S12 = "H", S13 = "H", S14 = "T", S15 = "T", S16 = "T", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 empty-cell: Deserved Machine" = { S1 = "T", S2 = "H", S3 = "T", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "T", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 empty-cell: Expiring Reasons" = { S1 = "T", S2 = "H", S3 = "H", S4 = "H", S5 = "?", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "T", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 empty-cell: Cited Silicon" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "T", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 empty-cell: Cell-Grid Staircase" = { S1 = "T", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "T", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 empty-cell: Shape Census" = { S1 = "T", S2 = "H", S3 = "T", S4 = "T", S5 = "H", S6 = "H", S7 = "T", S8 = "T", S9 = "H", S10 = "H", S11 = "T", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "T", S17 = "?", S18 = "T", S19 = "H", S20 = "H" }
+"r1 empty-cell: Fog Breeding" = { S1 = "H", S2 = "T", S3 = "T", S4 = "T", S5 = "H", S6 = "H", S7 = "T", S8 = "H", S9 = "H", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "T", S18 = "H", S19 = "H", S20 = "H" }
+"r1 distant-organ: Pilot Boards at the Fairway Buoy" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "T", S12 = "T", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "?", S19 = "H", S20 = "H" }
+"r1 distant-organ: Figured-Bass Realization" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "T", S7 = "T", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 distant-organ: Staggered Breathing" = { S1 = "H", S2 = "H", S3 = "T", S4 = "H", S5 = "H", S6 = "T", S7 = "T", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 distant-organ: Generalization Legend" = { S1 = "H", S2 = "T", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "T", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "T", S18 = "H", S19 = "H", S20 = "H" }
+"r1 distant-organ: Hive Inspection" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "?", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 distant-organ: Foulbrood Order" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "T", S11 = "H", S12 = "T", S13 = "H", S14 = "H", S15 = "T", S16 = "T", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 distant-organ: Bee-Space Frames" = { S1 = "H", S2 = "H", S3 = "H", S4 = "?", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "?", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 distant-organ: Justified to the Measure" = { S1 = "H", S2 = "H", S3 = "T", S4 = "H", S5 = "H", S6 = "T", S7 = "T", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 distant-organ: Imposition Sheet" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "T", S13 = "H", S14 = "T", S15 = "T", S16 = "H", S17 = "T", S18 = "H", S19 = "H", S20 = "H" }
+"r1 distant-organ: Grade Rules over the Size Chart" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "?", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "?", S18 = "H", S19 = "H", S20 = "H" }
+"r1 distant-organ: Seam Allowance" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "T", S12 = "H", S13 = "H", S14 = "H", S15 = "?", S16 = "H", S17 = "H", S18 = "T", S19 = "H", S20 = "H" }
+"r1 distant-organ: Plain Bob on the Accumulators" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "T", S13 = "H", S14 = "T", S15 = "T", S16 = "?", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 distant-organ: Shed and Pen" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 distant-organ: The Feed Partner" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "T", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 distant-organ: Cuvée of Cores" = { S1 = "H", S2 = "H", S3 = "T", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "T", S19 = "H", S20 = "H" }
+"r1 distant-organ: Paceline" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "T", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "T", S19 = "H", S20 = "H" }
+"r1 distant-organ: Well-Tempered Accumulation" = { S1 = "H", S2 = "T", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "T", S11 = "T", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 distant-organ: Starter Share" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "T", S12 = "T", S13 = "H", S14 = "H", S15 = "T", S16 = "T", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 distant-organ: Registrant at the Console" = { S1 = "H", S2 = "?", S3 = "H", S4 = "H", S5 = "T", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "?", S14 = "H", S15 = "?", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 distant-organ: Polder Board" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "T", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "?", S18 = "H", S19 = "H", S20 = "H" }
+"r1 distant-organ: Draft and Floats" = { S1 = "H", S2 = "H", S3 = "T", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "H", S9 = "?", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "?", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 distant-organ: Hollow Square" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "T", S13 = "H", S14 = "T", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 distant-organ: Mason's Marks" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "T", S13 = "H", S14 = "H", S15 = "T", S16 = "T", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 distant-organ: Prompt Book" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "?", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 wrong-medium: Truth of the Touch" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "H", S9 = "T", S10 = "?", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "T", S17 = "H", S18 = "H", S19 = "T", S20 = "H" }
+"r1 wrong-medium: Sixteen-Tablet Band" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 wrong-medium: The Rejection Rack" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "H", S9 = "T", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 wrong-medium: Perennial Border" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "T", S6 = "?", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 wrong-medium: Four-Field Rotation" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 wrong-medium: Calling the Tip" = { S1 = "H", S2 = "H", S3 = "T", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "T", S20 = "H" }
+"r1 wrong-medium: Total (the board game)" = { S1 = "H", S2 = "H", S3 = "T", S4 = "T", S5 = "H", S6 = "T", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "T", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 wrong-medium: Two Eyes" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "H", S9 = "T", S10 = "T", S11 = "H", S12 = "T", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 wrong-medium: Cadence Rule" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "T", S20 = "H" }
+"r1 wrong-medium: Juggling the Loads" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "T", S20 = "H" }
+"r1 wrong-medium: Watertight Window" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 wrong-medium: Polarizer Stack" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "T", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 wrong-medium: Acequia" = { S1 = "H", S2 = "?", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 wrong-medium: Flat-Fold Proof" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "H", S9 = "H", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 wrong-medium: Patience With Every Deal" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 wrong-medium: Sand Mandala Loader" = { S1 = "H", S2 = "T", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "T" }
+"r1 wrong-medium: Labanotation Score" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "T", S20 = "H" }
+"r1 wrong-medium: Bell for the Page" = { S1 = "H", S2 = "H", S3 = "?", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 wrong-medium: Plainsong Runtime" = { S1 = "T", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "?", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "T", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "T", S20 = "H" }
+"r1 rorys-six: Grammar Fitted to the Drafter" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 rorys-six: Tab-to-Mismatch" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 rorys-six: Boredom Gradient" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "?", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 rorys-six: Sourdough Model" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "T", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 rorys-six: Strike-Through Review" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 rorys-six: Explain-or-Delete" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "?", S13 = "H", S14 = "H", S15 = "H", S16 = "T", S17 = "H", S18 = "H", S19 = "T", S20 = "H" }
+"r1 rorys-six: Slowness Hunter" = { S1 = "H", S2 = "H", S3 = "T", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "T", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 rorys-six: Glance Reward" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 rorys-six: Kernel Tamagotchi" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 rorys-six: The One-Year Kernel" = { S1 = "H", S2 = "H", S3 = "T", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "T", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 rorys-six: One Cycle and Done" = { S1 = "H", S2 = "H", S3 = "T", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 rorys-six: Eval Bar" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 rorys-six: Certified Sloppiness" = { S1 = "H", S2 = "T", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "T", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 rorys-six: Lemma Bounty Board" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "T", S11 = "H", S12 = "T", S13 = "H", S14 = "H", S15 = "H", S16 = "T", S17 = "H", S18 = "H", S19 = "T", S20 = "H" }
+"r1 rorys-six: Proof Golf" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 rorys-six: Underwritten Assembly" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "T", S11 = "H", S12 = "T", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 rorys-six: Speculative Kernels" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 rorys-six: Unproven-Instruction License" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "T", S11 = "H", S12 = "T", S13 = "H", S14 = "H", S15 = "H", S16 = "T", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 rorys-six: Prefix-Merge Review" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"r1 rorys-six: The Verifier Drafts Itself" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"ABFT checksum-carrying kernels" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "T", S17 = "T", S18 = "H", S19 = "H", S20 = "H" }
+"N-version programming and TMR voting" = { S1 = "?", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "T", S11 = "H", S12 = "T", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Compiler-inserted instruction duplication" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"DIVA checker core" = { S1 = "T", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "T", S9 = "H", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Program checkers and self-correctors" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "H", S9 = "H", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "T", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Certifying algorithms with witnesses" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "H", S9 = "H", S10 = "T", S11 = "H", S12 = "T", S13 = "H", S14 = "H", S15 = "H", S16 = "T", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Rely and Chisel reliability specs" = { S1 = "H", S2 = "T", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "H", S9 = "H", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "T", S17 = "H", S18 = "T", S19 = "H", S20 = "H" }
+"EnerJ approximate types" = { S1 = "H", S2 = "T", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "T", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "?", S18 = "T", S19 = "H", S20 = "H" }
+"ACCEPT approximate compiler" = { S1 = "H", S2 = "T", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Loop perforation" = { S1 = "H", S2 = "T", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Runtime approximation knobs" = { S1 = "H", S2 = "T", S3 = "T", S4 = "T", S5 = "T", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "T", S14 = "H", S15 = "H", S16 = "H", S17 = "T", S18 = "T", S19 = "H", S20 = "H" }
+"Parrot transformation to neural accelerator" = { S1 = "T", S2 = "T", S3 = "H", S4 = "T", S5 = "H", S6 = "T", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "T", S18 = "T", S19 = "H", S20 = "H" }
+"Razor timing speculation" = { S1 = "T", S2 = "H", S3 = "H", S4 = "H", S5 = "T", S6 = "H", S7 = "T", S8 = "T", S9 = "H", S10 = "T", S11 = "T", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "T", S18 = "T", S19 = "H", S20 = "H" }
+"Flikker critical-data partitioning" = { S1 = "T", S2 = "T", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "T", S18 = "T", S19 = "H", S20 = "H" }
+"Race-tolerant lock-free updates" = { S1 = "H", S2 = "T", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Mixed-precision iterative refinement" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Precision tuning by search" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "T", S18 = "H", S19 = "H", S20 = "H" }
+"Static roundoff-bound analysis" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "T", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Stochastic arithmetic validation" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Compensated arithmetic" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Reproducible binned summation" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "H", S9 = "H", S10 = "T", S11 = "T", S12 = "H", S13 = "T", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Correctly rounded libm synthesis" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "H", S9 = "H", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"ULP-tiered math built-ins" = { S1 = "H", S2 = "?", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "T", S12 = "T", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Floating-point environment control" = { S1 = "H", S2 = "?", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "?", S18 = "H", S19 = "H", S20 = "H" }
+"Normative bit-exact basic operators" = { S1 = "T", S2 = "H", S3 = "T", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "T", S9 = "H", S10 = "T", S11 = "T", S12 = "T", S13 = "H", S14 = "T", S15 = "H", S16 = "T", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Statistical IDCT accuracy conformance" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "T", S12 = "T", S13 = "H", S14 = "H", S15 = "H", S16 = "T", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Conformance bitstream suites" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "T", S12 = "T", S13 = "H", S14 = "H", S15 = "H", S16 = "T", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Stochastic rounding" = { S1 = "H", S2 = "T", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Posits with quire" = { S1 = "T", S2 = "T", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "T", S18 = "H", S19 = "H", S20 = "H" }
+"Mercurial-core fleet screening" = { S1 = "T", S2 = "H", S3 = "H", S4 = "T", S5 = "T", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "T", S11 = "T", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "T", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Lookahead Jacobi decoding" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "T", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Token-tree verification with feature-level drafter" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "T", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Self-speculative layer skipping" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "?", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Calibrated per-token early exit" = { S1 = "H", S2 = "T", S3 = "H", S4 = "H", S5 = "T", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Diffusion language model decoding" = { S1 = "H", S2 = "T", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "T", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Model cascades and query routing" = { S1 = "H", S2 = "T", S3 = "T", S4 = "T", S5 = "T", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Asymmetric KV-cache quantization" = { S1 = "H", S2 = "T", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "T", S18 = "H", S19 = "H", S20 = "H" }
+"Attention-mass KV eviction and sinks" = { S1 = "H", S2 = "T", S3 = "T", S4 = "H", S5 = "T", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "T", S18 = "H", S19 = "H", S20 = "H" }
+"Top-k screening for attention and vocabulary" = { S1 = "H", S2 = "T", S3 = "H", S4 = "H", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "?", S16 = "H", S17 = "T", S18 = "H", S19 = "H", S20 = "H" }
+"Paged and prefix-shared KV memory" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "T", S6 = "H", S7 = "T", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "T", S18 = "H", S19 = "H", S20 = "H" }
+"Prefill-decode disaggregation" = { S1 = "T", S2 = "H", S3 = "T", S4 = "H", S5 = "T", S6 = "H", S7 = "T", S8 = "T", S9 = "H", S10 = "H", S11 = "T", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "T", S19 = "H", S20 = "H" }
+"Latent KV with matrix absorption" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "T", S18 = "H", S19 = "H", S20 = "H" }
+"Lookup-table low-bit GEMM" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "H", S9 = "H", S10 = "H", S11 = "T", S12 = "H", S13 = "T", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "T", S19 = "H", S20 = "H" }
+"Equivalence transforms before quantization" = { S1 = "H", S2 = "T", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "T", S18 = "H", S19 = "H", S20 = "H" }
+"Codebook and trellis weights decoded in-kernel" = { S1 = "H", S2 = "T", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "T", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "T", S18 = "H", S19 = "H", S20 = "H" }
+"Kernel-cost-aware quantization co-design" = { S1 = "H", S2 = "T", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "T", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "?", S18 = "H", S19 = "H", S20 = "H" }
+"Microscaling block formats co-designed with silicon" = { S1 = "T", S2 = "T", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "T", S9 = "H", S10 = "H", S11 = "T", S12 = "T", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "T", S18 = "T", S19 = "H", S20 = "H" }
+"LP-planned offloading" = { S1 = "H", S2 = "H", S3 = "T", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "T", S18 = "H", S19 = "H", S20 = "H" }
+"Flash-resident weights with bundled layout" = { S1 = "H", S2 = "T", S3 = "T", S4 = "H", S5 = "T", S6 = "H", S7 = "T", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "T", S18 = "H", S19 = "H", S20 = "H" }
+"Whole-model megakernel" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "T", S9 = "T", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Tensor-program superoptimizer with probabilistic equivalence" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "T", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Polynomial exp on FMA pipes" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"RL-trained kernel writer" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Compiled grammar masks with jump-forward" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "T", S18 = "H", S19 = "H", S20 = "H" }
+"Zero-knowledge proof of inference" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "T", S9 = "H", S10 = "T", S11 = "H", S12 = "T", S13 = "H", S14 = "H", S15 = "H", S16 = "T", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Optimistic fraud-proof inference" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "T", S11 = "T", S12 = "T", S13 = "H", S14 = "H", S15 = "H", S16 = "T", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Sparse-quantized CPU encoder runtime" = { S1 = "H", S2 = "T", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "T", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "T", S18 = "H", S19 = "H", S20 = "H" }
+"Static embedding distillation" = { S1 = "H", S2 = "T", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "T", S18 = "H", S19 = "H", S20 = "H" }
+"Compiler-scheduled deterministic accelerator" = { S1 = "T", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "T", S9 = "H", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"Model hardwired into silicon" = { S1 = "T", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "T", S8 = "T", S9 = "H", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "T", S18 = "T", S19 = "H", S20 = "H" }
+
+[glimpses]
+"role-reversal: Reader-Worn Archive" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "T", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "T", S14 = "H", S15 = "H", S16 = "H", S17 = "T", S18 = "H", S19 = "H", S20 = "H" }
+"role-reversal: Blocks That Write Themselves" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "T" }
+"role-reversal: Found Decoder" = { S1 = "H", S2 = "T", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "T", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "T", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "T", S20 = "H" }
+"role-reversal: Downhill from memcpy" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "T", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"role-reversal: Bulls and Cows Against the Champion" = { S1 = "H", S2 = "H", S3 = "T", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "T", S17 = "H", S18 = "H", S19 = "T", S20 = "H" }
+"role-reversal: Surprise Sieve" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "T", S20 = "H" }
+"role-reversal: Parse Bee" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "T", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "T", S18 = "H", S19 = "T", S20 = "H" }
+"role-reversal: Pencil Decode" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "T", S20 = "H" }
+"role-reversal: Copy-Typist's Gate" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "T", S20 = "H" }
+"role-reversal: Testimony-Only Author" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"role-reversal: Committer: thermalmonitord" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "T", S17 = "T", S18 = "T", S19 = "H", S20 = "H" }
+"role-reversal: The Dictionary Brings Its Own Loop" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "T" }
+"role-reversal: The Constants Desk" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "T", S18 = "H", S19 = "T", S20 = "H" }
+"role-reversal: Paged Mutator" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "T", S20 = "H" }
+"role-reversal: Human Drafter" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "T", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "T", S20 = "H" }
+"role-reversal: Human Assembler Desk" = { S1 = "H", S2 = "H", S3 = "T", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "H", S9 = "T", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "T", S20 = "H" }
+"role-reversal: Hardware-Named Mnemonics" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "T", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"role-reversal: Work Orders from the Model" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "T", S20 = "H" }
+"role-reversal: Cost Portrait" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"zoom: Rumor of a Faster Neighbor" = { S1 = "H", S2 = "H", S3 = "T", S4 = "T", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "T", S12 = "T", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"zoom: Moon Lap" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "T", S12 = "T", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"zoom: Hand-Me-Down Forecast" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "T", S12 = "T", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"zoom: Last Rites Bench" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "T", S11 = "T", S12 = "T", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"zoom: Sortition Bench" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "T", S12 = "T", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "T", S19 = "T", S20 = "H" }
+"zoom: Call-In Bench" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "T", S12 = "T", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"zoom: Bezel Stickers" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "T", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "T", S12 = "T", S13 = "H", S14 = "H", S15 = "T", S16 = "T", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"zoom: Bucket Brigade Filter" = { S1 = "T", S2 = "H", S3 = "T", S4 = "T", S5 = "H", S6 = "H", S7 = "T", S8 = "T", S9 = "H", S10 = "H", S11 = "T", S12 = "T", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"zoom: Dialect Builds" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "T", S12 = "T", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"zoom: Bell-Schedule Compiler" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "T", S12 = "T", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "T", S19 = "T", S20 = "H" }
+"zoom: Slowest-Seat Veto" = { S1 = "H", S2 = "H", S3 = "T", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "T", S12 = "T", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"zoom: Recess Chaos Bench" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "T", S11 = "T", S12 = "T", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "T", S19 = "T", S20 = "H" }
+"zoom: Laundromat Hotspot" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "T", S12 = "T", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"zoom: Cross-Family Phrasebook" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "T", S12 = "T", S13 = "T", S14 = "T", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"zoom: Serial-Number Draft" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "T", S12 = "T", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"zoom: Sister-City Kernels" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "T", S12 = "T", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"zoom: Opcode Allotments" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "T", S12 = "T", S13 = "T", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"wide-field: Open Kitchen Kernels" = { S1 = "H", S2 = "T", S3 = "H", S4 = "T", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "T", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"wide-field: Pinch Means No" = { S1 = "H", S2 = "T", S3 = "H", S4 = "T", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"wide-field: Find-Time Downscaler" = { S1 = "H", S2 = "T", S3 = "H", S4 = "T", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"wide-field: What-Count" = { S1 = "H", S2 = "T", S3 = "H", S4 = "T", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"wide-field: Kernel Film Stocks" = { S1 = "H", S2 = "T", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"wide-field: Sitter's Kernel" = { S1 = "H", S2 = "T", S3 = "H", S4 = "T", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "T", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"wide-field: Artist's Resampling Rider" = { S1 = "H", S2 = "T", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "T", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"wide-field: Audience Clause" = { S1 = "H", S2 = "T", S3 = "T", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"wide-field: Hours-on-the-Line Assembly" = { S1 = "H", S2 = "T", S3 = "H", S4 = "T", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "T", S15 = "T", S16 = "T", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"wide-field: Grievance Book" = { S1 = "H", S2 = "T", S3 = "H", S4 = "H", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "T", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"wide-field: Kernel Diet" = { S1 = "H", S2 = "T", S3 = "H", S4 = "T", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"wide-field: Literacy Ratchet" = { S1 = "H", S2 = "T", S3 = "H", S4 = "T", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "T", S20 = "H" }
+"wide-field: Seedling Tier" = { S1 = "H", S2 = "T", S3 = "H", S4 = "T", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"wide-field: Same-Ears Succession" = { S1 = "H", S2 = "T", S3 = "H", S4 = "T", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "T", S13 = "H", S14 = "H", S15 = "T", S16 = "T", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"wide-field: Squint Scaler" = { S1 = "H", S2 = "T", S3 = "H", S4 = "T", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"wide-field: Landing Number" = { S1 = "H", S2 = "T", S3 = "H", S4 = "T", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "T", S19 = "H", S20 = "H" }
+"wide-field: Encore Compiler" = { S1 = "H", S2 = "T", S3 = "H", S4 = "T", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "T", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"wide-field: Deck B Is Being Written" = { S1 = "H", S2 = "T", S3 = "H", S4 = "T", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H", S14 = "H", S15 = "T", S16 = "H", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"wide-field: Patina Exchange" = { S1 = "H", S2 = "T", S3 = "H", S4 = "T", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "T", S13 = "H", S14 = "H", S15 = "T", S16 = "T", S17 = "H", S18 = "H", S19 = "H", S20 = "H" }
+"wide-field: Zero-Instruction Day" = { S1 = "H", S2 = "T", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "T", S13 = "H", S14 = "H", S15 = "H", S16 = "H", S17 = "H", S18 = "H", S19 = "T", S20 = "H" }
