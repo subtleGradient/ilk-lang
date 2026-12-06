@@ -1,0 +1,11 @@
+script: Nuclear Geometry/trefoil_03_part2_fewbody_quantum_a1_to_a5.py
+upstream_rev: cb149d3
+sha256: 6cdebff4e825d0caae28c0acb7830b6dbe7b209b3e99e884c962ec2b550fdd6a
+host: cake (Darwin arm64)
+cpu: Apple M4
+python: 3.14.10 numpy 2.5.4 scipy 1.18.1
+started_utc: 2026-12-06T20:44:27Z
+wall_seconds: 10
+exit_code: 0
+stdout_lines: 18
+stderr_lines: 0

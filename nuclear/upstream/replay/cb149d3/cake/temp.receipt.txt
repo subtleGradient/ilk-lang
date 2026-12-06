@@ -1,0 +1,13 @@
+script: Nuclear Geometry/temp.py
+upstream_rev: cb149d3
+sha256: 8fdf34e971ee3151139426e2ce968d6afd85c7cf516a72f19fda614f8936fa29
+modified: cut at line 2477 (pasted console log removed)
+sha256_run: d188b7802d49ffe7dfcb86e4117bad042cf7500b187ccc6b53aef837e7d88964
+host: cake (Darwin arm64)
+cpu: Apple M4
+python: 3.14.10 numpy 2.5.4 scipy 1.18.1
+started_utc: 2026-12-06T21:17:32Z
+wall_seconds: 1410
+exit_code: 1
+stdout_lines: 3
+stderr_lines: 8

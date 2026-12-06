@@ -1,0 +1,11 @@
+script: Nuclear Geometry/trefoil_01_part1_hadron_and_static_suite.py
+upstream_rev: cb149d3
+sha256: d5a0761088abe17581c13d42398a50de2557b8405518cef5bf5ed27525474062
+host: cake (Darwin arm64)
+cpu: Apple M4
+python: 3.14.10 numpy 2.5.4 scipy 1.18.1
+started_utc: 2026-12-06T20:43:08Z
+wall_seconds: 65
+exit_code: 0
+stdout_lines: 293
+stderr_lines: 0
