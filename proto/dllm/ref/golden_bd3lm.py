@@ -42,6 +42,12 @@ TOPK = 16
 BS = spec.BD3LM_BLOCK
 GEN = dict(max_new_tokens=128, steps=128, block_size=BS)
 MODES = ("incremental", "readme", "none")
+# BD3LM-only prompts beside the MDLM golden ones: a short chat answer that ends in <|im_end|> inside a block (the
+# README's early stop), and a plain completion wrapped in the chat template (the oracle lane's workaround)
+EXTRA = [
+    ("chat-short", "chat", "What is the capital of France? Answer with one word.", True),
+    ("chat-wrap", "chat", "Continue this text with two more sentences: " + golden.PROMPTS[0][2], True),
+]
 
 
 def bits(row) -> str:
@@ -186,7 +192,7 @@ def build_gens(w, tok, resume=False):
     with open(G / "generations.jsonl", "w") as f, open(G / "traces.jsonl", "w") as ft:
         f.writelines(l + "\n" for l in keep)
         ft.writelines(l + "\n" for l in keep_tr)
-        for gid, kind, text, chat in golden.PROMPTS:
+        for gid, kind, text, chat in golden.PROMPTS + EXTRA:
             if gid not in done:
                 run_gen(w, tok, gid, kind, text, chat, f, ft)
 
