@@ -2957,19 +2957,23 @@
   },
   "dllm:denoise/c99@linux-aarch64": {
    "status": "pass",
-   "hash": "041eac6f2f95179d",
-   "cases": 28,
-   "worst_excess": -0.0009168096814230467,
+   "hash": "a9b8e8af3c251fdd",
+   "cases": 63,
+   "worst_excess": -0.000872087639477769,
    "evidence": [
     "golden 8: rows.jsonl, L 32 to 1024, 1 to 64 masks (tail, middle, scattered) · tol abs 1e-3, rel 0",
     "golden-poisoned 8: the same rows, with the whole arena set to NaN before every call · tol abs 1e-3, rel 0",
-    "pairs 12: every ordered pair of the rows with L ≤ 128 on one handle (the second checked) · tol abs 1e-3, rel 0"
+    "pairs 12: every ordered pair of the rows with L ≤ 128 on one handle (the second checked) · tol abs 1e-3, rel 0",
+    "golden-bd3lm 5: bd3lm/steps.jsonl, one block step after a prefix (BD3LM weights; prompt ending mid-block, second block, mid-block state, aligned, block 8), kv_cache on · tol abs 1e-3, rel 0",
+    "golden-bd3lm-nocache 5: the same steps with kv_cache off (the whole row, the prefix cut from the block) · tol abs 1e-3, rel 0",
+    "golden-bd3lm-poisoned 5: the same steps, kv_cache on, the arena NaN and the cache emptied before every call · tol abs 1e-3, rel 0",
+    "pairs-bd3lm 20: every ordered pair of the steps on one handle, kv_cache on (the second checked: the cache must notice the prefix changed) · tol abs 1e-3, rel 0"
    ],
    "fails": [],
-   "checked": "2026-12-06 05:13",
+   "checked": "2026-12-06 07:29",
    "toolchain": "d26d86b18443",
    "units": {
-    "linux-aarch64": "17106527eca1370e"
+    "linux-aarch64": "51fa2694f87430c1"
    }
   },
   "dllm:generate/c99@linux-aarch64": {
@@ -4139,6 +4143,19 @@
    "unit": "17106527eca1370e",
    "platform": "linux-aarch64",
    "toolchain": "d26d86b18443"
+  },
+  {
+   "at": "2026-12-06 07:29:28",
+   "cmd": "check",
+   "package": "dllm",
+   "only": [
+    "denoise"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-06 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "51fa2694f87430c1",
+   "platform": "linux-aarch64",
+   "toolchain": "d26d86b18443"
   }
  ],
  "bud": {
@@ -4665,7 +4682,7 @@
   },
   "dllm": {
    "package": "dllm.ilk",
-   "spec_sha256": "73bd0aa705b05daf",
+   "spec_sha256": "6b32a6f83645818f",
    "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-06 · no sampling seed (interactive)",
    "ratified": "no (\\in, \\law, \\ev, \\cap and the tie rule for generations await the intent holder)"
   }
