@@ -1,0 +1,66 @@
+<!-- openai/gpt-6.2-astra#high · synthesize · ses_db2a08b2affe2KFC5jH2CukTkn · 74 s -->
+
+**Freeze six observables; expand the contract, not the prediction claim.** Schedule six fixed-formula outputs across three atomic cells. Neutral ⁴He first ionization is the only cell ready for comparison with an experimental target, and that comparison is already exposed. Keep two nuclear charge radii conditional and one natural half-life unsupported. No new physical residual was computed to choose this roster.
+
+H-A6’s 4- and 12-gas formulas both missed 1 GHz. Clean D transfer still needs an adjustment excluding the measured H–D shift and its descendants; adding that shift to H does not create a second observation. The [M03 stdout](../../../../nuclear/upstream/replay/cb149d3/cake/trefoil_03_part2_fewbody_quantum_a1_to_a5.out) prints ³H, ³He and ⁴He energies and radii beside comparators. All are development evidence.
+
+### Coverage matrix
+
+Use only `verified` entries from [`63bcc0c:nuclear/data/refs.toml`](../../../../nuclear/data/refs.toml). Verification establishes what the source reports, not independence.
+
+| Cells | Observable and grader reference | Acceptance and reopening |
+|---|---|---|
+| ³He⁺ and ⁴He⁺, separately | Positive field-free rest-frame \(1S_{1/2}\to2S_{1/2}\) interval divided by \(h\), Hz; source hyperfine centroid for ³He⁺, not a single component or the laser frequency. `he3plus.1s2s`, `he4plus.1s2s`: Yerokhin et al. (2019), Table VIII, **theory only**. | Compare formulas to theory at the inherited 1 GHz tolerance. Account for the H-derived Rydberg scale excluded from the published errors. Empirical accuracy is not applicable until a pinned independent absolute measurement has matching reduction and uncertainty. A measured isotope difference would open one different cell. |
+| Neutral ⁴He | Positive first ionization threshold from \(1\,{}^1S_0\) to ⁴He⁺(1S) plus a resting free electron, divided by \(h\). `he4.ie` = 5,945,204,212(6) MHz. [Kandula et al., v1, 15 Sep 2011](https://arxiv.org/abs/1109.3228v1) derive **one threshold** from two measured lines and calculated upper-state bindings. ASD repeats it. | Run both methods. The [published comparison in this repo](../../../../nuclear/upstream/changes-cb149d3-to-d2bda8d.md#52-routes-to-roster-items-13) precedes the 1,000 MHz requirement: report the discrepancy descriptively; formal accuracy **invalid for both**. Reopen with independent evidence under the frozen requirement and audited reduction. |
+| ³He and ⁴He nuclei, separately | Positive ground-state rms **charge** radius, fm. `muhe3.rh` and `muhe4.ralpha`: original muonic-transition extractions (Schuhmann et al., 2025; Krauth et al., 2021), not directly measured lengths. | Conditional M03 versus an isotope-invariant null returning only `mud.rd` (2016 extraction). Audit both ancestries. Use 0.01 fm descriptively: prior stdout exposed the agreement scale. A certificate reopens numerical verification, not formal accuracy; a fresh independent comparison is needed for physical credit. |
+| ⁶He | Ground-state natural **half-life**, not mean life or width. `nubase20.he6.halflife` = 806.92(24) ms, a finite NUBASE2020 evaluation. | Reserve 10 ms. Neither route has a registered calculation; no forward inputs, no miss. Reopen for a runnable rate with target-excluded normalization and matrix element, and bounded numerical error. |
+
+### Atomic delivery
+
+Freeze exactly `{he3ion,he4ion} × {bohr,reduced}` and `he4neutral × {screened,sheet}`. The following is the proposed Python 3 worker; invoke `python3 -I -B /worker/atom.py /input/packet.json`. The supervisor must check every packet’s keys and decimal strings against the registered input manifest. `scale` is `codata22.cRinf` for ions and `codata22.Eh_Hz` for neutral helium. `q` is `codata22.mh_me` for helion or `codata22.malpha_me` for alpha; omit it for `bohr`. No target enters the worker.
+
+```python
+import hashlib, json, math, pathlib, sys
+raw = pathlib.Path(sys.argv[1]).read_bytes()
+p = json.loads(raw)
+c, m = p["case"], p["method"]
+ion = c in ("he3ion", "he4ion") and m in ("bohr", "reduced")
+if not (ion or (c == "he4neutral" and m in ("screened", "sheet"))):
+    raise ValueError("unregistered method")
+if set(p) != {"case", "method", "scale"} | (set() if m == "bohr" else {"q"}):
+    raise ValueError("unexpected inputs")
+s = float(p["scale"])
+r = 1.0 if m == "bohr" else 1.0 / (1.0 + 1.0 / float(p["q"]))
+if ion:
+    y, unit = 3.0*s*r, "Hz"
+else:
+    k = 217/256 if m == "screened" else 1157/1280
+    y, unit = k*r*s/1e6, "MHz"
+if not math.isfinite(y):
+    raise ValueError("nonfinite")
+print(json.dumps([c, m, hashlib.sha256(raw).hexdigest(), unit, y.hex()]))
+```
+
+`bohr` is the isotope-invariant upstream null; `reduced` is conventional. The neutral screened-orbital coefficient is \((2-5/16)^2-2\); the `d2bda8d` sheet adds exactly \(9/160\). This separates the two outputs by more than twice the tolerance without consulting the target: two reported passes are a grader error. A saturated alternative would set \(k=10^6 I_{\rm ref,MHz}/(rs)\); it is fitted and **not scheduled**.
+
+### Conditional nuclear delivery
+
+Do not infer an enclosure from rounded stdout. Only an enclosure-backed **M03** deuteron binding pass at 1 keV with required two-host parity under the [pilot contract](../../../../nuclear/cases/D-Bd-cal-v1/contract.md) unlocks radius qualification. AV18 success, ambiguous sign, nonbinding, miss, unresolved margin or missing parity unlocks neither pair. Evaluated-mass fallback requires the [sealed-batch predicate](../../../../nuclear/cases/D-Bd-cal-v1/evidence.py#L108): authenticated scheduled forward attempts on both hosts and no local M03 enclosure on either. Fallback never unlocks radii.
+
+Even after unlock, do not dispatch literal M03 for delivery: the S–S block alone exceeds \(10^8\) gas for each isotope. Require a cheaper implementation preserving blob `8b1e2447`’s ground-state operator, embedded bank, charge terms, generator and basis procedure; exclude printed comparators, disclose calibration and empirical moments, and forbid LOCV substitution. Verify assembly, overlap cutoffs, kinetic floors, isolated normalized ground state, both radius expectations and final square root. Certify basis choices or enclose ambiguous branches, including alpha’s 22 selections from 44 candidates per round. Require overlapping host intervals each of full width ≤0.001 fm. Otherwise retain endpoints and leave that isotope open. Defer total binding until a separate \(B=-E_0\) contract verifies the threshold and converts AME per-nucleon atomic conventions with electron corrections or bounds.
+
+### Schema, resources and decision
+
+Withhold three public rows from adapter development: `ame20.li6.atomic_mass` → neutral atomic mass 6015122.88742(155) micro-u; `levels.6li.e2` → adopted \(0^+,T=1\) excitation 3562.88 ± 0.1 keV (ENSDF cutoff 23-Aug-2001), **not** its 8.2 eV width; `nubase20.li6.halflife` → `stable`, not measured infinity. Check units, uncertainty, quote and kind. Join the typed record to the scalar receipt: stable, synthetic lower limit (retain direction, value and supplied confidence), and unknown must remain distinct with null scalar inputs and no residual. Lithium overlaps upstream; this tests interpretation only.
+
+Freeze hashes of worker, supervisor, grader, sources, packets and schedule before comparison. The [coverage task](../../../../.tasks/task-nuclear-forward-coverage.md) waits for both blockers: worker pool done, nuclear pilot in progress. After release, use fresh `tools/ilk-remote` lanes on tosh and cake; isolate workers from grader, network and worktree. Test denied access, malformed packets and watchdog. Require exact scheduled receipts, atomic results within eight ulps of independent decimal-input rational evaluation and identical same-method hex across hosts. Preserve partial failures; no gold substitution.
+
+One thread, 90 s/stage, 300 s/batch/host, 512 MiB peak including verification. Cap setup plus one forward evaluation at 100 arithmetic gas for atomic formulas and \(10^8\) for nuclear methods under the [meter schedule](../../../../nuclear/working-decisions.md); opaque cost cannot certify delivery. Record primitive counts, setup, cold and three warm unmetered launches, verification, elapsed time and peak memory. Serial atomic time scales as fixed overhead plus \(n(t_{\rm launch}+t_{\rm packet}+t_{\rm eval}+t_{\rm receipt})\) plus verification, with constant streamed worker space. Budget radius assembly by candidate and pair-block counts, dense solves by \(\sum K^3\), storage by concurrent \(8K^2\)-byte matrices plus temporaries. Cake’s 10 s was for the whole unverified M03 suite, not a certificate estimate.
+
+Use the [same scorer](../../../../nuclear/policy/score.py) for both routes. For valid applicable comparisons, \(d=y-y_{\rm ref}\), \(U=2u(d)+\sum b\); propagate shared inputs jointly or conservatively and include numerical bounds once. Pass if \(|d|+U\le\epsilon\), miss if \(|d|-U>\epsilon\), otherwise unresolved; unknown margin certifies neither. Report support, fit, exposure, accuracy and delivery separately. Expand contract use only on enumerated reader and delivery successes. Prefer a physical method over its null only on a verified, cap-qualified, target-excluded empirical pass versus a qualified miss under a prospective requirement. None of today’s six can establish that. Count shared observations once; no host was qualified or scored here.
+
+### Open disagreements
+
+Choose ⁶He over ³H to move beyond the printed M03 trio, and ⁶Li over ⁷Li for the explicit width-substitution test. Keep the tighter descriptive radius scale and enclosure width, but retain the nuclear gas ceiling rather than assuming a certificate is affordable. Omit the fitted dispatch: it consumes a target and adds no test group. These choices fix the workload; none establishes physical accuracy.
+
+VERDICT: SYNTHESIS
