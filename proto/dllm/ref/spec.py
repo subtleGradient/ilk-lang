@@ -613,6 +613,62 @@ def check(quick=False, w=None, gens=True) -> int:
     return 1 if bad else 0
 
 
+def check_bd3lm(quick=False, w=None, gens=True, cache="incremental") -> int:
+    """golden/bd3lm: masks, single steps with a cache (all three cache modes), generations (one cache mode)."""
+    G = dllm_paths.BD3LM_GOLDEN
+    w = w or Weights(dllm_paths.bd3lm_model_dir())
+    bad, worst = 0, 0.0
+    for line in (G / "mask.jsonl").read_text().splitlines():
+        r = json.loads(line)
+        allowed, pos = staircase_mask(r["ids"], r["block_size"])
+        cut = allowed.copy()
+        cut[:r["T0"], r["T0"]:] = False
+        b = lambda m: ["".join("1" if v else "0" for v in row) for row in m]  # noqa: E731
+        ok = b(allowed) == r["allowed"] and b(cut) == r["cut"] and pos.tolist() == r["positions"]
+        bad += not ok
+        print(f"{'ok  ' if ok else 'FAIL'} mask {r['id']}")
+    for line in (G / "steps.jsonl").read_text().splitlines():
+        r = json.loads(line)
+        if quick and r["T1"] > 64:
+            continue
+        t = time.time()
+        x = np.array(r["ids"])
+        bs, T0 = r["block_size"], r["T0"]
+        allowed, pos = staircase_mask(x, bs)
+        ds, oks = [], []
+        for mode in ("incremental", "readme", "none"):
+            if mode == "incremental":
+                bc = BlockCache(bs)
+                bc.extend(w, x, (T0 // bs) * bs, allowed, pos)
+                past = bc.extend(w, x, T0, allowed, pos)
+            elif mode == "readme":
+                past = encode_kv(w, x[:T0], pos[:T0], allowed[:T0, :T0])[1]
+            else:
+                past = None
+            lg = bd3lm_block_logits(w, x, T0, r["T1"], r["masked"], allowed, pos, mode, past)
+            top = lg.argmax(-1)
+            d = max(float(np.abs(lg[np.arange(len(top)), np.array(r["top_ids"])[:, j]] - np.array(r["top_logits"])[:, j]
+                                 ).max()) for j in range(len(r["top_ids"][0])))
+            ds.append(d)
+            oks.append(top.tolist() == r["top1"] and d < 1e-6)
+        bad += not all(oks)
+        worst = max(worst, *ds)
+        print(f"{'ok  ' if all(oks) else 'FAIL'} step {r['id']:<18} T0={T0:<4} T1={r['T1']:<4} max|dlogit| "
+              f"incremental {ds[0]:.2e} readme {ds[1]:.2e} none {ds[2]:.2e}  {time.time() - t:6.1f}s")
+    for line in (G / "generations.jsonl").read_text().splitlines() if gens else []:
+        g = json.loads(line)
+        if quick and g["id"] != "chat-math":
+            continue
+        t = time.time()
+        out = bd3lm_generate(w, g["prompt_ids"], g["max_new_tokens"], g["steps"], g["block_size"], cache=cache)
+        ok = out[len(g["prompt_ids"]):] == g["gen_ids"]
+        bad += not ok
+        print(f"{'ok  ' if ok else 'FAIL'} gen {g['id']:<14} {len(g['gen_ids'])} tokens (cache {cache})  "
+              f"{time.time() - t:6.1f}s")
+    print(f"bd3lm worst |dlogit| {worst:.2e}; {'all match' if not bad else f'{bad} FAILED'}")
+    return 1 if bad else 0
+
+
 def time_step(lengths, w=None):
     """One reference denoising step at length L: a full forward pass plus the head over 64 masked positions."""
     w = w or Weights()
@@ -628,7 +684,32 @@ def time_step(lengths, w=None):
         print(f"L={L}: one step {t2 - t:.2f}s (encoder {t1 - t:.2f}s, head over {min(64, L)} masked {t2 - t1:.2f}s)")
 
 
+def main_bd3lm(argv):
+    """--bd3lm: the same entry points for the Qwen3-0.6B BD3LM checkpoint (dllm_paths.bd3lm_*)."""
+    if "--export" in argv:
+        i = argv.index("--export")
+        out = (Path(argv[i + 1]) if len(argv) > i + 1 and not argv[i + 1].startswith("--")
+               else dllm_paths.bd3lm_model_dir() / "weights.f32")
+        t = time.time()
+        n = export(out, Weights(dllm_paths.bd3lm_model_dir()))
+        print(f"wrote {out} ({n} floats, {n * 4 / 1e9:.2f} GB) and {out.with_suffix('.toml')} in {time.time() - t:.0f}s")
+        return 0
+    w = Packed(dllm_paths.bd3lm_weights_file()) if "--packed" in argv else Weights(dllm_paths.bd3lm_model_dir())
+    opt = lambda k, d: int(argv[argv.index(k) + 1]) if k in argv else d  # noqa: E731
+    cache = argv[argv.index("--cache") + 1] if "--cache" in argv else "incremental"
+    if "--complete" in argv:
+        text = argv[argv.index("--complete") + 1]
+        tok = tokenizer()
+        ids = encode_text(tok, chat_prompt(text) if "--chat" in argv else text)
+        out = bd3lm_generate(w, ids, opt("--new", 128), opt("--steps", 128), opt("--block", BD3LM_BLOCK), cache=cache)
+        print(tok.decode(out[len(ids):], skip_special_tokens=False))
+        return 0
+    return check_bd3lm(quick="--quick" in argv, w=w, gens="--rows" not in argv, cache=cache)
+
+
 def main(argv):
+    if "--bd3lm" in argv:
+        return main_bd3lm(argv)
     if "--export" in argv:
         i = argv.index("--export")
         out = Path(argv[i + 1]) if len(argv) > i + 1 and not argv[i + 1].startswith("--") else dllm_paths.GOLDEN / "weights.f32"
