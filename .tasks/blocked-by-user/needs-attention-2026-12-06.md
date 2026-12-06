@@ -97,3 +97,14 @@ Blocker ID: `task-needs-attention-2026-12-06`
 - [ ] Coordinator, not the user: after merging `lane/dllm-demo`, re-run `ilk build proto/dllm.ilk` on gold (and on tosh for
   x86_64_v3). The dllm platform folders were published before `demo/bench.c` existed, so they hold no `bench`, and
   `bin/dllm` cannot self-test them until they are rebuilt.
+- [ ] `task-dev-hosts-sop` (lane `lane/dev-sop`): **optional status-bar widget for agent load on gold. Not
+  installed.** The SOP's warning on gold is `tools/gold-slot`. While a heavy job runs, a desktop notice stays up
+  naming the job, its slot and its ETA. When the job ends, a short "finished" notice replaces it. Two questions:
+  - Should the running notice stay up until the job ends (`-t 0`, the current behavior), or time out like normal
+    notices?
+  - Do you want a bar widget too? It would be a QML plugin in `~/.config/omarchy/plugins/<you>.agent-load/` that
+    shows "agents: N jobs" while gold-slot locks are held, by reading `/tmp/claude-1000/gold-slot-*.lock` holders.
+    It is user config, so it was not installed. Removing it would mean deleting that folder and its bar entry.
+    Say yes and a lane will build it with the omarchy-make-plugin skill.
+  No system configuration was changed. The wrapper only uses a transient `systemd-run --user --scope` with
+  CPUWeight=20 per job.
