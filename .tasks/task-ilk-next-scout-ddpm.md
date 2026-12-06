@@ -38,3 +38,7 @@ weights are fp32, as Mayaz's were, so the golden can be exact. Find out:
 Done when the rubric row, one reference eps match (or the reason none
 exists), one sampled image produced with a fixed caller-supplied noise
 tensor, and the timings are in this task's Evidence section.
+
+The user chose DDPM on 2026-12-06 (`task-ddpm`). `task-ddpm-oracle` now
+carries this scout's reference work. When it lands, fill this row from its
+evidence and don't build a second reference.
