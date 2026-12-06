@@ -2,7 +2,7 @@
 id: task-nuclear-exploration
 level: medium
 status: pending
-blocked_by: ["task-nuclear-he-sequence", "task-nuclear-next-lead"]
+blocked_by: ["task-nuclear-he-sequence", "task-nuclear-next-lead", "task-nuclear-li7-magnetic"]
 ---
 
 # Test whether a promising shortcut travels
