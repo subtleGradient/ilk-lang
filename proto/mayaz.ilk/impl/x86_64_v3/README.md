@@ -20,7 +20,7 @@ an i7-7700K (Kaby Lake). `--target x86_64_v3` forces it; `--target c99` builds w
 | geglu | 8 columns per step, masked to L | 24 → 2.8 ms |
 | expneg, gelu | the same macros on their own, so they can be checked on every float32 | (not in decisions) |
 
-The c99 cells left (ln, rope, colscale, embed, bias, pool, bilin) take about 7% of a 565-token decision.
+The c99 cells left (ln, rope, colscale, embed, bias, pool, bilin) take 6 to 9% of a decision (ln most of it).
 
 ## Rules the laws can't see
 
