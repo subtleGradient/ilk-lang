@@ -46,3 +46,9 @@ tools/nuclear-workers starter --inventory /path/to/extended-inventory.json --bat
 ```
 
 Existing validated jobs stay complete. The new node gets its own evidence only after qualification; no hostname list or frozen case changes are needed.
+
+Integration on 2026-12-06: the [four summaries](evidence/) show forced cake outage,
+resumption, cache-only pass, then successful addition of omnik via
+[inventory-with-omnik.json](inventory-with-omnik.json). The SSH check and C99
+qualification succeeded; the earlier access uncertainty in the proposed procedure
+is resolved for this batch. No new physics observation is implied.
