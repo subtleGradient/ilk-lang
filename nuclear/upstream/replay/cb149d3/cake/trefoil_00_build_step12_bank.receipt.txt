@@ -1,0 +1,11 @@
+script: Nuclear Geometry/trefoil_00_build_step12_bank.py
+upstream_rev: cb149d3
+sha256: ab554c72c8e4728187c83c03c342c331822bdc17851225acc9600f297a986b5f
+host: cake (Darwin arm64)
+cpu: Apple M4
+python: 3.14.10 numpy 2.5.4 scipy 1.18.1
+started_utc: 2026-12-06T20:42:48Z
+wall_seconds: 19
+exit_code: 0
+stdout_lines: 61
+stderr_lines: 0
