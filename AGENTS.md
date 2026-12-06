@@ -18,6 +18,10 @@ The tool lives in `ilk/` (`ilk/ilk.py` is the CLI and documents the format; `fla
 
 Upstream READMEs, reference code, papers, and earlier task text are evidence, not law. When they conflict with each other or with what actually works, do whatever works and is least dumb and wrong, without waiting for the intent holder. Leave a short note in context, where the next reader will see it (a comment at the code, a line in the README or `spec.ilk`, the task's Evidence), saying where it differs, from which source and revision, and why. Keep the rejected behavior reachable only if it is cheap and useful for comparison.
 
+## Where to run heavy work
+
+`gold`, the M1 Air the user works at, is the last stop, not the workbench. Develop, build, and run heavy checks on `tosh` or `cake` with `tools/ilk-remote HOST -- CMD`. It syncs the worktree, runs the command, and brings the ledger back with `ilk merge`. Come to gold only for gold-specific evidence, builds, and demos. Run every model process or CPU/GPU-heavy job on gold through `tools/gold-slot`. It allows at most 2 heavy jobs and 1 GPU job, runs them at low priority, and shows the user a desktop notice while one runs. See the SOP: [tools/README.md](tools/README.md).
+
 ## Validation
 
 From the repository root, check package structure first:
