@@ -27,3 +27,61 @@ package path. Verify `check` and `build` on the applicable Linux and macOS
 hosts, with scratch output, evidence, and published binaries going to
 writable project locations outside the Nix store. Update the root README
 with the layout and commands.
+
+## Evidence (2026-12-06, gold and cake)
+
+Layout (commit 9456192, `git mv`, so renames are detected):
+
+- `proto/ilk/` → `ilk/` (ilk.py, bud, lawfast, lawprof, migrate01, routing_test, tests). The Vulkan headers ilk
+  compiles device tiers against moved with it: `proto/third_party/vulkan-headers-1.4.363/` →
+  `ilk/third_party/`. `proto/third_party/huggingface-tokenizers-0.2.0/` stays: the web page owns it.
+- ilk no longer reads anything beside itself except its own source and headers. The package's executable spec
+  (`ref/spec.py`) and `.venv-coreml` resolve from the package root `PKG/..` (`ilk.ROOT`, set by `parse`);
+  a package with no `ref/spec.py` gets an empty spec in its checker identity and `spec = None` in the law
+  namespace. `routing_test.py` takes the Mayaz root from `PKG/..`. Scratch (`PKG/../build/`), evidence
+  (`PKG/../ledger.json`) and published binaries (`PKG/bin/`) were already beside the package and are unchanged.
+- The routing lint no longer skips an `ilk` folder in the package root (the tool is not there).
+- This edits the glossing-checker region (one line in `law_namespace`), so cell hashes change. Master's ledger was
+  already fully stale on gold (0 fresh / 44 stale for linux-aarch64 before this change, after fccf77e).
+- Paths updated: README (layout + commands), AGENTS.md, `proto/mayaz.ilk/bin/README.md`, `bin/mayaz` and
+  `demo/bench.c` messages (`ilk check|build|migrate PKG`), impl/agx and impl/vulkan READMEs,
+  `proto/probes/vk_probe.c`, `proto/counsel/counsel_common.py`, `proto/mayaz.ilk/web/build.py` (one line:
+  `PKG.parent.parent / "ilk"`), and the command recipes in the in-progress tasks (`cd proto` → `../ilk/ilk.py`;
+  omnik rsync now sends `ilk proto`). Done tasks and `log/` keep their historical paths.
+
+Nix (commit d5ef272): root `flake.nix` + `flake.lock` (nixpkgs-unstable 0239e85, 2026-12-01). `packages.{ilk,default}`,
+`apps.{ilk,default}`, `devShells.default`, for aarch64/x86_64 Linux and Darwin. Only `./ilk` goes into the
+package (`$out/libexec/ilk`), wrapped with Python 3.14 + numpy, scipy, onnx (spec.py imports it), tokenizers and
+pyyaml (the Mayaz renderer). Linux adds gcc, binutils (as, objdump for `cap`) and shaderc (glslc) at the END of
+PATH, so a host toolchain wins and published binaries do not point into the store; the Vulkan loader/driver stay
+the host's. macOS uses Apple's CLT for CPU/Metal/Core ML (coremltools Python as before).
+
+Verified on gold (Linux aarch64, M1, no Nix), `proto/.venv-ref` Python, from the repo root:
+- `python3 ilk/ilk.py align proto/mayaz.ilk`: aligned (chain aarch64_amx > aarch64 > c99; devices agx, vulkan).
+- `python3 ilk/test_ilk.py`: 14 OK; `ilk/test_check.py`: 7 OK.
+- From `/tmp`, absolute paths: `ilk/ilk.py check …/proto/mayaz.ilk --col colscale`: PASS aarch64, c99, agx,
+  vulkan (4.8 s; ledger written to `proto/ledger.json`, then reverted, not committed).
+- `ilk/routing_test.py proto/mayaz.ilk`: 0 failed (incl. "legacy: today's bench refuses …, naming the
+  migration" with the new bench.c message). `proto/mayaz.ilk/bin/mayaz platforms`: linux-aarch64,
+  -t8103, -cpu-t8103 self-test ok. `web/build.py` still imports ilk and builds.
+
+Verified on cake (macOS 27, M4, Nix 2.30), a fresh clone of this branch (clean tree, lock committed):
+- `nix run .#ilk -- align proto/mayaz.ilk` and `nix run . -- align proto/mayaz.ilk`: aligned (metal device).
+- `nix profile install --profile /tmp/ilk-profile .#ilk` (alias of `add`), then from `/`:
+  `ilk align ~/scratch-repo-layout/proto/mayaz.ilk`: aligned.
+- From `/tmp`, installed `ilk check <abs>/proto/mayaz.ilk --col colscale`: PASS aarch64, c99, metal (11 s);
+  evidence went to the clone's `proto/ledger.json`, scratch to `proto/build/`, nothing to the store.
+- Installed `ilk build <abs>/proto/mayaz.ilk`: refuses ("no checked cell for decide…": the ledger is stale,
+  no full check run) without writing.
+- `nix develop -c python ilk/test_check.py` 7 OK, `test_ilk.py` 14 OK, `ilk/routing_test.py proto/mayaz.ilk`
+  0 failed; `bin/mayaz platforms`: darwin-arm64 and darwin-arm64-t8132 self-test ok.
+- Scratch clone, bundle and throwaway profile removed afterwards (store paths remain until lila's next GC).
+
+## Remaining before `done`
+
+- Linux `nix run`/`nix profile install` is unverified: gold and tosh have no Nix (not installed, per the lane
+  rules). Needs a Linux host with Nix, or approval to install it. Watch for a host-gcc-built library loaded into
+  the Nix Python (newer host glibc symbols than nixpkgs' glibc) — the reason the Nix gcc is only a fallback.
+- Full `check` + `build` through the Nix `ilk` on gold, cake and tosh (skipped here by the lane's speed rule; the
+  ledger is stale anyway). The Nix Python (3.14, numpy/scipy from nixpkgs) differs from `.venv-ref` (3.12), so
+  exhaustive memo keys differ; cell hashes do not depend on the Python.
