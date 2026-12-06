@@ -12,7 +12,9 @@ dir's own A2D modeling code (modeling_qwen3.py, trust_remote_code, sdpa) and the
   2. steps:  for every item of golden/bd3lm/steps.jsonl: torch prefix pass (staircase, use_cache) then the block
              pass with a deepcopy of the cache (README), logits over the full vocabulary at the masked rows, against
              the oracle (cache "incremental"). Stock fp32, and float64 with RMSNorm/RoPE patched to float64.
-  3. --gen:  README generate() in fp32 and float64 against golden/bd3lm/generations.jsonl, token for token.
+  3. --gen:  README generate() in fp32 and float64 against golden/bd3lm/generations.jsonl, token for token. For
+             items with stop "block" the <|im_end|> check runs after the block instead of after each step (the
+             framework's rule); "readme" items run the README verbatim.
 """
 from __future__ import annotations
 
@@ -119,7 +121,9 @@ class Tok:
 
 @torch.no_grad()
 def generate(model, tokenizer, prompt, steps=128, max_new_tokens=128, block_size=32, temperature=0.0, cfg_scale=0.0,
-             remasking="low_confidence"):
+             remasking="low_confidence", stop_after_block=False):
+    # the one change to the README: stop_after_block=True moves the <|im_end|> check from after every step to after
+    # the block (the dllm framework BD3LMSampler's rule; spec.bd3lm_generate stop="block")
     device = model.device
     mask_id = tokenizer.mask_token_id
     pad_id = tokenizer.pad_token_id
@@ -203,11 +207,13 @@ def generate(model, tokenizer, prompt, steps=128, max_new_tokens=128, block_size
                 logits, x_blk, m_blk, num_transfer[:, t], temperature, remasking
             )
             x[:, T_prefix:T_total] = x_blk_new
-            if tokenizer.eos_token_id is not None:
+            if tokenizer.eos_token_id is not None and not stop_after_block:
                 finished |= (x_blk_new == tokenizer.eos_token_id).any(dim=1)
             if finished.all():
                 break
 
+        if stop_after_block and tokenizer.eos_token_id is not None:
+            finished |= (x[:, T_prefix:T_total] == tokenizer.eos_token_id).any(dim=1)
         generated += cur_len
         if finished.all():
             break
@@ -286,7 +292,7 @@ def compare_gens(model, gens):
     for g in gens:
         t = time.time()
         x = generate(model, Tok, g["prompt_ids"], steps=g["steps"], max_new_tokens=g["max_new_tokens"],
-                     block_size=g["block_size"])
+                     block_size=g["block_size"], stop_after_block=g["stop"] == "block")
         out = x[0, len(g["prompt_ids"]):].tolist()
         first = next((i for i, (a, b) in enumerate(zip(out, g["gen_ids"])) if a != b), None)
         ok = out == g["gen_ids"]

@@ -325,8 +325,15 @@ def seeded_noise(seed: int):
 #   nothing and are skipped here, no forward pass, no noise). Each step encodes ONLY the block rows, at their
 #   positions, reading the cached prefix K/V plus the block itself (mask rows T0..T1 of the full staircase); then
 #   the MDLM step rule: x0 = argmax (or Gumbel), confidence, commit the k most confident still-masked positions
-#   (ties: lower position first). After each step, if any token of the block is <|im_end|> the generation stops
-#   (README: `finished |= ...; break`), leaving the block's remaining masks in the returned canvas.
+#   (ties: lower position first). Stopping at <|im_end|> (stop=):
+#     "block"  (default) after the block is fully denoised, stop if it holds <|im_end|>: the dllm framework's
+#              BD3LMSampler rule ("per-sequence EOS stopping (after finishing denoising the block)");
+#     "readme" the README's rule: after EACH step, stop if the block holds <|im_end|> (`finished |= ...; break`),
+#              leaving the block's remaining masks in the canvas. This is unusable for answers that end: the model
+#              commits <|im_end|> at the block's last slot first (it is the most confident token there), so the
+#              generation stops with the block still masked (golden chat-short-readme-stop: 27 masks + <|im_end|>);
+#     "never"  run all max_new_tokens.
+#   Generations that never commit <|im_end|> (the 8 MDLM golden prompts at 128 tokens) are identical under all three.
 #
 # The prefix K/V is NOT the same as a staircase pass over the whole canvas when the prompt ends mid-block: then the
 # prompt's tail shares a block id with the new block, but its cached K/V were computed before the block existed, so
@@ -452,11 +459,12 @@ def bd3lm_block_logits(w, x, T0, T1, rows, allowed, pos, cache_mode, past=None):
 
 def bd3lm_generate(w, prompt, max_new_tokens=128, steps=128, block_size=BD3LM_BLOCK, temperature=0.0,
                    remasking="low_confidence", noise=None, trace: list | None = None, cache="incremental",
-                   stop_at_eos=True) -> list:
-    """The README's BD3LM sampler for one prompt -> the canvas (prompt + generated; masks may remain after an early
-    <|im_end|> stop). noise and trace as in generate(); trace steps also carry the block bounds and cache size."""
+                   stop="block") -> list:
+    """The README's BD3LM sampler for one prompt -> the canvas (prompt + generated; with stop="readme" masks may
+    remain after an early <|im_end|> stop). noise and trace as in generate(); trace steps also carry the block bounds and cache size."""
     import math
     assert cache in ("incremental", "readme", "none"), cache
+    assert stop in ("block", "readme", "never"), stop
     if temperature > 0 or remasking == "random":
         assert noise is not None, "temperature > 0 or random remasking needs caller-supplied noise"
     x = np.array([int(t) for t in prompt], dtype=np.int64)
@@ -504,9 +512,11 @@ def bd3lm_generate(w, prompt, max_new_tokens=128, steps=128, block_size=BD3LM_BL
                     "logit_margin": (srt[sel, 1] - srt[sel, 0]).tolist(),
                 })
             step += 1
-            if stop_at_eos and (x[T0:T1] == EOS_ID).any():
+            if stop == "readme" and (x[T0:T1] == EOS_ID).any():
                 done = True
                 break
+        if stop == "block" and (x[T0:T1] == EOS_ID).any():
+            done = True
         generated += cur
         b += 1
     return x.tolist()
@@ -660,7 +670,8 @@ def check_bd3lm(quick=False, w=None, gens=True, cache="incremental") -> int:
         if quick and g["id"] != "chat-math":
             continue
         t = time.time()
-        out = bd3lm_generate(w, g["prompt_ids"], g["max_new_tokens"], g["steps"], g["block_size"], cache=cache)
+        out = bd3lm_generate(w, g["prompt_ids"], g["max_new_tokens"], g["steps"], g["block_size"], cache=cache,
+                             stop=g["stop"])
         ok = out[len(g["prompt_ids"]):] == g["gen_ids"]
         bad += not ok
         print(f"{'ok  ' if ok else 'FAIL'} gen {g['id']:<14} {len(g['gen_ids'])} tokens (cache {cache})  "

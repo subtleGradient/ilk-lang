@@ -15,7 +15,9 @@ Outputs (small enough to commit):
                      stream after the embedding and every layer at up to 8 block rows ("<id>/x" [29, n, D]), and
                      for the first item the cached prefix K/V of layers 0 and 27 ("<id>/cache/l<i>/k|v" [8, T0, 128])
   generations.jsonl  temperature-0 README BD3LM generations (block 32, 128 new tokens, 128 steps, low_confidence,
-                     stop at <|im_end|>), the MDLM golden prompts: prompt ids, generated ids, text, margins
+                     stop at <|im_end|> after a block: spec.bd3lm_generate stop="block"), the MDLM golden prompts
+                     plus EXTRA (chat-short, chat-wrap), and chat-short with the README's per-step stop
+                     (chat-short-readme-stop): prompt ids, generated ids, text, margins
   traces.jsonl       one line per denoising step of every generation
   seeded.jsonl       one temperature 0.7 generation from seeded_noise(1234): oracle only
   compare.jsonl      (compare) the oracle MDLM sampler at the same prompt, block size and step count, for the
@@ -48,6 +50,7 @@ EXTRA = [
     ("chat-short", "chat", "What is the capital of France? Answer with one word.", True),
     ("chat-wrap", "chat", "Continue this text with two more sentences: " + golden.PROMPTS[0][2], True),
 ]
+README_STOP = [("chat-short-readme-stop", "chat", EXTRA[0][2], True)]   # the README's per-step stop, for the record
 
 
 def bits(row) -> str:
@@ -159,16 +162,16 @@ def build_steps(w, tok):
     np.savez_compressed(G / "steps.npz", **out_npz)
 
 
-def run_gen(w, tok, gid, kind, text, chat, f, ft, **kw):
+def run_gen(w, tok, gid, kind, text, chat, f, ft, stop="block", **kw):
     t = time.time()
     pids = spec.encode_text(tok, spec.chat_prompt(text) if chat else text)
     trace = []
-    out = spec.bd3lm_generate(w, pids, **GEN, trace=trace, **kw)
+    out = spec.bd3lm_generate(w, pids, **GEN, trace=trace, stop=stop, **kw)
     gen = out[len(pids):]
     cm = [s["conf_margin"] for s in trace if s["conf_margin"] is not None]
     lm = [m for s in trace for m in s["logit_margin"]]
     rec = {"id": gid, "kind": kind, "chat_template": chat, "prompt": text, "prompt_ids": pids, **GEN,
-           "temperature": 0.0, "remasking": "low_confidence", "stop_at_eos": True, "gen_ids": gen,
+           "temperature": 0.0, "remasking": "low_confidence", "stop": stop, "gen_ids": gen,
            "steps_run": len(trace), "text": tok.decode(gen, skip_special_tokens=False),
            "text_clean": golden.clean(tok, gen), "min_conf_margin": min(cm) if cm else None,
            "min_logit_margin": min(lm) if lm else None, "seconds": round(time.time() - t, 1)}
@@ -195,6 +198,9 @@ def build_gens(w, tok, resume=False):
         for gid, kind, text, chat in golden.PROMPTS + EXTRA:
             if gid not in done:
                 run_gen(w, tok, gid, kind, text, chat, f, ft)
+        for gid, kind, text, chat in README_STOP:
+            if gid not in done:
+                run_gen(w, tok, gid, kind, text, chat, f, ft, stop="readme")
 
 
 def build_seeded(w, tok):
@@ -205,7 +211,7 @@ def build_seeded(w, tok):
     out = spec.bd3lm_generate(w, pids, **g, temperature=temp, noise=spec.seeded_noise(seed))
     gen = out[len(pids):]
     rec = {"id": gid + "-seeded", "prompt": text, "chat_template": True, "prompt_ids": pids, **g,
-           "temperature": temp, "seed": seed, "stop_at_eos": True,
+           "temperature": temp, "seed": seed, "stop": "block",
            "noise": "spec.seeded_noise(seed): numpy PCG64 uniforms [n_masked_in_block, V] per forward step, in order",
            "remasking": "low_confidence", "gen_ids": gen, "text": tok.decode(gen, skip_special_tokens=False)}
     (G / "seeded.jsonl").write_text(json.dumps(rec) + "\n")
