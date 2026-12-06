@@ -43,3 +43,17 @@ Blocker ID: `task-needs-attention-2026-12-06`
   - Because you asked for the work to go on overnight, the lane went ahead provisionally (`task-ilk-package-hooks`
     and `task-ilk-share-extract` are built on it).
   - Reverting means copying `common.ilk`'s files back into `mayaz.ilk` and dropping the `@uses` line.
+- [ ] `task-dllm-bd3lm` (decided provisionally, review): **BD3LM stops at `<|im_end|>` after a block, not after a
+  step.** The model README's `generate()` checks for `<|im_end|>` after every denoising step and stops at once. The
+  model commits `<|im_end|>` at a block's last slot first, because it is the most confident token there. So any answer
+  that ends inside the block comes back as masks. For "What is the capital of France? Answer with one word." the
+  README returns 27 `<|mask|>` and then `<|im_end|>`. The dllm framework's own `BD3LMSampler` checks after finishing
+  the block. The oracle (`spec.bd3lm_generate`) defaults to that rule (`stop="block"`) and keeps `stop="readme"` for
+  the record (golden item `chat-short-readme-stop`). The two rules agree on every golden generation that never commits
+  `<|im_end|>`. To make the README rule the default instead, change one default in `spec.py`.
+- [ ] `task-dllm-bd3lm` (decided provisionally, review): **BD3LM's prefix cache is not the same as a plain staircase
+  pass when the prompt ends mid-block.** The README caches the prompt's K/V before the first new block exists. The
+  prompt's tail shares that block's id but never reads it. The oracle implements the README's behaviour and
+  documents it. `cache="none"` reproduces it on the full canvas by cutting the prefix rows off from the block's
+  columns. The C tier must follow the same rule. A plain `bs > 0` staircase in `denoise` would differ for such
+  prompts.
