@@ -1,0 +1,73 @@
+# macos-arm64-generic (darwin-arm64): published by `ilk build` from checked cells only. TOML (`ilk-platform/1`):
+# bin/mayaz matches [host], and every consumer reaches an engine through its [engine.<name>] route.
+format = "ilk-platform/1"
+package = "mayaz"
+id = "darwin-arm64"
+folder = "macos-arm64-generic"
+
+[host]
+os = "darwin"
+arch = "arm64"
+names = []
+macos = "27.0"
+
+[engine.cpu]
+column = "decide"
+driver = "ilk_decide"
+tier = "c99"
+lib = "libmayaz.dylib"
+handle = ""
+open = ""
+close = ""
+poison = ""
+selftest = "cpu"
+tol = 0.0001
+
+[engine.gpu]
+column = "decide_gpu"
+driver = "ilk_decide_gpu"
+tier = "metal"
+lib = "libmayaz_metal.gpu.dylib"
+handle = "gpu"
+open = "mayaz_gpu_open"
+close = "mayaz_gpu_close"
+poison = "mayaz_gpu_poison"
+selftest = "gpu"
+tol = 0.0001
+
+[engine.npu]
+column = "decide_npu"
+driver = "ilk_decide_npu"
+tier = "ane"
+lib = "libmayaz_ane.npu.dylib"
+handle = "npu"
+open = "mayaz_npu_open"
+close = "mayaz_npu_close"
+poison = "mayaz_npu_poison"
+selftest = "npu"
+tol = 0.05
+
+[engine.auto]
+column = "decide_auto"
+driver = "ilk_decide_auto"
+tier = "metal"
+lib = "libmayaz_metal.gpu.dylib"
+handle = "gpu"
+open = "mayaz_gpu_open"
+close = "mayaz_gpu_close"
+poison = "mayaz_gpu_poison"
+selftest = "gpu"
+tol = 0.0001
+
+[provenance]
+unit = "0fdba50b8c4303ac"
+binding = "gemm=c99 softmax=c99 colscale=c99 expneg=c99 gelu=c99 ln=c99 rope=c99 geglu=c99 embed=c99 rope_gather=c99 bias=c99 pool=c99 bilin=c99 decide=c99 decide_gpu=metal decide_npu=ane decide_auto=metal"
+built = "2026-12-06 03:23"
+gcc = "Apple clang version 21.0.0 (clang-2100.3.34.2)"
+glslc = ""
+
+[sha256]
+"libmayaz.dylib" = "1ec9026802a57a65a8515a9624a1988ddb1408f979d05dcc5676c9f8ee8ff70f"
+"libmayaz_ane.npu.dylib" = "21062ce64b816b5376d1bc473f009285890cf675fbbef25d9f8b26460b440fc7"
+"libmayaz_metal.gpu.dylib" = "da016be3c47eed0f26667c75fbf322e98ac2d801236dd79e2d9cf7a36aef4f77"
+bench = "788c8bdc5fda6e03dbda9a77dec3c9f3905ac03dbf4a739efe4535339d297fb8"

@@ -1,0 +1,60 @@
+# linux-x86_64-generic (linux-x86_64): published by `ilk build` from checked cells only. TOML (`ilk-platform/1`):
+# bin/mayaz matches [host], and every consumer reaches an engine through its [engine.<name>] route.
+format = "ilk-platform/1"
+package = "mayaz"
+id = "linux-x86_64"
+folder = "linux-x86_64-generic"
+
+[host]
+os = "linux"
+arch = "x86_64"
+names = []
+glibc = "2.38"
+
+[engine.cpu]
+column = "decide"
+driver = "ilk_decide"
+tier = "c99"
+lib = "libmayaz.so"
+handle = ""
+open = ""
+close = ""
+poison = ""
+selftest = "cpu"
+tol = 0.0001
+
+[engine.gpu]
+column = "decide_gpu"
+driver = "ilk_decide_gpu"
+tier = "vulkan"
+lib = "libmayaz_vulkan.gpu.so"
+handle = "gpu"
+open = "mayaz_gpu_open"
+close = "mayaz_gpu_close"
+poison = "mayaz_gpu_poison"
+selftest = "gpu"
+tol = 0.0001
+
+[engine.auto]
+column = "decide_auto"
+driver = "ilk_decide_auto"
+tier = "vulkan"
+lib = "libmayaz_vulkan.gpu.so"
+handle = "gpu"
+open = "mayaz_gpu_open"
+close = "mayaz_gpu_close"
+poison = "mayaz_gpu_poison"
+selftest = "gpu"
+tol = 0.0001
+
+[provenance]
+unit = "8f3e69e5616a8144"
+binding = "gemm=c99 softmax=c99 colscale=c99 expneg=c99 gelu=c99 ln=c99 rope=c99 geglu=c99 embed=c99 rope_gather=c99 bias=c99 pool=c99 bilin=c99 decide=c99 decide_gpu=vulkan decide_auto=vulkan"
+built = "2026-12-06 03:34"
+gcc = "gcc (GCC) 16.2.1 20260810"
+glslc = "2026.4"
+
+[sha256]
+"libmayaz.so" = "203c3a8c139f5e3035ab7e5a42695b2f1ff3ec1a3e488d8b68934532ee2ad419"
+"libmayaz_vulkan.gpu.so" = "d19ccee5a7e3ee2da7c19bcebef67ea6ce965841f0fc186c8f6d1d604a03f3f1"
+bench = "8fe744381c33694c822e7a7783651db011176a359333bfd9087f4805b7f0629b"
