@@ -89,3 +89,37 @@ good sentences.
 - `check --col denoise --target c99` on gold: **PASS, 63 cases**. That covers MDLM golden, poisoned and pairs (8.3e-5),
   and BD3LM golden-bd3lm, -nocache, -poisoned and pairs-bd3lm, each at 1.28e-4 max |Δ top-1 logit|, with no near-tie
   flips.
+- `check --col generate --target c99` on gold: **PASS, 21 cases** (7170 s). It covers MDLM 8/8 exact plus poisoned, and
+  BD3LM **10/10 exact** (no near-tie replays) at 112–139 s each for 128 tokens. Two of the 10 stop at `<|im_end|>`
+  with the rest left masked. chat-wrap with `kv_cache` off gives the same tokens (cached == uncached in C), and
+  chat-short is exact when run step by step with the arena poisoned and the cache emptied before every step.
+  `mask/c99` was rechecked (its `\in` changed).
+
+**MDLM vs BD3LM** (c99 on gold, M1 Air, one core, all cells c99; the same chat prompt, block 32, 128 steps, 128 new
+tokens, T = 0; `golden/bd3lm/speed-c99-gold.jsonl`, `ref/speed_bd3lm.py`). Every C run reproduced its oracle's tokens.
+
+| prompt | model | cache | time | s/step | output (quality) |
+| --- | --- | --- | --- | --- | --- |
+| chat-math (P = 63) | MDLM | n/a (full canvas every step) | 639 s | 4.99 | correct and concise: 12·4 = 48, 10·6 = 60, **\boxed{108}** within 128 tokens |
+| chat-math | BD3LM | on | **148 s** | 1.15 | correct steps (48, 60), but wordier: 128 tokens end before the sum |
+| chat-math | BD3LM | off | 479 s | 3.74 | the same tokens as cached |
+| chat-math | BD3LM 256 / 256 | on | 221 s (193 steps, stopped at `<|im_end|>`) | 1.14 | complete and correct: 48 + 60 = **\boxed{108}** |
+| chat-dfs (P = 35) | MDLM | n/a | 635 s | 4.96 | a documented iterative DFS (stack), cut at 128 |
+| chat-dfs | BD3LM | on | 133–145 s | 1.04–1.14 | a documented DFS with a docstring, cut at 128 |
+
+At these settings BD3LM with the cache is **4.3–4.8× faster per token** than MDLM. A step encodes the 32 block rows
+against cached K/V, while MDLM encodes the whole canvas. Without the cache BD3LM is still 1.3× faster, because the
+staircase is narrower and the head runs only over the block. On quality, the two are comparable on these chat
+prompts. MDLM's answers are terser. BD3LM follows the README model card's style (wordier), needs its default 256
+tokens to finish the math, and stops cleanly at `<|im_end|>`. Neither is usable without the chat template. The
+model card's GSM8K numbers (BD3LM 46.6 vs MDLM 29.8) are not re-measured here.
+
+**Left:**
+- The CPU tiers. No dllm CPU tier was verified for MDLM by the time of this check: `lane/dllm-cpu` is not merged and
+  the master ledger has only device records for gemm, softmax and the rest. After it merges, rerun
+  `ilk.py check proto/dllm.ilk --col denoise,generate` on gold without `--target`. The BD3LM path reuses
+  denoise's cells, but calls gemm with `ldq = MAXL + 32` and keys `J ≠ I`. The CPU gemm tiers' `\cap` preconditions
+  (I, J multiples of 16; 128-byte rows) hold by construction: J = ceil16, and MAXC is a multiple of 32.
+- `bin/dllm complete --bd3lm` in the demo is not wired.
+- Pads inside a BD3LM canvas return -4 in C.
+- `gguf/qwen3-bd3lm-q4_0.gguf` is left for a later quantized-tier experiment, as the task says.
