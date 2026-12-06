@@ -77,7 +77,8 @@ if [ "$os" = darwin ]; then
   ids=$(ioreg -p IODeviceTree -n arm-io -r -d 0 2>/dev/null | sed -n 's/.*"compatible" = <"arm-io,\([^"]*\)">.*/\1/p')
   [ "$arch" = arm64 ] && apple=1
 else
-  dt=$(tr '\0' '\n' 2>/dev/null </proc/device-tree/compatible)   # 2> first: a missing file is quiet
+  dt=$(tr '\0' '\n' 2>/dev/null </proc/device-tree/compatible || :)   # 2> first: a missing file is quiet; || : so
+  # set -e survives a host with no device tree (x86-64), where the redirect itself fails
   ids=$(echo "$dt" | sed 's/^[^,]*,//')
   case "$dt" in apple,* | *"
 apple,"*) apple=1 ;; esac
