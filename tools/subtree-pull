@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# subtree-pull: bring the vendored asymmetric-tensor subtree up to upstream main, as one squashed local commit.
+#
+#   tools/subtree-pull --dry-run    fetch, report the imported and upstream revisions and what changed; change nothing
+#   tools/subtree-pull              the same, then `git subtree pull --squash` when upstream moved
+#
+# Safe to run on a schedule: a worktree with modified tracked files is skipped (exit 0), an unreachable upstream is exit 75, a conflict
+# aborts the merge and is exit 3 (the worktree is left as it was). It never pushes. The fetched tip is kept as
+# the local ref refs/upstream/asymmetric-tensor/main, so receipts can cite `git show <rev>:<path>` for either
+# revision. Receipts pin the revision they used; a pull never rewrites them.
+set -uo pipefail
+PREFIX=repos/asymmetric-tensor
+URL=https://github.com/lilalittle/asymmetric-tensor.git
+BRANCH=main
+REF=refs/upstream/asymmetric-tensor/main
+DRY=; [ "${1:-}" = --dry-run ] && DRY=1
+cd "$(git rev-parse --show-toplevel)" || exit 2
+
+imported() {  # the upstream commit the subtree holds: the newest git-subtree-split trailer for this prefix
+  git log --grep="^git-subtree-dir: $PREFIX\$" -n 1 --format=%B | sed -n 's/^git-subtree-split: //p'
+}
+OLD=$(imported); [ -n "$OLD" ] || { echo "subtree-pull: no git-subtree-split trailer for $PREFIX" >&2; exit 2; }
+git fetch -q "$URL" "+$BRANCH:$REF" || { echo "subtree-pull: fetch of $URL failed" >&2; exit 75; }
+NEW=$(git rev-parse "$REF")
+echo "imported: $OLD"
+echo "upstream: $NEW ($BRANCH, fetched $(date -u +%Y-%m-%dT%H:%MZ))"
+if [ "$OLD" = "$NEW" ]; then echo "subtree-pull: no change"; exit 0; fi
+echo "upstream commits not yet imported:"; git log --format='  %h %ad %s' --date=short "$OLD..$NEW"
+git diff --stat "$OLD" "$NEW" | sed 's/^/  /'
+[ -n "$DRY" ] && { echo "subtree-pull: dry run, nothing changed"; exit 0; }
+if [ -n "$(git status --porcelain --untracked-files=no)" ]; then echo "subtree-pull: worktree is dirty, skipped"; exit 0; fi
+if ! git subtree pull --prefix="$PREFIX" "$URL" "$BRANCH" --squash \
+     -m "Update repos/asymmetric-tensor to upstream ${NEW:0:7} (squashed subtree pull)"; then
+  git merge --abort 2>/dev/null
+  echo "subtree-pull: conflict; merge aborted, worktree unchanged. Resolve by hand: local edits belong outside $PREFIX." >&2
+  exit 3
+fi
+echo "subtree-pull: now at $(imported)"
