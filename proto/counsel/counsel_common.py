@@ -18,10 +18,13 @@ COUNSEL = Path(__file__).resolve().parent
 PROTO = COUNSEL.parent
 FROZEN = COUNSEL / "frozen"
 LIB_PATH = FROZEN / "libmayaz.so"
-WEIGHTS = PROTO / "golden" / "weights.f32"
+sys.path.insert(0, str(PROTO))
+import mayaz_paths  # noqa: E402
+
+WEIGHTS = mayaz_paths.weights_file()     # $MAYAZ_WEIGHTS, $MAYAZ_DATA, golden/ (mayaz_paths.py)
 ITEMS = PROTO / "golden" / "items.jsonl"
-ONNX = Path("/var/lib/shared-models/decision/MayaZ-17M/mayaz_fp32.onnx")
-TOKENIZER = Path("/var/lib/shared-models/decision/MayaZ-17M/tokenizer.json")
+ONNX = mayaz_paths.model_dir() / "mayaz_fp32.onnx"
+TOKENIZER = mayaz_paths.model_dir() / "tokenizer.json"
 MAYAZ_SRC = PROTO / "refs" / "mayaz-src" / "src"
 
 for p in (str(PROTO / "ilk"), str(PROTO / "ref"), str(MAYAZ_SRC)):

@@ -12,7 +12,9 @@
      bench sustain SECONDS ID          one item in a tight loop: per-second decisions, median µs, P-core MHz, power
      bench energy SECONDS ID [gpu]     idle power for SECONDS, then loaded power for SECONDS: joules per decision (Linux)
 
-   Input: $MAYAZ_DATA/items.bin (proto/bench/export_items.py) and $MAYAZ_DATA/weights.f32. Pin with taskset -c 4. */
+   Input: $MAYAZ_DATA/items.bin (proto/bench/export_items.py) and the packed weights: $MAYAZ_WEIGHTS, else
+   $MAYAZ_DATA/weights.f32 (the runner resolves and exports MAYAZ_WEIGHTS; proto/mayaz_paths.py has the full order).
+   Pin with taskset -c 4. */
 #define _GNU_SOURCE
 #include <dlfcn.h>
 #include <limits.h>
@@ -184,7 +186,8 @@ int main(int argc, char **argv) {
   const char *data = getenv("MAYAZ_DATA") ? getenv("MAYAZ_DATA") : "../golden";
   char items_path[PATH_MAX], weights[PATH_MAX];
   snprintf(items_path, sizeof items_path, "%s/items.bin", data);
-  snprintf(weights, sizeof weights, "%s/weights.f32", data);
+  if (getenv("MAYAZ_WEIGHTS") && *getenv("MAYAZ_WEIGHTS")) snprintf(weights, sizeof weights, "%s", getenv("MAYAZ_WEIGHTS"));
+  else snprintf(weights, sizeof weights, "%s/weights.f32", data);
   engine e = CPU;
   for (int i = 2; i < argc; i++) {
     if (!strcmp(argv[i], "gpu")) e = GPU;
@@ -195,7 +198,7 @@ int main(int argc, char **argv) {
   int n; item *items = load_items(items_path, &n);
   double t0 = now_us();
   mayaz_model *m = mayaz_open(weights);
-  if (!m) { fprintf(stderr, "mayaz_open failed for %s\n", weights); return 2; }
+  if (!m) { fprintf(stderr, "mayaz_open failed for %s (set MAYAZ_WEIGHTS to the packed weights.f32)\n", weights); return 2; }
   float z[64];
   if (!strcmp(mode, "selftest")) {                  /* the runner's probe: it runs this in a child process */
     void *ag = NULL;
@@ -206,7 +209,7 @@ int main(int argc, char **argv) {
     printf("%s %s on the %s: |dlogit| %.2e (tol %.0e)\n", d <= tol ? "ok" : "FAIL", items[0].id, ENGINE[e], d, tol);
     return d <= tol ? 0 : 1;
   }
-  printf("# mayaz_open: %.1f ms (read 70.7 MB f32, pack panels, tables, arena)\n", (now_us() - t0) / 1e3);
+  printf("# mayaz_open: %.1f ms (read 70.7 MB f32, pack panels, tables, arena) from %s\n", (now_us() - t0) / 1e3, weights);
   void *ag = NULL;
   if (gpu_mode) {
     if (load_gpu()) return 2;

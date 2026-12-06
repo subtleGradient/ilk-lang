@@ -110,7 +110,7 @@ def run(prog, ilk):
                     it = items[ident]
                     # the driver has one tier and calls the bound cells, so its only honest row is "the bound
                     # build" (opposing counsel F21); Python call overhead is included, bench/bench.c is the C figure
-                    m = mz.Model(ilk.lib_for(libs, bind[c.name]), prog.root / "golden" / "weights.f32", symbol=f"ilk_{c.name}")
+                    m = mz.Model(ilk.lib_for(libs, bind[c.name]), ilk.weights_file(prog), symbol=f"ilk_{c.name}")
                     row = {"bound": _time(lambda: m.logits(it), [], n=31, warm=20)}   # a fresh handle copies 70 MB: warm up
                     m.close()
                     over += _report(led, c, f"{ident} ({it['n']} tok)", row, budget, chain, bind.get(c.name))

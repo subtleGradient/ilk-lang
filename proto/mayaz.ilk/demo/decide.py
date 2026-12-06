@@ -11,6 +11,8 @@ An option is KEY or KEY=DESCRIPTION. --type is choice (default), noul (true/fals
 scale, keys 0..n). --engine is cpu, gpu, auto or npu (default: auto where the GPU tier works here, else cpu; npu is
 the fp16 Neural Engine path, opt-in, logits within about 1e-2 of the others). The time is
 end to end: tokenizing, rendering, the primitive and the calibrated softmax, median of 20 calls.
+When a worker (`bin/mayaz serve`) keeps this engine's model loaded with the same weights, decide uses it ("via
+worker"; the time then includes the socket round trip); --no-worker loads a model in this process instead.
 """
 import os
 import sys
@@ -41,6 +43,7 @@ ap.add_argument("--state", help="the context the question is about")
 ap.add_argument("--type", default="choice", choices=["choice", "noul", "score"])
 ap.add_argument("--engine", choices=["cpu", "gpu", "auto", "npu"])
 ap.add_argument("--json", action="store_true", help="emit one JSON decision without benchmarking")
+ap.add_argument("--no-worker", action="store_true", help="don't use a running `serve` worker")
 a = ap.parse_args()
 if a.question is None:
     a.question, a.options, a.state = EXAMPLE
@@ -59,7 +62,11 @@ keys = {key for key, _ in options}
 if "" in keys or len(keys) != len(options):
     ap.error("option keys must be nonempty and unique")
 
-m = mz.Model(engine=engine)
+import mayaz_resident  # noqa: E402
+
+m = None if a.no_worker else mayaz_resident.connect(engine)
+via = " · via worker" if m else ""
+m = m or mz.Model(engine=engine)
 try:
     res = m.decide(a.type, a.state, a.question, options)
     if a.json:
@@ -76,7 +83,7 @@ finally:
     m.close()
 
 platform = Path(os.environ["MAYAZ_BIN"]).name
-print(f"{a.question}   [{a.type} · engine {engine}{' (' + tier + ')' if tier else ''} · {platform}]")
+print(f"{a.question}   [{a.type} · engine {engine}{' (' + tier + ')' if tier else ''} · {platform}{via}]")
 if a.state:
     print(f"   given: {a.state}")
 width = max(len(k) for k, _ in options)

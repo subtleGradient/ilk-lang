@@ -30,7 +30,10 @@ import onnx
 from onnx import numpy_helper
 
 PROTO = Path(__file__).resolve().parent.parent
-ONNX = Path("/var/lib/shared-models/decision/MayaZ-17M/mayaz_fp32.onnx")
+sys.path.insert(0, str(PROTO))
+import mayaz_paths  # noqa: E402  ($MAYAZ_MODEL_DIR, then /var/lib/shared-models/decision/MayaZ-17M)
+
+ONNX = mayaz_paths.model_dir() / "mayaz_fp32.onnx"
 D, H, HD, NL, EPS, WIN, THETA = 256, 4, 64, 7, 1e-5, 64, 160000.0
 GLOBAL = {0, 3, 6, "head"}
 
