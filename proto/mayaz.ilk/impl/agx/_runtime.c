@@ -11,13 +11,36 @@ double agx_last_gpu_us = 0;             /* GPU time of the last submit (timestam
 static agx_cmd agx_k;
 #define AGX_CK(x) do { VkResult r_ = (x); if (r_) { fprintf(stderr, "agx: %s -> %d\n", #x, r_); abort(); } } while (0)
 static agx_ctx *agx_g;
+/* agx's kernels assume 32-wide subgroups and fp32 8x8x8 cooperative matrices (gemm.comp); a device without both
+   (RADV on a Radeon 780M: 64 wide, 16x16x16 only) is not agx's, and the vulkan tier takes it */
+static int agx_suits(VkInstance inst, VkPhysicalDevice pd) {
+  VkPhysicalDeviceSubgroupProperties sp = { VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SUBGROUP_PROPERTIES };
+  VkPhysicalDeviceProperties2 p2 = { VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_PROPERTIES_2, &sp };
+  vkGetPhysicalDeviceProperties2(pd, &p2);
+  if (sp.subgroupSize != 32) return 0;
+  PFN_vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR get = (PFN_vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR)
+    vkGetInstanceProcAddr(inst, "vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR");
+  uint32_t n = 0;
+  if (!get || get(pd, &n, NULL) || !n) return 0;
+  VkCooperativeMatrixPropertiesKHR *cp = calloc(n, sizeof *cp);
+  for (uint32_t i = 0; i < n; i++) cp[i].sType = VK_STRUCTURE_TYPE_COOPERATIVE_MATRIX_PROPERTIES_KHR;
+  int ok = 0;
+  if (get(pd, &n, cp) >= 0)
+    for (uint32_t i = 0; i < n && !ok; i++)
+      ok = cp[i].MSize == 8 && cp[i].NSize == 8 && cp[i].KSize == 8 && cp[i].scope == VK_SCOPE_SUBGROUP_KHR &&
+           cp[i].AType == VK_COMPONENT_TYPE_FLOAT32_KHR && cp[i].BType == VK_COMPONENT_TYPE_FLOAT32_KHR &&
+           cp[i].CType == VK_COMPONENT_TYPE_FLOAT32_KHR && cp[i].ResultType == VK_COMPONENT_TYPE_FLOAT32_KHR;
+  free(cp);
+  return ok;
+}
 agx_ctx *agx_default(void) {
   if (agx_g) return agx_g;
   agx_ctx *g = calloc(1, sizeof *g);
   VkApplicationInfo app = { VK_STRUCTURE_TYPE_APPLICATION_INFO, .pApplicationName = "mayaz-ilk", .apiVersion = VK_API_VERSION_1_3 };
   VkInstanceCreateInfo ici = { VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO, .pApplicationInfo = &app };
-  AGX_CK(vkCreateInstance(&ici, NULL, &g->inst));
+  if (vkCreateInstance(&ici, NULL, &g->inst)) { free(g); return NULL; }
   uint32_t n = 1; vkEnumeratePhysicalDevices(g->inst, &n, &g->pd);
+  if (!n || !agx_suits(g->inst, g->pd)) { vkDestroyInstance(g->inst, NULL); free(g); return NULL; }
   VkPhysicalDeviceProperties pr; vkGetPhysicalDeviceProperties(g->pd, &pr); g->ts_period = pr.limits.timestampPeriod;
   float prio = 1;
   VkDeviceQueueCreateInfo qci = { VK_STRUCTURE_TYPE_DEVICE_QUEUE_CREATE_INFO, .queueFamilyIndex = 0, .queueCount = 1, .pQueuePriorities = &prio };
@@ -127,7 +150,8 @@ void agx_submit_wait(agx_cmd *k) {
 }
 mayaz_gpu *mayaz_gpu_open(mayaz_model *m) {
   mayaz_gpu *G = calloc(1, sizeof *G);
-  G->g = agx_default(); G->host_w = m->packed;
+  if (!(G->g = agx_default())) { free(G); return NULL; }
+  G->host_w = m->packed;
   const long Lp = MAXL;
   G->a_floats = 256 * Lp * 4 + 512 * Lp + Lp * 256 + 768 * Lp + 384 * Lp + 6 * Lp * Lp + 64 * Lp + 4 * Lp
                 + 512 * 32 + 512 * 64 + 256 * 32 * 3 + 256 * 64 * 2 + 4096 + 3 * AGX_IO;

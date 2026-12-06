@@ -39,5 +39,9 @@ A lone **`<column>.c`** defines `ilk_<column>__agx` directly:
 - unified memory
 - one call at a time per process (one command buffer)
 
+`agx_default()` checks the first two: it returns NULL (no device for agx here) unless the device's default
+subgroup is 32 wide and it lists an fp32 8×8×8 subgroup-scope cooperative matrix. RADV on a Radeon 780M (64 wide,
+16×16×16 only) is refused, so the vulkan tier takes that GPU.
+
 Any Vulkan error aborts the process. The review's GPU1 and GPU2 are still open here; the metal tier doesn't
 have them. The checker's GPU canaries are NaN bytes, so an over-read poisons its result (review C3).
