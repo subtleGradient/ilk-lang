@@ -94,3 +94,6 @@ Blocker ID: `task-needs-attention-2026-12-06`
 - [x] `task-dllm-demo` chat-template default (above): resolved as decided under AGENTS.md's new "When references
   disagree" rule. The difference from the task text, and the reason, is noted in `proto/dllm.ilk/demo/README.md` and the task file.
   Nothing for you to ratify.
+- [ ] Coordinator, not the user: after merging `lane/dllm-demo`, re-run `ilk build proto/dllm.ilk` on gold (and on tosh for
+  x86_64_v3). The dllm platform folders were published before `demo/bench.c` existed, so they hold no `bench`, and
+  `bin/dllm` cannot self-test them until they are rebuilt.
