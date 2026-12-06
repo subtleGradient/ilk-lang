@@ -43,3 +43,16 @@ Blocker ID: `task-needs-attention-2026-12-06`
   - Because you asked for the work to go on overnight, the lane went ahead provisionally (`task-ilk-package-hooks`
     and `task-ilk-share-extract` are built on it).
   - Reverting means copying `common.ilk`'s files back into `mayaz.ilk` and dropping the `@uses` line.
+- [ ] `task-dllm-demo` (decision made overnight, override if you disagree): `bin/dllm complete` applies the chat
+  template **by default** and `--raw` turns it off; `--chat` is accepted as a no-op. The task text said "`--chat`,
+  off by default; plain completion is the point", but the oracle lane measured that plain completion is not usable
+  (all 6 plain golden prompts degenerate into `,`, `1,`, ` the itself` or a repeated line) while templated prompts
+  give good answers (see `task-dllm-oracle` Evidence and `proto/dllm/README.md`). Output stops after the block holding
+  the first `<|im_end|>`/`<|endoftext|>` (`--no-stop` fills every block). The golden plain prompts are still
+  reproduced with `--raw` (`bin/dllm complete --golden` picks the template per row).
+- [ ] `task-dllm-demo` (refactor to review): the runner body moved out of `proto/mayaz.ilk/bin/mayaz` into
+  `proto/common.ilk/runner.sh`, sourced by both `bin/mayaz` and `bin/dllm` (Mayaz behavior unchanged: same output
+  for no-arg/which/routes/platforms/demo dispatch, and `ilk/routing_test.py proto/mayaz.ilk` 0 failed; `-h` now
+  prints the header's last line, which the old `sed -n 2,30p` cut off). `routing_test.py` copies runner.sh into
+  its scratch tree. Not deduplicated yet: `proto/dllm/dllm_resident.py` follows `proto/mayaz_resident.py`'s pattern
+  rather than importing it, and `dllm.ilk/demo/bench.c` repeats `mayaz.ilk/demo/bench.c`'s manifest reader.

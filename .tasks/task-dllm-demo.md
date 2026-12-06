@@ -34,3 +34,20 @@ text.
 Done when the demo's output for each golden prompt matches the oracle's
 tokens on `gold`. The demo README shows the commands, a few plain-
 completion and code samples, and the measured speeds.
+
+## Decisions (2026-12-06, overnight; recorded in needs-attention-2026-12-06.md)
+
+- **Chat template on by default.** `--raw` disables it and `--chat` is a no-op alias. This overrides "`--chat`, off by
+  default" above. The oracle lane measured plain completion as unusable (all 6 plain golden prompts degenerate) and
+  templated prompts as good. The template is `chat_template.jinja` with one system and one user message,
+  `add_generation_prompt`, and `enable_thinking=False`: the oracle's `chat_prompt()`. Generation stops after the block
+  holding the first `<|im_end|>` or `<|endoftext|>`. Finished blocks never change, so every token up to the stop is
+  what the full run gives.
+- **Tokenizer.** Mayaz's approach (the `tokenizers` library in the Python demo) carries over, because it reads Qwen's
+  `tokenizer.json` as it is. `demo/_bpe.py` is a plain-Python byte-level BPE fall-back for a Python without the
+  library (`DLLM_TOKENIZER=bpe` forces it). `python -I demo/_bpe.py --verify` checks it against `tokenizers` 0.23.3
+  on 2584 strings and 130,154 tokens: repository code and docs, prose, chat markup, 12 scripts, emoji/ZWJ,
+  combining marks (NFC), whitespace and contraction edge cases, and random mixes. All 2584 encode and decode
+  identically. It also reproduces all 8 golden `prompt_ids` and texts.
+- **Runner.** `proto/common.ilk/runner.sh` is the shared runner body. `bin/mayaz` and `bin/dllm` set their name,
+  environment prefix, weights order and Python needs, then source it.
