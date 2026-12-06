@@ -1,7 +1,8 @@
 #! ilk 0.2  (interlinear kernel package: spec.ilk is the contract; impl/<tier>/ holds each tier's code)
 # dllm.ilk: dllm-hub's masked-diffusion language models as directly callable C. First Qwen3-0.6B MDLM; the Coder
 # weights (q/k/v biases, no q/k norm, head_dim 64, 14/2 heads) and BD3LM's block staircase are meant to fit as
-# parameters of these columns and of the model handle, not as forks.
+# parameters of these columns and of the model handle, not as forks. The Coder does (2026-12-06, lane dllm-coder):
+# its weights.toml has attn.bqkv.bias and no q/k norm tensors, and `model coder` evidence lines check it.
 # gemm, softmax, colscale, expneg and rope_heads come from ../common.ilk (@uses below): their contract text and cells
 # live there, and this package checks them in its own build, tightened by the `-- col` blocks at the end. The
 # sharing mechanism is UNRATIFIED (2026-12-06, proto/notes/ilk-sharing-design.md).
@@ -15,6 +16,8 @@
 @generator   opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-06 · no sampling seed (interactive)
 @source      /var/lib/shared-models/diffusion/dllm-hub/Qwen3-0.6B-diffusion-mdlm-v0.1 (Apache-2.0, bf16) ·
              weights.f32 from proto/dllm/ref/spec.py --export (bf16 upcast exactly)
+             · /var/lib/shared-models/diffusion/dllm-hub/Qwen2.5-Coder-0.5B-Instruct-diffusion-mdlm-v0.1 (Apache-2.0,
+             bf16; `model coder` evidence) · its weights.f32 from spec.py --model coder --export
 @intent      (for the intent holder) text diffusion as a callable primitive: a row of tokens with masks in, each
              masked position's most likely token and its confidence out; and a generation loop over it
 @ratified    no (\in, \law, \ev, \cap and the tie rule for generations await the intent holder)
@@ -132,6 +135,8 @@
 \ev     golden 8: rows.jsonl, L 32 to 1024, 1 to 64 masks (tail, middle, scattered) · tol abs 1e-3, rel 0
         golden-poisoned 8: the same rows, with the whole arena set to NaN before every call · tol abs 1e-3, rel 0
         pairs 12: every ordered pair of the rows with L ≤ 128 on one handle (the second checked) · tol abs 1e-3, rel 0
+        golden 8: model coder (Qwen2.5-Coder-0.5B-Instruct MDLM, golden/coder/rows.jsonl: the same rows re-tokenized; q/k/v biases, no q/k norm, 14/2 heads of 64, D 896, FF 4864) · tol abs 1e-3, rel 0
+        golden-poisoned 8: model coder, the same rows, with the whole arena set to NaN before every call · tol abs 1e-3, rel 0
 \bud    golden L128 ≤ 8000 ms · golden L512 ≤ 46000 ms
 \cap    calls the bound cells only · uses the arena made by dllm_open (sized for L ≤ 1024) · no syscalls, no
         allocation · one call at a time per handle; separate handles share nothing · reads no arena value it did
@@ -149,6 +154,8 @@
         trace is then replayed through that step and every later token must match, up to the \ev line's count
 \ev     golden 8: generations.jsonl, 128 new tokens, steps 128, block 64, exact tokens; near-tie rule: conf_margin < 1e-4, logit_margin < 1e-3, at most 2 replays · tol abs 0, rel 0
         golden-poisoned 1: prose-short (the oracle's closest tie), run step by step with the arena NaN before every step; near-tie rule: conf_margin < 1e-4, logit_margin < 1e-3, at most 2 replays · tol abs 0, rel 0
+        golden 10: model coder (golden/coder/generations.jsonl: 6 plain code completions, 4 chat), 128 new tokens, steps 128, block 64, exact tokens; near-tie rule: conf_margin < 1e-4, logit_margin < 1e-3, at most 2 replays · tol abs 0, rel 0
+        golden-poisoned 1: model coder, chat-fn-body-py (its closest tie), step by step with the arena NaN before every step; near-tie rule: conf_margin < 1e-4, logit_margin < 1e-3, at most 2 replays · tol abs 0, rel 0
 \cap    calls ilk_denoise only · its own state lives in the handle's arena after denoise's · no syscalls, no
         allocation · one call at a time per handle · returns -1 for a schedule the README rejects ((L - P) % bs,
         steps % blocks), -2 for bad ids, -3 for s0, s1 outside 0 ≤ s0 ≤ s1 ≤ steps
@@ -157,6 +164,9 @@
 -- col gemm
 \ev     rand 4: I ∈ {16, 48, 128}; J ∈ {256}; K ∈ {1024}; ldc = ceil32(I); ldz = ceil32(I); ldp = ceil32(I); pb = 32; ldq = 32; qb = K * 32; Z0 ∈ {null, =C} · tol abs 1e-3, rel 2e-5
         rand 4: I ∈ {48, 128}; J ∈ {48, 128}; K ∈ {128}; ldc = ceil32(I); ldz = ceil32(I); ldp = ceil32(I); pb = 32; ldq = ceil32(J); qb = 32; Z0 ∈ {null, rand} · tol abs 2e-4, rel 2e-5
+        rand 4: I ∈ {16, 48}; J ∈ {128}; K ∈ {896, 4864}; ldc = ceil32(I); ldz = ceil32(I); ldp = ceil32(I); pb = 32; ldq = 32; qb = K * 32; Z0 ∈ {null, =C} · tol abs 2e-3, rel 2e-5
+        rand 4: I ∈ {48, 128}; J ∈ {48, 128}; K ∈ {64}; ldc = ceil32(I); ldz = ceil32(I); ldp = ceil32(I); pb = 32; ldq = ceil32(J); qb = 32; Z0 ∈ {null, rand} · tol abs 2e-4, rel 2e-5
 
 -- col rope_heads
 \ev     rand 4: H ∈ {8, 16}; hd ∈ {128}; L ∈ {16, 128}; ld = ceil32(L); cs ~ U(-1, 1); sn ~ U(-1, 1) · tol abs 2e-6, rel 1e-6
+        rand 4: H ∈ {2, 14}; hd ∈ {64}; L ∈ {16, 128}; ld = ceil32(L); cs ~ U(-1, 1); sn ~ U(-1, 1) · tol abs 2e-6, rel 1e-6

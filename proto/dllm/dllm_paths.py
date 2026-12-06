@@ -5,7 +5,7 @@ No numpy: ilk may import it for evidence identity.
 
 Two weight sets, by key: "qwen3" (Qwen3-0.6B MDLM, the default) and "coder" (Qwen2.5-Coder-0.5B-Instruct MDLM).
 The key is: the caller's explicit model, else $DLLM_MODEL, else the model_type in $DLLM_MODEL_DIR's config.json,
-else "qwen3". Each key has its own default model dir and golden dir (golden_dir: proto/dllm/golden for qwen3,
+else "qwen3". An explicit model ignores a $DLLM_MODEL_DIR that holds the other set. Each key has its own default model dir and golden dir (golden_dir: proto/dllm/golden for qwen3,
 proto/dllm/golden/coder for coder); every rule below applies to the selected key.
 
 Packed weights (weights.f32 + weights.toml, written by `ref/spec.py --export`; about 2.4 GB, never committed):
@@ -63,13 +63,16 @@ def model_key(model=None) -> str:
     """-> "qwen3" or "coder": explicit, $DLLM_MODEL, the model_type of $DLLM_MODEL_DIR's config.json, "qwen3"."""
     key = model or os.environ.get("DLLM_MODEL")
     if not key and os.environ.get("DLLM_MODEL_DIR"):
-        cfg = Path(os.environ["DLLM_MODEL_DIR"]).expanduser() / "config.json"
-        if cfg.is_file():
-            key = MODEL_TYPES.get(json.loads(cfg.read_text()).get("model_type"))
+        key = _dir_key(os.environ["DLLM_MODEL_DIR"])
     key = key or "qwen3"
     if key not in SHARED_MODEL_DIRS:
         raise ValueError(f"unknown dllm model {key!r}; known: {', '.join(SHARED_MODEL_DIRS)}")
     return key
+
+
+def _dir_key(d):
+    cfg = Path(d).expanduser() / "config.json"
+    return MODEL_TYPES.get(json.loads(cfg.read_text()).get("model_type")) if cfg.is_file() else None
 
 
 def golden_dir(model=None) -> Path:
@@ -79,7 +82,10 @@ def golden_dir(model=None) -> Path:
 
 def model_dir_source(explicit=None, model=None) -> tuple:
     """-> (model directory, where it came from). An explicit or $DLLM_MODEL_DIR directory must exist."""
-    for val, how in ((explicit, "explicit model dir"), (os.environ.get("DLLM_MODEL_DIR"), "DLLM_MODEL_DIR")):
+    env = os.environ.get("DLLM_MODEL_DIR")
+    if env and model and _dir_key(env) not in (None, model_key(model)):
+        env = None          # $DLLM_MODEL_DIR holds the other weight set: an explicit model asks for its own default
+    for val, how in ((explicit, "explicit model dir"), (env, "DLLM_MODEL_DIR")):
         if val:
             p = Path(val).expanduser()
             if not p.is_dir():

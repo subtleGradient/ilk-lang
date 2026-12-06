@@ -10,6 +10,10 @@ Evidence kinds (spec.ilk):
 - denoise  golden N / golden-poisoned N / pairs N over rows.jsonl: top-1 id, its logit, the log-sum-exp and the
   confidence at every masked position, within tol abs; a top-1 may differ only where the oracle's top-1 and
   top-2 logits are within tol and the cell chose the top-2.
+- A line that says `model coder` runs the same check on the second weight set, Qwen2.5-Coder-0.5B-Instruct MDLM:
+  its golden data in golden/coder/ and its packed weights from dllm_paths (model "coder"). Those weights must hash
+  to golden/coder/weights.sha256 (a unit source), so the evidence names them although ilk's weights_file is
+  Qwen3's.
 - generate golden N / golden-poisoned N over generations.jsonl: exact tokens; a divergence is accepted only at a
   step where the oracle's own margin is below the line's threshold (conf_margin < A when the cell committed a
   different position, logit_margin < B when it chose a different token for the same position), and then the
@@ -30,6 +34,8 @@ ROOT = HERE.parent / "dllm"                          # proto/dllm: ref/, golden/
 SPEC = ROOT / "ref" / "spec.py"
 GOLDEN = ROOT / "golden"
 ROWS, GENS, TRACES = GOLDEN / "rows.jsonl", GOLDEN / "generations.jsonl", GOLDEN / "traces.jsonl"
+CODER = GOLDEN / "coder"
+CODER_SHA = CODER / "weights.sha256"
 
 
 def _module(name: str, path: Path):
@@ -81,15 +87,46 @@ def law_sources() -> list:
 
 
 def unit_sources() -> list:
-    return [ROOT / "dllm_ctypes.py", ROWS, GENS, TRACES]
+    return [ROOT / "dllm_ctypes.py", ROWS, GENS, TRACES,
+            CODER / "rows.jsonl", CODER / "generations.jsonl", CODER / "traces.jsonl", CODER_SHA]
 
 
 def weights_file() -> Path:
-    return _paths().weights_file()
+    return _paths().weights_file(model="qwen3")      # the primary set; `model coder` lines resolve their own
 
 
 def weights_index() -> Path:
-    return _paths().weights_file().with_suffix(".toml")
+    return weights_file().with_suffix(".toml")
+
+
+def _which(line: str) -> str:
+    """the weight set an evidence line names (`model coder`), else qwen3"""
+    m = re.search(r"\bmodel (\w+)", line.split("·")[0])
+    return m.group(1) if m else "qwen3"
+
+
+def _files(key: str) -> tuple:
+    """-> (rows, generations, traces) of a weight set"""
+    if key == "qwen3":
+        return ROWS, GENS, TRACES
+    G = _paths().golden_dir(key)
+    return G / "rows.jsonl", G / "generations.jsonl", G / "traces.jsonl"
+
+
+def _weights_for(key: str, weights):
+    """the packed weights for a weight set: ilk's (Qwen3) or, for another set, dllm_paths' file, which must hash to
+    the sha256 committed beside its golden data"""
+    if key == "qwen3":
+        return weights
+    P = _paths()
+    w = P.weights_file(model=key)
+    sha = P.golden_dir(key) / "weights.sha256"
+    want = sha.read_text().split()[0]
+    got = P.weights_id(w)
+    if got != want:
+        raise RuntimeError(f"{w} has sha256 {got[:16]}…, not {want[:16]}… ({sha}): re-export with "
+                           f"`spec.py --model {key} --export` or update the golden data")
+    return w
 
 
 def _jsonl(p: Path) -> list:
@@ -139,7 +176,7 @@ def _row(m, r, tol, np):
 
 def _golden_denoise(m, ev, np):
     kind, line, tol = ev["kind"].split()[0], ev["line"], ev["tol"]["abs"]
-    rows = _named(_jsonl(ROWS), line.split("·")[0])
+    rows = _named(_jsonl(_files(_which(line))[0]), line.split("·")[0])
     runs = [(None, r) for r in rows]
     if kind == "pairs":
         lim = re.search(r"L\s*≤\s*(\d+)", line)
@@ -230,9 +267,10 @@ def _run_gen(m, g, trace, rule, poison_steps, np):
 
 def _golden_generate(m, ev, np):
     kind, line = ev["kind"].split()[0], ev["line"]
-    gens = _named(_jsonl(GENS), line.split("·")[0])
+    _, gf, tf = _files(_which(line))
+    gens = _named(_jsonl(gf), line.split("·")[0])
     traces = {}
-    for t in _jsonl(TRACES):
+    for t in _jsonl(tf):
         traces.setdefault(t["id"], []).append(t)
     rule = _rule(line)
     fails, exact, replayed = [], 0, 0
@@ -252,6 +290,11 @@ def _golden_generate(m, ev, np):
 
 def golden(lib, symbol, handle, ev, weights) -> dict:
     import numpy as np
+    key = _which(ev["line"])
+    try:
+        weights = _weights_for(key, weights)
+    except (OSError, RuntimeError) as e:
+        return {"cases": 0, "worst": -math.inf, "fails": [f"model {key}: {e}"]}
     col, m = _model(lib, symbol, weights)
     try:
         return (_golden_generate if col == "generate" else _golden_denoise)(m, ev, np)
@@ -263,12 +306,18 @@ def workload(lib, symbol, ident, weights):
     """One item to time (ilk profile, ilk bud). Returns (label, run, close).
     - L128, L512, ...: one denoising step over a row of that length, its last 64 positions masked (spec.py --time)
     - gen<N>[:<golden id>]: an N-token generation (block 64, one token per step) from a golden prompt (chat-dfs)
-    - a rows.jsonl id: one denoising step over that row"""
+    - a rows.jsonl id: one denoising step over that row
+    - coder:<any of the above>: the same on the Coder weights and golden data (default prompt chat-bfs)"""
     import numpy as np
+    key = "qwen3"
+    if ident.startswith("coder:"):
+        key, ident = "coder", ident[len("coder:"):]
+        weights = _weights_for(key, weights)
+    rows_f, gens_f, _ = _files(key)
     col, m = _model(lib, symbol, weights)
     if ident.startswith("gen"):
         n, _, gid = ident[3:].partition(":")
-        g = {x["id"]: x for x in _jsonl(GENS)}[gid or "chat-dfs"]
+        g = {x["id"]: x for x in _jsonl(gens_f)}[gid or ("chat-dfs" if key == "qwen3" else "chat-bfs")]
         n = int(n)
         gm = m
         if col != "generate":                   # one handle at a time: 1.8 GB each
@@ -281,5 +330,5 @@ def workload(lib, symbol, ident, weights):
         ids = np.random.default_rng(0).integers(0, 151643, L).astype(np.int32)
         ids[-min(64, L):] = m.mask_id
         return f"one step, L={L}, {min(64, L)} masked", lambda: m.denoise(ids), m.close
-    r = {x["id"]: x for x in _jsonl(ROWS)}[ident]
+    r = {x["id"]: x for x in _jsonl(rows_f)}[ident]
     return f"one step, L={r['L']}, {len(r['masked'])} masked", lambda: m.denoise(r["ids"]), m.close
