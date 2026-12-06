@@ -715,7 +715,33 @@ def main_bd3lm(argv):
         out = bd3lm_generate(w, ids, opt("--new", 128), opt("--steps", 128), opt("--block", BD3LM_BLOCK), cache=cache)
         print(tok.decode(out[len(ids):], skip_special_tokens=False))
         return 0
+    if "--cache-equal" in argv:     # --cache-equal ID[,ID]: each golden generation under all three cache modes
+        return cache_equal(w, argv[argv.index("--cache-equal") + 1].split(","))
     return check_bd3lm(quick="--quick" in argv, w=w, gens="--rows" not in argv, cache=cache)
+
+
+def cache_equal(w, ids) -> int:
+    """Run golden BD3LM generations with cache incremental, readme and none: the tokens must equal the golden ones
+    and the committed confidences agree to float64 rounding (prints one JSON line per run)."""
+    G = dllm_paths.BD3LM_GOLDEN
+    gens = {json.loads(l)["id"]: json.loads(l) for l in (G / "generations.jsonl").read_text().splitlines()}
+    gtr: dict = {}
+    for l in (G / "traces.jsonl").read_text().splitlines():
+        r = json.loads(l)
+        gtr.setdefault(r["id"], []).append(r)
+    bad = 0
+    for gid in ids:
+        g = gens[gid]
+        for mode in ("incremental", "readme", "none"):
+            t, tr = time.time(), []
+            x = bd3lm_generate(w, g["prompt_ids"], g["max_new_tokens"], g["steps"], g["block_size"], cache=mode,
+                               stop=g["stop"], trace=tr)
+            ok = x[len(g["prompt_ids"]):] == g["gen_ids"]
+            d = max(abs(a - b) for s, u in zip(tr, gtr[gid]) for a, b in zip(s["conf"], u["conf"]))
+            bad += not ok
+            print(json.dumps({"id": gid, "cache": mode, "tokens_match_golden": ok, "steps": len(tr),
+                              "max_abs_dconf_vs_golden": d, "seconds": round(time.time() - t, 1)}), flush=True)
+    return 1 if bad else 0
 
 
 def main(argv):

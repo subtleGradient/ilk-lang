@@ -108,6 +108,7 @@ Golden data lives in `golden/bd3lm/`, built by `ref/golden_bd3lm.py` on tosh:
 | `seeded.jsonl` | chat-math at T = 0.7, `seeded_noise(1234)` (oracle only) |
 | `compare.jsonl` | the MDLM oracle at the same prompt, block 32 and 128 steps, for the MDLM-vs-BD3LM table |
 | `xcheck.json` | the torch and transformers cross-check (`ref/xcheck_bd3lm_torch.py`) |
+| `cache_equal.jsonl` | `spec.py --bd3lm --packed --cache-equal chat-short,chat-wrap` on gold: the full generations under all three cache modes match the golden tokens, with max \|Δconf\| 6.0e-15 |
 
 Plain completion without the chat template is **not usable** with BD3LM either. All 6 plain prompts degenerate into
 loops: `It was the same around 1440.` repeated, runs of `,` or `, the`, counting `1, 2, 3, …`, `return n` repeated,

@@ -1,0 +1,6 @@
+{"id": "chat-short", "cache": "incremental", "tokens_match_golden": true, "steps": 28, "max_abs_dconf_vs_golden": 2.3314683517128287e-15, "seconds": 31.4}
+{"id": "chat-short", "cache": "readme", "tokens_match_golden": true, "steps": 28, "max_abs_dconf_vs_golden": 2.3314683517128287e-15, "seconds": 28.7}
+{"id": "chat-short", "cache": "none", "tokens_match_golden": true, "steps": 28, "max_abs_dconf_vs_golden": 0.0, "seconds": 40.7}
+{"id": "chat-wrap", "cache": "incremental", "tokens_match_golden": true, "steps": 48, "max_abs_dconf_vs_golden": 5.995204332975845e-15, "seconds": 52.7}
+{"id": "chat-wrap", "cache": "readme", "tokens_match_golden": true, "steps": 48, "max_abs_dconf_vs_golden": 5.995204332975845e-15, "seconds": 53.9}
+{"id": "chat-wrap", "cache": "none", "tokens_match_golden": true, "steps": 48, "max_abs_dconf_vs_golden": 5.995204332975845e-15, "seconds": 189.2}
