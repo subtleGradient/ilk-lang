@@ -1,0 +1,69 @@
+<!-- openai/gpt-6.2-astra#high · repair · ses_db2b359d8ffeffNtWyOF56sD9C · 85 s -->
+
+Freeze **`balmer-inverse/v1` as a post-freeze synthetic conformance test**, with a separate, exposed catalogue check. The question is whether one reported position is consistent with zero, one or several specified hydrogen line families at **0.100 nm** tolerance. A nearest line is not necessarily an identification. No reference measurement was scored and no classifier was tuned.
+
+### Observable, roster and exposure
+
+Accept one rest-frame **vacuum wavelength** \(y\) in nm, an independently supplied zero point \(b=\text{reading}-\text{corrected position}\), reading standard uncertainty \(s>0\), and itemized nonnegative absolute bounds totaling \(B\) for residual calibration or rounding. Require \(400\le y-b\le680\) nm. Invalid or nonfinite inputs, undeclared media, air wavelengths, frequencies, pixels, known cross-family blends and unbounded frame corrections are `unsupported`, not evidence of absence. A false vacuum tag need not be detectable from the number.
+
+The roster is neutral-protium Balmer emission α, β, γ, δ: respectively \(n=3,4,5,6\to2\). Compute each gross-structure position in binary64:
+\[
+p_n=\frac{10^9(1+1/M)}{R_\infty(1/4-1/n^2)}\ {\rm nm}.
+\]
+Use only CODATA 2022 [\(R_\infty=10973731.568157(12)\ {\rm m}^{-1}\)](https://physics.nist.gov/cgi-bin/cuu/Value?ryd) and [\(M=m_p/m_e=1836.152673426(32)\)](https://physics.nist.gov/cgi-bin/cuu/Value?mpsme). These adjusted constants are exposed; target independence is not established. A template represents a family, not a resolved component or universal doublet centroid. No catalogue wavelengths, fitted offsets, component weights or intensity priors enter the scorer. Weights are equal conditional on roster membership; no odds are assigned to membership itself.
+
+### Decision and calibration sensitivity
+
+At nominal calibration, rank all candidates by increasing \(|d_n|\), where \(d_n=p_n-(y-b)\). Give exact ties equal rank, displayed in roster order. Report \(d_n\), \(d_n/s\), and \(\max(0,|d_n|-B)/s\); the last is discrepancy remaining after allowing the bound, in reading standard deviations. None is a posterior probability. Tag diagnostic overflow; never turn calculation failure into `absent`.
+
+Bind the uncertainty regime to the batch manifest. Under `shared_generator_constants` the constants define synthetic truth exactly: \(u_d=s\). Under `adjusted_constants` use the conservative first-order upper bound \(u_d=s+p_nu_R/R_\infty+p_nu_M/[M(M+1)]\) for unknown correlations. Assume zero-mean reading error with stated standard deviation; claim no Gaussian coverage. Set \(U_n=2u_d+B\), counting each source once. Do not enlarge \(U_n\) to excuse omitted fine structure.
+
+| Candidate decision | Predicate, \(\epsilon=0.100\) nm |
+|---|---|
+| Pass | \(|d_n|+U_n\le\epsilon\) |
+| Exclude | \(|d_n|-U_n>\epsilon\) |
+| Unresolved | Otherwise |
+
+Return every nonexcluded candidate. An empty set means `absent_within_roster`; multiple survivors mean `ambiguous`; a singleton is `unique_within_tolerance` only if it passes, otherwise `inconclusive_singleton`.
+
+Stress a **common** offset \(b+t\) throughout \(t\in[-.050,+.050]\) nm, without adding it to \(B\). Report candidate decisions and sets on intervals and at boundaries: solve \(|d_n+t|=\epsilon+U_n\) and, when nonnegative on the right, \(|d_n+t|=\epsilon-U_n\). Assign equality analytically. Robust identification requires the same passing singleton throughout. **Ranks are reported at nominal calibration only**: two survivors can exchange order inside an interval without either changing disposition.
+
+### Synthetic split and acceptance
+
+Defaults in nm: \(s=.010,\ b=0,\ B=.010\) (residual calibration), shared regime. Generate positions independently with 70-digit stdlib `Decimal`, rounding once to binary64 for input.
+
+- **Development:** \(p_3+.010\) must give robust unique α; \((y,b)=(p_4,0),(p_4+.200,+.200)\) must agree in decisions and corrected position to numerical tolerance; 550 nm must give an empty set.
+- At \(p_4+.075,\ s=.001\), increasing \(t\) changes absence to unresolved β near \(-.037\), then to passing β near \(-.013\) nm; each boundary belongs to the new state. Nominal β passes the use tolerance despite a **65-standard-deviation** remaining discrepancy.
+- At \(p_3+.080-5\times10^{-10}, B=0\), α must pass nominally under shared constants but be unresolved under adjusted constants. Reject missing regime, air tags and invalid uncertainties. Test exact comparator equality with \((|d|,U,\epsilon)=(.0625,.0625,.125)\) (pass) and \((.1875,.0625,.125)\) (unresolved).
+- **Reserved eight:** fix α at **\(p_3-.010\)**. For β, γ and δ use one \(p_n\pm.010\) each with assessor-selected signs. Round γ and δ separately to the nearest multiple of 30 nm: both yield 420 nm, \(B=15\) for rounding only. Include 520 and 580 nm. Seal signs, order, input bytes and separate truth before execution.
+
+Before launch, the controller must reject **any development/reserved overlap** in canonical scorer-visible numeric values and metadata, including regime—not merely compare row IDs or file hashes. I checked with `python3 -c` that development α and repaired reserved α serialize respectively to `0x1.483d63bd861e7p+9` and `0x1.483ad4615d28bp+9`. Permit only the intentional within-batch 420 nm duplicate, retaining both generating labels.
+
+Require four correct passing singletons, two sets {δ, γ}, and two empty sets throughout the sweep; δ ranks first nominally at 420 nm. An independent Decimal oracle reading the serialized inputs checks templates, corrected centers, residuals, margins and roots within \(10^{-9}\) nm, standardized diagnostics within \(10^{-8}\), and nominal ranks, sets, decisions and boundary inclusions exactly. No decision slack. These are **seven distinct reserved inputs**, not independent acquisitions or unseen-data accuracy: the rounded-bin answer was public before freeze.
+
+### Catalogue authorization and missing measured test
+
+Select only these [NIST ASD v5.12 (2024) evaluated observed vacuum wavelengths](https://physics.nist.gov/cgi-bin/ASD/lines1.pl?spectra=H+I&low_w=409&upp_w=657&unit=1&format=0&show_obs_wl=1&unc_out=1&show_av=3&bibrefs=1&allowed_out=1&conf_out=on&term_out=on): lower configuration 2, bare upper principal number, blank terms/J. Never substitute Ritz or component rows.
+
+| Upper \(n\) | Observed nm ± listed uncertainty | Line reference |
+|---|---:|---|
+| 3 | 656.460 ± .003 | Mitchell, L7400c29 |
+| 4 | 486.271 ± .005 | Dyson, L7439c30 |
+| 5 | 434.1692 ± .0006 | Wood, L7436c29 |
+| 6 | 410.2892 ± .0006 | Wood, L7436c29 |
+
+I verified the rows and constants, not the raw export digest. Before comparison archive the exact TSV query in the run’s `00-astra-B-proposal.md`, headers, notes, reduction references and matching 4,897 bytes, SHA-256 `691fa418326f371cca66f577f89440de905ced6767436c39471f636d41402a0d`. Otherwise record `no-reference`. Report distances and ranks only: ASD qualifies these unresolved positions as pertinent to solar-corona observations. Count Wood once; all rows share an evaluation.
+
+**No uncontaminated measured holdout is pinned.** It requires a previously unused acquisition/reduction group, independently established labels, documented medium, frame, feature selection, calibration, uncertainties and exposure, authorized before comparison. Blind credit additionally requires external proof of output before disclosure. Neither catalogue agreement nor synthetic conformance closes the task or clears `task-nuclear-pilot-nucleus`.
+
+### Execution and receipt
+
+Follow `nuclear/solutions/v1/template.md`: freeze `nuclear/cases/balmer-inverse-v1/contract.md` at K; bind recipe, implementation, oracle, launcher, runtime and manifests at F. On Linux `tosh`, stage verified allowlisted blobs outside the synced worktree. Preflight network and controller-file denial, affinity, limits, timeout, reaping and failure capture; failure blocks execution. Run `python3 -I score.py --regime REGIME` on anonymous stdin, one worker, one logical CPU, no subprocesses, 128 MiB address space, ≤2 CPU seconds and ≤3 monotonic seconds launch through exit per batch of ≤8. Every unmetered slot must meet caps: first fresh process plus five fresh-process repeats, cache state uncontrolled.
+
+Gas is **uncapped**: record primitive counts by precision and phase for setup, uncertainty, scoring, ordering and sweep under `nuclear/working-decisions.md`; identify exclusions and opaque costs. Never infer gas from time. Require metered/unmetered answer-byte agreement and independent exact replay excluding timing metadata. Register artifacts at O and receipt at R with the template’s ancestry checks. Preserve raw inputs, separate truth, all candidate scores and uncertainties, exposure, commands, hashes, host, ordered timings, exits and every failure. Report coverage, accuracy, replay and resource compliance separately. No hardware pass or prediction of new lines is claimed.
+
+### Open disagreements
+
+None. Both audit findings are accepted.
+
+VERDICT: SYNTHESIS

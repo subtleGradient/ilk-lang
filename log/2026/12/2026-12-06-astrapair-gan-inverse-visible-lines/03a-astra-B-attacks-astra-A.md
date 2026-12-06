@@ -1,0 +1,17 @@
+<!-- openai/gpt-6.2-astra#high · attack · ses_db2b68d2affeV1t1o2K4GDD49g · 39 s -->
+
+**No blocking objection to freezing this as a synthetic conformance benchmark.** The revision fixes the earlier objections about equality at the decision boundaries, invalid uncertainties, and the distinction between held-out and blind measurements. It does not close the measured-inference task.
+
+**Falsification checks.** I checked the [NIST ASD v5.12 H I query (2024)](https://physics.nist.gov/cgi-bin/ASD/lines1.pl?spectra=H+I&low_w=409&upp_w=657&unit=1&format=0&show_obs_wl=1&unc_out=1&show_av=3&bibrefs=1&allowed_out=1&conf_out=on&term_out=on). The four bare-\(n\) rows match the proposed values, uncertainties and reference codes in the **observed vacuum wavelength** column. ASD explicitly says these unresolved wavelengths are pertinent to solar-corona observations. The plan is right not to treat their listed uncertainties as bounds on a lamp centroid. The proposed [Rydberg constant](https://physics.nist.gov/cgi-bin/cuu/Value?ryd) and [proton/electron mass ratio](https://physics.nist.gov/cgi-bin/cuu/Value?mpsme) also match CODATA 2022. I did not score any reference measurement.
+
+Using `python3 -c` on the synthetic definitions, I get \(p_5=434.1730201\) and \(p_6=410.2935040\) nm. Both actually round to 420 nm on the declared 30 nm grid. Thus a scorer that always returns the nearest family would be wrong on the ambiguous fixture even with perfect arithmetic. For the nonzero-calibration β fixture, the stated worst-case pass slack of \(0.0008578644\) nm also checks out.
+
+**Remaining objections, ranked MINOR:**
+
+1. **A tolerance pass is not a good Gaussian fit.** The corrected nominal β fixture is \(0.145-0.080=0.065\) nm from the template: **9.19 combined standard uncertainties** under the stated synthetic error model. `unique` is the correct contractual result because the question is consistency *at 0.100 nm use tolerance*, not whether Gaussian noise plausibly generated that residual. Label it “unique within tolerance” in the receipt; show the signed residual and \(u(d)\) separately. Do not present this deliberately chosen stress input as a typical noise realization or its pass as a likelihood claim.
+
+2. **The air-tag rejection tests metadata enforcement, not medium detection.** A correctly tagged air input is rejectable; a numerical value falsely tagged `vacuum` need not be distinguishable from an actual vacuum reading by this scorer. For a future measured cell, require the acquisition record or documented conversion to establish the medium. For now, say “rejects declared non-vacuum inputs,” not “detects air/vacuum errors.” The same limitation applies to an unreported blend.
+
+3. **Execution and completion remain separate gates.** `tools/README.md:9–15,28–32` supports Linux `tosh` as the dev host but says the wrapper syncs working files, including untracked files. It does not establish launcher isolation or timing compliance. The proposed preflight and separate verified staging address that; neither has been verified here. Also, `.tasks/task-nuclear-measurement-inference.md:4–5,17–19` still lists a prerequisite and requires held-out reference measurements. The defensible result headline is the proposed one: **eight reserved synthetic rows, seven distinct inputs, no held-out acquisition**. A perfect replay does not change the last clause.
+
+VERDICT: NO-BLOCKING-OBJECTIONS
