@@ -1,6 +1,8 @@
 # tosh (i7-7700K, GTX 1080, 7.3.6-11-omarchy, NVIDIA 580.196.11), 2026-12-06 00:41; bin/linux-x86_64 (portable c99): bench sustain on three items (latency's 55 calls per item would take
 # about 20 minutes at c99's 9.5 s per 565-token decision)
-# (each row: one second, or one call when a call takes longer; the M1's power and temperature columns read -1 here)
+# (each row: one second, or one call when a call takes longer. Only the median column means anything here: the MHz
+# column samples CPU 4 while this ran on CPU 2, and the power and °C columns are the M1 Air's sensor paths, which
+# read 0 or another sensor on tosh)
 # 5 synthetic/004
 # mayaz_open: 52.9 ms (read 70.7 MB f32, pack panels, tables, arena)
    s  decisions median µs    P MHz  system W    pipe W  NAND °C
