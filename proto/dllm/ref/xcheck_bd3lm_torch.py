@@ -313,6 +313,10 @@ def main(argv):
               "modeling": "BD3LM model dir modeling_qwen3.py (A2DQwen3LMHeadModel), sdpa; README generate() verbatim"}
     w = spec.Weights(dllm_paths.bd3lm_model_dir(), cache=True)
     gens = [json.loads(l) for l in (G / "generations.jsonl").read_text().splitlines()] if "--gen" in argv else []
+    if "--only" in argv:      # --only id,id: just these generations (and no step items)
+        only = set(argv[argv.index("--only") + 1].split(","))
+        gens = [g for g in gens if g["id"] in only]
+        items = []
 
     print("fp32 stock transformers", flush=True)
     m32 = load(torch.float32)
