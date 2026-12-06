@@ -1,0 +1,46 @@
+# linux-aarch64-apple-amx-neon (linux-aarch64-aarch64_amx-aarch64): published by `ilk build` from checked cells only. TOML (`ilk-platform/1`):
+# bin/dllm matches [host], and every consumer reaches an engine through its [engine.<name>] route.
+format = "ilk-platform/1"
+package = "dllm"
+id = "linux-aarch64-aarch64_amx-aarch64"
+folder = "linux-aarch64-apple-amx-neon"
+
+[host]
+os = "linux"
+arch = "aarch64"
+names = ["aarch64_amx", "aarch64"]
+glibc = "2.38"
+
+[engine.cpu]
+column = "denoise"
+driver = "ilk_denoise"
+tier = "c99"
+lib = "libdllm.so"
+handle = ""
+open = ""
+close = ""
+poison = ""
+selftest = "cpu"
+tol = 0.001
+
+[engine.generate]
+column = "generate"
+driver = "ilk_generate"
+tier = "c99"
+lib = "libdllm.so"
+handle = ""
+open = ""
+close = ""
+poison = ""
+selftest = "cpu"
+tol = 0.0
+
+[provenance]
+unit = "b3ac4810c03b42a6"
+binding = "gemm=aarch64_amx softmax=aarch64 colscale=aarch64 expneg=aarch64 rope_heads=c99 rmsnorm=aarch64 qknorm=aarch64 addbias=c99 transpose=aarch64 mask=c99 swiglu=aarch64 embed=c99 rope_gather=c99 gather=c99 vocab_top1=aarch64_amx denoise=c99 generate=c99"
+built = "2026-12-06 11:06"
+gcc = "gcc (GCC) 16.1.1 20260430"
+glslc = "2026.4"
+
+[sha256]
+"libdllm.so" = "e0cdd5dac38b45fb587394b1c3d1c5da10ac5613ad42cecbf01875cf1fad4dc5"
