@@ -1,0 +1,9 @@
+mass_non_extrapolated,lifetime_evaluated_finite,published_rms_radius,identities
+True,True,True,653
+True,True,False,1614
+True,False,True,255
+True,False,False,28
+False,True,True,0
+False,True,False,565
+False,False,True,0
+False,False,False,443
