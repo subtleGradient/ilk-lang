@@ -25,7 +25,9 @@ def _p(a, t):
 
 
 class Model:
-    def __init__(self, lib, weights, denoise="ilk_denoise", generate="ilk_generate"):
+    def __init__(self, lib, weights, denoise="ilk_denoise", generate="ilk_generate", handle=None):
+        """handle: a device driver's handle calls ({"open", "close", "poison"}: the symbols the checker names),
+        opened from the model; the drivers then take it after the model, and default to that kind's."""
         self.lib = lib if isinstance(lib, ctypes.CDLL) else ctypes.CDLL(str(lib))
         L = self.lib
         L.dllm_open.restype = ctypes.c_void_p
@@ -37,12 +39,33 @@ class Model:
         self.h = L.dllm_open(str(weights).encode())
         if not self.h:
             raise RuntimeError(f"dllm_open failed for {weights} (needs weights.toml beside it)")
-        self._den = getattr(L, denoise)
-        self._den.restype = _L
-        self._den.argtypes = [ctypes.c_void_p, _i32p, _i32p, _f32p, _f32p, _f32p, _L, _L, _L, _L]
-        self._gen = getattr(L, generate)
-        self._gen.restype = _L
-        self._gen.argtypes = [ctypes.c_void_p, _i32p, _i32p, _L, _L, _L, _L, _L, _L]
+        self.hc, self.ag, hp = handle, None, []
+        if handle:
+            for k in ("open", "close", "poison"):
+                f = getattr(L, handle[k])
+                f.argtypes = [ctypes.c_void_p]
+                f.restype = ctypes.c_void_p if k == "open" else None
+            self.ag = L[handle["open"]](self.h)
+            if not self.ag:
+                self.close()
+                raise RuntimeError(f"{handle['open']} failed (no device here, or out of device memory)")
+            hp = [ctypes.c_void_p]
+        if handle:                          # a GPU model's other driver defaults to its own kind's
+            kind = handle["open"].split("_")[1]
+            denoise = f"ilk_denoise_{kind}" if denoise == "ilk_denoise" else denoise
+            generate = f"ilk_generate_{kind}" if generate == "ilk_generate" else generate
+        self._den = getattr(L, denoise, None)   # resolved here, checked at the call (a library may bind one only)
+        self._gen = getattr(L, generate, None)
+        if self._den is None and self._gen is None:
+            self.close()
+            raise AttributeError(f"{lib}: neither {denoise} nor {generate}")
+        if self._den is not None:
+            self._den.restype = _L
+            self._den.argtypes = [ctypes.c_void_p, *hp, _i32p, _i32p, _f32p, _f32p, _f32p, _L, _L, _L, _L]
+        if self._gen is not None:
+            self._gen.restype = _L
+            self._gen.argtypes = [ctypes.c_void_p, *hp, _i32p, _i32p, _L, _L, _L, _L, _L, _L]
+        self._hh = (self.h, self.ag) if handle else (self.h,)
         self.mask_id = self.info("mask_id")
 
     def info(self, key: str) -> int:
@@ -50,8 +73,13 @@ class Model:
 
     def poison(self):
         self.lib.dllm_poison(self.h)
+        if self.ag:
+            self.lib[self.hc["poison"]](self.ag)
 
     def close(self):
+        if getattr(self, "ag", None):
+            self.lib[self.hc["close"]](self.ag)
+            self.ag = None
         if self.h:
             self.lib.dllm_close(self.h)
             self.h = None
@@ -64,7 +92,7 @@ class Model:
         n = hi - lo
         top = np.full(n, -7, np.int32)
         conf, zl, lse = (np.full(n, np.nan, np.float32) for _ in range(3))
-        r = self._den(self.h, _p(ids, _i32p), _p(top, _i32p), _p(conf, _f32p), _p(zl, _f32p), _p(lse, _f32p),
+        r = self._den(*self._hh, _p(ids, _i32p), _p(top, _i32p), _p(conf, _f32p), _p(zl, _f32p), _p(lse, _f32p),
                       L, lo, hi, bs)
         if r < 0:
             raise ValueError(f"denoise returned {r}")
@@ -73,7 +101,7 @@ class Model:
     def generate_canvas(self, x, P, steps, block, s0=0, s1=None, at=None):
         """Run steps s0 .. s1 - 1 on the canvas x (int32, modified in place). at: int32 [len(x)] or None."""
         s1 = steps if s1 is None else s1
-        r = self._gen(self.h, _p(x, _i32p), _p(at, _i32p), len(x), P, steps, block, s0, s1)
+        r = self._gen(*self._hh, _p(x, _i32p), _p(at, _i32p), len(x), P, steps, block, s0, s1)
         if r < 0:
             raise ValueError(f"generate returned {r}")
         return x

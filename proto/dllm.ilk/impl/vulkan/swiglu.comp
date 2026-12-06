@@ -1,0 +1,17 @@
+// swiglu: the vulkan tier (plain fp32, no subgroup operations: the agx tier runs the same source). The contract is in
+// ../../spec.ilk; the dispatch grid is in swiglu.c. The push constants `pc` are generated from the signature.
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#include "ilk_swiglu.glsl"
+#include "_prelude.glsl"
+layout(local_size_x = 64, local_size_y = 1, local_size_z = 1) in;
+// c99's formula: SiLU through exp(-|a|) (expneg's exponential), so neither branch overflows
+
+void main() {
+  const int l = int(gl_GlobalInvocationID.x), f = int(gl_GlobalInvocationID.y);
+  if (l >= pc.L) return;
+  const float a = pc.gu.v[f * pc.ld + l], u = pc.gu.v[(pc.F + f) * pc.ld + l];
+  const float e = exp_neg(-abs(a));
+  const float sg = a >= 0.0 ? 1.0 / (1.0 + e) : e / (1.0 + e);
+  pc.g.v[f * pc.ld + l] = a * sg * u;
+}
