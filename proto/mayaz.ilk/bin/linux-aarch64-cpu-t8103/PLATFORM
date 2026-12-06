@@ -1,0 +1,10 @@
+os=linux
+arch=aarch64
+host=t8103
+devices=
+
+unit=c596182cbfbccc38
+source=7c56ae5
+
+sha256 7cb46ec457f732d790ad9994e6285ecc06923ffe8f6aab35d828f93cf8474be7  libmayaz.so
+sha256 ed1756f50b095f23f302c1baccfc05eb58b9224ad374e802d2fe9ce57c64303b  bench
