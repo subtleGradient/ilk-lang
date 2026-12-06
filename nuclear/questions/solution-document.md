@@ -6,8 +6,8 @@ one Markdown receipt per attempt, referencing immutable raw inputs, output
 and timing samples rather than copying them. Template and filled synthetic
 example belong in `nuclear/`. Keep working rules UNRATIFIED.
 
-Read `.tasks/task-nuclear-solution-standard.md`, `nuclear/working-decisions.md`
-and `nuclear/questions/define-solved.md`. ILK tests numerical implementation;
+Read [`.tasks/task-nuclear-solution-standard.md`](../../.tasks/task-nuclear-solution-standard.md), [`nuclear/working-decisions.md`](../working-decisions.md)
+and [`nuclear/questions/define-solved.md`](define-solved.md). ILK tests numerical implementation;
 its ledger alone does not compare a model with nature. Host files lack `.git`
 after rsync. Prefer a small auditable artifact over a new framework.
 

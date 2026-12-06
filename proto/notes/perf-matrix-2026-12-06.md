@@ -6,7 +6,7 @@ and so are the potential-achieved percentages. These are measurements, not `ilk 
 
 - Raw results: `perf-matrix-2026-12-06/{tosh,cake,gold}.json`, one file per host. They hold every run, its load
   average and page-cache residency, and the C-level `bench latency` output.
-- Full generated tables: `perf-matrix-2026-12-06/tables.md`.
+- Full generated tables: [`perf-matrix-2026-12-06/tables.md`](perf-matrix-2026-12-06/tables.md).
 - Script: `proto/bench/perf_matrix.py`. Its `run` mode measures and its `report` mode makes the tables and estimates.
 
 ## Reproduce

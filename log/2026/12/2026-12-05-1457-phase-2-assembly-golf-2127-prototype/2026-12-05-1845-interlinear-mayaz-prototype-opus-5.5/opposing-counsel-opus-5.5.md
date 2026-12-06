@@ -5,7 +5,7 @@ Source: [[log/2026/12/2026-12-05-1457-phase-2-assembly-golf-2127-prototype/2026-
 This is the raters' J1 mutation. A separate lane, which did not write the code, attacked a frozen snapshot
 (`proto/counsel/frozen/`, with sha256 prefixes in its report) outside the evidence it claimed. It is the **same model
 lineage** (opus-5.5) as the implementer and says so itself, so shared blind spots are possible. Its full report and
-attack scripts are in `proto/counsel/report.md` and `proto/counsel/attack_*.py`.
+attack scripts are in [`proto/counsel/report.md`](../../../../../proto/counsel/report.md) and `proto/counsel/attack_*.py`.
 
 ## The finding that mattered
 

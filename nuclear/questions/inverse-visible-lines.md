@@ -18,5 +18,5 @@ synthetic evidence from a reference catalogue sanity check. Set tolerances,
 CPU resource limits and gas treatment in advance. Prefer stdlib or C99 on
 one worker. Require a replayable receipt with per-candidate scores, raw inputs,
 uncertainties, timings and all failures. Do not broaden the domain to justify
-success. `nuclear/working-decisions.md` and `nuclear/solutions/v1/template.md`
+success. [`nuclear/working-decisions.md`](../working-decisions.md) and [`nuclear/solutions/v1/template.md`](../solutions/v1/template.md)
 give the provisional rules; this is never a claim of predicting new lines.

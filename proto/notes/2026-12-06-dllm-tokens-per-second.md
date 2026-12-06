@@ -1,6 +1,6 @@
 # dllm tokens per second: profile, ceilings, coronagraph, shortlist (2026-12-06)
 
-Task: `.tasks/task-dllm-max-tokens-per-second.md`. Lane `lane/dllm-toks`. Coronagraph run bundle:
+Task: [`.tasks/task-dllm-max-tokens-per-second.md`](../../.tasks/task-dllm-max-tokens-per-second.md). Lane `lane/dllm-toks`. Coronagraph run bundle:
 `log/2026/12/2026-12-06-1129-coronagraph-dllm-tokens-per-second/` (finder chart in its index note).
 Prototypes and harnesses: `proto/bench/dllm_toks/` (none of them is a cell, none wrote `ledger.json` or `bin/`).
 Raw outputs: `proto/bench/dllm_toks/logs/` (every batch, with load), `out/` (dumped canvases, `traces-tosh.npz`).
@@ -65,7 +65,7 @@ GPU tiers (from `lane/dllm-gpu`'s READMEs, not re-measured here): tosh GTX 1080 
 ## 2. Ceilings (estimates)
 
 Per 256-token generation: 256 steps × ≈ 300 GFLOP = 77 TFLOP (fp32), plus 256 × 1.76 GB of weight reads. Same
-assumptions as `perf-matrix-2026-12-06.md` (peaks marked *assumed* there); "demonstrated" means measured here.
+assumptions as [`perf-matrix-2026-12-06.md`](perf-matrix-2026-12-06.md) (peaks marked *assumed* there); "demonstrated" means measured here.
 
 | host · unit | peak used | step floor (300 GFLOP) | tok/s ceiling | best today | today / ceiling |
 |---|---|---|---|---|---|

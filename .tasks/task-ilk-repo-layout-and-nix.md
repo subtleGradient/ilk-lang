@@ -43,7 +43,7 @@ Layout (commit 9456192, `git mv`, so renames are detected):
 - The routing lint no longer skips an `ilk` folder in the package root (the tool is not there).
 - This edits the glossing-checker region (one line in `law_namespace`), so cell hashes change. Master's ledger was
   already fully stale on gold (0 fresh / 44 stale for linux-aarch64 before this change, after fccf77e).
-- Paths updated: README (layout + commands), AGENTS.md, `proto/mayaz.ilk/bin/README.md`, `bin/mayaz` and
+- Paths updated: [README](../README.md) (layout + commands), [`AGENTS.md`](../AGENTS.md), [`proto/mayaz.ilk/bin/README.md`](../proto/mayaz.ilk/bin/README.md), `bin/mayaz` and
   `demo/bench.c` messages (`ilk check|build|migrate PKG`), impl/agx and impl/vulkan READMEs,
   `proto/probes/vk_probe.c`, `proto/counsel/counsel_common.py`, `proto/mayaz.ilk/web/build.py` (one line:
   `PKG.parent.parent / "ilk"`), and the command recipes in the in-progress tasks (`cd proto` → `../ilk/ilk.py`;

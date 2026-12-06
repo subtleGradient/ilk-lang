@@ -33,7 +33,7 @@ server and include a working example request.
   The README covers launch, the example request, and the compatibility record.
 - Contract sources: the vendored reference; the published TypeSafe OpenAPI spec (api.typesafe.ai/openapi.json
   v0.2.0), docs.typesafe.ai, and jevstation.com/docs; typesafe-sdk 0.7.6 from PyPI (the published Jev client).
-  Differences are listed in proto/systemone/README.md. Added from the published contract: score `legend`;
+  Differences are listed in [proto/systemone/README.md](../proto/systemone/README.md). Added from the published contract: score `legend`;
   null/structured instructions and criteria; zstd/gzip bodies; `/v1/models`; FastAPI-shaped 422.
   Kept from the reference: a minimum of 2 options/levels, at most 50 questions, `runtime`, noul `probabilities`,
   and any `model` accepted. Not served: box, assets, and multipart.

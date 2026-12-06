@@ -1,6 +1,6 @@
 # What does "solved" mean for an atomic or nuclear physics problem in this repository?
 
-Task: `.tasks/task-nuclear-define-solved.md` (read it; it holds the intent holder's seed game plan, which they
+Task: [`.tasks/task-nuclear-define-solved.md`](../../.tasks/task-nuclear-define-solved.md) (read it; it holds the intent holder's seed game plan, which they
 liked for its progressive shape). The answer becomes the UNRATIFIED working standard for every nuclear task in
 `.tasks/task-nuclear-*.md` until the intent holder ratifies or revises it.
 
@@ -81,8 +81,8 @@ plus the operating rules that make it checkable by an agent without further judg
 
 ## Evidence available
 
-- `.tasks/task-nuclear-define-solved.md` (seed rule and game plan), the other `.tasks/task-nuclear-*.md`.
-- `repos/asymmetric-tensor/README.md` and `docs/` (the upstream's own separation of formal results from physical
+- [`.tasks/task-nuclear-define-solved.md`](../../.tasks/task-nuclear-define-solved.md) (seed rule and game plan), the other `.tasks/task-nuclear-*.md`.
+- [`repos/asymmetric-tensor/README.md`](../../repos/asymmetric-tensor/README.md) and `docs/` (the upstream's own separation of formal results from physical
   claims), `repos/asymmetric-tensor/Nuclear Geometry/` (a manuscript and Python scripts for nuclear binding
   energies and radii; check what is fitted there before answering item 7).
 - Published practice you can cite: CODATA adjustment (which data determine R∞ and r_p), AME2020 mass evaluation,

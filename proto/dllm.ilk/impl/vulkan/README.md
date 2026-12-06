@@ -3,7 +3,7 @@
 **Shared code.** The runtime (`_runtime.c`, `_runtime.h`), `_prelude.glsl` and the `gemm`, `softmax`, `colscale` and
 `expneg` kernels are common.ilk's (`../../../common.ilk/impl/vulkan/`, imported with `@uses`). The tier's rules
 (device choice, staging copies, guarded checker buffers, nothing aborts) are written in
-`../../../mayaz.ilk/impl/vulkan/README.md`. This folder holds dllm's own kernels, its GPU handle and its two drivers.
+[`../../../mayaz.ilk/impl/vulkan/README.md`](../../../mayaz.ilk/impl/vulkan/README.md). This folder holds dllm's own kernels, its GPU handle and its two drivers.
 
 The agx tier (`../agx/`) runs the same kernel sources and the same host code on agx's runtime; the metal tier
 (`../metal/`) is a line-by-line translation. Read the three side by side.

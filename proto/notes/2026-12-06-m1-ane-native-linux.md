@@ -1,7 +1,7 @@
 # 2026-12-06: M1 Neural Engine runs our own program under Omarchy Linux
 
 Host `gold` (M1 Air, t8103, kernel 7.3.0-7-1-ARCH, in-tree `ane.ko`). Task
-`task-m1-ane-native-linux`. Full report: `proto/ane/README.md`.
+`task-m1-ane-native-linux`. Full report: [`proto/ane/README.md`](../ane/README.md).
 
 - `proto/ane/run.sh` compiles `proto/ane/fmarelu.mil` (`relu(a*b + c)`, 64 fp16
   lanes) with the packaged `mil-hwxc` 0.1.0 into three H13 ANEC programs and

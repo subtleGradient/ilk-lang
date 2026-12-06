@@ -1,7 +1,7 @@
 # What is the gas schedule (v1) for atomic and nuclear calculations, and where does ILK stop?
 
-Task: `.tasks/task-nuclear-ilk-gas.md` (read it). Related: `.tasks/task-nuclear-pilot-atom.md`,
-`.tasks/task-nuclear-worker-pool.md`, `ilk/ilk.py` (the docstring documents the ILK 0.2 format), existing packages
+Task: [`.tasks/task-nuclear-ilk-gas.md`](../../.tasks/task-nuclear-ilk-gas.md) (read it). Related: [`.tasks/task-nuclear-pilot-atom.md`](../../.tasks/task-nuclear-pilot-atom.md),
+[`.tasks/task-nuclear-worker-pool.md`](../../.tasks/task-nuclear-worker-pool.md), `ilk/ilk.py` (the docstring documents the ILK 0.2 format), existing packages
 `proto/common.ilk/spec.ilk`, `proto/mayaz.ilk/spec.ilk`, `proto/dllm.ilk/spec.ilk`.
 
 ## Decision needed

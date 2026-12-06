@@ -39,7 +39,7 @@ and percentages. Mark unavailable or untested paths explicitly.
 ## Evidence (2026-12-06, tosh · cake · gold)
 
 - Script: `proto/bench/perf_matrix.py` (`run` per host, `report` for tables and ideal estimates). Report:
-  `proto/notes/perf-matrix-2026-12-06.md`. Raw JSON per host and generated tables: `proto/notes/perf-matrix-2026-12-06/`.
+  [`proto/notes/perf-matrix-2026-12-06.md`](../proto/notes/perf-matrix-2026-12-06.md). Raw JSON per host and generated tables: `proto/notes/perf-matrix-2026-12-06/`.
 - Paths: c99 cpu, native cpu, gpu, auto (engine used per item recorded bitwise), npu (cake), and onnxruntime 1t/Nt.
   All paths passed the same golden criterion: |Δlogit| ≤ 1e-4, npu ≤ 5e-2 (fp16).
 - tosh (i7-7700K + GTX 1080, load 0.8–1.8): ran 01:56–02:04. Best path vulkan: 1.0 ms at L=23, 3.7 ms at L=565, 780 decisions/s.

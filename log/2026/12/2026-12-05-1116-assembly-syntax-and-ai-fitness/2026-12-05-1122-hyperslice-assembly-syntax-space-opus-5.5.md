@@ -5,7 +5,7 @@ Source: inline context
 - Date: 2026-12-05 11:22
 - Model: claude-opus-5-5 (suffix `opus-5.5`)
 - Variant: Junior speed with Pro hooks. The probes in §10 make the slices falsifiable.
-- Independence: a sibling run (`2026-12-05-1116-assembly-syntax-hyperslice-sol-6.2.md`) was already in this folder. I did **not** read it before writing this note, so the two runs can serve as independent slicers (P7).
+- Independence: a sibling run ([`2026-12-05-1116-assembly-syntax-hyperslice-sol-6.2.md`](2026-12-05-1116-assembly-syntax-hyperslice-sol-6.2.md)) was already in this folder. I did **not** read it before writing this note, so the two runs can serve as independent slicers (P7).
 - Seed (user): "the latent space of all possibly assembly code syntaxes. some can be 1:1 mapped to machine code back and forth with minimal effort. some are token golfed such that each thing is a single LLM token. some allow reusing the existing ecosystem of LSP servers. some look like normal JS or ruby code or whatever. some use namespaces so you can tell at a glance wtf is going on with minimal context. some require deep expertise already."
 
 ## 0. Hyperblob

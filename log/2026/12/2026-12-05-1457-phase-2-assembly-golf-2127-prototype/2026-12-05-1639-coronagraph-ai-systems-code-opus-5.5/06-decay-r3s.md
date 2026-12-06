@@ -4,7 +4,7 @@ Source: [[log/2026/12/2026-12-05-1457-phase-2-assembly-golf-2127-prototype/2026-
 
 **Label: steered.** Everything in this log comes from the steered round. The observers were told to beat three leaders (Δ-ISA Phylogeny, Lemma Bounty Board, Honest Forecast Breeding) on a twelve-axis par rubric, so this round's darkness is shaped by the raters' taste on purpose.
 
-All 50 steered glimpses from three lanes (binary-star 16, alien-eye 17, narrowband 17) are placed on all 20 slices in `sky-r3.toml` under `[glimpses]`, keyed `"r3s-<lane>: <glimpse name>"`. No `?` was needed except Wire-Format Phylogeny on S15 (the sketch doesn't say who evolves the format). Distances, nearest stars, rare sides, and cells come from `05-darkness-r3s.md`, the output of `darkness.py --top 20` on that sky. No slice was added (two are named; see New slices).
+All 50 steered glimpses from three lanes (binary-star 16, alien-eye 17, narrowband 17) are placed on all 20 slices in `sky-r3.toml` under `[glimpses]`, keyed `"r3s-<lane>: <glimpse name>"`. No `?` was needed except Wire-Format Phylogeny on S15 (the sketch doesn't say who evolves the format). Distances, nearest stars, rare sides, and cells come from [`05-darkness-r3s.md`](05-darkness-r3s.md), the output of `darkness.py --top 20` on that sky. No slice was added (two are named; see New slices).
 
 **Tally (50):** 43 satellites · 3 halos · 1 ghost · 1 hot pixel · 0 hallways · 0 new slices · 2 candidates · 0 stacked candidates. 25 carry the echo flag.
 

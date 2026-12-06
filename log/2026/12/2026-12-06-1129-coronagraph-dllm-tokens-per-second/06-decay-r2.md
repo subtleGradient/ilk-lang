@@ -2,7 +2,7 @@ Source: [[00-frame]] · [[03-slices]] · [[04-mask-r2]] · [[04-mask-r2-glimpses
 
 # Decay, round 2 (last round)
 
-52 glimpses from 3 lanes: binary-star 16 (aimed at S17 tails), narrowband 17 (aimed at S8 tails through S2=H × S8=T), and role-reversal 19 (aimed at S3=T × S4=T, carrying round 1's embers). All 52 are placed under `[glimpses]` in `sky-r2.toml`. One new slice was added, **S18 · commit selection**; see "New slices". The darkness report is `04-mask-r2-glimpses.md`, rerun after S18 was added.
+52 glimpses from 3 lanes: binary-star 16 (aimed at S17 tails), narrowband 17 (aimed at S8 tails through S2=H × S8=T), and role-reversal 19 (aimed at S3=T × S4=T, carrying round 1's embers). All 52 are placed under `[glimpses]` in `sky-r2.toml`. One new slice was added, **S18 · commit selection**; see "New slices". The darkness report is [`04-mask-r2-glimpses.md`](04-mask-r2-glimpses.md), rerun after S18 was added.
 
 Totals: 33 satellites, 15 halos, 0 ghosts, 3 hot pixels, 1 candidate, 0 stacks, and 1 new slice. 19 glimpses are flagged **ECHO** because they re-find a round-1 glimpse.
 Every lane is one model lineage (Opus 5.5), so agreement between lanes is "same weights" evidence.
@@ -13,7 +13,7 @@ A glimpse that only passes on the golden corpus is tagged CONTRACT, not EXACT. P
 
 ## Classification table
 
-d = distance in `04-mask-r2-glimpses.md`, after S18 was added.
+d = distance in [`04-mask-r2-glimpses.md`](04-mask-r2-glimpses.md), after S18 was added.
 
 | # | Glimpse | d | Class | Fid. | Reason | Residue |
 |---|---|---|---|---|---|---|

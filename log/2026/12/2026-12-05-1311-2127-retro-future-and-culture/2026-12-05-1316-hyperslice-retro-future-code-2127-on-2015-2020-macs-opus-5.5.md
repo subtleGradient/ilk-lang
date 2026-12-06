@@ -10,7 +10,7 @@ Source: [[log/2026/12/2026-12-05-1220-software-engineering-class-elimination/202
   - [[log/2026/12/2026-12-05-1116-assembly-syntax-and-ai-fitness/2026-12-05-1129-hyperslice-ai-assembly-fitness-opus-5.5|AI-asm fitness]]
   - [[log/2026/12/2026-12-05-1159-human-needs/2026-12-05-1204-hyperslice-human-needs-certainty-novelty-growth-contribution-opus-5.5|human needs]]
   - the software-engineering note linked above
-- Independence: the folder now holds `2026-12-05-1311-retro-future-code-2127-sol-6.2.md` and two `m1-open-weight-model` notes (1204, 1205). I haven't opened them or any other sol-6.2 note.
+- Independence: the folder now holds [`2026-12-05-1311-retro-future-code-2127-sol-6.2.md`](2026-12-05-1311-retro-future-code-2127-sol-6.2.md) and two `m1-open-weight-model` notes (1204, 1205). I haven't opened them or any other sol-6.2 note.
 - Grounding: this note was written on an **Apple MacBook Air (M1, 2020), 16 GB, running Arch Linux with kernel 7.3 on aarch64** (from `uname`, the device tree, `lscpu`, `free`). That machine is itself one of the "ancient hardware + late-2026 OS" targets, and §1 uses its CPU flags.
 - Seed (user): "now let's mentally jump through time to the year 2127. born in 2081, you're doing a fun project to build some software for the ancient hardware from the very end of the pre-AI era of 2015-2020 e.g. late 2015 x86 mac mini, 2020 M1 Apple Silicon, etc … you're going to use 2127 best practices and norms, but with the constraints of 2015-2020 hardware and late 2026 OS. You've found copies of some of the open weights of some ancient late 2026 era AI models and you're going to get them running with some new code that you and your 2127 AI pals will write. use hyperslice to describe what that hybrid retro-future code is least unlikely to look like … include which pre-AI status quo software norms are just not problems anymore and why the 2127 status quo no longer has those issues"
 
@@ -474,7 +474,7 @@ The pre-AI norms mostly vanished because their three causes vanished: shared tex
 - **P4 Proof feasibility now.** Have a 2026 AI write a Bend law and proof for a toy dequantization routine, and measure the effort. Tests whether F1 is already in reach.
 - **P5 Relic hygiene census.** Find the fraction of popular open-weight repos that still ship only pickle checkpoints. Tests S22's urgency.
 - **P6 Era edges.** In a VM, never on the real unit, set the clock to 2127 and run the period OS. List what breaks: TLS, signing, FAT, NTP. Tests S08.
-- **P7 Inter-rater.** Compare against `2026-12-05-1311-retro-future-code-2127-sol-6.2.md` once both runs are frozen.
+- **P7 Inter-rater.** Compare against [`2026-12-05-1311-retro-future-code-2127-sol-6.2.md`](2026-12-05-1311-retro-future-code-2127-sol-6.2.md) once both runs are frozen.
 
 ## 15. Open threads
 

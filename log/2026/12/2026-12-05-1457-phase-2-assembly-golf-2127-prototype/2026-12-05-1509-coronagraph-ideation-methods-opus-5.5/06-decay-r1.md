@@ -941,7 +941,7 @@ These are the "of course" items that showed up in the decay and that nobody had 
 ## New slices
 
 Both slices are now in `sky.json`, and every one of the 103 stars and 115 glimpses is placed on them explicitly.
-`03-slices.md` hasn't been edited, so the controller should add these two rows and items O23 and O24 when preparing
+[`03-slices.md`](03-slices.md) hasn't been edited, so the controller should add these two rows and items O23 and O24 when preparing
 round 2.
 
 | ID | Razor | Heads (lit) | Tails (dark) | Star tails | Star `?` | Glimpse T | Trigger glimpse |

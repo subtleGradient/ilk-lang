@@ -17,7 +17,7 @@ Done when `ilk.py` contains no Mayaz names or paths. A shared home also has
 to hold columns and tier code that both `mayaz.ilk` and a second package
 consume. Mayaz must keep its contract and results through the change: on
 `gold`, `align`, `check`, and `build` pass with golden logits unchanged.
-Finally, the ILK docs (the `ilk.py` docstring and the root AGENTS.md) must
+Finally, the ILK docs (the `ilk.py` docstring and the root [`AGENTS.md`](../AGENTS.md)) must
 explain how a package declares what it takes from the shared home.
 
 ## Outcome (2026-12-06)
@@ -29,6 +29,6 @@ the user ratifies it; the approval item is on `needs-attention-2026-12-06`):
 - The shared home is `proto/common.ilk`. Two packages consume it: `mayaz.ilk`, and the throwaway consumer in
   `test_ilk.py`.
 - Mayaz passes `align`, `check` and `build` on gold. Its golden logits are bitwise unchanged.
-- The ilk.py docstring ("Sharing", "Hooks") and the root AGENTS.md explain `@uses` and `hooks.py`.
+- The ilk.py docstring ("Sharing", "Hooks") and the root [`AGENTS.md`](../AGENTS.md) explain `@uses` and `hooks.py`.
 
 If the user changes the design, this task reopens.

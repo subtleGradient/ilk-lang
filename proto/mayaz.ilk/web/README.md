@@ -309,7 +309,7 @@ For each engine, against the same reference as `spec.ilk`, the run checks:
   - A browser report certifies only the `.wasm` hashes, asset hashes, and browser recorded in it. Rebuilding with a
     different identity makes it stale.
   - `build.json` lists the source hashes, so a stale report can be detected by comparing them.
-  - Demos are not evidence (as in `../demo/README.md`).
+  - Demos are not evidence (as in [`../demo/README.md`](../demo/README.md)).
 - **Coordination:**
   - When `task-ilk-capability-based-platform-support` and `task-ilk-platform-manifest-format` land, a browser
     engine is a platform. Its requirements (wasm, simd128, webgpu limits) are feature-detected capabilities, and

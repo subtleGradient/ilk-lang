@@ -8,7 +8,7 @@ the bare-nucleus threshold and binding energy (positive) from a negative
 ground-state eigenvalue. Do not conflate atomic and nuclear masses or a rounded
 printed target with the measured quantity.
 
-Read `.tasks/task-nuclear-pilot-nucleus.md`, `nuclear/data/README.md` and
+Read [`.tasks/task-nuclear-pilot-nucleus.md`](../../.tasks/task-nuclear-pilot-nucleus.md), [`nuclear/data/README.md`](../data/README.md) and
 `refs.toml`, the pinned `nuclear/upstream/` inventory and history. Both theories
 face the same observable. The author scripts were already launched for exposed
 replay (cb149d3; unchanged scripts at d2bda8d). Their stdout/fit targets and

@@ -10,7 +10,7 @@ Source: [[log/2026/12/2026-12-05-1159-human-needs/2026-12-05-1204-hyperslice-hum
   - [[log/2026/12/2026-12-05-1116-assembly-syntax-and-ai-fitness/2026-12-05-1129-hyperslice-ai-assembly-fitness-opus-5.5|AI-asm fitness]]
   - the human-needs note linked above
 - Lenses: spirit-vector (nine fruitage dimensions plus the reliance test) and golfing (Thing Golf, Decision Golf), used as inspiration. §8 and §9 apply them directly.
-- Independence: the folder now also holds `2026-12-05-1220-software-engineering-class-elimination-hyperslice-sol-6.2.md` and two `m1-open-weight-model` notes. I haven't opened any of them, or any other sol-6.2 note.
+- Independence: the folder now also holds [`2026-12-05-1220-software-engineering-class-elimination-hyperslice-sol-6.2.md`](2026-12-05-1220-software-engineering-class-elimination-hyperslice-sol-6.2.md) and two `m1-open-weight-model` notes. I haven't opened any of them, or any other sol-6.2 note.
 - Revision (same day, after a user follow-up): added
   - §1.13 package ecosystem attacks
   - §1.14 holy wars (tabs vs spaces, ASI vs semicolons, braces, monorepo vs multi-repo, DI, and more)
@@ -997,7 +997,7 @@ Evil-twin watchlist for this recipe:
 - **P3 Debate test for the gofmt rule.** Measure how often a debate recurs before and after a default is introduced. Prediction: the debate vanishes when the removed freedom was unvalued, and reappears as a config war when it was valued.
 - **P4 Ratchet health.** Count the administrative gates an org adds and removes each year. Prediction: healthy orgs remove gates as elimination arrives.
 - **P5 Bainbridge test.** Compare on-call game-day performance before and after automation, with and without skill-preserving rotation (H9).
-- **P6 Inter-rater.** Compare against `2026-12-05-1220-software-engineering-class-elimination-hyperslice-sol-6.2.md` once both runs are frozen.
+- **P6 Inter-rater.** Compare against [`2026-12-05-1220-software-engineering-class-elimination-hyperslice-sol-6.2.md`](2026-12-05-1220-software-engineering-class-elimination-hyperslice-sol-6.2.md) once both runs are frozen.
 - **P7 Spirit-vector replication.** Two raters score §8's four options independently. Check whether they agree on the signs.
 - **P8 Regression escape rate.** For the same codebase, compare the regressions that escape to prod under each regime:
   - example tests only

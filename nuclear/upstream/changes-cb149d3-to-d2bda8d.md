@@ -8,7 +8,7 @@
 | Date | 2026-12-06 |
 | Method | Static reading of `git diff` / `git show` output. No upstream script was run. Arithmetic spot-checks only. |
 | Provenance marking | "(my arithmetic)" = computed by me from numbers in the source. "(my knowledge)" = not in either revision. "Inference" = my reading, not stated by the source. Everything else is read from the cited file and line. |
-| Companion | `inventory-cb149d3.md` in this directory (sections A–E referenced below as "inventory A", "inventory E12", etc.). |
+| Companion | [`inventory-cb149d3.md`](inventory-cb149d3.md) in this directory (sections A–E referenced below as "inventory A", "inventory E12", etc.). |
 
 **Commits in the range** (all 2026-12-06, 22:04–22:05 +0200)
 

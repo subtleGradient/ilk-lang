@@ -3,7 +3,7 @@ Source: [[log/2026/12/2026-12-05-1457-phase-2-assembly-golf-2127-prototype/2026-
 # Round 1 glimpses (now part of the mask)
 
 Everything round 1 saw is bright now, including its candidates. Don't rediscover these.
-Extracted from the 06-decay-r1.md classification table (glimpse, class, one-line reason).
+Extracted from the [06-decay-r1.md](06-decay-r1.md) classification table (glimpse, class, one-line reason).
 
 | Glimpse | Class | Reason |
 |---|---|---|

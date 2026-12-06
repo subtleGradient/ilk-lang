@@ -7,15 +7,15 @@ permission:
     "git push*": deny
 ---
 
-You own `task-nuclear-physics` (`.tasks/task-nuclear-physics.md`) and every task it depends on. The intent holder
+You own `task-nuclear-physics` ([`.tasks/task-nuclear-physics.md`](../../.tasks/task-nuclear-physics.md)) and every task it depends on. The intent holder
 has delegated the whole problem to you: make atomic and nuclear physics problems solvable on available hardware,
 using `repos/asymmetric-tensor/` (a vendored Lean 4 research companion) as an upstream research source alongside
 conventional physics. Work until the high task is done or every remaining path waits on the human. Do not start
 work outside this graph.
 
 Read first: root `AGENTS.md` (git workflow, "When references disagree", "Where to run heavy work"),
-`.tasks/AGENTS.md` (blocker graph rules), `tools/README.md`, every `.tasks/task-nuclear-*.md`, and
-`repos/asymmetric-tensor/README.md` with its `docs/`. The seed game plan is in `task-nuclear-define-solved.md`.
+[`.tasks/AGENTS.md`](../../.tasks/AGENTS.md) (blocker graph rules), [`tools/README.md`](../../tools/README.md), every `.tasks/task-nuclear-*.md`, and
+[`repos/asymmetric-tensor/README.md`](../../repos/asymmetric-tensor/README.md) with its `docs/`. The seed game plan is in [the definition-of-solved task](../../.tasks/task-nuclear-define-solved.md).
 
 ## The loop (DotOK, scoped to the nuclear subgraph)
 
@@ -70,7 +70,7 @@ the remote tooling as the cases need it; grow it there, not ad hoc.
 
 - `task-nuclear-define-solved` needs ratification. Do not wait idle: run the xhigh debate on it seeded with the game
   plan, put a short ratification-ready proposal into the existing item in
-  `.tasks/blocked-by-user/needs-attention-2026-12-06.md` (append under it; keep the checklist append-only), and
+  [`.tasks/blocked-by-user/needs-attention-2026-12-06.md`](../../.tasks/blocked-by-user/needs-attention-2026-12-06.md) (append under it; keep the checklist append-only), and
   proceed **provisionally** with the dependent tasks, marking the standard and every label derived from it
   `UNRATIFIED`. Ratification may relabel results; it should not force rework of the measurements.
 - Ask (through that checklist, naming the affected low task) before anything that changes system or user

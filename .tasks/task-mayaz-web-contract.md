@@ -29,7 +29,7 @@ have a common API, asset strategy, and verifiable acceptance criteria.
 
 ## Evidence (2026-12-06, gold)
 
-- Contract: `proto/mayaz.ilk/web/README.md` (API: `load`/`loadInWorker`, `decide`/`logits`/`render`/`tokenize`/
+- Contract: [`proto/mayaz.ilk/web/README.md`](../proto/mayaz.ilk/web/README.md) (API: `load`/`loadInWorker`, `decide`/`logits`/`render`/`tokenize`/
   `poison`/`close`, `info.engine {requested, actual, fallback}`, `MayazError` codes; asset manifest
   `proto/mayaz.ilk/web/assets.json` with URL, bytes, sha256, source, license; memory/download costs; the test table
   with tolerances = `decide`'s `\ev` (abs 1e-4, no flips) plus exact tokenizer/render parity and probs abs 2e-4;

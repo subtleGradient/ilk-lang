@@ -1,7 +1,7 @@
 # Freeze a fair first hydrogen line replay before the lane runs the comparison
 
 Decide **only** the ¹H atomic pilot, not H→D transfer. The target is already
-public and seen in `nuclear/data/refs.toml` and `nuclear/refs/codata22-hydrogen-theory.md`.
+public and seen in `nuclear/data/refs.toml` and [`nuclear/refs/codata22-hydrogen-theory.md`](../refs/codata22-hydrogen-theory.md).
 This is replay/development. Do not compute or tune on new residuals in the debate.
 Prior: use the 1S–2S electronic hyperfine centroid in Hz in the rest frame,
 reporting implementation fidelity to a Coulomb model separately from its

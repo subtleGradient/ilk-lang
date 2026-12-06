@@ -11,7 +11,7 @@ Each axis lists:
 - **Evil twin**: a version that looks 2127 but scores 4–5
 - **Not this axis**: comfort traps and other axes' territory
 - **Move**: candidate mutations toward par
-- **Sources**: which notes it came from (paths are in `04-superposition-provenance.md`)
+- **Sources**: which notes it came from (paths are in [`04-superposition-provenance.md`](04-superposition-provenance.md))
 
 Confidence labels come from the forecast notes:
 

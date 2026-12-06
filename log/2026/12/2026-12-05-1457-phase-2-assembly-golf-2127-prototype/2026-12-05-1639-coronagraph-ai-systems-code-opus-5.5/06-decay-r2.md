@@ -2,7 +2,7 @@ Source: [[log/2026/12/2026-12-05-1457-phase-2-assembly-golf-2127-prototype/2026-
 
 # Decay log, round 2 (spectroscopist)
 
-All 56 round-2 glimpses from three lanes (role-reversal 19, zoom 17, wide-field 20) are placed in `sky-r2.toml`. The sky now has 20 slices: S19 and S20 were added this round (see New slices), and every star and glimpse is placed on them. Distances and nearest stars below come from `05-darkness-r2.md`, the output of `darkness.py --top 20` on that sky. Glimpses that S19 or S20 split from their neighbors sat at distance 0 on the old 18 slices; their reasons say so.
+All 56 round-2 glimpses from three lanes (role-reversal 19, zoom 17, wide-field 20) are placed in `sky-r2.toml`. The sky now has 20 slices: S19 and S20 were added this round (see New slices), and every star and glimpse is placed on them. Distances and nearest stars below come from [`05-darkness-r2.md`](05-darkness-r2.md), the output of `darkness.py --top 20` on that sky. Glimpses that S19 or S20 split from their neighbors sat at distance 0 on the old 18 slices; their reasons say so.
 
 **Tally (56):** 36 satellites · 4 halos · 3 ghosts · 3 hot pixels (1 hallway) · 2 new slices · 7 candidates · 1 stacked candidate. 23 carry the echo flag.
 

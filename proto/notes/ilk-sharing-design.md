@@ -1,10 +1,10 @@
 # How .ilk packages share columns and tier code (design, 2026-12-06)
 
-Task `task-ilk-share-design`. It builds on `ilk-sharing-inventory.md`.
+Task `task-ilk-share-design`. It builds on [`ilk-sharing-inventory.md`](ilk-sharing-inventory.md).
 
 **Status: UNRATIFIED.** The `spec.ilk` syntax here (`@uses` and the tightening block) changes the intent holder's
 contract format. The user was asleep, and had asked for the work to go on overnight until dllm works, so the lane
-went ahead provisionally on 2026-12-06. Approval is item 1 on `.tasks/blocked-by-user/needs-attention-2026-12-06.md`.
+went ahead provisionally on 2026-12-06. Approval is item 1 on [`.tasks/blocked-by-user/needs-attention-2026-12-06.md`](../../.tasks/blocked-by-user/needs-attention-2026-12-06.md).
 The design is built to be easy to revise:
 
 - It adds one header line and one optional block form to the spec syntax.

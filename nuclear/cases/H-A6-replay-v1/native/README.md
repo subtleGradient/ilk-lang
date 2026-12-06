@@ -17,7 +17,7 @@ either executable:
 ./hpilot U K   [--warm]
 ```
 
-Pass the printed input decimals from `../contract.md` as arguments. K is in Hz,
+Pass the printed input decimals from [`../contract.md`](../contract.md) as arguments. K is in Hz,
 M is dimensionless. The executable reads no files. C evaluates `(0.75*K)*q`;
 U evaluates `0.75*K`; F computes `(2*K)*q` times its extrapolated radial gap.
 
@@ -72,7 +72,7 @@ too. Bisection midpoints and extrapolates operate on bounded finite brackets.
 No analytic energies, precomputed diagonals or opaque numerical kernels are
 used. No operations are inferred from timings.
 
-Per `../../../working-decisions.md`, sign changes, absolute values, conversions,
+Per [`../../../working-decisions.md`](../../../working-decisions.md), sign changes, absolute values, conversions,
 loop/index/receipt bookkeeping, control, ordinary memory, I/O and meter
 overhead are uncharged. `strtod`/`%a` implement input/output only; clock and
 round-mode queries are harness work. Record compiler/version, flags and host

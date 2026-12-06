@@ -77,7 +77,7 @@ not empty the sky of everything agent-run.
 
 The glare surveyor adds glare specific to the category, along with:
 
-- the examples printed in `01-filters.md`
+- the examples printed in [`01-filters.md`](01-filters.md)
 - the user's local canon
 
 For assembly syntaxes in this project, the local canon includes everything in

@@ -54,7 +54,7 @@ L = 128 and L = 512 on `gold`.
 ## Evidence (2026-12-06, gold + tosh)
 
 **Layout.** This is dllm's own reference and golden home, kept apart from Mayaz's: `proto/dllm/` (see
-`proto/dllm/README.md`). The `proto/dllm.ilk/hooks.py` that ilk-share will write should reach it there.
+[`proto/dllm/README.md`](../proto/dllm/README.md)). The `proto/dllm.ilk/hooks.py` that ilk-share will write should reach it there.
 - `proto/dllm/dllm_paths.py` is the resolver, modelled on `mayaz_paths`. It resolves the model dir (`$DLLM_MODEL_DIR`,
   default `/var/lib/shared-models/diffusion/dllm-hub/Qwen3-0.6B-diffusion-mdlm-v0.1`), the packed weights (explicit,
   `$DLLM_WEIGHTS`, `$DLLM_DATA/weights.f32`, `proto/dllm/golden/weights.f32` (gitignored), then

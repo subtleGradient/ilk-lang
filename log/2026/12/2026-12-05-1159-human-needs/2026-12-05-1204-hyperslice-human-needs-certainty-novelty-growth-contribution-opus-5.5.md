@@ -6,7 +6,7 @@ Source: [[log/2026/12/2026-12-05-1116-assembly-syntax-and-ai-fitness/2026-12-05-
 - Model: claude-opus-5-5 (suffix `opus-5.5`)
 - Variant: Junior speed with Pro hooks (§11). Same format as the earlier notes.
 - Lineage: third note in the series. The parent is the fitness note linked above, and the grandparent is [[log/2026/12/2026-12-05-1116-assembly-syntax-and-ai-fitness/2026-12-05-1122-hyperslice-assembly-syntax-space-opus-5.5|the syntax note]]. The human-needs frame here is general. §8 uses this project's terrain (asm syntaxes, AI-asm toys and honeypots) as a test field.
-- Independence: a sol-6.2 run on this topic (`2026-12-05-1159-human-needs-hyperslice-sol-6.2.md`) is in the folder. I haven't read it or any other sol-6.2 note.
+- Independence: a sol-6.2 run on this topic ([`2026-12-05-1159-human-needs-hyperslice-sol-6.2.md`](2026-12-05-1159-human-needs-hyperslice-sol-6.2.md)) is in the folder. I haven't read it or any other sol-6.2 note.
 - Seed (user): "ok next let's hyperslice between the humans needs certainty vs novelty and personal identity growth vs tribe contribution"
 
 ## 0. Hyperblob
@@ -447,7 +447,7 @@ Robbins, as he's usually presented, points the same way. His "paradoxical" pairs
 - **P4 Removal test** (from the parent note). Would you be sad if it were done for you? Yes → the value is in the act, so it's growth. No → the value is in the artifact, so it's contribution or provision.
 - **P5 Budget shift.** Compare choices made in scarce weeks and slack weeks. Prediction: a shift toward protect-tier certainty when budgets are scarce.
 - **P6 AI substitution audit.** For AI-assisted sessions, mark each as generated or consumed novelty, then test unaided ability a week later. Prediction: growth tracks generated novelty, not total novelty.
-- **P7 Inter-rater.** Compare against `2026-12-05-1159-human-needs-hyperslice-sol-6.2.md` once both runs are frozen.
+- **P7 Inter-rater.** Compare against [`2026-12-05-1159-human-needs-hyperslice-sol-6.2.md`](2026-12-05-1159-human-needs-hyperslice-sol-6.2.md) once both runs are frozen.
 
 ## 12. Open threads
 

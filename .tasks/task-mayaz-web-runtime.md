@@ -14,7 +14,7 @@ capability reporting, and reproducible correctness evidence.
 
 ## Done (2026-12-06)
 
-All three blockers are done: the contract (`proto/mayaz.ilk/web/README.md`), the
+All three blockers are done: the contract ([`proto/mayaz.ilk/web/README.md`](../proto/mayaz.ilk/web/README.md)), the
 Wasm baseline (`wasm`, `wasm-simd128`) and WebGPU (raw WGSL, M1 via Chromium's
 Vulkan path). Capability reporting and fallback reasons are part of the API;
 browser evidence lives in `web/evidence/`, separate from `proto/ledger.json`.

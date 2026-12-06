@@ -52,7 +52,7 @@ checklist for the intent holder.
 
 ## Evidence (2026-12-06, lane/dllm-toks)
 
-Report: `proto/notes/2026-12-06-dllm-tokens-per-second.md`. Coronagraph (Standard, isolated `claude -p` lanes,
+Report: [`proto/notes/2026-12-06-dllm-tokens-per-second.md`](../proto/notes/2026-12-06-dllm-tokens-per-second.md). Coronagraph (Standard, isolated `claude -p` lanes,
 2 rounds, 140 glimpses): `log/2026/12/2026-12-06-1129-coronagraph-dllm-tokens-per-second/`. Harnesses and raw
 logs: `proto/bench/dllm_toks/`.
 

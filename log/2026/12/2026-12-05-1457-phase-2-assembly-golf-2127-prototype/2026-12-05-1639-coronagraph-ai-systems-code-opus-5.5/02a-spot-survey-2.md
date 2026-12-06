@@ -4,7 +4,7 @@ Source: [[log/2026/12/2026-12-05-1457-phase-2-assembly-golf-2127-prototype/2026-
 
 Region: activation sparsity, bit-plane and any-precision weights, dynamic and mixed-precision decoding, speculative decoding variants, runtime weight repacking, MIPS and top-k screening, KV-cache compression, verifiable inference, CPU encoder inference, and self-optimizing inference kernels.
 
-This survey lists 30 stars. Star names are the keys in `spot-2.toml`. Prior art that `02-catalog.md` or `02b-seen-r1.md` already names was skipped; see "Skipped" below. "Near" points to the closest existing catalog star or seen glimpse, for the controller's merge pass.
+This survey lists 30 stars. Star names are the keys in `spot-2.toml`. Prior art that [`02-catalog.md`](02-catalog.md) or [`02b-seen-r1.md`](02b-seen-r1.md) already names was skipped; see "Skipped" below. "Near" points to the closest existing catalog star or seen glimpse, for the controller's merge pass.
 
 ## Stars
 

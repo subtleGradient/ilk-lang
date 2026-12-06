@@ -7,4 +7,4 @@
 - **`_prelude`**: the exp and erfc helpers every kernel of the tier may include, the consumers' too.
 
 A consumer keeps its own kernels, drivers and GPU handle (`_gpu.c`/`_gpu.h`: `<NAME>_gpu_open|close|poison`) in
-its own `impl/metal/`. The tier's rules and evidence are in `../../../mayaz.ilk/impl/metal/README.md`.
+its own `impl/metal/`. The tier's rules and evidence are in [`../../../mayaz.ilk/impl/metal/README.md`](../../../mayaz.ilk/impl/metal/README.md).

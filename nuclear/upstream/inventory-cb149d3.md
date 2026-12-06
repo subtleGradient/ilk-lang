@@ -7,7 +7,7 @@
 | Inventory date | 2026-12-06 |
 | Method | Static reading only. No upstream script was run. The only code executed was a Python syntax check (`ast.parse`), decoding of the embedded base-85 parameter bank, and arithmetic spot-checks. |
 | Provenance marking | Statements that are my own arithmetic are marked "(my arithmetic)" or "by my arithmetic". Statements from outside the snapshot are marked "(my knowledge, not in the source)". Inferences are marked "Inference". Everything else is read from the cited file and line. |
-| Later upstream state | Upstream `main` moved to `d2bda8d` the same day. See `changes-cb149d3-to-d2bda8d.md` in this directory. This file describes `cb149d3` only. |
+| Later upstream state | Upstream `main` moved to `d2bda8d` the same day. See [`changes-cb149d3-to-d2bda8d.md`](changes-cb149d3-to-d2bda8d.md) in this directory. This file describes `cb149d3` only. |
 
 **Class legend** (used in section B)
 

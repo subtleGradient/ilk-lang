@@ -2,10 +2,10 @@ Source: [[log/2026/12/2026-12-05-1457-phase-2-assembly-golf-2127-prototype/2026-
 
 # Rank, lane A, steered re-rank (assembly-golf-2127)
 
-Scores: `.rank-a-steered.json`. Pairwise verdicts: `07-rank-a-steered.orient.txt`. The skill, frame, and calibration are the same as in `07-rank-a.md`.
+Scores: `.rank-a-steered.json`. Pairwise verdicts: `07-rank-a-steered.orient.txt`. The skill, frame, and calibration are the same as in [`07-rank-a.md`](07-rank-a.md).
 
 - **Controls.** C1 is empty-cell: Δ-ISA Phylogeny and C2 is rorys-six: Lemma Bounty Board. Their scores, bites, OB lists, and vetoes are copied unchanged from this lane's `.rank-a.json` (A05 and A11); the build script asserts that they match.
-- **Alternatives.** Stacks O–U in `06-decay-r3s.md` all stand on satellites or catalog stars, and the decay log says none of them yields a stacked candidate. By the same rule as the first pass, none of them becomes an alternative. That leaves the two steered candidates, S01 and S02.
+- **Alternatives.** Stacks O–U in [`06-decay-r3s.md`](06-decay-r3s.md) all stand on satellites or catalog stars, and the decay log says none of them yields a stacked candidate. By the same rule as the first pass, none of them becomes an alternative. That leaves the two steered candidates, S01 and S02.
 - **How the claims were treated.** Each "Beats the leaders on:" line was read as a claim, and only the specimen was scored.
 
 ## Envelope

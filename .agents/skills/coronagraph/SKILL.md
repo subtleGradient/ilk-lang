@@ -176,7 +176,7 @@ verbatim, even if the lane returned it in chat.
 ### Step 2: Survey (parallel)
 
 Launch the four surveyors using the template in
-`references/02-lane-prompts.md`. Each one returns 15–40 maximally different
+[`references/02-lane-prompts.md`](references/02-lane-prompts.md). Each one returns 15–40 maximally different
 bright stars, each with a one-line description, plus a list of "of course"
 assumptions: things so obvious nobody says them.
 
@@ -225,7 +225,7 @@ is tails, swap that slice's heads and tails first.
 
 ### Step 6: Observe (parallel and isolated)
 
-Pick filters from `references/01-filters.md`. The Standard round 1 default is:
+Pick filters from [`references/01-filters.md`](references/01-filters.md). The Standard round 1 default is:
 
 - Fish-water Flip
 - Empty Cell
@@ -264,7 +264,7 @@ The spectroscopist:
 
 1. Places every glimpse on the slices, under `[glimpses]` in `sky.toml`.
 2. Runs `darkness.py`.
-3. Classifies each glimpse using `references/03-decay-and-glare.md`, and
+3. Classifies each glimpse using [`references/03-decay-and-glare.md`](references/03-decay-and-glare.md), and
    records each one's **residue**: whatever part still glows. Prior art is
    checked first, because distance only points.
 4. Marks **stacked** glimpses: ones that two or more lanes reached
@@ -292,7 +292,7 @@ Prepare round N+1:
   darkness they were measured with.
 - Add the new slices.
 - If the spectroscopist named an unsurveyed region, run a **spot surveyor**
-  (template in `references/02-lane-prompts.md`) before the next mask.
+  (template in [`references/02-lane-prompts.md`](references/02-lane-prompts.md)) before the next mask.
 - Rerun `darkness.py` to get `04-mask-r<N+1>.md`.
 - Launch the filters the spectroscopist proposed, each targeted at a revealed
   bias and spread across slices. One lane may also get the residue list as
@@ -312,7 +312,7 @@ model lineage are weaker evidence.
 
 If the user named a ranker, launch an independent ranker lane. Pass it the
 finder-chart candidates plus one **control** (the brightest star) and follow
-`references/04-handoff.md`. Report the darkness order and the ranker's order
+[`references/04-handoff.md`](references/04-handoff.md). Report the darkness order and the ranker's order
 side by side. Where they disagree is often the most interesting part.
 
 ## Whimsy Contract
@@ -381,17 +381,17 @@ darkness order vs ranker order · disagreements · link to the ranker lane
   disappears.
 - A **steered round**, where observers are told the criteria, is allowed only
   if the user asks for one. Label it "steered".
-- For `assembly-golf-2127`, see `references/04-handoff.md`. In short: frame
+- For `assembly-golf-2127`, see [`references/04-handoff.md`](references/04-handoff.md). In short: frame
   every candidate under the same intent, add the brightest star as a control,
   let `?` scores stand, and run `orient.py` round-robin.
 
 ## References
 
-- `references/01-filters.md`: 14 filters, how to aim each one, and assembly-syntax examples
-- `references/02-lane-prompts.md`: request templates for surveyors, the spectrograph, observers, spectroscopists, the spot surveyor, and the ranker
-- `references/03-decay-and-glare.md`: the decay classes, the house glare list, and how to log decay
-- `references/04-handoff.md`: ranker handoff in general, and the assembly-golf-2127 recipe
-- `references/05-casebook.md`: forward tests and anti-patterns
+- [`references/01-filters.md`](references/01-filters.md): 14 filters, how to aim each one, and assembly-syntax examples
+- [`references/02-lane-prompts.md`](references/02-lane-prompts.md): request templates for surveyors, the spectrograph, observers, spectroscopists, the spot surveyor, and the ranker
+- [`references/03-decay-and-glare.md`](references/03-decay-and-glare.md): the decay classes, the house glare list, and how to log decay
+- [`references/04-handoff.md`](references/04-handoff.md): ranker handoff in general, and the assembly-golf-2127 recipe
+- [`references/05-casebook.md`](references/05-casebook.md): forward tests and anti-patterns
 - `scripts/darkness.py`: the mask and darkness calculator (`python3 scripts/darkness.py scripts/example-sky.toml`). It also reads older `sky.json` files.
 - `scripts/make_requests.py`: writes observer requests from a small JSON spec (whimsy contract verbatim, filter text looked up, ranker mentions refused)
 - `scripts/next_round.py`: builds the next round's sky (everything seen becomes a star) and the seen-glimpse list for the mask

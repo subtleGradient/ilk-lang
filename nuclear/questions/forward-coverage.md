@@ -21,9 +21,9 @@ for conventional and upstream routes and separate unsupported from missed.
 Estimate time and memory as a function of workload, not universal gas per
 nuclide. Do not compute new residuals to design the test.
 
-Read `.tasks/task-nuclear-forward-coverage.md`, `nuclear/working-decisions.md`,
-`nuclear/data/README.md`, `nuclear/upstream/history-light-results.md` and
-`nuclear/upstream/changes-cb149d3-to-d2bda8d.md`. Specify exact roster, case
+Read [`.tasks/task-nuclear-forward-coverage.md`](../../.tasks/task-nuclear-forward-coverage.md), [`nuclear/working-decisions.md`](../working-decisions.md),
+[`nuclear/data/README.md`](../data/README.md), [`nuclear/upstream/history-light-results.md`](../upstream/history-light-results.md) and
+[`nuclear/upstream/changes-cb149d3-to-d2bda8d.md`](../upstream/changes-cb149d3-to-d2bda8d.md). Specify exact roster, case
 conventions/acceptance, references and permitted input IDs, null/fitted
 alternatives and the decision that would support expanding versus narrowing.
 If a nuclear pilot enclosure is not yet available, freeze conditional branches

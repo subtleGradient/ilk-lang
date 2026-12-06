@@ -19,7 +19,7 @@ Take a platform's records only from the ledger whose checker produced them, for 
 `checked` time per platform, or by the checking host's identity in the record. Report what was skipped.
 
 Done when merging a stale copy leaves fresher records in place, the two-machine workflow in
-`proto/mayaz.ilk/bin/README.md` still works, and the change ships with the next `ilk.py` edit that already
+[`proto/mayaz.ilk/bin/README.md`](../proto/mayaz.ilk/bin/README.md) still works, and the change ships with the next `ilk.py` edit that already
 requires re-checking drivers, since any `ilk.py` edit changes every unit hash.
 
 ## Evidence (2026-12-06, `gold`, M1 Air, Linux aarch64)
@@ -34,7 +34,7 @@ requires re-checking drivers, since any `ilk.py` edit changes every unit hash.
   takes tosh's `linux-x86_64` records and reports `skipped darwin-arm64`. A newer M4 ledger replaces its platform
   wholesale. Re-merging the same ledger is a no-op that reports the skip. A newer record for this host's own
   platform is never taken. Mutation check: with the old "always take" rule, the stale-copy and re-merge tests fail.
-- **Docs.** The two-machine workflow in `proto/mayaz.ilk/bin/README.md` is unchanged in its commands. It now says
+- **Docs.** The two-machine workflow in [`proto/mayaz.ilk/bin/README.md`](../proto/mayaz.ilk/bin/README.md) is unchanged in its commands. It now says
   merges are newest-wins per platform, can run in any order and are idempotent, and that the rule trusts the
   machines' clocks.
 - **Ships with** the evidence-identity `ilk.py` change (same branch). Every unit is rechecked anyway: see

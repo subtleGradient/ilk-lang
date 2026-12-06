@@ -52,6 +52,6 @@ Done when:
 - `omarchy-ane-check --smoke` afterwards: ready, add-fixture 20/20 bit-exact.
 - References: `proto/refs/ane/` + `SOURCES.md` (sources, revisions, licenses);
   `proto/ane/fetch.sh` refetches clones into gitignored `repos/ane/`.
-- Report: `proto/ane/README.md`; note `proto/notes/2026-12-06-m1-ane-native-linux.md`.
+- Report: [`proto/ane/README.md`](../proto/ane/README.md); note [`proto/notes/2026-12-06-m1-ane-native-linux.md`](../proto/notes/2026-12-06-m1-ane-native-linux.md).
 - Left for the user (optional, non-blocking): `omarchy-ane-dkms` removal and
-  `mil-hwx-compiler` install, in `blocked-by-user/needs-attention-2026-12-06.md`.
+  `mil-hwx-compiler` install, in [`blocked-by-user/needs-attention-2026-12-06.md`](blocked-by-user/needs-attention-2026-12-06.md).

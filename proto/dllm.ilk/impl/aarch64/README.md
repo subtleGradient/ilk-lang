@@ -1,7 +1,7 @@
 # aarch64: the NEON tier (dllm's cells; AArch64, baseline Advanced SIMD)
 
 Keep this heading's form: ilk names the published folder from it (`neon`, as common.ilk's). The tier's rules are in
-`../../../mayaz.ilk/impl/aarch64/README.md`, and common's NEON cells (`softmax`, `colscale`, `expneg`) are in
+[`../../../mayaz.ilk/impl/aarch64/README.md`](../../../mayaz.ilk/impl/aarch64/README.md), and common's NEON cells (`softmax`, `colscale`, `expneg`) are in
 `../../../common.ilk/impl/aarch64/`. This folder holds dllm's own cells, written in C with `arm_neon.h`:
 
 - **`rmsnorm.c`, `qknorm.c`**: one lane per token, 64 tokens at a time. Every feature row is read as contiguous

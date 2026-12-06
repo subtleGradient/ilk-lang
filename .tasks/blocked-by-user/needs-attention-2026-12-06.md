@@ -34,7 +34,7 @@ Blocker ID: `task-needs-attention-2026-12-06`
   `omarchy pkg add mil-hwx-compiler` (then `proto/ane/run.sh` picks up
   `/usr/bin/mil-hwxc`).
 - [ ] `task-ilk-share-design`: Approve, or ask for changes to, the sharing design in
-  `proto/notes/ilk-sharing-design.md`. It adds two things to the `spec.ilk` format, both marked UNRATIFIED:
+  [`proto/notes/ilk-sharing-design.md`](../../proto/notes/ilk-sharing-design.md). It adds two things to the `spec.ilk` format, both marked UNRATIFIED:
   - an `@uses OTHER.ilk col ...` header that imports columns from a sibling package (`proto/common.ilk`)
   - a signature-less `-- col <imported>` block that may only add `\ev` lines and replace `\bud`
 
@@ -47,7 +47,7 @@ Blocker ID: `task-needs-attention-2026-12-06`
   template **by default** and `--raw` turns it off; `--chat` is accepted as a no-op. The task text said "`--chat`,
   off by default; plain completion is the point", but the oracle lane measured that plain completion is not usable
   (all 6 plain golden prompts degenerate into `,`, `1,`, ` the itself` or a repeated line) while templated prompts
-  give good answers (see `task-dllm-oracle` Evidence and `proto/dllm/README.md`). Output stops after the block holding
+  give good answers (see `task-dllm-oracle` Evidence and [`proto/dllm/README.md`](../../proto/dllm/README.md)). Output stops after the block holding
   the first `<|im_end|>`/`<|endoftext|>` (`--no-stop` fills every block). The golden plain prompts are still
   reproduced with `--raw` (`bin/dllm complete --golden` picks the template per row).
 - [ ] `task-dllm-demo` (refactor to review): the runner body moved out of `proto/mayaz.ilk/bin/mayaz` into
@@ -91,8 +91,8 @@ Blocker ID: `task-needs-attention-2026-12-06`
     AMX unit.
   - To revert: set `DLLM_THREADS=1` by default, or drop `_pool.c`.
   - Mayaz's `\cap` is untouched.
-- [x] `task-dllm-demo` chat-template default (above): resolved as decided under AGENTS.md's new "When references
-  disagree" rule. The difference from the task text, and the reason, is noted in `proto/dllm.ilk/demo/README.md` and the task file.
+- [x] `task-dllm-demo` chat-template default (above): resolved under [When references disagree](../../AGENTS.md#when-references-disagree).
+  The difference from the task text, and the reason, is noted in [`proto/dllm.ilk/demo/README.md`](../../proto/dllm.ilk/demo/README.md) and the task file.
   Nothing for you to ratify.
 - [ ] Coordinator, not the user: after merging `lane/dllm-demo`, re-run `ilk build proto/dllm.ilk` on gold (and on tosh for
   x86_64_v3). The dllm platform folders were published before `demo/bench.c` existed, so they hold no `bench`, and
@@ -134,7 +134,7 @@ Blocker ID: `task-needs-attention-2026-12-06`
   steps) or 7.2 tok/s (full pass only at each block start), measured back to back in a quiet window. The tokens are
   no longer the oracle's: at 128 tokens, refresh-every-8 keeps chat-math identical and chat-dfs nearly so; at 256
   tokens both cached answers diverge from the exact one by token 13 but are equally good code (decoded in
-  `proto/notes/2026-12-06-dllm-tokens-per-second.md`). So its evidence would need a quality rule, not exact tokens.
+  [`proto/notes/2026-12-06-dllm-tokens-per-second.md`](../../proto/notes/2026-12-06-dllm-tokens-per-second.md)). So its evidence would need a quality rule, not exact tokens.
   Options: (a) ratify as a separate generation mode with refresh = 1 required to be bit-exact, (b) wait for BD3LM's
   exact block cache (a model change, `task-dllm-bd3lm`), (c) no.
 - [ ] `task-dllm-parallel-commit` (same lane): **several commits per step?** k = 2 (the README's `steps` knob)
@@ -158,4 +158,4 @@ Blocker ID: `task-needs-attention-2026-12-06`
   recurring squashed subtree pulls. Proposed cadence: weekly.
   Update: recommend a daily clean-worktree check while upstream is changing this quickly, or retain weekly.
   One manual pull verified; no recurring job installed.
-- [ ] `task-nuclear-inverse-heldout`: Can you provide (or authorize obtaining) a separately acquired, independently labeled visible hydrogen line dataset with calibrated vacuum positions, uncertainty of each line center and its calibration/reduction history? The synthetic and public catalogue benchmark can proceed without it; they cannot test a held-out measurement. See `nuclear/inference-sources/balmer-lamp-search.md` for publications checked and the missing records. Alternatively, explicitly limit the requested deliverable to synthetic conformance plus exposed catalogue ranking. No outside contact or expenditure has been made.
+- [ ] `task-nuclear-inverse-heldout`: Can you provide (or authorize obtaining) a separately acquired, independently labeled visible hydrogen line dataset with calibrated vacuum positions, uncertainty of each line center and its calibration/reduction history? The synthetic and public catalogue benchmark can proceed without it; they cannot test a held-out measurement. See [`nuclear/inference-sources/balmer-lamp-search.md`](../../nuclear/inference-sources/balmer-lamp-search.md) for publications checked and the missing records. Alternatively, explicitly limit the requested deliverable to synthetic conformance plus exposed catalogue ranking. No outside contact or expenditure has been made.

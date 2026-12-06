@@ -2,11 +2,11 @@
 
 **Shared code.** The runtime, `_prelude.glsl` and the `gemm` (8×8×8 cooperative matrices), `softmax`, `colscale`
 and `expneg` kernels are common.ilk's (`../../../common.ilk/impl/agx/`). The tier's rules (one Vulkan command
-buffer per process, unified memory, aborts on a GPU error) are written in `../../../mayaz.ilk/impl/agx/README.md`.
+buffer per process, unified memory, aborts on a GPU error) are written in [`../../../mayaz.ilk/impl/agx/README.md`](../../../mayaz.ilk/impl/agx/README.md).
 
 **This folder is the vulkan tier's dllm code on agx's runtime.** It holds the same kernels (`<col>.comp`, unchanged
 but for their first comment line), the same `_step.c`, `denoise_gpu.c` and `generate_gpu.c`, and grids that include
-`ilk_agx.h`. Read `../vulkan/README.md` for what each one does. Two things differ:
+`ilk_agx.h`. Read [`../vulkan/README.md`](../vulkan/README.md) for what each one does. Two things differ:
 - **gemm is agx's cooperative-matrix kernel.** The fp32 FMA kernel is vulkan's.
 - **`_gpu.h` and `_gpu.c` use unified memory.** The weights are copied once into device-local, host-visible
   buffers, and the io slots at the arena's tail are written and read in place, with no staging copies.
