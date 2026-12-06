@@ -1,0 +1,8 @@
+resident 256x256x1024      best    0.12 ms    1155 GFLOP/s   mean    724 GFLOP/s
+resident 64x64x1024        best    0.01 ms    1360 GFLOP/s   mean   1140 GFLOP/s
+qkv   304x4096x1024        best    4.90 ms     520 GFLOP/s   mean    373 GFLOP/s
+o     304x1024x2048        best    2.54 ms     503 GFLOP/s   mean    355 GFLOP/s
+gu    304x6144x1024        best   10.22 ms     374 GFLOP/s   mean    359 GFLOP/s
+down  304x1024x3072        best    3.62 ms     529 GFLOP/s   mean    485 GFLOP/s
+gu L64  64x6144x1024       best    1.08 ms     744 GFLOP/s   mean    508 GFLOP/s
+gu L1024 1024x6144x1024    best   28.71 ms     449 GFLOP/s   mean    372 GFLOP/s

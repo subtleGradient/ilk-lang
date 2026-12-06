@@ -82,6 +82,9 @@ def main():
                 x[lo + best] = tp[best]
                 c[best] = -np.inf
         wall = time.perf_counter() - t0
+        out = Path(__file__).resolve().parent / "out"
+        out.mkdir(exist_ok=True)
+        np.save(out / f"{gid}-{a.mode}-k{k}-r{a.refresh or 'block'}-n{N}.npy", x)
         gold = np.array(g["gen_ids"], np.int32)
         n = min(len(gold), N)
         same = x[P:P + n] == gold[:n]

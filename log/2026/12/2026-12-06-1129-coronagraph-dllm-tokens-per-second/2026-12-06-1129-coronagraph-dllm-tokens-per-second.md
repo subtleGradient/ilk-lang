@@ -66,7 +66,8 @@ step 3: masks 61; inside ball 48 -> head skipped (ceiling 0.0042 < current best 
 head rows 61 -> 13
 ```
 The certificate covers the cross-position ranking (the gap round 1 found in every other "exact" glimpse). Priced by
-the prototype `proto/bench/dllm_toks/hz.py` (see the report).
+the prototype `proto/bench/dllm_toks/hz.py`: **dead**. A masked position's final state moves ‖Δh‖ ≈ 4.5–7.9 per
+step (Lmax = 1.39), 12–22 nats of slack, so 27 of 8064 head rows were certifiably skippable.
 
 ### 5 · Stack C (EXACT\*)
 ```
@@ -115,8 +116,9 @@ idea. Shortlist, timings and follow-up tasks: [[proto/notes/2026-12-06-dllm-toke
 | darkness order | task-sort position | quadrant |
 |---|---|---|
 | 1 Stack A | small EXACT trim (~1 %) | dark, low |
-| 2 Pre-printed Forms | contract; unmeasured | dark, unknown |
+| 2 Pre-printed Forms | contract; unmeasured; its family (dual cache) measured 2.3–3.2× | dark, unknown |
 | 3 Stack B | metric change; not tokens/s | dark, out of frame |
-| 4 Horizon Constant | priced by hz.py (see report) | dark, see report |
+| 4 Horizon Constant | dead (0.3 % of head rows skippable) | dark, low |
 | 5 Stack C | unlikely to fire | dark, low |
-| control: #45 threshold parallel decoding | top contract lever | lit, high |
+| control: #45 threshold parallel decoding | contract; k = 2 measured 2.0× with worse text | lit, high |
+| (bright) #28 dual cache | top contract lever: 2.3–3.2× measured | lit, high |

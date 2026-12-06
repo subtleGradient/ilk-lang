@@ -1,7 +1,7 @@
 #!/bin/sh
 # Build a prototype libdllm: ilk's profile-lens unity build (proto/build/dllm/scratch/prof/, made by `ilk profile`)
 # with some cells swapped for the copies in cells/. Not a shipped build and not evidence.
-#   build.sh OUT.so [impl/path/file.c=cells/file.c ...] [+cells/extra.c (after denoise.c)] [-DFOO ...]
+#   build.sh OUT.so [impl/path/file.c=cells/file.c ...] [+cells/extra.c (appended after the cells)] [-DFOO ...]
 set -e
 H=$(cd "$(dirname "$0")" && pwd); P=$(cd "$H/../.." && pwd); G=$P/build/dllm/scratch/prof
 out=$1; shift
@@ -9,7 +9,7 @@ src=$(mktemp -d)/u.c; cp "$G/dllm_prof.c" "$src"; defs=""
 for a in "$@"; do
   case "$a" in
     -D*) defs="$defs $a";;
-    +*) f=${a#+}; sed -i "s|^#include \"$P/dllm.ilk/impl/c99/denoise.c\"|&\n#include \"$H/$f\"|" "$src"
+    +*) f=${a#+}; sed -i "s|^#include \"$P/dllm.ilk/impl/c99/_model.c\"|#include \"$H/$f\"\n&|" "$src"
         grep -q "$H/$f" "$src" || { echo "could not append $f" >&2; exit 1; };;
     *=*) from=${a%%=*}; to=${a#*=}; sed -i "s|$P/dllm.ilk/$from\"|$H/$to\"|; s|$P/common.ilk/$from\"|$H/$to\"|" "$src"
          grep -q "$H/$to" "$src" || { echo "no include for $from" >&2; exit 1; };;

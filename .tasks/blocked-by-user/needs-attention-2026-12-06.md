@@ -91,3 +91,18 @@ Blocker ID: `task-needs-attention-2026-12-06`
     AMX unit.
   - To revert: set `DLLM_THREADS=1` by default, or drop `_pool.c`.
   - Mayaz's `\cap` is untouched.
+- [ ] `task-dllm-dual-cache` (lane `lane/dllm-toks`, from `task-dllm-max-tokens-per-second`): **ratify an
+  approximate dual K/V cache for MDLM generation?** It is the largest lever found that needs no new model. On
+  gold's CPU, the 256-token chat-dfs generation goes from 2.25 tok/s (exact) to 5.2 tok/s (full pass every 8
+  steps) or 7.2 tok/s (full pass only at each block start), measured back to back in a quiet window. The tokens are
+  no longer the oracle's: at 128 tokens, refresh-every-8 keeps chat-math identical and chat-dfs nearly so; at 256
+  tokens both cached answers diverge from the exact one by token 13 but are equally good code (decoded in
+  `proto/notes/2026-12-06-dllm-tokens-per-second.md`). So its evidence would need a quality rule, not exact tokens.
+  Options: (a) ratify as a separate generation mode with refresh = 1 required to be bit-exact, (b) wait for BD3LM's
+  exact block cache (a model change, `task-dllm-bd3lm`), (c) no.
+- [ ] `task-dllm-parallel-commit` (same lane): **several commits per step?** k = 2 (the README's `steps` knob)
+  doubles tokens/s but visibly degrades chat-dfs's code and adds doubled words to chat-math. A confidence-threshold
+  rule is the usual better form and is untested here. Choose whether either becomes a `generate` argument.
+- [ ] FYI `task-dllm-max-tokens-per-second`: you asked for dllm threads to default to the fastest. On gold, 4
+  threads (today's default, min(4, CPUs)) beat 8: the E-cores' slower AMX makes their gemm tasks finish last
+  (521 vs 545 ms per L = 291 step). Nothing to change on gold. Not measured beyond 4 on tosh.
