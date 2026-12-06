@@ -1,37 +1,62 @@
 #!/usr/bin/env python3
-"""ilk: tools for interlinear kernels (.ilk files).
+"""ilk: tools for interlinear kernel packages (ILK 0.2).
 
-An .ilk file is one store with many readers. A *column* is one cell of work. Each column carries aligned tiers:
-  \\in     plain words (the intent holder's)          \\law    the rule a cell must keep (numpy, float64)
-  \\ev     evidence kind, domain and tolerance         \\bud    the budget (checked by `ilk bud`)
-  \\cap    capability cage (checked by `ilk cap`)      \\c99 \\t8103 ...   machine tiers (one per target)
-Every tier marker occupies a fixed 8-character field; continuation lines start with 8 spaces. A machine cell of
-`= <tier>` inherits that tier's cell. A cell of `— <reason>` is an explicit gap.
+A package is a folder, NAME.ilk/, holding one contract and its implementations:
 
-Commands (run with the numpy venv for check/bud):
-  ilk.py align   FILE                 every column has every required tier; signatures parse
-  ilk.py view    FILE [--tier T]      a lens: one tier's reading of the whole file (default: \\in)
-  ilk.py across  FILE SENTENCE        a lens: the sentence's columns side by side, first line of each tier
-  ilk.py extract FILE --tier T -o OUT emit one machine tier as a plain .c or .s file
-  ilk.py build   FILE                 extract every tier, bind, link build/libmayaz.so
-  ilk.py check   FILE [--col C]       glossing checker: every machine cell against its \\law, over its \\ev
-  ilk.py cap     FILE                 static cage lint of every \\t8103 cell (objdump)
-  ilk.py bud     FILE                 measure every cell's \\bud workload warm; compare with the budget
-  ilk.py profile FILE ID...           a lens: time every bound cell inside real decisions (golden item ids)
+  NAME.ilk/spec.ilk                 every column's signature and text tiers (the contract, hardware-neutral):
+                                      \\in plain words · \\law the rule (numpy, float64) · \\ev evidence and tolerance
+                                      \\bud budgets · \\cap capability cage and preconditions
+  NAME.ilk/impl/<tier>/<col>.<ext>  one native file per column and tier, named after the column
+  NAME.ilk/impl/<tier>/_*           that tier's shared code (headers, macros, runtime); not columns
 
-Binding: a column's symbol `ilk_<col>` is aliased to the best machine cell that PASSED the checker (ledger.json),
-in tier order t8103 > c99. A column whose cells have not passed cannot be bound, so the library cannot be built
-with an unchecked cell. Exit codes: 0 ok, 1 a check failed, 2 usage or format error.
+In spec.ilk every tier marker occupies a fixed 8-character field; continuation lines start with 8 spaces.
+
+Conventions (no manifest, no registry: names and extensions are the configuration):
+  impl/c99/      the base tier, complete: <col>.c defines `ilk_<col>__c99`. _*.h are shared headers, _*.c shared
+                 code compiled into the library (the model handle lives in _model.c).
+  impl/<cpu>/    a CPU tier: overrides c99 column by column. <col>.s (or .c) defines `ilk_<col>__<cpu>`; a column
+                 without a file here uses c99. A CPU tier is used on a host whose identity includes its name: the
+                 device tree's compatible strings (vendor dropped, e.g. t8103 for "apple,t8103") or the machine
+                 (uname -m, e.g. aarch64). `--target T[,T2]` overrides the choice.
+  impl/<device>/ a device tier: any tier holding shaders (<col>.comp). A kernel is <col>.comp plus <col>.c, which
+                 defines its grid `ilk_grid_<col>`; a lone <col>.c is host code defining `ilk_<col>__<device>`
+                 (a driver of that tier, e.g. decide_agx). Device tiers build into their own library,
+                 lib<NAME>_<device>.so, linked to the CPU library; the CPU library never needs the device's toolchain.
+  impl/<tier>/README.md and other docs are ignored; a tier with no sources is declared but empty (e.g. ane).
+Every C file sees its own tier's folder, then impl/c99, then the generated headers: ilk.h (every column's C ABI)
+and, for a device tier, ilk_<device>.h (push-constant structs, recorders) and ilk_<col>.glsl (a kernel's push
+constants `pc`, generated from its signature: arrays are pc.<name>.v, integers pc.<name>, optional arrays pc.has_<name>).
+
+Commands (check, bud and profile need the numpy venv):
+  ilk.py align   PKG                  the package is well formed: every file names a column, every column is implemented
+  ilk.py view    PKG [--tier T]       a lens: one tier's reading of the whole package (default: \\in)
+  ilk.py across  PKG SENTENCE         a lens: each column of a sentence with its law, evidence and implementations
+  ilk.py check   PKG [--col C]        the glossing checker: every implementation against its \\law, over its \\ev
+  ilk.py build   PKG                  publish build/lib<NAME>.so (and device libraries) from checked cells only
+  ilk.py cap     PKG                  static cage lint of every CPU-tier assembly cell (objdump)
+  ilk.py bud     PKG                  measure every \\bud workload warm; compare with the budget
+  ilk.py profile PKG ID...            a lens: time every bound cell inside real decisions (golden item ids)
+All commands take `--target T`. check, cap, bud and profile build into build/scratch/; only build writes build/.
+
+Identity. A cell's PASS (ledger.json) holds for its hash: the column's signature, \\law, \\ev and \\cap, the cell's
+files, every file they include, and the law helpers; a device kernel adds its tier's runtime and the generator. A
+driver's end-to-end evidence (golden, pairs) holds for the unit: every file of the package, the binding, the golden
+data, the harness and the toolchain. `build` binds a column only to a cell that passed at its current hash, and
+refuses unless every driver's evidence is for the unit it is about to publish.
+Exit codes: 0 ok, 1 a check failed or build refused, 2 usage or format error.
 """
 from __future__ import annotations
 
 import ctypes
 import hashlib
+import inspect
 import json
 import math
 import os
+import platform
 import random
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -39,12 +64,13 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 MARK = 8                                  # width of the tier-marker field
-MACHINE = ["t8103", "c99"]                # binding priority for the CPU driver, most specific first
-DEVICE = ["agx"]                          # device tiers: checked against the same laws, used by their own driver
-CHECKED = MACHINE + DEVICE
 TEXT_TIERS = ["in", "law", "ev", "bud", "cap"]
-ALL_TIERS = TEXT_TIERS + MACHINE + DEVICE + ["ane"]
-REQUIRED = ["in", "law", "ev", "cap", "c99"]
+REQUIRED = ["in", "law", "ev", "cap"]
+BASE = "c99"
+SHADER_EXT = {".comp"}                    # a tier holding shaders is a device tier
+CPU_EXT = {".c": "c", ".s": "asm", ".S": "asm"}
+DOC_EXT = {".md", ".txt"}
+TARGET: list | None = None                # --target
 
 
 def die(msg: str, code: int = 2):
@@ -52,15 +78,22 @@ def die(msg: str, code: int = 2):
     raise SystemExit(code)
 
 
-# ----------------------------------------------------------------------------------------------- parsing
+# ----------------------------------------------------------------------------------------------- the package
 
 @dataclass
 class Param:
-    kind: str            # in | out | io | int
+    kind: str            # in | out | io | int | ptr
     name: str
     dtype: str = "f32"   # f32 | i32 | f16 (arrays); i64 for int
     dims: list = field(default_factory=list)
     optional: bool = False
+
+
+@dataclass
+class Impl:
+    tier: str
+    files: list          # the column's files in this tier; a kernel's .comp first
+    kind: str            # c | asm (CPU tiers) · kernel | host (device tiers)
 
 
 @dataclass
@@ -70,19 +103,45 @@ class Column:
     sig: list
     ret: str | None
     line: int
-    tiers: dict = field(default_factory=dict)   # tier -> text (may be multi-line)
+    tiers: dict = field(default_factory=dict)   # text tier -> text
+    impls: dict = field(default_factory=dict)   # tier -> Impl
 
     def cell(self, tier):
         t = self.tiers.get(tier)
         return None if t is None else t.rstrip("\n")
 
+    def impl(self, tier):
+        return self.impls.get(tier)
+
+
+@dataclass
+class Tier:
+    name: str
+    dir: Path
+    kind: str            # base | cpu | device | empty
+    support: list        # the _-prefixed shared files
+
 
 @dataclass
 class Program:
-    path: Path
+    path: Path           # the package folder
     meta: dict
     sentences: dict      # name -> free translation
     columns: list
+    tiers: dict = field(default_factory=dict)
+    errors: list = field(default_factory=list)
+
+    @property
+    def spec(self):
+        return self.path / "spec.ilk"
+
+    @property
+    def name(self):
+        return self.path.name.removesuffix(".ilk")
+
+    @property
+    def root(self):      # where build/, golden/ and ledger.json live
+        return self.path.parent
 
     def col(self, name):
         for c in self.columns:
@@ -120,15 +179,18 @@ def parse_sig(text: str, where: str):
 
 def parse(path: str | Path) -> Program:
     path = Path(path)
+    if path.is_file():
+        die(f"{path} is a single-file ILK 0.1 store; convert it with ilk/migrate01.py")
+    spec = path / "spec.ilk"
+    if not spec.is_file():
+        die(f"{path}: no spec.ilk (an ILK package is a folder holding spec.ilk and impl/)")
     meta, sentences, columns = {}, {}, []
     sentence, col, tier, last_meta = None, None, None, None
-    for n, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+    for n, raw in enumerate(spec.read_text(encoding="utf-8").splitlines(), 1):
         line = raw.rstrip()
-        if not line or (line.startswith("#") and not line.startswith("#!")):
-            if tier and col and not line:      # blank lines inside code cells are kept
+        if not line or line.startswith("#"):
+            if tier and col and not line:
                 col.tiers[tier] += "\n"
-            continue
-        if line.startswith("#!"):
             continue
         if line.startswith("@"):
             k, _, v = line[1:].partition(" ")
@@ -146,24 +208,24 @@ def parse(path: str | Path) -> Program:
         if line.startswith("-- "):
             head = line[3:].strip().removeprefix("col").strip()
             name, _, sig = head.partition(":")
-            params, ret = parse_sig(sig, f"{path}:{n}")
+            params, ret = parse_sig(sig, f"{spec}:{n}")
             col = Column(name.strip(), sentence or "", params, ret, n)
             columns.append(col)
             tier = None
             continue
         if line.startswith("\\"):
             mark = line[1:MARK].strip()
-            if mark not in ALL_TIERS:
-                die(f"{path}:{n}: unknown tier \\{mark}")
+            if mark not in TEXT_TIERS:
+                die(f"{spec}:{n}: unknown tier \\{mark} (implementations live in impl/<tier>/, not in spec.ilk)")
             text = line[MARK:] if len(line) > MARK else ""
             if col is None:
                 if mark != "in":
-                    die(f"{path}:{n}: only \\in may stand at sentence level")
+                    die(f"{spec}:{n}: only \\in may stand at sentence level")
                 sentences[sentence] += text.strip() + " "
                 tier = "@sentence"
                 continue
             if mark in col.tiers:
-                die(f"{path}:{n}: column {col.name} has two \\{mark} tiers")
+                die(f"{spec}:{n}: column {col.name} has two \\{mark} tiers")
             col.tiers[mark] = text + "\n"
             tier = mark
             continue
@@ -173,78 +235,166 @@ def parse(path: str | Path) -> Program:
         if line.startswith(" " * MARK) and col is not None and tier is not None:
             col.tiers[tier] += line[MARK:] + "\n"
             continue
-        die(f"{path}:{n}: line belongs to no tier (continuations start with {MARK} spaces)")
+        die(f"{spec}:{n}: line belongs to no tier (continuations start with {MARK} spaces)")
     prog = Program(path, meta, sentences, columns)
-    for t in MACHINE:
-        PRELUDES[t] = "\n".join(c.cell(t) or "" for c in columns if c.name.startswith("_prelude"))
-    # a GPU cell depends on the GLSL prelude, the host runtime that launches it, and the generator below
-    PRELUDES["agx"] = "\n".join([c.cell("agx") or "" for c in columns if c.name.startswith("_prelude")] +
-                                [c.cell("c99") or "" for c in columns if c.name == "_agx_host"] +
-                                [hashlib.sha256(AGX_GEN_VERSION.encode()).hexdigest()])
+    discover(prog)
     return prog
 
 
+def discover(prog: Program):
+    """Tiers and implementations from the file tree alone."""
+    impl = prog.path / "impl"
+    if not impl.is_dir():
+        die(f"{prog.path}: no impl/ folder")
+    by = {c.name: c for c in prog.columns}
+    for d in sorted(p for p in impl.iterdir() if p.is_dir()):
+        files = sorted(f for f in d.iterdir() if f.is_file() and not f.name.startswith("."))
+        support = [f for f in files if f.name.startswith("_")]
+        srcs = [f for f in files if not f.name.startswith("_") and f.suffix not in DOC_EXT]
+        kind = ("base" if d.name == BASE else "device" if any(f.suffix in SHADER_EXT for f in srcs)
+                else "cpu" if srcs else "empty")
+        prog.tiers[d.name] = Tier(d.name, d, kind, support)
+        groups: dict = {}
+        for f in srcs:
+            groups.setdefault(f.stem, []).append(f)
+        for stem, fs in groups.items():
+            where = f"impl/{d.name}/{fs[0].name}"
+            c = by.get(stem)
+            if c is None:
+                prog.errors.append(f"{where}: no column {stem} in spec.ilk")
+                continue
+            exts = sorted(f.suffix for f in fs)
+            if kind == "device":
+                k = {(".c", ".comp"): "kernel", (".c",): "host"}.get(tuple(exts))
+                if k is None:
+                    prog.errors.append(f"{where}: a device column is <col>.comp + <col>.c (its grid) or a lone <col>.c")
+                    continue
+            else:
+                if len(fs) != 1 or fs[0].suffix not in CPU_EXT:
+                    prog.errors.append(f"impl/{d.name}: column {stem} needs exactly one .c, .s or .S file, found {exts}")
+                    continue
+                k = CPU_EXT[fs[0].suffix]
+            c.impls[d.name] = Impl(d.name, sorted(fs, key=lambda f: f.suffix != ".comp"), k)
+    if BASE not in prog.tiers:
+        prog.errors.append(f"impl/{BASE}: missing (the base tier is required)")
+
+
+def host_tokens() -> list:
+    """Who this host is, most specific first: the device tree's compatible strings, then the machine."""
+    toks = []
+    try:
+        toks += [s.split(",")[-1] for s in Path("/proc/device-tree/compatible").read_text().split("\0") if s]
+    except OSError:
+        pass
+    return toks + [platform.machine()]
+
+
+def cpu_chain(prog: Program) -> list:
+    """The CPU tiers used for this build, most specific first, ending in the base tier."""
+    cpu = [t for t, T in prog.tiers.items() if T.kind == "cpu"]
+    if TARGET is not None:
+        bad = [t for t in TARGET if t != BASE and t not in cpu]
+        if bad:
+            die(f"--target: no CPU tier {', '.join(bad)} (CPU tiers: {', '.join(cpu) or 'none'})")
+        chain = [t for t in TARGET if t != BASE]
+    else:
+        toks = host_tokens()
+        chain = sorted((t for t in cpu if t in toks), key=toks.index)
+    return chain + [BASE]
+
+
+def device_tiers(prog: Program) -> list:
+    """Device tiers that can be built here (their toolchain is present)."""
+    if not (shutil.which("glslc") and (VK_INCLUDE / "vulkan" / "vulkan.h").exists()):
+        return []
+    return [t for t, T in prog.tiers.items() if T.kind == "device"]
+
+
+def checked_tiers(prog: Program) -> list:
+    return cpu_chain(prog) + device_tiers(prog)
+
+
 def align(prog: Program) -> list[str]:
-    errs = []
+    errs = list(prog.errors)
     seen = set()
     for c in prog.columns:
         if c.name in seen:
             errs.append(f"column {c.name} defined twice")
         seen.add(c.name)
-        if c.name.startswith("_"):
-            continue
         for t in REQUIRED:
             if t not in c.tiers:
-                errs.append(f"column {c.name} (line {c.line}): missing \\{t}")
-        for t in MACHINE:
-            cell = c.cell(t)
-            if cell and cell.strip().startswith("="):
-                src = cell.strip()[1:].strip()
-                if src not in MACHINE or src == t or not c.cell(src):
-                    errs.append(f"column {c.name}: \\{t} inherits from a missing tier '{src}'")
-        if len([p for p in c.sig]) > 8 and c.cell("t8103") and not c.cell("t8103").strip().startswith(("=", "—")):
-            pass  # more than 8 params is allowed: the rest arrive on the stack (AAPCS64)
+                errs.append(f"column {c.name} (spec.ilk:{c.line}): missing \\{t}")
+        hosted = any(i.kind == "host" for i in c.impls.values())
+        if BASE not in c.impls and not hosted:
+            errs.append(f"column {c.name}: no impl/{BASE}/{c.name}.c (the base tier is complete; only a device "
+                        f"tier's host code may stand without it)")
     return errs
 
 
 # ----------------------------------------------------------------------------------------------- lenses
+
+def rel(prog, f: Path) -> str:
+    return str(f.relative_to(prog.path))
+
 
 def lens(prog: Program, tier: str) -> str:
     out = []
     for s, free in prog.sentences.items():
         out.append(f"== {s}" + (f"\n   {free.strip()}" if free.strip() and tier == "in" else ""))
         for c in prog.columns:
-            if c.sentence != s or c.name.startswith("_"):
+            if c.sentence != s:
                 continue
-            cell = c.cell(tier)
-            if cell is None:
+            if tier in TEXT_TIERS:
+                cell = c.cell(tier)
+                if cell is not None:
+                    out.append(f"-- {c.name}\n" + "\n".join("   " + l for l in cell.strip("\n").splitlines()))
                 continue
-            body = cell.strip("\n")
-            out.append(f"-- {c.name}\n" + "\n".join("   " + l for l in body.splitlines()))
+            imp = c.impl(tier)
+            if imp is None:
+                out.append(f"-- {c.name}  ({BASE})" if tier in prog.tiers and prog.tiers[tier].kind == "cpu" else "")
+                continue
+            for f in imp.files:
+                out.append(f"-- {c.name}  {rel(prog, f)}\n" + "\n".join("   " + l for l in f.read_text().splitlines()))
+    return "\n".join(o for o in out if o)
+
+
+def entry_line(f: Path, sym: str) -> int:
+    for n, l in enumerate(f.read_text().splitlines(), 1):
+        if (sym + "(" in l or l.startswith(sym + ":") or l.startswith("void main(")) and not l.lstrip().startswith(("//", "/*", "*")):
+            return n
+    return 1
+
+
+def across(prog: Program, sentence: str) -> str:
+    cols = [c for c in prog.columns if c.sentence == sentence]
+    if not cols:
+        die(f"no sentence {sentence} (sentences: {', '.join(prog.sentences)})")
+    out = []
+    for c in cols:
+        out.append(f"-- {c.name}")
+        for t in ("law", "ev"):
+            lines = (c.cell(t) or "").strip("\n").splitlines()
+            for i, l in enumerate(lines if t == "law" else lines[:1]):
+                out.append(f"   \\{t:<5} {l.strip()[:110]}" if i == 0 else f"          {l.strip()[:110]}")
+        for t in prog.tiers:
+            imp = c.impl(t)
+            if imp is None:
+                continue
+            parts = []
+            for f in imp.files:
+                sym = f"ilk_{c.name}__{t}" if f.suffix != ".c" or imp.kind != "kernel" else f"ilk_grid_{c.name}"
+                parts.append(f"{rel(prog, f)}:{entry_line(f, sym)} ({len(f.read_text().splitlines())} lines)")
+            out.append(f"   {t:<6} " + " + ".join(parts))
     return "\n".join(out)
 
 
-def across(prog: Program, sentence: str, width: int = 26) -> str:
-    cols = [c for c in prog.columns if c.sentence == sentence and not c.name.startswith("_")]
-    if not cols:
-        die(f"no sentence {sentence}")
-    def first(c, t):
-        cell = c.cell(t)
-        if cell is None:
-            return ""
-        lines = [l.strip() for l in cell.splitlines() if l.strip() and not l.strip().startswith(("//", ";", "/*"))]
-        s = lines[0] if lines else ""
-        return (s[: width - 1] + "…") if len(s) > width else s
-    rows = []
-    for t in ["in", "law"] + MACHINE + ["ev", "bud", "cap", "ane"]:
-        if any(c.cell(t) is not None for c in cols):
-            rows.append(f"\\{t:<6} " + " | ".join(f"{first(c, t):<{width}}" for c in cols))
-    head = "        " + " | ".join(f"{c.name:<{width}}" for c in cols)
-    return head + "\n" + "\n".join(rows)
+# ----------------------------------------------------------------------------------------------- the generated ABI
 
-
-# ----------------------------------------------------------------------------------------------- extraction
-
+HERE = Path(__file__).resolve().parent
+VK_INCLUDE = HERE.parent / "third_party" / "vulkan-headers-1.4.363" / "include"
+GLSLC = ["glslc", "-O", "--target-env=vulkan1.3"]
+GEN_VERSION = ("ilk-gen 3 (ILK 0.2): unity builds per library; kernels are native .comp files with a C grid; push "
+               "constants pc.<name> (buffer references, readonly inputs, has_ flags); canary-guarded sync wrappers")
 CTYPE = {"f32": "float", "i32": "int32_t", "f16": "_Float16"}
 
 
@@ -256,8 +406,7 @@ def c_params(c: Column) -> str:
         elif p.kind == "ptr":
             ps.append(f"void *{p.name}")
         else:
-            const = "const " if p.kind == "in" else ""
-            ps.append(f"{const}{CTYPE[p.dtype]} *{p.name}")
+            ps.append(f"{'const ' if p.kind == 'in' else ''}{CTYPE[p.dtype]} *{p.name}")
     return ", ".join(ps) or "void"
 
 
@@ -265,191 +414,309 @@ def c_ret(c: Column) -> str:
     return {"long": "long", None: "void", "int": "int"}.get(c.ret, c.ret)
 
 
-def extract(prog: Program, tier: str) -> str:
-    out = [f"/* generated by ilk from {prog.path.name}: tier {tier}. Do not edit; edit the .ilk store. */"]
-    if tier == "c99":
-        for c in prog.columns:
-            cell = c.cell("c99")
-            if c.name.startswith("_prelude") and cell:
-                out.append(cell)
-        for c in prog.columns:                       # prototypes of the bound names, for calls between cells
-            if not c.name.startswith("_"):
-                out.append(f"{c_ret(c)} ilk_{c.name}({c_params(c)});")
-        agx_cols = [c for c in prog.columns if not c.name.startswith("_") and resolve(c, "agx") == "agx"]
-        for c in prog.columns:
-            if c.name == "_agx_host" and c.cell("c99"):
-                out.append(f"\n/* _agx_host (line {c.line}): the GPU runtime, verbatim */\n{c.cell('c99')}")
-                for a in agx_cols:
-                    out.append(agx_rec_proto(a) + ";")
-        for c in prog.columns:
-            cell = c.cell("c99")
-            if c.name.startswith("_") or not cell or cell.strip().startswith(("=", "—")):
-                continue
-            out.append(f"\n/* column {c.name} (line {c.line}) */\n{c_ret(c)} ilk_{c.name}__c99({c_params(c)})\n{{\n{cell}\n}}")
-        if any(c.name == "_agx_host" for c in prog.columns):
-            out.append(agx_generate(prog, agx_cols))
-        for c in prog.columns:
-            cell = c.cell("c99")
-            if c.name.startswith("_") and not c.name.startswith("_prelude") and c.name != "_agx_host" and cell:
-                out.append(f"\n/* {c.name} (line {c.line}): verbatim, not a cell */\n{cell}")
-        return "\n".join(out) + "\n"
-    if tier == "t8103":
-        out.append(".text")
-        for c in prog.columns:
-            cell = c.cell("t8103")
-            if c.name.startswith("_") and cell:
-                out.append(cell)
-        for c in prog.columns:
-            cell = c.cell("t8103")
-            if c.name.startswith("_") or not cell or cell.strip().startswith(("=", "—")):
-                continue
-            sym = f"ilk_{c.name}__t8103"
-            out.append(f"\n// column {c.name} (line {c.line})\n.globl {sym}\n.type {sym}, %function\n.p2align 6\n{sym}:\n{cell}\n.size {sym}, .-{sym}")
-        return "\n".join(out) + "\n"
-    die(f"cannot extract tier {tier}")
+def c_proto(c: Column, sym: str) -> str:
+    return f"{c_ret(c)} {sym}({c_params(c)})"
 
 
-# ----------------------------------------------------------------------------------------------- the GPU tier (agx)
-
-AGX_GEN_VERSION = "agx-gen 2: bda push constants, readonly inputs (RF32, RI32, RV4), has_ flags, canary-guarded sync wrappers"
-GLSLC = ["glslc", "-O", "--target-env=vulkan1.3"]
-
-
-def agx_header(c: Column):
-    """first line of an \\agx cell: `grid gx, gy, gz · local lx, ly, lz` (C expressions over the int params)"""
-    lines = c.cell("agx").split("\n")
-    m = re.match(r"\s*grid\s+(.+?)\s*·\s*local\s+(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*$", lines[0])
-    if not m:
-        die(f"column {c.name}: the first \\agx line must be `grid gx, gy, gz · local lx, ly, lz`")
-    grid = [g.strip() for g in m.group(1).split(",")]
-    if len(grid) != 3:
-        die(f"column {c.name}: grid needs three expressions")
-    body = "\n".join(lines[1:])
-    top, _, main = body.partition("// main") if "// main" in body else ("", "", body)
-    return grid, (m.group(2), m.group(3), m.group(4)), top, main
+def gen_ilk_h(prog) -> str:
+    out = [f"/* generated by ilk from {prog.path.name}/spec.ilk: every column's C ABI. Do not edit; edit the spec. */",
+           "#ifndef ILK_H", "#define ILK_H", "#include <stdint.h>"]
+    for c in prog.columns:
+        out.append(f"\n/* {c.name}: the bound name, then each tier's cell */")
+        out.append(c_proto(c, f"ilk_{c.name}") + ";")
+        out += [c_proto(c, f"ilk_{c.name}__{t}") + ";" for t in c.impls]
+    return "\n".join(out + ["#endif", ""])
 
 
-def agx_glsl(prog, c: Column) -> str:
-    grid, local, top, main = agx_header(c)
+def pc_parts(c: Column):
     arrays = [p for p in c.sig if p.kind not in ("int", "ptr")]
     ints = [p for p in c.sig if p.kind == "int"]
-    opts = [p for p in arrays if p.optional]
-    g = ["#version 450",
-         "#extension GL_EXT_buffer_reference : require",
-         "#extension GL_EXT_shader_explicit_arithmetic_types_int64 : require",
-         "#extension GL_KHR_cooperative_matrix : enable",
-         "#extension GL_KHR_memory_scope_semantics : enable",
-         "#extension GL_KHR_shader_subgroup_basic : enable",
-         f"layout(local_size_x = {local[0]}, local_size_y = {local[1]}, local_size_z = {local[2]}) in;",
-         "layout(buffer_reference, std430, buffer_reference_align = 4) buffer F32 { float v[]; };",
-         "layout(buffer_reference, std430, buffer_reference_align = 4) readonly buffer RF32 { float v[]; };",
-         "layout(buffer_reference, std430, buffer_reference_align = 4) buffer I32 { int v[]; };",
-         "layout(buffer_reference, std430, buffer_reference_align = 4) readonly buffer RI32 { int v[]; };",
-         "layout(buffer_reference, std430, buffer_reference_align = 16) readonly buffer RV4 { vec4 v; };",
-         "layout(push_constant) uniform PC {"]
-    for p in arrays:
-        t = ("R" if p.kind == "in" else "") + ("I32" if p.dtype == "i32" else "F32")
-        g.append(f"  {t} {p.name}_;")
-    for p in ints:
-        g.append(f"  int {p.name}_;")
-    for p in opts:
-        g.append(f"  int has_{p.name}_;")
-    g.append("} pc;")
-    names = {p.name: f"pc.{p.name}_.v" for p in arrays}
-    names.update({p.name: f"pc.{p.name}_" for p in ints})
-    names.update({f"has_{p.name}": f"pc.has_{p.name}_" for p in opts})
-
-    def sub(text):          # $name -> the push-constant field (macros would break swizzles such as .x)
-        def one(m):
-            if m.group(1) not in names:
-                die(f"column {c.name}: \\agx refers to ${m.group(1)}, which is not in the signature")
-            return names[m.group(1)]
-        return re.sub(r"\$([A-Za-z_]\w*)", one, text)
-    for pre in prog.columns:
-        if pre.name.startswith("_prelude") and pre.cell("agx"):
-            g.append(pre.cell("agx"))
-    g.append(sub(top))
-    g.append("void main() {")
-    g.append(sub(main))
-    g.append("}")
-    return "\n".join(g) + "\n"
+    return arrays, ints, [p for p in arrays if p.optional]
 
 
-def agx_rec_proto(c: Column) -> str:
-    ps = ["agx_cmd *k"] + [f"uint64_t {p.name}" for p in c.sig if p.kind not in ("int", "ptr")] + \
-         [f"long {p.name}" for p in c.sig if p.kind == "int"]
+def rec_proto(c: Column) -> str:
+    arrays, ints, _ = pc_parts(c)
+    ps = ["agx_cmd *k"] + [f"uint64_t {p.name}" for p in arrays] + [f"long {p.name}" for p in ints]
     return f"void ilk_rec_{c.name}({', '.join(ps)})"
 
 
-def agx_generate(prog, cols) -> str:
-    """SPIR-V for every \\agx cell (glslc), a recorder ilk_rec_<col> per cell (push constants + dispatch, for
-    drivers), and a synchronous wrapper ilk_<col>__agx with the column's C ABI (for the checker): it copies the
-    arrays into canary-guarded GPU buffers, runs the cell, and copies out/io arrays back."""
-    bd = build_dir(prog) / "agx"
-    bd.mkdir(exist_ok=True)
-    out = ["\n/* ---- generated: the agx tier ---- */"]
-    for idx, c in enumerate(cols):
-        src = agx_glsl(prog, c)
-        (bd / f"{c.name}.comp").write_text(src)
-        r = subprocess.run(GLSLC + ["-o", str(bd / f"{c.name}.spv"), str(bd / f"{c.name}.comp")],
-                           capture_output=True, text=True)
-        if r.returncode:
-            print(r.stderr[-3000:], file=sys.stderr)
-            die(f"glslc failed on column {c.name} (build/agx/{c.name}.comp)", 1)
-        words = (bd / f"{c.name}.spv").read_bytes()
-        arr = ", ".join(f"0x{int.from_bytes(words[i:i + 4], 'little'):08x}u" for i in range(0, len(words), 4))
-        out.append(f"static const uint32_t ilk_spv_{c.name}[] = {{ {arr} }};")
-    out.append(f"enum {{ {', '.join(f'ILK_AGX_{c.name.upper()} = {i}' for i, c in enumerate(cols))}, ILK_AGX_N = {len(cols)} }};")
-    out.append("const uint32_t *ilk_agx_spv[] = { " + ", ".join(f"ilk_spv_{c.name}" for c in cols) + " };")
-    out.append("const size_t ilk_agx_spv_bytes[] = { " + ", ".join(f"sizeof ilk_spv_{c.name}" for c in cols) + " };")
-    out.append("const char *ilk_agx_names[] = { " + ", ".join(f'"{c.name}"' for c in cols) + " };")
-    out.append("const int ilk_agx_count = ILK_AGX_N;")
-    for c in cols:
-        grid, _, _, _ = agx_header(c)
-        arrays = [p for p in c.sig if p.kind not in ("int", "ptr")]
-        ints = [p for p in c.sig if p.kind == "int"]
-        opts = [p for p in arrays if p.optional]
+def kernels(prog, tier):
+    return [c for c in prog.columns if c.impl(tier) and c.impl(tier).kind == "kernel"]
+
+
+def gen_device_h(prog, tier) -> str:
+    g = f"ILK_{tier.upper()}_H"
+    out = [f"/* generated by ilk from {prog.path.name}/spec.ilk: the {tier} tier's kernel ABI. Do not edit. */",
+           f"#ifndef {g}", f"#define {g}", "#include <stdint.h>", "typedef struct agx_cmd agx_cmd;"]
+    for c in kernels(prog, tier):
+        arrays, ints, opts = pc_parts(c)
         fields = [f"uint64_t {p.name};" for p in arrays] + [f"int32_t {p.name};" for p in ints] + \
                  [f"int32_t has_{p.name};" for p in opts]
+        out += [f"\n/* {c.name}: push constants (as in ilk_{c.name}.glsl), grid ({c.name}.c), recorder */",
+                f"typedef struct {{ {' '.join(fields)} }} ilk_{c.name}_pc;",
+                f"void ilk_grid_{c.name}(const ilk_{c.name}_pc *p, uint32_t g[3]);",
+                rec_proto(c) + ";"]
+    return "\n".join(out + ["#endif", ""])
+
+
+def gen_glsl_h(prog, c: Column) -> str:
+    arrays, ints, opts = pc_parts(c)
+    out = [f"// generated by ilk from {prog.path.name}/spec.ilk: the push constants of {c.name}.comp. Do not edit.",
+           "#extension GL_EXT_buffer_reference : require",
+           "#extension GL_EXT_shader_explicit_arithmetic_types_int64 : require",
+           "#extension GL_KHR_cooperative_matrix : enable",
+           "#extension GL_KHR_memory_scope_semantics : enable",
+           "#extension GL_KHR_shader_subgroup_basic : enable",
+           "layout(buffer_reference, std430, buffer_reference_align = 4) buffer F32 { float v[]; };",
+           "layout(buffer_reference, std430, buffer_reference_align = 4) readonly buffer RF32 { float v[]; };",
+           "layout(buffer_reference, std430, buffer_reference_align = 4) buffer I32 { int v[]; };",
+           "layout(buffer_reference, std430, buffer_reference_align = 4) readonly buffer RI32 { int v[]; };",
+           "layout(buffer_reference, std430, buffer_reference_align = 16) readonly buffer RV4 { vec4 v; };",
+           "layout(push_constant) uniform PC {"]
+    out += [f"  {'R' if p.kind == 'in' else ''}{'I32' if p.dtype == 'i32' else 'F32'} {p.name};" for p in arrays]
+    out += [f"  int {p.name};" for p in ints] + [f"  int has_{p.name};" for p in opts]
+    return "\n".join(out + ["} pc;", ""])
+
+
+def gen_device_c(prog, tier, spv: dict) -> str:
+    """The Vulkan backend's generated code: SPIR-V of every kernel, a recorder ilk_rec_<col> per kernel (push
+    constants, the hand-written grid, one dispatch), and a synchronous wrapper ilk_<col>__<tier> with the column's C
+    ABI for the checker: it copies the arrays into canary-guarded GPU buffers, runs the kernel, copies out/io back."""
+    ks = kernels(prog, tier)
+    out = [f"/* ---- generated by ilk: the {tier} tier ({GEN_VERSION.split(':')[0]}) ---- */"]
+    for c in ks:
+        w = spv[c.name]
+        arr = ", ".join(f"0x{int.from_bytes(w[i:i + 4], 'little'):08x}u" for i in range(0, len(w), 4))
+        out.append(f"static const uint32_t ilk_spv_{c.name}[] = {{ {arr} }};")
+    out.append(f"enum {{ {', '.join(f'ILK_AGX_{c.name.upper()} = {i}' for i, c in enumerate(ks))}, ILK_AGX_N = {len(ks)} }};")
+    out.append("const uint32_t *ilk_agx_spv[] = { " + ", ".join(f"ilk_spv_{c.name}" for c in ks) + " };")
+    out.append("const size_t ilk_agx_spv_bytes[] = { " + ", ".join(f"sizeof ilk_spv_{c.name}" for c in ks) + " };")
+    out.append("const char *ilk_agx_names[] = { " + ", ".join(f'"{c.name}"' for c in ks) + " };")
+    out.append("const int ilk_agx_count = ILK_AGX_N;")
+    for c in ks:
+        arrays, ints, opts = pc_parts(c)
         init = [p.name for p in arrays] + [f"(int32_t){p.name}" for p in ints] + [f"{p.name} != 0" for p in opts]
-        out.append(f"{agx_rec_proto(c)} {{\n  struct {{ {' '.join(fields)} }} pc = {{ {', '.join(init)} }};\n"
-                   f"  agx_dispatch(k, ILK_AGX_{c.name.upper()}, &pc, sizeof pc, (uint32_t)({grid[0]}), (uint32_t)({grid[1]}), (uint32_t)({grid[2]}));\n}}")
-        # the synchronous wrapper with the column's ABI
-        w = [f"{c_ret(c)} ilk_{c.name}__agx({c_params(c)}) {{", "  agx_ctx *ilk__g = agx_default();",
+        out.append(f"{rec_proto(c)} {{\n  ilk_{c.name}_pc pc = {{ {', '.join(init)} }};\n  uint32_t g[3];\n"
+                   f"  ilk_grid_{c.name}(&pc, g);\n  agx_dispatch(k, ILK_AGX_{c.name.upper()}, &pc, sizeof pc, g[0], g[1], g[2]);\n}}")
+        w = [f"{c_proto(c, f'ilk_{c.name}__{tier}')} {{", "  agx_ctx *ilk__g = agx_default();",
              f"  agx_tmp ilk__t[{max(len(arrays), 1)}]; int ilk__n = 0;"]
         for i, p in enumerate(arrays):
             size = " * ".join(f"(size_t)({d.replace('//', '/')})" for d in p.dims) + " * 4"
             alias = " else ".join(f"if ((const void *){p.name} == (const void *){q.name}) ilk__t[{i}] = ilk__t[{j}];"
                                   for j, q in enumerate(arrays[:i]))
-            w.append(f"  {{ {alias + ' else ' if alias else ''}agx_tmp_in(ilk__g, &ilk__t[{i}], {p.name}, {size}, 1); ilk__n = {i + 1}; }}")   # outputs too: an alias (Z0 = C) reads them
+            w.append(f"  {{ {alias + ' else ' if alias else ''}agx_tmp_in(ilk__g, &ilk__t[{i}], {p.name}, {size}, 1); ilk__n = {i + 1}; }}")
         args = ", ".join([f"ilk__t[{i}].addr" for i in range(len(arrays))] + [p.name for p in ints])
         w.append(f"  agx_cmd *ilk__k = agx_begin(ilk__g);\n  ilk_rec_{c.name}(ilk__k{', ' + args if args else ''});\n  agx_submit_wait(ilk__k);")
-        for i, p in enumerate(arrays):
-            if p.kind in ("out", "io"):
-                w.append(f"  agx_tmp_out(&ilk__t[{i}], (void *){p.name});")
+        w += [f"  agx_tmp_out(&ilk__t[{i}], (void *){p.name});" for i, p in enumerate(arrays) if p.kind in ("out", "io")]
         w.append(f"  int ilk__dup[{max(len(arrays), 1)}] = {{0}};")       # mark aliases first, then free each buffer once
         w.append("  for (int ilk__i = 0; ilk__i < ilk__n; ilk__i++) for (int ilk__j = 0; ilk__j < ilk__i; ilk__j++) "
                  "if (ilk__t[ilk__i].owned && ilk__t[ilk__j].b.buf == ilk__t[ilk__i].b.buf) ilk__dup[ilk__i] = 1;")
         w.append("  for (int ilk__i = 0; ilk__i < ilk__n; ilk__i++) if (!ilk__dup[ilk__i]) agx_tmp_free(ilk__g, &ilk__t[ilk__i]);")
         w.append("}")
         out.append("\n".join(w))
-    return "\n".join(out)
+    return "\n".join(out) + "\n"
 
 
-# ----------------------------------------------------------------------------------------------- ledger and build
+# ----------------------------------------------------------------------------------------------- building
 
-HERE = Path(__file__).resolve().parent
-VK_INCLUDE = HERE.parent / "third_party" / "vulkan-headers-1.4.363" / "include"
+def cflags() -> list:
+    arch = ["-march=armv8.4-a+fp16"] if platform.machine() == "aarch64" else []
+    return ["-O2", *arch, "-ffp-contract=off", "-fno-math-errno", "-shared", "-fPIC"]
 
 
-def build_dir(prog):
-    d = prog.path.parent / "build"
-    d.mkdir(exist_ok=True)
-    return d
+def scratch(prog) -> Path:
+    return prog.root / "build" / "scratch"
+
+
+def _run(cmd, what):
+    r = subprocess.run([str(x) for x in cmd], capture_output=True, text=True)
+    if r.returncode:
+        print(r.stderr[-4000:], file=sys.stderr)
+        die(f"{what} failed", 1)
+
+
+def write_build(prog, bind: dict, out: Path, profile: bool = False) -> dict:
+    """Build every library of the package into `out` from the binding {column: tier}: lib<NAME>.so (the CPU chain)
+    and lib<NAME>_<device>.so per buildable device tier. Each library is one unity translation unit per language that
+    #includes / .includes the package's files, so a column's name can alias its bound cell. Returns the paths."""
+    out.mkdir(parents=True, exist_ok=True)
+    gen = out / "gen"
+    gen.mkdir(exist_ok=True)
+    (gen / "ilk.h").write_text(gen_ilk_h(prog))
+    chain, base = cpu_chain(prog), prog.tiers[BASE]
+    head = f"/* generated by ilk from {prog.path.name}: a unity build. Do not edit; edit the package. */\n"
+    c_src, s_src = [head + '#include "ilk.h"'], [head.replace("/*", "//").replace(" */", "") + ".text"]
+    for t in reversed(chain):              # the base tier's cells first, then each override tier's
+        for c in prog.columns:
+            imp = c.impl(t)
+            if imp is None:
+                continue
+            (c_src if imp.kind == "c" else s_src).append(f'{"#" if imp.kind == "c" else "."}include "{imp.files[0]}"')
+    c_src += [f'#include "{f}"' for f in base.support if f.suffix == ".c"]
+    cpu_cols = [c for c in prog.columns if bind.get(c.name) in chain]
+    if profile:
+        c_src += ["#include <time.h>", "/* profile lens: each bound name times its cell. Not a shipped build. */",
+                  f"double ilk_prof_ns[{len(cpu_cols)}]; long ilk_prof_calls[{len(cpu_cols)}];",
+                  "static inline double ilk_now(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); "
+                  "return t.tv_sec * 1e9 + t.tv_nsec; }"]
+        for i, c in enumerate(cpu_cols):
+            args = ", ".join(p.name for p in c.sig)
+            ret = "" if c_ret(c) == "void" else f"{c_ret(c)} r = "
+            tail = "" if c_ret(c) == "void" else " return r;"
+            c_src.append(f"{c_proto(c, f'ilk_{c.name}')} {{ double t = ilk_now(); {ret}ilk_{c.name}__{bind[c.name]}({args}); "
+                         f"ilk_prof_ns[{i}] += ilk_now() - t; ilk_prof_calls[{i}]++;{tail} }}")
+    else:
+        c_src.append("/* the binding: each column's name aliases its checked cell */")
+        s_src.append("// the binding: each column's name aliases its checked cell")
+        for c in cpu_cols:
+            t = bind[c.name]
+            if c.impl(t).kind == "c":
+                c_src.append(f'{c_proto(c, f"ilk_{c.name}")} __attribute__((alias("ilk_{c.name}__{t}")));')
+            else:
+                s_src.append(f".globl ilk_{c.name}\n.type ilk_{c.name}, %function\n.set ilk_{c.name}, ilk_{c.name}__{t}")
+    stem = f"{prog.name}_prof" if profile else prog.name
+    (out / f"{stem}.c").write_text("\n".join(c_src) + "\n")
+    srcs = [out / f"{stem}.c"]
+    if any(l.startswith(".include") for l in s_src):
+        (out / f"{stem}.s").write_text("\n".join(s_src) + "\n")
+        srcs.append(out / f"{stem}.s")
+    inc = [f"-I{gen}"] + [f"-I{prog.tiers[t].dir}" for t in chain] + [f"-Wa,-I{prog.tiers[t].dir}" for t in chain]
+    libs = {"cpu": out / f"lib{stem}.so", "device": {}}
+    _run(["gcc", *cflags(), *inc, "-o", libs["cpu"], *srcs, "-lm"], f"{stem} build")
+    (out / "binding.json").write_text(json.dumps({c.name: bind.get(c.name) for c in prog.columns}, indent=1) + "\n")
+    if profile:
+        return libs
+    for t in device_tiers(prog):
+        T = prog.tiers[t]
+        dgen = gen / t
+        dgen.mkdir(exist_ok=True)
+        (gen / f"ilk_{t}.h").write_text(gen_device_h(prog, t))
+        (out / t).mkdir(exist_ok=True)
+        spv = {}
+        for c in kernels(prog, t):
+            (dgen / f"ilk_{c.name}.glsl").write_text(gen_glsl_h(prog, c))
+            _run(GLSLC + [f"-I{T.dir}", f"-I{dgen}", "-o", out / t / f"{c.name}.spv", c.impl(t).files[0]],
+                 f"glslc on {rel(prog, c.impl(t).files[0])}")
+            spv[c.name] = (out / t / f"{c.name}.spv").read_bytes()
+        d_src = [head + f'#include "ilk.h"\n#include "ilk_{t}.h"']
+        d_src += [f'#include "{f}"' for f in T.support if f.suffix == ".c"]
+        d_src.append(gen_device_c(prog, t, spv))
+        for c in prog.columns:
+            imp = c.impl(t)
+            if imp is not None:
+                d_src.append(f'#include "{[f for f in imp.files if f.suffix == ".c"][0]}"')
+        d_src.append("/* the binding: each driver's name aliases its checked cell */")
+        d_src += [f'{c_proto(c, f"ilk_{c.name}")} __attribute__((alias("ilk_{c.name}__{t}")));'
+                  for c in prog.columns if bind.get(c.name) == t and c.impl(t).kind == "host"]
+        (out / f"{prog.name}_{t}.c").write_text("\n".join(d_src) + "\n")
+        libs["device"][t] = out / f"lib{prog.name}_{t}.so"
+        _run(["gcc", *cflags(), f"-I{gen}", f"-I{T.dir}", f"-I{base.dir}", f"-I{VK_INCLUDE}", "-o", libs["device"][t],
+              out / f"{prog.name}_{t}.c", f"-L{out}", f"-l{prog.name}", "-Wl,-rpath,$ORIGIN", "-lvulkan", "-lm"],
+             f"{prog.name}_{t} build")
+    return libs
+
+
+def lib_for(libs: dict, tier: str):
+    """The library that holds a tier's cells (a device library also reaches the CPU library it links)."""
+    path = libs["device"].get(tier, libs["cpu"])
+    return ctypes.CDLL(str(path))
+
+
+# ----------------------------------------------------------------------------------------------- identity and binding
+
+INCLUDE = re.compile(r'^\s*(?:#\s*include|\.include)\s+"([^"]+)"', re.M)
+_ONCE: dict = {}
+
+
+def _sha(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def closure(prog, files) -> list:
+    """The files plus every package file they include (quoted includes), transitively."""
+    seen, todo = [], list(files)
+    while todo:
+        f = todo.pop()
+        if f in seen:
+            continue
+        seen.append(f)
+        for name in INCLUDE.findall(f.read_text(errors="replace")):
+            for d in (f.parent, prog.tiers[BASE].dir):
+                if (d / name).is_file():
+                    todo.append(d / name)
+                    break
+    return sorted(seen)
+
+
+def checker_identity() -> bytes:
+    """What a law means and how evidence runs: the glossing checker's source and the executable spec."""
+    if "checker" not in _ONCE:
+        src = (HERE / "ilk.py").read_text()
+        a, b = src.index("# ---- the glossing checker"), src.index("# ---- end of the glossing checker")
+        _ONCE["checker"] = (src[a:b] + (HERE.parent / "ref" / "spec.py").read_text()).encode()
+    return _ONCE["checker"]
+
+
+def cell_hash(prog, c: Column, tier: str) -> str:
+    h = hashlib.sha256(checker_identity())
+    for t in ("law", "ev", "cap"):
+        h.update((t + "\0" + (c.cell(t) or "") + "\0").encode())
+    h.update(json.dumps([p.__dict__ for p in c.sig]).encode())
+    files = closure(prog, c.impl(tier).files)
+    if prog.tiers[tier].kind == "device":            # a kernel runs through its tier's runtime and generated code
+        files = sorted(set(files) | set(closure(prog, prog.tiers[tier].support)))
+        h.update(GEN_VERSION.encode())
+    for f in files:
+        h.update(rel(prog, f).encode() + b"\0" + f.read_bytes() + b"\0")
+    return h.hexdigest()[:16]
+
+
+def toolchain() -> dict:
+    """The generator pin: every tool whose output or judgement a PASS depends on."""
+    if "tools" in _ONCE:
+        return _ONCE["tools"]
+
+    def first(cmd):
+        try:
+            return subprocess.run(cmd, capture_output=True, text=True).stdout.splitlines()[0].strip()
+        except Exception:  # noqa: BLE001
+            return None
+    pin = {"gcc": first(["gcc", "--version"]), "as": first(["as", "--version"]), "glslc": first(["glslc", "--version"]),
+           "kernel": first(["uname", "-r"]), "host": " ".join(host_tokens()), "python": sys.version.split()[0]}
+    for mod in ("numpy", "scipy", "onnxruntime"):
+        try:
+            pin[mod] = __import__(mod).__version__
+        except ImportError:
+            pass
+    pin["ilk.py"] = _sha((HERE / "ilk.py").read_bytes())[:16]
+    _ONCE["tools"] = pin
+    return pin
+
+
+def end_to_end(c: Column) -> bool:
+    return any(e["kind"].startswith(("golden", "pairs")) for e in parse_ev(c.cell("ev") or ""))
+
+
+def unit_hash(prog, bind: dict) -> str:
+    """What a driver's end-to-end evidence holds for: the whole package, the binding, the golden data, the harness
+    that runs it, and the toolchain."""
+    h = hashlib.sha256()
+    for f in sorted(p for p in prog.path.rglob("*") if p.is_file()):
+        h.update(rel(prog, f).encode() + b"\0" + f.read_bytes() + b"\0")
+    h.update(json.dumps({"bind": bind, "chain": cpu_chain(prog), "devices": device_tiers(prog)}, sort_keys=True).encode())
+    for f in (HERE / "ilk.py", HERE.parent / "ref" / "spec.py", prog.root / "mayaz_ctypes.py", prog.root / "golden" / "items.jsonl"):
+        if f.exists():
+            h.update(f.name.encode() + b"\0" + f.read_bytes())
+    w = prog.root / "golden" / "weights.f32"
+    if w.exists():
+        h.update(_ONCE.setdefault(w, _sha(w.read_bytes())).encode())
+    tools = {k: v for k, v in toolchain().items() if k in ("gcc", "as", "glslc")}
+    h.update(json.dumps(tools, sort_keys=True).encode())
+    return h.hexdigest()[:16]
 
 
 def ledger_path(prog):
-    return prog.path.parent / "ledger.json"
+    return prog.root / "ledger.json"
 
 
 def load_ledger(prog):
@@ -458,162 +725,68 @@ def load_ledger(prog):
 
 
 def save_ledger(prog, led):
-    ledger_path(prog).write_text(json.dumps(led, indent=1, ensure_ascii=False) + "\n")
+    p = ledger_path(prog)
+    tmp = p.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(led, indent=1, ensure_ascii=False) + "\n")
+    os.replace(tmp, p)
 
 
-PRELUDES: dict = {}
+def candidates(prog, c: Column) -> list:
+    """Tiers that can stand behind the name ilk_<col>, best first: the CPU chain, then device host code."""
+    return [t for t in cpu_chain(prog) if c.impl(t)] + \
+           [t for t in device_tiers(prog) if c.impl(t) and c.impl(t).kind == "host"]
 
 
-def cell_hash(c: Column, tier: str) -> str:
-    """A cell's identity: its law, evidence, cage and machine text, plus that tier's _prelude (shared macros).
-    Any edit to any of them invalidates the cell's PASS."""
-    h = hashlib.sha256()
-    h.update(PRELUDES.get(tier, "").encode())
-    for t in ("law", "ev", "cap", tier):
-        h.update((t + "\0" + (c.cell(t) or "") + "\0").encode())
-    h.update(json.dumps([p.__dict__ for p in c.sig]).encode())
-    return h.hexdigest()[:16]
-
-
-def resolve(c: Column, tier: str) -> str | None:
-    """Which tier's text actually implements this column on `tier` (following `= other`)."""
-    cell = c.cell(tier)
-    if cell is None or cell.strip().startswith("—"):
-        return None
-    if cell.strip().startswith("="):
-        return cell.strip()[1:].strip()
-    return tier
+def passed(prog, led, c: Column, tier: str) -> bool:
+    rec = led["cells"].get(f"{c.name}/{tier}")
+    return bool(rec and rec.get("status") == "pass" and rec.get("hash") == cell_hash(prog, c, tier))
 
 
 def binding(prog, led) -> dict:
-    """column -> implementing tier, only among cells that passed the checker at their current hash."""
+    """column -> tier, only among cells that passed the checker at their current hash."""
     bind = {}
     for c in prog.columns:
-        if c.name.startswith("_"):
-            continue
-        for t in MACHINE:
-            impl = resolve(c, t)
-            if impl is None:
-                continue
-            rec = led["cells"].get(f"{c.name}/{impl}")
-            if rec and rec.get("status") == "pass" and rec.get("hash") == cell_hash(c, impl):
-                bind[c.name] = impl
+        for t in candidates(prog, c):
+            if passed(prog, led, c, t):
+                bind[c.name] = t
                 break
     return bind
 
 
-def write_profile_build(prog, bind: dict):
-    """A measurement-only lens over the binding: ilk_<col> becomes a wrapper that times the bound cell."""
-    bd = build_dir(prog)
-    c_src = extract(prog, "c99") + "\n#include <time.h>\n/* profile lens: not a shipped build */\n"
-    names = [c.name for c in prog.columns if not c.name.startswith("_")]
-    c_src += f"double ilk_prof_ns[{len(names)}]; long ilk_prof_calls[{len(names)}];\n"
-    c_src += "static inline double ilk_now(void) { struct timespec t; clock_gettime(CLOCK_MONOTONIC, &t); return t.tv_sec * 1e9 + t.tv_nsec; }\n"
-    for i, c in enumerate(c for c in prog.columns if not c.name.startswith("_")):
-        impl = bind[c.name]
-        args = ", ".join(p.name for p in c.sig)
-        decl = f"{c_ret(c)} ilk_{c.name}__{impl}({c_params(c)});\n" if impl != "c99" else ""
-        ret = "" if c_ret(c) == "void" else f"{c_ret(c)} r = "
-        tail = "" if c_ret(c) == "void" else " return r;"
-        c_src += (decl + f"{c_ret(c)} ilk_{c.name}({c_params(c)}) {{ double t = ilk_now(); {ret}ilk_{c.name}__{impl}({args}); "
-                  f"ilk_prof_ns[{i}] += ilk_now() - t; ilk_prof_calls[{i}]++;{tail} }}\n")
-    (bd / "prof.c").write_text(c_src)
-    (bd / "prof_t8103.s").write_text(extract(prog, "t8103"))
-    lib = bd / "libmayaz_prof.so"
-    cmd = ["gcc", "-O2", "-march=armv8.4-a+fp16", "-ffp-contract=off", "-fno-math-errno", "-shared", "-fPIC",
-           f"-I{VK_INCLUDE}", "-o", str(lib), str(bd / "prof.c"), str(bd / "prof_t8103.s"), "-lm", "-lvulkan"]
-    r = subprocess.run(cmd, capture_output=True, text=True)
-    if r.returncode:
-        print(r.stderr[-3000:], file=sys.stderr)
-        die("profile build failed", 1)
-    return lib, names
-
-
-def cmd_profile(prog, ids):
-    import numpy as np
-    led = load_ledger(prog)
-    bind = binding(prog, led)
-    lib_path, names = write_profile_build(prog, bind)
-    lib = ctypes.CDLL(str(lib_path))
-    sys.path.insert(0, str(prog.path.parent))
-    import mayaz_ctypes as mz
-    items = {json.loads(l)["id"]: json.loads(l) for l in (prog.path.parent / "golden" / "items.jsonl").read_text().splitlines()}
-    m = mz.Model(lib, prog.path.parent / "golden" / "weights.f32", symbol="ilk_decide")
-    ns = (ctypes.c_double * len(names)).in_dll(lib, "ilk_prof_ns")
-    calls = (ctypes.c_long * len(names)).in_dll(lib, "ilk_prof_calls")
-    for ident in ids:
-        it = items[ident]
-        for _ in range(3):
-            m.logits(it)
-        for i in range(len(names)):
-            ns[i], calls[i] = 0.0, 0
-        reps = 10
-        for _ in range(reps):
-            m.logits(it)
-        tot = ns[names.index("decide")] / reps
-        print(f"{ident}: {it['n']} tokens, {it['k']} options · decide {tot / 1000:.1f} µs per call (in C)")
-        rows = sorted(((ns[i] / reps, calls[i] // reps, names[i]) for i in range(len(names)) if names[i] != "decide"), reverse=True)
-        for t, n, name in rows:
-            if n:
-                print(f"   {name:12s} {bind[name]:6s} {n:4d} calls {t / 1000:9.1f} µs  {100 * t / tot:5.1f}%")
-        rest = tot - sum(r[0] for r in rows)
-        print(f"   {'(driver)':12s} {'':6s} {'':4s}       {rest / 1000:9.1f} µs  {100 * rest / tot:5.1f}%")
-    m.close()
-    return 0
-
-
-def write_build(prog, bind: dict | None):
-    """Extract every tier; the binding lives beside each bound cell (an alias must share its target's unit)."""
-    bd = build_dir(prog)
-    full = {c.name: (bind or {}).get(c.name) or "c99" for c in prog.columns if not c.name.startswith("_")}
-    c_src = extract(prog, "c99") + "\n/* the binding: each column's name aliases its checked cell */\n"
-    s_src = extract(prog, "t8103") + "\n// the binding\n"
-    for c in prog.columns:
-        if c.name.startswith("_"):
-            continue
-        if full[c.name] == "c99":
-            c_src += f'{c_ret(c)} ilk_{c.name}({c_params(c)}) __attribute__((alias("ilk_{c.name}__c99")));\n'
-        else:
-            s_src += f".globl ilk_{c.name}\n.set ilk_{c.name}, ilk_{c.name}__{full[c.name]}\n"
-    (bd / "c99.c").write_text(c_src)
-    (bd / "t8103.s").write_text(s_src)
-    (bd / "binding.json").write_text(json.dumps(full, indent=1) + "\n")
-    lib = bd / "libmayaz.so"
-    cmd = ["gcc", "-O2", "-march=armv8.4-a+fp16", "-ffp-contract=off", "-fno-math-errno", "-shared", "-fPIC",
-           f"-I{VK_INCLUDE}", "-o", str(lib), str(bd / "c99.c"), str(bd / "t8103.s"), "-lm", "-lvulkan"]
-    r = subprocess.run(cmd, capture_output=True, text=True)
-    if r.returncode:
-        print(r.stderr[-4000:], file=sys.stderr)
-        die("build failed", 1)
-    return lib
+def effective(prog, bind: dict) -> dict:
+    """The binding a diagnostic build runs under: checked cells where there are any, else the best candidate."""
+    return {c.name: bind.get(c.name) or candidates(prog, c)[0] for c in prog.columns if candidates(prog, c)}
 
 
 def cmd_build(prog):
     led = load_ledger(prog)
     bind = binding(prog, led)
-    missing = [c.name for c in prog.columns if not c.name.startswith("_") and c.name not in bind]
-    if missing:
-        die(f"refusing to bind: no checked cell for {', '.join(missing)} (run `ilk check`)", 1)
-    for c in prog.columns:                     # a driver's end-to-end PASS holds only under the binding it ran with
-        rec = led["cells"].get(f"{c.name}/{bind.get(c.name)}", {})
-        stale = [n for n, h in rec.get("agx", {}).items()
-                 if h != cell_hash(prog.col(n), "agx") or led["cells"].get(f"{n}/agx", {}).get("status") != "pass"]
-        if stale:
-            die(f"refusing to bind: {c.name}'s end-to-end evidence used GPU cells that changed or have not passed: "
-                f"{', '.join(stale)}", 1)
-        if "binding" in rec and rec["binding"] != {k: v for k, v in sorted(bind.items())}:
-            diff = sorted(k for k in bind if rec["binding"].get(k) != bind[k])
-            die(f"refusing to bind: {c.name}'s end-to-end evidence ran under another binding ({', '.join(diff)} differ); "
-                f"run `ilk check --col {c.name}` after the cells pass", 1)
-    lib = write_build(prog, bind)
-    print(f"built {lib}")
+    refuse = [f"no checked cell for {c.name}" for c in prog.columns if candidates(prog, c) and c.name not in bind]
+    refuse += [f"kernel {c.name}/{t} has not passed at its current hash" for t in device_tiers(prog)
+               for c in kernels(prog, t) if not passed(prog, led, c, t)]
+    unit = unit_hash(prog, bind)
+    stale = [c.name for c in prog.columns if c.name in bind and end_to_end(c)
+             and led["cells"].get(f"{c.name}/{bind[c.name]}", {}).get("unit") != unit]
+    if stale:
+        refuse.append(f"the end-to-end evidence of {', '.join(stale)} is for another unit (something in the package, "
+                      f"the binding, the golden data or the toolchain changed since): run `ilk check --col {','.join(stale)}`")
+    if refuse:
+        die("refusing to publish:\n  " + "\n  ".join(refuse), 1)
+    libs = write_build(prog, bind, prog.root / "build")
+    print(f"built {rel_root(prog, libs['cpu'])}" + "".join(f", {rel_root(prog, p)}" for p in libs["device"].values()) +
+          f" (unit {unit})")
     for c in prog.columns:
-        if not c.name.startswith("_"):
-            print(f"  ilk_{c.name:14s} <- {bind[c.name]}")
-    return bind
+        print(f"  ilk_{c.name:14s} <- {bind.get(c.name, '(none: kernel only)')}")
+    return 0
+
+
+def rel_root(prog, p: Path) -> str:
+    return str(p.relative_to(prog.root))
 
 
 # ----------------------------------------------------------------------------------------------- the glossing checker
+# ---- the glossing checker: what a law means and how evidence runs. This region is hashed into every cell's
+# identity (checker_identity), so an edit here makes every PASS stale.
 
 def ceil32(x):
     return (int(x) + 31) // 32 * 32
@@ -743,7 +916,7 @@ def parse_ev(text: str):
     return specs
 
 
-def run_cell(lib, c: Column, impl: str, ev: dict, ns: dict, seed: int, verbose=False):
+def run_cell(lib, c: Column, impl: str, ev: dict, ns: dict, seed: int, guarded: bool = False):
     """One evidence line: returns (cases, worst excess, failures list)."""
     import numpy as np
     kind = ev["kind"]
@@ -825,9 +998,9 @@ def run_cell(lib, c: Column, impl: str, ev: dict, ns: dict, seed: int, verbose=F
         for k, a in arrs.items():
             if a is not None:
                 before[k] = a.a.copy()
-        viol0 = ctypes.c_long.in_dll(lib, "agx_guard_violations").value if impl == "agx" else 0
+        viol0 = ctypes.c_long.in_dll(lib, "agx_guard_violations").value if guarded else 0
         ret = fn(*args)
-        if impl == "agx" and ctypes.c_long.in_dll(lib, "agx_guard_violations").value != viol0:
+        if guarded and ctypes.c_long.in_dll(lib, "agx_guard_violations").value != viol0:
             fails.append(f"case {case} {ints}: the GPU cell wrote outside a buffer (canary)")
         lenv = dict(env)
         for k, a in arrs.items():
@@ -864,9 +1037,10 @@ def run_cell(lib, c: Column, impl: str, ev: dict, ns: dict, seed: int, verbose=F
     return n_cases, worst, fails
 
 
-def run_exh(lib, c: Column, impl: str, ev: dict, ns: dict):
+
+def run_exh(lib, c: Column, impl: str, ev: dict, ns: dict, guarded: bool = False):
     """`exh f32 [lo, hi]` (or `exh f32 finite`): every float32 in the range, through a unary cell
-    `out y[n] · in x[n] · int n`. Returns (count, worst excess over tol, fails, stats)."""
+    `out y[n] · in x[n] · int n`. NaN where the law is finite fails. Returns (count, worst excess, fails, stats)."""
     import numpy as np
     dom = " ".join([ev["kind"]] + ev["domain"])
     m = re.search(r"\[([^,\]]+),\s*([^\]]+)\]", dom)
@@ -877,7 +1051,7 @@ def run_exh(lib, c: Column, impl: str, ev: dict, ns: dict):
     tol = ev["tol"]
     chunk = 1 << 24
     count, worst, fails = 0, -math.inf, []
-    st = {"max_abs": 0.0, "max_rel": 0.0, "max_ulp": 0.0, "at": None}
+    st = {"max_abs": 0.0, "max_rel": 0.0, "max_ulp": 0.0, "at": None, "nan": 0}
     y = Arr((chunk,), np.float32)
     for start in range(0, 1 << 32, chunk):
         x = np.arange(start, start + chunk, dtype=np.uint64).astype(np.uint32).view(np.float32)
@@ -892,118 +1066,115 @@ def run_exh(lib, c: Column, impl: str, ev: dict, ns: dict):
         xa.a[:n] = xs
         if pad:
             xa.a[n:] = xs[0]
-        viol0 = ctypes.c_long.in_dll(lib, "agx_guard_violations").value if impl == "agx" else 0
+        viol0 = ctypes.c_long.in_dll(lib, "agx_guard_violations").value if guarded else 0
         fn(y.ptr(), xa.ptr(), ctypes.c_long(n + pad))
-        if impl == "agx" and ctypes.c_long.in_dll(lib, "agx_guard_violations").value != viol0:
+        if guarded and ctypes.c_long.in_dll(lib, "agx_guard_violations").value != viol0:
             fails.append("the GPU cell wrote outside a buffer (canary)")
         got = y.a[:n].astype(np.float64)
         want = np.asarray(eval(rhs.strip().replace("[:n]", ""), {}, dict(ns, x=xs.astype(np.float64))), np.float64)
-        err = np.abs(got - want)
-        t = tol["abs"] + tol["rel"] * np.abs(want)
+        with np.errstate(invalid="ignore"):
+            err = np.abs(got - want)
+            t = tol["abs"] + tol["rel"] * np.where(np.isfinite(want), np.abs(want), 0.0)
+            ok = (err <= t) | ((got == want) & np.isinf(want))
+        margin = np.where(np.isfinite(err), err - t, np.where(ok, -np.inf, np.inf))
+        worst = max(worst, float(margin.max()))
+        st["nan"] += int(np.isnan(got).sum())
+        fin = np.isfinite(err)
         ulp = np.spacing(np.abs(want).astype(np.float32)).astype(np.float64)
-        big = np.abs(want) > tol["abs"]          # relative and ulp figures only where the relative bound applies
+        big = fin & (np.abs(want) > tol["abs"])      # relative and ulp figures only where the relative bound applies
         with np.errstate(divide="ignore", invalid="ignore"):
-            rel = np.where(big & (want != 0), err / np.abs(want), 0.0)
+            rel_ = np.where(big & (want != 0), err / np.abs(want), 0.0)
             ul = np.where(big & (ulp > 0), err / ulp, 0.0)
-        i = int(np.argmax(err - t))
-        worst = max(worst, float((err - t)[i]))
-        if float(err.max()) > st["max_abs"]:
-            st["max_abs"] = float(err.max())
-        if float(rel.max()) > st["max_rel"]:
-            st["max_rel"], st["at"] = float(rel.max()), float(xs[int(np.argmax(rel))])
+        st["max_abs"] = max(st["max_abs"], float(np.where(fin, err, 0.0).max()))
+        if float(rel_.max()) > st["max_rel"]:
+            st["max_rel"], st["at"] = float(rel_.max()), float(xs[int(np.argmax(rel_))])
         st["max_ulp"] = max(st["max_ulp"], float(ul.max()))
         count += n
-        if (err > t).any() and len(fails) < 3:
-            k = int(np.argmax(err > t))
+        if (~ok).any() and len(fails) < 3:
+            k = int(np.argmax(~ok))
             fails.append(f"x={float(xs[k])!r}: got {got[k]!r} want {want[k]!r}")
     if not y.guards_ok():
         fails.append("wrote outside y")
     return count, worst, fails, st
 
-
-def toolchain() -> dict:
-    """The generator pin: every tool whose output or judgement a PASS depends on."""
-    def first(cmd):
-        try:
-            return subprocess.run(cmd, capture_output=True, text=True).stdout.splitlines()[0].strip()
-        except Exception:  # noqa: BLE001
-            return None
-    import numpy
-    pin = {"gcc": first(["gcc", "--version"]), "as": first(["as", "--version"]), "objdump": first(["objdump", "--version"]),
-           "python": sys.version.split()[0], "numpy": numpy.__version__, "kernel": first(["uname", "-r"]),
-           "cpu": first(["sh", "-c", "grep -m1 -o 'apple_amx' /proc/cpuinfo"]) and "apple t8103 (M1), apple_amx"}
-    try:
-        import scipy
-        pin["scipy"] = scipy.__version__
-    except ImportError:
-        pass
-    h = hashlib.sha256((HERE / "ilk.py").read_bytes()).hexdigest()[:16]
-    pin["ilk.py"] = h
-    return pin
+# ---- end of the glossing checker
 
 
 def cmd_check(prog, only=None):
     led = load_ledger(prog)
-    bound_now = None
-    led["toolchain"] = toolchain()
-    led["store"] = {"file": prog.path.name, "sha256": hashlib.sha256(prog.path.read_bytes()).hexdigest()[:16],
+    pin = toolchain()
+    pin_id = _sha(json.dumps(pin, sort_keys=True).encode())[:12]
+    led.setdefault("toolchains", {})[pin_id] = pin
+    led.pop("toolchain", None)
+    bind = binding(prog, led)
+    eff = effective(prog, bind)
+    unit = unit_hash(prog, eff)
+    led["store"] = {"package": prog.path.name, "spec_sha256": _sha(prog.spec.read_bytes())[:16],
                     "generator": prog.meta.get("generator"), "ratified": prog.meta.get("ratified")}
-    bound_now = binding(prog, led)
-    lib_path = write_build(prog, bound_now)
-    lib = ctypes.CDLL(str(lib_path))
+    libs = write_build(prog, eff, scratch(prog))
     ns = law_namespace()
     total_fail = 0
+    unknown = sorted(set(only or []) - {c.name for c in prog.columns})
+    if unknown:
+        die(f"--col: no column {', '.join(unknown)}")
     for c in prog.columns:
-        if c.name.startswith("_") or (only and c.name not in only):
+        if only and c.name not in only:
             continue
         evs = parse_ev(c.cell("ev"))
-        for tier in CHECKED:
-            impl = resolve(c, tier)
-            if impl is None or impl != tier:
+        for tier in checked_tiers(prog):
+            if c.impl(tier) is None:
                 continue
-            h = cell_hash(c, tier)
+            lib = lib_for(libs, tier)
+            guarded = c.impl(tier).kind == "kernel"
+            h = cell_hash(prog, c, tier)
             key = f"{c.name}/{tier}"
             cases, worst, fails, kinds = 0, -math.inf, [], []
             t0 = time.time()
             for i, ev in enumerate(evs):
-                if ev["kind"].startswith("rand"):
-                    n, w, f = run_cell(lib, c, tier, ev, ns, seed=1000 + i)
+                kind = ev["kind"]
+                if kind.startswith("rand"):
+                    n, w, f = run_cell(lib, c, tier, ev, ns, seed=1000 + i, guarded=guarded)
                     cases += n
                     worst = max(worst, w)
                     fails += f
-                    kinds.append(ev["line"])
-                elif ev["kind"].startswith("exh"):
-                    n, w, f, st = run_exh(lib, c, tier, ev, ns)
+                    kinds.append(ev["line"] + f"  [{n} cases]")
+                elif kind.startswith("exh"):
+                    n, w, f, st = run_exh(lib, c, tier, ev, ns, guarded=guarded)
                     cases += n
                     worst = max(worst, w)
                     fails += f
-                    kinds.append(ev["line"] + f"  [max abs {st['max_abs']:.3g}, max rel {st['max_rel']:.3g} at x={st['at']}, max {st['max_ulp']:.1f} ulp]")
-                    print(f"     exhaustive {n} floats: max abs {st['max_abs']:.3g} · max rel {st['max_rel']:.3g} (x={st['at']}) · max {st['max_ulp']:.1f} ulp")
-                elif ev["kind"].startswith(("golden", "pairs")):
-                    kinds.append(ev["line"])
+                    kinds.append(ev["line"] + f"  [{n} floats; max abs {st['max_abs']:.3g}, max rel {st['max_rel']:.3g} "
+                                 f"at x={st['at']}, max {st['max_ulp']:.1f} ulp, {st['nan']} NaN]")
+                    print(f"     exhaustive {n} floats: max abs {st['max_abs']:.3g} · max rel {st['max_rel']:.3g} "
+                          f"(x={st['at']}) · max {st['max_ulp']:.1f} ulp · {st['nan']} NaN")
+                elif kind.startswith(("golden", "pairs")):
                     f = golden_check(lib, prog, c, tier, ev)
+                    want = re.match(r"\S+\s+(\d+)", kind)
+                    if want and int(want.group(1)) != f["cases"]:
+                        f["fails"].append(f"{kind.split()[0]}: {f['cases']} decisions ran, the evidence line promises {want.group(1)}")
                     fails += f["fails"]
                     cases += f["cases"]
                     worst = max(worst, f["worst"])
+                    kinds.append(ev["line"])
                 else:
-                    kinds.append(ev["line"] + "  [not run by ilk check]")
+                    fails.append(f"evidence kind '{kind.split()[0] if kind else kind}' is not one ilk check runs")
+                    kinds.append(ev["line"] + "  [not run]")
+            if not cases:
+                fails.append("no evidence case ran")
             status = "fail" if fails else "pass"
             total_fail += bool(fails)
-            led["cells"][key] = {"status": status, "hash": h, "cases": cases, "worst_excess": worst,
-                                 "evidence": kinds, "fails": fails[:3], "checked": time.strftime("%Y-%m-%d %H:%M")}
-            if any(e["kind"].startswith(("golden", "pairs")) for e in evs):
-                # end-to-end evidence is a property of this driver AND the cells it called
-                led["cells"][key]["binding"] = {k: v for k, v in sorted((bound_now or {}).items())}
-                led["cells"][key]["binding"].update({c2.name: "c99" for c2 in prog.columns
-                                                     if not c2.name.startswith("_") and c2.name not in (bound_now or {})})
-                led["cells"][key]["agx"] = {c2.name: cell_hash(c2, "agx") for c2 in prog.columns
-                                            if not c2.name.startswith("_") and resolve(c2, "agx") == "agx"}
+            rec = {"status": status, "hash": h, "cases": cases, "worst_excess": worst, "evidence": kinds,
+                   "fails": fails[:3], "checked": time.strftime("%Y-%m-%d %H:%M"), "toolchain": pin_id}
+            if end_to_end(c):
+                rec["unit"] = unit                   # end-to-end evidence holds for this whole unit only
+            led["cells"][key] = rec
             print(f"{'PASS' if not fails else 'FAIL'} {key:22s} {cases:5d} cases  worst excess over tol {worst:+.2e}"
                   f"  ({time.time() - t0:.1f}s)")
             for f in fails[:3]:
                 print(f"     {f}")
     led["history"].append({"at": time.strftime("%Y-%m-%d %H:%M:%S"), "cmd": "check", "only": only,
-                           "generator": prog.meta.get("generator"), "failed": total_fail})
+                           "generator": prog.meta.get("generator"), "failed": total_fail, "unit": unit,
+                           "toolchain": pin_id})
     save_ledger(prog, led)
     return 1 if total_fail else 0
 
@@ -1013,11 +1184,11 @@ def golden_check(lib, prog, c, tier, ev):
     golden N: the items in file order on one handle · golden-poisoned N: the arena is NaN before every call ·
     pairs N: every ordered pair (a, b) on one handle, b checked (a decision must not depend on the one before)."""
     import numpy as np
-    sys.path.insert(0, str(prog.path.parent))
+    sys.path.insert(0, str(prog.root))
     import mayaz_ctypes as mz
-    items = [json.loads(l) for l in (prog.path.parent / "golden" / "items.jsonl").read_text().splitlines()]
+    items = [json.loads(l) for l in (prog.root / "golden" / "items.jsonl").read_text().splitlines()]
     tol = ev["tol"]
-    m = mz.Model(lib, prog.path.parent / "golden" / "weights.f32", symbol=f"ilk_{c.name}__{tier}")
+    m = mz.Model(lib, prog.root / "golden" / "weights.f32", symbol=f"ilk_{c.name}__{tier}")
     worst, fails, flips, maxerr = -math.inf, [], 0, 0.0
     poison = ev["kind"].startswith("golden-poisoned")
     runs = [(None, it) for it in items]
@@ -1047,12 +1218,15 @@ def golden_check(lib, prog, c, tier, ev):
 
 # ----------------------------------------------------------------------------------------------- cage lint
 
+
+# ----------------------------------------------------------------------------------------------- cage lint
+
 def cmd_cap(prog):
-    """Static cage lint of every t8103 cell: a leaf (no bl/blr/br/svc/hvc/smc, no system-register writes),
-    and no adrp (so no reach into global data) unless the \\cap tier declares `globals`."""
+    """Static cage lint of every CPU-tier assembly cell: a leaf (no bl/blr/br/svc/hvc/smc, no system-register
+    writes), no tail call out of the cell, and no adrp (so no reach into global data) unless \\cap declares `globals`."""
     led = load_ledger(prog)
-    lib = write_build(prog, binding(prog, led))
-    dis = subprocess.run(["objdump", "-d", "--no-show-raw-insn", str(lib)], capture_output=True, text=True).stdout
+    libs = write_build(prog, effective(prog, binding(prog, led)), scratch(prog))
+    dis = subprocess.run(["objdump", "-d", "--no-show-raw-insn", str(libs["cpu"])], capture_output=True, text=True).stdout
     funcs, cur = {}, None
     for line in dis.splitlines():
         m = re.match(r"^[0-9a-f]+ <([^>]+)>:", line)
@@ -1062,34 +1236,96 @@ def cmd_cap(prog):
         elif cur and "\t" in line:
             funcs[cur].append(line.split("\t", 1)[1].strip())
     bad_any = 0
-    for c in prog.columns:
-        if c.name.startswith("_") or resolve(c, "t8103") != "t8103":
-            continue
-        ins = funcs.get(f"ilk_{c.name}__t8103") or funcs.get(f"ilk_{c.name}") or []
-        cap = c.cell("cap") or ""
-        bad = []
-        for i in ins:
-            op = i.split()[0] if i.split() else ""
-            if op in ("bl", "blr", "br", "svc", "hvc", "smc", "eret") or op.startswith("msr"):
-                bad.append(i)
-            if op == "adrp" and "globals" not in cap:
-                bad.append(i + "   (global reach)")
-            if op == "b" and "<" in i and f"ilk_{c.name}__t8103" not in i and f"<ilk_{c.name}" not in i:
-                bad.append(i + "   (tail call out)")
-        amx = sum(1 for i in ins if i.startswith((".inst\t0x0020", ".inst 0x0020", "udf")) or "0x00201" in i)
-        status = "pass" if not bad else "fail"
-        bad_any += bool(bad)
-        led["cells"].setdefault(f"{c.name}/t8103", {})["cap"] = {"status": status, "insns": len(ins), "amx": amx,
-                                                                 "violations": bad[:5]}
-        print(f"{'PASS' if not bad else 'FAIL'} cap {c.name:16s} {len(ins):5d} insns, {amx:4d} AMX words, leaf" +
-              ("" if not bad else f"; violations: {bad[:3]}"))
+    for t in cpu_chain(prog)[:-1]:
+        for c in prog.columns:
+            imp = c.impl(t)
+            if imp is None or imp.kind != "asm":
+                continue
+            sym = f"ilk_{c.name}__{t}"
+            ins = funcs.get(sym) or funcs.get(f"ilk_{c.name}") or []
+            cap = c.cell("cap") or ""
+            own = re.compile(rf"<(?:{re.escape(sym)}|ilk_{re.escape(c.name)})[+>]")
+            bad = []
+            for i in ins:
+                op = i.split()[0] if i.split() else ""
+                if op in ("bl", "blr", "br", "svc", "hvc", "smc", "eret") or op.startswith("msr"):
+                    bad.append(i)
+                if op == "adrp" and "globals" not in cap:
+                    bad.append(i + "   (global reach)")
+                if op == "b" and "<" in i and not own.search(i):
+                    bad.append(i + "   (tail call out)")
+            amx = sum(1 for i in ins if i.startswith((".inst\t0x0020", ".inst 0x0020", "udf")) or "0x00201" in i)
+            bad_any += bool(bad)
+            led["cells"].setdefault(f"{c.name}/{t}", {})["cap"] = {
+                "status": "fail" if bad else "pass", "hash": cell_hash(prog, c, t), "insns": len(ins), "amx": amx,
+                "violations": bad[:5]}
+            print(f"{'PASS' if not bad else 'FAIL'} cap {c.name:16s} {len(ins):5d} insns, {amx:4d} AMX words, leaf" +
+                  ("" if not bad else f"; violations: {bad[:3]}"))
     save_ledger(prog, led)
     return 1 if bad_any else 0
 
 
+# ----------------------------------------------------------------------------------------------- profile lens
+
+def cmd_profile(prog, ids):
+    led = load_ledger(prog)
+    bind = effective(prog, binding(prog, led))
+    libs = write_build(prog, bind, scratch(prog) / "prof", profile=True)
+    lib = ctypes.CDLL(str(libs["cpu"]))
+    sys.path.insert(0, str(prog.root))
+    import mayaz_ctypes as mz
+    names = [c.name for c in prog.columns if bind.get(c.name) in cpu_chain(prog)]
+    items = {json.loads(l)["id"]: json.loads(l) for l in (prog.root / "golden" / "items.jsonl").read_text().splitlines()}
+    m = mz.Model(lib, prog.root / "golden" / "weights.f32", symbol="ilk_decide")
+    ns = (ctypes.c_double * len(names)).in_dll(lib, "ilk_prof_ns")
+    calls = (ctypes.c_long * len(names)).in_dll(lib, "ilk_prof_calls")
+    for ident in ids:
+        it = items[ident]
+        for _ in range(3):
+            m.logits(it)
+        for i in range(len(names)):
+            ns[i], calls[i] = 0.0, 0
+        reps = 10
+        for _ in range(reps):
+            m.logits(it)
+        tot = ns[names.index("decide")] / reps
+        print(f"{ident}: {it['n']} tokens, {it['k']} options · decide {tot / 1000:.1f} µs per call (in C)")
+        rows = sorted(((ns[i] / reps, calls[i] // reps, names[i]) for i in range(len(names)) if names[i] != "decide"), reverse=True)
+        for t, n, name in rows:
+            if n:
+                print(f"   {name:12s} {bind[name]:6s} {n:4d} calls {t / 1000:9.1f} µs  {100 * t / tot:5.1f}%")
+        rest = tot - sum(r[0] for r in rows)
+        print(f"   {'(driver)':12s} {'':6s} {'':4s}       {rest / 1000:9.1f} µs  {100 * rest / tot:5.1f}%")
+    m.close()
+    return 0
+
+
 # ----------------------------------------------------------------------------------------------- main
 
+def summary(prog) -> str:
+    chain = cpu_chain(prog)
+    parts = []
+    for t, T in prog.tiers.items():
+        cells = [c.impl(t) for c in prog.columns if c.impl(t)]
+        if T.kind == "device":
+            what = f"{sum(i.kind == 'kernel' for i in cells)} kernels, {sum(i.kind == 'host' for i in cells)} host"
+            what += "" if t in device_tiers(prog) else "; not buildable here"
+        elif T.kind == "empty":
+            what = "no cells"
+        else:
+            what = f"{len(cells)} cells" + ("; used here" if t in chain and T.kind == "cpu" else "")
+        parts.append(f"{t} ({T.kind}: {what})")
+    return (f"{prog.path.name}: {len(prog.columns)} columns in {len(prog.sentences)} sentences, aligned\n"
+            f"  tiers: {', '.join(parts)}\n  CPU chain on this host: {' > '.join(chain)}")
+
+
 def main(argv):
+    global TARGET
+    argv = list(argv)
+    if "--target" in argv:
+        i = argv.index("--target")
+        TARGET = argv[i + 1].split(",")
+        del argv[i:i + 2]
     if len(argv) < 3:
         print(__doc__)
         return 2
@@ -1101,26 +1337,18 @@ def main(argv):
             print(f"ilk: {e}", file=sys.stderr)
         return 2
     if cmd == "align":
-        print(f"{prog.path.name}: {len(prog.columns)} columns in {len(prog.sentences)} sentences, aligned")
+        print(summary(prog))
         return 0
     if cmd == "view":
-        t = argv[argv.index("--tier") + 1] if "--tier" in argv else "in"
-        print(lens(prog, t))
+        print(lens(prog, argv[argv.index("--tier") + 1] if "--tier" in argv else "in"))
         return 0
     if cmd == "across":
         print(across(prog, argv[3]))
         return 0
-    if cmd == "extract":
-        t = argv[argv.index("--tier") + 1]
-        o = argv[argv.index("-o") + 1]
-        Path(o).write_text(extract(prog, t))
-        return 0
     if cmd == "build":
-        cmd_build(prog)
-        return 0
+        return cmd_build(prog)
     if cmd == "check":
-        only = argv[argv.index("--col") + 1].split(",") if "--col" in argv else None
-        return cmd_check(prog, only)
+        return cmd_check(prog, argv[argv.index("--col") + 1].split(",") if "--col" in argv else None)
     if cmd == "cap":
         return cmd_cap(prog)
     if cmd == "profile":

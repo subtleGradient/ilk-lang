@@ -4,7 +4,7 @@
      ./bench sustain SECONDS ID      one item in a tight loop: per-second decisions, median µs, P-core MHz, power, temps
      ./bench energy SECONDS ID       idle power for SECONDS, then loaded power for SECONDS: joules per decision
 
-   Build: gcc -O2 -o bench bench.c -L../build -lmayaz -Wl,-rpath,'$ORIGIN/../build' -lm
+   Build: gcc -O2 -o bench bench.c -L../build -lmayaz_agx -lmayaz -Wl,-rpath,'$ORIGIN/../build' -lm -lpthread
    Input: ../golden/items.bin (written by export_items.py) and ../golden/weights.f32. Pin with taskset -c 4. */
 #define _GNU_SOURCE
 #include <stdint.h>

@@ -1,4 +1,4 @@
-"""Boundary for the interlinear MayaZ-17M primitive (build/libmayaz.so).
+"""Boundary for the interlinear MayaZ-17M primitive (build/libmayaz.so; the GPU engines: build/libmayaz_agx.so).
 
     m = Model()                                      # loads build/libmayaz.so and golden/weights.f32
     m.decide("choice", state, question, [(key, desc), ...])   -> {"choice", "probabilities", "confidence"}
@@ -38,7 +38,9 @@ class Model:
     def __init__(self, lib=None, weights=HERE / "golden" / "weights.f32", symbol=None, engine="cpu"):
         """engine: "cpu" (NEON + AMX), "agx" (the GPU), or "auto" (by length; GPU from 289 tokens)"""
         symbol = symbol or {"cpu": "ilk_decide", "agx": "ilk_decide_agx", "auto": "ilk_decide_auto"}[engine]
-        self.lib = lib if isinstance(lib, ctypes.CDLL) else ctypes.CDLL(str(lib or HERE / "build" / "libmayaz.so"))
+        gpu = "agx" in symbol or "auto" in symbol      # these drivers take the GPU state as a second handle
+        default = HERE / "build" / ("libmayaz_agx.so" if gpu else "libmayaz.so")   # the GPU library links the CPU one
+        self.lib = lib if isinstance(lib, ctypes.CDLL) else ctypes.CDLL(str(lib or default))
         self.lib.mayaz_open.restype = ctypes.c_void_p
         self.lib.mayaz_open.argtypes = [ctypes.c_char_p]
         self.lib.mayaz_close.argtypes = [ctypes.c_void_p]
@@ -47,7 +49,7 @@ class Model:
             raise RuntimeError(f"mayaz_open failed for {weights}")
         self.fn = getattr(self.lib, symbol)
         self.fn.restype = ctypes.c_long
-        self.gpu = "agx" in symbol or "auto" in symbol      # these drivers take the GPU state as a second handle
+        self.gpu = gpu
         self.ag = None
         if self.gpu:
             self.lib.mayaz_agx_open.restype = ctypes.c_void_p

@@ -83,46 +83,48 @@ def _time(fn, args, n=15, warm=3):
 def run(prog, ilk):
     import numpy as np
     led = ilk.load_ledger(prog)
-    lib_path = ilk.write_build(prog, ilk.binding(prog, led))
-    lib = ctypes.CDLL(str(lib_path))
+    bind = ilk.effective(prog, ilk.binding(prog, led))
+    libs = ilk.write_build(prog, bind, ilk.scratch(prog))
+    lib = ctypes.CDLL(str(libs["cpu"]))
+    chain = ilk.cpu_chain(prog)
     rng = np.random.default_rng(7)
     over = 0
-    print(f"{'column':12s} {'workload':28s} " + " ".join(f"{t:>10s}" for t in ilk.MACHINE) + "   budget")
+    print(f"{'column':12s} {'workload':28s} " + " ".join(f"{t:>10s}" for t in chain) + "   budget")
     for c in prog.columns:
-        if c.name.startswith("_") or not c.cell("bud"):
+        if not c.cell("bud"):
             continue
-        impls = [t for t in ilk.MACHINE if ilk.resolve(c, t) == t]
+        impls = [t for t in chain if c.impl(t)]
         for label, ints, budget in _workloads(c.cell("bud")):
             row = {}
             if label.startswith("golden"):
-                sys.path.insert(0, str(prog.path.parent))
+                sys.path.insert(0, str(prog.root))
                 import mayaz_ctypes as mz
                 items = {json.loads(l)["id"]: json.loads(l)
-                         for l in (prog.path.parent / "golden" / "items.jsonl").read_text().splitlines()}
+                         for l in (prog.root / "golden" / "items.jsonl").read_text().splitlines()}
                 for ident in re.findall(r"synthetic/\d+", label):
                     it = items[ident]
                     # the driver has one tier and calls the bound cells, so its only honest row is "the bound
                     # build" (opposing counsel F21); Python call overhead is included, bench/bench.c is the C figure
-                    m = mz.Model(lib, prog.path.parent / "golden" / "weights.f32", symbol=f"ilk_{c.name}")
+                    m = mz.Model(ilk.lib_for(libs, bind[c.name]), prog.root / "golden" / "weights.f32", symbol=f"ilk_{c.name}")
                     row = {"bound": _time(lambda: m.logits(it), [], n=31, warm=20)}   # a fresh handle copies 70 MB: warm up
                     m.close()
-                    _report(led, c, f"{ident} ({it['n']} tok)", row, budget, ilk)
+                    over += _report(led, c, f"{ident} ({it['n']} tok)", row, budget, chain, bind.get(c.name))
                 continue
             keep, args = _args(ilk, c, dict(ints), rng)
             for t in impls:
                 fn = getattr(lib, f"ilk_{c.name}__{t}")
                 fn.restype = None
                 row[t] = _time(fn, args)
-            over += _report(led, c, label, row, budget, ilk)
+            over += _report(led, c, label, row, budget, chain, bind.get(c.name))
     ilk.save_ledger(prog, led)
     return 1 if over else 0
 
 
-def _report(led, c, label, row, budget, ilk):
-    cells = " ".join(f"{row[t]:9.1f}µ" if t in row else f"{'—':>10s}" for t in ilk.MACHINE)
+def _report(led, c, label, row, budget, chain, bound):
+    cells = " ".join(f"{row[t]:9.1f}µ" if t in row else f"{'—':>10s}" for t in chain)
     if set(row) == {"bound"}:
         cells = f"{'bound build (via ctypes)':>21s}"
-    best = min(v for v in row.values())
+    best = row.get("bound", row.get(bound, min(row.values())))   # the bound tier's figure, not the best tier's
     flag = ""
     if budget is not None:
         flag = f"≤ {budget:g} µs " + ("ok" if best <= budget else "OVER")
