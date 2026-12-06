@@ -1,7 +1,7 @@
 ---
 id: task-mayaz-omnik-support
 level: low
-status: pending
+status: in-progress
 blocked_by: []
 ---
 
@@ -55,3 +55,37 @@ a full `check` before publishing binaries.
   `decide_auto`'s crossover is one constant per tier, so tosh and omnik can't hold different values without a
   per-host mechanism.
 - **Not set up yet:** no NumPy environment. The package copy is at `~/ilk-mayaz/proto` (code and golden data).
+
+## Progress (2026-12-06, `gold` M1 Air; `omnik` unreachable)
+
+- **agx probe fixed** (commit "agx: refuse devices without 32-wide subgroups…"): `agx_default()` returns NULL
+  unless the default subgroup is 32 wide and `vkGetPhysicalDeviceCooperativeMatrixPropertiesKHR` lists an
+  fp32 8×8×8 subgroup-scope shape; a failed `vkCreateInstance` also returns NULL, and `mayaz_gpu_open` returns
+  NULL with no device. agx's `decide_auto` now calls `ilk_decide_gpu__agx` by cell name (as vulkan's does): with
+  the bound `ilk_decide_gpu`, `libmayaz_agx.so` failed to load in a focused check after the runtime change.
+- **M1 still takes agx** (`ilk align` on gold: device tiers used here: agx, vulkan). Focused checks on gold,
+  agx's new hash: all 15 agx cells PASS: the 13 kernels (gemm worst excess −1.82e-4; exhaustive expneg 1.9 ulp
+  and gelu max rel 6.67e-6) plus `decide_gpu/agx` and `decide_auto/agx` (506 cases each, worst excess
+  −9.19e-5 and −9.11e-5). Not done: the full M1 `check` and a republished `bin/linux-aarch64-t8103`
+  (ledger changes were not committed).
+- **omnik not started:** Tailscale reported it offline ("last seen 23m ago") for the whole session; ssh timed
+  out every time.
+
+### Remaining on omnik (from a lane checkout)
+
+```sh
+rsync -a --delete --exclude .venv-ref --exclude build/ proto/ omnik:ilk-mayaz/proto/
+ssh omnik 'cd ~/ilk-mayaz/proto && uv venv -q .venv-ref && uv pip install -q -p .venv-ref numpy scipy onnxruntime tokenizers pyyaml ml_dtypes onnx'
+ssh omnik 'cd ~/ilk-mayaz/proto && P=.venv-ref/bin/python &&
+  $P ilk/ilk.py align mayaz.ilk &&            # expect CPU chain x86_64_v3 > c99; device tiers used here: vulkan
+  $P ilk/ilk.py check mayaz.ilk --col decide_gpu,decide_auto,gemm,bias,bilin,colscale,embed,geglu,ln,pool,rope,rope_gather,softmax &&
+  $P ilk/ilk.py check mayaz.ilk --col decide && $P ilk/ilk.py cap mayaz.ilk &&
+  $P ilk/ilk.py check mayaz.ilk --target c99 --col decide'      # C99 fallback
+ssh omnik 'cd ~/ilk-mayaz/proto && for i in 1 2 3; do mayaz.ilk/bin/mayaz engines; done'   # crossover (tosh bin, same vulkan/x86_64_v3 code)
+```
+
+Then expneg/gelu (exhaustive, ~20 min) and a full `check` + `build` before publishing. Crossover proposal: keep
+`MAYAZ_GPU_FROM` per tier for now; if omnik's measured crossover is also ≤ 23 tokens (the sanity run says the
+780M wins at every golden length), the tosh value 1 already holds and no per-host mechanism is needed. Only if
+omnik differs, read the crossover from the published platform's PLATFORM file (one `gpu_from=` line written by
+`build` from that host's `bench engines`) rather than a compile-time constant.
