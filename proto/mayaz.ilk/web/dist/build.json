@@ -60,6 +60,29 @@
    ],
    "sha256": "a23191650563fe57b4a94297dc70ef04cdbcaaa41472924a10a14d4c1f8a8b5c",
    "bytes": 31486
+  },
+  "webgpu": {
+   "file": "../src/webgpu.js",
+   "flags": [],
+   "sha256": "453cbe8012304b9368534d3f047c422550e49483f84d07badb8dcc6d27f7ff72",
+   "bytes": 35348,
+   "ported": {
+    "impl/vulkan/_prelude.glsl": "0a73b98f4ad4696a1d7bd027684220eba85b0fee3003b053028be4fbdbcbeb4d",
+    "impl/vulkan/bias.comp": "228e5ed1d58191a1537f33e40884137c97c84adc1f2850102ebad27fa0187ffb",
+    "impl/vulkan/bilin.comp": "3dad761f326a2e557928e1920b99de457266b8a2ab754b848cd85c7026af5150",
+    "impl/vulkan/colscale.comp": "56f4158d8e0e1819bfd872d988c450852eaf764ccbd0d463eafca2e6925277a8",
+    "impl/vulkan/decide_gpu.c": "7639bd865f4826b9329960f680dd91d5d43a6444505665bade3ac239b3640b42",
+    "impl/vulkan/embed.comp": "babe5b9dbc2fe765e67c588d52096f6c4d8a2e25039b594d61dec2be14333166",
+    "impl/vulkan/expneg.comp": "76bf6d807f9bba95fe42cb0f72d8f18e8d1172eb2ad5c2edfdc9789018f19f4f",
+    "impl/vulkan/geglu.comp": "9d194d65db17e41bfffaa7cfba54f2d98fc1f06d1e3da75f53c55e4e8910be71",
+    "impl/vulkan/gelu.comp": "8474e8eff0adb7c04ed45e927908818b276c9db5fe933bf8e2d488e3e09bc626",
+    "impl/vulkan/gemm.comp": "0e49388e02ba6fa7d0f2c2b5341a3bb30034fad71f7aa4fab2a9c12474983a8e",
+    "impl/vulkan/ln.comp": "49fed5a826558969340599e95931a7a9459acc8c865e8e5a96d1a305ae44794a",
+    "impl/vulkan/pool.comp": "67439096a29b1f2f9d16cebe203c48d772d3a0babfee8e4368d16aae1882dd08",
+    "impl/vulkan/rope.comp": "f474f349882171701827ef704496e41c94ecfecb26f6bb9797e938d7b10582bc",
+    "impl/vulkan/rope_gather.comp": "153a3743ae14da067ed59a9246f49ce8dedf5b639a4e0c6a4839ebd4a1a322f6",
+    "impl/vulkan/softmax.comp": "1014f6bd176b4afc3ea8293b3c302fd14bc837cd666270e5d883c97441b505f4"
+   }
   }
  }
 }

@@ -2,6 +2,7 @@
 """Build the browser engines: the package's complete C99 tier, compiled to WebAssembly.
 
     python3 proto/mayaz.ilk/web/build.py          # -> proto/mayaz.ilk/web/dist/{mayaz-wasm.wasm, mayaz-wasm-simd128.wasm, build.json}
+    python3 proto/mayaz.ilk/web/build.py --webgpu # only refresh build.json's webgpu entry (after editing src/webgpu.js)
 
 One unity file per engine, like `ilk build`: the generated ilk.h, every impl/c99/<col>.c, impl/c99/_model.c unchanged,
 and each column's name bound to its c99 cell (a wrapper: wasm has no symbol aliases). _web_io.h maps the loader's
@@ -12,6 +13,9 @@ Compiler: zig cc (clang + wasi-libc, so libm is musl's), fetched per user by uv;
 Two engines: `wasm` (wasm32 MVP + bulk memory, every current browser) and `wasm-simd128` (the same source with
 -msimd128; the page feature-detects it). -ffp-contract=off as in ILK's CFLAGS: no fused multiply-add, so each
 product and sum is rounded once and the two engines give the same bits.
+
+A third engine, `webgpu`, is not compiled here: its WGSL lives in src/webgpu.js, compiled by the browser. build.json
+records that file's sha256 (the runtime compares it) and the hashes of the impl/vulkan kernels it ports.
 """
 import hashlib
 import json
@@ -39,7 +43,23 @@ def sha(b: bytes) -> str:
     return hashlib.sha256(b).hexdigest()
 
 
+def webgpu_entry():
+    gpu = WEB / "src" / "webgpu.js"
+    vk = PKG / "impl" / "vulkan"
+    e = {"file": "../src/webgpu.js", "flags": [], "sha256": sha(gpu.read_bytes()), "bytes": gpu.stat().st_size,
+         "ported": {str(f.relative_to(PKG)): sha(f.read_bytes())
+                    for f in sorted([*vk.glob("*.comp"), vk / "_prelude.glsl", vk / "decide_gpu.c"])}}
+    print(f"{gpu.relative_to(PKG.parent.parent)}  {e['bytes']} bytes  sha256 {e['sha256'][:16]}")
+    return e
+
+
 def main():
+    if "--webgpu" in sys.argv[1:]:   # refresh only the webgpu entry (no compiler needed): after editing src/webgpu.js
+        f = WEB / "dist" / "build.json"
+        identity = json.loads(f.read_text())
+        identity["engines"]["webgpu"] = webgpu_entry()
+        f.write_text(json.dumps(identity, indent=1) + "\n")
+        return
     prog = ilk.parse(PKG)
     errs = ilk.align(prog)
     if errs:
@@ -77,6 +97,7 @@ def main():
         identity["engines"][name] = {"file": wasm.name, "flags": extra, "sha256": sha(wasm.read_bytes()),
                                      "bytes": wasm.stat().st_size}
         print(f"{wasm.relative_to(PKG.parent.parent)}  {wasm.stat().st_size} bytes  sha256 {identity['engines'][name]['sha256'][:16]}")
+    identity["engines"]["webgpu"] = webgpu_entry()
     (out / "build.json").write_text(json.dumps(identity, indent=1) + "\n")
 
 

@@ -9,7 +9,8 @@ export const el = (tag, props = {}, ...kids) => {
 };
 const mb = (n) => `${(n / 1e6).toFixed(1)} MB`;
 const params = new URLSearchParams(location.search);
-// ?selftest=1: demos.ts drives the page and collects what it shows; ?weights=URL overrides the weights asset
+// ?selftest=1: demos.ts drives the page and collects what it shows; ?weights=URL overrides the weights asset;
+// ?engine=NAME preselects an engine (validate.ts); the panel is globalThis.mayazPanel, for drivers and the console
 export const SELFTEST = params.has("selftest");
 export const report = (r) => fetch("/__report", { method: "POST", body: JSON.stringify(r) }).catch(() => {});
 
@@ -17,6 +18,7 @@ export const report = (r) => fetch("/__report", { method: "POST", body: JSON.str
 export function modelPanel(panel, onChange) {
   const select = el("select", { id: "engine" });
   for (const e of ["auto", ...KNOWN]) select.append(el("option", { value: e, textContent: e }));
+  if (KNOWN.includes(params.get("engine"))) select.value = params.get("engine");
   const progress = el("progress", { max: 1, value: 0 });
   const line = el("div", { textContent: "Loading the model…" });
   const err = el("div", { className: "err", role: "alert" });
@@ -40,13 +42,23 @@ export function modelPanel(panel, onChange) {
         line.textContent = stage === "open" ? `Packing weights in the engine… ${mb(loaded)} of ${mb(total)}`
           : `Fetching ${stage}… ${mb(loaded)}${total ? ` of ${mb(total)}` : ""}`;
       } });
-      const i = model.info;
       progress.hidden = true;
-      const fb = i.engine.fallback.map((f) => `${f.engine}: ${f.reason}`).join("; ");
-      line.textContent = `Ready in ${((performance.now() - t0) / 1000).toFixed(1)} s · engine ${i.engine.actual}` +
-        ` (requested ${i.engine.requested})${fb ? ` · skipped ${fb}` : ""} · ${i.model}, weights ` +
-        `${i.assets.weights.verified ? "verified" : "UNVERIFIED"} (sha256 ${i.assets.weights.sha256?.slice(0, 12) ?? "n/a"}…)` +
-        ` · ${mb(i.memory.wasmBytes)} Wasm memory`;
+      const ready = `Ready in ${((performance.now() - t0) / 1000).toFixed(1)} s`;
+      const show = () => {
+        const i = model.info, gpu = i.build.adapter;
+        const fb = i.engine.fallback.map((f) => `${f.engine}: ${f.reason}`).join("; ");
+        line.textContent = `${ready} · engine ${i.engine.actual}` +
+          (gpu ? ` on ${gpu.description || gpu.vendor || "an unnamed adapter"}${gpu.fallbackAdapter ? " (software adapter: CPU work)" : ""}` +
+            `, self-check ${i.build.selfCheck?.pass ? "passed" : "not run"}` : "") +
+          ` (requested ${i.engine.requested})${fb ? ` · skipped ${fb}` : ""} · ${i.model}, weights ` +
+          `${i.assets.weights.verified ? "verified" : "UNVERIFIED"} (sha256 ${i.assets.weights.sha256?.slice(0, 12) ?? "n/a"}…)` +
+          (i.memory.wasmBytes ? ` · ${mb(i.memory.wasmBytes)} Wasm memory` : ` · ${mb(i.memory.gpuBytes)} GPU buffers`);
+      };
+      show();
+      // a GPU lost mid-session moves the model to Wasm (fallback is on): the panel follows the next decision
+      const decide = model.decide;
+      model.decide = async (...a) => { const r = await decide(...a); if (r.engine !== line.dataset.engine) { line.dataset.engine = r.engine; show(); } return r; };
+      line.dataset.engine = model.info.engine.actual;
       onChange(model);
     } catch (e) {
       progress.hidden = true;
@@ -59,7 +71,9 @@ export function modelPanel(panel, onChange) {
   }
   select.addEventListener("change", start);
   start();
-  return { get model() { return model; }, showError: (e) => { err.textContent = `${e.code ?? "error"}: ${e.message}`; } };
+  const api = { get model() { return model; }, showError: (e) => { err.textContent = `${e.code ?? "error"}: ${e.message}`; } };
+  globalThis.mayazPanel = api;
+  return api;
 }
 
 export function probTable(probabilities, labels = {}) {

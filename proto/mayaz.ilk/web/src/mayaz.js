@@ -9,19 +9,23 @@
 //   await m.decide("choice", state, question, [["billing", "charges, refunds"], ["technical"]])
 //   await m.logits(row)                                    // a rendered row (golden/items.jsonl shape) -> Float32Array
 //   m.close()
+// decide, logits and poison return promises on every engine (webgpu reads its results back asynchronously).
 import { TextEncoder, optionText, renderItem } from "./render.js";
 
 export const VERSION = "mayaz-web 1";
 const MAXL = 1536, MAXK = 64, NV = 50368, MAXP = 512;
 export const DIRECT_MAX = 64;
-// "auto" tries these in order; an engine joins this list only with browser evidence of its own (README: evidence)
-export const AUTO = ["wasm-simd128", "wasm"];
+// "auto" tries these in order; an engine joins this list only with browser evidence of its own (README: evidence).
+// webgpu leads: where a real (not software) adapter passes the load-time self-check. On gold it matched wasm-simd128
+// at 23 tokens and was 2.4x faster at 71 and 10x at 565 (evidence/2026-12-06-gold-chromium-wasm+wasm-simd128+webgpu.json).
+export const AUTO = ["webgpu", "wasm-simd128", "wasm"];
 export const KNOWN = ["wasm-simd128", "wasm", "webgpu"];
 const SIMD_PROBE = new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65,
   0, 253, 15, 253, 98, 11]);
 
 export class MayazError extends Error {
-  // code: asset-missing · asset-mismatch · engine-unavailable · bad-input · refused · closed · out-of-memory
+  // code: asset-missing · asset-mismatch · engine-unavailable · bad-input · refused · closed · out-of-memory ·
+  //       device-lost (webgpu, no fallback allowed) · engine-failed (the GPU reported an error during a decision)
   constructor(code, message, detail) {
     super(message);
     this.name = "MayazError";
@@ -49,22 +53,23 @@ export function temperatureFor(temps, qtype, k) {
   return temps.by_key[`${qtype}|${b}`] ?? temps.by_bucket[b] ?? temps.global;
 }
 
-export function tournament(keys, score, directMax = DIRECT_MAX, chunk = 32, keep = 4, eps = 1e-3) {
+// score(keys) -> probabilities (or a promise of them); the tournament is async either way
+export async function tournament(keys, score, directMax = DIRECT_MAX, chunk = 32, keep = 4, eps = 1e-3) {
   const k = keys.length;
-  if (k <= directMax) return score(keys);
+  if (k <= directMax) return await score(keys);
   const n = Math.ceil(k / chunk);
   const first = new Float64Array(k);
   const finalists = [];
   for (let j = 0; j < n; j++) {
     const idx = [];
     for (let i = j; i < k; i += n) idx.push(i);
-    const p = score(idx.map((i) => keys[i]));
+    const p = await score(idx.map((i) => keys[i]));
     idx.forEach((i, t) => { first[i] = p[t] / n; });
     const order = [...p.keys()].sort((a, b) => p[b] - p[a] || a - b);  // stable descending, as numpy's argsort
     finalists.push(...order.slice(0, keep).map((t) => idx[t]));
   }
   finalists.sort((a, b) => a - b);
-  const pf = tournament(finalists.map((i) => keys[i]), score, directMax, chunk, keep, eps);
+  const pf = await tournament(finalists.map((i) => keys[i]), score, directMax, chunk, keep, eps);
   const fin = new Set(finalists);
   let mass = 0, nRest = 0;
   for (let i = 0; i < k; i++) if (!fin.has(i)) { mass += first[i]; nRest++; }
@@ -146,8 +151,9 @@ export function features() {
 }
 
 function unavailable(engine, build, f) {
-  if (engine === "webgpu") return "no WebGPU engine in this build (task-mayaz-web-webgpu)";
   if (!KNOWN.includes(engine)) return `unknown engine ${engine}`;
+  if (engine === "webgpu") return f.webgpu ? (build.engines?.webgpu ? null : "webgpu is not in dist/build.json")
+    : "navigator.gpu is absent (no WebGPU in this browser or context)";
   if (!f.wasm) return "WebAssembly is not available";
   if (!build.engines?.[engine]) return `${engine} is not in dist/build.json`;
   if (engine === "wasm-simd128" && !f.simd128) return "this browser does not validate wasm simd128";
@@ -194,7 +200,8 @@ class WasmEngine {
     if (!this.io) throw new MayazError("out-of-memory", `engine ${name}: no room for the call buffers`);
   }
 
-  logits(ids, pos, seg, qs, qe, os, oe) {
+  async logits(ids, pos, seg, qs, qe, os, oe) {
+    if (!this.x) throw new MayazError("closed", "this model is closed");
     const L = ids.length, K = os.length, b = this.io;
     const i32 = new Int32Array(this.x.memory.buffer);
     const at = [b, b + 4 * MAXL, b + 8 * MAXL, b + 12 * MAXL, b + 12 * MAXL + 4 * MAXK, b + 12 * MAXL + 8 * MAXK];
@@ -204,7 +211,7 @@ class WasmEngine {
     return new Float32Array(this.x.memory.buffer, at[5], K).slice();
   }
 
-  poison() { this.x.mayaz_poison(this.m); }
+  async poison() { this.x.mayaz_poison(this.m); }
 
   close() {
     if (this.m) { this.x.free(this.io); this.x.mayaz_close(this.m); }
@@ -216,8 +223,16 @@ class WasmEngine {
 // ---- the model
 const DEFAULT_MANIFEST = new URL("../assets.json", import.meta.url).href;
 
+// the build identity of a source file the page has imported (the webgpu engine's WGSL lives in src/webgpu.js)
+async function sourceIdentity(url, entry) {
+  const r = await fetch(url);
+  if (!r.ok) throw new MayazError("asset-missing", `engine source ${url} answered HTTP ${r.status}`, { url });
+  const sha256 = await hex(new Uint8Array(await r.arrayBuffer()));
+  return { file: entry.file, sha256, verified: Boolean(sha256 && sha256 === entry.sha256) };
+}
+
 export async function load(opts = {}) {
-  const { engine = "auto", assets = {}, onProgress = null, fallback = false } = opts;
+  const { engine = "auto", assets = {}, onProgress = null, fallback = false, webgpu = {} } = opts;
   const manifestUrl = new URL(opts.manifest ?? DEFAULT_MANIFEST, globalThis.location?.href).href;
   const t0 = now();
   const mf = json(await asset(manifestUrl, null, manifestUrl, "manifest"));
@@ -225,34 +240,101 @@ export async function load(opts = {}) {
   const build = json(await asset(buildUrl, null, buildUrl, "build"));
   const f = features();
   const tried = [];
-  const pick = (e) => { const why = unavailable(e, build, f); if (why) tried.push({ engine: e, reason: why }); return !why; };
-  let actual;
-  if (engine === "auto") actual = AUTO.find(pick);
-  else if (pick(engine)) actual = engine;
-  else if (fallback) actual = AUTO.find(pick);
-  else throw new MayazError("engine-unavailable", `engine ${engine}: ${tried[0].reason}`, { tried, features: f });
-  if (!actual) throw new MayazError("engine-unavailable", "no usable engine", { tried, features: f });
+  // candidates in order: the one asked for, then (auto or fallback) the AUTO list. WebGPU is probed for a usable
+  // adapter before any weights are fetched; a failure to build its device or pipelines later also falls through.
+  const order = engine === "auto" ? AUTO : fallback ? [engine, ...AUTO.filter((e) => e !== engine)] : [engine];
+  const mayFall = engine === "auto" || fallback;
+  let gpuMod = null;
+  const usable = async (e) => {
+    let why = unavailable(e, build, f);
+    if (!why && e === "webgpu") {
+      gpuMod ??= await import("./webgpu.js");
+      const pr = await gpuMod.probe(webgpu);
+      if (pr.adapter) return pr;
+      why = pr.reason;
+    }
+    if (why) tried.push({ engine: e, reason: why });
+    return why ? null : {};
+  };
+  let i = 0, probed = null;
+  for (; i < order.length; i++) if ((probed = await usable(order[i]))) break;
+  if (i === order.length) {
+    if (!mayFall)
+      throw new MayazError("engine-unavailable", `engine ${engine}: ${tried[0]?.reason}`, { tried, features: f });
+    throw new MayazError("engine-unavailable", "no usable engine", { tried, features: f });
+  }
   const [tokA, tempA] = await Promise.all([
     asset(assets.tokenizer, mf.assets.tokenizer, manifestUrl, "tokenizer", onProgress),
     asset(assets.temperatures, mf.assets.temperatures, manifestUrl, "temperatures", onProgress)]);
-  const w = await asset(assets.weights, mf.assets.weights, manifestUrl, "weights", onProgress);
-  if (w.bytes.length !== mf.assets.weights.bytes)
-    throw new MayazError("asset-mismatch", `weights: ${w.bytes.length} bytes, the model needs ${mf.assets.weights.bytes}`, w.id);
-  const e = await WasmEngine.create(actual, new URL(build.engines[actual].file, buildUrl).href, w.bytes, onProgress);
-  if (e.sha256 && e.sha256 !== build.engines[actual].sha256)
-    throw new MayazError("asset-mismatch", `engine ${actual}: the .wasm is not the one dist/build.json describes`);
+  const getWeights = async () => {
+    const w = await asset(assets.weights, mf.assets.weights, manifestUrl, "weights", onProgress);
+    if (w.bytes.length !== mf.assets.weights.bytes)
+      throw new MayazError("asset-mismatch", `weights: ${w.bytes.length} bytes, the model needs ${mf.assets.weights.bytes}`, w.id);
+    return w;
+  };
+  const w = await getWeights();
+  const make = async (name, bytes, pr) => {
+    const entry = build.engines[name];
+    const url = new URL(entry.file, buildUrl).href;
+    if (name === "webgpu") {
+      const e = await gpuMod.WebGPUEngine.create(bytes, { onProgress, probed: pr });
+      const src = await sourceIdentity(url, entry);
+      const id = e.identity;
+      const kernels = {};
+      for (const [k, code] of Object.entries(id.kernels)) kernels[k] = await hex(new globalThis.TextEncoder().encode(code));
+      e.build = { engine: name, kernels: { language: "WGSL", file: entry.file, sha256: src.sha256, verified: src.verified,
+        wgsl: kernels, gemmVariants: id.gemmVariants }, adapter: id.adapter, selfCheck: e.selfCheck, ported: entry.ported,
+        work: { gpu: "the whole forward pass: embed .. bilinear head, one compute pass per decision",
+          cpu: "tokenizer, renderer, calibrated softmax and tournament (JS); weight packing once at load (JS)" } };
+      return e;
+    }
+    const e = await WasmEngine.create(name, url, bytes, onProgress);
+    if (e.sha256 && e.sha256 !== entry.sha256)
+      throw new MayazError("asset-mismatch", `engine ${name}: the .wasm is not the one dist/build.json describes`);
+    e.build = { compiler: build.compiler, tier: build.tier, cflags: [...build.cflags, ...entry.flags],
+      wasm: { file: entry.file, sha256: e.sha256, verified: e.sha256 === entry.sha256 }, sources: build.sources,
+      work: { cpu: "everything: the c99 tier as Wasm, tokenizer, renderer, softmax and tournament" } };
+    return e;
+  };
+  let e, actual = order[i];
+  for (;;) {
+    try {
+      e = await make(actual, w.bytes, probed);
+      break;
+    } catch (err) {
+      // only webgpu can fail here for reasons of the device; a wasm failure is the page's problem, not a fallback
+      if (actual !== "webgpu" || !mayFall || !(err instanceof MayazError) || !["engine-unavailable", "out-of-memory"].includes(err.code)) throw err;
+      tried.push({ engine: actual, reason: err.message });
+      for (i++; i < order.length; i++) if ((probed = await usable(order[i]))) break;
+      if (i === order.length) throw new MayazError("engine-unavailable", "no usable engine", { tried, features: f });
+      actual = order[i];
+    }
+  }
   const tok = new TextEncoder(json(tokA));
   const info = {
     version: VERSION, model: mf.model, license: mf.license,
     engine: { requested: engine, actual, fallback: tried, features: f },
-    build: { compiler: build.compiler, tier: build.tier, cflags: [...build.cflags, ...build.engines[actual].flags],
-      wasm: { file: build.engines[actual].file, sha256: e.sha256, verified: e.sha256 === build.engines[actual].sha256 },
-      sources: build.sources },
+    build: e.build,
     assets: { weights: w.id, tokenizer: tokA.id, temperatures: tempA.id },
-    memory: { wasmBytes: e.x.memory.buffer.byteLength },
+    memory: e.x ? { wasmBytes: e.x.memory.buffer.byteLength } : { gpuBytes: e.gpuBytes },
     timings: { ...e.timings, loadMs: now() - t0 },
   };
-  return new Model(e, tok, json(tempA), info);
+  // a GPU lost after loading: with auto or fallback, the model moves to the first usable Wasm engine and says so
+  const recover = mayFall && actual === "webgpu" ? async (reason) => {
+    const t1 = now();
+    const next = AUTO.filter((x) => x !== "webgpu");
+    let j = 0;
+    for (; j < next.length; j++) if (!unavailable(next[j], build, f)) break;
+    if (j === next.length) throw new MayazError("device-lost", `${reason}; no other engine to fall back to`);
+    const e2 = await make(next[j], (await getWeights()).bytes);
+    info.engine.fallback.push({ engine: "webgpu", reason: `after loading: ${reason}` });
+    info.engine.actual = next[j];
+    info.build = e2.build;
+    info.memory = { wasmBytes: e2.x.memory.buffer.byteLength };
+    info.timings.recoverMs = now() - t1;
+    return e2;
+  } : null;
+  return new Model(e, tok, json(tempA), info, recover);
 }
 
 function checkOptions(qtype, options) {
@@ -272,8 +354,9 @@ function checkOptions(qtype, options) {
 }
 
 export class Model {
-  constructor(engine, tok, temps, info) {
+  constructor(engine, tok, temps, info, recover = null) {
     this.e = engine;
+    this.recover = recover;
     this.tok = tok;
     this.temps = temps;
     this.info = info;
@@ -296,7 +379,7 @@ export class Model {
       q_end: r.qEnd, opt_start: r.optStart, opt_end: r.optEnd };
   }
 
-  logits(row) {
+  async logits(row) {
     const e = this.live();
     const { input_ids: ids, position_ids: pos, segment_ids: seg, opt_start: os, opt_end: oe } = row;
     const L = ids?.length ?? 0, K = os?.length ?? 0;
@@ -305,13 +388,32 @@ export class Model {
     for (let i = 0; i < L; i++)
       if (!(ids[i] >= 0 && ids[i] < NV && pos[i] >= 0 && pos[i] < MAXP && Number.isInteger(seg[i])))
         throw new MayazError("bad-input", `row: token ${i} out of range`);
-    return e.logits(ids, pos, seg, row.q_start, row.q_end, os, oe);
+    try {
+      return await e.logits(ids, pos, seg, row.q_start, row.q_end, os, oe);
+    } catch (err) {
+      if (err?.code !== "device-lost" || !this.recover || this.e !== e) throw err;
+      const recover = this.recover;
+      this.recover = null;
+      e.close();
+      this.e = await recover(err.message);                   // visible in info.engine (actual, fallback)
+      return this.logits(row);
+    }
   }
 
-  poison() { this.live().poison(); }
+  poison() { return this.live().poison(); }
+
+  // the evidence hook for device loss (webgpu only): destroys the GPU device under the loaded model
+  async loseDevice() {
+    const e = this.live();
+    if (!e.loseDevice) throw new MayazError("bad-input", `engine ${e.name} has no device to lose`);
+    await e.loseDevice();
+  }
+
+  // the last decision's split on webgpu: dispatches, encode ms, submit-to-readback ms (null on wasm)
+  get lastRun() { return this.e?.last ?? null; }
 
   // options: [[key, description?] | key | {key, description}] -> {choice, probabilities, confidence, ...}
-  decide(qtype, state, question, options) {
+  async decide(qtype, state, question, options) {
     this.live();
     const t0 = now();
     const opts = checkOptions(qtype, options);
@@ -320,14 +422,14 @@ export class Model {
     const by = Object.fromEntries(items.map((o) => [o.key, o]));
     const keys = items.map((o) => o.key);
     let tokens = 0, passes = 0;
-    const score = (sub) => {
+    const score = async (sub) => {
       const row = this.render({ type: qtype, state: state ?? "", question, options: sub.map((k) => by[k]) });
       tokens += row.input_ids.length;
       passes++;
-      const z = this.logits(row);
+      const z = await this.logits(row);
       return softmax(Array.from(z, Number), temperatureFor(this.temps, qtype, z.length));
     };
-    const p = tournament(keys, score);
+    const p = await tournament(keys, score);
     let i = 0;
     for (let j = 1; j < p.length; j++) if (p[j] > p[i]) i = j;
     const sorted = [...p].sort((a, b) => b - a);
@@ -342,14 +444,16 @@ export class Model {
   }
 }
 
-// ---- the same model in a module worker: every method is async, the page never blocks on loading or inference
+// ---- the same model in a module worker: the same async methods, the page never blocks on loading or inference
 export async function loadInWorker(opts = {}) {
   const { onProgress, ...rest } = opts;
   const w = new Worker(new URL("./worker.js", import.meta.url), { type: "module" });
   let seq = 0;
   const pending = new Map();
+  let info = null;
   w.onmessage = ({ data }) => {
     if (data.progress) return onProgress?.(data.progress);
+    if (data.info && info) Object.assign(info, data.info);
     const p = pending.get(data.id);
     pending.delete(data.id);
     if (data.error) {
@@ -363,7 +467,7 @@ export async function loadInWorker(opts = {}) {
     pending.set(id, { resolve, reject });
     w.postMessage({ id, method, args });
   });
-  const info = await call("load", { ...rest, manifest: new URL(rest.manifest ?? DEFAULT_MANIFEST, location.href).href,
+  info = await call("load", { ...rest, manifest: new URL(rest.manifest ?? DEFAULT_MANIFEST, location.href).href,
     progress: Boolean(onProgress) });
   let closed = false;
   return {
@@ -374,6 +478,8 @@ export async function loadInWorker(opts = {}) {
     render: (item) => call("render", item),
     tokenize: (text) => call("tokenize", text),
     poison: () => call("poison"),
+    loseDevice: () => call("loseDevice"),
+    lastRun: () => call("lastRun"),
     async close() { if (!closed) { closed = true; await call("close"); w.terminate(); } },
   };
 }

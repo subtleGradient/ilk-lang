@@ -1,13 +1,16 @@
 # web: Mayaz in the browser
 
-MayaZ-17M decisions computed entirely in the page: the package's complete C99 tier compiled to WebAssembly, the
-upstream renderer and tokenizer in JavaScript, and the calibrated softmax and tournament. No native shell, Python,
+MayaZ-17M decisions computed entirely in the page: on the GPU through WebGPU (WGSL ports of the package's vulkan
+kernels), or on the CPU with the package's complete C99 tier compiled to WebAssembly; the upstream renderer and
+tokenizer in JavaScript, and the calibrated softmax and tournament. No native shell, Python,
 or inference server is involved at run time. The only network requests fetch the assets named in `assets.json`.
 
 ```sh
 python3 proto/mayaz.ilk/web/build.py          # dist/*.wasm + dist/build.json (needs uv; fetches zig 0.15.1 per user)
 bun proto/mayaz.ilk/web/serve.ts              # http://localhost:8417/mayaz.ilk/web/  (demos, test.html)
 bun proto/mayaz.ilk/web/test.ts [--quick]     # the evidence run in headless Chromium -> evidence/*.json
+bun proto/mayaz.ilk/web/test.ts --engines wasm,wasm-simd128,webgpu   # ... with the GPU engine (adds GPU flags)
+bun proto/mayaz.ilk/web/validate.ts           # the demos end to end over CDP: engines, fallback, keyboard, 390 px
 ```
 
 ## API (`src/mayaz.js`)
@@ -19,32 +22,43 @@ const r = await m.decide("choice", "Charged twice after the upgrade.", "Which te
                          [["billing", "charges, refunds"], ["technical", "bugs, outages"]]);
 // r: { choice, probabilities: {key: p}, confidence, margin, entropy, tokens, passes, ms, engine }
 m.info;              // engine {requested, actual, fallback: [{engine, reason}], features}, build, assets, memory, timings
-await m.close();     // releases the Wasm instance (and the worker); later calls fail with code "closed"
+await m.close();     // releases the engine (Wasm instance or GPU device) and the worker; later calls fail with "closed"
 ```
 
-- **`load(opts)`** runs in the calling thread. **`loadInWorker(opts)`** runs the same model in a module worker:
-  every method returns a promise, and the page stays responsive during loading and inference. Demos use the worker.
+- **`load(opts)`** runs in the calling thread. **`loadInWorker(opts)`** runs the same model in a module worker,
+  and the page stays responsive during loading and inference. Demos use the worker. In both, `decide`, `logits`
+  and `poison` return promises on every engine (WebGPU reads results back asynchronously); `render` and
+  `tokenize` are synchronous on `load`'s model.
 - **`opts`:**
-  - `engine`: `auto` (default), `wasm-simd128`, `wasm`, or `webgpu`. `auto` takes the first usable engine of
-    `AUTO` (`wasm-simd128`, then `wasm`).
+  - `engine`: `auto` (default), `webgpu`, `wasm-simd128`, or `wasm`. `auto` takes the first usable engine of
+    `AUTO` (`webgpu`, then `wasm-simd128`, then `wasm`). WebGPU is usable only with a real (not software) adapter
+    that meets the limits and passes the load-time self-check (see [WebGPU engine](#webgpu-engine)).
   - `fallback: true`: an unusable explicit engine falls back to `auto` instead of throwing. Each skipped engine and
     its reason appears in `info.engine.fallback`.
   - `manifest`: the URL of an `assets.json` (default: this folder's).
   - `assets: { weights, tokenizer, temperatures }`: overrides by URL, `ArrayBuffer` or typed array, or, for the JSON
     assets, a parsed object.
+  - `webgpu: { allowFallbackAdapter, powerPreference, needs }`: accept a software adapter such as SwiftShader
+    (default false; its work is CPU work and `info.build.adapter.fallbackAdapter` says so), the adapter preference
+    (default `high-performance`), and extra required limits (the tests use an impossible one).
 - **Methods (one model per instance, reused across calls):**
   - `decide(type, state, question, options)`: type `choice`, `noul`, or `score`; options `[key, description?]`, a
     bare key, or `{key, description}`. Lists over 64 options use the upstream tournament.
   - `logits(row)`: a rendered row in `golden/items.jsonl` form → `Float32Array`.
   - `render(item)`, `tokenize(text)`, `poison()` (the evidence hook), and `close()`.
+  - `loseDevice()` (webgpu; the evidence hook for device loss) and `lastRun` (webgpu: the last call's dispatch count,
+    encode time and submit-to-readback time; `lastRun()` on the worker).
 - **Errors** are `MayazError` with a `code`:
   - `asset-missing`: a 404 or network failure, with the URL
   - `asset-mismatch`: the sha256 or size differs from the manifest
   - `engine-unavailable`: includes the reasons
   - `bad-input`, `refused` (decide's return code), `closed`, `out-of-memory`
-- Engine names are API, not branding. `webgpu` belongs to `task-mayaz-web-webgpu`. Until it has browser evidence,
-  it reports *"no WebGPU engine in this build"* and does not join `AUTO`. A future engine joins `AUTO` only when this
-  page's test run passes on it.
+  - `device-lost`: the GPU went away after loading and fallback was not allowed (with `auto` or `fallback: true`
+    the model reloads on Wasm instead, adds `{engine: "webgpu", reason: "after loading: …"}` to
+    `info.engine.fallback`, and updates `info.engine.actual`; the worker's `info` follows)
+  - `engine-failed`: the GPU reported a validation error during a decision
+- Engine names are API, not branding. An engine joins `AUTO` only when this page's test run passes on it; `webgpu`
+  joined with `evidence/2026-12-06-gold-chromium-wasm+wasm-simd128+webgpu.json`.
 
 ## Demos
 
@@ -82,6 +96,7 @@ Serve them with `bun proto/mayaz.ilk/web/serve.ts`, then open `http://localhost:
 |---|---|---|
 | `wasm` | c99 tier, wasm32 MVP + bulk memory, single thread | any current browser |
 | `wasm-simd128` | the same source with `-msimd128` (auto-vectorised; no FMA, so the same bits) | wasm SIMD (feature-detected) |
+| `webgpu` | WGSL ports of `impl/vulkan`'s kernels, the whole forward pass in one compute pass | a non-software WebGPU adapter, default limits, the self-check |
 
 - **Unity build:** `build.py` builds one unity file per engine, just as `ilk build` does:
   - the generated `ilk.h`
@@ -101,6 +116,87 @@ Serve them with `bun proto/mayaz.ilk/web/serve.ts`, then open `http://localhost:
   - the runtime refuses a `.wasm` whose hash differs and reports the hash in `info.build`
 - **Threads:** not used. They would need `SharedArrayBuffer`, so cross-origin isolation, which `serve.ts` can turn
   on with `MAYAZ_WEB_ISOLATE=1`. `features().threads` reports whether the page is isolated.
+
+## WebGPU engine
+
+`src/webgpu.js` holds the engine and its WGSL. Each kernel is a port of `impl/vulkan/<column>.comp` (agx's kernels
+plus vulkan's plain-fp32 GEMM). It keeps the same grids, the same arena carving, and the dispatch order of
+`impl/vulkan/decide_gpu.c`: 211 dispatches for one decision, in one compute pass and one submit.
+
+- **What runs where:**
+  - **GPU:** the whole forward pass: embedding and layer norm, rope, attention masks, every GEMM, softmax, GeGLU,
+    pooling, and the bilinear head.
+  - **CPU (JS):** the tokenizer, the renderer, the calibrated softmax and tournament (the same code as the Wasm
+    engines), and one-time weight packing at load. The packing is a port of `impl/c99/_model.c`'s `mayaz_open`,
+    written straight into the mapped GPU buffer.
+  - **Wasm:** not used. Nothing on the per-decision path is CPU arithmetic worth moving there; this is recorded in
+    `info.build.work`.
+- **What differs from vulkan:**
+  - WebGPU has no buffer addresses. Kernels see two storage buffers: `W` (packed weights, read-only) and `A` (the
+    arena, read-write, with the inputs and logits at its tail). They take float offsets into those buffers.
+  - GEMM operands can sit in either buffer. WGSL `override` constants select which, so there are 6 pipelines.
+  - WebGPU has no push constants. Each dispatch's parameters go in a 256-byte slot of one uniform buffer, bound at
+    a dynamic offset and written once per decision.
+  - Barriers are WebGPU's own, between dispatches.
+- **Requirements:**
+  - **Limits:** WebGPU's defaults suffice: 71 MB of weights and a 74 MB arena (`L` ≤ 1536), each below the
+    128 MiB `maxStorageBufferBindingSize`; 16 KB of workgroup storage; and 256 invocations per workgroup.
+  - **Features:** none optional.
+  - **Probe:** `probe()` checks the adapter's limits before any weights are fetched.
+- **Refusals and fallback:** every refusal reason is recorded in `info.engine.fallback`.
+  - **No adapter:** `navigator.gpu` is absent, or `requestAdapter` returns null.
+  - **Software adapter:** SwiftShader is refused unless `allowFallbackAdapter` is set.
+  - **Insufficient limits.**
+  - **Failed load:** a WGSL compile error (reported with its line), a failed allocation, or a device lost while
+    loading.
+  - **Failed self-check:** at load, the engine runs `golden/items.jsonl`'s `synthetic/004`, which exercises every
+    kernel, and compares it to the embedded onnxruntime logits at the contract's 1e-4. A GPU or driver that misses
+    is refused, so an untested device cannot give wrong decisions silently.
+- **Device loss:**
+  - after loading, with `auto` or `fallback`: the model moves to Wasm, as described under Errors
+  - without fallback: `device-lost`
+  - `close()` destroys the buffers and the device
+- **Build identity:** `dist/build.json`'s `webgpu` entry holds:
+  - the sha256 of `src/webgpu.js`, which the runtime compares (`info.build.kernels.verified`)
+  - the hashes of the `impl/vulkan` sources it ports
+  - `info.build.kernels.wgsl`, the sha256 of each compiled WGSL module
+  - `info.build.adapter`, the adapter's vendor and description, as far as the browser reveals them
+  - `python3 build.py --webgpu` refreshes just that entry, without the compiler.
+- **Timings:** `info.timings` separates `adapterMs` (adapter and device), `compileMs` (pipelines), `packMs`,
+  `uploadMs`, `selfCheckMs`, and the whole `loadMs`. Warm inference is measured per call; `lastRun` separates
+  encoding from submit-to-readback.
+
+### Raw WGSL, not TypeGPU
+
+We evaluated [TypeGPU](https://docs.swmansion.com/TypeGPU/) 0.12.12 from its npm package (1.6 MB unpacked, three
+dependencies, pre-1.0) against the kernels as they are. We chose raw WGSL:
+
+- **Expressiveness:** the kernels are line-for-line ports of GLSL that already passes `ilk check` on two GPUs.
+  WGSL covers everything they use: workgroup memory, barriers, bitcasts, and override constants. TypeGPU's typed
+  schemas and bind-group layouts would mainly help with the 12 parameter structs, which the engine generates from a
+  field list instead.
+- **Build and dependency cost:** this runtime has no JS build step and vendors its one dependency. TypeGPU's
+  TS-to-WGSL functions need its bundler plugin (`unplugin-typegpu`). Its WGSL-string path would add a runtime
+  without changing the shaders.
+- **Portability:** both produce WGSL for the browser's compiler, so there is no difference.
+- **Debugging:** raw WGSL compiles to exactly the text we wrote and hash. Compile errors come back with a line in
+  that text (`getCompilationInfo`), and the kernels diff against `impl/vulkan`.
+- **Measured performance:** TypeGPU emits WGSL, so with the same kernels the GPU time would be the same. Its cost
+  would be load-time JS. We did not build a TypeGPU variant to measure this, and we make no performance claim for
+  it.
+
+Revisit if the kernels start to be generated, for example fused or specialised per shape. A typed toolkit would pay
+for itself there.
+
+### Running WebGPU in headless Chromium on Linux
+
+Chromium 158 on Linux offers WebGPU only with flags:
+
+- **The flags:** `--enable-unsafe-webgpu --enable-features=Vulkan --use-angle=vulkan` (`test.ts` adds them when
+  the engines include `webgpu`).
+- **Gold (Asahi):** the flags yield Mesa's driver, reported as `Apple M1 (G13G B1)`.
+- **Without the Vulkan feature:** the only adapter is SwiftShader, which is refused.
+- **Without any flags:** `requestAdapter` returns null, and `auto` falls back to `wasm-simd128`.
 
 ## Assets
 
@@ -148,8 +244,11 @@ For each engine, against the same reference as `spec.ilk`, the run checks:
 | pairs (not `--quick`) | all 462 ordered pairs on one handle | the same |
 | probabilities | golden probs at the calibrated temperature | abs 2e-4 |
 | text decisions | `fixtures/text.json`: onnxruntime per pass, tournament (70 options) | logits 1e-4; probs 2e-4; same choice and pass count |
-| identity | the manifest and `build.json` hashes | equal |
-| lifecycle | the engine actually used, close then call (`closed`), a missing asset, a mismatched asset, an unavailable engine, `webgpu` with fallback, and worker = page thread | as named |
+| identity | the manifest and `build.json` hashes (the `.wasm`, or for webgpu `src/webgpu.js`) | equal |
+| lifecycle | the engine actually used, close then call (`closed`), a missing asset, a mismatched asset, an unavailable engine (webgpu with impossible limits), `webgpu` with fallback, and worker = page thread | as named |
+| webgpu here | what this browser's WebGPU does unaided: loads, or `engine-unavailable` with the reason (recorded in `webgpuHere`) | either, not a crash |
+| webgpu device loss (with `webgpu`) | `loseDevice()` then decide: with fallback, the next decision runs on Wasm, matches the reference, and `info` names the loss; without, `device-lost` | as named |
+| webgpu worker (with `webgpu`) | the worker on WebGPU = the page thread on WebGPU | equal probabilities |
 
 - **What the evidence records:**
   - the browser: UA, client hints, cores, `deviceMemory`, features, isolation
@@ -178,12 +277,37 @@ For each engine, against the same reference as `spec.ilk`, the run checks:
 | browser | host | engines | result |
 |---|---|---|---|
 | Chromium 158.0.8127.107 headless (Omarchy) | gold: M1 Air, Asahi Linux aarch64 | `wasm`, `wasm-simd128` | 27/27 PASS, full pairs (`evidence/2026-12-06-gold-chromium.json`) |
+| the same, GPU flags | gold, Mesa Honeykrisp: `Apple M1 (G13G B1)` | `wasm`, `wasm-simd128`, `webgpu` | 42/42 PASS, full pairs (`evidence/2026-12-06-gold-chromium-wasm+wasm-simd128+webgpu.json`) |
+| the same, no flags | gold (no adapter: `requestAdapter` returns null) | `wasm`, `wasm-simd128`; webgpu refused, fallback | 26/26 PASS, quick (`evidence/2026-12-06-gold-chromium-quick.json`) |
+| the same, `--swiftshader` | gold, SwiftShader (software adapter: CPU work) | `webgpu` | 19/19 PASS, quick (`evidence/2026-12-06-gold-chromium-webgpu-swiftshader-quick.json`) |
 
-On that run, the maximum |Δlogit| against onnxruntime was 7.2e-6, with no argmax flips (the same on both engines).
-Warm latency, measured with a load average of about 9 from parallel jobs, was:
+- **Accuracy:** the maximum |Δlogit| against onnxruntime was 7.2e-6 on both Wasm engines and 6.0e-6 on WebGPU,
+  with no argmax flips. SwiftShader matched the M1's numbers, a second WebGPU implementation for the same WGSL.
+- **Warm latency** (median of 9; load average 2 to 6 during the three-engine run):
 
-- `wasm-simd128`: 23, 48, and 436 ms at 23, 71, and 565 tokens
-- `wasm`: 93, 220, and 2561 ms
+  | tokens | `wasm` | `wasm-simd128` | `webgpu` (submit to readback) |
+  |---|---|---|---|
+  | 23 | 38 ms | 10.1 ms | 9.1 ms (8.0) |
+  | 71 | 97 ms | 24.7 ms | 10.1 ms (9.0) |
+  | 565 | 1081 ms | 303 ms | 30.6 ms (29.6) |
 
-**Untested:** Firefox, Safari, and mobile browsers. This host has no Firefox or WebKit. Chromium headless reports
-`navigator.gpu`, but no WebGPU engine exists yet.
+  Under a load average of about 9, an earlier run measured 5.0, 7.7, and 30 ms on `webgpu` and 17.6, 58, and 765 ms
+  on `wasm-simd128`. The GPU is less sensitive to a busy CPU.
+- **WebGPU load:** 308 ms in all:
+  - adapter and device: 3 ms
+  - pipelines: 28 ms; 118 ms on a first, cold run
+  - packing: 23 ms
+  - upload: 39 ms
+  - self-check: 18 ms
+
+  This excludes fetching. GPU buffers total 145 MB; the Wasm engines' memory is 152 MB.
+
+**Untested or unsupported:**
+- **Browsers:** Firefox, Safari, and mobile browsers. Neither host has Firefox or WebKit.
+- **tosh (GTX 1080):** WebGPU on its GPU is unsupported headless. Chromium and Chrome 158 there fail
+  `vkCreateInstance` with -7 (`VK_ERROR_EXTENSION_NOT_PRESENT`) under NVIDIA 580, with or without the session's
+  Wayland and X environment, so only SwiftShader is offered and refused. A headed browser on its desktop was not
+  tried.
+- **An unreproduced null adapter on gold:** once, with a second headless Chromium (SwiftShader) running at the same
+  time and a load average of about 9, gold's Mesa adapter came back null. The test then failed instead of falling
+  back, because it asked for `webgpu` without fallback. Four sequential runs since then got the adapter.

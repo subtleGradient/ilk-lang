@@ -1,0 +1,454 @@
+{
+ "started": "2026-12-06T07:32:36.761Z",
+ "tolerances": {
+  "logits": {
+   "abs": 0.0001,
+   "rel": 0
+  },
+  "probs": {
+   "abs": 0.0002
+  }
+ },
+ "quick": true,
+ "webgpuOptions": {
+  "allowFallbackAdapter": true
+ },
+ "engines": {
+  "webgpu": {
+   "info": {
+    "version": "mayaz-web 1",
+    "model": "MayaZ-17M",
+    "license": "MIT, Copyright (c) 2026 ACL Research (refs/mayaz-src/LICENSE; huggingface.co/acl-research/MayaZ-17M)",
+    "engine": {
+     "requested": "webgpu",
+     "actual": "webgpu",
+     "fallback": [],
+     "features": {
+      "wasm": true,
+      "simd128": true,
+      "threads": false,
+      "webgpu": true
+     }
+    },
+    "build": {
+     "engine": "webgpu",
+     "kernels": {
+      "language": "WGSL",
+      "file": "../src/webgpu.js",
+      "sha256": "453cbe8012304b9368534d3f047c422550e49483f84d07badb8dcc6d27f7ff72",
+      "verified": true,
+      "wgsl": {
+       "embed": "3e450e904f944f5d410f8472fb215d100ad74993ec7db00334bbc364a3aaf8be",
+       "rope_gather": "71e91bf263b0c859247b3d0bcfc78aaeb9ab86371a00d4ac2bfe7ce46bf015c7",
+       "bias": "1e2accc74bdd822e3b60e729300094b783b15ff0846eb403c5fd21a7f7302415",
+       "ln": "37c4790d0cf45d211baa07ce047df7a676cdb59ce60195ce5375ba22e426b784",
+       "rope": "08d08ea159451f13218637e82638d7bab73cb7e2d6c33b000d45b1cb37941473",
+       "softmax": "1fccc3072813f43fae54863319fa5cfa3c3ae0a6bbda924e7a201a99aec47c4b",
+       "colscale": "a816271e112945f3b31d5ba263e3b3fce2e9190314d214af07a3b0bf9a1ed651",
+       "geglu": "2e3df7277c780c8c91e17b4071117e9d5531799374eb7f208fa706d020bc1b0b",
+       "pool": "d4a8828822cdfb6bd17a21f872c0784833c8519ca51ab705e465376347d3cecf",
+       "bilin": "63c8e759562f78e2ab1b4dad388140fef39eaa8dffbe80ff85e41efe7b24ce4a",
+       "gemm": "63a86a2c7d2b08efc82531e57d8ed1a57f0532e54beb1aa29499915ad7f13384",
+       "fill": "0dbdaef7b2316c1f1cb0126f2a591297a9952adb2105d58704cbd52f3036df14"
+      },
+      "gemmVariants": [
+       "A,W,-",
+       "W,A,-",
+       "A,A,A",
+       "A,A,-",
+       "A,W,A",
+       "A,W,W"
+      ]
+     },
+     "adapter": {
+      "vendor": "google",
+      "architecture": "swiftshader",
+      "device": "0xc0de",
+      "description": "SwiftShader Device (LLVM 10.0.0)",
+      "fallbackAdapter": true
+     },
+     "selfCheck": {
+      "item": "synthetic/004",
+      "maxAbsErr": 0.0000026226043701171875,
+      "tol": 0.0001,
+      "pass": true,
+      "ms": 584.6999999955297
+     },
+     "ported": {
+      "impl/vulkan/_prelude.glsl": "0a73b98f4ad4696a1d7bd027684220eba85b0fee3003b053028be4fbdbcbeb4d",
+      "impl/vulkan/bias.comp": "228e5ed1d58191a1537f33e40884137c97c84adc1f2850102ebad27fa0187ffb",
+      "impl/vulkan/bilin.comp": "3dad761f326a2e557928e1920b99de457266b8a2ab754b848cd85c7026af5150",
+      "impl/vulkan/colscale.comp": "56f4158d8e0e1819bfd872d988c450852eaf764ccbd0d463eafca2e6925277a8",
+      "impl/vulkan/decide_gpu.c": "7639bd865f4826b9329960f680dd91d5d43a6444505665bade3ac239b3640b42",
+      "impl/vulkan/embed.comp": "babe5b9dbc2fe765e67c588d52096f6c4d8a2e25039b594d61dec2be14333166",
+      "impl/vulkan/expneg.comp": "76bf6d807f9bba95fe42cb0f72d8f18e8d1172eb2ad5c2edfdc9789018f19f4f",
+      "impl/vulkan/geglu.comp": "9d194d65db17e41bfffaa7cfba54f2d98fc1f06d1e3da75f53c55e4e8910be71",
+      "impl/vulkan/gelu.comp": "8474e8eff0adb7c04ed45e927908818b276c9db5fe933bf8e2d488e3e09bc626",
+      "impl/vulkan/gemm.comp": "0e49388e02ba6fa7d0f2c2b5341a3bb30034fad71f7aa4fab2a9c12474983a8e",
+      "impl/vulkan/ln.comp": "49fed5a826558969340599e95931a7a9459acc8c865e8e5a96d1a305ae44794a",
+      "impl/vulkan/pool.comp": "67439096a29b1f2f9d16cebe203c48d772d3a0babfee8e4368d16aae1882dd08",
+      "impl/vulkan/rope.comp": "f474f349882171701827ef704496e41c94ecfecb26f6bb9797e938d7b10582bc",
+      "impl/vulkan/rope_gather.comp": "153a3743ae14da067ed59a9246f49ce8dedf5b639a4e0c6a4839ebd4a1a322f6",
+      "impl/vulkan/softmax.comp": "1014f6bd176b4afc3ea8293b3c302fd14bc837cd666270e5d883c97441b505f4"
+     },
+     "work": {
+      "gpu": "the whole forward pass: embed .. bilinear head, one compute pass per decision",
+      "cpu": "tokenizer, renderer, calibrated softmax and tournament (JS); weight packing once at load (JS)"
+     }
+    },
+    "assets": {
+     "weights": {
+      "url": "http://127.0.0.1:45903/golden/weights.f32",
+      "bytes": 70737920,
+      "fetchMs": 146.79999999701977,
+      "sha256": "839e7eeb083e7aa8bab81ef7e534894ed93bff5a68cd3a5d2361045a118a94a1",
+      "expected": "839e7eeb083e7aa8bab81ef7e534894ed93bff5a68cd3a5d2361045a118a94a1",
+      "verified": true,
+      "license": "MIT (ACL Research)",
+      "source": "mayaz_fp32.onnx of MayaZ-17M, exported by ref/spec.py --export as one f32 blob (layout: golden/weights.toml)",
+      "hashMs": 53.100000001490116
+     },
+     "tokenizer": {
+      "url": "http://127.0.0.1:45903/refs/mayaz-src/src/mayaz/assets/tokenizer.json",
+      "bytes": 2132967,
+      "fetchMs": 10.699999995529652,
+      "sha256": "9fd55248d51d33976b324fc11592e28071da7d41e0e9401dfb7082e30574b7b1",
+      "expected": "9fd55248d51d33976b324fc11592e28071da7d41e0e9401dfb7082e30574b7b1",
+      "verified": true,
+      "license": "MIT (ACL Research)",
+      "source": "MayaZ-17M tokenizer.json, byte-identical to the model directory's",
+      "hashMs": 2
+     },
+     "temperatures": {
+      "url": "http://127.0.0.1:45903/refs/mayaz-src/server/artifacts/temperatures-mayaz-17m.json",
+      "bytes": 597,
+      "fetchMs": 2.1999999955296516,
+      "sha256": "492dd680f5166db345c2895cc08f9004f3f9e62ff466fc95f2c5d2edb33c98e8",
+      "expected": "492dd680f5166db345c2895cc08f9004f3f9e62ff466fc95f2c5d2edb33c98e8",
+      "verified": true,
+      "license": "MIT (ACL Research)",
+      "source": "MayaZ-17M temperatures.json, byte-identical to the model directory's",
+      "hashMs": 0
+     }
+    },
+    "memory": {
+     "gpuBytes": 145075200
+    },
+    "timings": {
+     "adapterMs": 2.5,
+     "compileMs": 24780.10000000149,
+     "packMs": 76.19999999552965,
+     "uploadMs": 38.80000000447035,
+     "openMs": 24898.10000000149,
+     "selfCheckMs": 584.6999999955297,
+     "loadMs": 25769.5
+    }
+   },
+   "warmMs": {
+    "synthetic/004 (23 tokens)": 477.1,
+    "synthetic/012 (71 tokens)": 1104.1,
+    "synthetic/020 (565 tokens)": 4980.7
+   },
+   "gpuSplit": {
+    "synthetic/004 (23 tokens)": {
+     "submitToReadbackMs": 476.7,
+     "dispatches": 211
+    },
+    "synthetic/012 (71 tokens)": {
+     "submitToReadbackMs": 1102.8,
+     "dispatches": 211
+    },
+    "synthetic/020 (565 tokens)": {
+     "submitToReadbackMs": 4980,
+     "dispatches": 211
+    }
+   }
+  }
+ },
+ "checks": [
+  {
+   "name": "webgpu: engine is the one requested",
+   "cases": 1,
+   "fails": [],
+   "nfails": 0,
+   "pass": true
+  },
+  {
+   "name": "webgpu: assets and engine code match the manifest and build.json",
+   "cases": 4,
+   "fails": [],
+   "nfails": 0,
+   "pass": true
+  },
+  {
+   "name": "webgpu: tokenizer parity (fixtures/text.json)",
+   "cases": 15,
+   "fails": [],
+   "nfails": 0,
+   "pass": true
+  },
+  {
+   "name": "webgpu: render parity (golden items: ids, positions, segments, spans)",
+   "cases": 22,
+   "fails": [],
+   "nfails": 0,
+   "pass": true
+  },
+  {
+   "name": "webgpu: golden",
+   "cases": 22,
+   "fails": [],
+   "nfails": 0,
+   "pass": true,
+   "maxerr": 0.00000667572021484375,
+   "flips": 0,
+   "tol": {
+    "abs": 0.0001,
+    "rel": 0
+   }
+  },
+  {
+   "name": "webgpu: golden-poisoned",
+   "cases": 22,
+   "fails": [],
+   "nfails": 0,
+   "pass": true,
+   "maxerr": 0.00000667572021484375,
+   "flips": 0,
+   "tol": {
+    "abs": 0.0001,
+    "rel": 0
+   }
+  },
+  {
+   "name": "webgpu: golden probabilities at the calibrated temperature",
+   "cases": 22,
+   "fails": [],
+   "nfails": 0,
+   "pass": true,
+   "maxerr": 0.0000026038282716633887,
+   "tol": {
+    "abs": 0.0002
+   }
+  },
+  {
+   "name": "webgpu: text decisions (render + logits + tournament + probabilities)",
+   "cases": 5,
+   "fails": [],
+   "nfails": 0,
+   "pass": true,
+   "maxerr": 6.085981482106817e-7,
+   "maxLogit": 0.0000050067901611328125,
+   "tol": {
+    "logits": {
+     "abs": 0.0001,
+     "rel": 0
+    },
+    "probs": {
+     "abs": 0.0002
+    }
+   }
+  },
+  {
+   "name": "webgpu: text render parity (every pass of every text decision)",
+   "cases": 8,
+   "fails": [],
+   "nfails": 0,
+   "pass": true
+  },
+  {
+   "name": "webgpu: close releases the handle; later calls fail with 'closed'",
+   "cases": 1,
+   "fails": [],
+   "nfails": 0,
+   "pass": true
+  },
+  {
+   "name": "missing weights fail with asset-missing",
+   "cases": 1,
+   "fails": [],
+   "nfails": 0,
+   "pass": true,
+   "message": "weights: http://127.0.0.1:45903/golden/nope.f32 answered HTTP 404"
+  },
+  {
+   "name": "wrong temperatures fail with asset-mismatch",
+   "cases": 1,
+   "fails": [],
+   "nfails": 0,
+   "pass": true,
+   "message": "temperatures: sha256 44136fa355b3… is not the manifest's 492dd680f516… ((bytes))"
+  },
+  {
+   "name": "an unavailable engine fails with engine-unavailable",
+   "cases": 1,
+   "fails": [],
+   "nfails": 0,
+   "pass": true,
+   "message": "engine webgpu: only a fallback (software) adapter is available (google swiftshader); it is not GPU work, so the engine refuses it"
+  },
+  {
+   "name": "webgpu here: loads, or fails engine-unavailable with a reason",
+   "cases": 1,
+   "fails": [],
+   "nfails": 0,
+   "pass": true,
+   "got": {
+    "actual": "webgpu",
+    "adapter": {
+     "vendor": "google",
+     "architecture": "swiftshader",
+     "device": "0xc0de",
+     "description": "SwiftShader Device (LLVM 10.0.0)",
+     "fallbackAdapter": true
+    }
+   }
+  },
+  {
+   "name": "requested webgpu with fallback: runs on wasm and reports why",
+   "cases": 1,
+   "fails": [],
+   "nfails": 0,
+   "pass": true,
+   "engineInfo": {
+    "requested": "webgpu",
+    "actual": "wasm-simd128",
+    "fallback": [
+     {
+      "engine": "webgpu",
+      "reason": "only a fallback (software) adapter is available (google swiftshader); it is not GPU work, so the engine refuses it"
+     }
+    ],
+    "features": {
+     "wasm": true,
+     "simd128": true,
+     "threads": false,
+     "webgpu": true
+    }
+   }
+  },
+  {
+   "name": "worker gives the same decision as the page thread",
+   "cases": 1,
+   "fails": [],
+   "nfails": 0,
+   "pass": true
+  },
+  {
+   "name": "webgpu device lost, with fallback: recovers on wasm and reports why",
+   "cases": 1,
+   "fails": [],
+   "nfails": 0,
+   "pass": true,
+   "engineInfo": {
+    "requested": "webgpu",
+    "actual": "wasm-simd128",
+    "fallback": [
+     {
+      "engine": "webgpu",
+      "reason": "after loading: webgpu: the GPU device was lost (destroyed: Device was destroyed.)"
+     }
+    ],
+    "features": {
+     "wasm": true,
+     "simd128": true,
+     "threads": false,
+     "webgpu": true
+    }
+   },
+   "recoverMs": 121.79999999701977
+  },
+  {
+   "name": "webgpu device lost, no fallback: fails with device-lost",
+   "cases": 1,
+   "fails": [],
+   "nfails": 0,
+   "pass": true
+  },
+  {
+   "name": "webgpu in a worker gives the page thread's decision",
+   "cases": 1,
+   "fails": [],
+   "nfails": 0,
+   "pass": true
+  }
+ ],
+ "browser": {
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "hardwareConcurrency": 8,
+  "deviceMemory": 16,
+  "crossOriginIsolated": false,
+  "isSecureContext": true,
+  "features": {
+   "wasm": true,
+   "simd128": true,
+   "threads": false,
+   "webgpu": true
+  },
+  "uaData": {
+   "architecture": "arm",
+   "bitness": "64",
+   "brands": [
+    {
+     "brand": "Not.A/Brand",
+     "version": "24"
+    },
+    {
+     "brand": "Chromium",
+     "version": "158"
+    }
+   ],
+   "fullVersionList": [
+    {
+     "brand": "Not.A/Brand",
+     "version": "24.0.0.0"
+    },
+    {
+     "brand": "Chromium",
+     "version": "158.0.8127.107"
+    }
+   ],
+   "mobile": false,
+   "model": "",
+   "platform": "Linux",
+   "platformVersion": ""
+  }
+ },
+ "webgpuHere": {
+  "actual": "webgpu",
+  "adapter": {
+   "vendor": "google",
+   "architecture": "swiftshader",
+   "device": "0xc0de",
+   "description": "SwiftShader Device (LLVM 10.0.0)",
+   "fallbackAdapter": true
+  }
+ },
+ "finished": "2026-12-06T07:38:24.827Z",
+ "pass": true,
+ "runner": {
+  "browserCommand": "chromium",
+  "browserVersion": "Chromium 158.0.8127.107 Omarchy",
+  "url": "http://127.0.0.1:45903/mayaz.ilk/web/test.html?engines=webgpu&quick=1&swiftshader=1",
+  "quick": true,
+  "gpuFlags": [
+   "--enable-unsafe-webgpu",
+   "--enable-webgpu-developer-features"
+  ],
+  "loadavg": [
+   8.85,
+   6.9,
+   5.33
+  ]
+ },
+ "host": {
+  "hostname": "gold",
+  "platform": "linux",
+  "arch": "arm64",
+  "kernel": "7.3.0-7-1-ARCH",
+  "cpu": "Apple M1",
+  "cores": 8,
+  "memBytes": 16421732352,
+  "model": "Apple MacBook Air (M1, 2020)"
+ }
+}
