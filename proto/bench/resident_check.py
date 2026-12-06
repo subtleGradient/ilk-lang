@@ -3,7 +3,8 @@ concurrent calls, keep-loaded, stale-weights reloads, and the one-time preload c
 
     MAYAZ_BIN=mayaz.ilk/bin/<platform> .venv-ref/bin/python -I bench/resident_check.py cpu gpu auto [npu]   (from proto/)
 
-Prints measurements; tolerance 2e-3 against the golden logits covers the fp16 npu engine. Uses a scratch copy of the
+Prints measurements. Concurrent results are checked against the engine's tolerance on the golden logits (1e-4; npu
+5e-2, its fp16 \ev in spec.ilk, as bench selftest) and against the same handle's serial results. Uses a scratch copy of the
 weights in $TMPDIR for the stale-weights part.
 """
 import json, os, shutil, sys, tempfile, threading, time
@@ -37,17 +38,20 @@ for eng in engines:
     for _ in range(15): r.logits(items[0]); time.sleep(0.1)
     print(f"calls every 0.1 s for 1.5 s with idle 0.4: evictions still {r.counts['evictions']}, loaded {r.loaded}")
     # concurrency: 4 callers + an unloader on one handle
-    bad = []; stop = threading.Event()
+    tol = 5e-2 if eng == "npu" else 1e-4
+    serial = {it["id"]: r.logits(it) for it in items[:5]}
+    bad = []; dev = [0.0]; stop = threading.Event()
     def caller():
         for _ in range(15):
             for it in items[:5]:
                 z = r.logits(it)
-                if np.abs(z - np.array(it["logits"])).max() > 2e-3: bad.append(it["id"])
+                dev[0] = max(dev[0], float(np.abs(z - serial[it["id"]]).max()))
+                if np.abs(z - np.array(it["logits"])).max() > tol: bad.append(it["id"])
     def unloader():
         while not stop.is_set(): r.unload(); time.sleep(0.01)
     th = [threading.Thread(target=caller) for _ in range(4)]; u = threading.Thread(target=unloader)
     u.start(); [x.start() for x in th]; [x.join() for x in th]; stop.set(); u.join()
-    print(f"4 callers x 75 calls while unloading every 10 ms: wrong {len(bad)}, loads {r.counts['loads']}, unloads {r.counts['unloads']}")
+    print(f"4 callers x 75 calls while unloading every 10 ms: beyond tol {tol:g}: {len(bad)}, max |z - serial| {dev[0]:.1e}, loads {r.counts['loads']}, unloads {r.counts['unloads']}")
     r.close()
     # keep: no eviction
     r = R.Resident(eng, idle=None); r.preload(); time.sleep(0.6); print(f"keep (idle None), 0.6 s later: loaded {r.loaded}"); r.close()

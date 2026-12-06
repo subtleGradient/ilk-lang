@@ -1,7 +1,7 @@
 ---
 id: task-mayaz-resident-weights
 level: low
-status: in-progress
+status: done
 blocked_by: []
 ---
 
@@ -89,8 +89,47 @@ preload cost.
   Likely an allocation failure under memory pressure. Separately, `mayaz_gpu_open` in `impl/agx/_runtime.c` leaks
   `G` (and `G->w`) when its second `agx_alloc` fails. Not fixed here: an impl/ change would stale evidence, and
   it is outside this lane.
-- **Left:**
-  - Verify the npu (ane) and metal engines on a Mac (`cake`), from proto/:
-    `MAYAZ_BIN=mayaz.ilk/bin/darwin-arm64-t8132 .venv-ref/bin/python -I bench/resident_check.py cpu gpu auto npu`.
-    The page-cache part uses `posix_fadvise`/`mincore` and may need a macOS variant (`purge`, or skip).
-  - Then mark this task done.
+
+## Evidence (2026-12-06, `cake`, M4, macOS 27.0, metal GPU and ane NPU tiers; branch `lane/weights` after merging master)
+
+- **Setup.** The branch's `proto/` was copied by `git archive` to a fresh `~/lane-weights-resident-20261206/`, with
+  `.venv-ref` symlinked to `~/ilk-mayaz-ane/proto/.venv-ref` (numpy 2.0.2).
+  `bin/darwin-arm64-t8132` was the published folder (devices `ane metal`, unit `daee8ddce17e190c`). Every
+  file's sha256 matched its PLATFORM line and cake's existing `~/ilk-mayaz-ane` copy.
+- **Command,** from proto/:
+  `MAYAZ_BIN=$PWD/mayaz.ilk/bin/darwin-arm64-t8132 .venv-ref/bin/python -I bench/resident_check.py cpu gpu auto npu`.
+- **Results for cpu, gpu (metal), auto and npu (ane): all pass.**
+  - **Reuse:** 22 golden items after preload ran on the same handles with loads=1. max|dlogit| was 8.94e-06 (cpu),
+    1.45e-05 (gpu, auto) and 1.34e-02 (npu, within its fp16 5e-2). Median warm calls: 1.37, 1.40, 2.11 and
+    0.56 ms.
+  - **Reload:** after an explicit unload, and after an idle eviction (idle 0.4 s, slept 1.2 s, evictions=1), the
+    next call reloaded with the same max|dlogit|. Calls every 0.1 s caused no eviction, and keep (idle None)
+    stayed loaded.
+  - **Concurrency:** 4 threads made 75 calls each while another thread unloaded every 10 ms (73–75 reloads per
+    engine). 0 results were beyond the engine's tolerance, and max |z − serial| was 0.0 on every engine, npu
+    included.
+  - **Stale weights:** touched → reload with the same logits. Rewritten → reload with changed logits. Identical
+    bytes elsewhere → reload, logits back. `get()` is shared per engine.
+  - **Leak check:** 60 load/unload cycles kept RSS flat (cpu 273 MB, gpu 413 MB).
+- **Preload cost** (open + first decision; there is no page-cache drop on macOS):
+
+  | engine | cost |
+  |---|---|
+  | cpu | 11–12 ms + 3 ms |
+  | gpu | 19–71 ms + 5–8 ms |
+  | auto | 19–47 ms + 11–16 ms |
+  | npu | 476–535 ms + 1 ms (fp16 weight write + Core ML compile) |
+
+  Added to `demo/README.md`.
+- **Release on macOS.** Unload closes the handles: `mayaz_close` frees, and the device handles are closed. But
+  `ps` RSS and `phys_footprint` (task_info TASK_VM_INFO) don't drop, and `malloc_zone_pressure_relief` returns 0 MB.
+  The same holds for a bare 72 MB `posix_memalign`/`free` in the same process (footprint 80 → 80 MB). So this is the
+  macOS allocator keeping freed large blocks, not a leak. The next `mayaz_open` reused them (+46 MB, not +113), and
+  60 cycles stayed flat. On Linux (`gold`) the same unload drops RSS 151→38 MB.
+- **Fixes made for this run:**
+  - `mayaz_resident._rss_mb` falls back to `ps` where there's no `/proc`.
+  - `resident_check.py`'s concurrency test checks against the engine's own tolerance (npu 5e-2, as `bench selftest`),
+    not a flat 2e-3, and also against the handle's serial results. The first cake run's "wrong 240" for npu was
+    that threshold: the max deviation from serial was 0.
+- The full output is in the session scratchpad. The cross-CLI worker was verified on `gold` only; it uses the same
+  Resident and has nothing platform-specific beyond the Unix socket.
