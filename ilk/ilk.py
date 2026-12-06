@@ -1526,27 +1526,31 @@ MANIFEST, LEGACY_MANIFEST, MANIFEST_FORMAT = "platform.toml", "PLATFORM", "ilk-p
 
 
 def drivers(prog) -> list:
-    """The decision drivers and their engines, in spec order: the end-to-end columns. The one that takes only the
-    model handle is the base driver (engine cpu); every other is <base>_<engine> and takes the base driver's
-    arguments plus one handle after the model. -> [(column, engine)]"""
+    """The decision drivers and their engines, in spec order: the end-to-end columns. One that takes only the model
+    handle is a base driver; every other is <base>_<engine> and takes that base driver's arguments plus one handle
+    after the model. The first base driver in spec order is the package's primary entry point: its engines are cpu
+    and <engine>. A package may declare further base drivers (dllm: denoise, then generate, UNRATIFIED 2026-12-06);
+    their engines are named <base> and <base>_<engine>. -> [(column, engine)]"""
     cols = [c for c in prog.columns if end_to_end(c)]
     if not cols:                              # a package of cells only (common.ilk): no drivers, no engines
         return []
     ptrs = {c.name: [p for p in c.sig if p.kind == "ptr"] for c in cols}
     base = [c for c in cols if len(ptrs[c.name]) == 1]
-    if len(base) != 1:
-        die(f"routing: {len(base)} base drivers (end-to-end columns taking only the model): {[c.name for c in base]}")
-    b = base[0]
-    plain = [p.__dict__ for p in b.sig]
+    if not base:
+        die("routing: no base driver (an end-to-end column taking only the model)")
     out = []
     for c in cols:
-        if c is b:
-            out.append((c, "cpu"))
+        if c in base:
+            out.append((c, "cpu" if c is base[0] else c.name))
             continue
-        if not c.name.startswith(b.name + "_") or len(ptrs[c.name]) != 2 or \
-                [p.__dict__ for p in c.sig if p is not ptrs[c.name][1]] != plain or c.sig[1] is not ptrs[c.name][1]:
-            die(f"routing: driver {c.name} is not {b.name}_<engine> with {b.name}'s arguments and one handle after the model")
-        out.append((c, c.name[len(b.name) + 1:]))
+        fam = [b for b in base if c.name.startswith(b.name + "_")]
+        b = max(fam, key=lambda b: len(b.name)) if fam else None
+        if b is None or len(ptrs[c.name]) != 2 or [p.__dict__ for p in c.sig if p is not ptrs[c.name][1]] != \
+                [p.__dict__ for p in b.sig] or c.sig[1] is not ptrs[c.name][1]:
+            die(f"routing: driver {c.name} is not <base>_<engine> with a base driver's arguments and one handle after "
+                f"the model (base drivers: {[b.name for b in base]})")
+        e = c.name[len(b.name) + 1:]
+        out.append((c, e if b is base[0] else f"{b.name}_{e}"))
     return out
 
 
