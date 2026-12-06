@@ -2,7 +2,7 @@
 id: task-nuclear-inference
 level: medium
 status: pending
-blocked_by: ["task-nuclear-measurement-inference"]
+blocked_by: ["task-nuclear-measurement-inference", "task-nuclear-inverse-heldout"]
 ---
 
 # Rank explanations from atomic or nuclear measurements

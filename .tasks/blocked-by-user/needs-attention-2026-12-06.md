@@ -158,3 +158,4 @@ Blocker ID: `task-needs-attention-2026-12-06`
   recurring squashed subtree pulls. Proposed cadence: weekly.
   Update: recommend a daily clean-worktree check while upstream is changing this quickly, or retain weekly.
   One manual pull verified; no recurring job installed.
+- [ ] `task-nuclear-inverse-heldout`: Can you provide (or authorize obtaining) a separately acquired, independently labeled visible hydrogen line dataset with calibrated vacuum positions, uncertainty of each line center and its calibration/reduction history? The synthetic and public catalogue benchmark can proceed without it; they cannot test a held-out measurement. See `nuclear/inference-sources/balmer-lamp-search.md` for publications checked and the missing records. Alternatively, explicitly limit the requested deliverable to synthetic conformance plus exposed catalogue ranking. No outside contact or expenditure has been made.

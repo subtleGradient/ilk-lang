@@ -17,3 +17,8 @@ answers or no adequate explanation.
 Done when reproducible synthetic fixtures and held-out reference measurements
 check ranking, ambiguity and abstention, with uncertainty, gas and wall time
 recorded under the solution standard.
+
+Split: this work order delivers the synthetic and exposed-catalogue benchmark;
+`task-nuclear-inverse-heldout` delivers the held-out measured test. Close
+this component on verified synthetic ranking/ambiguity/abstention and the
+catalogue receipt or authorized gap, **not** the parent inference task.
