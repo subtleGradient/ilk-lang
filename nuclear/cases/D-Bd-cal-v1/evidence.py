@@ -20,6 +20,7 @@ def write_new(p, obj):
 
 def schedule(batch):
     plan = load(batch/"schedule.json")
+    require(plan.get("registration")=="D-Bd-cal-v2", "registration mismatch; use matching checkout")
     require(plan["implementation"] == implementation(), "implementation/freeze mismatch")
     ids = [plan["attempts"][h][m] for h in HOSTS for m in METHODS]
     require(len(set(ids))==8 and all(re.fullmatch("[0-9a-f]{32}", s) for s in ids), "invalid attempt schedule")
@@ -49,7 +50,7 @@ def receipt(batch, host, method):
     require(report["method"]==method and report["host"]==host and report["attempt"]==out.name and
             report["plan"]==sha((batch/"schedule.json").read_bytes()), "wrong attempt/host/freeze")
     if method!="P":
-        require(report["seal"]==sha((batch/"seal.json").read_bytes()), "unsealed attempt")
+        require(report["seal"]==sha((batch/f"seal-{method}.json").read_bytes()), "unsealed attempt")
     return out, report
 
 
@@ -85,28 +86,40 @@ def preflight(batch, host):
     return sha((out/"manifest.json").read_bytes())
 
 
-def audited(batch, release, fp_audit):
+def audited(batch, release, fp_audit, method):
+    require(method in ("T","C","M"), "invalid audit scope")
     require(release.read_text().strip(), "missing atomic-pilot blocker release evidence")
     reviewed = load(fp_audit)
     for host in HOSTS:
         row = reviewed[host]
+        require(row["method"]==method, "audit scope mismatch: "+host)
         digest = sha((resultdir(batch,host,"P")/"identity.stdout").read_bytes())
         require(row["identity_sha256"]==digest and row["strict_binary64"] is True and row["evidence"].strip(),
                 "missing host-specific noncontracting/no-fast-math build audit: "+host)
+        if method in ("T","C"):
+            ident, = records(resultdir(batch,host,"P"),"identity")
+            require(not ident["primary"]["findings"], "unresolved primary arithmetic/import findings")
+        if method=="C":
+            from audit_v2 import BOOT, qualification
+            archive = BOOT/"evidence"/(host+"-powi")
+            require(row["qualification_sha256"]==sha((archive/"receipt.json").read_bytes()) and
+                    row["standalone"]==qualification(archive,host), "standalone audit mismatch: "+host)
+            require(row["numpy"]["images"], "missing reviewed C array runtime: "+host)
 
 
-def sealed(batch):
-    seal = load(batch/"seal.json")
+def sealed(batch, method):
+    seal = load(batch/f"seal-{method}.json")
+    audit = "fp-audit-"+method
     require(seal["plan"]==sha((batch/"schedule.json").read_bytes()) and
             seal["preflight"]=={h:preflight(batch,h) for h in HOSTS} and
-            all(sha((batch/key).read_bytes())==seal[key] for key in ("blocker-release","fp-audit")),
+            all(sha((batch/key).read_bytes())==seal[key] for key in ("blocker-release",audit)),
             "preflight/release/freeze evidence changed")
-    audited(batch,batch/"blocker-release",batch/"fp-audit")
+    audited(batch,batch/"blocker-release",batch/audit,method)
     return seal
 
 
 def fallback(batch):
-    sealed(batch)
+    sealed(batch,"T")
     manifests = {}
     for host in HOSTS:
         out, report = receipt(batch,host,"T")

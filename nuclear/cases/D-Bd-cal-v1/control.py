@@ -14,23 +14,24 @@ from sources import CASE, ROOT, implementation, require, sha
 
 def init(batch):
     batch.mkdir(parents=True)  # exclusive
-    write_new(batch/"schedule.json",dict(implementation=implementation(),
+    write_new(batch/"schedule.json",dict(registration="D-Bd-cal-v2", implementation=implementation(),
               attempts={h:{m:uuid.uuid4().hex for m in METHODS} for h in HOSTS}))
 
 
-def seal(batch, release, audit):
+def seal(batch, method, release, audit):
     schedule(batch)
     pilots = {h:preflight(batch,h) for h in HOSTS}
-    audited(batch,release,audit)
-    for name, source in (("blocker-release",release),("fp-audit",audit)):
+    audited(batch,release,audit,method)
+    audit_key = "fp-audit-"+method
+    for name, source in (("blocker-release",release),(audit_key,audit)):
         dest = batch/name
         if dest.exists():
             require(dest.read_bytes()==source.read_bytes(), "release/audit record already occupied")
         else:
             with dest.open("xb") as f:
                 f.write(source.read_bytes())
-    write_new(batch/"seal.json",dict(plan=sha((batch/"schedule.json").read_bytes()),preflight=pilots,
-              **{key:sha((batch/key).read_bytes()) for key in ("blocker-release","fp-audit")}))
+    write_new(batch/f"seal-{method}.json",dict(plan=sha((batch/"schedule.json").read_bytes()),preflight=pilots,
+              **{key:sha((batch/key).read_bytes()) for key in ("blocker-release",audit_key)}))
 
 
 def launch(batch, host, method):
@@ -40,7 +41,7 @@ def launch(batch, host, method):
     require(not out.exists() and ignored.returncode==1,
             "result already exists or plan excluded from synchronization")
     if method!="P":
-        sealed(batch)
+        sealed(batch,method)
     if method=="M":
         fallback(batch)
     lane = "dbd-"+out.name
@@ -80,7 +81,8 @@ if __name__=="__main__":
     if a.action=="init":
         init(batch)
     elif a.action=="seal":
-        seal(batch,*map(Path,a.args))
+        method, release, audit = a.args
+        seal(batch,method,Path(release),Path(audit))
     elif a.action=="fallback":
         print(json.dumps(fallback(batch)))
     else:

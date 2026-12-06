@@ -33,7 +33,7 @@ def mass_evidence(out):
 
 
 def evaluate(batch, method):
-    sealed(batch)
+    sealed(batch,method)
     trigger = fallback(batch) if method=="M" else None
     attempts = {}
     verified = {}

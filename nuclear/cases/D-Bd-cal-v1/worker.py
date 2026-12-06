@@ -3,6 +3,7 @@ import json
 import os
 from pathlib import Path
 import signal
+import shutil
 import socket
 import subprocess
 import sys
@@ -10,7 +11,7 @@ import tempfile
 import time
 import traceback
 
-from evidence import fallback, local, records, resultdir, schedule, sealed, write_new
+from evidence import fallback, load, local, records, resultdir, schedule, sealed, write_new
 from sources import CASE, require, sha
 
 
@@ -68,8 +69,8 @@ def run(method, attempt, out, scratch, state, deadline):
             out.resolve()==resultdir(batch,host,method).resolve(), "attempt/host/path not scheduled")
     state["plan"] = sha((batch/"schedule.json").read_bytes())
     if method!="P":
-        sealed(batch)
-        state["seal"] = sha((batch/"seal.json").read_bytes())
+        sealed(batch,method)
+        state["seal"] = sha((batch/f"seal-{method}.json").read_bytes())
     if method=="M":
         state["fallback"] = fallback(batch)
 
@@ -85,36 +86,66 @@ def run(method, attempt, out, scratch, state, deadline):
         args = [sys.executable,"-B",CASE/"stages.py",name,method,scratch]
         if name=="mass":
             args.append(batch)
+        if name=="identity":
+            args.append(out)
         return invoke(name,args)
 
     if not part("identity"):
         return
+    identity, = records(out,"identity")
     if method!="P":
         ref = resultdir(batch,host,"P")
         require(records(out,"identity")==records(ref,"identity"), "numerical environment changed after preflight")
     state["identity_ok"] = True
     if method=="M":
         state["complete"] = part("mass")
-        if state["complete"]:
+        if records(out,"mass"):
             state["gas"] = dict(cap=10**8, total=4, setup=0, cap_certified=True,
                                 counts=records(out,"mass")[0]["counts"], verification="separate")
         return
     if method=="P":
         invoke("watchdog",[sys.executable,"-c","import time; time.sleep(10)"],.15)
         require(state["stages"]["watchdog"]["timed_out"], "watchdog probe failed")
-    if not part("prepare"):
+    try:
+        prepared = part("prepare")
+    finally:
+        if method=="C":
+            for built in scratch.glob("fortran.*"):
+                for p in built.iterdir():
+                    if p.name=="COMPLETE" or p.suffix in {".log",".status",".disassembly",".undefined",
+                                                            ".symbols",".flags",".linkage",".sha256"}:
+                        shutil.copyfile(p,out/("av18."+p.name))
+    if not prepared:
         return
-    compiler = part("compiler")
+    if method=="C":
+        built, = records(out,"prepare")
+        reviewed = load(batch/"fp-audit-C")[host]
+        require(built["standalone"]==reviewed["standalone"] and built["numpy"]==reviewed["numpy"],
+                "rebuilt AV18 differs from audited standalone")
+        if not part("compiler"):
+            return
+        check, = records(out,"compiler")
+        require(check["linkage"]["sha256"]==identity["verifier_libraries"],
+                "C verifier dependencies differ from common preflight")
+        verifier_digest = check["binary"]
+    else:
+        verifier_digest = identity["verifier"]
 
     def forward(name, index, label):
-        return invoke(name,[sys.executable,"-B",CASE/"forward.py",method,scratch,index,label])
+        require(sha((scratch/"primary.so").read_bytes())==identity["primary"]["binary"],
+                "primary changed after identity")
+        if method=="C":
+            require(sha((scratch/"av18.so").read_bytes())==built["standalone"]["objects"]["av18.so"],
+                    "AV18 changed after audit")
+        return invoke(name,[sys.executable,"-B",CASE/"strict-forward/run.py",method,scratch,index,label])
 
     # Preserve a candidate/verification attempt even if optional tooling,
     # later repeats or diagnostics fail. None of these estimates is a bound.
     forward("forward",3,"trials")
     trials = records(out,"forward")
-    if compiler and trials:
+    if trials:
         first = trials[0]
+        require(sha((scratch/"verify").read_bytes())==verifier_digest, "rebuilt verifier mismatch")
         require(sha((scratch/"band.bin").read_bytes())==first["matrix_sha256"], "scored band changed")
         invoke("verify",[scratch/"verify",method,first["n"],scratch/"band.bin",first["E_hex"],
                          scratch/"bank.bin","production"])
@@ -137,18 +168,34 @@ def run(method, attempt, out, scratch, state, deadline):
                                     for key,diff in (("box",e[1]-e[0]),("mesh",e[3]-e[2]))}
     if len(trials)!=4 or len({(t["matrix_sha256"],t["E_hex"]) for t in trials})!=1:
         state["gaps"].append("missing or inconsistent cold/three warm repeats")
-    state["gas"] = dict(cap=10**8, total=None, cap_certified=None, fit="historical",
-                        reason="unmetered setup and opaque BLAS/LAPACK; no gas ranking")
-    if trials and method=="T":
-        state["gas"]["partial_setup_counts"] = {"exp":2*960*28+(960+961)*5}
-    elif trials and method=="C":
-        # Only the outer scored-grid arithmetic in av_assemble. Keep the
-        # source **2 category explicit; do not guess Fortran/LAPACK counts.
-        cells = 9599
-        state["gas"]["partial_setup_counts"] = dict(integer_add_radius_index=cells,
-              binary64_add=1+3*cells, binary64_mul=2+4*cells, binary64_div=4+cells,
-              binary64_square=2+cells)
     state["complete"] = not state["gaps"]
+
+
+def partial_gas(out, method):
+    ledger = dict(cap=10**8, total=None, cap_certified=None, per_completed_evaluation={},
+                  fit="historical" if method!="P" else "not applicable", verification="separate",
+                  reason="No full primitive meter for setup, scalar rotations, selection or library internals.")
+    for name in ("forward","grid0","grid1","grid2"):
+        for trial in records(out,name):
+            n = trial["n"]
+            counts = dict(band_words_copied=3*n,
+                          spectral_bounds=dict(add=n+1, sub=n+1, comparisons=2*n))
+            if method=="T":
+                pocket_terms = (960+961)*5
+                radial_terms = 960*28
+                counts.update(gaussian_requests=radial_terms+pocket_terms,
+                              gaussian_dot_products=dict(mul=2*radial_terms+3*pocket_terms,
+                                                         add=2*(radial_terms+pocket_terms)),
+                              bank_bytes_decoded=385*8)
+            if method=="C":
+                cells = n//2
+                counts.update(av18pw_calls=cells, consts_calls=1,
+                              outer_scalar=dict(integer_add=2*cells, integer_sub=1, integer_mul=2+3*cells,
+                                   binary64_add=1+3*cells,
+                                   binary64_mul=4+5*cells, binary64_div=4+cells,
+                                   mixing_comparisons=cells))
+            ledger["per_completed_evaluation"][name+"/"+trial["trial"]] = counts
+    return ledger
 
 
 def main():
@@ -168,6 +215,8 @@ def main():
     except Exception as error:
         state["gaps"].append(str(error))
         traceback.print_exc()
+    if method!="M":
+        state["gas"] = partial_gas(out,method)
     write_new(out/"result.json",state)
     write_new(out/"manifest.json",{p.name:sha(p.read_bytes()) for p in out.iterdir()})
     return 0 if state["complete"] else 2

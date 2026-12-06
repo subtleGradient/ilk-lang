@@ -10,12 +10,14 @@ import unittest
 from unittest.mock import patch
 
 from av_interval import expression, generate
-from evidence import fallback, local
+from evidence import audited, fallback, local
 from grade import compare
 from fractions import Fraction as Q
 from mass import closure
 from stages import verifier
-from stages import prepare
+from audit_v2 import primary, qualification
+from sources import CASE
+from worker import partial_gas
 from worker import stage
 
 
@@ -85,21 +87,46 @@ class Gates(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"wrong source"):
             generate(b"wrong vintage")
         with patch("stages.shutil.which",return_value=None):
-            with self.assertRaisesRegex(ValueError,"missing gfortran"):
-                prepare(Path("."),"C")
             with self.assertRaisesRegex(ValueError,"missing C\\+\\+"):
                 verifier(Path("."),"T")
 
-    def test_real_drivers_tiny_synthetic(self):
-        try:
-            import scipy
-        except ImportError:
-            self.skipTest("no local SciPy")
-        from forward import solve
+    def test_incomplete_standalone_and_partial_cost(self):
         with tempfile.TemporaryDirectory() as td:
             out = Path(td)
-            r, raw = solve("P",out,n=10)
-            self.assertAlmostEqual(r["E_MeV"],-1.,places=12)
+            (out/"receipt.json").write_text('{"qualified":false}')
+            with self.assertRaisesRegex(ValueError,"missing host standalone"):
+                qualification(out,"tosh")
+            (out/"forward.stdout").write_text('{"n":1920,"trial":"cold"}\n{')
+            ledger = partial_gas(out,"T")
+            self.assertIsNone(ledger["total"])
+            self.assertEqual(list(ledger["per_completed_evaluation"]),["forward/cold"])
+            self.assertEqual(ledger["per_completed_evaluation"]["forward/cold"]["gaussian_requests"],36485)
+
+    def test_attestation_scopes(self):
+        from sources import sha
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td)
+            identity = b'{"primary":{"findings":[]}}\n'
+            (out/"identity.stdout").write_bytes(identity)
+            release = out/"release"
+            release.write_text("synthetic release")
+            audit = out/"audit"
+            row = dict(identity_sha256=sha(identity), method="T", strict_binary64=True, evidence="fixture")
+            with patch("evidence.resultdir",return_value=out):
+                for method in ("T","M"):
+                    row["method"] = method
+                    audit.write_text(json.dumps({h:row for h in ("cake","tosh")}))
+                    audited(out,release,audit,method)
+                    with self.assertRaisesRegex(ValueError,"scope mismatch"):
+                        audited(out,release,audit,"C")
+
+    def test_real_drivers_tiny_synthetic(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("strict_driver",CASE/"strict-forward/run.py")
+        driver = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(driver)
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td)
             if not shutil.which("c++"):
                 self.skipTest("no C++ compiler")
             # Probe actual development headers/linker before claiming coverage.
@@ -107,10 +134,15 @@ class Gates(unittest.TestCase):
                                    input="#include <mpfr.h>\nint main(){return 0;}",text=True,capture_output=True)
             if probe.returncode:
                 self.skipTest(probe.stderr)
+            primary(out,out)
+            band = driver.preflight(10)
+            energy = driver.lowest(driver.library(out/"primary.so"),band,10)
+            self.assertAlmostEqual(energy,-1.,places=10)
+            raw = bytes(band)
             verifier(out,"P")
             matrix = out/"band.bin"
             matrix.write_bytes(raw)
-            cmd = [out/"verify","P","10",matrix,r["E_hex"],"-","test"]
+            cmd = [out/"verify","P","10",matrix,energy.hex(),"-","test"]
             rows = [json.loads(s) for s in subprocess.check_output(cmd,text=True).splitlines()]
             self.assertEqual(rows[0]["ba"],0)
             self.assertEqual(rows[1]["counts"],[0,1])

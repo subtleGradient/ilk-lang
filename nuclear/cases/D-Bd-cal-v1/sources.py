@@ -17,6 +17,7 @@ AV_URL = "https://www.phy.anl.gov/theory/research/av18/av18pot.f"
 AV_SHA = "5afca12695a8899b58f88144b209ce0cacc624b58dc674d7579ecce9f2cc9675"
 REFS = ROOT / "nuclear/data/refs.toml"
 REF_SHA = "302d24d7a224632a65f36f6aae101e74edcfe883fd784f496d74c6a5da98fe23"
+BOOT_INPUTS = ("build.sh", "cake.sh", "tosh.sh", "abi.f90", "shim.c", "sanity.c", "audit.py")
 
 
 def sha(data):
@@ -58,8 +59,12 @@ def fetch_av(dest):
 
 
 def implementation():
-    files = sorted(p for p in CASE.iterdir() if p.suffix in {".py", ".sh", ".cpp", ".hpp", ".md"})
-    files.append(CASE/"header-bootstrap"/"build-cake.sh")
+    files = [CASE/name for name in (
+        "contract.md","registration-v2.md","sources.py","control.py","evidence.py","watch.py","worker.py",
+        "replay.sh","stages.py","audit_v2.py","forward.py","mass.py","av_interval.py","grade.py",
+        "interval.hpp","verify.cpp","header-bootstrap/build-cake.sh","strict-forward/build.sh",
+        "strict-forward/primary.cpp","strict-forward/run.py")]
+    files.extend(CASE/"fortran-bootstrap"/name for name in BOOT_INPUTS)
     files.extend([ROOT / "log/2026/12/2026-12-06-astrapair-gan-deuteron-pilot/FINAL.md",
                   ROOT / "nuclear/policy/score.py"])
     return {str(p.relative_to(ROOT)): sha(p.read_bytes()) for p in files}
