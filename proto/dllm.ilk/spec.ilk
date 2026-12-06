@@ -127,12 +127,11 @@
         top = -1 and conf = -1. bs = 0 lets every token see every other; bs > 0 is the block staircase
         (position p sees q when q // bs ≤ p // bs), for BD3LM
 \law    top, conf, zl, lse = the float64 oracle proto/dllm/ref/spec.py (logits_at, softmax_stats) at the masked
-        positions of golden/rows.jsonl
+        positions of golden/rows.jsonl. tol bounds |Δ top-1 logit|, |Δ logsumexp| and |Δ conf|; top must be the
+        oracle's top-1, except where the oracle's top-1 and top-2 logits are within tol and top is its top-2
 \ev     golden 8: rows.jsonl, L 32 to 1024, 1 to 64 masks (tail, middle, scattered) · tol abs 1e-3, rel 0
         golden-poisoned 8: the same rows, with the whole arena set to NaN before every call · tol abs 1e-3, rel 0
         pairs 12: every ordered pair of the rows with L ≤ 128 on one handle (the second checked) · tol abs 1e-3, rel 0
-        rule: tol bounds |Δ top-1 logit|, |Δ logsumexp| and |Δ conf| against the oracle; top must be the oracle's
-        top-1, except where the oracle's top-1 and top-2 logits are within tol and top is its top-2
 \bud    golden L128 ≤ 8000 ms · golden L512 ≤ 46000 ms
 \cap    calls the bound cells only · uses the arena made by dllm_open (sized for L ≤ 1024) · no syscalls, no
         allocation · one call at a time per handle; separate handles share nothing · reads no arena value it did
@@ -144,12 +143,12 @@
         current block and commits its k most confident choices (k from the README's schedule; ties to the
         lower position), all without returning to the caller. Runs steps s0 .. s1 - 1 of the schedule, so a
         caller can watch the canvas fill in, or resume from a given canvas; at[p] gets the step that committed p
-\law    x[P:L] = the oracle's tokens (proto/dllm/ref/spec.py generate) for golden/generations.jsonl
-\ev     golden 8: generations.jsonl, 128 new tokens, steps 128, block 64; exact tokens; a divergence is accepted
-        only at a step whose oracle conf_margin < 1e-4 (a different position) or logit_margin < 1e-3 (a
-        different token at the same position), and the rest must then match after a replay of the oracle's
-        trace from that step (at most 2 per generation) · tol abs 0, rel 0
-        golden-poisoned 1: prose-short (the oracle's closest tie), the arena NaN before every call · tol abs 0, rel 0
+\law    x[P:L] = the oracle's tokens (proto/dllm/ref/spec.py generate) for golden/generations.jsonl. Near-tie rule:
+        a divergence is accepted only at a step whose oracle conf_margin is below the \ev line's bound (the cell
+        committed another position) or whose logit_margin is (another token at the same position); the oracle's
+        trace is then replayed through that step and every later token must match, up to the \ev line's count
+\ev     golden 8: generations.jsonl, 128 new tokens, steps 128, block 64, exact tokens; near-tie rule: conf_margin < 1e-4, logit_margin < 1e-3, at most 2 replays · tol abs 0, rel 0
+        golden-poisoned 1: prose-short (the oracle's closest tie), run step by step with the arena NaN before every step; near-tie rule: conf_margin < 1e-4, logit_margin < 1e-3, at most 2 replays · tol abs 0, rel 0
 \cap    calls ilk_denoise only · its own state lives in the handle's arena after denoise's · no syscalls, no
         allocation · one call at a time per handle · returns -1 for a schedule the README rejects ((L - P) % bs,
         steps % blocks), -2 for bad ids, -3 for s0, s1 outside 0 ≤ s0 ≤ s1 ≤ steps
