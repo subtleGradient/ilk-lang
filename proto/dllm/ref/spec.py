@@ -309,6 +309,209 @@ def seeded_noise(seed: int):
     return noise
 
 
+# ---------------------------------------------------------------- BD3LM: block diffusion (staircase mask, K/V cache)
+#
+# Qwen3-0.6B-diffusion-bd3lm-v0.1 has the MDLM shapes and the same A2D modeling code; only the weights and the
+# decoding differ. The model README's sampler (batch 1, cfg 0), which this section is:
+#
+#   staircase_mask (README build_staircase_attention_mask): valid = id != <|endoftext|> (pad); position = number of
+#   valid tokens before it; block id = column // block_size (physical) or -1 for pads; row q reads column k iff
+#   block(k) <= block(q) and both are valid. Each block sees the blocks before it and itself.
+#
+#   generate: nb = ceil(max_new_tokens / bs), steps per block spb = ceil(steps / nb). Loop while generated <
+#   max_new_tokens: T0 = len(x); the next block fills the current physical block (cur = bs - T0 % bs, or bs), capped
+#   by what is left. The prefix x[:T0] is encoded ONCE with the staircase mask and its K/V kept (the cache). Append
+#   cur masks; the block's per-step counts are num_transfer_tokens(cur, spb) (zeros when spb > cur: such steps commit
+#   nothing and are skipped here, no forward pass, no noise). Each step encodes ONLY the block rows, at their
+#   positions, reading the cached prefix K/V plus the block itself (mask rows T0..T1 of the full staircase); then
+#   the MDLM step rule: x0 = argmax (or Gumbel), confidence, commit the k most confident still-masked positions
+#   (ties: lower position first). After each step, if any token of the block is <|im_end|> the generation stops
+#   (README: `finished |= ...; break`), leaving the block's remaining masks in the returned canvas.
+#
+# The prefix K/V is NOT the same as a staircase pass over the whole canvas when the prompt ends mid-block: then the
+# prompt's tail shares a block id with the new block, but its cached K/V were computed before the block existed, so
+# the tail never reads the block. cache="none" makes that explicit on the full canvas (rows < T0 lose columns >= T0).
+#
+# cache modes (all must give the same tokens; logits agree to float64 rounding):
+#   "readme"       re-encode the whole prefix at every block start, as the README does (O(T^2) per block);
+#   "incremental"  keep the K/V of complete physical blocks across blocks; at a block start only the rows from the
+#                  last complete block boundary to T0 are encoded (the finished block, plus a prompt tail that shares
+#                  its block), reading the cache. This is what the package's arena cache does;
+#   "none"         no cache: every step encodes the full canvas x[:T1] with the cut staircase above.
+
+BD3LM_BLOCK = 32
+
+
+def staircase_mask(ids, block_size: int, pad_id: int = PAD_ID):
+    """-> (allowed [T, T] bool, row q reads column k; position_ids [T]). The README's build_staircase_attention_mask."""
+    ids = np.asarray(ids, dtype=np.int64)
+    T = len(ids)
+    valid = ids != pad_id
+    pos = np.where(valid, np.cumsum(valid) - 1, 0).astype(np.int64)
+    blk = np.where(valid, np.arange(T) // block_size, -1)
+    allowed = (blk[None, :] <= blk[:, None]) & (blk[:, None] >= 0) & (blk[None, :] >= 0)
+    return allowed, pos
+
+
+def rope_at(positions):
+    """rope_tables at arbitrary positions (rope_at(range(L)) == rope_tables(L) bit for bit)."""
+    inv = THETA ** (-np.arange(0, HD, 2, dtype=np.float64) / HD)
+    ang = np.asarray(positions, dtype=np.float64)[:, None] * inv[None, :]
+    ang = np.concatenate([ang, ang], -1)
+    return np.cos(ang), np.sin(ang)
+
+
+def layer_forward_kv(x, W, cos, sin, allowed, past=None):
+    """One layer over n new rows that read `past` (k, v) [NKV, P, HD] (post-norm, post-RoPE) and themselves.
+    allowed [n, P + n]. A row that may read nothing (a pad query) gets attention output 0.
+    -> (x, (k, v) of the n new rows [NKV, n, HD]). With past None and allowed all True this is layer_forward."""
+    n = x.shape[0]
+    a = rms(x, W["input_layernorm.weight"])
+    q = (a @ W["self_attn.q_proj.weight"].T).reshape(n, NH, HD).transpose(1, 0, 2)
+    k = (a @ W["self_attn.k_proj.weight"].T).reshape(n, NKV, HD).transpose(1, 0, 2)
+    v = (a @ W["self_attn.v_proj.weight"].T).reshape(n, NKV, HD).transpose(1, 0, 2)
+    q = rope(rms(q, W["self_attn.q_norm.weight"]), cos, sin)
+    k = rope(rms(k, W["self_attn.k_norm.weight"]), cos, sin)
+    kn, vn = k, v
+    if past is not None:
+        k = np.concatenate([past[0], k], 1)
+        v = np.concatenate([past[1], v], 1)
+    k = np.repeat(k, NH // NKV, axis=0)
+    v = np.repeat(v, NH // NKV, axis=0)
+    s = q @ k.transpose(0, 2, 1) / np.sqrt(HD)          # [NH, n, P + n]
+    s = np.where(allowed[None], s, -np.inf)
+    m = s.max(-1, keepdims=True)
+    s -= np.where(np.isfinite(m), m, 0.0)
+    p = np.exp(s)
+    den = p.sum(-1, keepdims=True)
+    p /= np.where(den > 0, den, 1.0)
+    o = (p @ v).transpose(1, 0, 2).reshape(n, NH * HD)
+    x = x + o @ W["self_attn.o_proj.weight"].T
+    b = rms(x, W["post_attention_layernorm.weight"])
+    g = b @ W["mlp.gate_proj.weight"].T
+    u = b @ W["mlp.up_proj.weight"].T
+    x = x + ((g / (1.0 + np.exp(-g))) * u) @ W["mlp.down_proj.weight"].T
+    return x, (kn, vn)
+
+
+def encode_kv(w, ids, positions, allowed, past=None, taps=None):
+    """-> (final-normed h [n, D], per-layer (k, v) of these rows). past: per-layer (k, v) list or None."""
+    cos, sin = rope_at(positions)
+    x = w.embed_rows(np.asarray(ids, dtype=np.int64))
+    if taps is not None:
+        taps.append(x.copy())
+    kvs = []
+    for l in range(NL):
+        x, kv = layer_forward_kv(x, w.layer(l), cos, sin, allowed, None if past is None else past[l])
+        kvs.append(kv)
+        if taps is not None:
+            taps.append(x.copy())
+    return rms(x, w.get("model.norm.weight")), kvs
+
+
+def kv_cat(a, b):
+    return b if a is None else [(np.concatenate([ka, kb], 1), np.concatenate([va, vb], 1))
+                                for (ka, va), (kb, vb) in zip(a, b)]
+
+
+def kv_head(a, n):
+    return None if a is None or n == 0 else [(k[:, :n], v[:, :n]) for k, v in a]
+
+
+class BlockCache:
+    """The finished-block K/V cache of one generation (cache="incremental"): K/V rows [0, len) with `stable` rows
+    (a multiple of block_size) final; rows from `stable` on belong to a physical block that was still partial when
+    they were encoded, so they are re-encoded at the next block start."""
+
+    def __init__(self, block_size):
+        self.bs, self.kv, self.n, self.stable = block_size, None, 0, 0
+
+    def extend(self, w, x, T0, allowed, pos):
+        """Make the cache hold the prefix x[:T0]: encode rows [stable, T0) reading the stable rows."""
+        s = self.stable
+        if T0 > s:
+            _, new = encode_kv(w, x[s:T0], pos[s:T0], allowed[s:T0, :T0], kv_head(self.kv, s))
+            self.kv = kv_cat(kv_head(self.kv, s), new)
+        self.n, self.stable = T0, (T0 // self.bs) * self.bs
+        return self.kv
+
+
+def bd3lm_block_logits(w, x, T0, T1, rows, allowed, pos, cache_mode, past=None):
+    """Logits at canvas positions `rows` (all in [T0, T1)) for one step of the block [T0, T1); allowed/pos are the
+    staircase of x[:T1]. cache_mode "none" encodes x[:T1] with rows < T0 cut from columns >= T0; otherwise `past`
+    holds the prefix K/V."""
+    rows = np.asarray(rows, dtype=np.int64)
+    if cache_mode == "none":
+        A = allowed[:T1, :T1].copy()
+        A[:T0, T0:] = False
+        h, _ = encode_kv(w, x[:T1], pos[:T1], A)
+        return head(w, h[rows])
+    h, _ = encode_kv(w, x[T0:T1], pos[T0:T1], allowed[T0:T1, :T1], past)
+    return head(w, h[rows - T0])
+
+
+def bd3lm_generate(w, prompt, max_new_tokens=128, steps=128, block_size=BD3LM_BLOCK, temperature=0.0,
+                   remasking="low_confidence", noise=None, trace: list | None = None, cache="incremental",
+                   stop_at_eos=True) -> list:
+    """The README's BD3LM sampler for one prompt -> the canvas (prompt + generated; masks may remain after an early
+    <|im_end|> stop). noise and trace as in generate(); trace steps also carry the block bounds and cache size."""
+    import math
+    assert cache in ("incremental", "readme", "none"), cache
+    if temperature > 0 or remasking == "random":
+        assert noise is not None, "temperature > 0 or random remasking needs caller-supplied noise"
+    x = np.array([int(t) for t in prompt], dtype=np.int64)
+    spb = math.ceil(steps / math.ceil(max_new_tokens / block_size))
+    bc = BlockCache(block_size)
+    generated, step, b, done = 0, 0, 0, False
+    while generated < max_new_tokens and not done:
+        T0 = len(x)
+        cur = min(block_size - T0 % block_size, max_new_tokens - generated)
+        x = np.concatenate([x, np.full(cur, MASK_ID, dtype=np.int64)])
+        T1 = len(x)
+        allowed, pos = staircase_mask(x, block_size)       # rows < T0 equal the staircase of the prefix alone
+        if cache == "incremental":
+            past = bc.extend(w, x, T0, allowed, pos)
+        elif cache == "readme":
+            past = encode_kv(w, x[:T0], pos[:T0], allowed[:T0, :T0])[1] if T0 else None
+        else:
+            past = None
+        for i, k in enumerate(num_transfer_tokens(cur, spb)):
+            mpos = T0 + np.flatnonzero(x[T0:T1] == MASK_ID)
+            k = min(k, len(mpos))
+            if k == 0:
+                continue
+            lg = bd3lm_block_logits(w, x, T0, T1, mpos, allowed, pos, cache, past)
+            top, conf, lse = softmax_stats(lg)
+            if temperature > 0:
+                x0 = np.argmax(np.exp(lg) / (-np.log(noise(step, len(mpos)))) ** temperature, -1)
+            else:
+                x0 = top
+            if remasking == "low_confidence":
+                c = np.exp(lg[np.arange(len(mpos)), x0] - lse)
+            elif remasking == "random":
+                c = np.asarray(noise(("random", step), len(mpos)))
+            else:
+                raise NotImplementedError(remasking)
+            order = np.argsort(-c, kind="stable")
+            sel = order[:k]
+            x[mpos[sel]] = x0[sel]
+            if trace is not None:
+                srt = np.sort(lg, -1)[:, -2:]
+                trace.append({
+                    "step": step, "block": b, "block_lo": int(T0), "block_hi": int(T1), "k": k, "masked": len(mpos),
+                    "positions": mpos[sel].tolist(), "tokens": x0[sel].tolist(), "conf": c[sel].tolist(),
+                    "conf_margin": float(c[order[k - 1]] - c[order[k]]) if k < len(mpos) else None,
+                    "logit_margin": (srt[sel, 1] - srt[sel, 0]).tolist(),
+                })
+            step += 1
+            if stop_at_eos and (x[T0:T1] == EOS_ID).any():
+                done = True
+                break
+        generated += cur
+        b += 1
+    return x.tolist()
+
+
 # ---------------------------------------------------------------- tokenizer and prompts
 
 def tokenizer(model_dir=None):
@@ -363,7 +566,8 @@ def export(out: Path, w: Weights | None = None):
                 [g("mlp.gate_proj.weight").T, g("mlp.up_proj.weight").T], 1), "[D, 3072 gate | 3072 up]")
             put(f"layers.{l}.mlp.Wo.weight", g("mlp.down_proj.weight").T, "[3072, D]")
         put("final_norm.weight", w.f32("model.norm.weight"))
-    lines = [f"# dllm-hub Qwen3-0.6B MDLM weights as one f32 blob ({out.name}); bf16 upcast exactly. Offsets are in",
+    kind = "BD3LM" if "bd3lm" in w.path.parent.name else "MDLM"
+    lines = [f"# dllm-hub Qwen3-0.6B {kind} weights as one f32 blob ({out.name}); bf16 upcast exactly. Offsets are in",
              "# floats, each aligned to 32. Matrices are (in, out), row-major. Written by proto/dllm/ref/spec.py --export.",
              f"floats = {off}", f"bytes = {off * 4}", f"source = \"{w.path.parent.name}/model.safetensors\"",
              "", "[config]",
