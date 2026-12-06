@@ -1,0 +1,73 @@
+# Dev hosts: remote first, gold last (SOP)
+
+`gold` (M1 Air, 16 GB) is the machine the user is sitting at. When agents saturate its CPU or GPU, the desktop
+lags enough that the user may reboot mid-check. So do heavy work elsewhere, and come to gold only for what has to
+run there.
+
+## Which host for what
+
+| host | ssh | use it for |
+|---|---|---|
+| `tosh` | `ssh tosh`: i7-7700K + GTX 1080, 32 GB, Linux | the default for development, builds, long sweeps, model runs, CUDA/Vulkan, x86_64 evidence |
+| `cake` | `ssh lila@cake`: M4 mini, macOS, Nix | aarch64 and AMX logic, Metal and Core ML/ANE, darwin-arm64 evidence |
+| `gold` | local | only the final gold-specific work, once the basics pass elsewhere: agx and aarch64_amx/Linux evidence, `build` for gold's folders, and demos meant for this desk |
+
+Evidence counts only on the platform that produced it. A PASS on cake or tosh says nothing about gold, so gold
+still needs its own run at the end. That run should be a short confirmation, not where the debugging happens.
+
+## Remote runs: `tools/ilk-remote`
+
+```sh
+tools/ilk-remote tosh -- ilk check proto/mayaz.ilk --col colscale      # sync, run, fetch the ledger, ilk merge
+tools/ilk-remote cake --rm -- ilk check proto/mayaz.ilk --col colscale # ...and remove the lane dir afterwards
+tools/ilk-remote --fetch proto/mayaz.ilk/bin/ tosh -- ilk build proto/mayaz.ilk   # bring published binaries back too
+tools/ilk-remote ls tosh                                                # lane dirs, sizes, live runs
+tools/ilk-remote clean tosh [LANE|--all]                                # remove lane dirs
+```
+
+- **Sync.** The script rsyncs the worktree as it is, including uncommitted and untracked files. It skips what
+  `.gitignore` ignores, `.git`, and venvs. Each lane gets its own directory, `~/ilk-lanes/<branch>`. The host's
+  `proto/build/` survives between runs, so rebuilds there are incremental.
+- **Run.** The command runs from the lane root under `nice 5`, with `ilk` on PATH. On Linux, `ilk` uses a shared
+  venv, `~/ilk-lanes/.venv-ref`, which is created on the host's first run. On macOS, `ilk` is the lane's own flake,
+  built with Nix, and Core ML finds an existing `.venv-coreml`. Before the command starts, the script prints the
+  host's load, GPU use, and other live lane runs.
+- **Evidence.** The script fetches the host's `proto/ledger.json` and runs `ilk merge` on it. Only that host's
+  platforms come over, and only when they are newer. Commit the merged ledger as you would any check result.
+- **Cleanup.** Pass `--rm` for a one-off run. Otherwise keep the lane dir while the lane is active, and run
+  `clean` when the lane merges. A lane dir is about 105 MB plus its build.
+- **Host offline (exit 75) or busy.** If the script reports a load above the host's CPU count or a busy GPU, use the
+  other host when the work allows, or run smaller pieces (`--col`). Do not move heavy work to gold because a host is
+  down. Wait, or note it in the task.
+
+## Heavy work on gold: `tools/gold-slot`
+
+Every model process and every CPU- or GPU-heavy check or build on gold runs through the wrapper:
+
+```sh
+GOLD_SLOT_ETA="~10 min" tools/gold-slot python3 ilk/ilk.py check proto/dllm.ilk ...
+GOLD_SLOT_GPU=1 GOLD_SLOT_ETA="~2 min" tools/gold-slot ...   # GPU-heavy (agx, vulkan): also takes the one GPU slot
+```
+
+- **Limits.** At most 2 heavy or model processes at a time, since each dllm model needs 2 to 4 GB of the 16 GB. At
+  most 1 GPU-heavy job at a time. Jobs wait for a free slot.
+- **Warning the user.** While a job holds a slot, a desktop notice stays up. It names the job, the slot, and its
+  ETA, and says that the desktop may lag. When the job ends, a short notice replaces it with the duration and exit
+  code. The wrapper does not change any system configuration.
+- **Politeness.** The job runs under `nice 10` and `ionice` best-effort 7, in a transient `systemd-run --user`
+  scope with `CPUWeight=20`. Desktop apps run at weight 100, so they win the CPU.
+- **GPU.** Neither the wrapper nor the kernel can throttle the GPU. Keep gold GPU runs short and focused, such as
+  `--col` checks and the final evidence pass. Run exhaustive GPU sweeps and benchmarks on tosh or cake. If a gold
+  GPU job is expected to take more than about 10 minutes while the user is active, ask first in the day's
+  `.tasks/blocked-by-user/needs-attention-*.md`.
+- **Interim copy.** `/tmp/claude-1000/gold-slot.sh` was the interim copy. The repo wrapper has the same CLI and
+  uses the same lock files, so jobs under either wrapper count against the same slots.
+
+## Options considered for the warning
+
+- **Desktop notices** come from the wrapper and are chosen. Nothing needs to be installed, and the notice stays up
+  while the job runs.
+- **A status-bar widget** (an Omarchy shell plugin) would show live agent load. It is user config under
+  `~/.config/omarchy/plugins`, so it is proposed in needs-attention and not installed.
+- **System-wide cgroup or GPU limits** and **quiet hours** need system configuration or the user's schedule, so
+  they are not used. The per-job user scope gives most of the benefit without them.
