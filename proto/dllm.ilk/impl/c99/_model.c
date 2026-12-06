@@ -69,6 +69,7 @@ static void pack(float *dst, const float *src, long K, long N, long ncs, float c
 
 void dllm_close(dllm_model *m) {
   if (!m) return;
+  dllm_pool_stop(m);
   if (m->map) munmap(m->map, m->map_bytes);
   free(m->packed); free(m->ws); free(m->rope_cos); free(m);
 }
@@ -173,6 +174,7 @@ dllm_model *dllm_open(const char *path) {
       m->rope_sin[p * h2 + j] = (float)sin(ang);
     }
   }
+  dllm_pool_start(m);                     /* before the arena: its size depends on the thread count */
   /* the arena: denoise's layout at the longest row, then generate's state (top and conf of one block) */
   m->gen_off = dllm_layout(m, DLLM_MAXL).end;
   m->ws_floats = m->gen_off + 2 * (size_t)DLLM_MAXL + 64;
