@@ -1,0 +1,64 @@
+# MayaZ-17M weights as one f32 blob (weights.f32); offsets are in floats. Matrices are (in, out), row-major.
+floats = 17684480
+
+[tensors]
+"encoder.embeddings.tok_embeddings.weight" = { offset = 0, shape = [50368, 256] }
+"encoder.embeddings.norm.weight" = { offset = 12894208, shape = [256] }
+"encoder.layers.0.attn.Wqkv.weight" = { offset = 12894464, shape = [256, 768] }
+"encoder.layers.0.attn.Wo.weight" = { offset = 13091072, shape = [256, 256] }
+"encoder.layers.0.mlp_norm.weight" = { offset = 13156608, shape = [256] }
+"encoder.layers.0.mlp.Wi.weight" = { offset = 13156864, shape = [256, 768] }
+"encoder.layers.0.mlp.Wo.weight" = { offset = 13353472, shape = [384, 256] }
+"encoder.layers.1.attn_norm.weight" = { offset = 13451776, shape = [256] }
+"encoder.layers.1.attn.Wqkv.weight" = { offset = 13452032, shape = [256, 768] }
+"encoder.layers.1.attn.Wo.weight" = { offset = 13648640, shape = [256, 256] }
+"encoder.layers.1.mlp_norm.weight" = { offset = 13714176, shape = [256] }
+"encoder.layers.1.mlp.Wi.weight" = { offset = 13714432, shape = [256, 768] }
+"encoder.layers.1.mlp.Wo.weight" = { offset = 13911040, shape = [384, 256] }
+"encoder.layers.2.attn_norm.weight" = { offset = 14009344, shape = [256] }
+"encoder.layers.2.attn.Wqkv.weight" = { offset = 14009600, shape = [256, 768] }
+"encoder.layers.2.attn.Wo.weight" = { offset = 14206208, shape = [256, 256] }
+"encoder.layers.2.mlp_norm.weight" = { offset = 14271744, shape = [256] }
+"encoder.layers.2.mlp.Wi.weight" = { offset = 14272000, shape = [256, 768] }
+"encoder.layers.2.mlp.Wo.weight" = { offset = 14468608, shape = [384, 256] }
+"encoder.layers.3.attn_norm.weight" = { offset = 14566912, shape = [256] }
+"encoder.layers.3.attn.Wqkv.weight" = { offset = 14567168, shape = [256, 768] }
+"encoder.layers.3.attn.Wo.weight" = { offset = 14763776, shape = [256, 256] }
+"encoder.layers.3.mlp_norm.weight" = { offset = 14829312, shape = [256] }
+"encoder.layers.3.mlp.Wi.weight" = { offset = 14829568, shape = [256, 768] }
+"encoder.layers.3.mlp.Wo.weight" = { offset = 15026176, shape = [384, 256] }
+"encoder.layers.4.attn_norm.weight" = { offset = 15124480, shape = [256] }
+"encoder.layers.4.attn.Wqkv.weight" = { offset = 15124736, shape = [256, 768] }
+"encoder.layers.4.attn.Wo.weight" = { offset = 15321344, shape = [256, 256] }
+"encoder.layers.4.mlp_norm.weight" = { offset = 15386880, shape = [256] }
+"encoder.layers.4.mlp.Wi.weight" = { offset = 15387136, shape = [256, 768] }
+"encoder.layers.4.mlp.Wo.weight" = { offset = 15583744, shape = [384, 256] }
+"encoder.layers.5.attn_norm.weight" = { offset = 15682048, shape = [256] }
+"encoder.layers.5.attn.Wqkv.weight" = { offset = 15682304, shape = [256, 768] }
+"encoder.layers.5.attn.Wo.weight" = { offset = 15878912, shape = [256, 256] }
+"encoder.layers.5.mlp_norm.weight" = { offset = 15944448, shape = [256] }
+"encoder.layers.5.mlp.Wi.weight" = { offset = 15944704, shape = [256, 768] }
+"encoder.layers.5.mlp.Wo.weight" = { offset = 16141312, shape = [384, 256] }
+"encoder.layers.6.attn_norm.weight" = { offset = 16239616, shape = [256] }
+"encoder.layers.6.attn.Wqkv.weight" = { offset = 16239872, shape = [256, 768] }
+"encoder.layers.6.attn.Wo.weight" = { offset = 16436480, shape = [256, 256] }
+"encoder.layers.6.mlp_norm.weight" = { offset = 16502016, shape = [256] }
+"encoder.layers.6.mlp.Wi.weight" = { offset = 16502272, shape = [256, 768] }
+"encoder.layers.6.mlp.Wo.weight" = { offset = 16698880, shape = [384, 256] }
+"encoder.final_norm.weight" = { offset = 16797184, shape = [256] }
+"head_layer.attn_norm.weight" = { offset = 16797440, shape = [256] }
+"head_layer.attn.Wqkv.weight" = { offset = 16797696, shape = [256, 768] }
+"head_layer.attn.Wo.weight" = { offset = 16994304, shape = [256, 256] }
+"head_layer.mlp_norm.weight" = { offset = 17059840, shape = [256] }
+"head_layer.mlp.Wi.weight" = { offset = 17060096, shape = [256, 768] }
+"head_layer.mlp.Wo.weight" = { offset = 17256704, shape = [384, 256] }
+"head_norm.weight" = { offset = 17355008, shape = [256] }
+"head_norm.bias" = { offset = 17355264, shape = [256] }
+"proj_q.weight" = { offset = 17355520, shape = [512, 256] }
+"proj_q.bias" = { offset = 17486592, shape = [256] }
+"norm_q.weight" = { offset = 17486848, shape = [256] }
+"norm_q.bias" = { offset = 17487104, shape = [256] }
+"proj_v.weight" = { offset = 17487360, shape = [512, 256] }
+"proj_v.bias" = { offset = 17618432, shape = [256] }
+"norm_v.weight" = { offset = 17618688, shape = [256] }
+"bilinear.weight" = { offset = 17618944, shape = [256, 256] }

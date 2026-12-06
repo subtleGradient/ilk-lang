@@ -1,0 +1,52 @@
+synthetic/004: 23 tokens, 2 options · decide 801.4 µs per call (in C)
+   gemm         t8103   107 calls     486.5 µs   60.7%
+   geglu        t8103     8 calls     180.0 µs   22.5%
+   ln           t8103    19 calls      52.5 µs    6.5%
+   softmax      t8103    32 calls      21.5 µs    2.7%
+   embed        c99       1 calls      18.7 µs    2.3%
+   rope         t8103     8 calls      18.1 µs    2.3%
+   colscale     t8103    32 calls       8.3 µs    1.0%
+   pool         c99       1 calls       5.5 µs    0.7%
+   rope_gather  c99       1 calls       0.7 µs    0.1%
+   bilin        c99       1 calls       0.7 µs    0.1%
+   bias         t8103     1 calls       0.6 µs    0.1%
+   (driver)                             8.2 µs    1.0%
+synthetic/012: 71 tokens, 5 options · decide 1897.9 µs per call (in C)
+   gemm         t8103   107 calls    1068.1 µs   56.3%
+   geglu        t8103     8 calls     441.1 µs   23.2%
+   softmax      t8103    32 calls     127.2 µs    6.7%
+   ln           t8103    19 calls     118.8 µs    6.3%
+   embed        c99       1 calls      55.8 µs    2.9%
+   rope         t8103     8 calls      44.2 µs    2.3%
+   colscale     t8103    32 calls      20.8 µs    1.1%
+   pool         c99       1 calls       5.3 µs    0.3%
+   bias         t8103     1 calls       2.7 µs    0.1%
+   rope_gather  c99       1 calls       1.8 µs    0.1%
+   bilin        c99       1 calls       1.4 µs    0.1%
+   (driver)                            10.7 µs    0.6%
+synthetic/018: 272 tokens, 64 options · decide 6395.2 µs per call (in C)
+   gemm         t8103   107 calls    2861.7 µs   44.7%
+   geglu        t8103     8 calls    1380.6 µs   21.6%
+   softmax      t8103    32 calls    1305.3 µs   20.4%
+   ln           t8103    19 calls     383.8 µs    6.0%
+   embed        c99       1 calls     187.1 µs    2.9%
+   rope         t8103     8 calls     142.2 µs    2.2%
+   colscale     t8103    32 calls      61.2 µs    1.0%
+   bias         t8103     1 calls      27.5 µs    0.4%
+   pool         c99       1 calls      15.6 µs    0.2%
+   bilin        c99       1 calls      14.9 µs    0.2%
+   rope_gather  c99       1 calls       4.8 µs    0.1%
+   (driver)                            10.5 µs    0.2%
+synthetic/020: 565 tokens, 6 options · decide 18083.7 µs per call (in C)
+   gemm         t8103   107 calls    6980.5 µs   38.6%
+   softmax      t8103    32 calls    6347.1 µs   35.1%
+   geglu        t8103     8 calls    2919.3 µs   16.1%
+   ln           t8103    19 calls     848.2 µs    4.7%
+   embed        c99       1 calls     390.6 µs    2.2%
+   rope         t8103     8 calls     316.8 µs    1.8%
+   bias         t8103     1 calls     131.5 µs    0.7%
+   colscale     t8103    32 calls     116.9 µs    0.6%
+   rope_gather  c99       1 calls      14.6 µs    0.1%
+   pool         c99       1 calls       5.8 µs    0.0%
+   bilin        c99       1 calls       1.5 µs    0.0%
+   (driver)                            11.0 µs    0.1%

@@ -1,0 +1,3 @@
+# mayaz_open: 22.7 ms (read 70.7 MB f32, pack panels, tables, arena)
+# synthetic/012 (71 tokens): idle system power 1.54 W, loaded 8.68 W, 8361 decisions in 15.0 s
+# energy above idle: 12.8 mJ per decision (78.1 decisions per joule above idle)

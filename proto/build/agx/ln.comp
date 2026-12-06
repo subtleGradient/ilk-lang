@@ -1,0 +1,82 @@
+#version 450
+#extension GL_EXT_buffer_reference : require
+#extension GL_EXT_shader_explicit_arithmetic_types_int64 : require
+#extension GL_KHR_cooperative_matrix : enable
+#extension GL_KHR_memory_scope_semantics : enable
+#extension GL_KHR_shader_subgroup_basic : enable
+layout(local_size_x = 32, local_size_y = 8, local_size_z = 1) in;
+layout(buffer_reference, std430, buffer_reference_align = 4) buffer F32 { float v[]; };
+layout(buffer_reference, std430, buffer_reference_align = 4) readonly buffer RF32 { float v[]; };
+layout(buffer_reference, std430, buffer_reference_align = 4) buffer I32 { int v[]; };
+layout(buffer_reference, std430, buffer_reference_align = 4) readonly buffer RI32 { int v[]; };
+layout(buffer_reference, std430, buffer_reference_align = 16) readonly buffer RV4 { vec4 v; };
+layout(push_constant) uniform PC {
+  F32 y_;
+  RF32 x_;
+  RF32 g_;
+  RF32 b_;
+  int L_;
+  int ld_;
+  int has_b_;
+} pc;
+// GLSL helpers for the agx tier: the same Cephes exp and Numerical Recipes erfc as the t8103 macros.
+float exp_neg(float x) {
+  x = max(x, -87.33654);
+  float n = floor(x * 1.44269504088896341 + 0.5);
+  float r = x - n * 0.693359375;
+  r = r - n * -2.12194440e-4;
+  float p = 1.9875691500e-4;
+  p = p * r + 1.3981999507e-3;
+  p = p * r + 8.3334519073e-3;
+  p = p * r + 4.1665795894e-2;
+  p = p * r + 1.6666665459e-1;
+  p = p * r + 5.0000001201e-1;
+  return (p * r * r + r + 1.0) * uintBitsToFloat(uint(int(n) + 127) << 23);
+}
+float gelu_erfc(float a) {
+  float z = abs(a) * 0.70710678118654752;
+  float t = 1.0 / (1.0 + 0.5 * z);
+  float p = 0.17087277;
+  p = p * t - 0.82215223; p = p * t + 1.48851587; p = p * t - 1.13520398; p = p * t + 0.27886807;
+  p = p * t - 0.18628806; p = p * t + 0.09678418; p = p * t + 0.37409196; p = p * t + 1.00002368;
+  p = p * t - 1.26551223;
+  float e = t * exp_neg(p - z * z);
+  return (0.5 * a) * (a < 0.0 ? e : 2.0 - e);
+}
+// 32 columns x 8 row slices of 32: partial sums meet in shared memory in a fixed order (deterministic)
+shared float red[2][8][32];
+shared float st[3][32];
+
+void main() {
+
+const int cx = int(gl_LocalInvocationID.x), ry = int(gl_LocalInvocationID.y);
+const int l = int(gl_WorkGroupID.x) * 32 + cx;
+const bool on = l < pc.L_;
+float s = 0.0;
+if (on) for (int k = ry * 32; k < ry * 32 + 32; k++) s += pc.x_.v[k * pc.ld_ + l];
+red[0][ry][cx] = s;
+barrier();
+if (ry == 0) { float t = 0.0; for (int q = 0; q < 8; q++) t += red[0][q][cx]; st[0][cx] = t * (1.0 / 256.0); }
+barrier();
+const float m = st[0][cx];
+float c = 0.0, q2 = 0.0;
+if (on) for (int k = ry * 32; k < ry * 32 + 32; k++) { const float d = pc.x_.v[k * pc.ld_ + l] - m; c += d; q2 += d * d; }
+red[0][ry][cx] = c;
+red[1][ry][cx] = q2;
+barrier();
+if (ry == 0) {
+  float tc = 0.0, tq = 0.0;
+  for (int q = 0; q < 8; q++) { tc += red[0][q][cx]; tq += red[1][q][cx]; }
+  tc *= 1.0 / 256.0;
+  st[1][cx] = tc;
+  st[2][cx] = 1.0 / sqrt(tq * (1.0 / 256.0) - tc * tc + 1e-5);
+}
+barrier();
+if (!on) return;
+const float cc = st[1][cx], r = st[2][cx];
+for (int k = ry * 32; k < ry * 32 + 32; k++) {
+  float v = ((pc.x_.v[k * pc.ld_ + l] - m) - cc) * r * pc.g_.v[k];
+  if (pc.has_b_ != 0) v += pc.b_.v[k];
+  pc.y_.v[k * pc.ld_ + l] = v;
+}
+}

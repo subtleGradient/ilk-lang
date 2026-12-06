@@ -1,0 +1,23 @@
+column       workload                          t8103        c99   budget
+gemm         I=96 J=768 K=256 lp=0 lq=1        30.3µ   10601.6µ   
+gemm         I=576 J=768 K=256 lp=0 lq=1      169.7µ   58849.2µ   
+gemm         I=576 J=576 K=64 lp=0 lq=0        44.3µ   11099.8µ   
+ln           L=96                               8.8µ      36.6µ   
+ln           L=576                             51.6µ     207.0µ   
+rope         L=96                               6.0µ      22.7µ   
+rope         L=576                             36.3µ     123.9µ   
+softmax      M=96 L=96                          5.0µ      30.4µ   
+softmax      M=576 L=576                      195.7µ    1112.6µ   
+colscale     R=64 L=96                          0.8µ       2.8µ   
+colscale     R=64 L=576                         4.2µ      15.5µ   
+geglu        L=96                              60.8µ     225.9µ   
+geglu        L=576                            362.9µ    1373.2µ   
+embed        L=96 V=50368                          —      63.0µ   
+embed        L=576 V=50368                         —     375.8µ   
+rope_gather  L=96                                  —       1.9µ   
+rope_gather  L=576                                 —      14.4µ   
+bias         L=96 Lq=96 ld=96                   3.9µ      12.0µ   
+bias         L=576 Lq=576 ld=576              167.7µ     586.4µ   
+decide       synthetic/004 (23 tok)       bound build (via ctypes)   ≤ 1000 µs ok  (bound 821.5µ)
+decide       synthetic/012 (71 tok)       bound build (via ctypes)   ≤ 2500 µs ok  (bound 1844.0µ)
+decide       synthetic/020 (565 tok)      bound build (via ctypes)   ≤ 25000 µs ok  (bound 18058.0µ)

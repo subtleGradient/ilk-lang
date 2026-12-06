@@ -1,0 +1,4 @@
+# mayaz_open: 24.7 ms (read 70.7 MB f32, pack panels, tables, arena)
+# engine cpu: one P-core, NEON + AMX
+# synthetic/012 (71 tokens), 10 s per run
+cpu alone   543.4 decisions/s · gpu alone   318.4 · together: cpu   535.0 + gpu   331.6 =   866.6 decisions/s

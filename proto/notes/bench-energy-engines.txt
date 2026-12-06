@@ -1,0 +1,12 @@
+== synthetic/020 cpu
+# synthetic/020 (565 tokens): idle system power 9.23 W, loaded 15.79 W, 644 decisions in 12.0 s
+# energy above idle: 122.4 mJ per decision (8.2 decisions per joule above idle)
+== synthetic/020 agx
+# synthetic/020 (565 tokens): idle system power 10.45 W, loaded 18.62 W, 844 decisions in 12.0 s
+# energy above idle: 116.1 mJ per decision (8.6 decisions per joule above idle)
+== synthetic/012 cpu
+# synthetic/012 (71 tokens): idle system power 11.13 W, loaded 16.19 W, 6532 decisions in 12.0 s
+# energy above idle: 9.3 mJ per decision (107.7 decisions per joule above idle)
+== synthetic/012 agx
+# synthetic/012 (71 tokens): idle system power 10.42 W, loaded 14.73 W, 3806 decisions in 12.0 s
+# energy above idle: 13.6 mJ per decision (73.5 decisions per joule above idle)

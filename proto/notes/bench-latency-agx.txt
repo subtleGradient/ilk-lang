@@ -1,0 +1,26 @@
+# mayaz_open: 32.9 ms (read 70.7 MB f32, pack panels, tables, arena)
+# engine agx: Apple G13 via the Asahi Vulkan driver; mayaz_agx_open 20.1 ms (device, weights into unified memory)
+item               L   K median µs    min µs    p90 µs  max|dlogit|   gpu µs
+synthetic/000    149   4     4495.4     4255.0     4728.8     1.43e-06       0.0
+synthetic/001     84   4     3193.8     3036.9     3479.6     1.67e-06       0.0
+synthetic/002     81   2     3173.5     3074.1     3481.5     4.77e-07       0.0
+synthetic/003    153   5     4486.2     4344.6     4810.5     1.55e-06       0.0
+synthetic/004     23   2     2174.9     2001.3     2457.1     2.15e-06       0.0
+synthetic/005     30   3     2217.2     1999.4     2477.1     1.28e-06       0.0
+synthetic/006     34   2     2497.9     2392.6     2670.3     4.77e-06       0.0
+synthetic/007     62  12     2522.7     2442.7     2746.1     5.60e-06       0.0
+synthetic/008    146  27     4563.8     4350.4     4791.3     8.11e-06       0.0
+synthetic/009     30   2     2145.8     1951.7     2313.7     1.43e-06       0.0
+synthetic/010     54   4     2538.5     2359.8     2822.3     5.48e-06       0.0
+synthetic/011     93   3     3195.7     3049.3     3442.5     5.01e-06       0.0
+synthetic/012     71   5     3107.2     2997.3     3387.8     5.48e-06       0.0
+synthetic/013     64   2     2427.3     2186.0     2672.6     2.62e-06       0.0
+synthetic/014     36   2     2468.9     2329.7     2698.2     7.15e-07       0.0
+synthetic/015     48   2     2477.8     2368.0     2659.2     9.54e-07       0.0
+synthetic/016    121   2     3540.4     3398.3     3778.0     1.55e-06       0.0
+synthetic/017    164  33     4879.6     4653.7     5113.7     3.58e-06       0.0
+synthetic/018    272  64     7487.6     7333.9     7695.8     3.34e-06       0.0
+synthetic/019     66  13     3057.7     2964.2     3299.2     2.50e-06       0.0
+synthetic/020    565   6    14133.0    13999.6    14341.4     3.34e-06       0.0
+synthetic/021     42   3     2458.7     2330.2     2694.5     1.67e-06       0.0
+# worst |dlogit| over all items: 8.11e-06

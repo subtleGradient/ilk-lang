@@ -1,0 +1,773 @@
+   2 Unsqueeze            in=['segment_ids', '/Constant_1_output_0=[2]'] out=['/Unsqueeze_output_0'] 
+   4 Unsqueeze            in=['segment_ids', '/Constant_2_output_0=[1]'] out=['/Unsqueeze_1_output_0'] 
+   6 GreaterOrEqual       in=['/Unsqueeze_output_0', '/Constant_3_output_0=0'] out=['/GreaterOrEqual_output_0'] 
+   8 GreaterOrEqual       in=['/Unsqueeze_1_output_0', '/Constant_4_output_0=0'] out=['/GreaterOrEqual_1_output_0'] 
+   9 And                  in=['/GreaterOrEqual_output_0', '/GreaterOrEqual_1_output_0'] out=['/And_output_0'] 
+  11 Equal                in=['/Unsqueeze_output_0', '/Constant_5_output_0=0'] out=['/Equal_output_0'] 
+  13 Equal                in=['/Unsqueeze_1_output_0', '/Constant_6_output_0=0'] out=['/Equal_1_output_0'] 
+  14 Or                   in=['/Equal_output_0', '/Equal_1_output_0'] out=['/Or_output_0'] 
+  15 Equal                in=['/Unsqueeze_output_0', '/Unsqueeze_1_output_0'] out=['/Equal_2_output_0'] 
+  16 Or                   in=['/Or_output_0', '/Equal_2_output_0'] out=['/Or_1_output_0'] 
+  17 And                  in=['/And_output_0', '/Or_1_output_0'] out=['/And_1_output_0'] 
+  18 Shape                in=['segment_ids'] out=['/Shape_output_0'] 
+  20 Gather               in=['/Shape_output_0', '/Constant_7_output_0=1'] out=['/Gather_output_0'] {'axis': 0}
+  21 Cast                 in=['/Gather_output_0'] out=['/Cast_output_0'] {'to': 7}
+  24 Range                in=['/Constant_8_output_0=0', '/Cast_output_0', '/Constant_9_output_0=1'] out=['/Range_output_0'] 
+  26 Unsqueeze            in=['/Range_output_0', '/Constant_10_output_0=[1]'] out=['/Unsqueeze_2_output_0'] 
+  28 Unsqueeze            in=['/Range_output_0', '/Constant_11_output_0=[0]'] out=['/Unsqueeze_3_output_0'] 
+  29 Equal                in=['/Unsqueeze_2_output_0', '/Unsqueeze_3_output_0'] out=['/Equal_3_output_0'] 
+  31 Unsqueeze            in=['/Equal_3_output_0', '/Constant_12_output_0=[0]'] out=['/Unsqueeze_4_output_0'] 
+  32 Or                   in=['/And_1_output_0', '/Unsqueeze_4_output_0'] out=['/Or_2_output_0'] 
+  34 Unsqueeze            in=['position_ids', '/Constant_13_output_0=[2]'] out=['/Unsqueeze_5_output_0'] 
+  36 Unsqueeze            in=['position_ids', '/Constant_14_output_0=[1]'] out=['/Unsqueeze_6_output_0'] 
+  37 Sub                  in=['/Unsqueeze_5_output_0', '/Unsqueeze_6_output_0'] out=['/Sub_output_0'] 
+  38 Abs                  in=['/Sub_output_0'] out=['/Abs_output_0'] 
+  40 LessOrEqual          in=['/Abs_output_0', '/Constant_15_output_0=64'] out=['/LessOrEqual_output_0'] 
+  42 Unsqueeze            in=['/Or_2_output_0', '/Constant_16_output_0=[1]'] out=['/Unsqueeze_7_output_0'] 
+  43 Or                   in=['/LessOrEqual_output_0', '/Unsqueeze_4_output_0'] out=['/Or_3_output_0'] 
+  44 And                  in=['/Or_2_output_0', '/Or_3_output_0'] out=['/And_2_output_0'] 
+  46 Unsqueeze            in=['/And_2_output_0', '/Constant_17_output_0=[1]'] out=['/Unsqueeze_8_output_0'] 
+  47 Gather               in=['encoder.embeddings.tok_embeddings.weight', 'input_ids'] out=['/encoder/embeddings/tok_embeddings/Gather_output_0'] 
+  49 LayerNormalization   in=['/encoder/embeddings/tok_embeddings/Gather_output_0', 'encoder.embeddings.norm.weight', '/encoder/embeddings/norm/Constant_output_0=<(256,) float32>'] out=['/encoder/embeddings/norm/LayerNormalization_output_0'] {'axis': -1, 'epsilon': 9.999999747378752e-06}
+  51 Unsqueeze            in=['position_ids', '/encoder/Constant_output_0=[2]'] out=['/encoder/Unsqueeze_output_0'] 
+  52 Cast                 in=['/encoder/Unsqueeze_output_0'] out=['/encoder/Cast_output_0'] {'to': 1}
+  54 Mul                  in=['/encoder/Cast_output_0', '/encoder/Constant_1_output_0=<(32,) float32>'] out=['/encoder/Mul_output_0'] 
+  55 Concat               in=['/encoder/Mul_output_0', '/encoder/Mul_output_0'] out=['/encoder/Concat_output_0'] {'axis': -1}
+  57 Unsqueeze            in=['/encoder/Concat_output_0', '/encoder/Constant_2_output_0=[1]'] out=['/encoder/Unsqueeze_1_output_0'] 
+  58 Cos                  in=['/encoder/Unsqueeze_1_output_0'] out=['/encoder/Cos_output_0'] 
+  59 Cast                 in=['/encoder/Cos_output_0'] out=['/encoder/Cast_1_output_0'] {'to': 1}
+  60 Sin                  in=['/encoder/Unsqueeze_1_output_0'] out=['/encoder/Sin_output_0'] 
+  61 Cast                 in=['/encoder/Sin_output_0'] out=['/encoder/Cast_2_output_0'] {'to': 1}
+  62 Shape                in=['/encoder/embeddings/norm/LayerNormalization_output_0'] out=['/encoder/layers.0/attn/Shape_output_0'] 
+  64 Gather               in=['/encoder/layers.0/attn/Shape_output_0', '/encoder/layers.0/attn/Constant_output_0=0'] out=['/encoder/layers.0/attn/Gather_output_0'] {'axis': 0}
+  65 Shape                in=['/encoder/embeddings/norm/LayerNormalization_output_0'] out=['/encoder/layers.0/attn/Shape_1_output_0'] 
+  67 Gather               in=['/encoder/layers.0/attn/Shape_1_output_0', '/encoder/layers.0/attn/Constant_1_output_0=1'] out=['/encoder/layers.0/attn/Gather_1_output_0'] {'axis': 0}
+  68 MatMul               in=['/encoder/embeddings/norm/LayerNormalization_output_0', 'onnx::MatMul_1318'] out=['/encoder/layers.0/attn/Wqkv/MatMul_output_0'] 
+  70 Unsqueeze            in=['/encoder/layers.0/attn/Gather_output_0', 'onnx::Unsqueeze_141=[0]'] out=['/encoder/layers.0/attn/Unsqueeze_output_0'] 
+  72 Unsqueeze            in=['/encoder/layers.0/attn/Gather_1_output_0', 'onnx::Unsqueeze_143=[0]'] out=['/encoder/layers.0/attn/Unsqueeze_1_output_0'] 
+  76 Concat               in=['/encoder/layers.0/attn/Unsqueeze_output_0', '/encoder/layers.0/attn/Unsqueeze_1_output_0', '/encoder/layers.0/attn/Constant_2_output_0=[3]', '/encoder/layers.0/attn/Constant_3_output_0=[4]', '/encoder/layers.0/attn/Constant_4_output_0=[64]'] out=['/encoder/layers.0/attn/Concat_output_0'] {'axis': 0}
+  77 Reshape              in=['/encoder/layers.0/attn/Wqkv/MatMul_output_0', '/encoder/layers.0/attn/Concat_output_0'] out=['/encoder/layers.0/attn/Reshape_output_0'] {'allowzero': 0}
+  79 Split                in=['/encoder/layers.0/attn/Reshape_output_0', '/encoder/layers.0/attn/Constant_5_output_0=[1, 1, 1]'] out=['/encoder/layers.0/attn/Split_output_0', '/encoder/layers.0/attn/Split_output_1', '/encoder/layers.0/attn/Split_output_2'] {'axis': 2}
+  81 Squeeze              in=['/encoder/layers.0/attn/Split_output_0', '/encoder/layers.0/attn/Constant_6_output_0=[2]'] out=['/encoder/layers.0/attn/Squeeze_output_0'] 
+  83 Squeeze              in=['/encoder/layers.0/attn/Split_output_1', '/encoder/layers.0/attn/Constant_7_output_0=[2]'] out=['/encoder/layers.0/attn/Squeeze_1_output_0'] 
+  85 Squeeze              in=['/encoder/layers.0/attn/Split_output_2', '/encoder/layers.0/attn/Constant_8_output_0=[2]'] out=['/encoder/layers.0/attn/Squeeze_2_output_0'] 
+  86 Transpose            in=['/encoder/layers.0/attn/Squeeze_output_0'] out=['/encoder/layers.0/attn/Transpose_output_0'] {'perm': [0, 2, 1, 3]}
+  87 Transpose            in=['/encoder/layers.0/attn/Squeeze_1_output_0'] out=['/encoder/layers.0/attn/Transpose_1_output_0'] {'perm': [0, 2, 1, 3]}
+  88 Transpose            in=['/encoder/layers.0/attn/Squeeze_2_output_0'] out=['/encoder/layers.0/attn/Transpose_2_output_0'] {'perm': [0, 2, 1, 3]}
+  89 Mul                  in=['/encoder/layers.0/attn/Transpose_output_0', '/encoder/Cast_1_output_0'] out=['/encoder/layers.0/attn/Mul_output_0'] 
+  90 Shape                in=['/encoder/layers.0/attn/Transpose_output_0'] out=['/encoder/layers.0/attn/Shape_2_output_0'] 
+  92 Gather               in=['/encoder/layers.0/attn/Shape_2_output_0', '/encoder/layers.0/attn/Constant_9_output_0=[-1]'] out=['/encoder/layers.0/attn/Gather_2_output_0'] {'axis': 0}
+  95 Add                  in=['/encoder/layers.0/attn/Gather_2_output_0', '/encoder/layers.0/attn/Constant_11_output_0=[1]'] out=['/encoder/layers.0/attn/Add_output_0'] 
+  97 Div                  in=['/encoder/layers.0/attn/Add_output_0', '/encoder/layers.0/attn/Constant_12_output_0=[2]'] out=['/encoder/layers.0/attn/Div_output_0'] 
+  99 Mul                  in=['/encoder/layers.0/attn/Div_output_0', '/encoder/layers.0/attn/Constant_13_output_0=[1]'] out=['/encoder/layers.0/attn/Mul_1_output_0'] 
+ 100 Slice                in=['/encoder/layers.0/attn/Transpose_output_0', '/encoder/layers.0/attn/Constant_10_output_0=[0]', '/encoder/layers.0/attn/Mul_1_output_0', '/encoder/layers.0/attn/Constant_9_output_0=[-1]'] out=['/encoder/layers.0/attn/Slice_output_0'] 
+ 102 Mul                  in=['/encoder/layers.0/attn/Div_output_0', '/encoder/layers.0/attn/Constant_14_output_0=[2]'] out=['/encoder/layers.0/attn/Mul_2_output_0'] 
+ 103 Slice                in=['/encoder/layers.0/attn/Transpose_output_0', '/encoder/layers.0/attn/Mul_1_output_0', '/encoder/layers.0/attn/Mul_2_output_0', '/encoder/layers.0/attn/Constant_9_output_0=[-1]'] out=['/encoder/layers.0/attn/Slice_1_output_0'] 
+ 104 Neg                  in=['/encoder/layers.0/attn/Slice_1_output_0'] out=['/encoder/layers.0/attn/Neg_output_0'] 
+ 105 Concat               in=['/encoder/layers.0/attn/Neg_output_0', '/encoder/layers.0/attn/Slice_output_0'] out=['/encoder/layers.0/attn/Concat_1_output_0'] {'axis': -1}
+ 106 Mul                  in=['/encoder/layers.0/attn/Concat_1_output_0', '/encoder/Cast_2_output_0'] out=['/encoder/layers.0/attn/Mul_3_output_0'] 
+ 107 Add                  in=['/encoder/layers.0/attn/Mul_output_0', '/encoder/layers.0/attn/Mul_3_output_0'] out=['/encoder/layers.0/attn/Add_1_output_0'] 
+ 108 Mul                  in=['/encoder/layers.0/attn/Transpose_1_output_0', '/encoder/Cast_1_output_0'] out=['/encoder/layers.0/attn/Mul_4_output_0'] 
+ 109 Shape                in=['/encoder/layers.0/attn/Transpose_1_output_0'] out=['/encoder/layers.0/attn/Shape_3_output_0'] 
+ 111 Gather               in=['/encoder/layers.0/attn/Shape_3_output_0', '/encoder/layers.0/attn/Constant_15_output_0=[-1]'] out=['/encoder/layers.0/attn/Gather_3_output_0'] {'axis': 0}
+ 114 Add                  in=['/encoder/layers.0/attn/Gather_3_output_0', '/encoder/layers.0/attn/Constant_17_output_0=[1]'] out=['/encoder/layers.0/attn/Add_2_output_0'] 
+ 116 Div                  in=['/encoder/layers.0/attn/Add_2_output_0', '/encoder/layers.0/attn/Constant_18_output_0=[2]'] out=['/encoder/layers.0/attn/Div_1_output_0'] 
+ 118 Mul                  in=['/encoder/layers.0/attn/Div_1_output_0', '/encoder/layers.0/attn/Constant_19_output_0=[1]'] out=['/encoder/layers.0/attn/Mul_5_output_0'] 
+ 119 Slice                in=['/encoder/layers.0/attn/Transpose_1_output_0', '/encoder/layers.0/attn/Constant_16_output_0=[0]', '/encoder/layers.0/attn/Mul_5_output_0', '/encoder/layers.0/attn/Constant_15_output_0=[-1]'] out=['/encoder/layers.0/attn/Slice_2_output_0'] 
+ 121 Mul                  in=['/encoder/layers.0/attn/Div_1_output_0', '/encoder/layers.0/attn/Constant_20_output_0=[2]'] out=['/encoder/layers.0/attn/Mul_6_output_0'] 
+ 122 Slice                in=['/encoder/layers.0/attn/Transpose_1_output_0', '/encoder/layers.0/attn/Mul_5_output_0', '/encoder/layers.0/attn/Mul_6_output_0', '/encoder/layers.0/attn/Constant_15_output_0=[-1]'] out=['/encoder/layers.0/attn/Slice_3_output_0'] 
+ 123 Neg                  in=['/encoder/layers.0/attn/Slice_3_output_0'] out=['/encoder/layers.0/attn/Neg_1_output_0'] 
+ 124 Concat               in=['/encoder/layers.0/attn/Neg_1_output_0', '/encoder/layers.0/attn/Slice_2_output_0'] out=['/encoder/layers.0/attn/Concat_2_output_0'] {'axis': -1}
+ 125 Mul                  in=['/encoder/layers.0/attn/Concat_2_output_0', '/encoder/Cast_2_output_0'] out=['/encoder/layers.0/attn/Mul_7_output_0'] 
+ 126 Add                  in=['/encoder/layers.0/attn/Mul_4_output_0', '/encoder/layers.0/attn/Mul_7_output_0'] out=['/encoder/layers.0/attn/Add_3_output_0'] 
+ 127 Shape                in=['/encoder/layers.0/attn/Add_1_output_0'] out=['/encoder/layers.0/attn/Shape_4_output_0'] 
+ 130 Slice                in=['/encoder/layers.0/attn/Shape_4_output_0', '/encoder/layers.0/attn/Constant_21_output_0=[-1]', '/encoder/layers.0/attn/Constant_22_output_0=[9223372036854775807]'] out=['/encoder/layers.0/attn/Slice_4_output_0'] 
+ 131 Cast                 in=['/encoder/layers.0/attn/Slice_4_output_0'] out=['/encoder/layers.0/attn/Cast_output_0'] {'to': 1}
+ 132 Sqrt                 in=['/encoder/layers.0/attn/Cast_output_0'] out=['/encoder/layers.0/attn/Sqrt_output_0'] 
+ 134 Div                  in=['/encoder/layers.0/attn/Constant_23_output_0=[1.0]', '/encoder/layers.0/attn/Sqrt_output_0'] out=['/encoder/layers.0/attn/Div_2_output_0'] 
+ 135 Cast                 in=['/encoder/layers.0/attn/Div_2_output_0'] out=['/encoder/layers.0/attn/Cast_1_output_0'] {'to': 1}
+ 136 Transpose            in=['/encoder/layers.0/attn/Add_3_output_0'] out=['/encoder/layers.0/attn/Transpose_3_output_0'] {'perm': [0, 1, 3, 2]}
+ 137 Sqrt                 in=['/encoder/layers.0/attn/Cast_1_output_0'] out=['/encoder/layers.0/attn/Sqrt_1_output_0'] 
+ 138 Mul                  in=['/encoder/layers.0/attn/Add_1_output_0', '/encoder/layers.0/attn/Sqrt_1_output_0'] out=['/encoder/layers.0/attn/Mul_8_output_0'] 
+ 139 Sqrt                 in=['/encoder/layers.0/attn/Cast_1_output_0'] out=['/encoder/layers.0/attn/Sqrt_2_output_0'] 
+ 140 Mul                  in=['/encoder/layers.0/attn/Transpose_3_output_0', '/encoder/layers.0/attn/Sqrt_2_output_0'] out=['/encoder/layers.0/attn/Mul_9_output_0'] 
+ 141 MatMul               in=['/encoder/layers.0/attn/Mul_8_output_0', '/encoder/layers.0/attn/Mul_9_output_0'] out=['/encoder/layers.0/attn/MatMul_output_0'] 
+ 144 Where                in=['/Unsqueeze_7_output_0', '/encoder/layers.0/attn/Constant_24_output_0=[0.0]', '/encoder/layers.0/attn/Constant_25_output_0=[-inf]'] out=['/encoder/layers.0/attn/Where_output_0'] 
+ 145 Add                  in=['/encoder/layers.0/attn/MatMul_output_0', '/encoder/layers.0/attn/Where_output_0'] out=['/encoder/layers.0/attn/Add_4_output_0'] 
+ 146 Softmax              in=['/encoder/layers.0/attn/Add_4_output_0'] out=['/encoder/layers.0/attn/Softmax_output_0'] {'axis': -1}
+ 147 IsNaN                in=['/encoder/layers.0/attn/Softmax_output_0'] out=['/encoder/layers.0/attn/IsNaN_output_0'] 
+ 149 Where                in=['/encoder/layers.0/attn/IsNaN_output_0', '/encoder/layers.0/attn/Constant_26_output_0=[0.0]', '/encoder/layers.0/attn/Softmax_output_0'] out=['/encoder/layers.0/attn/Where_1_output_0'] 
+ 150 MatMul               in=['/encoder/layers.0/attn/Where_1_output_0', '/encoder/layers.0/attn/Transpose_2_output_0'] out=['/encoder/layers.0/attn/MatMul_1_output_0'] 
+ 151 Transpose            in=['/encoder/layers.0/attn/MatMul_1_output_0'] out=['/encoder/layers.0/attn/Transpose_4_output_0'] {'perm': [0, 2, 1, 3]}
+ 153 Unsqueeze            in=['/encoder/layers.0/attn/Gather_output_0', 'onnx::Unsqueeze_229=[0]'] out=['/encoder/layers.0/attn/Unsqueeze_2_output_0'] 
+ 155 Unsqueeze            in=['/encoder/layers.0/attn/Gather_1_output_0', 'onnx::Unsqueeze_231=[0]'] out=['/encoder/layers.0/attn/Unsqueeze_3_output_0'] 
+ 157 Concat               in=['/encoder/layers.0/attn/Unsqueeze_2_output_0', '/encoder/layers.0/attn/Unsqueeze_3_output_0', '/encoder/layers.0/attn/Constant_27_output_0=[-1]'] out=['/encoder/layers.0/attn/Concat_3_output_0'] {'axis': 0}
+ 158 Reshape              in=['/encoder/layers.0/attn/Transpose_4_output_0', '/encoder/layers.0/attn/Concat_3_output_0'] out=['/encoder/layers.0/attn/Reshape_1_output_0'] {'allowzero': 0}
+ 159 MatMul               in=['/encoder/layers.0/attn/Reshape_1_output_0', 'onnx::MatMul_1323'] out=['/encoder/layers.0/attn/Wo/MatMul_output_0'] 
+ 160 Add                  in=['/encoder/embeddings/norm/LayerNormalization_output_0', '/encoder/layers.0/attn/Wo/MatMul_output_0'] out=['/encoder/layers.0/Add_output_0'] 
+ 162 LayerNormalization   in=['/encoder/layers.0/Add_output_0', 'encoder.layers.0.mlp_norm.weight', '/encoder/layers.0/mlp_norm/Constant_output_0=<(256,) float32>'] out=['/encoder/layers.0/mlp_norm/LayerNormalization_output_0'] {'axis': -1, 'epsilon': 9.999999747378752e-06}
+ 163 MatMul               in=['/encoder/layers.0/mlp_norm/LayerNormalization_output_0', 'onnx::MatMul_1324'] out=['/encoder/layers.0/mlp/Wi/MatMul_output_0'] 
+ 164 Shape                in=['/encoder/layers.0/mlp/Wi/MatMul_output_0'] out=['/encoder/layers.0/mlp/Shape_output_0'] 
+ 166 Gather               in=['/encoder/layers.0/mlp/Shape_output_0', '/encoder/layers.0/mlp/Constant_output_0=[-1]'] out=['/encoder/layers.0/mlp/Gather_output_0'] {'axis': 0}
+ 169 Add                  in=['/encoder/layers.0/mlp/Gather_output_0', '/encoder/layers.0/mlp/Constant_2_output_0=[1]'] out=['/encoder/layers.0/mlp/Add_output_0'] 
+ 171 Div                  in=['/encoder/layers.0/mlp/Add_output_0', '/encoder/layers.0/mlp/Constant_3_output_0=[2]'] out=['/encoder/layers.0/mlp/Div_output_0'] 
+ 173 Mul                  in=['/encoder/layers.0/mlp/Div_output_0', '/encoder/layers.0/mlp/Constant_4_output_0=[1]'] out=['/encoder/layers.0/mlp/Mul_output_0'] 
+ 174 Slice                in=['/encoder/layers.0/mlp/Wi/MatMul_output_0', '/encoder/layers.0/mlp/Constant_1_output_0=[0]', '/encoder/layers.0/mlp/Mul_output_0', '/encoder/layers.0/mlp/Constant_output_0=[-1]'] out=['/encoder/layers.0/mlp/Slice_output_0'] 
+ 176 Mul                  in=['/encoder/layers.0/mlp/Div_output_0', '/encoder/layers.0/mlp/Constant_5_output_0=[2]'] out=['/encoder/layers.0/mlp/Mul_1_output_0'] 
+ 177 Slice                in=['/encoder/layers.0/mlp/Wi/MatMul_output_0', '/encoder/layers.0/mlp/Mul_output_0', '/encoder/layers.0/mlp/Mul_1_output_0', '/encoder/layers.0/mlp/Constant_output_0=[-1]'] out=['/encoder/layers.0/mlp/Slice_1_output_0'] 
+ 179 Div                  in=['/encoder/layers.0/mlp/Slice_output_0', '/encoder/layers.0/mlp/act/Constant_output_0=1.4142135381698608'] out=['/encoder/layers.0/mlp/act/Div_output_0'] 
+ 180 Erf                  in=['/encoder/layers.0/mlp/act/Div_output_0'] out=['/encoder/layers.0/mlp/act/Erf_output_0'] 
+ 182 Add                  in=['/encoder/layers.0/mlp/act/Erf_output_0', '/encoder/layers.0/mlp/act/Constant_1_output_0=1.0'] out=['/encoder/layers.0/mlp/act/Add_output_0'] 
+ 183 Mul                  in=['/encoder/layers.0/mlp/Slice_output_0', '/encoder/layers.0/mlp/act/Add_output_0'] out=['/encoder/layers.0/mlp/act/Mul_output_0'] 
+ 185 Mul                  in=['/encoder/layers.0/mlp/act/Mul_output_0', '/encoder/layers.0/mlp/act/Constant_2_output_0=0.5'] out=['/encoder/layers.0/mlp/act/Mul_1_output_0'] 
+ 186 Mul                  in=['/encoder/layers.0/mlp/act/Mul_1_output_0', '/encoder/layers.0/mlp/Slice_1_output_0'] out=['/encoder/layers.0/mlp/Mul_2_output_0'] 
+ 187 MatMul               in=['/encoder/layers.0/mlp/Mul_2_output_0', 'onnx::MatMul_1325'] out=['/encoder/layers.0/mlp/Wo/MatMul_output_0'] 
+ 188 Add                  in=['/encoder/layers.0/Add_output_0', '/encoder/layers.0/mlp/Wo/MatMul_output_0'] out=['/encoder/layers.0/Add_1_output_0'] 
+ 190 LayerNormalization   in=['/encoder/layers.0/Add_1_output_0', 'encoder.layers.1.attn_norm.weight', '/encoder/layers.1/attn_norm/Constant_output_0=<(256,) float32>'] out=['/encoder/layers.1/attn_norm/LayerNormalization_output_0'] {'axis': -1, 'epsilon': 9.999999747378752e-06}
+ 191 Shape                in=['/encoder/layers.1/attn_norm/LayerNormalization_output_0'] out=['/encoder/layers.1/attn/Shape_output_0'] 
+ 193 Gather               in=['/encoder/layers.1/attn/Shape_output_0', '/encoder/layers.1/attn/Constant_output_0=0'] out=['/encoder/layers.1/attn/Gather_output_0'] {'axis': 0}
+ 194 Shape                in=['/encoder/layers.1/attn_norm/LayerNormalization_output_0'] out=['/encoder/layers.1/attn/Shape_1_output_0'] 
+ 196 Gather               in=['/encoder/layers.1/attn/Shape_1_output_0', '/encoder/layers.1/attn/Constant_1_output_0=1'] out=['/encoder/layers.1/attn/Gather_1_output_0'] {'axis': 0}
+ 197 MatMul               in=['/encoder/layers.1/attn_norm/LayerNormalization_output_0', 'onnx::MatMul_1326'] out=['/encoder/layers.1/attn/Wqkv/MatMul_output_0'] 
+ 199 Unsqueeze            in=['/encoder/layers.1/attn/Gather_output_0', 'onnx::Unsqueeze_280=[0]'] out=['/encoder/layers.1/attn/Unsqueeze_output_0'] 
+ 201 Unsqueeze            in=['/encoder/layers.1/attn/Gather_1_output_0', 'onnx::Unsqueeze_282=[0]'] out=['/encoder/layers.1/attn/Unsqueeze_1_output_0'] 
+ 205 Concat               in=['/encoder/layers.1/attn/Unsqueeze_output_0', '/encoder/layers.1/attn/Unsqueeze_1_output_0', '/encoder/layers.1/attn/Constant_2_output_0=[3]', '/encoder/layers.1/attn/Constant_3_output_0=[4]', '/encoder/layers.1/attn/Constant_4_output_0=[64]'] out=['/encoder/layers.1/attn/Concat_output_0'] {'axis': 0}
+ 206 Reshape              in=['/encoder/layers.1/attn/Wqkv/MatMul_output_0', '/encoder/layers.1/attn/Concat_output_0'] out=['/encoder/layers.1/attn/Reshape_output_0'] {'allowzero': 0}
+ 208 Split                in=['/encoder/layers.1/attn/Reshape_output_0', '/encoder/layers.1/attn/Constant_5_output_0=[1, 1, 1]'] out=['/encoder/layers.1/attn/Split_output_0', '/encoder/layers.1/attn/Split_output_1', '/encoder/layers.1/attn/Split_output_2'] {'axis': 2}
+ 210 Squeeze              in=['/encoder/layers.1/attn/Split_output_0', '/encoder/layers.1/attn/Constant_6_output_0=[2]'] out=['/encoder/layers.1/attn/Squeeze_output_0'] 
+ 212 Squeeze              in=['/encoder/layers.1/attn/Split_output_1', '/encoder/layers.1/attn/Constant_7_output_0=[2]'] out=['/encoder/layers.1/attn/Squeeze_1_output_0'] 
+ 214 Squeeze              in=['/encoder/layers.1/attn/Split_output_2', '/encoder/layers.1/attn/Constant_8_output_0=[2]'] out=['/encoder/layers.1/attn/Squeeze_2_output_0'] 
+ 215 Transpose            in=['/encoder/layers.1/attn/Squeeze_output_0'] out=['/encoder/layers.1/attn/Transpose_output_0'] {'perm': [0, 2, 1, 3]}
+ 216 Transpose            in=['/encoder/layers.1/attn/Squeeze_1_output_0'] out=['/encoder/layers.1/attn/Transpose_1_output_0'] {'perm': [0, 2, 1, 3]}
+ 217 Transpose            in=['/encoder/layers.1/attn/Squeeze_2_output_0'] out=['/encoder/layers.1/attn/Transpose_2_output_0'] {'perm': [0, 2, 1, 3]}
+ 218 Mul                  in=['/encoder/layers.1/attn/Transpose_output_0', '/encoder/Cast_1_output_0'] out=['/encoder/layers.1/attn/Mul_output_0'] 
+ 219 Shape                in=['/encoder/layers.1/attn/Transpose_output_0'] out=['/encoder/layers.1/attn/Shape_2_output_0'] 
+ 221 Gather               in=['/encoder/layers.1/attn/Shape_2_output_0', '/encoder/layers.1/attn/Constant_9_output_0=[-1]'] out=['/encoder/layers.1/attn/Gather_2_output_0'] {'axis': 0}
+ 224 Add                  in=['/encoder/layers.1/attn/Gather_2_output_0', '/encoder/layers.1/attn/Constant_11_output_0=[1]'] out=['/encoder/layers.1/attn/Add_output_0'] 
+ 226 Div                  in=['/encoder/layers.1/attn/Add_output_0', '/encoder/layers.1/attn/Constant_12_output_0=[2]'] out=['/encoder/layers.1/attn/Div_output_0'] 
+ 228 Mul                  in=['/encoder/layers.1/attn/Div_output_0', '/encoder/layers.1/attn/Constant_13_output_0=[1]'] out=['/encoder/layers.1/attn/Mul_1_output_0'] 
+ 229 Slice                in=['/encoder/layers.1/attn/Transpose_output_0', '/encoder/layers.1/attn/Constant_10_output_0=[0]', '/encoder/layers.1/attn/Mul_1_output_0', '/encoder/layers.1/attn/Constant_9_output_0=[-1]'] out=['/encoder/layers.1/attn/Slice_output_0'] 
+ 231 Mul                  in=['/encoder/layers.1/attn/Div_output_0', '/encoder/layers.1/attn/Constant_14_output_0=[2]'] out=['/encoder/layers.1/attn/Mul_2_output_0'] 
+ 232 Slice                in=['/encoder/layers.1/attn/Transpose_output_0', '/encoder/layers.1/attn/Mul_1_output_0', '/encoder/layers.1/attn/Mul_2_output_0', '/encoder/layers.1/attn/Constant_9_output_0=[-1]'] out=['/encoder/layers.1/attn/Slice_1_output_0'] 
+ 233 Neg                  in=['/encoder/layers.1/attn/Slice_1_output_0'] out=['/encoder/layers.1/attn/Neg_output_0'] 
+ 234 Concat               in=['/encoder/layers.1/attn/Neg_output_0', '/encoder/layers.1/attn/Slice_output_0'] out=['/encoder/layers.1/attn/Concat_1_output_0'] {'axis': -1}
+ 235 Mul                  in=['/encoder/layers.1/attn/Concat_1_output_0', '/encoder/Cast_2_output_0'] out=['/encoder/layers.1/attn/Mul_3_output_0'] 
+ 236 Add                  in=['/encoder/layers.1/attn/Mul_output_0', '/encoder/layers.1/attn/Mul_3_output_0'] out=['/encoder/layers.1/attn/Add_1_output_0'] 
+ 237 Mul                  in=['/encoder/layers.1/attn/Transpose_1_output_0', '/encoder/Cast_1_output_0'] out=['/encoder/layers.1/attn/Mul_4_output_0'] 
+ 238 Shape                in=['/encoder/layers.1/attn/Transpose_1_output_0'] out=['/encoder/layers.1/attn/Shape_3_output_0'] 
+ 240 Gather               in=['/encoder/layers.1/attn/Shape_3_output_0', '/encoder/layers.1/attn/Constant_15_output_0=[-1]'] out=['/encoder/layers.1/attn/Gather_3_output_0'] {'axis': 0}
+ 243 Add                  in=['/encoder/layers.1/attn/Gather_3_output_0', '/encoder/layers.1/attn/Constant_17_output_0=[1]'] out=['/encoder/layers.1/attn/Add_2_output_0'] 
+ 245 Div                  in=['/encoder/layers.1/attn/Add_2_output_0', '/encoder/layers.1/attn/Constant_18_output_0=[2]'] out=['/encoder/layers.1/attn/Div_1_output_0'] 
+ 247 Mul                  in=['/encoder/layers.1/attn/Div_1_output_0', '/encoder/layers.1/attn/Constant_19_output_0=[1]'] out=['/encoder/layers.1/attn/Mul_5_output_0'] 
+ 248 Slice                in=['/encoder/layers.1/attn/Transpose_1_output_0', '/encoder/layers.1/attn/Constant_16_output_0=[0]', '/encoder/layers.1/attn/Mul_5_output_0', '/encoder/layers.1/attn/Constant_15_output_0=[-1]'] out=['/encoder/layers.1/attn/Slice_2_output_0'] 
+ 250 Mul                  in=['/encoder/layers.1/attn/Div_1_output_0', '/encoder/layers.1/attn/Constant_20_output_0=[2]'] out=['/encoder/layers.1/attn/Mul_6_output_0'] 
+ 251 Slice                in=['/encoder/layers.1/attn/Transpose_1_output_0', '/encoder/layers.1/attn/Mul_5_output_0', '/encoder/layers.1/attn/Mul_6_output_0', '/encoder/layers.1/attn/Constant_15_output_0=[-1]'] out=['/encoder/layers.1/attn/Slice_3_output_0'] 
+ 252 Neg                  in=['/encoder/layers.1/attn/Slice_3_output_0'] out=['/encoder/layers.1/attn/Neg_1_output_0'] 
+ 253 Concat               in=['/encoder/layers.1/attn/Neg_1_output_0', '/encoder/layers.1/attn/Slice_2_output_0'] out=['/encoder/layers.1/attn/Concat_2_output_0'] {'axis': -1}
+ 254 Mul                  in=['/encoder/layers.1/attn/Concat_2_output_0', '/encoder/Cast_2_output_0'] out=['/encoder/layers.1/attn/Mul_7_output_0'] 
+ 255 Add                  in=['/encoder/layers.1/attn/Mul_4_output_0', '/encoder/layers.1/attn/Mul_7_output_0'] out=['/encoder/layers.1/attn/Add_3_output_0'] 
+ 256 Shape                in=['/encoder/layers.1/attn/Add_1_output_0'] out=['/encoder/layers.1/attn/Shape_4_output_0'] 
+ 259 Slice                in=['/encoder/layers.1/attn/Shape_4_output_0', '/encoder/layers.1/attn/Constant_21_output_0=[-1]', '/encoder/layers.1/attn/Constant_22_output_0=[9223372036854775807]'] out=['/encoder/layers.1/attn/Slice_4_output_0'] 
+ 260 Cast                 in=['/encoder/layers.1/attn/Slice_4_output_0'] out=['/encoder/layers.1/attn/Cast_output_0'] {'to': 1}
+ 261 Sqrt                 in=['/encoder/layers.1/attn/Cast_output_0'] out=['/encoder/layers.1/attn/Sqrt_output_0'] 
+ 263 Div                  in=['/encoder/layers.1/attn/Constant_23_output_0=[1.0]', '/encoder/layers.1/attn/Sqrt_output_0'] out=['/encoder/layers.1/attn/Div_2_output_0'] 
+ 264 Cast                 in=['/encoder/layers.1/attn/Div_2_output_0'] out=['/encoder/layers.1/attn/Cast_1_output_0'] {'to': 1}
+ 265 Transpose            in=['/encoder/layers.1/attn/Add_3_output_0'] out=['/encoder/layers.1/attn/Transpose_3_output_0'] {'perm': [0, 1, 3, 2]}
+ 266 Sqrt                 in=['/encoder/layers.1/attn/Cast_1_output_0'] out=['/encoder/layers.1/attn/Sqrt_1_output_0'] 
+ 267 Mul                  in=['/encoder/layers.1/attn/Add_1_output_0', '/encoder/layers.1/attn/Sqrt_1_output_0'] out=['/encoder/layers.1/attn/Mul_8_output_0'] 
+ 268 Sqrt                 in=['/encoder/layers.1/attn/Cast_1_output_0'] out=['/encoder/layers.1/attn/Sqrt_2_output_0'] 
+ 269 Mul                  in=['/encoder/layers.1/attn/Transpose_3_output_0', '/encoder/layers.1/attn/Sqrt_2_output_0'] out=['/encoder/layers.1/attn/Mul_9_output_0'] 
+ 270 MatMul               in=['/encoder/layers.1/attn/Mul_8_output_0', '/encoder/layers.1/attn/Mul_9_output_0'] out=['/encoder/layers.1/attn/MatMul_output_0'] 
+ 273 Where                in=['/Unsqueeze_8_output_0', '/encoder/layers.1/attn/Constant_24_output_0=[0.0]', '/encoder/layers.1/attn/Constant_25_output_0=[-inf]'] out=['/encoder/layers.1/attn/Where_output_0'] 
+ 274 Add                  in=['/encoder/layers.1/attn/MatMul_output_0', '/encoder/layers.1/attn/Where_output_0'] out=['/encoder/layers.1/attn/Add_4_output_0'] 
+ 275 Softmax              in=['/encoder/layers.1/attn/Add_4_output_0'] out=['/encoder/layers.1/attn/Softmax_output_0'] {'axis': -1}
+ 276 IsNaN                in=['/encoder/layers.1/attn/Softmax_output_0'] out=['/encoder/layers.1/attn/IsNaN_output_0'] 
+ 278 Where                in=['/encoder/layers.1/attn/IsNaN_output_0', '/encoder/layers.1/attn/Constant_26_output_0=[0.0]', '/encoder/layers.1/attn/Softmax_output_0'] out=['/encoder/layers.1/attn/Where_1_output_0'] 
+ 279 MatMul               in=['/encoder/layers.1/attn/Where_1_output_0', '/encoder/layers.1/attn/Transpose_2_output_0'] out=['/encoder/layers.1/attn/MatMul_1_output_0'] 
+ 280 Transpose            in=['/encoder/layers.1/attn/MatMul_1_output_0'] out=['/encoder/layers.1/attn/Transpose_4_output_0'] {'perm': [0, 2, 1, 3]}
+ 282 Unsqueeze            in=['/encoder/layers.1/attn/Gather_output_0', 'onnx::Unsqueeze_368=[0]'] out=['/encoder/layers.1/attn/Unsqueeze_2_output_0'] 
+ 284 Unsqueeze            in=['/encoder/layers.1/attn/Gather_1_output_0', 'onnx::Unsqueeze_370=[0]'] out=['/encoder/layers.1/attn/Unsqueeze_3_output_0'] 
+ 286 Concat               in=['/encoder/layers.1/attn/Unsqueeze_2_output_0', '/encoder/layers.1/attn/Unsqueeze_3_output_0', '/encoder/layers.1/attn/Constant_27_output_0=[-1]'] out=['/encoder/layers.1/attn/Concat_3_output_0'] {'axis': 0}
+ 287 Reshape              in=['/encoder/layers.1/attn/Transpose_4_output_0', '/encoder/layers.1/attn/Concat_3_output_0'] out=['/encoder/layers.1/attn/Reshape_1_output_0'] {'allowzero': 0}
+ 288 MatMul               in=['/encoder/layers.1/attn/Reshape_1_output_0', 'onnx::MatMul_1331'] out=['/encoder/layers.1/attn/Wo/MatMul_output_0'] 
+ 289 Add                  in=['/encoder/layers.0/Add_1_output_0', '/encoder/layers.1/attn/Wo/MatMul_output_0'] out=['/encoder/layers.1/Add_output_0'] 
+ 291 LayerNormalization   in=['/encoder/layers.1/Add_output_0', 'encoder.layers.1.mlp_norm.weight', '/encoder/layers.1/mlp_norm/Constant_output_0=<(256,) float32>'] out=['/encoder/layers.1/mlp_norm/LayerNormalization_output_0'] {'axis': -1, 'epsilon': 9.999999747378752e-06}
+ 292 MatMul               in=['/encoder/layers.1/mlp_norm/LayerNormalization_output_0', 'onnx::MatMul_1332'] out=['/encoder/layers.1/mlp/Wi/MatMul_output_0'] 
+ 293 Shape                in=['/encoder/layers.1/mlp/Wi/MatMul_output_0'] out=['/encoder/layers.1/mlp/Shape_output_0'] 
+ 295 Gather               in=['/encoder/layers.1/mlp/Shape_output_0', '/encoder/layers.1/mlp/Constant_output_0=[-1]'] out=['/encoder/layers.1/mlp/Gather_output_0'] {'axis': 0}
+ 298 Add                  in=['/encoder/layers.1/mlp/Gather_output_0', '/encoder/layers.1/mlp/Constant_2_output_0=[1]'] out=['/encoder/layers.1/mlp/Add_output_0'] 
+ 300 Div                  in=['/encoder/layers.1/mlp/Add_output_0', '/encoder/layers.1/mlp/Constant_3_output_0=[2]'] out=['/encoder/layers.1/mlp/Div_output_0'] 
+ 302 Mul                  in=['/encoder/layers.1/mlp/Div_output_0', '/encoder/layers.1/mlp/Constant_4_output_0=[1]'] out=['/encoder/layers.1/mlp/Mul_output_0'] 
+ 303 Slice                in=['/encoder/layers.1/mlp/Wi/MatMul_output_0', '/encoder/layers.1/mlp/Constant_1_output_0=[0]', '/encoder/layers.1/mlp/Mul_output_0', '/encoder/layers.1/mlp/Constant_output_0=[-1]'] out=['/encoder/layers.1/mlp/Slice_output_0'] 
+ 305 Mul                  in=['/encoder/layers.1/mlp/Div_output_0', '/encoder/layers.1/mlp/Constant_5_output_0=[2]'] out=['/encoder/layers.1/mlp/Mul_1_output_0'] 
+ 306 Slice                in=['/encoder/layers.1/mlp/Wi/MatMul_output_0', '/encoder/layers.1/mlp/Mul_output_0', '/encoder/layers.1/mlp/Mul_1_output_0', '/encoder/layers.1/mlp/Constant_output_0=[-1]'] out=['/encoder/layers.1/mlp/Slice_1_output_0'] 
+ 308 Div                  in=['/encoder/layers.1/mlp/Slice_output_0', '/encoder/layers.1/mlp/act/Constant_output_0=1.4142135381698608'] out=['/encoder/layers.1/mlp/act/Div_output_0'] 
+ 309 Erf                  in=['/encoder/layers.1/mlp/act/Div_output_0'] out=['/encoder/layers.1/mlp/act/Erf_output_0'] 
+ 311 Add                  in=['/encoder/layers.1/mlp/act/Erf_output_0', '/encoder/layers.1/mlp/act/Constant_1_output_0=1.0'] out=['/encoder/layers.1/mlp/act/Add_output_0'] 
+ 312 Mul                  in=['/encoder/layers.1/mlp/Slice_output_0', '/encoder/layers.1/mlp/act/Add_output_0'] out=['/encoder/layers.1/mlp/act/Mul_output_0'] 
+ 314 Mul                  in=['/encoder/layers.1/mlp/act/Mul_output_0', '/encoder/layers.1/mlp/act/Constant_2_output_0=0.5'] out=['/encoder/layers.1/mlp/act/Mul_1_output_0'] 
+ 315 Mul                  in=['/encoder/layers.1/mlp/act/Mul_1_output_0', '/encoder/layers.1/mlp/Slice_1_output_0'] out=['/encoder/layers.1/mlp/Mul_2_output_0'] 
+ 316 MatMul               in=['/encoder/layers.1/mlp/Mul_2_output_0', 'onnx::MatMul_1333'] out=['/encoder/layers.1/mlp/Wo/MatMul_output_0'] 
+ 317 Add                  in=['/encoder/layers.1/Add_output_0', '/encoder/layers.1/mlp/Wo/MatMul_output_0'] out=['/encoder/layers.1/Add_1_output_0'] 
+ 319 LayerNormalization   in=['/encoder/layers.1/Add_1_output_0', 'encoder.layers.2.attn_norm.weight', '/encoder/layers.2/attn_norm/Constant_output_0=<(256,) float32>'] out=['/encoder/layers.2/attn_norm/LayerNormalization_output_0'] {'axis': -1, 'epsilon': 9.999999747378752e-06}
+ 320 Shape                in=['/encoder/layers.2/attn_norm/LayerNormalization_output_0'] out=['/encoder/layers.2/attn/Shape_output_0'] 
+ 322 Gather               in=['/encoder/layers.2/attn/Shape_output_0', '/encoder/layers.2/attn/Constant_output_0=0'] out=['/encoder/layers.2/attn/Gather_output_0'] {'axis': 0}
+ 323 Shape                in=['/encoder/layers.2/attn_norm/LayerNormalization_output_0'] out=['/encoder/layers.2/attn/Shape_1_output_0'] 
+ 325 Gather               in=['/encoder/layers.2/attn/Shape_1_output_0', '/encoder/layers.2/attn/Constant_1_output_0=1'] out=['/encoder/layers.2/attn/Gather_1_output_0'] {'axis': 0}
+ 326 MatMul               in=['/encoder/layers.2/attn_norm/LayerNormalization_output_0', 'onnx::MatMul_1334'] out=['/encoder/layers.2/attn/Wqkv/MatMul_output_0'] 
+ 328 Unsqueeze            in=['/encoder/layers.2/attn/Gather_output_0', 'onnx::Unsqueeze_419=[0]'] out=['/encoder/layers.2/attn/Unsqueeze_output_0'] 
+ 330 Unsqueeze            in=['/encoder/layers.2/attn/Gather_1_output_0', 'onnx::Unsqueeze_421=[0]'] out=['/encoder/layers.2/attn/Unsqueeze_1_output_0'] 
+ 334 Concat               in=['/encoder/layers.2/attn/Unsqueeze_output_0', '/encoder/layers.2/attn/Unsqueeze_1_output_0', '/encoder/layers.2/attn/Constant_2_output_0=[3]', '/encoder/layers.2/attn/Constant_3_output_0=[4]', '/encoder/layers.2/attn/Constant_4_output_0=[64]'] out=['/encoder/layers.2/attn/Concat_output_0'] {'axis': 0}
+ 335 Reshape              in=['/encoder/layers.2/attn/Wqkv/MatMul_output_0', '/encoder/layers.2/attn/Concat_output_0'] out=['/encoder/layers.2/attn/Reshape_output_0'] {'allowzero': 0}
+ 337 Split                in=['/encoder/layers.2/attn/Reshape_output_0', '/encoder/layers.2/attn/Constant_5_output_0=[1, 1, 1]'] out=['/encoder/layers.2/attn/Split_output_0', '/encoder/layers.2/attn/Split_output_1', '/encoder/layers.2/attn/Split_output_2'] {'axis': 2}
+ 339 Squeeze              in=['/encoder/layers.2/attn/Split_output_0', '/encoder/layers.2/attn/Constant_6_output_0=[2]'] out=['/encoder/layers.2/attn/Squeeze_output_0'] 
+ 341 Squeeze              in=['/encoder/layers.2/attn/Split_output_1', '/encoder/layers.2/attn/Constant_7_output_0=[2]'] out=['/encoder/layers.2/attn/Squeeze_1_output_0'] 
+ 343 Squeeze              in=['/encoder/layers.2/attn/Split_output_2', '/encoder/layers.2/attn/Constant_8_output_0=[2]'] out=['/encoder/layers.2/attn/Squeeze_2_output_0'] 
+ 344 Transpose            in=['/encoder/layers.2/attn/Squeeze_output_0'] out=['/encoder/layers.2/attn/Transpose_output_0'] {'perm': [0, 2, 1, 3]}
+ 345 Transpose            in=['/encoder/layers.2/attn/Squeeze_1_output_0'] out=['/encoder/layers.2/attn/Transpose_1_output_0'] {'perm': [0, 2, 1, 3]}
+ 346 Transpose            in=['/encoder/layers.2/attn/Squeeze_2_output_0'] out=['/encoder/layers.2/attn/Transpose_2_output_0'] {'perm': [0, 2, 1, 3]}
+ 347 Mul                  in=['/encoder/layers.2/attn/Transpose_output_0', '/encoder/Cast_1_output_0'] out=['/encoder/layers.2/attn/Mul_output_0'] 
+ 348 Shape                in=['/encoder/layers.2/attn/Transpose_output_0'] out=['/encoder/layers.2/attn/Shape_2_output_0'] 
+ 350 Gather               in=['/encoder/layers.2/attn/Shape_2_output_0', '/encoder/layers.2/attn/Constant_9_output_0=[-1]'] out=['/encoder/layers.2/attn/Gather_2_output_0'] {'axis': 0}
+ 353 Add                  in=['/encoder/layers.2/attn/Gather_2_output_0', '/encoder/layers.2/attn/Constant_11_output_0=[1]'] out=['/encoder/layers.2/attn/Add_output_0'] 
+ 355 Div                  in=['/encoder/layers.2/attn/Add_output_0', '/encoder/layers.2/attn/Constant_12_output_0=[2]'] out=['/encoder/layers.2/attn/Div_output_0'] 
+ 357 Mul                  in=['/encoder/layers.2/attn/Div_output_0', '/encoder/layers.2/attn/Constant_13_output_0=[1]'] out=['/encoder/layers.2/attn/Mul_1_output_0'] 
+ 358 Slice                in=['/encoder/layers.2/attn/Transpose_output_0', '/encoder/layers.2/attn/Constant_10_output_0=[0]', '/encoder/layers.2/attn/Mul_1_output_0', '/encoder/layers.2/attn/Constant_9_output_0=[-1]'] out=['/encoder/layers.2/attn/Slice_output_0'] 
+ 360 Mul                  in=['/encoder/layers.2/attn/Div_output_0', '/encoder/layers.2/attn/Constant_14_output_0=[2]'] out=['/encoder/layers.2/attn/Mul_2_output_0'] 
+ 361 Slice                in=['/encoder/layers.2/attn/Transpose_output_0', '/encoder/layers.2/attn/Mul_1_output_0', '/encoder/layers.2/attn/Mul_2_output_0', '/encoder/layers.2/attn/Constant_9_output_0=[-1]'] out=['/encoder/layers.2/attn/Slice_1_output_0'] 
+ 362 Neg                  in=['/encoder/layers.2/attn/Slice_1_output_0'] out=['/encoder/layers.2/attn/Neg_output_0'] 
+ 363 Concat               in=['/encoder/layers.2/attn/Neg_output_0', '/encoder/layers.2/attn/Slice_output_0'] out=['/encoder/layers.2/attn/Concat_1_output_0'] {'axis': -1}
+ 364 Mul                  in=['/encoder/layers.2/attn/Concat_1_output_0', '/encoder/Cast_2_output_0'] out=['/encoder/layers.2/attn/Mul_3_output_0'] 
+ 365 Add                  in=['/encoder/layers.2/attn/Mul_output_0', '/encoder/layers.2/attn/Mul_3_output_0'] out=['/encoder/layers.2/attn/Add_1_output_0'] 
+ 366 Mul                  in=['/encoder/layers.2/attn/Transpose_1_output_0', '/encoder/Cast_1_output_0'] out=['/encoder/layers.2/attn/Mul_4_output_0'] 
+ 367 Shape                in=['/encoder/layers.2/attn/Transpose_1_output_0'] out=['/encoder/layers.2/attn/Shape_3_output_0'] 
+ 369 Gather               in=['/encoder/layers.2/attn/Shape_3_output_0', '/encoder/layers.2/attn/Constant_15_output_0=[-1]'] out=['/encoder/layers.2/attn/Gather_3_output_0'] {'axis': 0}
+ 372 Add                  in=['/encoder/layers.2/attn/Gather_3_output_0', '/encoder/layers.2/attn/Constant_17_output_0=[1]'] out=['/encoder/layers.2/attn/Add_2_output_0'] 
+ 374 Div                  in=['/encoder/layers.2/attn/Add_2_output_0', '/encoder/layers.2/attn/Constant_18_output_0=[2]'] out=['/encoder/layers.2/attn/Div_1_output_0'] 
+ 376 Mul                  in=['/encoder/layers.2/attn/Div_1_output_0', '/encoder/layers.2/attn/Constant_19_output_0=[1]'] out=['/encoder/layers.2/attn/Mul_5_output_0'] 
+ 377 Slice                in=['/encoder/layers.2/attn/Transpose_1_output_0', '/encoder/layers.2/attn/Constant_16_output_0=[0]', '/encoder/layers.2/attn/Mul_5_output_0', '/encoder/layers.2/attn/Constant_15_output_0=[-1]'] out=['/encoder/layers.2/attn/Slice_2_output_0'] 
+ 379 Mul                  in=['/encoder/layers.2/attn/Div_1_output_0', '/encoder/layers.2/attn/Constant_20_output_0=[2]'] out=['/encoder/layers.2/attn/Mul_6_output_0'] 
+ 380 Slice                in=['/encoder/layers.2/attn/Transpose_1_output_0', '/encoder/layers.2/attn/Mul_5_output_0', '/encoder/layers.2/attn/Mul_6_output_0', '/encoder/layers.2/attn/Constant_15_output_0=[-1]'] out=['/encoder/layers.2/attn/Slice_3_output_0'] 
+ 381 Neg                  in=['/encoder/layers.2/attn/Slice_3_output_0'] out=['/encoder/layers.2/attn/Neg_1_output_0'] 
+ 382 Concat               in=['/encoder/layers.2/attn/Neg_1_output_0', '/encoder/layers.2/attn/Slice_2_output_0'] out=['/encoder/layers.2/attn/Concat_2_output_0'] {'axis': -1}
+ 383 Mul                  in=['/encoder/layers.2/attn/Concat_2_output_0', '/encoder/Cast_2_output_0'] out=['/encoder/layers.2/attn/Mul_7_output_0'] 
+ 384 Add                  in=['/encoder/layers.2/attn/Mul_4_output_0', '/encoder/layers.2/attn/Mul_7_output_0'] out=['/encoder/layers.2/attn/Add_3_output_0'] 
+ 385 Shape                in=['/encoder/layers.2/attn/Add_1_output_0'] out=['/encoder/layers.2/attn/Shape_4_output_0'] 
+ 388 Slice                in=['/encoder/layers.2/attn/Shape_4_output_0', '/encoder/layers.2/attn/Constant_21_output_0=[-1]', '/encoder/layers.2/attn/Constant_22_output_0=[9223372036854775807]'] out=['/encoder/layers.2/attn/Slice_4_output_0'] 
+ 389 Cast                 in=['/encoder/layers.2/attn/Slice_4_output_0'] out=['/encoder/layers.2/attn/Cast_output_0'] {'to': 1}
+ 390 Sqrt                 in=['/encoder/layers.2/attn/Cast_output_0'] out=['/encoder/layers.2/attn/Sqrt_output_0'] 
+ 392 Div                  in=['/encoder/layers.2/attn/Constant_23_output_0=[1.0]', '/encoder/layers.2/attn/Sqrt_output_0'] out=['/encoder/layers.2/attn/Div_2_output_0'] 
+ 393 Cast                 in=['/encoder/layers.2/attn/Div_2_output_0'] out=['/encoder/layers.2/attn/Cast_1_output_0'] {'to': 1}
+ 394 Transpose            in=['/encoder/layers.2/attn/Add_3_output_0'] out=['/encoder/layers.2/attn/Transpose_3_output_0'] {'perm': [0, 1, 3, 2]}
+ 395 Sqrt                 in=['/encoder/layers.2/attn/Cast_1_output_0'] out=['/encoder/layers.2/attn/Sqrt_1_output_0'] 
+ 396 Mul                  in=['/encoder/layers.2/attn/Add_1_output_0', '/encoder/layers.2/attn/Sqrt_1_output_0'] out=['/encoder/layers.2/attn/Mul_8_output_0'] 
+ 397 Sqrt                 in=['/encoder/layers.2/attn/Cast_1_output_0'] out=['/encoder/layers.2/attn/Sqrt_2_output_0'] 
+ 398 Mul                  in=['/encoder/layers.2/attn/Transpose_3_output_0', '/encoder/layers.2/attn/Sqrt_2_output_0'] out=['/encoder/layers.2/attn/Mul_9_output_0'] 
+ 399 MatMul               in=['/encoder/layers.2/attn/Mul_8_output_0', '/encoder/layers.2/attn/Mul_9_output_0'] out=['/encoder/layers.2/attn/MatMul_output_0'] 
+ 402 Where                in=['/Unsqueeze_8_output_0', '/encoder/layers.2/attn/Constant_24_output_0=[0.0]', '/encoder/layers.2/attn/Constant_25_output_0=[-inf]'] out=['/encoder/layers.2/attn/Where_output_0'] 
+ 403 Add                  in=['/encoder/layers.2/attn/MatMul_output_0', '/encoder/layers.2/attn/Where_output_0'] out=['/encoder/layers.2/attn/Add_4_output_0'] 
+ 404 Softmax              in=['/encoder/layers.2/attn/Add_4_output_0'] out=['/encoder/layers.2/attn/Softmax_output_0'] {'axis': -1}
+ 405 IsNaN                in=['/encoder/layers.2/attn/Softmax_output_0'] out=['/encoder/layers.2/attn/IsNaN_output_0'] 
+ 407 Where                in=['/encoder/layers.2/attn/IsNaN_output_0', '/encoder/layers.2/attn/Constant_26_output_0=[0.0]', '/encoder/layers.2/attn/Softmax_output_0'] out=['/encoder/layers.2/attn/Where_1_output_0'] 
+ 408 MatMul               in=['/encoder/layers.2/attn/Where_1_output_0', '/encoder/layers.2/attn/Transpose_2_output_0'] out=['/encoder/layers.2/attn/MatMul_1_output_0'] 
+ 409 Transpose            in=['/encoder/layers.2/attn/MatMul_1_output_0'] out=['/encoder/layers.2/attn/Transpose_4_output_0'] {'perm': [0, 2, 1, 3]}
+ 411 Unsqueeze            in=['/encoder/layers.2/attn/Gather_output_0', 'onnx::Unsqueeze_507=[0]'] out=['/encoder/layers.2/attn/Unsqueeze_2_output_0'] 
+ 413 Unsqueeze            in=['/encoder/layers.2/attn/Gather_1_output_0', 'onnx::Unsqueeze_509=[0]'] out=['/encoder/layers.2/attn/Unsqueeze_3_output_0'] 
+ 415 Concat               in=['/encoder/layers.2/attn/Unsqueeze_2_output_0', '/encoder/layers.2/attn/Unsqueeze_3_output_0', '/encoder/layers.2/attn/Constant_27_output_0=[-1]'] out=['/encoder/layers.2/attn/Concat_3_output_0'] {'axis': 0}
+ 416 Reshape              in=['/encoder/layers.2/attn/Transpose_4_output_0', '/encoder/layers.2/attn/Concat_3_output_0'] out=['/encoder/layers.2/attn/Reshape_1_output_0'] {'allowzero': 0}
+ 417 MatMul               in=['/encoder/layers.2/attn/Reshape_1_output_0', 'onnx::MatMul_1339'] out=['/encoder/layers.2/attn/Wo/MatMul_output_0'] 
+ 418 Add                  in=['/encoder/layers.1/Add_1_output_0', '/encoder/layers.2/attn/Wo/MatMul_output_0'] out=['/encoder/layers.2/Add_output_0'] 
+ 420 LayerNormalization   in=['/encoder/layers.2/Add_output_0', 'encoder.layers.2.mlp_norm.weight', '/encoder/layers.2/mlp_norm/Constant_output_0=<(256,) float32>'] out=['/encoder/layers.2/mlp_norm/LayerNormalization_output_0'] {'axis': -1, 'epsilon': 9.999999747378752e-06}
+ 421 MatMul               in=['/encoder/layers.2/mlp_norm/LayerNormalization_output_0', 'onnx::MatMul_1340'] out=['/encoder/layers.2/mlp/Wi/MatMul_output_0'] 
+ 422 Shape                in=['/encoder/layers.2/mlp/Wi/MatMul_output_0'] out=['/encoder/layers.2/mlp/Shape_output_0'] 
+ 424 Gather               in=['/encoder/layers.2/mlp/Shape_output_0', '/encoder/layers.2/mlp/Constant_output_0=[-1]'] out=['/encoder/layers.2/mlp/Gather_output_0'] {'axis': 0}
+ 427 Add                  in=['/encoder/layers.2/mlp/Gather_output_0', '/encoder/layers.2/mlp/Constant_2_output_0=[1]'] out=['/encoder/layers.2/mlp/Add_output_0'] 
+ 429 Div                  in=['/encoder/layers.2/mlp/Add_output_0', '/encoder/layers.2/mlp/Constant_3_output_0=[2]'] out=['/encoder/layers.2/mlp/Div_output_0'] 
+ 431 Mul                  in=['/encoder/layers.2/mlp/Div_output_0', '/encoder/layers.2/mlp/Constant_4_output_0=[1]'] out=['/encoder/layers.2/mlp/Mul_output_0'] 
+ 432 Slice                in=['/encoder/layers.2/mlp/Wi/MatMul_output_0', '/encoder/layers.2/mlp/Constant_1_output_0=[0]', '/encoder/layers.2/mlp/Mul_output_0', '/encoder/layers.2/mlp/Constant_output_0=[-1]'] out=['/encoder/layers.2/mlp/Slice_output_0'] 
+ 434 Mul                  in=['/encoder/layers.2/mlp/Div_output_0', '/encoder/layers.2/mlp/Constant_5_output_0=[2]'] out=['/encoder/layers.2/mlp/Mul_1_output_0'] 
+ 435 Slice                in=['/encoder/layers.2/mlp/Wi/MatMul_output_0', '/encoder/layers.2/mlp/Mul_output_0', '/encoder/layers.2/mlp/Mul_1_output_0', '/encoder/layers.2/mlp/Constant_output_0=[-1]'] out=['/encoder/layers.2/mlp/Slice_1_output_0'] 
+ 437 Div                  in=['/encoder/layers.2/mlp/Slice_output_0', '/encoder/layers.2/mlp/act/Constant_output_0=1.4142135381698608'] out=['/encoder/layers.2/mlp/act/Div_output_0'] 
+ 438 Erf                  in=['/encoder/layers.2/mlp/act/Div_output_0'] out=['/encoder/layers.2/mlp/act/Erf_output_0'] 
+ 440 Add                  in=['/encoder/layers.2/mlp/act/Erf_output_0', '/encoder/layers.2/mlp/act/Constant_1_output_0=1.0'] out=['/encoder/layers.2/mlp/act/Add_output_0'] 
+ 441 Mul                  in=['/encoder/layers.2/mlp/Slice_output_0', '/encoder/layers.2/mlp/act/Add_output_0'] out=['/encoder/layers.2/mlp/act/Mul_output_0'] 
+ 443 Mul                  in=['/encoder/layers.2/mlp/act/Mul_output_0', '/encoder/layers.2/mlp/act/Constant_2_output_0=0.5'] out=['/encoder/layers.2/mlp/act/Mul_1_output_0'] 
+ 444 Mul                  in=['/encoder/layers.2/mlp/act/Mul_1_output_0', '/encoder/layers.2/mlp/Slice_1_output_0'] out=['/encoder/layers.2/mlp/Mul_2_output_0'] 
+ 445 MatMul               in=['/encoder/layers.2/mlp/Mul_2_output_0', 'onnx::MatMul_1341'] out=['/encoder/layers.2/mlp/Wo/MatMul_output_0'] 
+ 446 Add                  in=['/encoder/layers.2/Add_output_0', '/encoder/layers.2/mlp/Wo/MatMul_output_0'] out=['/encoder/layers.2/Add_1_output_0'] 
+ 448 LayerNormalization   in=['/encoder/layers.2/Add_1_output_0', 'encoder.layers.3.attn_norm.weight', '/encoder/layers.3/attn_norm/Constant_output_0=<(256,) float32>'] out=['/encoder/layers.3/attn_norm/LayerNormalization_output_0'] {'axis': -1, 'epsilon': 9.999999747378752e-06}
+ 449 Shape                in=['/encoder/layers.3/attn_norm/LayerNormalization_output_0'] out=['/encoder/layers.3/attn/Shape_output_0'] 
+ 451 Gather               in=['/encoder/layers.3/attn/Shape_output_0', '/encoder/layers.3/attn/Constant_output_0=0'] out=['/encoder/layers.3/attn/Gather_output_0'] {'axis': 0}
+ 452 Shape                in=['/encoder/layers.3/attn_norm/LayerNormalization_output_0'] out=['/encoder/layers.3/attn/Shape_1_output_0'] 
+ 454 Gather               in=['/encoder/layers.3/attn/Shape_1_output_0', '/encoder/layers.3/attn/Constant_1_output_0=1'] out=['/encoder/layers.3/attn/Gather_1_output_0'] {'axis': 0}
+ 455 MatMul               in=['/encoder/layers.3/attn_norm/LayerNormalization_output_0', 'onnx::MatMul_1342'] out=['/encoder/layers.3/attn/Wqkv/MatMul_output_0'] 
+ 457 Unsqueeze            in=['/encoder/layers.3/attn/Gather_output_0', 'onnx::Unsqueeze_558=[0]'] out=['/encoder/layers.3/attn/Unsqueeze_output_0'] 
+ 459 Unsqueeze            in=['/encoder/layers.3/attn/Gather_1_output_0', 'onnx::Unsqueeze_560=[0]'] out=['/encoder/layers.3/attn/Unsqueeze_1_output_0'] 
+ 463 Concat               in=['/encoder/layers.3/attn/Unsqueeze_output_0', '/encoder/layers.3/attn/Unsqueeze_1_output_0', '/encoder/layers.3/attn/Constant_2_output_0=[3]', '/encoder/layers.3/attn/Constant_3_output_0=[4]', '/encoder/layers.3/attn/Constant_4_output_0=[64]'] out=['/encoder/layers.3/attn/Concat_output_0'] {'axis': 0}
+ 464 Reshape              in=['/encoder/layers.3/attn/Wqkv/MatMul_output_0', '/encoder/layers.3/attn/Concat_output_0'] out=['/encoder/layers.3/attn/Reshape_output_0'] {'allowzero': 0}
+ 466 Split                in=['/encoder/layers.3/attn/Reshape_output_0', '/encoder/layers.3/attn/Constant_5_output_0=[1, 1, 1]'] out=['/encoder/layers.3/attn/Split_output_0', '/encoder/layers.3/attn/Split_output_1', '/encoder/layers.3/attn/Split_output_2'] {'axis': 2}
+ 468 Squeeze              in=['/encoder/layers.3/attn/Split_output_0', '/encoder/layers.3/attn/Constant_6_output_0=[2]'] out=['/encoder/layers.3/attn/Squeeze_output_0'] 
+ 470 Squeeze              in=['/encoder/layers.3/attn/Split_output_1', '/encoder/layers.3/attn/Constant_7_output_0=[2]'] out=['/encoder/layers.3/attn/Squeeze_1_output_0'] 
+ 472 Squeeze              in=['/encoder/layers.3/attn/Split_output_2', '/encoder/layers.3/attn/Constant_8_output_0=[2]'] out=['/encoder/layers.3/attn/Squeeze_2_output_0'] 
+ 473 Transpose            in=['/encoder/layers.3/attn/Squeeze_output_0'] out=['/encoder/layers.3/attn/Transpose_output_0'] {'perm': [0, 2, 1, 3]}
+ 474 Transpose            in=['/encoder/layers.3/attn/Squeeze_1_output_0'] out=['/encoder/layers.3/attn/Transpose_1_output_0'] {'perm': [0, 2, 1, 3]}
+ 475 Transpose            in=['/encoder/layers.3/attn/Squeeze_2_output_0'] out=['/encoder/layers.3/attn/Transpose_2_output_0'] {'perm': [0, 2, 1, 3]}
+ 476 Mul                  in=['/encoder/layers.3/attn/Transpose_output_0', '/encoder/Cast_1_output_0'] out=['/encoder/layers.3/attn/Mul_output_0'] 
+ 477 Shape                in=['/encoder/layers.3/attn/Transpose_output_0'] out=['/encoder/layers.3/attn/Shape_2_output_0'] 
+ 479 Gather               in=['/encoder/layers.3/attn/Shape_2_output_0', '/encoder/layers.3/attn/Constant_9_output_0=[-1]'] out=['/encoder/layers.3/attn/Gather_2_output_0'] {'axis': 0}
+ 482 Add                  in=['/encoder/layers.3/attn/Gather_2_output_0', '/encoder/layers.3/attn/Constant_11_output_0=[1]'] out=['/encoder/layers.3/attn/Add_output_0'] 
+ 484 Div                  in=['/encoder/layers.3/attn/Add_output_0', '/encoder/layers.3/attn/Constant_12_output_0=[2]'] out=['/encoder/layers.3/attn/Div_output_0'] 
+ 486 Mul                  in=['/encoder/layers.3/attn/Div_output_0', '/encoder/layers.3/attn/Constant_13_output_0=[1]'] out=['/encoder/layers.3/attn/Mul_1_output_0'] 
+ 487 Slice                in=['/encoder/layers.3/attn/Transpose_output_0', '/encoder/layers.3/attn/Constant_10_output_0=[0]', '/encoder/layers.3/attn/Mul_1_output_0', '/encoder/layers.3/attn/Constant_9_output_0=[-1]'] out=['/encoder/layers.3/attn/Slice_output_0'] 
+ 489 Mul                  in=['/encoder/layers.3/attn/Div_output_0', '/encoder/layers.3/attn/Constant_14_output_0=[2]'] out=['/encoder/layers.3/attn/Mul_2_output_0'] 
+ 490 Slice                in=['/encoder/layers.3/attn/Transpose_output_0', '/encoder/layers.3/attn/Mul_1_output_0', '/encoder/layers.3/attn/Mul_2_output_0', '/encoder/layers.3/attn/Constant_9_output_0=[-1]'] out=['/encoder/layers.3/attn/Slice_1_output_0'] 
+ 491 Neg                  in=['/encoder/layers.3/attn/Slice_1_output_0'] out=['/encoder/layers.3/attn/Neg_output_0'] 
+ 492 Concat               in=['/encoder/layers.3/attn/Neg_output_0', '/encoder/layers.3/attn/Slice_output_0'] out=['/encoder/layers.3/attn/Concat_1_output_0'] {'axis': -1}
+ 493 Mul                  in=['/encoder/layers.3/attn/Concat_1_output_0', '/encoder/Cast_2_output_0'] out=['/encoder/layers.3/attn/Mul_3_output_0'] 
+ 494 Add                  in=['/encoder/layers.3/attn/Mul_output_0', '/encoder/layers.3/attn/Mul_3_output_0'] out=['/encoder/layers.3/attn/Add_1_output_0'] 
+ 495 Mul                  in=['/encoder/layers.3/attn/Transpose_1_output_0', '/encoder/Cast_1_output_0'] out=['/encoder/layers.3/attn/Mul_4_output_0'] 
+ 496 Shape                in=['/encoder/layers.3/attn/Transpose_1_output_0'] out=['/encoder/layers.3/attn/Shape_3_output_0'] 
+ 498 Gather               in=['/encoder/layers.3/attn/Shape_3_output_0', '/encoder/layers.3/attn/Constant_15_output_0=[-1]'] out=['/encoder/layers.3/attn/Gather_3_output_0'] {'axis': 0}
+ 501 Add                  in=['/encoder/layers.3/attn/Gather_3_output_0', '/encoder/layers.3/attn/Constant_17_output_0=[1]'] out=['/encoder/layers.3/attn/Add_2_output_0'] 
+ 503 Div                  in=['/encoder/layers.3/attn/Add_2_output_0', '/encoder/layers.3/attn/Constant_18_output_0=[2]'] out=['/encoder/layers.3/attn/Div_1_output_0'] 
+ 505 Mul                  in=['/encoder/layers.3/attn/Div_1_output_0', '/encoder/layers.3/attn/Constant_19_output_0=[1]'] out=['/encoder/layers.3/attn/Mul_5_output_0'] 
+ 506 Slice                in=['/encoder/layers.3/attn/Transpose_1_output_0', '/encoder/layers.3/attn/Constant_16_output_0=[0]', '/encoder/layers.3/attn/Mul_5_output_0', '/encoder/layers.3/attn/Constant_15_output_0=[-1]'] out=['/encoder/layers.3/attn/Slice_2_output_0'] 
+ 508 Mul                  in=['/encoder/layers.3/attn/Div_1_output_0', '/encoder/layers.3/attn/Constant_20_output_0=[2]'] out=['/encoder/layers.3/attn/Mul_6_output_0'] 
+ 509 Slice                in=['/encoder/layers.3/attn/Transpose_1_output_0', '/encoder/layers.3/attn/Mul_5_output_0', '/encoder/layers.3/attn/Mul_6_output_0', '/encoder/layers.3/attn/Constant_15_output_0=[-1]'] out=['/encoder/layers.3/attn/Slice_3_output_0'] 
+ 510 Neg                  in=['/encoder/layers.3/attn/Slice_3_output_0'] out=['/encoder/layers.3/attn/Neg_1_output_0'] 
+ 511 Concat               in=['/encoder/layers.3/attn/Neg_1_output_0', '/encoder/layers.3/attn/Slice_2_output_0'] out=['/encoder/layers.3/attn/Concat_2_output_0'] {'axis': -1}
+ 512 Mul                  in=['/encoder/layers.3/attn/Concat_2_output_0', '/encoder/Cast_2_output_0'] out=['/encoder/layers.3/attn/Mul_7_output_0'] 
+ 513 Add                  in=['/encoder/layers.3/attn/Mul_4_output_0', '/encoder/layers.3/attn/Mul_7_output_0'] out=['/encoder/layers.3/attn/Add_3_output_0'] 
+ 514 Shape                in=['/encoder/layers.3/attn/Add_1_output_0'] out=['/encoder/layers.3/attn/Shape_4_output_0'] 
+ 517 Slice                in=['/encoder/layers.3/attn/Shape_4_output_0', '/encoder/layers.3/attn/Constant_21_output_0=[-1]', '/encoder/layers.3/attn/Constant_22_output_0=[9223372036854775807]'] out=['/encoder/layers.3/attn/Slice_4_output_0'] 
+ 518 Cast                 in=['/encoder/layers.3/attn/Slice_4_output_0'] out=['/encoder/layers.3/attn/Cast_output_0'] {'to': 1}
+ 519 Sqrt                 in=['/encoder/layers.3/attn/Cast_output_0'] out=['/encoder/layers.3/attn/Sqrt_output_0'] 
+ 521 Div                  in=['/encoder/layers.3/attn/Constant_23_output_0=[1.0]', '/encoder/layers.3/attn/Sqrt_output_0'] out=['/encoder/layers.3/attn/Div_2_output_0'] 
+ 522 Cast                 in=['/encoder/layers.3/attn/Div_2_output_0'] out=['/encoder/layers.3/attn/Cast_1_output_0'] {'to': 1}
+ 523 Transpose            in=['/encoder/layers.3/attn/Add_3_output_0'] out=['/encoder/layers.3/attn/Transpose_3_output_0'] {'perm': [0, 1, 3, 2]}
+ 524 Sqrt                 in=['/encoder/layers.3/attn/Cast_1_output_0'] out=['/encoder/layers.3/attn/Sqrt_1_output_0'] 
+ 525 Mul                  in=['/encoder/layers.3/attn/Add_1_output_0', '/encoder/layers.3/attn/Sqrt_1_output_0'] out=['/encoder/layers.3/attn/Mul_8_output_0'] 
+ 526 Sqrt                 in=['/encoder/layers.3/attn/Cast_1_output_0'] out=['/encoder/layers.3/attn/Sqrt_2_output_0'] 
+ 527 Mul                  in=['/encoder/layers.3/attn/Transpose_3_output_0', '/encoder/layers.3/attn/Sqrt_2_output_0'] out=['/encoder/layers.3/attn/Mul_9_output_0'] 
+ 528 MatMul               in=['/encoder/layers.3/attn/Mul_8_output_0', '/encoder/layers.3/attn/Mul_9_output_0'] out=['/encoder/layers.3/attn/MatMul_output_0'] 
+ 531 Where                in=['/Unsqueeze_7_output_0', '/encoder/layers.3/attn/Constant_24_output_0=[0.0]', '/encoder/layers.3/attn/Constant_25_output_0=[-inf]'] out=['/encoder/layers.3/attn/Where_output_0'] 
+ 532 Add                  in=['/encoder/layers.3/attn/MatMul_output_0', '/encoder/layers.3/attn/Where_output_0'] out=['/encoder/layers.3/attn/Add_4_output_0'] 
+ 533 Softmax              in=['/encoder/layers.3/attn/Add_4_output_0'] out=['/encoder/layers.3/attn/Softmax_output_0'] {'axis': -1}
+ 534 IsNaN                in=['/encoder/layers.3/attn/Softmax_output_0'] out=['/encoder/layers.3/attn/IsNaN_output_0'] 
+ 536 Where                in=['/encoder/layers.3/attn/IsNaN_output_0', '/encoder/layers.3/attn/Constant_26_output_0=[0.0]', '/encoder/layers.3/attn/Softmax_output_0'] out=['/encoder/layers.3/attn/Where_1_output_0'] 
+ 537 MatMul               in=['/encoder/layers.3/attn/Where_1_output_0', '/encoder/layers.3/attn/Transpose_2_output_0'] out=['/encoder/layers.3/attn/MatMul_1_output_0'] 
+ 538 Transpose            in=['/encoder/layers.3/attn/MatMul_1_output_0'] out=['/encoder/layers.3/attn/Transpose_4_output_0'] {'perm': [0, 2, 1, 3]}
+ 540 Unsqueeze            in=['/encoder/layers.3/attn/Gather_output_0', 'onnx::Unsqueeze_646=[0]'] out=['/encoder/layers.3/attn/Unsqueeze_2_output_0'] 
+ 542 Unsqueeze            in=['/encoder/layers.3/attn/Gather_1_output_0', 'onnx::Unsqueeze_648=[0]'] out=['/encoder/layers.3/attn/Unsqueeze_3_output_0'] 
+ 544 Concat               in=['/encoder/layers.3/attn/Unsqueeze_2_output_0', '/encoder/layers.3/attn/Unsqueeze_3_output_0', '/encoder/layers.3/attn/Constant_27_output_0=[-1]'] out=['/encoder/layers.3/attn/Concat_3_output_0'] {'axis': 0}
+ 545 Reshape              in=['/encoder/layers.3/attn/Transpose_4_output_0', '/encoder/layers.3/attn/Concat_3_output_0'] out=['/encoder/layers.3/attn/Reshape_1_output_0'] {'allowzero': 0}
+ 546 MatMul               in=['/encoder/layers.3/attn/Reshape_1_output_0', 'onnx::MatMul_1347'] out=['/encoder/layers.3/attn/Wo/MatMul_output_0'] 
+ 547 Add                  in=['/encoder/layers.2/Add_1_output_0', '/encoder/layers.3/attn/Wo/MatMul_output_0'] out=['/encoder/layers.3/Add_output_0'] 
+ 549 LayerNormalization   in=['/encoder/layers.3/Add_output_0', 'encoder.layers.3.mlp_norm.weight', '/encoder/layers.3/mlp_norm/Constant_output_0=<(256,) float32>'] out=['/encoder/layers.3/mlp_norm/LayerNormalization_output_0'] {'axis': -1, 'epsilon': 9.999999747378752e-06}
+ 550 MatMul               in=['/encoder/layers.3/mlp_norm/LayerNormalization_output_0', 'onnx::MatMul_1348'] out=['/encoder/layers.3/mlp/Wi/MatMul_output_0'] 
+ 551 Shape                in=['/encoder/layers.3/mlp/Wi/MatMul_output_0'] out=['/encoder/layers.3/mlp/Shape_output_0'] 
+ 553 Gather               in=['/encoder/layers.3/mlp/Shape_output_0', '/encoder/layers.3/mlp/Constant_output_0=[-1]'] out=['/encoder/layers.3/mlp/Gather_output_0'] {'axis': 0}
+ 556 Add                  in=['/encoder/layers.3/mlp/Gather_output_0', '/encoder/layers.3/mlp/Constant_2_output_0=[1]'] out=['/encoder/layers.3/mlp/Add_output_0'] 
+ 558 Div                  in=['/encoder/layers.3/mlp/Add_output_0', '/encoder/layers.3/mlp/Constant_3_output_0=[2]'] out=['/encoder/layers.3/mlp/Div_output_0'] 
+ 560 Mul                  in=['/encoder/layers.3/mlp/Div_output_0', '/encoder/layers.3/mlp/Constant_4_output_0=[1]'] out=['/encoder/layers.3/mlp/Mul_output_0'] 
+ 561 Slice                in=['/encoder/layers.3/mlp/Wi/MatMul_output_0', '/encoder/layers.3/mlp/Constant_1_output_0=[0]', '/encoder/layers.3/mlp/Mul_output_0', '/encoder/layers.3/mlp/Constant_output_0=[-1]'] out=['/encoder/layers.3/mlp/Slice_output_0'] 
+ 563 Mul                  in=['/encoder/layers.3/mlp/Div_output_0', '/encoder/layers.3/mlp/Constant_5_output_0=[2]'] out=['/encoder/layers.3/mlp/Mul_1_output_0'] 
+ 564 Slice                in=['/encoder/layers.3/mlp/Wi/MatMul_output_0', '/encoder/layers.3/mlp/Mul_output_0', '/encoder/layers.3/mlp/Mul_1_output_0', '/encoder/layers.3/mlp/Constant_output_0=[-1]'] out=['/encoder/layers.3/mlp/Slice_1_output_0'] 
+ 566 Div                  in=['/encoder/layers.3/mlp/Slice_output_0', '/encoder/layers.3/mlp/act/Constant_output_0=1.4142135381698608'] out=['/encoder/layers.3/mlp/act/Div_output_0'] 
+ 567 Erf                  in=['/encoder/layers.3/mlp/act/Div_output_0'] out=['/encoder/layers.3/mlp/act/Erf_output_0'] 
+ 569 Add                  in=['/encoder/layers.3/mlp/act/Erf_output_0', '/encoder/layers.3/mlp/act/Constant_1_output_0=1.0'] out=['/encoder/layers.3/mlp/act/Add_output_0'] 
+ 570 Mul                  in=['/encoder/layers.3/mlp/Slice_output_0', '/encoder/layers.3/mlp/act/Add_output_0'] out=['/encoder/layers.3/mlp/act/Mul_output_0'] 
+ 572 Mul                  in=['/encoder/layers.3/mlp/act/Mul_output_0', '/encoder/layers.3/mlp/act/Constant_2_output_0=0.5'] out=['/encoder/layers.3/mlp/act/Mul_1_output_0'] 
+ 573 Mul                  in=['/encoder/layers.3/mlp/act/Mul_1_output_0', '/encoder/layers.3/mlp/Slice_1_output_0'] out=['/encoder/layers.3/mlp/Mul_2_output_0'] 
+ 574 MatMul               in=['/encoder/layers.3/mlp/Mul_2_output_0', 'onnx::MatMul_1349'] out=['/encoder/layers.3/mlp/Wo/MatMul_output_0'] 
+ 575 Add                  in=['/encoder/layers.3/Add_output_0', '/encoder/layers.3/mlp/Wo/MatMul_output_0'] out=['/encoder/layers.3/Add_1_output_0'] 
+ 577 LayerNormalization   in=['/encoder/layers.3/Add_1_output_0', 'encoder.layers.4.attn_norm.weight', '/encoder/layers.4/attn_norm/Constant_output_0=<(256,) float32>'] out=['/encoder/layers.4/attn_norm/LayerNormalization_output_0'] {'axis': -1, 'epsilon': 9.999999747378752e-06}
+ 578 Shape                in=['/encoder/layers.4/attn_norm/LayerNormalization_output_0'] out=['/encoder/layers.4/attn/Shape_output_0'] 
+ 580 Gather               in=['/encoder/layers.4/attn/Shape_output_0', '/encoder/layers.4/attn/Constant_output_0=0'] out=['/encoder/layers.4/attn/Gather_output_0'] {'axis': 0}
+ 581 Shape                in=['/encoder/layers.4/attn_norm/LayerNormalization_output_0'] out=['/encoder/layers.4/attn/Shape_1_output_0'] 
+ 583 Gather               in=['/encoder/layers.4/attn/Shape_1_output_0', '/encoder/layers.4/attn/Constant_1_output_0=1'] out=['/encoder/layers.4/attn/Gather_1_output_0'] {'axis': 0}
+ 584 MatMul               in=['/encoder/layers.4/attn_norm/LayerNormalization_output_0', 'onnx::MatMul_1350'] out=['/encoder/layers.4/attn/Wqkv/MatMul_output_0'] 
+ 586 Unsqueeze            in=['/encoder/layers.4/attn/Gather_output_0', 'onnx::Unsqueeze_697=[0]'] out=['/encoder/layers.4/attn/Unsqueeze_output_0'] 
+ 588 Unsqueeze            in=['/encoder/layers.4/attn/Gather_1_output_0', 'onnx::Unsqueeze_699=[0]'] out=['/encoder/layers.4/attn/Unsqueeze_1_output_0'] 
+ 592 Concat               in=['/encoder/layers.4/attn/Unsqueeze_output_0', '/encoder/layers.4/attn/Unsqueeze_1_output_0', '/encoder/layers.4/attn/Constant_2_output_0=[3]', '/encoder/layers.4/attn/Constant_3_output_0=[4]', '/encoder/layers.4/attn/Constant_4_output_0=[64]'] out=['/encoder/layers.4/attn/Concat_output_0'] {'axis': 0}
+ 593 Reshape              in=['/encoder/layers.4/attn/Wqkv/MatMul_output_0', '/encoder/layers.4/attn/Concat_output_0'] out=['/encoder/layers.4/attn/Reshape_output_0'] {'allowzero': 0}
+ 595 Split                in=['/encoder/layers.4/attn/Reshape_output_0', '/encoder/layers.4/attn/Constant_5_output_0=[1, 1, 1]'] out=['/encoder/layers.4/attn/Split_output_0', '/encoder/layers.4/attn/Split_output_1', '/encoder/layers.4/attn/Split_output_2'] {'axis': 2}
+ 597 Squeeze              in=['/encoder/layers.4/attn/Split_output_0', '/encoder/layers.4/attn/Constant_6_output_0=[2]'] out=['/encoder/layers.4/attn/Squeeze_output_0'] 
+ 599 Squeeze              in=['/encoder/layers.4/attn/Split_output_1', '/encoder/layers.4/attn/Constant_7_output_0=[2]'] out=['/encoder/layers.4/attn/Squeeze_1_output_0'] 
+ 601 Squeeze              in=['/encoder/layers.4/attn/Split_output_2', '/encoder/layers.4/attn/Constant_8_output_0=[2]'] out=['/encoder/layers.4/attn/Squeeze_2_output_0'] 
+ 602 Transpose            in=['/encoder/layers.4/attn/Squeeze_output_0'] out=['/encoder/layers.4/attn/Transpose_output_0'] {'perm': [0, 2, 1, 3]}
+ 603 Transpose            in=['/encoder/layers.4/attn/Squeeze_1_output_0'] out=['/encoder/layers.4/attn/Transpose_1_output_0'] {'perm': [0, 2, 1, 3]}
+ 604 Transpose            in=['/encoder/layers.4/attn/Squeeze_2_output_0'] out=['/encoder/layers.4/attn/Transpose_2_output_0'] {'perm': [0, 2, 1, 3]}
+ 605 Mul                  in=['/encoder/layers.4/attn/Transpose_output_0', '/encoder/Cast_1_output_0'] out=['/encoder/layers.4/attn/Mul_output_0'] 
+ 606 Shape                in=['/encoder/layers.4/attn/Transpose_output_0'] out=['/encoder/layers.4/attn/Shape_2_output_0'] 
+ 608 Gather               in=['/encoder/layers.4/attn/Shape_2_output_0', '/encoder/layers.4/attn/Constant_9_output_0=[-1]'] out=['/encoder/layers.4/attn/Gather_2_output_0'] {'axis': 0}
+ 611 Add                  in=['/encoder/layers.4/attn/Gather_2_output_0', '/encoder/layers.4/attn/Constant_11_output_0=[1]'] out=['/encoder/layers.4/attn/Add_output_0'] 
+ 613 Div                  in=['/encoder/layers.4/attn/Add_output_0', '/encoder/layers.4/attn/Constant_12_output_0=[2]'] out=['/encoder/layers.4/attn/Div_output_0'] 
+ 615 Mul                  in=['/encoder/layers.4/attn/Div_output_0', '/encoder/layers.4/attn/Constant_13_output_0=[1]'] out=['/encoder/layers.4/attn/Mul_1_output_0'] 
+ 616 Slice                in=['/encoder/layers.4/attn/Transpose_output_0', '/encoder/layers.4/attn/Constant_10_output_0=[0]', '/encoder/layers.4/attn/Mul_1_output_0', '/encoder/layers.4/attn/Constant_9_output_0=[-1]'] out=['/encoder/layers.4/attn/Slice_output_0'] 
+ 618 Mul                  in=['/encoder/layers.4/attn/Div_output_0', '/encoder/layers.4/attn/Constant_14_output_0=[2]'] out=['/encoder/layers.4/attn/Mul_2_output_0'] 
+ 619 Slice                in=['/encoder/layers.4/attn/Transpose_output_0', '/encoder/layers.4/attn/Mul_1_output_0', '/encoder/layers.4/attn/Mul_2_output_0', '/encoder/layers.4/attn/Constant_9_output_0=[-1]'] out=['/encoder/layers.4/attn/Slice_1_output_0'] 
+ 620 Neg                  in=['/encoder/layers.4/attn/Slice_1_output_0'] out=['/encoder/layers.4/attn/Neg_output_0'] 
+ 621 Concat               in=['/encoder/layers.4/attn/Neg_output_0', '/encoder/layers.4/attn/Slice_output_0'] out=['/encoder/layers.4/attn/Concat_1_output_0'] {'axis': -1}
+ 622 Mul                  in=['/encoder/layers.4/attn/Concat_1_output_0', '/encoder/Cast_2_output_0'] out=['/encoder/layers.4/attn/Mul_3_output_0'] 
+ 623 Add                  in=['/encoder/layers.4/attn/Mul_output_0', '/encoder/layers.4/attn/Mul_3_output_0'] out=['/encoder/layers.4/attn/Add_1_output_0'] 
+ 624 Mul                  in=['/encoder/layers.4/attn/Transpose_1_output_0', '/encoder/Cast_1_output_0'] out=['/encoder/layers.4/attn/Mul_4_output_0'] 
+ 625 Shape                in=['/encoder/layers.4/attn/Transpose_1_output_0'] out=['/encoder/layers.4/attn/Shape_3_output_0'] 
+ 627 Gather               in=['/encoder/layers.4/attn/Shape_3_output_0', '/encoder/layers.4/attn/Constant_15_output_0=[-1]'] out=['/encoder/layers.4/attn/Gather_3_output_0'] {'axis': 0}
+ 630 Add                  in=['/encoder/layers.4/attn/Gather_3_output_0', '/encoder/layers.4/attn/Constant_17_output_0=[1]'] out=['/encoder/layers.4/attn/Add_2_output_0'] 
+ 632 Div                  in=['/encoder/layers.4/attn/Add_2_output_0', '/encoder/layers.4/attn/Constant_18_output_0=[2]'] out=['/encoder/layers.4/attn/Div_1_output_0'] 
+ 634 Mul                  in=['/encoder/layers.4/attn/Div_1_output_0', '/encoder/layers.4/attn/Constant_19_output_0=[1]'] out=['/encoder/layers.4/attn/Mul_5_output_0'] 
+ 635 Slice                in=['/encoder/layers.4/attn/Transpose_1_output_0', '/encoder/layers.4/attn/Constant_16_output_0=[0]', '/encoder/layers.4/attn/Mul_5_output_0', '/encoder/layers.4/attn/Constant_15_output_0=[-1]'] out=['/encoder/layers.4/attn/Slice_2_output_0'] 
+ 637 Mul                  in=['/encoder/layers.4/attn/Div_1_output_0', '/encoder/layers.4/attn/Constant_20_output_0=[2]'] out=['/encoder/layers.4/attn/Mul_6_output_0'] 
+ 638 Slice                in=['/encoder/layers.4/attn/Transpose_1_output_0', '/encoder/layers.4/attn/Mul_5_output_0', '/encoder/layers.4/attn/Mul_6_output_0', '/encoder/layers.4/attn/Constant_15_output_0=[-1]'] out=['/encoder/layers.4/attn/Slice_3_output_0'] 
+ 639 Neg                  in=['/encoder/layers.4/attn/Slice_3_output_0'] out=['/encoder/layers.4/attn/Neg_1_output_0'] 
+ 640 Concat               in=['/encoder/layers.4/attn/Neg_1_output_0', '/encoder/layers.4/attn/Slice_2_output_0'] out=['/encoder/layers.4/attn/Concat_2_output_0'] {'axis': -1}
+ 641 Mul                  in=['/encoder/layers.4/attn/Concat_2_output_0', '/encoder/Cast_2_output_0'] out=['/encoder/layers.4/attn/Mul_7_output_0'] 
+ 642 Add                  in=['/encoder/layers.4/attn/Mul_4_output_0', '/encoder/layers.4/attn/Mul_7_output_0'] out=['/encoder/layers.4/attn/Add_3_output_0'] 
+ 643 Shape                in=['/encoder/layers.4/attn/Add_1_output_0'] out=['/encoder/layers.4/attn/Shape_4_output_0'] 
+ 646 Slice                in=['/encoder/layers.4/attn/Shape_4_output_0', '/encoder/layers.4/attn/Constant_21_output_0=[-1]', '/encoder/layers.4/attn/Constant_22_output_0=[9223372036854775807]'] out=['/encoder/layers.4/attn/Slice_4_output_0'] 
+ 647 Cast                 in=['/encoder/layers.4/attn/Slice_4_output_0'] out=['/encoder/layers.4/attn/Cast_output_0'] {'to': 1}
+ 648 Sqrt                 in=['/encoder/layers.4/attn/Cast_output_0'] out=['/encoder/layers.4/attn/Sqrt_output_0'] 
+ 650 Div                  in=['/encoder/layers.4/attn/Constant_23_output_0=[1.0]', '/encoder/layers.4/attn/Sqrt_output_0'] out=['/encoder/layers.4/attn/Div_2_output_0'] 
+ 651 Cast                 in=['/encoder/layers.4/attn/Div_2_output_0'] out=['/encoder/layers.4/attn/Cast_1_output_0'] {'to': 1}
+ 652 Transpose            in=['/encoder/layers.4/attn/Add_3_output_0'] out=['/encoder/layers.4/attn/Transpose_3_output_0'] {'perm': [0, 1, 3, 2]}
+ 653 Sqrt                 in=['/encoder/layers.4/attn/Cast_1_output_0'] out=['/encoder/layers.4/attn/Sqrt_1_output_0'] 
+ 654 Mul                  in=['/encoder/layers.4/attn/Add_1_output_0', '/encoder/layers.4/attn/Sqrt_1_output_0'] out=['/encoder/layers.4/attn/Mul_8_output_0'] 
+ 655 Sqrt                 in=['/encoder/layers.4/attn/Cast_1_output_0'] out=['/encoder/layers.4/attn/Sqrt_2_output_0'] 
+ 656 Mul                  in=['/encoder/layers.4/attn/Transpose_3_output_0', '/encoder/layers.4/attn/Sqrt_2_output_0'] out=['/encoder/layers.4/attn/Mul_9_output_0'] 
+ 657 MatMul               in=['/encoder/layers.4/attn/Mul_8_output_0', '/encoder/layers.4/attn/Mul_9_output_0'] out=['/encoder/layers.4/attn/MatMul_output_0'] 
+ 660 Where                in=['/Unsqueeze_8_output_0', '/encoder/layers.4/attn/Constant_24_output_0=[0.0]', '/encoder/layers.4/attn/Constant_25_output_0=[-inf]'] out=['/encoder/layers.4/attn/Where_output_0'] 
+ 661 Add                  in=['/encoder/layers.4/attn/MatMul_output_0', '/encoder/layers.4/attn/Where_output_0'] out=['/encoder/layers.4/attn/Add_4_output_0'] 
+ 662 Softmax              in=['/encoder/layers.4/attn/Add_4_output_0'] out=['/encoder/layers.4/attn/Softmax_output_0'] {'axis': -1}
+ 663 IsNaN                in=['/encoder/layers.4/attn/Softmax_output_0'] out=['/encoder/layers.4/attn/IsNaN_output_0'] 
+ 665 Where                in=['/encoder/layers.4/attn/IsNaN_output_0', '/encoder/layers.4/attn/Constant_26_output_0=[0.0]', '/encoder/layers.4/attn/Softmax_output_0'] out=['/encoder/layers.4/attn/Where_1_output_0'] 
+ 666 MatMul               in=['/encoder/layers.4/attn/Where_1_output_0', '/encoder/layers.4/attn/Transpose_2_output_0'] out=['/encoder/layers.4/attn/MatMul_1_output_0'] 
+ 667 Transpose            in=['/encoder/layers.4/attn/MatMul_1_output_0'] out=['/encoder/layers.4/attn/Transpose_4_output_0'] {'perm': [0, 2, 1, 3]}
+ 669 Unsqueeze            in=['/encoder/layers.4/attn/Gather_output_0', 'onnx::Unsqueeze_785=[0]'] out=['/encoder/layers.4/attn/Unsqueeze_2_output_0'] 
+ 671 Unsqueeze            in=['/encoder/layers.4/attn/Gather_1_output_0', 'onnx::Unsqueeze_787=[0]'] out=['/encoder/layers.4/attn/Unsqueeze_3_output_0'] 
+ 673 Concat               in=['/encoder/layers.4/attn/Unsqueeze_2_output_0', '/encoder/layers.4/attn/Unsqueeze_3_output_0', '/encoder/layers.4/attn/Constant_27_output_0=[-1]'] out=['/encoder/layers.4/attn/Concat_3_output_0'] {'axis': 0}
+ 674 Reshape              in=['/encoder/layers.4/attn/Transpose_4_output_0', '/encoder/layers.4/attn/Concat_3_output_0'] out=['/encoder/layers.4/attn/Reshape_1_output_0'] {'allowzero': 0}
+ 675 MatMul               in=['/encoder/layers.4/attn/Reshape_1_output_0', 'onnx::MatMul_1355'] out=['/encoder/layers.4/attn/Wo/MatMul_output_0'] 
+ 676 Add                  in=['/encoder/layers.3/Add_1_output_0', '/encoder/layers.4/attn/Wo/MatMul_output_0'] out=['/encoder/layers.4/Add_output_0'] 
+ 678 LayerNormalization   in=['/encoder/layers.4/Add_output_0', 'encoder.layers.4.mlp_norm.weight', '/encoder/layers.4/mlp_norm/Constant_output_0=<(256,) float32>'] out=['/encoder/layers.4/mlp_norm/LayerNormalization_output_0'] {'axis': -1, 'epsilon': 9.999999747378752e-06}
+ 679 MatMul               in=['/encoder/layers.4/mlp_norm/LayerNormalization_output_0', 'onnx::MatMul_1356'] out=['/encoder/layers.4/mlp/Wi/MatMul_output_0'] 
+ 680 Shape                in=['/encoder/layers.4/mlp/Wi/MatMul_output_0'] out=['/encoder/layers.4/mlp/Shape_output_0'] 
+ 682 Gather               in=['/encoder/layers.4/mlp/Shape_output_0', '/encoder/layers.4/mlp/Constant_output_0=[-1]'] out=['/encoder/layers.4/mlp/Gather_output_0'] {'axis': 0}
+ 685 Add                  in=['/encoder/layers.4/mlp/Gather_output_0', '/encoder/layers.4/mlp/Constant_2_output_0=[1]'] out=['/encoder/layers.4/mlp/Add_output_0'] 
+ 687 Div                  in=['/encoder/layers.4/mlp/Add_output_0', '/encoder/layers.4/mlp/Constant_3_output_0=[2]'] out=['/encoder/layers.4/mlp/Div_output_0'] 
+ 689 Mul                  in=['/encoder/layers.4/mlp/Div_output_0', '/encoder/layers.4/mlp/Constant_4_output_0=[1]'] out=['/encoder/layers.4/mlp/Mul_output_0'] 
+ 690 Slice                in=['/encoder/layers.4/mlp/Wi/MatMul_output_0', '/encoder/layers.4/mlp/Constant_1_output_0=[0]', '/encoder/layers.4/mlp/Mul_output_0', '/encoder/layers.4/mlp/Constant_output_0=[-1]'] out=['/encoder/layers.4/mlp/Slice_output_0'] 
+ 692 Mul                  in=['/encoder/layers.4/mlp/Div_output_0', '/encoder/layers.4/mlp/Constant_5_output_0=[2]'] out=['/encoder/layers.4/mlp/Mul_1_output_0'] 
+ 693 Slice                in=['/encoder/layers.4/mlp/Wi/MatMul_output_0', '/encoder/layers.4/mlp/Mul_output_0', '/encoder/layers.4/mlp/Mul_1_output_0', '/encoder/layers.4/mlp/Constant_output_0=[-1]'] out=['/encoder/layers.4/mlp/Slice_1_output_0'] 
+ 695 Div                  in=['/encoder/layers.4/mlp/Slice_output_0', '/encoder/layers.4/mlp/act/Constant_output_0=1.4142135381698608'] out=['/encoder/layers.4/mlp/act/Div_output_0'] 
+ 696 Erf                  in=['/encoder/layers.4/mlp/act/Div_output_0'] out=['/encoder/layers.4/mlp/act/Erf_output_0'] 
+ 698 Add                  in=['/encoder/layers.4/mlp/act/Erf_output_0', '/encoder/layers.4/mlp/act/Constant_1_output_0=1.0'] out=['/encoder/layers.4/mlp/act/Add_output_0'] 
+ 699 Mul                  in=['/encoder/layers.4/mlp/Slice_output_0', '/encoder/layers.4/mlp/act/Add_output_0'] out=['/encoder/layers.4/mlp/act/Mul_output_0'] 
+ 701 Mul                  in=['/encoder/layers.4/mlp/act/Mul_output_0', '/encoder/layers.4/mlp/act/Constant_2_output_0=0.5'] out=['/encoder/layers.4/mlp/act/Mul_1_output_0'] 
+ 702 Mul                  in=['/encoder/layers.4/mlp/act/Mul_1_output_0', '/encoder/layers.4/mlp/Slice_1_output_0'] out=['/encoder/layers.4/mlp/Mul_2_output_0'] 
+ 703 MatMul               in=['/encoder/layers.4/mlp/Mul_2_output_0', 'onnx::MatMul_1357'] out=['/encoder/layers.4/mlp/Wo/MatMul_output_0'] 
+ 704 Add                  in=['/encoder/layers.4/Add_output_0', '/encoder/layers.4/mlp/Wo/MatMul_output_0'] out=['/encoder/layers.4/Add_1_output_0'] 
+ 706 LayerNormalization   in=['/encoder/layers.4/Add_1_output_0', 'encoder.layers.5.attn_norm.weight', '/encoder/layers.5/attn_norm/Constant_output_0=<(256,) float32>'] out=['/encoder/layers.5/attn_norm/LayerNormalization_output_0'] {'axis': -1, 'epsilon': 9.999999747378752e-06}
+ 707 Shape                in=['/encoder/layers.5/attn_norm/LayerNormalization_output_0'] out=['/encoder/layers.5/attn/Shape_output_0'] 
+ 709 Gather               in=['/encoder/layers.5/attn/Shape_output_0', '/encoder/layers.5/attn/Constant_output_0=0'] out=['/encoder/layers.5/attn/Gather_output_0'] {'axis': 0}
+ 710 Shape                in=['/encoder/layers.5/attn_norm/LayerNormalization_output_0'] out=['/encoder/layers.5/attn/Shape_1_output_0'] 
+ 712 Gather               in=['/encoder/layers.5/attn/Shape_1_output_0', '/encoder/layers.5/attn/Constant_1_output_0=1'] out=['/encoder/layers.5/attn/Gather_1_output_0'] {'axis': 0}
+ 713 MatMul               in=['/encoder/layers.5/attn_norm/LayerNormalization_output_0', 'onnx::MatMul_1358'] out=['/encoder/layers.5/attn/Wqkv/MatMul_output_0'] 
+ 715 Unsqueeze            in=['/encoder/layers.5/attn/Gather_output_0', 'onnx::Unsqueeze_836=[0]'] out=['/encoder/layers.5/attn/Unsqueeze_output_0'] 
+ 717 Unsqueeze            in=['/encoder/layers.5/attn/Gather_1_output_0', 'onnx::Unsqueeze_838=[0]'] out=['/encoder/layers.5/attn/Unsqueeze_1_output_0'] 
+ 721 Concat               in=['/encoder/layers.5/attn/Unsqueeze_output_0', '/encoder/layers.5/attn/Unsqueeze_1_output_0', '/encoder/layers.5/attn/Constant_2_output_0=[3]', '/encoder/layers.5/attn/Constant_3_output_0=[4]', '/encoder/layers.5/attn/Constant_4_output_0=[64]'] out=['/encoder/layers.5/attn/Concat_output_0'] {'axis': 0}
+ 722 Reshape              in=['/encoder/layers.5/attn/Wqkv/MatMul_output_0', '/encoder/layers.5/attn/Concat_output_0'] out=['/encoder/layers.5/attn/Reshape_output_0'] {'allowzero': 0}
+ 724 Split                in=['/encoder/layers.5/attn/Reshape_output_0', '/encoder/layers.5/attn/Constant_5_output_0=[1, 1, 1]'] out=['/encoder/layers.5/attn/Split_output_0', '/encoder/layers.5/attn/Split_output_1', '/encoder/layers.5/attn/Split_output_2'] {'axis': 2}
+ 726 Squeeze              in=['/encoder/layers.5/attn/Split_output_0', '/encoder/layers.5/attn/Constant_6_output_0=[2]'] out=['/encoder/layers.5/attn/Squeeze_output_0'] 
+ 728 Squeeze              in=['/encoder/layers.5/attn/Split_output_1', '/encoder/layers.5/attn/Constant_7_output_0=[2]'] out=['/encoder/layers.5/attn/Squeeze_1_output_0'] 
+ 730 Squeeze              in=['/encoder/layers.5/attn/Split_output_2', '/encoder/layers.5/attn/Constant_8_output_0=[2]'] out=['/encoder/layers.5/attn/Squeeze_2_output_0'] 
+ 731 Transpose            in=['/encoder/layers.5/attn/Squeeze_output_0'] out=['/encoder/layers.5/attn/Transpose_output_0'] {'perm': [0, 2, 1, 3]}
+ 732 Transpose            in=['/encoder/layers.5/attn/Squeeze_1_output_0'] out=['/encoder/layers.5/attn/Transpose_1_output_0'] {'perm': [0, 2, 1, 3]}
+ 733 Transpose            in=['/encoder/layers.5/attn/Squeeze_2_output_0'] out=['/encoder/layers.5/attn/Transpose_2_output_0'] {'perm': [0, 2, 1, 3]}
+ 734 Mul                  in=['/encoder/layers.5/attn/Transpose_output_0', '/encoder/Cast_1_output_0'] out=['/encoder/layers.5/attn/Mul_output_0'] 
+ 735 Shape                in=['/encoder/layers.5/attn/Transpose_output_0'] out=['/encoder/layers.5/attn/Shape_2_output_0'] 
+ 737 Gather               in=['/encoder/layers.5/attn/Shape_2_output_0', '/encoder/layers.5/attn/Constant_9_output_0=[-1]'] out=['/encoder/layers.5/attn/Gather_2_output_0'] {'axis': 0}
+ 740 Add                  in=['/encoder/layers.5/attn/Gather_2_output_0', '/encoder/layers.5/attn/Constant_11_output_0=[1]'] out=['/encoder/layers.5/attn/Add_output_0'] 
+ 742 Div                  in=['/encoder/layers.5/attn/Add_output_0', '/encoder/layers.5/attn/Constant_12_output_0=[2]'] out=['/encoder/layers.5/attn/Div_output_0'] 
+ 744 Mul                  in=['/encoder/layers.5/attn/Div_output_0', '/encoder/layers.5/attn/Constant_13_output_0=[1]'] out=['/encoder/layers.5/attn/Mul_1_output_0'] 
+ 745 Slice                in=['/encoder/layers.5/attn/Transpose_output_0', '/encoder/layers.5/attn/Constant_10_output_0=[0]', '/encoder/layers.5/attn/Mul_1_output_0', '/encoder/layers.5/attn/Constant_9_output_0=[-1]'] out=['/encoder/layers.5/attn/Slice_output_0'] 
+ 747 Mul                  in=['/encoder/layers.5/attn/Div_output_0', '/encoder/layers.5/attn/Constant_14_output_0=[2]'] out=['/encoder/layers.5/attn/Mul_2_output_0'] 
+ 748 Slice                in=['/encoder/layers.5/attn/Transpose_output_0', '/encoder/layers.5/attn/Mul_1_output_0', '/encoder/layers.5/attn/Mul_2_output_0', '/encoder/layers.5/attn/Constant_9_output_0=[-1]'] out=['/encoder/layers.5/attn/Slice_1_output_0'] 
+ 749 Neg                  in=['/encoder/layers.5/attn/Slice_1_output_0'] out=['/encoder/layers.5/attn/Neg_output_0'] 
+ 750 Concat               in=['/encoder/layers.5/attn/Neg_output_0', '/encoder/layers.5/attn/Slice_output_0'] out=['/encoder/layers.5/attn/Concat_1_output_0'] {'axis': -1}
+ 751 Mul                  in=['/encoder/layers.5/attn/Concat_1_output_0', '/encoder/Cast_2_output_0'] out=['/encoder/layers.5/attn/Mul_3_output_0'] 
+ 752 Add                  in=['/encoder/layers.5/attn/Mul_output_0', '/encoder/layers.5/attn/Mul_3_output_0'] out=['/encoder/layers.5/attn/Add_1_output_0'] 
+ 753 Mul                  in=['/encoder/layers.5/attn/Transpose_1_output_0', '/encoder/Cast_1_output_0'] out=['/encoder/layers.5/attn/Mul_4_output_0'] 
+ 754 Shape                in=['/encoder/layers.5/attn/Transpose_1_output_0'] out=['/encoder/layers.5/attn/Shape_3_output_0'] 
+ 756 Gather               in=['/encoder/layers.5/attn/Shape_3_output_0', '/encoder/layers.5/attn/Constant_15_output_0=[-1]'] out=['/encoder/layers.5/attn/Gather_3_output_0'] {'axis': 0}
+ 759 Add                  in=['/encoder/layers.5/attn/Gather_3_output_0', '/encoder/layers.5/attn/Constant_17_output_0=[1]'] out=['/encoder/layers.5/attn/Add_2_output_0'] 
+ 761 Div                  in=['/encoder/layers.5/attn/Add_2_output_0', '/encoder/layers.5/attn/Constant_18_output_0=[2]'] out=['/encoder/layers.5/attn/Div_1_output_0'] 
+ 763 Mul                  in=['/encoder/layers.5/attn/Div_1_output_0', '/encoder/layers.5/attn/Constant_19_output_0=[1]'] out=['/encoder/layers.5/attn/Mul_5_output_0'] 
+ 764 Slice                in=['/encoder/layers.5/attn/Transpose_1_output_0', '/encoder/layers.5/attn/Constant_16_output_0=[0]', '/encoder/layers.5/attn/Mul_5_output_0', '/encoder/layers.5/attn/Constant_15_output_0=[-1]'] out=['/encoder/layers.5/attn/Slice_2_output_0'] 
+ 766 Mul                  in=['/encoder/layers.5/attn/Div_1_output_0', '/encoder/layers.5/attn/Constant_20_output_0=[2]'] out=['/encoder/layers.5/attn/Mul_6_output_0'] 
+ 767 Slice                in=['/encoder/layers.5/attn/Transpose_1_output_0', '/encoder/layers.5/attn/Mul_5_output_0', '/encoder/layers.5/attn/Mul_6_output_0', '/encoder/layers.5/attn/Constant_15_output_0=[-1]'] out=['/encoder/layers.5/attn/Slice_3_output_0'] 
+ 768 Neg                  in=['/encoder/layers.5/attn/Slice_3_output_0'] out=['/encoder/layers.5/attn/Neg_1_output_0'] 
+ 769 Concat               in=['/encoder/layers.5/attn/Neg_1_output_0', '/encoder/layers.5/attn/Slice_2_output_0'] out=['/encoder/layers.5/attn/Concat_2_output_0'] {'axis': -1}
+ 770 Mul                  in=['/encoder/layers.5/attn/Concat_2_output_0', '/encoder/Cast_2_output_0'] out=['/encoder/layers.5/attn/Mul_7_output_0'] 
+ 771 Add                  in=['/encoder/layers.5/attn/Mul_4_output_0', '/encoder/layers.5/attn/Mul_7_output_0'] out=['/encoder/layers.5/attn/Add_3_output_0'] 
+ 772 Shape                in=['/encoder/layers.5/attn/Add_1_output_0'] out=['/encoder/layers.5/attn/Shape_4_output_0'] 
+ 775 Slice                in=['/encoder/layers.5/attn/Shape_4_output_0', '/encoder/layers.5/attn/Constant_21_output_0=[-1]', '/encoder/layers.5/attn/Constant_22_output_0=[9223372036854775807]'] out=['/encoder/layers.5/attn/Slice_4_output_0'] 
+ 776 Cast                 in=['/encoder/layers.5/attn/Slice_4_output_0'] out=['/encoder/layers.5/attn/Cast_output_0'] {'to': 1}
+ 777 Sqrt                 in=['/encoder/layers.5/attn/Cast_output_0'] out=['/encoder/layers.5/attn/Sqrt_output_0'] 
+ 779 Div                  in=['/encoder/layers.5/attn/Constant_23_output_0=[1.0]', '/encoder/layers.5/attn/Sqrt_output_0'] out=['/encoder/layers.5/attn/Div_2_output_0'] 
+ 780 Cast                 in=['/encoder/layers.5/attn/Div_2_output_0'] out=['/encoder/layers.5/attn/Cast_1_output_0'] {'to': 1}
+ 781 Transpose            in=['/encoder/layers.5/attn/Add_3_output_0'] out=['/encoder/layers.5/attn/Transpose_3_output_0'] {'perm': [0, 1, 3, 2]}
+ 782 Sqrt                 in=['/encoder/layers.5/attn/Cast_1_output_0'] out=['/encoder/layers.5/attn/Sqrt_1_output_0'] 
+ 783 Mul                  in=['/encoder/layers.5/attn/Add_1_output_0', '/encoder/layers.5/attn/Sqrt_1_output_0'] out=['/encoder/layers.5/attn/Mul_8_output_0'] 
+ 784 Sqrt                 in=['/encoder/layers.5/attn/Cast_1_output_0'] out=['/encoder/layers.5/attn/Sqrt_2_output_0'] 
+ 785 Mul                  in=['/encoder/layers.5/attn/Transpose_3_output_0', '/encoder/layers.5/attn/Sqrt_2_output_0'] out=['/encoder/layers.5/attn/Mul_9_output_0'] 
+ 786 MatMul               in=['/encoder/layers.5/attn/Mul_8_output_0', '/encoder/layers.5/attn/Mul_9_output_0'] out=['/encoder/layers.5/attn/MatMul_output_0'] 
+ 789 Where                in=['/Unsqueeze_8_output_0', '/encoder/layers.5/attn/Constant_24_output_0=[0.0]', '/encoder/layers.5/attn/Constant_25_output_0=[-inf]'] out=['/encoder/layers.5/attn/Where_output_0'] 
+ 790 Add                  in=['/encoder/layers.5/attn/MatMul_output_0', '/encoder/layers.5/attn/Where_output_0'] out=['/encoder/layers.5/attn/Add_4_output_0'] 
+ 791 Softmax              in=['/encoder/layers.5/attn/Add_4_output_0'] out=['/encoder/layers.5/attn/Softmax_output_0'] {'axis': -1}
+ 792 IsNaN                in=['/encoder/layers.5/attn/Softmax_output_0'] out=['/encoder/layers.5/attn/IsNaN_output_0'] 
+ 794 Where                in=['/encoder/layers.5/attn/IsNaN_output_0', '/encoder/layers.5/attn/Constant_26_output_0=[0.0]', '/encoder/layers.5/attn/Softmax_output_0'] out=['/encoder/layers.5/attn/Where_1_output_0'] 
+ 795 MatMul               in=['/encoder/layers.5/attn/Where_1_output_0', '/encoder/layers.5/attn/Transpose_2_output_0'] out=['/encoder/layers.5/attn/MatMul_1_output_0'] 
+ 796 Transpose            in=['/encoder/layers.5/attn/MatMul_1_output_0'] out=['/encoder/layers.5/attn/Transpose_4_output_0'] {'perm': [0, 2, 1, 3]}
+ 798 Unsqueeze            in=['/encoder/layers.5/attn/Gather_output_0', 'onnx::Unsqueeze_924=[0]'] out=['/encoder/layers.5/attn/Unsqueeze_2_output_0'] 
+ 800 Unsqueeze            in=['/encoder/layers.5/attn/Gather_1_output_0', 'onnx::Unsqueeze_926=[0]'] out=['/encoder/layers.5/attn/Unsqueeze_3_output_0'] 
+ 802 Concat               in=['/encoder/layers.5/attn/Unsqueeze_2_output_0', '/encoder/layers.5/attn/Unsqueeze_3_output_0', '/encoder/layers.5/attn/Constant_27_output_0=[-1]'] out=['/encoder/layers.5/attn/Concat_3_output_0'] {'axis': 0}
+ 803 Reshape              in=['/encoder/layers.5/attn/Transpose_4_output_0', '/encoder/layers.5/attn/Concat_3_output_0'] out=['/encoder/layers.5/attn/Reshape_1_output_0'] {'allowzero': 0}
+ 804 MatMul               in=['/encoder/layers.5/attn/Reshape_1_output_0', 'onnx::MatMul_1363'] out=['/encoder/layers.5/attn/Wo/MatMul_output_0'] 
+ 805 Add                  in=['/encoder/layers.4/Add_1_output_0', '/encoder/layers.5/attn/Wo/MatMul_output_0'] out=['/encoder/layers.5/Add_output_0'] 
+ 807 LayerNormalization   in=['/encoder/layers.5/Add_output_0', 'encoder.layers.5.mlp_norm.weight', '/encoder/layers.5/mlp_norm/Constant_output_0=<(256,) float32>'] out=['/encoder/layers.5/mlp_norm/LayerNormalization_output_0'] {'axis': -1, 'epsilon': 9.999999747378752e-06}
+ 808 MatMul               in=['/encoder/layers.5/mlp_norm/LayerNormalization_output_0', 'onnx::MatMul_1364'] out=['/encoder/layers.5/mlp/Wi/MatMul_output_0'] 
+ 809 Shape                in=['/encoder/layers.5/mlp/Wi/MatMul_output_0'] out=['/encoder/layers.5/mlp/Shape_output_0'] 
+ 811 Gather               in=['/encoder/layers.5/mlp/Shape_output_0', '/encoder/layers.5/mlp/Constant_output_0=[-1]'] out=['/encoder/layers.5/mlp/Gather_output_0'] {'axis': 0}
+ 814 Add                  in=['/encoder/layers.5/mlp/Gather_output_0', '/encoder/layers.5/mlp/Constant_2_output_0=[1]'] out=['/encoder/layers.5/mlp/Add_output_0'] 
+ 816 Div                  in=['/encoder/layers.5/mlp/Add_output_0', '/encoder/layers.5/mlp/Constant_3_output_0=[2]'] out=['/encoder/layers.5/mlp/Div_output_0'] 
+ 818 Mul                  in=['/encoder/layers.5/mlp/Div_output_0', '/encoder/layers.5/mlp/Constant_4_output_0=[1]'] out=['/encoder/layers.5/mlp/Mul_output_0'] 
+ 819 Slice                in=['/encoder/layers.5/mlp/Wi/MatMul_output_0', '/encoder/layers.5/mlp/Constant_1_output_0=[0]', '/encoder/layers.5/mlp/Mul_output_0', '/encoder/layers.5/mlp/Constant_output_0=[-1]'] out=['/encoder/layers.5/mlp/Slice_output_0'] 
+ 821 Mul                  in=['/encoder/layers.5/mlp/Div_output_0', '/encoder/layers.5/mlp/Constant_5_output_0=[2]'] out=['/encoder/layers.5/mlp/Mul_1_output_0'] 
+ 822 Slice                in=['/encoder/layers.5/mlp/Wi/MatMul_output_0', '/encoder/layers.5/mlp/Mul_output_0', '/encoder/layers.5/mlp/Mul_1_output_0', '/encoder/layers.5/mlp/Constant_output_0=[-1]'] out=['/encoder/layers.5/mlp/Slice_1_output_0'] 
+ 824 Div                  in=['/encoder/layers.5/mlp/Slice_output_0', '/encoder/layers.5/mlp/act/Constant_output_0=1.4142135381698608'] out=['/encoder/layers.5/mlp/act/Div_output_0'] 
+ 825 Erf                  in=['/encoder/layers.5/mlp/act/Div_output_0'] out=['/encoder/layers.5/mlp/act/Erf_output_0'] 
+ 827 Add                  in=['/encoder/layers.5/mlp/act/Erf_output_0', '/encoder/layers.5/mlp/act/Constant_1_output_0=1.0'] out=['/encoder/layers.5/mlp/act/Add_output_0'] 
+ 828 Mul                  in=['/encoder/layers.5/mlp/Slice_output_0', '/encoder/layers.5/mlp/act/Add_output_0'] out=['/encoder/layers.5/mlp/act/Mul_output_0'] 
+ 830 Mul                  in=['/encoder/layers.5/mlp/act/Mul_output_0', '/encoder/layers.5/mlp/act/Constant_2_output_0=0.5'] out=['/encoder/layers.5/mlp/act/Mul_1_output_0'] 
+ 831 Mul                  in=['/encoder/layers.5/mlp/act/Mul_1_output_0', '/encoder/layers.5/mlp/Slice_1_output_0'] out=['/encoder/layers.5/mlp/Mul_2_output_0'] 
+ 832 MatMul               in=['/encoder/layers.5/mlp/Mul_2_output_0', 'onnx::MatMul_1365'] out=['/encoder/layers.5/mlp/Wo/MatMul_output_0'] 
+ 833 Add                  in=['/encoder/layers.5/Add_output_0', '/encoder/layers.5/mlp/Wo/MatMul_output_0'] out=['/encoder/layers.5/Add_1_output_0'] 
+ 835 LayerNormalization   in=['/encoder/layers.5/Add_1_output_0', 'encoder.layers.6.attn_norm.weight', '/encoder/layers.6/attn_norm/Constant_output_0=<(256,) float32>'] out=['/encoder/layers.6/attn_norm/LayerNormalization_output_0'] {'axis': -1, 'epsilon': 9.999999747378752e-06}
+ 836 Shape                in=['/encoder/layers.6/attn_norm/LayerNormalization_output_0'] out=['/encoder/layers.6/attn/Shape_output_0'] 
+ 838 Gather               in=['/encoder/layers.6/attn/Shape_output_0', '/encoder/layers.6/attn/Constant_output_0=0'] out=['/encoder/layers.6/attn/Gather_output_0'] {'axis': 0}
+ 839 Shape                in=['/encoder/layers.6/attn_norm/LayerNormalization_output_0'] out=['/encoder/layers.6/attn/Shape_1_output_0'] 
+ 841 Gather               in=['/encoder/layers.6/attn/Shape_1_output_0', '/encoder/layers.6/attn/Constant_1_output_0=1'] out=['/encoder/layers.6/attn/Gather_1_output_0'] {'axis': 0}
+ 842 MatMul               in=['/encoder/layers.6/attn_norm/LayerNormalization_output_0', 'onnx::MatMul_1366'] out=['/encoder/layers.6/attn/Wqkv/MatMul_output_0'] 
+ 844 Unsqueeze            in=['/encoder/layers.6/attn/Gather_output_0', 'onnx::Unsqueeze_975=[0]'] out=['/encoder/layers.6/attn/Unsqueeze_output_0'] 
+ 846 Unsqueeze            in=['/encoder/layers.6/attn/Gather_1_output_0', 'onnx::Unsqueeze_977=[0]'] out=['/encoder/layers.6/attn/Unsqueeze_1_output_0'] 
+ 850 Concat               in=['/encoder/layers.6/attn/Unsqueeze_output_0', '/encoder/layers.6/attn/Unsqueeze_1_output_0', '/encoder/layers.6/attn/Constant_2_output_0=[3]', '/encoder/layers.6/attn/Constant_3_output_0=[4]', '/encoder/layers.6/attn/Constant_4_output_0=[64]'] out=['/encoder/layers.6/attn/Concat_output_0'] {'axis': 0}
+ 851 Reshape              in=['/encoder/layers.6/attn/Wqkv/MatMul_output_0', '/encoder/layers.6/attn/Concat_output_0'] out=['/encoder/layers.6/attn/Reshape_output_0'] {'allowzero': 0}
+ 853 Split                in=['/encoder/layers.6/attn/Reshape_output_0', '/encoder/layers.6/attn/Constant_5_output_0=[1, 1, 1]'] out=['/encoder/layers.6/attn/Split_output_0', '/encoder/layers.6/attn/Split_output_1', '/encoder/layers.6/attn/Split_output_2'] {'axis': 2}
+ 855 Squeeze              in=['/encoder/layers.6/attn/Split_output_0', '/encoder/layers.6/attn/Constant_6_output_0=[2]'] out=['/encoder/layers.6/attn/Squeeze_output_0'] 
+ 857 Squeeze              in=['/encoder/layers.6/attn/Split_output_1', '/encoder/layers.6/attn/Constant_7_output_0=[2]'] out=['/encoder/layers.6/attn/Squeeze_1_output_0'] 
+ 859 Squeeze              in=['/encoder/layers.6/attn/Split_output_2', '/encoder/layers.6/attn/Constant_8_output_0=[2]'] out=['/encoder/layers.6/attn/Squeeze_2_output_0'] 
+ 860 Transpose            in=['/encoder/layers.6/attn/Squeeze_output_0'] out=['/encoder/layers.6/attn/Transpose_output_0'] {'perm': [0, 2, 1, 3]}
+ 861 Transpose            in=['/encoder/layers.6/attn/Squeeze_1_output_0'] out=['/encoder/layers.6/attn/Transpose_1_output_0'] {'perm': [0, 2, 1, 3]}
+ 862 Transpose            in=['/encoder/layers.6/attn/Squeeze_2_output_0'] out=['/encoder/layers.6/attn/Transpose_2_output_0'] {'perm': [0, 2, 1, 3]}
+ 863 Mul                  in=['/encoder/layers.6/attn/Transpose_output_0', '/encoder/Cast_1_output_0'] out=['/encoder/layers.6/attn/Mul_output_0'] 
+ 864 Shape                in=['/encoder/layers.6/attn/Transpose_output_0'] out=['/encoder/layers.6/attn/Shape_2_output_0'] 
+ 866 Gather               in=['/encoder/layers.6/attn/Shape_2_output_0', '/encoder/layers.6/attn/Constant_9_output_0=[-1]'] out=['/encoder/layers.6/attn/Gather_2_output_0'] {'axis': 0}
+ 869 Add                  in=['/encoder/layers.6/attn/Gather_2_output_0', '/encoder/layers.6/attn/Constant_11_output_0=[1]'] out=['/encoder/layers.6/attn/Add_output_0'] 
+ 871 Div                  in=['/encoder/layers.6/attn/Add_output_0', '/encoder/layers.6/attn/Constant_12_output_0=[2]'] out=['/encoder/layers.6/attn/Div_output_0'] 
+ 873 Mul                  in=['/encoder/layers.6/attn/Div_output_0', '/encoder/layers.6/attn/Constant_13_output_0=[1]'] out=['/encoder/layers.6/attn/Mul_1_output_0'] 
+ 874 Slice                in=['/encoder/layers.6/attn/Transpose_output_0', '/encoder/layers.6/attn/Constant_10_output_0=[0]', '/encoder/layers.6/attn/Mul_1_output_0', '/encoder/layers.6/attn/Constant_9_output_0=[-1]'] out=['/encoder/layers.6/attn/Slice_output_0'] 
+ 876 Mul                  in=['/encoder/layers.6/attn/Div_output_0', '/encoder/layers.6/attn/Constant_14_output_0=[2]'] out=['/encoder/layers.6/attn/Mul_2_output_0'] 
+ 877 Slice                in=['/encoder/layers.6/attn/Transpose_output_0', '/encoder/layers.6/attn/Mul_1_output_0', '/encoder/layers.6/attn/Mul_2_output_0', '/encoder/layers.6/attn/Constant_9_output_0=[-1]'] out=['/encoder/layers.6/attn/Slice_1_output_0'] 
+ 878 Neg                  in=['/encoder/layers.6/attn/Slice_1_output_0'] out=['/encoder/layers.6/attn/Neg_output_0'] 
+ 879 Concat               in=['/encoder/layers.6/attn/Neg_output_0', '/encoder/layers.6/attn/Slice_output_0'] out=['/encoder/layers.6/attn/Concat_1_output_0'] {'axis': -1}
+ 880 Mul                  in=['/encoder/layers.6/attn/Concat_1_output_0', '/encoder/Cast_2_output_0'] out=['/encoder/layers.6/attn/Mul_3_output_0'] 
+ 881 Add                  in=['/encoder/layers.6/attn/Mul_output_0', '/encoder/layers.6/attn/Mul_3_output_0'] out=['/encoder/layers.6/attn/Add_1_output_0'] 
+ 882 Mul                  in=['/encoder/layers.6/attn/Transpose_1_output_0', '/encoder/Cast_1_output_0'] out=['/encoder/layers.6/attn/Mul_4_output_0'] 
+ 883 Shape                in=['/encoder/layers.6/attn/Transpose_1_output_0'] out=['/encoder/layers.6/attn/Shape_3_output_0'] 
+ 885 Gather               in=['/encoder/layers.6/attn/Shape_3_output_0', '/encoder/layers.6/attn/Constant_15_output_0=[-1]'] out=['/encoder/layers.6/attn/Gather_3_output_0'] {'axis': 0}
+ 888 Add                  in=['/encoder/layers.6/attn/Gather_3_output_0', '/encoder/layers.6/attn/Constant_17_output_0=[1]'] out=['/encoder/layers.6/attn/Add_2_output_0'] 
+ 890 Div                  in=['/encoder/layers.6/attn/Add_2_output_0', '/encoder/layers.6/attn/Constant_18_output_0=[2]'] out=['/encoder/layers.6/attn/Div_1_output_0'] 
+ 892 Mul                  in=['/encoder/layers.6/attn/Div_1_output_0', '/encoder/layers.6/attn/Constant_19_output_0=[1]'] out=['/encoder/layers.6/attn/Mul_5_output_0'] 
+ 893 Slice                in=['/encoder/layers.6/attn/Transpose_1_output_0', '/encoder/layers.6/attn/Constant_16_output_0=[0]', '/encoder/layers.6/attn/Mul_5_output_0', '/encoder/layers.6/attn/Constant_15_output_0=[-1]'] out=['/encoder/layers.6/attn/Slice_2_output_0'] 
+ 895 Mul                  in=['/encoder/layers.6/attn/Div_1_output_0', '/encoder/layers.6/attn/Constant_20_output_0=[2]'] out=['/encoder/layers.6/attn/Mul_6_output_0'] 
+ 896 Slice                in=['/encoder/layers.6/attn/Transpose_1_output_0', '/encoder/layers.6/attn/Mul_5_output_0', '/encoder/layers.6/attn/Mul_6_output_0', '/encoder/layers.6/attn/Constant_15_output_0=[-1]'] out=['/encoder/layers.6/attn/Slice_3_output_0'] 
+ 897 Neg                  in=['/encoder/layers.6/attn/Slice_3_output_0'] out=['/encoder/layers.6/attn/Neg_1_output_0'] 
+ 898 Concat               in=['/encoder/layers.6/attn/Neg_1_output_0', '/encoder/layers.6/attn/Slice_2_output_0'] out=['/encoder/layers.6/attn/Concat_2_output_0'] {'axis': -1}
+ 899 Mul                  in=['/encoder/layers.6/attn/Concat_2_output_0', '/encoder/Cast_2_output_0'] out=['/encoder/layers.6/attn/Mul_7_output_0'] 
+ 900 Add                  in=['/encoder/layers.6/attn/Mul_4_output_0', '/encoder/layers.6/attn/Mul_7_output_0'] out=['/encoder/layers.6/attn/Add_3_output_0'] 
+ 901 Shape                in=['/encoder/layers.6/attn/Add_1_output_0'] out=['/encoder/layers.6/attn/Shape_4_output_0'] 
+ 904 Slice                in=['/encoder/layers.6/attn/Shape_4_output_0', '/encoder/layers.6/attn/Constant_21_output_0=[-1]', '/encoder/layers.6/attn/Constant_22_output_0=[9223372036854775807]'] out=['/encoder/layers.6/attn/Slice_4_output_0'] 
+ 905 Cast                 in=['/encoder/layers.6/attn/Slice_4_output_0'] out=['/encoder/layers.6/attn/Cast_output_0'] {'to': 1}
+ 906 Sqrt                 in=['/encoder/layers.6/attn/Cast_output_0'] out=['/encoder/layers.6/attn/Sqrt_output_0'] 
+ 908 Div                  in=['/encoder/layers.6/attn/Constant_23_output_0=[1.0]', '/encoder/layers.6/attn/Sqrt_output_0'] out=['/encoder/layers.6/attn/Div_2_output_0'] 
+ 909 Cast                 in=['/encoder/layers.6/attn/Div_2_output_0'] out=['/encoder/layers.6/attn/Cast_1_output_0'] {'to': 1}
+ 910 Transpose            in=['/encoder/layers.6/attn/Add_3_output_0'] out=['/encoder/layers.6/attn/Transpose_3_output_0'] {'perm': [0, 1, 3, 2]}
+ 911 Sqrt                 in=['/encoder/layers.6/attn/Cast_1_output_0'] out=['/encoder/layers.6/attn/Sqrt_1_output_0'] 
+ 912 Mul                  in=['/encoder/layers.6/attn/Add_1_output_0', '/encoder/layers.6/attn/Sqrt_1_output_0'] out=['/encoder/layers.6/attn/Mul_8_output_0'] 
+ 913 Sqrt                 in=['/encoder/layers.6/attn/Cast_1_output_0'] out=['/encoder/layers.6/attn/Sqrt_2_output_0'] 
+ 914 Mul                  in=['/encoder/layers.6/attn/Transpose_3_output_0', '/encoder/layers.6/attn/Sqrt_2_output_0'] out=['/encoder/layers.6/attn/Mul_9_output_0'] 
+ 915 MatMul               in=['/encoder/layers.6/attn/Mul_8_output_0', '/encoder/layers.6/attn/Mul_9_output_0'] out=['/encoder/layers.6/attn/MatMul_output_0'] 
+ 918 Where                in=['/Unsqueeze_7_output_0', '/encoder/layers.6/attn/Constant_24_output_0=[0.0]', '/encoder/layers.6/attn/Constant_25_output_0=[-inf]'] out=['/encoder/layers.6/attn/Where_output_0'] 
+ 919 Add                  in=['/encoder/layers.6/attn/MatMul_output_0', '/encoder/layers.6/attn/Where_output_0'] out=['/encoder/layers.6/attn/Add_4_output_0'] 
+ 920 Softmax              in=['/encoder/layers.6/attn/Add_4_output_0'] out=['/encoder/layers.6/attn/Softmax_output_0'] {'axis': -1}
+ 921 IsNaN                in=['/encoder/layers.6/attn/Softmax_output_0'] out=['/encoder/layers.6/attn/IsNaN_output_0'] 
+ 923 Where                in=['/encoder/layers.6/attn/IsNaN_output_0', '/encoder/layers.6/attn/Constant_26_output_0=[0.0]', '/encoder/layers.6/attn/Softmax_output_0'] out=['/encoder/layers.6/attn/Where_1_output_0'] 
+ 924 MatMul               in=['/encoder/layers.6/attn/Where_1_output_0', '/encoder/layers.6/attn/Transpose_2_output_0'] out=['/encoder/layers.6/attn/MatMul_1_output_0'] 
+ 925 Transpose            in=['/encoder/layers.6/attn/MatMul_1_output_0'] out=['/encoder/layers.6/attn/Transpose_4_output_0'] {'perm': [0, 2, 1, 3]}
+ 927 Unsqueeze            in=['/encoder/layers.6/attn/Gather_output_0', 'onnx::Unsqueeze_1063=[0]'] out=['/encoder/layers.6/attn/Unsqueeze_2_output_0'] 
+ 929 Unsqueeze            in=['/encoder/layers.6/attn/Gather_1_output_0', 'onnx::Unsqueeze_1065=[0]'] out=['/encoder/layers.6/attn/Unsqueeze_3_output_0'] 
+ 931 Concat               in=['/encoder/layers.6/attn/Unsqueeze_2_output_0', '/encoder/layers.6/attn/Unsqueeze_3_output_0', '/encoder/layers.6/attn/Constant_27_output_0=[-1]'] out=['/encoder/layers.6/attn/Concat_3_output_0'] {'axis': 0}
+ 932 Reshape              in=['/encoder/layers.6/attn/Transpose_4_output_0', '/encoder/layers.6/attn/Concat_3_output_0'] out=['/encoder/layers.6/attn/Reshape_1_output_0'] {'allowzero': 0}
+ 933 MatMul               in=['/encoder/layers.6/attn/Reshape_1_output_0', 'onnx::MatMul_1371'] out=['/encoder/layers.6/attn/Wo/MatMul_output_0'] 
+ 934 Add                  in=['/encoder/layers.5/Add_1_output_0', '/encoder/layers.6/attn/Wo/MatMul_output_0'] out=['/encoder/layers.6/Add_output_0'] 
+ 936 LayerNormalization   in=['/encoder/layers.6/Add_output_0', 'encoder.layers.6.mlp_norm.weight', '/encoder/layers.6/mlp_norm/Constant_output_0=<(256,) float32>'] out=['/encoder/layers.6/mlp_norm/LayerNormalization_output_0'] {'axis': -1, 'epsilon': 9.999999747378752e-06}
+ 937 MatMul               in=['/encoder/layers.6/mlp_norm/LayerNormalization_output_0', 'onnx::MatMul_1372'] out=['/encoder/layers.6/mlp/Wi/MatMul_output_0'] 
+ 938 Shape                in=['/encoder/layers.6/mlp/Wi/MatMul_output_0'] out=['/encoder/layers.6/mlp/Shape_output_0'] 
+ 940 Gather               in=['/encoder/layers.6/mlp/Shape_output_0', '/encoder/layers.6/mlp/Constant_output_0=[-1]'] out=['/encoder/layers.6/mlp/Gather_output_0'] {'axis': 0}
+ 943 Add                  in=['/encoder/layers.6/mlp/Gather_output_0', '/encoder/layers.6/mlp/Constant_2_output_0=[1]'] out=['/encoder/layers.6/mlp/Add_output_0'] 
+ 945 Div                  in=['/encoder/layers.6/mlp/Add_output_0', '/encoder/layers.6/mlp/Constant_3_output_0=[2]'] out=['/encoder/layers.6/mlp/Div_output_0'] 
+ 947 Mul                  in=['/encoder/layers.6/mlp/Div_output_0', '/encoder/layers.6/mlp/Constant_4_output_0=[1]'] out=['/encoder/layers.6/mlp/Mul_output_0'] 
+ 948 Slice                in=['/encoder/layers.6/mlp/Wi/MatMul_output_0', '/encoder/layers.6/mlp/Constant_1_output_0=[0]', '/encoder/layers.6/mlp/Mul_output_0', '/encoder/layers.6/mlp/Constant_output_0=[-1]'] out=['/encoder/layers.6/mlp/Slice_output_0'] 
+ 950 Mul                  in=['/encoder/layers.6/mlp/Div_output_0', '/encoder/layers.6/mlp/Constant_5_output_0=[2]'] out=['/encoder/layers.6/mlp/Mul_1_output_0'] 
+ 951 Slice                in=['/encoder/layers.6/mlp/Wi/MatMul_output_0', '/encoder/layers.6/mlp/Mul_output_0', '/encoder/layers.6/mlp/Mul_1_output_0', '/encoder/layers.6/mlp/Constant_output_0=[-1]'] out=['/encoder/layers.6/mlp/Slice_1_output_0'] 
+ 953 Div                  in=['/encoder/layers.6/mlp/Slice_output_0', '/encoder/layers.6/mlp/act/Constant_output_0=1.4142135381698608'] out=['/encoder/layers.6/mlp/act/Div_output_0'] 
+ 954 Erf                  in=['/encoder/layers.6/mlp/act/Div_output_0'] out=['/encoder/layers.6/mlp/act/Erf_output_0'] 
+ 956 Add                  in=['/encoder/layers.6/mlp/act/Erf_output_0', '/encoder/layers.6/mlp/act/Constant_1_output_0=1.0'] out=['/encoder/layers.6/mlp/act/Add_output_0'] 
+ 957 Mul                  in=['/encoder/layers.6/mlp/Slice_output_0', '/encoder/layers.6/mlp/act/Add_output_0'] out=['/encoder/layers.6/mlp/act/Mul_output_0'] 
+ 959 Mul                  in=['/encoder/layers.6/mlp/act/Mul_output_0', '/encoder/layers.6/mlp/act/Constant_2_output_0=0.5'] out=['/encoder/layers.6/mlp/act/Mul_1_output_0'] 
+ 960 Mul                  in=['/encoder/layers.6/mlp/act/Mul_1_output_0', '/encoder/layers.6/mlp/Slice_1_output_0'] out=['/encoder/layers.6/mlp/Mul_2_output_0'] 
+ 961 MatMul               in=['/encoder/layers.6/mlp/Mul_2_output_0', 'onnx::MatMul_1373'] out=['/encoder/layers.6/mlp/Wo/MatMul_output_0'] 
+ 962 Add                  in=['/encoder/layers.6/Add_output_0', '/encoder/layers.6/mlp/Wo/MatMul_output_0'] out=['/encoder/layers.6/Add_1_output_0'] 
+ 964 LayerNormalization   in=['/encoder/layers.6/Add_1_output_0', 'encoder.final_norm.weight', '/encoder/final_norm/Constant_output_0=<(256,) float32>'] out=['/encoder/final_norm/LayerNormalization_output_0'] {'axis': -1, 'epsilon': 9.999999747378752e-06}
+ 966 LayerNormalization   in=['/encoder/final_norm/LayerNormalization_output_0', 'head_layer.attn_norm.weight', '/head_layer/attn_norm/Constant_output_0=<(256,) float32>'] out=['/head_layer/attn_norm/LayerNormalization_output_0'] {'axis': -1, 'epsilon': 9.999999747378752e-06}
+ 967 Shape                in=['/head_layer/attn_norm/LayerNormalization_output_0'] out=['/head_layer/attn/Shape_output_0'] 
+ 969 Gather               in=['/head_layer/attn/Shape_output_0', '/head_layer/attn/Constant_output_0=0'] out=['/head_layer/attn/Gather_output_0'] {'axis': 0}
+ 970 Shape                in=['/head_layer/attn_norm/LayerNormalization_output_0'] out=['/head_layer/attn/Shape_1_output_0'] 
+ 972 Gather               in=['/head_layer/attn/Shape_1_output_0', '/head_layer/attn/Constant_1_output_0=1'] out=['/head_layer/attn/Gather_1_output_0'] {'axis': 0}
+ 973 MatMul               in=['/head_layer/attn_norm/LayerNormalization_output_0', 'onnx::MatMul_1374'] out=['/head_layer/attn/Wqkv/MatMul_output_0'] 
+ 975 Unsqueeze            in=['/head_layer/attn/Gather_output_0', 'onnx::Unsqueeze_1116=[0]'] out=['/head_layer/attn/Unsqueeze_output_0'] 
+ 977 Unsqueeze            in=['/head_layer/attn/Gather_1_output_0', 'onnx::Unsqueeze_1118=[0]'] out=['/head_layer/attn/Unsqueeze_1_output_0'] 
+ 981 Concat               in=['/head_layer/attn/Unsqueeze_output_0', '/head_layer/attn/Unsqueeze_1_output_0', '/head_layer/attn/Constant_2_output_0=[3]', '/head_layer/attn/Constant_3_output_0=[4]', '/head_layer/attn/Constant_4_output_0=[64]'] out=['/head_layer/attn/Concat_output_0'] {'axis': 0}
+ 982 Reshape              in=['/head_layer/attn/Wqkv/MatMul_output_0', '/head_layer/attn/Concat_output_0'] out=['/head_layer/attn/Reshape_output_0'] {'allowzero': 0}
+ 984 Split                in=['/head_layer/attn/Reshape_output_0', '/head_layer/attn/Constant_5_output_0=[1, 1, 1]'] out=['/head_layer/attn/Split_output_0', '/head_layer/attn/Split_output_1', '/head_layer/attn/Split_output_2'] {'axis': 2}
+ 986 Squeeze              in=['/head_layer/attn/Split_output_0', '/head_layer/attn/Constant_6_output_0=[2]'] out=['/head_layer/attn/Squeeze_output_0'] 
+ 988 Squeeze              in=['/head_layer/attn/Split_output_1', '/head_layer/attn/Constant_7_output_0=[2]'] out=['/head_layer/attn/Squeeze_1_output_0'] 
+ 990 Squeeze              in=['/head_layer/attn/Split_output_2', '/head_layer/attn/Constant_8_output_0=[2]'] out=['/head_layer/attn/Squeeze_2_output_0'] 
+ 991 Transpose            in=['/head_layer/attn/Squeeze_output_0'] out=['/head_layer/attn/Transpose_output_0'] {'perm': [0, 2, 1, 3]}
+ 992 Transpose            in=['/head_layer/attn/Squeeze_1_output_0'] out=['/head_layer/attn/Transpose_1_output_0'] {'perm': [0, 2, 1, 3]}
+ 993 Transpose            in=['/head_layer/attn/Squeeze_2_output_0'] out=['/head_layer/attn/Transpose_2_output_0'] {'perm': [0, 2, 1, 3]}
+ 994 Mul                  in=['/head_layer/attn/Transpose_output_0', '/encoder/Cast_1_output_0'] out=['/head_layer/attn/Mul_output_0'] 
+ 995 Shape                in=['/head_layer/attn/Transpose_output_0'] out=['/head_layer/attn/Shape_2_output_0'] 
+ 997 Gather               in=['/head_layer/attn/Shape_2_output_0', '/head_layer/attn/Constant_9_output_0=[-1]'] out=['/head_layer/attn/Gather_2_output_0'] {'axis': 0}
+1000 Add                  in=['/head_layer/attn/Gather_2_output_0', '/head_layer/attn/Constant_11_output_0=[1]'] out=['/head_layer/attn/Add_output_0'] 
+1002 Div                  in=['/head_layer/attn/Add_output_0', '/head_layer/attn/Constant_12_output_0=[2]'] out=['/head_layer/attn/Div_output_0'] 
+1004 Mul                  in=['/head_layer/attn/Div_output_0', '/head_layer/attn/Constant_13_output_0=[1]'] out=['/head_layer/attn/Mul_1_output_0'] 
+1005 Slice                in=['/head_layer/attn/Transpose_output_0', '/head_layer/attn/Constant_10_output_0=[0]', '/head_layer/attn/Mul_1_output_0', '/head_layer/attn/Constant_9_output_0=[-1]'] out=['/head_layer/attn/Slice_output_0'] 
+1007 Mul                  in=['/head_layer/attn/Div_output_0', '/head_layer/attn/Constant_14_output_0=[2]'] out=['/head_layer/attn/Mul_2_output_0'] 
+1008 Slice                in=['/head_layer/attn/Transpose_output_0', '/head_layer/attn/Mul_1_output_0', '/head_layer/attn/Mul_2_output_0', '/head_layer/attn/Constant_9_output_0=[-1]'] out=['/head_layer/attn/Slice_1_output_0'] 
+1009 Neg                  in=['/head_layer/attn/Slice_1_output_0'] out=['/head_layer/attn/Neg_output_0'] 
+1010 Concat               in=['/head_layer/attn/Neg_output_0', '/head_layer/attn/Slice_output_0'] out=['/head_layer/attn/Concat_1_output_0'] {'axis': -1}
+1011 Mul                  in=['/head_layer/attn/Concat_1_output_0', '/encoder/Cast_2_output_0'] out=['/head_layer/attn/Mul_3_output_0'] 
+1012 Add                  in=['/head_layer/attn/Mul_output_0', '/head_layer/attn/Mul_3_output_0'] out=['/head_layer/attn/Add_1_output_0'] 
+1013 Mul                  in=['/head_layer/attn/Transpose_1_output_0', '/encoder/Cast_1_output_0'] out=['/head_layer/attn/Mul_4_output_0'] 
+1014 Shape                in=['/head_layer/attn/Transpose_1_output_0'] out=['/head_layer/attn/Shape_3_output_0'] 
+1016 Gather               in=['/head_layer/attn/Shape_3_output_0', '/head_layer/attn/Constant_15_output_0=[-1]'] out=['/head_layer/attn/Gather_3_output_0'] {'axis': 0}
+1019 Add                  in=['/head_layer/attn/Gather_3_output_0', '/head_layer/attn/Constant_17_output_0=[1]'] out=['/head_layer/attn/Add_2_output_0'] 
+1021 Div                  in=['/head_layer/attn/Add_2_output_0', '/head_layer/attn/Constant_18_output_0=[2]'] out=['/head_layer/attn/Div_1_output_0'] 
+1023 Mul                  in=['/head_layer/attn/Div_1_output_0', '/head_layer/attn/Constant_19_output_0=[1]'] out=['/head_layer/attn/Mul_5_output_0'] 
+1024 Slice                in=['/head_layer/attn/Transpose_1_output_0', '/head_layer/attn/Constant_16_output_0=[0]', '/head_layer/attn/Mul_5_output_0', '/head_layer/attn/Constant_15_output_0=[-1]'] out=['/head_layer/attn/Slice_2_output_0'] 
+1026 Mul                  in=['/head_layer/attn/Div_1_output_0', '/head_layer/attn/Constant_20_output_0=[2]'] out=['/head_layer/attn/Mul_6_output_0'] 
+1027 Slice                in=['/head_layer/attn/Transpose_1_output_0', '/head_layer/attn/Mul_5_output_0', '/head_layer/attn/Mul_6_output_0', '/head_layer/attn/Constant_15_output_0=[-1]'] out=['/head_layer/attn/Slice_3_output_0'] 
+1028 Neg                  in=['/head_layer/attn/Slice_3_output_0'] out=['/head_layer/attn/Neg_1_output_0'] 
+1029 Concat               in=['/head_layer/attn/Neg_1_output_0', '/head_layer/attn/Slice_2_output_0'] out=['/head_layer/attn/Concat_2_output_0'] {'axis': -1}
+1030 Mul                  in=['/head_layer/attn/Concat_2_output_0', '/encoder/Cast_2_output_0'] out=['/head_layer/attn/Mul_7_output_0'] 
+1031 Add                  in=['/head_layer/attn/Mul_4_output_0', '/head_layer/attn/Mul_7_output_0'] out=['/head_layer/attn/Add_3_output_0'] 
+1032 Shape                in=['/head_layer/attn/Add_1_output_0'] out=['/head_layer/attn/Shape_4_output_0'] 
+1035 Slice                in=['/head_layer/attn/Shape_4_output_0', '/head_layer/attn/Constant_21_output_0=[-1]', '/head_layer/attn/Constant_22_output_0=[9223372036854775807]'] out=['/head_layer/attn/Slice_4_output_0'] 
+1036 Cast                 in=['/head_layer/attn/Slice_4_output_0'] out=['/head_layer/attn/Cast_output_0'] {'to': 1}
+1037 Sqrt                 in=['/head_layer/attn/Cast_output_0'] out=['/head_layer/attn/Sqrt_output_0'] 
+1039 Div                  in=['/head_layer/attn/Constant_23_output_0=[1.0]', '/head_layer/attn/Sqrt_output_0'] out=['/head_layer/attn/Div_2_output_0'] 
+1040 Cast                 in=['/head_layer/attn/Div_2_output_0'] out=['/head_layer/attn/Cast_1_output_0'] {'to': 1}
+1041 Transpose            in=['/head_layer/attn/Add_3_output_0'] out=['/head_layer/attn/Transpose_3_output_0'] {'perm': [0, 1, 3, 2]}
+1042 Sqrt                 in=['/head_layer/attn/Cast_1_output_0'] out=['/head_layer/attn/Sqrt_1_output_0'] 
+1043 Mul                  in=['/head_layer/attn/Add_1_output_0', '/head_layer/attn/Sqrt_1_output_0'] out=['/head_layer/attn/Mul_8_output_0'] 
+1044 Sqrt                 in=['/head_layer/attn/Cast_1_output_0'] out=['/head_layer/attn/Sqrt_2_output_0'] 
+1045 Mul                  in=['/head_layer/attn/Transpose_3_output_0', '/head_layer/attn/Sqrt_2_output_0'] out=['/head_layer/attn/Mul_9_output_0'] 
+1046 MatMul               in=['/head_layer/attn/Mul_8_output_0', '/head_layer/attn/Mul_9_output_0'] out=['/head_layer/attn/MatMul_output_0'] 
+1049 Where                in=['/Unsqueeze_7_output_0', '/head_layer/attn/Constant_24_output_0=[0.0]', '/head_layer/attn/Constant_25_output_0=[-inf]'] out=['/head_layer/attn/Where_output_0'] 
+1050 Add                  in=['/head_layer/attn/MatMul_output_0', '/head_layer/attn/Where_output_0'] out=['/head_layer/attn/Add_4_output_0'] 
+1051 Softmax              in=['/head_layer/attn/Add_4_output_0'] out=['/head_layer/attn/Softmax_output_0'] {'axis': -1}
+1052 IsNaN                in=['/head_layer/attn/Softmax_output_0'] out=['/head_layer/attn/IsNaN_output_0'] 
+1054 Where                in=['/head_layer/attn/IsNaN_output_0', '/head_layer/attn/Constant_26_output_0=[0.0]', '/head_layer/attn/Softmax_output_0'] out=['/head_layer/attn/Where_1_output_0'] 
+1055 MatMul               in=['/head_layer/attn/Where_1_output_0', '/head_layer/attn/Transpose_2_output_0'] out=['/head_layer/attn/MatMul_1_output_0'] 
+1056 Transpose            in=['/head_layer/attn/MatMul_1_output_0'] out=['/head_layer/attn/Transpose_4_output_0'] {'perm': [0, 2, 1, 3]}
+1058 Unsqueeze            in=['/head_layer/attn/Gather_output_0', 'onnx::Unsqueeze_1204=[0]'] out=['/head_layer/attn/Unsqueeze_2_output_0'] 
+1060 Unsqueeze            in=['/head_layer/attn/Gather_1_output_0', 'onnx::Unsqueeze_1206=[0]'] out=['/head_layer/attn/Unsqueeze_3_output_0'] 
+1062 Concat               in=['/head_layer/attn/Unsqueeze_2_output_0', '/head_layer/attn/Unsqueeze_3_output_0', '/head_layer/attn/Constant_27_output_0=[-1]'] out=['/head_layer/attn/Concat_3_output_0'] {'axis': 0}
+1063 Reshape              in=['/head_layer/attn/Transpose_4_output_0', '/head_layer/attn/Concat_3_output_0'] out=['/head_layer/attn/Reshape_1_output_0'] {'allowzero': 0}
+1064 MatMul               in=['/head_layer/attn/Reshape_1_output_0', 'onnx::MatMul_1379'] out=['/head_layer/attn/Wo/MatMul_output_0'] 
+1065 Add                  in=['/encoder/final_norm/LayerNormalization_output_0', '/head_layer/attn/Wo/MatMul_output_0'] out=['/head_layer/Add_output_0'] 
+1067 LayerNormalization   in=['/head_layer/Add_output_0', 'head_layer.mlp_norm.weight', '/head_layer/mlp_norm/Constant_output_0=<(256,) float32>'] out=['/head_layer/mlp_norm/LayerNormalization_output_0'] {'axis': -1, 'epsilon': 9.999999747378752e-06}
+1068 MatMul               in=['/head_layer/mlp_norm/LayerNormalization_output_0', 'onnx::MatMul_1380'] out=['/head_layer/mlp/Wi/MatMul_output_0'] 
+1069 Shape                in=['/head_layer/mlp/Wi/MatMul_output_0'] out=['/head_layer/mlp/Shape_output_0'] 
+1071 Gather               in=['/head_layer/mlp/Shape_output_0', '/head_layer/mlp/Constant_output_0=[-1]'] out=['/head_layer/mlp/Gather_output_0'] {'axis': 0}
+1074 Add                  in=['/head_layer/mlp/Gather_output_0', '/head_layer/mlp/Constant_2_output_0=[1]'] out=['/head_layer/mlp/Add_output_0'] 
+1076 Div                  in=['/head_layer/mlp/Add_output_0', '/head_layer/mlp/Constant_3_output_0=[2]'] out=['/head_layer/mlp/Div_output_0'] 
+1078 Mul                  in=['/head_layer/mlp/Div_output_0', '/head_layer/mlp/Constant_4_output_0=[1]'] out=['/head_layer/mlp/Mul_output_0'] 
+1079 Slice                in=['/head_layer/mlp/Wi/MatMul_output_0', '/head_layer/mlp/Constant_1_output_0=[0]', '/head_layer/mlp/Mul_output_0', '/head_layer/mlp/Constant_output_0=[-1]'] out=['/head_layer/mlp/Slice_output_0'] 
+1081 Mul                  in=['/head_layer/mlp/Div_output_0', '/head_layer/mlp/Constant_5_output_0=[2]'] out=['/head_layer/mlp/Mul_1_output_0'] 
+1082 Slice                in=['/head_layer/mlp/Wi/MatMul_output_0', '/head_layer/mlp/Mul_output_0', '/head_layer/mlp/Mul_1_output_0', '/head_layer/mlp/Constant_output_0=[-1]'] out=['/head_layer/mlp/Slice_1_output_0'] 
+1084 Div                  in=['/head_layer/mlp/Slice_output_0', '/head_layer/mlp/act/Constant_output_0=1.4142135381698608'] out=['/head_layer/mlp/act/Div_output_0'] 
+1085 Erf                  in=['/head_layer/mlp/act/Div_output_0'] out=['/head_layer/mlp/act/Erf_output_0'] 
+1087 Add                  in=['/head_layer/mlp/act/Erf_output_0', '/head_layer/mlp/act/Constant_1_output_0=1.0'] out=['/head_layer/mlp/act/Add_output_0'] 
+1088 Mul                  in=['/head_layer/mlp/Slice_output_0', '/head_layer/mlp/act/Add_output_0'] out=['/head_layer/mlp/act/Mul_output_0'] 
+1090 Mul                  in=['/head_layer/mlp/act/Mul_output_0', '/head_layer/mlp/act/Constant_2_output_0=0.5'] out=['/head_layer/mlp/act/Mul_1_output_0'] 
+1091 Mul                  in=['/head_layer/mlp/act/Mul_1_output_0', '/head_layer/mlp/Slice_1_output_0'] out=['/head_layer/mlp/Mul_2_output_0'] 
+1092 MatMul               in=['/head_layer/mlp/Mul_2_output_0', 'onnx::MatMul_1381'] out=['/head_layer/mlp/Wo/MatMul_output_0'] 
+1093 Add                  in=['/head_layer/Add_output_0', '/head_layer/mlp/Wo/MatMul_output_0'] out=['/head_layer/Add_1_output_0'] 
+1094 LayerNormalization   in=['/head_layer/Add_1_output_0', 'head_norm.weight', 'head_norm.bias'] out=['/head_norm/LayerNormalization_output_0'] {'axis': -1, 'epsilon': 9.999999747378752e-06}
+1096 Unsqueeze            in=['opt_start', '/Constant_18_output_0=[2]'] out=['/Unsqueeze_9_output_0'] 
+1097 Shape                in=['/head_norm/LayerNormalization_output_0'] out=['/Shape_1_output_0'] 
+1099 Gather               in=['/Shape_1_output_0', '/Constant_19_output_0=2'] out=['/Gather_1_output_0'] {'axis': 0}
+1103 Unsqueeze            in=['/Gather_1_output_0', '/Constant_22_output_0=[0]'] out=['/Unsqueeze_10_output_0'] 
+1104 Concat               in=['/Constant_20_output_0=[-1]', '/Constant_21_output_0=[-1]', '/Unsqueeze_10_output_0'] out=['/Concat_output_0'] {'axis': 0}
+1106 Reshape              in=['/Concat_output_0', '/Constant_23_output_0=[-1]'] out=['/Reshape_output_0'] {'allowzero': 0}
+1107 Shape                in=['/Reshape_output_0'] out=['/Shape_2_output_0'] 
+1108 ConstantOfShape      in=['/Shape_2_output_0'] out=['/ConstantOfShape_output_0'] 
+1110 Mul                  in=['/ConstantOfShape_output_0', '/Constant_24_output_0=-1'] out=['/Mul_output_0'] 
+1111 Equal                in=['/Reshape_output_0', '/Mul_output_0'] out=['/Equal_4_output_0'] 
+1112 Where                in=['/Equal_4_output_0', '/ConstantOfShape_output_0', '/Reshape_output_0'] out=['/Where_output_0'] 
+1113 Expand               in=['/Unsqueeze_9_output_0', '/Where_output_0'] out=['/Expand_output_0'] 
+1114 GatherElements       in=['/head_norm/LayerNormalization_output_0', '/Expand_output_0'] out=['/GatherElements_output_0'] {'axis': 1}
+1116 Unsqueeze            in=['opt_end', '/Constant_25_output_0=[2]'] out=['/Unsqueeze_11_output_0'] 
+1120 Unsqueeze            in=['/Gather_1_output_0', '/Constant_28_output_0=[0]'] out=['/Unsqueeze_12_output_0'] 
+1121 Concat               in=['/Constant_26_output_0=[-1]', '/Constant_27_output_0=[-1]', '/Unsqueeze_12_output_0'] out=['/Concat_1_output_0'] {'axis': 0}
+1123 Reshape              in=['/Concat_1_output_0', '/Constant_29_output_0=[-1]'] out=['/Reshape_1_output_0'] {'allowzero': 0}
+1124 Shape                in=['/Reshape_1_output_0'] out=['/Shape_3_output_0'] 
+1125 ConstantOfShape      in=['/Shape_3_output_0'] out=['/ConstantOfShape_1_output_0'] 
+1127 Mul                  in=['/ConstantOfShape_1_output_0', '/Constant_30_output_0=-1'] out=['/Mul_1_output_0'] 
+1128 Equal                in=['/Reshape_1_output_0', '/Mul_1_output_0'] out=['/Equal_5_output_0'] 
+1129 Where                in=['/Equal_5_output_0', '/ConstantOfShape_1_output_0', '/Reshape_1_output_0'] out=['/Where_1_output_0'] 
+1130 Expand               in=['/Unsqueeze_11_output_0', '/Where_1_output_0'] out=['/Expand_1_output_0'] 
+1131 GatherElements       in=['/head_norm/LayerNormalization_output_0', '/Expand_1_output_0'] out=['/GatherElements_1_output_0'] {'axis': 1}
+1132 Concat               in=['/GatherElements_output_0', '/GatherElements_1_output_0'] out=['/Concat_2_output_0'] {'axis': -1}
+1133 MatMul               in=['/Concat_2_output_0', 'onnx::MatMul_1386'] out=['/proj_v/MatMul_output_0'] 
+1134 Add                  in=['proj_v.bias', '/proj_v/MatMul_output_0'] out=['/proj_v/Add_output_0'] 
+1136 LayerNormalization   in=['/proj_v/Add_output_0', 'norm_v.weight', '/norm_v/Constant_output_0=<(256,) float32>'] out=['/norm_v/LayerNormalization_output_0'] {'axis': -1, 'epsilon': 9.999999747378752e-06}
+1138 Unsqueeze            in=['q_mask', '/Constant_31_output_0=[2]'] out=['/Unsqueeze_13_output_0'] 
+1139 Cast                 in=['/Unsqueeze_13_output_0'] out=['/Cast_1_output_0'] {'to': 1}
+1140 Mul                  in=['/head_norm/LayerNormalization_output_0', '/Cast_1_output_0'] out=['/Mul_2_output_0'] 
+1142 ReduceSum            in=['/Mul_2_output_0', 'onnx::ReduceSum_1297=[1]'] out=['/ReduceSum_output_0'] {'keepdims': 0}
+1143 ReduceSum            in=['/Cast_1_output_0', 'onnx::ReduceSum_1297=[1]'] out=['/ReduceSum_1_output_0'] {'keepdims': 0}
+1145 Clip                 in=['/ReduceSum_1_output_0', '/Constant_32_output_0=1.0', ''] out=['/Clip_output_0'] 
+1146 Div                  in=['/ReduceSum_output_0', '/Clip_output_0'] out=['/Div_output_0'] 
+1147 Gather               in=['/head_norm/LayerNormalization_output_0', '/Constant_output_0=0'] out=['/Gather_2_output_0'] {'axis': 1}
+1148 Concat               in=['/Gather_2_output_0', '/Div_output_0'] out=['/Concat_3_output_0'] {'axis': -1}
+1149 Gemm                 in=['/Concat_3_output_0', 'proj_q.weight', 'proj_q.bias'] out=['/proj_q/Gemm_output_0'] {'alpha': 1.0, 'beta': 1.0, 'transB': 1}
+1150 LayerNormalization   in=['/proj_q/Gemm_output_0', 'norm_q.weight', 'norm_q.bias'] out=['/norm_q/LayerNormalization_output_0'] {'axis': -1, 'epsilon': 9.999999747378752e-06}
+1151 Einsum               in=['/norm_q/LayerNormalization_output_0', 'onnx::Einsum_1389', '/norm_v/LayerNormalization_output_0'] out=['/Einsum_output_0'] {'equation': 'bd,de,bke->bk'}
+1153 Div                  in=['/Einsum_output_0', '/Constant_33_output_0=16.0'] out=['/Div_1_output_0'] 
+1154 Not                  in=['opt_mask'] out=['/Not_output_0'] 
+1155 Cast                 in=['/Not_output_0'] out=['/Cast_2_output_0'] {'to': 9}
+1157 Where                in=['/Cast_2_output_0', '/Constant_34_output_0=-10000.0', '/Div_1_output_0'] out=['logits'] 

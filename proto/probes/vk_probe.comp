@@ -1,0 +1,10 @@
+#version 450
+#extension GL_EXT_buffer_reference : require
+#extension GL_EXT_shader_explicit_arithmetic_types_int64 : require
+layout(local_size_x = 256) in;
+layout(buffer_reference, std430, buffer_reference_align = 4) buffer F32 { float v[]; };
+layout(push_constant) uniform PC { F32 a; int n; int k; } pc;
+void main() {
+  uint i = gl_GlobalInvocationID.x;
+  if (i < uint(pc.n)) pc.a.v[i] = float(i) + float(pc.k);
+}

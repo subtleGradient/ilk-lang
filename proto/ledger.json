@@ -1,0 +1,1358 @@
+{
+ "cells": {
+  "gemm/c99": {
+   "status": "pass",
+   "hash": "212569a01a53f94d",
+   "cases": 42,
+   "worst_excess": -0.00017800343279118593,
+   "evidence": [
+    "rand 40: I ∈ {16, 32, 48, 64, 96, 128}; J ∈ {16, 32, 48, 64, 96, 256}; K ∈ {1, 31, 64, 256, 384}; ldc = ceil32(I) + 32; ldz = ceil32(I) + 32; lp ∈ {0, 1}; lq ∈ {0, 1}; ldp = ceil32(I) + 64 if lp == 0 else 32; pb = 32 if lp == 0 else K * 32; ldq = ceil32(J) + 32 if lq == 0 else 32; qb = 32 if lq == 0 else K * 32; np = (ceil32(I) // 32 - 1) * pb + (K - 1) * ldp + 32; nq = (ceil32(J) // 32 - 1) * qb + (K - 1) * ldq + 32; Z0 ∈ {null, rand, =C} · tol abs 2e-4, rel 2e-5",
+    "rand 4: I ∈ {576}; J ∈ {768}; K ∈ {256}; ldc = 576; ldz = 576; ldp = 576; pb = 32; ldq = 32; qb = K * 32; np = 17 * pb + 255 * ldp + 32; nq = 23 * qb + 255 * ldq + 32; Z0 ∈ {null, =C} · tol abs 2e-4, rel 2e-5"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 20:33"
+  },
+  "ln/c99": {
+   "status": "pass",
+   "hash": "32dd08610f989fbb",
+   "cases": 22,
+   "worst_excess": -1e-06,
+   "evidence": [
+    "rand 40: L ∈ {1, 3, 4, 31, 32, 33, 96, 571}; ld = (L + 7) // 8 * 8; x ~ N(0.5, 3); g ~ U(0.5, 1.5); b ∈ {null, rand} · tol abs 4e-6, rel 4e-6",
+    "rand 8: L ∈ {8, 96}; ld = (L + 7) // 8 * 8; x ~ N(100, 1); g ~ U(0.5, 1.5); b ∈ {null, rand} · tol abs 4e-6, rel 4e-6",
+    "rand 4: L ∈ {8, 96}; ld = (L + 7) // 8 * 8; x ~ U(1000.1, 1000.1); g ~ U(0.5, 1.5); b ∈ {null} · tol abs 1e-6, rel 0"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 20:33"
+  },
+  "rope/c99": {
+   "status": "pass",
+   "hash": "4955d5cd035e37c0",
+   "cases": 5,
+   "worst_excess": -1.8803145498459057e-06,
+   "evidence": [
+    "rand 24: L ∈ {1, 5, 32, 33, 300}; ld = (L + 7) // 8 * 8; cs ~ U(-1, 1); sn ~ U(-1, 1) · tol abs 2e-6, rel 1e-6"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 20:33"
+  },
+  "softmax/c99": {
+   "status": "pass",
+   "hash": "4963798b387e5724",
+   "cases": 25,
+   "worst_excess": -1e-07,
+   "evidence": [
+    "rand 25: M ∈ {1, 2, 32, 96, 300}; L ∈ {1, 4, 17, 32, 96}; ld = (L + 15) // 16 * 16; s ~ Nmask(0, 4, 0.4) · tol abs 1e-7, rel 3e-6"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 20:33"
+  },
+  "geglu/c99": {
+   "status": "pass",
+   "hash": "26ebc589c468df5c",
+   "cases": 8,
+   "worst_excess": -2.9999999998267145e-06,
+   "evidence": [
+    "rand 16: L ∈ {1, 7, 32, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 3) · tol abs 3e-6, rel 3e-6",
+    "rand 8: L ∈ {5, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 10) · tol abs 3e-6, rel 3e-6",
+    "rand 8: L ∈ {9, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 30) · tol abs 3e-6, rel 3e-6"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 20:33"
+  },
+  "embed/c99": {
+   "status": "pass",
+   "hash": "ed61424815f7d921",
+   "cases": 10,
+   "worst_excess": -4e-06,
+   "evidence": [
+    "rand 16: L ∈ {1, 9, 32, 71, 565}; ld = ceil32(L); V ∈ {50, 1000}; ids ~ ints(0, 49); E ~ N(0, 0.05); g ~ U(0.5, 1.5) · tol abs 4e-6, rel 4e-6"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 20:41"
+  },
+  "rope_gather/c99": {
+   "status": "pass",
+   "hash": "95923f086e74c3ce",
+   "cases": 4,
+   "worst_excess": 0.0,
+   "evidence": [
+    "rand 12: L ∈ {1, 31, 96, 565}; ld = ceil32(L); pos ~ ints(0, 511) · tol abs 0, rel 0"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 20:41"
+  },
+  "bias/c99": {
+   "status": "pass",
+   "hash": "d8ae926a39ef0cf1",
+   "cases": 6,
+   "worst_excess": 0.0,
+   "evidence": [
+    "rand 16: L ∈ {1, 5, 17, 32, 33, 140}; Lq = (L + 15) // 16 * 16; ld = Lq; pos ~ ints(0, 140); seg ~ ints(-1, 4) · tol abs 0, rel 0"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 20:41"
+  },
+  "pool/c99": {
+   "status": "pass",
+   "hash": "2586d0ce2f30a8dd",
+   "cases": 12,
+   "worst_excess": -1e-06,
+   "evidence": [
+    "rand 12: ld ∈ {64, 96}; qs ∈ {1, 3}; qe ∈ {3, 9, 40}; K ∈ {2, 5, 64}; ldo = 64; os ~ ints(0, 63); oe ~ ints(0, 63) · tol abs 1e-6, rel 1e-6"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 20:41"
+  },
+  "bilin/c99": {
+   "status": "pass",
+   "hash": "4d3b71719f4049e7",
+   "cases": 4,
+   "worst_excess": -1.0382816782450634e-05,
+   "evidence": [
+    "rand 12: K ∈ {1, 2, 17, 64}; ldv = 64; ldu = 32 · tol abs 1e-5, rel 1e-5"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 20:41"
+  },
+  "decide/c99": {
+   "status": "pass",
+   "hash": "d244e5d9c8815e7f",
+   "cases": 506,
+   "worst_excess": -9.105930328369141e-05,
+   "evidence": [
+    "golden 22: items.jsonl, every type and bucket, 23 to 565 tokens, 2 to 64 options · tol abs 1e-4, rel 0",
+    "golden-poisoned 22: the same items, with the whole arena set to NaN before every call · tol abs 1e-4, rel 0",
+    "pairs 462: every ordered pair of golden items on one handle (the second item checked) · tol abs 1e-4, rel 0"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 20:42",
+   "binding": {
+    "bias": "t8103",
+    "bilin": "c99",
+    "colscale": "t8103",
+    "decide": "c99",
+    "decide_agx": "c99",
+    "decide_auto": "c99",
+    "embed": "c99",
+    "expneg": "t8103",
+    "geglu": "t8103",
+    "gelu": "t8103",
+    "gemm": "t8103",
+    "ln": "t8103",
+    "pool": "c99",
+    "rope": "t8103",
+    "rope_gather": "c99",
+    "softmax": "t8103"
+   },
+   "agx": {
+    "gemm": "9b5351b9b8b7053e",
+    "ln": "a54c3ba0f9d2e61f",
+    "rope": "a7eb1aaa86cd253f",
+    "softmax": "fe34dc555fd3a655",
+    "colscale": "e87034f52b07ae22",
+    "geglu": "35e188803dea70cc",
+    "expneg": "3ead1556c8655ebb",
+    "gelu": "312b0a2b664367df",
+    "embed": "98a1721e79494507",
+    "rope_gather": "36c401e57635d0a8",
+    "bias": "a64defa431444002",
+    "pool": "4756baf7f809a586",
+    "bilin": "8ed45dc5db759afb"
+   }
+  },
+  "gemm/t8103": {
+   "status": "pass",
+   "hash": "849364b8d361e84a",
+   "cases": 42,
+   "worst_excess": -0.00017250490431065614,
+   "evidence": [
+    "rand 40: I ∈ {16, 32, 48, 64, 96, 128}; J ∈ {16, 32, 48, 64, 96, 256}; K ∈ {1, 31, 64, 256, 384}; ldc = ceil32(I) + 32; ldz = ceil32(I) + 32; lp ∈ {0, 1}; lq ∈ {0, 1}; ldp = ceil32(I) + 64 if lp == 0 else 32; pb = 32 if lp == 0 else K * 32; ldq = ceil32(J) + 32 if lq == 0 else 32; qb = 32 if lq == 0 else K * 32; np = (ceil32(I) // 32 - 1) * pb + (K - 1) * ldp + 32; nq = (ceil32(J) // 32 - 1) * qb + (K - 1) * ldq + 32; Z0 ∈ {null, rand, =C} · tol abs 2e-4, rel 2e-5",
+    "rand 4: I ∈ {576}; J ∈ {768}; K ∈ {256}; ldc = 576; ldz = 576; ldp = 576; pb = 32; ldq = 32; qb = K * 32; np = 17 * pb + 255 * ldp + 32; nq = 23 * qb + 255 * ldq + 32; Z0 ∈ {null, =C} · tol abs 2e-4, rel 2e-5"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 20:33",
+   "cap": {
+    "status": "pass",
+    "insns": 384,
+    "amx": 78,
+    "violations": []
+   }
+  },
+  "ln/t8103": {
+   "status": "pass",
+   "hash": "c8b278b81523310d",
+   "cases": 22,
+   "worst_excess": -1e-06,
+   "evidence": [
+    "rand 40: L ∈ {1, 3, 4, 31, 32, 33, 96, 571}; ld = (L + 7) // 8 * 8; x ~ N(0.5, 3); g ~ U(0.5, 1.5); b ∈ {null, rand} · tol abs 4e-6, rel 4e-6",
+    "rand 8: L ∈ {8, 96}; ld = (L + 7) // 8 * 8; x ~ N(100, 1); g ~ U(0.5, 1.5); b ∈ {null, rand} · tol abs 4e-6, rel 4e-6",
+    "rand 4: L ∈ {8, 96}; ld = (L + 7) // 8 * 8; x ~ U(1000.1, 1000.1); g ~ U(0.5, 1.5); b ∈ {null} · tol abs 1e-6, rel 0"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 20:33",
+   "cap": {
+    "status": "pass",
+    "insns": 112,
+    "amx": 0,
+    "violations": []
+   }
+  },
+  "rope/t8103": {
+   "status": "pass",
+   "hash": "e916c63d49d0ca11",
+   "cases": 5,
+   "worst_excess": -1.9435261587390328e-06,
+   "evidence": [
+    "rand 24: L ∈ {1, 5, 32, 33, 300}; ld = (L + 7) // 8 * 8; cs ~ U(-1, 1); sn ~ U(-1, 1) · tol abs 2e-6, rel 1e-6"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 20:33",
+   "cap": {
+    "status": "pass",
+    "insns": 48,
+    "amx": 0,
+    "violations": []
+   }
+  },
+  "softmax/t8103": {
+   "status": "pass",
+   "hash": "c663bac3469a6006",
+   "cases": 25,
+   "worst_excess": -1e-07,
+   "evidence": [
+    "rand 25: M ∈ {1, 2, 32, 96, 300}; L ∈ {1, 4, 17, 32, 96}; ld = (L + 15) // 16 * 16; s ~ Nmask(0, 4, 0.4) · tol abs 1e-7, rel 3e-6"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 20:33",
+   "cap": {
+    "status": "pass",
+    "insns": 176,
+    "amx": 0,
+    "violations": []
+   }
+  },
+  "geglu/t8103": {
+   "status": "pass",
+   "hash": "ea95034e1c985a7f",
+   "cases": 8,
+   "worst_excess": -2.9999996101998313e-06,
+   "evidence": [
+    "rand 16: L ∈ {1, 7, 32, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 3) · tol abs 3e-6, rel 3e-6",
+    "rand 8: L ∈ {5, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 10) · tol abs 3e-6, rel 3e-6",
+    "rand 8: L ∈ {9, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 30) · tol abs 3e-6, rel 3e-6"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 20:33",
+   "cap": {
+    "status": "pass",
+    "insns": 128,
+    "amx": 0,
+    "violations": []
+   }
+  },
+  "bias/t8103": {
+   "status": "pass",
+   "hash": "037cf8c6bdc218ac",
+   "cases": 6,
+   "worst_excess": 0.0,
+   "evidence": [
+    "rand 16: L ∈ {1, 5, 17, 32, 33, 140}; Lq = (L + 15) // 16 * 16; ld = Lq; pos ~ ints(0, 140); seg ~ ints(-1, 4) · tol abs 0, rel 0"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 20:41",
+   "cap": {
+    "status": "pass",
+    "insns": 79,
+    "amx": 0,
+    "violations": []
+   }
+  },
+  "expneg/t8103": {
+   "status": "pass",
+   "hash": "cbcca1db791f4e21",
+   "cases": 1118743637,
+   "worst_excess": -9.332253727828555e-46,
+   "evidence": [
+    "exh f32 [-87.33654, 0]: every float32 in the range · tol abs 0, rel 3e-7  [max abs 4.81e-08, max rel 2.21e-07 at x=-87.33654022216797, max 1.9 ulp]",
+    "rand 8: n ∈ {0, 4, 64, 4096}; x ~ U(-200, 0) · tol abs 1e-38, rel 3e-7"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 20:33",
+   "cap": {
+    "status": "pass",
+    "insns": 64,
+    "amx": 0,
+    "violations": []
+   }
+  },
+  "expneg/c99": {
+   "status": "pass",
+   "hash": "7c24987ed67710d6",
+   "cases": 1118743637,
+   "worst_excess": -9.332253727828555e-46,
+   "evidence": [
+    "exh f32 [-87.33654, 0]: every float32 in the range · tol abs 0, rel 3e-7  [max abs 2.99e-08, max rel 2.21e-07 at x=-87.33654022216797, max 1.9 ulp]",
+    "rand 8: n ∈ {0, 4, 64, 4096}; x ~ U(-200, 0) · tol abs 1e-38, rel 3e-7"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 20:34"
+  },
+  "gelu/t8103": {
+   "status": "pass",
+   "hash": "4df3ec034664d9c6",
+   "cases": 4278190083,
+   "worst_excess": -9.999999999999766e-21,
+   "evidence": [
+    "exh f32 [-3.4028235e38, 3.4028235e38]: every finite float32 · tol abs 1e-20, rel 1e-5  [max abs 3.84e-07, max rel 6.81e-06 at x=-9.458946228027344, max 110.7 ulp]",
+    "rand 4: n ∈ {0, 4, 4096}; x ~ N(0, 10) · tol abs 1e-20, rel 1e-5"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 20:37",
+   "cap": {
+    "status": "pass",
+    "insns": 112,
+    "amx": 0,
+    "violations": []
+   }
+  },
+  "gelu/c99": {
+   "status": "pass",
+   "hash": "146cb8d3575ba017",
+   "cases": 4278190083,
+   "worst_excess": -9.999999999999998e-21,
+   "evidence": [
+    "exh f32 [-3.4028235e38, 3.4028235e38]: every finite float32 · tol abs 1e-20, rel 1e-5  [max abs 3.84e-07, max rel 4.85e-06 at x=-9.487738609313965, max 80.3 ulp]",
+    "rand 4: n ∈ {0, 4, 4096}; x ~ N(0, 10) · tol abs 1e-20, rel 1e-5"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 20:39"
+  },
+  "colscale/t8103": {
+   "status": "pass",
+   "hash": "c9dc7289ac6b6665",
+   "cases": 9,
+   "worst_excess": -1.4469876035314238e-12,
+   "evidence": [
+    "rand 12: R ∈ {1, 64, 256}; L ∈ {1, 17, 96}; ld = (L + 15) // 16 * 16 · tol abs 0, rel 1.2e-7"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 20:33",
+   "cap": {
+    "status": "pass",
+    "insns": 32,
+    "amx": 0,
+    "violations": []
+   }
+  },
+  "colscale/c99": {
+   "status": "pass",
+   "hash": "5d447db56dc7349d",
+   "cases": 9,
+   "worst_excess": -1.4469876035314238e-12,
+   "evidence": [
+    "rand 12: R ∈ {1, 64, 256}; L ∈ {1, 17, 96}; ld = (L + 15) // 16 * 16 · tol abs 0, rel 1.2e-7"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 20:33"
+  },
+  "gemm/agx": {
+   "status": "pass",
+   "hash": "9b5351b9b8b7053e",
+   "cases": 42,
+   "worst_excess": -0.0001815227636355595,
+   "evidence": [
+    "rand 40: I ∈ {16, 32, 48, 64, 96, 128}; J ∈ {16, 32, 48, 64, 96, 256}; K ∈ {1, 31, 64, 256, 384}; ldc = ceil32(I) + 32; ldz = ceil32(I) + 32; lp ∈ {0, 1}; lq ∈ {0, 1}; ldp = ceil32(I) + 64 if lp == 0 else 32; pb = 32 if lp == 0 else K * 32; ldq = ceil32(J) + 32 if lq == 0 else 32; qb = 32 if lq == 0 else K * 32; np = (ceil32(I) // 32 - 1) * pb + (K - 1) * ldp + 32; nq = (ceil32(J) // 32 - 1) * qb + (K - 1) * ldq + 32; Z0 ∈ {null, rand, =C} · tol abs 2e-4, rel 2e-5",
+    "rand 4: I ∈ {576}; J ∈ {768}; K ∈ {256}; ldc = 576; ldz = 576; ldp = 576; pb = 32; ldq = 32; qb = K * 32; np = 17 * pb + 255 * ldp + 32; nq = 23 * qb + 255 * ldq + 32; Z0 ∈ {null, =C} · tol abs 2e-4, rel 2e-5"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 20:33"
+  },
+  "ln/agx": {
+   "status": "pass",
+   "hash": "a54c3ba0f9d2e61f",
+   "cases": 22,
+   "worst_excess": -1e-06,
+   "evidence": [
+    "rand 40: L ∈ {1, 3, 4, 31, 32, 33, 96, 571}; ld = (L + 7) // 8 * 8; x ~ N(0.5, 3); g ~ U(0.5, 1.5); b ∈ {null, rand} · tol abs 4e-6, rel 4e-6",
+    "rand 8: L ∈ {8, 96}; ld = (L + 7) // 8 * 8; x ~ N(100, 1); g ~ U(0.5, 1.5); b ∈ {null, rand} · tol abs 4e-6, rel 4e-6",
+    "rand 4: L ∈ {8, 96}; ld = (L + 7) // 8 * 8; x ~ U(1000.1, 1000.1); g ~ U(0.5, 1.5); b ∈ {null} · tol abs 1e-6, rel 0"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 20:33"
+  },
+  "rope/agx": {
+   "status": "pass",
+   "hash": "a7eb1aaa86cd253f",
+   "cases": 5,
+   "worst_excess": -1.9445197913062415e-06,
+   "evidence": [
+    "rand 24: L ∈ {1, 5, 32, 33, 300}; ld = (L + 7) // 8 * 8; cs ~ U(-1, 1); sn ~ U(-1, 1) · tol abs 2e-6, rel 1e-6"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 20:33"
+  },
+  "softmax/agx": {
+   "status": "pass",
+   "hash": "fe34dc555fd3a655",
+   "cases": 25,
+   "worst_excess": -1e-07,
+   "evidence": [
+    "rand 25: M ∈ {1, 2, 32, 96, 300}; L ∈ {1, 4, 17, 32, 96}; ld = (L + 15) // 16 * 16; s ~ Nmask(0, 4, 0.4) · tol abs 1e-7, rel 3e-6"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 20:33"
+  },
+  "colscale/agx": {
+   "status": "pass",
+   "hash": "e87034f52b07ae22",
+   "cases": 9,
+   "worst_excess": -1.4469876035314238e-12,
+   "evidence": [
+    "rand 12: R ∈ {1, 64, 256}; L ∈ {1, 17, 96}; ld = (L + 15) // 16 * 16 · tol abs 0, rel 1.2e-7"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 20:33"
+  },
+  "geglu/agx": {
+   "status": "pass",
+   "hash": "35e188803dea70cc",
+   "cases": 8,
+   "worst_excess": -2.9999999999994868e-06,
+   "evidence": [
+    "rand 16: L ∈ {1, 7, 32, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 3) · tol abs 3e-6, rel 3e-6",
+    "rand 8: L ∈ {5, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 10) · tol abs 3e-6, rel 3e-6",
+    "rand 8: L ∈ {9, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 30) · tol abs 3e-6, rel 3e-6"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 20:33"
+  },
+  "embed/agx": {
+   "status": "pass",
+   "hash": "98a1721e79494507",
+   "cases": 10,
+   "worst_excess": -3.969825078755006e-06,
+   "evidence": [
+    "rand 16: L ∈ {1, 9, 32, 71, 565}; ld = ceil32(L); V ∈ {50, 1000}; ids ~ ints(0, 49); E ~ N(0, 0.05); g ~ U(0.5, 1.5) · tol abs 4e-6, rel 4e-6"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 20:41"
+  },
+  "rope_gather/agx": {
+   "status": "pass",
+   "hash": "36c401e57635d0a8",
+   "cases": 4,
+   "worst_excess": 0.0,
+   "evidence": [
+    "rand 12: L ∈ {1, 31, 96, 565}; ld = ceil32(L); pos ~ ints(0, 511) · tol abs 0, rel 0"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 20:41"
+  },
+  "bias/agx": {
+   "status": "pass",
+   "hash": "a64defa431444002",
+   "cases": 6,
+   "worst_excess": 0.0,
+   "evidence": [
+    "rand 16: L ∈ {1, 5, 17, 32, 33, 140}; Lq = (L + 15) // 16 * 16; ld = Lq; pos ~ ints(0, 140); seg ~ ints(-1, 4) · tol abs 0, rel 0"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 20:41"
+  },
+  "pool/agx": {
+   "status": "pass",
+   "hash": "4756baf7f809a586",
+   "cases": 12,
+   "worst_excess": -9.627871289843186e-07,
+   "evidence": [
+    "rand 12: ld ∈ {64, 96}; qs ∈ {1, 3}; qe ∈ {3, 9, 40}; K ∈ {2, 5, 64}; ldo = 64; os ~ ints(0, 63); oe ~ ints(0, 63) · tol abs 1e-6, rel 1e-6"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 20:41"
+  },
+  "bilin/agx": {
+   "status": "pass",
+   "hash": "8ed45dc5db759afb",
+   "cases": 4,
+   "worst_excess": -1.0067997239582267e-05,
+   "evidence": [
+    "rand 12: K ∈ {1, 2, 17, 64}; ldv = 64; ldu = 32 · tol abs 1e-5, rel 1e-5"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 20:41"
+  },
+  "decide_agx/c99": {
+   "status": "pass",
+   "hash": "a4a1d4e18f0da51d",
+   "cases": 506,
+   "worst_excess": -9.189376831054688e-05,
+   "evidence": [
+    "golden 22: items.jsonl, every type and bucket, 23 to 565 tokens, 2 to 64 options · tol abs 1e-4, rel 0",
+    "golden-poisoned 22: the same items, with the whole GPU arena set to NaN before every call · tol abs 1e-4, rel 0",
+    "pairs 462: every ordered pair of golden items on one handle (the second item checked) · tol abs 1e-4, rel 0"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 20:42",
+   "binding": {
+    "bias": "t8103",
+    "bilin": "c99",
+    "colscale": "t8103",
+    "decide": "c99",
+    "decide_agx": "c99",
+    "decide_auto": "c99",
+    "embed": "c99",
+    "expneg": "t8103",
+    "geglu": "t8103",
+    "gelu": "t8103",
+    "gemm": "t8103",
+    "ln": "t8103",
+    "pool": "c99",
+    "rope": "t8103",
+    "rope_gather": "c99",
+    "softmax": "t8103"
+   },
+   "agx": {
+    "gemm": "9b5351b9b8b7053e",
+    "ln": "a54c3ba0f9d2e61f",
+    "rope": "a7eb1aaa86cd253f",
+    "softmax": "fe34dc555fd3a655",
+    "colscale": "e87034f52b07ae22",
+    "geglu": "35e188803dea70cc",
+    "expneg": "3ead1556c8655ebb",
+    "gelu": "312b0a2b664367df",
+    "embed": "98a1721e79494507",
+    "rope_gather": "36c401e57635d0a8",
+    "bias": "a64defa431444002",
+    "pool": "4756baf7f809a586",
+    "bilin": "8ed45dc5db759afb"
+   }
+  },
+  "expneg/agx": {
+   "status": "pass",
+   "hash": "3ead1556c8655ebb",
+   "cases": 1118743637,
+   "worst_excess": -9.332253727828555e-46,
+   "evidence": [
+    "exh f32 [-87.33654, 0]: every float32 in the range · tol abs 0, rel 3e-7  [max abs 6.47e-08, max rel 2.21e-07 at x=-87.33654022216797, max 1.9 ulp]",
+    "rand 8: n ∈ {0, 4, 64, 4096}; x ~ U(-200, 0) · tol abs 1e-38, rel 3e-7"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 20:34"
+  },
+  "gelu/agx": {
+   "status": "pass",
+   "hash": "312b0a2b664367df",
+   "cases": 4278190083,
+   "worst_excess": -1e-20,
+   "evidence": [
+    "exh f32 [-3.4028235e38, 3.4028235e38]: every finite float32 · tol abs 1e-20, rel 1e-5  [max abs 3.84e-07, max rel 6.67e-06 at x=-9.498713493347168, max 110.0 ulp]",
+    "rand 4: n ∈ {0, 4, 4096}; x ~ N(0, 10) · tol abs 1e-20, rel 1e-5"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 20:41"
+  },
+  "decide_auto/c99": {
+   "status": "pass",
+   "hash": "8dcd722c702ecf4c",
+   "cases": 506,
+   "worst_excess": -9.105930328369141e-05,
+   "evidence": [
+    "golden 22: items.jsonl, every type and bucket, 23 to 565 tokens, 2 to 64 options · tol abs 1e-4, rel 0",
+    "golden-poisoned 22: the same items, with both arenas set to NaN before every call · tol abs 1e-4, rel 0",
+    "pairs 462: every ordered pair of golden items on one handle (the second item checked) · tol abs 1e-4, rel 0"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 20:43",
+   "binding": {
+    "bias": "t8103",
+    "bilin": "c99",
+    "colscale": "t8103",
+    "decide": "c99",
+    "decide_agx": "c99",
+    "decide_auto": "c99",
+    "embed": "c99",
+    "expneg": "t8103",
+    "geglu": "t8103",
+    "gelu": "t8103",
+    "gemm": "t8103",
+    "ln": "t8103",
+    "pool": "c99",
+    "rope": "t8103",
+    "rope_gather": "c99",
+    "softmax": "t8103"
+   },
+   "agx": {
+    "gemm": "9b5351b9b8b7053e",
+    "ln": "a54c3ba0f9d2e61f",
+    "rope": "a7eb1aaa86cd253f",
+    "softmax": "fe34dc555fd3a655",
+    "colscale": "e87034f52b07ae22",
+    "geglu": "35e188803dea70cc",
+    "expneg": "3ead1556c8655ebb",
+    "gelu": "312b0a2b664367df",
+    "embed": "98a1721e79494507",
+    "rope_gather": "36c401e57635d0a8",
+    "bias": "a64defa431444002",
+    "pool": "4756baf7f809a586",
+    "bilin": "8ed45dc5db759afb"
+   }
+  }
+ },
+ "history": [
+  {
+   "at": "2026-12-05 18:55:39",
+   "cmd": "check",
+   "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 18:56:00",
+   "cmd": "check",
+   "only": [
+    "decide"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 18:59:37",
+   "cmd": "check",
+   "only": [
+    "gemm"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 18:59:43",
+   "cmd": "check",
+   "only": [
+    "decide"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 19:00:21",
+   "cmd": "check",
+   "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 19:06:26",
+   "cmd": "check",
+   "only": [
+    "ln",
+    "rope",
+    "softmax",
+    "geglu",
+    "bias"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 19:09:52",
+   "cmd": "check",
+   "only": [
+    "expneg",
+    "gelu"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 2
+  },
+  {
+   "at": "2026-12-05 19:11:07",
+   "cmd": "check",
+   "only": [
+    "expneg"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 19:11:19",
+   "cmd": "check",
+   "only": [
+    "gemm",
+    "decide"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 19:11:20",
+   "cmd": "check",
+   "only": [
+    "decide"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 19:15:47",
+   "cmd": "check",
+   "only": [
+    "gemm",
+    "decide"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 19:15:51",
+   "cmd": "check",
+   "only": [
+    "decide"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 19:16:05",
+   "cmd": "check",
+   "only": [
+    "gemm"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 19:16:06",
+   "cmd": "check",
+   "only": [
+    "gemm"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 19:16:08",
+   "cmd": "check",
+   "only": [
+    "gemm"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 19:16:09",
+   "cmd": "check",
+   "only": [
+    "gemm"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 19:16:36",
+   "cmd": "check",
+   "only": [
+    "gemm"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 19:18:06",
+   "cmd": "check",
+   "only": [
+    "softmax",
+    "colscale",
+    "decide"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 2
+  },
+  {
+   "at": "2026-12-05 19:18:13",
+   "cmd": "check",
+   "only": [
+    "colscale"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 19:18:14",
+   "cmd": "check",
+   "only": [
+    "decide"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 19:18:39",
+   "cmd": "check",
+   "only": [
+    "geglu"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 19:19:01",
+   "cmd": "check",
+   "only": [
+    "gemm"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 19:19:04",
+   "cmd": "check",
+   "only": [
+    "geglu"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 19:19:55",
+   "cmd": "check",
+   "only": [
+    "gemm",
+    "geglu",
+    "decide"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 19:23:29",
+   "cmd": "check",
+   "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 19:27:11",
+   "cmd": "check",
+   "only": [
+    "colscale"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 19:29:04",
+   "cmd": "check",
+   "only": [
+    "gemm",
+    "bias",
+    "decide"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 2
+  },
+  {
+   "at": "2026-12-05 19:29:06",
+   "cmd": "check",
+   "only": [
+    "gemm"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 2
+  },
+  {
+   "at": "2026-12-05 19:29:12",
+   "cmd": "check",
+   "only": [
+    "gemm"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 19:32:33",
+   "cmd": "check",
+   "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 19:34:14",
+   "cmd": "check",
+   "only": [
+    "embed",
+    "rope_gather",
+    "decide"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 19:47:58",
+   "cmd": "check",
+   "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 3
+  },
+  {
+   "at": "2026-12-05 19:54:02",
+   "cmd": "check",
+   "only": [
+    "ln",
+    "gelu",
+    "geglu",
+    "expneg",
+    "softmax",
+    "colscale",
+    "rope",
+    "bias",
+    "gemm"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 19:54:06",
+   "cmd": "check",
+   "only": [
+    "decide"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 19:57:31",
+   "cmd": "check",
+   "only": [
+    "decide"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 20:22:57",
+   "cmd": "check",
+   "only": [
+    "gemm",
+    "ln",
+    "rope",
+    "softmax",
+    "colscale",
+    "geglu",
+    "embed",
+    "rope_gather",
+    "bias",
+    "pool",
+    "bilin"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 1
+  },
+  {
+   "at": "2026-12-05 20:23:40",
+   "cmd": "check",
+   "only": [
+    "gemm"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 20:24:34",
+   "cmd": "check",
+   "only": [
+    "decide_agx"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 20:26:39",
+   "cmd": "check",
+   "only": [
+    "gemm"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 20:27:54",
+   "cmd": "check",
+   "only": [
+    "gemm"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 20:28:42",
+   "cmd": "check",
+   "only": [
+    "decide_agx"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 20:29:21",
+   "cmd": "check",
+   "only": [
+    "gemm"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 20:29:30",
+   "cmd": "check",
+   "only": [
+    "decide_agx"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 20:30:31",
+   "cmd": "check",
+   "only": [
+    "gemm"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 20:30:41",
+   "cmd": "check",
+   "only": [
+    "decide_agx"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 20:31:56",
+   "cmd": "check",
+   "only": [
+    "ln",
+    "softmax",
+    "embed"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 20:32:08",
+   "cmd": "check",
+   "only": [
+    "decide_agx"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 20:32:52",
+   "cmd": "check",
+   "only": [
+    "gemm"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 20:41:27",
+   "cmd": "check",
+   "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 20:42:43",
+   "cmd": "check",
+   "only": [
+    "decide_auto"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  },
+  {
+   "at": "2026-12-05 20:43:01",
+   "cmd": "check",
+   "only": [
+    "decide",
+    "decide_agx",
+    "decide_auto"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0
+  }
+ ],
+ "bud": {
+  "gemm I=96 J=768 K=256": {
+   "us": {
+    "t8103": 30.124,
+    "c99": 7627.114
+   },
+   "budget_us": null,
+   "at": "2026-12-05 19:11"
+  },
+  "gemm I=576 J=768 K=256": {
+   "us": {
+    "t8103": 169.245,
+    "c99": 40030.262
+   },
+   "budget_us": null,
+   "at": "2026-12-05 19:11"
+  },
+  "gemm I=576 J=576 K=64": {
+   "us": {
+    "t8103": 44.332,
+    "c99": 7580.781
+   },
+   "budget_us": null,
+   "at": "2026-12-05 19:11"
+  },
+  "ln L=96": {
+   "us": {
+    "t8103": 8.792,
+    "c99": 36.541
+   },
+   "budget_us": null,
+   "at": "2026-12-05 20:46"
+  },
+  "ln L=576": {
+   "us": {
+    "t8103": 51.582,
+    "c99": 207.245
+   },
+   "budget_us": null,
+   "at": "2026-12-05 20:46"
+  },
+  "rope L=96": {
+   "us": {
+    "t8103": 6.042,
+    "c99": 22.708
+   },
+   "budget_us": null,
+   "at": "2026-12-05 20:46"
+  },
+  "rope L=576": {
+   "us": {
+    "t8103": 36.541,
+    "c99": 124.913
+   },
+   "budget_us": null,
+   "at": "2026-12-05 20:46"
+  },
+  "softmax M=96 L=96": {
+   "us": {
+    "t8103": 5.042,
+    "c99": 30.374
+   },
+   "budget_us": null,
+   "at": "2026-12-05 20:46"
+  },
+  "softmax M=576 L=576": {
+   "us": {
+    "t8103": 195.703,
+    "c99": 1115.431
+   },
+   "budget_us": null,
+   "at": "2026-12-05 20:46"
+  },
+  "geglu L=96": {
+   "us": {
+    "t8103": 60.79,
+    "c99": 225.661
+   },
+   "budget_us": null,
+   "at": "2026-12-05 20:46"
+  },
+  "geglu L=576": {
+   "us": {
+    "t8103": 362.866,
+    "c99": 1372.216
+   },
+   "budget_us": null,
+   "at": "2026-12-05 20:46"
+  },
+  "embed L=96 V=50368": {
+   "us": {
+    "c99": 62.998
+   },
+   "budget_us": null,
+   "at": "2026-12-05 20:46"
+  },
+  "embed L=576 V=50368": {
+   "us": {
+    "c99": 375.866
+   },
+   "budget_us": null,
+   "at": "2026-12-05 20:46"
+  },
+  "rope_gather L=96": {
+   "us": {
+    "c99": 1.916
+   },
+   "budget_us": null,
+   "at": "2026-12-05 20:46"
+  },
+  "rope_gather L=576": {
+   "us": {
+    "c99": 10.417
+   },
+   "budget_us": null,
+   "at": "2026-12-05 20:46"
+  },
+  "bias L=96": {
+   "us": {
+    "t8103": 3.792,
+    "c99": 12.166
+   },
+   "budget_us": null,
+   "at": "2026-12-05 19:19"
+  },
+  "bias L=576": {
+   "us": {
+    "t8103": 167.662,
+    "c99": 594.442
+   },
+   "budget_us": null,
+   "at": "2026-12-05 19:19"
+  },
+  "decide synthetic/004 (23 tok)": {
+   "us": {
+    "bound": 825.687
+   },
+   "budget_us": 1000.0,
+   "at": "2026-12-05 20:46"
+  },
+  "decide synthetic/012 (71 tok)": {
+   "us": {
+    "bound": 1849.954
+   },
+   "budget_us": 2500.0,
+   "at": "2026-12-05 20:46"
+  },
+  "decide synthetic/020 (565 tok)": {
+   "us": {
+    "bound": 18684.868
+   },
+   "budget_us": 25000.0,
+   "at": "2026-12-05 20:46"
+  },
+  "gemm I=96 J=768 K=256 lp=0 lq=1": {
+   "us": {
+    "t8103": 30.333,
+    "c99": 10604.527
+   },
+   "budget_us": null,
+   "at": "2026-12-05 20:46"
+  },
+  "gemm I=576 J=768 K=256 lp=0 lq=1": {
+   "us": {
+    "t8103": 171.787,
+    "c99": 58860.241
+   },
+   "budget_us": null,
+   "at": "2026-12-05 20:46"
+  },
+  "gemm I=576 J=576 K=64 lp=0 lq=0": {
+   "us": {
+    "t8103": 49.415,
+    "c99": 11125.681
+   },
+   "budget_us": null,
+   "at": "2026-12-05 20:46"
+  },
+  "colscale R=64 L=96": {
+   "us": {
+    "t8103": 0.75,
+    "c99": 2.791
+   },
+   "budget_us": null,
+   "at": "2026-12-05 20:46"
+  },
+  "colscale R=64 L=576": {
+   "us": {
+    "t8103": 4.167,
+    "c99": 15.042
+   },
+   "budget_us": null,
+   "at": "2026-12-05 20:46"
+  },
+  "bias L=96 Lq=96 ld=96": {
+   "us": {
+    "t8103": 3.834,
+    "c99": 11.917
+   },
+   "budget_us": null,
+   "at": "2026-12-05 20:46"
+  },
+  "bias L=576 Lq=576 ld=576": {
+   "us": {
+    "t8103": 167.412,
+    "c99": 589.235
+   },
+   "budget_us": null,
+   "at": "2026-12-05 20:46"
+  },
+  "decide_agx synthetic/004 (23 tok)": {
+   "us": {
+    "bound": 2190.987
+   },
+   "budget_us": 1000.0,
+   "at": "2026-12-05 20:46"
+  },
+  "decide_agx synthetic/012 (71 tok)": {
+   "us": {
+    "bound": 3294.626
+   },
+   "budget_us": 2500.0,
+   "at": "2026-12-05 20:46"
+  },
+  "decide_agx synthetic/020 (565 tok)": {
+   "us": {
+    "bound": 14409.433
+   },
+   "budget_us": 25000.0,
+   "at": "2026-12-05 20:46"
+  },
+  "decide_auto synthetic/004 (23 tok)": {
+   "us": {
+    "bound": 888.144
+   },
+   "budget_us": 1000.0,
+   "at": "2026-12-05 20:46"
+  },
+  "decide_auto synthetic/012 (71 tok)": {
+   "us": {
+    "bound": 1844.787
+   },
+   "budget_us": 2500.0,
+   "at": "2026-12-05 20:46"
+  },
+  "decide_auto synthetic/020 (565 tok)": {
+   "us": {
+    "bound": 14544.346
+   },
+   "budget_us": 16000.0,
+   "at": "2026-12-05 20:46"
+  }
+ },
+ "toolchain": {
+  "gcc": "gcc (GCC) 16.1.1 20260430",
+  "as": "GNU assembler (GNU Binutils) 2.46.0",
+  "objdump": "GNU objdump (GNU Binutils) 2.46.0",
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "kernel": "7.3.0-7-1-ARCH",
+  "cpu": "apple t8103 (M1), apple_amx",
+  "scipy": "1.18.1",
+  "ilk.py": "1b2d606df955c140"
+ },
+ "store": {
+  "file": "mayaz.ilk",
+  "sha256": "c034f6ff979c8ed7",
+  "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+  "ratified": "no (\\in and \\law await the intent holder)"
+ }
+}

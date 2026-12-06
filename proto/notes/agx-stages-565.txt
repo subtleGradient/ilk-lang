@@ -1,0 +1,11 @@
+gemm QK 576x512x256                   189.0 µs each
+gemm Wi 576x768x256                   270.5 µs each
+gemm scores 576x576x64                 89.2 µs each
+gemm PV 576x64x576                     84.2 µs each
+ln L=576                               54.2 µs each
+rope L=576                             46.0 µs each
+softmax 576x576                        68.7 µs each
+colscale 64x576                        20.1 µs each
+geglu L=576                            41.3 µs each
+bias 576x576                           68.7 µs each
+embed L=565                           108.9 µs each
