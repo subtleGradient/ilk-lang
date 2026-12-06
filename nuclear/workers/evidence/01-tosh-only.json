@@ -1,0 +1,116 @@
+{
+  "case": "H-A6-replay-v1",
+  "freeze": "567bc3913376330f4faa02ae08ffb55b96aa9bda",
+  "hosts": {
+    "tosh": {
+      "qualify": {
+        "status": "complete",
+        "attempt": "60aee15ca2c4451fb0f4d31d65664a87",
+        "hz": "0x1.185b2a07e1956p+51",
+        "gas": {
+          "setup": 9,
+          "solve": 3
+        },
+        "platform": "Linux-7.3.6-11-omarchy-x86_64-with-glibc2.44",
+        "machine": "x86_64",
+        "python": "3.12.16",
+        "compiler": "cc (GCC) 16.2.1 20260810",
+        "cold_ns": 678440,
+        "warm_ns": [
+          59,
+          40,
+          29,
+          27,
+          28
+        ]
+      },
+      "C": {
+        "status": "complete",
+        "attempt": "741db7376e454e47bfee7f3a1f451c34",
+        "hz": "0x1.185b2a07e1956p+51",
+        "gas": {
+          "setup": 9,
+          "solve": 3
+        },
+        "platform": "Linux-7.3.6-11-omarchy-x86_64-with-glibc2.44",
+        "machine": "x86_64",
+        "python": "3.12.16",
+        "compiler": "cc (GCC) 16.2.1 20260810",
+        "cold_ns": 650861,
+        "warm_ns": [
+          57,
+          49,
+          21,
+          28,
+          28
+        ]
+      },
+      "F": {
+        "status": "complete",
+        "attempt": "9f9c3b281f1d430bb1c3c28ff7a2e24d",
+        "hz": "0x1.185b29fc6408ep+51",
+        "gas": {
+          "setup": 132645,
+          "solve": 14772617
+        },
+        "platform": "Linux-7.3.6-11-omarchy-x86_64-with-glibc2.44",
+        "machine": "x86_64",
+        "python": "3.12.16",
+        "compiler": "cc (GCC) 16.2.1 20260810",
+        "cold_ns": 6677066,
+        "warm_ns": [
+          5931718,
+          5931462,
+          5929711,
+          5935196,
+          5932077
+        ]
+      },
+      "U": {
+        "status": "complete",
+        "attempt": "1ccd7b4db8b04e859376e81fa486e201",
+        "hz": "0x1.18824081c9fd8p+51",
+        "gas": {
+          "setup": 2,
+          "solve": 2
+        },
+        "platform": "Linux-7.3.6-11-omarchy-x86_64-with-glibc2.44",
+        "machine": "x86_64",
+        "python": "3.12.16",
+        "compiler": "cc (GCC) 16.2.1 20260810",
+        "cold_ns": 644949,
+        "warm_ns": [
+          67,
+          31,
+          19,
+          22,
+          23
+        ]
+      }
+    },
+    "cake": {
+      "qualify": {
+        "status": "missing",
+        "reason": "offline (injected)"
+      },
+      "C": {
+        "status": "missing",
+        "reason": "worker unqualified"
+      },
+      "F": {
+        "status": "missing",
+        "reason": "worker unqualified"
+      },
+      "U": {
+        "status": "missing",
+        "reason": "worker unqualified"
+      }
+    }
+  },
+  "missing": [
+    "cake/qualify",
+    "cake/C",
+    "cake/F",
+    "cake/U"
+  ]
+}

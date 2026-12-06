@@ -8,3 +8,6 @@ __pycache__/
 /proto/mayaz.ilk/web/build/
 /repos/ane
 /proto/ane/build/
+
+# Platform-specific fetched worker binaries/cache (validated summaries live in nuclear/workers/evidence/)
+/.ilk-remote/
