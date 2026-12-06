@@ -9,14 +9,15 @@
 #
 # How it picks: a folder's PLATFORM file names an os, an arch, and host names (the CPU tiers it binds). The folder
 # matches when uname agrees and every host name is in this machine's identity: the device tree's compatible strings
-# with the vendor dropped ("t8103" for "apple,t8103"; on macOS, the arm-io node's: "t8132"), and the machine. The
+# with the vendor dropped ("t8103" for "apple,t8103"; on macOS, the arm-io node's: "t8132"), on x86-64 the psABI
+# levels the CPU meets ("x86_64_v3" when /proc/cpuinfo lists AVX2, FMA, BMI and the rest), and the machine. The
 # most specific match goes first, and it must pass its native self-test (one golden decision against onnxruntime);
 # the verdict is cached per kernel. So an M1 whose kernel lacks AMX falls back to the portable build instead of
 # dying on the first AMX instruction. The folder's GPU tier is offered only if its own self-test passes too.
 #
 # Environment: MAYAZ_PLATFORM forces a folder; MAYAZ_DATA is the folder with weights.f32 and items.bin (default
 # ../../golden from here); MAYAZ_PYTHON is a Python with numpy and tokenizers, for the text demos.
-# The demos get MAYAZ_BIN (the platform folder), MAYAZ_GPU (its GPU tier if usable here, e.g. "agx" or "metal"), MAYAZ_PKG,
+# The demos get MAYAZ_BIN (the platform folder), MAYAZ_GPU (its GPU tier if usable here: "agx", "metal" or "vulkan"), MAYAZ_PKG,
 # MAYAZ_DATA and, for Python demos, the Python they run under.
 set -eu
 bin=$(cd "$(dirname "$0")" && pwd)
@@ -28,10 +29,24 @@ MAYAZ_DATA=${MAYAZ_DATA:-$(cd "$pkg/.." && pwd)/golden}
 export MAYAZ_DATA
 os=$(uname -s | tr '[:upper:]' '[:lower:]')
 arch=$(uname -m)
+x86_levels() {   # the x86-64 psABI levels this CPU meets, highest first (as ilk's host_tokens)
+  f=" $(sed -n 's/^flags[[:space:]]*:[[:space:]]*//p' /proc/cpuinfo 2>/dev/null | head -n 1) "
+  met=
+  for level in "x86_64_v2:cx16 lahf_lm popcnt sse4_1 sse4_2 ssse3" \
+               "x86_64_v3:avx avx2 bmi1 bmi2 f16c fma abm movbe xsave" \
+               "x86_64_v4:avx512f avx512bw avx512cd avx512dq avx512vl"; do
+    for flag in ${level#*:}; do
+      case "$f" in *" $flag "*) ;; *) echo $met; return ;; esac
+    done
+    met="${level%%:*} $met"
+  done
+  echo $met
+}
 if [ "$os" = darwin ]; then
   ids=$(ioreg -p IODeviceTree -n arm-io -r -d 0 2>/dev/null | sed -n 's/.*"compatible" = <"arm-io,\([^"]*\)">.*/\1/p')
 else
   ids=$(tr '\0' '\n' </proc/device-tree/compatible 2>/dev/null | sed 's/^[^,]*,//')
+  if [ "$arch" = x86_64 ]; then ids="$ids $(x86_levels)"; fi
 fi
 tokens=" $(echo $ids) $arch "
 

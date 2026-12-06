@@ -33,6 +33,10 @@
         pre: C does not alias P or Q (only Z0 = C, the residual, is supported; counsel F16)
         pre (t8103): I, J multiples of 16 · K ≥ 1 · every row and block of C, Z0, P, Q 128-byte aligned (pair
         loads), and P, Q readable to the next multiple of 32 (an edge block loads 32 and uses 16)
+        pre (x86_64_v3): I a multiple of 8, J a multiple of 4 · labeled approximation (x86_64_v3): subnormal
+        operands and results count as zero (mxcsr: FTZ and DAZ on entry, the caller's MXCSR restored on exit).
+        Masked attention weights (≈1.2e-38) times values underflow, and x86 takes a microcode assist for each
+        such instruction: decisions ran 3.6× slower at 23 tokens without it, with the same logits
 
 -- col ln : out y[256, ld] · in x[256, ld] · in g[256] · opt in b[256] · int L · int ld
 \in     put every token's 256 features on the same footing: mean zero, variance one, then each feature's own
@@ -79,6 +83,8 @@
         rand 8: L ∈ {9, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 30) · tol abs 3e-6, rel 3e-6
 \bud    L=96 · L=576
 \cap    leaf · reads gu · writes g · no syscalls, no globals · pre (t8103): ld ≥ ceil4(L); writes columns to ceil4(L)
+        labeled approximation (x86_64_v3): gelu's erfcc, with subnormals as zero (mxcsr, as in gemm): GELU's
+        negative tail falls below FLT_MIN
 
 -- col expneg : out y[n] · in x[n] · int n
 \in     the exponential used inside softmax and GELU, on its own so it can be checked on every input
@@ -97,6 +103,8 @@
         labeled approximation (t8103): erfc by Numerical Recipes erfcc, fractional error < 1.2e-7. In the negative
         tail the fp32 argument -z^2 costs about |z^2|·1.2e-7 relative (3e-6 at x = -11), and glibc's erfcf pays the
         same; below exp(-87.34) the tail is held at ≈1e-38·t. Hence rel 1e-5, and abs 1e-20 where |gelu| < 1e-20.
+        labeled approximation (x86_64_v3): the same erfcc, with subnormal inputs and results as zero (mxcsr, the
+        arithmetic of its geglu)
 
 == input
 \in     “taking a question, context and candidate choices”: the renderer has already made them one row of
@@ -168,8 +176,10 @@
 
 -- col decide_gpu : ptr m · ptr ag · in i32 ids[L] · in i32 pos[L] · in i32 seg[L] · in i32 os[K] · in i32 oe[K] · out z[K] · int L · int qs · int qe · int K -> long
 \in     the same decision on the GPU: one command buffer of a device tier's kernels over weights and an arena
-        resident in unified memory; barriers only between dependent stages. ag is that tier's GPU handle
-        (mayaz_gpu_open): agx is the M1's G13 through the Asahi Vulkan driver, metal is an Apple GPU through Metal
+        resident in GPU memory; barriers only between dependent stages. ag is that tier's GPU handle
+        (mayaz_gpu_open): agx is the M1's G13 through the Asahi Vulkan driver, metal is an Apple GPU through Metal,
+        vulkan is any Vulkan 1.2 GPU with buffer device addresses (on tosh, a GTX 1080: its own memory across
+        PCIe, so the inputs go in and the logits come out by copies in the same command buffer)
 \law    z[:K] = golden logits of mayaz_fp32.onnx under onnxruntime 1.32 (fp32, CPU)
 \ev     golden 22: items.jsonl, every type and bucket, 23 to 565 tokens, 2 to 64 options · tol abs 1e-4, rel 0
         golden-poisoned 22: the same items, with the whole GPU arena set to NaN before every call · tol abs 1e-4, rel 0
@@ -182,10 +192,11 @@
 -- col decide_auto : ptr m · ptr ag · in i32 ids[L] · in i32 pos[L] · in i32 seg[L] · in i32 os[K] · in i32 oe[K] · out z[K] · int L · int qs · int qe · int K -> long
 \in     one entry point that uses the engine that is faster for this length: the CPU below the crossover, the
         GPU from it. The crossover is a property of the machine, so each GPU tier's decide_auto holds its own
-        measured constant (agx: 289 tokens on the M1 Air; metal: measured on the M4 mini)
+        measured constant (agx: 289 tokens on the M1 Air; metal: 65 on the M4 mini; vulkan: 1 on tosh, where
+        the GTX 1080 wins at every length)
 \law    z[:K] = golden logits of mayaz_fp32.onnx under onnxruntime 1.32 (fp32, CPU)
 \ev     golden 22: items.jsonl, every type and bucket, 23 to 565 tokens, 2 to 64 options · tol abs 1e-4, rel 0
         golden-poisoned 22: the same items, with both arenas set to NaN before every call · tol abs 1e-4, rel 0
         pairs 462: every ordered pair of golden items on one handle (the second item checked) · tol abs 1e-4, rel 0
 \bud    golden synthetic/004 ≤ 1 ms · golden synthetic/012 ≤ 2.5 ms · golden synthetic/020 ≤ 16 ms
-\cap    calls ilk_decide or ilk_decide_gpu and nothing else · ag may be NULL (CPU only)
+\cap    calls ilk_decide or its own tier's decide_gpu and nothing else · ag may be NULL (CPU only)

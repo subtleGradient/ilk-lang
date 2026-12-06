@@ -18,21 +18,27 @@ Conventions (no manifest, no registry: names and extensions are the configuratio
                  code compiled into the library (the model handle lives in _model.c).
   impl/<cpu>/    a CPU tier: overrides c99 column by column. <col>.s (or .c) defines `ilk_<col>__<cpu>`; a column
                  without a file here uses c99. A CPU tier is used on a host whose identity includes its name: the
-                 device tree's compatible strings (vendor dropped, e.g. t8103 for "apple,t8103") or the machine
+                 device tree's compatible strings (vendor dropped, e.g. t8103 for "apple,t8103"), on x86-64 the
+                 psABI levels the CPU meets (x86_64_v3: AVX2, FMA, BMI and the rest; x86_64_v2), or the machine
                  (uname -m, e.g. aarch64). `--target T[,T2]` overrides the choice.
   impl/<device>/ a device tier: any tier holding shaders; the extension names its backend: <col>.comp is Vulkan
                  GLSL (built where glslc is, not macOS), <col>.metal is Metal (built on macOS, compiled at run time
                  from embedded source). A kernel is the shader plus <col>.c, which defines its dispatch
                  `ilk_grid_<col>`; a lone <col>.c is host code defining `ilk_<col>__<device>` (a driver of that tier,
                  e.g. decide_gpu). A device tier's _runtime (.c, or .m for Objective-C) provides <device>_* calls for
-                 the generated code. Device tiers build into their own library, lib<NAME>_<device>.so|.dylib, linked
-                 to the CPU library; the CPU library never needs the device's toolchain.
+                 the generated code. A device tier is used where it builds and its runtime finds a device for it:
+                 <device>_default() returns NULL when no device here suits the tier (ilk asks a small program built
+                 from the runtime alone, in a child process, so a runtime that aborts also counts as no). Device
+                 tiers build into their own library, lib<NAME>_<device>.so|.dylib, linked to the CPU library; the CPU
+                 library never needs the device's toolchain. `build` ships the library of each tier that holds a
+                 bound driver; when two tiers drive one GPU, drivers bind to the first, in name order, that passed.
   impl/<tier>/README.md and other docs are ignored; a tier with no sources is declared but empty (e.g. ane).
   demo/<name>.c  a native demo program: `ilk build` compiles it against the platform's libraries into
                  bin/<platform>/<name>. demo/<name>.sh and demo/<name>.py are demos the runner starts by name.
-  bin/<platform>/  one published build: <os>-<arch> followed by the CPU tiers it binds (linux-aarch64-t8103; the
-                 portable build is linux-aarch64, from --target c99). Its PLATFORM file says what it needs (os, arch,
-                 host names) and where it came from (unit, binding, toolchain, sha256 of every file).
+  bin/<platform>/  one published build: <os>-<arch> followed by the CPU tiers it binds (linux-aarch64-t8103,
+                 linux-x86_64-x86_64_v3; the portable build is linux-aarch64, from --target c99). Its PLATFORM file
+                 says what it needs (os, arch, host names) and where it came from (unit, binding, toolchain, sha256
+                 of every file).
   bin/NAME       the runner: picks the most specific platform folder this host matches, confirms it with the native
                  program's self-test (cached), and runs demo/<name> with it.
 Every C file sees its own tier's folder, then impl/c99, then the generated headers: ilk.h (every column's C ABI)
@@ -48,7 +54,7 @@ Commands (check, bud and profile need the numpy venv):
   ilk.py across  PKG SENTENCE         a lens: each column of a sentence with its law, evidence and implementations
   ilk.py check   PKG [--col C]        the glossing checker: every implementation against its \\law, over its \\ev
   ilk.py build   PKG                  publish bin/<platform>/ (libraries, demo programs) from checked cells only
-  ilk.py cap     PKG                  static cage lint of every CPU-tier assembly cell (objdump)
+  ilk.py cap     PKG                  static cage lint of every CPU-tier assembly cell (objdump; AArch64, x86-64)
   ilk.py bud     PKG                  measure every \\bud workload warm; compare with the budget
   ilk.py profile PKG ID...            a lens: time every bound cell inside real decisions (golden item ids)
   ilk.py merge   PKG LEDGER           keep another machine's evidence: its records for its own platforms, its pins
@@ -305,10 +311,28 @@ def discover(prog: Program):
     prog.tiers = dict(sorted(prog.tiers.items(), key=lambda kv: (rank[kv[1].kind], kv[0])))
 
 
+X86_LEVELS = [                            # the x86-64 psABI microarchitecture levels, as /proc/cpuinfo flags
+    ("x86_64_v2", "cx16 lahf_lm popcnt sse4_1 sse4_2 ssse3"),
+    ("x86_64_v3", "avx avx2 bmi1 bmi2 f16c fma abm movbe xsave"),
+    ("x86_64_v4", "avx512f avx512bw avx512cd avx512dq avx512vl"),
+]
+
+
+def x86_levels(flags: set) -> list:
+    """The psABI levels a CPU with these flags meets, highest first (each level includes the ones below it)."""
+    met = []
+    for name, need in X86_LEVELS:
+        if not set(need.split()) <= flags:
+            break
+        met.append(name)
+    return met[::-1]
+
+
 def host_tokens() -> list:
-    """Who this host is, most specific first: the device tree's compatible strings with the vendor dropped, then the
-    machine. Linux reads /proc/device-tree; macOS reads the same Apple device tree through ioreg (the SoC is the
-    arm-io node's compatible string, "arm-io,t8132")."""
+    """Who this host is, most specific first: the device tree's compatible strings with the vendor dropped, on x86-64
+    the psABI levels the CPU meets (x86_64_v3 before x86_64_v2), then the machine. Linux reads /proc/device-tree and
+    /proc/cpuinfo; macOS reads the same Apple device tree through ioreg (the SoC is the arm-io node's compatible
+    string, "arm-io,t8132")."""
     toks = []
     if DARWIN:
         out = subprocess.run(["ioreg", "-p", "IODeviceTree", "-n", "arm-io", "-r", "-d", "0"], capture_output=True,
@@ -319,6 +343,12 @@ def host_tokens() -> list:
             toks += [s.split(",")[-1] for s in Path("/proc/device-tree/compatible").read_text().split("\0") if s]
         except OSError:
             pass
+        if platform.machine() == "x86_64":
+            try:
+                flags = re.search(r"^flags\s*:(.*)$", Path("/proc/cpuinfo").read_text(), re.M)
+                toks += x86_levels(set(flags.group(1).split()) if flags else set())
+            except OSError:
+                pass
     return toks + [platform.machine()]
 
 
@@ -336,11 +366,53 @@ def cpu_chain(prog: Program) -> list:
     return chain + [BASE]
 
 
-def device_tiers(prog: Program) -> list:
+def buildable_device_tiers(prog: Program) -> list:
     """Device tiers that can be built here: Vulkan where glslc and the headers are (not macOS), Metal on macOS."""
     vulkan = not DARWIN and bool(shutil.which("glslc")) and (VK_INCLUDE / "vulkan" / "vulkan.h").exists()
     ok = {"vulkan": vulkan, "metal": DARWIN}
     return [t for t, T in prog.tiers.items() if T.kind == "device" and ok.get(T.backend)]
+
+
+def device_tiers(prog: Program) -> list:
+    """Device tiers used here: buildable, and their runtime finds a device for them (device_probe)."""
+    return [t for t in buildable_device_tiers(prog) if device_probe(prog, t)[0]]
+
+
+def device_probe(prog: Program, tier: str) -> tuple:
+    """Does this host have a device for the tier? A tier's runtime answers: <tier>_default() returns its context, or
+    NULL when no device here suits it. ilk compiles the runtime alone (with empty kernel tables) into a small program
+    and runs it in a child process, so a runtime that aborts instead also counts as no. Returns (usable, why)."""
+    key = ("probe", tier)
+    if key in _ONCE:
+        return _ONCE[key]
+    T, base = prog.tiers[tier], prog.tiers[BASE]
+    out = prog.root / "build" / "probe" / tier
+    out.mkdir(parents=True, exist_ok=True)
+    tabs = ([f"const uint32_t *ilk_{tier}_spv[1]; const size_t ilk_{tier}_spv_bytes[1];"] if T.backend == "vulkan"
+            else [f"const char *ilk_{tier}_src[1];"])
+    stub = "\n".join([f"/* generated by ilk: is there a device for the {tier} tier here? (exit 0: yes) */",
+                      "#include <stdio.h>", '#include "_runtime.h"', *tabs,
+                      f"const char *ilk_{tier}_names[1]; const int ilk_{tier}_count = 0;",
+                      f"int main(void) {{ return {tier}_default() ? 0 : 3; }}", ""])
+    srcs = [f for f in T.support if f.suffix in (".c", ".m")]
+    sys_libs = (["-fobjc-arc", "-framework", "Metal", "-framework", "Foundation"] if T.backend == "metal"
+                else [f"-I{VK_INCLUDE}", "-lvulkan"])
+    ident = _sha(stub.encode() + b"".join(f.read_bytes() for f in closure(prog, srcs)) + json.dumps(sys_libs).encode())
+    exe, stamp = out / "probe", out / "ident"
+    if not (exe.exists() and stamp.exists() and stamp.read_text() == ident):     # compile once per runtime source
+        (out / "probe.c").write_text(stub)
+        _run(["gcc", "-O1", f"-I{T.dir}", f"-I{base.dir}", "-o", exe, out / "probe.c", *srcs, *sys_libs, "-lm", "-lpthread"],
+             f"the {tier} runtime's device probe")
+        stamp.write_text(ident)
+    try:
+        r = subprocess.run([str(exe)], capture_output=True, text=True, timeout=120)
+        res = (r.returncode == 0, "a device for it here" if r.returncode == 0 else
+               f"no device for it here ({tier}_default " + ("returned NULL" if r.returncode == 3 else
+                                                            f"exited {r.returncode}") + ")")
+    except subprocess.TimeoutExpired:
+        res = (False, f"no device for it here ({tier}_default did not return in 120 s)")
+    _ONCE[key] = res
+    return res
 
 
 def checked_tiers(prog: Program) -> list:
@@ -637,11 +709,11 @@ def _run(cmd, what):
         die(f"{what} failed", 1)
 
 
-def write_build(prog, bind: dict, out: Path, profile: bool = False) -> dict:
+def write_build(prog, bind: dict, out: Path, profile: bool = False, devices: list | None = None) -> dict:
     """Build every library of the package into `out` from the binding {column: tier}: lib<NAME>.so|.dylib (the CPU
-    chain) and lib<NAME>_<device> per buildable device tier. Each library is one unity translation unit per language
-    that #includes / .includes the package's files, so a column's name can alias its bound cell (ELF: alias
-    attributes and .set; Mach-O: the linker's -alias). Returns the paths."""
+    chain) and lib<NAME>_<device> per device tier used here (or per tier in `devices`). Each library is one unity
+    translation unit per language that #includes / .includes the package's files, so a column's name can alias its
+    bound cell (ELF: alias attributes and .set; Mach-O: the linker's -alias). Returns the paths."""
     out.mkdir(parents=True, exist_ok=True)
     gen = out / "gen"
     gen.mkdir(exist_ok=True)
@@ -694,7 +766,7 @@ def write_build(prog, bind: dict, out: Path, profile: bool = False) -> dict:
     (out / "binding.json").write_text(json.dumps({c.name: bind.get(c.name) for c in prog.columns}, indent=1) + "\n")
     if profile:
         return libs
-    for t in device_tiers(prog):
+    for t in device_tiers(prog) if devices is None else devices:
         T = prog.tiers[t]
         dgen = gen / t
         dgen.mkdir(exist_ok=True)
@@ -893,8 +965,10 @@ def cmd_build(prog):
     led = load_ledger(prog)
     bind = binding(prog, led)
     plat = platform_name(prog)
+    # a device tier ships when a driver is bound to it (with two tiers for one GPU, the first that passed)
+    shipped = [t for t in device_tiers(prog) if any(bind.get(c.name) == t for c in prog.columns)]
     refuse = [f"no checked cell for {c.name}" for c in prog.columns if candidates(prog, c) and c.name not in bind]
-    refuse += [f"kernel {c.name}/{t} has not passed at its current hash" for t in device_tiers(prog)
+    refuse += [f"kernel {c.name}/{t} has not passed at its current hash" for t in shipped
                for c in kernels(prog, t) if not passed(prog, led, c, t)]
     unit = unit_hash(prog, bind)
     stale = [c.name for c in prog.columns if c.name in bind and end_to_end(c)
@@ -906,7 +980,7 @@ def cmd_build(prog):
     if refuse:
         die("refusing to publish:\n  " + "\n  ".join(refuse), 1)
     stage = prog.root / "build" / "publish" / plat
-    libs = write_build(prog, bind, stage)
+    libs = write_build(prog, bind, stage, devices=shipped)
     files = [libs["cpu"], *libs["device"].values()]
     for src in sorted((prog.path / "demo").glob("*.c")):
         exe = stage / src.stem
@@ -1396,8 +1470,11 @@ def golden_check(lib, prog, c, tier, ev):
 # ----------------------------------------------------------------------------------------------- cage lint
 
 def cmd_cap(prog):
-    """Static cage lint of every CPU-tier assembly cell: a leaf (no bl/blr/br/svc/hvc/smc, no system-register
-    writes), no tail call out of the cell, and no adrp (so no reach into global data) unless \\cap declares `globals`."""
+    """Static cage lint of every CPU-tier assembly cell: a leaf (AArch64: no bl/blr/br/svc/hvc/smc, no system-register
+    writes; x86-64: no call, syscall, sysenter, int or hlt, no indirect jump, and no MXCSR load unless \\cap declares
+    `mxcsr`), no jump or tail call out of the cell,
+    and no reach into global data (AArch64: adrp; x86-64: a %rip-relative operand) unless \\cap declares `globals`.
+    Constants live inside the cell (AArch64: a table read with adr) or on its own stack (x86-64: immediates)."""
     led = load_ledger(prog)
     libs = write_build(prog, effective(prog, binding(prog, led)), scratch(prog))
     dis = subprocess.run(["objdump", "-d", "--no-show-raw-insn", str(libs["cpu"])], capture_output=True, text=True).stdout
@@ -1412,6 +1489,7 @@ def cmd_cap(prog):
         if cur and m:
             funcs[cur].append(m.group(1).replace("\t", " ").strip())
     bad_any = 0
+    x86 = platform.machine() == "x86_64"
     for t in cpu_chain(prog)[:-1]:
         for c in prog.columns:
             imp = c.impl(t)
@@ -1424,18 +1502,32 @@ def cmd_cap(prog):
             bad = []
             for i in ins:
                 op = i.split()[0] if i.split() else ""
+                if x86:
+                    if op.startswith(("call", "syscall", "sysenter", "int", "hlt", "iret", "wrmsr")) or \
+                            (op.startswith("j") and "*" in i):
+                        bad.append(i)
+                    if "%rip" in i and "globals" not in cap:
+                        bad.append(i + "   (global reach)")
+                    if op in ("ldmxcsr", "fldcw") and "mxcsr" not in cap:
+                        bad.append(i + "   (floating-point control: \\cap must declare mxcsr)")
+                    if op.startswith("j") and "<" in i and not own.search(i):
+                        bad.append(i + "   (jump out)")
+                    continue
                 if op in ("bl", "blr", "br", "svc", "hvc", "smc", "eret") or op.startswith("msr"):
                     bad.append(i)
                 if op == "adrp" and "globals" not in cap:
                     bad.append(i + "   (global reach)")
                 if op == "b" and "<" in i and not own.search(i):
                     bad.append(i + "   (tail call out)")
-            amx = sum(1 for i in ins if i.startswith((".inst 0x0020", "udf", "<unknown>")) or "0x00201" in i)
+            if x86:                                # what the cell is made of: 256-bit (AVX) instructions
+                wide, unit = sum(1 for i in ins if "%ymm" in i), "ymm insns"
+            else:
+                wide, unit = sum(1 for i in ins if i.startswith((".inst 0x0020", "udf", "<unknown>")) or "0x00201" in i), "AMX words"
             bad_any += bool(bad)
             led["cells"].setdefault(lkey(c, t), {})["cap"] = {
-                "status": "fail" if bad else "pass", "hash": cell_hash(prog, c, t), "insns": len(ins), "amx": amx,
-                "violations": bad[:5]}
-            print(f"{'PASS' if not bad else 'FAIL'} cap {c.name:16s} {len(ins):5d} insns, {amx:4d} AMX words, leaf" +
+                "status": "fail" if bad else "pass", "hash": cell_hash(prog, c, t), "insns": len(ins),
+                ("ymm" if x86 else "amx"): wide, "violations": bad[:5]}
+            print(f"{'PASS' if not bad else 'FAIL'} cap {c.name:16s} {len(ins):5d} insns, {wide:4d} {unit}, leaf" +
                   ("" if not bad else f"; violations: {bad[:3]}"))
     save_ledger(prog, led)
     return 1 if bad_any else 0
@@ -1508,14 +1600,15 @@ def summary(prog) -> str:
         cells = [c.impl(t) for c in prog.columns if c.impl(t)]
         if T.kind == "device":
             what = f"{sum(i.kind == 'kernel' for i in cells)} kernels, {sum(i.kind == 'host' for i in cells)} host"
-            what += "" if t in device_tiers(prog) else "; not buildable here"
+            what += f"; {device_probe(prog, t)[1]}" if t in buildable_device_tiers(prog) else "; not buildable here"
         elif T.kind == "empty":
             what = "no cells"
         else:
             what = f"{len(cells)} cells" + ("; used here" if t in chain and T.kind == "cpu" else "")
         parts.append(f"{t} ({T.kind}: {what})")
     return (f"{prog.path.name}: {len(prog.columns)} columns in {len(prog.sentences)} sentences, aligned\n"
-            f"  tiers: {', '.join(parts)}\n  CPU chain on this host: {' > '.join(chain)}")
+            f"  tiers: {', '.join(parts)}\n  CPU chain on this host: {' > '.join(chain)}"
+            f"\n  device tiers used here: {', '.join(device_tiers(prog)) or 'none'}")
 
 
 def main(argv):

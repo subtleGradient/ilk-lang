@@ -5,7 +5,8 @@
 - **The runner, `mayaz`, picks a folder:**
   - **Match:** the folder's os and arch must be this machine's, and each of its host names must appear in the
     machine's identity: the device tree's compatible strings with the vendor dropped (`t8103`; on macOS, the
-    `arm-io` node read through `ioreg`: `t8132`), and the machine (`uname -m`).
+    `arm-io` node read through `ioreg`: `t8132`), on x86-64 the psABI levels the CPU meets (`x86_64_v3`, from the
+    flags in `/proc/cpuinfo`), and the machine (`uname -m`).
   - **Order:** the most specific match goes first.
   - **Self-test:** the pick must pass `bench selftest`, one golden decision against onnxruntime. The verdict is cached
     per kernel. An M1 whose kernel lacks AMX therefore falls back to the portable folder instead of crashing.
@@ -17,9 +18,14 @@
   - `linux-aarch64`: the portable c99 build for any aarch64 Linux (`ilk build --target c99`), and the agx library
   - `darwin-arm64-t8132`: the M4 tier (NEON and AMX) over c99 on macOS, and the metal GPU library
   - `darwin-arm64`: the portable c99 build for any Apple silicon Mac, and the metal library
+  - `linux-x86_64-x86_64_v3`: the x86-64-v3 tier (AVX2 and FMA) over c99, and the vulkan GPU library (any Vulkan
+    1.2 GPU; checked on a GTX 1080)
+  - `linux-x86_64`: the portable c99 build for any x86-64 Linux, and the vulkan library
 - **A folder holds:**
   - `libmayaz.so` (`.dylib` on macOS)
-  - `libmayaz_<gpu tier>.so` or `.dylib`: the GPU tier, loaded only by the GPU engines; it links `libmayaz`
+  - `libmayaz_<gpu tier>.so` or `.dylib`: the GPU tier the drivers are bound to, loaded only by the GPU engines; it
+    links `libmayaz`. Where two tiers run on one GPU (agx and vulkan on the M1), the first in name order that passed
+    holds the binding, and only its library ships.
   - `bench`, built from `demo/bench.c`
   - `PLATFORM`: the first block is what the runner reads (`os`, `arch`, `host`, `devices`, the oldest `glibc` it
     needs, or on macOS the oldest `macos`). Then where it came from: the unit hash its driver evidence pins, the
@@ -31,7 +37,8 @@ ilk/ilk.py check mayaz.ilk && ilk/ilk.py build mayaz.ilk     # there; or with --
 ilk/ilk.py merge mayaz.ilk /path/to/its/ledger.json           # here, after copying bin/<platform>/ back
 ```
 Each platform's records are keyed by its os and arch, so `merge` takes the other machine's records for its own
-platforms and never touches this machine's. That is how `darwin-*` evidence, checked on an M4 mini, sits beside
-`linux-*` evidence, checked on an M1 Air.
+platforms and never touches this machine's. That is how `darwin-arm64` evidence (checked on an M4 mini) and
+`linux-x86_64` evidence (checked on tosh, an i7-7700K with a GTX 1080) sit beside `linux-aarch64` evidence, checked
+on an M1 Air.
 A build is only as portable as its flags and its C library. The flags carry no `-march`, and `PLATFORM` names the
 oldest glibc the binaries need.

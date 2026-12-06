@@ -1,0 +1,20 @@
+// bias: the vulkan tier (agx's kernel, unchanged: plain fp32). The contract is in ../../spec.ilk;
+// the dispatch grid is in bias.c. The push constants `pc` are generated from the signature.
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#include "ilk_bias.glsl"
+#include "_prelude.glsl"
+layout(local_size_x = 64, local_size_y = 1, local_size_z = 1) in;
+
+void main() {
+  const int l = int(gl_GlobalInvocationID.x), m = int(gl_GlobalInvocationID.y);
+  if (l >= pc.Lq) return;
+  const int sm = m < pc.L ? pc.seg.v[m] : -1, sl = l < pc.L ? pc.seg.v[l] : -1;
+  const int pm = m < pc.L ? pc.pos.v[m] : 0, pl = l < pc.L ? pc.pos.v[l] : 0;
+  const bool eye = m == l;
+  const bool g = eye || (sm >= 0 && sl >= 0 && (sm == 0 || sl == 0 || sm == sl));
+  const bool lo = g && (eye || abs(pm - pl) <= 64);
+  const float ninf = uintBitsToFloat(0xff800000u);
+  pc.bg.v[m * pc.ld + l] = g ? 0.0 : ninf;
+  pc.bl.v[m * pc.ld + l] = lo ? 0.0 : ninf;
+}

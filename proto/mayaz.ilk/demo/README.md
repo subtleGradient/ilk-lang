@@ -68,7 +68,7 @@ Or run one directly (`demo/decide.py …`): a demo started without the runner ha
   it is also the runner's self-test.
 - **The environment the runner gives a demo:**
   - `MAYAZ_BIN`: the platform folder
-  - `MAYAZ_GPU`: the platform's GPU tier if its self-test passes here (`agx`, `metal`), else empty
+  - `MAYAZ_GPU`: the platform's GPU tier if its self-test passes here (`agx`, `metal`, `vulkan`), else empty
   - `MAYAZ_PKG`: this package
   - `MAYAZ_DATA`: the folder holding `weights.f32` and `items.bin`
 - **Demos are not evidence.** They consume the library, so they are outside the unit that driver evidence pins, and

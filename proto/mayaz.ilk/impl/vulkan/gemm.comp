@@ -1,0 +1,87 @@
+// gemm: the vulkan tier: plain fp32 for any Vulkan 1.2 GPU with buffer device addresses (no subgroup or
+// cooperative-matrix operations). The contract is in ../../spec.ilk; the dispatch grid is in gemm.c.
+// The push constants `pc` are generated from the signature.
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#include "ilk_gemm.glsl"
+#include "_prelude.glsl"
+layout(local_size_x = 256, local_size_y = 1, local_size_z = 1) in;
+// Two paths, chosen from the shape alone (the same test on the host, in gemm.c, and here):
+//   big (40 or more 64x64 tiles): a 64x64 tile of C per workgroup, 4x4 per invocation (16 x 16 of them). K goes
+//     in steps of 16 through shared memory: the 256 invocations stage 16 rows of the tile's 64 columns of P and
+//     of Q (consecutive invocations read consecutive floats), then each does 16 x 16 FMAs from there.
+//   small: a 32x32 tile per workgroup, as four groups of 64 invocations (8 x 8 of 4x4) that split K in
+//     interleaved steps of 16, so a short decision's GEMMs make 4x the workgroups and a quarter of the serial
+//     steps. The partials are summed in shared memory in a fixed order (deterministic).
+// Every element is bounds-checked, so any I, J and K work and nothing past them is read. Z0 is added at the store;
+// it may be C (each element is read, then written, by the same invocation).
+shared vec4 sp[512];
+shared vec4 sq[512];
+
+void put(const int j, const int i, const vec4 v) {
+  if (j >= pc.J) return;
+  for (int m = 0; m < 4; m++)
+    if (i + m < pc.I) pc.C.v[j * pc.ldc + i + m] = (pc.has_Z0 != 0 ? pc.Z0.v[j * pc.ldz + i + m] : 0.0) + v[m];
+}
+
+float p_at(const int k, const int i) { return k < pc.K && i < pc.I ? pc.P.v[(i >> 5) * pc.pb + k * pc.ldp + (i & 31)] : 0.0; }
+float q_at(const int k, const int j) { return k < pc.K && j < pc.J ? pc.Q.v[(j >> 5) * pc.qb + k * pc.ldq + (j & 31)] : 0.0; }
+
+void main() {
+  const int t = int(gl_LocalInvocationID.x);
+  const bool big = ((pc.I + 63) / 64) * ((pc.J + 63) / 64) >= 40;
+  vec4 c0 = vec4(0.0), c1 = vec4(0.0), c2 = vec4(0.0), c3 = vec4(0.0);
+  if (big) {
+    const int tx = t & 15, ty = t >> 4;
+    const int i0 = int(gl_WorkGroupID.x) * 64, j0 = int(gl_WorkGroupID.y) * 64;
+    for (int k0 = 0; k0 < pc.K; k0 += 16) {
+      for (int r = 0; r < 4; r++) {
+        const int e = t + 256 * r, kk = e >> 6, c = e & 63;
+        sp[kk * 16 + (c >> 2)][c & 3] = p_at(k0 + kk, i0 + c);
+        sq[kk * 16 + (c >> 2)][c & 3] = q_at(k0 + kk, j0 + c);
+      }
+      barrier();
+      for (int kk = 0; kk < 16; kk++) {
+        const vec4 b = sp[kk * 16 + tx], a = sq[kk * 16 + ty];
+        c0 += a.x * b;
+        c1 += a.y * b;
+        c2 += a.z * b;
+        c3 += a.w * b;
+      }
+      barrier();
+    }
+    const int i = i0 + 4 * tx, j = j0 + 4 * ty;
+    put(j, i, c0);
+    put(j + 1, i, c1);
+    put(j + 2, i, c2);
+    put(j + 3, i, c3);
+    return;
+  }
+  const int gq = t >> 6, lt = t & 63, tx = lt & 7, ty = lt >> 3, base = gq * 128;   // base: the group's 16 x 8 vec4
+  const int i0 = int(gl_WorkGroupID.x) * 32, j0 = int(gl_WorkGroupID.y) * 32;
+  const int steps = (pc.K + 63) / 64;                    // the same count for every group: barriers stay uniform
+  for (int s = 0; s < steps; s++) {
+    const int kb = s * 64 + gq * 16;
+    for (int r = 0; r < 8; r++) {
+      const int e = lt + 64 * r, kk = e >> 5, c = e & 31;
+      sp[base + kk * 8 + (c >> 2)][c & 3] = p_at(kb + kk, i0 + c);
+      sq[base + kk * 8 + (c >> 2)][c & 3] = q_at(kb + kk, j0 + c);
+    }
+    barrier();
+    for (int kk = 0; kk < 16; kk++) {
+      const vec4 b = sp[base + kk * 8 + tx], a = sq[base + kk * 8 + ty];
+      c0 += a.x * b;
+      c1 += a.y * b;
+      c2 += a.z * b;
+      c3 += a.w * b;
+    }
+    barrier();
+  }
+  // the four groups' partials: groups 0 and 1 in sp, 2 and 3 in sq, each as 32 rows of 8 vec4
+  const int o = (gq & 1) * 256 + (4 * ty) * 8 + tx;
+  if (gq < 2) { sp[o] = c0; sp[o + 8] = c1; sp[o + 16] = c2; sp[o + 24] = c3; }
+  else        { sq[o] = c0; sq[o + 8] = c1; sq[o + 16] = c2; sq[o + 24] = c3; }
+  barrier();
+  const int row = t >> 3, x = t & 7;
+  put(j0 + row, i0 + 4 * x, ((sp[row * 8 + x] + sp[256 + row * 8 + x]) + sq[row * 8 + x]) + sq[256 + row * 8 + x]);
+}

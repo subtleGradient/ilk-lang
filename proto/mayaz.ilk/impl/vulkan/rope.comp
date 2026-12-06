@@ -1,0 +1,16 @@
+// rope: the vulkan tier (agx's kernel, unchanged: plain fp32). The contract is in ../../spec.ilk;
+// the dispatch grid is in rope.c. The push constants `pc` are generated from the signature.
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#include "ilk_rope.glsl"
+#include "_prelude.glsl"
+layout(local_size_x = 64, local_size_y = 1, local_size_z = 1) in;
+
+void main() {
+  const int l = int(gl_GlobalInvocationID.x), p = int(gl_GlobalInvocationID.y);
+  if (l >= pc.L) return;
+  const int d = p % 32, ia = ((p / 32) * 64 + d) * pc.ld + l, ib = ia + 32 * pc.ld;
+  const float a = pc.x.v[ia], b = pc.x.v[ib], c = pc.cs.v[d * pc.ld + l], s = pc.sn.v[d * pc.ld + l];
+  pc.x.v[ia] = a * c - b * s;
+  pc.x.v[ib] = b * c + a * s;
+}

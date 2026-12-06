@@ -1,0 +1,20 @@
+// pool: the vulkan tier (agx's kernel, unchanged: plain fp32). The contract is in ../../spec.ilk;
+// the dispatch grid is in pool.c. The push constants `pc` are generated from the signature.
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#include "ilk_pool.glsl"
+#include "_prelude.glsl"
+layout(local_size_x = 64, local_size_y = 1, local_size_z = 1) in;
+
+void main() {
+  const int k = int(gl_GlobalInvocationID.x);
+  float s = 0.0;
+  for (int l = pc.qs; l < pc.qe; l++) s += pc.hT.v[k * pc.ld + l];
+  for (int c = 0; c < 32; c++) { pc.qv.v[k * 32 + c] = 0.0; pc.qv.v[(k + 256) * 32 + c] = 0.0; }
+  pc.qv.v[k * 32] = pc.hT.v[k * pc.ld];
+  pc.qv.v[(k + 256) * 32] = s / float(pc.qe > pc.qs ? pc.qe - pc.qs : 1);
+  for (int o = 0; o < pc.ldo; o++) {
+    pc.ov.v[k * pc.ldo + o] = o < pc.K ? pc.hT.v[k * pc.ld + pc.os.v[o]] : 0.0;
+    pc.ov.v[(k + 256) * pc.ldo + o] = o < pc.K ? pc.hT.v[k * pc.ld + pc.oe.v[o]] : 0.0;
+  }
+}

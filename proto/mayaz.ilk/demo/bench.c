@@ -175,7 +175,7 @@ int main(int argc, char **argv) {
     if (load_gpu()) return 2;
     t0 = now_us(); ag = gpu_open(m);
     if (!ag) { fprintf(stderr, "mayaz_gpu_open failed (%s)\n", device); return 2; }
-    printf("# GPU: the %s tier; mayaz_gpu_open %.1f ms (device, weights into unified memory)\n", device, (now_us() - t0) / 1e3);
+    printf("# GPU: the %s tier; mayaz_gpu_open %.1f ms (device, weights into GPU memory)\n", device, (now_us() - t0) / 1e3);
   }
   if (!strcmp(mode, "latency")) {
     printf("# engine %s\n%-14s %5s %3s %10s %10s %10s %12s\n", ENGINE[e], "item", "L", "K", "median µs", "min µs", "p90 µs", "max|dlogit|");
