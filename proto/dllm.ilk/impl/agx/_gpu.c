@@ -5,6 +5,20 @@
 #include <string.h>
 #include "_gpu.h"
 
+/* Asahi does not reliably give a large freed allocation back within the process: on the M1 Air (2026-12-06) a
+   1.76 GB vkAllocateMemory right after closing a handle failed with VK_ERROR_OUT_OF_DEVICE_MEMORY for seconds and
+   across retries, with 5 GB available, while the same sizes allocated side by side succeed. So a closed handle's
+   three buffers are kept for the process's next open (agx is one call at a time per process: no lock), reused when
+   the sizes match, and released otherwise. */
+static agx_buf spare[3];
+static int spare_take(agx_ctx *g, agx_buf *b, int i, size_t bytes) {
+  if (spare[i].buf && spare[i].size == bytes) { *b = spare[i]; memset(&spare[i], 0, sizeof spare[i]); return 0; }
+  if (spare[i].buf) agx_release(g, &spare[i]);
+  if (!agx_alloc(g, b, bytes)) return 0;
+  agx_release(g, b);
+  return -1;
+}
+
 static size_t up32(size_t n) { return (n + 31) & ~(size_t)31; }
 
 dllm_gpu *dllm_gpu_open(dllm_model *m) {
@@ -26,7 +40,7 @@ dllm_gpu *dllm_gpu_open(dllm_model *m) {
   TAKE(g, F * Lp); TAKE(hm, D * Lp); TAKE(pz, G->T * Lp); TAKE(pi, G->T * Lp); TAKE(ls, G->T * Lp); TAKE(io, IO_N * Lp);
   #undef TAKE
   G->a_floats = o;
-  if (agx_alloc(g, &G->w, m->packed_floats * 4) || agx_alloc(g, &G->e, e_end * 4) || agx_alloc(g, &G->a, G->a_floats * 4)) {
+  if (spare_take(g, &G->w, 0, m->packed_floats * 4) || spare_take(g, &G->e, 1, e_end * 4) || spare_take(g, &G->a, 2, G->a_floats * 4)) {
     dllm_gpu_close(G);
     return NULL;
   }
@@ -52,7 +66,11 @@ dllm_gpu *dllm_gpu_open(dllm_model *m) {
 
 void dllm_gpu_close(dllm_gpu *G) {
   if (!G) return;
-  agx_release(G->g, &G->w); agx_release(G->g, &G->e); agx_release(G->g, &G->a);
+  agx_buf *b[3] = { &G->w, &G->e, &G->a };
+  for (int i = 0; i < 3; i++) {
+    if (spare[i].buf) agx_release(G->g, &spare[i]);
+    spare[i] = *b[i];
+  }
   free(G);
 }
 

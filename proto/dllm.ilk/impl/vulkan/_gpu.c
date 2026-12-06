@@ -18,6 +18,22 @@ static int upload(dllm_gpu *G, vulkan_buf *st, const vulkan_buf *dst, size_t off
   return 0;
 }
 
+/* Asahi (the M1, where this tier also runs) does not reliably give a large freed allocation back within the process:
+   a 1.76 GB allocation right after closing a handle failed with VK_ERROR_OUT_OF_DEVICE_MEMORY for seconds, with 5 GB
+   available (2026-12-06). So a closed handle's three device buffers are kept for the process's next open, reused
+   when the sizes match and released otherwise (a lock: separate handles may live on separate threads). */
+#include <pthread.h>
+static vulkan_buf spare[3];
+static pthread_mutex_t spare_lock = PTHREAD_MUTEX_INITIALIZER;
+static int spare_take(vulkan_ctx *g, vulkan_buf *b, int i, size_t bytes) {
+  pthread_mutex_lock(&spare_lock);
+  const int hit = spare[i].buf && spare[i].size == bytes;
+  if (hit) { *b = spare[i]; memset(&spare[i], 0, sizeof spare[i]); }
+  else if (spare[i].buf) vulkan_release(g, &spare[i]);
+  pthread_mutex_unlock(&spare_lock);
+  return hit ? 0 : vulkan_alloc(g, b, bytes, VULKAN_DEVICE);
+}
+
 static size_t up32(size_t n) { return (n + 31) & ~(size_t)31; }
 
 dllm_gpu *dllm_gpu_open(dllm_model *m) {
@@ -40,8 +56,8 @@ dllm_gpu *dllm_gpu_open(dllm_model *m) {
   #undef TAKE
   G->a_floats = o;
   vulkan_buf st = { 0 };
-  if (!(G->k = vulkan_cmd_new(g)) || vulkan_alloc(g, &G->w, m->packed_floats * 4, VULKAN_DEVICE) ||
-      vulkan_alloc(g, &G->e, e_end * 4, VULKAN_DEVICE) || vulkan_alloc(g, &G->a, G->a_floats * 4, VULKAN_DEVICE) ||
+  if (!(G->k = vulkan_cmd_new(g)) || spare_take(g, &G->w, 0, m->packed_floats * 4) ||
+      spare_take(g, &G->e, 1, e_end * 4) || spare_take(g, &G->a, 2, G->a_floats * 4) ||
       vulkan_alloc(g, &G->io, 4 * (size_t)IO_N * Lp, VULKAN_STAGING) || vulkan_alloc(g, &st, STAGE, VULKAN_STAGING)) goto bad;
   uint64_t *ad = &G->A.x;                 /* offsets -> addresses */
   for (size_t i = 0; i < sizeof G->A / sizeof *ad; i++) ad[i] = G->a.addr + 4 * ad[i];
@@ -71,7 +87,14 @@ bad:
 
 void dllm_gpu_close(dllm_gpu *G) {
   if (!G) return;
-  vulkan_release(G->g, &G->w); vulkan_release(G->g, &G->e); vulkan_release(G->g, &G->a); vulkan_release(G->g, &G->io);
+  vulkan_buf *b[3] = { &G->w, &G->e, &G->a };
+  pthread_mutex_lock(&spare_lock);
+  for (int i = 0; i < 3; i++) {
+    if (spare[i].buf) vulkan_release(G->g, &spare[i]);
+    spare[i] = *b[i];
+  }
+  pthread_mutex_unlock(&spare_lock);
+  vulkan_release(G->g, &G->io);
   vulkan_cmd_free(G->k);
   free(G);
 }
