@@ -1,0 +1,32 @@
+{
+  "status": "pass",
+  "reason": "fixed calibration; one observation group",
+  "attempts": {
+    "cake": {
+      "attempt": "5d5bd68ed8ae4f59b3823c64741f59d9",
+      "complete": true,
+      "gaps": [],
+      "E_hex": "-0x1.1cbeb5b177ecep+1",
+      "matrix_sha256": "be59b2812ead110a84ad632ab83af2d54771a8c3bdc465a2c75b2273e2309946",
+      "local_sign": "bound",
+      "independent_energy_ok": true,
+      "B_keV": "313080394381292875/140737488355328",
+      "d_keV": "316603524340763/87960930222080000",
+      "U_keV": "11548354191397424347599297/15111572745182864683827200000",
+      "status": "pass"
+    },
+    "tosh": {
+      "attempt": "023ab123a21c4c17aaf4974f1d835c54",
+      "complete": true,
+      "gaps": [],
+      "E_hex": "-0x1.1cbeb5b177ecep+1",
+      "matrix_sha256": "be59b2812ead110a84ad632ab83af2d54771a8c3bdc465a2c75b2273e2309946",
+      "local_sign": "bound",
+      "independent_energy_ok": true,
+      "B_keV": "313080394381292875/140737488355328",
+      "d_keV": "316603524340763/87960930222080000",
+      "U_keV": "11548354191397424347599297/15111572745182864683827200000",
+      "status": "pass"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "status": "unresolved",
+  "reason": "missing local enclosure/independent solver on one or both hosts",
+  "attempts": {
+    "cake": {
+      "attempt": "f119d67f7c934647993b475d0ea77f07",
+      "complete": false,
+      "gaps": [
+        "local enclosure or independent-energy gate unresolved"
+      ],
+      "E_hex": "-0x1.1cc3028080162p+1",
+      "matrix_sha256": "1c338d86e6682addb87966124788ab360e22179cb0049e66972010decf198344",
+      "grid_changes_keV": {
+        "box": {
+          "flagged": false,
+          "value": "-30042103375/35184372088832"
+        },
+        "mesh": {
+          "flagged": true,
+          "value": "209290015875/549755813888"
+        }
+      }
+    },
+    "tosh": {
+      "attempt": "5730cb93066d47b2b26d6fcf270e809e",
+      "complete": false,
+      "gaps": [
+        "local enclosure or independent-energy gate unresolved"
+      ],
+      "E_hex": "-0x1.1cc3028080162p+1",
+      "matrix_sha256": "1c338d86e6682addb87966124788ab360e22179cb0049e66972010decf198344",
+      "grid_changes_keV": {
+        "box": {
+          "flagged": false,
+          "value": "-30042103375/35184372088832"
+        },
+        "mesh": {
+          "flagged": true,
+          "value": "209290015875/549755813888"
+        }
+      }
+    }
+  }
+}
