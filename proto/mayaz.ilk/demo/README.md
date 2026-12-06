@@ -95,6 +95,14 @@ Asahi, agx). Times are open, then the first decisions that compile pipelines:
 | `gpu` | 159–229 ms + 17–23 ms | 49–147 ms + 12–15 ms |
 | `auto` | 114–227 ms + 33–58 ms | 44–119 ms + 30–71 ms |
 
+On `cake` (M4, macOS 27, page cache as found), open plus first decision took: `cpu` 11–12 ms + 3 ms, `gpu` (metal)
+19–71 ms + 5–8 ms, `auto` 19–47 ms + 11–16 ms, and `npu` (ane) 476–535 ms + 1 ms. The npu figure is mostly writing
+the fp16 weights and compiling the Core ML model.
+
+On Linux, unload returns memory to the OS: RSS falls by the model's ~113 MB. On macOS it goes back to the
+process's allocator. That allocator reuses it on the next load (60 load/unload cycles stay flat), but it keeps it
+out of the OS's hands: `phys_footprint` doesn't drop after a bare 72 MB `posix_memalign`/`free` either.
+
 The host was shared and loaded, so the ranges are wide. The median warm call over the golden items took 2.4–9.6 ms. A one-shot
 `bin/mayaz decide --json` took a median of 1380 ms with its own model and 1004 ms through the worker; most of what
 remains is the runner and Python start-up.

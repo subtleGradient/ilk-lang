@@ -68,7 +68,12 @@ def _rss_mb():
                 return int(line.split()[1]) / 1024
     except OSError:
         pass
-    return None
+    try:                                    # macOS: no /proc
+        import subprocess
+        out = subprocess.run(["ps", "-o", "rss=", "-p", str(os.getpid())], capture_output=True, text=True).stdout
+        return int(out.split()[0]) / 1024
+    except (OSError, ValueError, IndexError):
+        return None
 
 
 class Resident:
