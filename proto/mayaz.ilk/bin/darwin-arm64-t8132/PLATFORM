@@ -1,0 +1,19 @@
+# darwin-arm64-t8132: published by `ilk build` from checked cells only. The runner (bin/mayaz) reads the first
+# block: this folder runs on a host with this os and arch whose identity includes every `host` name.
+os=darwin
+arch=arm64
+host=t8132
+devices=metal
+macos=27.0
+
+# where it came from
+unit=f011a0b205add9a7
+binding=gemm=t8132 ln=t8132 rope=t8132 softmax=t8132 colscale=t8132 geglu=t8132 expneg=t8132 gelu=t8132 embed=c99 rope_gather=c99 bias=t8132 pool=c99 bilin=c99 decide=c99 decide_gpu=metal decide_auto=metal
+built=2026-12-05 22:46
+gcc=Apple clang version 21.0.0 (clang-2100.3.34.2)
+glslc=
+
+# sha256 of every file
+sha256 ec7c0c6c159ad915727d2fb5568d3bf0d7fb62480e72d33932ae3adf9e961f78  libmayaz.dylib
+sha256 e81545732810182134cef1c16ade34bd6df8654919431fee2a6f3ef4f02d275c  libmayaz_metal.dylib
+sha256 8ebed5195420918a9ba074a41c7707c8846b006f17ab315b07f4617469e8bac8  bench

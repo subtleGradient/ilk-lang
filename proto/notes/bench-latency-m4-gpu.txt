@@ -1,0 +1,28 @@
+# M4 mini, the metal tier
+# mayaz_open: 10.4 ms (read 70.7 MB f32, pack panels, tables, arena)
+# GPU: the metal tier; mayaz_gpu_open 20.4 ms (device, weights into unified memory)
+# engine gpu
+item               L   K median µs    min µs    p90 µs  max|dlogit|
+synthetic/000    149   4     1781.0     1656.0     1898.0     1.67e-06
+synthetic/001     84   4     1324.0     1243.0     1374.0     1.43e-06
+synthetic/002     81   2     1240.0     1142.0     1346.0     1.43e-06
+synthetic/003    153   5     1538.0     1421.0     1617.0     2.86e-06
+synthetic/004     23   2      965.0      910.0     1055.0     1.91e-06
+synthetic/005     30   3      973.0      913.0     1052.0     8.34e-07
+synthetic/006     34   2     1072.0      985.0     1124.0     5.01e-06
+synthetic/007     62  12     1075.0      950.0     1153.0     5.96e-06
+synthetic/008    146  27     1535.0     1448.0     1620.0     1.45e-05
+synthetic/009     30   2      941.0      878.0     1028.0     1.67e-06
+synthetic/010     54   4     1048.0      953.0     1121.0     4.29e-06
+synthetic/011     93   3     1202.0     1146.0     1250.0     4.53e-06
+synthetic/012     71   5     1222.0     1148.0     1310.0     2.62e-06
+synthetic/013     64   2     1051.0      978.0     1124.0     1.91e-06
+synthetic/014     36   2     1040.0      960.0     1111.0     2.62e-06
+synthetic/015     48   2      976.0      886.0     1079.0     9.54e-07
+synthetic/016    121   2     1252.0     1231.0     1266.0     1.97e-06
+synthetic/017    164  33     1526.0     1511.0     1632.0     3.64e-06
+synthetic/018    272  64     2493.0     2448.0     2514.0     3.34e-06
+synthetic/019     66  13     1214.0     1131.0     1272.0     3.10e-06
+synthetic/020    565   6     5420.0     5311.0     5637.0     2.38e-06
+synthetic/021     42   3     1027.0      940.0     1094.0     2.38e-06
+# worst |dlogit| over all items: 1.45e-05

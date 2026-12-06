@@ -1,8 +1,21 @@
 {
  "cells": {
-  "gemm/c99": {
+  "gemm/t8103@linux-aarch64": {
    "status": "pass",
-   "hash": "851cbc48ec6928e1",
+   "hash": "dc9530a93a9f3ca9",
+   "cases": 42,
+   "worst_excess": -0.00017250490431065614,
+   "evidence": [
+    "rand 40: I ∈ {16, 32, 48, 64, 96, 128}; J ∈ {16, 32, 48, 64, 96, 256}; K ∈ {1, 31, 64, 256, 384}; ldc = ceil32(I) + 32; ldz = ceil32(I) + 32; lp ∈ {0, 1}; lq ∈ {0, 1}; ldp = ceil32(I) + 64 if lp == 0 else 32; pb = 32 if lp == 0 else K * 32; ldq = ceil32(J) + 32 if lq == 0 else 32; qb = 32 if lq == 0 else K * 32; np = (ceil32(I) // 32 - 1) * pb + (K - 1) * ldp + 32; nq = (ceil32(J) // 32 - 1) * qb + (K - 1) * ldq + 32; Z0 ∈ {null, rand, =C} · tol abs 2e-4, rel 2e-5  [40 cases]",
+    "rand 4: I ∈ {576}; J ∈ {768}; K ∈ {256}; ldc = 576; ldz = 576; ldp = 576; pb = 32; ldq = 32; qb = K * 32; np = 17 * pb + 255 * ldp + 32; nq = 23 * qb + 255 * ldq + 32; Z0 ∈ {null, =C} · tol abs 2e-4, rel 2e-5  [2 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 22:41",
+   "toolchain": "0982fd25e105"
+  },
+  "gemm/c99@linux-aarch64": {
+   "status": "pass",
+   "hash": "ebd18231634d9901",
    "cases": 42,
    "worst_excess": -0.00017800343279118593,
    "evidence": [
@@ -10,12 +23,25 @@
     "rand 4: I ∈ {576}; J ∈ {768}; K ∈ {256}; ldc = 576; ldz = 576; ldp = 576; pb = 32; ldq = 32; qb = K * 32; np = 17 * pb + 255 * ldp + 32; nq = 23 * qb + 255 * ldq + 32; Z0 ∈ {null, =C} · tol abs 2e-4, rel 2e-5  [2 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-05 21:49",
-   "toolchain": "9d852ac3f196"
+   "checked": "2026-12-05 22:41",
+   "toolchain": "0982fd25e105"
   },
-  "ln/c99": {
+  "gemm/agx@linux-aarch64": {
    "status": "pass",
-   "hash": "56071b08684c06dc",
+   "hash": "9cdfbd29f46d269a",
+   "cases": 42,
+   "worst_excess": -0.0001815227636355595,
+   "evidence": [
+    "rand 40: I ∈ {16, 32, 48, 64, 96, 128}; J ∈ {16, 32, 48, 64, 96, 256}; K ∈ {1, 31, 64, 256, 384}; ldc = ceil32(I) + 32; ldz = ceil32(I) + 32; lp ∈ {0, 1}; lq ∈ {0, 1}; ldp = ceil32(I) + 64 if lp == 0 else 32; pb = 32 if lp == 0 else K * 32; ldq = ceil32(J) + 32 if lq == 0 else 32; qb = 32 if lq == 0 else K * 32; np = (ceil32(I) // 32 - 1) * pb + (K - 1) * ldp + 32; nq = (ceil32(J) // 32 - 1) * qb + (K - 1) * ldq + 32; Z0 ∈ {null, rand, =C} · tol abs 2e-4, rel 2e-5  [40 cases]",
+    "rand 4: I ∈ {576}; J ∈ {768}; K ∈ {256}; ldc = 576; ldz = 576; ldp = 576; pb = 32; ldq = 32; qb = K * 32; np = 17 * pb + 255 * ldp + 32; nq = 23 * qb + 255 * ldq + 32; Z0 ∈ {null, =C} · tol abs 2e-4, rel 2e-5  [2 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 22:41",
+   "toolchain": "0982fd25e105"
+  },
+  "ln/t8103@linux-aarch64": {
+   "status": "pass",
+   "hash": "97ac067635aedf46",
    "cases": 22,
    "worst_excess": -1e-06,
    "evidence": [
@@ -24,110 +50,64 @@
     "rand 4: L ∈ {8, 96}; ld = (L + 7) // 8 * 8; x ~ U(1000.1, 1000.1); g ~ U(0.5, 1.5); b ∈ {null} · tol abs 1e-6, rel 0  [2 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-05 21:49",
-   "toolchain": "9d852ac3f196"
+   "checked": "2026-12-05 22:41",
+   "toolchain": "0982fd25e105"
   },
-  "rope/c99": {
+  "ln/c99@linux-aarch64": {
    "status": "pass",
-   "hash": "56d2cc89803794ca",
-   "cases": 5,
-   "worst_excess": -1.8803145498459057e-06,
-   "evidence": [
-    "rand 24: L ∈ {1, 5, 32, 33, 300}; ld = (L + 7) // 8 * 8; cs ~ U(-1, 1); sn ~ U(-1, 1) · tol abs 2e-6, rel 1e-6  [5 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-05 21:49",
-   "toolchain": "9d852ac3f196"
-  },
-  "softmax/c99": {
-   "status": "pass",
-   "hash": "10bd6e89ed19a6d8",
-   "cases": 25,
-   "worst_excess": -1e-07,
-   "evidence": [
-    "rand 25: M ∈ {1, 2, 32, 96, 300}; L ∈ {1, 4, 17, 32, 96}; ld = (L + 15) // 16 * 16; s ~ Nmask(0, 4, 0.4) · tol abs 1e-7, rel 3e-6  [25 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-05 21:49",
-   "toolchain": "9d852ac3f196"
-  },
-  "geglu/c99": {
-   "status": "pass",
-   "hash": "61c18292cc92dec3",
-   "cases": 8,
-   "worst_excess": -2.9999999998267145e-06,
-   "evidence": [
-    "rand 16: L ∈ {1, 7, 32, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 3) · tol abs 3e-6, rel 3e-6  [4 cases]",
-    "rand 8: L ∈ {5, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 10) · tol abs 3e-6, rel 3e-6  [2 cases]",
-    "rand 8: L ∈ {9, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 30) · tol abs 3e-6, rel 3e-6  [2 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-05 21:49",
-   "toolchain": "9d852ac3f196"
-  },
-  "embed/c99": {
-   "status": "pass",
-   "hash": "88cb4fafbc5784bb",
-   "cases": 10,
-   "worst_excess": -4e-06,
-   "evidence": [
-    "rand 16: L ∈ {1, 9, 32, 71, 565}; ld = ceil32(L); V ∈ {50, 1000}; ids ~ ints(0, 49); E ~ N(0, 0.05); g ~ U(0.5, 1.5) · tol abs 4e-6, rel 4e-6  [10 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-05 21:59",
-   "toolchain": "9d852ac3f196"
-  },
-  "rope_gather/c99": {
-   "status": "pass",
-   "hash": "514fb44de7ee8508",
-   "cases": 4,
-   "worst_excess": 0.0,
-   "evidence": [
-    "rand 12: L ∈ {1, 31, 96, 565}; ld = ceil32(L); pos ~ ints(0, 511) · tol abs 0, rel 0  [4 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-05 21:59",
-   "toolchain": "9d852ac3f196"
-  },
-  "bias/c99": {
-   "status": "pass",
-   "hash": "4b61e09d73bc89f1",
-   "cases": 6,
-   "worst_excess": 0.0,
-   "evidence": [
-    "rand 16: L ∈ {1, 5, 17, 32, 33, 140}; Lq = (L + 15) // 16 * 16; ld = Lq; pos ~ ints(0, 140); seg ~ ints(-1, 4) · tol abs 0, rel 0  [6 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-05 21:59",
-   "toolchain": "9d852ac3f196"
-  },
-  "pool/c99": {
-   "status": "pass",
-   "hash": "044b14060c49593c",
-   "cases": 12,
+   "hash": "00e8f7071208f5ae",
+   "cases": 22,
    "worst_excess": -1e-06,
    "evidence": [
-    "rand 12: ld ∈ {64, 96}; qs ∈ {1, 3}; qe ∈ {3, 9, 40}; K ∈ {2, 5, 64}; ldo = 64; os ~ ints(0, 63); oe ~ ints(0, 63) · tol abs 1e-6, rel 1e-6  [12 cases]"
+    "rand 40: L ∈ {1, 3, 4, 31, 32, 33, 96, 571}; ld = (L + 7) // 8 * 8; x ~ N(0.5, 3); g ~ U(0.5, 1.5); b ∈ {null, rand} · tol abs 4e-6, rel 4e-6  [16 cases]",
+    "rand 8: L ∈ {8, 96}; ld = (L + 7) // 8 * 8; x ~ N(100, 1); g ~ U(0.5, 1.5); b ∈ {null, rand} · tol abs 4e-6, rel 4e-6  [4 cases]",
+    "rand 4: L ∈ {8, 96}; ld = (L + 7) // 8 * 8; x ~ U(1000.1, 1000.1); g ~ U(0.5, 1.5); b ∈ {null} · tol abs 1e-6, rel 0  [2 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-05 21:59",
-   "toolchain": "9d852ac3f196"
+   "checked": "2026-12-05 22:41",
+   "toolchain": "0982fd25e105"
   },
-  "bilin/c99": {
+  "ln/agx@linux-aarch64": {
    "status": "pass",
-   "hash": "bf4ebb8a628bec7c",
+   "hash": "266643fc3c66b5d9",
+   "cases": 22,
+   "worst_excess": -1e-06,
+   "evidence": [
+    "rand 40: L ∈ {1, 3, 4, 31, 32, 33, 96, 571}; ld = (L + 7) // 8 * 8; x ~ N(0.5, 3); g ~ U(0.5, 1.5); b ∈ {null, rand} · tol abs 4e-6, rel 4e-6  [16 cases]",
+    "rand 8: L ∈ {8, 96}; ld = (L + 7) // 8 * 8; x ~ N(100, 1); g ~ U(0.5, 1.5); b ∈ {null, rand} · tol abs 4e-6, rel 4e-6  [4 cases]",
+    "rand 4: L ∈ {8, 96}; ld = (L + 7) // 8 * 8; x ~ U(1000.1, 1000.1); g ~ U(0.5, 1.5); b ∈ {null} · tol abs 1e-6, rel 0  [2 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 22:41",
+   "toolchain": "0982fd25e105"
+  },
+  "bilin/c99@linux-aarch64": {
+   "status": "pass",
+   "hash": "b99708054bd165ed",
    "cases": 4,
    "worst_excess": -1.0382816782450634e-05,
    "evidence": [
     "rand 12: K ∈ {1, 2, 17, 64}; ldv = 64; ldu = 32 · tol abs 1e-5, rel 1e-5  [4 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-05 21:59",
-   "toolchain": "9d852ac3f196"
+   "checked": "2026-12-05 22:51",
+   "toolchain": "0982fd25e105"
   },
-  "decide/c99": {
+  "bilin/agx@linux-aarch64": {
    "status": "pass",
-   "hash": "994d4f8474a3aefe",
+   "hash": "9f250537aafd79f6",
+   "cases": 4,
+   "worst_excess": -1.0067997239582267e-05,
+   "evidence": [
+    "rand 12: K ∈ {1, 2, 17, 64}; ldv = 64; ldu = 32 · tol abs 1e-5, rel 1e-5  [4 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 22:51",
+   "toolchain": "0982fd25e105"
+  },
+  "decide/c99@linux-aarch64": {
+   "status": "pass",
+   "hash": "579cee9fa0f8ceb0",
    "cases": 506,
    "worst_excess": -9.105930328369141e-05,
    "evidence": [
@@ -136,392 +116,15 @@
     "pairs 462: every ordered pair of golden items on one handle (the second item checked) · tol abs 1e-4, rel 0"
    ],
    "fails": [],
-   "checked": "2026-12-05 21:59",
-   "toolchain": "22fb494c4e1c",
-   "unit": "c596182cbfbccc38"
-  },
-  "gemm/t8103": {
-   "status": "pass",
-   "hash": "900e73fac611b573",
-   "cases": 42,
-   "worst_excess": -0.00017250490431065614,
-   "evidence": [
-    "rand 40: I ∈ {16, 32, 48, 64, 96, 128}; J ∈ {16, 32, 48, 64, 96, 256}; K ∈ {1, 31, 64, 256, 384}; ldc = ceil32(I) + 32; ldz = ceil32(I) + 32; lp ∈ {0, 1}; lq ∈ {0, 1}; ldp = ceil32(I) + 64 if lp == 0 else 32; pb = 32 if lp == 0 else K * 32; ldq = ceil32(J) + 32 if lq == 0 else 32; qb = 32 if lq == 0 else K * 32; np = (ceil32(I) // 32 - 1) * pb + (K - 1) * ldp + 32; nq = (ceil32(J) // 32 - 1) * qb + (K - 1) * ldq + 32; Z0 ∈ {null, rand, =C} · tol abs 2e-4, rel 2e-5  [40 cases]",
-    "rand 4: I ∈ {576}; J ∈ {768}; K ∈ {256}; ldc = 576; ldz = 576; ldp = 576; pb = 32; ldq = 32; qb = K * 32; np = 17 * pb + 255 * ldp + 32; nq = 23 * qb + 255 * ldq + 32; Z0 ∈ {null, =C} · tol abs 2e-4, rel 2e-5  [2 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-05 21:49",
-   "toolchain": "9d852ac3f196",
-   "cap": {
-    "status": "pass",
-    "hash": "900e73fac611b573",
-    "insns": 384,
-    "amx": 78,
-    "violations": []
+   "checked": "2026-12-05 22:52",
+   "toolchain": "a6caf3e39d1a",
+   "units": {
+    "linux-aarch64-t8103": "35d68f9c42c4fe82"
    }
   },
-  "ln/t8103": {
+  "decide_gpu/agx@linux-aarch64": {
    "status": "pass",
-   "hash": "501fb702353e7ce3",
-   "cases": 22,
-   "worst_excess": -1e-06,
-   "evidence": [
-    "rand 40: L ∈ {1, 3, 4, 31, 32, 33, 96, 571}; ld = (L + 7) // 8 * 8; x ~ N(0.5, 3); g ~ U(0.5, 1.5); b ∈ {null, rand} · tol abs 4e-6, rel 4e-6  [16 cases]",
-    "rand 8: L ∈ {8, 96}; ld = (L + 7) // 8 * 8; x ~ N(100, 1); g ~ U(0.5, 1.5); b ∈ {null, rand} · tol abs 4e-6, rel 4e-6  [4 cases]",
-    "rand 4: L ∈ {8, 96}; ld = (L + 7) // 8 * 8; x ~ U(1000.1, 1000.1); g ~ U(0.5, 1.5); b ∈ {null} · tol abs 1e-6, rel 0  [2 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-05 21:49",
-   "toolchain": "9d852ac3f196",
-   "cap": {
-    "status": "pass",
-    "hash": "501fb702353e7ce3",
-    "insns": 112,
-    "amx": 0,
-    "violations": []
-   }
-  },
-  "rope/t8103": {
-   "status": "pass",
-   "hash": "a5d1975f36943a5e",
-   "cases": 5,
-   "worst_excess": -1.9435261587390328e-06,
-   "evidence": [
-    "rand 24: L ∈ {1, 5, 32, 33, 300}; ld = (L + 7) // 8 * 8; cs ~ U(-1, 1); sn ~ U(-1, 1) · tol abs 2e-6, rel 1e-6  [5 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-05 21:49",
-   "toolchain": "9d852ac3f196",
-   "cap": {
-    "status": "pass",
-    "hash": "a5d1975f36943a5e",
-    "insns": 48,
-    "amx": 0,
-    "violations": []
-   }
-  },
-  "softmax/t8103": {
-   "status": "pass",
-   "hash": "a875a142047dc2c3",
-   "cases": 25,
-   "worst_excess": -1e-07,
-   "evidence": [
-    "rand 25: M ∈ {1, 2, 32, 96, 300}; L ∈ {1, 4, 17, 32, 96}; ld = (L + 15) // 16 * 16; s ~ Nmask(0, 4, 0.4) · tol abs 1e-7, rel 3e-6  [25 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-05 21:49",
-   "toolchain": "9d852ac3f196",
-   "cap": {
-    "status": "pass",
-    "hash": "a875a142047dc2c3",
-    "insns": 176,
-    "amx": 0,
-    "violations": []
-   }
-  },
-  "geglu/t8103": {
-   "status": "pass",
-   "hash": "532763dc71997b04",
-   "cases": 8,
-   "worst_excess": -2.9999996101998313e-06,
-   "evidence": [
-    "rand 16: L ∈ {1, 7, 32, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 3) · tol abs 3e-6, rel 3e-6  [4 cases]",
-    "rand 8: L ∈ {5, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 10) · tol abs 3e-6, rel 3e-6  [2 cases]",
-    "rand 8: L ∈ {9, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 30) · tol abs 3e-6, rel 3e-6  [2 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-05 21:49",
-   "toolchain": "9d852ac3f196",
-   "cap": {
-    "status": "pass",
-    "hash": "532763dc71997b04",
-    "insns": 128,
-    "amx": 0,
-    "violations": []
-   }
-  },
-  "bias/t8103": {
-   "status": "pass",
-   "hash": "0e6ac5bbf5bf0760",
-   "cases": 6,
-   "worst_excess": 0.0,
-   "evidence": [
-    "rand 16: L ∈ {1, 5, 17, 32, 33, 140}; Lq = (L + 15) // 16 * 16; ld = Lq; pos ~ ints(0, 140); seg ~ ints(-1, 4) · tol abs 0, rel 0  [6 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-05 21:59",
-   "toolchain": "9d852ac3f196",
-   "cap": {
-    "status": "pass",
-    "hash": "0e6ac5bbf5bf0760",
-    "insns": 79,
-    "amx": 0,
-    "violations": []
-   }
-  },
-  "expneg/t8103": {
-   "status": "pass",
-   "hash": "fc15fafbf0c8dca2",
-   "cases": 1118743637,
-   "worst_excess": -9.332253727828555e-46,
-   "evidence": [
-    "exh f32 [-87.33654, 0]: every float32 in the range · tol abs 0, rel 3e-7  [1118743633 floats; max abs 4.81e-08, max rel 2.21e-07 at x=-87.33654022216797, max 1.9 ulp, 0 NaN]",
-    "rand 8: n ∈ {0, 4, 64, 4096}; x ~ U(-200, 0) · tol abs 1e-38, rel 3e-7  [4 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-05 21:50",
-   "toolchain": "9d852ac3f196",
-   "cap": {
-    "status": "pass",
-    "hash": "fc15fafbf0c8dca2",
-    "insns": 64,
-    "amx": 0,
-    "violations": []
-   }
-  },
-  "expneg/c99": {
-   "status": "pass",
-   "hash": "f041e1676f3e9e47",
-   "cases": 1118743637,
-   "worst_excess": -9.332253727828555e-46,
-   "evidence": [
-    "exh f32 [-87.33654, 0]: every float32 in the range · tol abs 0, rel 3e-7  [1118743633 floats; max abs 2.99e-08, max rel 2.21e-07 at x=-87.33654022216797, max 1.9 ulp, 0 NaN]",
-    "rand 8: n ∈ {0, 4, 64, 4096}; x ~ U(-200, 0) · tol abs 1e-38, rel 3e-7  [4 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-05 21:51",
-   "toolchain": "9d852ac3f196"
-  },
-  "gelu/t8103": {
-   "status": "pass",
-   "hash": "a4a76d5c8d17146f",
-   "cases": 4278190083,
-   "worst_excess": -9.999999999999766e-21,
-   "evidence": [
-    "exh f32 [-3.4028235e38, 3.4028235e38]: every finite float32 · tol abs 1e-20, rel 1e-5  [4278190080 floats; max abs 3.84e-07, max rel 6.81e-06 at x=-9.458946228027344, max 110.7 ulp, 0 NaN]",
-    "rand 4: n ∈ {0, 4, 4096}; x ~ N(0, 10) · tol abs 1e-20, rel 1e-5  [3 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-05 21:54",
-   "toolchain": "9d852ac3f196",
-   "cap": {
-    "status": "pass",
-    "hash": "a4a76d5c8d17146f",
-    "insns": 112,
-    "amx": 0,
-    "violations": []
-   }
-  },
-  "gelu/c99": {
-   "status": "pass",
-   "hash": "83b6451959c19ab4",
-   "cases": 4278190083,
-   "worst_excess": -9.999999999999998e-21,
-   "evidence": [
-    "exh f32 [-3.4028235e38, 3.4028235e38]: every finite float32 · tol abs 1e-20, rel 1e-5  [4278190080 floats; max abs 3.84e-07, max rel 4.85e-06 at x=-9.487738609313965, max 80.3 ulp, 0 NaN]",
-    "rand 4: n ∈ {0, 4, 4096}; x ~ N(0, 10) · tol abs 1e-20, rel 1e-5  [3 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-05 21:56",
-   "toolchain": "9d852ac3f196"
-  },
-  "colscale/t8103": {
-   "status": "pass",
-   "hash": "59fdc3a80f0c8045",
-   "cases": 9,
-   "worst_excess": -1.4469876035314238e-12,
-   "evidence": [
-    "rand 12: R ∈ {1, 64, 256}; L ∈ {1, 17, 96}; ld = (L + 15) // 16 * 16 · tol abs 0, rel 1.2e-7  [9 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-05 21:49",
-   "toolchain": "9d852ac3f196",
-   "cap": {
-    "status": "pass",
-    "hash": "59fdc3a80f0c8045",
-    "insns": 32,
-    "amx": 0,
-    "violations": []
-   }
-  },
-  "colscale/c99": {
-   "status": "pass",
-   "hash": "34ceaf9f81228993",
-   "cases": 9,
-   "worst_excess": -1.4469876035314238e-12,
-   "evidence": [
-    "rand 12: R ∈ {1, 64, 256}; L ∈ {1, 17, 96}; ld = (L + 15) // 16 * 16 · tol abs 0, rel 1.2e-7  [9 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-05 21:49",
-   "toolchain": "9d852ac3f196"
-  },
-  "gemm/agx": {
-   "status": "pass",
-   "hash": "61be9d48673019d8",
-   "cases": 42,
-   "worst_excess": -0.0001815227636355595,
-   "evidence": [
-    "rand 40: I ∈ {16, 32, 48, 64, 96, 128}; J ∈ {16, 32, 48, 64, 96, 256}; K ∈ {1, 31, 64, 256, 384}; ldc = ceil32(I) + 32; ldz = ceil32(I) + 32; lp ∈ {0, 1}; lq ∈ {0, 1}; ldp = ceil32(I) + 64 if lp == 0 else 32; pb = 32 if lp == 0 else K * 32; ldq = ceil32(J) + 32 if lq == 0 else 32; qb = 32 if lq == 0 else K * 32; np = (ceil32(I) // 32 - 1) * pb + (K - 1) * ldp + 32; nq = (ceil32(J) // 32 - 1) * qb + (K - 1) * ldq + 32; Z0 ∈ {null, rand, =C} · tol abs 2e-4, rel 2e-5  [40 cases]",
-    "rand 4: I ∈ {576}; J ∈ {768}; K ∈ {256}; ldc = 576; ldz = 576; ldp = 576; pb = 32; ldq = 32; qb = K * 32; np = 17 * pb + 255 * ldp + 32; nq = 23 * qb + 255 * ldq + 32; Z0 ∈ {null, =C} · tol abs 2e-4, rel 2e-5  [2 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-05 21:49",
-   "toolchain": "9d852ac3f196"
-  },
-  "ln/agx": {
-   "status": "pass",
-   "hash": "85c62940630bf0b1",
-   "cases": 22,
-   "worst_excess": -1e-06,
-   "evidence": [
-    "rand 40: L ∈ {1, 3, 4, 31, 32, 33, 96, 571}; ld = (L + 7) // 8 * 8; x ~ N(0.5, 3); g ~ U(0.5, 1.5); b ∈ {null, rand} · tol abs 4e-6, rel 4e-6  [16 cases]",
-    "rand 8: L ∈ {8, 96}; ld = (L + 7) // 8 * 8; x ~ N(100, 1); g ~ U(0.5, 1.5); b ∈ {null, rand} · tol abs 4e-6, rel 4e-6  [4 cases]",
-    "rand 4: L ∈ {8, 96}; ld = (L + 7) // 8 * 8; x ~ U(1000.1, 1000.1); g ~ U(0.5, 1.5); b ∈ {null} · tol abs 1e-6, rel 0  [2 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-05 21:49",
-   "toolchain": "9d852ac3f196"
-  },
-  "rope/agx": {
-   "status": "pass",
-   "hash": "b9d25dce7df76efb",
-   "cases": 5,
-   "worst_excess": -1.9445197913062415e-06,
-   "evidence": [
-    "rand 24: L ∈ {1, 5, 32, 33, 300}; ld = (L + 7) // 8 * 8; cs ~ U(-1, 1); sn ~ U(-1, 1) · tol abs 2e-6, rel 1e-6  [5 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-05 21:49",
-   "toolchain": "9d852ac3f196"
-  },
-  "softmax/agx": {
-   "status": "pass",
-   "hash": "7a5c7283fa88dd92",
-   "cases": 25,
-   "worst_excess": -1e-07,
-   "evidence": [
-    "rand 25: M ∈ {1, 2, 32, 96, 300}; L ∈ {1, 4, 17, 32, 96}; ld = (L + 15) // 16 * 16; s ~ Nmask(0, 4, 0.4) · tol abs 1e-7, rel 3e-6  [25 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-05 21:49",
-   "toolchain": "9d852ac3f196"
-  },
-  "colscale/agx": {
-   "status": "pass",
-   "hash": "9994fb62758ed789",
-   "cases": 9,
-   "worst_excess": -1.4469876035314238e-12,
-   "evidence": [
-    "rand 12: R ∈ {1, 64, 256}; L ∈ {1, 17, 96}; ld = (L + 15) // 16 * 16 · tol abs 0, rel 1.2e-7  [9 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-05 21:49",
-   "toolchain": "9d852ac3f196"
-  },
-  "geglu/agx": {
-   "status": "pass",
-   "hash": "af7302492698543b",
-   "cases": 8,
-   "worst_excess": -2.9999999999994868e-06,
-   "evidence": [
-    "rand 16: L ∈ {1, 7, 32, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 3) · tol abs 3e-6, rel 3e-6  [4 cases]",
-    "rand 8: L ∈ {5, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 10) · tol abs 3e-6, rel 3e-6  [2 cases]",
-    "rand 8: L ∈ {9, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 30) · tol abs 3e-6, rel 3e-6  [2 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-05 21:49",
-   "toolchain": "9d852ac3f196"
-  },
-  "embed/agx": {
-   "status": "pass",
-   "hash": "dca9dba899101b74",
-   "cases": 10,
-   "worst_excess": -3.969825078755006e-06,
-   "evidence": [
-    "rand 16: L ∈ {1, 9, 32, 71, 565}; ld = ceil32(L); V ∈ {50, 1000}; ids ~ ints(0, 49); E ~ N(0, 0.05); g ~ U(0.5, 1.5) · tol abs 4e-6, rel 4e-6  [10 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-05 21:59",
-   "toolchain": "9d852ac3f196"
-  },
-  "rope_gather/agx": {
-   "status": "pass",
-   "hash": "5fe7688f5facb1d1",
-   "cases": 4,
-   "worst_excess": 0.0,
-   "evidence": [
-    "rand 12: L ∈ {1, 31, 96, 565}; ld = ceil32(L); pos ~ ints(0, 511) · tol abs 0, rel 0  [4 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-05 21:59",
-   "toolchain": "9d852ac3f196"
-  },
-  "bias/agx": {
-   "status": "pass",
-   "hash": "6b0013ff95880e6e",
-   "cases": 6,
-   "worst_excess": 0.0,
-   "evidence": [
-    "rand 16: L ∈ {1, 5, 17, 32, 33, 140}; Lq = (L + 15) // 16 * 16; ld = Lq; pos ~ ints(0, 140); seg ~ ints(-1, 4) · tol abs 0, rel 0  [6 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-05 21:59",
-   "toolchain": "9d852ac3f196"
-  },
-  "pool/agx": {
-   "status": "pass",
-   "hash": "d39680b15bc75297",
-   "cases": 12,
-   "worst_excess": -9.627871289843186e-07,
-   "evidence": [
-    "rand 12: ld ∈ {64, 96}; qs ∈ {1, 3}; qe ∈ {3, 9, 40}; K ∈ {2, 5, 64}; ldo = 64; os ~ ints(0, 63); oe ~ ints(0, 63) · tol abs 1e-6, rel 1e-6  [12 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-05 21:59",
-   "toolchain": "9d852ac3f196"
-  },
-  "bilin/agx": {
-   "status": "pass",
-   "hash": "9ad670b17a6c20b6",
-   "cases": 4,
-   "worst_excess": -1.0067997239582267e-05,
-   "evidence": [
-    "rand 12: K ∈ {1, 2, 17, 64}; ldv = 64; ldu = 32 · tol abs 1e-5, rel 1e-5  [4 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-05 21:59",
-   "toolchain": "9d852ac3f196"
-  },
-  "expneg/agx": {
-   "status": "pass",
-   "hash": "6b4f85f6c800b3fa",
-   "cases": 1118743637,
-   "worst_excess": -9.332253727828555e-46,
-   "evidence": [
-    "exh f32 [-87.33654, 0]: every float32 in the range · tol abs 0, rel 3e-7  [1118743633 floats; max abs 6.47e-08, max rel 2.21e-07 at x=-87.33654022216797, max 1.9 ulp, 0 NaN]",
-    "rand 8: n ∈ {0, 4, 64, 4096}; x ~ U(-200, 0) · tol abs 1e-38, rel 3e-7  [4 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-05 21:51",
-   "toolchain": "9d852ac3f196"
-  },
-  "gelu/agx": {
-   "status": "pass",
-   "hash": "f7785e8ac436a78f",
-   "cases": 4278190083,
-   "worst_excess": -1e-20,
-   "evidence": [
-    "exh f32 [-3.4028235e38, 3.4028235e38]: every finite float32 · tol abs 1e-20, rel 1e-5  [4278190080 floats; max abs 3.84e-07, max rel 6.67e-06 at x=-9.498713493347168, max 110.0 ulp, 0 NaN]",
-    "rand 4: n ∈ {0, 4, 4096}; x ~ N(0, 10) · tol abs 1e-20, rel 1e-5  [3 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-05 21:59",
-   "toolchain": "9d852ac3f196"
-  },
-  "decide_agx/agx": {
-   "status": "pass",
-   "hash": "848f332ee5757882",
+   "hash": "79d3a3362e429caa",
    "cases": 506,
    "worst_excess": -9.189376831054688e-05,
    "evidence": [
@@ -530,13 +133,15 @@
     "pairs 462: every ordered pair of golden items on one handle (the second item checked) · tol abs 1e-4, rel 0"
    ],
    "fails": [],
-   "checked": "2026-12-05 21:59",
-   "toolchain": "22fb494c4e1c",
-   "unit": "c596182cbfbccc38"
+   "checked": "2026-12-05 22:52",
+   "toolchain": "a6caf3e39d1a",
+   "units": {
+    "linux-aarch64-t8103": "35d68f9c42c4fe82"
+   }
   },
-  "decide_auto/agx": {
+  "decide_auto/agx@linux-aarch64": {
    "status": "pass",
-   "hash": "9408c1a033951052",
+   "hash": "71f3a8d144eb8e26",
    "cases": 506,
    "worst_excess": -9.105930328369141e-05,
    "evidence": [
@@ -545,9 +150,347 @@
     "pairs 462: every ordered pair of golden items on one handle (the second item checked) · tol abs 1e-4, rel 0"
    ],
    "fails": [],
-   "checked": "2026-12-05 21:59",
-   "toolchain": "22fb494c4e1c",
-   "unit": "c596182cbfbccc38"
+   "checked": "2026-12-05 22:52",
+   "toolchain": "a6caf3e39d1a",
+   "units": {
+    "linux-aarch64-t8103": "35d68f9c42c4fe82"
+   }
+  },
+  "rope/t8103@linux-aarch64": {
+   "status": "pass",
+   "hash": "b53137e2aa6de253",
+   "cases": 5,
+   "worst_excess": -1.9435261587390328e-06,
+   "evidence": [
+    "rand 24: L ∈ {1, 5, 32, 33, 300}; ld = (L + 7) // 8 * 8; cs ~ U(-1, 1); sn ~ U(-1, 1) · tol abs 2e-6, rel 1e-6  [5 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 22:41",
+   "toolchain": "0982fd25e105"
+  },
+  "rope/c99@linux-aarch64": {
+   "status": "pass",
+   "hash": "5c860fa146ae05bc",
+   "cases": 5,
+   "worst_excess": -1.8803145498459057e-06,
+   "evidence": [
+    "rand 24: L ∈ {1, 5, 32, 33, 300}; ld = (L + 7) // 8 * 8; cs ~ U(-1, 1); sn ~ U(-1, 1) · tol abs 2e-6, rel 1e-6  [5 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 22:41",
+   "toolchain": "0982fd25e105"
+  },
+  "rope/agx@linux-aarch64": {
+   "status": "pass",
+   "hash": "3d25693509a2363d",
+   "cases": 5,
+   "worst_excess": -1.9445197913062415e-06,
+   "evidence": [
+    "rand 24: L ∈ {1, 5, 32, 33, 300}; ld = (L + 7) // 8 * 8; cs ~ U(-1, 1); sn ~ U(-1, 1) · tol abs 2e-6, rel 1e-6  [5 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 22:41",
+   "toolchain": "0982fd25e105"
+  },
+  "softmax/t8103@linux-aarch64": {
+   "status": "pass",
+   "hash": "03423f3a4a7de18c",
+   "cases": 25,
+   "worst_excess": -1e-07,
+   "evidence": [
+    "rand 25: M ∈ {1, 2, 32, 96, 300}; L ∈ {1, 4, 17, 32, 96}; ld = (L + 15) // 16 * 16; s ~ Nmask(0, 4, 0.4) · tol abs 1e-7, rel 3e-6  [25 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 22:41",
+   "toolchain": "0982fd25e105"
+  },
+  "softmax/c99@linux-aarch64": {
+   "status": "pass",
+   "hash": "f7a0c8d635672132",
+   "cases": 25,
+   "worst_excess": -1e-07,
+   "evidence": [
+    "rand 25: M ∈ {1, 2, 32, 96, 300}; L ∈ {1, 4, 17, 32, 96}; ld = (L + 15) // 16 * 16; s ~ Nmask(0, 4, 0.4) · tol abs 1e-7, rel 3e-6  [25 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 22:41",
+   "toolchain": "0982fd25e105"
+  },
+  "softmax/agx@linux-aarch64": {
+   "status": "pass",
+   "hash": "c87c92326a6a06f2",
+   "cases": 25,
+   "worst_excess": -1e-07,
+   "evidence": [
+    "rand 25: M ∈ {1, 2, 32, 96, 300}; L ∈ {1, 4, 17, 32, 96}; ld = (L + 15) // 16 * 16; s ~ Nmask(0, 4, 0.4) · tol abs 1e-7, rel 3e-6  [25 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 22:41",
+   "toolchain": "0982fd25e105"
+  },
+  "colscale/t8103@linux-aarch64": {
+   "status": "pass",
+   "hash": "b78862fc69747687",
+   "cases": 9,
+   "worst_excess": -1.4469876035314238e-12,
+   "evidence": [
+    "rand 12: R ∈ {1, 64, 256}; L ∈ {1, 17, 96}; ld = (L + 15) // 16 * 16 · tol abs 0, rel 1.2e-7  [9 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 22:41",
+   "toolchain": "0982fd25e105"
+  },
+  "colscale/c99@linux-aarch64": {
+   "status": "pass",
+   "hash": "ddd1a36560c4add4",
+   "cases": 9,
+   "worst_excess": -1.4469876035314238e-12,
+   "evidence": [
+    "rand 12: R ∈ {1, 64, 256}; L ∈ {1, 17, 96}; ld = (L + 15) // 16 * 16 · tol abs 0, rel 1.2e-7  [9 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 22:41",
+   "toolchain": "0982fd25e105"
+  },
+  "colscale/agx@linux-aarch64": {
+   "status": "pass",
+   "hash": "24358f216189c799",
+   "cases": 9,
+   "worst_excess": -1.4469876035314238e-12,
+   "evidence": [
+    "rand 12: R ∈ {1, 64, 256}; L ∈ {1, 17, 96}; ld = (L + 15) // 16 * 16 · tol abs 0, rel 1.2e-7  [9 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 22:41",
+   "toolchain": "0982fd25e105"
+  },
+  "geglu/t8103@linux-aarch64": {
+   "status": "pass",
+   "hash": "2ca6349e4b0fab96",
+   "cases": 8,
+   "worst_excess": -2.9999996101998313e-06,
+   "evidence": [
+    "rand 16: L ∈ {1, 7, 32, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 3) · tol abs 3e-6, rel 3e-6  [4 cases]",
+    "rand 8: L ∈ {5, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 10) · tol abs 3e-6, rel 3e-6  [2 cases]",
+    "rand 8: L ∈ {9, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 30) · tol abs 3e-6, rel 3e-6  [2 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 22:41",
+   "toolchain": "0982fd25e105"
+  },
+  "geglu/c99@linux-aarch64": {
+   "status": "pass",
+   "hash": "b43c56bb58ef8864",
+   "cases": 8,
+   "worst_excess": -2.9999999998267145e-06,
+   "evidence": [
+    "rand 16: L ∈ {1, 7, 32, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 3) · tol abs 3e-6, rel 3e-6  [4 cases]",
+    "rand 8: L ∈ {5, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 10) · tol abs 3e-6, rel 3e-6  [2 cases]",
+    "rand 8: L ∈ {9, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 30) · tol abs 3e-6, rel 3e-6  [2 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 22:41",
+   "toolchain": "0982fd25e105"
+  },
+  "geglu/agx@linux-aarch64": {
+   "status": "pass",
+   "hash": "b3d8d08e3b0a2805",
+   "cases": 8,
+   "worst_excess": -2.9999999999994868e-06,
+   "evidence": [
+    "rand 16: L ∈ {1, 7, 32, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 3) · tol abs 3e-6, rel 3e-6  [4 cases]",
+    "rand 8: L ∈ {5, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 10) · tol abs 3e-6, rel 3e-6  [2 cases]",
+    "rand 8: L ∈ {9, 96}; ld = (L + 3) // 4 * 4; gu ~ N(0, 30) · tol abs 3e-6, rel 3e-6  [2 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 22:41",
+   "toolchain": "0982fd25e105"
+  },
+  "expneg/t8103@linux-aarch64": {
+   "status": "pass",
+   "hash": "d30a9a83b23e9df8",
+   "cases": 1118743637,
+   "worst_excess": -9.332253727828555e-46,
+   "evidence": [
+    "exh f32 [-87.33654, 0]: every float32 in the range · tol abs 0, rel 3e-7  [1118743633 floats; max abs 4.81e-08, max rel 2.21e-07 at x=-87.33654022216797, max 1.9 ulp, 0 NaN]",
+    "rand 8: n ∈ {0, 4, 64, 4096}; x ~ U(-200, 0) · tol abs 1e-38, rel 3e-7  [4 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 22:42",
+   "toolchain": "0982fd25e105"
+  },
+  "expneg/c99@linux-aarch64": {
+   "status": "pass",
+   "hash": "b8d254ef42c955b1",
+   "cases": 1118743637,
+   "worst_excess": -9.332253727828555e-46,
+   "evidence": [
+    "exh f32 [-87.33654, 0]: every float32 in the range · tol abs 0, rel 3e-7  [1118743633 floats; max abs 2.99e-08, max rel 2.21e-07 at x=-87.33654022216797, max 1.9 ulp, 0 NaN]",
+    "rand 8: n ∈ {0, 4, 64, 4096}; x ~ U(-200, 0) · tol abs 1e-38, rel 3e-7  [4 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 22:42",
+   "toolchain": "0982fd25e105"
+  },
+  "expneg/agx@linux-aarch64": {
+   "status": "pass",
+   "hash": "9aa3cad722eb7c76",
+   "cases": 1118743637,
+   "worst_excess": -9.332253727828555e-46,
+   "evidence": [
+    "exh f32 [-87.33654, 0]: every float32 in the range · tol abs 0, rel 3e-7  [1118743633 floats; max abs 6.47e-08, max rel 2.21e-07 at x=-87.33654022216797, max 1.9 ulp, 0 NaN]",
+    "rand 8: n ∈ {0, 4, 64, 4096}; x ~ U(-200, 0) · tol abs 1e-38, rel 3e-7  [4 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 22:43",
+   "toolchain": "0982fd25e105"
+  },
+  "gelu/t8103@linux-aarch64": {
+   "status": "pass",
+   "hash": "8c9e4cd15fc8bf37",
+   "cases": 4278190083,
+   "worst_excess": -9.999999999999766e-21,
+   "evidence": [
+    "exh f32 [-3.4028235e38, 3.4028235e38]: every finite float32 · tol abs 1e-20, rel 1e-5  [4278190080 floats; max abs 3.84e-07, max rel 6.81e-06 at x=-9.458946228027344, max 110.7 ulp, 0 NaN]",
+    "rand 4: n ∈ {0, 4, 4096}; x ~ N(0, 10) · tol abs 1e-20, rel 1e-5  [3 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 22:46",
+   "toolchain": "0982fd25e105"
+  },
+  "gelu/c99@linux-aarch64": {
+   "status": "pass",
+   "hash": "d2d58f4711731205",
+   "cases": 4278190083,
+   "worst_excess": -9.999999999999998e-21,
+   "evidence": [
+    "exh f32 [-3.4028235e38, 3.4028235e38]: every finite float32 · tol abs 1e-20, rel 1e-5  [4278190080 floats; max abs 3.84e-07, max rel 4.85e-06 at x=-9.487738609313965, max 80.3 ulp, 0 NaN]",
+    "rand 4: n ∈ {0, 4, 4096}; x ~ N(0, 10) · tol abs 1e-20, rel 1e-5  [3 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 22:48",
+   "toolchain": "0982fd25e105"
+  },
+  "gelu/agx@linux-aarch64": {
+   "status": "pass",
+   "hash": "969e85ed267bfe55",
+   "cases": 4278190083,
+   "worst_excess": -1e-20,
+   "evidence": [
+    "exh f32 [-3.4028235e38, 3.4028235e38]: every finite float32 · tol abs 1e-20, rel 1e-5  [4278190080 floats; max abs 3.84e-07, max rel 6.67e-06 at x=-9.498713493347168, max 110.0 ulp, 0 NaN]",
+    "rand 4: n ∈ {0, 4, 4096}; x ~ N(0, 10) · tol abs 1e-20, rel 1e-5  [3 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 22:51",
+   "toolchain": "0982fd25e105"
+  },
+  "embed/c99@linux-aarch64": {
+   "status": "pass",
+   "hash": "d9eef1031cd1bc59",
+   "cases": 10,
+   "worst_excess": -4e-06,
+   "evidence": [
+    "rand 16: L ∈ {1, 9, 32, 71, 565}; ld = ceil32(L); V ∈ {50, 1000}; ids ~ ints(0, 49); E ~ N(0, 0.05); g ~ U(0.5, 1.5) · tol abs 4e-6, rel 4e-6  [10 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 22:51",
+   "toolchain": "0982fd25e105"
+  },
+  "embed/agx@linux-aarch64": {
+   "status": "pass",
+   "hash": "21da8bcf9610d5d5",
+   "cases": 10,
+   "worst_excess": -3.969825078755006e-06,
+   "evidence": [
+    "rand 16: L ∈ {1, 9, 32, 71, 565}; ld = ceil32(L); V ∈ {50, 1000}; ids ~ ints(0, 49); E ~ N(0, 0.05); g ~ U(0.5, 1.5) · tol abs 4e-6, rel 4e-6  [10 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 22:51",
+   "toolchain": "0982fd25e105"
+  },
+  "rope_gather/c99@linux-aarch64": {
+   "status": "pass",
+   "hash": "82225664a7625b23",
+   "cases": 4,
+   "worst_excess": 0.0,
+   "evidence": [
+    "rand 12: L ∈ {1, 31, 96, 565}; ld = ceil32(L); pos ~ ints(0, 511) · tol abs 0, rel 0  [4 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 22:51",
+   "toolchain": "0982fd25e105"
+  },
+  "rope_gather/agx@linux-aarch64": {
+   "status": "pass",
+   "hash": "ee2f54c811f62904",
+   "cases": 4,
+   "worst_excess": 0.0,
+   "evidence": [
+    "rand 12: L ∈ {1, 31, 96, 565}; ld = ceil32(L); pos ~ ints(0, 511) · tol abs 0, rel 0  [4 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 22:51",
+   "toolchain": "0982fd25e105"
+  },
+  "bias/t8103@linux-aarch64": {
+   "status": "pass",
+   "hash": "dd9a717e3b81bd5a",
+   "cases": 6,
+   "worst_excess": 0.0,
+   "evidence": [
+    "rand 16: L ∈ {1, 5, 17, 32, 33, 140}; Lq = (L + 15) // 16 * 16; ld = Lq; pos ~ ints(0, 140); seg ~ ints(-1, 4) · tol abs 0, rel 0  [6 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 22:51",
+   "toolchain": "0982fd25e105"
+  },
+  "bias/c99@linux-aarch64": {
+   "status": "pass",
+   "hash": "a87f828a7608f419",
+   "cases": 6,
+   "worst_excess": 0.0,
+   "evidence": [
+    "rand 16: L ∈ {1, 5, 17, 32, 33, 140}; Lq = (L + 15) // 16 * 16; ld = Lq; pos ~ ints(0, 140); seg ~ ints(-1, 4) · tol abs 0, rel 0  [6 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 22:51",
+   "toolchain": "0982fd25e105"
+  },
+  "bias/agx@linux-aarch64": {
+   "status": "pass",
+   "hash": "14756dd60329ca84",
+   "cases": 6,
+   "worst_excess": 0.0,
+   "evidence": [
+    "rand 16: L ∈ {1, 5, 17, 32, 33, 140}; Lq = (L + 15) // 16 * 16; ld = Lq; pos ~ ints(0, 140); seg ~ ints(-1, 4) · tol abs 0, rel 0  [6 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 22:51",
+   "toolchain": "0982fd25e105"
+  },
+  "pool/c99@linux-aarch64": {
+   "status": "pass",
+   "hash": "7af6554693b66c0f",
+   "cases": 12,
+   "worst_excess": -1e-06,
+   "evidence": [
+    "rand 12: ld ∈ {64, 96}; qs ∈ {1, 3}; qe ∈ {3, 9, 40}; K ∈ {2, 5, 64}; ldo = 64; os ~ ints(0, 63); oe ~ ints(0, 63) · tol abs 1e-6, rel 1e-6  [12 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 22:51",
+   "toolchain": "0982fd25e105"
+  },
+  "pool/agx@linux-aarch64": {
+   "status": "pass",
+   "hash": "4b17197c7ddfe32b",
+   "cases": 12,
+   "worst_excess": -9.627871289843186e-07,
+   "evidence": [
+    "rand 12: ld ∈ {64, 96}; qs ∈ {1, 3}; qe ∈ {3, 9, 40}; K ∈ {2, 5, 64}; ldo = 64; os ~ ints(0, 63); oe ~ ints(0, 63) · tol abs 1e-6, rel 1e-6  [12 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-05 22:51",
+   "toolchain": "0982fd25e105"
   }
  },
  "history": [
@@ -1085,6 +1028,71 @@
    "failed": 0,
    "unit": "c596182cbfbccc38",
    "toolchain": "22fb494c4e1c"
+  },
+  {
+   "at": "2026-12-05 22:19:54",
+   "cmd": "check",
+   "only": [
+    "gemm",
+    "softmax",
+    "decide"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "24cce23b2e96d214",
+   "platform": "linux-aarch64-t8103",
+   "toolchain": "f66df3da7ccb"
+  },
+  {
+   "at": "2026-12-05 22:31:05",
+   "cmd": "check",
+   "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "24cce23b2e96d214",
+   "platform": "linux-aarch64-t8103",
+   "toolchain": "f66df3da7ccb"
+  },
+  {
+   "at": "2026-12-05 22:39:23",
+   "cmd": "check",
+   "only": [
+    "gemm",
+    "ln",
+    "bilin",
+    "decide",
+    "decide_gpu",
+    "decide_auto"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "d51a69e2423b7d6a",
+   "platform": "linux-aarch64-t8103",
+   "toolchain": "07ceb4ef2bd8"
+  },
+  {
+   "at": "2026-12-05 22:51:37",
+   "cmd": "check",
+   "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "2fbcba7251aaa62d",
+   "platform": "linux-aarch64-t8103",
+   "toolchain": "0982fd25e105"
+  },
+  {
+   "at": "2026-12-05 22:52:25",
+   "cmd": "check",
+   "only": [
+    "decide",
+    "decide_gpu",
+    "decide_auto"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "35d68f9c42c4fe82",
+   "platform": "linux-aarch64-t8103",
+   "toolchain": "a6caf3e39d1a"
   }
  ],
  "bud": {
@@ -1342,7 +1350,7 @@
  },
  "store": {
   "package": "mayaz.ilk",
-  "spec_sha256": "0587e7c3763c59b3",
+  "spec_sha256": "c6c355bb6b158bd7",
   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-05 · no sampling seed (interactive)",
   "ratified": "no (\\in and \\law await the intent holder)"
  },
@@ -1370,6 +1378,54 @@
    "scipy": "1.18.1",
    "onnxruntime": "1.32.0",
    "ilk.py": "6e667b9e8bf9beca"
+  },
+  "f66df3da7ccb": {
+   "gcc": "gcc (GCC) 16.1.1 20260430",
+   "as": "GNU assembler (GNU Binutils) 2.46.0",
+   "glslc": "2026.4",
+   "kernel": "7.3.0-7-1-ARCH",
+   "host": "j313 t8103 arm-platform aarch64",
+   "python": "3.12.16",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "onnxruntime": "1.32.0",
+   "ilk.py": "e56b48b75c04bf5e"
+  },
+  "07ceb4ef2bd8": {
+   "gcc": "gcc (GCC) 16.1.1 20260430",
+   "as": "GNU assembler (GNU Binutils) 2.46.0",
+   "glslc": "2026.4",
+   "kernel": "7.3.0-7-1-ARCH",
+   "host": "j313 t8103 arm-platform aarch64",
+   "python": "3.12.16",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "onnxruntime": "1.32.0",
+   "ilk.py": "f925337cb3bb6b14"
+  },
+  "0982fd25e105": {
+   "gcc": "gcc (GCC) 16.1.1 20260430",
+   "as": "GNU assembler (GNU Binutils) 2.46.0",
+   "glslc": "2026.4",
+   "kernel": "7.3.0-7-1-ARCH",
+   "host": "j313 t8103 arm-platform aarch64",
+   "python": "3.12.16",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "onnxruntime": "1.32.0",
+   "ilk.py": "78608a90c8b5b508"
+  },
+  "a6caf3e39d1a": {
+   "gcc": "gcc (GCC) 16.1.1 20260430",
+   "as": "GNU assembler (GNU Binutils) 2.46.0",
+   "glslc": "2026.4",
+   "kernel": "7.3.0-7-1-ARCH",
+   "host": "j313 t8103 arm-platform aarch64",
+   "python": "3.12.16",
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "onnxruntime": "1.32.0",
+   "ilk.py": "427658b3eb8b8673"
   }
  }
 }

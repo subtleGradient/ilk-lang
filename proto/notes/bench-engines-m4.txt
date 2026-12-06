@@ -1,0 +1,26 @@
+# M4 mini: decide_auto crossover
+# mayaz_open: 10.4 ms (read 70.7 MB f32, pack panels, tables, arena)
+# GPU: the metal tier; mayaz_gpu_open 20.4 ms (device, weights into unified memory)
+item               L   K    cpu µs    gpu µs   faster  decide_auto picks
+synthetic/000    149   4     2568.0     1559.0      gpu  gpu
+synthetic/001     84   4     1442.0     1342.0      gpu  gpu
+synthetic/002     81   2     1435.0     1271.0      gpu  gpu
+synthetic/003    153   5     2607.0     1598.0      gpu  gpu
+synthetic/004     23   2      580.0     1034.0      cpu  cpu
+synthetic/005     30   3      582.0     1004.0      cpu  cpu
+synthetic/006     34   2      938.0     1085.0      cpu  cpu
+synthetic/007     62  12     1046.0     1098.0      cpu  cpu
+synthetic/008    146  27     2613.0     1543.0      gpu  gpu
+synthetic/009     30   2      617.0     1008.0      cpu  cpu
+synthetic/010     54   4     1043.0     1101.0      cpu  cpu
+synthetic/011     93   3     1443.0     1273.0      gpu  gpu
+synthetic/012     71   5     1298.0     1278.0      gpu  gpu
+synthetic/013     64   2     1087.0     1086.0      gpu  cpu  (the slower one)
+synthetic/014     36   2      953.0     1025.0      cpu  cpu
+synthetic/015     48   2      940.0     1129.0      cpu  cpu
+synthetic/016    121   2     2072.0     1519.0      gpu  gpu
+synthetic/017    164  33     2911.0     1682.0      gpu  gpu
+synthetic/018    272  64     4692.0     2540.0      gpu  gpu
+synthetic/019     66  13     1302.0     1264.0      gpu  gpu
+synthetic/020    565   6    12230.0     5412.0      gpu  gpu
+synthetic/021     42   3      953.0     1091.0      cpu  cpu

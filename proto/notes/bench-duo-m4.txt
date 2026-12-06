@@ -1,0 +1,5 @@
+# M4 mini
+# mayaz_open: 10.4 ms (read 70.7 MB f32, pack panels, tables, arena)
+# GPU: the metal tier; mayaz_gpu_open 19.0 ms (device, weights into unified memory)
+# synthetic/020 (565 tokens), 10 s per run; two threads, placed by the OS
+cpu alone    81.7 decisions/s · gpu alone   185.9 · together: cpu    76.1 + gpu   192.4 =   268.5 decisions/s

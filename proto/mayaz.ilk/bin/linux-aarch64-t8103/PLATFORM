@@ -1,0 +1,19 @@
+# linux-aarch64-t8103: published by `ilk build` from checked cells only. The runner (bin/mayaz) reads the first
+# block: this folder runs on a host with this os and arch whose identity includes every `host` name.
+os=linux
+arch=aarch64
+host=t8103
+devices=agx
+glibc=2.38
+
+# where it came from
+unit=35d68f9c42c4fe82
+binding=gemm=t8103 ln=t8103 rope=t8103 softmax=t8103 colscale=t8103 geglu=t8103 expneg=t8103 gelu=t8103 embed=c99 rope_gather=c99 bias=t8103 pool=c99 bilin=c99 decide=c99 decide_gpu=agx decide_auto=agx
+built=2026-12-05 22:52
+gcc=gcc (GCC) 16.1.1 20260430
+glslc=2026.4
+
+# sha256 of every file
+sha256 bfc4a1dd28d9b87d3700950434490f21461e5bbda385fae035e8731518d82c65  libmayaz.so
+sha256 6640c046fd26c31327c0f59c4f84bcd95f1b96b113edb7e77198804482f306d9  libmayaz_agx.so
+sha256 3859d4ed2ce4e76328744c3599a041aa9d1ed0ae4bc70aa56868fb8d9379a2fb  bench
