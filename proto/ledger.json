@@ -2707,14 +2707,14 @@
   },
   "dllm:mask/c99@linux-aarch64": {
    "status": "pass",
-   "hash": "145f95242cbb11ac",
+   "hash": "f6b7ed9fa6ef0e43",
    "cases": 12,
    "worst_excess": 0.0,
    "evidence": [
     "rand 12: M ∈ {1, 16, 48, 128}; N ∈ {1, 16, 48}; ld = ceil32(N); kb ~ ints(0, 3); qb ~ ints(0, 3) · tol abs 0, rel 0  [12 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-06 05:10",
+   "checked": "2026-12-06 09:48",
    "toolchain": "d26d86b18443"
   },
   "dllm:swiglu/c99@linux-aarch64": {
@@ -2978,18 +2978,21 @@
   },
   "dllm:generate/c99@linux-aarch64": {
    "status": "pass",
-   "hash": "5e6dd14718a8bc4e",
-   "cases": 9,
+   "hash": "e911f95e5dc57686",
+   "cases": 21,
    "worst_excess": -Infinity,
    "evidence": [
     "golden 8: generations.jsonl, 128 new tokens, steps 128, block 64, exact tokens; near-tie rule: conf_margin < 1e-4, logit_margin < 1e-3, at most 2 replays · tol abs 0, rel 0",
-    "golden-poisoned 1: prose-short (the oracle's closest tie), run step by step with the arena NaN before every step; near-tie rule: conf_margin < 1e-4, logit_margin < 1e-3, at most 2 replays · tol abs 0, rel 0"
+    "golden-poisoned 1: prose-short (the oracle's closest tie), run step by step with the arena NaN before every step; near-tie rule: conf_margin < 1e-4, logit_margin < 1e-3, at most 2 replays · tol abs 0, rel 0",
+    "golden-bd3lm 10: bd3lm/generations.jsonl with stop block (BD3LM weights, block 32, 128 new tokens, steps 128; 6 plain, 4 chat, two of which stop at <|im_end|>), exact tokens, the rest masked; near-tie rule: conf_margin < 1e-4, logit_margin < 1e-3, at most 2 replays · tol abs 0, rel 0",
+    "golden-bd3lm-nocache 1: chat-wrap (two blocks, the first after a mid-block prompt, then a stop) with kv_cache off: the same tokens as with the cache; near-tie rule: conf_margin < 1e-4, logit_margin < 1e-3, at most 2 replays · tol abs 0, rel 0",
+    "golden-bd3lm-poisoned 1: chat-short, run step by step with the arena NaN and the cache emptied before every step; near-tie rule: conf_margin < 1e-4, logit_margin < 1e-3, at most 2 replays · tol abs 0, rel 0"
    ],
    "fails": [],
-   "checked": "2026-12-06 06:30",
+   "checked": "2026-12-06 09:39",
    "toolchain": "d26d86b18443",
    "units": {
-    "linux-aarch64": "17106527eca1370e"
+    "linux-aarch64": "51fa2694f87430c1"
    }
   }
  },
@@ -4150,6 +4153,32 @@
    "package": "dllm",
    "only": [
     "denoise"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-06 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "51fa2694f87430c1",
+   "platform": "linux-aarch64",
+   "toolchain": "d26d86b18443"
+  },
+  {
+   "at": "2026-12-06 09:39:09",
+   "cmd": "check",
+   "package": "dllm",
+   "only": [
+    "generate"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-06 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "51fa2694f87430c1",
+   "platform": "linux-aarch64",
+   "toolchain": "d26d86b18443"
+  },
+  {
+   "at": "2026-12-06 09:48:00",
+   "cmd": "check",
+   "package": "dllm",
+   "only": [
+    "mask"
    ],
    "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-06 · no sampling seed (interactive)",
    "failed": 0,
