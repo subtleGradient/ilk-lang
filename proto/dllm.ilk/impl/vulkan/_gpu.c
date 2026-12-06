@@ -1,5 +1,7 @@
-/* dllm.ilk's GPU handle on the vulkan tier (declared in _gpu.h): open, close and poison. The weights go up in
-   64 MB pieces through one staging buffer, so opening never holds a second host copy of them. */
+/* dllm.ilk's GPU handle on the vulkan tier (declared in _gpu.h): open, close and poison. Each layer's matrices go
+   into a device buffer of their own (agx and metal need that to borrow the host panels a layer at a time; here it
+   keeps the tiers alike), up through one 64 MB staging buffer. The model's host panels stay as they are: this
+   tier's device memory is not host-visible. */
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
@@ -18,20 +20,31 @@ static int upload(dllm_gpu *G, vulkan_buf *st, const vulkan_buf *dst, size_t off
   return 0;
 }
 
-/* Asahi (the M1, where this tier also runs) does not reliably give a large freed allocation back within the process:
-   a 1.76 GB allocation right after closing a handle failed with VK_ERROR_OUT_OF_DEVICE_MEMORY for seconds, with 5 GB
-   available (2026-12-06). So a closed handle's three device buffers are kept for the process's next open, reused
-   when the sizes match and released otherwise (a lock: separate handles may live on separate threads). */
-#include <pthread.h>
-static vulkan_buf spare[3];
-static pthread_mutex_t spare_lock = PTHREAD_MUTEX_INITIALIZER;
-static int spare_take(vulkan_ctx *g, vulkan_buf *b, int i, size_t bytes) {
-  pthread_mutex_lock(&spare_lock);
-  const int hit = spare[i].buf && spare[i].size == bytes;
-  if (hit) { *b = spare[i]; memset(&spare[i], 0, sizeof spare[i]); }
-  else if (spare[i].buf) vulkan_release(g, &spare[i]);
-  pthread_mutex_unlock(&spare_lock);
-  return hit ? 0 : vulkan_alloc(g, b, bytes, VULKAN_DEVICE);
+/* Asahi (the M1, where this tier also runs) gives a freed buffer's memory back some time after vkFreeMemory, so an
+   open right after a close can find the memory still taken: try for up to 10 s */
+#include <time.h>
+static int alloc_wait(vulkan_ctx *g, vulkan_buf *b, size_t bytes) {
+  for (int i = 0; i < 100; i++) {
+    if (!vulkan_alloc(g, b, bytes, VULKAN_DEVICE)) return 0;
+    struct timespec ts = { 0, 100000000 };
+    nanosleep(&ts, NULL);
+  }
+  return -1;
+}
+
+/* layer l's packed floats, from its first matrix to past its last (_model.c packs them layer by layer) */
+static void layer_span(const dllm_model *m, long l, const float **s, size_t *n) {
+  const dllm_layer *Ly = &m->layer[l];
+  const size_t D = m->d, H = m->heads, KV = m->kv_heads, hd = m->head_dim, F = m->ff, NQKV = (H + 2 * KV) * hd;
+  const float *p[7] = { Ly->qn, Ly->kn, Ly->bqkv, Ly->wqkv, Ly->wo, Ly->wi, Ly->wmo };
+  const size_t sz[7] = { hd, hd, NQKV, D * NQKV, H * hd * D, D * 2 * F, F * D };
+  const float *lo = NULL, *hi = NULL;
+  for (int i = 0; i < 7; i++)
+    if (p[i]) {
+      if (!lo || p[i] < lo) lo = p[i];
+      if (!hi || p[i] + sz[i] > hi) hi = p[i] + sz[i];
+    }
+  *s = lo; *n = (size_t)(hi - lo);
 }
 
 static size_t up32(size_t n) { return (n + 31) & ~(size_t)31; }
@@ -56,13 +69,17 @@ dllm_gpu *dllm_gpu_open(dllm_model *m) {
   #undef TAKE
   G->a_floats = o;
   vulkan_buf st = { 0 };
-  if (!(G->k = vulkan_cmd_new(g)) || spare_take(g, &G->w, 0, m->packed_floats * 4) ||
-      spare_take(g, &G->e, 1, e_end * 4) || spare_take(g, &G->a, 2, G->a_floats * 4) ||
+  if (!(G->k = vulkan_cmd_new(g)) || alloc_wait(g, &G->e, e_end * 4) || alloc_wait(g, &G->a, G->a_floats * 4) ||
       vulkan_alloc(g, &G->io, 4 * (size_t)IO_N * Lp, VULKAN_STAGING) || vulkan_alloc(g, &st, STAGE, VULKAN_STAGING)) goto bad;
   uint64_t *ad = &G->A.x;                 /* offsets -> addresses */
   for (size_t i = 0; i < sizeof G->A / sizeof *ad; i++) ad[i] = G->a.addr + 4 * ad[i];
-  if (upload(G, &st, &G->w, 0, m->packed, m->packed_floats * 4) ||
-      upload(G, &st, &G->e, 4 * e_emb, m->emb, 4 * (size_t)V * D) ||
+  for (long l = 0; l < m->layers; l++) {  /* each layer's matrices in a buffer of their own */
+    const float *s; size_t n;
+    layer_span(m, l, &s, &n);
+    if (alloc_wait(g, &G->wl[l], 4 * n) || upload(G, &st, &G->wl[l], 0, s, 4 * n)) goto bad;
+    G->h0[l] = G->w0[l] = s; G->wn[l] = n;
+  }
+  if (upload(G, &st, &G->e, 4 * e_emb, m->emb, 4 * (size_t)V * D) ||
       upload(G, &st, &G->e, 4 * e_fn, m->final_norm, 4 * (size_t)D) ||
       upload(G, &st, &G->e, 4 * e_cos, m->rope_cos, 4 * (size_t)DLLM_MAXP * h2) ||
       upload(G, &st, &G->e, 4 * e_sin, m->rope_sin, 4 * (size_t)DLLM_MAXP * h2)) goto bad;
@@ -87,14 +104,8 @@ bad:
 
 void dllm_gpu_close(dllm_gpu *G) {
   if (!G) return;
-  vulkan_buf *b[3] = { &G->w, &G->e, &G->a };
-  pthread_mutex_lock(&spare_lock);
-  for (int i = 0; i < 3; i++) {
-    if (spare[i].buf) vulkan_release(G->g, &spare[i]);
-    spare[i] = *b[i];
-  }
-  pthread_mutex_unlock(&spare_lock);
-  vulkan_release(G->g, &G->io);
+  for (long l = 0; l < DLLM_MAXLAYERS; l++) vulkan_release(G->g, &G->wl[l]);
+  vulkan_release(G->g, &G->e); vulkan_release(G->g, &G->a); vulkan_release(G->g, &G->io);
   vulkan_cmd_free(G->k);
   free(G);
 }

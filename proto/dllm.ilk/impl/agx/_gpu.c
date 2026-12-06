@@ -1,29 +1,70 @@
-/* dllm.ilk's GPU handle on the agx tier (declared in _gpu.h): open, close and poison. Unified memory: the weights
-   are copied once into device-local, host-visible buffers. */
+/* dllm.ilk's GPU handle on the agx tier (declared in _gpu.h): open, close and poison.
+   Unified memory, and the M1 commits a buffer's memory when it is allocated, so a handle must not hold the host
+   panels and a device copy of them at once (1.76 GB twice, on a 16 GB machine). dllm_gpu_open borrows the model's
+   panels instead: layer by layer it allocates a device buffer, copies the layer in, points the model's layer
+   pointers at the copy (host-visible, so CPU calls on m keep working, reading the same values), and drops the host
+   pages. dllm_gpu_close copies each layer back and points m at it again. The extra memory at any moment is one
+   layer (63 MB for Qwen3-0.6B), plus the embedding's copy (0.62 GB) and the arena (0.17 GB).
+   The metal tier's _gpu.c is this file with metal's names. */
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
+#include <unistd.h>
+#include <sys/mman.h>
 #include "_gpu.h"
 
-/* Asahi does not reliably give a large freed allocation back within the process: on the M1 Air (2026-12-06) a
-   1.76 GB vkAllocateMemory right after closing a handle failed with VK_ERROR_OUT_OF_DEVICE_MEMORY for seconds and
-   across retries, with 5 GB available, while the same sizes allocated side by side succeed. So a closed handle's
-   three buffers are kept for the process's next open (agx is one call at a time per process: no lock), reused when
-   the sizes match, and released otherwise. */
-static agx_buf spare[3];
-static int spare_take(agx_ctx *g, agx_buf *b, int i, size_t bytes) {
-  if (spare[i].buf && spare[i].size == bytes) { *b = spare[i]; memset(&spare[i], 0, sizeof spare[i]); return 0; }
-  if (spare[i].buf) agx_release(g, &spare[i]);
-  if (!agx_alloc(g, b, bytes)) return 0;
-  agx_release(g, b);
-  return -1;
+static size_t up32(size_t n) { return (n + 31) & ~(size_t)31; }
+
+/* layer l's packed floats, from its first matrix to past its last (_model.c packs them layer by layer) */
+static void layer_span(const dllm_model *m, long l, const float **s, size_t *n) {
+  const dllm_layer *Ly = &m->layer[l];
+  const size_t D = m->d, H = m->heads, KV = m->kv_heads, hd = m->head_dim, F = m->ff, NQKV = (H + 2 * KV) * hd;
+  const float *p[7] = { Ly->qn, Ly->kn, Ly->bqkv, Ly->wqkv, Ly->wo, Ly->wi, Ly->wmo };
+  const size_t sz[7] = { hd, hd, NQKV, D * NQKV, H * hd * D, D * 2 * F, F * D };
+  const float *lo = NULL, *hi = NULL;
+  for (int i = 0; i < 7; i++)
+    if (p[i]) {
+      if (!lo || p[i] < lo) lo = p[i];
+      if (!hi || p[i] + sz[i] > hi) hi = p[i] + sz[i];
+    }
+  *s = lo; *n = (size_t)(hi - lo);
 }
 
-static size_t up32(size_t n) { return (n + 31) & ~(size_t)31; }
+/* point layer l's matrices from one copy of its span to another */
+static void rebase(dllm_layer *Ly, const float *from, const float *to) {
+  float **p[7] = { &Ly->qn, &Ly->kn, &Ly->bqkv, &Ly->wqkv, &Ly->wo, &Ly->wi, &Ly->wmo };
+  for (int i = 0; i < 7; i++) if (*p[i]) *p[i] = (float *)to + (*p[i] - from);
+}
+
+/* give the whole pages inside [s, s + n) back to the system (their contents are copied back at close) */
+static void drop(const float *s, size_t n) {
+  const uintptr_t pg = (uintptr_t)sysconf(_SC_PAGESIZE), a = ((uintptr_t)s + pg - 1) & ~(pg - 1),
+                  b = (uintptr_t)(s + n) & ~(pg - 1);
+#ifdef __APPLE__
+  if (b > a) madvise((void *)a, b - a, MADV_FREE);
+#else
+  if (b > a) madvise((void *)a, b - a, MADV_DONTNEED);
+#endif
+}
+
+/* Asahi gives a freed buffer's memory back some time after vkFreeMemory, so an open right after a close can find
+   the memory still taken: try for up to 10 s */
+static int alloc_wait(agx_ctx *g, agx_buf *b, size_t bytes) {
+  for (int i = 0; i < 100; i++) {
+    if (!agx_alloc(g, b, bytes)) return 0;
+    agx_release(g, b);
+    struct timespec ts = { 0, 100000000 };
+    nanosleep(&ts, NULL);
+  }
+  return -1;
+}
 
 dllm_gpu *dllm_gpu_open(dllm_model *m) {
   agx_ctx *g = m ? agx_default() : NULL;
   if (!g) return NULL;
+  const float *w = m->layer[0].wqkv;      /* one GPU handle per model: a second would borrow the first's copy */
+  if (w < m->packed || w >= m->packed + m->packed_floats) return NULL;
   dllm_gpu *G = calloc(1, sizeof *G);
   if (!G) return NULL;
   G->g = g; G->m = m; G->host_w = m->packed;
@@ -40,14 +81,10 @@ dllm_gpu *dllm_gpu_open(dllm_model *m) {
   TAKE(g, F * Lp); TAKE(hm, D * Lp); TAKE(pz, G->T * Lp); TAKE(pi, G->T * Lp); TAKE(ls, G->T * Lp); TAKE(io, IO_N * Lp);
   #undef TAKE
   G->a_floats = o;
-  if (spare_take(g, &G->w, 0, m->packed_floats * 4) || spare_take(g, &G->e, 1, e_end * 4) || spare_take(g, &G->a, 2, G->a_floats * 4)) {
-    dllm_gpu_close(G);
-    return NULL;
-  }
+  if (alloc_wait(g, &G->e, e_end * 4) || alloc_wait(g, &G->a, G->a_floats * 4)) goto bad;
   uint64_t *ad = &G->A.x;                 /* offsets -> addresses */
   for (size_t i = 0; i < sizeof G->A / sizeof *ad; i++) ad[i] = G->a.addr + 4 * ad[i];
   float *e = (float *)G->e.host;
-  memcpy(G->w.host, m->packed, m->packed_floats * 4);
   memcpy(e + e_emb, m->emb, 4 * (size_t)V * D);
   memcpy(e + e_fn, m->final_norm, 4 * (size_t)D);
   memcpy(e + e_cos, m->rope_cos, 4 * (size_t)DLLM_MAXP * h2);
@@ -61,16 +98,33 @@ dllm_gpu *dllm_gpu_open(dllm_model *m) {
   G->emb = G->e.addr + 4 * e_emb; G->fnorm = G->e.addr + 4 * e_fn;
   G->cos = G->e.addr + 4 * e_cos; G->sin = G->e.addr + 4 * e_sin;
   memset(G->a.host, 0, G->a_floats * 4);
+  for (long l = 0; l < m->layers; l++) {  /* borrow the panels, layer by layer */
+    const float *s; size_t n;
+    layer_span(m, l, &s, &n);
+    if (alloc_wait(g, &G->wl[l], 4 * n)) goto bad;
+    memcpy(G->wl[l].host, s, 4 * n);
+    G->h0[l] = s; G->wn[l] = n; G->w0[l] = (const float *)G->wl[l].host;
+    rebase(&m->layer[l], s, G->w0[l]);
+    drop(s, n);
+  }
   return G;
+bad:
+  dllm_gpu_close(G);
+  return NULL;
 }
 
 void dllm_gpu_close(dllm_gpu *G) {
   if (!G) return;
-  agx_buf *b[3] = { &G->w, &G->e, &G->a };
-  for (int i = 0; i < 3; i++) {
-    if (spare[i].buf) agx_release(G->g, &spare[i]);
-    spare[i] = *b[i];
+  dllm_model *m = (dllm_model *)G->m;
+  for (long l = 0; l < m->layers; l++) {  /* give the panels back, layer by layer */
+    if (!G->wl[l].buf) continue;
+    if (G->h0[l]) {
+      memcpy((float *)G->h0[l], G->wl[l].host, 4 * G->wn[l]);
+      rebase(&m->layer[l], G->w0[l], G->h0[l]);
+    }
+    agx_release(G->g, &G->wl[l]);
   }
+  agx_release(G->g, &G->e); agx_release(G->g, &G->a);
   free(G);
 }
 

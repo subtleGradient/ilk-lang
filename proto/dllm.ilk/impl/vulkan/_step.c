@@ -3,7 +3,7 @@
    tier's _step.c is this file with its own header. Barriers only between dependent stages. */
 #include "_gpu.h"
 
-#define W(ptr) (G->w.addr + 4 * (uint64_t)((const float *)(ptr) - G->host_w))
+#define W(ptr) dllm_w(G, l, (ptr))            /* layer l's weights, in their own buffer */
 #define F4(a, n) ((a) + 4 * (uint64_t)(n))
 
 void dllm_rec_encoder(dllm_gpu *G, dllm_cmd *k, uint64_t ids, long L, int masked) {

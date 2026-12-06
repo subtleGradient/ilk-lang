@@ -17,14 +17,21 @@ typedef struct { uint64_t x, a, qkv, vt, o, s, r, bm, cs, sn, gu, g, hm, pz, pi,
 /* the model on the GPU: the packed matrices (w, copied 1:1 from m->packed, so a pointer maps by its offset), the
    embedding, norms and rope tables (e), and the arena (a), whose io slots the host reads and writes in place */
 typedef struct dllm_gpu {
-  agx_ctx *g; agx_buf w, e, a;
+  agx_ctx *g; agx_buf wl[DLLM_MAXLAYERS], e, a;
   const dllm_model *m; const float *host_w;
+  const float *w0[DLLM_MAXLAYERS], *h0[DLLM_MAXLAYERS]; size_t wn[DLLM_MAXLAYERS];   /* layer l: wl[l] holds the
+                                          floats [h0, h0 + wn) of m->packed; w0 is the pointer wl[l].addr stands for */
   uint64_t emb, fnorm, cos, sin, norm[DLLM_MAXLAYERS][2];
   dllm_gpu_arena A; size_t a_floats; long T;
 } dllm_gpu;
 dllm_gpu *dllm_gpu_open(dllm_model *m);
 void dllm_gpu_close(dllm_gpu *G);
 void dllm_gpu_poison(dllm_gpu *G);
+
+/* a pointer into layer l's weights -> its GPU address */
+static inline uint64_t dllm_w(const dllm_gpu *G, long l, const void *p) {
+  return G->wl[l].addr + 4 * (uint64_t)((const float *)p - G->w0[l]);
+}
 
 /* the tier's command calls, by the names _step.c and the drivers use (agx aborts on a GPU error) */
 typedef agx_cmd dllm_cmd;
