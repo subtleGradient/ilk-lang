@@ -1,0 +1,21 @@
+{
+  "primary": "737d491064e6754e492eae5d61767adbda4a1e5376e2f20e05ca45328b280d8b",
+  "arithmetic": {
+    "mpfr": {
+      "path": "/nix/store/scd8wybixid48wgj4wmry0m8n2lckh3l-mpfr-4.2.2/lib/libmpfr.6.dylib",
+      "sha256": "abff983097080b6240c0b0fb40a61c1766f482e078515f9bebd7ed38e305f663",
+      "version": "4.2.2"
+    },
+    "gmp": {
+      "path": "/nix/store/lqvnlskh76m97xz81fz4mxh0ajcbhiqv-gmp-with-cxx-6.3.0/lib/libgmp.10.dylib",
+      "sha256": "f6d207ffcdb84699ed39866c9cad69de51aa7404f126cdd238445b9e6c51939a",
+      "version": "6.3.0"
+    }
+  },
+  "verifier_libraries": {
+    "/nix/store/lqvnlskh76m97xz81fz4mxh0ajcbhiqv-gmp-with-cxx-6.3.0/lib/libgmp.10.dylib": "f6d207ffcdb84699ed39866c9cad69de51aa7404f126cdd238445b9e6c51939a",
+    "/nix/store/scd8wybixid48wgj4wmry0m8n2lckh3l-mpfr-4.2.2/lib/libmpfr.6.dylib": "abff983097080b6240c0b0fb40a61c1766f482e078515f9bebd7ed38e305f663",
+    "/usr/lib/libSystem.B.dylib": null,
+    "/usr/lib/libc++.1.dylib": null
+  }
+}

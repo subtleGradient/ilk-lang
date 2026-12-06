@@ -1,0 +1,38 @@
+{
+  "primary": "1923120fb08ebdc9c7a17ec91ff8ef415a23fff98ed1394de35f8815300b4b34",
+  "arithmetic": {
+    "mpfr": {
+      "path": "/usr/lib/libmpfr.so.6.2.2",
+      "sha256": "90043d803c6c205aa842f3e79a54f7c6151ef98ea4964729915d2f9fc584ea25",
+      "version": "4.2.2"
+    },
+    "gmp": {
+      "path": "/usr/lib/libgmp.so.10.5.0",
+      "sha256": "0e263305fd34434c80b9af2ea34fc6131887418d8301e913b3220953dc9a6e49",
+      "version": "6.3.0"
+    }
+  },
+  "verifier_libraries": {
+    "/lib64/ld-linux-x86-64.so.2": "0460a979877b7d7c1524d800b38205b70a7b27b294f933f05cbc92a77890b3ff",
+    "/usr/lib/libc.so.6": "5884f2c5fdfcfca450fe536c1fba8c36d89d84fb0f851522078343b402bbccd9",
+    "/usr/lib/libgcc_s.so.1": "e618cb9c90c2eb3a1dad1cfea5b6c1eebcf2e799ad805976f4ae47bdd61c716a",
+    "/usr/lib/libgmp.so.10": "0e263305fd34434c80b9af2ea34fc6131887418d8301e913b3220953dc9a6e49",
+    "/usr/lib/libm.so.6": "05ce19136f2bbf9c588abc4a747d09c3adb9a5a1216de344f2609cca50f262e8",
+    "/usr/lib/libmpfr.so.6": "90043d803c6c205aa842f3e79a54f7c6151ef98ea4964729915d2f9fc584ea25",
+    "/usr/lib/libstdc++.so.6": "f5fc7380f2ae46fa4053a64be04e7b98109f1066a4bbfff3c37042488aa0be0e",
+    "/usr/lib64/ld-linux-x86-64.so.2": "0460a979877b7d7c1524d800b38205b70a7b27b294f933f05cbc92a77890b3ff"
+  }
+}
+	linux-vdso.so.1 (0x00007f0b7129c000)
+	libmpfr.so.6 => /usr/lib/libmpfr.so.6 (0x00007f0b711aa000)
+	libgmp.so.10 => /usr/lib/libgmp.so.10 (0x00007f0b71103000)
+	libstdc++.so.6 => /usr/lib/libstdc++.so.6 (0x00007f0b70e00000)
+	libm.so.6 => /usr/lib/libm.so.6 (0x00007f0b70cc9000)
+	libgcc_s.so.1 => /usr/lib/libgcc_s.so.1 (0x00007f0b710d6000)
+	libc.so.6 => /usr/lib/libc.so.6 (0x00007f0b70a00000)
+	/usr/lib64/ld-linux-x86-64.so.2 (0x00007f0b7129e000)
++ /usr/bin/g++ -std=c++17 -O2 -fPIC -fno-fast-math -fno-math-errno -ffp-contract=off -fno-tree-vectorize -march=x86-64 -mfpmath=sse -shared /home/tom/ilk-lanes/dbd-643c82f468b64be6bff1c5b38a0bd062/nuclear/cases/D-Bd-cal-v1/strict-forward/primary.cpp -lmpfr -lgmp -o primary.so
+90043d803c6c205aa842f3e79a54f7c6151ef98ea4964729915d2f9fc584ea25  /usr/lib/libmpfr.so
+0e263305fd34434c80b9af2ea34fc6131887418d8301e913b3220953dc9a6e49  /usr/lib/libgmp.so
+#define __GMP_CC "gcc"
+#define __GMP_CFLAGS "-march=x86-64 -mtune=generic -O2 -pipe -fno-plt -fexceptions         -Wp,-D_FORTIFY_SOURCE=3 -Wformat -Werror=format-security         -fstack-clash-protection -fcf-protection         -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -g -ffile-prefix-map=/build/gmp/src=/usr/src/debug/gmp -flto=auto"

@@ -1,0 +1,8 @@
+https://debuginfod.archlinux.org/buildid/103d3c6b4b5dff34909cefd903a88a0d6e3723c8/debuginfo
+debug SHA256 36259096d7260603738ac6e21bb714b03c09c885ea3e098d7ce6a21a97a122f9
+GNU C17 14.2.1 20250207 -march=x86-64 -mtune=generic -mno-omit-leaf-frame-pointer -g -O2 -fno-plt -fexceptions -fstack-clash-protection -fcf-protection=full -fno-omit-frame-pointer -flto -fPIC
+GNU GIMPLE 14.2.1 20250207 -march=x86-64 -mtune=generic -mno-omit-leaf-frame-pointer -g -g -O2 -O2 -fno-openmp -fno-openacc -fcf-protection=full -fPIC -fltrans
+00000000000b44d0  0000011f00000006 R_X86_64_GLOB_DAT      0000000000022010 mpfr_exp_3 + 0
+00000000000b49e8  0000004100000006 R_X86_64_GLOB_DAT      0000000000000000 __gmpn_mul_n + 0
+00000000000b4c20  0000011e00000006 R_X86_64_GLOB_DAT      000000000003bbe0 mpfr_exp_2 + 0
+00000000000b4f90  0000006c00000006 R_X86_64_GLOB_DAT      0000000000000000 __gmpn_sqrtrem + 0

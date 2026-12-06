@@ -1,0 +1,13 @@
+https://cache.nixos.org/log/25agz1nvzf3kzf97gs1n5qjqw59fni9s-gmp-with-cxx-6.3.0.drv
+unpacking source archive /nix/store/n1djrrflvxnwdd735304l23r2qdnjrm6-gmp-6.3.0.tar.bz2
+configure flags: --disable-static --prefix=/nix/store/lqvnlskh76m97xz81fz4mxh0ajcbhiqv-gmp-with-cxx-6.3.0 --bindir=/nix/store/lqvnlskh76m97xz81fz4mxh0ajcbhiqv-gmp-with-cxx-6.3.0/bin --sbindir=/nix/store/lqvnlskh76m97xz81fz4mxh0ajcbhiqv-gmp-with-cxx-6.3.0/sbin --includedir=/nix/store/6yynffqby3ldiks7rbaki0l6myxvnb1k-gmp-with-cxx-6.3.0-dev/include --mandir=/nix/store/lqvnlskh76m97xz81fz4mxh0ajcbhiqv-gmp-with-cxx-6.3.0/share/man --infodir=/nix/store/2mjhb95lgc602i3qm98zcsgsrg6x2r2z-gmp-with-cxx-6.3.0-info/share/info --docdir=/nix/store/lqvnlskh76m97xz81fz4mxh0ajcbhiqv-gmp-with-cxx-6.3.0/share/doc/gmp --libdir=/nix/store/lqvnlskh76m97xz81fz4mxh0ajcbhiqv-gmp-with-cxx-6.3.0/lib --libexecdir=/nix/store/lqvnlskh76m97xz81fz4mxh0ajcbhiqv-gmp-with-cxx-6.3.0/libexec --localedir=/nix/store/lqvnlskh76m97xz81fz4mxh0ajcbhiqv-gmp-with-cxx-6.3.0/share/locale --with-pic CFLAGS=-std=c99 --enable-cxx --disable-fat --build=arm64-apple-darwin CPPFLAGS=-fexceptions ABI=64
+using ABI="64"
+      CC="clang"
+      CFLAGS="-std=c99"
+      MPN_PATH=" arm64 generic"
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I.. -D__GMP_WITHIN_GMP -I.. -DOPERATION_mul -fexceptions -std=c99 -c mul.c  -fno-common -DPIC -o .libs/mul.o
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I.. -D__GMP_WITHIN_GMP -I.. -fexceptions -std=c99 -c mul.c  -fno-common -DPIC -o .libs/mul.o
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I.. -D__GMP_WITHIN_GMP -I.. -fexceptions -std=c99 -c sqrt.c  -fno-common -DPIC -o .libs/sqrt.o
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I.. -D__GMP_WITHIN_GMP -I.. -fexceptions -std=c99 -c mul.c  -fno-common -DPIC -o .libs/mul.o
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I.. -D__GMP_WITHIN_GMP -I.. -fexceptions -std=c99 -c sqrt.c  -fno-common -DPIC -o .libs/sqrt.o
+libtool: compile:  clang -DHAVE_CONFIG_H -I. -I.. -D__GMP_WITHIN_GMP -I.. -fexceptions -std=c99 -c mul.c  -fno-common -DPIC -o .libs/mul.o

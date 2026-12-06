@@ -1,0 +1,36 @@
+b876b8ebbd308fb5306a7b95a23cb70f49365b6a4cb9797abd2c19d058de4d8c  primary.disassembly
+    1340:	f2 0f 59 c0          	mulsd  %xmm0,%xmm0
+    13b6:	f2 0f 59 c4          	mulsd  %xmm4,%xmm0
+    144f:	e8 1c fc ff ff       	call   1070 <mpfr_exp@plt>
+    1460:	e8 0b fc ff ff       	call   1070 <mpfr_exp@plt>
+    149c:	f2 0f 59 c1          	mulsd  %xmm1,%xmm0
+    14a0:	f2 0f 58 44 24 10    	addsd  0x10(%rsp),%xmm0
+    14b2:	f2 0f 59 c3          	mulsd  %xmm3,%xmm0
+    14b6:	f2 0f 59 c1          	mulsd  %xmm1,%xmm0
+    14ba:	f2 0f 58 44 24 18    	addsd  0x18(%rsp),%xmm0
+    14ff:	f2 0f 58 c1          	addsd  %xmm1,%xmm0
+    1511:	f2 0f 58 c0          	addsd  %xmm0,%xmm0
+    1519:	f2 0f 59 d1          	mulsd  %xmm1,%xmm2
+    151d:	f2 0f 59 c2          	mulsd  %xmm2,%xmm0
+    1682:	f2 0f 59 c2          	mulsd  %xmm2,%xmm0
+    1689:	f2 0f 58 c1          	addsd  %xmm1,%xmm0
+    16e6:	f2 0f 59 d0          	mulsd  %xmm0,%xmm2
+    174e:	f2 0f 59 7c 24 08    	mulsd  0x8(%rsp),%xmm7
+    17a1:	f2 0f 59 fa          	mulsd  %xmm2,%xmm7
+    17c6:	f2 42 0f 59 04 28    	mulsd  (%rax,%r13,1),%xmm0
+    1859:	e8 12 f8 ff ff       	call   1070 <mpfr_exp@plt>
+    186e:	e8 fd f7 ff ff       	call   1070 <mpfr_exp@plt>
+    18bc:	f2 0f 59 c1          	mulsd  %xmm1,%xmm0
+    18c0:	f2 42 0f 59 8c 28 08 	mulsd  0x408(%rax,%r13,1),%xmm1
+    18ca:	f2 0f 58 44 24 18    	addsd  0x18(%rsp),%xmm0
+    18d4:	f2 0f 58 4c 24 10    	addsd  0x10(%rsp),%xmm1
+    1938:	f2 0f 58 84 c4 f8 00 	addsd  0xf8(%rsp,%rax,8),%xmm0
+    1941:	f2 0f 59 05 2f 17 00 	mulsd  0x172f(%rip),%xmm0        # 3078 <_fini+0xc2c>
+    1952:	f2 0f 59 c0          	mulsd  %xmm0,%xmm0
+    1981:	f2 42 0f 59 04 28    	mulsd  (%rax,%r13,1),%xmm0
+    1a09:	e8 62 f6 ff ff       	call   1070 <mpfr_exp@plt>
+    1a1e:	e8 4d f6 ff ff       	call   1070 <mpfr_exp@plt>
+    1a67:	f2 0f 59 c1          	mulsd  %xmm1,%xmm0
+    1a6b:	f2 0f 58 44 24 20    	addsd  0x20(%rsp),%xmm0
+    1a96:	f2 0f 58 05 b2 15 00 	addsd  0x15b2(%rip),%xmm0        # 3050 <_fini+0xc04>
+    1ac3:	f2 0f 59 c7          	mulsd  %xmm7,%xmm0
