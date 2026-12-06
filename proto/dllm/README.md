@@ -1,4 +1,4 @@
-# dllm: reference and golden data for `dllm.ilk` (Qwen3-0.6B MDLM)
+# dllm: reference and golden data for `dllm.ilk` (Qwen3-0.6B MDLM; Qwen2.5-Coder-0.5B MDLM in `golden/coder/`)
 
 This folder belongs to the dllm package. It is kept apart from Mayaz's `proto/ref`, `proto/golden` and
 `proto/mayaz_paths.py`, so nothing here resolves a Mayaz file and nothing of Mayaz's resolves a dllm file. The
@@ -67,6 +67,42 @@ of `,`, `1,`, ` the itself` or a repeated line. With the chat template the outpu
 right arithmetic for the README's word problem). Wrapping a completion in the template ("Continue this text ...")
 works: see the task's Evidence section.
 
+## Second weight set: Qwen2.5-Coder-0.5B-Instruct MDLM (`golden/coder/`)
+
+`/var/lib/shared-models/diffusion/dllm-hub/Qwen2.5-Coder-0.5B-Instruct-diffusion-mdlm-v0.1` runs through the same
+code as parameters (`spec.Cfg`, `spec.CODER`). Select it with `--model coder`, `DLLM_MODEL=coder`, or a
+`DLLM_MODEL_DIR` whose config.json says `a2d-qwen2`. Its golden data lives in `golden/coder/`. How it differs from
+Qwen3:
+
+| | Qwen3-0.6B MDLM | Qwen2.5-Coder-0.5B MDLM |
+| --- | --- | --- |
+| width, layers | 1024, 28 | 896, 24 |
+| heads (query/KV), head_dim | 16/8, 128 | 14/2, 64 (query head h reads KV head h // 7) |
+| q/k/v | per-head q/k RMSNorm, no biases | biases added after the projection, no q/k norm |
+| SwiGLU | 3072 | 4864 |
+| `<\|mask\|>` | 151669 | 151665 (own tokenizer.json) |
+| chat prompt | `...assistant\n<think>\n\n</think>\n\n` | `...assistant\n` (Qwen2.5 template, no think block) |
+| packed weights | 596,049,920 floats (2.38 GB) | 494,032,768 floats (1.98 GB), sha256 `2bdbf49de02c3dbd…` |
+
+The rest is the same: RMSNorm eps 1e-6, RoPE θ 1e6, vocabulary 151936, `<|im_end|>` 151645, `<|endoftext|>` 151643,
+and a tied head (`lm_head.weight` is byte-identical to the embedding). The modeling file is `modeling_qwen2.py`
+(A2DQwen2LMHeadModel), with the same padding-only bidirectional mask and the same `BlockMask = torch.Tensor`
+fallback as Qwen3's. Both READMEs use the system message "You are a helpful AI assistant.", although the Coder
+template's own default is "You are Qwen, ...".
+
+Export: `spec.py --model coder --export` writes the same layout as Qwen3's. There are no `attn.q_norm`/`attn.k_norm`
+tensors, and each layer has one fused `layers.N.attn.bqkv.bias` [896 q | 128 k | 128 v] after `attn.Wqkv.weight`. The
+index's `[config]` gains `model = "coder"`, `qk_norm = false` and `qkv_bias = true`. On gold the file sits in the
+model dir. `golden/coder/weights.sha256` pins it for the ilk evidence.
+
+The golden data has the same 8 rows as Qwen3's (same texts, re-tokenized, so chat-tail is L = 65), with logits,
+taps, 10 temperature-0 generations (README sampler, 128 new tokens, 128 steps, block 64) with traces, and one seeded
+sample. Six of the generations are plain code completion without a template: `code-python`, `code-c`, a function
+body from a signature and docstring (`fn-body-py`, `fn-body-js`), and the next lines of a file (`next-lines-py`,
+`next-lines-c`). Four are chat: the README's two prompts (`chat-bfs`, `chat-pytest`) and the template-wrapped
+`chat-fn-body-py` and `chat-next-lines-py`. `qwen3-code.jsonl` holds Qwen3 on the same 8 new code prompts. These
+are oracle-only samples for comparison, not golden items.
+
 ## Running
 
 ```sh
@@ -76,7 +112,13 @@ proto/.venv-ref/bin/python -I proto/dllm/ref/spec.py --packed --rows  # rows fro
 proto/.venv-ref/bin/python -I proto/dllm/ref/spec.py --time 128 512 # one denoising step
 proto/.venv-ref/bin/python -I proto/dllm/ref/spec.py --complete "PROMPT" [--chat]
 python3 proto/dllm/dllm_paths.py                                    # where everything resolves
+proto/.venv-ref/bin/python -I proto/dllm/ref/spec.py --model coder --packed --rows   # any of these for the Coder
 ```
+
+Building golden data (big host, float64 weights cached): `DLLM_MODEL_DIR=<dir> python -I proto/dllm/ref/golden.py
+[--model coder] rows gens seeded`. Generations can be split over processes or hosts with `gens --only id1,id2
+--part NAME [--stream]` and then joined with `merge`. `golden.py compare` writes Qwen3's samples on the Coder's code
+prompts.
 
 The independent check needs torch and transformers 4.57 in a separate venv. It was run on tosh:
 `uv venv -p 3.12 ~/dllm-oracle/.venv && uv pip install torch "transformers==4.57.*" numpy tokenizers safetensors
