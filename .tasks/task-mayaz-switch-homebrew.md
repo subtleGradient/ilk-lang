@@ -2,7 +2,7 @@
 id: task-mayaz-switch-homebrew
 level: low
 status: pending
-blocked_by: []
+blocked_by: ["task-needs-attention-2026-12-06"]
 ---
 
 # Investigate Mayaz on a launch-model Nintendo Switch

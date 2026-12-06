@@ -24,7 +24,10 @@ import onnxruntime as ort  # noqa: E402
 from mayaz.model.render import TextEncoder, collate, render_item  # noqa: E402
 from mayaz.runtime import softmax, temperature_for  # noqa: E402
 
-MODEL = Path("/var/lib/shared-models/decision/MayaZ-17M")
+sys.path.insert(0, str(PROTO))
+import mayaz_paths  # noqa: E402
+
+MODEL = mayaz_paths.model_dir()          # $MAYAZ_MODEL_DIR, then /var/lib/shared-models/decision/MayaZ-17M
 FIXTURES = PROTO / "refs" / "mayaz-src" / "tests" / "fixtures" / "items.jsonl"
 OUT = PROTO / "golden"
 

@@ -2,7 +2,7 @@
 id: task-mayaz-apple-silicon-ane-portability
 level: low
 status: pending
-blocked_by: []
+blocked_by: ["task-needs-attention-2026-12-06"]
 ---
 
 # Share Mayaz Neural Engine support across Apple Silicon

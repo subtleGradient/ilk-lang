@@ -66,17 +66,18 @@ Commands (check, bud and profile need the numpy venv):
   ilk.py cap     PKG                  static cage lint of every CPU-tier assembly cell (objdump; AArch64, x86-64)
   ilk.py bud     PKG                  measure every \\bud workload warm; compare with the budget
   ilk.py profile PKG ID...            a lens: time every bound cell inside real decisions (golden item ids)
-  ilk.py merge   PKG LEDGER           keep another machine's evidence: its records for its own platforms, its pins
+  ilk.py merge   PKG LEDGER           keep another machine's evidence: its records for its platforms, when newer
   ilk.py migrate PKG [--dry-run]      give bin/ folders published before platform.toml their manifest and readable name
 All commands take `--target T`. check, cap, bud and profile build into build/scratch/; only build writes bin/.
 
 Identity. A cell's PASS (ledger.json) holds for its hash: the column's signature, \\law, \\ev and \\cap, the cell's
 files, every file they include, the law helpers, and the build identity (architecture, flags, compilers); a device
 kernel adds its tier's runtime. A driver's end-to-end evidence (golden, pairs) holds for a unit on a platform: the
-package's sources (spec.ilk and impl/), the binding, the golden data, the harness and the build identity. `build`
+package's sources (spec.ilk and impl/, but not a tier's own docs that no source includes), the binding, the golden data, the harness and the build identity. `build`
 binds a column only to a cell that passed at its current hash, and refuses unless every driver's evidence is for
 the unit it is about to publish, on that platform.
 Exit codes: 0 ok, 1 a check failed or build refused, 2 usage or format error.
+Tests (stdlib only): python3 ilk/test_ilk.py
 """
 from __future__ import annotations
 
@@ -660,10 +661,16 @@ def coreml_graph(prog, tier) -> dict:
     builders = [f for f in T.support if f.suffix in GRAPH_EXT]
     if len(builders) != 1:
         die(f"impl/{tier}: a coreml tier holds one graph builder (_*.py), found {len(builders)}", 1)
-    golden = prog.root / "golden"
+    golden, w = prog.root / "golden", weights_file(prog)
     key = _sha(builders[0].read_bytes() + ver.encode() + (golden / "weights.toml").read_bytes()
-               + _ONCE.setdefault(golden / "weights.f32", _sha((golden / "weights.f32").read_bytes())).encode())[:16]
+               + weights_id(w).encode())[:16]
     out = prog.root / "build" / "graph" / tier / key
+    if w != (golden / "weights.f32").resolve():     # the builder reads GOLDEN/weights.f32: stage the weights in use
+        golden = prog.root / "build" / "graph" / tier / f"golden-{key}"
+        golden.mkdir(parents=True, exist_ok=True)
+        for name, src in (("weights.toml", prog.root / "golden" / "weights.toml"), ("weights.f32", w)):
+            (golden / name).unlink(missing_ok=True)
+            (golden / name).symlink_to(src)
     if not (out / "graph.txt").exists():
         shutil.rmtree(out, ignore_errors=True)
         r = subprocess.run([py, "-I", str(builders[0]), str(golden), str(out)], capture_output=True, text=True)
@@ -895,7 +902,7 @@ def write_build(prog, bind: dict, out: Path, profile: bool = False, devices: lis
                 '  return 0; }\n')
             _run(["gcc", "-O1", "-o", chk, out / t / "weightcheck.c", libs["device"][t], libs["cpu"], f"-Wl,-rpath,{out}"],
                  "weightcheck build")
-            _run([chk, prog.root / "golden" / "weights.f32", payload["weight.bin"]],
+            _run([chk, weights_file(prog), payload["weight.bin"]],
                  f"the {t} tier's weight file against coremltools' (weightcheck)")
         if T.backend == "metal":           # compile every kernel now, with the runtime's own options, to fail here
             chk = out / t / "metalcheck"
@@ -923,6 +930,33 @@ _ONCE: dict = {}
 
 def _sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
+
+
+def _paths(prog):
+    """The package's weights resolver (mayaz_paths.py beside golden/), if it has one."""
+    if not (prog.root / "mayaz_paths.py").exists():
+        return None
+    if str(prog.root) not in sys.path:
+        sys.path.insert(0, str(prog.root))
+    import mayaz_paths
+    return mayaz_paths
+
+
+def weights_file(prog) -> Path:
+    """The packed weights the checks run on: the package resolver's pick ($MAYAZ_WEIGHTS, $MAYAZ_DATA, golden/, ...)
+    or golden/weights.f32. A bad override is an error here, not a silent fall-back."""
+    mp = _paths(prog)
+    if mp is None:
+        return prog.root / "golden" / "weights.f32"
+    try:
+        return mp.weights_file()
+    except mp.WeightsNotFound as e:
+        die(str(e), 2)
+
+
+def weights_id(w: Path) -> str:
+    """The weights' identity for evidence: the sha256 of their bytes, so it follows the content, not the path."""
+    return _ONCE.setdefault(("weights", str(w), w.stat().st_size, w.stat().st_mtime_ns), _sha(w.read_bytes()))
 
 
 def closure(prog, files) -> list:
@@ -997,12 +1031,23 @@ def end_to_end(c: Column) -> bool:
     return any(e["kind"].startswith(("golden", "pairs")) for e in parse_ev(c.cell("ev") or ""))
 
 
+def unit_sources(prog) -> list:
+    """The files under impl/ a unit's identity holds: every file, except a tier's own docs (impl/<tier>/*.md, *.txt
+    not starting with _, which discover ignores) that no hashed file includes. A doc a source does include is an
+    input and stays. Files in subfolders are kept: no rule here says what reads them."""
+    every = sorted(p for p in (prog.path / "impl").rglob("*") if p.is_file())
+    docs = {f for f in every if f.suffix in DOC_EXT and not f.name.startswith("_") and f.parent.parent == prog.path / "impl"}
+    used = set(closure(prog, [f for f in every if f not in docs]))
+    return [f for f in every if f not in docs or f in used]
+
+
 def unit_hash(prog, bind: dict) -> str:
-    """What a driver's end-to-end evidence holds for: the package's sources (spec.ilk and every file under impl/;
-    not demo/ or bin/, which consume the library), the binding, the golden data, the harness that runs it, and the
-    build identity."""
+    """What a driver's end-to-end evidence holds for: the package's sources (spec.ilk and impl/ as unit_sources
+    reads it; not demo/ or bin/, which consume the library), the binding, the golden data, the harness that runs it,
+    and the build identity."""
     h = hashlib.sha256(build_identity())
-    for f in [prog.spec] + sorted(p for p in (prog.path / "impl").rglob("*") if p.is_file()):
+    h.update(b"unit 2\0")                     # the identity algorithm: 2 leaves a tier's unconsumed docs out
+    for f in [prog.spec] + unit_sources(prog):
         h.update(rel(prog, f).encode() + b"\0" + f.read_bytes() + b"\0")
     devs = device_tiers(prog)
     h.update(json.dumps({"bind": bind, "chain": cpu_chain(prog), "devices": devs}, sort_keys=True).encode())
@@ -1011,9 +1056,9 @@ def unit_hash(prog, bind: dict) -> str:
     for f in (HERE / "ilk.py", HERE.parent / "ref" / "spec.py", prog.root / "mayaz_ctypes.py", prog.root / "golden" / "items.jsonl"):
         if f.exists():
             h.update(f.name.encode() + b"\0" + f.read_bytes())
-    w = prog.root / "golden" / "weights.f32"
+    w = weights_file(prog)
     if w.exists():
-        h.update(_ONCE.setdefault(w, _sha(w.read_bytes())).encode())
+        h.update(weights_id(w).encode())
     return h.hexdigest()[:16]
 
 
@@ -1060,6 +1105,13 @@ def effective(prog, bind: dict) -> dict:
     return {c.name: bind.get(c.name) or candidates(prog, c)[0] for c in prog.columns if candidates(prog, c)}
 
 
+def stale_drivers(prog, led, bind: dict, unit: str) -> list:
+    """Bound drivers whose end-to-end evidence on this platform is not for this unit."""
+    plat = platform_name(prog)
+    return [c.name for c in prog.columns if c.name in bind and end_to_end(c)
+            and led["cells"].get(lkey(c, bind[c.name]), {}).get("units", {}).get(plat) != unit]
+
+
 def cmd_build(prog):
     """Publish this platform's checked build into the package: bin/<platform>/ holds the libraries, the native demo
     programs (demo/*.c, linked to them) and a PLATFORM file (what the folder needs, and where it came from)."""
@@ -1072,8 +1124,7 @@ def cmd_build(prog):
     refuse += [f"kernel {c.name}/{t} has not passed at its current hash" for t in shipped
                for c in kernels(prog, t) if not passed(prog, led, c, t)]
     unit = unit_hash(prog, bind)
-    stale = [c.name for c in prog.columns if c.name in bind and end_to_end(c)
-             and led["cells"].get(lkey(c, bind[c.name]), {}).get("units", {}).get(plat) != unit]
+    stale = stale_drivers(prog, led, bind, unit)
     if stale:
         tgt = f" --target {','.join(cpu_chain(prog))}" if TARGET else ""
         refuse.append(f"the end-to-end evidence of {', '.join(stale)} is not for this unit on {plat} (the sources, the "
@@ -1387,12 +1438,15 @@ ROUTING_WORDS = r"\bPLATFORM\b|platform\.toml|devices=|\bMAYAZ_GPU\b|\bMAYAZ_NPU
 def routing_lint(prog) -> list:
     """No consumer reads a platform manifest or names a library, a device driver or a handle call by itself: only
     the resolvers do, between a line holding `ROUTING RESOLVER` and one holding `END ROUTING RESOLVER`. Scans the
-    runner (bin/<NAME>), demo/ and the package's Python boundary beside it (<root>/*.py)."""
+    runner (bin/<NAME>), demo/, the package's Python boundary beside it (<root>/*.py) and the Python consumers in the
+    folders beside that (<root>/*/*.py: servers, checks, adapters), not ilk itself, references or vendored code."""
     kinds = handle_kinds(prog)
     words = [ROUTING_WORDS, rf"\blib{prog.name}_", *[rf"\bilk_{c}\b" for c, k in kinds.items() if k],
              *[rf"\b{prog.name}_{k}_(?:open|close|poison)\b" for k in set(kinds.values()) if k]]
     pat = re.compile("|".join(words))
-    files = [prog.path / "bin" / prog.name, *sorted((prog.path / "demo").glob("*")), *sorted(prog.root.glob("*.py"))]
+    skip = {"ilk", "ref", "refs", "third_party", "build", "notes"}   # the tool itself, references, vendored code
+    files = [prog.path / "bin" / prog.name, *sorted((prog.path / "demo").glob("*")), *sorted(prog.root.glob("*.py")),
+             *sorted(f for f in prog.root.glob("*/*.py") if f.parent.name not in skip and not f.parent.name.startswith("."))]
     errs = []
     for f in files:
         if not f.is_file() or f.suffix in DOC_EXT:
@@ -1825,7 +1879,7 @@ def golden_check(lib, prog, c, tier, ev):
     items = [json.loads(l) for l in (prog.root / "golden" / "items.jsonl").read_text().splitlines()]
     tol = ev["tol"]
     kind = handle_kinds(prog)[c.name]
-    m = mz.Model(lib, prog.root / "golden" / "weights.f32", symbol=f"ilk_{c.name}__{tier}",
+    m = mz.Model(lib, weights_file(prog), symbol=f"ilk_{c.name}__{tier}",
                  handle={"kind": kind, **handle_syms(prog, kind)} if kind else None)
     worst, fails, flips, maxerr = -math.inf, [], 0, 0.0
     poison = ev["kind"].startswith("golden-poisoned")
@@ -1934,7 +1988,7 @@ def cmd_profile(prog, ids):
     import mayaz_ctypes as mz
     names = [c.name for c in prog.columns if bind.get(c.name) in cpu_chain(prog)]
     items = {json.loads(l)["id"]: json.loads(l) for l in (prog.root / "golden" / "items.jsonl").read_text().splitlines()}
-    m = mz.Model(lib, prog.root / "golden" / "weights.f32", symbol="ilk_decide")
+    m = mz.Model(lib, weights_file(prog), symbol="ilk_decide")
     ns = (ctypes.c_double * len(names)).in_dll(lib, "ilk_prof_ns")
     calls = (ctypes.c_long * len(names)).in_dll(lib, "ilk_prof_calls")
     for ident in ids:
@@ -1960,24 +2014,46 @@ def cmd_profile(prog, ids):
 
 # ----------------------------------------------------------------------------------------------- merging evidence
 
+def _plat(k: str) -> str | None:
+    return k.rsplit("@", 1)[1].strip() if "@" in k else None
+
+
+def _newest(cells: dict, plat: str) -> str:
+    return max((v.get("checked", "") for k, v in cells.items() if _plat(k) == plat), default="")
+
+
 def cmd_merge(prog, other: str):
     """Bring another machine's evidence into this ledger: its records for platforms other than this host's (keys
     end in @<os>-<arch>), its toolchain pins, its bud measurements and its history. This host's records are never
-    replaced: each platform's evidence is its own, and only that platform's checker writes it."""
+    replaced: each platform's evidence is its own, and only that platform's checker writes it. A platform's records
+    come over only when theirs were checked more recently than ours (the newest `checked` time of each side): a
+    ledger that began as a copy of this one, or of a third machine's, still holds that copy's records, and they must
+    not return over fresher ones. Skipped platforms are reported. The rule trusts the machines' clocks."""
     led, oth = load_ledger(prog), json.loads(Path(other).read_text())
     here = os_arch()
-    theirs = {k.rsplit("@", 1)[1] for k in oth.get("cells", {}) if "@" in k} - {here}
-    for k in [k for k in led["cells"] if "@" in k and k.rsplit("@", 1)[1] in theirs]:
+    offered = {_plat(k) for k in oth.get("cells", {}) if "@" in k} - {here}
+    theirs, skipped = set(), {}
+    for p in offered:
+        ours_t, theirs_t = _newest(led["cells"], p), _newest(oth["cells"], p)
+        if theirs_t > ours_t:
+            theirs.add(p)
+        else:
+            skipped[p] = (theirs_t, ours_t)
+    for k in [k for k in led["cells"] if _plat(k) in theirs]:
         del led["cells"][k]                   # their platform's old records: replaced wholesale by theirs
-    took = {k: v for k, v in oth.get("cells", {}).items() if "@" in k and k.rsplit("@", 1)[1] in theirs}
+    took = {k: v for k, v in oth.get("cells", {}).items() if _plat(k) in theirs}
     led["cells"].update(took)
     led.setdefault("toolchains", {}).update(oth.get("toolchains", {}))
-    led.setdefault("bud", {}).update({k: v for k, v in oth.get("bud", {}).items() if "@" in k and not k.endswith("@" + here)})
+    bud = led.setdefault("bud", {})           # a measurement comes over when it is newer than ours
+    bud.update({k: v for k, v in oth.get("bud", {}).items() if _plat(k) not in (None, here)
+                and v.get("at", "") > bud.get(k, {}).get("at", "")})
     seen = {json.dumps(h, sort_keys=True) for h in led["history"]}
     led["history"] += [h for h in oth.get("history", []) if json.dumps(h, sort_keys=True) not in seen]
     led["history"].sort(key=lambda h: h.get("at", ""))
     save_ledger(prog, led)
     print(f"merged {len(took)} records for {', '.join(sorted(theirs)) or 'no other platform'}")
+    for p, (t, o) in sorted(skipped.items()):
+        print(f"skipped {p}: theirs checked {t or 'never'}, ours {o} (theirs is not newer: a copy, or already merged)")
     return 0
 
 

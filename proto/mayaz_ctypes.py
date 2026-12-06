@@ -3,7 +3,8 @@ engine as the folder's manifest routes them (the routing resolver below is the o
 platform folder is $MAYAZ_BIN when the runner (mayaz.ilk/bin/mayaz) started this process, otherwise the runner is
 asked which folder fits this machine.
 
-    m = Model()                                      # the cpu engine's library and golden/weights.f32
+    m = Model()                                      # the cpu engine's library and the weights (mayaz_paths: explicit
+                                                     # path, $MAYAZ_WEIGHTS, $MAYAZ_DATA/weights.f32, golden/weights.f32, ...)
     m = Model(engine="gpu")                          # any engine the folder routes; m.route says where it runs
     m.decide("choice", state, question, [(key, desc), ...])   -> {"choice", "probabilities", "confidence"}
     m.logits(item)                                   # a golden item (rendered ids) -> logits
@@ -25,19 +26,20 @@ from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-MODEL_DIR = Path("/var/lib/shared-models/decision/MayaZ-17M")
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+import mayaz_paths  # noqa: E402  the one search order for the weights and the model directory
+
+MODEL_DIR = mayaz_paths.model_dir()
 SO = ".dylib" if sys.platform == "darwin" else ".so"
 I32P = ctypes.POINTER(ctypes.c_int32)
 UPSTREAM = HERE / "refs" / "mayaz-src" / "src"
 
 
 def model_file(name):
-    """The model directory's tokenizer.json and temperatures.json, or the vendored, byte-identical copies when the
-    model directory isn't on this machine (refs/mayaz-src ships both)."""
-    if (MODEL_DIR / name).exists():
-        return MODEL_DIR / name
-    return {"tokenizer.json": UPSTREAM / "mayaz" / "assets" / "tokenizer.json",
-            "temperatures.json": HERE / "refs" / "mayaz-src" / "server" / "artifacts" / "temperatures-mayaz-17m.json"}[name]
+    """The model directory's tokenizer.json and temperatures.json ($MAYAZ_MODEL_DIR, then the shared models folder),
+    or the vendored, byte-identical copies when the model directory isn't on this machine (refs/mayaz-src ships both)."""
+    return mayaz_paths.model_file(name)
 
 
 # ---- ROUTING RESOLVER: the only code in this file that reads a platform folder's manifest or names an engine's
@@ -189,13 +191,36 @@ def _i32(a, name="array"):
 
 
 class Model:
-    def __init__(self, lib=None, weights=HERE / "golden" / "weights.f32", symbol=None, engine="cpu", handle=None,
-                 share=None):
-        """engine: any engine the platform folder routes ("cpu", "gpu", "auto", "npu", ...), reached through its
+    def __init__(self, lib=None, weights=None, symbol=None, engine="cpu", handle=None, share=None, adapter=None,
+                 _merged=None):
+        """weights: the packed weights file; None takes mayaz_paths' search order (self.weights is the one used).
+        engine: any engine the platform folder routes ("cpu", "gpu", "auto", "npu", ...), reached through its
         manifest; self.route says which tier, library and driver. Under the runner, an engine its self-tests did not
         admit here ($MAYAZ_ENGINES) is refused. symbol (with lib): a driver chosen by hand, such as one tier's cell
-        (ilk_decide_npu__ane), with `handle` its handle calls if it takes one. share: another Model whose handle this
-        one uses (refused unless it is the same kind)."""
+        (ilk_decide_npu__ane), with `handle` its handle calls if it takes one. share: another Model whose model and
+        handle this one uses (refused unless the handle is the same kind).
+        adapter: a mayaz-lora-v1 directory (adapters/lora.py). Its base sha256 must match `weights` (else
+        AdapterMismatch); the merged weights exist only in memory, and decide() uses the adapter's temperature.
+        Without an adapter the model is the unmodified base."""
+        if _merged:                             # the adapter's in-memory blob: a /proc/self/fd path, not resolvable
+            self.weights, self.weights_from = _merged, "adapter-merged"
+        else:
+            self.weights, self.weights_from = mayaz_paths.weights_source(weights)   # first: a bad path fails here
+        self.adapter = None
+        if adapter is not None:
+            sys.path.insert(0, str(HERE / "adapters"))
+            from lora import InMemoryFile, merged_blob
+            base, base_from = self.weights, self.weights_from
+            blob, self.adapter = merged_blob(Path(base), Path(adapter))
+            mem = InMemoryFile(blob)
+            del blob
+            try:
+                self.__init__(lib, None, symbol, engine, handle=handle, share=share, _merged=mem.path)
+            finally:
+                mem.close()                     # mayaz_open has read every byte; nothing stays on disk
+            self.weights, self.weights_from = base, base_from   # the base the adapter was checked against
+            self.adapter = json.loads((Path(adapter) / "adapter.json").read_text())
+            return
         if symbol is None:
             admitted = os.environ.get("MAYAZ_ENGINES")
             if admitted is not None and "MAYAZ_BIN" in os.environ and engine not in admitted.split():
@@ -213,9 +238,11 @@ class Model:
         if share is not None and (share.kind or "") != (self.kind or ""):
             raise ValueError(f"engine {self.route.engine} takes {'a ' + self.kind if self.kind else 'no'} handle; "
                              f"engine {share.route.engine}'s is {'a ' + share.kind if share.kind else 'none'}")
-        self.m = share.m if share is not None else self.lib.mayaz_open(str(weights).encode())
+        if share is not None:
+            self.weights, self.weights_from = share.weights, share.weights_from
+        self.m = share.m if share is not None else self.lib.mayaz_open(str(self.weights).encode())
         if not self.m:
-            raise RuntimeError(f"mayaz_open failed for {weights}")
+            raise RuntimeError(f"mayaz_open failed for {self.weights} ({self.weights_from}): not MayaZ-17M packed weights?")
         self.fn = getattr(self.lib, self.route.driver)
         self.fn.restype = ctypes.c_long
         if share is not None:
@@ -303,7 +330,8 @@ class Model:
                 return np.ones(1)
             r = render_item({**item, "options": [by[k] for k in sub]}, tok)
             z = self.logits_raw(r.input_ids, r.position_ids, r.segment_ids, r.q_start, r.q_end, r.opt_start, r.opt_end)
-            return _softmax(z.astype(np.float64), _temperature_for(self.temps, qtype, len(z)))
+            t = self.adapter["temperature"] if self.adapter else _temperature_for(self.temps, qtype, len(z))
+            return _softmax(z.astype(np.float64), t)
 
         keys = list(by)
         p = tournament(keys, score, direct_max=64)
