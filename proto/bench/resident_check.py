@@ -80,10 +80,13 @@ def incore(path):   # pages of the file in the page cache, via mincore through m
     libc.mincore(ctypes.c_void_p(ctypes.addressof(b)), ctypes.c_size_t(n), vec)
     r = sum(v & 1 for v in vec) / cnt; del b; mm.close(); os.close(fd); return r
 w = str(mayaz_paths.weights_file())
+page_cache = hasattr(os, "posix_fadvise")     # Linux: drop the file from the page cache for the cold run
+if not page_cache:
+    print("(no posix_fadvise here: preload cost measured with whatever the page cache holds)")
 for eng in engines:
-    for cache in ("cold", "warm", "warm"):
+    for cache in (("cold", "warm", "warm") if page_cache else ("any", "any")):
         if cache == "cold": drop(w)
-        frac = incore(w)
+        frac = incore(w) if page_cache else float("nan")
         r = R.Resident(eng, idle=None); pre = r.preload(); r.close()
         print(f"{eng:5} {cache} page cache ({frac:.0%} resident): open {pre['open_ms']:.1f} ms, first decision(s) {pre['first_call_ms']:.1f} ms")
 rss = []
