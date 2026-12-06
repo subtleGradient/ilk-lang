@@ -6,6 +6,8 @@
     bin/dllm complete --raw "TEXT"        plain completion: TEXT as it is, no template (see the README: it degenerates)
     bin/dllm complete - < prompt.txt      the prompt from stdin
     bin/dllm complete --golden [ID ...]   run the oracle's golden prompts and compare token for token
+    bin/dllm complete --model bd3lm "PROMPT"   Qwen3-0.6B BD3LM (block diffusion, finished blocks cached): block 32
+                                          by default; --golden compares with golden/bd3lm (no worker, no --watch)
 
 Flags: --max-new N (default 128) new positions, in blocks of --block B (64) filled left to right; --steps N (128)
 denoising steps in all (the README's: steps a multiple of the blocks, one token per step by default);
@@ -60,7 +62,11 @@ ap.add_argument("--ids", action="store_true")
 ap.add_argument("--no-stop", action="store_true")
 ap.add_argument("--no-worker", action="store_true")
 ap.add_argument("--golden", nargs="*", metavar="ID")
+ap.add_argument("--model", choices=("mdlm", "bd3lm"), default="mdlm",
+                help="mdlm (default) or bd3lm: the BD3LM weights (dllm_paths.bd3lm_weights_file), block 32")
 a = ap.parse_args()
+if a.model == "bd3lm" and "--block" not in sys.argv:
+    a.block = 32                                       # the BD3LM model card's block size
 if a.raw and a.chat:
     ap.error("--raw and --chat contradict each other")
 engine = a.engine or next((e for e in ("auto", "cpu") if e in usable), None)
@@ -85,8 +91,46 @@ class Local:
         return self.r.complete(req, on_step)
 
 
-worker = None if a.no_worker else resident.connect(engine)
-model = worker or Local()
+class BD3LM:
+    """--model bd3lm: the platform folder's C engine opened on the BD3LM weights. Their weights.toml sets
+    block_diffusion, so the generate driver runs the BD3LM schedule (physical blocks, K/V cache, stop after the block
+    holding <|im_end|>); this runs it whole and reports the forward steps it took."""
+
+    def __init__(self):
+        if engine == "oracle":
+            raise SystemExit("complete: --model bd3lm runs a C engine (the oracle is proto/dllm/ref/spec.py --bd3lm)")
+        import dllm_engine
+        self.e = dllm_engine.Native(engine, dllm_paths.bd3lm_weights_file())
+        if not self.e.has_generate or self.e.m.info("block_diffusion") != 1:
+            raise SystemExit("complete: no BD3LM schedule here: the published library predates it (ilk build) or the "
+                             "weights.toml lacks block_diffusion (re-export: spec.py --bd3lm "
+                             "--export), or the engine has no generate driver")
+
+    def complete(self, req, on_step=None):
+        import numpy as np
+        if req["temperature"] > 0 or on_step:
+            raise ValueError("--model bd3lm is temperature 0 and does not --watch yet")
+        p, n, steps, bs = req["prompt_ids"], req["max_new"], req["steps"], req["block"]
+        P, L = len(p), len(p) + n
+        nb = -(-n // bs)
+        spb, total, T0 = -(-steps // nb), 0, P
+        while T0 < L:                                   # the schedule's forward steps (_bd3lm.c dllm_bd3lm_steps)
+            cur = min(bs - T0 % bs, L - T0)
+            total, T0 = total + min(cur, spb), T0 + cur
+        x = np.array(list(p) + [_text.MASK_ID] * n, np.int32)
+        at = np.full(L, -1, np.int32)
+        t = time.perf_counter()
+        self.e.m.generate_canvas(x, P, steps, bs, 0, total, at)
+        dt = time.perf_counter() - t
+        gen = x[P:].tolist()
+        if req["stop"] and _text.MASK_ID in gen:        # stopped after the answer's block: the rest stayed masked
+            gen = gen[:gen.index(_text.MASK_ID)]
+        return {"gen_ids": gen, "steps": int(at.max()) + 1, "seconds": dt, "path": "generate (bd3lm)",
+                "label": self.e.label + ", BD3LM"}
+
+
+worker = None if a.no_worker or a.model == "bd3lm" else resident.connect(engine)
+model = worker or (BD3LM() if a.model == "bd3lm" else Local())
 via = " via worker" if worker else ""
 
 
@@ -153,7 +197,9 @@ def report(res, n_new):
 # ---------------------------------------------------------------- golden: the oracle's prompts, token for token
 
 if a.golden is not None:
-    rows = [json.loads(l) for l in (dllm_paths.GOLDEN / "generations.jsonl").read_text().splitlines()]
+    gpath = dllm_paths.BD3LM_GOLDEN if a.model == "bd3lm" else dllm_paths.GOLDEN
+    rows = [json.loads(l) for l in (gpath / "generations.jsonl").read_text().splitlines()]
+    rows = [r for r in rows if r.get("stop", "block") == "block"]     # bd3lm: not the README-stop record
     if a.golden:
         unknown = set(a.golden) - {r["id"] for r in rows}
         if unknown:
