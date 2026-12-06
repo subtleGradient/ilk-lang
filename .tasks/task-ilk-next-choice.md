@@ -1,7 +1,7 @@
 ---
 id: task-ilk-next-choice
 level: medium
-status: pending
+status: stale
 blocked_by: ["task-ilk-next-rubric", "task-ilk-next-scout-dhara", "task-ilk-next-scout-dllm", "task-ilk-next-scout-ddpm", "task-ilk-next-scout-malama", "task-ilk-next-scout-decision", "task-ilk-next-scout-small-completion", "task-ilk-next-decide"]
 ---
 
@@ -17,3 +17,6 @@ the package would expose.
 Done when every scout has filed its rubric row and evidence and the
 `task-ilk-next-decide` scorecard and recommendation are written. The decide
 task also adds the pick to the intent holder's needs-attention checklist.
+
+Stale (2026-12-06): the intent holder chose the dllm-hub Qwen MDLM family
+directly (`task-dllm`), so this scouting step is superseded.

@@ -1,7 +1,7 @@
 ---
 id: task-ilk-next-decide
 level: low
-status: pending
+status: stale
 blocked_by: ["task-ilk-next-scout-dhara", "task-ilk-next-scout-dllm", "task-ilk-next-scout-ddpm", "task-ilk-next-scout-malama", "task-ilk-next-scout-decision", "task-ilk-next-scout-small-completion"]
 ---
 
@@ -26,3 +26,6 @@ and leave `@intent` for the user's own words.
 
 Done when the scorecard and recommendation are committed, the user's pick
 is recorded here, and the new package's high task exists.
+
+Stale (2026-12-06): the intent holder chose the dllm-hub Qwen MDLM family
+directly (`task-dllm`), so this scouting step is superseded.
