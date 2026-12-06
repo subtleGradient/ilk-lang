@@ -1,7 +1,7 @@
 ---
 id: task-nuclear-measurement-inference
 level: low
-status: pending
+status: in-progress
 blocked_by: ["task-nuclear-pilot-nucleus"]
 ---
 

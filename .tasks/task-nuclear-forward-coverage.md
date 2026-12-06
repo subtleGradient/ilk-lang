@@ -1,7 +1,7 @@
 ---
 id: task-nuclear-forward-coverage
 level: low
-status: pending
+status: in-progress
 blocked_by: ["task-nuclear-pilot-nucleus", "task-nuclear-worker-pool"]
 ---
 
