@@ -7,10 +7,10 @@ blocked_by: []
 
 # Add a Mayaz path for the M4 Neural Engine
 
-The [`ane` tier](../proto/mayaz.ilk/impl/ane/README.md) is empty. On `cake`,
-start with Core ML and a conversion of the existing Mayaz model. Check
-supported operators, shapes, precision, and CPU fallback before committing to
-how much of the graph to place on the Neural Engine.
+The [`ane` tier](../proto/mayaz.ilk/impl/ane/README.md) provides a selectable
+Core ML path for Mayaz on `cake`. The implementation and its published M4
+build have been merged into `master`; the temporary `mayaz-ane` branch and
+worktree have been removed.
 
 Done when a selectable Mayaz path uses the Neural Engine in a live run,
 verified with Core ML runtime profiling or equivalent device evidence, and
