@@ -1,0 +1,26 @@
+// maskcols: the vulkan tier (plain fp32, no subgroup operations: the agx tier runs the same source). The contract is in
+// ../../spec.ilk; the dispatch grid is in maskcols.c. The push constants `pc` are generated from the signature.
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#include "ilk_maskcols.glsl"
+#include "_prelude.glsl"
+layout(local_size_x = 64, local_size_y = 1, local_size_z = 1) in;
+// one workgroup: [lo, hi) in windows of 64, each window's masked positions placed by a prefix count
+
+shared int fl[64];
+
+void main() {
+  const int t = int(gl_LocalInvocationID.x);
+  int base = 0;
+  for (int p0 = pc.lo; p0 < pc.hi; p0 += 64) {
+    const int p = p0 + t, f = p < pc.hi && pc.x.v[p] == pc.mask ? 1 : 0;
+    fl[t] = f;
+    barrier();
+    int pre = 0, tot = 0;
+    for (int i = 0; i < 64; i++) { pre += i < t ? fl[i] : 0; tot += fl[i]; }
+    if (f != 0) pc.cols.v[base + pre] = p;
+    barrier();
+    base += tot;
+  }
+  for (int j = base + t; j < pc.hi - pc.lo; j += 64) pc.cols.v[j] = -1;
+}

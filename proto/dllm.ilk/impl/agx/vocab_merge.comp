@@ -1,0 +1,28 @@
+// vocab_merge: the agx tier (the vulkan tier's kernel, unchanged: plain fp32, no subgroup operations). The contract is in
+// ../../spec.ilk; the dispatch grid is in vocab_merge.c. The push constants `pc` are generated from the signature.
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#include "ilk_vocab_merge.glsl"
+#include "_prelude.glsl"
+layout(local_size_x = 64, local_size_y = 1, local_size_z = 1) in;
+// one invocation per column, the chunks in order: the first chunk with the best logit gives the id; then
+// Σ exp(pz - best) · exp(ls), compensated (Kahan), in chunk order
+
+void main() {
+  const int c = int(gl_GlobalInvocationID.x);
+  if (c >= pc.n) return;
+  float mx = pc.pz.v[c];
+  int best = 0;
+  for (int t = 1; t < pc.T; t++) { const float z = pc.pz.v[t * pc.ld + c]; if (z > mx) { mx = z; best = t; } }
+  float s = 0.0, comp = 0.0;
+  for (int t = 0; t < pc.T; t++) {
+    const float e = exp_neg(pc.pz.v[t * pc.ld + c] - mx) / exp_neg(-pc.ls.v[t * pc.ld + c]);
+    const float y = e - comp, u = s + y;
+    comp = (u - s) - y;
+    s = u;
+  }
+  pc.top.v[c] = pc.pi.v[best * pc.ld + c];
+  pc.zl.v[c] = mx;
+  pc.lse.v[c] = mx + log(s);
+  pc.conf.v[c] = 1.0 / s;
+}

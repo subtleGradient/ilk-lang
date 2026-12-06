@@ -1,0 +1,14 @@
+// embed: the agx tier (the vulkan tier's kernel, unchanged: plain fp32, no subgroup operations). The contract is in
+// ../../spec.ilk; the dispatch grid is in embed.c. The push constants `pc` are generated from the signature.
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#include "ilk_embed.glsl"
+#include "_prelude.glsl"
+layout(local_size_x = 64, local_size_y = 1, local_size_z = 1) in;
+// one feature row of x per workgroup row; padding columns (L .. ld) are zero
+
+void main() {
+  const int l = int(gl_GlobalInvocationID.x), d = int(gl_GlobalInvocationID.y);
+  if (l >= pc.ld) return;
+  pc.x.v[d * pc.ld + l] = l < pc.L ? pc.E.v[pc.ids.v[l] * pc.D + d] : 0.0;
+}

@@ -73,7 +73,41 @@ def law_helpers(np) -> dict:
         m = z.max(0)
         return m + np.log(np.exp(z - m).sum(0))
 
-    return dict(rms0=rms0, qknorm_rows=qknorm_rows, silu=silu, lse0=lse0)
+    def vchunks(E, h, D, V, n, C):
+        """vocab_part: per chunk of C ids and column, (best logit, its lowest id, log Σ exp(z - best)), each [T, n]"""
+        z = E[:V, :D] @ h[:D, :n]
+        T = (V + C - 1) // C
+        pz, pi, ls = np.empty((T, n)), np.empty((T, n)), np.empty((T, n))
+        for t in range(T):
+            c = z[t * C:min(V, t * C + C)]
+            pz[t], pi[t] = c.max(0), t * C + np.argmax(c, 0)
+            ls[t] = np.log(np.exp(c - c.max(0)).sum(0))
+        return pz, pi, ls
+
+    def vmerge(pz, pi, ls, T, n):
+        """vocab_merge: (top, conf, zl, lse) [n] from the chunk partials"""
+        pz, ls = pz[:T, :n], ls[:T, :n]
+        m = pz.max(0)
+        first = np.argmax(pz, 0)
+        s = np.exp(pz - m + ls).sum(0)
+        return pi[first, np.arange(n)], 1.0 / s, m, m + np.log(s)
+
+    def maskcols0(x, lo, hi, mask):
+        out = np.full(hi - lo, -1, np.int64)
+        p = lo + np.flatnonzero(x[lo:hi] == mask)
+        out[:len(p)] = p
+        return out
+
+    def commit0(x, at, cols, top, conf, n, k, step):
+        """the min(k, n) most confident (ties: lower j first) written in that order"""
+        x, at = x.copy(), at.copy()
+        order = sorted(range(n), key=lambda j: (-conf[j], j))
+        for j in order[:min(k, n)]:
+            x[int(cols[j])], at[int(cols[j])] = top[j], step
+        return x, at
+
+    return dict(rms0=rms0, qknorm_rows=qknorm_rows, silu=silu, lse0=lse0, vchunks=vchunks, vmerge=vmerge,
+                maskcols0=maskcols0, commit0=commit0)
 
 
 def law_sources() -> list:
@@ -96,10 +130,14 @@ def _jsonl(p: Path) -> list:
     return [json.loads(l) for l in p.read_text().splitlines() if l.strip()]
 
 
-def _model(lib, symbol, weights):
+def _model(lib, symbol, weights, handle=None):
+    """the binding on the cell `symbol`; a GPU driver (ilk_denoise_gpu__agx) takes its handle calls (`handle`, from
+    the checker; derived from the symbol when timing)"""
     col = "generate" if "generate" in symbol else "denoise"
-    kw = {col: symbol}
-    return col, _ctypes().Model(lib, weights, **kw)
+    kind = re.match(r"ilk_(?:denoise|generate)_(\w+?)__", symbol)
+    if handle is None and kind:
+        handle = {k: f"dllm_{kind.group(1)}_{k}" for k in ("open", "close", "poison")}
+    return col, _ctypes().Model(lib, weights, handle=handle, **{col: symbol})
 
 
 def _named(items, line):
@@ -252,7 +290,7 @@ def _golden_generate(m, ev, np):
 
 def golden(lib, symbol, handle, ev, weights) -> dict:
     import numpy as np
-    col, m = _model(lib, symbol, weights)
+    col, m = _model(lib, symbol, weights, handle)
     try:
         return (_golden_generate if col == "generate" else _golden_denoise)(m, ev, np)
     finally:
@@ -273,7 +311,10 @@ def workload(lib, symbol, ident, weights):
         gm = m
         if col != "generate":                   # one handle at a time: 1.8 GB each
             m.close()
-            gm = _ctypes().Model(lib, weights)
+            try:                                # the same tier's generate (a GPU tier's with its handle)
+                _, gm = _model(lib, symbol.replace("denoise", "generate"), weights)
+            except AttributeError:
+                _, gm = _model(lib, "ilk_generate", weights)
         return (f"{n}-token generation from {g['id']} ({n} steps, block 64)",
                 lambda: gm.generate(g["prompt_ids"], n, n, 64), gm.close)
     if ident.startswith("L") and ident[1:].isdigit():
