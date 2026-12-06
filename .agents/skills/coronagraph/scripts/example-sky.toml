@@ -1,0 +1,71 @@
+# Illustrative placements for darkness.py.
+category = "assembly language syntaxes (example fixture for darkness.py; illustrative placements, not a real run)"
+
+[[slices]]
+id = "S1"
+razor = "medium"
+heads = "text"
+tails = "not text"
+
+[[slices]]
+id = "S2"
+razor = "order"
+heads = "one linear sequence"
+tails = "parallel lanes, tree, or graph"
+
+[[slices]]
+id = "S3"
+razor = "granule"
+heads = "one instruction per unit"
+tails = "many or fractional per unit"
+
+[[slices]]
+id = "S4"
+razor = "vocabulary"
+heads = "mnemonic words"
+tails = "symbols, glyphs, or numbers"
+
+[[slices]]
+id = "S5"
+razor = "grammar"
+heads = "its own grammar"
+tails = "hosted in another language"
+
+[[slices]]
+id = "S6"
+razor = "effects"
+heads = "implicit"
+tails = "shown"
+
+[[slices]]
+id = "S7"
+razor = "time"
+heads = "hidden"
+tails = "explicit schedule"
+
+[[slices]]
+id = "S8"
+razor = "author"
+heads = "typed by a person"
+tails = "emitted by a program"
+
+[stars]
+"NASM (Intel)"    = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H" }
+"GAS (AT&T)"      = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H" }
+"objdump listing" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "T" }
+"ARM UAL"         = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H" }
+"Go Plan 9"       = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H" }
+"WAT (folded)"    = { S1 = "H", S2 = "T", S3 = "T", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H" }
+"eBPF pseudo-C"   = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "T" }
+"Hexagon packets" = { S1 = "H", S2 = "H", S3 = "T", S4 = "T", S5 = "H", S6 = "H", S7 = "T", S8 = "H" }
+"xbyak builder"   = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "T", S6 = "H", S7 = "H", S8 = "H" }
+"Lisp (inst ...)" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "T", S6 = "H", S7 = "H", S8 = "H" }
+"raw hex"         = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "T" }
+"HLA"             = { S1 = "H", S2 = "T", S3 = "T", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H" }
+"glyph-golfed (glare)" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H" }
+
+[glimpses]
+"example: Register tablature"           = { S1 = "H", S2 = "T", S3 = "T", S4 = "T", S5 = "H", S6 = "T", S7 = "T", S8 = "H" }
+"example: Effect-ledger lines"          = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "H" }
+"example: Call-and-response spoken asm" = { S1 = "T", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "?", S7 = "T", S8 = "H" }
+"example: Emoji opcodes"                = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H" }
