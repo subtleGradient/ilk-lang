@@ -59,8 +59,11 @@ def env_identity():
         paths = {s.split(maxsplit=5)[5] for s in Path("/proc/self/maps").read_text().splitlines()
                  if len(s.split(maxsplit=5)) == 6 and s.split(maxsplit=5)[5].startswith("/")}
     # Use basenames + content hashes; lane paths legitimately differ.
-    libraries = sorted((Path(p).name, digest_file(p) if Path(p).is_file() else None)
-                       for p in paths if ".so" in p or ".dylib" in p or ".framework/" in p)
+    # Darwin can report two images with the same basename, only one readable
+    # outside the dyld shared cache. Retain null in the data, not the sort key.
+    libraries = sorted(((Path(p).name, digest_file(p) if Path(p).is_file() else None)
+                        for p in paths if ".so" in p or ".dylib" in p or ".framework/" in p),
+                       key=lambda row: (row[0], row[1] or ""))
     return dict(os=platform.platform(), machine=platform.machine(), python=digest_file(sys.executable),
                 numpy=numpy.__version__, scipy=scipy.__version__, tools=tools, libraries=libraries,
                 extraction_diff=extract()[2], mpfr=mpfr)
