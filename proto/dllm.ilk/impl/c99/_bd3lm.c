@@ -22,61 +22,156 @@ static inline float *vcache(dllm_model *m, long l) { return kcache(m, l) + (size
    from lo on, even in their own physical block) */
 static inline int32_t stair(long i, long bs, long lo) { return (int32_t)(2 * (i / bs) + (i >= lo)); }
 
+/* One encode on the handle's threads, cut by the sizes alone like denoise (gemm by 128 output features, heads and
+   attention by head, column-wise cells by 32 columns, the head by DLLM_SLICES vocabulary slices merged in order),
+   so the bits do not depend on the thread count. */
+enum { BD_GJ = 128, BD_GC = 32 };
+
+typedef struct {
+  dllm_model *m;
+  const dllm_layer *W;
+  float *x, *a, *q, *k, *v, *kt, *o, *s, *rr, *cs, *sn, *gu, *g, *hm, *bm, *kc, *vc;
+  int32_t *t1; float *c1, *z1, *l1;
+  const float *norm;
+  long c, J, Lp, Lq, big, n, ldh, vs;
+  float *C; const float *Z0, *P, *Q; long GJ, GK, qb;
+} bd_job;
+
+static long bd_min(long a, long b) { return a < b ? a : b; }
+
+static void bd_t_gemm(void *p, long i, int tid)
+{
+  (void)tid;
+  bd_job *j = p;
+  const long j0 = i * BD_GJ, nj = bd_min(BD_GJ, j->GJ - j0);
+  ilk_gemm(j->C + j0 * j->Lp, j->Z0 ? j->Z0 + j0 * j->Lp : NULL, j->P, j->Q + (j0 / 32) * j->qb, j->Lq, nj, j->GK,
+           j->Lp, j->Lp, j->Lp, 32, 32, j->qb);
+}
+
+static void bd_gemm(bd_job *j, float *C, const float *Z0, const float *P, const float *Q, long J, long K)
+{
+  j->C = C; j->Z0 = Z0; j->P = P; j->Q = Q; j->GJ = J; j->GK = K; j->qb = 32 * K;
+  dllm_par(j->m, (J + BD_GJ - 1) / BD_GJ, bd_t_gemm, j);
+}
+
+static void bd_t_rmsnorm(void *p, long i, int tid)
+{
+  (void)tid;
+  bd_job *j = p;
+  const long c0 = i * BD_GC;
+  ilk_rmsnorm(j->a + c0, j->x + c0, j->norm, j->m->d, bd_min(BD_GC, j->Lq - c0), j->Lp);
+}
+
+static void bd_rmsnorm(bd_job *j, const float *w)
+{
+  j->norm = w;
+  dllm_par(j->m, (j->Lq + BD_GC - 1) / BD_GC, bd_t_rmsnorm, j);
+}
+
+/* [bias], [q/k norm] and the turn per q and k head; then the new rows' K into the cache (k head by k head, through
+   kt) and V into the token-major cache, in blocks of 128 features */
+static void bd_heads(void *p, long i, int tid)
+{
+  (void)tid;
+  bd_job *j = p;
+  dllm_model *m = j->m;
+  const long H = m->heads, KV = m->kv_heads, hd = m->head_dim, Lp = j->Lp, Lq = j->Lq, NK = KV * hd;
+  if (i < H + KV) {
+    float *xh = i < H ? j->q + i * hd * Lp : j->k + (i - H) * hd * Lp;
+    if (j->W->bqkv) ilk_addbias(xh, j->W->bqkv + i * hd, hd, Lq, Lp);
+    if (j->W->qn) ilk_qknorm(xh, i < H ? j->W->qn : j->W->kn, 1, hd, Lq, Lp);
+    ilk_rope_heads(xh, j->cs, j->sn, 1, hd, Lq, Lp);
+    if (i >= H) {                           /* k head -> [Lq][hd] -> cache rows (i - H) hd .. +hd, columns c .. */
+      const long r0 = (i - H) * hd;
+      ilk_transpose(j->kt + r0, xh, hd, Lq, Lp, NK);
+      ilk_transpose(j->kc + r0 * DLLM_MAXC + j->c, j->kt + r0, Lq, hd, NK, DLLM_MAXC);
+    }
+  } else {
+    const long r0 = (i - H - KV) * 128;
+    if (j->W->bqkv) ilk_addbias(j->v + r0 * Lp, j->W->bqkv + (H + KV) * hd + r0, bd_min(128, NK - r0), Lq, Lp);
+    ilk_transpose(j->vc + j->c * NK + r0, j->v + r0 * Lp, bd_min(128, NK - r0), Lq, Lp, NK);
+  }
+}
+
+static void bd_attn(void *p, long h, int tid)
+{
+  bd_job *j = p;
+  dllm_model *m = j->m;
+  const long hd = m->head_dim, Lp = j->Lp, Lq = j->Lq, J = j->J, kvh = h / (m->heads / m->kv_heads);
+  const long NK = m->kv_heads * hd;
+  float *s = j->s + (size_t)tid * j->big * j->big, *rr = j->rr + tid * j->big;
+  ilk_gemm(s, j->bm, j->q + h * hd * Lp, j->kc + kvh * hd * DLLM_MAXC, Lq, J, hd, Lp, Lp, Lp, DLLM_MAXC, 32, 32);
+  ilk_softmax(s, rr, J, Lq, Lp);
+  ilk_gemm(j->o + h * hd * Lp, NULL, s, j->vc + kvh * hd, Lq, hd, J, Lp, Lp, Lp, NK, 32, 32);
+  ilk_colscale(j->o + h * hd * Lp, rr, hd, Lq, Lp);
+}
+
+static void bd_swiglu(void *p, long i, int tid)
+{
+  (void)tid;
+  bd_job *j = p;
+  const long c0 = i * BD_GC;
+  ilk_swiglu(j->g + c0, j->gu + c0, j->m->ff, bd_min(BD_GC, j->Lq - c0), j->Lp);
+}
+
+static void bd_head(void *p, long k, int tid)
+{
+  (void)tid;
+  bd_job *j = p;
+  dllm_model *m = j->m;
+  const long v0 = k * j->vs, nv = bd_min(j->vs, m->vocab - v0);
+  if (nv <= 0) return;
+  ilk_vocab_top1(j->t1 + k * j->big, j->c1 + k * j->big, j->z1 + k * j->big, j->l1 + k * j->big, j->hm,
+                 m->emb + v0 * m->d, m->d, nv, j->n, j->ldh);
+}
+
 /* Encode canvas rows [c, c + n) (ids is the whole canvas) reading the cached rows [0, c), and write their K/V into
-   cache rows [c, c + Lq) (Lq covers the key padding up to ceil16(c + n)). Leaves the final-normed hidden states of
-   the new rows in the arena's a [D][Lp] when head is set. Returns Lp. */
-static long encode(dllm_model *m, const int32_t *ids, long c, long n, long bs, long lo, int head)
+   cache rows [c, c + Lq) (Lq covers the key padding up to ceil16(c + n)). With head, leaves the final-normed hidden
+   states of the new rows in j->a [D][Lp]. The job keeps the arena pointers for the caller's head. */
+static void encode(dllm_model *m, bd_job *j, const int32_t *ids, long c, long n, long bs, long lo, int head)
 {
   const long D = m->d, H = m->heads, KV = m->kv_heads, hd = m->head_dim, F = m->ff, V = m->vocab;
-  const long NQ = H * hd, NK = KV * hd, rep = H / KV;
+  const long NQ = H * hd, NK = KV * hd;
   const long J = (c + n + 15) & ~15L;                    /* keys: cached + new, padded to 16 */
   const long Lq = (J - c + 15) & ~15L, Lp = (Lq + 31) & ~31L;
   const long big = ((J > Lq ? J : Lq) + 31) & ~31L;      /* the arena layout must hold s and bm [J][Lp] */
   const dllm_arena A = dllm_layout(m, big);
   float *w = m->ws;
-  float *x = w + A.x, *a = w + A.a, *q = w + A.qkv, *k = q + NQ * Lp, *v = k + NK * Lp, *kt = w + A.vt;
-  float *o = w + A.o, *s = w + A.s, *bm = w + A.bm, *rr = w + A.rr, *cs = w + A.cs, *sn = w + A.sn;
-  float *gu = w + A.gu, *g = w + A.g;
+  memset(j, 0, sizeof *j);
+  j->m = m; j->c = c; j->J = J; j->Lq = Lq; j->Lp = Lp; j->big = big;
+  j->x = w + A.x; j->a = w + A.a; j->q = w + A.qkv; j->k = j->q + NQ * Lp; j->v = j->k + NK * Lp; j->kt = w + A.vt;
+  j->o = w + A.o; j->s = w + A.s; j->rr = w + A.rr; j->cs = w + A.cs; j->sn = w + A.sn; j->gu = w + A.gu;
+  j->g = w + A.g; j->hm = w + A.hm; j->bm = w + A.bm;
+  j->t1 = (int32_t *)(w + A.top); j->c1 = w + A.conf; j->z1 = w + A.zl; j->l1 = w + A.lse;
   int32_t *kb = (int32_t *)(w + A.kb), *qb = (int32_t *)(w + A.qb);
 
-  ilk_embed(x, m->emb, ids + c, D, n, Lp, V);
-  ilk_rope_gather(cs, sn, m->rope_cos, m->rope_sin, hd, c, n, Lp, DLLM_MAXP);
-  for (long j = 0; j < J; j++) kb[j] = j < c + n ? stair(j, bs, lo) : (int32_t)1 << 30;
+  ilk_embed(j->x, m->emb, ids + c, D, n, Lp, V);
+  ilk_rope_gather(j->cs, j->sn, m->rope_cos, m->rope_sin, hd, c, n, Lp, DLLM_MAXP);
+  for (long t = 0; t < J; t++) kb[t] = t < c + n ? stair(t, bs, lo) : (int32_t)1 << 30;
   for (long i = 0; i < Lq; i++) qb[i] = i < n ? stair(c + i, bs, lo) : (int32_t)1 << 30;
-  ilk_mask(bm, kb, qb, J, Lq, Lp);
+  ilk_mask(j->bm, kb, qb, J, Lq, Lp);
   for (long l = 0; l < m->layers; l++) {
     const dllm_layer *W = &m->layer[l];
-    float *kc = kcache(m, l), *vc = vcache(m, l);
-    ilk_rmsnorm(a, x, W->attn_norm, D, Lq, Lp);
-    ilk_gemm(q, NULL, a, W->wqkv, Lq, NQ + 2 * NK, D, Lp, Lp, Lp, 32, 32, 32 * D);
-    if (W->bqkv) ilk_addbias(q, W->bqkv, NQ + 2 * NK, Lq, Lp);
-    if (W->qn) { ilk_qknorm(q, W->qn, H, hd, Lq, Lp); ilk_qknorm(k, W->kn, KV, hd, Lq, Lp); }
-    ilk_rope_heads(q, cs, sn, H, hd, Lq, Lp);
-    ilk_rope_heads(k, cs, sn, KV, hd, Lq, Lp);
-    ilk_transpose(kt, k, NK, Lq, Lp, NK);                  /* k [NK][Lp] -> [Lq][NK] -> cache columns c .. c+Lq */
-    ilk_transpose(kc + c, kt, Lq, NK, NK, DLLM_MAXC);
-    ilk_transpose(vc + c * NK, v, NK, Lq, Lp, NK);         /* v straight into the token-major cache rows */
-    for (long h = 0; h < H; h++) {
-      const long kvh = h / rep;
-      ilk_gemm(s, bm, q + h * hd * Lp, kc + kvh * hd * DLLM_MAXC, Lq, J, hd, Lp, Lp, Lp, DLLM_MAXC, 32, 32);
-      ilk_softmax(s, rr, J, Lq, Lp);
-      ilk_gemm(o + h * hd * Lp, NULL, s, vc + kvh * hd, Lq, hd, J, Lp, Lp, Lp, NK, 32, 32);
-      ilk_colscale(o + h * hd * Lp, rr, hd, Lq, Lp);
-    }
-    ilk_gemm(x, x, o, W->wo, Lq, D, NQ, Lp, Lp, Lp, 32, 32, 32 * NQ);
-    ilk_rmsnorm(a, x, W->mlp_norm, D, Lq, Lp);
-    ilk_gemm(gu, NULL, a, W->wi, Lq, 2 * F, D, Lp, Lp, Lp, 32, 32, 32 * D);
-    ilk_swiglu(g, gu, F, Lq, Lp);
-    ilk_gemm(x, x, g, W->wmo, Lq, D, F, Lp, Lp, Lp, 32, 32, 32 * F);
+    j->W = W; j->kc = kcache(m, l); j->vc = vcache(m, l);
+    bd_rmsnorm(j, W->attn_norm);
+    bd_gemm(j, j->q, NULL, j->a, W->wqkv, NQ + 2 * NK, D);
+    dllm_par(m, H + KV + (NK + 127) / 128, bd_heads, j);
+    dllm_par(m, H, bd_attn, j);
+    bd_gemm(j, j->x, j->x, j->o, W->wo, D, NQ);
+    bd_rmsnorm(j, W->mlp_norm);
+    bd_gemm(j, j->gu, NULL, j->a, W->wi, 2 * F, D);
+    dllm_par(m, (Lq + BD_GC - 1) / BD_GC, bd_swiglu, j);
+    bd_gemm(j, j->x, j->x, j->g, W->wmo, D, F);
   }
-  if (head) ilk_rmsnorm(a, x, m->final_norm, D, Lq, Lp);
-  return Lp;
+  if (head) bd_rmsnorm(j, m->final_norm);
 }
 
 long dllm_bd3lm_denoise(dllm_model *m, const int32_t *ids, int32_t *top, float *conf, float *zl, float *lse, long L,
                         long lo, long hi, long bs)
 {
   if (!m->kv_off) return -1;
+  bd_job j;
+  dllm_pool_active(m, 1);
   /* the prefix [0, lo): reuse the cached rows that are still valid, encode the rest once */
   if (m->kv_bs != bs) m->kv_n = 0;
   long same = 0;
@@ -85,7 +180,7 @@ long dllm_bd3lm_denoise(dllm_model *m, const int32_t *ids, int32_t *top, float *
      block the cached prefix ended in hold only for that same prefix */
   const long r = (same == lo && m->kv_n == lo) ? lo : same / bs * bs;
   if (r < lo) {
-    encode(m, ids, r, lo - r, bs, lo, 0);
+    encode(m, &j, ids, r, lo - r, bs, lo, 0);
     memcpy(m->kv_ids + r, ids + r, (size_t)(lo - r) * sizeof(int32_t));
   }
   m->kv_n = lo; m->kv_bs = bs;
@@ -94,26 +189,35 @@ long dllm_bd3lm_denoise(dllm_model *m, const int32_t *ids, int32_t *top, float *
   long n = 0;
   int32_t cols[DLLM_MAXL];
   for (long p = lo; p < hi; p++) if (ids[p] == m->mask_id) cols[n++] = (int32_t)(p - lo);
-  long Lp = L > lo ? encode(m, ids, lo, L - lo, bs, lo, n > 0) : 0;
-  float *a = NULL, *hm = NULL;
-  int32_t *t1 = NULL; float *c1 = NULL, *z1 = NULL, *l1 = NULL;
+  if (L > lo) encode(m, &j, ids, lo, L - lo, bs, lo, n > 0);
   if (n) {
-    const long J = (L + 15) & ~15L, Lq = (J - lo + 15) & ~15L;
-    const long big = ((J > Lq ? J : Lq) + 31) & ~31L;
-    const dllm_arena B = dllm_layout(m, big);            /* the layout the block's encode used */
-    a = m->ws + B.a; hm = m->ws + B.hm;
-    t1 = (int32_t *)(m->ws + B.top); c1 = m->ws + B.conf; z1 = m->ws + B.zl; l1 = m->ws + B.lse;
-    const long ldh = (n + 31) & ~31L;
-    ilk_gather(hm, a, cols, D, n, Lp, ldh);
-    ilk_vocab_top1(t1, c1, z1, l1, hm, m->emb, D, V, n, ldh);
+    j.n = n;
+    j.ldh = (n + 31) & ~31L;
+    j.vs = ((V + DLLM_SLICES - 1) / DLLM_SLICES + 31) & ~31L;
+    ilk_gather(j.hm, j.a, cols, D, n, j.Lp, j.ldh);
+    dllm_par(m, DLLM_SLICES, bd_head, &j);
+    /* merge the slices in order, as denoise does */
+    const long B = j.big;
+    for (long c = 0; c < n; c++) {
+      long b = 0;
+      for (long k = 1; k < DLLM_SLICES && k * j.vs < V; k++) if (j.z1[k * B + c] > j.z1[b * B + c]) b = k;
+      const double zm = j.z1[b * B + c];
+      double sum = 0.0;
+      for (long k = 0; k < DLLM_SLICES && k * j.vs < V; k++) sum += exp((double)j.l1[k * B + c] - zm);
+      j.t1[c] = (int32_t)(b * j.vs) + j.t1[b * B + c];
+      j.z1[c] = (float)zm;
+      j.l1[c] = (float)(zm + log(sum));
+      j.c1[c] = (float)(1.0 / sum);
+    }
   }
-  for (long p = lo, j = 0; p < hi; p++) {
-    const int masked = j < n && cols[j] == p - lo;
-    top[p - lo] = masked ? t1[j] : -1;
-    conf[p - lo] = masked ? c1[j] : -1.0f;
-    if (zl) zl[p - lo] = masked ? z1[j] : 0.0f;
-    if (lse) lse[p - lo] = masked ? l1[j] : 0.0f;
-    j += masked;
+  dllm_pool_active(m, 0);
+  for (long p = lo, i = 0; p < hi; p++) {
+    const int masked = i < n && cols[i] == p - lo;
+    top[p - lo] = masked ? j.t1[i] : -1;
+    conf[p - lo] = masked ? j.c1[i] : -1.0f;
+    if (zl) zl[p - lo] = masked ? j.z1[i] : 0.0f;
+    if (lse) lse[p - lo] = masked ? j.l1[i] : 0.0f;
+    i += masked;
   }
   return n;
 }

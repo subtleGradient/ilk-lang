@@ -1,10 +1,13 @@
 /* dllm.ilk's public C API (stable; UNRATIFIED 2026-12-06). Consumers (demo/, bin/dllm, bindings) include this
    file, link libdllm, and never call ilk_* columns directly: these calls stay the same while columns evolve.
 
-   Threading: one call at a time per handle; separate handles share nothing (each holds its weights and arena).
+   Threading: one call at a time per handle; separate handles share nothing (each holds its weights, arena and
+   workers). dllm_open starts the handle's worker threads: DLLM_THREADS in the environment, default min(4, online
+   CPUs), 1 for none. dllm_denoise and dllm_generate share each step with them; the results have the same bits for
+   any count. Idle workers sleep between calls and spin during one (UNRATIFIED, 2026-12-06).
    Allocation: dllm_open allocates everything (weights packed into panels, ~1.8 GB for Qwen3-0.6B, plus the
-   embedding mapped read-only from the file, plus an arena sized for rows up to DLLM_MAX_LEN tokens). No other call
-   allocates, makes a syscall or starts a thread. */
+   embedding mapped read-only from the file, plus an arena sized for rows up to DLLM_MAX_LEN tokens and the thread
+   count). No other call allocates or starts a thread; denoise's only syscalls wake and park the workers. */
 #ifndef DLLM_H
 #define DLLM_H
 #include <stdint.h>

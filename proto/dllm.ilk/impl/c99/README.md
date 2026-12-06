@@ -26,3 +26,17 @@ correct, not fast.
   gate|up gemm, swiglu, down gemm into the residual. Final rmsnorm, gather the masked columns, vocab_top1.
 - **`generate.c`** runs the README schedule over `ilk_denoise`, keeping its per-block top and confidence in the
   arena after denoise's.
+- **`_pool.c`** holds the handle's worker threads (UNRATIFIED, 2026-12-06; see `denoise`'s `\cap`). `dllm_open`
+  starts `DLLM_THREADS - 1` workers, by default min(4, online CPUs) in all. `dllm_par(m, n, fn, ctx)` runs n tasks
+  on them and the caller. Tasks are claimed from one counter that packs the dispatch number, so a late worker can
+  only take tasks of the current dispatch. Workers spin during a denoise call and sleep on a condition variable
+  between calls.
+  - `denoise` cuts every stage by the sizes alone: gemm by 128 output features, attention by head, q/k norm and
+    rope by head, the v transpose by 128 rows, rmsnorm and swiglu by 32 columns, and the head by 8 vocabulary
+    slices merged in slice order. So the output bits do not depend on the thread count (checked: 1, 3 and 4
+    threads are bit-identical).
+  - Each thread's attention scores and 1/sums have their own slice of the arena.
+  - On gold (M1, under load from other lanes) 4 threads gave about 1.3× over 1. The P cluster shares one AMX unit,
+    so AMX gemm throughput scales only about 1.8× over 4 cores even in isolation. On tosh (x86, also loaded) 4
+    threads gave 3.2× at L = 128.
+

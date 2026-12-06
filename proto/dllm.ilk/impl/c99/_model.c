@@ -69,6 +69,7 @@ static void pack(float *dst, const float *src, long K, long N, long ncs, float c
 
 void dllm_close(dllm_model *m) {
   if (!m) return;
+  dllm_pool_stop(m);
   if (m->map) munmap(m->map, m->map_bytes);
   free(m->packed); free(m->ws); free(m->rope_cos); free(m);
 }
@@ -174,6 +175,7 @@ dllm_model *dllm_open(const char *path) {
       m->rope_sin[p * h2 + j] = (float)sin(ang);
     }
   }
+  dllm_pool_start(m);                     /* before the arena: its size depends on the thread count */
   /* the arena: denoise's layout at the longest row, then generate's state (top and conf of one block); for BD3LM
      weights the layout covers a block encode's [ceil16(L)][Lp] scores and the finished-block K/V cache follows */
   m->gen_off = dllm_layout(m, m->block_diffusion ? DLLM_MAXL + 32 : DLLM_MAXL).end;
