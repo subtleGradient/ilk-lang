@@ -2,7 +2,7 @@
 id: task-nuclear-calibration
 level: medium
 status: pending
-blocked_by: ["task-nuclear-define-solved", "task-nuclear-solution-standard", "task-nuclear-ilk-gas", "task-nuclear-pilot-atom", "task-nuclear-pilot-nucleus"]
+blocked_by: ["task-nuclear-define-solved", "task-nuclear-solution-standard", "task-nuclear-ilk-gas", "task-nuclear-pilot-atom", "task-nuclear-pilot-nucleus", "task-nuclear-pilot-transfer"]
 ---
 
 # Calibrate the method on individual known problems
