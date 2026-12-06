@@ -45,7 +45,7 @@ class Model:
                 f = getattr(L, handle[k])
                 f.argtypes = [ctypes.c_void_p]
                 f.restype = ctypes.c_void_p if k == "open" else None
-            self.ag = L[handle["open"]](self.h)
+            self.ag = getattr(L, handle["open"])(self.h)
             if not self.ag:
                 self.close()
                 raise RuntimeError(f"{handle['open']} failed (no device here, or out of device memory)")
@@ -74,11 +74,11 @@ class Model:
     def poison(self):
         self.lib.dllm_poison(self.h)
         if self.ag:
-            self.lib[self.hc["poison"]](self.ag)
+            getattr(self.lib, self.hc["poison"])(self.ag)
 
     def close(self):
         if getattr(self, "ag", None):
-            self.lib[self.hc["close"]](self.ag)
+            getattr(self.lib, self.hc["close"])(self.ag)
             self.ag = None
         if self.h:
             self.lib.dllm_close(self.h)
