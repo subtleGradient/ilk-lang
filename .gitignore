@@ -1,1 +1,7 @@
 /repos/bend
+# generated: ilk builds, Python caches, compiled bench and probes (sources stay tracked)
+/proto/build/
+__pycache__/
+/proto/bench/bench
+/proto/probes/*
+!/proto/probes/*.c

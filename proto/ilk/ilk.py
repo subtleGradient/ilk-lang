@@ -178,7 +178,7 @@ def parse_sig(text: str, where: str):
 
 
 def parse(path: str | Path) -> Program:
-    path = Path(path)
+    path = Path(path).resolve()
     if path.is_file():
         die(f"{path} is a single-file ILK 0.1 store; convert it with ilk/migrate01.py")
     spec = path / "spec.ilk"
@@ -277,6 +277,8 @@ def discover(prog: Program):
             c.impls[d.name] = Impl(d.name, sorted(fs, key=lambda f: f.suffix != ".comp"), k)
     if BASE not in prog.tiers:
         prog.errors.append(f"impl/{BASE}: missing (the base tier is required)")
+    rank = {"base": 0, "cpu": 1, "device": 2, "empty": 3}
+    prog.tiers = dict(sorted(prog.tiers.items(), key=lambda kv: (rank[kv[1].kind], kv[0])))
 
 
 def host_tokens() -> list:
@@ -436,7 +438,7 @@ def pc_parts(c: Column):
 
 def rec_proto(c: Column) -> str:
     arrays, ints, _ = pc_parts(c)
-    ps = ["agx_cmd *k"] + [f"uint64_t {p.name}" for p in arrays] + [f"long {p.name}" for p in ints]
+    ps = ["agx_cmd *ilk__k"] + [f"uint64_t {p.name}" for p in arrays] + [f"long {p.name}" for p in ints]
     return f"void ilk_rec_{c.name}({', '.join(ps)})"
 
 
@@ -496,8 +498,9 @@ def gen_device_c(prog, tier, spv: dict) -> str:
     for c in ks:
         arrays, ints, opts = pc_parts(c)
         init = [p.name for p in arrays] + [f"(int32_t){p.name}" for p in ints] + [f"{p.name} != 0" for p in opts]
-        out.append(f"{rec_proto(c)} {{\n  ilk_{c.name}_pc pc = {{ {', '.join(init)} }};\n  uint32_t g[3];\n"
-                   f"  ilk_grid_{c.name}(&pc, g);\n  agx_dispatch(k, ILK_AGX_{c.name.upper()}, &pc, sizeof pc, g[0], g[1], g[2]);\n}}")
+        out.append(f"{rec_proto(c)} {{\n  ilk_{c.name}_pc ilk__pc = {{ {', '.join(init)} }};\n  uint32_t ilk__g[3];\n"
+                   f"  ilk_grid_{c.name}(&ilk__pc, ilk__g);\n  agx_dispatch(ilk__k, ILK_AGX_{c.name.upper()}, &ilk__pc, sizeof ilk__pc, "
+                   f"ilk__g[0], ilk__g[1], ilk__g[2]);\n}}")
         w = [f"{c_proto(c, f'ilk_{c.name}__{tier}')} {{", "  agx_ctx *ilk__g = agx_default();",
              f"  agx_tmp ilk__t[{max(len(arrays), 1)}]; int ilk__n = 0;"]
         for i, p in enumerate(arrays):
@@ -1172,6 +1175,10 @@ def cmd_check(prog, only=None):
                   f"  ({time.time() - t0:.1f}s)")
             for f in fails[:3]:
                 print(f"     {f}")
+    if only is None:                          # a full check forgets cells whose implementation no longer exists
+        live = {f"{c.name}/{t}" for c in prog.columns for t in c.impls}
+        for k in [k for k in led["cells"] if k not in live]:
+            del led["cells"][k]
     led["history"].append({"at": time.strftime("%Y-%m-%d %H:%M:%S"), "cmd": "check", "only": only,
                            "generator": prog.meta.get("generator"), "failed": total_fail, "unit": unit,
                            "toolchain": pin_id})
