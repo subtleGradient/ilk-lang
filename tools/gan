@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""gan: two models from different labs argue a planning question until neither has a blocking objection.
+"""gan: two debaters argue a planning question until neither has a blocking objection.
 
     tools/gan QUESTION.md [--context FILE ...] [--rounds 3] [--effort high] [--out DIR] [--synth a|b]
     tools/gan --text "Which hydrogen line first?" ...
@@ -18,15 +18,23 @@ Inspired by quads-prep's adversarial pairs: every proposal gets an external stre
 Output directory (default log/YYYY/MM/YYYY-MM-DD-HHMM-gan-SLUG/): numbered turn files, FINAL.md, DISSENT.md
 (when disagreement remains), and run.json (models, timing, tokens, session IDs, verdicts per round).
 Debaters run as the read-only `gan-debater` agent (.opencode/agent/gan-debater.md): they can read the repo, search
-the web and compute, but not edit. Defaults: A = claude-agent/fable (Claude Fable 5.2), B = openai/gpt-6.2-astra;
-override with GAN_A / GAN_B (provider/model, optionally #variant). Exit: 0 converged, 3 finished with dissent,
-1 a model call failed, 2 usage.
+ the web and compute, but not edit. Defaults: A = claude-agent/opus (Claude Opus 5.5),
+ B = openai/gpt-6.2-astra (GPT-6.2 Astra); override with GAN_A / GAN_B (provider/model, optionally #variant).
+ If a model becomes unavailable, its side switches to the other model in a separate session.
+ Exit: 0 converged, 3 finished with dissent, 1 a model call failed, 2 usage.
 """
-import argparse, concurrent.futures as cf, datetime as dt, json, os, re, subprocess, sys, time
+import argparse, concurrent.futures as cf, datetime as dt, json, os, re, subprocess, sys, threading, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 VERDICT = re.compile(r"VERDICT:\s*(BLOCKING|NO-BLOCKING-OBJECTIONS)", re.I)
+# Structured error types from OpenCode's `run --format json`.
+UNAVAILABLE = {
+    "provider.no-route", "provider.auth", "provider.quota", "provider.rate-limit",
+    "provider.budget-limit", "provider.model-budget-limit",
+    "provider.chatgpt-limit", "provider.chatgpt-workspace-limit",
+    "provider.timeout", "provider.transport", "provider.internal",
+}
 
 ROLES = {
 "propose": """ROLE: proposer (round 0, blind; the other side is answering the same question independently).
@@ -58,21 +66,30 @@ reject, list it under "Open disagreements" with both positions stated fairly. En
 
 def slug(s): return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:48] or "question"
 
+class CallFailed(RuntimeError):
+    def __init__(self, message, unavailable):
+        super().__init__(message)
+        self.unavailable = unavailable
+
 class Gan:
     def __init__(self, a):
         self.a, self.out = a, Path(a.out)
-        self.sides = {"A": os.environ.get("GAN_A", "claude-agent/fable"), "B": os.environ.get("GAN_B", "openai/gpt-6.2-astra")}
-        self.short = {k: v.split("/")[-1].split("#")[0] for k, v in self.sides.items()}
-        self.run = {"question": a.question_path, "sides": self.sides, "effort": a.effort, "rounds": [], "calls": [],
+        self.sides = {"A": os.environ.get("GAN_A", "claude-agent/opus"), "B": os.environ.get("GAN_B", "openai/gpt-6.2-astra")}
+        self.run = {"question": a.question_path, "requested_sides": self.sides.copy(), "sides": self.sides,
+                    "effort": a.effort, "rounds": [], "calls": [], "fallbacks": [],
                     "started": dt.datetime.now().isoformat(timespec="seconds")}
-        self.n = 0
+        self.run_lock = threading.Lock()
 
     def save_run(self): (self.out / "run.json").write_text(json.dumps(self.run, indent=1) + "\n")
 
-    def call(self, side, role, name, sections):
+    def model(self, side):
+        model = self.sides[side]
+        return model if "#" in model else f"{model}#{self.a.effort}"
+
+    def call(self, side, role, name, sections, *, fallback=False):
         """One debater turn. Builds the turn file, runs opencode, saves the reply, returns its text."""
-        model = self.sides[side] if "#" in self.sides[side] else f"{self.sides[side]}#{self.a.effort}"
-        body = [f"You are side {side} ({self.short[side]}); the other side is {self.short['B' if side == 'A' else 'A']}.",
+        model = self.model(side)
+        body = [f"You are side {side}.",
                 ROLES[role], f"Repository root: {ROOT}. Run directory (read-only for you): {self.out}.",
                 "Your final message must contain your complete reply; it is saved verbatim."]
         for title, text in sections: body.append(f"\n===== {title} =====\n{text}")
@@ -80,62 +97,111 @@ class Gan:
         cmd = ["opencode", "run", "--archived", "--agent", "gan-debater", "-m", model, "--format", "json",
                "--title", f"gan {self.out.name} {name}", "-f", str(turn),
                "Follow the instructions in the attached turn file exactly."]
-        t0 = time.time(); text, sid, tok = "", None, {"input": 0, "output": 0, "reasoning": 0}
-        for attempt in (1, 2):
-            p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=self.a.timeout)
-            msgs = {}
+        t0 = time.time(); tok = {"input": 0, "output": 0, "reasoning": 0}
+        for _ in range(2):
+            msgs, sid, error, text = {}, None, None, ""
+            try:
+                p = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=self.a.timeout)
+            except subprocess.TimeoutExpired as e:
+                p = subprocess.CompletedProcess(cmd, None, "", str(e))
+                error = {"type": "timeout"}
+                break
             for line in p.stdout.splitlines():
                 try: ev = json.loads(line)
                 except ValueError: continue
                 sid = ev.get("sessionID", sid); part = ev.get("part", {})
                 if ev.get("type") == "text": msgs.setdefault(part.get("messageID"), []).append(part.get("text", ""))
+                if ev.get("type") == "error": error = ev.get("error") or {"type": "unknown"}
                 if ev.get("type") == "step_finish":
                     for k in tok: tok[k] += (part.get("tokens") or {}).get(k, 0) or 0
-            if msgs: text = "".join(list(msgs.values())[-1]).strip()
-            if p.returncode == 0 and text: break
+            text = "".join(list(msgs.values())[-1]).strip() if msgs else ""
+            if (p.returncode == 0 and text and not error) or (error and error.get("type") in UNAVAILABLE):
+                break
+        error_type = error.get("type", "unknown") if error else None
         rec = {"name": name, "side": side, "model": model, "role": role, "session": sid, "seconds": round(time.time() - t0),
-               "tokens": tok, "rc": p.returncode}
-        self.run["calls"].append(rec); self.save_run()
-        if not text:
-            (self.out / f"{name}.error.txt").write_text(p.stdout[-4000:] + "\n--- stderr\n" + p.stderr[-4000:])
-            raise RuntimeError(f"{name}: no reply from {model} (rc {p.returncode}); see {name}.error.txt")
+               "tokens": tok, "rc": p.returncode, "error": error_type}
+        with self.run_lock:
+            self.run["calls"].append(rec)
+            self.save_run()
+        if p.returncode != 0 or error or not text:
+            suffix = "-fallback" if fallback else ""
+            error_path = self.out / f"{name}{suffix}.error.txt"
+            error_path.write_text(p.stdout[-4000:] + "\n--- stderr\n" + p.stderr[-4000:])
+            reason = error_type or f"rc {p.returncode}"
+            raise CallFailed(f"{name}: no complete reply from {model} ({reason}); see {error_path}",
+                             unavailable=error_type in UNAVAILABLE or error_type == "timeout")
         (self.out / f"{name}.md").write_text(f"<!-- {model} · {role} · {sid} · {rec['seconds']} s -->\n\n{text}\n")
-        print(f"  {name}: {self.short[side]} {role} {rec['seconds']} s", flush=True)
+        print(f"  {name}: {model} {role} {rec['seconds']} s", flush=True)
         return text
 
+    def finish_calls(self, jobs, results, failures):
+        if not failures:
+            return results
+        if len(failures) != 1:
+            raise RuntimeError("\n".join(str(error) for error in failures.values()))
+
+        index, error = next(iter(failures.items()))
+        side, _, name, _ = jobs[index]
+        other = "B" if side == "A" else "A"
+        previous, replacement = self.model(side), self.model(other)
+        if not error.unavailable or previous == replacement:
+            raise error
+
+        self.sides[side] = self.sides[other]
+        self.run["fallbacks"].append({"name": name, "side": side, "from": previous, "to": replacement})
+        self.save_run()
+        print(f"  {name}: {previous} unavailable; switching side {side} to {replacement}", file=sys.stderr, flush=True)
+        results[index] = self.call(*jobs[index], fallback=True)
+        return results
+
     def both(self, jobs):
-        with cf.ThreadPoolExecutor(2) as ex: return list(ex.map(lambda j: self.call(*j), jobs))
+        results, failures = [None, None], {}
+        with cf.ThreadPoolExecutor(2) as ex:
+            futures = [ex.submit(self.call, *job) for job in jobs]
+            for index, future in enumerate(futures):
+                try:
+                    results[index] = future.result()
+                except CallFailed as error:
+                    failures[index] = error
+        return self.finish_calls(jobs, results, failures)
+
+    def one(self, *job):
+        try:
+            return self.call(*job)
+        except CallFailed as error:
+            return self.finish_calls([job], [None], {0: error})[0]
 
     def go(self):
         q = [("QUESTION", self.a.question)] + [(f"CONTEXT FILE {c}", Path(c).read_text()) for c in self.a.context]
         print(f"gan: {self.out}  A={self.sides['A']}  B={self.sides['B']}  effort={self.a.effort}", flush=True)
-        plan = dict(zip("AB", self.both([(s, "propose", f"00-{self.short[s]}-proposal", q) for s in "AB"])))
+        plan = dict(zip("AB", self.both([(s, "propose", f"00-{s}-proposal", q) for s in "AB"])))
         attacks, converged = {}, False
         for r in range(1, self.a.rounds + 1):
-            att = self.both([(s, "attack", f"{r:02d}a-{self.short[s]}-attacks-{self.short[o]}", q + [("OTHER SIDE'S PLAN", plan[o])])
+            att = self.both([(s, "attack", f"{r:02d}a-{s}-attacks-{o}", q + [("OTHER SIDE'S PLAN", plan[o])])
                              for s, o in (("A", "B"), ("B", "A"))])
             attacks = {"B": att[0], "A": att[1]}  # attacks[X] = the attack on X's plan
             v = {s: (VERDICT.findall(attacks[s]) or ["BLOCKING"])[-1].upper() for s in "AB"}
             self.run["rounds"].append({"round": r, "verdict_on": v}); self.save_run()
             print(f"  round {r}: on A {v['A']}, on B {v['B']}", flush=True)
             if all(x == "NO-BLOCKING-OBJECTIONS" for x in v.values()): converged = True; break
-            new = self.both([(s, "revise", f"{r:02d}b-{self.short[s]}-revision",
+            new = self.both([(s, "revise", f"{r:02d}b-{s}-revision",
                               q + [("YOUR PLAN", plan[s]), ("OTHER SIDE'S ATTACK ON YOUR PLAN", attacks[s])]) for s in "AB"])
             plan = dict(zip("AB", new))
         S = self.a.synth.upper(); O = "B" if S == "A" else "A"
-        final = self.call(S, "synthesize", "90-synthesis", q + [(f"PLAN A ({self.short['A']})", plan["A"]), (f"PLAN B ({self.short['B']})", plan["B"]),
+        final = self.one(S, "synthesize", "90-synthesis", q + [("PLAN A", plan["A"]), ("PLAN B", plan["B"]),
                           ("LAST ATTACK ON A", attacks.get("A", "")), ("LAST ATTACK ON B", attacks.get("B", ""))])
-        audit = self.call(O, "audit", "91-audit", q + [("SYNTHESIS", final)])
+        audit = self.one(O, "audit", "91-audit", q + [("SYNTHESIS", final)])
         ok = (VERDICT.findall(audit) or ["BLOCKING"])[-1].upper() == "NO-BLOCKING-OBJECTIONS"
         if not ok:
-            final = self.call(S, "repair", "92-repair", q + [("SYNTHESIS", final), ("AUDIT", audit)])
-            audit = self.call(O, "audit", "93-audit", q + [("SYNTHESIS", final)])
+            final = self.one(S, "repair", "92-repair", q + [("SYNTHESIS", final), ("AUDIT", audit)])
+            audit = self.one(O, "audit", "93-audit", q + [("SYNTHESIS", final)])
             ok = (VERDICT.findall(audit) or ["BLOCKING"])[-1].upper() == "NO-BLOCKING-OBJECTIONS"
-        head = (f"# GAN result: {self.a.title}\n\nSides: A = {self.sides['A']}, B = {self.sides['B']} (effort {self.a.effort}). "
+        fallback_note = " Model switches are listed in `run.json`." if self.run["fallbacks"] else ""
+        head = (f"# GAN result: {self.a.title}\n\nFinal sides: A = {self.model('A')}, B = {self.model('B')}.{fallback_note} "
                 f"Rounds: {len(self.run['rounds'])}; plans {'converged' if converged else 'did not converge'}; "
-                f"final audit by {self.short[O]}: {'no blocking objections' if ok else 'BLOCKING (see DISSENT.md)'}.\n\n")
+                f"final audit by side {O}: {'no blocking objections' if ok else 'BLOCKING (see DISSENT.md)'}.\n\n")
         (self.out / "FINAL.md").write_text(head + final + "\n")
-        if not ok: (self.out / "DISSENT.md").write_text(f"# Unresolved audit objections ({self.short[O]})\n\n{audit}\n")
+        if not ok: (self.out / "DISSENT.md").write_text(f"# Unresolved audit objections (side {O}, {self.model(O)})\n\n{audit}\n")
         self.run.update(converged=converged, final_audit_ok=ok, finished=dt.datetime.now().isoformat(timespec="seconds"))
         self.save_run(); print(f"gan: {'ok' if ok else 'dissent'} -> {self.out / 'FINAL.md'}", flush=True)
         return 0 if ok else 3
@@ -157,6 +223,6 @@ def main():
     a.out = a.out or str(ROOT / f"log/{now:%Y/%m/%Y-%m-%d-%H%M}-gan-{slug(a.title)}")
     Path(a.out).mkdir(parents=True, exist_ok=True); (Path(a.out) / "question.md").write_text(a.question + "\n")
     try: return Gan(a).go()
-    except (RuntimeError, subprocess.TimeoutExpired) as e: print(f"gan: {e}", file=sys.stderr); return 1
+    except RuntimeError as e: print(f"gan: {e}", file=sys.stderr); return 1
 
 if __name__ == "__main__": sys.exit(main())

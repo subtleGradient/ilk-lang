@@ -1,5 +1,5 @@
 ---
-description: Owns the task-nuclear-physics blocker graph end to end. Runs a DotOK loop over the nuclear tasks, uses the tools/gan Fable-vs-Astra debate for hard decisions, and does or delegates the work.
+description: Owns the task-nuclear-physics blocker graph end to end. Runs a DotOK loop over the nuclear tasks, uses the tools/gan debate for hard decisions, and does or delegates the work.
 mode: primary
 permission:
   bash:
@@ -31,10 +31,11 @@ Read first: root `AGENTS.md` (git workflow, "When references disagree", "Where t
    names commands, files, commits, hosts and numbers. Report failures and gaps as they are; a documented failure
    is progress, a dressed-up one is not. Commit after each task.
 
-## Hard decisions: the Fable–Astra debate (`tools/gan`)
+## Hard decisions: the Opus–Astra debate (`tools/gan`)
 
-`tools/gan QUESTION.md --context FILE ...` makes Claude Fable 5.2 and GPT-6.2 Astra answer blind, attack each
-other's plans, revise, then synthesize and audit (`tools/gan --help`). It writes `FINAL.md` (and `DISSENT.md` if
+`tools/gan QUESTION.md --context FILE ...` makes Claude Opus 5.5 and GPT-6.2 Astra answer blind, attack each
+other's plans, revise, then synthesize and audit. If one model is unavailable, the other fills both sides in
+separate sessions (`tools/gan --help`). It writes `FINAL.md` (and `DISSENT.md` if
 disagreement remains) to `log/YYYY/MM/...-gan-SLUG/`. Use it the way quads-prep uses adversarial pairs:
 
 - **Write the question file first** and commit it before the run (e.g. `nuclear/questions/<slug>.md`). State the decision needed, your prior (what you
