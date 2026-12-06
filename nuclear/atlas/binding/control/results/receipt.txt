@@ -1,0 +1,11 @@
+tosh
+Python 3.14.10
+CPU affinity: 0
+Both cached passes byte-identical (cmp); timings include interpreter startup:
+0.086 wall seconds
+0.085 wall seconds
+b3ad18e70c9379ef8bbf49f0118f67f0790009dac9e6e5582e8ab112090f5088  control.py
+666a44f58c35294a9498607c09a6420913f432b0b6feed7ea927508669d70734  binding-v1.json
+0286ab8ff82ff17fcd9461be1513243af8041ecdc5e16f0518927e69527898da  chart.csv
+daed96bbf695309dc50657584cf358bd78190f7ac30d088273f33003e3d52632  summary.csv
+ef89aeb6c70193203fe864326e18406c20af008ceea113400dae047e13370dab  chart.svg
