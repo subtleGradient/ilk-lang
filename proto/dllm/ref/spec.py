@@ -29,7 +29,7 @@ Run (from the repo root; numpy + tokenizers, e.g. proto/.venv-ref):
     python -I proto/dllm/ref/spec.py --quick            only the short rows and one generation
     python -I proto/dllm/ref/spec.py --time 128 512     time one denoising step at these lengths
     python -I proto/dllm/ref/spec.py --export [OUT]     write the packed fp32 weights.f32 + weights.toml
-    python -I proto/dllm/ref/spec.py --packed [--quick] check the golden rows from the packed weights.f32 instead
+    python -I proto/dllm/ref/spec.py --packed [--rows]  the same check from the packed weights.f32 (--rows: rows only)
     python -I proto/dllm/ref/spec.py --complete "PROMPT" [--chat] [--new 128] [--steps 128] [--block 64]
 Memory: weights are streamed layer by layer from the bf16 safetensors (mmap); at most one layer is held in float64
 (about 126 MB) unless Weights(cache=True) is asked for (about 4.8 GB, for long generation runs on a big host).
@@ -443,9 +443,8 @@ def main(argv):
         out = generate(Weights(), ids, opt("--new", 128), opt("--steps", 128), opt("--block", 64))
         print(tok.decode(out[len(ids):], skip_special_tokens=False))
         return 0
-    if "--packed" in argv:   # the exported weights.f32 (dllm_paths resolver), rows only
-        return check(quick="--quick" in argv, w=Packed(), gens=False)
-    return check(quick="--quick" in argv)
+    w = Packed() if "--packed" in argv else Weights()   # --packed: the exported weights.f32 (dllm_paths resolver)
+    return check(quick="--quick" in argv, w=w, gens="--rows" not in argv)
 
 
 if __name__ == "__main__":

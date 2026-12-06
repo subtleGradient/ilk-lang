@@ -35,7 +35,7 @@ stored: it is both the embedding gather and the head (`logits = h @ E^T`).
 The golden checks use the resolver, not a committed copy. The search order is in `dllm_paths.py`: explicit path,
 `$DLLM_WEIGHTS`, `$DLLM_DATA/weights.f32`, `proto/dllm/golden/weights.f32` (gitignored), then
 `<model dir>/weights.f32`. On gold the export is at the model dir, so every checkout finds it. Evidence should name
-the weights by `dllm_paths.weights_id()` (sha256), not by path. `spec.py --packed` runs the golden rows from the
+the weights by `dllm_paths.weights_id()` (sha256), not by path. `spec.py --packed` runs the golden checks from the
 packed file, which proves the export layout.
 
 ## Golden rows
@@ -65,7 +65,7 @@ forcing via the trace) and compare per step. The decision is the spec task's.
 ```sh
 proto/.venv-ref/bin/python -I proto/dllm/ref/spec.py --quick        # short rows + one generation
 proto/.venv-ref/bin/python -I proto/dllm/ref/spec.py                # all rows + all generations (slow on gold)
-proto/.venv-ref/bin/python -I proto/dllm/ref/spec.py --packed       # rows from the exported weights.f32
+proto/.venv-ref/bin/python -I proto/dllm/ref/spec.py --packed --rows  # rows from the exported weights.f32
 proto/.venv-ref/bin/python -I proto/dllm/ref/spec.py --time 128 512 # one denoising step
 proto/.venv-ref/bin/python -I proto/dllm/ref/spec.py --complete "PROMPT" [--chat]
 python3 proto/dllm/dllm_paths.py                                    # where everything resolves
