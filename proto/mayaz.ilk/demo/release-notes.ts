@@ -39,7 +39,11 @@ try {
   const question = "What category should this change appear under in the changelog?";
   const options = [...sections.keys()];
   for (const subject of subjects) {
-    const { choice, confidence } = await $`${runner} decide --engine cpu --json ${question} ${options} ${`--state=${subject}`}`.json() as {
+    const result = await $`${runner} decide --engine cpu --json ${question} ${options} ${`--state=${subject}`}`.quiet().nothrow();
+    if (result.exitCode !== 0) {
+      throw new Error(result.stderr.toString().trim() || `mayaz exited with code ${result.exitCode}`);
+    }
+    const { choice, confidence } = result.json() as {
       choice: string;
       confidence: number;
     };
