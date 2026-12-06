@@ -171,3 +171,16 @@ long proto_denoise_cached(void *mm, const int32_t *ids, int32_t *top, float *con
   }
   return n;
 }
+
+/* proto_hm: copy the last ilk_denoise call's final hidden states at its masked positions (the head's input, the
+   arena's hm: [D][ldh], ldh = ceil32(n)) into out [n][D]. For the Horizon Constant measurement (hz.py). */
+long proto_hm(void *mm, long L, long n, float *out)
+{
+  dllm_model *m = (dllm_model *)mm;
+  const long Lp = (L + 31) & ~31L, ldh = (n + 31) & ~31L;
+  const dllm_arena A = dllm_layout(m, Lp);
+  const float *hm = m->ws + A.hm;
+  for (long c = 0; c < n; c++)
+    for (long d = 0; d < m->d; d++) out[c * m->d + d] = hm[d * ldh + c];
+  return n;
+}

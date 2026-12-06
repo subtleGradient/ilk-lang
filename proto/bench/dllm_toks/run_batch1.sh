@@ -19,6 +19,4 @@ $PY bench/dllm_toks/gen_proto.py $S/libcache.so cache chat-dfs chat-math prose-s
 echo "== 256-token chat-dfs: exact vs cache"
 $PY bench/dllm_toks/gen_proto.py $S/libcache.so exact chat-dfs --new 256
 $PY bench/dllm_toks/gen_proto.py $S/libcache.so cache chat-dfs --new 256
-echo "== full traces of the 8 golden generations"
-$PY bench/dllm_toks/trace.py dllm.ilk/bin/linux-aarch64-apple-amx-neon/libdllm.so $S/traces.npz
 echo "== $(date) $(uptime)"
