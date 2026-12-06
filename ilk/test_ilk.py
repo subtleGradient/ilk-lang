@@ -99,6 +99,24 @@ class Identity(unittest.TestCase):
         self.assertTrue(ilk.end_to_end(prog.col("drive")))
         self.assertFalse(ilk.end_to_end(prog.col("leaf")))
 
+    def test_several_driver_families(self):
+        """A second base driver (dllm: denoise, then generate) is its own family; the first is the primary (cpu)."""
+        extra = "".join(f"""
+-- col {n} : ptr m{' · ptr ag' if g else ''} · out y[n] · in x[n] · int n
+\\in     a driver
+\\law    y[:n] = x[:n]
+\\ev     golden 1: items · tol abs 0, rel 0
+\\cap    leaf
+""" for n, g in (("step", 0), ("run", 0), ("step_gpu", 1), ("run_gpu", 1)))
+        (self.pkg.path / "spec.ilk").write_text(SPEC.replace("-- col drive : out", "-- col drive : ptr m · out") + extra)
+        for n in ("step", "run", "step_gpu", "run_gpu"):
+            self.pkg.write(f"c99/{n}.c", f"void ilk_{n}__c99(void) {{}}\n")
+        prog = ilk.parse(self.pkg.path)
+        self.assertEqual([(c.name, e) for c, e in ilk.drivers(prog)],
+                         [("drive", "cpu"), ("step", "step"), ("run", "run"), ("step_gpu", "step_gpu"),
+                          ("run_gpu", "run_gpu")])
+        self.assertEqual(ilk.handle_kinds(prog)["run_gpu"], "step_gpu")
+
     def test_tier_docs_leave_identity_unchanged(self):
         for doc in ("c99/README.md", "c99/notes.txt", "zz9/README.md", "ane/README.md"):
             self.pkg.write(doc, "rewritten\n")
