@@ -1,7 +1,7 @@
 ---
 id: task-nuclear-pilot-nucleus
 level: low
-status: pending
+status: in-progress
 blocked_by: ["task-nuclear-pilot-atom", "task-nuclear-asymmetric-tensor-import"]
 ---
 
