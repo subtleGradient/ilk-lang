@@ -99,9 +99,25 @@ def _i32(a, name="array"):
 
 
 class Model:
-    def __init__(self, lib=None, weights=HERE / "golden" / "weights.f32", symbol=None, engine="cpu"):
+    def __init__(self, lib=None, weights=HERE / "golden" / "weights.f32", symbol=None, engine="cpu", adapter=None):
         """engine: "cpu", "gpu" (the platform's GPU tier), "auto" (by length, at the GPU tier's crossover) or "npu"
-        (the platform's neural-accelerator tier). symbol: a driver by name (ilk_decide_npu__ane: one tier's cell)."""
+        (the platform's neural-accelerator tier). symbol: a driver by name (ilk_decide_npu__ane: one tier's cell).
+        adapter: a mayaz-lora-v1 directory (adapters/lora.py). Its base sha256 must match `weights` (else
+        AdapterMismatch); the merged weights exist only in memory, and decide() uses the adapter's temperature.
+        Without an adapter the model is the unmodified base."""
+        self.adapter = None
+        if adapter is not None:
+            sys.path.insert(0, str(HERE / "adapters"))
+            from lora import InMemoryFile, merged_blob
+            blob, self.adapter = merged_blob(Path(weights), Path(adapter))
+            mem = InMemoryFile(blob)
+            del blob
+            try:
+                self.__init__(lib, mem.path, symbol, engine)
+            finally:
+                mem.close()                     # mayaz_open has read every byte; nothing stays on disk
+            self.adapter = json.loads((Path(adapter) / "adapter.json").read_text())
+            return
         symbol = symbol or ENGINES[engine]
         driver = symbol.split("__")[0]
         if driver not in HANDLES:
@@ -200,7 +216,8 @@ class Model:
                 return np.ones(1)
             r = render_item({**item, "options": [by[k] for k in sub]}, tok)
             z = self.logits_raw(r.input_ids, r.position_ids, r.segment_ids, r.q_start, r.q_end, r.opt_start, r.opt_end)
-            return _softmax(z.astype(np.float64), _temperature_for(self.temps, qtype, len(z)))
+            t = self.adapter["temperature"] if self.adapter else _temperature_for(self.temps, qtype, len(z))
+            return _softmax(z.astype(np.float64), t)
 
         keys = list(by)
         p = tournament(keys, score, direct_max=64)
