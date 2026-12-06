@@ -105,8 +105,14 @@ def verifier(scratch, method):
     flags = ["-std=c++17", "-O2", "-fno-fast-math", "-ffp-contract=off"]
     if method == "C":
         flags.extend(["-DWITH_AV18", "-I", str(scratch)])
-    subprocess.run(["c++", *flags, str(CASE/"verify.cpp"), "-lmpfr", "-lgmp",
-                    "-o", str(scratch/"verify")], check=True)
+    if sys.platform == "darwin":
+        helper = CASE/"header-bootstrap"/"build-cake.sh"
+        subprocess.run(["bash", str(helper), str(scratch/"verify"),
+                        *([str(scratch)] if method == "C" else [])],
+                       stdout=sys.stderr, check=True)
+    else:
+        subprocess.run(["c++", *flags, str(CASE/"verify.cpp"), "-lmpfr", "-lgmp",
+                        "-o", str(scratch/"verify")], check=True)
     return dict(binary=digest_file(scratch/"verify"), flags=flags, linkage=linkage(scratch/"verify"))
 
 

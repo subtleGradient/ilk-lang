@@ -59,6 +59,7 @@ def fetch_av(dest):
 
 def implementation():
     files = sorted(p for p in CASE.iterdir() if p.suffix in {".py", ".sh", ".cpp", ".hpp", ".md"})
+    files.append(CASE/"header-bootstrap"/"build-cake.sh")
     files.extend([ROOT / "log/2026/12/2026-12-06-astrapair-gan-deuteron-pilot/FINAL.md",
                   ROOT / "nuclear/policy/score.py"])
     return {str(p.relative_to(ROOT)): sha(p.read_bytes()) for p in files}
