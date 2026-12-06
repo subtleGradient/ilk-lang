@@ -45,7 +45,7 @@ x86_levels() {   # the x86-64 psABI levels this CPU meets, highest first (as ilk
 if [ "$os" = darwin ]; then
   ids=$(ioreg -p IODeviceTree -n arm-io -r -d 0 2>/dev/null | sed -n 's/.*"compatible" = <"arm-io,\([^"]*\)">.*/\1/p')
 else
-  ids=$(tr '\0' '\n' </proc/device-tree/compatible 2>/dev/null | sed 's/^[^,]*,//')
+  ids=$(tr '\0' '\n' 2>/dev/null </proc/device-tree/compatible | sed 's/^[^,]*,//')   # 2> first: a missing file is quiet
   if [ "$arch" = x86_64 ]; then ids="$ids $(x86_levels)"; fi
 fi
 tokens=" $(echo $ids) $arch "

@@ -30,3 +30,28 @@ Done when CPU and GPU pass their applicable column and decision evidence on
 needed, and the report records driver/build identity, raw timings, and
 which capabilities were exercised. Run `cap` if changing CPU assembly and
 a full `check` before publishing binaries.
+
+## Sanity check (2026-12-06, before the work starts)
+
+- **Selection.** ilk reads `x86_64_v4 > x86_64_v3 > x86_64_v2`, so the CPU chain is `x86_64_v3 > c99`. Both
+  Vulkan tiers' probes say yes: `vulkan`, and also `agx`.
+- **Blocker: agx's probe is too weak for this GPU.** RADV on the 780M offers `VK_KHR_cooperative_matrix` only as
+  16×16×16 (int8, or f16 into f16/f32), not agx's 8×8×8 fp32, and its default subgroup is 64 wide (agx assumes
+  32). `agx_default()` still succeeds, so ilk would use agx here and bind the drivers to it (name order before
+  `vulkan`); its gemm pipeline would then fail, and agx aborts on Vulkan errors. Before checking here,
+  `agx_default()` should return NULL unless fp32 8×8×8 cooperative matrices and 32-wide subgroups are available.
+  That changes agx's runtime, so its M1 evidence needs a re-check.
+- **tosh's published `bin/linux-x86_64-x86_64_v3` (unit `03dcbaedcb79815b`) runs here unchanged:** sha256 ok, the
+  runner picks it, `bench selftest` gives |dlogit| 2.62e-6 on the CPU and 1.43e-6 on the 780M. That is one
+  decision per engine, not checker evidence.
+- **One unpinned `bench engines` run** (not evidence):
+
+  | engine | 23 tokens | 71 | 272 | 565 |
+  |---|---|---|---|---|
+  | CPU | 4.4 ms | 10.4 | 39.5 | 106 |
+  | 780M | 3.6 ms | 4.0 | 6.8 | 23.9 |
+
+  The GPU won at every golden length, but its floor is about 3.4 ms (the GTX 1080's is 0.76), worth profiling.
+  `decide_auto`'s crossover is one constant per tier, so tosh and omnik can't hold different values without a
+  per-host mechanism.
+- **Not set up yet:** no NumPy environment. The package copy is at `~/ilk-mayaz/proto` (code and golden data).
