@@ -81,3 +81,25 @@ plans, revise until neither has a blocking objection, then one synthesizes and t
 read-only `gan-debater` agent (`.opencode/agent/`). Override the sides with `GAN_A`/`GAN_B`. If one model is unavailable,
 its side switches to the other model for the rest of the run. The sides still use separate sessions and turn files,
 and `run.json` records the switch. It calls hosted models only, so it doesn't load any machine. See `tools/gan --help`.
+
+## Markdown navigation
+
+```sh
+tools/markdown-links                 # fix tracked Markdown across the worktree
+tools/markdown-links --check         # preview fixes without writing
+tools/markdown-links .tasks README.md  # limit fixes to files or directories
+git config --local core.hooksPath .githooks  # enable the repo hook once per clone
+```
+
+The tool links explicit `.md` paths (including paths in backticks) to tracked
+documents and computes the destination relative to the source. Bare filenames
+must exist beside the source; paths with directories can also resolve from
+the repo root. Start with `./` or `../` to make a path source-relative.
+The tool skips ambiguous or missing targets, existing links, code blocks,
+frontmatter, vendored docs, debate archives, and frozen evidence documents.
+Stage new docs first so the tool can see them.
+
+The pre-commit hook checks the **staged** versions of changed Markdown files.
+If it reports a path, run the fixer, review the changes, and stage the link
+edits you want to commit. If you already use custom hooks, add
+`tools/markdown-links --staged` to your existing pre-commit hook.

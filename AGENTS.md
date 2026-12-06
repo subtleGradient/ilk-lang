@@ -7,11 +7,16 @@ The tool lives in `ilk/` (`ilk/ilk.py` is the CLI and documents the format; `fla
 - Own the local Git workflow. Review, stage, and commit the changes for your task. Keep unrelated work out of the commit, and handle routine Git cleanup yourself.
 - Leave pushing to the user. Finish with local commits and report what you committed.
 
+## Markdown navigation
+
+- When a Markdown document refers readers to another repo document (including task notes), make the reference a Markdown link with a destination relative to the source document. Use the doc title or path as the link text.
+- Run `tools/markdown-links` to fix bare document paths, or `tools/markdown-links --check` to preview. See [tool usage and hook setup](tools/README.md#markdown-navigation).
+
 ## Package conventions
 
 - Keep hardware-neutral signatures, laws, evidence, budgets, and capability limits in `spec.ilk`. Tier markers occupy an eight-character field; continuation lines start with eight spaces.
 - Name each native implementation after its column. Use an underscore prefix for shared tier code. Keep the C99 tier complete so an absent CPU override can fall back to it.
-- Share code by importing it, not by copying it. A package declares what it takes from the shared home with one header in its `spec.ilk`: `@uses common.ilk gemm softmax ...`. To tighten an imported column, add a signature-less `-- col <name>` block. That block may only add `\ev` lines and replace `\bud`. Put shared code in `common.ilk` only when it names no model, and write its sizes as arguments. A package's own data (its executable spec, golden data, binding and weights resolver) is reached only through `NAME.ilk/hooks.py`. The mechanism is UNRATIFIED; see `proto/notes/ilk-sharing-design.md`.
+- Share code by importing it, not by copying it. A package declares what it takes from the shared home with one header in its `spec.ilk`: `@uses common.ilk gemm softmax ...`. To tighten an imported column, add a signature-less `-- col <name>` block. That block may only add `\ev` lines and replace `\bud`. Put shared code in `common.ilk` only when it names no model, and write its sizes as arguments. A package's own data (its executable spec, golden data, binding and weights resolver) is reached only through `NAME.ilk/hooks.py`. The mechanism is UNRATIFIED; see the [ILK sharing design](proto/notes/ilk-sharing-design.md).
 - Treat `proto/ledger.json` as checker output. Records are keyed `<package>:<col>/<tier>@<platform>`. A passing result applies to the implementation and build identity that produced it. Regenerate evidence with `check`; publish platform binaries with `build`.
 
 ## When references disagree
