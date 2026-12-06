@@ -21,8 +21,8 @@ echo '5afca12695a8899b58f88144b209ce0cacc624b58dc674d7579ecce9f2cc9675  av18pot.
 "$cc" --version
 "${hashcmd[@]}" "$fc" "$front" "$cc" "${libs[@]}" "$src/"*.sh "$src/"*.c "$src/abi.f90" "$src/audit.py"
 flags=(-std=legacy -fdefault-real-8 -fdefault-double-8 -fno-fast-math -ffp-contract=off -shared -fPIC)
-"$fc" "${prefix[@]}" "${flags[@]}" -v -c av18pot.f -o av.o 2>driver.log
-"$fc" "${prefix[@]}" "${flags[@]}" -v -c "$src/abi.f90" -o abi.o 2>abi-driver.log
+"$fc" ${prefix[@]+"${prefix[@]}"} "${flags[@]}" -v -c av18pot.f -o av.o 2>driver.log
+"$fc" ${prefix[@]+"${prefix[@]}"} "${flags[@]}" -v -c "$src/abi.f90" -o abi.o 2>abi-driver.log
 python3 "$src/audit.py" object >wrap.flags
 wrappers=()
 while IFS= read -r flag; do wrappers+=("$flag"); done <wrap.flags

@@ -12,7 +12,8 @@ curl -q --proto '=https' -fsSL "https://stable-mirror.omarchy.org/core/os/x86_64
 echo "$hash  $pkg" | sha256sum -c -
 pacman -Sp --print-format '%g' gcc-fortran | base64 -d > package.sig
 mkdir -m 700 gnupg
-gpgv --homedir "$PWD/gnupg" --keyring "$ring" --status-fd 1 package.sig "$pkg" > signature.status
+gpg --no-options --batch --homedir "$PWD/gnupg" --dearmor -o archive-keyring.gpg "$ring"
+gpgv --homedir "$PWD/gnupg" --keyring "$PWD/archive-keyring.gpg" --status-fd 1 package.sig "$pkg" > signature.status
 awk -v f="$signer" '$2=="VALIDSIG" && $3==f && $NF==f {ok=1}
     $2~/^(EXPKEYSIG|EXPSIG|REVKEYSIG)$/ {bad=1} END {exit !(ok && !bad)}' signature.status
 mkdir root
