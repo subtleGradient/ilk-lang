@@ -2707,14 +2707,14 @@
   },
   "dllm:mask/c99@linux-aarch64": {
    "status": "pass",
-   "hash": "c4d7da8cd4c66076",
+   "hash": "ec099691c1bf0a9b",
    "cases": 12,
    "worst_excess": 0.0,
    "evidence": [
     "rand 12: M ∈ {1, 16, 48, 128}; N ∈ {1, 16, 48}; ld = ceil32(N); kb ~ ints(0, 3); qb ~ ints(0, 3) · tol abs 0, rel 0  [12 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-06 08:31",
+   "checked": "2026-12-06 11:34",
    "toolchain": "d26d86b18443"
   },
   "dllm:swiglu/c99@linux-aarch64": {
@@ -4844,6 +4844,19 @@
    "unit": "b3ac4810c03b42a6",
    "platform": "linux-aarch64-aarch64_amx-aarch64",
    "toolchain": "d26d86b18443"
+  },
+  {
+   "at": "2026-12-06 11:34:38",
+   "cmd": "check",
+   "package": "dllm",
+   "only": [
+    "mask"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-06 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "a258f3f351848f94",
+   "platform": "linux-aarch64-aarch64_amx-aarch64",
+   "toolchain": "d26d86b18443"
   }
  ],
  "bud": {
@@ -5466,7 +5479,7 @@
   },
   "dllm": {
    "package": "dllm.ilk",
-   "spec_sha256": "2cc3d7d7d50afede",
+   "spec_sha256": "e4582512a6e76da4",
    "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-06 · no sampling seed (interactive)",
    "ratified": "no (\\in, \\law, \\ev, \\cap and the tie rule for generations await the intent holder)"
   }
