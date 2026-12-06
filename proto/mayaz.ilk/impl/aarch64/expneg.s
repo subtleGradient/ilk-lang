@@ -1,10 +1,6 @@
-// expneg: the M1 tier (AArch64, NEON and AMX). The contract is in ../../spec.ilk.
-.include "_prelude.inc"
-.text
-.globl ilk_expneg__t8103
-.type ilk_expneg__t8103, %function
-.p2align 6
-ilk_expneg__t8103:
+// expneg: the aarch64 tier (AArch64, NEON only). The contract is in ../../spec.ilk.
+.include "_neon.inc"
+CELL ilk_expneg__aarch64
         cbz     x2, 2f                        // n = 0: nothing to do (counsel F3)
         EXP_SETUP 9f, x9
 1:      ld1     {v0.4s}, [x1], #16
@@ -15,4 +11,4 @@ ilk_expneg__t8103:
 2:      ret
 9:
         EXP_TABLE
-.size ilk_expneg__t8103, .-ilk_expneg__t8103
+ENDCELL ilk_expneg__aarch64

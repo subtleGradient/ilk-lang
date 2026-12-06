@@ -1,10 +1,6 @@
-// colscale: the M4 tier (AArch64, NEON and AMX; macOS, Mach-O). The code is ../t8103/colscale.s's; the
-// contract is in ../../spec.ilk. Mach-O names carry a leading underscore and take no .type or .size.
-.include "_prelude.inc"
-.text
-.globl _ilk_colscale__t8132
-.p2align 6
-_ilk_colscale__t8132:
+// colscale: the aarch64 tier (AArch64, NEON only). The contract is in ../../spec.ilk.
+.include "_neon.inc"
+CELL ilk_colscale__aarch64
         // 16 columns per step; x0 y · x1 r · x2 R · x3 L · x4 ld
         lsl     x4, x4, #2
         mov     x5, #0
@@ -26,3 +22,4 @@ _ilk_colscale__t8132:
         cmp     x5, x2
         b.lt    1b
         ret
+ENDCELL ilk_colscale__aarch64

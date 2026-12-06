@@ -9,7 +9,7 @@ an i7-7700K (Kaby Lake). `--target x86_64_v3` forces it; `--target c99` builds w
   `.att_syntax prefix` at the end, since the build assembles every tier's files as one unit). Comments are `#`:
   on x86, `//` is not a comment.
 - **`_prelude.inc`** holds the stack frame of broadcast constants, `LEFT` (tail masks), `EXP` and `GELU` (the same
-  Cephes exp and Numerical Recipes erfc as the t8103 macros, operation for operation), and `MXCSR_FAST`.
+  Cephes exp and Numerical Recipes erfc as the aarch64 tier's NEON macros (`../aarch64/_neon.inc`), operation for operation), and `MXCSR_FAST`.
 
 ## Cells
 

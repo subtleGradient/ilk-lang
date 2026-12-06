@@ -220,5 +220,37 @@ class Merge(unittest.TestCase):
         self.assertEqual(led["cells"]["drive/c99@linux-aarch64"]["hash"], "m1")
 
 
+class FeatureTiers(unittest.TestCase):
+    """A CPU tier holding _probe.c is used where its probe (built alone, run in a child) exits 0, ahead of the tiers
+    matched by name; a probe that fails, crashes or doesn't build leaves its tier out, and --target overrides."""
+
+    def setUp(self):
+        self.pkg = Pkg()
+        self.addCleanup(self.pkg.tmp.cleanup)
+        for tier, probe in {"has1": "int main(void) { return 0; }\n",
+                            "lacks1": "int main(void) { return 3; }\n",
+                            "crash1": "int main(void) { __builtin_trap(); }\n",
+                            "broken1": "int main(void) { this is not C }\n"}.items():
+            self.pkg.write(f"{tier}/leaf.c", f"void ilk_leaf__{tier}(void) {{}}\n")
+            self.pkg.write(f"{tier}/_probe.c", probe)
+        self.addCleanup(setattr, ilk, "TARGET", None)
+        self.addCleanup(lambda: [ilk._ONCE.pop(k) for k in list(ilk._ONCE) if k[0] == "cpu-probe"])
+
+    def test_only_a_passing_probe_joins_the_chain_first(self):
+        prog = self.pkg.prog()
+        self.assertEqual(self.pkg.errors, [])
+        with mock.patch.object(ilk, "host_tokens", return_value=["zz9", "x"]):
+            self.assertEqual(ilk.cpu_chain(prog), ["has1", "zz9", "c99"])
+        self.assertIn("exit 3", ilk.cpu_probe(prog, "lacks1")[1])
+        self.assertIn("signal", ilk.cpu_probe(prog, "crash1")[1])
+        self.assertIn("does not build", ilk.cpu_probe(prog, "broken1")[1])
+
+    def test_probe_files_are_not_cells_and_target_skips_probes(self):
+        prog = self.pkg.prog()
+        self.assertEqual(sorted(prog.col("leaf").impls), ["broken1", "c99", "crash1", "has1", "lacks1", "zz9"])
+        ilk.TARGET = ["crash1"]
+        self.assertEqual(ilk.cpu_chain(prog), ["crash1", "c99"])
+
+
 if __name__ == "__main__":
     unittest.main()

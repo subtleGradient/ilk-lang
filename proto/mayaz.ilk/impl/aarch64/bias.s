@@ -1,10 +1,6 @@
-// bias: the M4 tier (AArch64, NEON and AMX; macOS, Mach-O). The code is ../t8103/bias.s's; the
-// contract is in ../../spec.ilk. Mach-O names carry a leading underscore and take no .type or .size.
-.include "_prelude.inc"
-.text
-.globl _ilk_bias__t8132
-.p2align 6
-_ilk_bias__t8132:
+// bias: the aarch64 tier (AArch64, NEON only). The contract is in ../../spec.ilk.
+.include "_neon.inc"
+CELL ilk_bias__aarch64
         // additive masks, 4 columns per step: bg (global) and bl (local, |dpos| <= 64); 0 = may meet, -inf = may not
         // x0 bg · x1 bl · x2 pos · x3 seg · x4 L · x5 Lq · x6 ld. Padded copies (pos 0, seg -1 beyond L) on the stack.
         lsl     x11, x6, #2                   // row bytes
@@ -86,3 +82,4 @@ _ilk_bias__t8132:
         b.lt    4b
         add     sp, sp, x6
         ret
+ENDCELL ilk_bias__aarch64

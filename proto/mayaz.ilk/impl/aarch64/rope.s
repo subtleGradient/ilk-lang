@@ -1,10 +1,6 @@
-// rope: the M1 tier (AArch64, NEON and AMX). The contract is in ../../spec.ilk.
-.include "_prelude.inc"
-.text
-.globl ilk_rope__t8103
-.type ilk_rope__t8103, %function
-.p2align 6
-ilk_rope__t8103:
+// rope: the aarch64 tier (AArch64, NEON only). The contract is in ../../spec.ilk.
+.include "_neon.inc"
+CELL ilk_rope__aarch64
         // rotate-half RoPE on 8 heads (q 0-3, k 4-7) of 64 rows, pairs (d, d+32), 8 columns per step
         // x0 x · x1 cs · x2 sn · x3 L · x4 ld
         lsl     x4, x4, #2
@@ -42,4 +38,4 @@ ilk_rope__t8103:
         cmp     x6, #8
         b.lt    1b
         ret
-.size ilk_rope__t8103, .-ilk_rope__t8103
+ENDCELL ilk_rope__aarch64
