@@ -1,0 +1,19 @@
+# linux-x86_64-x86_64_v3: published by `ilk build` from checked cells only. The runner (bin/mayaz) reads the first
+# block: this folder runs on a host with this os and arch whose identity includes every `host` name.
+os=linux
+arch=x86_64
+host=x86_64_v3
+devices=vulkan
+glibc=2.38
+
+# where it came from
+unit=03dcbaedcb79815b
+binding=gemm=x86_64_v3 ln=c99 rope=c99 softmax=x86_64_v3 colscale=c99 geglu=x86_64_v3 expneg=x86_64_v3 gelu=x86_64_v3 embed=c99 rope_gather=c99 bias=c99 pool=c99 bilin=c99 decide=c99 decide_gpu=vulkan decide_auto=vulkan
+built=2026-12-05 23:56
+gcc=gcc (GCC) 16.2.1 20260810
+glslc=2026.4
+
+# sha256 of every file
+sha256 d9837471d7b3feb47f595b9484662e00ba1bb7e9d8aff7018e193f0f945eb58f  libmayaz.so
+sha256 7c079325c119024c4677c2f53cf730c9bbce1946a8bfe6cc7d0ff11bcc8833a2  libmayaz_vulkan.so
+sha256 cc7bec3f563fedcbb27051fd8090aeea16c76d202c6fdc0aaa9fee70c3b52af9  bench

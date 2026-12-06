@@ -7,13 +7,13 @@ devices=agx
 glibc=2.38
 
 # where it came from
-unit=e2c184760c07b1ab
+unit=8dc3d9283f198885
 binding=gemm=c99 ln=c99 rope=c99 softmax=c99 colscale=c99 geglu=c99 expneg=c99 gelu=c99 embed=c99 rope_gather=c99 bias=c99 pool=c99 bilin=c99 decide=c99 decide_gpu=agx decide_auto=agx
-built=2026-12-05 23:02
+built=2026-12-06 00:06
 gcc=gcc (GCC) 16.1.1 20260430
 glslc=2026.4
 
 # sha256 of every file
 sha256 d9d6d132a877398748e57df6f4e3ab91f170ee932631649223653ee17d450b01  libmayaz.so
 sha256 6640c046fd26c31327c0f59c4f84bcd95f1b96b113edb7e77198804482f306d9  libmayaz_agx.so
-sha256 5f186ca8689c53fc785ee5972768b91b835a3ac2e29ffd4beb9ed758ad6cc524  bench
+sha256 53fde96d425c344e8e0345bba615d01877a45d37cb4aa6a93c6d466cf96440ad  bench
