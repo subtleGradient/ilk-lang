@@ -11,6 +11,10 @@ long ilk_denoise__c99(void *mm, const int32_t *ids, int32_t *top, float *conf, f
   dllm_model *m = (dllm_model *)mm;
   if (L < 1 || L > DLLM_MAXL || lo < 0 || lo > hi || hi > L || bs < 0) return -1;
   for (long i = 0; i < L; i++) if (ids[i] < 0 || ids[i] >= m->vocab) return -2;
+  if (bs > 0) {                           /* BD3LM: no pad tokens (not a column yet); the cached path when asked */
+    for (long i = 0; i < L; i++) if (ids[i] == m->pad_id) return -4;
+    if (m->kv_on) return dllm_bd3lm_denoise(m, ids, top, conf, zl, lse, L, lo, hi, bs);
+  }
   const long D = m->d, H = m->heads, KV = m->kv_heads, hd = m->head_dim, F = m->ff, V = m->vocab;
   const long NQ = H * hd, NK = KV * hd, rep = H / KV;
   const long Lp = (L + 31) & ~31L, Lq = (L + 15) & ~15L;
@@ -27,7 +31,10 @@ long ilk_denoise__c99(void *mm, const int32_t *ids, int32_t *top, float *conf, f
   ilk_rope_gather(cs, sn, m->rope_cos, m->rope_sin, hd, 0, L, Lp, DLLM_MAXP);
   const float *bias = NULL;
   if (bs > 0 || Lq > L) {                 /* staircase, or padding keys to hide; else every key is visible */
-    for (long i = 0; i < Lq; i++) kb[i] = qb[i] = i < L ? (int32_t)(bs > 0 ? i / bs : 0) : (int32_t)1 << 30;
+    /* staircase ids 2 (i / bs) + (i >= lo): rows before lo are the cached prefix and never read rows from lo on,
+       even in their own block (the README encodes the prefix before the block exists) */
+    for (long i = 0; i < Lq; i++)
+      kb[i] = qb[i] = i < L ? (int32_t)(bs > 0 ? 2 * (i / bs) + (i >= lo) : 0) : (int32_t)1 << 30;
     ilk_mask(bm, kb, qb, Lq, Lq, Lp);
     bias = bm;
   }

@@ -583,7 +583,9 @@ def export(out: Path, w: Weights | None = None):
              "", "[config]",
              f"d = {D}", f"layers = {NL}", f"heads = {NH}", f"kv_heads = {NKV}", f"head_dim = {HD}", f"ff = {FF}",
              f"vocab = {V}", f"rms_eps = {EPS}", f"rope_theta = {THETA}", f"mask_id = {MASK_ID}",
-             f"eos_id = {EOS_ID}", f"pad_id = {PAD_ID}", "tied_head = true", "", "[tensors]"]
+             f"eos_id = {EOS_ID}", f"pad_id = {PAD_ID}", "tied_head = true"] + \
+        (["block_diffusion = true   # BD3LM: generate with the README's block schedule and K/V cache"]
+         if kind == "BD3LM" else []) + ["", "[tensors]"]
     for name, o, shape, note in rows:
         lines.append(f"\"{name}\" = {{ offset = {o}, shape = {shape} }}" + (f"   # {note}" if note else ""))
     out.with_suffix(".toml").write_text("\n".join(lines) + "\n")

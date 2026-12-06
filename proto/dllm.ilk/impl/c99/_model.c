@@ -89,6 +89,7 @@ dllm_model *dllm_open(const char *path) {
   #undef CFG
   if (!toml_num(t, "rms_eps", &m->rms_eps) || !toml_num(t, "rope_theta", &m->rope_theta) ||
       !toml_num(t, "floats", &floats)) goto bad;
+  if (toml_num(t, "block_diffusion", &v)) m->block_diffusion = v != 0;     /* BD3LM weights (spec.py --bd3lm) */
   const long D = m->d, H = m->heads, KV = m->kv_heads, hd = m->head_dim, F = m->ff, NQKV = (H + 2 * KV) * hd;
   if (m->layers < 1 || m->layers > DLLM_MAXLAYERS || D % 32 || F % 32 || hd % 32 || H % KV || NQKV % 32 ||
       fabs(m->rms_eps - 1e-6) > 1e-12) goto bad;          /* rmsnorm and qknorm hold eps = 1e-6 */
@@ -173,9 +174,15 @@ dllm_model *dllm_open(const char *path) {
       m->rope_sin[p * h2 + j] = (float)sin(ang);
     }
   }
-  /* the arena: denoise's layout at the longest row, then generate's state (top and conf of one block) */
-  m->gen_off = dllm_layout(m, DLLM_MAXL).end;
+  /* the arena: denoise's layout at the longest row, then generate's state (top and conf of one block); for BD3LM
+     weights the layout covers a block encode's [ceil16(L)][Lp] scores and the finished-block K/V cache follows */
+  m->gen_off = dllm_layout(m, m->block_diffusion ? DLLM_MAXL + 32 : DLLM_MAXL).end;
   m->ws_floats = m->gen_off + 2 * (size_t)DLLM_MAXL + 64;
+  if (m->block_diffusion) {
+    m->kv_off = (m->ws_floats + 31) & ~(size_t)31;
+    m->ws_floats = m->kv_off + (size_t)m->layers * 2 * KV * hd * DLLM_MAXC;
+    m->kv_on = 1;
+  }
   if (posix_memalign((void **)&m->ws, 128, m->ws_floats * sizeof(float))) { m->ws = NULL; goto bad; }
   memset(m->ws, 0, m->ws_floats * sizeof(float));
   return m;
@@ -183,13 +190,23 @@ bad:
   free(t); dllm_close(m); return NULL;
 }
 
-void dllm_poison(dllm_model *m) { for (size_t i = 0; i < m->ws_floats; i++) m->ws[i] = NAN; }
+void dllm_poison(dllm_model *m) { for (size_t i = 0; i < m->ws_floats; i++) m->ws[i] = NAN; m->kv_n = 0; }
+
+long dllm_set(dllm_model *m, const char *key, long value) {
+  long old;
+  if (!strcmp(key, "block_diffusion")) { old = m->block_diffusion; m->block_diffusion = value != 0; return old; }
+  if (!strcmp(key, "kv_cache")) {
+    if (value && !m->kv_off) return -1;                 /* no cache memory: the weights were not opened as BD3LM */
+    old = m->kv_on; m->kv_on = value != 0; m->kv_n = 0; return old;
+  }
+  return -1;
+}
 
 long dllm_info(const dllm_model *m, const char *key) {
   static const char *k[] = {"d", "layers", "heads", "kv_heads", "head_dim", "ff", "vocab", "mask_id", "eos_id",
-                            "pad_id", "max_len"};
+                            "pad_id", "max_len", "block_diffusion", "kv_cache"};
   const long v[] = {m->d, m->layers, m->heads, m->kv_heads, m->head_dim, m->ff, m->vocab, m->mask_id, m->eos_id,
-                    m->pad_id, DLLM_MAXL};
+                    m->pad_id, DLLM_MAXL, m->block_diffusion, m->kv_on};
   for (unsigned i = 0; i < sizeof k / sizeof *k; i++) if (!strcmp(key, k[i])) return v[i];
   return -1;
 }
@@ -203,15 +220,17 @@ long dllm_generate(dllm_model *m, int32_t *x, long P, long max_new, long steps, 
   (void)seed;
   if (temperature != 0.0) return -5;
   const long L = P + max_new;
-  if (P < 0 || max_new < 1 || L > DLLM_MAXL || block < 1 || max_new % block || steps < 1 ||
-      steps % (max_new / block)) return -1;
+  if (P < 0 || max_new < 1 || L > DLLM_MAXL || block < 1 || steps < 1) return -1;
+  if (!m->block_diffusion && (max_new % block || steps % (max_new / block))) return -1;
   for (long p = P; p < L; p++) x[p] = (int32_t)m->mask_id;
   if (at) for (long p = 0; p < L; p++) at[p] = -1;
-  if (!on_step) return ilk_generate(m, x, at, L, P, steps, block, 0, steps);
-  for (long s = 0; s < steps; s++) {
+  const long total = m->block_diffusion ? dllm_bd3lm_steps(L, P, steps, block) : steps;
+  if (total < 0) return -1;
+  if (!on_step) return ilk_generate(m, x, at, L, P, steps, block, 0, total);
+  for (long s = 0; s < total; s++) {
     long r = ilk_generate(m, x, at, L, P, steps, block, s, s + 1);
     if (r) return r;
-    if (on_step(ctx, x, L, s, steps)) break;
+    if (on_step(ctx, x, L, s, total)) break;
   }
   return 0;
 }
