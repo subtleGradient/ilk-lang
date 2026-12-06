@@ -4,6 +4,10 @@
     DLLM_MODEL_DIR=... python -I proto/dllm/ref/golden.py [rows] [gens] [seeded]     (default: all three)
     DLLM_MODEL_DIR=<coder dir> python -I proto/dllm/ref/golden.py --model coder [rows] [gens] [seeded]
     DLLM_MODEL_DIR=<qwen3 dir> python -I proto/dllm/ref/golden.py compare     Qwen3 on the Coder's code prompts
+  Splitting the generations over processes or hosts (each part writes generations.part-NAME.jsonl and
+  traces.part-NAME.jsonl; `merge` joins them in prompt order and removes the parts):
+    ... golden.py [--model coder] gens --only id1,id2 --part NAME [--stream]      (--stream: no float64 cache)
+    ... golden.py [--model coder] merge [compare]
 
 The Coder set (golden/coder/) has the same rows (re-tokenized with its tokenizer, its own <|mask|> and chat template)
 and its own prompts: CODER_PROMPTS, code completion with and without the chat template. `compare` runs the Coder's
@@ -217,27 +221,71 @@ def build_seeded(w, tok):
     print("seeded:", repr(rec["text"]))
 
 
+def merge(prompts, out, traces):
+    """join generations.part-*.jsonl (and their traces) into out/traces in prompt order; remove the parts"""
+    parts = sorted(G.glob(out.replace(".jsonl", ".part-*.jsonl")))
+    recs = {}
+    for f in parts:
+        for line in f.read_text().splitlines():
+            recs[json.loads(line)["id"]] = line
+    trs = {}
+    for f in parts:
+        tf = G / f.name.replace(out.replace(".jsonl", ""), traces.replace(".jsonl", ""), 1)
+        for line in tf.read_text().splitlines():
+            trs.setdefault(json.loads(line)["id"], []).append(line)
+    ids = [p[0] for p in prompts if p[0] in recs]
+    missing = [p[0] for p in prompts if p[0] not in recs]
+    (G / out).write_text("".join(recs[i] + "\n" for i in ids))
+    (G / traces).write_text("".join(l + "\n" for i in ids for l in trs[i]))
+    for f in parts:
+        f.unlink()
+        (G / f.name.replace(out.replace(".jsonl", ""), traces.replace(".jsonl", ""), 1)).unlink()
+    print(f"merged {len(ids)} generations into {G / out}" + (f"; MISSING {missing}" if missing else ""))
+
+
+def _opt(argv, key):
+    if key not in argv:
+        return argv, None
+    i = argv.index(key)
+    return argv[:i] + argv[i + 2:], argv[i + 1]
+
+
 def main(argv):
     global G
-    model = argv[argv.index("--model") + 1] if "--model" in argv else None
-    if model:
-        argv = argv[:argv.index("--model")] + argv[argv.index("--model") + 2:]
+    argv, model = _opt(argv, "--model")
+    argv, only = _opt(argv, "--only")
+    argv, part = _opt(argv, "--part")
+    stream = "--stream" in argv
+    argv = [a for a in argv if a != "--stream"]
     what = set(argv) or {"rows", "gens", "seeded"}
+    sfx = (lambda name: name.replace(".jsonl", f".part-{part}.jsonl")) if part else (lambda name: name)
+    pick = (lambda ps: [p for p in ps if p[0] in only.split(",")]) if only else (lambda ps: ps)
+    CODE = [p for p in CODER_PROMPTS if p[0] not in ("code-python", "code-c")]   # Qwen3 already has those two
+    if "merge" in what:
+        if "compare" in what:
+            G = dllm_paths.golden_dir("coder")
+            merge(CODE, "qwen3-code.jsonl", "qwen3-code-traces.jsonl")
+        else:
+            G = dllm_paths.golden_dir(model)
+            merge(CODER_PROMPTS if dllm_paths.model_key(model) == "coder" else PROMPTS, "generations.jsonl",
+                  "traces.jsonl")
+        return 0
     if "compare" in what:   # Qwen3 on the Coder's code prompts: samples next to the Coder's golden data
         G = dllm_paths.golden_dir("coder")
         G.mkdir(parents=True, exist_ok=True)
-        w = spec.Weights(cache=True, model="qwen3")
-        build_gens(w, spec.tokenizer(model="qwen3"), [p for p in CODER_PROMPTS if p[0] not in ("code-python", "code-c")],
-                   out="qwen3-code.jsonl", traces="qwen3-code-traces.jsonl")
+        w = spec.Weights(cache=not stream, model="qwen3")
+        build_gens(w, spec.tokenizer(model="qwen3"), pick(CODE),
+                   out=sfx("qwen3-code.jsonl"), traces=sfx("qwen3-code-traces.jsonl"))
         return 0
-    w = spec.Weights(cache=True, model=model)
+    w = spec.Weights(cache=not stream, model=model)
     G = dllm_paths.golden_dir(w.cfg.name)
     G.mkdir(parents=True, exist_ok=True)
     tok = spec.tokenizer(model=w.cfg.name)
     if "rows" in what:
         build_rows(w, tok)
     if "gens" in what:
-        build_gens(w, tok)
+        build_gens(w, tok, pick(PROMPTS if w.cfg.name == "qwen3" else CODER_PROMPTS),
+                   out=sfx("generations.jsonl"), traces=sfx("traces.jsonl"))
     if "seeded" in what:
         build_seeded(w, tok)
     return 0
