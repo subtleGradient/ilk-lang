@@ -1,7 +1,7 @@
 ---
 id: task-dllm-bd3lm
 level: low
-status: in-progress
+status: done
 blocked_by: ["task-dllm-c99"]
 ---
 
@@ -114,12 +114,41 @@ prompts. MDLM's answers are terser. BD3LM follows the README model card's style 
 tokens to finish the math, and stops cleanly at `<|im_end|>`. Neither is usable without the chat template. The
 model card's GSM8K numbers (BD3LM 46.6 vs MDLM 29.8) are not re-measured here.
 
+**After the CPU tiers merged** (master c71b79d, merged here as 150d03a):
+- The BD3LM cache encode and head moved onto the handle's thread pool, with size-fixed partitions and the vocabulary
+  head in 8 slices merged in order, as `denoise` does.
+- The CPU overrides cope with BD3LM's layout. NEON `transpose` takes any strides and unaligned rows. AMX `gemm`
+  gets 128-byte-aligned K-cache rows (MAXC = MAXL + 32, a multiple of 32) and J = ceil16 keys. `mask` and
+  `rope_gather`, which carry BD3LM's mask mode and start position, are c99 on every tier.
+- Full `ilk check proto/dllm.ilk`, every column and tier on each host:
+  - **gold** (linux-aarch64, aarch64_amx > aarch64 > c99, plus the agx and vulkan cells; via gold-slot): denoise
+    63 and generate 21 pass, with **10/10 BD3LM generations exact** and every cell passing.
+  - **tosh** (linux-x86_64, x86_64_v3 > c99): denoise 63 and generate 21 pass (BD3LM 10/10 exact). This ledger was
+    brought back with `ilk merge`.
+- The pure-c99 driver evidence (`--target c99`, single-threaded) dates from before the merge and is described
+  above. The current records are the published chains.
+- The bins are republished for both platforms. `bin/dllm complete --model bd3lm "PROMPT"` answers "Paris" to the
+  capital question, and `--golden` reproduces 3/3 on gold and 2/2 on tosh.
+- The "references disagree" rule is applied. The stop rule is the framework's, and the README prefix cache and
+  even-split counts are kept. Notes with sources are at the code, in `spec.ilk` and in the README. Both
+  needs-attention items are resolved.
+
+**MDLM vs BD3LM on the CPU tiers.** Same chat prompt, block 32, 128 steps, 128 new tokens, T = 0, with every run
+matching its oracle. The files are `golden/bd3lm/speed-gold.jsonl` and `speed-tosh.jsonl`. Both hosts were shared
+with other lanes, so the numbers are noisy:
+
+| host / tier | prompt | MDLM | BD3LM cache on | BD3LM cache off | BD3LM 256/256 (stops at 193 steps) |
+| --- | --- | --- | --- | --- | --- |
+| gold, AMX/NEON, 4 threads (run 2, load ~5) | chat-math | 37.1 s (0.29 s/step) | **12.0 s (0.09)** | 29.6 s (0.23) | — |
+| gold, run 1 (load ~8) | chat-math / chat-dfs | 54.0 / 49.0 s | 26.4 / 19.8 s | 42.2 s | 19.8 s, the complete answer **\boxed{108}** |
+| tosh, x86_64_v3, 4 threads (load ~9) | chat-math / chat-dfs | 314.7 / 296.7 s | **61.9 / 59.8 s** | 232.6 s | 91.5 s |
+| gold, c99, 1 thread (above) | chat-math / chat-dfs | 639 / 635 s | 148 / 133–145 s | 479 s | 221 s |
+
+With the cache, BD3LM is 2.5–5× faster than MDLM per token on every tier. It is about 3× on gold's
+AMX tier (12.0 vs 37.1 s quiet), where MDLM's full-canvas steps are already cheap, and about 5× on the others.
+Without the cache, BD3LM is 1.2–1.4× faster. The quality findings are unchanged (see above).
+
 **Left:**
-- The CPU tiers. No dllm CPU tier was verified for MDLM by the time of this check: `lane/dllm-cpu` is not merged and
-  the master ledger has only device records for gemm, softmax and the rest. After it merges, rerun
-  `ilk.py check proto/dllm.ilk --col denoise,generate` on gold without `--target`. The BD3LM path reuses
-  denoise's cells, but calls gemm with `ldq = MAXL + 32` and keys `J ≠ I`. The CPU gemm tiers' `\cap` preconditions
-  (I, J multiples of 16; 128-byte rows) hold by construction: J = ceil16, and MAXC is a multiple of 32.
-- `bin/dllm complete --bd3lm` in the demo is not wired.
-- Pads inside a BD3LM canvas return -4 in C.
+- Pads inside a BD3LM canvas return -4 in C. The README skips them in positions, and no golden generation has one.
+- `complete --model bd3lm` has no `--watch` and no resident worker. It runs the C generate whole.
 - `gguf/qwen3-bd3lm-q4_0.gguf` is left for a later quantized-tier experiment, as the task says.
