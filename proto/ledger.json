@@ -4677,6 +4677,90 @@
    },
    "budget_us": 16000.0,
    "at": "2026-12-05 22:00"
+  },
+  "dllm:gemm I=96 J=768 K=256 lp=0 lq=1 @linux-aarch64": {
+   "us": {
+    "aarch64_amx": 33.418,
+    "c99": 906.582
+   },
+   "budget_us": null,
+   "at": "2026-12-06 09:39"
+  },
+  "dllm:gemm I=576 J=768 K=256 lp=0 lq=1 @linux-aarch64": {
+   "us": {
+    "aarch64_amx": 190.051,
+    "c99": 5745.508
+   },
+   "budget_us": null,
+   "at": "2026-12-06 09:39"
+  },
+  "dllm:gemm I=576 J=576 K=64 lp=0 lq=0 @linux-aarch64": {
+   "us": {
+    "aarch64_amx": 49.71,
+    "c99": 1036.005
+   },
+   "budget_us": null,
+   "at": "2026-12-06 09:39"
+  },
+  "dllm:softmax M=96 L=96 @linux-aarch64": {
+   "us": {
+    "aarch64": 5.041,
+    "c99": 30.377
+   },
+   "budget_us": null,
+   "at": "2026-12-06 09:39"
+  },
+  "dllm:softmax M=576 L=576 @linux-aarch64": {
+   "us": {
+    "aarch64": 195.925,
+    "c99": 1113.967
+   },
+   "budget_us": null,
+   "at": "2026-12-06 09:39"
+  },
+  "dllm:colscale R=64 L=96 @linux-aarch64": {
+   "us": {
+    "aarch64": 0.75,
+    "c99": 2.792
+   },
+   "budget_us": null,
+   "at": "2026-12-06 09:39"
+  },
+  "dllm:colscale R=64 L=576 @linux-aarch64": {
+   "us": {
+    "aarch64": 4.209,
+    "c99": 15.251
+   },
+   "budget_us": null,
+   "at": "2026-12-06 09:39"
+  },
+  "dllm:denoise L128 (one step, L=128, 64 masked) @linux-aarch64": {
+   "us": {
+    "bound": 178226.229
+   },
+   "budget_us": 8000000.0,
+   "at": "2026-12-06 09:39"
+  },
+  "dllm:denoise L512 (one step, L=512, 64 masked) @linux-aarch64": {
+   "us": {
+    "bound": 696522.73
+   },
+   "budget_us": 46000000.0,
+   "at": "2026-12-06 09:39"
+  },
+  "dllm:generate gen128:prose-short (128-token generation from prose-short (128 steps, block 64)) @linux-aarch64": {
+   "us": {
+    "bound": 28752396.167
+   },
+   "budget_us": 600000000.0,
+   "at": "2026-12-06 09:41"
+  },
+  "dllm:generate gen256:chat-dfs (256-token generation from chat-dfs (256 steps, block 64)) @linux-aarch64": {
+   "us": {
+    "bound": 114595905.792
+   },
+   "budget_us": 3600000000.0,
+   "at": "2026-12-06 09:49"
   }
  },
  "toolchains": {
