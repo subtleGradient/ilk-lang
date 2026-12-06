@@ -16,8 +16,8 @@ export const VERSION = "mayaz-web 1";
 const MAXL = 1536, MAXK = 64, NV = 50368, MAXP = 512;
 export const DIRECT_MAX = 64;
 // "auto" tries these in order; an engine joins this list only with browser evidence of its own (README: evidence).
-// webgpu leads: where a real (not software) adapter passes the load-time self-check. On gold it matched wasm-simd128
-// at 23 tokens and was 2.4x faster at 71 and 10x at 565 (evidence/2026-12-06-gold-chromium-wasm+wasm-simd128+webgpu.json).
+// webgpu leads: where a real (not software) adapter passes the load-time self-check. On gold it was 1.4x faster than
+// wasm-simd128 at 23 tokens, 3.4x at 71 and 10x at 565 (evidence/2026-12-06-gold-chromium-wasm+wasm-simd128+webgpu.json).
 export const AUTO = ["webgpu", "wasm-simd128", "wasm"];
 export const KNOWN = ["wasm-simd128", "wasm", "webgpu"];
 const SIMD_PROBE = new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65,

@@ -276,29 +276,29 @@ For each engine, against the same reference as `spec.ilk`, the run checks:
 
 | browser | host | engines | result |
 |---|---|---|---|
-| Chromium 158.0.8127.107 headless (Omarchy) | gold: M1 Air, Asahi Linux aarch64 | `wasm`, `wasm-simd128` | 27/27 PASS, full pairs (`evidence/2026-12-06-gold-chromium.json`) |
+| Chromium 158.0.8127.107 headless (Omarchy) | gold: M1 Air, Asahi Linux aarch64 | `wasm`, `wasm-simd128`; no flags, so webgpu is refused | 28/28 PASS, full pairs (`evidence/2026-12-06-gold-chromium.json`) |
 | the same, GPU flags | gold, Mesa Honeykrisp: `Apple M1 (G13G B1)` | `wasm`, `wasm-simd128`, `webgpu` | 42/42 PASS, full pairs (`evidence/2026-12-06-gold-chromium-wasm+wasm-simd128+webgpu.json`) |
 | the same, no flags | gold (no adapter: `requestAdapter` returns null) | `wasm`, `wasm-simd128`; webgpu refused, fallback | 26/26 PASS, quick (`evidence/2026-12-06-gold-chromium-quick.json`) |
 | the same, `--swiftshader` | gold, SwiftShader (software adapter: CPU work) | `webgpu` | 19/19 PASS, quick (`evidence/2026-12-06-gold-chromium-webgpu-swiftshader-quick.json`) |
 
 - **Accuracy:** the maximum |Δlogit| against onnxruntime was 7.2e-6 on both Wasm engines and 6.0e-6 on WebGPU,
   with no argmax flips. SwiftShader matched the M1's numbers, a second WebGPU implementation for the same WGSL.
-- **Warm latency** (median of 9; load average 2 to 6 during the three-engine run):
+- **Warm latency** (median of 9; load average about 2 during the three-engine run):
 
   | tokens | `wasm` | `wasm-simd128` | `webgpu` (submit to readback) |
   |---|---|---|---|
-  | 23 | 38 ms | 10.1 ms | 9.1 ms (8.0) |
-  | 71 | 97 ms | 24.7 ms | 10.1 ms (9.0) |
-  | 565 | 1081 ms | 303 ms | 30.6 ms (29.6) |
+  | 23 | 38 ms | 10.0 ms | 7.3 ms (6.6) |
+  | 71 | 97 ms | 24.6 ms | 7.2 ms (6.9) |
+  | 565 | 1074 ms | 297 ms | 30.1 ms (28.9) |
 
   Under a load average of about 9, an earlier run measured 5.0, 7.7, and 30 ms on `webgpu` and 17.6, 58, and 765 ms
   on `wasm-simd128`. The GPU is less sensitive to a busy CPU.
-- **WebGPU load:** 308 ms in all:
-  - adapter and device: 3 ms
-  - pipelines: 28 ms; 118 ms on a first, cold run
-  - packing: 23 ms
-  - upload: 39 ms
-  - self-check: 18 ms
+- **WebGPU load:** 300 to 570 ms in all, across runs:
+  - adapter and device: 3 to 7 ms
+  - pipelines: 28 to 52 ms; 118 ms on a first, cold run
+  - packing: 23 to 45 ms
+  - upload: 39 to 46 ms
+  - self-check: 15 to 18 ms
 
   This excludes fetching. GPU buffers total 145 MB; the Wasm engines' memory is 152 MB.
 

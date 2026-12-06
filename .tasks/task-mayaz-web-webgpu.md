@@ -51,12 +51,13 @@ reproducible blocker without claiming GPU support.
       match.
     - The self-check, device loss both ways, the worker on webgpu, and the fallback for insufficient limits all
       pass.
-    - `evidence/2026-12-06-gold-chromium-wasm+wasm-simd128+webgpu.json`, load average 2.2 → 2.0 (5-minute).
+    - `evidence/2026-12-06-gold-chromium-wasm+wasm-simd128+webgpu.json`, load average 1.95 → 2.09 (1-minute); rerun
+      after merging master (tool moved to root `ilk/`, `build.json` regenerated, `.wasm` hashes unchanged).
 - **Timings (gold):**
-  - Warm, at 23/71/565 tokens: webgpu 9.1/10.1/30.6 ms, wasm-simd128 10.1/24.7/303 ms, wasm 38/97/1081 ms.
-  - Load: 308 ms (device 3, pipelines 28, packing 23, upload 39, self-check 18).
+  - Warm, at 23/71/565 tokens: webgpu 7.3/7.2/30.1 ms, wasm-simd128 10.0/24.6/297 ms, wasm 38/97/1074 ms.
+  - Load: 566 ms (device 7, pipelines 52, packing 45, upload 46, self-check 15); an earlier run took 308 ms.
 - **Unsupported GPU:**
-  - Without flags, `requestAdapter` returns null; the default `test.ts --quick` passes 26/26 with webgpu refused
+  - Without flags, `requestAdapter` returns null; the default `test.ts` passes 28/28 (full) and `--quick` 26/26, with webgpu refused
     and falling back (`evidence/2026-12-06-gold-chromium-quick.json`).
   - SwiftShader opted in: 19/19 PASS (`…-webgpu-swiftshader-quick.json`), WGSL checked on a second WebGPU
     implementation (CPU work, labelled so).
