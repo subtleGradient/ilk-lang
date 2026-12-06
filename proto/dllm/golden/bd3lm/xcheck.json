@@ -221,5 +221,52 @@
    "len": 128,
    "golden_len": 128
   }
+ ],
+ "extra_note": "--only chat-short,chat-wrap,chat-short-readme-stop: stop 'block' items run the README generate with the <|im_end|> check moved after the block; chat-short-readme-stop runs it verbatim",
+ "extra_fp32_gens": [
+  {
+   "id": "chat-short",
+   "match": true,
+   "first_diff": null,
+   "len": 28,
+   "golden_len": 28
+  },
+  {
+   "id": "chat-wrap",
+   "match": true,
+   "first_diff": null,
+   "len": 48,
+   "golden_len": 48
+  },
+  {
+   "id": "chat-short-readme-stop",
+   "match": true,
+   "first_diff": null,
+   "len": 28,
+   "golden_len": 28
+  }
+ ],
+ "extra_f64_gens": [
+  {
+   "id": "chat-short",
+   "match": true,
+   "first_diff": null,
+   "len": 28,
+   "golden_len": 28
+  },
+  {
+   "id": "chat-wrap",
+   "match": true,
+   "first_diff": null,
+   "len": 48,
+   "golden_len": 48
+  },
+  {
+   "id": "chat-short-readme-stop",
+   "match": true,
+   "first_diff": null,
+   "len": 28,
+   "golden_len": 28
+  }
  ]
 }
