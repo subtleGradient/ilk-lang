@@ -1,0 +1,202 @@
+"""Write proto/dllm/golden/ from the oracle (ref/spec.py). Heavy: run it on a big host with Weights(cache=True)
+(about 5 GB of float64 weights; tosh took the times recorded in golden/README.md).
+
+    DLLM_MODEL_DIR=... python -I proto/dllm/ref/golden.py [rows] [gens] [seeded]     (default: all three)
+
+Outputs (all small enough to commit):
+  rows.jsonl         fixed rows (L 32..1024, 1..64 masked): ids, masked positions, top-1 id and confidence,
+                     logsumexp, top-16 ids and logits at every masked position
+  logits.npz         full fp32 logits [2, V] at the first and last masked position of each row ("<row id>")
+  taps.npz           residual stream x after the embedding and after each of the 28 layers, plus the final-normed h,
+                     at the first 8 masked positions of every row ("<row id>/x" [29, n, D], "<row id>/h" [n, D]);
+                     the whole of row prose-32 ("prose-32/x_all" [29, 32, D]) and its layer-0 internals
+                     ("prose-32/l0/q" after q_norm+RoPE [16, L, 128], k, v [8, L, 128], attn_out [L, 2048], attn [L, D])
+  generations.jsonl  temperature-0 generations (README sampler, low_confidence): prompt ids, settings, generated ids,
+                     decoded text, and the smallest decision margins along the way
+  traces.jsonl       one line per denoising step of every generation (positions, tokens, confidences, margins)
+  seeded.jsonl       one temperature > 0 generation with seeded_noise(seed): an oracle-only reproducibility item
+"""
+from __future__ import annotations
+
+import json
+import os
+import sys
+import time
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parent))
+import dllm_paths  # noqa: E402
+import spec  # noqa: E402
+
+G = dllm_paths.GOLDEN
+TOPK = 16
+
+PROSE = ("The lighthouse keeper climbed the spiral stairs every evening at dusk, carrying a small lamp and a notebook. "
+         "From the top he could see the whole bay: the fishing boats returning with their catch, the gulls circling "
+         "above the harbor, and the long line of cliffs that ran north toward the old monastery. He wrote down the "
+         "weather, the ships that passed, and anything unusual he noticed on the water. Over thirty years the "
+         "notebooks filled two shelves in the cottage below, and the village came to trust his records more than "
+         "the forecasts on the radio. When a storm was coming, people would walk up the hill to ask him what he "
+         "thought, and he would open the newest notebook and read them what the sky had said the last time it "
+         "looked like this.")
+
+PROMPTS = [  # id, kind, text, chat
+    ("prose-short", "prose", "The printing press was invented by Johannes Gutenberg around 1440. It", False),
+    ("prose-story", "prose", "Once upon a time, in a small village at the edge of a forest, there lived", False),
+    ("prose-explain", "prose", "Photosynthesis is the process by which plants", False),
+    ("prose-list", "prose", "Here are three tips for staying productive while working from home:\n\n1.", False),
+    ("code-python", "code", 'def fibonacci(n):\n    """Return the n-th Fibonacci number."""\n', False),
+    ("code-c", "code", "#include <stdio.h>\n\n/* Print the squares of the numbers 1 to 10. */\nint main(void) {\n", False),
+    ("chat-dfs", "chat", "Implement a DFS traversal in Python with clear inline comments.", True),
+    ("chat-math", "chat", "Lily can run 12 kilometers per hour for 4 hours. After that, she runs 10 kilometers per hour. "
+                          "How many kilometers can she run in 10 hours?", True),
+]
+GEN = dict(max_new_tokens=128, steps=128, block_size=64)
+
+
+def corpus(tok):
+    """The row texts: PROSE, the dllm framework's Apache-2.0 LICENSE and its MDLM sampler source
+    ($DLLM_REFS_DIR, default /var/lib/shared-models/diffusion/_refs/dllm). Rows store their token ids, so checks
+    never need these files; only rebuilding the rows does."""
+    refs = Path(os.environ.get("DLLM_REFS_DIR", "/var/lib/shared-models/diffusion/_refs/dllm"))
+    lic, code = refs / "LICENSE", refs / "dllm/core/samplers/mdlm.py"
+    for p in (lic, code):
+        if not p.is_file():
+            raise SystemExit(f"missing {p}: set DLLM_REFS_DIR to the dllm framework checkout")
+    return spec.encode_text(tok, PROSE), spec.encode_text(tok, lic.read_text()), spec.encode_text(tok, code.read_text())
+
+
+def make_rows(tok):
+    prose, lic, code = corpus(tok)
+    rng = np.random.default_rng(20261206)
+    M = spec.MASK_ID
+
+    def scatter(ids, n, lo=1):
+        ids = list(ids)
+        pos = sorted(rng.choice(np.arange(lo, len(ids)), n, replace=False).tolist())
+        for p in pos:
+            ids[p] = M
+        return ids, pos
+
+    rows = []
+
+    def add(rid, ids, masked, note):
+        assert all(ids[p] == M for p in masked) and len(ids) >= 1
+        rows.append({"id": rid, "L": len(ids), "ids": [int(t) for t in ids], "masked": masked, "note": note})
+
+    ids = prose[:31] + [M]
+    add("prose-32", ids, [31], "prose, last token masked")
+    ids, pos = scatter(prose[:64], 8)
+    add("prose-64", ids, pos, "prose, 8 scattered masks")
+    ids = prose[:64] + [M] * 64
+    add("gen-128", ids, list(range(64, 128)), "first denoising step of a 64-token block after a 64-token prose prompt")
+    chat = spec.encode_text(tok, spec.chat_prompt("Write a haiku about the sea."))
+    ids = chat + [M] * 37
+    add("chat-tail", ids, list(range(len(chat), len(ids))), "chat template prompt + 37 masks (L not a multiple of 32)")
+    ids, pos = scatter(code[:200], 5)
+    add("code-200", ids, pos, "Python source (dllm mdlm sampler), 5 scattered masks, L not a multiple of 32")
+    ids = list(lic[:256])
+    ids[120:136] = [M] * 16
+    add("license-256", ids, list(range(120, 136)), "Apache-2.0 text, 16 contiguous masks in the middle")
+    ids, pos = scatter(lic[:512], 32)
+    add("license-512", ids, pos, "Apache-2.0 text, 32 scattered masks")
+    ids = lic[:960] + [M] * 64
+    add("license-1024", ids, list(range(960, 1024)), "Apache-2.0 text, 64-mask tail block at L=1024")
+    return rows
+
+
+def build_rows(w, tok):
+    rows = make_rows(tok)
+    taps_out, logits_out = {}, {}
+    with open(G / "rows.jsonl", "w") as f:
+        for r in rows:
+            t = time.time()
+            taps, l0 = [], {}
+            h = spec.encode(w, r["ids"], taps, l0 if r["id"] == "prose-32" else None)
+            pos = np.array(r["masked"])
+            lg = spec.head(w, h[pos])
+            top, conf, lse = spec.softmax_stats(lg)
+            ti = np.argsort(-lg, -1, kind="stable")[:, :TOPK]
+            r.update(top1=top.tolist(), conf=conf.tolist(), lse=lse.tolist(), top_ids=ti.tolist(),
+                     top_logits=np.take_along_axis(lg, ti, -1).tolist())
+            f.write(json.dumps(r) + "\n")
+            sel = pos[:8]
+            X = np.stack(taps)                                # [29, L, D]
+            taps_out[f"{r['id']}/x"] = X[:, sel].astype(np.float32)
+            taps_out[f"{r['id']}/h"] = h[sel].astype(np.float32)
+            taps_out[f"{r['id']}/positions"] = sel.astype(np.int32)
+            if r["id"] == "prose-32":
+                taps_out["prose-32/x_all"] = X.astype(np.float32)
+                taps_out["prose-32/h_all"] = h.astype(np.float32)
+                for k, v in l0.items():
+                    taps_out[f"prose-32/l0/{k}"] = v.astype(np.float32)
+            logits_out[r["id"]] = lg[[0, -1]].astype(np.float32)
+            logits_out[f"{r['id']}/positions"] = pos[[0, -1]].astype(np.int32)
+            print(f"row {r['id']:<14} L={r['L']:<5} masked={len(pos):<3} top1 {tok.decode([int(top[0])])!r} "
+                  f"conf {conf[0]:.3f}  {time.time() - t:.1f}s", flush=True)
+    np.savez_compressed(G / "taps.npz", **taps_out)
+    np.savez_compressed(G / "logits.npz", **logits_out)
+
+
+def clean(tok, ids):
+    cut = next((i for i, t in enumerate(ids) if t in (spec.EOS_ID, spec.PAD_ID)), len(ids))
+    return tok.decode(ids[:cut], skip_special_tokens=True)
+
+
+def build_gens(w, tok):
+    with open(G / "generations.jsonl", "w") as f, open(G / "traces.jsonl", "w") as ft:
+        for gid, kind, text, chat in PROMPTS:
+            t = time.time()
+            pids = spec.encode_text(tok, spec.chat_prompt(text) if chat else text)
+            trace = []
+            out = spec.generate(w, pids, **GEN, trace=trace)
+            gen = out[len(pids):]
+            cm = [s["conf_margin"] for s in trace if s["conf_margin"] is not None]
+            lm = [m for s in trace for m in s["logit_margin"]]
+            rec = {"id": gid, "kind": kind, "chat_template": chat, "prompt": text, "prompt_ids": pids, **GEN,
+                   "temperature": 0.0, "remasking": "low_confidence", "gen_ids": gen,
+                   "text": tok.decode(gen, skip_special_tokens=False), "text_clean": clean(tok, gen),
+                   "min_conf_margin": min(cm) if cm else None, "min_logit_margin": min(lm)}
+            f.write(json.dumps(rec) + "\n")
+            for s in trace:
+                ft.write(json.dumps({"id": gid, **s}) + "\n")
+            f.flush()
+            ft.flush()
+            print(f"gen {gid:<14} {time.time() - t:.0f}s  min conf margin {rec['min_conf_margin']:.2e}  "
+                  f"min logit margin {rec['min_logit_margin']:.2e}\n{rec['text_clean']!r}\n", flush=True)
+
+
+def build_seeded(w, tok):
+    gid, kind, text, chat = PROMPTS[0]
+    pids = spec.encode_text(tok, text)
+    seed, temp = 1234, 0.7
+    g = dict(max_new_tokens=64, steps=64, block_size=64)
+    out = spec.generate(w, pids, **g, temperature=temp, noise=spec.seeded_noise(seed))
+    gen = out[len(pids):]
+    rec = {"id": gid + "-seeded", "prompt": text, "prompt_ids": pids, **g, "temperature": temp, "seed": seed,
+           "noise": "spec.seeded_noise(seed): numpy PCG64 uniforms [n_masked_in_block, V] per step, in step order",
+           "remasking": "low_confidence", "gen_ids": gen, "text": tok.decode(gen, skip_special_tokens=False)}
+    (G / "seeded.jsonl").write_text(json.dumps(rec) + "\n")
+    print("seeded:", repr(rec["text"]))
+
+
+def main(argv):
+    what = set(argv) or {"rows", "gens", "seeded"}
+    G.mkdir(parents=True, exist_ok=True)
+    w = spec.Weights(cache=True)
+    tok = spec.tokenizer()
+    if "rows" in what:
+        build_rows(w, tok)
+    if "gens" in what:
+        build_gens(w, tok)
+    if "seeded" in what:
+        build_seeded(w, tok)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

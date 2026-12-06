@@ -1,7 +1,7 @@
 ---
 id: task-dllm-oracle
 level: low
-status: pending
+status: in-progress
 blocked_by: []
 ---
 
