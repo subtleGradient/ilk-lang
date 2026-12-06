@@ -46,6 +46,36 @@ await m.close();     // releases the Wasm instance (and the worker); later calls
   it reports *"no WebGPU engine in this build"* and does not join `AUTO`. A future engine joins `AUTO` only when this
   page's test run passes on it.
 
+## Demos
+
+Serve them with `bun proto/mayaz.ilk/web/serve.ts`, then open `http://localhost:8417/mayaz.ilk/web/`.
+
+- **`decide.html`:** a decision playground. Enter a type, a context, a question, and options as `key: description`
+  lines. It shows every option's probability, the confidence, the margin over the runner-up, and the normalised
+  entropy, and flags low confidence.
+- **`triage.html`:** support-ticket triage, adapted from `demo/triage.py`. Tickets go into team queues, and any below
+  an adjustable cutoff go to *Needs review*. You can expand each ticket's distribution, stop a run, and copy the
+  queue as Markdown.
+- **Behaviour common to both:**
+  - **Inference:** the model runs in a worker through `loadInWorker`. It is loaded once and reused for every
+    decision.
+  - **Status panel:** shows fetch and pack progress, the actual engine, skipped engines with reasons, weight
+    verification, and errors.
+  - **Engine choice:** a selector reloads the model on another engine. An unavailable engine falls back, and the
+    panel says so.
+  - **Safety and accessibility:** user text is rendered only through `textContent`, and the controls are native,
+    labelled form controls.
+  - **Privacy:** everything stays in the tab; the only requests are for the assets in `assets.json`.
+  - **Drafts:** each demo says that its output is a draft for a person to review.
+- **Smoke run:** `bun proto/mayaz.ilk/web/demos.ts` drives both demos in headless Chromium through their
+  `?selftest=1` hooks, at a 390 px window. It checks:
+  - repeated decisions on one model
+  - an input the model refuses
+  - hostile HTML kept as text
+  - missing weights, via `?weights=URL`, shown as `asset-missing`
+
+  It is a smoke run, not evidence.
+
 ## Engines and build
 
 | engine | what | requires |
@@ -149,7 +179,7 @@ For each engine, against the same reference as `spec.ilk`, the run checks:
 |---|---|---|---|
 | Chromium 158.0.8127.107 headless (Omarchy) | gold: M1 Air, Asahi Linux aarch64 | `wasm`, `wasm-simd128` | 27/27 PASS, full pairs (`evidence/2026-12-06-gold-chromium.json`) |
 
-On that run, the maximum |Δlogit| against onnxruntime was 7.2e-6, with no argmax flips and both engines identical.
+On that run, the maximum |Δlogit| against onnxruntime was 7.2e-6, with no argmax flips (the same on both engines).
 Warm latency, measured with a load average of about 9 from parallel jobs, was:
 
 - `wasm-simd128`: 23, 48, and 436 ms at 23, 71, and 565 tokens

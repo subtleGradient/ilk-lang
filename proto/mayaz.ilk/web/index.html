@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mayaz in the browser</title>
+<link rel="stylesheet" href="apps.css">
+</head>
+<body>
+<main>
+<h1>Mayaz in the browser</h1>
+<p>MayaZ-17M decisions computed in this tab with WebAssembly: the package's portable C99 kernels, the model's own
+tokenizer, and its calibrated probabilities. The page fetches about 73 MB of model assets from this server once.
+Your text is never sent anywhere.</p>
+<ul>
+  <li><a href="decide.html">Decision playground</a>: a context, a question and options in; a probability for every option out.</li>
+  <li><a href="triage.html">Support-ticket triage</a>: tickets, one per line, sorted into team queues, uncertain ones flagged for review.</li>
+  <li><a href="test.html?quick=1">Evidence run</a>: golden decisions, tokenizer parity and failure handling, checked in this browser (takes a minute).</li>
+</ul>
+<p class="draft">Demo output is a draft for a person to review, not a verdict.</p>
+<p class="note">How it works, which browsers were tested, and where the assets come from: <code>proto/mayaz.ilk/web/README.md</code>.</p>
+</main>
+</body>
+</html>
