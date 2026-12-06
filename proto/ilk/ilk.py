@@ -61,7 +61,7 @@ Commands (check, bud and profile need the numpy venv):
   ilk.py align   PKG                  the package is well formed: every file names a column, every column is implemented
   ilk.py view    PKG [--tier T]       a lens: one tier's reading of the whole package (default: \\in)
   ilk.py across  PKG SENTENCE         a lens: each column of a sentence with its law, evidence and implementations
-  ilk.py check   PKG [--col C]        the glossing checker: every implementation against its \\law, over its \\ev
+  ilk.py check   PKG [--col C] [--fresh] the glossing checker: every implementation against its \\law, over its \\ev
   ilk.py build   PKG                  publish bin/<platform>/ (libraries, demo programs) from checked cells only
   ilk.py cap     PKG                  static cage lint of every CPU-tier assembly cell (objdump; AArch64, x86-64)
   ilk.py bud     PKG                  measure every \\bud workload warm; compare with the budget
@@ -979,7 +979,8 @@ def checker_identity() -> bytes:
     """What a law means and how evidence runs: the glossing checker's source and the executable spec."""
     if "checker" not in _ONCE:
         src = (HERE / "ilk.py").read_text()
-        a, b = src.index("# ---- the glossing checker"), src.index("# ---- end of the glossing checker")
+        a = src.index("\n# ---- the glossing checker")          # the markers at line starts, not the quotes here
+        b = src.index("\n# ---- end of the glossing checker", a)
         _ONCE["checker"] = (src[a:b] + (HERE.parent / "ref" / "spec.py").read_text()).encode()
     return _ONCE["checker"]
 
@@ -994,6 +995,7 @@ def cell_hash(prog, c: Column, tier: str) -> str:
     if prog.tiers[tier].kind == "device":            # a kernel runs through its tier's runtime and generated code
         files = sorted(set(files) | set(closure(prog, prog.tiers[tier].support)))
         h.update(GEN_VERSION.encode())
+        h.update(device_identity(prog, tier).encode())   # ... on this GPU driver and its shader compiler
         if prog.tiers[tier].backend == "coreml":       # ... and a graph runs as coremltools built it
             h.update(str(toolchain().get("coremltools")).encode())
     for f in files:
@@ -1027,6 +1029,64 @@ def toolchain() -> dict:
     return pin
 
 
+VK_ICD_DIRS = ["/etc/vulkan/icd.d", "/usr/local/share/vulkan/icd.d", "/usr/share/vulkan/icd.d",
+               "~/.local/share/vulkan/icd.d"]
+LIB_DIRS = ["/usr/lib", "/usr/lib64", "/usr/local/lib", "/usr/lib/x86_64-linux-gnu", "/usr/lib/aarch64-linux-gnu"]
+
+
+def _find_lib(name: str) -> "Path | None":
+    if os.path.isabs(name):
+        return Path(name) if os.path.isfile(name) else None
+    for d in LIB_DIRS:
+        if os.path.isfile(os.path.join(d, name)):
+            return Path(d, name)
+    return None
+
+
+def device_identity(prog, tier: str) -> str:
+    """What runs a device tier's code besides the package: the GPU driver and its compiler. A driver update can
+    change a kernel's results with every source unchanged, so this is part of a device cell's identity.
+    vulkan: the Vulkan loader and each ICD manifest ($VK_DRIVER_FILES / $VK_ICD_FILENAMES, else the standard
+    folders) with the bytes of the driver library it names (Mesa compiles shaders inside it), plus the NVIDIA
+    kernel module's version when there is one. metal and coreml: the macOS build, whose OS holds the compiler.
+    Returns a readable summary ending in a digest of everything read."""
+    key = ("device", tier)
+    if key in _ONCE:
+        return _ONCE[key]
+    backend = prog.tiers[tier].backend
+    h, names = hashlib.sha256(backend.encode()), []
+    if backend == "vulkan":
+        env = os.environ.get("VK_DRIVER_FILES") or os.environ.get("VK_ICD_FILENAMES")
+        manifests = [Path(f) for f in env.split(os.pathsep) if f] if env else \
+            sorted(f for d in VK_ICD_DIRS for f in Path(os.path.expanduser(d)).glob("*.json"))
+        loader = _find_lib("libvulkan.so.1")
+        for f in ([loader] if loader else []) + manifests:
+            if not f.is_file():
+                continue
+            h.update(str(f).encode() + b"\0" + f.read_bytes())
+            if f.suffix == ".json":
+                try:
+                    icd = json.loads(f.read_text()).get("ICD", {})
+                except ValueError:
+                    icd = {}
+                lib = _find_lib(icd.get("library_path", ""))
+                if lib:
+                    h.update(str(lib.resolve()).encode() + b"\0" + _ONCE.setdefault(("lib", lib), _sha(lib.read_bytes())).encode())
+                names.append(f"{lib.name if lib else icd.get('library_path')} (api {icd.get('api_version')})")
+        nv = Path("/proc/driver/nvidia/version")
+        if nv.exists():
+            first = nv.read_text().splitlines()[0]
+            h.update(first.encode())
+            m = re.search(r"Kernel Module\s+(\S+)", first)
+            names.append(f"nvidia {m.group(1)}" if m else first)
+    elif backend in ("metal", "coreml") and DARWIN:
+        build = subprocess.run(["sw_vers", "-buildVersion"], capture_output=True, text=True).stdout.strip()
+        h.update(f"{platform.mac_ver()[0]} {build}".encode())
+        names.append(f"macOS {platform.mac_ver()[0]} ({build})")
+    _ONCE[key] = f"{backend}: {', '.join(names) or 'no driver found'} · {h.hexdigest()[:16]}"
+    return _ONCE[key]
+
+
 def end_to_end(c: Column) -> bool:
     return any(e["kind"].startswith(("golden", "pairs")) for e in parse_ev(c.cell("ev") or ""))
 
@@ -1051,6 +1111,8 @@ def unit_hash(prog, bind: dict) -> str:
         h.update(rel(prog, f).encode() + b"\0" + f.read_bytes() + b"\0")
     devs = device_tiers(prog)
     h.update(json.dumps({"bind": bind, "chain": cpu_chain(prog), "devices": devs}, sort_keys=True).encode())
+    for t in devs:                            # the drivers the end-to-end evidence ran through
+        h.update(device_identity(prog, t).encode())
     if any(prog.tiers[t].backend == "coreml" for t in devs):
         h.update(str(toolchain().get("coremltools")).encode())
     for f in (HERE / "ilk.py", HERE.parent / "ref" / "spec.py", prog.root / "mayaz_ctypes.py", prog.root / "golden" / "items.jsonl"):
@@ -1722,69 +1784,201 @@ def run_cell(lib, c: Column, impl: str, ev: dict, ns: dict, seed: int, guarded: 
 
 
 
-def run_exh(lib, c: Column, impl: str, ev: dict, ns: dict, guarded: bool = False):
-    """`exh f32 [lo, hi]` (or `exh f32 finite`): every float32 in the range, through a unary cell
-    `out y[n] · in x[n] · int n`. NaN where the law is finite fails. Returns (count, worst excess, fails, stats)."""
-    import numpy as np
+EXH_CHUNK = 1 << 20        # floats per sweep chunk: the unit a verdict is computed, shared and remembered for
+EXH_NEAR = 4               # near-misses kept per chunk and output (the largest share of the tolerance used)
+
+
+def exh_domain(ev) -> tuple:
     dom = " ".join([ev["kind"]] + ev["domain"])
     m = re.search(r"\[([^,\]]+),\s*([^\]]+)\]", dom)
-    lo, hi = (float(m.group(1)), float(m.group(2))) if m else (-np.inf, np.inf)
-    fn = getattr(lib, f"ilk_{c.name}__{impl}")
-    fn.restype = None
-    lhs, _, rhs = c.cell("law").strip().splitlines()[0].partition("=")
-    tol = ev["tol"]
-    chunk = 1 << 24
-    count, worst, fails = 0, -math.inf, []
-    st = {"max_abs": 0.0, "max_rel": 0.0, "max_ulp": 0.0, "at": None, "nan": 0}
-    y = Arr((chunk,), np.float32)
-    for start in range(0, 1 << 32, chunk):
-        x = np.arange(start, start + chunk, dtype=np.uint64).astype(np.uint32).view(np.float32)
-        with np.errstate(invalid="ignore"):
-            sel = np.isfinite(x) & (x >= lo) & (x <= hi)
-        xs = x[sel]
-        if xs.size == 0:
-            continue
+    return (float(m.group(1)), float(m.group(2))) if m else (-math.inf, math.inf)
+
+
+def exh_inputs(ev, start):
+    """The chunk of the domain that starts at float32 bit pattern `start`, in bit-pattern order."""
+    import numpy as np
+    lo, hi = exh_domain(ev)
+    x = np.arange(start, start + EXH_CHUNK, dtype=np.uint64).astype(np.uint32).view(np.float32)
+    with np.errstate(invalid="ignore"):
+        return x[np.isfinite(x) & (x >= lo) & (x <= hi)]
+
+
+def exh_starts(ev) -> list:
+    """The chunks that can hold a float of the domain: float32 bit patterns are monotone in |x| within each sign,
+    so [lo, hi] is at most two runs of patterns. Each run is widened by a chunk on both sides (lo and hi are
+    compared in float64); exh_inputs still filters every float."""
+    import numpy as np
+    lo, hi = exh_domain(ev)
+    big = float(np.finfo(np.float32).max)
+
+    def bits(v):
+        return int(np.array([min(max(v, -big), big)], np.float32).view(np.uint32)[0])
+    runs = []
+    if hi >= 0:
+        runs.append((0, bits(max(lo, 0.0)), bits(hi), 0x7F800000))
+    if lo <= 0:
+        runs.append((0x80000000, bits(-0.0) if hi >= 0 else bits(hi), bits(lo), 0xFF800000))
+    starts = set()
+    for floor, a, b, ceil in runs:
+        a, b = min(a, b), max(a, b)
+        first = max(floor, (a // EXH_CHUNK - 1) * EXH_CHUNK)
+        last = min(ceil, (b // EXH_CHUNK + 1) * EXH_CHUNK)
+        starts.update(range(first, last + 1, EXH_CHUNK))
+    return sorted(x for x in starts if x < 1 << 32)
+
+
+def exh_want(c: Column, ns: dict, xs):
+    """The law's right-hand side on xs, in float64: the reference, the same for every tier."""
+    import numpy as np
+    rhs = c.cell("law").strip().splitlines()[0].partition("=")[2]
+    return np.asarray(eval(rhs.strip().replace("[:n]", ""), {}, dict(ns, x=xs.astype(np.float64))), np.float64)
+
+
+def exh_judge(xs, got32, want, tol) -> dict:
+    """One chunk's verdict and figures: a pure function of the inputs, the output bits, the reference and the
+    tolerance, which is what lets a remembered verdict stand for the same output bits."""
+    import numpy as np
+    got = got32.astype(np.float64)
+    with np.errstate(invalid="ignore"):
+        err = np.abs(got - want)
+        t = tol["abs"] + tol["rel"] * np.where(np.isfinite(want), np.abs(want), 0.0)
+        ok = (err <= t) | ((got == want) & np.isinf(want))
+    margin = np.where(np.isfinite(err), err - t, np.where(ok, -np.inf, np.inf))
+    fin = np.isfinite(err)
+    with np.errstate(over="ignore"):
+        ulp = np.spacing(np.abs(want).astype(np.float32)).astype(np.float64)
+    big = fin & (np.abs(want) > tol["abs"])      # relative and ulp figures only where the relative bound applies
+    with np.errstate(divide="ignore", invalid="ignore", over="ignore"):
+        rel_ = np.where(big & (want != 0), err / np.abs(want), 0.0)
+        ul = np.where(big & (ulp > 0), err / ulp, 0.0)
+        used = np.where(fin, err / np.maximum(t, 1e-300), np.where(ok, 0.0, np.inf))
+    bad = np.flatnonzero(~ok)
+    k = int(np.argmax(rel_))
+    near = np.argpartition(used, -EXH_NEAR)[-EXH_NEAR:] if used.size > EXH_NEAR else range(used.size)
+    return {"n": int(xs.size), "worst": float(margin.max()), "nbad": int(bad.size),
+            "fail": f"x={float(xs[bad[0]])!r}: got {got[bad[0]]!r} want {want[bad[0]]!r}" if bad.size else None,
+            "max_abs": float(np.where(fin, err, 0.0).max()), "max_rel": float(rel_[k]), "at": float(xs[k]),
+            "max_ulp": float(ul.max()), "nan": int(np.isnan(got).sum()), "near": sorted(float(xs[i]) for i in near)}
+
+
+def exh_memo_key(c: Column, ev) -> str:
+    """What a remembered chunk verdict depends on besides the chunk and its output bits: this checker and the
+    executable spec (checker_identity), the law, the evidence line (domain and tolerance), the chunk size, and the
+    interpreter and libraries the reference is evaluated with."""
+    import numpy as np
+    libs = {"python": sys.version.split()[0], "numpy": np.__version__}
+    try:
+        import scipy
+        libs["scipy"] = scipy.__version__
+    except ImportError:  # pragma: no cover
+        pass
+    h = hashlib.sha256(checker_identity())
+    for part in ("exh memo 1", c.cell("law") or "", ev["line"], str(EXH_CHUNK), json.dumps(libs, sort_keys=True)):
+        h.update(part.encode() + b"\0")
+    return h.hexdigest()[:16]
+
+
+def run_exh(cells: dict, c: Column, ev: dict, ns: dict, memo_dir=None, jobs=None) -> dict:
+    """`exh f32 [lo, hi]` (or `exh f32 finite`): every float32 in the range, through each unary cell
+    `out y[n] · in x[n] · int n` of `cells` ({tier: (lib, guarded, serial)}), in one sweep over chunks on threads.
+    In each chunk every cell runs (its canaries, and a GPU cell's guards, are checked on every call); the reference
+    is computed at most once, and only if some output is new; each distinct output is judged once. With memo_dir,
+    an output whose bits (blake2b-128) were judged before for that chunk under the same exh_memo_key reuses that
+    verdict. NaN where the law is finite fails. A serial cell (a device tier's) runs one call at a time.
+    Returns {tier: (count, worst excess, fails, stats)}, plus the sweep's counts under the key None."""
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+    import numpy as np
+    key = exh_memo_key(c, ev)
+    mfile = Path(memo_dir) / f"{c.name}-{key}.json" if memo_dir else None
+    memo = json.loads(mfile.read_text()) if mfile and mfile.exists() else {}
+    fns, locks = {}, {}
+    for t, (lib, guarded, serial) in cells.items():
+        fns[t] = getattr(lib, f"ilk_{c.name}__{t}")
+        fns[t].restype = None
+        locks[t] = threading.Lock() if serial else None
+    count_lock = threading.Lock()
+    info = {"judged": 0, "reused": 0, "references": 0}
+
+    def call(t, xs):
+        lib, guarded = cells[t][0], cells[t][1]
         n = xs.size
         pad = (-n) % 4
         xa = Arr((n + pad,), np.float32, fill=0.0)
         xa.a[:n] = xs
         if pad:
             xa.a[n:] = xs[0]
-        viol0 = ctypes.c_long.in_dll(lib, "ilk_guard_violations").value if guarded else 0
-        fn(y.ptr(), xa.ptr(), ctypes.c_long(n + pad))
-        if guarded and ctypes.c_long.in_dll(lib, "ilk_guard_violations").value != viol0:
-            fails.append("the GPU cell wrote outside a buffer (canary)")
-        got = y.a[:n].astype(np.float64)
-        want = np.asarray(eval(rhs.strip().replace("[:n]", ""), {}, dict(ns, x=xs.astype(np.float64))), np.float64)
-        with np.errstate(invalid="ignore"):
-            err = np.abs(got - want)
-            t = tol["abs"] + tol["rel"] * np.where(np.isfinite(want), np.abs(want), 0.0)
-            ok = (err <= t) | ((got == want) & np.isinf(want))
-        margin = np.where(np.isfinite(err), err - t, np.where(ok, -np.inf, np.inf))
-        worst = max(worst, float(margin.max()))
-        st["nan"] += int(np.isnan(got).sum())
-        fin = np.isfinite(err)
-        ulp = np.spacing(np.abs(want).astype(np.float32)).astype(np.float64)
-        big = fin & (np.abs(want) > tol["abs"])      # relative and ulp figures only where the relative bound applies
-        with np.errstate(divide="ignore", invalid="ignore"):
-            rel_ = np.where(big & (want != 0), err / np.abs(want), 0.0)
-            ul = np.where(big & (ulp > 0), err / ulp, 0.0)
-        st["max_abs"] = max(st["max_abs"], float(np.where(fin, err, 0.0).max()))
-        if float(rel_.max()) > st["max_rel"]:
-            st["max_rel"], st["at"] = float(rel_.max()), float(xs[int(np.argmax(rel_))])
-        st["max_ulp"] = max(st["max_ulp"], float(ul.max()))
-        count += n
-        if (~ok).any() and len(fails) < 3:
-            k = int(np.argmax(~ok))
-            fails.append(f"x={float(xs[k])!r}: got {got[k]!r} want {want[k]!r}")
-    if not y.guards_ok():
-        fails.append("wrote outside y")
-    return count, worst, fails, st
+        y = Arr((n + pad,), np.float32)
+        if locks[t]:
+            locks[t].acquire()
+        try:
+            viol0 = ctypes.c_long.in_dll(lib, "ilk_guard_violations").value if guarded else 0
+            fns[t](y.ptr(), xa.ptr(), ctypes.c_long(n + pad))
+            gpu = guarded and ctypes.c_long.in_dll(lib, "ilk_guard_violations").value != viol0
+        finally:
+            if locks[t]:
+                locks[t].release()
+        out = ["the GPU cell wrote outside a buffer (canary)"] if gpu else []
+        if not y.guards_ok():
+            out.append("wrote outside y")
+        return y.a[:n].copy(), out
+
+    def chunk(start):
+        xs = exh_inputs(ev, start)
+        if xs.size == 0:
+            return start, {}
+        seen = dict(memo.get(str(start), {}))
+        want, res, now = None, {}, {"judged": 0, "reused": 0, "references": 0}
+        for t in cells:
+            y, guard = call(t, xs)
+            dig = hashlib.blake2b(y.tobytes(), digest_size=16).hexdigest()
+            if dig in seen:
+                now["reused"] += 1
+            else:
+                if want is None:
+                    want = exh_want(c, ns, xs)
+                    now["references"] += 1
+                seen[dig] = exh_judge(xs, y, want, ev["tol"])
+                now["judged"] += 1
+            res[t] = (seen[dig], guard)
+        with count_lock:
+            for k, v in now.items():
+                info[k] += v
+            memo[str(start)] = seen
+        return start, res
+
+    with ThreadPoolExecutor(jobs or int(os.environ.get("ILK_JOBS", "0")) or min(8, os.cpu_count() or 1)) as ex:
+        done = dict(ex.map(chunk, exh_starts(ev)))
+    if mfile:                                  # every output judged per chunk, the 8 newest
+        mfile.parent.mkdir(parents=True, exist_ok=True)
+        tmp = mfile.with_suffix(".tmp")
+        tmp.write_text(json.dumps({k: dict(list(v.items())[-8:]) for k, v in memo.items() if v}))
+        os.replace(tmp, mfile)
+    out = {None: info}
+    for t in cells:
+        count, worst, fails = 0, -math.inf, []
+        st = {"max_abs": 0.0, "max_rel": 0.0, "max_ulp": 0.0, "at": None, "nan": 0}
+        for start in sorted(done):              # domain order: the figures and failures run_exh always reported
+            if t not in done[start]:
+                continue
+            r, guard = done[start][t]
+            count += r["n"]
+            worst = max(worst, r["worst"])
+            st["nan"] += r["nan"]
+            st["max_abs"] = max(st["max_abs"], r["max_abs"])
+            st["max_ulp"] = max(st["max_ulp"], r["max_ulp"])
+            if r["max_rel"] > st["max_rel"]:
+                st["max_rel"], st["at"] = r["max_rel"], r["at"]
+            fails += [f for f in guard if f not in fails]
+            if r["fail"] and len(fails) < 3:
+                fails.append(r["fail"])
+        out[t] = (count, worst, fails, st)
+    return out
 
 # ---- end of the glossing checker
 
 
-def cmd_check(prog, only=None):
+def cmd_check(prog, only=None, fresh=False):
     led = load_ledger(prog)
     pin = toolchain()
     pin_id = _sha(json.dumps(pin, sort_keys=True).encode())[:12]
@@ -1805,6 +1999,16 @@ def cmd_check(prog, only=None):
         if only and c.name not in only:
             continue
         evs = parse_ev(c.cell("ev"))
+        sweeps = {}                                  # exh lines: one sweep for every tier, the reference shared
+        here = {t: (lib_for(libs, t), c.impl(t).kind == "kernel", prog.tiers[t].kind == "device")
+                for t in checked_tiers(prog) if c.impl(t) is not None}
+        for i, ev in enumerate(evs):
+            if ev["kind"].startswith("exh") and here:
+                t0 = time.time()
+                sweeps[i] = run_exh(here, c, ev, ns, memo_dir=None if fresh else prog.root / "build" / "exh-memo")
+                m = sweeps[i][None]
+                print(f"     sweep {c.name}: {', '.join(here)} in {time.time() - t0:.1f}s · {m['references']} reference "
+                      f"chunks · {m['judged']} outputs judged, {m['reused']} reused" + (" (fresh)" if fresh else ""))
         for tier in checked_tiers(prog):
             if c.impl(tier) is None:
                 continue
@@ -1823,7 +2027,7 @@ def cmd_check(prog, only=None):
                     fails += f
                     kinds.append(ev["line"] + f"  [{n} cases]")
                 elif kind.startswith("exh"):
-                    n, w, f, st = run_exh(lib, c, tier, ev, ns, guarded=guarded)
+                    n, w, f, st = sweeps[i][tier]
                     cases += n
                     worst = max(worst, w)
                     fails += f
@@ -1849,6 +2053,8 @@ def cmd_check(prog, only=None):
             total_fail += bool(fails)
             rec = {"status": status, "hash": h, "cases": cases, "worst_excess": worst, "evidence": kinds,
                    "fails": fails[:3], "checked": time.strftime("%Y-%m-%d %H:%M"), "toolchain": pin_id}
+            if prog.tiers[tier].kind == "device":     # readable: which driver the evidence ran on
+                rec["driver"] = device_identity(prog, tier)
             if end_to_end(c):                        # end-to-end evidence holds for one unit, per platform
                 prev = led["cells"].get(key, {}).get("units", {})
                 rec["units"] = {**prev, platform_name(prog): unit}
@@ -2107,7 +2313,8 @@ def main(argv):
     if cmd == "build":
         return cmd_build(prog)
     if cmd == "check":
-        return cmd_check(prog, argv[argv.index("--col") + 1].split(",") if "--col" in argv else None)
+        return cmd_check(prog, argv[argv.index("--col") + 1].split(",") if "--col" in argv else None,
+                         fresh="--fresh" in argv)
     if cmd == "cap":
         return cmd_cap(prog)
     if cmd == "profile":

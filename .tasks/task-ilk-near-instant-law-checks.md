@@ -50,3 +50,17 @@ Tools: `proto/ilk/lawprof.py` (phase timer), `proto/ilk/lawfast.py` (prototype; 
 - Bend: F32 operations are postulated (bodiless laws) in base.bend; BendTT cannot prove the fp laws about the native
   cells; the cap column and drivers still require execution.
 - Partial feedback goes to build/lawfast/partial.json only; ledger.json is unchanged.
+
+## Evidence (2026-12-06 follow-up, gold + tosh): the sweep routed into `ilk check`
+
+- `ilk check` runs each exh line as one threaded sweep for every tier: the reference is computed once per chunk,
+  and a memo of judged output digests is keyed on checker identity, law, evidence line, chunk size, python, numpy and scipy.
+  Its records are ledger evidence for `ilk build`, with the same figures as before. `lawfast quick` stays partial (ledger untouched, tested).
+- Fixed: checker_identity hashed a 40-character fragment instead of the checker region.
+- Device cells' identity now includes the GPU driver (Vulkan loader, ICD manifest + driver library bytes, the NVIDIA
+  module version; the macOS build for Metal/Core ML).
+- Tests: `proto/ilk/test_ilk.py` passes 12; `proto/ilk/test_check.py` passes 7 (NumPy + gcc). The new tests caught deliberately
+  planted bugs (memo key without the evidence line; device hash without the driver).
+- tosh, master → new (cold / warm memo): `--col expneg` 165.0 → 56.8 / 15.1 s; `--col gelu` 679.2 → 199.9 / 50.1 s.
+  Evidence is identical to master's. gold `--col expneg`: 42.6 / 15.5 s, identical to the previous ledger record (master's
+  run aborted at load 18: vulkan buffer allocation). ledger.json not committed.

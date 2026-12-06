@@ -190,3 +190,51 @@ The fresh full check with `lawfast` would be build ~3 s + rand ~1 s + golden ~25
    cache would cut that.
 6. Gap noticed: neither the cell hash nor the toolchain pin records the Mesa/GPU driver version, which can change
    agx/vulkan results without changing any hash.
+
+## 7. Follow-up: the sweep inside `ilk check` (ledger evidence)
+
+`ilk check` now runs each `exh` line as one sweep for every checked tier of the column (`run_exh` in the
+glossing checker; `lawfast sweep` is gone, and `lawfast quick` stays partial-only).
+- Threads work over 1 M-float chunks. Only chunks whose bit patterns can hold a domain float are visited
+  (`exh_starts`), and the float counts match the previous records.
+- Every cell runs on every chunk, with canaries and GPU guards on every call. Device cells run one call at a time.
+- The reference is computed at most once per chunk, and only if some output is new. Each distinct output is
+  judged once (`exh_judge`).
+- `build/exh-memo/<col>-<key>.json` remembers judged output digests (blake2b-128) per chunk. The key `exh_memo_key`
+  covers checker_identity (the glossing checker + ref/spec.py), the law, the evidence line (domain and tolerance), the chunk
+  size, python, numpy and scipy. New output bits are always judged. `--fresh` ignores the memo.
+- Records keep the same format and figures. A device cell's record also names its driver (`driver`).
+
+Two related fixes:
+- **checker_identity was not hashing the checker.** It found its region markers inside its own `src.index("…")`
+  line, so it hashed a 40-character fragment plus spec.py. Edits to `run_cell`/`run_exh` therefore never staled
+  any PASS. The markers are now matched at line starts, so every existing cell needs a recheck (as it did anyway today).
+- **GPU driver identity:** `device_identity(prog, tier)` goes into device cells' `cell_hash` and the unit hash of the
+  devices used. Vulkan: the loader, each ICD manifest, and the bytes of the driver library it names (Mesa's shader
+  compiler lives inside it), plus `/proc/driver/nvidia/version`. Metal/Core ML: the macOS build. CPU cells are
+  unaffected. Seen: gold `libvulkan_asahi.so (api 1.4.363)`; tosh `libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11`.
+
+Verification:
+- `test_ilk.py` passes 12 tests, including a driver update that stales device cells and the unit but no CPU cell.
+- `test_check.py` passes 7 tests on the real cmd_check with a temp package and two CPU tiers:
+  - the shared reference, and a full unchanged-rerun reuse
+  - a single-float violation caught and recorded as `fail` at x=1.0005, with only its chunk re-judged and the failure remembered
+  - re-judging after tolerance, domain or law edits
+  - key changes for numpy, python and checker edits
+  - `quick` leaving the ledger byte-identical
+- Mutation check: dropping the evidence line from the memo key fails 2 subtests, and dropping the driver from the
+  cell hash fails the device test.
+- `align` OK.
+
+Focused checks:
+
+| | master `ilk.py` | new, cold memo | new, warm memo |
+|---|---|---|---|
+| tosh `--col expneg` (3 tiers) | 165.0 s | **56.8 s** (2.9×) | 15.1 s (10.9×) |
+| tosh `--col gelu` (3 tiers) | 679.2 s | **199.9 s** (3.4×) | 50.1 s (13.6×) |
+| gold `--col expneg` (4 tiers, load 2→7) | aborted after 4m40s at load 18: vulkan could not allocate its 64 MB chunk buffer | **42.6 s** | 15.5 s |
+
+Ledger evidence strings, case counts and worst excess are identical to master's on tosh (all 3 tiers, both
+columns). On gold they are identical to the previous ledger record (all 4 tiers). After today's identity changes
+every host starts from an empty memo, so the cold column applies to the full recheck: about 3× on the 96% of
+check time the sweeps take.
