@@ -1,0 +1,45 @@
+{
+  "report": "distances_only",
+  "readings": [
+    {
+      "y": 410.2892,
+      "b": 0.0,
+      "s": 0.0006,
+      "bounds": {},
+      "medium": "vacuum",
+      "unit": "nm",
+      "frame": "rest",
+      "feature": "single_family_or_unassigned"
+    },
+    {
+      "y": 434.1692,
+      "b": 0.0,
+      "s": 0.0006,
+      "bounds": {},
+      "medium": "vacuum",
+      "unit": "nm",
+      "frame": "rest",
+      "feature": "single_family_or_unassigned"
+    },
+    {
+      "y": 486.271,
+      "b": 0.0,
+      "s": 0.005,
+      "bounds": {},
+      "medium": "vacuum",
+      "unit": "nm",
+      "frame": "rest",
+      "feature": "single_family_or_unassigned"
+    },
+    {
+      "y": 656.46,
+      "b": 0.0,
+      "s": 0.003,
+      "bounds": {},
+      "medium": "vacuum",
+      "unit": "nm",
+      "frame": "rest",
+      "feature": "single_family_or_unassigned"
+    }
+  ]
+}
