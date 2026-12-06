@@ -45,6 +45,16 @@ ilk/ilk.py merge mayaz.ilk /path/to/its/ledger.json           # here, after copy
 Each platform's records are keyed by its os and arch, so `merge` takes the other machine's records for its own
 platforms and never touches this machine's. That is how `darwin-arm64` evidence (checked on an M4 mini) and
 `linux-x86_64` evidence (checked on tosh, an i7-7700K with a GTX 1080) sit beside `linux-aarch64` evidence, checked
-on an M1 Air.
+on an M1 Air. It takes a platform's records only when they were checked more recently than the ones already here
+(the newest `checked` time on each side), and says which platforms it skipped: a ledger that began as a copy of
+another machine's still holds that copy's records, and merging it must not put them back over fresher ones. Merge
+each machine's ledger in any order; merging one twice changes nothing. The rule trusts the machines' clocks.
+
+**When the identity changes.** Any edit to `ilk/ilk.py` (or `ref/spec.py`, the golden data or the toolchain)
+changes every cell hash and unit, so the ledger's records no longer match and `build` refuses until each
+platform is checked again: run `check` then `build` on every machine, then `merge` each ledger here, as above.
+Folders already in `bin/` keep working; their `PLATFORM` names the unit they were published from. Since the unit
+identity version 2, a tier's own docs (`impl/<tier>/*.md`, `*.txt`) that no source includes are not part of the
+unit, so editing a README under `impl/` no longer stales a passing check.
 A build is only as portable as its flags and its C library. The flags carry no `-march`, and `PLATFORM` names the
 oldest glibc the binaries need.
