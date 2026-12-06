@@ -1,0 +1,14 @@
+// rope_gather: the vulkan tier (plain fp32, no subgroup operations: the agx tier runs the same source). The contract is in
+// ../../spec.ilk; the dispatch grid is in rope_gather.c. The push constants `pc` are generated from the signature.
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#include "ilk_rope_gather.glsl"
+#include "_prelude.glsl"
+layout(local_size_x = 64, local_size_y = 1, local_size_z = 1) in;
+
+void main() {
+  const int l = int(gl_GlobalInvocationID.x), j = int(gl_GlobalInvocationID.y), h2 = pc.hd / 2;
+  if (l >= pc.ld) return;
+  pc.cs.v[j * pc.ld + l] = l < pc.L ? pc.tc.v[(pc.p0 + l) * h2 + j] : 1.0;
+  pc.sn.v[j * pc.ld + l] = l < pc.L ? pc.ts.v[(pc.p0 + l) * h2 + j] : 0.0;
+}

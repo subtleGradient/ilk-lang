@@ -1,0 +1,13 @@
+// gather: the agx tier (the vulkan tier's kernel, unchanged: plain fp32, no subgroup operations). The contract is in
+// ../../spec.ilk; the dispatch grid is in gather.c. The push constants `pc` are generated from the signature.
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#include "ilk_gather.glsl"
+#include "_prelude.glsl"
+layout(local_size_x = 64, local_size_y = 1, local_size_z = 1) in;
+
+void main() {
+  const int t = int(gl_GlobalInvocationID.x), r = int(gl_GlobalInvocationID.y);
+  if (t >= pc.ldy) return;
+  pc.y.v[r * pc.ldy + t] = t < pc.n ? pc.x.v[r * pc.ldx + pc.cols.v[t]] : 0.0;
+}

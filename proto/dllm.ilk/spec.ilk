@@ -118,6 +118,48 @@
 \ev     rand 12: D ∈ {32, 128}; V ∈ {1, 3, 1000, 2051}; n ∈ {1, 5, 16, 33}; ld = ceil32(n); E ~ N(0, 0.3); h ~ N(0, 3) · tol abs 2e-5, rel 2e-6
 \cap    leaf · reads h E · writes top conf zl lse · no syscalls, no globals, no allocation (online log-sum-exp)
 
+-- col vocab_part : out pz[T, ld] · out i32 pi[T, ld] · out ls[T, ld] · in h[D, ld] · in E[V, D] · int D · int V · int n · int ld · int C · int T
+\in     the same head in two passes, for a GPU (first pass): the vocabulary cut into T chunks of C ids; per chunk
+        and column the best logit, its id (the lowest among equal logits) and the chunk's log-sum-exp relative
+        to its best logit. Every chunk is independent, so the chunks run side by side
+\law    pz[:T, :n] = vchunks(E, h, D, V, n, C)[0]
+        pi[:T, :n] = vchunks(E, h, D, V, n, C)[1]
+        ls[:T, :n] = vchunks(E, h, D, V, n, C)[2]
+\ev     rand 12: D ∈ {32, 128}; V ∈ {1, 3, 1000, 2051}; n ∈ {1, 5, 16, 33, 70}; ld = ceil32(n); C ∈ {64}; T = (V + C - 1) // C; E ~ N(0, 0.3); h ~ N(0, 3) · tol abs 2e-5, rel 2e-6
+\cap    leaf · reads h E · writes pz pi ls · no syscalls, no globals · pre: T = ceil(V / C)
+
+-- col vocab_merge : out i32 top[n] · out conf[n] · out zl[n] · out lse[n] · in pz[T, ld] · in i32 pi[T, ld] · in ls[T, ld] · int T · int n · int ld
+\in     the second pass: the chunks' partials, in chunk order, become vocab_top1's four outputs (the first chunk
+        holding the best logit gives the id, so ties still go to the lowest id)
+\law    top[:n] = vmerge(pz, pi, ls, T, n)[0]
+        conf[:n] = vmerge(pz, pi, ls, T, n)[1]
+        zl[:n] = vmerge(pz, pi, ls, T, n)[2]
+        lse[:n] = vmerge(pz, pi, ls, T, n)[3]
+\ev     rand 12: T ∈ {1, 2, 37, 2374}; n ∈ {1, 5, 33, 64}; ld = ceil32(n); pz ~ N(0, 3); pi ~ ints(0, 151935); ls ~ U(0, 4.2) · tol abs 2e-5, rel 2e-6
+        rand 4: T ∈ {40}; n ∈ {16}; ld = 32; pz ~ ints(0, 2); pi ~ ints(0, 151935); ls ~ U(0, 4.2) · tol abs 2e-5, rel 2e-6
+\cap    leaf · reads pz pi ls · writes top conf zl lse · no syscalls, no globals
+
+== sampler
+\in     The two steps of the README sampler that a GPU keeps on the device, so a block's steps never return to the
+        host: find the masked positions of the block, and commit the most confident choices.
+
+-- col maskcols : out i32 cols[ld] · in i32 x[L] · int L · int lo · int hi · int mask · int ld
+\in     the positions in [lo, hi) that hold the mask token, in ascending order; the entries after them are -1
+\law    cols[:hi - lo] = maskcols0(x, lo, hi, mask)
+\ev     rand 12: L ∈ {1, 64, 200, 1024}; a ∈ {0, 1, 100}; lo = min(a, L); w ∈ {0, 1, 64}; hi = min(L, lo + w); mask ∈ {2}; ld = 64; x ~ ints(0, 2) · tol abs 0, rel 0
+        rand 4: L ∈ {1024}; lo ∈ {0, 7}; hi = 1024; mask ∈ {1}; ld = 1024; x ~ ints(0, 1) · tol abs 0, rel 0
+\cap    leaf · reads x · writes cols · no syscalls, no globals · pre: 0 ≤ lo ≤ hi ≤ L, hi - lo ≤ ld
+
+-- col commit : io i32 x[L] · io i32 at[L] · in i32 cols[n] · in i32 top[n] · in conf[n] · int L · int n · int k · int step
+\in     commit the min(k, n) most confident of n choices: x[cols[j]] = top[j] and at[cols[j]] = step, in order
+        of confidence (ties: the lower j first; a later write to the same position wins). With cols ascending
+        that is generate's rule, ties to the lower position
+\law    x[:L] = commit0(x, at, cols, top, conf, n, k, step)[0]
+        at[:L] = commit0(x, at, cols, top, conf, n, k, step)[1]
+\ev     rand 12: L ∈ {64, 200}; n ∈ {1, 5, 33, 64}; k ∈ {1, 2, 64}; step ∈ {0, 7}; cols ~ ints(0, 63); top ~ ints(0, 151935); conf ~ U(0, 1); x ~ ints(0, 9); at ~ ints(-1, 3) · tol abs 0, rel 0
+        rand 8: L ∈ {64}; n ∈ {33, 64}; k ∈ {3, 17}; step ∈ {5}; cols ~ ints(0, 63); top ~ ints(0, 151935); conf ~ ints(0, 2); x ~ ints(0, 9); at ~ ints(-1, 3) · tol abs 0, rel 0
+\cap    leaf · reads cols top conf · rewrites x at in place · no syscalls, no globals · pre: 0 ≤ cols < L
+
 == primitive
 \in     One C call from a row of token ids (with masks) to each masked position's choice, and one call that
         generates by repeating it; no allocation, no text. The handle's worker threads (started at open) share
@@ -185,6 +227,38 @@
         steps % blocks; BD3LM takes any), -2 for bad ids, -3 for s0, s1 outside 0 ≤ s0 ≤ s1 ≤ the schedule's
         step count (steps; BD3LM: the sum over its blocks of min(rows, steps per block))
         temperature > 0 and random remasking are not columns yet (the demo returns an error for them)
+
+-- col denoise_gpu : ptr m · ptr ag · in i32 ids[L] · out i32 top[hi - lo] · out conf[hi - lo] · opt out zl[hi - lo] · opt out lse[hi - lo] · int L · int lo · int hi · int bs -> long
+\in     the same step on a GPU: one command buffer of a device tier's kernels over weights and an arena resident
+        in GPU memory, with barriers only between dependent stages. ag is that tier's GPU handle (dllm_gpu_open,
+        from m): agx is the M1's G13 through the Asahi Vulkan driver, vulkan any Vulkan 1.2 GPU with buffer
+        device addresses (tosh: a GTX 1080, its own memory across PCIe), metal an Apple GPU through Metal. The
+        head runs as vocab_part then vocab_merge
+\law    top, conf, zl, lse = the float64 oracle proto/dllm/ref/spec.py (logits_at, softmax_stats) at the masked
+        positions of golden/rows.jsonl, as denoise
+\ev     golden 8: rows.jsonl, L 32 to 1024, 1 to 64 masks (tail, middle, scattered) · tol abs 1e-3, rel 0
+        golden-poisoned 8: the same rows, with the CPU and GPU arenas set to NaN before every call · tol abs 1e-3, rel 0
+        pairs 12: every ordered pair of the rows with L ≤ 128 on one handle (the second checked) · tol abs 1e-3, rel 0
+\cap    records its own tier's kernels only · weights and arena made by dllm_gpu_open · reads no arena value it
+        did not write in the same call (golden-poisoned, pairs) · one call at a time per handle · returns as
+        denoise, and -5 for a GPU handle not opened from m, -6 for bs > 0 (BD3LM's block step is CPU-only for
+        now), -10 when the GPU fails
+        pre (agx): one call at a time per process (one Vulkan command buffer)
+
+-- col generate_gpu : ptr m · ptr ag · io i32 x[L] · opt out i32 at[L] · int L · int P · int steps · int bs · int s0 · int s1 -> long
+\in     the same sampler on a GPU: the canvas, the step stamps, the masked positions and the confidences stay in
+        GPU memory for all of steps s0 .. s1 - 1 (maskcols, the step, vocab_part, vocab_merge, commit per step);
+        the host only records commands, and sees the canvas when the call returns
+\law    x[P:L] = the oracle's tokens (proto/dllm/ref/spec.py generate) for golden/generations.jsonl, under generate's
+        near-tie rule
+\ev     golden 8: generations.jsonl, 128 new tokens, steps 128, block 64, exact tokens; near-tie rule: conf_margin < 1e-4, logit_margin < 1e-3, at most 2 replays · tol abs 0, rel 0
+        golden-poisoned 1: prose-short (the oracle's closest tie), run step by step with both arenas NaN before every step; near-tie rule: conf_margin < 1e-4, logit_margin < 1e-3, at most 2 replays · tol abs 0, rel 0
+\cap    records its own tier's kernels only · its state lives in the GPU arena made by dllm_gpu_open · one call at
+        a time per handle · returns as generate, and -5 for a GPU handle not opened from m, -6 for a handle on
+        BD3LM weights (block_diffusion: its schedule and K/V cache are CPU-only for now), -10 when the GPU fails
+        pre: the model never chooses the mask token at a masked position (the host counts each step's masked
+        positions from the schedule instead of reading them back)
+        pre (agx): one call at a time per process (one Vulkan command buffer)
 
 -- col gemm
 \ev     rand 4: I ∈ {16, 48, 128}; J ∈ {256}; K ∈ {1024}; ldc = ceil32(I); ldz = ceil32(I); ldp = ceil32(I); pb = 32; ldq = 32; qb = K * 32; Z0 ∈ {null, =C} · tol abs 1e-3, rel 2e-5

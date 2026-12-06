@@ -1,0 +1,134 @@
+#!/usr/bin/env bash
+# ilk-remote: run a check (or any command) on a dev host from this worktree, then bring its evidence home.
+# See docs/dev-hosts.md for when to use which host.
+#
+#   tools/ilk-remote [opts] HOST -- CMD...     sync this worktree to HOST:~/ilk-lanes/LANE, run CMD there from the
+#                                              lane root with `ilk` on PATH, fetch proto/ledger.json, `ilk merge` it
+#   tools/ilk-remote ls HOST                   lane dirs on HOST, their size and whether a run is live
+#   tools/ilk-remote clean HOST [LANE|--all]   remove a lane dir (default: this worktree's lane)
+#
+#   opts: --lane NAME   lane dir name (default: the branch, / -> -; e.g. lane-dev-sop)
+#         --fetch PATH  also bring PATH (relative to the root, e.g. proto/mayaz.ilk/bin/) back; repeatable
+#         --no-merge    leave the fetched ledger in a temp dir instead of merging it
+#         --rm          remove the lane dir after the run (default: keep it, so build/ stays warm)
+#
+#   HOST: tosh (x86_64, GTX 1080) | cake (lila@cake, M4 macOS) | any ssh target.
+#   `ilk` there: a shared uv venv ~/ilk-lanes/.venv-ref running the lane's ilk/ilk.py (Linux), or the lane's
+#   flake built with Nix (macOS: `nix build path:...#ilk`, the same ilk.py, from the store).
+#
+# Exit codes: CMD's own; 75 when the host is unreachable (try the other host; do not fall back to gold for heavy
+# work without the gold-slot wrapper).
+set -uo pipefail
+ROOT=$(git rev-parse --show-toplevel) || exit 2
+cd "$ROOT"
+SSH_OPTS=(-o ConnectTimeout=8 -o BatchMode=yes -o ServerAliveInterval=30)
+
+target() { case $1 in cake) echo lila@cake ;; *) echo "$1" ;; esac; }
+lane_default() { git rev-parse --abbrev-ref HEAD | tr '/' '-'; }
+reachable() {
+  ssh "${SSH_OPTS[@]}" "$1" true 2>/dev/null && return 0
+  echo "ilk-remote: $1 is unreachable (offline, asleep or off the tailnet). Use the other host, or wait." >&2
+  exit 75
+}
+local_python() {   # the checker's Python for `ilk merge` here
+  local main; main=$(dirname "$(git rev-parse --path-format=absolute --git-common-dir)")
+  for p in "${ILK_PYTHON:-}" proto/.venv-ref/bin/python "$main/proto/.venv-ref/bin/python"; do
+    [ -n "$p" ] && [ -x "$p" ] && { echo "$p"; return; }
+  done
+  echo python3
+}
+
+case ${1:-} in
+  ls)
+    H=$(target "${2:?usage: ilk-remote ls HOST}"); reachable "$H"
+    ssh "${SSH_OPTS[@]}" "$H" bash -s <<'SH'           # bash: cake's login shell is zsh, which errors on empty globs
+cd ~/ilk-lanes 2>/dev/null || { echo "(no ~/ilk-lanes)"; exit; }
+for d in */; do [ -d "$d" ] || continue; d=${d%/}; live=; [ -e "$d/.ilk-remote/running" ] && kill -0 "$(cat "$d/.ilk-remote/running")" 2>/dev/null && live=" RUNNING"
+  printf "%-28s %6s%s\n" "$d" "$(du -sh "$d" | cut -f1)" "$live"; done
+SH
+    exit ;;
+  clean)
+    H=$(target "${2:?usage: ilk-remote clean HOST [LANE|--all]}"); L=${3:-$(lane_default)}; reachable "$H"
+    if [ "$L" = --all ]; then ssh "${SSH_OPTS[@]}" "$H" bash -s <<<'rm -rf ~/ilk-lanes/*/ && echo "removed every lane dir (kept the shared .venv-ref)"'
+    else ssh "${SSH_OPTS[@]}" "$H" "rm -rf ~/ilk-lanes/$(printf %q "$L") && echo 'removed ~/ilk-lanes/$L'"; fi
+    exit ;;
+esac
+
+LANE=$(lane_default); FETCH=(); MERGE=1; RM=
+while [ $# -gt 0 ]; do
+  case $1 in
+    --lane) LANE=$2; shift 2 ;;
+    --fetch) FETCH+=("$2"); shift 2 ;;
+    --no-merge) MERGE=; shift ;;
+    --rm) RM=1; shift ;;
+    --) shift; break ;;
+    -*) echo "ilk-remote: unknown option $1" >&2; exit 2 ;;
+    *) [ -z "${HOST:-}" ] && HOST=$1 && shift || break ;;
+  esac
+done
+[ -n "${HOST:-}" ] && [ $# -gt 0 ] || { sed -n '4,9p' "$0" >&2; exit 2; }
+H=$(target "$HOST"); reachable "$H"
+CMD=$(printf '%q ' "$@")
+REMOTE=ilk-lanes/$LANE
+
+# 1. sync: the working tree as it is (tracked, modified and untracked files, minus what git ignores), never .git
+#    or venvs. build/ on the host is excluded from --delete, so incremental builds stay warm between runs.
+ssh "${SSH_OPTS[@]}" "$H" "mkdir -p ~/$REMOTE"
+rsync -az --delete -e "ssh ${SSH_OPTS[*]}" --exclude=.git --exclude='.venv*' --exclude=/.ilk-remote/ \
+  --filter=':- .gitignore' ./ "$H:$REMOTE/" || { echo "ilk-remote: rsync to $H failed" >&2; exit 1; }
+
+# 2. run, under nice, with `ilk` on PATH. The script goes over stdin; CMD reads /dev/null.
+ssh "${SSH_OPTS[@]}" "$H" bash -s <<EOF
+set -u
+L=\$HOME/$REMOTE; cd "\$L" || exit 1
+mkdir -p .ilk-remote/bin
+echo "== \$(hostname -s): \$(uptime | sed 's/.*load/load/'), \$( (nproc || sysctl -n hw.ncpu) 2>/dev/null) cpus"
+command -v nvidia-smi >/dev/null && nvidia-smi --query-gpu=name,utilization.gpu,memory.used,memory.total --format=csv,noheader | sed 's/^/== gpu: /'
+for r in \$HOME/ilk-lanes/*/.ilk-remote/running; do
+  [ -e "\$r" ] && [ "\$r" != "\$L/.ilk-remote/running" ] && kill -0 "\$(cat "\$r")" 2>/dev/null && echo "== also running: \$(basename "\$(dirname "\$(dirname "\$r")")")"
+done
+NIX=\$(command -v nix || ls /nix/var/nix/profiles/default/bin/nix 2>/dev/null)
+if [ "\$(uname)" = Darwin ] && [ -n "\$NIX" ]; then           # macOS: the flake's ilk (Python from Nix)
+  mkdir -p .ilk-remote/flake && rsync -a --delete flake.nix flake.lock ilk .ilk-remote/flake/
+  out=\$("\$NIX" --extra-experimental-features 'nix-command flakes' build --no-link --print-out-paths "path:\$L/.ilk-remote/flake#ilk") || exit 1
+  printf '#!/bin/sh\nexec %s/bin/ilk "\$@"\n' "\$out" > .ilk-remote/bin/ilk
+  for c in \$HOME/ilk-lanes/.venv-coreml \$HOME/ilk-mayaz/proto/.venv-coreml; do   # Core ML's Python, beside the package
+    [ -e proto/.venv-coreml ] || { [ -x "\$c/bin/python" ] && ln -sfn "\$c" proto/.venv-coreml; }
+  done
+else                                                         # Linux: one shared venv per host
+  V=\$HOME/ilk-lanes/.venv-ref
+  if [ ! -x "\$V/bin/python" ]; then
+    echo "== creating \$V (once per host)"
+    uv venv -q "\$V" && uv pip install -q -p "\$V" numpy scipy onnxruntime tokenizers pyyaml ml_dtypes onnx || exit 1
+  fi
+  ln -sfn "\$V" proto/.venv-ref
+  printf '#!/bin/sh\nexec %s %s/ilk/ilk.py "\$@"\n' "\$V/bin/python" "\$L" > .ilk-remote/bin/ilk
+fi
+chmod +x .ilk-remote/bin/ilk
+export PATH=\$L/.ilk-remote/bin:\$PATH
+echo \$\$ > .ilk-remote/running
+echo "== $LANE\$ $CMD"
+nice -n 5 bash -c $(printf %q "$CMD") </dev/null
+rc=\$?
+rm -f .ilk-remote/running
+exit \$rc
+EOF
+rc=$?
+
+# 3. bring the evidence home: the ledger (merged: only the host's platforms come over, and only when newer) and
+#    anything asked for with --fetch.
+tmp=$(mktemp -d)
+if rsync -az -e "ssh ${SSH_OPTS[*]}" "$H:$REMOTE/proto/ledger.json" "$tmp/ledger.json" 2>/dev/null; then
+  if cmp -s "$tmp/ledger.json" proto/ledger.json; then echo "== ledger unchanged on $HOST"
+  elif [ -n "$MERGE" ]; then "$(local_python)" ilk/ilk.py merge proto/mayaz.ilk "$tmp/ledger.json"
+  else echo "== $HOST's ledger: $tmp/ledger.json (not merged)"; tmp=; fi
+fi
+for p in "${FETCH[@]}"; do
+  p=${p%/}
+  rsync -az -e "ssh ${SSH_OPTS[*]}" "$H:$REMOTE/$p" "$(dirname "$p")/" && echo "== fetched $p"
+done
+[ -n "$tmp" ] && rm -rf "$tmp"
+
+# 4. cleanup
+[ -n "$RM" ] && ssh "${SSH_OPTS[@]}" "$H" "rm -rf ~/$REMOTE" && echo "== removed $HOST:~/$REMOTE"
+exit $rc

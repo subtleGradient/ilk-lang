@@ -1,0 +1,25 @@
+// rmsnorm: the agx tier (the vulkan tier's kernel, unchanged: plain fp32, no subgroup operations). The contract is in
+// ../../spec.ilk; the dispatch grid is in rmsnorm.c. The push constants `pc` are generated from the signature.
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#include "ilk_rmsnorm.glsl"
+#include "_prelude.glsl"
+layout(local_size_x = 32, local_size_y = 8, local_size_z = 1) in;
+// 32 columns x 8 interleaved row slices: the partial sums of squares meet in shared memory in a fixed order
+shared float red[8][32];
+shared float st[32];
+
+void main() {
+  const int cx = int(gl_LocalInvocationID.x), ry = int(gl_LocalInvocationID.y);
+  const int l = int(gl_WorkGroupID.x) * 32 + cx;
+  const bool on = l < pc.L;
+  float s = 0.0;
+  if (on) for (int d = ry; d < pc.D; d += 8) { const float v = pc.x.v[d * pc.ld + l]; s += v * v; }
+  red[ry][cx] = s;
+  barrier();
+  if (ry == 0) { float t = 0.0; for (int q = 0; q < 8; q++) t += red[q][cx]; st[cx] = 1.0 / sqrt(t / float(pc.D) + 1e-6); }
+  barrier();
+  if (!on) return;
+  const float r = st[cx];
+  for (int d = ry; d < pc.D; d += 8) pc.y.v[d * pc.ld + l] = pc.x.v[d * pc.ld + l] * r * pc.w.v[d];
+}

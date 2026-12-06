@@ -109,3 +109,55 @@ Blocker ID: `task-needs-attention-2026-12-06`
     AMX unit.
   - To revert: set `DLLM_THREADS=1` by default, or drop `_pool.c`.
   - Mayaz's `\cap` is untouched.
+- [x] `task-dllm-demo` chat-template default (above): resolved as decided under AGENTS.md's new "When references
+  disagree" rule. The difference from the task text, and the reason, is noted in `proto/dllm.ilk/demo/README.md` and the task file.
+  Nothing for you to ratify.
+- [ ] Coordinator, not the user: after merging `lane/dllm-demo`, re-run `ilk build proto/dllm.ilk` on gold (and on tosh for
+  x86_64_v3). The dllm platform folders were published before `demo/bench.c` existed, so they hold no `bench`, and
+  `bin/dllm` cannot self-test them until they are rebuilt.
+- [ ] `task-dev-hosts-sop` (lane `lane/dev-sop`): **optional status-bar widget for agent load on gold. Not
+  installed.** The SOP's warning on gold is `tools/gold-slot`. While a heavy job runs, a desktop notice stays up
+  naming the job, its slot and its ETA. When the job ends, a short "finished" notice replaces it. Two questions:
+  - Should the running notice stay up until the job ends (`-t 0`, the current behavior), or time out like normal
+    notices?
+  - Do you want a bar widget too? It would be a QML plugin in `~/.config/omarchy/plugins/<you>.agent-load/` that
+    shows "agents: N jobs" while gold-slot locks are held, by reading `/tmp/claude-1000/gold-slot-*.lock` holders.
+    It is user config, so it was not installed. Removing it would mean deleting that folder and its bar entry.
+    Say yes and a lane will build it with the omarchy-make-plugin skill.
+  No system configuration was changed. The wrapper only uses a transient `systemd-run --user --scope` with
+  CPUWeight=20 per job.
+- [ ] `task-dllm-gpu-tiers` (lane `lane/dllm-gpu`): GPU columns and drivers added to `proto/dllm.ilk/spec.ilk`,
+  all UNRATIFIED. Decisions the lane took so it could keep going:
+  - **New columns.** The tied head runs on a GPU as two passes, `vocab_part` (per chunk of 64 ids: best logit, its
+    id, the chunk's log-sum-exp) and `vocab_merge`, because a device kernel is one dispatch and vocab_top1 is one
+    sequential online pass. The sampler's device steps are `maskcols` (the block's masked positions, ascending)
+    and `commit` (the k most confident, written in rank order). All four have c99 cells and rand evidence.
+  - **Drivers** `denoise_gpu` and `generate_gpu` take a GPU handle `ag` after the model (handle kind `gpu`:
+    `dllm_gpu_open|close|poison`; engines `gpu` and `generate_gpu`). Evidence lines are denoise's and generate's.
+  - **`generate_gpu` counts masks on the host from the schedule** (the block's count at the call's canvas, less
+    min(k, n) per step), so nothing is read back mid-call. Labeled precondition in `\cap`: the model never chooses
+    the mask token at a masked position. If it ever did, c99 would treat that position as still masked and the GPU
+    would not.
+  - **agx and metal borrow the model's host panels.** The M1 commits device memory at allocation, and an agx handle
+    holding the host panels and a device copy (4.3 GB) failed to open on a loaded gold. So `dllm_gpu_open` moves
+    each layer into its own device buffer, points `m`'s layer pointers at the host-visible copy (CPU calls on `m`
+    still work) and drops the host pages. `dllm_gpu_close` copies them back. One GPU handle per model on those tiers.
+  - **ctypes binding** (`proto/dllm/dllm_ctypes.py`): `Model(..., handle={open, close, poison})`.
+  - **Build.** Any edit under impl/ changes the dllm unit, so `denoise`/`generate` (c99, CPU tiers) need
+    re-checking on each platform at the merged unit before `ilk build proto/dllm.ilk`. That includes this lane's and
+    the cpu lane's edits. c99's generate check takes about 80 min on gold.
+- [ ] `task-dllm-dual-cache` (lane `lane/dllm-toks`, from `task-dllm-max-tokens-per-second`): **ratify an
+  approximate dual K/V cache for MDLM generation?** It is the largest lever found that needs no new model. On
+  gold's CPU, the 256-token chat-dfs generation goes from 2.25 tok/s (exact) to 5.2 tok/s (full pass every 8
+  steps) or 7.2 tok/s (full pass only at each block start), measured back to back in a quiet window. The tokens are
+  no longer the oracle's: at 128 tokens, refresh-every-8 keeps chat-math identical and chat-dfs nearly so; at 256
+  tokens both cached answers diverge from the exact one by token 13 but are equally good code (decoded in
+  `proto/notes/2026-12-06-dllm-tokens-per-second.md`). So its evidence would need a quality rule, not exact tokens.
+  Options: (a) ratify as a separate generation mode with refresh = 1 required to be bit-exact, (b) wait for BD3LM's
+  exact block cache (a model change, `task-dllm-bd3lm`), (c) no.
+- [ ] `task-dllm-parallel-commit` (same lane): **several commits per step?** k = 2 (the README's `steps` knob)
+  doubles tokens/s but visibly degrades chat-dfs's code and adds doubled words to chat-math. A confidence-threshold
+  rule is the usual better form and is untested here. Choose whether either becomes a `generate` argument.
+- [ ] FYI `task-dllm-max-tokens-per-second`: you asked for dllm threads to default to the fastest. On gold, 4
+  threads (today's default, min(4, CPUs)) beat 8: the E-cores' slower AMX makes their gemm tasks finish last
+  (521 vs 545 ms per L = 291 step). Nothing to change on gold. Not measured beyond 4 on tosh.

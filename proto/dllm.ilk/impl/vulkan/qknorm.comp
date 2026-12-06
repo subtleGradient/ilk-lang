@@ -1,0 +1,25 @@
+// qknorm: the vulkan tier (plain fp32, no subgroup operations: the agx tier runs the same source). The contract is in
+// ../../spec.ilk; the dispatch grid is in qknorm.c. The push constants `pc` are generated from the signature.
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#include "ilk_qknorm.glsl"
+#include "_prelude.glsl"
+layout(local_size_x = 32, local_size_y = 8, local_size_z = 1) in;
+// rmsnorm's shape, one head per workgroup row (gl_WorkGroupID.y), in place
+shared float red[8][32];
+shared float st[32];
+
+void main() {
+  const int cx = int(gl_LocalInvocationID.x), ry = int(gl_LocalInvocationID.y);
+  const int l = int(gl_WorkGroupID.x) * 32 + cx, h0 = int(gl_WorkGroupID.y) * pc.hd;
+  const bool on = l < pc.L;
+  float s = 0.0;
+  if (on) for (int d = ry; d < pc.hd; d += 8) { const float v = pc.x.v[(h0 + d) * pc.ld + l]; s += v * v; }
+  red[ry][cx] = s;
+  barrier();
+  if (ry == 0) { float t = 0.0; for (int q = 0; q < 8; q++) t += red[q][cx]; st[cx] = 1.0 / sqrt(t / float(pc.hd) + 1e-6); }
+  barrier();
+  if (!on) return;
+  const float r = st[cx];
+  for (int d = ry; d < pc.hd; d += 8) pc.x.v[(h0 + d) * pc.ld + l] = pc.x.v[(h0 + d) * pc.ld + l] * r * pc.w.v[d];
+}
