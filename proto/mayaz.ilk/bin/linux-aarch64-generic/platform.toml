@@ -1,0 +1,60 @@
+# linux-aarch64-generic (linux-aarch64): published by `ilk build` from checked cells only. TOML (`ilk-platform/1`):
+# bin/mayaz matches [host], and every consumer reaches an engine through its [engine.<name>] route.
+format = "ilk-platform/1"
+package = "mayaz"
+id = "linux-aarch64"
+folder = "linux-aarch64-generic"
+
+[host]
+os = "linux"
+arch = "aarch64"
+names = []
+glibc = "2.38"
+
+[engine.cpu]
+column = "decide"
+driver = "ilk_decide"
+tier = "c99"
+lib = "libmayaz.so"
+handle = ""
+open = ""
+close = ""
+poison = ""
+selftest = "cpu"
+tol = 0.0001
+
+[engine.gpu]
+column = "decide_gpu"
+driver = "ilk_decide_gpu"
+tier = "agx"
+lib = "libmayaz_agx.gpu.so"
+handle = "gpu"
+open = "mayaz_gpu_open"
+close = "mayaz_gpu_close"
+poison = "mayaz_gpu_poison"
+selftest = "gpu"
+tol = 0.0001
+
+[engine.auto]
+column = "decide_auto"
+driver = "ilk_decide_auto"
+tier = "agx"
+lib = "libmayaz_agx.gpu.so"
+handle = "gpu"
+open = "mayaz_gpu_open"
+close = "mayaz_gpu_close"
+poison = "mayaz_gpu_poison"
+selftest = "gpu"
+tol = 0.0001
+
+[provenance]
+unit = "b8de7f0e461ba770"
+binding = "gemm=c99 softmax=c99 colscale=c99 expneg=c99 gelu=c99 ln=c99 rope=c99 geglu=c99 embed=c99 rope_gather=c99 bias=c99 pool=c99 bilin=c99 decide=c99 decide_gpu=agx decide_auto=agx"
+built = "2026-12-06 03:50"
+gcc = "gcc (GCC) 16.1.1 20260430"
+glslc = "2026.4"
+
+[sha256]
+"libmayaz.so" = "0c4c07497f603c24dc50dd54b7379b1624f64eae9e70df0cd0e5218aa72744c0"
+"libmayaz_agx.gpu.so" = "585ea71a7c0b4a9859ac65c4192171c584df355d82ec3c8feb371afc87f8056f"
+bench = "b5a40ac9e54ed326f8370c099a34cfe76de57a0ac9660f9d33ec1a39704cc898"
