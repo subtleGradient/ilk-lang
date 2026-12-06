@@ -3228,565 +3228,6 @@
    "toolchain": "d26d86b18443",
    "driver": "vulkan: libvulkan_asahi.so (api 1.4.363) · 87d6901eabf6e77b"
   },
-  "dllm:denoise_gpu/vulkan@linux-x86_64": {
-   "status": "pass",
-   "hash": "eb7147bfef0567c2",
-   "cases": 28,
-   "worst_excess": -0.0009552349077731606,
-   "evidence": [
-    "golden 8: rows.jsonl, L 32 to 1024, 1 to 64 masks (tail, middle, scattered) · tol abs 1e-3, rel 0",
-    "golden-poisoned 8: the same rows, with the CPU and GPU arenas set to NaN before every call · tol abs 1e-3, rel 0",
-    "pairs 12: every ordered pair of the rows with L ≤ 128 on one handle (the second checked) · tol abs 1e-3, rel 0"
-   ],
-   "fails": [],
-   "checked": "2026-12-06 07:47",
-   "toolchain": "0a81476bc686",
-   "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a",
-   "units": {
-    "linux-x86_64-x86_64_v3": "bf8095918a7e5ec0"
-   }
-  },
-  "dllm:generate_gpu/vulkan@linux-x86_64": {
-   "status": "pass",
-   "hash": "0f39db413453728c",
-   "cases": 9,
-   "worst_excess": -Infinity,
-   "evidence": [
-    "golden 8: generations.jsonl, 128 new tokens, steps 128, block 64, exact tokens; near-tie rule: conf_margin < 1e-4, logit_margin < 1e-3, at most 2 replays · tol abs 0, rel 0",
-    "golden-poisoned 1: prose-short (the oracle's closest tie), run step by step with both arenas NaN before every step; near-tie rule: conf_margin < 1e-4, logit_margin < 1e-3, at most 2 replays · tol abs 0, rel 0"
-   ],
-   "fails": [],
-   "checked": "2026-12-06 07:49",
-   "toolchain": "0a81476bc686",
-   "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a",
-   "units": {
-    "linux-x86_64-x86_64_v3": "bf8095918a7e5ec0"
-   }
-  },
-  "dllm:gemm/x86_64_v3@linux-x86_64": {
-   "status": "pass",
-   "hash": "806a8eb1a32fe4d0",
-   "cases": 50,
-   "worst_excess": -0.00017250490431065614,
-   "evidence": [
-    "rand 40: I ∈ {16, 32, 48, 64, 96, 128}; J ∈ {16, 32, 48, 64, 96, 256}; K ∈ {1, 31, 64, 256, 384}; ldc = ceil32(I) + 32; ldz = ceil32(I) + 32; lp ∈ {0, 1}; lq ∈ {0, 1}; ldp = ceil32(I) + 64 if lp == 0 else 32; pb = 32 if lp == 0 else K * 32; ldq = ceil32(J) + 32 if lq == 0 else 32; qb = 32 if lq == 0 else K * 32; np = (ceil32(I) // 32 - 1) * pb + (K - 1) * ldp + 32; nq = (ceil32(J) // 32 - 1) * qb + (K - 1) * ldq + 32; Z0 ∈ {null, rand, =C} · tol abs 2e-4, rel 2e-5  [40 cases]",
-    "rand 4: I ∈ {576}; J ∈ {768}; K ∈ {256}; ldc = 576; ldz = 576; ldp = 576; pb = 32; ldq = 32; qb = K * 32; np = 17 * pb + 255 * ldp + 32; nq = 23 * qb + 255 * ldq + 32; Z0 ∈ {null, =C} · tol abs 2e-4, rel 2e-5  [2 cases]",
-    "rand 4: I ∈ {16, 48, 128}; J ∈ {256}; K ∈ {1024}; ldc = ceil32(I); ldz = ceil32(I); ldp = ceil32(I); pb = 32; ldq = 32; qb = K * 32; Z0 ∈ {null, =C} · tol abs 1e-3, rel 2e-5  [4 cases]",
-    "rand 4: I ∈ {48, 128}; J ∈ {48, 128}; K ∈ {128}; ldc = ceil32(I); ldz = ceil32(I); ldp = ceil32(I); pb = 32; ldq = ceil32(J); qb = 32; Z0 ∈ {null, rand} · tol abs 2e-4, rel 2e-5  [4 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-06 07:49",
-   "toolchain": "0a81476bc686"
-  },
-  "dllm:gemm/c99@linux-x86_64": {
-   "status": "pass",
-   "hash": "a24ab6b72644e2bd",
-   "cases": 50,
-   "worst_excess": -0.00017800343279118593,
-   "evidence": [
-    "rand 40: I ∈ {16, 32, 48, 64, 96, 128}; J ∈ {16, 32, 48, 64, 96, 256}; K ∈ {1, 31, 64, 256, 384}; ldc = ceil32(I) + 32; ldz = ceil32(I) + 32; lp ∈ {0, 1}; lq ∈ {0, 1}; ldp = ceil32(I) + 64 if lp == 0 else 32; pb = 32 if lp == 0 else K * 32; ldq = ceil32(J) + 32 if lq == 0 else 32; qb = 32 if lq == 0 else K * 32; np = (ceil32(I) // 32 - 1) * pb + (K - 1) * ldp + 32; nq = (ceil32(J) // 32 - 1) * qb + (K - 1) * ldq + 32; Z0 ∈ {null, rand, =C} · tol abs 2e-4, rel 2e-5  [40 cases]",
-    "rand 4: I ∈ {576}; J ∈ {768}; K ∈ {256}; ldc = 576; ldz = 576; ldp = 576; pb = 32; ldq = 32; qb = K * 32; np = 17 * pb + 255 * ldp + 32; nq = 23 * qb + 255 * ldq + 32; Z0 ∈ {null, =C} · tol abs 2e-4, rel 2e-5  [2 cases]",
-    "rand 4: I ∈ {16, 48, 128}; J ∈ {256}; K ∈ {1024}; ldc = ceil32(I); ldz = ceil32(I); ldp = ceil32(I); pb = 32; ldq = 32; qb = K * 32; Z0 ∈ {null, =C} · tol abs 1e-3, rel 2e-5  [4 cases]",
-    "rand 4: I ∈ {48, 128}; J ∈ {48, 128}; K ∈ {128}; ldc = ceil32(I); ldz = ceil32(I); ldp = ceil32(I); pb = 32; ldq = ceil32(J); qb = 32; Z0 ∈ {null, rand} · tol abs 2e-4, rel 2e-5  [4 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-06 07:49",
-   "toolchain": "0a81476bc686"
-  },
-  "dllm:gemm/vulkan@linux-x86_64": {
-   "status": "pass",
-   "hash": "ed1f86cebbde7ac6",
-   "cases": 50,
-   "worst_excess": -0.0001815227636355595,
-   "evidence": [
-    "rand 40: I ∈ {16, 32, 48, 64, 96, 128}; J ∈ {16, 32, 48, 64, 96, 256}; K ∈ {1, 31, 64, 256, 384}; ldc = ceil32(I) + 32; ldz = ceil32(I) + 32; lp ∈ {0, 1}; lq ∈ {0, 1}; ldp = ceil32(I) + 64 if lp == 0 else 32; pb = 32 if lp == 0 else K * 32; ldq = ceil32(J) + 32 if lq == 0 else 32; qb = 32 if lq == 0 else K * 32; np = (ceil32(I) // 32 - 1) * pb + (K - 1) * ldp + 32; nq = (ceil32(J) // 32 - 1) * qb + (K - 1) * ldq + 32; Z0 ∈ {null, rand, =C} · tol abs 2e-4, rel 2e-5  [40 cases]",
-    "rand 4: I ∈ {576}; J ∈ {768}; K ∈ {256}; ldc = 576; ldz = 576; ldp = 576; pb = 32; ldq = 32; qb = K * 32; np = 17 * pb + 255 * ldp + 32; nq = 23 * qb + 255 * ldq + 32; Z0 ∈ {null, =C} · tol abs 2e-4, rel 2e-5  [2 cases]",
-    "rand 4: I ∈ {16, 48, 128}; J ∈ {256}; K ∈ {1024}; ldc = ceil32(I); ldz = ceil32(I); ldp = ceil32(I); pb = 32; ldq = 32; qb = K * 32; Z0 ∈ {null, =C} · tol abs 1e-3, rel 2e-5  [4 cases]",
-    "rand 4: I ∈ {48, 128}; J ∈ {48, 128}; K ∈ {128}; ldc = ceil32(I); ldz = ceil32(I); ldp = ceil32(I); pb = 32; ldq = ceil32(J); qb = 32; Z0 ∈ {null, rand} · tol abs 2e-4, rel 2e-5  [4 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-06 07:49",
-   "toolchain": "0a81476bc686",
-   "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
-  },
-  "dllm:softmax/x86_64_v3@linux-x86_64": {
-   "status": "pass",
-   "hash": "cee8ad8f928f7082",
-   "cases": 25,
-   "worst_excess": -1e-07,
-   "evidence": [
-    "rand 25: M ∈ {1, 2, 32, 96, 300}; L ∈ {1, 4, 17, 32, 96}; ld = (L + 15) // 16 * 16; s ~ Nmask(0, 4, 0.4) · tol abs 1e-7, rel 3e-6  [25 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-06 07:49",
-   "toolchain": "0a81476bc686"
-  },
-  "dllm:softmax/c99@linux-x86_64": {
-   "status": "pass",
-   "hash": "aeb6a749bc37b961",
-   "cases": 25,
-   "worst_excess": -1e-07,
-   "evidence": [
-    "rand 25: M ∈ {1, 2, 32, 96, 300}; L ∈ {1, 4, 17, 32, 96}; ld = (L + 15) // 16 * 16; s ~ Nmask(0, 4, 0.4) · tol abs 1e-7, rel 3e-6  [25 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-06 07:49",
-   "toolchain": "0a81476bc686"
-  },
-  "dllm:softmax/vulkan@linux-x86_64": {
-   "status": "pass",
-   "hash": "d9f9b1b0301cb614",
-   "cases": 25,
-   "worst_excess": -1e-07,
-   "evidence": [
-    "rand 25: M ∈ {1, 2, 32, 96, 300}; L ∈ {1, 4, 17, 32, 96}; ld = (L + 15) // 16 * 16; s ~ Nmask(0, 4, 0.4) · tol abs 1e-7, rel 3e-6  [25 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-06 07:49",
-   "toolchain": "0a81476bc686",
-   "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
-  },
-  "dllm:colscale/c99@linux-x86_64": {
-   "status": "pass",
-   "hash": "9d100b760922c994",
-   "cases": 9,
-   "worst_excess": -1.4469876035314238e-12,
-   "evidence": [
-    "rand 12: R ∈ {1, 64, 256}; L ∈ {1, 17, 96}; ld = (L + 15) // 16 * 16 · tol abs 0, rel 1.2e-7  [9 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-06 07:49",
-   "toolchain": "0a81476bc686"
-  },
-  "dllm:colscale/vulkan@linux-x86_64": {
-   "status": "pass",
-   "hash": "dff362166083aae4",
-   "cases": 9,
-   "worst_excess": -1.4469876035314238e-12,
-   "evidence": [
-    "rand 12: R ∈ {1, 64, 256}; L ∈ {1, 17, 96}; ld = (L + 15) // 16 * 16 · tol abs 0, rel 1.2e-7  [9 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-06 07:49",
-   "toolchain": "0a81476bc686",
-   "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
-  },
-  "dllm:expneg/x86_64_v3@linux-x86_64": {
-   "status": "pass",
-   "hash": "a96921c09e669ad7",
-   "cases": 1118743637,
-   "worst_excess": -9.332253727828555e-46,
-   "evidence": [
-    "exh f32 [-87.33654, 0]: every float32 in the range · tol abs 0, rel 3e-7  [1118743633 floats; max abs 4.81e-08, max rel 2.21e-07 at x=-87.33654022216797, max 1.9 ulp, 0 NaN]",
-    "rand 8: n ∈ {0, 4, 64, 4096}; x ~ U(-200, 0) · tol abs 1e-38, rel 3e-7  [4 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-06 07:50",
-   "toolchain": "0a81476bc686"
-  },
-  "dllm:expneg/c99@linux-x86_64": {
-   "status": "pass",
-   "hash": "82850839963cdbb6",
-   "cases": 1118743637,
-   "worst_excess": -9.332253727828555e-46,
-   "evidence": [
-    "exh f32 [-87.33654, 0]: every float32 in the range · tol abs 0, rel 3e-7  [1118743633 floats; max abs 2.99e-08, max rel 2.21e-07 at x=-87.33654022216797, max 1.9 ulp, 0 NaN]",
-    "rand 8: n ∈ {0, 4, 64, 4096}; x ~ U(-200, 0) · tol abs 1e-38, rel 3e-7  [4 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-06 07:50",
-   "toolchain": "0a81476bc686"
-  },
-  "dllm:expneg/vulkan@linux-x86_64": {
-   "status": "pass",
-   "hash": "b52d992e76679e3c",
-   "cases": 1118743637,
-   "worst_excess": -9.332253727828555e-46,
-   "evidence": [
-    "exh f32 [-87.33654, 0]: every float32 in the range · tol abs 0, rel 3e-7  [1118743633 floats; max abs 4.99e-08, max rel 2.21e-07 at x=-87.33654022216797, max 1.9 ulp, 0 NaN]",
-    "rand 8: n ∈ {0, 4, 64, 4096}; x ~ U(-200, 0) · tol abs 1e-38, rel 3e-7  [4 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-06 07:50",
-   "toolchain": "0a81476bc686",
-   "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
-  },
-  "dllm:rope_heads/c99@linux-x86_64": {
-   "status": "pass",
-   "hash": "98e8b250d5e32962",
-   "cases": 28,
-   "worst_excess": -1.8976433878049335e-06,
-   "evidence": [
-    "rand 24: H ∈ {1, 2, 8, 16}; hd ∈ {2, 64, 128}; L ∈ {1, 5, 32, 33, 300}; ld = (L + 7) // 8 * 8; cs ~ U(-1, 1); sn ~ U(-1, 1) · tol abs 2e-6, rel 1e-6  [24 cases]",
-    "rand 4: H ∈ {8, 16}; hd ∈ {128}; L ∈ {16, 128}; ld = ceil32(L); cs ~ U(-1, 1); sn ~ U(-1, 1) · tol abs 2e-6, rel 1e-6  [4 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-06 07:50",
-   "toolchain": "0a81476bc686"
-  },
-  "dllm:rope_heads/vulkan@linux-x86_64": {
-   "status": "pass",
-   "hash": "886368d873bc3b71",
-   "cases": 28,
-   "worst_excess": -1.9440367083950605e-06,
-   "evidence": [
-    "rand 24: H ∈ {1, 2, 8, 16}; hd ∈ {2, 64, 128}; L ∈ {1, 5, 32, 33, 300}; ld = (L + 7) // 8 * 8; cs ~ U(-1, 1); sn ~ U(-1, 1) · tol abs 2e-6, rel 1e-6  [24 cases]",
-    "rand 4: H ∈ {8, 16}; hd ∈ {128}; L ∈ {16, 128}; ld = ceil32(L); cs ~ U(-1, 1); sn ~ U(-1, 1) · tol abs 2e-6, rel 1e-6  [4 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-06 07:50",
-   "toolchain": "0a81476bc686",
-   "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
-  },
-  "dllm:rmsnorm/c99@linux-x86_64": {
-   "status": "pass",
-   "hash": "9a04797d1935c4ec",
-   "cases": 24,
-   "worst_excess": -1.0000041067535726e-06,
-   "evidence": [
-    "rand 24: D ∈ {1, 32, 128, 1024}; L ∈ {1, 5, 16, 33, 96}; ld = ceil32(L); x ~ N(0, 3); w ~ U(0.5, 1.5) · tol abs 1e-6, rel 4e-6  [20 cases]",
-    "rand 8: D ∈ {1024}; L ∈ {16, 48}; ld = ceil32(L); x ~ N(0, 300); w ~ U(-2, 2) · tol abs 1e-6, rel 4e-6  [2 cases]",
-    "rand 4: D ∈ {64, 1024}; L ∈ {16}; ld = 32; x ~ N(0, 0.0001); w ~ U(0.5, 1.5) · tol abs 1e-6, rel 1e-5  [2 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-06 07:50",
-   "toolchain": "0a81476bc686"
-  },
-  "dllm:rmsnorm/vulkan@linux-x86_64": {
-   "status": "pass",
-   "hash": "464f7753b61f66e5",
-   "cases": 24,
-   "worst_excess": -1.0000043282290976e-06,
-   "evidence": [
-    "rand 24: D ∈ {1, 32, 128, 1024}; L ∈ {1, 5, 16, 33, 96}; ld = ceil32(L); x ~ N(0, 3); w ~ U(0.5, 1.5) · tol abs 1e-6, rel 4e-6  [20 cases]",
-    "rand 8: D ∈ {1024}; L ∈ {16, 48}; ld = ceil32(L); x ~ N(0, 300); w ~ U(-2, 2) · tol abs 1e-6, rel 4e-6  [2 cases]",
-    "rand 4: D ∈ {64, 1024}; L ∈ {16}; ld = 32; x ~ N(0, 0.0001); w ~ U(0.5, 1.5) · tol abs 1e-6, rel 1e-5  [2 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-06 07:50",
-   "toolchain": "0a81476bc686",
-   "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
-  },
-  "dllm:qknorm/c99@linux-x86_64": {
-   "status": "pass",
-   "hash": "582049419532300a",
-   "cases": 16,
-   "worst_excess": -1.0000069568478944e-06,
-   "evidence": [
-    "rand 16: H ∈ {1, 8, 16}; hd ∈ {64, 128}; L ∈ {1, 16, 33}; ld = ceil32(L); x ~ N(0, 3); w ~ U(0.5, 1.5) · tol abs 1e-6, rel 4e-6  [16 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-06 07:50",
-   "toolchain": "0a81476bc686"
-  },
-  "dllm:qknorm/vulkan@linux-x86_64": {
-   "status": "pass",
-   "hash": "2eb72a2181b37fbc",
-   "cases": 16,
-   "worst_excess": -1.0000069568478944e-06,
-   "evidence": [
-    "rand 16: H ∈ {1, 8, 16}; hd ∈ {64, 128}; L ∈ {1, 16, 33}; ld = ceil32(L); x ~ N(0, 3); w ~ U(0.5, 1.5) · tol abs 1e-6, rel 4e-6  [16 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-06 07:50",
-   "toolchain": "0a81476bc686",
-   "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
-  },
-  "dllm:addbias/c99@linux-x86_64": {
-   "status": "pass",
-   "hash": "b22ac9b1f6d7144a",
-   "cases": 8,
-   "worst_excess": -5.695223808288574e-13,
-   "evidence": [
-    "rand 8: R ∈ {1, 64, 1024}; L ∈ {1, 16, 48}; ld = ceil32(L) · tol abs 0, rel 6e-8  [8 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-06 07:50",
-   "toolchain": "0a81476bc686"
-  },
-  "dllm:addbias/vulkan@linux-x86_64": {
-   "status": "pass",
-   "hash": "741eb34f69b12b01",
-   "cases": 8,
-   "worst_excess": -5.695223808288574e-13,
-   "evidence": [
-    "rand 8: R ∈ {1, 64, 1024}; L ∈ {1, 16, 48}; ld = ceil32(L) · tol abs 0, rel 6e-8  [8 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-06 07:50",
-   "toolchain": "0a81476bc686",
-   "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
-  },
-  "dllm:transpose/c99@linux-x86_64": {
-   "status": "pass",
-   "hash": "e4420373f17ee9ae",
-   "cases": 8,
-   "worst_excess": 0.0,
-   "evidence": [
-    "rand 8: R ∈ {1, 64, 1024}; C ∈ {1, 16, 48}; ldx = ceil32(C); ldy = ceil32(R) · tol abs 0, rel 0  [8 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-06 07:50",
-   "toolchain": "0a81476bc686"
-  },
-  "dllm:transpose/vulkan@linux-x86_64": {
-   "status": "pass",
-   "hash": "51698a4816a675dd",
-   "cases": 8,
-   "worst_excess": 0.0,
-   "evidence": [
-    "rand 8: R ∈ {1, 64, 1024}; C ∈ {1, 16, 48}; ldx = ceil32(C); ldy = ceil32(R) · tol abs 0, rel 0  [8 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-06 07:50",
-   "toolchain": "0a81476bc686",
-   "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
-  },
-  "dllm:mask/c99@linux-x86_64": {
-   "status": "pass",
-   "hash": "0f69564f42b59cd6",
-   "cases": 12,
-   "worst_excess": 0.0,
-   "evidence": [
-    "rand 12: M ∈ {1, 16, 48, 128}; N ∈ {1, 16, 48}; ld = ceil32(N); kb ~ ints(0, 3); qb ~ ints(0, 3) · tol abs 0, rel 0  [12 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-06 07:50",
-   "toolchain": "0a81476bc686"
-  },
-  "dllm:mask/vulkan@linux-x86_64": {
-   "status": "pass",
-   "hash": "dbc9a486507c7407",
-   "cases": 12,
-   "worst_excess": 0.0,
-   "evidence": [
-    "rand 12: M ∈ {1, 16, 48, 128}; N ∈ {1, 16, 48}; ld = ceil32(N); kb ~ ints(0, 3); qb ~ ints(0, 3) · tol abs 0, rel 0  [12 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-06 07:50",
-   "toolchain": "0a81476bc686",
-   "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
-  },
-  "dllm:swiglu/c99@linux-x86_64": {
-   "status": "pass",
-   "hash": "5abdc0bd12faea97",
-   "cases": 13,
-   "worst_excess": -1e-06,
-   "evidence": [
-    "rand 16: F ∈ {1, 64, 3072}; L ∈ {1, 7, 16, 33}; ld = ceil32(L); gu ~ N(0, 3) · tol abs 1e-6, rel 3e-6  [12 cases]",
-    "rand 8: F ∈ {64}; L ∈ {16}; ld = 32; gu ~ N(0, 40) · tol abs 1e-6, rel 3e-6  [1 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-06 07:50",
-   "toolchain": "0a81476bc686"
-  },
-  "dllm:swiglu/vulkan@linux-x86_64": {
-   "status": "pass",
-   "hash": "d025c8ed375a2a10",
-   "cases": 13,
-   "worst_excess": -1e-06,
-   "evidence": [
-    "rand 16: F ∈ {1, 64, 3072}; L ∈ {1, 7, 16, 33}; ld = ceil32(L); gu ~ N(0, 3) · tol abs 1e-6, rel 3e-6  [12 cases]",
-    "rand 8: F ∈ {64}; L ∈ {16}; ld = 32; gu ~ N(0, 40) · tol abs 1e-6, rel 3e-6  [1 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-06 07:50",
-   "toolchain": "0a81476bc686",
-   "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
-  },
-  "dllm:embed/c99@linux-x86_64": {
-   "status": "pass",
-   "hash": "7ef142b0f807aca8",
-   "cases": 12,
-   "worst_excess": 0.0,
-   "evidence": [
-    "rand 12: D ∈ {32, 1024}; L ∈ {1, 9, 32, 71}; ld = ceil32(L); V ∈ {50, 1000}; ids ~ ints(0, 49) · tol abs 0, rel 0  [12 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-06 07:50",
-   "toolchain": "0a81476bc686"
-  },
-  "dllm:embed/vulkan@linux-x86_64": {
-   "status": "pass",
-   "hash": "b5a08b38782bd113",
-   "cases": 12,
-   "worst_excess": 0.0,
-   "evidence": [
-    "rand 12: D ∈ {32, 1024}; L ∈ {1, 9, 32, 71}; ld = ceil32(L); V ∈ {50, 1000}; ids ~ ints(0, 49) · tol abs 0, rel 0  [12 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-06 07:50",
-   "toolchain": "0a81476bc686",
-   "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
-  },
-  "dllm:rope_gather/c99@linux-x86_64": {
-   "status": "pass",
-   "hash": "2b40dcdffe7b64d5",
-   "cases": 12,
-   "worst_excess": 0.0,
-   "evidence": [
-    "rand 12: hd ∈ {64, 128}; L ∈ {1, 31, 96}; p0 ∈ {0, 5, 100}; P = 300; ld = ceil32(L) · tol abs 0, rel 0  [12 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-06 07:50",
-   "toolchain": "0a81476bc686"
-  },
-  "dllm:rope_gather/vulkan@linux-x86_64": {
-   "status": "pass",
-   "hash": "ca5fdc8c2a07fb52",
-   "cases": 12,
-   "worst_excess": 0.0,
-   "evidence": [
-    "rand 12: hd ∈ {64, 128}; L ∈ {1, 31, 96}; p0 ∈ {0, 5, 100}; P = 300; ld = ceil32(L) · tol abs 0, rel 0  [12 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-06 07:50",
-   "toolchain": "0a81476bc686",
-   "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
-  },
-  "dllm:gather/c99@linux-x86_64": {
-   "status": "pass",
-   "hash": "b5dad90cad3b5fb2",
-   "cases": 8,
-   "worst_excess": 0.0,
-   "evidence": [
-    "rand 8: R ∈ {1, 64, 1024}; n ∈ {1, 5, 16, 33}; ldx = 64; ldy = ceil32(n); cols ~ ints(0, 63) · tol abs 0, rel 0  [8 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-06 07:50",
-   "toolchain": "0a81476bc686"
-  },
-  "dllm:gather/vulkan@linux-x86_64": {
-   "status": "pass",
-   "hash": "6dc18ddf3cbb2b24",
-   "cases": 8,
-   "worst_excess": 0.0,
-   "evidence": [
-    "rand 8: R ∈ {1, 64, 1024}; n ∈ {1, 5, 16, 33}; ldx = 64; ldy = ceil32(n); cols ~ ints(0, 63) · tol abs 0, rel 0  [8 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-06 07:50",
-   "toolchain": "0a81476bc686",
-   "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
-  },
-  "dllm:vocab_top1/c99@linux-x86_64": {
-   "status": "pass",
-   "hash": "ee634d25c2ef9d63",
-   "cases": 12,
-   "worst_excess": -1.9571293920966964e-05,
-   "evidence": [
-    "rand 12: D ∈ {32, 128}; V ∈ {1, 3, 1000, 2051}; n ∈ {1, 5, 16, 33}; ld = ceil32(n); E ~ N(0, 0.3); h ~ N(0, 3) · tol abs 2e-5, rel 2e-6  [12 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-06 07:50",
-   "toolchain": "0a81476bc686"
-  },
-  "dllm:vocab_part/c99@linux-x86_64": {
-   "status": "pass",
-   "hash": "02dd40111cb2044b",
-   "cases": 12,
-   "worst_excess": -1.2991394816510775e-05,
-   "evidence": [
-    "rand 12: D ∈ {32, 128}; V ∈ {1, 3, 1000, 2051}; n ∈ {1, 5, 16, 33, 70}; ld = ceil32(n); C ∈ {64}; T = (V + C - 1) // C; E ~ N(0, 0.3); h ~ N(0, 3) · tol abs 2e-5, rel 2e-6  [12 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-06 07:50",
-   "toolchain": "0a81476bc686"
-  },
-  "dllm:vocab_part/vulkan@linux-x86_64": {
-   "status": "pass",
-   "hash": "ad0655ff54a39926",
-   "cases": 12,
-   "worst_excess": -1.3349022685163119e-05,
-   "evidence": [
-    "rand 12: D ∈ {32, 128}; V ∈ {1, 3, 1000, 2051}; n ∈ {1, 5, 16, 33, 70}; ld = ceil32(n); C ∈ {64}; T = (V + C - 1) // C; E ~ N(0, 0.3); h ~ N(0, 3) · tol abs 2e-5, rel 2e-6  [12 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-06 07:50",
-   "toolchain": "0a81476bc686",
-   "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
-  },
-  "dllm:vocab_merge/c99@linux-x86_64": {
-   "status": "pass",
-   "hash": "fdc79407a16ee3cc",
-   "cases": 13,
-   "worst_excess": -2.0004629115331204e-05,
-   "evidence": [
-    "rand 12: T ∈ {1, 2, 37, 2374}; n ∈ {1, 5, 33, 64}; ld = ceil32(n); pz ~ N(0, 3); pi ~ ints(0, 151935); ls ~ U(0, 4.2) · tol abs 2e-5, rel 2e-6  [12 cases]",
-    "rand 4: T ∈ {40}; n ∈ {16}; ld = 32; pz ~ ints(0, 2); pi ~ ints(0, 151935); ls ~ U(0, 4.2) · tol abs 2e-5, rel 2e-6  [1 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-06 07:50",
-   "toolchain": "0a81476bc686"
-  },
-  "dllm:vocab_merge/vulkan@linux-x86_64": {
-   "status": "pass",
-   "hash": "0c91934b1acf6cec",
-   "cases": 13,
-   "worst_excess": -1.99228626478373e-05,
-   "evidence": [
-    "rand 12: T ∈ {1, 2, 37, 2374}; n ∈ {1, 5, 33, 64}; ld = ceil32(n); pz ~ N(0, 3); pi ~ ints(0, 151935); ls ~ U(0, 4.2) · tol abs 2e-5, rel 2e-6  [12 cases]",
-    "rand 4: T ∈ {40}; n ∈ {16}; ld = 32; pz ~ ints(0, 2); pi ~ ints(0, 151935); ls ~ U(0, 4.2) · tol abs 2e-5, rel 2e-6  [1 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-06 07:50",
-   "toolchain": "0a81476bc686",
-   "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
-  },
-  "dllm:maskcols/c99@linux-x86_64": {
-   "status": "pass",
-   "hash": "a6c1acd5482d0a21",
-   "cases": 14,
-   "worst_excess": 0.0,
-   "evidence": [
-    "rand 12: L ∈ {1, 64, 200, 1024}; a ∈ {0, 1, 100}; lo = min(a, L); w ∈ {0, 1, 64}; hi = min(L, lo + w); mask ∈ {2}; ld = 64; x ~ ints(0, 2) · tol abs 0, rel 0  [12 cases]",
-    "rand 4: L ∈ {1024}; lo ∈ {0, 7}; hi = 1024; mask ∈ {1}; ld = 1024; x ~ ints(0, 1) · tol abs 0, rel 0  [2 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-06 07:50",
-   "toolchain": "0a81476bc686"
-  },
-  "dllm:maskcols/vulkan@linux-x86_64": {
-   "status": "pass",
-   "hash": "6bd9fa62b1686d18",
-   "cases": 14,
-   "worst_excess": 0.0,
-   "evidence": [
-    "rand 12: L ∈ {1, 64, 200, 1024}; a ∈ {0, 1, 100}; lo = min(a, L); w ∈ {0, 1, 64}; hi = min(L, lo + w); mask ∈ {2}; ld = 64; x ~ ints(0, 2) · tol abs 0, rel 0  [12 cases]",
-    "rand 4: L ∈ {1024}; lo ∈ {0, 7}; hi = 1024; mask ∈ {1}; ld = 1024; x ~ ints(0, 1) · tol abs 0, rel 0  [2 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-06 07:50",
-   "toolchain": "0a81476bc686",
-   "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
-  },
-  "dllm:commit/c99@linux-x86_64": {
-   "status": "pass",
-   "hash": "31a1d5d4e039f105",
-   "cases": 16,
-   "worst_excess": 0.0,
-   "evidence": [
-    "rand 12: L ∈ {64, 200}; n ∈ {1, 5, 33, 64}; k ∈ {1, 2, 64}; step ∈ {0, 7}; cols ~ ints(0, 63); top ~ ints(0, 151935); conf ~ U(0, 1); x ~ ints(0, 9); at ~ ints(-1, 3) · tol abs 0, rel 0  [12 cases]",
-    "rand 8: L ∈ {64}; n ∈ {33, 64}; k ∈ {3, 17}; step ∈ {5}; cols ~ ints(0, 63); top ~ ints(0, 151935); conf ~ ints(0, 2); x ~ ints(0, 9); at ~ ints(-1, 3) · tol abs 0, rel 0  [4 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-06 07:50",
-   "toolchain": "0a81476bc686"
-  },
-  "dllm:commit/vulkan@linux-x86_64": {
-   "status": "pass",
-   "hash": "de2c298e977a6d14",
-   "cases": 16,
-   "worst_excess": 0.0,
-   "evidence": [
-    "rand 12: L ∈ {64, 200}; n ∈ {1, 5, 33, 64}; k ∈ {1, 2, 64}; step ∈ {0, 7}; cols ~ ints(0, 63); top ~ ints(0, 151935); conf ~ U(0, 1); x ~ ints(0, 9); at ~ ints(-1, 3) · tol abs 0, rel 0  [12 cases]",
-    "rand 8: L ∈ {64}; n ∈ {33, 64}; k ∈ {3, 17}; step ∈ {5}; cols ~ ints(0, 63); top ~ ints(0, 151935); conf ~ ints(0, 2); x ~ ints(0, 9); at ~ ints(-1, 3) · tol abs 0, rel 0  [4 cases]"
-   ],
-   "fails": [],
-   "checked": "2026-12-06 07:50",
-   "toolchain": "0a81476bc686",
-   "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
-  },
   "dllm:rope_heads/agx@linux-aarch64": {
    "status": "pass",
    "hash": "1625a301382c3f1f",
@@ -4374,6 +3815,565 @@
    "units": {
     "darwin-arm64-aarch64_amx-aarch64": "fc08bd46193b06ca"
    }
+  },
+  "dllm:denoise_gpu/vulkan@linux-x86_64": {
+   "status": "pass",
+   "hash": "c94454554ed441a6",
+   "cases": 28,
+   "worst_excess": -0.0009552349077731606,
+   "evidence": [
+    "golden 8: rows.jsonl, L 32 to 1024, 1 to 64 masks (tail, middle, scattered) · tol abs 1e-3, rel 0",
+    "golden-poisoned 8: the same rows, with the CPU and GPU arenas set to NaN before every call · tol abs 1e-3, rel 0",
+    "pairs 12: every ordered pair of the rows with L ≤ 128 on one handle (the second checked) · tol abs 1e-3, rel 0"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 09:14",
+   "toolchain": "0a81476bc686",
+   "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a",
+   "units": {
+    "linux-x86_64-x86_64_v3": "3daac97e738d91e3"
+   }
+  },
+  "dllm:generate_gpu/vulkan@linux-x86_64": {
+   "status": "pass",
+   "hash": "2b2f8a4d807e0691",
+   "cases": 9,
+   "worst_excess": -Infinity,
+   "evidence": [
+    "golden 8: generations.jsonl, 128 new tokens, steps 128, block 64, exact tokens; near-tie rule: conf_margin < 1e-4, logit_margin < 1e-3, at most 2 replays · tol abs 0, rel 0",
+    "golden-poisoned 1: prose-short (the oracle's closest tie), run step by step with both arenas NaN before every step; near-tie rule: conf_margin < 1e-4, logit_margin < 1e-3, at most 2 replays · tol abs 0, rel 0"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 09:15",
+   "toolchain": "0a81476bc686",
+   "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a",
+   "units": {
+    "linux-x86_64-x86_64_v3": "3daac97e738d91e3"
+   }
+  },
+  "dllm:gemm/x86_64_v3@linux-x86_64": {
+   "status": "pass",
+   "hash": "806a8eb1a32fe4d0",
+   "cases": 50,
+   "worst_excess": -0.00017250490431065614,
+   "evidence": [
+    "rand 40: I ∈ {16, 32, 48, 64, 96, 128}; J ∈ {16, 32, 48, 64, 96, 256}; K ∈ {1, 31, 64, 256, 384}; ldc = ceil32(I) + 32; ldz = ceil32(I) + 32; lp ∈ {0, 1}; lq ∈ {0, 1}; ldp = ceil32(I) + 64 if lp == 0 else 32; pb = 32 if lp == 0 else K * 32; ldq = ceil32(J) + 32 if lq == 0 else 32; qb = 32 if lq == 0 else K * 32; np = (ceil32(I) // 32 - 1) * pb + (K - 1) * ldp + 32; nq = (ceil32(J) // 32 - 1) * qb + (K - 1) * ldq + 32; Z0 ∈ {null, rand, =C} · tol abs 2e-4, rel 2e-5  [40 cases]",
+    "rand 4: I ∈ {576}; J ∈ {768}; K ∈ {256}; ldc = 576; ldz = 576; ldp = 576; pb = 32; ldq = 32; qb = K * 32; np = 17 * pb + 255 * ldp + 32; nq = 23 * qb + 255 * ldq + 32; Z0 ∈ {null, =C} · tol abs 2e-4, rel 2e-5  [2 cases]",
+    "rand 4: I ∈ {16, 48, 128}; J ∈ {256}; K ∈ {1024}; ldc = ceil32(I); ldz = ceil32(I); ldp = ceil32(I); pb = 32; ldq = 32; qb = K * 32; Z0 ∈ {null, =C} · tol abs 1e-3, rel 2e-5  [4 cases]",
+    "rand 4: I ∈ {48, 128}; J ∈ {48, 128}; K ∈ {128}; ldc = ceil32(I); ldz = ceil32(I); ldp = ceil32(I); pb = 32; ldq = ceil32(J); qb = 32; Z0 ∈ {null, rand} · tol abs 2e-4, rel 2e-5  [4 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 07:49",
+   "toolchain": "0a81476bc686"
+  },
+  "dllm:gemm/c99@linux-x86_64": {
+   "status": "pass",
+   "hash": "a24ab6b72644e2bd",
+   "cases": 50,
+   "worst_excess": -0.00017800343279118593,
+   "evidence": [
+    "rand 40: I ∈ {16, 32, 48, 64, 96, 128}; J ∈ {16, 32, 48, 64, 96, 256}; K ∈ {1, 31, 64, 256, 384}; ldc = ceil32(I) + 32; ldz = ceil32(I) + 32; lp ∈ {0, 1}; lq ∈ {0, 1}; ldp = ceil32(I) + 64 if lp == 0 else 32; pb = 32 if lp == 0 else K * 32; ldq = ceil32(J) + 32 if lq == 0 else 32; qb = 32 if lq == 0 else K * 32; np = (ceil32(I) // 32 - 1) * pb + (K - 1) * ldp + 32; nq = (ceil32(J) // 32 - 1) * qb + (K - 1) * ldq + 32; Z0 ∈ {null, rand, =C} · tol abs 2e-4, rel 2e-5  [40 cases]",
+    "rand 4: I ∈ {576}; J ∈ {768}; K ∈ {256}; ldc = 576; ldz = 576; ldp = 576; pb = 32; ldq = 32; qb = K * 32; np = 17 * pb + 255 * ldp + 32; nq = 23 * qb + 255 * ldq + 32; Z0 ∈ {null, =C} · tol abs 2e-4, rel 2e-5  [2 cases]",
+    "rand 4: I ∈ {16, 48, 128}; J ∈ {256}; K ∈ {1024}; ldc = ceil32(I); ldz = ceil32(I); ldp = ceil32(I); pb = 32; ldq = 32; qb = K * 32; Z0 ∈ {null, =C} · tol abs 1e-3, rel 2e-5  [4 cases]",
+    "rand 4: I ∈ {48, 128}; J ∈ {48, 128}; K ∈ {128}; ldc = ceil32(I); ldz = ceil32(I); ldp = ceil32(I); pb = 32; ldq = ceil32(J); qb = 32; Z0 ∈ {null, rand} · tol abs 2e-4, rel 2e-5  [4 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 07:49",
+   "toolchain": "0a81476bc686"
+  },
+  "dllm:gemm/vulkan@linux-x86_64": {
+   "status": "pass",
+   "hash": "ed1f86cebbde7ac6",
+   "cases": 50,
+   "worst_excess": -0.0001815227636355595,
+   "evidence": [
+    "rand 40: I ∈ {16, 32, 48, 64, 96, 128}; J ∈ {16, 32, 48, 64, 96, 256}; K ∈ {1, 31, 64, 256, 384}; ldc = ceil32(I) + 32; ldz = ceil32(I) + 32; lp ∈ {0, 1}; lq ∈ {0, 1}; ldp = ceil32(I) + 64 if lp == 0 else 32; pb = 32 if lp == 0 else K * 32; ldq = ceil32(J) + 32 if lq == 0 else 32; qb = 32 if lq == 0 else K * 32; np = (ceil32(I) // 32 - 1) * pb + (K - 1) * ldp + 32; nq = (ceil32(J) // 32 - 1) * qb + (K - 1) * ldq + 32; Z0 ∈ {null, rand, =C} · tol abs 2e-4, rel 2e-5  [40 cases]",
+    "rand 4: I ∈ {576}; J ∈ {768}; K ∈ {256}; ldc = 576; ldz = 576; ldp = 576; pb = 32; ldq = 32; qb = K * 32; np = 17 * pb + 255 * ldp + 32; nq = 23 * qb + 255 * ldq + 32; Z0 ∈ {null, =C} · tol abs 2e-4, rel 2e-5  [2 cases]",
+    "rand 4: I ∈ {16, 48, 128}; J ∈ {256}; K ∈ {1024}; ldc = ceil32(I); ldz = ceil32(I); ldp = ceil32(I); pb = 32; ldq = 32; qb = K * 32; Z0 ∈ {null, =C} · tol abs 1e-3, rel 2e-5  [4 cases]",
+    "rand 4: I ∈ {48, 128}; J ∈ {48, 128}; K ∈ {128}; ldc = ceil32(I); ldz = ceil32(I); ldp = ceil32(I); pb = 32; ldq = ceil32(J); qb = 32; Z0 ∈ {null, rand} · tol abs 2e-4, rel 2e-5  [4 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 07:49",
+   "toolchain": "0a81476bc686",
+   "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
+  },
+  "dllm:softmax/x86_64_v3@linux-x86_64": {
+   "status": "pass",
+   "hash": "cee8ad8f928f7082",
+   "cases": 25,
+   "worst_excess": -1e-07,
+   "evidence": [
+    "rand 25: M ∈ {1, 2, 32, 96, 300}; L ∈ {1, 4, 17, 32, 96}; ld = (L + 15) // 16 * 16; s ~ Nmask(0, 4, 0.4) · tol abs 1e-7, rel 3e-6  [25 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 07:49",
+   "toolchain": "0a81476bc686"
+  },
+  "dllm:softmax/c99@linux-x86_64": {
+   "status": "pass",
+   "hash": "aeb6a749bc37b961",
+   "cases": 25,
+   "worst_excess": -1e-07,
+   "evidence": [
+    "rand 25: M ∈ {1, 2, 32, 96, 300}; L ∈ {1, 4, 17, 32, 96}; ld = (L + 15) // 16 * 16; s ~ Nmask(0, 4, 0.4) · tol abs 1e-7, rel 3e-6  [25 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 07:49",
+   "toolchain": "0a81476bc686"
+  },
+  "dllm:softmax/vulkan@linux-x86_64": {
+   "status": "pass",
+   "hash": "d9f9b1b0301cb614",
+   "cases": 25,
+   "worst_excess": -1e-07,
+   "evidence": [
+    "rand 25: M ∈ {1, 2, 32, 96, 300}; L ∈ {1, 4, 17, 32, 96}; ld = (L + 15) // 16 * 16; s ~ Nmask(0, 4, 0.4) · tol abs 1e-7, rel 3e-6  [25 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 07:49",
+   "toolchain": "0a81476bc686",
+   "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
+  },
+  "dllm:colscale/c99@linux-x86_64": {
+   "status": "pass",
+   "hash": "9d100b760922c994",
+   "cases": 9,
+   "worst_excess": -1.4469876035314238e-12,
+   "evidence": [
+    "rand 12: R ∈ {1, 64, 256}; L ∈ {1, 17, 96}; ld = (L + 15) // 16 * 16 · tol abs 0, rel 1.2e-7  [9 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 07:49",
+   "toolchain": "0a81476bc686"
+  },
+  "dllm:colscale/vulkan@linux-x86_64": {
+   "status": "pass",
+   "hash": "dff362166083aae4",
+   "cases": 9,
+   "worst_excess": -1.4469876035314238e-12,
+   "evidence": [
+    "rand 12: R ∈ {1, 64, 256}; L ∈ {1, 17, 96}; ld = (L + 15) // 16 * 16 · tol abs 0, rel 1.2e-7  [9 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 07:49",
+   "toolchain": "0a81476bc686",
+   "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
+  },
+  "dllm:expneg/x86_64_v3@linux-x86_64": {
+   "status": "pass",
+   "hash": "a96921c09e669ad7",
+   "cases": 1118743637,
+   "worst_excess": -9.332253727828555e-46,
+   "evidence": [
+    "exh f32 [-87.33654, 0]: every float32 in the range · tol abs 0, rel 3e-7  [1118743633 floats; max abs 4.81e-08, max rel 2.21e-07 at x=-87.33654022216797, max 1.9 ulp, 0 NaN]",
+    "rand 8: n ∈ {0, 4, 64, 4096}; x ~ U(-200, 0) · tol abs 1e-38, rel 3e-7  [4 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 07:50",
+   "toolchain": "0a81476bc686"
+  },
+  "dllm:expneg/c99@linux-x86_64": {
+   "status": "pass",
+   "hash": "82850839963cdbb6",
+   "cases": 1118743637,
+   "worst_excess": -9.332253727828555e-46,
+   "evidence": [
+    "exh f32 [-87.33654, 0]: every float32 in the range · tol abs 0, rel 3e-7  [1118743633 floats; max abs 2.99e-08, max rel 2.21e-07 at x=-87.33654022216797, max 1.9 ulp, 0 NaN]",
+    "rand 8: n ∈ {0, 4, 64, 4096}; x ~ U(-200, 0) · tol abs 1e-38, rel 3e-7  [4 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 07:50",
+   "toolchain": "0a81476bc686"
+  },
+  "dllm:expneg/vulkan@linux-x86_64": {
+   "status": "pass",
+   "hash": "b52d992e76679e3c",
+   "cases": 1118743637,
+   "worst_excess": -9.332253727828555e-46,
+   "evidence": [
+    "exh f32 [-87.33654, 0]: every float32 in the range · tol abs 0, rel 3e-7  [1118743633 floats; max abs 4.99e-08, max rel 2.21e-07 at x=-87.33654022216797, max 1.9 ulp, 0 NaN]",
+    "rand 8: n ∈ {0, 4, 64, 4096}; x ~ U(-200, 0) · tol abs 1e-38, rel 3e-7  [4 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 07:50",
+   "toolchain": "0a81476bc686",
+   "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
+  },
+  "dllm:rope_heads/c99@linux-x86_64": {
+   "status": "pass",
+   "hash": "98e8b250d5e32962",
+   "cases": 28,
+   "worst_excess": -1.8976433878049335e-06,
+   "evidence": [
+    "rand 24: H ∈ {1, 2, 8, 16}; hd ∈ {2, 64, 128}; L ∈ {1, 5, 32, 33, 300}; ld = (L + 7) // 8 * 8; cs ~ U(-1, 1); sn ~ U(-1, 1) · tol abs 2e-6, rel 1e-6  [24 cases]",
+    "rand 4: H ∈ {8, 16}; hd ∈ {128}; L ∈ {16, 128}; ld = ceil32(L); cs ~ U(-1, 1); sn ~ U(-1, 1) · tol abs 2e-6, rel 1e-6  [4 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 07:50",
+   "toolchain": "0a81476bc686"
+  },
+  "dllm:rope_heads/vulkan@linux-x86_64": {
+   "status": "pass",
+   "hash": "886368d873bc3b71",
+   "cases": 28,
+   "worst_excess": -1.9440367083950605e-06,
+   "evidence": [
+    "rand 24: H ∈ {1, 2, 8, 16}; hd ∈ {2, 64, 128}; L ∈ {1, 5, 32, 33, 300}; ld = (L + 7) // 8 * 8; cs ~ U(-1, 1); sn ~ U(-1, 1) · tol abs 2e-6, rel 1e-6  [24 cases]",
+    "rand 4: H ∈ {8, 16}; hd ∈ {128}; L ∈ {16, 128}; ld = ceil32(L); cs ~ U(-1, 1); sn ~ U(-1, 1) · tol abs 2e-6, rel 1e-6  [4 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 07:50",
+   "toolchain": "0a81476bc686",
+   "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
+  },
+  "dllm:rmsnorm/c99@linux-x86_64": {
+   "status": "pass",
+   "hash": "9a04797d1935c4ec",
+   "cases": 24,
+   "worst_excess": -1.0000041067535726e-06,
+   "evidence": [
+    "rand 24: D ∈ {1, 32, 128, 1024}; L ∈ {1, 5, 16, 33, 96}; ld = ceil32(L); x ~ N(0, 3); w ~ U(0.5, 1.5) · tol abs 1e-6, rel 4e-6  [20 cases]",
+    "rand 8: D ∈ {1024}; L ∈ {16, 48}; ld = ceil32(L); x ~ N(0, 300); w ~ U(-2, 2) · tol abs 1e-6, rel 4e-6  [2 cases]",
+    "rand 4: D ∈ {64, 1024}; L ∈ {16}; ld = 32; x ~ N(0, 0.0001); w ~ U(0.5, 1.5) · tol abs 1e-6, rel 1e-5  [2 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 07:50",
+   "toolchain": "0a81476bc686"
+  },
+  "dllm:rmsnorm/vulkan@linux-x86_64": {
+   "status": "pass",
+   "hash": "464f7753b61f66e5",
+   "cases": 24,
+   "worst_excess": -1.0000043282290976e-06,
+   "evidence": [
+    "rand 24: D ∈ {1, 32, 128, 1024}; L ∈ {1, 5, 16, 33, 96}; ld = ceil32(L); x ~ N(0, 3); w ~ U(0.5, 1.5) · tol abs 1e-6, rel 4e-6  [20 cases]",
+    "rand 8: D ∈ {1024}; L ∈ {16, 48}; ld = ceil32(L); x ~ N(0, 300); w ~ U(-2, 2) · tol abs 1e-6, rel 4e-6  [2 cases]",
+    "rand 4: D ∈ {64, 1024}; L ∈ {16}; ld = 32; x ~ N(0, 0.0001); w ~ U(0.5, 1.5) · tol abs 1e-6, rel 1e-5  [2 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 07:50",
+   "toolchain": "0a81476bc686",
+   "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
+  },
+  "dllm:qknorm/c99@linux-x86_64": {
+   "status": "pass",
+   "hash": "582049419532300a",
+   "cases": 16,
+   "worst_excess": -1.0000069568478944e-06,
+   "evidence": [
+    "rand 16: H ∈ {1, 8, 16}; hd ∈ {64, 128}; L ∈ {1, 16, 33}; ld = ceil32(L); x ~ N(0, 3); w ~ U(0.5, 1.5) · tol abs 1e-6, rel 4e-6  [16 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 07:50",
+   "toolchain": "0a81476bc686"
+  },
+  "dllm:qknorm/vulkan@linux-x86_64": {
+   "status": "pass",
+   "hash": "2eb72a2181b37fbc",
+   "cases": 16,
+   "worst_excess": -1.0000069568478944e-06,
+   "evidence": [
+    "rand 16: H ∈ {1, 8, 16}; hd ∈ {64, 128}; L ∈ {1, 16, 33}; ld = ceil32(L); x ~ N(0, 3); w ~ U(0.5, 1.5) · tol abs 1e-6, rel 4e-6  [16 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 07:50",
+   "toolchain": "0a81476bc686",
+   "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
+  },
+  "dllm:addbias/c99@linux-x86_64": {
+   "status": "pass",
+   "hash": "b22ac9b1f6d7144a",
+   "cases": 8,
+   "worst_excess": -5.695223808288574e-13,
+   "evidence": [
+    "rand 8: R ∈ {1, 64, 1024}; L ∈ {1, 16, 48}; ld = ceil32(L) · tol abs 0, rel 6e-8  [8 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 07:50",
+   "toolchain": "0a81476bc686"
+  },
+  "dllm:addbias/vulkan@linux-x86_64": {
+   "status": "pass",
+   "hash": "741eb34f69b12b01",
+   "cases": 8,
+   "worst_excess": -5.695223808288574e-13,
+   "evidence": [
+    "rand 8: R ∈ {1, 64, 1024}; L ∈ {1, 16, 48}; ld = ceil32(L) · tol abs 0, rel 6e-8  [8 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 07:50",
+   "toolchain": "0a81476bc686",
+   "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
+  },
+  "dllm:transpose/c99@linux-x86_64": {
+   "status": "pass",
+   "hash": "e4420373f17ee9ae",
+   "cases": 8,
+   "worst_excess": 0.0,
+   "evidence": [
+    "rand 8: R ∈ {1, 64, 1024}; C ∈ {1, 16, 48}; ldx = ceil32(C); ldy = ceil32(R) · tol abs 0, rel 0  [8 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 07:50",
+   "toolchain": "0a81476bc686"
+  },
+  "dllm:transpose/vulkan@linux-x86_64": {
+   "status": "pass",
+   "hash": "51698a4816a675dd",
+   "cases": 8,
+   "worst_excess": 0.0,
+   "evidence": [
+    "rand 8: R ∈ {1, 64, 1024}; C ∈ {1, 16, 48}; ldx = ceil32(C); ldy = ceil32(R) · tol abs 0, rel 0  [8 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 07:50",
+   "toolchain": "0a81476bc686",
+   "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
+  },
+  "dllm:mask/c99@linux-x86_64": {
+   "status": "pass",
+   "hash": "0f69564f42b59cd6",
+   "cases": 12,
+   "worst_excess": 0.0,
+   "evidence": [
+    "rand 12: M ∈ {1, 16, 48, 128}; N ∈ {1, 16, 48}; ld = ceil32(N); kb ~ ints(0, 3); qb ~ ints(0, 3) · tol abs 0, rel 0  [12 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 07:50",
+   "toolchain": "0a81476bc686"
+  },
+  "dllm:mask/vulkan@linux-x86_64": {
+   "status": "pass",
+   "hash": "dbc9a486507c7407",
+   "cases": 12,
+   "worst_excess": 0.0,
+   "evidence": [
+    "rand 12: M ∈ {1, 16, 48, 128}; N ∈ {1, 16, 48}; ld = ceil32(N); kb ~ ints(0, 3); qb ~ ints(0, 3) · tol abs 0, rel 0  [12 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 07:50",
+   "toolchain": "0a81476bc686",
+   "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
+  },
+  "dllm:swiglu/c99@linux-x86_64": {
+   "status": "pass",
+   "hash": "5abdc0bd12faea97",
+   "cases": 13,
+   "worst_excess": -1e-06,
+   "evidence": [
+    "rand 16: F ∈ {1, 64, 3072}; L ∈ {1, 7, 16, 33}; ld = ceil32(L); gu ~ N(0, 3) · tol abs 1e-6, rel 3e-6  [12 cases]",
+    "rand 8: F ∈ {64}; L ∈ {16}; ld = 32; gu ~ N(0, 40) · tol abs 1e-6, rel 3e-6  [1 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 07:50",
+   "toolchain": "0a81476bc686"
+  },
+  "dllm:swiglu/vulkan@linux-x86_64": {
+   "status": "pass",
+   "hash": "d025c8ed375a2a10",
+   "cases": 13,
+   "worst_excess": -1e-06,
+   "evidence": [
+    "rand 16: F ∈ {1, 64, 3072}; L ∈ {1, 7, 16, 33}; ld = ceil32(L); gu ~ N(0, 3) · tol abs 1e-6, rel 3e-6  [12 cases]",
+    "rand 8: F ∈ {64}; L ∈ {16}; ld = 32; gu ~ N(0, 40) · tol abs 1e-6, rel 3e-6  [1 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 07:50",
+   "toolchain": "0a81476bc686",
+   "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
+  },
+  "dllm:embed/c99@linux-x86_64": {
+   "status": "pass",
+   "hash": "7ef142b0f807aca8",
+   "cases": 12,
+   "worst_excess": 0.0,
+   "evidence": [
+    "rand 12: D ∈ {32, 1024}; L ∈ {1, 9, 32, 71}; ld = ceil32(L); V ∈ {50, 1000}; ids ~ ints(0, 49) · tol abs 0, rel 0  [12 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 07:50",
+   "toolchain": "0a81476bc686"
+  },
+  "dllm:embed/vulkan@linux-x86_64": {
+   "status": "pass",
+   "hash": "b5a08b38782bd113",
+   "cases": 12,
+   "worst_excess": 0.0,
+   "evidence": [
+    "rand 12: D ∈ {32, 1024}; L ∈ {1, 9, 32, 71}; ld = ceil32(L); V ∈ {50, 1000}; ids ~ ints(0, 49) · tol abs 0, rel 0  [12 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 07:50",
+   "toolchain": "0a81476bc686",
+   "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
+  },
+  "dllm:rope_gather/c99@linux-x86_64": {
+   "status": "pass",
+   "hash": "2b40dcdffe7b64d5",
+   "cases": 12,
+   "worst_excess": 0.0,
+   "evidence": [
+    "rand 12: hd ∈ {64, 128}; L ∈ {1, 31, 96}; p0 ∈ {0, 5, 100}; P = 300; ld = ceil32(L) · tol abs 0, rel 0  [12 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 07:50",
+   "toolchain": "0a81476bc686"
+  },
+  "dllm:rope_gather/vulkan@linux-x86_64": {
+   "status": "pass",
+   "hash": "ca5fdc8c2a07fb52",
+   "cases": 12,
+   "worst_excess": 0.0,
+   "evidence": [
+    "rand 12: hd ∈ {64, 128}; L ∈ {1, 31, 96}; p0 ∈ {0, 5, 100}; P = 300; ld = ceil32(L) · tol abs 0, rel 0  [12 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 07:50",
+   "toolchain": "0a81476bc686",
+   "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
+  },
+  "dllm:gather/c99@linux-x86_64": {
+   "status": "pass",
+   "hash": "b5dad90cad3b5fb2",
+   "cases": 8,
+   "worst_excess": 0.0,
+   "evidence": [
+    "rand 8: R ∈ {1, 64, 1024}; n ∈ {1, 5, 16, 33}; ldx = 64; ldy = ceil32(n); cols ~ ints(0, 63) · tol abs 0, rel 0  [8 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 07:50",
+   "toolchain": "0a81476bc686"
+  },
+  "dllm:gather/vulkan@linux-x86_64": {
+   "status": "pass",
+   "hash": "6dc18ddf3cbb2b24",
+   "cases": 8,
+   "worst_excess": 0.0,
+   "evidence": [
+    "rand 8: R ∈ {1, 64, 1024}; n ∈ {1, 5, 16, 33}; ldx = 64; ldy = ceil32(n); cols ~ ints(0, 63) · tol abs 0, rel 0  [8 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 07:50",
+   "toolchain": "0a81476bc686",
+   "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
+  },
+  "dllm:vocab_top1/c99@linux-x86_64": {
+   "status": "pass",
+   "hash": "ee634d25c2ef9d63",
+   "cases": 12,
+   "worst_excess": -1.9571293920966964e-05,
+   "evidence": [
+    "rand 12: D ∈ {32, 128}; V ∈ {1, 3, 1000, 2051}; n ∈ {1, 5, 16, 33}; ld = ceil32(n); E ~ N(0, 0.3); h ~ N(0, 3) · tol abs 2e-5, rel 2e-6  [12 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 07:50",
+   "toolchain": "0a81476bc686"
+  },
+  "dllm:vocab_part/c99@linux-x86_64": {
+   "status": "pass",
+   "hash": "02dd40111cb2044b",
+   "cases": 12,
+   "worst_excess": -1.2991394816510775e-05,
+   "evidence": [
+    "rand 12: D ∈ {32, 128}; V ∈ {1, 3, 1000, 2051}; n ∈ {1, 5, 16, 33, 70}; ld = ceil32(n); C ∈ {64}; T = (V + C - 1) // C; E ~ N(0, 0.3); h ~ N(0, 3) · tol abs 2e-5, rel 2e-6  [12 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 07:50",
+   "toolchain": "0a81476bc686"
+  },
+  "dllm:vocab_part/vulkan@linux-x86_64": {
+   "status": "pass",
+   "hash": "ad0655ff54a39926",
+   "cases": 12,
+   "worst_excess": -1.3349022685163119e-05,
+   "evidence": [
+    "rand 12: D ∈ {32, 128}; V ∈ {1, 3, 1000, 2051}; n ∈ {1, 5, 16, 33, 70}; ld = ceil32(n); C ∈ {64}; T = (V + C - 1) // C; E ~ N(0, 0.3); h ~ N(0, 3) · tol abs 2e-5, rel 2e-6  [12 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 07:50",
+   "toolchain": "0a81476bc686",
+   "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
+  },
+  "dllm:vocab_merge/c99@linux-x86_64": {
+   "status": "pass",
+   "hash": "fdc79407a16ee3cc",
+   "cases": 13,
+   "worst_excess": -2.0004629115331204e-05,
+   "evidence": [
+    "rand 12: T ∈ {1, 2, 37, 2374}; n ∈ {1, 5, 33, 64}; ld = ceil32(n); pz ~ N(0, 3); pi ~ ints(0, 151935); ls ~ U(0, 4.2) · tol abs 2e-5, rel 2e-6  [12 cases]",
+    "rand 4: T ∈ {40}; n ∈ {16}; ld = 32; pz ~ ints(0, 2); pi ~ ints(0, 151935); ls ~ U(0, 4.2) · tol abs 2e-5, rel 2e-6  [1 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 07:50",
+   "toolchain": "0a81476bc686"
+  },
+  "dllm:vocab_merge/vulkan@linux-x86_64": {
+   "status": "pass",
+   "hash": "0c91934b1acf6cec",
+   "cases": 13,
+   "worst_excess": -1.99228626478373e-05,
+   "evidence": [
+    "rand 12: T ∈ {1, 2, 37, 2374}; n ∈ {1, 5, 33, 64}; ld = ceil32(n); pz ~ N(0, 3); pi ~ ints(0, 151935); ls ~ U(0, 4.2) · tol abs 2e-5, rel 2e-6  [12 cases]",
+    "rand 4: T ∈ {40}; n ∈ {16}; ld = 32; pz ~ ints(0, 2); pi ~ ints(0, 151935); ls ~ U(0, 4.2) · tol abs 2e-5, rel 2e-6  [1 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 07:50",
+   "toolchain": "0a81476bc686",
+   "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
+  },
+  "dllm:maskcols/c99@linux-x86_64": {
+   "status": "pass",
+   "hash": "a6c1acd5482d0a21",
+   "cases": 14,
+   "worst_excess": 0.0,
+   "evidence": [
+    "rand 12: L ∈ {1, 64, 200, 1024}; a ∈ {0, 1, 100}; lo = min(a, L); w ∈ {0, 1, 64}; hi = min(L, lo + w); mask ∈ {2}; ld = 64; x ~ ints(0, 2) · tol abs 0, rel 0  [12 cases]",
+    "rand 4: L ∈ {1024}; lo ∈ {0, 7}; hi = 1024; mask ∈ {1}; ld = 1024; x ~ ints(0, 1) · tol abs 0, rel 0  [2 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 07:50",
+   "toolchain": "0a81476bc686"
+  },
+  "dllm:maskcols/vulkan@linux-x86_64": {
+   "status": "pass",
+   "hash": "6bd9fa62b1686d18",
+   "cases": 14,
+   "worst_excess": 0.0,
+   "evidence": [
+    "rand 12: L ∈ {1, 64, 200, 1024}; a ∈ {0, 1, 100}; lo = min(a, L); w ∈ {0, 1, 64}; hi = min(L, lo + w); mask ∈ {2}; ld = 64; x ~ ints(0, 2) · tol abs 0, rel 0  [12 cases]",
+    "rand 4: L ∈ {1024}; lo ∈ {0, 7}; hi = 1024; mask ∈ {1}; ld = 1024; x ~ ints(0, 1) · tol abs 0, rel 0  [2 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 07:50",
+   "toolchain": "0a81476bc686",
+   "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
+  },
+  "dllm:commit/c99@linux-x86_64": {
+   "status": "pass",
+   "hash": "31a1d5d4e039f105",
+   "cases": 16,
+   "worst_excess": 0.0,
+   "evidence": [
+    "rand 12: L ∈ {64, 200}; n ∈ {1, 5, 33, 64}; k ∈ {1, 2, 64}; step ∈ {0, 7}; cols ~ ints(0, 63); top ~ ints(0, 151935); conf ~ U(0, 1); x ~ ints(0, 9); at ~ ints(-1, 3) · tol abs 0, rel 0  [12 cases]",
+    "rand 8: L ∈ {64}; n ∈ {33, 64}; k ∈ {3, 17}; step ∈ {5}; cols ~ ints(0, 63); top ~ ints(0, 151935); conf ~ ints(0, 2); x ~ ints(0, 9); at ~ ints(-1, 3) · tol abs 0, rel 0  [4 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 07:50",
+   "toolchain": "0a81476bc686"
+  },
+  "dllm:commit/vulkan@linux-x86_64": {
+   "status": "pass",
+   "hash": "de2c298e977a6d14",
+   "cases": 16,
+   "worst_excess": 0.0,
+   "evidence": [
+    "rand 12: L ∈ {64, 200}; n ∈ {1, 5, 33, 64}; k ∈ {1, 2, 64}; step ∈ {0, 7}; cols ~ ints(0, 63); top ~ ints(0, 151935); conf ~ U(0, 1); x ~ ints(0, 9); at ~ ints(-1, 3) · tol abs 0, rel 0  [12 cases]",
+    "rand 8: L ∈ {64}; n ∈ {33, 64}; k ∈ {3, 17}; step ∈ {5}; cols ~ ints(0, 63); top ~ ints(0, 151935); conf ~ ints(0, 2); x ~ ints(0, 9); at ~ ints(-1, 3) · tol abs 0, rel 0  [4 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-06 07:50",
+   "toolchain": "0a81476bc686",
+   "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
   }
  },
  "history": [
@@ -5637,6 +5637,20 @@
    "toolchain": "d26d86b18443"
   },
   {
+   "at": "2026-12-06 08:36:14",
+   "cmd": "check",
+   "package": "dllm",
+   "only": [
+    "denoise_gpu",
+    "generate_gpu"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-06 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "62792ccc19246add",
+   "platform": "linux-x86_64-x86_64_v3",
+   "toolchain": "0a81476bc686"
+  },
+  {
    "at": "2026-12-06 08:40:15",
    "cmd": "check",
    "package": "dllm",
@@ -5688,6 +5702,20 @@
    "unit": "fc08bd46193b06ca",
    "platform": "darwin-arm64-aarch64_amx-aarch64",
    "toolchain": "71067b06f7c7"
+  },
+  {
+   "at": "2026-12-06 09:15:58",
+   "cmd": "check",
+   "package": "dllm",
+   "only": [
+    "denoise_gpu",
+    "generate_gpu"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-06 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "3daac97e738d91e3",
+   "platform": "linux-x86_64-x86_64_v3",
+   "toolchain": "0a81476bc686"
   }
  ],
  "bud": {
