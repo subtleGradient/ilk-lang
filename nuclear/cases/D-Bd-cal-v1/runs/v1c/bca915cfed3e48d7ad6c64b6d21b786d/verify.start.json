@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/tmp/dbd-q2msnf3k/verify",
+    "P",
+    "19198",
+    "/tmp/dbd-q2msnf3k/band.bin",
+    "-0x1.0000000000001p+0",
+    "/tmp/dbd-q2msnf3k/bank.bin",
+    "production"
+  ],
+  "cap_s": 120,
+  "time_ns": 1796594684295235417
+}

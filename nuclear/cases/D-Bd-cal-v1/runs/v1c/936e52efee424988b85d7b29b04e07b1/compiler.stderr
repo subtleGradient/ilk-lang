@@ -1,0 +1,7 @@
+/nix/store/kdi9q602pw91xw6kqr1bb2a19cysx449-mpfr-4.2.2-dev/include/mpfr.h: OK
+/nix/store/6yynffqby3ldiks7rbaki0l6myxvnb1k-gmp-with-cxx-6.3.0-dev/include/gmp.h: OK
+/var/folders/v0/07v9f0493rn2f81zvnlj8rmh0000gp/T/dbd-ki9ddigc/verify:
+	/nix/store/scd8wybixid48wgj4wmry0m8n2lckh3l-mpfr-4.2.2/lib/libmpfr.6.dylib (compatibility version 9.0.0, current version 9.2.0)
+	/nix/store/lqvnlskh76m97xz81fz4mxh0ajcbhiqv-gmp-with-cxx-6.3.0/lib/libgmp.10.dylib (compatibility version 16.0.0, current version 16.0.0)
+	/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 2200.27.0)
+	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.0.0)

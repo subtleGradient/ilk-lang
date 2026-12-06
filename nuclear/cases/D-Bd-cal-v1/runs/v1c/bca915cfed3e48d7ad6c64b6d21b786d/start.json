@@ -1,0 +1,14 @@
+{
+  "attempt": "bca915cfed3e48d7ad6c64b6d21b786d",
+  "complete": false,
+  "gaps": [],
+  "gas": null,
+  "host": "tosh",
+  "identity_ok": false,
+  "local_verification": null,
+  "method": "P",
+  "plan": null,
+  "seal": null,
+  "stages": {},
+  "time_ns": 1796594678876529879
+}
