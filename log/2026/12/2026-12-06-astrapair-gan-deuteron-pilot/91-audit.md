@@ -1,0 +1,15 @@
+<!-- openai/gpt-6.2-astra#high · audit · ses_db2bc3026ffesHkYko4Ey4S4kA · 81 s -->
+
+**No blocking objection to freezing `D-Bd-cal-v1`.** It compares how closely two target-adjusted Hamiltonians reproduce one positive bare-deuteron binding energy. It does not test which theory predicted that energy. The 1 keV tolerance is a use requirement for the frozen discrete calculations, not an uncertainty assigned to the measurement or a claim of continuum accuracy.
+
+The source checks support that decision. `nuclear/data/refs.toml:828–842` gives **2224.56640(38) keV** for CODATA 2022; `nuclear/data/README.md:309–330` identifies the shared capture observation behind the neutron-mass closure. M00:396–417 explicitly roots the discrete eigenvalue against `−2.22457` MeV. I independently decoded M03’s literal without running the model: its 3,080 bytes match the synthesis’s SHA-256. For AV18, [Wiringa, Stoks & Schiavilla, 15 August 1994, §§III,V](https://arxiv.org/html/nucl-th/9408016v1) specify nonrelativistic kinematics and describe the binding energy as “fit exactly by construction.” Choosing AV18 over my cheaper oscillator baseline is justified: the fit ancestry of this particular interaction is documented.
+
+Three implementation checks matter before accepting a receipt:
+
+1. **Check the eigensolver’s workspace, not just its input shape.** M03:304 requests index zero **and** an eigenvector by default. For this energy-only extraction, explicitly request `eigvals_only=True` or `JOBZ='N'` and record the change. The final AV18 grid has 19,198 scalar unknowns. Run the proposed full-size synthetic preflight with the actual driver and verifier; a band-shaped input alone does not demonstrate that no dense workspace was allocated. I have not established the 120 s stage budget on either host.
+2. **Make the grader boundary auditable.** `tools/ilk-remote:75–79` syncs the working tree, including `refs.toml`. That is compatible with an *exposed* replay, but a fresh lane alone does not establish that only the grader read `EBd`. Launch the forward worker with a hash-listed input subset, save its signed energy and certificate, and only then invoke the grader. For the fallback, stage just the four allowed mass/conversion rows, not the full reference table.
+3. **Preserve the distinction between an unavailable calculation and an unwelcome result.** The synthesis retains my objection: one locally verified T enclosure prevents fallback even if portable parity is missing, the sign is unresolved, or the result disagrees with the reference. Likewise, a `no-bound-state` result applies to the frozen operator, not to the physical deuteron. The archived cake receipt identifies **M00 only**; its 19 s and four-decimal print cannot fill an M03 field.
+
+The synthesis also retains the worker-versus-provisioning distinction, partial-run recovery, and the prohibition on ranking opaque work by gas. These are conditions on future evidence, not reasons to change the comparison. The atomic-pilot prerequisite remains pending. No new solve, residual, or accuracy label was produced.
+
+VERDICT: NO-BLOCKING-OBJECTIONS

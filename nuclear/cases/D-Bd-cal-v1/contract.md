@@ -1,0 +1,3 @@
+# D-Bd-cal-v1 — UNRATIFIED public calibration replay
+
+Adopt the [three-round Astra synthesis](../../../log/2026/12/2026-12-06-astrapair-gan-deuteron-pilot/FINAL.md) without loosening its gates. Choose AV18 over an oscillator because its deuteron fit is explicitly documented. Use the source-pinned M03 bank and its *unchanged* discrete operator, not the rounded M00 text, for the asymmetric-tensor method. Both use the binding energy as a calibration input; nothing here tests it independently. Keep even a successful numerical output unresolved for model-attributed scoring without the required enclosure. Use the synthesis's conditional evaluated-mass fallback only when its trigger holds.
