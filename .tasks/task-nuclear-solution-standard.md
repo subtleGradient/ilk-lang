@@ -1,8 +1,8 @@
 ---
 id: task-nuclear-solution-standard
 level: low
-status: pending
-blocked_by: ["task-nuclear-define-solved"]
+status: in-progress
+blocked_by: ["task-nuclear-working-rule"]
 ---
 
 # Standardize solution documents

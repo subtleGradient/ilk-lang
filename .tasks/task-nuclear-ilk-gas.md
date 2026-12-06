@@ -2,7 +2,7 @@
 id: task-nuclear-ilk-gas
 level: low
 status: pending
-blocked_by: ["task-nuclear-define-solved", "task-nuclear-solution-standard"]
+blocked_by: ["task-nuclear-working-rule", "task-nuclear-solution-standard"]
 ---
 
 # Try ILK laws and a portable gas meter on a known case
