@@ -1,0 +1,48 @@
+{
+  "attempts": {
+    "cake": {
+      "C": "f119d67f7c934647993b475d0ea77f07",
+      "M": "7028099dde524cc2aa5b2ffadea95c1d",
+      "P": "aeed7b7d869c424cb1979361e9b5ca9f",
+      "T": "5d5bd68ed8ae4f59b3823c64741f59d9"
+    },
+    "tosh": {
+      "C": "5730cb93066d47b2b26d6fcf270e809e",
+      "M": "82d3b11ca50c418eb223b20188ae4f69",
+      "P": "643c82f468b64be6bff1c5b38a0bd062",
+      "T": "023ab123a21c4c17aaf4974f1d835c54"
+    }
+  },
+  "implementation": {
+    "log/2026/12/2026-12-06-astrapair-gan-deuteron-pilot/FINAL.md": "81707a6a9df327295f74886dd55266560d35ae2b86b5ca0ddc68b6409b904d3b",
+    "nuclear/cases/D-Bd-cal-v1/audit_v2.py": "94b75f449f91c5dbf8f3343b0fcb96fab4f42750001a862302757f88ded464d5",
+    "nuclear/cases/D-Bd-cal-v1/av_interval.py": "77962db6da5e8b6eb058275e4dd2ae270f0a46f1cec2f45737432605ca641a06",
+    "nuclear/cases/D-Bd-cal-v1/contract.md": "ae9fca6e41a5418e77aecd6688d4a69fc14da745ba7d17a65b5e1c7bd1c346bc",
+    "nuclear/cases/D-Bd-cal-v1/control.py": "e008b7c7ff40066a20db993941b015bf75dff7236606d47f041314b69bc435e5",
+    "nuclear/cases/D-Bd-cal-v1/evidence.py": "696138ce5c52e404a4e580fae639b06224f3550e34ec82fc2b6101728bc4f27c",
+    "nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/abi.f90": "e8448344f00f5c38703bbe5817fbee16c3e183dfa5af8b7a45d9616f78ffd67d",
+    "nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/audit.py": "0dc3f866099f6d97fdbb1cb4706e1af07fc3bbf970a00dfebba3afceebf777e8",
+    "nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/build.sh": "118ae14b8baf61e161fb6c6ef8606ef566e0c82bbbd2947f215021448eec492f",
+    "nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/cake.sh": "c14ee50f9c5f8db05dbdf67935a63a4d5e5115418b21c8ea14105eafd4f5133d",
+    "nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/sanity.c": "575f34ead3b7b50461313473c5bad86bfbd8c6988dd77089e68f53a09cbc7584",
+    "nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/shim.c": "cafd31acdc6d88fb9b0c21f31b64c8ee274e3ab6b952610074b21b9317cc9630",
+    "nuclear/cases/D-Bd-cal-v1/fortran-bootstrap/tosh.sh": "77ba1f96e2719c33680e5ae489b99e75e8f9b6dfb96f3eb16b7d4a6a956c1a9b",
+    "nuclear/cases/D-Bd-cal-v1/forward.py": "3dc8e8a124d99b70f9361b78b804436d4d8ca98a6645f31fd6f654ef48d84d9c",
+    "nuclear/cases/D-Bd-cal-v1/grade.py": "e3865918f66c354efb5424206713b47ab00f0c369b71dcb9f207cd83adfd2df5",
+    "nuclear/cases/D-Bd-cal-v1/header-bootstrap/build-cake.sh": "3dad66cd2963d44e7e5f77cf4896bd461c75b2ce21218376a5fe98732561542c",
+    "nuclear/cases/D-Bd-cal-v1/interval.hpp": "d30aff9f71c41d303e8258fa47f0249a4de9553dd302c05d87be7f0399f74af7",
+    "nuclear/cases/D-Bd-cal-v1/mass.py": "3df272e616f9f27db99fbed98ed5e3259ec089f6dd321d37172c90c5a07fc06d",
+    "nuclear/cases/D-Bd-cal-v1/registration-v2.md": "5562a71462eff13dd5c564e82f8f32c33b522d14e6db207b4cec26dfe0d06ab9",
+    "nuclear/cases/D-Bd-cal-v1/replay.sh": "4e673e56e6e3efd2eb7be22ec797aecfca0038e6a78c4535fc5bf71a4f73100e",
+    "nuclear/cases/D-Bd-cal-v1/sources.py": "943a62d1c7b3d6d89f637edd6fc494235c77a5609e50112fecddef92c04751c0",
+    "nuclear/cases/D-Bd-cal-v1/stages.py": "ce793ab11d2df3497feda2062d58785fface99820fa2d86a8c473b47a76b48cd",
+    "nuclear/cases/D-Bd-cal-v1/strict-forward/build.sh": "18c90dacaf1f5fa0ad85e4e3b9933d443fcaa531d7834e973f81a6cfb5655c3c",
+    "nuclear/cases/D-Bd-cal-v1/strict-forward/primary.cpp": "b8ea3acc1e6263835f9cf75c7ad3530b9494fd81594d2f03d5427f1d35e3f3bc",
+    "nuclear/cases/D-Bd-cal-v1/strict-forward/run.py": "af44d9283fc696cb9238386d6bfdb55164d1988355cd8a8056cc9a0fea63df0d",
+    "nuclear/cases/D-Bd-cal-v1/verify.cpp": "a82a61683b01a30774e4b1305f0234ea185acee88e4e3e1bf3a11f87ccede88f",
+    "nuclear/cases/D-Bd-cal-v1/watch.py": "38c597a5086443fa473b04086c1a367888f1f8b3c1857e5d5b903b7c29f8ee18",
+    "nuclear/cases/D-Bd-cal-v1/worker.py": "6e5781f7abdac90da14c081e5f9763e8cc1175c7a836335b6dc4bddad67e09fa",
+    "nuclear/policy/score.py": "e3a7a9ce1ecd58aa655c47041ae7675269d51b20ba93d2a85ea0c6e5c56eb3a6"
+  },
+  "registration": "D-Bd-cal-v2"
+}
