@@ -40,10 +40,14 @@ Conventions (no manifest, no registry: names and extensions are the configuratio
   impl/<tier>/README.md and other docs are ignored; a tier with no sources is declared but empty (e.g. ane).
   demo/<name>.c  a native demo program: `ilk build` compiles it against the platform's libraries into
                  bin/<platform>/<name>. demo/<name>.sh and demo/<name>.py are demos the runner starts by name.
-  bin/<platform>/  one published build: <os>-<arch> followed by the CPU tiers it binds (linux-aarch64-t8103,
-                 linux-x86_64-x86_64_v3; the portable build is linux-aarch64, from --target c99). Its PLATFORM file
-                 says what it needs (os, arch, host names) and where it came from (unit, binding, toolchain, sha256
-                 of every file).
+  bin/<folder>/  one published build, named <os>-<arch>-<CPU build> for browsing: macos for darwin, then each
+                 CPU tier's label from its README heading ("# t8103: the Apple M1 tier" -> apple-m1), or generic for
+                 the portable c99 build (linux-aarch64-apple-m1, macos-arm64-generic). Its identity, for evidence and
+                 MAYAZ_PLATFORM, stays <os>-<arch> and the CPU tiers (linux-aarch64-t8103). Device libraries are
+                 lib<NAME>_<tier>.<gpu|npu>.so|.dylib. Its platform.toml (TOML) says what it needs ([host]), how
+                 each engine is reached ([engine.<name>]: library, driver, tier, handle calls, admitting self-test),
+                 where it came from ([provenance]) and the sha256 of every file. Consumers read it only through their
+                 language's ROUTING RESOLVER section (a lint in every command enforces it).
   bin/NAME       the runner: picks the most specific platform folder this host matches, confirms it with the native
                  program's self-test (cached), and runs demo/<name> with it.
 Every C file sees its own tier's folder, then impl/c99, then the generated headers: ilk.h (every column's C ABI)
@@ -63,6 +67,7 @@ Commands (check, bud and profile need the numpy venv):
   ilk.py bud     PKG                  measure every \\bud workload warm; compare with the budget
   ilk.py profile PKG ID...            a lens: time every bound cell inside real decisions (golden item ids)
   ilk.py merge   PKG LEDGER           keep another machine's evidence: its records for its own platforms, its pins
+  ilk.py migrate PKG [--dry-run]      give bin/ folders published before platform.toml their manifest and readable name
 All commands take `--target T`. check, cap, bud and profile build into build/scratch/; only build writes bin/.
 
 Identity. A cell's PASS (ledger.json) holds for its hash: the column's signature, \\law, \\ev and \\cap, the cell's
@@ -757,7 +762,9 @@ def lkey(c, tier: str) -> str:
 
 
 def platform_name(prog) -> str:
-    """The folder a build publishes to: os-arch, then the CPU tiers it binds (bin/linux-aarch64-t8103)."""
+    """A build's platform identity: os-arch, then the CPU tiers it binds (linux-aarch64-t8103). Driver evidence is
+    kept per identity (a record's units), and the manifest records it as `id`; the folder name is for browsing
+    (platform_folder)."""
     return os_arch() + "".join(f"-{t}" for t in cpu_chain(prog)[:-1])
 
 
@@ -1075,44 +1082,331 @@ def cmd_build(prog):
         die("refusing to publish:\n  " + "\n  ".join(refuse), 1)
     stage = prog.root / "build" / "publish" / plat
     libs = write_build(prog, bind, stage, devices=shipped)
+    # a device library is published as lib<NAME>_<tier>.<engine class><SO> (libmayaz_agx.gpu.so): its tier and the
+    # kind of engine it serves at a glance. Nothing links it by name; the manifest names it for every consumer.
+    names = {libs["cpu"]: libs["cpu"].name}
+    names |= {p: f"lib{prog.name}_{t}.{device_class(prog, bind, t)}{SO}" for t, p in libs["device"].items()}
     files = [libs["cpu"], *libs["device"].values()]
     for src in sorted((prog.path / "demo").glob("*.c")):
         exe = stage / src.stem
         _run(["gcc", *CFLAGS, f"-I{stage / 'gen'}", "-o", exe, src, f"-L{stage}", f"-l{prog.name}", f"-Wl,-rpath,{ORIGIN}",
               "-lm", "-lpthread", "-ldl"], f"demo {src.name}")
         files.append(exe)
-    dest = prog.path / "bin" / plat
+        names[exe] = exe.name
+    folder = platform_folder(prog)
+    dest = prog.path / "bin" / folder
+    if dest.exists() and read_manifest(dest).get("id") not in (plat, None):
+        die(f"refusing to publish: bin/{folder}/ holds another platform ({read_manifest(dest)['id']}), not {plat}; "
+            f"two CPU tiers share a README label", 1)
     tmp = dest.with_name(dest.name + ".tmp")
     shutil.rmtree(tmp, ignore_errors=True)
     tmp.mkdir(parents=True)
     for f in files:
-        shutil.copy2(f, tmp / f.name)
+        shutil.copy2(f, tmp / names[f])
     glibc = [] if DARWIN else sorted({tuple(map(int, v.split("."))) for f in files for v in
                     re.findall(r"GLIBC_(\d+\.\d+(?:\.\d+)?)", subprocess.run(["objdump", "-T", str(f)], capture_output=True, text=True).stdout)})
     pin = toolchain()
-    info = {"os": platform.system().lower(), "arch": platform.machine(), "host": " ".join(cpu_chain(prog)[:-1]),
-            "devices": " ".join(libs["device"]), "glibc": ".".join(map(str, glibc[-1])) if glibc else "",
-            "macos": (re.findall(r"minos (\S+)", subprocess.run(["otool", "-l", str(libs["cpu"])], capture_output=True,
-                                                                 text=True).stdout) or [""])[0] if DARWIN else "",
-            "unit": unit, "binding": " ".join(f"{c}={t}" for c, t in bind.items()),
-            "built": time.strftime("%Y-%m-%d %H:%M"), "gcc": pin["gcc"], "glslc": pin.get("glslc") or ""}
-    lines = [f"# {plat}: published by `ilk build` from checked cells only. The runner (bin/{prog.name}) reads the first",
-             "# block: this folder runs on a host with this os and arch whose identity includes every `host` name.",
-             *[f"{k}={info[k]}" for k in ("os", "arch", "host", "devices", "macos" if DARWIN else "glibc")], "",
-             "# where it came from", *[f"{k}={info[k]}" for k in ("unit", "binding", "built", "gcc", "glslc")], "",
-             "# sha256 of every file", *[f"sha256 {_sha((tmp / f.name).read_bytes())}  {f.name}" for f in files]]
-    (tmp / "PLATFORM").write_text("\n".join(lines) + "\n")
+    floor = {"macos": (re.findall(r"minos (\S+)", subprocess.run(["otool", "-l", str(libs["cpu"])], capture_output=True,
+                                                                  text=True).stdout) or [""])[0]} if DARWIN else \
+            {"glibc": ".".join(map(str, glibc[-1])) if glibc else ""}
+    rec = {"format": MANIFEST_FORMAT, "package": prog.name, "id": plat, "folder": folder,
+           "host": {"os": platform.system().lower(), "arch": platform.machine(), "names": cpu_chain(prog)[:-1], **floor},
+           "engine": engine_routes(prog, bind, {t: names[p] for t, p in libs["device"].items()}, libs["cpu"].name),
+           "provenance": {"unit": unit, "binding": " ".join(f"{c}={t}" for c, t in bind.items()),
+                          "built": time.strftime("%Y-%m-%d %H:%M"), "gcc": pin["gcc"], "glslc": pin.get("glslc") or ""},
+           "sha256": {names[f]: _sha((tmp / names[f]).read_bytes()) for f in files}}
+    bad = verify_routes(tmp, rec)
+    if bad:
+        shutil.rmtree(tmp, ignore_errors=True)
+        die("refusing to publish: the routes do not reach their libraries:\n  " + "\n  ".join(bad), 1)
+    (tmp / MANIFEST).write_text(manifest_toml(rec, prog))
     old = dest.with_name(dest.name + ".old")
     shutil.rmtree(old, ignore_errors=True)
     if dest.exists():
         dest.rename(old)
     tmp.rename(dest)
     shutil.rmtree(old, ignore_errors=True)
-    floor = f"macOS ≥ {info['macos']}" if DARWIN else f"glibc ≥ {info['glibc']}"
-    print(f"published {rel_root(prog, dest)}/: " + ", ".join(f.name for f in files) + f" (unit {unit}, {floor})")
+    for other in sorted((prog.path / "bin").iterdir()):   # the same identity under an older name: this replaces it
+        if other != dest and other.is_dir() and read_manifest(other).get("id") == plat:
+            shutil.rmtree(other)
+            print(f"removed {rel_root(prog, other)}/ (the same platform, {plat}, under its old name)")
+    floor_s = f"macOS ≥ {floor['macos']}" if DARWIN else f"glibc ≥ {floor['glibc']}"
+    print(f"published {rel_root(prog, dest)}/ ({plat}): " + ", ".join(sorted(names.values())) + f" (unit {unit}, {floor_s})")
     for c in prog.columns:
         print(f"  ilk_{c.name:14s} <- {bind.get(c.name, '(none: kernel only)')}")
+    for e, r in rec["engine"].items():
+        print(f"  engine {e:5s} -> {r['lib']}: {r['driver']} ({r['tier']}" + (f"; handle {r['handle']})" if r["handle"] else ")"))
     return 0
+
+
+# ----------------------------------------------------------------------------------------------- platform manifests
+# bin/<folder>/platform.toml: what a published folder needs (host), how each engine is reached (engine.<name>), where
+# it came from (provenance) and the sha256 of every file. It is TOML a stdlib parser reads (tomllib), written in a
+# subset small enough for the runner's awk and bench.c's reader: [table] headers, then `key = value` lines whose value
+# is a string, a number or a one-line array of strings, with no comment after the value. Consumers read it through
+# one resolver per language (bin/<runner>, demo/bench.c, <package>_ctypes.py), never by hand: routing_lint enforces
+# that. Folders published before it hold PLATFORM (key=value lines); the resolvers still read those, and
+# `ilk migrate` writes their manifest without touching a binary.
+
+MANIFEST, LEGACY_MANIFEST, MANIFEST_FORMAT = "platform.toml", "PLATFORM", "ilk-platform/1"
+
+
+def drivers(prog) -> list:
+    """The decision drivers and their engines, in spec order: the end-to-end columns. The one that takes only the
+    model handle is the base driver (engine cpu); every other is <base>_<engine> and takes the base driver's
+    arguments plus one handle after the model. -> [(column, engine)]"""
+    cols = [c for c in prog.columns if end_to_end(c)]
+    ptrs = {c.name: [p for p in c.sig if p.kind == "ptr"] for c in cols}
+    base = [c for c in cols if len(ptrs[c.name]) == 1]
+    if len(base) != 1:
+        die(f"routing: {len(base)} base drivers (end-to-end columns taking only the model): {[c.name for c in base]}")
+    b = base[0]
+    plain = [p.__dict__ for p in b.sig]
+    out = []
+    for c in cols:
+        if c is b:
+            out.append((c, "cpu"))
+            continue
+        if not c.name.startswith(b.name + "_") or len(ptrs[c.name]) != 2 or \
+                [p.__dict__ for p in c.sig if p is not ptrs[c.name][1]] != plain or c.sig[1] is not ptrs[c.name][1]:
+            die(f"routing: driver {c.name} is not {b.name}_<engine> with {b.name}'s arguments and one handle after the model")
+        out.append((c, c.name[len(b.name) + 1:]))
+    return out
+
+
+def handle_kinds(prog) -> dict:
+    """column -> the kind of handle its driver takes (None for the base driver). Drivers whose handle parameter has
+    the same name share a kind, named after the first such driver's engine: decide_gpu's and decide_auto's `ag` is a
+    gpu handle, decide_npu's `an` an npu handle. Its calls are <NAME>_<kind>_open, _close and _poison."""
+    first, kinds = {}, {}
+    for c, e in drivers(prog):
+        hp = [p.name for p in c.sig if p.kind == "ptr"][1:]
+        kinds[c.name] = first.setdefault(hp[0], e) if hp else None
+    return kinds
+
+
+def handle_syms(prog, kind) -> dict:
+    return {k: f"{prog.name}_{kind}_{k}" if kind else "" for k in ("open", "close", "poison")}
+
+
+def device_class(prog, bind: dict, tier: str) -> str:
+    """The kind of engine a device tier's library serves (gpu, npu): the handle kind of the drivers bound to it."""
+    kinds = {handle_kinds(prog)[c.name] for c, _ in drivers(prog) if bind.get(c.name) == tier} - {None}
+    if len(kinds) != 1:
+        die(f"routing: the {tier} tier serves {len(kinds)} handle kinds ({', '.join(sorted(map(str, kinds)))}), not one")
+    return kinds.pop()
+
+
+def engine_routes(prog, bind: dict, device_libs: dict, cpu_lib: str) -> dict:
+    """engine -> its route: the library file, the driver symbol, the tier bound behind it, its handle's kind and
+    calls, the engine whose self-test admits it (the handle's owner), and its golden tolerance. Derived from the
+    binding and the spec's driver signatures; never from tier names or their order."""
+    kinds, out = handle_kinds(prog), {}
+    for c, e in drivers(prog):
+        t = bind.get(c.name)
+        if t is None or (t not in device_libs and prog.tiers[t].kind == "device"):
+            continue
+        tol = [ev["tol"]["abs"] for ev in parse_ev(c.cell("ev") or "") if ev["kind"].split()[0] == "golden"]
+        out[e] = {"column": c.name, "driver": f"ilk_{c.name}", "tier": t,
+                  "lib": device_libs.get(t, cpu_lib), "handle": kinds[c.name] or "", **handle_syms(prog, kinds[c.name]),
+                  "selftest": kinds[c.name] or "cpu", "tol": tol[0] if tol else 0.0}
+    return out
+
+
+def verify_routes(folder: Path, rec: dict) -> list:
+    """Every route's driver and handle calls are defined in the library it names (not merely reachable through the
+    CPU library it links). For the host that built the folder; returns the problems."""
+    bad = []
+    for e, r in rec["engine"].items():
+        path = folder / r["lib"]
+        try:
+            lib = ctypes.CDLL(str(path))
+        except OSError as x:
+            bad.append(f"engine {e}: {x}")
+            continue
+        for sym in [r["driver"]] + [r[k] for k in ("open", "close", "poison") if r[k]]:
+            where = defining_object(lib, sym)
+            if where is None or Path(where).resolve() != path.resolve():
+                bad.append(f"engine {e}: {sym} is {'not in ' + r['lib'] if where is None else 'defined in ' + where + ', not ' + r['lib']}")
+    return bad
+
+
+def defining_object(lib, sym: str):
+    """The file that defines `sym` as `lib` resolves it (dladdr), or None."""
+    class Info(ctypes.Structure):
+        _fields_ = [("fname", ctypes.c_char_p), ("fbase", ctypes.c_void_p), ("sname", ctypes.c_char_p),
+                    ("saddr", ctypes.c_void_p)]
+    try:
+        addr = ctypes.cast(getattr(lib, sym), ctypes.c_void_p)
+    except AttributeError:
+        return None
+    dladdr = ctypes.CDLL(None).dladdr
+    dladdr.argtypes = [ctypes.c_void_p, ctypes.POINTER(Info)]
+    info = Info()
+    return info.fname.decode() if dladdr(addr, ctypes.byref(info)) and info.fname else None
+
+
+def tier_label(prog, tier: str) -> str:
+    """A CPU tier's name for browsing: its README's heading says `# <tier>: the <Label> tier ...`, slugged
+    (t8103 -> apple-m1, x86_64_v3 -> x86-64-v3); else the tier's own name."""
+    readme = prog.tiers[tier].dir / "README.md"
+    head = readme.read_text().splitlines()[0] if readme.exists() else ""
+    m = re.match(rf"#\s*{re.escape(tier)}\s*:\s*the\s+(.+?)\s+tier\b", head, re.I)
+    return re.sub(r"[^a-z0-9]+", "-", (m.group(1) if m else tier).lower()).strip("-")
+
+
+def folder_name(prog, osname: str, arch: str, cpu_tiers: list) -> str:
+    """<os>-<arch>-<CPU build>: os as people say it (macos for darwin), then the CPU tiers' labels, or generic for
+    the portable c99 build (linux-aarch64-apple-m1, macos-arm64-generic)."""
+    label = "-".join(tier_label(prog, t) if t in prog.tiers else t for t in cpu_tiers) or "generic"
+    return f"{'macos' if osname == 'darwin' else osname}-{arch}-{label}"
+
+
+def platform_folder(prog) -> str:
+    return folder_name(prog, platform.system().lower(), platform.machine(), cpu_chain(prog)[:-1])
+
+
+def _toml_value(v) -> str:
+    if isinstance(v, (list, tuple)):
+        return "[" + ", ".join(json.dumps(str(x), ensure_ascii=False) for x in v) + "]"
+    if isinstance(v, (int, float)) and not isinstance(v, bool):
+        return repr(float(v))
+    return json.dumps(str(v), ensure_ascii=False)
+
+
+def _toml_key(k: str) -> str:
+    return k if re.fullmatch(r"[A-Za-z0-9_-]+", k) else json.dumps(k, ensure_ascii=False)
+
+
+def manifest_toml(rec: dict, prog=None) -> str:
+    """The manifest in the subset above. Top-level scalars first, then each table; engine routes as engine.<name>."""
+    name = (prog.name if prog else rec.get("package", "NAME"))
+    lines = [f"# {rec['folder']} ({rec['id']}): published by `ilk build` from checked cells only. TOML (`{MANIFEST_FORMAT}`):",
+             f"# bin/{name} matches [host], and every consumer reaches an engine through its [engine.<name>] route.",
+             *[f"{k} = {_toml_value(v)}" for k, v in rec.items() if not isinstance(v, dict)]]
+    for k, v in rec.items():
+        if not isinstance(v, dict):
+            continue
+        subs = {s: r for s, r in v.items() if isinstance(r, dict)}
+        if len(subs) < len(v):
+            lines += ["", f"[{k}]", *[f"{_toml_key(s)} = {_toml_value(x)}" for s, x in v.items() if s not in subs]]
+        for s, r in subs.items():
+            lines += ["", f"[{k}.{_toml_key(s)}]", *[f"{_toml_key(a)} = {_toml_value(x)}" for a, x in r.items()]]
+    return "\n".join(lines) + "\n"
+
+
+def toml_loads(text: str) -> dict:
+    """TOML: tomllib where Python has it (3.11+), else a reader of the subset `ilk build` writes ([table] headers,
+    then `key = value` lines with a JSON-compatible string, array of strings or number)."""
+    try:
+        import tomllib
+        return tomllib.loads(text)
+    except ImportError:
+        pass
+    out = cur = {}
+    for line in text.splitlines():
+        s = line.strip()
+        if not s or s.startswith("#"):
+            continue
+        if s.startswith("["):
+            cur = out
+            for part in s[1:s.rindex("]")].split("."):
+                cur = cur.setdefault(json.loads(part) if part.startswith('"') else part.strip(), {})
+            continue
+        k, v = (x.strip() for x in s.split(" = ", 1))
+        cur[json.loads(k) if k.startswith('"') else k] = json.loads(v) if v[:1] in '"[' else float(v)
+    return out
+
+
+def read_manifest(folder: Path) -> dict:
+    """A folder's manifest as a dict: platform.toml, or a legacy PLATFORM's fields (`legacy`: True), or {}."""
+    if (folder / MANIFEST).is_file():
+        return toml_loads((folder / MANIFEST).read_text())
+    if (folder / LEGACY_MANIFEST).is_file():
+        f = {}
+        for line in (folder / LEGACY_MANIFEST).read_text().splitlines():
+            if line.startswith("sha256 "):
+                _, h, name = line.split(maxsplit=2)
+                f.setdefault("sha256", {})[name] = h
+            elif "=" in line and not line.startswith("#"):
+                k, _, v = line.partition("=")
+                f[k] = v
+        return {"legacy": True, "id": folder.name, **f}
+    return {}
+
+
+def migrate_folder(prog, folder: Path, taken: set) -> dict:
+    """The manifest for a folder published before platform.toml, from its PLATFORM: host and provenance as recorded,
+    routes from its binding line and today's spec (driver names, handle kinds). The binaries and PLATFORM stay as they
+    are, so the folder's own bench still runs; only the manifest is added and the folder gets its readable name."""
+    old = read_manifest(folder)
+    for name, h in old.get("sha256", {}).items():
+        if not (folder / name).is_file() or _sha((folder / name).read_bytes()) != h:
+            die(f"migrate: {folder.name}/{name} does not match the sha256 its PLATFORM records; rebuild it instead", 1)
+    bind = dict(kv.split("=", 1) for kv in old.get("binding", "").split())
+    so = ".dylib" if old["os"] == "darwin" else ".so"
+    names = old.get("host", "").split()
+    devs = {t: f"lib{prog.name}_{t}{so}" for t in old.get("devices", "").split()}
+    if not bind:                         # a CPU-only folder that recorded no binding: its CPU tiers drive it
+        bind = {c.name: (names or [BASE])[0] for c, e in drivers(prog) if e == "cpu"}
+    folder_new = folder_name(prog, old["os"], old["arch"], names)
+    if folder_new in taken:
+        routes = engine_routes(prog, bind, devs, f"lib{prog.name}{so}")
+        folder_new += "-cpu" if list(routes) == ["cpu"] else "-" + folder.name
+    floor = {k: old[k] for k in ("glibc", "macos") if old.get(k)}
+    prov = {k: old[k] for k in ("unit", "source", "binding", "built", "gcc", "glslc") if k in old}
+    prov["migrated"] = f"from {LEGACY_MANIFEST} by `ilk migrate`, {time.strftime('%Y-%m-%d %H:%M')}; binaries unchanged"
+    return {"format": MANIFEST_FORMAT, "package": prog.name, "id": folder.name, "folder": folder_new,
+            "host": {"os": old["os"], "arch": old["arch"], "names": names, **floor},
+            "engine": engine_routes(prog, bind, devs, f"lib{prog.name}{so}"),
+            "provenance": prov, "sha256": old.get("sha256", {})}
+
+
+def cmd_migrate(prog, dry: bool = False):
+    """Give every folder under bin/ that has only a PLATFORM file its platform.toml and its readable name."""
+    bindir = prog.path / "bin"
+    done = {d.name for d in bindir.iterdir() if (d / MANIFEST).is_file()}
+    todo = [p for p in bindir.iterdir() if (p / LEGACY_MANIFEST).is_file() and not (p / MANIFEST).is_file()]
+    # the builds `ilk build` publishes (a binding, device libraries) claim their names first; strays get a suffix
+    full = lambda p: (not read_manifest(p).get("binding"), -len(read_manifest(p).get("devices", "").split()), p.name)
+    for d in sorted(todo, key=full):
+        rec = migrate_folder(prog, d, done)
+        done.add(rec["folder"])
+        print(f"{d.name} -> {rec['folder']}: engines " + ", ".join(f"{e} ({r['tier']}, {r['lib']})" for e, r in rec["engine"].items()))
+        if dry:
+            continue
+        (d / MANIFEST).write_text(manifest_toml(rec, prog))
+        if rec["folder"] != d.name:
+            d.rename(bindir / rec["folder"])
+    return 0
+
+
+ROUTING_WORDS = r"\bPLATFORM\b|platform\.toml|devices=|\bMAYAZ_GPU\b|\bMAYAZ_NPU\b"
+
+
+def routing_lint(prog) -> list:
+    """No consumer reads a platform manifest or names a library, a device driver or a handle call by itself: only
+    the resolvers do, between a line holding `ROUTING RESOLVER` and one holding `END ROUTING RESOLVER`. Scans the
+    runner (bin/<NAME>), demo/ and the package's Python boundary beside it (<root>/*.py)."""
+    kinds = handle_kinds(prog)
+    words = [ROUTING_WORDS, rf"\blib{prog.name}_", *[rf"\bilk_{c}\b" for c, k in kinds.items() if k],
+             *[rf"\b{prog.name}_{k}_(?:open|close|poison)\b" for k in set(kinds.values()) if k]]
+    pat = re.compile("|".join(words))
+    files = [prog.path / "bin" / prog.name, *sorted((prog.path / "demo").glob("*")), *sorted(prog.root.glob("*.py"))]
+    errs = []
+    for f in files:
+        if not f.is_file() or f.suffix in DOC_EXT:
+            continue
+        inside = False
+        for n, line in enumerate(f.read_text(errors="replace").splitlines(), 1):
+            if "END ROUTING RESOLVER" in line:
+                inside = False
+            elif "ROUTING RESOLVER" in line:
+                inside = True
+            elif not inside and (m := pat.search(line)):
+                errs.append(f"{rel_root(prog, f)}:{n}: routing outside a resolver ({m.group(0)!r}): go through the "
+                            f"ROUTING RESOLVER section of this file")
+    return errs
 
 
 def rel_root(prog, p: Path) -> str:
@@ -1530,7 +1824,9 @@ def golden_check(lib, prog, c, tier, ev):
     import mayaz_ctypes as mz
     items = [json.loads(l) for l in (prog.root / "golden" / "items.jsonl").read_text().splitlines()]
     tol = ev["tol"]
-    m = mz.Model(lib, prog.root / "golden" / "weights.f32", symbol=f"ilk_{c.name}__{tier}")
+    kind = handle_kinds(prog)[c.name]
+    m = mz.Model(lib, prog.root / "golden" / "weights.f32", symbol=f"ilk_{c.name}__{tier}",
+                 handle={"kind": kind, **handle_syms(prog, kind)} if kind else None)
     worst, fails, flips, maxerr = -math.inf, [], 0, 0.0
     poison = ev["kind"].startswith("golden-poisoned")
     runs = [(None, it) for it in items]
@@ -1718,6 +2014,7 @@ def main(argv):
     cmd, path = argv[1], argv[2]
     prog = parse(path)
     errs = align(prog)
+    errs += [] if errs else routing_lint(prog)
     if errs and cmd != "view":
         for e in errs:
             print(f"ilk: {e}", file=sys.stderr)
@@ -1741,6 +2038,8 @@ def main(argv):
         return cmd_profile(prog, argv[3:])
     if cmd == "merge":
         return cmd_merge(prog, argv[3])
+    if cmd == "migrate":
+        return cmd_migrate(prog, "--dry-run" in argv)
     if cmd == "bud":
         sys.path.insert(0, str(HERE))
         import bud

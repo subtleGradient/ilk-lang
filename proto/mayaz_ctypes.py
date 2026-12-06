@@ -1,8 +1,10 @@
-"""Boundary for the interlinear MayaZ-17M primitive: the pre-built libraries in mayaz.ilk/bin/<platform>/
-(libmayaz.so; the GPU and NPU engines: libmayaz_<device>.so or .dylib, which links it). The platform folder is $MAYAZ_BIN when the runner
-(mayaz.ilk/bin/mayaz) started this process, otherwise the runner is asked which folder fits this machine.
+"""Boundary for the interlinear MayaZ-17M primitive: the pre-built libraries in mayaz.ilk/bin/<platform>/, one per
+engine as the folder's manifest routes them (the routing resolver below is the only code here that reads it). The
+platform folder is $MAYAZ_BIN when the runner (mayaz.ilk/bin/mayaz) started this process, otherwise the runner is
+asked which folder fits this machine.
 
-    m = Model()                                      # loads libmayaz.so and golden/weights.f32
+    m = Model()                                      # the cpu engine's library and golden/weights.f32
+    m = Model(engine="gpu")                          # any engine the folder routes; m.route says where it runs
     m.decide("choice", state, question, [(key, desc), ...])   -> {"choice", "probabilities", "confidence"}
     m.logits(item)                                   # a golden item (rendered ids) -> logits
 
@@ -17,6 +19,7 @@ import json
 import os
 import subprocess
 import sys
+from dataclasses import dataclass
 from pathlib import Path
 
 import numpy as np
@@ -37,29 +40,116 @@ def model_file(name):
             "temperatures.json": HERE / "refs" / "mayaz-src" / "server" / "artifacts" / "temperatures-mayaz-17m.json"}[name]
 
 
-# engine -> driver symbol, and driver -> the handle it takes beside the model (mayaz_<kind>_open), if any
-ENGINES = {"cpu": "ilk_decide", "gpu": "ilk_decide_gpu", "auto": "ilk_decide_auto", "npu": "ilk_decide_npu"}
-HANDLES = {"ilk_decide": None, "ilk_decide_gpu": "gpu", "ilk_decide_auto": "gpu", "ilk_decide_npu": "npu"}
+# ---- ROUTING RESOLVER: the only code in this file that reads a platform folder's manifest or names an engine's
+# library, driver or handle calls. platform.toml is TOML (tomllib); a folder published before it has a PLATFORM file
+# of key=value lines, read under the rules it was published with.
+@dataclass(frozen=True)
+class Route:
+    engine: str
+    tier: str
+    lib: Path
+    driver: str
+    handle: str = ""                  # the handle kind the driver takes after the model ("" for none)
+    open: str = ""
+    close: str = ""
+    poison: str = ""
+    selftest: str = "cpu"             # the engine whose self-test admits this one
+    tol: float = 1e-4
 
 
-def devices(d: Path) -> list:
-    """The platform folder's device tiers, from its PLATFORM file (devices=...)."""
-    for line in (d / "PLATFORM").read_text().splitlines():
-        if line.startswith("devices="):
-            return line[8:].split()
-    return []
+def toml_loads(text: str) -> dict:
+    """TOML: tomllib where Python has it (3.11+), else a reader of the subset `ilk build` writes ([table] headers,
+    then `key = value` lines with a JSON-compatible string, array of strings or number)."""
+    try:
+        import tomllib
+        return tomllib.loads(text)
+    except ImportError:
+        pass
+    out = cur = {}
+    for line in text.splitlines():
+        s = line.strip()
+        if not s or s.startswith("#"):
+            continue
+        if s.startswith("["):
+            cur = out
+            for part in s[1:s.rindex("]")].split("."):
+                cur = cur.setdefault(json.loads(part) if part.startswith('"') else part.strip(), {})
+            continue
+        k, v = (x.strip() for x in s.split(" = ", 1))
+        cur[json.loads(k) if k.startswith('"') else k] = json.loads(v) if v[:1] in '"[' else float(v)
+    return out
 
 
-def engine_lib(d: Path, symbol: str) -> tuple:
-    """The library of the platform folder that holds a driver: the CPU library for ilk_decide, else the one device
-    tier whose library exports it (found by the symbol, not by the order of devices=). -> (path, tier or None)"""
-    if HANDLES[symbol] is None:
-        return d / f"libmayaz{SO}", None
-    found = [(d / f"libmayaz_{t}{SO}", t) for t in devices(d)
-             if (d / f"libmayaz_{t}{SO}").exists() and hasattr(ctypes.CDLL(str(d / f"libmayaz_{t}{SO}")), symbol)]
-    if len(found) != 1:
-        raise RuntimeError(f"{d.name}: {len(found)} device libraries hold {symbol} (devices: {' '.join(devices(d)) or 'none'})")
-    return found[0]
+def manifest(d: Path) -> dict:
+    """A platform folder's manifest: platform.toml, else its legacy PLATFORM translated, else a refusal."""
+    if (d / "platform.toml").is_file():
+        return toml_loads((d / "platform.toml").read_text())
+    if not (d / "PLATFORM").is_file():
+        raise RuntimeError(f"{d}: no platform.toml (not a published platform folder)")
+    kv = dict(l.split("=", 1) for l in (d / "PLATFORM").read_text().splitlines() if "=" in l and not l.startswith("#"))
+    so = ".dylib" if kv.get("os") == "darwin" else ".so"
+    bind = dict(x.split("=", 1) for x in kv.get("binding", "").split())
+    devs = kv.get("devices", "").split()
+    eng = {"cpu": {"tier": bind.get("decide", (kv.get("host", "").split() or ["c99"])[0]), "lib": f"libmayaz{so}",
+                   "driver": "ilk_decide"}}
+    for col, t in bind.items():        # the rules those folders were published under: auto rides the gpu handle
+        if col.startswith("decide_") and t in devs:
+            e = col[len("decide_"):]
+            k = "npu" if e == "npu" else "gpu"
+            eng[e] = {"tier": t, "lib": f"libmayaz_{t}{so}", "driver": f"ilk_{col}", "handle": k, "selftest": k,
+                      "tol": 5e-2 if k == "npu" else 1e-4, **{x: f"mayaz_{k}_{x}" for x in ("open", "close", "poison")}}
+    return {"id": d.name, "legacy": True, "host": {"os": kv.get("os"), "arch": kv.get("arch")}, "engine": eng}
+
+
+def route(d: Path, engine: str) -> Route:
+    """The route of one engine in a platform folder, or a refusal that names the engine and the folder."""
+    eng = manifest(d).get("engine", {})
+    if engine not in eng:
+        raise ValueError(f"{d.name}: no engine {engine!r} (it routes: {', '.join(eng) or 'none'})")
+    r = eng[engine]
+    return Route(engine, r["tier"], d / r["lib"], r["driver"], r.get("handle", ""), r.get("open", ""),
+                 r.get("close", ""), r.get("poison", ""), r.get("selftest", "cpu"), float(r.get("tol", 1e-4)))
+
+
+def engines(d: Path) -> list:
+    """The engines a platform folder routes, in its manifest's order."""
+    return list(manifest(d).get("engine", {}))
+
+
+def defined_in(lib: ctypes.CDLL, sym: str):
+    """The file that defines `sym` as `lib` resolves it (dladdr), or None: a symbol a library merely reaches
+    through the library it links is not that library's."""
+    class Info(ctypes.Structure):
+        _fields_ = [("fname", ctypes.c_char_p), ("fbase", ctypes.c_void_p), ("sname", ctypes.c_char_p),
+                    ("saddr", ctypes.c_void_p)]
+    try:
+        addr = ctypes.cast(getattr(lib, sym), ctypes.c_void_p)
+    except AttributeError:
+        return None
+    dladdr = ctypes.CDLL(None).dladdr
+    dladdr.argtypes = [ctypes.c_void_p, ctypes.POINTER(Info)]
+    info = Info()
+    return Path(info.fname.decode()).resolve() if dladdr(addr, ctypes.byref(info)) and info.fname else None
+
+
+def load(r: Route) -> ctypes.CDLL:
+    """The route's library, refusing unless its driver and handle calls are defined in it."""
+    if not r.lib.is_file():
+        raise RuntimeError(f"{r.lib.parent.name}: engine {r.engine}: its library {r.lib.name} is missing")
+    lib = ctypes.CDLL(str(r.lib))
+    for sym in [r.driver] + [s for s in (r.open, r.close, r.poison) if s]:
+        if defined_in(lib, sym) != r.lib.resolve():
+            raise RuntimeError(f"{r.lib.parent.name}: engine {r.engine}: {sym} is not defined in {r.lib.name}")
+    return lib
+
+
+def explicit(lib, symbol: str, handle: dict | None) -> Route:
+    """A route chosen by hand (the checker, on a scratch build): a driver symbol, and its handle calls if it takes
+    one ({"kind", "open", "close", "poison"}), as ilk derives them from the spec."""
+    h = handle or {}
+    return Route("(explicit)", symbol.split("__")[1] if "__" in symbol else "", Path(getattr(lib, "_name", "") or ""),
+                 symbol, h.get("kind", ""), h.get("open", ""), h.get("close", ""), h.get("poison", ""))
+# ---- END ROUTING RESOLVER
 
 
 def platform_dir() -> Path:
@@ -99,38 +189,48 @@ def _i32(a, name="array"):
 
 
 class Model:
-    def __init__(self, lib=None, weights=HERE / "golden" / "weights.f32", symbol=None, engine="cpu"):
-        """engine: "cpu", "gpu" (the platform's GPU tier), "auto" (by length, at the GPU tier's crossover) or "npu"
-        (the platform's neural-accelerator tier). symbol: a driver by name (ilk_decide_npu__ane: one tier's cell)."""
-        symbol = symbol or ENGINES[engine]
-        driver = symbol.split("__")[0]
-        if driver not in HANDLES:
-            raise ValueError(f"{symbol}: not a decision driver ({', '.join(HANDLES)})")
-        self.kind = HANDLES[driver]                     # the second handle this driver takes, if any
-        self.tier = symbol.split("__")[1] if "__" in symbol else None
-        if not isinstance(lib, ctypes.CDLL) and lib is None:          # a device library links the CPU one
-            lib, self.tier = engine_lib(platform_dir(), driver)
-        self.lib = lib if isinstance(lib, ctypes.CDLL) else ctypes.CDLL(str(lib))
+    def __init__(self, lib=None, weights=HERE / "golden" / "weights.f32", symbol=None, engine="cpu", handle=None,
+                 share=None):
+        """engine: any engine the platform folder routes ("cpu", "gpu", "auto", "npu", ...), reached through its
+        manifest; self.route says which tier, library and driver. Under the runner, an engine its self-tests did not
+        admit here ($MAYAZ_ENGINES) is refused. symbol (with lib): a driver chosen by hand, such as one tier's cell
+        (ilk_decide_npu__ane), with `handle` its handle calls if it takes one. share: another Model whose handle this
+        one uses (refused unless it is the same kind)."""
+        if symbol is None:
+            admitted = os.environ.get("MAYAZ_ENGINES")
+            if admitted is not None and "MAYAZ_BIN" in os.environ and engine not in admitted.split():
+                raise ValueError(f"engine {engine!r} is not usable on this machine (usable: {admitted or 'none'})")
+            self.route = route(platform_dir(), engine)
+            lib = load(self.route)
+        else:
+            lib = lib if isinstance(lib, ctypes.CDLL) else ctypes.CDLL(str(lib))
+            self.route = explicit(lib, symbol, handle)
+        self.lib, self.tier, self.kind = lib, self.route.tier, self.route.handle or None
         self.lib.mayaz_open.restype = ctypes.c_void_p
         self.lib.mayaz_open.argtypes = [ctypes.c_char_p]
         self.lib.mayaz_close.argtypes = [ctypes.c_void_p]
-        self.m = self.lib.mayaz_open(str(weights).encode())
+        self.ag, self.owner, self.m = None, None, None
+        if share is not None and (share.kind or "") != (self.kind or ""):
+            raise ValueError(f"engine {self.route.engine} takes {'a ' + self.kind if self.kind else 'no'} handle; "
+                             f"engine {share.route.engine}'s is {'a ' + share.kind if share.kind else 'none'}")
+        self.m = share.m if share is not None else self.lib.mayaz_open(str(weights).encode())
         if not self.m:
             raise RuntimeError(f"mayaz_open failed for {weights}")
-        self.fn = getattr(self.lib, symbol)
+        self.fn = getattr(self.lib, self.route.driver)
         self.fn.restype = ctypes.c_long
-        self.ag = None
-        if self.kind:
-            k = self.kind
-            getattr(self.lib, f"mayaz_{k}_open").restype = ctypes.c_void_p
-            getattr(self.lib, f"mayaz_{k}_open").argtypes = [ctypes.c_void_p]
-            getattr(self.lib, f"mayaz_{k}_close").argtypes = [ctypes.c_void_p]
-            getattr(self.lib, f"mayaz_{k}_poison").argtypes = [ctypes.c_void_p]
-            self.ag = getattr(self.lib, f"mayaz_{k}_open")(self.m)
+        if share is not None:
+            self.ag, self.owner = share.ag, share
+        elif self.kind:
+            r = self.route
+            getattr(self.lib, r.open).restype = ctypes.c_void_p
+            getattr(self.lib, r.open).argtypes = [ctypes.c_void_p]
+            getattr(self.lib, r.close).argtypes = [ctypes.c_void_p]
+            getattr(self.lib, r.poison).argtypes = [ctypes.c_void_p]
+            self.ag = getattr(self.lib, r.open)(self.m)
             if not self.ag:
                 self.lib.mayaz_close(self.m)
                 self.m = None
-                raise RuntimeError(f"mayaz_{k}_open failed")
+                raise RuntimeError(f"{r.open} failed ({r.tier} tier, {r.lib})")
         self.fn.argtypes = [ctypes.c_void_p] + ([ctypes.c_void_p] if self.kind else []) + \
             [I32P, I32P, I32P, I32P, I32P, ctypes.POINTER(ctypes.c_float), ctypes.c_long, ctypes.c_long, ctypes.c_long, ctypes.c_long]
         self.temps = json.loads(model_file("temperatures.json").read_text())
@@ -143,11 +243,14 @@ class Model:
         self.lib.mayaz_poison.argtypes = [ctypes.c_void_p]
         self.lib.mayaz_poison(self.m)
         if self.ag:
-            getattr(self.lib, f"mayaz_{self.kind}_poison")(self.ag)
+            getattr(self.lib, self.route.poison)(self.ag)
 
     def close(self):
+        if self.owner is not None:            # a shared handle and model belong to the Model that opened them
+            self.ag = self.m = self.owner = None
+            return
         if self.ag:
-            getattr(self.lib, f"mayaz_{self.kind}_close")(self.ag)
+            getattr(self.lib, self.route.close)(self.ag)
             self.ag = None
         if self.m:
             self.lib.mayaz_close(self.m)

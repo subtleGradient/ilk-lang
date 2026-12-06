@@ -6,21 +6,23 @@
 #   bin/mayaz DEMO [ARGS...]    run demo/DEMO.sh (as is) or demo/DEMO.py (under a Python with numpy and tokenizers)
 #   bin/mayaz which             print the picked platform folder (for programs)
 #   bin/mayaz platforms         every platform folder: whether it matches this host and passes its self-test
+#   bin/mayaz routes            the picked folder's engines: each one's tier, library, driver and self-test verdict
 #
-# How it picks: a folder's PLATFORM file names an os, an arch, and host names (the CPU tiers it binds). The folder
+# How it picks: a folder's manifest names an os, an arch, and host names (the CPU tiers it binds). The folder
 # matches when uname agrees and every host name is in this machine's identity: the device tree's compatible strings
 # with the vendor dropped ("t8103" for "apple,t8103"; on macOS, the arm-io node's: "t8132"), on x86-64 the psABI
 # levels the CPU meets ("x86_64_v3" when /proc/cpuinfo lists AVX2, FMA, BMI and the rest), and the machine. The
-# most specific match goes first, and it must pass its native self-test (one golden decision against onnxruntime);
-# the verdict is cached per kernel. So an M1 whose kernel lacks AMX falls back to the portable build instead of
-# dying on the first AMX instruction. The folder's GPU tier, and its NPU tier, are offered only if their own
-# self-tests pass too. Which device tier serves an engine is the bench program's answer (`bench route gpu|npu`: the
-# tier whose library exports that engine's driver), not the order of the PLATFORM file's devices= list.
+# most specific match goes first (then the one routing more engines), and it must pass its native self-test (one
+# golden decision against onnxruntime); the verdict is cached per kernel. So an M1 whose kernel lacks AMX falls back to the portable build instead of
+# dying on the first AMX instruction. Each other engine the manifest routes (gpu, auto, npu, ...) is offered only if
+# its library is there and the self-test that admits it passes on the tier the manifest names. The engines and their
+# routes come from the manifest alone, through the routing resolver below; nothing here knows an engine by name.
 #
-# Environment: MAYAZ_PLATFORM forces a folder; MAYAZ_DATA is the folder with weights.f32 and items.bin (default
-# ../../golden from here); MAYAZ_PYTHON is a Python with numpy and tokenizers, for the text demos.
-# The demos get MAYAZ_BIN (the platform folder), MAYAZ_GPU (its GPU tier if usable here: "agx", "metal" or "vulkan"),
-# MAYAZ_NPU (its NPU tier if usable here: "ane"), MAYAZ_PKG, MAYAZ_DATA and, for Python demos, the Python they run under.
+# Environment: MAYAZ_PLATFORM forces a folder (its name, or its platform id such as linux-aarch64-t8103, the name
+# folders had before their TOML manifest); MAYAZ_DATA is the folder with weights.f32 and items.bin (default ../../golden
+# from here); MAYAZ_PYTHON is a Python with numpy and tokenizers, for the text demos.
+# The demos get MAYAZ_BIN (the platform folder), MAYAZ_ENGINES (the engines usable here, in the manifest's order:
+# "cpu gpu auto"), MAYAZ_PKG, MAYAZ_DATA and, for Python demos, the Python they run under.
 set -eu
 bin=$(cd "$(dirname "$0")" && pwd)
 pkg=$(dirname "$bin")
@@ -52,57 +54,116 @@ else
 fi
 tokens=" $(echo $ids) $arch "
 
-field() { sed -n "s/^$2=//p" "$1/PLATFORM"; }
+# ---- ROUTING RESOLVER: the only code in this file that reads a folder's manifest or names an engine's library,
+# driver or self-test. A folder holds platform.toml (written by `ilk build`, in the subset it writes: [table] headers,
+# then one-line `key = value`s), or, if published before that, a PLATFORM file of key=value lines.
+manifest() {     # $1 a folder: its manifest file, if it has one
+  if [ -f "$1/platform.toml" ]; then echo "$1/platform.toml"; elif [ -f "$1/PLATFORM" ]; then echo "$1/PLATFORM"; fi
+}
+toml() {         # $1 a platform.toml, $2 a table ("" for the top), $3 a key: the value; an array as words
+  awk -v want="$2" -v key="$3" '
+    /^[[:space:]]*(#|$)/ { next }
+    /^\[/ { t = $0; sub(/^\[[[:space:]]*/, "", t); sub(/[[:space:]]*\][[:space:]]*$/, "", t); next }
+    t == want {
+      k = $0; sub(/[[:space:]]*=.*$/, "", k); gsub(/"/, "", k)
+      if (k == key) { v = $0; sub(/^[^=]*=[[:space:]]*/, "", v); gsub(/[][",]/, " ", v); $0 = v; $1 = $1; print; exit }
+    }' "$1"
+}
+legacy() { sed -n "s/^$2=//p" "$1/PLATFORM"; }   # $1 a folder from before platform.toml, $2 a key
+is_toml() { [ -f "$1/platform.toml" ]; }
+host() {         # $1 a folder, $2 os, arch or names (the CPU tiers a host's identity must include)
+  if is_toml "$1"; then toml "$1/platform.toml" host "$2"
+  elif [ "$2" = names ]; then legacy "$1" host
+  else legacy "$1" "$2"; fi
+}
+platform_id() { if is_toml "$1"; then toml "$1/platform.toml" "" id; else basename "$1"; fi; }
+engines() {      # $1 a folder: the engines its manifest routes, in its order
+  if is_toml "$1"; then
+    sed -n 's/^\[engine\.\([A-Za-z0-9_-]*\)\][[:space:]]*$/\1/p' "$1/platform.toml"
+  else           # PLATFORM: the CPU engine, and decide_<engine> for each driver bound to a device library it ships
+    echo cpu
+    for kv in $(legacy "$1" binding); do
+      e=${kv%%=*}; t=${kv#*=}
+      case "$e" in decide_*) case " $(legacy "$1" devices) " in *" $t "*) echo "${e#decide_}" ;; esac ;; esac
+    done
+  fi
+}
+route() {        # $1 a folder, $2 an engine, $3 tier, lib, driver or selftest (the engine whose self-test admits it)
+  if is_toml "$1"; then
+    if ! grep -q "^\[engine\.$2\]" "$1/platform.toml"; then return 1; fi
+    toml "$1/platform.toml" "engine.$2" "$3"
+    return
+  fi
+  engines "$1" | grep -qx "$2" || return 1
+  k=decide; [ "$2" = cpu ] || k=decide_$2
+  b=$(for kv in $(legacy "$1" binding); do case "$kv" in "$k="*) echo "${kv#*=}" ;; esac; done)
+  ext=so; [ "$(legacy "$1" os)" = darwin ] && ext=dylib
+  case "$3" in       # the rules those folders were published under: auto rides the gpu handle; npu has its own
+    tier) if [ "$2" = cpu ]; then echo "${b:-$(echo $(legacy "$1" host) c99 | cut -d' ' -f1)}"; else echo "$b"; fi ;;
+    lib) if [ "$2" = cpu ]; then echo "libmayaz.$ext"; else echo "libmayaz_$b.$ext"; fi ;;
+    driver) if [ "$2" = cpu ]; then echo ilk_decide; else echo "ilk_decide_$2"; fi ;;
+    selftest) case "$2" in cpu | npu) echo "$2" ;; *) echo gpu ;; esac ;;
+  esac
+}
+# ---- END ROUTING RESOLVER
 
 matches() {
-  [ "$(field "$1" os)" = "$os" ] && [ "$(field "$1" arch)" = "$arch" ] || return 1
-  for t in $(field "$1" host); do
+  [ "$(host "$1" os)" = "$os" ] && [ "$(host "$1" arch)" = "$arch" ] || return 1
+  for t in $(host "$1" names); do
     case "$tokens" in *" $t "*) ;; *) return 1 ;; esac
   done
 }
 
-selftest() {     # $1 a platform folder, $2 "gpu" or "npu" for that tier: one golden decision, in a child process
-  key=$(printf '%s\n%s\n%s\n' "$1" "${2:-cpu}" "$(uname -r)" | cat - "$1/PLATFORM" | cksum | cut -d' ' -f1)
+selftest() {     # $1 a folder, $2 an admitting engine, $3 the tier it must run on: one golden decision, in a child
+  key=$(printf '%s\n%s\n%s\n' "$1" "$2" "$(uname -r)" | cat - "$(manifest "$1")" | cksum | cut -d' ' -f1)
   cache=${XDG_CACHE_HOME:-$HOME/.cache}/mayaz-ilk
   if [ -f "$cache/$key" ]; then [ "$(cat "$cache/$key")" = ok ]; return; fi
   mkdir -p "$cache"
-  if "$1/bench" selftest ${2:-} >/dev/null 2>&1; then echo ok >"$cache/$key"; else echo fail >"$cache/$key"; return 1; fi
+  rc=0
+  if [ "$2" = cpu ]; then out=$("$1/bench" selftest 2>&1) || rc=$?; else out=$("$1/bench" selftest "$2" 2>&1) || rc=$?; fi
+  ran=$(echo "$out" | sed -n 's/.* tier=\([^ ]*\).*/\1/p' | head -n 1)   # a bench from before the manifest says none
+  if [ "$rc" = 0 ] && { [ -z "$ran" ] || [ "$ran" = "$3" ]; }; then echo ok >"$cache/$key"; else echo fail >"$cache/$key"; return 1; fi
 }
 
-candidates() {   # matching folders, most host names first
-  for p in "$bin"/*/PLATFORM; do
-    [ -f "$p" ] || continue
-    d=$(dirname "$p")
-    if matches "$d"; then echo "$(echo $(field "$d" host) | wc -w | tr -d ' ') $d"; fi
-  done | sort -rn | cut -d' ' -f2-
+verdict() {      # $1 a folder, $2 an engine: "ok", or why it is not usable here (exit 1)
+  lib=$(route "$1" "$2" lib) || { echo "no engine $2 in $(manifest "$1")"; return 1; }
+  t=$(route "$1" "$2" tier); s=$(route "$1" "$2" selftest)
+  [ -f "$1/$lib" ] || { echo "its library $lib is missing from $(basename "$1")"; return 1; }
+  st=$(route "$1" "$s" tier) || { echo "admitted by engine $s, which this folder does not route"; return 1; }
+  [ "$st" = "$t" ] || { echo "admitted by engine $s, which runs on $st, not $t"; return 1; }
+  selftest "$1" "$s" "$t" || { echo "the $s self-test failed (or ran somewhere other than $t)"; return 1; }
+  echo ok
+}
+
+usable() {       # $1 a folder: the engines usable here, in the manifest's order
+  for e in $(engines "$1"); do
+    if verdict "$1" "$e" >/dev/null; then printf '%s ' "$e"; fi
+  done | sed 's/ $//'
+}
+
+candidates() {   # matching folders, most host names first, then most engines routed, then by name
+  for d in "$bin"/*/; do
+    d=${d%/}
+    [ -n "$(manifest "$d")" ] || continue
+    if matches "$d"; then echo "$(echo $(host "$d" names) | wc -w | tr -d ' ') $(engines "$d" | wc -l | tr -d ' ') $d"; fi
+  done | sort -k1,1nr -k2,2nr -k3,3 | cut -d' ' -f3-
 }
 
 pick() {
   [ -f "$MAYAZ_DATA/weights.f32" ] && [ -f "$MAYAZ_DATA/items.bin" ] ||
     die "no weights.f32 and items.bin in $MAYAZ_DATA (set MAYAZ_DATA)"
-  if [ -n "${MAYAZ_PLATFORM:-}" ]; then
-    [ -f "$bin/$MAYAZ_PLATFORM/PLATFORM" ] || die "no platform folder bin/$MAYAZ_PLATFORM"
-    echo "$bin/$MAYAZ_PLATFORM"
-    return
+  if [ -n "${MAYAZ_PLATFORM:-}" ]; then   # a folder's name, or its platform id (the name it had before the manifest)
+    if [ -n "$(manifest "$bin/$MAYAZ_PLATFORM")" ]; then echo "$bin/$MAYAZ_PLATFORM"; return; fi
+    for d in "$bin"/*/; do
+      d=${d%/}
+      if [ -n "$(manifest "$d")" ] && [ "$(platform_id "$d")" = "$MAYAZ_PLATFORM" ]; then echo "$d"; return; fi
+    done
+    die "no platform folder bin/$MAYAZ_PLATFORM, and no folder whose platform id is $MAYAZ_PLATFORM (bin/$name platforms lists them)"
   fi
-  d=$(candidates | while IFS= read -r c; do if selftest "$c"; then echo "$c"; break; fi; done)
+  d=$(candidates | while IFS= read -r c; do if selftest "$c" cpu "$(route "$c" cpu tier)"; then echo "$c"; break; fi; done)
   [ -n "$d" ] || die "no checked platform build works here ($os $arch,$tokens). From $pkg/.., run 'ilk/ilk.py check mayaz.ilk' then 'ilk/ilk.py build mayaz.ilk' with the checker Python environment (see $bin/README.md)."
   echo "$d"
 }
-
-device_for() {   # $1 a platform folder, $2 gpu or npu: the device tier serving that engine, if its self-test passes
-  [ -n "$(field "$1" devices)" ] || return 0
-  rc=0
-  dev=$("$1/bench" route "$2" 2>/dev/null) || rc=$?
-  if [ "$rc" = 2 ] && [ "$2" = gpu ]; then        # a bench from before `route`: one device tier, and it is the GPU's
-    dev=$(field "$1" devices | cut -d' ' -f1)
-  elif [ "$rc" != 0 ]; then
-    return 0
-  fi
-  if [ -n "$dev" ] && selftest "$1" "$2"; then echo "$dev"; fi
-}
-gpu() { device_for "$1" gpu; }
-npu() { device_for "$1" npu; }
 
 python() {
   for p in "${MAYAZ_PYTHON:-}" "$pkg/../.venv-ref/bin/python" python3; do
@@ -120,39 +181,50 @@ demos() {
   done
 }
 
+routes() {       # $1 a folder: each engine's route and verdict
+  for e in $(engines "$1"); do
+    printf '  %-5s %-10s %-26s %-18s %s\n' "$e" "$(route "$1" "$e" tier)" "$(route "$1" "$e" lib)" \
+      "$(route "$1" "$e" driver)" "$(verdict "$1" "$e" || true)"
+  done
+}
+
 case "${1:-}" in
   "")
     d=$(pick)
-    echo "platform: $(basename "$d")   (os $os, arch $arch, host:$tokens)"
-    echo "gpu:      $(gpu "$d" | grep . || echo none)"
-    echo "npu:      $(npu "$d" | grep . || echo none)"
+    echo "platform: $(basename "$d") ($(platform_id "$d"); os $os, arch $arch, host:$tokens)"
+    echo "engines:  $(for e in $(usable "$d"); do printf '%s (%s) ' "$e" "$(route "$d" "$e" tier)"; done)"
     echo "data:     $MAYAZ_DATA"
     echo "demos (bin/$name DEMO [ARGS]):"
     demos
     ;;
   which) pick ;;
+  routes)
+    d=$(pick)
+    echo "$(basename "$d") ($(platform_id "$d")): engine, tier, library, driver, verdict"
+    routes "$d"
+    ;;
   platforms)
     found=
-    for p in "$bin"/*/PLATFORM; do
-      [ -f "$p" ] || continue
+    for d in "$bin"/*/; do
+      d=${d%/}
+      [ -n "$(manifest "$d")" ] || continue
       found=1
-      d=$(dirname "$p")
       if ! matches "$d"; then v="does not match this host"
-      elif selftest "$d"; then v="matches; self-test ok; gpu: $(gpu "$d" | grep . || echo none); npu: $(npu "$d" | grep . || echo none)"
+      elif selftest "$d" cpu "$(route "$d" cpu tier)"; then v="matches; self-test ok; engines: $(usable "$d")"
       else v="matches; self-test FAILED"; fi
-      printf '%-24s %s\n' "$(basename "$d")" "$v"
+      printf '%-28s %-26s %s\n' "$(basename "$d")" "$(platform_id "$d")" "$v"
     done
     [ -n "$found" ] || echo "No platform builds in $bin"
     ;;
-  -h | --help) sed -n '2,23p' "$0" | sed 's/^# \{0,1\}//' ;;
+  -h | --help) sed -n '2,25p' "$0" | sed 's/^# \{0,1\}//' ;;
   *)
     demo=$1; shift
     f=
     for e in sh py; do [ -x "$pkg/demo/$demo.$e" ] && f=$pkg/demo/$demo.$e && break; done
     [ -n "$f" ] || { echo "$name: no demo $demo. The demos:" >&2; demos >&2; exit 2; }
     d=$(pick)
-    MAYAZ_BIN=$d MAYAZ_GPU=$(gpu "$d") MAYAZ_NPU=$(npu "$d") MAYAZ_PKG=$pkg
-    export MAYAZ_BIN MAYAZ_GPU MAYAZ_NPU MAYAZ_PKG
+    MAYAZ_BIN=$d MAYAZ_ENGINES=$(usable "$d") MAYAZ_PKG=$pkg
+    export MAYAZ_BIN MAYAZ_ENGINES MAYAZ_PKG
     case "$f" in
       *.py) exec "$(python)" "$f" "$@" ;;
       *) exec "$f" "$@" ;;
