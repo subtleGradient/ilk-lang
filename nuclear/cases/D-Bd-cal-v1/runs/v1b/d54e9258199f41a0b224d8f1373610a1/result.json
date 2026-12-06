@@ -1,0 +1,57 @@
+{
+  "attempt": "d54e9258199f41a0b224d8f1373610a1",
+  "complete": false,
+  "gaps": [
+    "compiler: rc=1, timeout=False; cluded from /Users/lila/ilk-lanes/dbd-d54e9258199f41a0b224d8f1373610a1/nuclear/cases/D-Bd-cal-v1/verify.cpp:2:\n/Users/lila/ilk-lanes/dbd-d54e9258199f41a0b224d8f1373610a1/nuclear/cases/D-Bd-cal-v1/interval.hpp:2:10: fatal error: 'mpfr.h' file not found\n    2 | #include <mpfr.h>\n      |          ^~~~~~~~\n1 error generated.\nTraceback (most recent call last):\n  File \"/Users/lila/ilk-lanes/dbd-d54e9258199f41a0b224d8f1373610a1/nuclear/cases/D-Bd-cal-v1/stages.py\", line 121, in <module>\n    result = verifier(scratch, method)\n  File \"/Users/lila/ilk-lanes/dbd-d54e9258199f41a0b224d8f1373610a1/nuclear/cases/D-Bd-cal-v1/stages.py\", line 108, in verifier\n    subprocess.run([\"c++\", *flags, str(CASE/\"verify.cpp\"), \"-lmpfr\", \"-lgmp\",\n    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                    \"-o\", str(scratch/\"verify\")], check=True)\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/nix/store/i5rmk5565kny01vrhrykdzm68j5pgbyz-python3-3.14.10-env/lib/python3.14/subprocess.py\", line 578, in run\n    raise CalledProcessError(retcode, process.args,\n                             output=stdout, stderr=stderr)\nsubprocess.CalledProcessError: Command '['c++', '-std=c++17', '-O2', '-fno-fast-math', '-ffp-contract=off', '/Users/lila/ilk-lanes/dbd-d54e9258199f41a0b224d8f1373610a1/nuclear/cases/D-Bd-cal-v1/verify.cpp', '-lmpfr', '-lgmp', '-o', '/var/folders/v0/07v9f0493rn2f81zvnlj8rmh0000gp/T/dbd-8w7hb2p4/verify']' returned non-zero exit status 1.\n"
+  ],
+  "gas": {
+    "cap": 100000000,
+    "cap_certified": null,
+    "fit": "historical",
+    "reason": "unmetered setup and opaque BLAS/LAPACK; no gas ranking",
+    "total": null
+  },
+  "host": "cake",
+  "identity_ok": true,
+  "local_verification": null,
+  "method": "P",
+  "plan": "d91e95b9dc1eb70a03ca2b5e2e9586511c2343952a1dc1159e91332c91f0338f",
+  "seal": null,
+  "stages": {
+    "compiler": {
+      "elapsed_s": 0.31379054200078826,
+      "peak_rss_bytes": 72220672,
+      "rc": 1,
+      "signal": null,
+      "timed_out": false
+    },
+    "forward": {
+      "elapsed_s": 1.6862456670060055,
+      "peak_rss_bytes": 58261504,
+      "rc": 0,
+      "signal": null,
+      "timed_out": false
+    },
+    "identity": {
+      "elapsed_s": 0.20886720799899194,
+      "peak_rss_bytes": 59146240,
+      "rc": 0,
+      "signal": null,
+      "timed_out": false
+    },
+    "prepare": {
+      "elapsed_s": 0.06283745900145732,
+      "peak_rss_bytes": 25477120,
+      "rc": 0,
+      "signal": null,
+      "timed_out": false
+    },
+    "watchdog": {
+      "elapsed_s": 0.1525720409990754,
+      "peak_rss_bytes": 14893056,
+      "rc": -9,
+      "signal": 9,
+      "timed_out": true
+    }
+  }
+}

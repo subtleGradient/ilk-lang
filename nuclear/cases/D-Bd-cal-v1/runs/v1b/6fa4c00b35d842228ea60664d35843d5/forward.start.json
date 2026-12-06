@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/home/tom/ilk-lanes/.venv-ref/bin/python",
+    "-B",
+    "/home/tom/ilk-lanes/dbd-6fa4c00b35d842228ea60664d35843d5/nuclear/cases/D-Bd-cal-v1/forward.py",
+    "P",
+    "/tmp/dbd-_mgru9a_",
+    "3",
+    "trials"
+  ],
+  "cap_s": 120,
+  "time_ns": 1796594458066122094
+}
