@@ -147,6 +147,10 @@ def run(prog, legacy: Path, scratch: Path):
     pkg = scratch / prog.path.name
     (pkg / "bin").mkdir(parents=True)
     shutil.copy2(prog.path / "bin" / prog.name, pkg / "bin" / prog.name)
+    shared = prog.root / "common.ilk" / "runner.sh"     # the runner's shared body, sourced as ../../common.ilk/runner.sh
+    if shared.is_file():
+        (scratch / "common.ilk").mkdir()
+        shutil.copy2(shared, scratch / "common.ilk" / "runner.sh")
     shutil.copytree(prog.path / "demo", pkg / "demo")
     runner = pkg / "bin" / prog.name
     env = {"MAYAZ_DATA": str(PROTO / "golden"), "XDG_CACHE_HOME": str(scratch / "cache")}
