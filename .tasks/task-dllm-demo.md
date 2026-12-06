@@ -38,7 +38,7 @@ completion and code samples, and the measured speeds.
 ## Decisions (2026-12-06, overnight; recorded in needs-attention-2026-12-06.md)
 
 - **Chat template on by default.** `--raw` disables it and `--chat` is a no-op alias. This overrides "`--chat`, off by
-  default" above. The oracle lane measured plain completion as unusable (all 6 plain golden prompts degenerate) and
+  default" above. It is settled under AGENTS.md's "When references disagree" and does not wait for ratification. The oracle lane measured plain completion as unusable (all 6 plain golden prompts degenerate) and
   templated prompts as good. The template is `chat_template.jinja` with one system and one user message,
   `add_generation_prompt`, and `enable_thinking=False`: the oracle's `chat_prompt()`. Generation stops after the block
   holding the first `<|im_end|>` or `<|endoftext|>`. Finished blocks never change, so every token up to the stop is

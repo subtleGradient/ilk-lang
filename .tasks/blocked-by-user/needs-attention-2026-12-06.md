@@ -91,3 +91,6 @@ Blocker ID: `task-needs-attention-2026-12-06`
     AMX unit.
   - To revert: set `DLLM_THREADS=1` by default, or drop `_pool.c`.
   - Mayaz's `\cap` is untouched.
+- [x] `task-dllm-demo` chat-template default (above): resolved as decided under AGENTS.md's new "When references
+  disagree" rule. The difference from the task text, and the reason, is noted in `proto/dllm.ilk/demo/README.md` and the task file.
+  Nothing for you to ratify.

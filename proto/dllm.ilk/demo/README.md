@@ -32,6 +32,8 @@ changes, so every token up to the stop is exactly what a full run gives.
 
 ## Chat template on by default
 
+This differs from `task-dllm-demo`'s original text ("`--chat`, off by default; plain completion is the point", 2026-12-06). That text guessed before anyone had measured. The measurement below is why the default changed (decided under AGENTS.md's "When references disagree"; `--raw` keeps the plain behavior reachable for comparison).
+
 The checkpoints are chat fine-tunes. Without the template, the oracle's six plain golden prompts all degenerate, into
 runs of `,` and `1,`, ` the itself`, or a repeated line. With it, the answers are good. So `complete` wraps the
 prompt the way `chat_template.jinja` does for one system and one user message, with `add_generation_prompt` and
