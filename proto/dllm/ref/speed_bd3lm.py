@@ -2,7 +2,9 @@
 Writes one JSON line per run (seconds, steps, tokens, text) and checks the tokens against the oracles where they
 exist (golden/bd3lm/generations.jsonl for BD3LM, golden/bd3lm/compare.jsonl for MDLM at block 32).
 
-    python -I proto/dllm/ref/speed_bd3lm.py LIBDLLM.so [--ids chat-math,chat-dfs] [--nocache chat-math] [--out F]
+    python -I proto/dllm/ref/speed_bd3lm.py LIBDLLM.so [--ids chat-math,chat-dfs] [--nocache chat-math]
+                                            [--long chat-math] [--out F]
+--long runs BD3LM at the README's own 256 new tokens / 256 steps (no oracle tokens at that length).
 """
 from __future__ import annotations
 
@@ -36,9 +38,12 @@ def main(argv):
     bd = {json.loads(l)["id"]: json.loads(l) for l in (G / "generations.jsonl").read_text().splitlines()}
     cmp_ = {json.loads(l)["id"]: json.loads(l) for l in (G / "compare.jsonl").read_text().splitlines()} \
         if (G / "compare.jsonl").is_file() else {}
-    new, steps, block = 128, 128, 32
-    runs = [("bd3lm", gid, 1) for gid in ids] + [("bd3lm", gid, 0) for gid in nocache] + [("mdlm", gid, 0) for gid in ids]
-    for model, gid, kv in runs:
+    block = 32
+    long_ = argv[argv.index("--long") + 1].split(",") if "--long" in argv else []
+    runs = [("bd3lm", gid, 1, 128) for gid in ids] + [("bd3lm", gid, 0, 128) for gid in nocache] + \
+        [("mdlm", gid, 0, 128) for gid in ids] + [("bd3lm", gid, 1, 256) for gid in long_]
+    for model, gid, kv, new in runs:
+        steps = new
         g = bd[gid]
         w = dllm_paths.bd3lm_weights_file() if model == "bd3lm" else dllm_paths.weights_file()
         m = dllm_ctypes.Model(lib, w)
@@ -51,7 +56,9 @@ def main(argv):
         m.close()
         gen = x[P:].tolist()
         nsteps = int(at.max()) + 1
-        if model == "bd3lm":
+        if model == "bd3lm" and new != g["max_new_tokens"]:
+            match = None                       # no oracle at this length (the README's own 256 / 256 / 32)
+        elif model == "bd3lm":
             ref = g["gen_ids"]
             match = gen[:len(ref)] == ref and all(t == spec.MASK_ID for t in gen[len(ref):])
         else:
