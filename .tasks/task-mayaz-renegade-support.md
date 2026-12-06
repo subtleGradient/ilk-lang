@@ -1,11 +1,16 @@
 ---
 id: task-mayaz-renegade-support
 level: low
-status: pending
+status: done
 blocked_by: []
 ---
 
 # Investigate Mayaz support on Renegade
+
+Investigation complete: the portable build runs on Renegade and the tiled C99
+GEMM substantially improves it. The on-device checker environment and further
+performance work are deferred to [the Renegade performance task](task-mayaz-renegade-performance.md);
+the existing M1 checker evidence is not an on-device check.
 
 SSH inventory from `ssh renegade.local`: Firefly ROC-RK3328-CC with a
 Rockchip RK3328, four Cortex-A53 cores, about 4 GiB RAM, and Armbian
@@ -55,7 +60,8 @@ expected capabilities from Mayaz evidence actually produced on Renegade.
 - **Why it's slow.** `ilk profile --target c99` on the M1 puts c99 `gemm` at 98.9% of a decision (23 tokens) and
   98.4% (149 tokens); nothing else matters. The old c99 `gemm` was the plain triple loop: one scalar multiply-add per
   load, and it walked the whole `P` operand again for every output column `j`.
-- **Cheapest viable CPU path: a baseline ARMv8.0 NEON tier.** Eight of the nine `t8103` cells (bias, colscale,
+- **CPU options.** The improved portable C99 build already works; a baseline ARMv8.0 NEON tier is a candidate for
+  further speed, not yet a demonstrated win. Eight of the nine `t8103` cells (bias, colscale,
   expneg, geglu, gelu, ln, rope, softmax) are plain NEON. Only `gemm.s` uses AMX, and a grep finds no
   dotprod/fp16/LSE/v8.1+ instructions in the other eight. So the tier is mostly reuse plus one new cell, a NEON
   `gemm`. Run `cap` to confirm the reused cells are ARMv8.0-clean. Since the tiled c99 `gemm` below, the remaining
@@ -110,14 +116,13 @@ expected capabilities from Mayaz evidence actually produced on Renegade.
   - The M1 runs the same portable build 9.5× faster: 86 → 9.4 ms at 23 tokens, 459 → 48 ms at 149.
 - **Chunk size (renegade).** I tried the `i` chunk at 32, 64, 128, 256, and unchunked. From 32 to 128 the timings
   are within ~3% at every length. At 256 the 565-token item takes 8.7 s; unchunked, 10.9 s. 128 stays.
-  - The 565-token item gains least because the attention gemms (scores and value mix) grow with L², not because of
-    cache misses.
-- **What's left for a NEON tier (estimate, not measured).**
+  - The 565-token item gains least. Attention grows with L², but the cause of the smaller gain has not been profiled;
+    cache effects may also contribute.
+- **What's left for a NEON tier (hypotheses, not measured).**
   - At 23 tokens a decision is about 0.2 GFLOP of gemm (~4.5 M multiply-adds per token over 8 layers). At 183 ms,
     that's ~1.1 GFLOP/s on one core.
-  - Without FMA, an A53's 128-bit fmul/fadd tops out near 2 flops/cycle, about 2.6 GFLOP/s, so ~40% of that.
-  - A NEON `gemm` with `fmla` (allowed within the law's tolerance, but not in c99's flags) might reach ~2× on one
-    core. Splitting the `j` loop over the four cores might add up to ~4× on top.
+  - A NEON `gemm` with `fmla` and multicore work partitioning may improve throughput, but instruction throughput,
+    numerical tolerance, memory bandwidth and threading overhead must be measured before predicting a speedup.
   - The other columns were ~1% of a c99 decision on the M1, so reusing the t8103 NEON cells changes little.
 - **Stale elsewhere.** `impl/` changed, so every other platform's unit is stale. The `c99` gemm cell needs re-checking
   on darwin-arm64 and linux-x86_64 before their portable folders are rebuilt. The published `linux-aarch64-t8103`
