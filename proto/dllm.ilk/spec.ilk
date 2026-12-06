@@ -1,0 +1,162 @@
+#! ilk 0.2  (interlinear kernel package: spec.ilk is the contract; impl/<tier>/ holds each tier's code)
+# dllm.ilk: dllm-hub's masked-diffusion language models as directly callable C. First Qwen3-0.6B MDLM; the Coder
+# weights (q/k/v biases, no q/k norm, head_dim 64, 14/2 heads) and BD3LM's block staircase are meant to fit as
+# parameters of these columns and of the model handle, not as forks.
+# gemm, softmax, colscale, expneg and rope_heads come from ../common.ilk (@uses below): their contract text and cells
+# live there, and this package checks them in its own build, tightened by the `-- col` blocks at the end. The
+# sharing mechanism is UNRATIFIED (2026-12-06, proto/notes/ilk-sharing-design.md).
+# The package's own data lives in proto/dllm/ (oracle, golden data, path resolver, binding), reached only through
+# hooks.py. Tier markers fill an 8-character field. Continuation lines start with 8 spaces.
+# EVERYTHING BELOW IS DRAFTED AND UNRATIFIED (2026-12-06, the dllm-c99 lane, while the intent holder slept). \in has
+# no quoted words of the intent holder's yet; \law was drafted from proto/dllm/ref/spec.py (the float64 oracle).
+# \bud: drafted from the c99 tier on gold (M1 Air, one core, warm, via ctypes; 2026-12-06): one step 6.3 s at
+# L = 128 and 36.7 s at L = 512, each with 64 masked positions. A faster bound tier should tighten them.
+
+@generator   opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-06 · no sampling seed (interactive)
+@source      /var/lib/shared-models/diffusion/dllm-hub/Qwen3-0.6B-diffusion-mdlm-v0.1 (Apache-2.0, bf16) ·
+             weights.f32 from proto/dllm/ref/spec.py --export (bf16 upcast exactly)
+@intent      (for the intent holder) text diffusion as a callable primitive: a row of tokens with masks in, each
+             masked position's most likely token and its confidence out; and a generation loop over it
+@ratified    no (\in, \law, \ev, \cap and the tie rule for generations await the intent holder)
+@uses        common.ilk gemm softmax colscale expneg rope_heads
+@layout      as mayaz.ilk: every activation is feature-major, [features][Lp] with Lp = ceil32(L), every buffer and row
+             stride a multiple of 32 floats; work runs over Lq = ceil16(L) columns. Weight matrices are packed at
+             open into 32-wide panels (gemm's qb = 32·K); the embedding stays row-major [V, D], mapped from the file
+
+== norms
+\in     Root-mean-square normalization, over a whole token or over each attention head's features.
+
+-- col rmsnorm : out y[D, ld] · in x[D, ld] · in w[D] · int D · int L · int ld
+\in     put every token's D features on a common scale: divide by their root mean square, then apply each
+        feature's own weight (no mean subtraction, no shift)
+\law    y[:D, :L] = rms0(x[:D, :L], w[:D])
+\ev     rand 24: D ∈ {1, 32, 128, 1024}; L ∈ {1, 5, 16, 33, 96}; ld = ceil32(L); x ~ N(0, 3); w ~ U(0.5, 1.5) · tol abs 1e-6, rel 4e-6
+        rand 8: D ∈ {1024}; L ∈ {16, 48}; ld = ceil32(L); x ~ N(0, 300); w ~ U(-2, 2) · tol abs 1e-6, rel 4e-6
+        rand 4: D ∈ {64, 1024}; L ∈ {16}; ld = 32; x ~ N(0, 0.0001); w ~ U(0.5, 1.5) · tol abs 1e-6, rel 1e-5
+\cap    leaf · reads x w · writes y · no syscalls, no globals · eps = 1e-6 (both Qwen3 and Qwen2.5: config.json)
+
+-- col qknorm : io x[H * hd, ld] · in w[hd] · int H · int hd · int L · int ld
+\in     the same normalization over each of H heads of hd features, in place: Qwen3 normalizes every query and
+        key head this way before turning it by position. The caller folds the attention scale 1/sqrt(hd) into
+        the query weights it passes, so the scores need no separate scaling step
+\law    x[:H * hd, :L] = qknorm_rows(x[:H * hd, :L], w[:hd], H, hd)
+\ev     rand 16: H ∈ {1, 8, 16}; hd ∈ {64, 128}; L ∈ {1, 16, 33}; ld = ceil32(L); x ~ N(0, 3); w ~ U(0.5, 1.5) · tol abs 1e-6, rel 4e-6
+\cap    leaf · reads w · rewrites x in place · no syscalls, no globals · eps = 1e-6
+
+== projections
+\in     Small reshapes around the products: biases, the value transpose for attention, and the attention mask.
+
+-- col addbias : io x[R, ld] · in b[R] · int R · int L · int ld
+\in     add one value per feature to every token: the q, k and v biases of models that have them (Qwen2.5-Coder)
+\law    x[:R, :L] = x[:R, :L] + b[:R, None]
+\ev     rand 8: R ∈ {1, 64, 1024}; L ∈ {1, 16, 48}; ld = ceil32(L) · tol abs 0, rel 6e-8
+\cap    leaf · reads b · rewrites x in place · no syscalls, no globals
+
+-- col transpose : out y[C, ldy] · in x[R, ldx] · int R · int C · int ldx · int ldy
+\in     turn feature-major values into token-major rows, the layout the product of weights and values reads
+\law    y[:C, :R] = x[:R, :C].T
+\ev     rand 8: R ∈ {1, 64, 1024}; C ∈ {1, 16, 48}; ldx = ceil32(C); ldy = ceil32(R) · tol abs 0, rel 0
+\cap    leaf · reads x · writes y · no syscalls, no globals · pre: y does not overlap x
+
+-- col mask : out b[M, ld] · in i32 kb[M] · in i32 qb[N] · int M · int N · int ld
+\in     who may look at whom, as an additive bias (keys are rows, queries columns): a query sees a key when the
+        key's block number is at most its own. All blocks equal is the bidirectional mask; a pad key in a later
+        block is invisible; block = position // block_size is BD3LM's staircase
+\law    b[:M, :N] = np.where(kb[:M, None] <= qb[None, :N], 0.0, -inf)
+\ev     rand 12: M ∈ {1, 16, 48, 128}; N ∈ {1, 16, 48}; ld = ceil32(N); kb ~ ints(0, 3); qb ~ ints(0, 3) · tol abs 0, rel 0
+\cap    leaf · reads kb qb · writes b · no syscalls, no globals
+
+-- col swiglu : out g[F, ld] · in gu[2 * F, ld] · int F · int L · int ld
+\in     the feed-forward gate: the first half of the expanded features, through SiLU, scales the second half
+\law    g[:F, :L] = silu(gu[:F, :L]) * gu[F:2 * F, :L]
+\ev     rand 16: F ∈ {1, 64, 3072}; L ∈ {1, 7, 16, 33}; ld = ceil32(L); gu ~ N(0, 3) · tol abs 1e-6, rel 3e-6
+        rand 8: F ∈ {64}; L ∈ {16}; ld = 32; gu ~ N(0, 40) · tol abs 1e-6, rel 3e-6
+\cap    leaf · reads gu · writes g · no syscalls, no globals
+        labeled approximation: SiLU's exponential is expneg's (clamped at exp(-87.33654)), so for x < -87.3 the
+        gate is x·1.2e-38 instead of a smaller number (inside abs 1e-6)
+
+== input
+\in     The row of token ids becomes the first activations; the rotary tables are fetched for the row's positions.
+
+-- col embed : out x[D, ld] · in E[V, D] · in i32 ids[L] · int D · int L · int ld · int V
+\in     look up each token's vector (a plain gather, no normalization); padding columns are zero, so nothing
+        later reads a value this call did not write
+\law    x[:D, :L] = E[ids[:L]].T
+        x[:D, L:ld] = np.zeros((D, ld - L))
+\ev     rand 12: D ∈ {32, 1024}; L ∈ {1, 9, 32, 71}; ld = ceil32(L); V ∈ {50, 1000}; ids ~ ints(0, 49) · tol abs 0, rel 0
+\cap    leaf · reads E ids · writes x · no syscalls, no globals · pre: 0 ≤ ids < V (the driver checks)
+
+-- col rope_gather : out cs[hd // 2, ld] · out sn[hd // 2, ld] · in tc[P, hd // 2] · in ts[P, hd // 2] · int hd · int p0 · int L · int ld · int P
+\in     fetch the rotation angles of positions p0 .. p0 + L - 1 from the tables made at open; padding turns by
+        angle 0. p0 > 0 is for a row that continues cached blocks (BD3LM)
+\law    cs[:, :L] = tc[p0:p0 + L].T
+        sn[:, :L] = ts[p0:p0 + L].T
+        cs[:, L:ld] = np.ones((hd // 2, ld - L))
+        sn[:, L:ld] = np.zeros((hd // 2, ld - L))
+\ev     rand 12: hd ∈ {64, 128}; L ∈ {1, 31, 96}; p0 ∈ {0, 5, 100}; P = 300; ld = ceil32(L) · tol abs 0, rel 0
+\cap    leaf · reads tc ts · writes cs sn · no syscalls, no globals · pre: p0 + L ≤ P
+
+== head
+\in     Only the masked columns need the vocabulary: each one's best token and its probability, without ever
+        holding a row of 151936 logits.
+
+-- col gather : out y[R, ldy] · in x[R, ldx] · in i32 cols[n] · int R · int n · int ldx · int ldy
+\in     copy the masked columns side by side; the columns after them are zero
+\law    y[:R, :n] = x[:R, cols[:n]]
+        y[:R, n:ldy] = np.zeros((R, ldy - n))
+\ev     rand 8: R ∈ {1, 64, 1024}; n ∈ {1, 5, 16, 33}; ldx = 64; ldy = ceil32(n); cols ~ ints(0, 63) · tol abs 0, rel 0
+\cap    leaf · reads x cols · writes y · no syscalls, no globals · pre: 0 ≤ cols < ldx
+
+-- col vocab_top1 : out i32 top[n] · out conf[n] · out zl[n] · out lse[n] · in h[D, ld] · in E[V, D] · int D · int V · int n · int ld
+\in     the tied head over n hidden columns (logits = E h): per column the arg-max token (the lowest id among
+        equal logits), its logit, the log-sum-exp over the vocabulary, and the confidence softmax[top]
+\law    top[:n] = np.argmax(E[:V, :D] @ h[:D, :n], 0)
+        zl[:n] = (E[:V, :D] @ h[:D, :n]).max(0)
+        lse[:n] = lse0(E[:V, :D] @ h[:D, :n])
+        conf[:n] = np.exp((E[:V, :D] @ h[:D, :n]).max(0) - lse0(E[:V, :D] @ h[:D, :n]))
+\ev     rand 12: D ∈ {32, 128}; V ∈ {1, 3, 1000, 2051}; n ∈ {1, 5, 16, 33}; ld = ceil32(n); E ~ N(0, 0.3); h ~ N(0, 3) · tol abs 2e-5, rel 2e-6
+\cap    leaf · reads h E · writes top conf zl lse · no syscalls, no globals, no allocation (online log-sum-exp)
+
+== primitive
+\in     One C call from a row of token ids (with masks) to each masked position's choice, and one call that
+        generates by repeating it; no allocation, no threads, no text.
+
+-- col denoise : ptr m · in i32 ids[L] · out i32 top[hi - lo] · out conf[hi - lo] · opt out zl[hi - lo] · opt out lse[hi - lo] · int L · int lo · int hi · int bs -> long
+\in     one denoising step: the whole bidirectional encoder over the row, then the vocabulary head at the
+        masked positions in [lo, hi) only. Returns how many there were; a position that is not masked gets
+        top = -1 and conf = -1. bs = 0 lets every token see every other; bs > 0 is the block staircase
+        (position p sees q when q // bs ≤ p // bs), for BD3LM
+\law    top, conf, zl, lse = the float64 oracle proto/dllm/ref/spec.py (logits_at, softmax_stats) at the masked
+        positions of golden/rows.jsonl. tol bounds |Δ top-1 logit|, |Δ logsumexp| and |Δ conf|; top must be the
+        oracle's top-1, except where the oracle's top-1 and top-2 logits are within tol and top is its top-2
+\ev     golden 8: rows.jsonl, L 32 to 1024, 1 to 64 masks (tail, middle, scattered) · tol abs 1e-3, rel 0
+        golden-poisoned 8: the same rows, with the whole arena set to NaN before every call · tol abs 1e-3, rel 0
+        pairs 12: every ordered pair of the rows with L ≤ 128 on one handle (the second checked) · tol abs 1e-3, rel 0
+\bud    golden L128 ≤ 8000 ms · golden L512 ≤ 46000 ms
+\cap    calls the bound cells only · uses the arena made by dllm_open (sized for L ≤ 1024) · no syscalls, no
+        allocation · one call at a time per handle; separate handles share nothing · reads no arena value it did
+        not write in the same call (golden-poisoned, pairs) · returns -1 for bad sizes, -2 for an id out of range
+
+-- col generate : ptr m · io i32 x[L] · opt out i32 at[L] · int L · int P · int steps · int bs · int s0 · int s1 -> long
+\in     the README sampler, temperature 0, low-confidence remasking: x holds the prompt (P tokens) then L - P
+        masks, cut into blocks of bs; steps are split evenly over the blocks. Each step runs denoise over the
+        current block and commits its k most confident choices (k from the README's schedule; ties to the
+        lower position), all without returning to the caller. Runs steps s0 .. s1 - 1 of the schedule, so a
+        caller can watch the canvas fill in, or resume from a given canvas; at[p] gets the step that committed p
+\law    x[P:L] = the oracle's tokens (proto/dllm/ref/spec.py generate) for golden/generations.jsonl. Near-tie rule:
+        a divergence is accepted only at a step whose oracle conf_margin is below the \ev line's bound (the cell
+        committed another position) or whose logit_margin is (another token at the same position); the oracle's
+        trace is then replayed through that step and every later token must match, up to the \ev line's count
+\ev     golden 8: generations.jsonl, 128 new tokens, steps 128, block 64, exact tokens; near-tie rule: conf_margin < 1e-4, logit_margin < 1e-3, at most 2 replays · tol abs 0, rel 0
+        golden-poisoned 1: prose-short (the oracle's closest tie), run step by step with the arena NaN before every step; near-tie rule: conf_margin < 1e-4, logit_margin < 1e-3, at most 2 replays · tol abs 0, rel 0
+\cap    calls ilk_denoise only · its own state lives in the handle's arena after denoise's · no syscalls, no
+        allocation · one call at a time per handle · returns -1 for a schedule the README rejects ((L - P) % bs,
+        steps % blocks), -2 for bad ids, -3 for s0, s1 outside 0 ≤ s0 ≤ s1 ≤ steps
+        temperature > 0 and random remasking are not columns yet (the demo returns an error for them)
+
+-- col gemm
+\ev     rand 4: I ∈ {16, 48, 128}; J ∈ {256}; K ∈ {1024}; ldc = ceil32(I); ldz = ceil32(I); ldp = ceil32(I); pb = 32; ldq = 32; qb = K * 32; Z0 ∈ {null, =C} · tol abs 1e-3, rel 2e-5
+        rand 4: I ∈ {48, 128}; J ∈ {48, 128}; K ∈ {128}; ldc = ceil32(I); ldz = ceil32(I); ldp = ceil32(I); pb = 32; ldq = ceil32(J); qb = 32; Z0 ∈ {null, rand} · tol abs 2e-4, rel 2e-5
+
+-- col rope_heads
+\ev     rand 4: H ∈ {8, 16}; hd ∈ {128}; L ∈ {16, 128}; ld = ceil32(L); cs ~ U(-1, 1); sn ~ U(-1, 1) · tol abs 2e-6, rel 1e-6
