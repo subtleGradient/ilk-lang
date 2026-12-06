@@ -2,7 +2,7 @@
 id: task-mayaz-omnik-support
 level: low
 status: in-progress
-blocked_by: []
+blocked_by: ["task-needs-attention-2026-12-06"]
 ---
 
 # Add Mayaz CPU and GPU support on `omnik`
