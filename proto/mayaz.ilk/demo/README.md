@@ -1,5 +1,42 @@
 # demo: executable demos of the package
 
+## Use Mayaz on your own data
+
+From the repository root, run the built-in samples:
+
+```sh
+proto/mayaz.ilk/bin/mayaz triage
+proto/mayaz.ilk/bin/mayaz handoff
+bun proto/mayaz.ilk/demo/release-notes.ts
+```
+
+- **Triage** turns one support ticket per line into a Markdown queue grouped by owning team. Tickets below the demo's confidence cutoff go to **Needs review**.
+- **Handoff** turns one shift note per line into a Markdown checklist. It keeps the original text and separates uncertain notes and informational updates.
+- **Release notes** groups commit subjects into draft changelog sections. The standalone Bun script calls `mayaz decide --json` via Bun Shell once per subject. It needs no npm packages and can be launched from any directory.
+
+Each accepts a UTF-8 file path or `-` for standard input. For example:
+
+```sh
+proto/mayaz.ilk/bin/mayaz triage tickets.txt > routing-queue.md
+printf '%s\n' 'The next shift must call the carrier at 8 a.m. to confirm the pickup slot.' |
+  proto/mayaz.ilk/bin/mayaz handoff -
+git log -10 --format=%s | bun proto/mayaz.ilk/demo/release-notes.ts - > release-notes.md
+```
+
+These produce drafts for a person to review. The cutoffs are demo defaults; confident predictions can still be wrong.
+
+### Setup
+
+The text demos run locally. They need a [checked platform build](../bin/README.md), Python with `numpy` and `tokenizers`
+(`MAYAZ_PYTHON` can point to your virtual environment), and `tokenizer.json` and `temperatures.json` from
+[MayaZ-17M](https://huggingface.co/acl-research/MayaZ-17M) in `/var/lib/shared-models/decision/MayaZ-17M`.
+The runtime uses the native weights under `proto/golden/`; these demos do not run ONNX Runtime.
+
+For another language or a shell pipeline, `mayaz decide --json QUESTION OPTION... --state TEXT` emits one
+object with `choice`, `probabilities`, and `confidence`. Benchmark timings are omitted in JSON mode.
+
+## Inspect and benchmark the package
+
 Run them through the runner, which picks this machine's pre-built binaries (`../bin/mayaz`):
 
 ```sh

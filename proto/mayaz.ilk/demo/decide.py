@@ -19,6 +19,7 @@ if "MAYAZ_BIN" not in os.environ:       # not started by bin/mayaz: let it pick 
     os.execv(runner, [runner, "decide", *sys.argv[1:]])
 
 import argparse
+import json
 import statistics
 import time
 from pathlib import Path
@@ -38,10 +39,12 @@ ap.add_argument("options", nargs="*", help="KEY or KEY=DESCRIPTION, at least two
 ap.add_argument("--state", help="the context the question is about")
 ap.add_argument("--type", default="choice", choices=["choice", "noul", "score"])
 ap.add_argument("--engine", choices=["cpu", "agx", "auto"])
+ap.add_argument("--json", action="store_true", help="emit one JSON decision without benchmarking")
 a = ap.parse_args()
 if a.question is None:
     a.question, a.options, a.state = EXAMPLE
-    print("(no question given: a worked example; `decide --help` for your own)\n")
+    if not a.json:
+        print("(no question given: a worked example; `decide --help` for your own)\n")
 if len(a.options) < 2:
     ap.error("give at least two options")
 gpu = "agx" in os.environ.get("MAYAZ_DEVICES", "").split()
@@ -49,17 +52,26 @@ engine = a.engine or ("auto" if gpu else "cpu")
 if engine != "cpu" and not gpu:
     ap.error(f"no Apple GPU on this machine, so no {engine} engine")
 
-options = [(o.split("=", 1)[0], o.split("=", 1)[1] if "=" in o else None) for o in a.options]
+options = [(key, desc if sep else None) for key, sep, desc in (o.partition("=") for o in a.options)]
+keys = {key for key, _ in options}
+if "" in keys or len(keys) != len(options):
+    ap.error("option keys must be nonempty and unique")
+
 m = mz.Model(engine=engine)
-res = m.decide(a.type, a.state, a.question, options)
-for _ in range(3):
-    m.decide(a.type, a.state, a.question, options)
-ts = []
-for _ in range(20):
-    t = time.perf_counter()
-    m.decide(a.type, a.state, a.question, options)
-    ts.append(time.perf_counter() - t)
-m.close()
+try:
+    res = m.decide(a.type, a.state, a.question, options)
+    if a.json:
+        print(json.dumps(res, allow_nan=False))
+        sys.exit(0)
+    for _ in range(3):
+        m.decide(a.type, a.state, a.question, options)
+    ts = []
+    for _ in range(20):
+        t = time.perf_counter()
+        m.decide(a.type, a.state, a.question, options)
+        ts.append(time.perf_counter() - t)
+finally:
+    m.close()
 
 platform = Path(os.environ["MAYAZ_BIN"]).name
 print(f"{a.question}   [{a.type} · engine {engine} · {platform}]")
