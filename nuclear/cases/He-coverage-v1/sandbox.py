@@ -45,19 +45,15 @@ def command(script, packet, args):
                    "-S", "/worker/run.py"]
             yield cmd + (args if args is not None else ["/input/packet.json"]), (filt.fileno(),)
     elif sys.platform == "darwin":
-        python = Path(sys._base_executable).resolve()
-        if not str(python).startswith(("/nix/store/", "/usr/bin/", "/Library/Developer/")):
+        root = Path(os.__file__).resolve().parents[2]
+        python = root / "bin" / f"python{sys.version_info.major}.{sys.version_info.minor}"
+        if root.parent != Path("/nix/store"):
             raise RuntimeError("unregistered Mac interpreter root")
-        reads = " ".join('(subpath ' + json.dumps(s) + ')' for s in
-                         ("/System", "/usr/lib", "/usr/share", "/Library/Developer", "/nix/store"))
-        literals = " ".join('(literal ' + json.dumps(str(s)) + ')' for s in
-                            (script, packet, python, "/dev/null", "/dev/urandom"))
-        profile = f"""(version 1)(deny default)
-            (allow file-read-metadata)(allow file-read* {reads} {literals})
-            (allow process-exec (literal {json.dumps(str(python))}) (subpath "/nix/store"))
-            (allow sysctl-read)(allow mach-lookup (global-name "com.apple.system.logger"))"""
-        yield ["/usr/bin/sandbox-exec", "-p", profile, str(python), "-I", "-B", "-S",
-               str(script), *(args if args is not None else [str(packet)])], ()
+        cmd = ["/usr/bin/sandbox-exec"]
+        for k, v in dict(PYTHON=python, LIB=root/"lib", SCRIPT=script.resolve(), PACKET=packet.resolve()).items():
+            cmd += ["-D", f"{k}={v}"]
+        yield cmd + ["-f", str(HERE/"macos-runtime/runtime.sb"), str(python), "-I", "-B", "-S",
+                     str(script), *(args if args is not None else [str(packet)])], ()
     else:
         raise RuntimeError("unsupported host")
 
