@@ -1,0 +1,55 @@
+# DotOK tasks
+
+This `.tasks/` belongs to the repository root. The scope's `.ok/` and optional
+root `.ok.canvas` describe what should stay true. `.tasks/` holds the current
+work needed to get there.
+
+## The blocker graph
+
+Each task is a Markdown file directly under `.tasks/`. Its YAML frontmatter
+defines a node. `blocked_by` is the sole source of dependency edges and lists
+task **IDs**. If A lists B, A waits for B. All listed blockers must be done
+before A is ready; `blocked_by: []` means there are no prerequisites. A task
+can unblock several others, and unrelated ready tasks can run independently.
+Keep the graph acyclic and every blocker ID resolvable.
+
+- **High** is a slice or project. It waits for its medium tasks.
+- **Medium** is a component. It waits for its low tasks.
+- **Low** is an executable work order with a concrete outcome and evidence for
+  completion. A low task can also wait on another low task when it needs that
+  task's output.
+
+```yaml
+---
+id: task-example-component
+level: medium
+status: pending
+blocked_by: ["task-example-implementation", "task-example-validation"]
+# ok_refs: ["domain.ok.md#razor"]       # optional
+# gap_refs: ["gap-example"]             # optional
+---
+```
+
+`pending` tasks may be ready or blocked; derive that from the graph. Mark a
+ready low task `in-progress` when claimed and `done` when its outcome is
+verified. Close medium and high tasks once their blockers are done and their
+own acceptance criteria are met. `stale` marks superseded work and does not
+satisfy a blocker.
+
+## Human blockers
+
+Only low tasks may list a human blocker ID (`task-needs-attention-YYYY-MM-DD`).
+Put every question or access request for that date in one checklist at
+`blocked-by-user/needs-attention-YYYY-MM-DD.md`; identify the affected low
+task in each item. Once an item is checked, remove that daily ID from the
+affected task if it has no other open item for that day. Medium and high
+tasks wait on the affected tasks through ordinary dependency edges.
+
+## Reconciliation
+
+In a new DotOK cycle, compare the scope's OK sources with reality, archive
+the old work orders under `archive/`, and generate a fresh graph. Save the
+gap snapshot as `artifacts/gaps-snapshot-<timestamp>.md` and the graph
+snapshot as `artifacts/reconciliation-<timestamp>.canvas`. Use the
+`json-canvas` skill for Canvas structure and validation. The canvas is a
+snapshot; update `blocked_by` in task YAML to change the live graph.
