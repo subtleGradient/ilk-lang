@@ -13,6 +13,7 @@
 #         --rm          remove the lane dir after the run (default: keep it, so build/ stays warm)
 #
 #   HOST: tosh (x86_64, GTX 1080) | cake (lila@cake, M4 macOS) | any ssh target.
+#   `ilk-python` there: the checker's Python (NumPy, SciPy) for a lane's own scripts, e.g. `-- ilk-python nuclear/x.py`.
 #   `ilk` there: a shared uv venv ~/ilk-lanes/.venv-ref running the lane's ilk/ilk.py (Linux), or the lane's
 #   flake built with Nix (macOS: `nix build path:...#ilk`, the same ilk.py, from the store).
 #
@@ -92,6 +93,8 @@ if [ "\$(uname)" = Darwin ] && [ -n "\$NIX" ]; then           # macOS: the flake
   mkdir -p .ilk-remote/flake && rsync -a --delete flake.nix flake.lock ilk .ilk-remote/flake/
   out=\$("\$NIX" --extra-experimental-features 'nix-command flakes' build --no-link --print-out-paths "path:\$L/.ilk-remote/flake#ilk") || exit 1
   printf '#!/bin/sh\nexec %s/bin/ilk "\$@"\n' "\$out" > .ilk-remote/bin/ilk
+  py=\$("\$NIX" --extra-experimental-features 'nix-command flakes' build --no-link --print-out-paths "path:\$L/.ilk-remote/flake#ilk.python") || exit 1
+  printf '#!/bin/sh\nexec %s/bin/python3 "\$@"\n' "\$py" > .ilk-remote/bin/ilk-python
   for c in \$HOME/ilk-lanes/.venv-coreml \$HOME/ilk-mayaz/proto/.venv-coreml; do   # Core ML's Python, beside the package
     [ -e proto/.venv-coreml ] || { [ -x "\$c/bin/python" ] && ln -sfn "\$c" proto/.venv-coreml; }
   done
@@ -103,8 +106,9 @@ else                                                         # Linux: one shared
   fi
   ln -sfn "\$V" proto/.venv-ref
   printf '#!/bin/sh\nexec %s %s/ilk/ilk.py "\$@"\n' "\$V/bin/python" "\$L" > .ilk-remote/bin/ilk
+  printf '#!/bin/sh\nexec %s "\$@"\n' "\$V/bin/python" > .ilk-remote/bin/ilk-python
 fi
-chmod +x .ilk-remote/bin/ilk
+chmod +x .ilk-remote/bin/ilk .ilk-remote/bin/ilk-python
 export PATH=\$L/.ilk-remote/bin:\$PATH
 echo \$\$ > .ilk-remote/running
 echo "== $LANE\$ $CMD"
