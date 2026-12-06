@@ -433,7 +433,8 @@ def main(argv):
         print(f"wrote {out} ({n} floats, {n * 4 / 1e9:.2f} GB) and {out.with_suffix('.toml')} in {time.time() - t:.0f}s")
         return 0
     if "--time" in argv:
-        time_step([int(a) for a in argv[argv.index("--time") + 1:] if a.isdigit()] or [128, 512])
+        time_step([int(a) for a in argv[argv.index("--time") + 1:] if a.isdigit()] or [128, 512],
+                  Packed() if "--packed" in argv else None)
         return 0
     if "--complete" in argv:
         text = argv[argv.index("--complete") + 1]
