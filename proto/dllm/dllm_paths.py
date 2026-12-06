@@ -5,7 +5,7 @@ No numpy: ilk may import it for evidence identity.
 
 Two weight sets, by key: "qwen3" (Qwen3-0.6B MDLM, the default) and "coder" (Qwen2.5-Coder-0.5B-Instruct MDLM).
 The key is: the caller's explicit model, else $DLLM_MODEL, else the model_type in $DLLM_MODEL_DIR's config.json,
-else "qwen3". An explicit model ignores a $DLLM_MODEL_DIR that holds the other set. Each key has its own default model dir and golden dir (golden_dir: proto/dllm/golden for qwen3,
+else "qwen3". An explicit model ignores a $DLLM_MODEL_DIR, $DLLM_WEIGHTS or $DLLM_DATA that holds the other set. Each key has its own default model dir and golden dir (golden_dir: proto/dllm/golden for qwen3,
 proto/dllm/golden/coder for coder); every rule below applies to the selected key.
 
 Packed weights (weights.f32 + weights.toml, written by `ref/spec.py --export`; about 2.4 GB, never committed):
@@ -75,6 +75,19 @@ def _dir_key(d):
     return MODEL_TYPES.get(json.loads(cfg.read_text()).get("model_type")) if cfg.is_file() else None
 
 
+def _weights_key(f):
+    """the model a packed weights file holds, from weights.toml's [config] model (absent: the first, qwen3)"""
+    t = Path(f).expanduser().with_suffix(".toml")
+    if not t.is_file():
+        return None
+    for line in t.read_text().splitlines():
+        if line.startswith("model = "):
+            return line.split("=", 1)[1].strip().strip('"')
+        if line.startswith("[tensors]"):
+            break
+    return "qwen3"
+
+
 def golden_dir(model=None) -> Path:
     key = model_key(model)
     return GOLDEN if key == "qwen3" else GOLDEN / key
@@ -110,10 +123,13 @@ def weights_source(explicit=None, model=None) -> tuple:
     """-> (the packed weights file, where it came from), by the search order above."""
     if explicit:
         return _named(explicit, "the weights path", "pass the packed weights.f32 file"), "explicit"
-    if os.environ.get("DLLM_WEIGHTS"):
+    env = os.environ.get("DLLM_WEIGHTS") or (os.environ.get("DLLM_DATA") and str(Path(os.environ["DLLM_DATA"]) / "weights.f32"))
+    if env and model and _weights_key(env) not in (None, model_key(model)):
+        pass                # $DLLM_WEIGHTS / $DLLM_DATA hold the other set: an explicit model looks for its own
+    elif os.environ.get("DLLM_WEIGHTS"):
         return _named(os.environ["DLLM_WEIGHTS"], "DLLM_WEIGHTS",
                       "point it at the packed weights.f32 file, or unset it"), "DLLM_WEIGHTS"
-    if os.environ.get("DLLM_DATA"):
+    elif os.environ.get("DLLM_DATA"):
         return _named(Path(os.environ["DLLM_DATA"]) / "weights.f32", "DLLM_DATA's",
                       "set DLLM_WEIGHTS to the file, or DLLM_DATA to the folder holding it"), "DLLM_DATA"
     cands = [(golden_dir(model) / "weights.f32", "golden")]
