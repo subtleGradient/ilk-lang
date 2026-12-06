@@ -56,3 +56,24 @@ Blocker ID: `task-needs-attention-2026-12-06`
   prints the header's last line, which the old `sed -n 2,30p` cut off). `routing_test.py` copies runner.sh into
   its scratch tree. Not deduplicated yet: `proto/dllm/dllm_resident.py` follows `proto/mayaz_resident.py`'s pattern
   rather than importing it, and `dllm.ilk/demo/bench.c` repeats `mayaz.ilk/demo/bench.c`'s manifest reader.
+- [ ] `task-dllm-spec`: Ratify, or ask for changes to, the dllm contract `proto/dllm.ilk/spec.ilk` (lane
+  `lane/dllm-c99`). All of it is drafted and marked UNRATIFIED: `@intent` and every `\in` have none of your own
+  words yet (write the quoted ones), `\law` follows the float64 oracle `proto/dllm/ref/spec.py`. Decisions the lane
+  took so it could keep going:
+  - **Generation evidence: exact tokens, with a near-tie replay.** `generate` must reproduce the oracle's tokens
+    exactly. A divergence is accepted only at a step where the oracle's own margin is tiny (`conf_margin < 1e-4`
+    when a different position was committed, `logit_margin < 1e-3` when a different token was chosen), and then
+    the oracle's trace is replayed through that step and every later token must match (at most 2 replays per
+    generation). The rule is written in the `\ev` line and the harness reads its numbers from there.
+  - **`denoise` evidence:** the top-1 logit, log-sum-exp and confidence within abs 1e-3 of the oracle; the top-1
+    id must match unless the oracle's top-1 and top-2 logits are within that tolerance.
+  - **Two driver families.** ilk allowed one end-to-end driver per package; `denoise` and `generate` both need
+    golden evidence, so `drivers()` in `ilk/ilk.py` now accepts several base drivers (the first in spec order is
+    the primary: engines `cpu`, `<engine>`; later ones route as `<base>`, `<base>_<engine>`). Separate commit on
+    the lane. Side effect: ilk.py is in every unit hash, so Mayaz's end-to-end evidence must be re-checked on each
+    platform before its next `ilk build` (no cell hash changes: the edit is outside the checker region).
+  - **Public C API** `proto/dllm.ilk/impl/c99/_dllm.h` (dllm_open/close/poison/info, dllm_denoise,
+    dllm_generate with a per-step callback). Temperature > 0 returns -5 for now: the seeded Gumbel sampler is
+    not a column yet.
+  - Coder weights are expected to add `layers.N.attn.bqkv.bias` to weights.toml and omit q/k norm; BD3LM's
+    staircase is `denoise`'s `bs` argument (`mask` column: key block ≤ query block).
