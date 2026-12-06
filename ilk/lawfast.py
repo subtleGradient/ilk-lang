@@ -71,7 +71,7 @@ def cell_lib(prog, c, tier) -> Path:
     else:
         src = d / f"{c.name}__{tier}.s"
         src.write_text(f'.text\n.include "{imp.files[0]}"\n')
-    inc = [f"-I{gen}", f"-I{T.dir}", f"-I{prog.tiers[ilk.BASE].dir}"] + ([] if ilk.DARWIN else [f"-Wa,-I{T.dir}"])
+    inc = [f"-I{gen}"] + [f"-I{d}" for d in T.dirs + prog.tiers[ilk.BASE].dirs] + ([] if ilk.DARWIN else [f"-Wa,-I{d}" for d in T.dirs])
     ilk._run(["gcc", *ilk.cflags(), *inc, "-o", so, src, "-lm"], f"cell {c.name}/{tier}")
     return so
 

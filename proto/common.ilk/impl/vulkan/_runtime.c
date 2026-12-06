@@ -3,7 +3,6 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "_prelude.h"
 #include "_runtime.h"
 
 long ilk_guard_violations = 0;          /* GPU writes outside a checker buffer: read by ilk check */
@@ -46,7 +45,7 @@ static int mem_type(vulkan_ctx *g, uint32_t bits, int where) {
 static vulkan_ctx *vk_make(void) {
   vulkan_ctx *g = calloc(1, sizeof *g);
   if (!g) return NULL;
-  VkApplicationInfo app = { VK_STRUCTURE_TYPE_APPLICATION_INFO, .pApplicationName = "mayaz-ilk", .apiVersion = VK_API_VERSION_1_2 };
+  VkApplicationInfo app = { VK_STRUCTURE_TYPE_APPLICATION_INFO, .pApplicationName = "ilk", .apiVersion = VK_API_VERSION_1_2 };
   VkInstanceCreateInfo ici = { VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO, .pApplicationInfo = &app };
   if (vkCreateInstance(&ici, NULL, &g->inst)) { free(g); return NULL; }
   VkPhysicalDevice pds[16];
@@ -269,40 +268,4 @@ void vulkan_tmp_free(vulkan_ctx *g, vulkan_tmp *t) {
   vulkan_release(g, &t->b);
   vulkan_release(g, &t->s);
   t->owned = 0;
-}
-
-mayaz_gpu *mayaz_gpu_open(mayaz_model *m) {
-  vulkan_ctx *g = vulkan_default();
-  if (!g || !m) return NULL;
-  mayaz_gpu *G = calloc(1, sizeof *G);
-  if (!G) return NULL;
-  G->g = g; G->host_w = m->packed;
-  const long Lp = MAXL;
-  G->a_floats = 256 * Lp * 4 + 512 * Lp + Lp * 256 + 768 * Lp + 384 * Lp + 6 * Lp * Lp + 64 * Lp + 4 * Lp
-                + 512 * 32 + 512 * 64 + 256 * 32 * 3 + 256 * 64 * 2 + 4096 + 3 * VULKAN_IO;
-  vulkan_buf up = { 0 };
-  const size_t wb = m->packed_floats * 4;
-  if (!(G->k = vulkan_cmd_new(g)) || vulkan_alloc(g, &G->w, wb, VULKAN_DEVICE) || vulkan_alloc(g, &G->a, G->a_floats * 4, VULKAN_DEVICE)
-      || vulkan_alloc(g, &G->io, 3 * VULKAN_IO * 4, VULKAN_STAGING) || vulkan_alloc(g, &up, wb, VULKAN_STAGING)) goto bad;
-  memcpy(up.host, m->packed, wb);       /* the weights, once: staging, then device memory */
-  if (vulkan_start(G->k)) goto bad;
-  vulkan_copy(G->k, &up, 0, &G->w, 0, wb);
-  vulkan_fill(G->k, &G->a, 0);
-  if (vulkan_submit_wait(G->k)) goto bad;
-  vulkan_release(g, &up);
-  return G;
-bad:
-  vulkan_release(g, &up);
-  mayaz_gpu_close(G);
-  return NULL;
-}
-void mayaz_gpu_close(mayaz_gpu *G) {
-  if (!G) return;
-  vulkan_release(G->g, &G->w); vulkan_release(G->g, &G->a); vulkan_release(G->g, &G->io);
-  vulkan_cmd_free(G->k);
-  free(G);
-}
-void mayaz_gpu_poison(mayaz_gpu *G) {
-  memset(G->io.host, 0xFF, G->io.size);
-  if (!vulkan_start(G->k)) { vulkan_fill(G->k, &G->a, 0x7FC00000u); vulkan_submit_wait(G->k); }
 }

@@ -3,7 +3,6 @@
 #include <stdlib.h>
 #include <string.h>
 #include <math.h>
-#include "_prelude.h"
 #include "_runtime.h"
 
 long ilk_guard_violations = 0;          /* GPU writes outside a checker buffer: read by ilk check */
@@ -36,7 +35,7 @@ static int agx_suits(VkInstance inst, VkPhysicalDevice pd) {
 agx_ctx *agx_default(void) {
   if (agx_g) return agx_g;
   agx_ctx *g = calloc(1, sizeof *g);
-  VkApplicationInfo app = { VK_STRUCTURE_TYPE_APPLICATION_INFO, .pApplicationName = "mayaz-ilk", .apiVersion = VK_API_VERSION_1_3 };
+  VkApplicationInfo app = { VK_STRUCTURE_TYPE_APPLICATION_INFO, .pApplicationName = "ilk", .apiVersion = VK_API_VERSION_1_3 };
   VkInstanceCreateInfo ici = { VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO, .pApplicationInfo = &app };
   if (vkCreateInstance(&ici, NULL, &g->inst)) { free(g); return NULL; }
   uint32_t n = 1; vkEnumeratePhysicalDevices(g->inst, &n, &g->pd);
@@ -148,17 +147,3 @@ void agx_submit_wait(agx_cmd *k) {
   if (!vkGetQueryPoolResults(g->dev, g->ts, 0, 2, sizeof t, t, 8, VK_QUERY_RESULT_64_BIT | VK_QUERY_RESULT_WAIT_BIT))
     agx_last_gpu_us = (t[1] - t[0]) * g->ts_period / 1000.0;
 }
-mayaz_gpu *mayaz_gpu_open(mayaz_model *m) {
-  mayaz_gpu *G = calloc(1, sizeof *G);
-  if (!(G->g = agx_default())) { free(G); return NULL; }
-  G->host_w = m->packed;
-  const long Lp = MAXL;
-  G->a_floats = 256 * Lp * 4 + 512 * Lp + Lp * 256 + 768 * Lp + 384 * Lp + 6 * Lp * Lp + 64 * Lp + 4 * Lp
-                + 512 * 32 + 512 * 64 + 256 * 32 * 3 + 256 * 64 * 2 + 4096 + 3 * AGX_IO;
-  if (agx_alloc(G->g, &G->w, m->packed_floats * 4) || agx_alloc(G->g, &G->a, G->a_floats * 4)) return NULL;
-  memcpy(G->w.host, m->packed, m->packed_floats * 4);
-  memset(G->a.host, 0, G->a_floats * 4);
-  return G;
-}
-void mayaz_gpu_close(mayaz_gpu *G) { if (G) { agx_release(G->g, &G->w); agx_release(G->g, &G->a); free(G); } }
-void mayaz_gpu_poison(mayaz_gpu *G) { float *a = (float *)G->a.host; for (size_t i = 0; i < G->a_floats; i++) a[i] = NAN; }

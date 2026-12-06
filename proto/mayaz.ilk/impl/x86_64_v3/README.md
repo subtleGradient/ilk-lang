@@ -1,5 +1,9 @@
 # x86_64_v3: the x86-64-v3 tier (AVX2 and FMA)
 
+**Shared code.** Since 2026-12-06 `_prelude.inc` and the `gemm`, `softmax`, `expneg` and `gelu` cells live in
+`../../../common.ilk/impl/x86_64_v3/` (imported with `@uses`); `geglu` stays here and includes the shared macros.
+The rules below apply to both folders.
+
 A CPU tier: it overrides `../c99/` column by column. It is named after a capability, not a chip: the x86-64 psABI
 level v3 (AVX, AVX2, BMI1, BMI2, F16C, FMA, LZCNT, MOVBE, XSAVE). ilk and the runner read `/proc/cpuinfo`, so any
 Linux x86-64 CPU at that level matches (Haswell and later, Excavator and Zen). It was written and checked on `tosh`,

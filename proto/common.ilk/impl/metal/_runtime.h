@@ -4,11 +4,10 @@
    command buffer with one concurrent compute encoder: metal_barrier orders dependent dispatches. Each call makes
    its own command buffer, so separate handles may be used from separate threads. No call aborts: failures return
    NULL or nonzero. */
-#ifndef MAYAZ_METAL_RUNTIME_H
-#define MAYAZ_METAL_RUNTIME_H
+#ifndef ILK_METAL_RUNTIME_H
+#define ILK_METAL_RUNTIME_H
 #include <stddef.h>
 #include <stdint.h>
-#include "_prelude.h"
 
 typedef struct { void *buf; unsigned char *host; uint64_t addr; size_t size; } metal_buf;   /* buf: id<MTLBuffer> */
 typedef struct metal_ctx metal_ctx;
@@ -35,10 +34,4 @@ void metal_barrier(metal_cmd *k);
 int metal_submit_wait(metal_cmd *k);     /* 0, or nonzero if a kernel failed to compile or the GPU reported an error */
 int metal_compile_check(const char *path, char *msg, unsigned long n);   /* for ilk build: compile one source file */
 
-/* the model on the GPU: the packed weights copied once into shared memory, and a GPU arena */
-typedef struct mayaz_gpu { metal_ctx *g; metal_buf w, a; const float *host_w; size_t a_floats; } mayaz_gpu;
-#define METAL_IO 8192                     /* floats at the arena's end: ids, pos, seg, os, oe, z */
-mayaz_gpu *mayaz_gpu_open(mayaz_model *m);
-void mayaz_gpu_close(mayaz_gpu *G);
-void mayaz_gpu_poison(mayaz_gpu *G);
 #endif

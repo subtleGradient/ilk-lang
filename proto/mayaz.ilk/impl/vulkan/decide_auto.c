@@ -1,6 +1,6 @@
 /* decide_auto: host code of the GPU tier. The contract (signature, law, evidence, cage) is in ../../spec.ilk. */
 #include "_prelude.h"
-#include "_runtime.h"
+#include "_gpu.h"
 #include "ilk.h"
 #include "ilk_vulkan.h"
 

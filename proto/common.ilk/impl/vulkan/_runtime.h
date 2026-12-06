@@ -5,12 +5,11 @@
    memory across PCIe) and unified memory run the same code. Each GPU handle has its own command buffer: separate
    handles may be used from separate threads, one call at a time per handle. No call aborts, except a checker
    buffer that cannot be allocated: failures return NULL or nonzero. */
-#ifndef MAYAZ_VULKAN_RUNTIME_H
-#define MAYAZ_VULKAN_RUNTIME_H
+#ifndef ILK_VULKAN_RUNTIME_H
+#define ILK_VULKAN_RUNTIME_H
 #include <stddef.h>
 #include <stdint.h>
 #include <vulkan/vulkan.h>
-#include "_prelude.h"
 
 typedef struct { VkBuffer buf; VkDeviceMemory mem; unsigned char *host; uint64_t addr; size_t size; } vulkan_buf;
 typedef struct vulkan_ctx vulkan_ctx;
@@ -45,11 +44,4 @@ void vulkan_dispatch(vulkan_cmd *k, int pipe, const void *pc, uint32_t size, uin
 void vulkan_barrier(vulkan_cmd *k);      /* every earlier dispatch and copy before every later one */
 int vulkan_submit_wait(vulkan_cmd *k);   /* 0, or nonzero if recording, a pipeline or the GPU failed */
 
-/* the model on the GPU: the packed weights copied once into device memory, a device arena, and host staging for
-   each decision's inputs and logits */
-typedef struct mayaz_gpu { vulkan_ctx *g; vulkan_cmd *k; vulkan_buf w, a, io; const float *host_w; size_t a_floats; } mayaz_gpu;
-#define VULKAN_IO 8192                    /* floats at the arena's end (and in io): ids, pos, seg, os, oe, z */
-mayaz_gpu *mayaz_gpu_open(mayaz_model *m);
-void mayaz_gpu_close(mayaz_gpu *G);
-void mayaz_gpu_poison(mayaz_gpu *G);
 #endif

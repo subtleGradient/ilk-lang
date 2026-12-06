@@ -1,5 +1,8 @@
 # c99: the base tier
 
+**Shared code.** `gemm`, `softmax`, `colscale`, `expneg` and `gelu` live in `../../../common.ilk/impl/c99/` (imported with `@uses`,
+2026-12-06); this folder holds Mayaz's own columns.
+
 Portable C, and complete: every column in `../../spec.ilk` has a file here, except a device tier's host code
 (`decide_agx` and `decide_auto` live in `../agx/`). Every other tier overrides this one column by column, and any
 column without an override, or whose override hasn't passed, runs from here.

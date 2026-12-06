@@ -9,6 +9,7 @@ from __future__ import annotations
 import contextlib
 import io
 import json
+import shutil
 import sys
 import tempfile
 import unittest
@@ -351,6 +352,160 @@ class FeatureTiers(unittest.TestCase):
         self.assertEqual(sorted(prog.col("leaf").impls), ["broken1", "c99", "crash1", "has1", "lacks1", "zz9"])
         ilk.TARGET = ["crash1"]
         self.assertEqual(ilk.cpu_chain(prog), ["crash1", "c99"])
+
+
+COMMON = Path(__file__).resolve().parent.parent / "proto" / "common.ilk"   # the shared package the fixture uses
+
+# The throwaway consumer (task-ilk-share-extract): one column, a scaled matrix product composed from common.ilk's
+# gemm, with nothing from Mayaz. Its c99 cell calls ilk_gemm, which binds to the best tier of the shared gemm here.
+SCALED_SPEC = """\
+@generator   test fixture (throwaway consumer of common.ilk)
+@uses        common.ilk gemm
+
+== s
+-- col scaled_gemm : out C[J, ldc] · in P[K, ldp] · in Q[K, ldq] · in a[1] · int I · int J · int K · int ldc · int ldp · int ldq
+\\in     a scaled matrix product of row-major P and Q, through the shared gemm
+\\law    C[:J, :I] = a[0] * (Q[:K, :J].T @ P[:K, :I])
+\\ev     rand 12: I ∈ {16, 32, 48, 96}; J ∈ {16, 32, 64}; K ∈ {1, 7, 64}; ldc = ceil32(I) + 32; ldp = ceil32(I) + 32; ldq = ceil32(J) + 32 · tol abs 2e-4, rel 2e-5
+\\cap    calls the bound gemm only · no syscalls, no allocation
+
+-- col gemm
+\\ev     rand 4: I ∈ {16, 32}; J ∈ {16, 32}; K ∈ {3}; ldc = 64; ldz = 64; ldp = 64; ldq = 64; pb = 32; qb = 32; np = (ceil32(I) // 32 - 1) * pb + (K - 1) * ldp + 32; nq = (ceil32(J) // 32 - 1) * qb + (K - 1) * ldq + 32; Z0 ∈ {null, rand} · tol abs 2e-4, rel 2e-5
+"""
+SCALED_C99 = """\
+#include "ilk.h"
+void ilk_scaled_gemm__c99(float *C, const float *P, const float *Q, const float *a, long I, long J, long K, long ldc,
+                          long ldp, long ldq)
+{
+  ilk_gemm(C, 0, P, Q, I, J, K, ldc, ldc, ldp, ldq, 32, 32);
+  for (long j = 0; j < J; j++) for (long i = 0; i < I; i++) C[j * ldc + i] *= a[0];
+}
+"""
+
+
+class Consumer:
+    """scaled.ilk beside a link to the real proto/common.ilk, in a temporary root."""
+
+    def __init__(self, spec=SCALED_SPEC):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        (self.root / "common.ilk").symlink_to(COMMON)
+        self.path = self.root / "scaled.ilk"
+        (self.path / "impl" / "c99").mkdir(parents=True)
+        (self.path / "spec.ilk").write_text(spec)
+        (self.path / "impl" / "c99" / "scaled_gemm.c").write_text(SCALED_C99)
+
+    def prog(self):
+        p = ilk.parse(self.path)
+        self.errors = ilk.align(p)
+        return p
+
+
+@unittest.skipUnless(COMMON.is_dir(), "needs proto/common.ilk")
+class Sharing(unittest.TestCase):
+    """@uses: imported columns, their cells and tiers, tightening, and the errors (UNRATIFIED design,
+    proto/notes/ilk-sharing-design.md)."""
+
+    def setUp(self):
+        self.pkg = Consumer()
+        self.addCleanup(self.pkg.tmp.cleanup)
+
+    def test_imported_column_brings_contract_cells_and_tiers(self):
+        prog = self.pkg.prog()
+        self.assertEqual(self.pkg.errors, [])
+        gemm = prog.col("gemm")
+        self.assertEqual([c.name for c in prog.columns], ["gemm", "scaled_gemm"])
+        self.assertEqual(gemm.home, COMMON.resolve(), "its law is common.ilk's")
+        self.assertEqual(gemm.pkg, "scaled", "its evidence is the consumer's")
+        self.assertTrue(ilk.lkey(gemm, "c99").startswith("scaled:gemm/c99@"))
+        self.assertEqual(gemm.impl("c99").files[0], COMMON.resolve() / "impl" / "c99" / "gemm.c")
+        self.assertIn("aarch64_amx", prog.tiers, "a tier only the shared package has")
+        self.assertEqual(prog.tiers["aarch64_amx"].kind, "cpu")
+        self.assertIsNone(prog.col("scaled_gemm").impl("aarch64_amx"), "falls back along the chain to c99")
+        self.assertEqual(ilk.rel(prog, gemm.impl("c99").files[0]), "../common.ilk/impl/c99/gemm.c")
+        self.assertEqual(len(ilk.parse_ev(gemm.cell("ev"))), 3, "two shared lines and the consumer's added one")
+
+    def test_override_and_identity(self):
+        before = ilk.cell_hash(self.pkg.prog(), self.pkg.prog().col("gemm"), "c99")
+        (self.pkg.path / "impl" / "zz8").mkdir()
+        (self.pkg.path / "impl" / "zz8" / "gemm.c").write_text("/* an override in a tier of its own */\n")
+        prog = self.pkg.prog()
+        self.assertEqual(self.pkg.errors, [])
+        self.assertEqual(prog.col("gemm").impl("zz8").files[0].parent, self.pkg.path / "impl" / "zz8")
+        self.assertEqual(ilk.cell_hash(prog, prog.col("gemm"), "c99"), before, "the override is another tier's")
+        units = {f.name for f in ilk.unit_sources(prog)}
+        self.assertTrue({"spec.ilk", "gemm.c", "_common.h"} <= units, "the shared spec and files are in the unit")
+
+    def errors_for(self, spec):
+        (self.pkg.path / "spec.ilk").write_text(spec)
+        self.pkg.prog()
+        return " | ".join(self.pkg.errors)
+
+    def test_tightening_cannot_loosen(self):
+        self.assertIn("may only add", self.errors_for(SCALED_SPEC + "\\law    C = 0\n"))
+        self.assertIn("is not imported", self.errors_for(SCALED_SPEC.replace("@uses        common.ilk gemm\n", "")))
+        self.assertIn("has no column nope", self.errors_for(SCALED_SPEC.replace("ilk gemm", "ilk gemm nope")))
+        self.assertIn("both imported", self.errors_for(SCALED_SPEC.replace("-- col gemm\n", "-- col gemm : int n\n\\in     x\n")))
+        self.assertIn("no package", self.errors_for(SCALED_SPEC.replace("common.ilk gemm", "absent.ilk gemm")))
+
+
+def _numpy():
+    try:
+        import numpy  # noqa: F401
+        return True
+    except ImportError:
+        return False
+
+
+@unittest.skipUnless(COMMON.is_dir() and shutil.which("gcc") and _numpy(), "needs proto/common.ilk, gcc and NumPy")
+class ConsumerCheck(unittest.TestCase):
+    """The throwaway consumer passes `ilk check` here: its own c99 cell, and common.ilk's gemm on every tier this host
+    uses (CPU chain and device tiers), checked in the consumer's build and recorded under the consumer's name."""
+
+    def test_check_passes_and_binds_across_tiers(self):
+        pkg = Consumer()
+        self.addCleanup(pkg.tmp.cleanup)
+        prog = pkg.prog()
+        self.assertEqual(pkg.errors, [])
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            rc = ilk.cmd_check(prog)
+        self.assertEqual(rc, 0, out.getvalue())
+        led = ilk.load_ledger(prog)
+        tiers = ilk.checked_tiers(prog)
+        for c, t in [("scaled_gemm", "c99")] + [("gemm", t) for t in tiers if prog.col("gemm").impl(t)]:
+            self.assertEqual(led["cells"][ilk.lkey(prog.col(c), t)]["status"], "pass", (c, t))
+        bind = ilk.binding(prog, led)
+        self.assertEqual(bind["scaled_gemm"], "c99", "no faster tier has it: c99")
+        self.assertEqual(bind["gemm"], next(t for t in ilk.cpu_chain(prog) if prog.col("gemm").impl(t)))
+        self.assertEqual(set(led["packages"]), {"scaled"})
+
+
+@unittest.skipUnless(shutil.which("gcc") and not ilk.DARWIN, "needs gcc (ELF)")
+class TwoPackagesOneProcess(unittest.TestCase):
+    """Two packages both export ilk_f; each library's own call to ilk_f must reach its own cell even when the other
+    was loaded first with global scope (ELF: -Bsymbolic)."""
+
+    def test_each_library_binds_its_own_cells(self):
+        import ctypes
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        libs = []
+        for name, k in (("a", 1), ("b", 2)):
+            path = Path(tmp.name) / f"{name}.ilk"
+            (path / "impl" / "c99").mkdir(parents=True)
+            (path / "spec.ilk").write_text("== s\n-- col f : -> long\n\\in     k\n\\law    ret = 0\n\\ev     rand 1: · tol abs 0\n"
+                                           "\\cap    leaf\n\n-- col g : -> long\n\\in     f\n\\law    ret = 0\n"
+                                           "\\ev     rand 1: · tol abs 0\n\\cap    leaf\n")
+            (path / "impl" / "c99" / "f.c").write_text(f'#include "ilk.h"\nlong ilk_f__c99(void) {{ return {k}; }}\n')
+            (path / "impl" / "c99" / "g.c").write_text('#include "ilk.h"\nlong ilk_g__c99(void) { return ilk_f(); }\n')
+            prog = ilk.parse(path)
+            with mock.patch.object(ilk, "TARGET", ["c99"]), mock.patch.object(ilk, "device_tiers", return_value=[]):
+                libs.append(ilk.write_build(prog, {"f": "c99", "g": "c99"}, Path(tmp.name) / "build" / name)["cpu"])
+        a = ctypes.CDLL(str(libs[0]), mode=ctypes.RTLD_GLOBAL)
+        b = ctypes.CDLL(str(libs[1]))
+        self.assertEqual(a.ilk_g(), 1)
+        self.assertEqual(b.ilk_g(), 2, "b's ilk_g called a's ilk_f: the libraries interpose")
 
 
 if __name__ == "__main__":
