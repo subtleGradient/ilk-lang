@@ -156,7 +156,7 @@ def run(prog, legacy: Path, scratch: Path):
     want = ilk.migrate_folder(prog, old, set())["engine"]
     check(set(rows) == set(want) and all(rows[e]["tier"] == r["tier"] and rows[e]["lib"] == r["lib"] for e, r in want.items()),
           "legacy: the runner reads PLATFORM: the engines and tiers of its binding", f"{rows} vs {want}")
-    rc, out, err = py(f"print(' '.join(f'{{e}}={{mz.route(mz.Path({str(old)!r}), e).tier}}' for e in mz.engines(mz.Path({str(old)!r}))))", env)
+    rc, out, err = py(f"d = mz.Path({str(old)!r}); print(' '.join(e + '=' + mz.route(d, e).tier for e in mz.engines(d)))", env)
     check(rc == 0 and out.split() == [f"{e}={r['tier']}" for e, r in want.items()], "legacy: mayaz_ctypes reads PLATFORM", out + err)
     probe = scratch / "probe-legacy"
     shutil.copytree(legacy, probe)

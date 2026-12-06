@@ -7,44 +7,66 @@
     machine's identity: the device tree's compatible strings with the vendor dropped (`t8103`; on macOS, the
     `arm-io` node read through `ioreg`: `t8132`), on x86-64 the psABI levels the CPU meets (`x86_64_v3`, from the
     flags in `/proc/cpuinfo`), and the machine (`uname -m`).
-  - **Order:** the most specific match goes first.
+  - **Order:** the most specific match goes first; among equals, the one that routes more engines.
   - **Self-test:** the pick must pass `bench selftest`, one golden decision against onnxruntime. The verdict is cached
     per kernel. An M1 whose kernel lacks AMX therefore falls back to the portable folder instead of crashing.
-  - **GPU and NPU:** the folder's GPU tier is offered (as `MAYAZ_GPU`) only if `bench selftest gpu` also passes, and
-    its NPU tier (as `MAYAZ_NPU`) only if `bench selftest npu` passes at the NPU's fp16 tolerance. Each runs in a child
-    process, so even a driver that aborts can't take the runner down. Which tier serves an engine is
-    `bench route gpu|npu`: the one device library that exports that engine's driver, whatever the order of `devices=`.
-  - **Overrides:** `MAYAZ_PLATFORM=<folder>` forces a folder; `bin/mayaz platforms` shows every verdict.
-- **A folder is named `<os>-<arch>`, then the CPU tiers it binds:**
-  - `linux-aarch64-t8103`: the M1 tier (NEON and AMX) over c99, and the agx GPU library (Asahi Vulkan)
-  - `linux-aarch64`: the portable c99 build for any aarch64 Linux (`ilk build --target c99`), and the agx library
-  - `darwin-arm64-t8132`: the M4 tier (NEON and AMX) over c99 on macOS, the metal GPU library, and the ane library
-    (the encoder on the Neural Engine through Core ML)
-  - `darwin-arm64`: the portable c99 build for any Apple silicon Mac, and the metal library
-  - `linux-x86_64-x86_64_v3`: the x86-64-v3 tier (AVX2 and FMA) over c99, and the vulkan GPU library (any Vulkan
-    1.2 GPU; checked on a GTX 1080)
-  - `linux-x86_64`: the portable c99 build for any x86-64 Linux, and the vulkan library
+  - **Engines:** every other engine the manifest routes (`gpu`, `auto`, `npu`, …) is offered to the demos (in
+    `MAYAZ_ENGINES`) only if its library is in the folder and the self-test that admits it passes, on the tier its
+    route names (`bench selftest gpu` admits `gpu` and `auto`, which share the GPU handle; `bench selftest npu`, at the
+    NPU's fp16 tolerance, admits `npu`). Each runs in a child process, so even a driver that aborts can't take the
+    runner down. `bin/mayaz routes` shows each engine's tier, library, driver and verdict.
+  - **Overrides:** `MAYAZ_PLATFORM=<folder>` forces a folder. Its platform id works too (`linux-aarch64-t8103`, the
+    folder's name before the manifest), so old values keep working. `bin/mayaz platforms` shows every verdict.
+- **A folder is named `<os>-<arch>-<CPU build>`:** `macos` for Darwin, then each CPU tier's label from the first line
+  of its README (`# t8103: the Apple M1 tier` gives `apple-m1`), or `generic` for the portable c99 build. Its platform
+  id stays `<os>-<arch>` plus the CPU tiers. Driver evidence in `ledger.json`, `ilk merge` and `MAYAZ_PLATFORM` all
+  key on that id, so renaming a folder never moves evidence.
+
+  | folder | platform id | what it holds |
+  |---|---|---|
+  | `linux-aarch64-apple-m1` | `linux-aarch64-t8103` | the M1 tier (NEON and AMX) over c99, and the agx GPU library (Asahi Vulkan) |
+  | `linux-aarch64-generic` | `linux-aarch64` | the portable c99 build for any aarch64 Linux (`ilk build --target c99`), and the agx library |
+  | `macos-arm64-apple-m4` | `darwin-arm64-t8132` | the M4 tier (NEON and AMX) over c99, the metal GPU library, and the ane library (the encoder on the Neural Engine through Core ML) |
+  | `macos-arm64-generic` | `darwin-arm64` | the portable c99 build for any Apple silicon Mac, and the metal library |
+  | `linux-x86_64-x86-64-v3` | `linux-x86_64-x86_64_v3` | the x86-64-v3 tier (AVX2 and FMA) over c99, and the vulkan GPU library (any Vulkan 1.2 GPU; checked on a GTX 1080) |
+  | `linux-x86_64-generic` | `linux-x86_64` | the portable c99 build for any x86-64 Linux, and the vulkan library |
+
+  Folders published before `platform.toml` still carry their platform id as their name and hold a `PLATFORM` file.
+  The runner and `mayaz_ctypes.py` still read those. Each such folder keeps its own `bench`, which reads `PLATFORM`; a `bench` built from today's `bench.c` refuses a folder without a manifest. `ilk/ilk.py migrate mayaz.ilk`
+  adds the manifest and renames the folder without touching a binary (`--dry-run` shows the plan). `ilk build`
+  publishes the new layout and removes the old folder that had the same id.
 - **A folder holds:**
-  - `libmayaz.so` (`.dylib` on macOS)
-  - `libmayaz_<gpu tier>.so` or `.dylib`: the GPU tier the drivers are bound to, loaded only by the GPU engines; it
-    links `libmayaz`. Where two tiers run on one GPU (agx and vulkan on the M1), the first in name order that passed
-    holds the binding, and only its library ships.
-  - `libmayaz_ane.dylib` (macOS with a Neural Engine): the NPU engine, `decide_npu`. It carries the encoder's Core ML
-    graph without weights; `mayaz_npu_open` writes them from the weights file and compiles the graph once into
-    `~/Library/Caches/mayaz-ane/`.
+  - `libmayaz.so` (`.dylib` on macOS): the CPU engine, and the model handle every engine uses
+  - `libmayaz_<tier>.<gpu|npu>.so` or `.dylib`: a device tier's library, named for its tier and the kind of engine
+    it serves (`libmayaz_agx.gpu.so`, `libmayaz_metal.gpu.dylib`, `libmayaz_ane.npu.dylib`). It links `libmayaz` and
+    is loaded only by its engines. Where two tiers can drive one GPU (agx and vulkan on the M1), the first in name
+    order that passed holds the binding, and only its library ships.
   - `bench`, built from `demo/bench.c`
-  - `PLATFORM`: the first block is what the runner reads (`os`, `arch`, `host`, `devices`, the oldest `glibc` it
-    needs, or on macOS the oldest `macos`). Then where it came from: the unit hash its driver evidence pins, the
-    binding, the toolchain, and the sha256 of every file.
+  - `platform.toml`, the manifest: TOML that `tomllib` reads, in a subset the runner's awk and `bench.c` also read
+    (`[table]` headers, then one-line `key = value`s):
+    - `[host]`: `os`, `arch`, `names` (the CPU tiers a host's identity must include), and the oldest `glibc` or
+      `macos` the binaries need
+    - `[engine.<name>]`: the route. It names the library and the driver symbol, the tier bound behind the driver,
+      the handle kind and its open, close and poison calls, the engine whose self-test admits this one, and the golden
+      tolerance. `ilk build` derives these from the binding and the spec's driver signatures (`decide_<engine>`; a
+      handle parameter's name sets its kind), never from tier names or their order. It also checks that each symbol
+      is defined in the library named, not just reachable through it.
+    - `[provenance]`: the unit hash its driver evidence pins, the binding, the toolchain, when it was built
+    - `[sha256]`: every file
+- **Routing has one reader per language.** The `ROUTING RESOLVER` sections of `bin/mayaz` (sh), `demo/bench.c` (C)
+  and `../mayaz_ctypes.py` (Python) are the only code that reads a manifest or names a library, a device driver or a
+  handle call. Every `ilk` command lints for it, and `ilk/routing_test.py mayaz.ilk` checks every engine through
+  every reader on this host's published folders. It also runs the wrong routes, which must refuse: a dummy tier
+  that sorts first, a missing library, an unknown engine, and a handle passed across engines.
 
 **To add a platform:** check and publish on that machine, then bring its folder and its evidence home:
 ```sh
 ilk/ilk.py check mayaz.ilk && ilk/ilk.py build mayaz.ilk     # there; or with --target T
-ilk/ilk.py merge mayaz.ilk /path/to/its/ledger.json           # here, after copying bin/<platform>/ back
+ilk/ilk.py merge mayaz.ilk /path/to/its/ledger.json           # here, after copying bin/<folder>/ back
 ```
 Each platform's records are keyed by its os and arch, so `merge` takes the other machine's records for its own
 platforms and never touches this machine's. That is how `darwin-arm64` evidence (checked on an M4 mini) and
 `linux-x86_64` evidence (checked on tosh, an i7-7700K with a GTX 1080) sit beside `linux-aarch64` evidence, checked
 on an M1 Air.
-A build is only as portable as its flags and its C library. The flags carry no `-march`, and `PLATFORM` names the
+A build is only as portable as its flags and its C library. The flags carry no `-march`, and the manifest names the
 oldest glibc the binaries need.
