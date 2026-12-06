@@ -1,0 +1,3 @@
+{"event": "setup", "host": "cake", "freeze": "e5d6a6b480be7b50124f5c67224de1f20d594a2d54ad017277c500ce1343152a", "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O", "controller": "3.14.10 (main, Oct 25 2026, 17:12:00) [Clang 21.1.8 ]", "python": "/nix/store/i5rmk5565kny01vrhrykdzm68j5pgbyz-python3-3.14.10-env/bin/python3.14", "python_sha256": "6b3a7a576936843d1db0dffcdde195e2a5ec06217ef9ac0a1de789e7801c0f6d", "setup_s": 0.010336958992411382}
+{"event": "launch", "stage": "denials", "elapsed_s": 0.0074393340037204325, "exit": -6, "timeout": false, "stdout": "", "stderr": "", "child_highwater_bytes": 4374528}
+{"event": "failure", "reason": "ValueError('denial probe')"}
