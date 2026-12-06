@@ -104,13 +104,15 @@ def _model(lib, symbol, weights, threads=None):
 
 
 def _threads_n(line):
-    m = re.search(r"threads\s*=\s*(\d+)\s+and", line)
-    return int(m.group(1)) if m else 4
+    """the second handle's count: `threads = auto` is 0 (the library's own choice), else the number"""
+    m = re.search(r"threads\s*=\s*(auto|\d+)\s+and", line)
+    return 0 if not m or m.group(1) == "auto" else int(m.group(1))
 
 
 def _golden_threads(lib, symbol, weights, ev, np):
-    """golden-threads: the named items on a handle with threads = 1, then on one with threads = N (the arena NaN
-    before every call or step); every output must have the same bits. One handle at a time (memory)."""
+    """golden-threads: the named items on a handle with threads = 1, then on one with threads = N (auto: what the
+    library chooses here, or 4 where that is 1, so threads still run), the arena NaN before every call or step;
+    every output must have the same bits. One handle at a time (memory)."""
     kind, line = ev["kind"].split()[0], ev["line"]
     n = _threads_n(line)
     col = "generate" if "generate" in symbol else "denoise"
@@ -119,8 +121,12 @@ def _golden_threads(lib, symbol, weights, ev, np):
     def run(threads, poison):
         _, m = _model(lib, symbol, weights, threads)
         try:
-            if m.threads != threads:
+            if threads and m.threads != threads:
                 raise RuntimeError(f"the library opened {m.threads} threads, not {threads} (no dllm_open_threads?)")
+            if not threads and m.threads < 2:
+                m.close()
+                _, m = _model(lib, symbol, weights, 4)
+            used.append(m.threads)
             out = []
             for it in items:
                 if col == "denoise":
@@ -140,7 +146,9 @@ def _golden_threads(lib, symbol, weights, ev, np):
         finally:
             m.close()
 
+    used = []
     one, many = run(1, False), run(n, True)
+    n = used[-1]
     fails = [f"{it['id']}: threads = {n} differs from threads = 1 in {('top conf zl lse' if col == 'denoise' else 'x at').split()[k]}"
              for it, a, b in zip(items, one, many) for k in range(len(a)) if not np.array_equal(a[k], b[k])]
     print(f"     {kind}: {len(items)} {'rows' if col == 'denoise' else 'generations'} · threads 1 vs {n} (poisoned) · "

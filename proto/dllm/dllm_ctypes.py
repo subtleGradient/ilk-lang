@@ -1,7 +1,7 @@
 """ctypes binding for libdllm (dllm.ilk's C library): the model handle and the two drivers. NumPy only.
 
-    m = Model("path/to/libdllm.so", weights_f32)            # dllm_open_threads(weights, default_threads())
-    m = Model(lib, weights_f32, threads=1)                   # no worker threads (dllm_open's cage)
+    m = Model("path/to/libdllm.so", weights_f32)            # dllm_open_threads(weights, default_threads()): auto
+    m = Model(lib, weights_f32, threads=1)                   # no worker threads (bit-identical results)
     top, conf, zl, lse = m.denoise(ids, lo, hi)              # ilk_denoise (or the symbol given)
     x, at = m.generate(prompt_ids, max_new=128, steps=128, block=64)   # ilk_generate, whole or s0..s1
     m.close()
@@ -23,10 +23,11 @@ _L = ctypes.c_long
 
 
 def default_threads() -> int:
-    """The thread count a caller passes when it has no opinion: $DLLM_THREADS, else min(4, cores). The library
-    itself reads no environment (dllm_open_threads takes the count explicitly)."""
+    """The thread count a caller passes when it has no opinion: $DLLM_THREADS (a host-level override), else 0, which
+    the library resolves to its fastest count (the physical cores of the fastest class). The library itself reads no
+    environment: dllm_open_threads takes the count explicitly."""
     e = os.environ.get("DLLM_THREADS", "").strip()
-    return max(1, int(e)) if e else max(1, min(4, os.cpu_count() or 1))
+    return max(0, int(e)) if e else 0
 
 
 def _p(a, t):
@@ -48,6 +49,8 @@ class Model:
             L.dllm_open_threads.restype = ctypes.c_void_p
             L.dllm_open_threads.argtypes = [ctypes.c_char_p, ctypes.c_int]
             self.h = L.dllm_open_threads(str(weights).encode(), self.threads)
+            if self.h:
+                self.threads = self.info("threads")      # what auto (0) resolved to
         else:                                   # a library published before dllm_open_threads: one thread
             self.threads = 1
             self.h = L.dllm_open(str(weights).encode())

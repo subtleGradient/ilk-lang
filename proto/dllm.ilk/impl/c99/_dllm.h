@@ -2,14 +2,16 @@
    file, link libdllm, and never call ilk_* columns directly: these calls stay the same while columns evolve.
 
    Threading: one call at a time per handle; separate handles share nothing (each holds its weights, arena and
-   workers). dllm_open never starts a thread. dllm_open_threads(path, n) with n > 1 starts n - 1 worker threads
-   that share each denoise and generate step; the results have the same bits as n = 1. Idle workers sleep between
-   calls and spin during one. The library reads no environment variable: the caller chooses n (runners and
-   bindings default to min(4, cores), DLLM_THREADS overriding). UNRATIFIED, 2026-12-06.
+   workers). dllm_open_threads(path, n) with n > 1 starts n - 1 worker threads that share each denoise and
+   generate step; the results have the same bits as n = 1. n ≤ 0 is auto, the fastest count measured: the physical
+   cores of the fastest class (M1: its 4 performance cores; i7-7700K: 4 cores, not 8 hyperthreads). dllm_open is
+   auto: the intent holder, 2026-12-06: "should default to max threads to be fast by default". n = 1 starts no
+   thread. Idle workers sleep between calls and spin during one. The library reads no environment variable:
+   runners and bindings pass auto, or $DLLM_THREADS.
    Allocation: dllm_open allocates everything (weights packed into panels, ~1.8 GB for Qwen3-0.6B, plus the
    embedding mapped read-only from the file, plus an arena sized for rows up to DLLM_MAX_LEN tokens and the thread
    count). No other call allocates or starts a thread. With n = 1 no call makes a syscall; with n > 1 denoise's only
-   syscalls wake and park its workers. */
+   syscalls wake and park its workers. dllm_info(m, "threads") is the count the handle uses. */
 #ifndef DLLM_H
 #define DLLM_H
 #include <stdint.h>
@@ -24,14 +26,14 @@ typedef struct dllm_model dllm_model;
 /* weights_f32: the packed fp32 weights (proto/dllm/ref/spec.py --export); its index weights.toml must sit beside
    it (same name, .toml). NULL on failure (missing file, index mismatch, out of memory). */
 dllm_model *dllm_open(const char *weights_f32);
-/* the same, with `threads` threads per step (the caller included; 1 is dllm_open; clamped to 1 .. 16) */
+/* the same, with `threads` threads per step (the caller included; ≤ 0 is auto, as dllm_open; at most 16) */
 dllm_model *dllm_open_threads(const char *weights_f32, int threads);
 void dllm_close(dllm_model *m);
 /* evidence hook: fill the arena with NaN, so a call that reads a value it did not write cannot pass */
 void dllm_poison(dllm_model *m);
 
 /* the model's sizes and special ids, by name: "d" "layers" "heads" "kv_heads" "head_dim" "ff" "vocab" "mask_id"
-   "eos_id" "pad_id" "max_len". -1 for an unknown key. */
+   "eos_id" "pad_id" "max_len" "threads". -1 for an unknown key. */
 long dllm_info(const dllm_model *m, const char *key);
 
 /* One denoising step over ids[0..L) (masks are dllm_info(m, "mask_id")). For each position p in [lo, hi):

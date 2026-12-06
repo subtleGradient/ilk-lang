@@ -7,8 +7,9 @@
 # sharing mechanism is UNRATIFIED (2026-12-06, proto/notes/ilk-sharing-design.md).
 # The package's own data lives in proto/dllm/ (oracle, golden data, path resolver, binding), reached only through
 # hooks.py. Tier markers fill an 8-character field. Continuation lines start with 8 spaces.
-# EVERYTHING BELOW IS DRAFTED AND UNRATIFIED (2026-12-06, the dllm-c99 lane, while the intent holder slept). \in has
-# no quoted words of the intent holder's yet; \law was drafted from proto/dllm/ref/spec.py (the float64 oracle).
+# EVERYTHING BELOW IS DRAFTED AND UNRATIFIED (2026-12-06, the dllm-c99 lane, while the intent holder slept), except
+# the threads decision (the intent holder's words in the primitive sentence's \in). No other \in has quoted words
+# of the intent holder's yet; \law was drafted from proto/dllm/ref/spec.py (the float64 oracle).
 # \bud: drafted from the c99 tier on gold (M1 Air, one core, warm, via ctypes; 2026-12-06): one step 6.3 s at
 # L = 128 and 36.7 s at L = 512, each with 64 masked positions. A faster bound tier should tighten them.
 
@@ -119,8 +120,11 @@
 
 == primitive
 \in     One C call from a row of token ids (with masks) to each masked position's choice, and one call that
-        generates by repeating it; no allocation, no text. A handle opened with more than one thread shares each
-        step with its workers, with the same bits as one thread (threads: UNRATIFIED, 2026-12-06)
+        generates by repeating it; no allocation, no text. Threads, in the intent holder's words (2026-12-06):
+        "should default to max threads to be fast by default". A handle shares each step with its workers, with
+        the same bits as one thread. (The drafted "no threads" was carried over from mayaz.ilk's primitive \in
+        line; dllm's task asked only for no syscalls, no allocation, one call per handle. AGENTS.md, "When
+        references disagree": the user's decision wins, noted here.)
 
 -- col denoise : ptr m · in i32 ids[L] · out i32 top[hi - lo] · out conf[hi - lo] · opt out zl[hi - lo] · opt out lse[hi - lo] · int L · int lo · int hi · int bs -> long
 \in     one denoising step: the whole bidirectional encoder over the row, then the vocabulary head at the
@@ -132,18 +136,20 @@
         oracle's top-1, except where the oracle's top-1 and top-2 logits are within tol and top is its top-2
 \ev     golden 8: rows.jsonl, L 32 to 1024, 1 to 64 masks (tail, middle, scattered) · tol abs 1e-3, rel 0
         golden-poisoned 8: the same rows, with the whole arena set to NaN before every call · tol abs 1e-3, rel 0
-        golden-threads 8: the same rows on a handle opened with threads = 1, then on one opened with threads = 4 and the arena NaN before every call; top, conf, zl, lse bit-identical · tol abs 0, rel 0
+        golden-threads 8: the same rows on a handle opened with threads = 1, then on one opened with threads = auto and the arena NaN before every call (4 where auto is 1); top, conf, zl, lse bit-identical · tol abs 0, rel 0
         pairs 12: every ordered pair of the rows with L ≤ 128 on one handle (the second checked) · tol abs 1e-3, rel 0
 \bud    golden L128 ≤ 8000 ms · golden L512 ≤ 46000 ms
 \cap    calls the bound cells only · uses the arena made by dllm_open (sized for L ≤ 1024) · no allocation · one
         call at a time per handle; separate handles share nothing · reads no arena value it did not write in the
         same call (golden-poisoned, pairs) · returns -1 for bad sizes, -2 for an id out of range
-        threads (UNRATIFIED, 2026-12-06; decided by golf scoring): the one exception to this cage. A handle from
-        dllm_open, or dllm_open_threads(path, 1), has no workers, and then a call starts no thread and makes no
-        syscall. Only a handle opened with dllm_open_threads(path, n > 1) has n - 1 workers (started at open; the
-        library reads no environment, the caller chooses n); its calls run the cells on them, and their only
-        syscalls are waking them at entry and letting them sleep at exit (a mutex and a condition variable);
-        between, idle workers spin. Results must be bit-identical to threads = 1 (golden-threads). Each stage is
+        threads (the intent holder's decision, 2026-12-06; see the sentence's \in): a handle opened with n
+        threads has n - 1 workers, started at open. dllm_open and dllm_open_threads(path, n ≤ 0) choose auto,
+        the fastest count measured: the physical cores of the fastest class (gold M1: its 4 performance cores,
+        L128 step 239 ms against 421 at 1 thread and 443 at 8; tosh i7-7700K: 4 cores, 3213 ms against 4471 at 8
+        hyperthreads). The library reads no environment variable; DLLM_THREADS is a runner-level override. With
+        n = 1 a call starts no thread and makes no syscall; with n > 1 its only syscalls wake the workers at
+        entry and let them sleep at exit (a mutex and a condition variable); between, idle workers spin. Results
+        must be bit-identical to threads = 1 (golden-threads). Each stage is
         cut into tasks by the sizes alone (gemm by 128 output features, attention by head, column-wise cells by 32
         columns, the head by 8 vocabulary slices merged in order), so the result has the same bits for any
         thread count; a worker's own scratch (attention scores) is its slice of the arena
@@ -160,7 +166,7 @@
         trace is then replayed through that step and every later token must match, up to the \ev line's count
 \ev     golden 8: generations.jsonl, 128 new tokens, steps 128, block 64, exact tokens; near-tie rule: conf_margin < 1e-4, logit_margin < 1e-3, at most 2 replays · tol abs 0, rel 0
         golden-poisoned 1: prose-short (the oracle's closest tie), run step by step with the arena NaN before every step; near-tie rule: conf_margin < 1e-4, logit_margin < 1e-3, at most 2 replays · tol abs 0, rel 0
-        golden-threads 2: prose-short, chat-math, generated on a handle opened with threads = 1, then on one opened with threads = 4 and the arena NaN before every step; x and at bit-identical · tol abs 0, rel 0
+        golden-threads 2: prose-short, chat-math, generated on a handle opened with threads = 1, then on one opened with threads = auto and the arena NaN before every step (4 where auto is 1); x and at bit-identical · tol abs 0, rel 0
 \bud    golden gen128:prose-short ×3 ≤ 600000 ms · golden gen256:chat-dfs ×3 ≤ 3600000 ms
 \cap    calls ilk_denoise only (whose threads are the handle's: see denoise) · its own state lives in the handle's arena after denoise's · no
         allocation · one call at a time per handle · returns -1 for a schedule the README rejects ((L - P) % bs,

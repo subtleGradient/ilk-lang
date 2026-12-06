@@ -74,7 +74,7 @@ void dllm_close(dllm_model *m) {
   free(m->packed); free(m->ws); free(m->rope_cos); free(m);
 }
 
-dllm_model *dllm_open(const char *path) { return dllm_open_threads(path, 1); }
+dllm_model *dllm_open(const char *path) { return dllm_open_threads(path, 0); }
 
 dllm_model *dllm_open_threads(const char *path, int threads) {
   char idx[4096];
@@ -191,9 +191,9 @@ void dllm_poison(dllm_model *m) { for (size_t i = 0; i < m->ws_floats; i++) m->w
 
 long dllm_info(const dllm_model *m, const char *key) {
   static const char *k[] = {"d", "layers", "heads", "kv_heads", "head_dim", "ff", "vocab", "mask_id", "eos_id",
-                            "pad_id", "max_len"};
+                            "pad_id", "max_len", "threads"};
   const long v[] = {m->d, m->layers, m->heads, m->kv_heads, m->head_dim, m->ff, m->vocab, m->mask_id, m->eos_id,
-                    m->pad_id, DLLM_MAXL};
+                    m->pad_id, DLLM_MAXL, m->pool.n};
   for (unsigned i = 0; i < sizeof k / sizeof *k; i++) if (!strcmp(key, k[i])) return v[i];
   return -1;
 }

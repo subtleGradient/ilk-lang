@@ -60,6 +60,7 @@ struct dllm_model {
 };
 
 int dllm_pool_start(dllm_model *m, int threads);
+int dllm_auto_threads(void);
 void dllm_pool_stop(dllm_model *m);
 void dllm_pool_active(dllm_model *m, int on);
 void dllm_par(dllm_model *m, long n, dllm_task_fn fn, void *ctx);

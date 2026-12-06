@@ -26,9 +26,12 @@ correct, not fast.
   gate|up gemm, swiglu, down gemm into the residual. Final rmsnorm, gather the masked columns, vocab_top1.
 - **`generate.c`** runs the README schedule over `ilk_denoise`, keeping its per-block top and confidence in the
   arena after denoise's.
-- **`_pool.c`** holds the handle's worker threads (UNRATIFIED, 2026-12-06; see `denoise`'s `\cap`).
-  `dllm_open_threads(path, n)` starts n - 1 workers; `dllm_open` is n = 1 (no threads, no syscalls per call). The
-  library reads no environment: runners and bindings pass min(4, cores), or `$DLLM_THREADS`.
+- **`_pool.c`** holds the handle's worker threads (the intent holder's decision, 2026-12-06: "should default to
+  max threads to be fast by default"; see `denoise`'s `\cap`). `dllm_open_threads(path, n)` starts n - 1
+  workers. n ≤ 0 and `dllm_open` mean auto, `dllm_auto_threads()`: the physical cores of the fastest class,
+  measured fastest on gold (the 4 P-cores; E-cores slow the lock-step stages) and on tosh (4 cores, not 8
+  hyperthreads). n = 1 starts none: no threads, no syscalls per call. The library reads no environment: runners
+  and bindings pass 0 (auto), or `$DLLM_THREADS`.
   `dllm_par(m, n, fn, ctx)` runs n tasks on them and the caller. Tasks are claimed from one counter that packs the dispatch number, so a late worker can
   only take tasks of the current dispatch. Workers spin during a denoise call and sleep on a condition variable
   between calls.

@@ -191,10 +191,11 @@ int main(int argc, char **argv) {
   resolve(engine, &r);
   const char *w = getenv("DLLM_WEIGHTS");
   if (!w || !*w) { fprintf(stderr, "bench: set DLLM_WEIGHTS to the packed weights.f32 (bin/dllm does)\n"); return 2; }
-  /* the runner chooses the thread count (the library reads no environment): $DLLM_THREADS, else min(4, cores) */
+  /* the runner chooses the thread count (the library reads no environment): $DLLM_THREADS, else 0 = the library's
+     auto (its fastest count) */
   const char *te = getenv("DLLM_THREADS");
-  long cores = sysconf(_SC_NPROCESSORS_ONLN), threads = te && *te ? strtol(te, NULL, 10) : (cores > 0 && cores < 4 ? cores : 4);
-  if (threads < 1) threads = 1;
+  long threads = te && *te ? strtol(te, NULL, 10) : 0;
+  if (threads < 0) threads = 0;
   double t0 = now();
   dllm_model *m = dllm_open_threads(w, (int)threads);
   if (!m) { fprintf(stderr, "bench: dllm_open_threads(%s, %ld) failed (weights.toml beside it?)\n", w, threads); return 2; }
