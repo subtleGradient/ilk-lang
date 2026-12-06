@@ -42,7 +42,7 @@ Run them through the runner, which picks this machine's pre-built binaries (`../
 ```sh
 bin/mayaz                      # the platform it picked, and these demos
 bin/mayaz decide               # text in, probability distribution out (a worked example; --help for your own)
-bin/mayaz golden [cpu|gpu|auto]
+bin/mayaz golden [cpu|gpu|auto|npu]
 ```
 
 Or run one directly (`demo/decide.py …`): a demo started without the runner hands itself to it first.
@@ -69,6 +69,8 @@ Or run one directly (`demo/decide.py …`): a demo started without the runner ha
 - **The environment the runner gives a demo:**
   - `MAYAZ_BIN`: the platform folder
   - `MAYAZ_GPU`: the platform's GPU tier if its self-test passes here (`agx`, `metal`, `vulkan`), else empty
+  - `MAYAZ_NPU`: the platform's NPU tier if its self-test passes here (`ane`), else empty. The `npu` engine is
+    opt-in: it computes in fp16, so its logits sit within about 1e-2 of the other engines'.
   - `MAYAZ_PKG`: this package
   - `MAYAZ_DATA`: the folder holding `weights.f32` and `items.bin`
 - **Demos are not evidence.** They consume the library, so they are outside the unit that driver evidence pins, and

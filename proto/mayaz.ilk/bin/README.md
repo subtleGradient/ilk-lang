@@ -10,13 +10,16 @@
   - **Order:** the most specific match goes first.
   - **Self-test:** the pick must pass `bench selftest`, one golden decision against onnxruntime. The verdict is cached
     per kernel. An M1 whose kernel lacks AMX therefore falls back to the portable folder instead of crashing.
-  - **GPU:** the folder's GPU tier is offered (as `MAYAZ_GPU`) only if `bench selftest gpu` also passes. It runs
-    in a child process, so even a driver that aborts can't take the runner down.
+  - **GPU and NPU:** the folder's GPU tier is offered (as `MAYAZ_GPU`) only if `bench selftest gpu` also passes, and
+    its NPU tier (as `MAYAZ_NPU`) only if `bench selftest npu` passes at the NPU's fp16 tolerance. Each runs in a child
+    process, so even a driver that aborts can't take the runner down. Which tier serves an engine is
+    `bench route gpu|npu`: the one device library that exports that engine's driver, whatever the order of `devices=`.
   - **Overrides:** `MAYAZ_PLATFORM=<folder>` forces a folder; `bin/mayaz platforms` shows every verdict.
 - **A folder is named `<os>-<arch>`, then the CPU tiers it binds:**
   - `linux-aarch64-t8103`: the M1 tier (NEON and AMX) over c99, and the agx GPU library (Asahi Vulkan)
   - `linux-aarch64`: the portable c99 build for any aarch64 Linux (`ilk build --target c99`), and the agx library
-  - `darwin-arm64-t8132`: the M4 tier (NEON and AMX) over c99 on macOS, and the metal GPU library
+  - `darwin-arm64-t8132`: the M4 tier (NEON and AMX) over c99 on macOS, the metal GPU library, and the ane library
+    (the encoder on the Neural Engine through Core ML)
   - `darwin-arm64`: the portable c99 build for any Apple silicon Mac, and the metal library
   - `linux-x86_64-x86_64_v3`: the x86-64-v3 tier (AVX2 and FMA) over c99, and the vulkan GPU library (any Vulkan
     1.2 GPU; checked on a GTX 1080)
@@ -26,6 +29,9 @@
   - `libmayaz_<gpu tier>.so` or `.dylib`: the GPU tier the drivers are bound to, loaded only by the GPU engines; it
     links `libmayaz`. Where two tiers run on one GPU (agx and vulkan on the M1), the first in name order that passed
     holds the binding, and only its library ships.
+  - `libmayaz_ane.dylib` (macOS with a Neural Engine): the NPU engine, `decide_npu`. It carries the encoder's Core ML
+    graph without weights; `mayaz_npu_open` writes them from the weights file and compiles the graph once into
+    `~/Library/Caches/mayaz-ane/`.
   - `bench`, built from `demo/bench.c`
   - `PLATFORM`: the first block is what the runner reads (`os`, `arch`, `host`, `devices`, the oldest `glibc` it
     needs, or on macOS the oldest `macos`). Then where it came from: the unit hash its driver evidence pins, the

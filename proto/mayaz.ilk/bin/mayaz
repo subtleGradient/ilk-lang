@@ -13,12 +13,14 @@
 # levels the CPU meets ("x86_64_v3" when /proc/cpuinfo lists AVX2, FMA, BMI and the rest), and the machine. The
 # most specific match goes first, and it must pass its native self-test (one golden decision against onnxruntime);
 # the verdict is cached per kernel. So an M1 whose kernel lacks AMX falls back to the portable build instead of
-# dying on the first AMX instruction. The folder's GPU tier is offered only if its own self-test passes too.
+# dying on the first AMX instruction. The folder's GPU tier, and its NPU tier, are offered only if their own
+# self-tests pass too. Which device tier serves an engine is the bench program's answer (`bench route gpu|npu`: the
+# tier whose library exports that engine's driver), not the order of the PLATFORM file's devices= list.
 #
 # Environment: MAYAZ_PLATFORM forces a folder; MAYAZ_DATA is the folder with weights.f32 and items.bin (default
 # ../../golden from here); MAYAZ_PYTHON is a Python with numpy and tokenizers, for the text demos.
-# The demos get MAYAZ_BIN (the platform folder), MAYAZ_GPU (its GPU tier if usable here: "agx", "metal" or "vulkan"), MAYAZ_PKG,
-# MAYAZ_DATA and, for Python demos, the Python they run under.
+# The demos get MAYAZ_BIN (the platform folder), MAYAZ_GPU (its GPU tier if usable here: "agx", "metal" or "vulkan"),
+# MAYAZ_NPU (its NPU tier if usable here: "ane"), MAYAZ_PKG, MAYAZ_DATA and, for Python demos, the Python they run under.
 set -eu
 bin=$(cd "$(dirname "$0")" && pwd)
 pkg=$(dirname "$bin")
@@ -59,7 +61,7 @@ matches() {
   done
 }
 
-selftest() {     # $1 a platform folder, $2 "gpu" for its GPU tier: one golden decision, in a child process
+selftest() {     # $1 a platform folder, $2 "gpu" or "npu" for that tier: one golden decision, in a child process
   key=$(printf '%s\n%s\n%s\n' "$1" "${2:-cpu}" "$(uname -r)" | cat - "$1/PLATFORM" | cksum | cut -d' ' -f1)
   cache=${XDG_CACHE_HOME:-$HOME/.cache}/mayaz-ilk
   if [ -f "$cache/$key" ]; then [ "$(cat "$cache/$key")" = ok ]; return; fi
@@ -88,10 +90,19 @@ pick() {
   echo "$d"
 }
 
-gpu() {          # the platform's GPU tier, if its self-test passes on this machine
-  dev=$(field "$1" devices | cut -d' ' -f1)
-  if [ -n "$dev" ] && selftest "$1" gpu; then echo "$dev"; fi
+device_for() {   # $1 a platform folder, $2 gpu or npu: the device tier serving that engine, if its self-test passes
+  [ -n "$(field "$1" devices)" ] || return 0
+  rc=0
+  dev=$("$1/bench" route "$2" 2>/dev/null) || rc=$?
+  if [ "$rc" = 2 ] && [ "$2" = gpu ]; then        # a bench from before `route`: one device tier, and it is the GPU's
+    dev=$(field "$1" devices | cut -d' ' -f1)
+  elif [ "$rc" != 0 ]; then
+    return 0
+  fi
+  if [ -n "$dev" ] && selftest "$1" "$2"; then echo "$dev"; fi
 }
+gpu() { device_for "$1" gpu; }
+npu() { device_for "$1" npu; }
 
 python() {
   for p in "${MAYAZ_PYTHON:-}" "$pkg/../.venv-ref/bin/python" python3; do
@@ -114,6 +125,7 @@ case "${1:-}" in
     d=$(pick)
     echo "platform: $(basename "$d")   (os $os, arch $arch, host:$tokens)"
     echo "gpu:      $(gpu "$d" | grep . || echo none)"
+    echo "npu:      $(npu "$d" | grep . || echo none)"
     echo "data:     $MAYAZ_DATA"
     echo "demos (bin/$name DEMO [ARGS]):"
     demos
@@ -126,21 +138,21 @@ case "${1:-}" in
       found=1
       d=$(dirname "$p")
       if ! matches "$d"; then v="does not match this host"
-      elif selftest "$d"; then v="matches; self-test ok; gpu: $(gpu "$d" | grep . || echo none)"
+      elif selftest "$d"; then v="matches; self-test ok; gpu: $(gpu "$d" | grep . || echo none); npu: $(npu "$d" | grep . || echo none)"
       else v="matches; self-test FAILED"; fi
       printf '%-24s %s\n' "$(basename "$d")" "$v"
     done
     [ -n "$found" ] || echo "No platform builds in $bin"
     ;;
-  -h | --help) sed -n '2,24p' "$0" | sed 's/^# \{0,1\}//' ;;
+  -h | --help) sed -n '2,23p' "$0" | sed 's/^# \{0,1\}//' ;;
   *)
     demo=$1; shift
     f=
     for e in sh py; do [ -x "$pkg/demo/$demo.$e" ] && f=$pkg/demo/$demo.$e && break; done
     [ -n "$f" ] || { echo "$name: no demo $demo. The demos:" >&2; demos >&2; exit 2; }
     d=$(pick)
-    MAYAZ_BIN=$d MAYAZ_GPU=$(gpu "$d") MAYAZ_PKG=$pkg
-    export MAYAZ_BIN MAYAZ_GPU MAYAZ_PKG
+    MAYAZ_BIN=$d MAYAZ_GPU=$(gpu "$d") MAYAZ_NPU=$(npu "$d") MAYAZ_PKG=$pkg
+    export MAYAZ_BIN MAYAZ_GPU MAYAZ_NPU MAYAZ_PKG
     case "$f" in
       *.py) exec "$(python)" "$f" "$@" ;;
       *) exec "$f" "$@" ;;
