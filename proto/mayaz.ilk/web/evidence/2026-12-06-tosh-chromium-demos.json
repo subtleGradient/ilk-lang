@@ -1,0 +1,971 @@
+{
+ "started": "2026-12-06T07:48:05.317Z",
+ "host": {
+  "hostname": "tosh",
+  "os": "Linux 7.3.6-11-omarchy x86_64",
+  "gpu": "GPU 0: NVIDIA GeForce GTX 1080 (UUID: GPU-32df0f08-b44d-f448-1e30-ae02ea3cae14)",
+  "model": ""
+ },
+ "runner": {
+  "browser": "chromium",
+  "ssh": "tosh",
+  "quick": false,
+  "loadavgStart": [
+   2.47,
+   2.86,
+   3.82
+  ],
+  "loadavgEnd": [
+   2.63,
+   2.67,
+   3.56
+  ]
+ },
+ "configs": [
+  {
+   "label": "GPU flags",
+   "flags": [
+    "--enable-unsafe-webgpu",
+    "--enable-features=Vulkan",
+    "--use-angle=vulkan",
+    "--enable-webgpu-developer-features"
+   ],
+   "browser": "Chrome/158.0.8127.107",
+   "rows": [
+    {
+     "name": "decide, auto, phone",
+     "demo": "decide.html",
+     "requested": "auto",
+     "width": 390,
+     "url": "http://127.0.0.1:PORT/mayaz.ilk/web/decide.html?engine=auto",
+     "readyS": 12.818,
+     "status": "Engineautowasm-simd128wasmwebgpuReady in 12.7 s · engine wasm-simd128 (requested auto) · skipped webgpu: only a fallback (software) adapter is available (google swiftshader); it is not GPU work, so the engine refuses it · MayaZ-17M, weights verified (sha256 839e7eeb083e…) · 151.8 MB Wasm memory",
+     "engine": {
+      "requested": "auto",
+      "actual": "wasm-simd128",
+      "fallback": [
+       {
+        "engine": "webgpu",
+        "reason": "only a fallback (software) adapter is available (google swiftshader); it is not GPU work, so the engine refuses it"
+       }
+      ],
+      "features": {
+       "wasm": true,
+       "simd128": true,
+       "threads": false,
+       "webgpu": true
+      }
+     },
+     "adapter": null,
+     "selfCheck": null,
+     "code": {
+      "file": "mayaz-wasm-simd128.wasm",
+      "sha256": "a23191650563fe57b4a94297dc70ef04cdbcaaa41472924a10a14d4c1f8a8b5c",
+      "verified": true
+     },
+     "timings": {
+      "compileMs": 12.699999999254942,
+      "openMs": 54.59999999962747,
+      "loadMs": 12639
+     },
+     "memory": {
+      "wasmBytes": 151846912
+     },
+     "weights": "839e7eeb083e7aa8bab81ef7e534894ed93bff5a68cd3a5d2361045a118a94a1",
+     "correct": {
+      "decisions": 5,
+      "maxAbsProb": 6.180968001034959e-7,
+      "wrongChoice": 0,
+      "pass": true,
+      "engines": [
+       "wasm-simd128"
+      ]
+     },
+     "warm": {
+      "item": "Which team should handle this ticket?",
+      "passes": 1,
+      "firstMs": 103.2,
+      "medianMs": 103.9
+     },
+     "keyboard": {
+      "tabOrder": [
+       "a",
+       "engine",
+       "type",
+       "example",
+       "state",
+       "question",
+       "options",
+       "go"
+      ],
+      "reachedSubmit": true,
+      "enterRan": true,
+      "result": "Draft answer: billing",
+      "focusVisible": true
+     },
+     "layout": {
+      "noHorizontalOverflow": true,
+      "scrollWidth": 390
+     },
+     "pass": true
+    },
+    {
+     "name": "decide, wasm, phone",
+     "demo": "decide.html",
+     "requested": "wasm",
+     "width": 390,
+     "url": "http://127.0.0.1:PORT/mayaz.ilk/web/decide.html?engine=wasm",
+     "readyS": 10.894,
+     "status": "Engineautowasm-simd128wasmwebgpuReady in 10.5 s · engine wasm (requested wasm) · MayaZ-17M, weights verified (sha256 839e7eeb083e…) · 151.8 MB Wasm memory",
+     "engine": {
+      "requested": "wasm",
+      "actual": "wasm",
+      "fallback": [],
+      "features": {
+       "wasm": true,
+       "simd128": true,
+       "threads": false,
+       "webgpu": true
+      }
+     },
+     "adapter": null,
+     "selfCheck": null,
+     "code": {
+      "file": "mayaz-wasm.wasm",
+      "sha256": "5078026032eb3f93beb5456aab213cf4c81ce53b96580811dfbcf64cdcd8db64",
+      "verified": true
+     },
+     "timings": {
+      "compileMs": 12.699999999254942,
+      "openMs": 58.600000001490116,
+      "loadMs": 10368.39999999851
+     },
+     "memory": {
+      "wasmBytes": 151846912
+     },
+     "weights": "839e7eeb083e7aa8bab81ef7e534894ed93bff5a68cd3a5d2361045a118a94a1",
+     "correct": {
+      "decisions": 5,
+      "maxAbsProb": 6.180968001034959e-7,
+      "wrongChoice": 0,
+      "pass": true,
+      "engines": [
+       "wasm"
+      ]
+     },
+     "warm": {
+      "item": "Which team should handle this ticket?",
+      "passes": 1,
+      "firstMs": 360.4,
+      "medianMs": 360.8
+     },
+     "keyboard": {
+      "tabOrder": [
+       "a",
+       "engine",
+       "type",
+       "example",
+       "state",
+       "question",
+       "options",
+       "go"
+      ],
+      "reachedSubmit": true,
+      "enterRan": true,
+      "result": "Draft answer: billing",
+      "focusVisible": true
+     },
+     "layout": {
+      "noHorizontalOverflow": true,
+      "scrollWidth": 390
+     },
+     "pass": true
+    },
+    {
+     "name": "decide, wasm-simd128, desktop",
+     "demo": "decide.html",
+     "requested": "wasm-simd128",
+     "width": 1280,
+     "url": "http://127.0.0.1:PORT/mayaz.ilk/web/decide.html?engine=wasm-simd128",
+     "readyS": 8.253,
+     "status": "Engineautowasm-simd128wasmwebgpuReady in 8.0 s · engine wasm-simd128 (requested wasm-simd128) · MayaZ-17M, weights verified (sha256 839e7eeb083e…) · 151.8 MB Wasm memory",
+     "engine": {
+      "requested": "wasm-simd128",
+      "actual": "wasm-simd128",
+      "fallback": [],
+      "features": {
+       "wasm": true,
+       "simd128": true,
+       "threads": false,
+       "webgpu": true
+      }
+     },
+     "adapter": null,
+     "selfCheck": null,
+     "code": {
+      "file": "mayaz-wasm-simd128.wasm",
+      "sha256": "a23191650563fe57b4a94297dc70ef04cdbcaaa41472924a10a14d4c1f8a8b5c",
+      "verified": true
+     },
+     "timings": {
+      "compileMs": 18.90000000037253,
+      "openMs": 55.399999998509884,
+      "loadMs": 7949.4000000003725
+     },
+     "memory": {
+      "wasmBytes": 151846912
+     },
+     "weights": "839e7eeb083e7aa8bab81ef7e534894ed93bff5a68cd3a5d2361045a118a94a1",
+     "correct": {
+      "decisions": 5,
+      "maxAbsProb": 6.180968001034959e-7,
+      "wrongChoice": 0,
+      "pass": true,
+      "engines": [
+       "wasm-simd128"
+      ]
+     },
+     "warm": {
+      "item": "Which team should handle this ticket?",
+      "passes": 1,
+      "firstMs": 104.2,
+      "medianMs": 103.5
+     },
+     "keyboard": {
+      "tabOrder": [
+       "a",
+       "engine",
+       "type",
+       "example",
+       "state",
+       "question",
+       "options",
+       "go"
+      ],
+      "reachedSubmit": true,
+      "enterRan": true,
+      "result": "Draft answer: billing",
+      "focusVisible": true
+     },
+     "layout": {
+      "noHorizontalOverflow": true,
+      "scrollWidth": 1265
+     },
+     "pass": true
+    },
+    {
+     "name": "decide, webgpu, desktop",
+     "demo": "decide.html",
+     "requested": "webgpu",
+     "width": 1280,
+     "url": "http://127.0.0.1:PORT/mayaz.ilk/web/decide.html?engine=webgpu",
+     "readyS": 9.76,
+     "status": "Engineautowasm-simd128wasmwebgpuReady in 9.6 s · engine wasm-simd128 (requested webgpu) · skipped webgpu: only a fallback (software) adapter is available (google swiftshader); it is not GPU work, so the engine refuses it · MayaZ-17M, weights verified (sha256 839e7eeb083e…) · 151.8 MB Wasm memory",
+     "engine": {
+      "requested": "webgpu",
+      "actual": "wasm-simd128",
+      "fallback": [
+       {
+        "engine": "webgpu",
+        "reason": "only a fallback (software) adapter is available (google swiftshader); it is not GPU work, so the engine refuses it"
+       }
+      ],
+      "features": {
+       "wasm": true,
+       "simd128": true,
+       "threads": false,
+       "webgpu": true
+      }
+     },
+     "adapter": null,
+     "selfCheck": null,
+     "code": {
+      "file": "mayaz-wasm-simd128.wasm",
+      "sha256": "a23191650563fe57b4a94297dc70ef04cdbcaaa41472924a10a14d4c1f8a8b5c",
+      "verified": true
+     },
+     "timings": {
+      "compileMs": 15.100000001490116,
+      "openMs": 54.399999998509884,
+      "loadMs": 9556.400000000373
+     },
+     "memory": {
+      "wasmBytes": 151846912
+     },
+     "weights": "839e7eeb083e7aa8bab81ef7e534894ed93bff5a68cd3a5d2361045a118a94a1",
+     "correct": {
+      "decisions": 5,
+      "maxAbsProb": 6.180968001034959e-7,
+      "wrongChoice": 0,
+      "pass": true,
+      "engines": [
+       "wasm-simd128"
+      ]
+     },
+     "warm": {
+      "item": "Which team should handle this ticket?",
+      "passes": 1,
+      "firstMs": 103.7,
+      "medianMs": 103.2
+     },
+     "keyboard": {
+      "tabOrder": [
+       "a",
+       "engine",
+       "type",
+       "example",
+       "state",
+       "question",
+       "options",
+       "go"
+      ],
+      "reachedSubmit": true,
+      "enterRan": true,
+      "result": "Draft answer: billing",
+      "focusVisible": true
+     },
+     "layout": {
+      "noHorizontalOverflow": true,
+      "scrollWidth": 1265
+     },
+     "pass": true
+    },
+    {
+     "name": "triage, auto, phone",
+     "demo": "triage.html",
+     "requested": "auto",
+     "width": 390,
+     "url": "http://127.0.0.1:PORT/mayaz.ilk/web/triage.html?engine=auto",
+     "readyS": 13.538,
+     "status": "Engineautowasm-simd128wasmwebgpuReady in 13.4 s · engine wasm-simd128 (requested auto) · skipped webgpu: only a fallback (software) adapter is available (google swiftshader); it is not GPU work, so the engine refuses it · MayaZ-17M, weights verified (sha256 839e7eeb083e…) · 151.8 MB Wasm memory",
+     "engine": {
+      "requested": "auto",
+      "actual": "wasm-simd128",
+      "fallback": [
+       {
+        "engine": "webgpu",
+        "reason": "only a fallback (software) adapter is available (google swiftshader); it is not GPU work, so the engine refuses it"
+       }
+      ],
+      "features": {
+       "wasm": true,
+       "simd128": true,
+       "threads": false,
+       "webgpu": true
+      }
+     },
+     "adapter": null,
+     "selfCheck": null,
+     "code": {
+      "file": "mayaz-wasm-simd128.wasm",
+      "sha256": "a23191650563fe57b4a94297dc70ef04cdbcaaa41472924a10a14d4c1f8a8b5c",
+      "verified": true
+     },
+     "timings": {
+      "compileMs": 19.799999998882413,
+      "openMs": 55.09999999962747,
+      "loadMs": 13327.700000001118
+     },
+     "memory": {
+      "wasmBytes": 151846912
+     },
+     "weights": "839e7eeb083e7aa8bab81ef7e534894ed93bff5a68cd3a5d2361045a118a94a1",
+     "correct": {
+      "decisions": 5,
+      "maxAbsProb": 6.180968001034959e-7,
+      "wrongChoice": 0,
+      "pass": true,
+      "engines": [
+       "wasm-simd128"
+      ]
+     },
+     "warm": {
+      "item": "Which team should handle this ticket?",
+      "passes": 1,
+      "firstMs": 103,
+      "medianMs": 103.1
+     },
+     "keyboard": {
+      "tabOrder": [
+       "a",
+       "engine",
+       "tickets",
+       "cutoff",
+       "go"
+      ],
+      "reachedSubmit": true,
+      "enterRan": true,
+      "result": "Routed 5 tickets in 0.7 s on wasm-simd128.",
+      "focusVisible": true
+     },
+     "layout": {
+      "noHorizontalOverflow": true,
+      "scrollWidth": 390
+     },
+     "pass": true
+    },
+    {
+     "name": "triage, webgpu, desktop",
+     "demo": "triage.html",
+     "requested": "webgpu",
+     "width": 1280,
+     "url": "http://127.0.0.1:PORT/mayaz.ilk/web/triage.html?engine=webgpu",
+     "readyS": 13.914,
+     "status": "Engineautowasm-simd128wasmwebgpuReady in 13.7 s · engine wasm-simd128 (requested webgpu) · skipped webgpu: only a fallback (software) adapter is available (google swiftshader); it is not GPU work, so the engine refuses it · MayaZ-17M, weights verified (sha256 839e7eeb083e…) · 151.8 MB Wasm memory",
+     "engine": {
+      "requested": "webgpu",
+      "actual": "wasm-simd128",
+      "fallback": [
+       {
+        "engine": "webgpu",
+        "reason": "only a fallback (software) adapter is available (google swiftshader); it is not GPU work, so the engine refuses it"
+       }
+      ],
+      "features": {
+       "wasm": true,
+       "simd128": true,
+       "threads": false,
+       "webgpu": true
+      }
+     },
+     "adapter": null,
+     "selfCheck": null,
+     "code": {
+      "file": "mayaz-wasm-simd128.wasm",
+      "sha256": "a23191650563fe57b4a94297dc70ef04cdbcaaa41472924a10a14d4c1f8a8b5c",
+      "verified": true
+     },
+     "timings": {
+      "compileMs": 9.599999999627471,
+      "openMs": 54.40000000037253,
+      "loadMs": 13590.799999998882
+     },
+     "memory": {
+      "wasmBytes": 151846912
+     },
+     "weights": "839e7eeb083e7aa8bab81ef7e534894ed93bff5a68cd3a5d2361045a118a94a1",
+     "correct": {
+      "decisions": 5,
+      "maxAbsProb": 6.180968001034959e-7,
+      "wrongChoice": 0,
+      "pass": true,
+      "engines": [
+       "wasm-simd128"
+      ]
+     },
+     "warm": {
+      "item": "Which team should handle this ticket?",
+      "passes": 1,
+      "firstMs": 103.8,
+      "medianMs": 103.8
+     },
+     "keyboard": {
+      "tabOrder": [
+       "a",
+       "engine",
+       "tickets",
+       "cutoff",
+       "go"
+      ],
+      "reachedSubmit": true,
+      "enterRan": true,
+      "result": "Routed 5 tickets in 0.7 s on wasm-simd128.",
+      "focusVisible": true
+     },
+     "layout": {
+      "noHorizontalOverflow": true,
+      "scrollWidth": 1265
+     },
+     "pass": true
+    },
+    {
+     "name": "decide, missing weights",
+     "demo": "decide.html",
+     "requested": "auto",
+     "width": 390,
+     "url": "http://127.0.0.1:PORT/mayaz.ilk/web/decide.html?engine=auto&weights=../../golden/missing.f32",
+     "readyS": 0.757,
+     "status": "Engineautowasm-simd128wasmwebgpuThe model is not loaded.asset-missing: weights: http://127.0.0.1:36641/golden/missing.f32 answered HTTP 404",
+     "error": "asset-missing: weights: http://127.0.0.1:36641/golden/missing.f32 answered HTTP 404",
+     "pass": true
+    }
+   ],
+   "crossEngineMaxAbsProb": 0,
+   "enginesCompared": [
+    "wasm-simd128",
+    "wasm"
+   ]
+  },
+  {
+   "label": "no flags (browser defaults)",
+   "flags": [],
+   "browser": "Chrome/158.0.8127.107",
+   "rows": [
+    {
+     "name": "decide, auto, phone",
+     "demo": "decide.html",
+     "requested": "auto",
+     "width": 390,
+     "url": "http://127.0.0.1:PORT/mayaz.ilk/web/decide.html?engine=auto",
+     "readyS": 10.442,
+     "status": "Engineautowasm-simd128wasmwebgpuReady in 10.3 s · engine wasm-simd128 (requested auto) · skipped webgpu: requestAdapter returned null (WebGPU disabled, blocklisted, or no usable GPU) · MayaZ-17M, weights verified (sha256 839e7eeb083e…) · 151.8 MB Wasm memory",
+     "engine": {
+      "requested": "auto",
+      "actual": "wasm-simd128",
+      "fallback": [
+       {
+        "engine": "webgpu",
+        "reason": "requestAdapter returned null (WebGPU disabled, blocklisted, or no usable GPU)"
+       }
+      ],
+      "features": {
+       "wasm": true,
+       "simd128": true,
+       "threads": false,
+       "webgpu": true
+      }
+     },
+     "adapter": null,
+     "selfCheck": null,
+     "code": {
+      "file": "mayaz-wasm-simd128.wasm",
+      "sha256": "a23191650563fe57b4a94297dc70ef04cdbcaaa41472924a10a14d4c1f8a8b5c",
+      "verified": true
+     },
+     "timings": {
+      "compileMs": 21.5,
+      "openMs": 54,
+      "loadMs": 10273.800000000745
+     },
+     "memory": {
+      "wasmBytes": 151846912
+     },
+     "weights": "839e7eeb083e7aa8bab81ef7e534894ed93bff5a68cd3a5d2361045a118a94a1",
+     "correct": {
+      "decisions": 5,
+      "maxAbsProb": 6.180968001034959e-7,
+      "wrongChoice": 0,
+      "pass": true,
+      "engines": [
+       "wasm-simd128"
+      ]
+     },
+     "warm": {
+      "item": "Which team should handle this ticket?",
+      "passes": 1,
+      "firstMs": 103.1,
+      "medianMs": 103.3
+     },
+     "keyboard": {
+      "tabOrder": [
+       "a",
+       "engine",
+       "type",
+       "example",
+       "state",
+       "question",
+       "options",
+       "go"
+      ],
+      "reachedSubmit": true,
+      "enterRan": true,
+      "result": "Draft answer: billing",
+      "focusVisible": true
+     },
+     "layout": {
+      "noHorizontalOverflow": true,
+      "scrollWidth": 390
+     },
+     "pass": true
+    },
+    {
+     "name": "decide, wasm, phone",
+     "demo": "decide.html",
+     "requested": "wasm",
+     "width": 390,
+     "url": "http://127.0.0.1:PORT/mayaz.ilk/web/decide.html?engine=wasm",
+     "readyS": 10.086,
+     "status": "Engineautowasm-simd128wasmwebgpuReady in 10.0 s · engine wasm (requested wasm) · MayaZ-17M, weights verified (sha256 839e7eeb083e…) · 151.8 MB Wasm memory",
+     "engine": {
+      "requested": "wasm",
+      "actual": "wasm",
+      "fallback": [],
+      "features": {
+       "wasm": true,
+       "simd128": true,
+       "threads": false,
+       "webgpu": true
+      }
+     },
+     "adapter": null,
+     "selfCheck": null,
+     "code": {
+      "file": "mayaz-wasm.wasm",
+      "sha256": "5078026032eb3f93beb5456aab213cf4c81ce53b96580811dfbcf64cdcd8db64",
+      "verified": true
+     },
+     "timings": {
+      "compileMs": 22.699999999254942,
+      "openMs": 56.5,
+      "loadMs": 9920.300000000745
+     },
+     "memory": {
+      "wasmBytes": 151846912
+     },
+     "weights": "839e7eeb083e7aa8bab81ef7e534894ed93bff5a68cd3a5d2361045a118a94a1",
+     "correct": {
+      "decisions": 5,
+      "maxAbsProb": 6.180968001034959e-7,
+      "wrongChoice": 0,
+      "pass": true,
+      "engines": [
+       "wasm"
+      ]
+     },
+     "warm": {
+      "item": "Which team should handle this ticket?",
+      "passes": 1,
+      "firstMs": 362,
+      "medianMs": 362
+     },
+     "keyboard": {
+      "tabOrder": [
+       "a",
+       "engine",
+       "type",
+       "example",
+       "state",
+       "question",
+       "options",
+       "go"
+      ],
+      "reachedSubmit": true,
+      "enterRan": true,
+      "result": "Draft answer: billing",
+      "focusVisible": true
+     },
+     "layout": {
+      "noHorizontalOverflow": true,
+      "scrollWidth": 390
+     },
+     "pass": true
+    },
+    {
+     "name": "decide, wasm-simd128, desktop",
+     "demo": "decide.html",
+     "requested": "wasm-simd128",
+     "width": 1280,
+     "url": "http://127.0.0.1:PORT/mayaz.ilk/web/decide.html?engine=wasm-simd128",
+     "readyS": 8.434,
+     "status": "Engineautowasm-simd128wasmwebgpuReady in 8.3 s · engine wasm-simd128 (requested wasm-simd128) · MayaZ-17M, weights verified (sha256 839e7eeb083e…) · 151.8 MB Wasm memory",
+     "engine": {
+      "requested": "wasm-simd128",
+      "actual": "wasm-simd128",
+      "fallback": [],
+      "features": {
+       "wasm": true,
+       "simd128": true,
+       "threads": false,
+       "webgpu": true
+      }
+     },
+     "adapter": null,
+     "selfCheck": null,
+     "code": {
+      "file": "mayaz-wasm-simd128.wasm",
+      "sha256": "a23191650563fe57b4a94297dc70ef04cdbcaaa41472924a10a14d4c1f8a8b5c",
+      "verified": true
+     },
+     "timings": {
+      "compileMs": 12,
+      "openMs": 54.29999999888241,
+      "loadMs": 8225.199999999255
+     },
+     "memory": {
+      "wasmBytes": 151846912
+     },
+     "weights": "839e7eeb083e7aa8bab81ef7e534894ed93bff5a68cd3a5d2361045a118a94a1",
+     "correct": {
+      "decisions": 5,
+      "maxAbsProb": 6.180968001034959e-7,
+      "wrongChoice": 0,
+      "pass": true,
+      "engines": [
+       "wasm-simd128"
+      ]
+     },
+     "warm": {
+      "item": "Which team should handle this ticket?",
+      "passes": 1,
+      "firstMs": 103.1,
+      "medianMs": 103.1
+     },
+     "keyboard": {
+      "tabOrder": [
+       "a",
+       "engine",
+       "type",
+       "example",
+       "state",
+       "question",
+       "options",
+       "go"
+      ],
+      "reachedSubmit": true,
+      "enterRan": true,
+      "result": "Draft answer: billing",
+      "focusVisible": true
+     },
+     "layout": {
+      "noHorizontalOverflow": true,
+      "scrollWidth": 1265
+     },
+     "pass": true
+    },
+    {
+     "name": "decide, webgpu, desktop",
+     "demo": "decide.html",
+     "requested": "webgpu",
+     "width": 1280,
+     "url": "http://127.0.0.1:PORT/mayaz.ilk/web/decide.html?engine=webgpu",
+     "readyS": 9.977,
+     "status": "Engineautowasm-simd128wasmwebgpuReady in 9.8 s · engine wasm-simd128 (requested webgpu) · skipped webgpu: requestAdapter returned null (WebGPU disabled, blocklisted, or no usable GPU) · MayaZ-17M, weights verified (sha256 839e7eeb083e…) · 151.8 MB Wasm memory",
+     "engine": {
+      "requested": "webgpu",
+      "actual": "wasm-simd128",
+      "fallback": [
+       {
+        "engine": "webgpu",
+        "reason": "requestAdapter returned null (WebGPU disabled, blocklisted, or no usable GPU)"
+       }
+      ],
+      "features": {
+       "wasm": true,
+       "simd128": true,
+       "threads": false,
+       "webgpu": true
+      }
+     },
+     "adapter": null,
+     "selfCheck": null,
+     "code": {
+      "file": "mayaz-wasm-simd128.wasm",
+      "sha256": "a23191650563fe57b4a94297dc70ef04cdbcaaa41472924a10a14d4c1f8a8b5c",
+      "verified": true
+     },
+     "timings": {
+      "compileMs": 34.399999998509884,
+      "openMs": 53.80000000074506,
+      "loadMs": 9797.900000000373
+     },
+     "memory": {
+      "wasmBytes": 151846912
+     },
+     "weights": "839e7eeb083e7aa8bab81ef7e534894ed93bff5a68cd3a5d2361045a118a94a1",
+     "correct": {
+      "decisions": 5,
+      "maxAbsProb": 6.180968001034959e-7,
+      "wrongChoice": 0,
+      "pass": true,
+      "engines": [
+       "wasm-simd128"
+      ]
+     },
+     "warm": {
+      "item": "Which team should handle this ticket?",
+      "passes": 1,
+      "firstMs": 103.1,
+      "medianMs": 103.4
+     },
+     "keyboard": {
+      "tabOrder": [
+       "a",
+       "engine",
+       "type",
+       "example",
+       "state",
+       "question",
+       "options",
+       "go"
+      ],
+      "reachedSubmit": true,
+      "enterRan": true,
+      "result": "Draft answer: billing",
+      "focusVisible": true
+     },
+     "layout": {
+      "noHorizontalOverflow": true,
+      "scrollWidth": 1265
+     },
+     "pass": true
+    },
+    {
+     "name": "triage, auto, phone",
+     "demo": "triage.html",
+     "requested": "auto",
+     "width": 390,
+     "url": "http://127.0.0.1:PORT/mayaz.ilk/web/triage.html?engine=auto",
+     "readyS": 13.794,
+     "status": "Engineautowasm-simd128wasmwebgpuReady in 12.9 s · engine wasm-simd128 (requested auto) · skipped webgpu: requestAdapter returned null (WebGPU disabled, blocklisted, or no usable GPU) · MayaZ-17M, weights verified (sha256 839e7eeb083e…) · 151.8 MB Wasm memory",
+     "engine": {
+      "requested": "auto",
+      "actual": "wasm-simd128",
+      "fallback": [
+       {
+        "engine": "webgpu",
+        "reason": "requestAdapter returned null (WebGPU disabled, blocklisted, or no usable GPU)"
+       }
+      ],
+      "features": {
+       "wasm": true,
+       "simd128": true,
+       "threads": false,
+       "webgpu": true
+      }
+     },
+     "adapter": null,
+     "selfCheck": null,
+     "code": {
+      "file": "mayaz-wasm-simd128.wasm",
+      "sha256": "a23191650563fe57b4a94297dc70ef04cdbcaaa41472924a10a14d4c1f8a8b5c",
+      "verified": true
+     },
+     "timings": {
+      "compileMs": 27.59999999962747,
+      "openMs": 54.70000000111759,
+      "loadMs": 12781.10000000149
+     },
+     "memory": {
+      "wasmBytes": 151846912
+     },
+     "weights": "839e7eeb083e7aa8bab81ef7e534894ed93bff5a68cd3a5d2361045a118a94a1",
+     "correct": {
+      "decisions": 5,
+      "maxAbsProb": 6.180968001034959e-7,
+      "wrongChoice": 0,
+      "pass": true,
+      "engines": [
+       "wasm-simd128"
+      ]
+     },
+     "warm": {
+      "item": "Which team should handle this ticket?",
+      "passes": 1,
+      "firstMs": 104,
+      "medianMs": 104
+     },
+     "keyboard": {
+      "tabOrder": [
+       "a",
+       "engine",
+       "tickets",
+       "cutoff",
+       "go"
+      ],
+      "reachedSubmit": true,
+      "enterRan": true,
+      "result": "Routed 5 tickets in 0.7 s on wasm-simd128.",
+      "focusVisible": true
+     },
+     "layout": {
+      "noHorizontalOverflow": true,
+      "scrollWidth": 390
+     },
+     "pass": true
+    },
+    {
+     "name": "triage, webgpu, desktop",
+     "demo": "triage.html",
+     "requested": "webgpu",
+     "width": 1280,
+     "url": "http://127.0.0.1:PORT/mayaz.ilk/web/triage.html?engine=webgpu",
+     "readyS": 15.475,
+     "status": "Engineautowasm-simd128wasmwebgpuReady in 15.2 s · engine wasm-simd128 (requested webgpu) · skipped webgpu: requestAdapter returned null (WebGPU disabled, blocklisted, or no usable GPU) · MayaZ-17M, weights verified (sha256 839e7eeb083e…) · 151.8 MB Wasm memory",
+     "engine": {
+      "requested": "webgpu",
+      "actual": "wasm-simd128",
+      "fallback": [
+       {
+        "engine": "webgpu",
+        "reason": "requestAdapter returned null (WebGPU disabled, blocklisted, or no usable GPU)"
+       }
+      ],
+      "features": {
+       "wasm": true,
+       "simd128": true,
+       "threads": false,
+       "webgpu": true
+      }
+     },
+     "adapter": null,
+     "selfCheck": null,
+     "code": {
+      "file": "mayaz-wasm-simd128.wasm",
+      "sha256": "a23191650563fe57b4a94297dc70ef04cdbcaaa41472924a10a14d4c1f8a8b5c",
+      "verified": true
+     },
+     "timings": {
+      "compileMs": 29.299999998882413,
+      "openMs": 56,
+      "loadMs": 15134.599999999627
+     },
+     "memory": {
+      "wasmBytes": 151846912
+     },
+     "weights": "839e7eeb083e7aa8bab81ef7e534894ed93bff5a68cd3a5d2361045a118a94a1",
+     "correct": {
+      "decisions": 5,
+      "maxAbsProb": 6.180968001034959e-7,
+      "wrongChoice": 0,
+      "pass": true,
+      "engines": [
+       "wasm-simd128"
+      ]
+     },
+     "warm": {
+      "item": "Which team should handle this ticket?",
+      "passes": 1,
+      "firstMs": 103.4,
+      "medianMs": 103.9
+     },
+     "keyboard": {
+      "tabOrder": [
+       "a",
+       "engine",
+       "tickets",
+       "cutoff",
+       "go"
+      ],
+      "reachedSubmit": true,
+      "enterRan": true,
+      "result": "Routed 5 tickets in 0.7 s on wasm-simd128.",
+      "focusVisible": true
+     },
+     "layout": {
+      "noHorizontalOverflow": true,
+      "scrollWidth": 1265
+     },
+     "pass": true
+    },
+    {
+     "name": "decide, missing weights",
+     "demo": "decide.html",
+     "requested": "auto",
+     "width": 390,
+     "url": "http://127.0.0.1:PORT/mayaz.ilk/web/decide.html?engine=auto&weights=../../golden/missing.f32",
+     "readyS": 0.729,
+     "status": "Engineautowasm-simd128wasmwebgpuThe model is not loaded.asset-missing: weights: http://127.0.0.1:36641/golden/missing.f32 answered HTTP 404",
+     "error": "asset-missing: weights: http://127.0.0.1:36641/golden/missing.f32 answered HTTP 404",
+     "pass": true
+    }
+   ],
+   "crossEngineMaxAbsProb": 0,
+   "enginesCompared": [
+    "wasm-simd128",
+    "wasm"
+   ]
+  }
+ ],
+ "pass": true,
+ "finished": "2026-12-06T07:51:25.640Z"
+}

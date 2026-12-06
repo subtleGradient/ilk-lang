@@ -90,6 +90,50 @@ Serve them with `bun proto/mayaz.ilk/web/serve.ts`, then open `http://localhost:
 
   It is a smoke run, not evidence.
 
+### Demo validation (`validate.ts`)
+
+`bun proto/mayaz.ilk/web/validate.ts [--browser B] [--ssh HOST]` drives both demos in a real headless browser
+through the DevTools protocol; nothing is installed. It writes `evidence/<date>-<host>-<browser>-demos.json`. With
+`--ssh`, the browser runs on HOST and the page is served from here through an SSH tunnel, so the origin stays
+localhost. In that case `runner.loadavg*` is the serving host's load.
+
+It runs every case twice: with the WebGPU flags and with the browser's defaults.
+
+- **Engines:** each demo on `auto`, `wasm`, `wasm-simd128` and `webgpu`.
+- **Correctness:** the 5 fixture decisions through the demo's own loaded model (its worker), against onnxruntime
+  (2e-4), plus a cross-engine comparison on the same inputs and weights.
+- **Repeated decisions:** 7 warm runs on one model.
+- **Keyboard:** Tab from the top until the submit button has focus, then Enter, and the result must appear. The
+  focused element must be rendered. This does not check that a focus ring is drawn.
+- **Layout:** no horizontal overflow at 390×844 (phone emulation) and at 1280.
+- **Errors and fallback:**
+  - missing weights, shown as `asset-missing` with the URL
+  - when WebGPU loads, a GPU lost mid-session: the status panel names the loss and the next decision runs on Wasm,
+    correctly
+
+This is validation, not the `test.ts` evidence, and no native checker result stands for it.
+
+| browser | host, device | WebGPU flags | engines that ran | webgpu requested | result |
+|---|---|---|---|---|---|
+| Chromium 158 headless | gold, M1 GPU (Mesa) | on | webgpu (`auto` picks it), wasm, wasm-simd128 | runs on the GPU; loss → wasm-simd128 | 8/8 PASS; cross-engine max \|Δp\| 1.1e-6 |
+| Chromium 158 headless | gold | off | wasm-simd128 (`auto`), wasm | unsupported (null adapter) → wasm-simd128, reason shown | 7/7 PASS |
+| Chromium 158 headless | tosh, x86_64 (GTX 1080 unused) | on / off | wasm-simd128, wasm | unsupported (SwiftShader refused / null adapter) → wasm-simd128 | 14/14 PASS |
+| Chrome 158 headless | tosh | on / off | wasm-simd128, wasm | the same | 14/14 PASS |
+
+- **Warm latency** (median of 7 decisions, the 2-option fixture, worker round trip included):
+  - gold: webgpu 10 to 13 ms, wasm-simd128 24 ms, wasm 97 ms
+  - tosh: wasm-simd128 103 to 108 ms, wasm 361 to 385 ms
+- **Load:** 0.4 to 0.6 s from a warm cache on gold. It took 8 to 27 s on tosh, where the 71 MB of weights come
+  through the SSH tunnel.
+- **Evidence:** `evidence/2026-12-06-{gold-chromium,tosh-chromium,tosh-google-chrome-stable}-demos.json`
+- **Untested:**
+  - Firefox, Safari, and real phones or tablets (only 390 px emulation)
+  - headed browsers and touch input
+  - screen readers
+  - Windows and macOS
+  - WebGPU on NVIDIA (see Results so far)
+- **WebGL:** there is no WebGL engine, so nothing about WebGL is claimed.
+
 ## Engines and build
 
 | engine | what | requires |
