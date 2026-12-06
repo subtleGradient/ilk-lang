@@ -1,0 +1,8 @@
+	linux-vdso.so.1 (0x00007f64a86df000)
+	libmpfr.so.6 => /usr/lib/libmpfr.so.6 (0x00007f64a85ed000)
+	libgmp.so.10 => /usr/lib/libgmp.so.10 (0x00007f64a8546000)
+	libstdc++.so.6 => /usr/lib/libstdc++.so.6 (0x00007f64a8200000)
+	libm.so.6 => /usr/lib/libm.so.6 (0x00007f64a80c9000)
+	libgcc_s.so.1 => /usr/lib/libgcc_s.so.1 (0x00007f64a8519000)
+	libc.so.6 => /usr/lib/libc.so.6 (0x00007f64a7e00000)
+	/usr/lib64/ld-linux-x86-64.so.2 (0x00007f64a86e1000)

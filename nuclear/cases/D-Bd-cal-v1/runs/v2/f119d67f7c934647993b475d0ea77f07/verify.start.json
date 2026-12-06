@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/var/folders/v0/07v9f0493rn2f81zvnlj8rmh0000gp/T/dbd-ui6u7io6/verify",
+    "C",
+    "19198",
+    "/var/folders/v0/07v9f0493rn2f81zvnlj8rmh0000gp/T/dbd-ui6u7io6/band.bin",
+    "-0x1.1cc3028080162p+1",
+    "/var/folders/v0/07v9f0493rn2f81zvnlj8rmh0000gp/T/dbd-ui6u7io6/bank.bin",
+    "production"
+  ],
+  "cap_s": 120,
+  "time_ns": 1796595833865229000
+}

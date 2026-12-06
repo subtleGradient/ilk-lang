@@ -1,0 +1,115 @@
+{
+  "attempt": "023ab123a21c4c17aaf4974f1d835c54",
+  "complete": true,
+  "gaps": [],
+  "gas": {
+    "cap": 100000000,
+    "cap_certified": null,
+    "fit": "historical",
+    "per_completed_evaluation": {
+      "forward/cold": {
+        "band_words_copied": 5760,
+        "bank_bytes_decoded": 3080,
+        "gaussian_dot_products": {
+          "add": 72970,
+          "mul": 82575
+        },
+        "gaussian_requests": 36485,
+        "spectral_bounds": {
+          "add": 1921,
+          "comparisons": 3840,
+          "sub": 1921
+        }
+      },
+      "forward/warm1": {
+        "band_words_copied": 5760,
+        "bank_bytes_decoded": 3080,
+        "gaussian_dot_products": {
+          "add": 72970,
+          "mul": 82575
+        },
+        "gaussian_requests": 36485,
+        "spectral_bounds": {
+          "add": 1921,
+          "comparisons": 3840,
+          "sub": 1921
+        }
+      },
+      "forward/warm2": {
+        "band_words_copied": 5760,
+        "bank_bytes_decoded": 3080,
+        "gaussian_dot_products": {
+          "add": 72970,
+          "mul": 82575
+        },
+        "gaussian_requests": 36485,
+        "spectral_bounds": {
+          "add": 1921,
+          "comparisons": 3840,
+          "sub": 1921
+        }
+      },
+      "forward/warm3": {
+        "band_words_copied": 5760,
+        "bank_bytes_decoded": 3080,
+        "gaussian_dot_products": {
+          "add": 72970,
+          "mul": 82575
+        },
+        "gaussian_requests": 36485,
+        "spectral_bounds": {
+          "add": 1921,
+          "comparisons": 3840,
+          "sub": 1921
+        }
+      }
+    },
+    "reason": "No full primitive meter for setup, scalar rotations, selection or library internals.",
+    "total": null,
+    "verification": "separate"
+  },
+  "host": "tosh",
+  "identity_ok": true,
+  "local_verification": {
+    "B_MeV": "2504643155050343/1125899906842624",
+    "E_MeV": -2.2245699993653494,
+    "E_hex": "-0x1.1cbeb5b177ecep+1",
+    "b_a_MeV": "7968296415369185/38685626227668133590597632",
+    "b_s_MeV": "9007199/2251799813685248",
+    "independent_energy_ok": true,
+    "sign": "bound"
+  },
+  "method": "T",
+  "plan": "2d17aa1b6f45640b4c91f92d407164e495ff3699b97aa87b5883d244de8c6e22",
+  "seal": "39ec554361a050b2924c3452cc6b5990cb8e303ac27860b45c222453088593bc",
+  "stages": {
+    "forward": {
+      "elapsed_s": 0.3230199289973825,
+      "peak_rss_bytes": 20967424,
+      "rc": 0,
+      "signal": null,
+      "timed_out": false
+    },
+    "identity": {
+      "elapsed_s": 1.9309572609927272,
+      "peak_rss_bytes": 166797312,
+      "rc": 0,
+      "signal": null,
+      "timed_out": false
+    },
+    "prepare": {
+      "elapsed_s": 0.04170382699521724,
+      "peak_rss_bytes": 18702336,
+      "rc": 0,
+      "signal": null,
+      "timed_out": false
+    },
+    "verify": {
+      "elapsed_s": 0.32289814700197894,
+      "peak_rss_bytes": 13475840,
+      "rc": 0,
+      "signal": null,
+      "timed_out": false
+    }
+  }
+}
