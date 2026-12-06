@@ -1,0 +1,5 @@
+# tosh (i7-7700K, GTX 1080, 7.3.6-11-omarchy, NVIDIA 580.196.11), 2026-12-06 00:41
+# mayaz_open: 53.2 ms (read 70.7 MB f32, pack panels, tables, arena)
+# GPU: the vulkan tier; mayaz_gpu_open 85.7 ms (device, weights into GPU memory)
+# synthetic/020 (565 tokens), 10 s per run; the CPU lane on core 4, the GPU lane's host thread on core 5
+cpu alone     7.7 decisions/s · gpu alone   290.9 · together: cpu     7.7 + gpu   296.3 =   304.0 decisions/s

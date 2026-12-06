@@ -18,7 +18,7 @@ passes the applicable decision evidence against the existing golden outputs.
 Record any CPU-partitioned work and the end-to-end cost. A compute-unit
 setting or successful model conversion alone does not verify ANE execution.
 
-## Evidence (2026-12-06, `cake`, macOS 27.0.1, unit 304b30d793ade150)
+## Evidence (2026-12-06, `cake`, macOS 27.0.1; published unit daee8ddce17e190c, first measured at 304b30d793ade150)
 
 - **The path.**
   - `decide_npu` is a new hardware-neutral driver column. Its `ane` cell lives in `impl/ane/`, a device tier of the

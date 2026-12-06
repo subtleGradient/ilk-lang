@@ -1,4 +1,7 @@
-# decide_npu on the Neural Engine: cake (Mac mini, M4, macOS 27.0.1), 2026-12-06. Unit 304b30d793ade150.
+# decide_npu on the Neural Engine: cake (Mac mini, M4, macOS 27.0.1), 2026-12-06. Measured at unit 304b30d793ade150;
+# re-checked and republished after merging master (the c99 gemm rewrite) as unit daee8ddce17e190c: the full check
+# passed again (39 cells), golden npu gave the same |dlogit| per item and medians within 1%, and the trace again
+# counted 1218 ANE prediction intervals for 1218 calls, bucket by bucket.
 # Published folder bin/darwin-arm64-t8132 (devices=ane metal). Warm, one process, nothing else running.
 
 ## bin/mayaz golden npu  (bench latency npu: 5 warm + 50 timed calls per item, C, no Python)
