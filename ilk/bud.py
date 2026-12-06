@@ -1,7 +1,8 @@
 """ilk bud: run every column's \\bud workloads warm, per machine tier, and record medians in the ledger.
 
 A \\bud cell lists workloads separated by "·": integer assignments (`I=96 J=768 K=256`), optionally followed by a
-budget `≤ 30 µs`. Array shapes and the remaining integers come from the column's first `rand` evidence line,
+budget `≤ 30 µs` (or ms). A driver workload may end in `×N` (`golden gen256:chat-dfs ×3 ≤ 600000 ms`): time it N
+times after one warm-up, instead of 20 + 31 runs, for items that take minutes. Array shapes and the remaining integers come from the column's first `rand` evidence line,
 so a workload is just a point in the evidence domain. The driver column lists golden item ids instead.
 Timings: one P-core (the caller pins it), 3 warm-up calls, median of 15.
 """
@@ -28,7 +29,11 @@ def _workloads(text):
         if m:
             budget = float(m.group(1)) * (1000.0 if m.group(2) == "ms" else 1.0)
             part = part[: m.start()].strip()
-        out.append((part, dict((k, int(v)) for k, v in re.findall(r"(\w+)=(\d+)", part)), budget))
+        reps = re.search(r"×\s*(\d+)\s*$", part)
+        if reps:
+            part = part[: reps.start()].strip()
+        out.append((part, dict((k, int(v)) for k, v in re.findall(r"(\w+)=(\d+)", part)), budget,
+                    int(reps.group(1)) if reps else None))
     return out
 
 
@@ -99,7 +104,7 @@ def run(prog, ilk):
         if not c.cell("bud"):
             continue
         impls = [t for t in chain if c.impl(t)]
-        for label, ints, budget in _workloads(c.cell("bud")):
+        for label, ints, budget, reps in _workloads(c.cell("bud")):
             row = {}
             if label.startswith("golden"):
                 work = ilk.hook(prog, "workload")      # the package's own items and binding (NAME.ilk/hooks.py)
@@ -110,7 +115,8 @@ def run(prog, ilk):
                     # the driver has one tier and calls the bound cells, so its only honest row is "the bound
                     # build" (opposing counsel F21); Python call overhead is included, bench/bench.c is the C figure
                     what, fn, close = work(ilk.lib_for(libs, bind[c.name]), f"ilk_{c.name}", ident, ilk.weights_file(prog))
-                    row = {"bound": _time(fn, [], n=31, warm=20)}   # a fresh handle copies 70 MB: warm up
+                    # a fresh handle copies 70 MB: warm up (×N: N timed runs after one warm-up)
+                    row = {"bound": _time(fn, [], n=31, warm=20) if reps is None else _time(fn, [], n=reps, warm=1)}
                     close()
                     over += _report(led, c, f"{ident} ({what})", row, budget, chain, bind.get(c.name))
                 continue
