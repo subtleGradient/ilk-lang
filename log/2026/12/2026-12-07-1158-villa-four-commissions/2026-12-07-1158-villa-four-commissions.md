@@ -1,0 +1,14 @@
+# Four Tom commissions and a studio upset
+
+Source: [pilot funding ballot](../2026-12-07-1154-villa-pilot-ballot/2026-12-07-1154-villa-pilot-ballot.md). These are commissions to audition, not four automatic production orders. Three final production slots still belong to Tom.
+
+| Tom's starting enthusiasm | What the writer has to deliver |
+|---|---|
+| Jerry Springer daytime chaos | A guest with a real grievance that still matters after the chairs have stopped flying. |
+| Isekai power fantasy | Let the hero actually be gloriously overpowered. Make a second viewing fun for the person who knows the genre inside out. |
+| Dinosaurs, trucks, motorcycles and work | A five-year-old can retell the crash; an adult can tell you precisely which coworker caused it. |
+| Sparkly friendship ensemble | Give a specific friend something beautiful she cares about enough to behave badly. The repair should cost something. |
+
+**Taste hypothesis, before the reads:** Tom expects to prefer the concepts he commissioned over studio-originated ones. All four categories above are his, even where a writer invented every shot. A genre request isn't the same thing as a completed script; a winning execution can belong to a writer without reclassifying the premise. Two studio wildcards test for an upset.
+
+**How to test without burning eight votes on intake:** show one commissioned short and one independent challenger at a time, at the same fidelity, without a staff-favorite label. Ask “Which gets your next production hour?” Keep the loser available. Record the pair, actual choice and (only if volunteered) what tipped it. Repeat with different commissions; don't infer a stable preference from one pairing. A/B from the older board round are still available, not mandatory homework. Fold nominees Tom wants to fund into the final ballot explicitly; don't silently relabel any prior vote. Do not freeze a hypothesis or commission a finished video on his behalf.
