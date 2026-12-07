@@ -622,6 +622,32 @@ Measured values that disagree with each other or with models, and bookkeeping th
 
     **likely cause:** reaction kinematics (no production route), not instability.
 
+## Added in round 15 (seed 20261242, `--no-repeat`)
+
+88. **Six more isomer discovery-year disagreements**, three of them over a decade (extends items 83 and 86).
+
+    | Isomer | FRIB | NUBASE2020 | Note |
+    |---|---|---|---|
+    | ¹⁷⁸ᵐLu (9⁻, 23.1 min) | 1961 | 1951 | NUBASE puts it before the ground state (1957), like ¹⁵⁷ᵐLu in item 83 |
+    | ²⁰⁵ᵐPb (2.3 keV, 24.2 µs) | 1976 | 1994 | 18 years |
+    | ⁹⁴ᵐAg (7⁺, 470 ms) | 2002 | 1994 | NUBASE earlier |
+    | ²⁰⁵ᵐTl (25/2⁺, 2.6 µs) | 1982 | 1976 | NUBASE earlier |
+    | ¹⁷⁰ᵐYb (4⁻, 370 ns) | 1979 | 1981 | FRIB earlier |
+    | ¹¹⁶ⁿAg (6⁻, 9.3 s) | 1971 | 1970 | 1 year |
+
+    - The FRIB–NUBASE direction is not consistent: either can be earlier.
+    - → [nuc-71-107](../dossiers/nuc-71-107.md), [nuc-82-123-m1](../dossiers/nuc-82-123-m1.md), [nuc-47-47-m1](../dossiers/nuc-47-47-m1.md), [nuc-81-124](../dossiers/nuc-81-124.md), [nuc-70-100](../dossiers/nuc-70-100.md), [nuc-47-69](../dossiers/nuc-47-69.md)
+
+    **likely cause:** evaluation (different criteria for "first observed").
+
+89. **²²²Fr: EC open or closed within one sigma.** AME2020 masses put ²²²Fr only 6(7) keV above ²²²Rn (our arithmetic; Live Chart Q_EC +6.1 keV). NUBASE2020 lists β⁻ 100 % with no EC entry, and an EC branch, if open at all, would be tiny next to a 2 MeV β⁻ (general). → [nuc-87-135](../dossiers/nuc-87-135.md)
+
+    **likely cause:** measurement precision (masses).
+
+90. **²³⁹Pa spin: systematics vs ENSDF.** NUBASE2020 gives 1/2⁺# (systematics), while ENSDF via Live Chart gives (3/2) without parity. → [nuc-91-148](../dossiers/nuc-91-148.md)
+
+    **likely cause:** evaluation.
+
 ## Mine (sampler and dossier errors caught)
 
 - **Hypernucleus ids and status.** The v1 hand list mixed id conventions and marked ²⁰⁹ΛPb "observed"; only ²⁰⁸ΛPb has been measured ([PRC 53, 1210 (1996)](https://doi.org/10.1103/PhysRevC.53.1210)). Fixed, with weights kept. → [exotic-lambda-nuc-82-126](../dossiers/exotic-lambda-nuc-82-126.md)
@@ -689,3 +715,8 @@ Measured values that disagree with each other or with models, and bookkeeping th
 - **Round 14.**
   - **Card left out.** I skipped one card (Mo⁹⁺) in the batch script; it was caught by the count check and written.
   - **Named effect removed.** A named effect typed from memory on ¹¹O was removed under the citation rule.
+- **Round 15.** Four slips, caught on review before the checks:
+  - **Wrong claim from memory (¹⁷⁸Lu).** I called the 1⁺ and 9⁻ states partners of one proton–neutron coupling and attached a named rule from memory. That is wrong (opposite parity) and broke the citation rule; it is rewritten generically.
+  - **Unchecked mirror claim (⁴³Ti).** A mirror-isomer claim typed from memory is removed.
+  - **Wrong neutron-hole count (²⁰⁵Tl).** I wrote "three neutron holes" for N = 124, which has two; fixed.
+  - **Dead link (⁹⁵Nb).** A link to a non-existent ⁹⁵Zr card is now plain text.
