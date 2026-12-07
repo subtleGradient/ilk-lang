@@ -1,0 +1,139 @@
+{
+ "machine": "trinucleon-ff",
+ "property": "elastic_charge_form_factor_magnitude[q2_fm2]",
+ "upstream_rev": "d2bda8d83b861568d0b79c8ab5d3c7d25769c766",
+ "label": "derived",
+ "audit": {
+  "prereg": "nuclear/theory/results/trinucleon-ff-prereg.md (commit a739ac9)",
+  "code_sha256": "14eeb34eba96785ee716c14baefac364c5957ede92486f897fe0383810df6d3e",
+  "fitted_parameters": 0,
+  "operator": "F(q)=Z^-1 sum_i G_E^i(Q^2) <j0(q|r_i-R_cm|)>, M03 c_gs uncontracted lab coords, M01 free Sachs dressed=False (ours)",
+  "verdict": {
+   "screen_pass_both": false,
+   "promotion_both": false,
+   "he4_transfer_earned": false
+  },
+  "run": {
+   "host": "cake",
+   "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+   "python": "3.14.10",
+   "numpy": "2.5.4",
+   "wall_s": 23.32,
+   "wall_m03_s": 21.87,
+   "wall_m01_s": 0.55,
+   "peak_rss_mb": 173.8
+  }
+ },
+ "values": {
+  "nuc-1-2": {
+   "isotope": "3H",
+   "unit": "dimensionless",
+   "E_m03_MeV": -8.116577040480243,
+   "r_ch_slope_fm": 1.8772644100932112,
+   "rows": [
+    {
+     "q2_fm2": 1.0,
+     "F": 0.5726513761347077
+    },
+    {
+     "q2_fm2": 1.5,
+     "F": 0.4402506203152121
+    },
+    {
+     "q2_fm2": 2.0,
+     "F": 0.3406596283248614
+    },
+    {
+     "q2_fm2": 2.5,
+     "F": 0.26476490742455283
+    },
+    {
+     "q2_fm2": 3.0,
+     "F": 0.20634941239610358
+    },
+    {
+     "q2_fm2": 3.5,
+     "F": 0.1610392137112581
+    },
+    {
+     "q2_fm2": 4.0,
+     "F": 0.1256824396841622
+    },
+    {
+     "q2_fm2": 4.5,
+     "F": 0.09796422192327461
+    },
+    {
+     "q2_fm2": 5.0,
+     "F": 0.07615806479043172
+    },
+    {
+     "q2_fm2": 6.0,
+     "F": 0.04537432724650393
+    }
+   ],
+   "screen": {
+    "C1": false,
+    "C2": true,
+    "C3": false,
+    "screen_pass": false,
+    "beats_argonne": false
+   }
+  },
+  "nuc-2-1": {
+   "isotope": "3He",
+   "unit": "dimensionless",
+   "E_m03_MeV": -7.345879273015343,
+   "r_ch_slope_fm": 2.0583939426443827,
+   "rows": [
+    {
+     "q2_fm2": 1.0,
+     "F": 0.5159033745931988
+    },
+    {
+     "q2_fm2": 1.5,
+     "F": 0.3792810101714377
+    },
+    {
+     "q2_fm2": 2.0,
+     "F": 0.2814699429796943
+    },
+    {
+     "q2_fm2": 2.5,
+     "F": 0.21020894893771166
+    },
+    {
+     "q2_fm2": 3.0,
+     "F": 0.1576038486917028
+    },
+    {
+     "q2_fm2": 3.5,
+     "F": 0.11838283934534627
+    },
+    {
+     "q2_fm2": 4.0,
+     "F": 0.08892218974374912
+    },
+    {
+     "q2_fm2": 4.5,
+     "F": 0.06667257294040055
+    },
+    {
+     "q2_fm2": 5.0,
+     "F": 0.04980635416335166
+    },
+    {
+     "q2_fm2": 6.0,
+     "F": 0.027250545589691394
+    }
+   ],
+   "screen": {
+    "C1": false,
+    "C2": true,
+    "C3": false,
+    "screen_pass": false,
+    "beats_argonne": false
+   }
+  }
+ }
+}
