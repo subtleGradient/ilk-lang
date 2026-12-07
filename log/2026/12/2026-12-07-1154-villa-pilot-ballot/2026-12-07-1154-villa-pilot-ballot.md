@@ -8,6 +8,10 @@ Source: [Particle Villa](../../../../.tasks/task-particle-villa.md). This is a f
 
 The [six waiting challengers](challengers.md) cover a silent bedside short, basement sumo, municipal-access TV, a salt-district parade, probate farce and a live-radio stunt. They do not need six decisions today.
 
+**Q1 taste receipt — A advances; B back burner.** Tom could follow the signature, changed expression and **10 → 100** without knowing their cause. He wanted more information about *that card*. In B he understood the oppositely charged pets; the waffle, two strangers and grid gave him no relationship he cared to pursue. This is evidence about these cuts, not a vote against anime or for any particular explanation of A.
+
+**Next audition rule:** show an opening image or an unresolved beat per candidate, then stop. Keep the full board and answer backstage unless Tom asks. Listen for the question he spontaneously asks, not the one the pitch tells him to ask. “I want to know why she did that” and “I can't tell what any of this means” are different outcomes. No curiosity-fixing recap after a vote.
+
 Eight distinct pilots enter four opening pairs. Compare winners in two semifinals and a final. Compare the two losing semifinalists for the third slot. **Eight decisions total give a lead pilot and two other commissions.** This is a fast bracket, not an assertion that an early loser could never beat a finalist. Pairs, not a ranked menu, are the default presentation. Swap left/right display order on alternating ballots; keep the IDs unchanged.
 
 Record only Tom's actual votes with [`ballot.py`](ballot.py), run from any directory. Without arguments it prints the open pair; `python3 ballot.py vote Q1 B` illustrates the syntax, **not a recorded vote**. The script creates a sibling `votes.tsv`. Commit the receipt after each vote and return the next pair. If a slot is redealt, keep a dated replacement note so that the slot's vote always has a traceable version.
