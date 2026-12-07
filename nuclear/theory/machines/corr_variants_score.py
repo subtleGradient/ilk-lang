@@ -103,7 +103,7 @@ def extract(d):
     return out
 
 
-def main():
+def main(prefix="corr-variants"):
     start = time.monotonic()
     refs,moments = data()
     truths = {"Q":moments["quadrupole_moment"]["value"],"mu":moments["magnetic_moment"]["value"],
@@ -114,7 +114,7 @@ def main():
                 "zero":{k:r["zero"] for k,r in refs.items() if k!="Sick-compilation"}}
     out = {"reference_zeros":refs,"reference_moments":moments,"comparators":controls,"states":{}}
     for n in ("6Li","12C"):
-        scores = extract(read("corr-variants-"+n))
+        scores = extract(read(prefix+"-"+n))
         for label,s in scores.items():
             s["pass"] = bool(s["rows"]) and not s["issues"]
             for k,r in s["rows"].items():
@@ -140,7 +140,7 @@ def main():
         out["states"][n] = scores
     out["primary_pass"] = all(s["V-local"]["pass"] for s in out["states"].values())
     out.update(host=socket.gethostname(),wall_s=time.monotonic()-start,peak_rss_MiB=peak_rss_mib())
-    (RESULTS/"corr-variants-score.json").write_text(json.dumps(out,indent=2,allow_nan=False)+"\n")
+    (RESULTS/(prefix+"-score.json")).write_text(json.dumps(out,indent=2,allow_nan=False)+"\n")
 
 
 if __name__=="__main__":

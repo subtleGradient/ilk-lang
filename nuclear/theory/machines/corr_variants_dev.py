@@ -88,7 +88,7 @@ class LightState:
 
 def pair_apply(wave, mat, i, j, a):
     axes = (i+1,j+1)
-    qubits = np.moveaxis(wave.reshape((-1,)+(2,)*a),axes,(-2,-1))
+    qubits = np.moveaxis(wave.reshape((len(wave),)+(2,)*a+wave.shape[2:]),axes,(-2,-1))
     result = np.einsum("nij,nkj->nki",mat,qubits.reshape(len(wave),-1,4))
     return np.moveaxis(result.reshape(qubits.shape),(-2,-1),axes).reshape(wave.shape)
 

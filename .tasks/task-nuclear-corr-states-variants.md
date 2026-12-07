@@ -1,7 +1,7 @@
 ---
 id: task-nuclear-corr-states-variants
 level: low
-status: done
+status: in-progress
 blocked_by: []
 ---
 
@@ -44,3 +44,7 @@ Done when committed in order with a verdict. Add any forecast for something unme
 3. [Preregistration and published data](../nuclear/theory/results/corr-variants-prereg.md) `0625f75`, before exporting or computing any validation observable.
 4. [⁶Li](../nuclear/theory/results/corr-variants-6Li.json) and [¹²C](../nuclear/theory/results/corr-variants-12C.json) raw estimates `eaefca3`; all 8 states × 8 replicate means per isotope checked for completeness and finiteness before committing.
 5. [Score, commands and resources](../nuclear/theory/results/corr-variants-score.md): no validation credit (0/3 primary rows). Numerical gates failed for both nuclei. Used Python on cake and tosh, cleaned both `corr-var` lanes. No M04 ¹⁶O packet, no unmeasured forecast, no holdout or lockbox score. No new author state prescription on #105/#106 during the run.
+
+## Status
+
+Reopened for the requested numerical precision rerun. Diagnose with uncorrelated norms only; commit deviations before rerunning validation.
