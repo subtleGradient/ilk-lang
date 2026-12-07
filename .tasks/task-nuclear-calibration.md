@@ -1,7 +1,7 @@
 ---
 id: task-nuclear-calibration
 level: medium
-status: pending
+status: done
 blocked_by: ["task-nuclear-define-solved", "task-nuclear-solution-standard", "task-nuclear-ilk-gas", "task-nuclear-pilot-atom", "task-nuclear-pilot-nucleus", "task-nuclear-pilot-transfer", "task-nuclear-calibration-dbd-gas", "task-nuclear-calibration-format-record"]
 ---
 
@@ -15,7 +15,30 @@ independent reference, uncertainty or tolerance, comparable gas and time, and
 a portable implementation checked on available hardware. Record what the pilots
 changed about the format before scaling up.
 
-## Status (2026-12-07 closeout check: left pending)
+## Evidence (2026-12-07, closed)
+
+Every blocker is done. The criteria are judged against the reproduction re-verified in the close-out check at
+`311cb26` (kept below) and against these commits:
+
+- **Reproduction from pinned inputs, independent reference, tolerance, portable code on available hardware.**
+  These held at `311cb26`, re-verified then on cake:
+  - Atomic H-A6 gave bit-identical outputs and binary hashes. Its reference is Parthey 2011 A6 with a 1 GHz use
+    target.
+  - Deuteron T reproduced E = −2.2245699993653494 MeV, matrix sha `be59b281…`, and `grade-T.json`. Its reference
+    is CODATA 2022 with a 1 keV grade.
+- **Comparable gas and time.** Done in `460a15a`. The [T gas note](../nuclear/cases/D-Bd-cal-v1/runs/v2/gas-T.md)
+  prices T on the same W0/v1-UNRATIFIED schedule as the atomic receipts. Atomic C, F and U are exactly 12,
+  14,905,262 and 4 against a 5e7 cap. T records 1,330,747 and is bounded at ≤ 63,784,748 per evaluation, within
+  its 1e8 cap. Both pilots have recorded cold and warm times. **Caveat:** T's figure is a source-derived ceiling,
+  not a meter (`cap_certified` stays null). C (AV18) is not comparable: its counts are partial and its
+  eigenvalue is uncertified. It remains unresolved by registration.
+- **Format record before scale-up.** Done in `9230dfa`. [Pilot changes](../nuclear/solutions/v1/pilot-changes.md)
+  lists 11 lessons: 3 adopted as one-phrase template edits, 3 already covered and 5 proposed. All are UNRATIFIED.
+- **Related.** `345d541` tracks the cards model manifest
+  (`task-nuclear-cards-models-manifest`); it is not a calibration criterion.
+
+## Close-out check at 311cb26 (pending at the time; kept for history)
+
 
 **Held, re-verified.** Both pilots reproduce from pinned inputs. Each has an independent reference and a tolerance.
 Portable implementations ran on cake in a fresh lane (`tools/ilk-remote --lane closeout --no-merge cake`, script
