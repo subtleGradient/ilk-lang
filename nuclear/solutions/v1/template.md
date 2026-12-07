@@ -5,6 +5,7 @@ Copy **Contract** once per case revision and **Method receipt** once per attempt
 `repository@full-commit:path` or a retrievable external artifact with SHA-256.
 A branch, an unlocatable digest, and a pasted summary are insufficient. Replace
 every blank; write `unknown` or `not applicable` with a reason when appropriate.
+Pilot-driven changes and open questions: [pilot changes](pilot-changes.md).
 
 ## Contract
 
@@ -17,7 +18,7 @@ every blank; write `unknown` or `not applicable` with a reason when appropriate.
 | Use tolerance ε, uncertainty rule, decision predicate or native non-scalar comparator | |
 | Replay comparator (exact output bytes by default; otherwise parser, fields, norm and limit) | |
 | Workload, charged phases including setup/tables, gas schedule and inclusive cap or `uncapped` | |
-| Eligible hardware, timer/boundaries, cold reset, warm protocol, trials, failure/timeout rule, statistic and inclusive cap or `uncapped` | |
+| Eligible hardware, timer/boundaries and resolution, evaluations per timed batch (frozen; batch kernels near the tick), cold reset, warm protocol, trials, failure/timeout rule, statistic and inclusive cap or `uncapped` | |
 
 ## Method receipt
 
@@ -26,13 +27,13 @@ every blank; write `unknown` or `not applicable` with a reason when appropriate.
 | Format and working-policy revisions; exact contract snapshot **and path**, cell and realization | |
 | Attempt ID, predecessor if retry, method/source revision, disposition, reason and limitations | |
 | Model, assumptions, derivation/algorithm or inspected source/revision and missing map | |
-| Derivation under hypotheses; independent same-model check; target adjustment | |
+| Derivation under hypotheses; independent same-model check, including certification of the selected root or state (e.g. eigenvalue index); target adjustment | |
 | Exposure/disclosure; registration; replay; accuracy; gas; wall (state each separately) | |
 | Actual input and selected reference records, editions, adjustments, reductions, provenance leaves and shared observation groups | |
 | Fit/holdout; what was seen when selecting case, model, parameters, reference, thresholds, stopping and reported attempts | |
 | Immutable inputs, cwd, exact build/run/reduce/check commands, precision/flags, dependencies, threads, seed/determinism | |
 | Executable/script identity, actual hardware/device, OS/runtime, exit, raw output or failure log, independent replay result | |
-| Operation counts by precision and phase, exclusions and opaque work; gas decision | |
+| Operation counts by precision and phase, priced on the named schedule: a metered total, or the recorded subtotal plus a stated bound for unmetered work; exclusions and opaque work; gas decision | |
 | Ordered unmetered cold/warm trials with units, conditions and disposition of **every** slot; wall decision | |
 | Answer/count/trial bindings: entry point, consumed inputs, workload, build and resulting output; outside-timer agreement | |
 | Unrounded prediction p, authorized reference r, d=p−r, uncertainty components/sensitivities/covariance or justified bounds, arithmetic vs registered credit | |
