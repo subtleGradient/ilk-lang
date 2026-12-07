@@ -29,6 +29,10 @@ The rules for each storyboard:
 - Architecture uses Binyamin's vocabulary (3α core + blocks, M04/M05 at the current pin). Label
   what his code actually computes versus our sketch.
 - End with a post-credits scene: what his theory has not computed yet, as a candidate frozen test.
+- **Tone (user, 2026-12-07):** full over-the-top reality-TV drama: cheating, "whose baby is that?",
+  confessionals, reunion specials. Every beat maps to a real rule or sourced number. Exaggerate
+  the tone, never the physics. Each scene adds a plain-language "What actually happened" box for
+  a non-physicist, separate from the sourced fact box.
 - Render-check each scene headless (chromium) before committing.
 
 Done when the user stops asking for more; each storyboard gets its own commit, listed here.
