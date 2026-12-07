@@ -1,0 +1,76 @@
+{"pin": "03af72a", "sha256": "f49585c12193a5d1c3b29949edcc0bf976c6e8d425407f8e97ee23587b0b94ff", "host": "cake", "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O", "python": "3.14.10", "numpy": "2.5.4", "scipy": "1.18.1", "cpu_count": 10, "time_utc": "2026-12-07T15:50:50Z"}
+
+Variant Stage 2 cores (variational scale, converged grid):
+  16O   T_d Tetrahedron              sc=1.600 grid=32  E_C3= -130.95 E_LOCV4= -132.43 rE=2.558 sig=0.370
+  20Ne  C_3v Stretched Pin (4a+a)    sc=1.450 grid=32  E_C3= -159.68 E_LOCV4= -161.81 rE=2.822 sig=0.385
+  24Mg  D_2h Prolate Bitetrahedron   sc=1.900 grid=32  E_C3= -184.43 E_LOCV4= -187.31 rE=2.907 sig=0.405
+  28Si  C_3v Capped Octahedron       sc=2.100 grid=32  E_C3= -224.45 E_LOCV4= -228.81 rE=3.023 sig=0.433
+  32S   D_2d Bisdisphenoid           sc=1.900 grid=32  E_C3= -265.56 E_LOCV4= -272.50 rE=3.034 sig=0.475
+  36Ar  D_3h Tricapped Prism         sc=1.780 grid=32  E_C3= -313.80 E_LOCV4= -323.98 rE=3.055 sig=0.511
+  40Ca  D_4d Bicapped Antiprism      sc=2.070 grid=32  E_C3= -332.00 E_LOCV4= -341.99 rE=3.213 sig=0.501
+  52Fe  I_h Icosahedral 1a+12a       sc=2.200 grid=40  E_C3= -482.02 E_LOCV4= -500.62 rE=3.403 sig=0.547
+  56Ni  O_h FCC Cage (6a+8a)         sc=2.380 grid=40  E_C3= -502.50 E_LOCV4= -525.96 rE=3.516 sig=0.560
+
+  3. Stage 3A: Two-Body Particle (+) & Vacancy-Hole (-) Spin-Orbit Ladder:
+     System (Core +/- B_I)  | Orbital (J^pi) |  Mod [MeV]   Exp [MeV] | r_rms | e_eff(E2)
+     ---------------------------------------------------------------------------------------
+     17O  (16O + B_n)       | 0d_5/2 (5/2+)  |    -3.327     -4.143 | 3.77  | 0.142 e
+     17O* (16O + B_n)       | 1s_1/2 (1/2+)  |    -4.142     -3.272 | 4.36  | 0.142 e
+     17O* (16O + B_n)       | 0d_3/2 (3/2+)  |    +0.580     +0.941 | 5.65  | Unb. res.
+     17F  (16O + B_p)       | 0d_5/2 (5/2+)  |    +0.046     -0.600 | 4.16  | 0.913 e
+     15N  (16O - B_p)       | 0p_1/2^-1 gs   |    +6.950    +12.128 | 3.17  | Ex3/2-=+4.04
+     15O  (16O - B_n)       | 0p_1/2^-1 gs   |   +10.632    +15.664 | 3.02  | Inv. SO
+     41Ca (40Ca + B_n)      | 0f_7/2 (7/2-)  |   -13.192     -8.363 | 3.71  | 0.149 e
+     41Ca*(40Ca + B_n)      | 1p_3/2 (3/2-)  |   -11.507     -6.420 | 4.12  | 0.149 e
+     41Sc (40Ca + B_p)      | 0f_7/2 (7/2-)  |    -5.146     -1.085 | 3.88  | 0.942 e
+     39K  (40Ca - B_p)      | 0d_3/2^-1 gs   |   +10.399     +8.328 | 3.44  | Inv. SO
+     39Ca (40Ca - B_n)      | 0d_3/2^-1 gs   |   +19.555    +15.643 | 3.24  | Inv. SO
+
+  4. Stage 3B: Two-Body Iron-Peak Closure (56Ni - B_2p -> 54Fe + B_2n -> 56Fe):
+     ---------------------------------------------------------------------------------------
+     Surface Borromean Gate : Sigma_surf(2p) = 0.421 (< 0.365: E_2p^int = -0.140 MeV UNBOUND)
+                              Sigma_surf(2n) = 0.324 (> 0.162: E_2n^int = -0.500 MeV BOUND!)
+     Step 1 (56Ni - B_2p)   : dE(-2p, 0f7/2^-2) = +33.25 MeV | Step 2 (54Fe + B_2n): dE(+2n, 1p3/2^2) = -36.81 MeV
+     Net Mass Shift (A=56)  : M(56Fe) - M(56Ni) = 2*(M_n-M_p) (+2.59) + dE_bind (-3.56) = -0.97 MeV (< 0: 56Fe min!)
+     Nuclide / Step         |   M(A,Z)/A Mod [MeV/u]  |   M(A,Z)/A Exp [MeV/u]
+     ------------------------------------------------------------------------------
+     4He  (1a, Z=2, N=2)   |         931.8579        |         931.8448
+     16O  (4a, Z=8, N=8)   |         930.6419        |         930.9426
+     40Ca (10a,Z=20,N=20)  |         930.3690        |         930.3675
+     56Ni (14a,Z=28,N=28)  |         929.9455        |         930.2760
+     54Fe (56Ni - B_2p)    |         930.2528        |         930.2063
+     56Fe (54Fe + B_2n)    |         929.9281        |         930.1747
+
+  5. Stage 4A: Spatial Valley-to-Crest WKB Tunneling (Centrifugal n & Alpha):
+     Decay Channel        |  Q [MeV]  V_max |  R_in -> R_out  |  2S/hb | T_1/2 Mod     T_1/2 Exp
+     -------------------------------------------------------------------------------------------
+     17O*(3/2+) -> 16O+n  |   0.580    2.12 |  5.05 -> 15.09  |   3.20 |  1.97e-21 s   4.75e-21 s
+     [Box-Free BW Pole]   |  E_res = +0.542 MeV (Exp +0.941) | Gamma_n = 71.7 keV (Exp 96.0 keV)
+     212Po -> 208Pb + a   |   8.954   19.32 |  8.16 -> 26.37  |  31.84 |  2.42e-08 s   2.99e-07 s
+     216Rn -> 212Po + a   |   8.200   19.75 |  8.04 -> 29.50  |  38.29 |  1.52e-05 s   4.50e-05 s
+     220Ra -> 216Rn + a   |   7.592   20.18 |  7.93 -> 32.62  |  44.61 |  8.29e-03 s   1.79e-02 s
+     224Th -> 220Ra + a   |   7.304   20.61 |  7.86 -> 34.69  |  48.92 |  6.17e-01 s   1.05e+00 s
+     238U  -> 234Th + a   |   4.270   20.79 |  7.59 -> 60.70  |  90.29 |  5.33e+17 s   1.41e+17 s
+
+  6. Stage 4B: Bulk-Cavitation Weak Beta Half-Lives (E_act = 2*O_np*M_n/alpha = 250.11 GeV):
+     Weak Transition      | Q_kin [keV] | |M_F|^2  |M_GT|^2 | T_1/2 Mod      T_1/2 Exp    Ratio
+     ------------------------------------------------------------------------------------------
+     n^0  -> p^+ + e^-   |    782.33   |  1.00     3.00    |  6.417e+02 s    6.089e+02 s   1.05x
+     3H   -> 3He + e^-   |     18.59   |  1.00     3.00    |  4.318e+08 s    3.888e+08 s   1.11x
+     15O  -> 15N + e^+   |   1732.00   |  1.00     0.33    |  1.326e+02 s    1.222e+02 s   1.08x
+     17F  -> 17O + e^+   |   1738.40   |  1.00     1.40    |  6.578e+01 s    6.449e+01 s   1.02x
+     39Ca -> 39K + e^+   |   5490.00   |  1.00     0.60    |  8.178e-01 s    8.596e-01 s   0.95x
+     41Sc -> 41Ca + e^+  |   5472.70   |  1.00     1.29    |  5.540e-01 s    5.962e-01 s   0.93x
+
+  7. Stage 4C: Bernoulli-Tidal E2 Lifetimes & Multi-Channel Harmonic Ledger:
+     17F*(1/2+ -> 5/2+) E2  : B(E2) =  56.8 e^2 fm^4 (Exp 64.9) -> T_1/2(gamma) = 334.1 ps (Exp 286.0 ps)
+     17O*(1/2+ -> 5/2+) E2  : B(E2) =  1.09 e^2 fm^4 (bare 0.0) -> T_1/2(gamma) = 1037.7 ps (Exp 178.6 ps)
+     Nuclide / State      |   T_1/2^(n)    |  T_1/2^(alpha) |   T_1/2^(beta)  | Dominant Mode & T_1/2^obs
+     -----------------------------------------------------------------------------------------------
+     17O*(0d_3/2 res)    |   1.97e-21 s   |     inf (Q<0)  |     inf (Q<0)    | n-tunnel (1.97e-21 s)
+     16O (4a tetrahedron) |     inf (Q<0)  |     inf (Q<0)  |     inf (Q<0)    | Valley floor (STABLE)
+     17F (0d_5/2 gs)     |     inf (Q<0)  |     inf (Q<0)  |    6.58e+01 s   | beta^+   (65.8 s)
+     39Ca(0d_3/2^-1 gs)  |     inf (Q<0)  |     inf (Q<0)  |    8.18e-01 s   | beta^+   (0.818 s)
+     56Fe(13a + 2 B_2n)  |     inf (Q<0)  |     inf (Q<0)  |     inf (Q<0)    | Global min M/A (STABLE)
+     212Po(208Pb + B_a)  |     inf (Q<0)  |   2.42e-08 s   |     inf (Q<0)    | alpha    (2.42e-08 s)
+     238U (234Th + B_a)  |     inf (Q<0)  |   5.33e+17 s   |     inf (Q<0)    | alpha    (5.33e+17 s)

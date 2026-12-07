@@ -1,0 +1,175 @@
+{
+ "env": {
+  "pin": "03af72a",
+  "sha256": "f49585c12193a5d1c3b29949edcc0bf976c6e8d425407f8e97ee23587b0b94ff",
+  "host": "cake",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.10",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "cpu_count": 10,
+  "time_utc": "2026-12-07T14:56:02Z"
+ },
+ "mode": "custom",
+ "workers": 3,
+ "labels": {
+  "4": [
+   "T_d Tetrahedron",
+   "D_2h Rhombic Diamond",
+   "D_4h Planar Square",
+   "D_inf Linear 4a Chain"
+  ],
+  "5": [
+   "C_3v Bowling Pin (16O+a)",
+   "C_3v Stretched Pin (4a+a)",
+   "D_3h Trigonal Bipyramid",
+   "C_4v Square Pyramid",
+   "D_5h Planar Pentagon"
+  ],
+  "6": [
+   "D_2h Prolate Bitetrahedron",
+   "O_h Regular Octahedron",
+   "D_3h Trigonal Prism",
+   "D_6h Planar Hexagon"
+  ],
+  "7": [
+   "D_3d Oblate Centered Hex",
+   "D_5h Pentagonal Bipyramid",
+   "C_3v Capped Octahedron"
+  ],
+  "8": [
+   "D_2d Bisdisphenoid",
+   "D_4d Square Antiprism",
+   "O_h Simple Cube"
+  ],
+  "9": [
+   "D_3h Tricapped Prism",
+   "O_h Body-Centered Cube"
+  ],
+  "10": [
+   "D_4d Bicapped Antiprism",
+   "T_d Adamantane (4a+6a)"
+  ],
+  "13": [
+   "I_h Icosahedral 1a+12a",
+   "O_h FCC Cuboctahedron"
+  ],
+  "14": [
+   "O_h Rhombic Dodec (6a+8a)",
+   "O_h FCC Cage (6a+8a)"
+  ]
+ },
+ "wall_s": 730.5,
+ "peak_rss_MiB_parent": 88.0,
+ "peak_rss_MiB_worker_max": 3601.4,
+ "results": [
+  {
+   "core": "56Ni",
+   "na": 14,
+   "arch_i": 0,
+   "sc": 2.68,
+   "grid": [
+    40,
+    40,
+    40
+   ],
+   "arch": "O_h Rhombic Dodec (6a+8a)",
+   "E_C3": -488.71308327674006,
+   "E_LOCV4": -498.7876262570734,
+   "r2": 13.540011819558977,
+   "norm": 0.004943361452831975,
+   "reps": 150,
+   "s": 90.839
+  },
+  {
+   "core": "56Ni",
+   "na": 14,
+   "arch_i": 1,
+   "sc": 2.68,
+   "grid": [
+    40,
+    40,
+    40
+   ],
+   "arch": "O_h FCC Cage (6a+8a)",
+   "E_C3": -497.95893563120984,
+   "E_LOCV4": -510.24225483437834,
+   "r2": 13.423669688130442,
+   "norm": 0.0051474886507578204,
+   "reps": 164,
+   "s": 99.432
+  },
+  {
+   "core": "56Ni",
+   "na": 14,
+   "arch_i": 1,
+   "sc": 2.68,
+   "grid": [
+    48,
+    48,
+    48
+   ],
+   "arch": "O_h FCC Cage (6a+8a)",
+   "E_C3": -498.00833165655274,
+   "E_LOCV4": -510.29248790367575,
+   "r2": 13.423492423860965,
+   "norm": 0.005143654214344755,
+   "reps": 269,
+   "s": 167.683
+  },
+  {
+   "core": "52Fe",
+   "na": 13,
+   "arch_i": 1,
+   "sc": 2.55,
+   "grid": [
+    40,
+    40,
+    40
+   ],
+   "arch": "O_h FCC Cuboctahedron",
+   "E_C3": -460.12627864429464,
+   "E_LOCV4": -468.3835640414232,
+   "r2": 12.894536575903446,
+   "norm": 0.005984389082310877,
+   "reps": 337,
+   "s": 132.019
+  },
+  {
+   "core": "52Fe",
+   "na": 13,
+   "arch_i": 0,
+   "sc": 2.55,
+   "grid": [
+    40,
+    40,
+    40
+   ],
+   "arch": "I_h Icosahedral 1a+12a",
+   "E_C3": -471.21920926462195,
+   "E_LOCV4": -479.2713634781508,
+   "r2": 12.851084415683284,
+   "norm": 0.015076755575652079,
+   "reps": 1048,
+   "s": 388.365
+  },
+  {
+   "core": "52Fe",
+   "na": 13,
+   "arch_i": 0,
+   "sc": 2.55,
+   "grid": [
+    48,
+    48,
+    48
+   ],
+   "arch": "I_h Icosahedral 1a+12a",
+   "E_C3": -471.2213431841086,
+   "E_LOCV4": -479.27352533773166,
+   "r2": 12.851076249539323,
+   "norm": 0.015076256858359676,
+   "reps": 1768,
+   "s": 626.535
+  }
+ ]
+}

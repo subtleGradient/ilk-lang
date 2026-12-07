@@ -1,0 +1,61 @@
+[Stage 1/4 | + 15.8s] Checks, 8Be WKB, & Hoyle Jacobi done...
+[Stage 2/4 | +255.0s] Z=1..3 (2H..7Be) & B(E2)/B(M1) done...
+[Stage 3/4 | +519.6s] Z=4,5 (9Be, Full-K 10B) done...
+[Stage 4/4 | +2178.1s] Z=6,7 (12C..14N) done...
+
+=== MODULE 04: V3.4 COVARIANT SUPER-NUCLEON & SPECTROSCOPY VERIFICATION ===
+  [Checks] C^(1,2)=4.18e-13 | C^(3)=4.08e-15 | U(N_q)=2.92e-13 MeV | Herm=1.93e-13 MeV | Q2_CM=2.41e-14
+           d_LOCV(3S1)=2.364 fm (~R_3=2.290 fm) | 3a(35fm) ZPE=+25.0847 MeV | Thresholds: 2H=-2.144, 3H=-8.287, 3He=-7.419
+
+  1. Additive 12C Rotor Decomposition, Plebanski B(E2), 8Be WKB, & Jacobi Hoyle:
+     ----------------------------------------------------------------------------------------
+     12C(0+_1) Additive : 3*E(4He) (-84.730) + dE_inter (-7.559) = -92.288 MeV (Exp -92.162, +0.14%)
+     12C(2+_1) Rotor    : Pocket 1692.0 + Box_rad +1714.8 + Box_tan +748.4 + Recoil -0.8 = 4154.5 keV (<V_LS>=-2.75)
+     12C B(E2; 2+->0+)  : Bare=7.93 -> Plebanski=6.61 e^2 fm^4 (Exp 7.80(16), Recip=1.51e-14)
+     6Li B(E2; 3+->1+)  : Bare=8.90 | Plebanski=7.98 | AMT_sqrt=10.29 e^2 fm^4 (Exp 9.3-10.9, Recip=1.08e-13)
+     8Be Sub-Barrier    : Box=-57.019 | Helm=-56.226 (-0.261 UNB, Ex2+=3321.9) | Sold=-56.574 (+0.088)
+     8Be WKB Tunneling  : V_min=-2.405 MeV, V_bar=+0.486 MeV, R_out=62.72 fm -> Gamma_WKB=18.9 eV (Exp 5.57 eV)
+     12C(0+_2 Hoyle)    : Coupled-K (0,4,6) 3a-Jacobi E=-87.530 MeV -> Ex=4.758 MeV (Exp 7.654, -37.84%)
+
+  2. Monograph Table 10: Ground-State Energies, Lab Radii, & Pauli Margins (Z=2..7):
+     Nuclide (J^pi) |  E_0 Mod / Exp [MeV]  | rE Mod / Exp | Margin / Multipole Note
+     ----------------------------------------------------------------------------------------
+     4He (0+_1)  |   -28.243 /  -28.296 |  1.690 / 1.676 | I_Lam = 0.323
+     6Li (1+_gs) |   -31.404 /  -31.995 |  2.672 / 2.589 | T-bridge; B(E2)=8.90-10.29
+     7Li (3/2-)  |   -38.356 /  -39.245 |  2.554 / 2.444 | mu=+3.221 u_N; tau=107.1 fs
+     7Be (3/2-)  |   -36.572 /  -37.600 |  2.723 / 2.647 | mu=-1.342 u_N; B(M1)=3.628 u_N^2
+     8Be (0+_1)  |   -56.574 /  -56.500 |  3.320 / 3.000 | +33.81 MeV vs 4d; WKB 18.9 eV
+     9Be (3/2-)  |   -57.608 /  -58.165 |  2.545 / 2.519 | +34.84 MeV vs 4d; pi_3/2 + V-hinge
+     10B (3+_gs) |   -60.944 /  -64.751 |  2.496 / 2.428 | Full-K (N_az=7): 3+ < 1+
+     12C (0+_1)  |   -92.288 /  -92.162 |  2.538 / 2.470 | +18.63 MeV vs 6d; B(E2)=6.61
+     13C (1/2-)  |   -90.814 /  -97.108 |  2.488 / 2.461 | 3D surface shell; S_n=-1.474 MeV
+     14C (0+_1)  |   -99.006 / -105.284 |  2.478 / 2.500 | Cis-bevel 1S0 2n; S_2n=+6.718 MeV
+     14N (1+_1)  |  -100.891 / -104.659 |  2.445 / 2.558 | Complete 3B+4B IE; S_d=+6.458 MeV
+
+  3. Monograph Table 11: Quantum Weakest-Link Seam Cleavage Thresholds (All Exact):
+     8Be -> 2 x 4He (Helm / mid) : S_weak =  -0.261 MeV  (Exp  -0.092 MeV)
+     6Li -> 4He + d              : S_weak =  +1.016 MeV  (Exp  +1.474 MeV)
+     7Be -> 4He + 3He            : S_weak =  +0.911 MeV  (Exp  +1.587 MeV)
+     9Be -> 8Be + n (vs Helm)    : S_weak =  +1.382 MeV  (Exp  +1.665 MeV)
+     7Li -> 4He + 3H             : S_weak =  +1.826 MeV  (Exp  +2.467 MeV)
+     10B -> 8Be + d (vs Helm)    : S_weak =  +2.574 MeV  (Exp  +6.027 MeV)
+     13C -> 12C + n              : S_weak =  -1.474 MeV  (Exp  +4.946 MeV)
+     12C -> 3 x 4He              : S_weak =  +7.559 MeV  (Exp  +7.275 MeV)
+     14N -> 12C + d              : S_weak =  +6.458 MeV  (Exp +10.272 MeV)
+     14C -> 12C + 2n             : S_weak =  +6.718 MeV  (Exp +13.123 MeV)
+
+  4. Monograph Table 12: Converged Laboratory Gamma-Ray & Resonance Ledger:
+     Transition       | Mult | E_lab Mod / Exp [keV] |   Resid  |    SE / DE   | Note
+     ----------------------------------------------------------------------------------------
+     7Be*(1/2-)->7Be  |  M1  |    430.5 /   429.1 |   +0.33% |   < 2 m_e c^2 | 100% g; mirror B(M1)=3.63
+     7Li*(1/2-)->7Li  |  M1  |    454.6 /   477.6 |   -4.81% |   < 2 m_e c^2 | tau=107.1 fs; Magnus flip
+     10B*(1+_1)->10B  |  E2  |    716.7 /   718.3 |   -0.22% |   < 2 m_e c^2 | Alias-free N_az=7 Full-K
+     6Li*(3+_1)->6Li  |  E2  |   2119.8 /  2185.8 |   -3.02% |  1609 /  1098 | T-bridge; B(E2)=8.9-10.3
+     14N*(1+_2)->14N  |  M1  |   4179.0 /  3947.5 |   +5.86% |  3668 /  3157 | Orthog 1-matrix doorway
+     12C*(2+_1)->12C  |  E2  |   4154.5 /  4438.0 |   -6.39% |  3643 /  3132 | 8-stage box (4272.5 15-st)
+     12C(n,g_0)13C    |  E1  |  -1473.9 /  4946.1 | -129.80% |   < 2 m_e c^2 | 3D surface shell capture
+     12C(2n,gg)14C    |  E1  |   6716.3 / 13119.0 |  -48.80% |  6205 /  5694 | 2-step E1 cascade sum
+     12C(0+_2 Hoyle)  |  E0  |   4757.9 /  7654.0 |  -37.84% |  511 (e+e-)  | 3a Jacobi; 511 keV e+e-
+     8Be*(2+_1)->8Be  |  --  | (3253.4) / (3029.0) |   +7.41% |         ---  | Silent (Gamma_a >> Gamma_g)
+
+=== MODULE 04 VERIFICATION COMPLETE (Elapsed: 2178.06 s) ===
