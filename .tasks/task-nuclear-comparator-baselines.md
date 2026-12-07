@@ -1,7 +1,7 @@
 ---
 id: task-nuclear-comparator-baselines
 level: low
-status: in-progress
+status: done
 blocked_by: []
 ---
 
@@ -24,3 +24,21 @@ score any theory against them here.
 
 Done when the tables, scripts and README are committed, and spot checks against published
 numbers are recorded.
+
+## Evidence
+
+- `26b9b79`: [tables, reproduction commands, sources and published spot checks](../nuclear/cards/data/comparators/README.md).
+  The tables contain 642 α parents; 499 Woods–Saxon roots for 44 neighbors of 11 cores;
+  3,555 liquid-drop mass rows; and 1,824 β ground endpoints plus 18,019 ENSDF branches.
+- Liquid-drop replay matches the [original RMSs](../nuclear/theory/results/block-bond-metrics.json)
+  to within 0.0000001 MeV on the 2,548 reference masses: 14.60982 MeV fixed and 3.65327 MeV
+  cross-fold. On `A > 40`, 15.15958 MeV fixed and 54.93933 MeV for the light-trained refit.
+- The Woods–Saxon script ran on `tosh` via `tools/ilk-remote --lane comparators --no-merge --rm`
+  with the shared Python environment: 12.217 s wall, 53,304 KiB peak RSS. The lane was cleaned.
+  The NumPy eigenvalue solver agreed with SciPy within 2.44×10⁻⁹ on the validation matrices.
+- Ran the α, mass and β builders twice on `gold` (Python 3.12, NumPy 2.5.5, pinned ENSDF ZIPs via
+  `--ensdf-dir`): byte-identical outputs. First-pass wall times 0.167/0.036/4.958 s respectively;
+  93,200 KiB peak RSS across the builders. β quadrature 96→192 nodes changed the branch table by
+  at most 4.98×10⁻⁹ relative including CSV rounding; seven independent SciPy integrations
+  agreed within 3.23×10⁻¹² relative.
+- `git diff --cached --check` and `tools/markdown-links --check` passed on the task paths.
