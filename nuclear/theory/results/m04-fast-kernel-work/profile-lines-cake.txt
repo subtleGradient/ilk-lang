@@ -1,0 +1,180 @@
+
+== slater:2987: slater_ie_covariant p7 n7 E72: 4.834 s, peak RSS so far 2521 MiB
+   19.7%  L1331 same_3b              ker += w5 * ((den ** (-1.5))[None] * np.exp(-d2 * (a5 / den)[None]))
+   19.3%  L1209 fast_pn_spec         ker += w5 * ((den ** (-1.5))[None] * np.exp(-d2 * (a5 / den)[None]))
+   12.1%  L1188 slater_ie_covariant  w_nn_p = spec_int(mn_jl, sgn, mn_jl, sgn, mp_ik, sgp, bp_raw * p1_pkt, eng.fits[
+   11.7%  L1187 slater_ie_covariant  w_pp_n = spec_int(mp_ik, sgp, mp_ik, sgp, mn_jl, sgn, bn_raw * n1_pkt, eng.fits[
+    6.9%  L284  c3_full_svd          c3 += sgn * np.einsum(sub, a, p3, a, a, optimize=True)
+    6.6%  L1326 same_3b              d2 = np.sum((mcm.reshape(el, -1, 3)[:, :, None, :] -
+    6.4%  L1204 fast_pn_spec         d2 = np.sum((m_cm_pn.reshape(el, -1, 3)[:, :, None, :] -
+    4.3%  L599  batch_4center_mw     ja = pref * np.exp(-dm2[..., None] * (betas_all / den))
+    2.1%  L1339 same_3b              t2 = (kv2.T @ t1.transpose(2, 1, 0, 3).reshape(n2, -1)).reshape(n2, el, n2, n2)
+    1.4%  L1336 same_3b              t1 = (ku2.T @ w_pkt.reshape(el, n2, n2 * n2).swapaxes(0, 1).reshape(n2, -1)).res
+    1.0%  L1333 same_3b              w_pkt = (ker @ br_cg.reshape(el, n2, n2).swapaxes(1, 2)) * op_2.reshape(el, n2 *
+    0.7%  L1299 vls                  return (+1.0j * np.sum(np.cross(dm, dg) * st, -1)) * ((j5 / d5) @ wr)
+    0.6%  L1340 same_3b              return 0.5 * det_o * np.sum(c3_perm * t2.transpose(1, 2, 0, 3), axis=(1, 2, 3))
+    0.6%  L598  batch_4center_mw     pref = ((ov1[:, :, None, :, None] * ov2[:, None, :, None, :])[..., None]) * (den
+    0.5%  L1210 fast_pn_spec         return np.einsum(sub_str, g_2_q, ker.reshape(el, np_q, nn_q, np_q, nn_q, nq * nq
+    0.4%  L1276 slater_ie_covariant  jb_ev, jb_od = 0.5 * (jb_pnd + jb_pnx), 0.5 * (jb_pnd - jb_pnx)
+
+== slater:2414: slater_ie_covariant p5 n5 E98: 0.964 s, peak RSS so far 2905 MiB
+   16.6%  L1209 fast_pn_spec         ker += w5 * ((den ** (-1.5))[None] * np.exp(-d2 * (a5 / den)[None]))
+   16.5%  L1331 same_3b              ker += w5 * ((den ** (-1.5))[None] * np.exp(-d2 * (a5 / den)[None]))
+   10.9%  L1187 slater_ie_covariant  w_pp_n = spec_int(mp_ik, sgp, mp_ik, sgp, mn_jl, sgn, bn_raw * n1_pkt, eng.fits[
+   10.7%  L1188 slater_ie_covariant  w_nn_p = spec_int(mn_jl, sgn, mn_jl, sgn, mp_ik, sgp, bp_raw * p1_pkt, eng.fits[
+    7.0%  L284  c3_full_svd          c3 += sgn * np.einsum(sub, a, p3, a, a, optimize=True)
+    6.2%  L1204 fast_pn_spec         d2 = np.sum((m_cm_pn.reshape(el, -1, 3)[:, :, None, :] -
+    6.0%  L1326 same_3b              d2 = np.sum((mcm.reshape(el, -1, 3)[:, :, None, :] -
+    5.7%  L599  batch_4center_mw     ja = pref * np.exp(-dm2[..., None] * (betas_all / den))
+    1.9%  L1339 same_3b              t2 = (kv2.T @ t1.transpose(2, 1, 0, 3).reshape(n2, -1)).reshape(n2, el, n2, n2)
+    1.8%  L1336 same_3b              t1 = (ku2.T @ w_pkt.reshape(el, n2, n2 * n2).swapaxes(0, 1).reshape(n2, -1)).res
+    1.5%  L1299 vls                  return (+1.0j * np.sum(np.cross(dm, dg) * st, -1)) * ((j5 / d5) @ wr)
+    1.1%  L598  batch_4center_mw     pref = ((ov1[:, :, None, :, None] * ov2[:, None, :, None, :])[..., None]) * (den
+    1.0%  L1333 same_3b              w_pkt = (ker @ br_cg.reshape(el, n2, n2).swapaxes(1, 2)) * op_2.reshape(el, n2 *
+    0.8%  L1340 same_3b              return 0.5 * det_o * np.sum(c3_perm * t2.transpose(1, 2, 0, 3), axis=(1, 2, 3))
+    0.7%  L1210 fast_pn_spec         return np.einsum(sub_str, g_2_q, ker.reshape(el, np_q, nn_q, np_q, nn_q, nq * nq
+    0.6%  L1276 slater_ie_covariant  jb_ev, jb_od = 0.5 * (jb_pnd + jb_pnx), 0.5 * (jb_pnd - jb_pnx)
+
+== slater:510: slater_ie_covariant p3 n3 E72: 0.046 s, peak RSS so far 2905 MiB
+    9.7%  L599  batch_4center_mw     ja = pref * np.exp(-dm2[..., None] * (betas_all / den))
+    9.0%  L284  c3_full_svd          c3 += sgn * np.einsum(sub, a, p3, a, a, optimize=True)
+    8.5%  L1331 same_3b              ker += w5 * ((den ** (-1.5))[None] * np.exp(-d2 * (a5 / den)[None]))
+    8.4%  L1209 fast_pn_spec         ker += w5 * ((den ** (-1.5))[None] * np.exp(-d2 * (a5 / den)[None]))
+    7.1%  L1187 slater_ie_covariant  w_pp_n = spec_int(mp_ik, sgp, mp_ik, sgp, mn_jl, sgn, bn_raw * n1_pkt, eng.fits[
+    7.0%  L1188 slater_ie_covariant  w_nn_p = spec_int(mn_jl, sgn, mn_jl, sgn, mp_ik, sgp, bp_raw * p1_pkt, eng.fits[
+    4.4%  L1326 same_3b              d2 = np.sum((mcm.reshape(el, -1, 3)[:, :, None, :] -
+    4.3%  L1204 fast_pn_spec         d2 = np.sum((m_cm_pn.reshape(el, -1, 3)[:, :, None, :] -
+    3.0%  L1299 vls                  return (+1.0j * np.sum(np.cross(dm, dg) * st, -1)) * ((j5 / d5) @ wr)
+    2.2%  L598  batch_4center_mw     pref = ((ov1[:, :, None, :, None] * ov2[:, None, :, None, :])[..., None]) * (den
+    1.3%  L1279 slater_ie_covariant  jbd_t, jbx_t = jb_pnd / (den_pnd[..., 6:] ** 2), jb_pnx / (den_pnx[..., 6:] ** 2
+    1.2%  L1280 slater_ie_covariant  ten_r = (0.5 * (qd * (jbd_t @ eng.vt_r2_raw_ev) + qx * (jbx_t @ eng.vt_r2_raw_ev
+    1.2%  L1281 slater_ie_covariant  0.5 * (qd * (jbd_t @ eng.vt_r2_raw_od) - qx * (jbx_t @ eng.vt_r2_raw_od)))
+    1.2%  L1266 slater_ie_covariant  p0_pp * (jb_pp @ ie["v0_pp"]) + p1_pp * (jb_pp @ eng.odd_vec["V1_pp_od"])) +
+    1.1%  L1284 slater_ie_covariant  p1_pn * (jb_ev @ ie["v0_c1"] + jb_od @ eng.odd_vec["VC_pn_od"]) +
+    1.1%  L1272 slater_ie_covariant  p0_nn * (jb_nn @ ie["v0_nn"]) + p1_nn * (jb_nn @ eng.odd_vec["V1_nn_od"])) +
+
+== box:3091: delta_t_box_unified p7 n7 E72: 0.046 s, peak RSS so far 2905 MiB
+    7.9%  L1497 delta_t_box_unified  0.5 * (np.einsum("eikm,eikmn,ejln->eijkl", pin_i, pt_n, pin_i) +
+    7.7%  L1495 delta_t_box_unified  t2_t = two_b(0.5 * (np.einsum("eikm,eikmn,ejln->eijkl", pip_i, pt_p, pip_i) +
+    7.7%  L1499 delta_t_box_unified  0.5 * (np.einsum("eikm,eikmn,ejln->eijkl", pip_i, pt_p, pin_i) +
+    7.2%  L1496 delta_t_box_unified  np.einsum("eikm,ejlmn,ejln->eijkl", pip_i, pt_p, pip_i)),
+    7.1%  L1500 delta_t_box_unified  np.einsum("eikm,ejlmn,ejln->eijkl", pip_i, pt_n, pin_i)))
+    7.1%  L1498 delta_t_box_unified  np.einsum("eikm,ejlmn,ejln->eijkl", pin_i, pt_n, pin_i)),
+    3.6%  L1465 delta_t_box_unified  t2_r = two_b(np.einsum("eikm,ejlm->eijkl", pip_i, pip_i),
+    3.2%  L1466 delta_t_box_unified  np.einsum("eikm,ejlm->eijkl", pin_i, pin_i),
+    3.1%  L1467 delta_t_box_unified  np.einsum("eikm,ejlm->eijkl", pip_i, pin_i))
+    3.0%  L234  det_and_minors       u, s, vh = np.linalg.svd(b_m)
+    2.8%  L1455 two_b                np.einsum("eijkl,eijkl->e", raw_nn, pdot_nn * b_nn) +
+    2.8%  L1441 delta_t_box_unified  raw_pp = np.einsum("ia,jb,eabcd,kc,ld->eijkl", cp_u.conj(), cp_u.conj(),
+    2.5%  L1443 delta_t_box_unified  raw_nn = np.einsum("ia,jb,eabcd,kc,ld->eijkl", cn_u.conj(), cn_u.conj(),
+    2.5%  L1454 two_b                np.einsum("eijkl,eijkl->e", raw_pp, pdot_pp * b_pp) +
+    2.4%  L1456 two_b                np.einsum("eijkl,eijkl->e", raw_pn, pdot_pn * b_pn)
+    2.4%  L1445 delta_t_box_unified  raw_pn = np.einsum("ia,jb,eabcd,kc,ld->eijkl", cp_u.conj(), cn_u.conj(),
+
+== box:2412: delta_t_box_unified p5 n5 E98: 0.009 s, peak RSS so far 2905 MiB
+   12.1%  L234  det_and_minors       u, s, vh = np.linalg.svd(b_m)
+    6.6%  L1465 delta_t_box_unified  t2_r = two_b(np.einsum("eikm,ejlm->eijkl", pip_i, pip_i),
+    6.5%  L1466 delta_t_box_unified  np.einsum("eikm,ejlm->eijkl", pin_i, pin_i),
+    6.4%  L1467 delta_t_box_unified  np.einsum("eikm,ejlm->eijkl", pip_i, pin_i))
+    6.4%  L1441 delta_t_box_unified  raw_pp = np.einsum("ia,jb,eabcd,kc,ld->eijkl", cp_u.conj(), cp_u.conj(),
+    6.2%  L1445 delta_t_box_unified  raw_pn = np.einsum("ia,jb,eabcd,kc,ld->eijkl", cp_u.conj(), cn_u.conj(),
+    6.1%  L1443 delta_t_box_unified  raw_nn = np.einsum("ia,jb,eabcd,kc,ld->eijkl", cn_u.conj(), cn_u.conj(),
+    4.1%  L254  det_and_minors       m4 = eta[..., None, None, None, None] * np.einsum(
+    4.1%  L253  det_and_minors       ap = np.einsum("...ikm,...mn->...ikn", a_ikm, p2)
+    2.7%  L235  det_and_minors       eta = np.linalg.det(u) * np.linalg.det(vh)
+    2.5%  L1407 delta_t_box_unified  det_p, c1_p, c2_p = det_and_minors(np.einsum("ia,eij,jc->eac", cp_u.conj(), bp_r
+    2.4%  L1392 delta_t_box_unified  zp_v, spp_v, zn_v, spn_v = batch_euler_states(
+    2.4%  L1408 delta_t_box_unified  det_n, c1_n, c2_n = det_and_minors(np.einsum("ia,eij,jc->eac", cn_u.conj(), bn_r
+    2.3%  L257  det_and_minors       return det, c1, m4 - np.swapaxes(m4, -2, -1)
+    2.3%  L1413 delta_t_box_unified  kp_r = np.einsum("ia,eij,jc->eac", cp_u.conj(),
+    2.3%  L1415 delta_t_box_unified  kn_r = np.einsum("ia,eij,jc->eac", cn_u.conj(),
+
+== box:508: delta_t_box_unified p3 n3 E72: 0.002 s, peak RSS so far 2905 MiB
+   12.6%  L1441 delta_t_box_unified  raw_pp = np.einsum("ia,jb,eabcd,kc,ld->eijkl", cp_u.conj(), cp_u.conj(),
+   10.7%  L1443 delta_t_box_unified  raw_nn = np.einsum("ia,jb,eabcd,kc,ld->eijkl", cn_u.conj(), cn_u.conj(),
+   10.6%  L1445 delta_t_box_unified  raw_pn = np.einsum("ia,jb,eabcd,kc,ld->eijkl", cp_u.conj(), cn_u.conj(),
+    7.7%  L1392 delta_t_box_unified  zp_v, spp_v, zn_v, spn_v = batch_euler_states(
+    4.1%  L1465 delta_t_box_unified  t2_r = two_b(np.einsum("eikm,ejlm->eijkl", pip_i, pip_i),
+    3.8%  L1466 delta_t_box_unified  np.einsum("eikm,ejlm->eijkl", pin_i, pin_i),
+    3.7%  L1467 delta_t_box_unified  np.einsum("eikm,ejlm->eijkl", pip_i, pin_i))
+    3.1%  L219  det_and_minors       c2[..., i, j, k, l_i] = (s_ij * s_kl) * b_m[..., r, c]
+    2.6%  L1372 df_mats              s_orb = np.linalg.inv(f_tot) - np.eye(len(f_tot))
+    2.5%  L1373 df_mats              ev, vc = np.linalg.eigh(0.5 * (s_orb + s_orb.conj().T))
+    2.3%  L1407 delta_t_box_unified  det_p, c1_p, c2_p = det_and_minors(np.einsum("ia,eij,jc->eac", cp_u.conj(), bp_r
+    1.9%  L1408 delta_t_box_unified  det_n, c1_n, c2_n = det_and_minors(np.einsum("ia,eij,jc->eac", cn_u.conj(), bn_r
+    1.8%  L1385 df_mats              return (vc * dr_v[None, :]) @ vc.conj().T, None, float(np.mean(dr_v[-nc:])), 0.0
+    1.8%  L1413 delta_t_box_unified  kp_r = np.einsum("ia,eij,jc->eac", cp_u.conj(),
+    1.7%  L1415 delta_t_box_unified  kn_r = np.einsum("ia,eij,jc->eac", cn_u.conj(),
+    1.7%  L1419 co_mask              d2 = np.sum((np.real(zq_a)[:, None, :] - np.real(zq_b)[None, :, :]) ** 2, -1)
+
+== r2:2966: r2_ilam_cov p7 n7 E72: 0.073 s, peak RSS so far 2905 MiB
+   40.0%  L599  batch_4center_mw     ja = pref * np.exp(-dm2[..., None] * (betas_all / den))
+    7.6%  L596  batch_4center_mw     dm2 = np.sum(dm_v ** 2, axis=-1)
+    7.4%  L595  batch_4center_mw     dm_v = m1[:, :, None, :, None, :] - m2[:, None, :, None, :, :]
+    7.1%  L589  batch_4center_mw     dg = g1[:, :, None, :, None, :] - g2[:, None, :, None, :, :]
+    6.7%  L598  batch_4center_mw     pref = ((ov1[:, :, None, :, None] * ov2[:, None, :, None, :])[..., None]) * (den
+    3.2%  L1644 r2_ilam_cov          il_pp = 0.5 * np.einsum("eijkl,eijkl->e", raw_pp, id_pp * (ja_pp[..., 1:6] @ eng
+    3.0%  L1645 r2_ilam_cov          il_nn = 0.5 * np.einsum("eijkl,eijkl->e", raw_nn, id_nn * (ja_nn[..., 1:6] @ eng
+    3.0%  L1646 r2_ilam_cov          il_pn = np.einsum("eijkl,eijkl->e", raw_pn, id_pn * (ja_pn[..., 1:6] @ eng.fits[
+    2.1%  L1615 r2_ilam_cov          raw_pn = np.einsum("ia,jb,eabcd,kc,ld->eijkl", cp_u.conj(), cn_u.conj(),
+    1.8%  L234  det_and_minors       u, s, vh = np.linalg.svd(b_m)
+    1.6%  L1611 r2_ilam_cov          raw_pp = np.einsum("ia,jb,eabcd,kc,ld->eijkl", cp_u.conj(), cp_u.conj(),
+    1.5%  L1613 r2_ilam_cov          raw_nn = np.einsum("ia,jb,eabcd,kc,ld->eijkl", cn_u.conj(), cn_u.conj(),
+    1.3%  L253  det_and_minors       ap = np.einsum("...ikm,...mn->...ikn", a_ikm, p2)
+    1.0%  L254  det_and_minors       m4 = eta[..., None, None, None, None] * np.einsum(
+    0.8%  L1637 r2_ilam_cov          id_pp * (dm2_pp + 1.5 * s12_pp[None]) * ja_pp[..., 0])
+    0.7%  L1609 r2_ilam_cov          det_p, c1_p, c2_p = det_and_minors(np.einsum("ia,eij,jc->eac", cp_u.conj(), bp_r
+
+== r2:2395: r2_ilam_cov p5 n5 E98: 0.027 s, peak RSS so far 2905 MiB
+   29.6%  L599  batch_4center_mw     ja = pref * np.exp(-dm2[..., None] * (betas_all / den))
+    7.8%  L598  batch_4center_mw     pref = ((ov1[:, :, None, :, None] * ov2[:, None, :, None, :])[..., None]) * (den
+    7.3%  L595  batch_4center_mw     dm_v = m1[:, :, None, :, None, :] - m2[:, None, :, None, :, :]
+    7.3%  L589  batch_4center_mw     dg = g1[:, :, None, :, None, :] - g2[:, None, :, None, :, :]
+    6.7%  L596  batch_4center_mw     dm2 = np.sum(dm_v ** 2, axis=-1)
+    4.2%  L234  det_and_minors       u, s, vh = np.linalg.svd(b_m)
+    3.9%  L1644 r2_ilam_cov          il_pp = 0.5 * np.einsum("eijkl,eijkl->e", raw_pp, id_pp * (ja_pp[..., 1:6] @ eng
+    3.7%  L1645 r2_ilam_cov          il_nn = 0.5 * np.einsum("eijkl,eijkl->e", raw_nn, id_nn * (ja_nn[..., 1:6] @ eng
+    3.7%  L1646 r2_ilam_cov          il_pn = np.einsum("eijkl,eijkl->e", raw_pn, id_pn * (ja_pn[..., 1:6] @ eng.fits[
+    2.3%  L1611 r2_ilam_cov          raw_pp = np.einsum("ia,jb,eabcd,kc,ld->eijkl", cp_u.conj(), cp_u.conj(),
+    2.1%  L1615 r2_ilam_cov          raw_pn = np.einsum("ia,jb,eabcd,kc,ld->eijkl", cp_u.conj(), cn_u.conj(),
+    2.1%  L1613 r2_ilam_cov          raw_nn = np.einsum("ia,jb,eabcd,kc,ld->eijkl", cn_u.conj(), cn_u.conj(),
+    1.4%  L254  det_and_minors       m4 = eta[..., None, None, None, None] * np.einsum(
+    1.4%  L253  det_and_minors       ap = np.einsum("...ikm,...mn->...ikn", a_ikm, p2)
+    0.9%  L235  det_and_minors       eta = np.linalg.det(u) * np.linalg.det(vh)
+    0.9%  L1595 r2_ilam_cov          zp_v, spp_v, zn_v, spn_v = batch_euler_states(
+
+== gordon:508: delta_t_gordon_perp p3 n3 E72: 0.036 s, peak RSS so far 2905 MiB
+   23.9%  L1569 pair_l2              mu_cr = np.cross(m_t, u_ij[None, :, :, None, None, None, :])
+   23.9%  L1570 pair_l2              mv_cr = np.cross(m_t, v_kl[:, None, None, :, :, None, :])
+   15.3%  L1571 pair_l2              rot_k = np.sum(mu_cr * mv_cr, axis=-1)
+   14.1%  L1568 pair_l2              m_t = dm_v[..., None, :] / den[..., None]
+    8.5%  L599  batch_4center_mw     ja = pref * np.exp(-dm2[..., None] * (betas_all / den))
+    4.0%  L1573 pair_l2              return (HB2_2M0 / (2.0 * b4_uv[None])) * ((ja * rot_k) @ wts)
+    2.0%  L598  batch_4center_mw     pref = ((ov1[:, :, None, :, None] * ov2[:, None, :, None, :])[..., None]) * (den
+    0.8%  L1536 delta_t_gordon_perp  r_pp = np.einsum("ia,jb,eabcd,kc,ld->eijkl", cp_u.conj(), cp_u.conj(),
+    0.6%  L1538 delta_t_gordon_perp  r_nn = np.einsum("ia,jb,eabcd,kc,ld->eijkl", cn_u.conj(), cn_u.conj(),
+    0.6%  L1540 delta_t_gordon_perp  r_pn = np.einsum("ia,jb,eabcd,kc,ld->eijkl", cp_u.conj(), cn_u.conj(),
+    0.6%  L589  batch_4center_mw     dg = g1[:, :, None, :, None, :] - g2[:, None, :, None, :, :]
+    0.6%  L595  batch_4center_mw     dm_v = m1[:, :, None, :, None, :] - m2[:, None, :, None, :, :]
+    0.5%  L1550 delta_t_gordon_perp  xg, wg = leggauss(6 if rot_only else 10)
+    0.5%  L596  batch_4center_mw     dm2 = np.sum(dm_v ** 2, axis=-1)
+    0.5%  L1520 delta_t_gordon_perp  zp_v, spp_v, zn_v, spn_v = batch_euler_states(
+    0.2%  L575  batch_4center_mw     ov1 = p1[None, :, :] * np.exp(-np.sum(dz1 ** 2, axis=-1) / (2.0 * s1[None, :, :]
+
+== gordon:166: delta_t_gordon_perp p3 n4 E20: 0.018 s, peak RSS so far 2905 MiB
+   19.8%  L1570 pair_l2              mv_cr = np.cross(m_t, v_kl[:, None, None, :, :, None, :])
+   19.4%  L1569 pair_l2              mu_cr = np.cross(m_t, u_ij[None, :, :, None, None, None, :])
+   16.4%  L1571 pair_l2              rot_k = np.sum(mu_cr * mv_cr, axis=-1)
+   15.4%  L1568 pair_l2              m_t = dm_v[..., None, :] / den[..., None]
+    9.2%  L599  batch_4center_mw     ja = pref * np.exp(-dm2[..., None] * (betas_all / den))
+    3.2%  L1573 pair_l2              return (HB2_2M0 / (2.0 * b4_uv[None])) * ((ja * rot_k) @ wts)
+    2.6%  L598  batch_4center_mw     pref = ((ov1[:, :, None, :, None] * ov2[:, None, :, None, :])[..., None]) * (den
+    1.4%  L1536 delta_t_gordon_perp  r_pp = np.einsum("ia,jb,eabcd,kc,ld->eijkl", cp_u.conj(), cp_u.conj(),
+    1.0%  L1538 delta_t_gordon_perp  r_nn = np.einsum("ia,jb,eabcd,kc,ld->eijkl", cn_u.conj(), cn_u.conj(),
+    0.9%  L1540 delta_t_gordon_perp  r_pn = np.einsum("ia,jb,eabcd,kc,ld->eijkl", cp_u.conj(), cn_u.conj(),
+    0.8%  L1550 delta_t_gordon_perp  xg, wg = leggauss(6 if rot_only else 10)
+    0.8%  L1520 delta_t_gordon_perp  zp_v, spp_v, zn_v, spn_v = batch_euler_states(
+    0.6%  L596  batch_4center_mw     dm2 = np.sum(dm_v ** 2, axis=-1)
+    0.6%  L595  batch_4center_mw     dm_v = m1[:, :, None, :, None, :] - m2[:, None, :, None, :, :]
+    0.6%  L589  batch_4center_mw     dg = g1[:, :, None, :, None, :] - g2[:, None, :, None, :, :]
+    0.6%  L226  det_and_minors       b_m[..., r1, c1_i] * b_m[..., r2, c2_i] -

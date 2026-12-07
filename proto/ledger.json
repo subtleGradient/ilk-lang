@@ -4840,6 +4840,258 @@
    "units": {
     "linux-x86_64-x86_64_v3": "cc232aab9c1b35c2"
    }
+  },
+  "m04core:vsincos/c99@darwin-arm64": {
+   "status": "pass",
+   "hash": "62d4f2f4db7ad1de",
+   "cases": 18,
+   "worst_excess": -1.1897769753748434e-16,
+   "evidence": [
+    "rand 8: n ∈ {1, 2, 3, 5, 64, 1000, 4096, 65537}; x ~ U(-1, 1) · tol abs 2.3e-16, rel 0  [8 cases]",
+    "rand 6: n ∈ {5, 64, 1000, 4096, 4097, 65537}; x ~ U(-1000, 1000) · tol abs 2.3e-16, rel 0  [6 cases]",
+    "rand 4: n ∈ {64, 1000, 4096, 65537}; x ~ U(-3000000, 3000000) · tol abs 2.3e-16, rel 0  [4 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-07 15:34",
+   "toolchain": "006bc434c892"
+  },
+  "m04core:csvd/c99@darwin-arm64": {
+   "status": "pass",
+   "hash": "dfda393a4531def0",
+   "cases": 21,
+   "worst_excess": -4.543488276873202e-14,
+   "evidence": [
+    "rand 12: n ∈ {1, 2, 3, 4, 5, 6, 7, 8}; rank = n; a ~ N(0, 1) · tol abs 5e-14, rel 1e-13  [8 cases]",
+    "rand 12: n ∈ {2, 3, 4, 5, 6, 7, 8}; rank = n - 1; a ~ N(0, 1) · tol abs 5e-14, rel 1e-13  [7 cases]",
+    "rand 8: n ∈ {3, 4, 6, 8}; rank = n // 2; a ~ N(0, 1) · tol abs 5e-14, rel 1e-13  [4 cases]",
+    "rand 2: n ∈ {4, 8}; rank = 0; a ~ N(0, 1) · tol abs 5e-14, rel 0  [2 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-07 15:34",
+   "toolchain": "006bc434c892"
+  },
+  "m04core:slater/c99@darwin-arm64": {
+   "status": "pass",
+   "hash": "927c405c1949c758",
+   "cases": 19,
+   "worst_excess": -2.8243249469902732e-14,
+   "evidence": [
+    "golden 19: calls of the upstream main(): the 4He checks, 2H, 6Li, 7Li, 7Be, 8Be (32 and 576 rotations), 9Be, 10B, 12C, 13C, 14C and both 14N bases · tol abs 0, rel 1e-9"
+   ],
+   "fails": [],
+   "checked": "2026-12-07 15:35",
+   "toolchain": "006bc434c892",
+   "units": {
+    "darwin-arm64": "9736090d460c747a"
+   }
+  },
+  "m04core:box/c99@darwin-arm64": {
+   "status": "pass",
+   "hash": "28c4d19725ec457e",
+   "cases": 12,
+   "worst_excess": -2.7322874323925946e-10,
+   "evidence": [
+    "golden 12: calls of the upstream main() on both the radial and the tangential path · tol abs 0, rel 1e-9"
+   ],
+   "fails": [],
+   "checked": "2026-12-07 15:35",
+   "toolchain": "006bc434c892",
+   "units": {
+    "darwin-arm64": "9736090d460c747a"
+   }
+  },
+  "m04core:gordon/c99@darwin-arm64": {
+   "status": "pass",
+   "hash": "57f970913f4fdd73",
+   "cases": 8,
+   "worst_excess": 0.0,
+   "evidence": [
+    "golden 8: calls of the upstream main() on both paths · tol abs 0, rel 1e-9"
+   ],
+   "fails": [],
+   "checked": "2026-12-07 15:35",
+   "toolchain": "006bc434c892",
+   "units": {
+    "darwin-arm64": "9736090d460c747a"
+   }
+  },
+  "m04core:r2/c99@darwin-arm64": {
+   "status": "pass",
+   "hash": "8f497252bbe0549b",
+   "cases": 13,
+   "worst_excess": -4.94081755994477e-11,
+   "evidence": [
+    "golden 13: calls of the upstream main() across the nuclei · tol abs 0, rel 1e-9"
+   ],
+   "fails": [],
+   "checked": "2026-12-07 15:35",
+   "toolchain": "006bc434c892",
+   "units": {
+    "darwin-arm64": "9736090d460c747a"
+   }
+  },
+  "m04core:vsincos/x86_64_v3@linux-x86_64": {
+   "status": "pass",
+   "hash": "f4e9be966219cadf",
+   "cases": 18,
+   "worst_excess": -1.1897769753748434e-16,
+   "evidence": [
+    "rand 8: n ∈ {1, 2, 3, 5, 64, 1000, 4096, 65537}; x ~ U(-1, 1) · tol abs 2.3e-16, rel 0  [8 cases]",
+    "rand 6: n ∈ {5, 64, 1000, 4096, 4097, 65537}; x ~ U(-1000, 1000) · tol abs 2.3e-16, rel 0  [6 cases]",
+    "rand 4: n ∈ {64, 1000, 4096, 65537}; x ~ U(-3000000, 3000000) · tol abs 2.3e-16, rel 0  [4 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-07 15:35",
+   "toolchain": "0a81476bc686"
+  },
+  "m04core:vsincos/c99@linux-x86_64": {
+   "status": "pass",
+   "hash": "ac35646c0dc74791",
+   "cases": 18,
+   "worst_excess": -1.1897769753748434e-16,
+   "evidence": [
+    "rand 8: n ∈ {1, 2, 3, 5, 64, 1000, 4096, 65537}; x ~ U(-1, 1) · tol abs 2.3e-16, rel 0  [8 cases]",
+    "rand 6: n ∈ {5, 64, 1000, 4096, 4097, 65537}; x ~ U(-1000, 1000) · tol abs 2.3e-16, rel 0  [6 cases]",
+    "rand 4: n ∈ {64, 1000, 4096, 65537}; x ~ U(-3000000, 3000000) · tol abs 2.3e-16, rel 0  [4 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-07 15:35",
+   "toolchain": "0a81476bc686"
+  },
+  "m04core:csvd/c99@linux-x86_64": {
+   "status": "pass",
+   "hash": "706f6f1e560117fd",
+   "cases": 21,
+   "worst_excess": -4.543488276873202e-14,
+   "evidence": [
+    "rand 12: n ∈ {1, 2, 3, 4, 5, 6, 7, 8}; rank = n; a ~ N(0, 1) · tol abs 5e-14, rel 1e-13  [8 cases]",
+    "rand 12: n ∈ {2, 3, 4, 5, 6, 7, 8}; rank = n - 1; a ~ N(0, 1) · tol abs 5e-14, rel 1e-13  [7 cases]",
+    "rand 8: n ∈ {3, 4, 6, 8}; rank = n // 2; a ~ N(0, 1) · tol abs 5e-14, rel 1e-13  [4 cases]",
+    "rand 2: n ∈ {4, 8}; rank = 0; a ~ N(0, 1) · tol abs 5e-14, rel 0  [2 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-07 15:35",
+   "toolchain": "0a81476bc686"
+  },
+  "m04core:slater/x86_64_v3@linux-x86_64": {
+   "status": "pass",
+   "hash": "6cb84152a936b296",
+   "cases": 19,
+   "worst_excess": -2.8243249469858155e-14,
+   "evidence": [
+    "golden 19: calls of the upstream main(): the 4He checks, 2H, 6Li, 7Li, 7Be, 8Be (32 and 576 rotations), 9Be, 10B, 12C, 13C, 14C and both 14N bases · tol abs 0, rel 1e-9"
+   ],
+   "fails": [],
+   "checked": "2026-12-07 15:43",
+   "toolchain": "0a81476bc686",
+   "units": {
+    "linux-x86_64-x86_64_v3": "498b0730a7dcf8fd"
+   }
+  },
+  "m04core:slater/c99@linux-x86_64": {
+   "status": "pass",
+   "hash": "a9db4159337934e0",
+   "cases": 19,
+   "worst_excess": -2.8243249469858155e-14,
+   "evidence": [
+    "golden 19: calls of the upstream main(): the 4He checks, 2H, 6Li, 7Li, 7Be, 8Be (32 and 576 rotations), 9Be, 10B, 12C, 13C, 14C and both 14N bases · tol abs 0, rel 1e-9"
+   ],
+   "fails": [],
+   "checked": "2026-12-07 15:44",
+   "toolchain": "0a81476bc686",
+   "units": {
+    "linux-x86_64-x86_64_v3": "498b0730a7dcf8fd"
+   }
+  },
+  "m04core:box/x86_64_v3@linux-x86_64": {
+   "status": "pass",
+   "hash": "552d2683581c6cb9",
+   "cases": 12,
+   "worst_excess": -2.7322852398770153e-10,
+   "evidence": [
+    "golden 12: calls of the upstream main() on both the radial and the tangential path · tol abs 0, rel 1e-9"
+   ],
+   "fails": [],
+   "checked": "2026-12-07 15:44",
+   "toolchain": "0a81476bc686",
+   "units": {
+    "linux-x86_64-x86_64_v3": "498b0730a7dcf8fd"
+   }
+  },
+  "m04core:box/c99@linux-x86_64": {
+   "status": "pass",
+   "hash": "bf52bb7800118a26",
+   "cases": 12,
+   "worst_excess": -2.7322852398770153e-10,
+   "evidence": [
+    "golden 12: calls of the upstream main() on both the radial and the tangential path · tol abs 0, rel 1e-9"
+   ],
+   "fails": [],
+   "checked": "2026-12-07 15:44",
+   "toolchain": "0a81476bc686",
+   "units": {
+    "linux-x86_64-x86_64_v3": "498b0730a7dcf8fd"
+   }
+  },
+  "m04core:gordon/x86_64_v3@linux-x86_64": {
+   "status": "pass",
+   "hash": "f5bfe8cd198d88f2",
+   "cases": 8,
+   "worst_excess": 0.0,
+   "evidence": [
+    "golden 8: calls of the upstream main() on both paths · tol abs 0, rel 1e-9"
+   ],
+   "fails": [],
+   "checked": "2026-12-07 15:44",
+   "toolchain": "0a81476bc686",
+   "units": {
+    "linux-x86_64-x86_64_v3": "498b0730a7dcf8fd"
+   }
+  },
+  "m04core:gordon/c99@linux-x86_64": {
+   "status": "pass",
+   "hash": "ab7ad168e171db5b",
+   "cases": 8,
+   "worst_excess": 0.0,
+   "evidence": [
+    "golden 8: calls of the upstream main() on both paths · tol abs 0, rel 1e-9"
+   ],
+   "fails": [],
+   "checked": "2026-12-07 15:44",
+   "toolchain": "0a81476bc686",
+   "units": {
+    "linux-x86_64-x86_64_v3": "498b0730a7dcf8fd"
+   }
+  },
+  "m04core:r2/x86_64_v3@linux-x86_64": {
+   "status": "pass",
+   "hash": "7b8300d5f0ab3f7c",
+   "cases": 13,
+   "worst_excess": -4.9408168660553805e-11,
+   "evidence": [
+    "golden 13: calls of the upstream main() across the nuclei · tol abs 0, rel 1e-9"
+   ],
+   "fails": [],
+   "checked": "2026-12-07 15:44",
+   "toolchain": "0a81476bc686",
+   "units": {
+    "linux-x86_64-x86_64_v3": "498b0730a7dcf8fd"
+   }
+  },
+  "m04core:r2/c99@linux-x86_64": {
+   "status": "pass",
+   "hash": "c27d1caa86574a63",
+   "cases": 13,
+   "worst_excess": -4.940817559944771e-11,
+   "evidence": [
+    "golden 13: calls of the upstream main() across the nuclei · tol abs 0, rel 1e-9"
+   ],
+   "fails": [],
+   "checked": "2026-12-07 15:44",
+   "toolchain": "0a81476bc686",
+   "units": {
+    "linux-x86_64-x86_64_v3": "498b0730a7dcf8fd"
+   }
   }
  },
  "history": [
@@ -6483,6 +6735,39 @@
    "unit": "cc232aab9c1b35c2",
    "platform": "linux-x86_64-x86_64_v3",
    "toolchain": "0a81476bc686"
+  },
+  {
+   "at": "2026-12-07 15:33:24",
+   "cmd": "check",
+   "package": "m04core",
+   "only": null,
+   "generator": null,
+   "failed": 2,
+   "unit": "1c8e887f2edf15b1",
+   "platform": "darwin-arm64",
+   "toolchain": "006bc434c892"
+  },
+  {
+   "at": "2026-12-07 15:35:04",
+   "cmd": "check",
+   "package": "m04core",
+   "only": null,
+   "generator": null,
+   "failed": 0,
+   "unit": "9736090d460c747a",
+   "platform": "darwin-arm64",
+   "toolchain": "006bc434c892"
+  },
+  {
+   "at": "2026-12-07 15:44:05",
+   "cmd": "check",
+   "package": "m04core",
+   "only": null,
+   "generator": null,
+   "failed": 0,
+   "unit": "498b0730a7dcf8fd",
+   "platform": "linux-x86_64-x86_64_v3",
+   "toolchain": "0a81476bc686"
   }
  ],
  "bud": {
@@ -7159,6 +7444,12 @@
    "spec_sha256": "65cd6abd060c9500",
    "generator": null,
    "ratified": "no (fidelity port of Binyamin's M05 Stage 2 projection; not a physics result)"
+  },
+  "m04core": {
+   "package": "m04core.ilk",
+   "spec_sha256": "bbc44915e5610894",
+   "generator": null,
+   "ratified": "no (fidelity port of Binyamin's M04 Full-K GCM kernels; not a physics result)"
   }
  }
 }
