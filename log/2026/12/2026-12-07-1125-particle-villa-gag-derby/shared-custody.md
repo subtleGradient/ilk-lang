@@ -1,0 +1,16 @@
+# Shared custody · one event, four universes
+
+Two hydrogen houses, one proton resident apiece. Their public story: “We only speak because of the dog.” Their private arrangements include matching slippers, a spare toothbrush and a shared pet named Button. Button sleeps across both thresholds. He flatly refuses to fetch anything thrown into just one house.
+
+**The turn:** Button meets his positron double, Undo. They touch noses and vanish. In one common annihilation channel two photons carry the energy away; don't give the block a blast wave. Hold on the two empty collars. Someone opens a drawer to return their spare key. There are *two* toothbrushes in there. If the dog was their only bond, whose idea was breakfast tomorrow?
+
+**Choose what gets a face.** In an electron-as-pet universe, a litter represents the shared electronic state, and Button is the one the camera follows. The names and collars are fiction; the physics does not identify or track “this particular bonding electron.” In the established faceless-electron continuity, Button is the mascot stitched across a two-house duvet; when the state changes, his moving embroidery goes still. The exes' quilt can do the same acting without recasting the electrons. A jeweled collar, a status meter and a cape can each express a relationship without all becoming talking sidekicks.
+
+| Feed | Opening shot → payoff |
+|---|---|
+| **K-drama** | Silent breakfast. After the collars come back empty, both exes still set down a water bowl. They push them together; one bowl rocks. Under it is the folded note from the first night: *If he stays, can I?* End before anyone answers. |
+| **Isekai guild comedy** | A divorced familiar-handler respawns as the *shared inventory screen* between two rival guild halls. Button and Undo disappear; the custody quest closes, yet the **BOND** icon stays lit. The handler spends the night trying to file a bug. At dawn, a third hall applies to join the party as a “temporary dependent.” |
+| **Villa dating show** | A producer sends one official breakup suitcase. Both residents pack it with the other person's things, then meet at the gate carrying each other's breakfast. Confessional: “I said we lost our spark. I didn't say she takes milk.” |
+| **Stunt game show** | **LAST EX TO LET GO OF THE LEASH GETS THE HOUSE.** Both hold on through the disappearance. An overhead shot finally reveals the leashes clip to each other. “You won,” says the host. Neither asks which one. For the first time all season he has to fill silence with his own money. |
+
+**Chemistry continuity for writers.** Start with neutral H₂ (two protons, two electrons). In the selected event, an incoming positron annihilates with one electron, leaving two protons and one electron: H₂⁺, if the nuclei stay together. The remaining electron can support a weaker bond; neither dissociation nor survival is guaranteed by electron count alone. For a later gas-phase neighborhood episode, surviving H₂⁺ can encounter a *second H₂ molecule*: H₂⁺ + H₂ → H₃⁺ + H. Show all four original hydrogen nuclei in the wide shot. Three end up sharing a molecular ion and one is on its own. Cue the fourth resident arriving at the housing hearing carrying the only copy of the lease.
