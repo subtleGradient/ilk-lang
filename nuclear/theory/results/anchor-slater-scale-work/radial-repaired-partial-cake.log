@@ -1,0 +1,3 @@
+40Ca  K=0 nmax=2 E=-414.1282 bp=1.7782 bn=1.7333 rE=3.1507 Sig=0.5469 params=2 starts=[-414.1282] wall=6s eval=0.09s
+40Ca  K=1 nmax=4 E=-420.0757 bp=1.5471 bn=1.5124 rE=3.1050 Sig=0.5592 params=14 starts=[-420.0757, -420.0757] wall=170s eval=0.20s
+40Ca  K=2 nmax=6 E=-421.0875 bp=1.4945 bn=1.4380 rE=3.1053 Sig=0.5606 params=26 starts=[-421.0875, -421.0875] wall=678s eval=0.37s
