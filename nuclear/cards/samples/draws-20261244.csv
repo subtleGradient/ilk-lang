@@ -1,0 +1,36 @@
+# sampler: nuclear/cards/samples/sample.py --seed 20261244 --n 30 --strata existence:0.6,expensive:0.4 --no-repeat
+# input ground-states.csv sha256=c942d8c12143c3454fc7f84e731ae28b9561646903fe8e60643f3d0f47227135
+# input nubase_4.mas20.txt sha256=1585a5eea86c5e17e90307c7e6e786d060049c4039e392a261ff6db977df9859
+# p_draw = probability of this card on a single draw under these strata (before de-duplication)
+# expensive_tags = every 'expensive' subclass the card belongs to, whichever stratum drew it
+draw,card_id,stratum,category,label,weight_in_category,p_draw,expensive_tags,note
+1,nuc-108-167,expensive,superheavy,275Hs,0.156429,0.000358,abinitio_heavy|heavy_odd|fission|superheavy,evaluated_finite 280 ms; mass estimated
+2,nuc-56-82-m1,expensive,shape_isomer,138Ba-m1,0.0325491,9.39e-05,shape_isomer,isomer E*=2090.536 keV T1/2=850 ns
+3,nuc-91-145,expensive,fission,236Pa,0.434711,0.000389,abinitio_heavy|heavy_odd|fission,evaluated_finite 9.1 m; mass evaluated_non_extrapolated
+4,nuc-80-111-m1,existence,isomer,191Hg-m1,0.462371,6.42e-05,,isomer E*=128 keV T1/2=50.8 m
+5,nuc-71-93,existence,nuclide_known,164Lu,0.417596,0.000189,abinitio_heavy|heavy_odd,evaluated_finite 3.14 m; mass evaluated_non_extrapolated
+6,nuc-89-138,expensive,heavy_odd,227Ac,0.66063,0.000299,abinitio_heavy|heavy_odd,evaluated_finite 21.772 y; mass evaluated_non_extrapolated
+7,nuc-48-59,existence,nuclide_known,107Cd,0.495156,0.000171,abinitio_heavy,evaluated_finite 6.50 h; mass evaluated_non_extrapolated
+8,nuc-57-89,expensive,rprocess,146La,0.370209,0.000394,abinitio_heavy|heavy_odd|rprocess,evaluated_finite 9.9 s; mass evaluated_non_extrapolated
+9,atom-1-0-ryd11,existence,excited_atom,1H Rydberg n=11,0.0453851,0.000232,,Rydberg
+10,nuc-61-67,existence,nuclide_known,128Pm,0.166667,7.55e-05,abinitio_heavy|heavy_odd,evaluated_finite 1.0 s; mass estimated
+11,nuc-9-24,expensive,dripline,33F,0.125,0.000157,dripline,neutron-rich +2 past NUBASE2020
+12,nuc-104-148,existence,nuclide_beyond,252Rf,1,0.000245,,proton-rich -1 past NUBASE2020
+13,nuc-46-89,existence,nuclide_beyond,135Pd,0.0625,1.53e-05,,neutron-rich +4 past NUBASE2020
+14,nuc-1-7,expensive,dripline,8H,0.5,0.00063,dripline,neutron-rich +1 past NUBASE2020
+15,nuc-107-162,expensive,superheavy,269Bh,0.199595,0.000456,abinitio_heavy|heavy_odd|fission|superheavy,estimated 1# m; mass estimated
+16,nuc-30-39,existence,nuclide_known,69Zn,0.464053,0.00016,abinitio_heavy,evaluated_finite 56.4 m; mass evaluated_non_extrapolated
+17,nuc-17-14,existence,nuclide_known,31Cl,0.306621,9.05e-05,,evaluated_finite 190 ms; mass evaluated_non_extrapolated
+18,nuc-69-85,existence,nuclide_known,154Tm,0.366981,0.000166,abinitio_heavy|heavy_odd,evaluated_finite 8.1 s; mass evaluated_non_extrapolated
+19,nuc-60-92,expensive,abinitio_heavy,152Nd,0.438335,0.000152,abinitio_heavy,evaluated_finite 11.4 m; mass evaluated_non_extrapolated
+20,nuc-28-42,expensive,rprocess,70Ni,0.362154,0.000346,abinitio_heavy|rprocess,evaluated_finite 6.0 s; mass evaluated_non_extrapolated
+21,nuc-21-22-m2,expensive,shape_isomer,43Sc-m2,0.0297105,8.57e-05,shape_isomer,isomer E*=3123.73 keV T1/2=472 ns
+22,ion-66-98-q5,existence,ion,164Dy +5,0.0275561,1.63e-05,,charge state +5 of 66 electrons
+23,nuc-83-129,expensive,abinitio_heavy,212Bi,0.465195,0.000211,abinitio_heavy|heavy_odd,evaluated_finite 60.55 m; mass evaluated_non_extrapolated
+24,nuc-15-13,existence,nuclide_known,28P,0.312291,9.22e-05,,evaluated_finite 270.3 ms; mass evaluated_non_extrapolated
+25,nuc-26-27,existence,nuclide_known,53Fe,0.433633,0.00015,abinitio_heavy,evaluated_finite 8.51 m; mass evaluated_non_extrapolated
+26,nuc-48-73,existence,nuclide_known,121Cd,0.375198,0.00013,abinitio_heavy,evaluated_finite 13.5 s; mass evaluated_non_extrapolated
+27,nuc-56-82,existence,nuclide_known,138Ba,1,0.000346,abinitio_heavy,stable stbl; mass evaluated_non_extrapolated
+28,nuc-54-97,existence,nuclide_beyond,151Xe,1,0.000245,,neutron-rich +1 past NUBASE2020
+29,nuc-40-51,existence,nuclide_known,91Zr,1,0.000346,abinitio_heavy,stable stbl; mass evaluated_non_extrapolated
+30,nuc-57-58,expensive,dripline,115La,0.5,0.00063,dripline,proton-rich -1 past NUBASE2020

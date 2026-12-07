@@ -666,6 +666,36 @@ Measured values that disagree with each other or with models, and bookkeeping th
 
     **likely cause:** discovery after the evaluation cut-off (the isomer); evaluation (the year).
 
+## Added in round 17 (seed 20261244, `--no-repeat`)
+
+95. **²²⁷Ac discovered in 1851, according to NUBASE2020.** The discovery-year field reads 1851, decades before radioactivity was known. FRIB credits the first half-life measurement to 1911 and cites actinium reports from 1899, 1902 and 1904. → [nuc-89-138](../dossiers/nuc-89-138.md)
+
+    **likely cause:** data-entry error (NUBASE).
+
+96. **¹⁴⁶La: the two evaluations pick different ground states.** NUBASE2020 has (5⁻) 9.9 s as ground and (1⁻,2⁻) 6.08 s at 141.5 keV, with the order flagged uncertain ("*&"). The Live Chart's ground state is the (2⁻) 6.1 s state. → [nuc-57-89](../dossiers/nuc-57-89.md)
+
+    **likely cause:** evaluation (unresolved level order).
+
+97. **²³⁶Pa parity: 1(−) in NUBASE2020, 1(+) in ENSDF via Live Chart.** → [nuc-91-145](../dossiers/nuc-91-145.md)
+
+    **likely cause:** evaluation.
+
+98. **¹²⁸Pm export oddities.** The Live Chart lists Jπ as the string "5 6 7" and a second decay mode "A" (α). NUBASE2020 has 4⁺#, β⁺ ≈ 100 %, β⁺p = ?, p = 0, and no α. Also S_p = −401 keV (from an extrapolated mass), but no proton emission is seen. → [nuc-61-67](../dossiers/nuc-61-67.md)
+
+    **likely cause:** evaluation export, plus mass-extrapolation uncertainty.
+
+99. **³³F: a FRIB record for a non-existent nuclide.** FRIB's discovery database has an abstract for ³³F documenting that it is *unbound* (2019), with an earlier non-existence report from 2015. → [nuc-9-24](../dossiers/nuc-9-24.md)
+
+    **likely cause:** none; FRIB records non-existence results too. Noted because the sampler's "beyond" stratum assumed no FRIB record.
+
+100. **Blind-test hit: ²⁵²Rf.** Drawn as "beyond NUBASE", it was discovered in 2025: ground state 60 (+90 −30) ns, high-K isomer 13 (+4 −3) µs, so the isomer lives about 200 times longer. The post-2020 list row now links the dossier. → [nuc-104-148](../dossiers/nuc-104-148.md)
+
+    **likely cause:** discovery after the NUBASE2020 cut-off.
+
+101. **More isomer discovery-year disagreements.** ¹⁹¹ᵐHg: FRIB 1971, NUBASE 1954. ⁴³ⁿSc: FRIB 1971, NUBASE 1978. → [nuc-80-111-m1](../dossiers/nuc-80-111-m1.md), [nuc-21-22-m2](../dossiers/nuc-21-22-m2.md)
+
+    **likely cause:** evaluation.
+
 ## Mine (sampler and dossier errors caught)
 
 - **Hypernucleus ids and status.** The v1 hand list mixed id conventions and marked ²⁰⁹ΛPb "observed"; only ²⁰⁸ΛPb has been measured ([PRC 53, 1210 (1996)](https://doi.org/10.1103/PhysRevC.53.1210)). Fixed, with weights kept. → [exotic-lambda-nuc-82-126](../dossiers/exotic-lambda-nuc-82-126.md)
@@ -742,3 +772,7 @@ Measured values that disagree with each other or with models, and bookkeeping th
   - **Wrong discovery paper.** The FRIB helper chose the wrong paper on two of its five ambiguity flags: ¹²²Sb (1937 paper; FRIB credits 1939Li05) and ²¹³Ra (1952 paper; FRIB credits 1955Mo68, Momyer and Hyde). Both are corrected from FRIB's reference lines. The flag worked as intended.
   - **Memory-typed details removed.** A named moment value (¹⁷O), metre-definition years (⁸⁶Kr) and a specific parent nuclide (²⁷⁹Rg) were all typed from memory. They are removed or replaced with FRIB-sourced wording.
   - **Superheavy titles.** The Z = 122 and 126 card titles first came out garbled; fixed.
+- **Round 17.**
+  - **Wrong discovery paper, again.** The FRIB helper picked an earlier paper by the same author on two of eight ambiguity flags: ⁶⁹Zn (1936 → FRIB's 1937He05) and ²¹²Bi (1903 Rutherford & Soddy → FRIB's 1905Ru03). Corrected. The helper's tie-break favours the earliest key, so ambiguous cases still need the manual read.
+  - **Overreach and memory-typed detail.** I first called ²⁵²Rf the "shortest-lived superheavy nucleus known", which overreads its paper's title; reworded. A memory-typed orbital configuration for ²¹²Bi's 18⁻ isomer was removed.
+  - **Truncated quote.** An abbreviated FRIB quote for ¹¹⁶La cut off mid-sentence; replaced with the full sentence.
