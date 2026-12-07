@@ -23,3 +23,5 @@ Pairs 1–2 are the open bracket matches (Q3, Q4) and keep their partners. Pairs
 17. Ninth Girl | ninth-girl.png | Hard Hat | hard-hat.png
 18. Upturned Cup | upturned-cup.png | Wrong Hand | wrong-hand.png
 19. Two Fingers | two-fingers.png | Odd Earring | odd-earring.png
+20. Pink Brooch | pink-brooch.png | One Ticket | one-ticket.png
+21. Blue Flame | blue-flame.png | Tower Grip | tower-grip.png
