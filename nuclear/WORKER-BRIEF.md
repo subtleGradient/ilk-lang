@@ -32,6 +32,9 @@ You are one of several parallel workers on the nuclear project, in the git workt
     proof.
   - Report failures plainly.
   - Our changes to Binyamin's theory are allowed, but they are labelled as ours.
+- **Comparators.** A pass rule must name the *strongest* available comparator, checked within
+  its own range of validity (see [`nuclear/cards/data/comparators/README.md`](cards/data/comparators/README.md)). Beating a weak or
+  extrapolated baseline is not evidence.
 - **Unseen data.** Don't compute or look at anything a task reserves as unseen. Opening the
   gap-loop lockbox gets logged.
 - **Hosts:**
