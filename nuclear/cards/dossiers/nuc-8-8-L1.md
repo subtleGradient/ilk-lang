@@ -40,9 +40,34 @@ Subclass `cluster_state`.
 - **Lattice EFT** (Epelbaum et al.) reproduced the even-parity spectrum, EM properties and transition rates. In that calculation the ground state is "a tetrahedral configuration of alpha clusters" and the first excited 0⁺ has "a square configuration of alpha clusters" ([Epelbaum et al., PRL 112, 102501 (2014)](https://doi.org/10.1103/PhysRevLett.112.102501)). The same collaboration did the first ab initio Hoyle-state calculation ([PRL 106, 192501 (2011)](https://doi.org/10.1103/PhysRevLett.106.192501)). Both are supercomputer Monte Carlo calculations.
 - This is a natural target for a geometric theory, since the conventional answer is literally geometric: tetrahedron versus square.
 
-## Theory (Binyamin's asymmetric metric/continuum mechanics): not yet derived
+## Theory (Binyamin's asymmetric metric/continuum mechanics)
 
-> Placeholder; another worker owns this section. See [../../theory/](../../theory/).
+What the property machines in [`../../theory/`](../../theory/) give for this card today (upstream rev `d2bda8d`). 🍏 = derived without this card's measured value; 🍍 = fitted. The "±" on block-bond values is the machine's per-A-band q68 error, earned over *all* measured nuclides including this one (flag `unc_calibrated_on_card`), so a z-score here is not an independent test.
+
+No machine computes excited or isomeric states. The machines' ground-state values for `nuc-8-8` are listed below for context only; they are not predictions for this state.
+
+| Machine | Value | Measured (or systematics) | Δ |
+|---|---|---|---|
+| block-bond BB-0 (0 fitted parameters) | 🍏 7962.6 ± 347.5 keV/nucleon | 🍌 7976.2072 keV/nucleon (AME2020) | Δ = -14 keV/nucleon = -0.2 MeV total |
+| block-bond BB-fit (9 contact energies refit to AME masses) | 🍍 7933.7 ± 592.3 keV/nucleon | 🍌 7976.2072 keV/nucleon (AME2020) | Δ = -43 keV/nucleon = -0.7 MeV total |
+| alpha-bond (N = Z α-conjugate only) | 🍏 7962.6 ± 106.0 keV/nucleon | 🍌 7976.2072 keV/nucleon (AME2020) | Δ = -14 keV/nucleon = -0.2 MeV total |
+| block-bond radius (0 fitted parameters) | 🍏 3.078 ± 0.500 fm | 🍌 2.6991 ± 0.0052 fm | Δ = +0.38 fm (+14 %) |
+| alpha-bond radius | 🍏 3.078 ± 0.586 fm | 🍌 2.6991 ± 0.0052 fm | Δ = +0.38 fm (+14 %) |
+
+Read these with care:
+- The ground-state binding of ¹⁶O comes within 0.2 MeV, but ¹⁶O sits inside alpha-bond's calibration split (A ≤ 28). The light α-conjugate regime is the one this engine was built in, so this is not evidence for the chart-wide extension (see the block-bond results).
+- **The state on this card (the 0⁺₂ at 6.049 MeV) has no 🍏 value yet.** It is the target of machine #2 `alpha-gas-0plus` (the dilute nα 0⁺ "Hoyle analogue"; [machines.md](../../theory/machines.md)). That machine's work files (`theory/results/alpha-gas-work/`) cover only n = 3 (¹²C) so far. There, the replica gives an excitation of 7.466 MeV against the measured 7.654 MeV Hoyle state. No n = 4 (¹⁶O) number exists. Note also that the usual candidate for a dilute 4α state in ¹⁶O is not the 6.049 MeV state but a higher 0⁺ near the 4α threshold (`nuc-8-8-L35` at 15.097 MeV, in the sampler's cluster list). That is general knowledge of the cluster literature, not verified here.
+
+Known failure modes ([block-bond results](../../theory/results/block-bond.md)):
+
+- **Chart-wide.** BB-0 has rms 44.8 MeV over 2,548 measured masses, against 14.6 MeV for a fixed liquid drop and 3.7 MeV for a 5-parameter refit liquid drop. BB-fit has out-of-sample rms 23.4 MeV. Block-bond v1 "does not beat conventional systematics anywhere that counts".
+- **This card's A band (2-19).** BB-0 rms 6.6 MeV, mean +1.1 MeV over 93 measured nuclides.
+- **Radii.** Charge radii are about 18 % too large chart-wide (rms 0.87 fm): the FCC α lattice has about half of saturation density.
+- **Shells.** No shell effects are modelled; errors exceed shell energies.
+
+Related card `ion-8-8-q7` (the H-like ion of this nucleus) has a 🍏 hydrogenic-1s ionization energy of 871.478 eV; see the machine notes in [machines.md](../../theory/machines.md).
+
+Not yet derived: everything else on this card (half-life, decay modes, spin, moments, levels). Gap-fill assumptions are listed in [assumptions.md](../../theory/assumptions.md).
 
 ## Sources
 

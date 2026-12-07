@@ -40,9 +40,13 @@ Yes, and it is the reference system for the ΛΛ interaction. A commonly drawn c
 
 Tag `exotic_hyper`. The ΛΛ interaction is known almost only from this single number. Lattice QCD (HAL QCD) and chiral EFT for S = −2 baryon–baryon interactions carry large uncertainties. Few-body calculations of ΛΛ⁶He need ΛN, ΛΛ and Ξ N–ΛΛ coupling inputs that are themselves poorly constrained. See the review by [A. Gal et al., RMP 88, 035004 (2016)](https://doi.org/10.1103/RevModPhys.88.035004). I read the abstract only and have no specific numerical claims from it.
 
-## Theory (Binyamin's asymmetric metric/continuum mechanics): not yet derived
+## Theory (Binyamin's asymmetric metric/continuum mechanics)
 
-> Placeholder; another worker owns this section. See [../../theory/](../../theory/).
+What the property machines in [`../../theory/`](../../theory/) give for this card today (upstream rev `d2bda8d`). 🍏 = derived without this card's measured value; 🍍 = fitted. The "±" on block-bond values is the machine's per-A-band q68 error, earned over *all* measured nuclides including this one (flag `unc_calibrated_on_card`), so a z-score here is not an independent test.
+
+No machine covers this kind of card (exotic atoms, hypernuclei, antimatter and Rydberg atoms are not yet in the [property map](../../theory/property-map.md)'s built machines).
+
+Not yet derived: everything else on this card (half-life, decay modes, spin, moments, levels). Gap-fill assumptions are listed in [assumptions.md](../../theory/assumptions.md).
 
 ## Sources
 

@@ -39,9 +39,27 @@ Subclass `halo`.
 - **Ab initio reach.** Ab initio methods (NCSM with continuum, GFMC) handle A = 8, but the ⁷Be(p,γ)⁸B astrophysical S-factor at solar energies needs continuum coupling and extrapolation, and it is a long-standing precision target. General statements; no specific calculation gathered.
 - The first halo evidence came from interaction radii of light nuclei ([Tanihata et al., PRL 55, 2676 (1985)](https://doi.org/10.1103/PhysRevLett.55.2676)).
 
-## Theory (Binyamin's asymmetric metric/continuum mechanics): not yet derived
+## Theory (Binyamin's asymmetric metric/continuum mechanics)
 
-> Placeholder; another worker owns this section. See [../../theory/](../../theory/).
+What the property machines in [`../../theory/`](../../theory/) give for this card today (upstream rev `d2bda8d`). 🍏 = derived without this card's measured value; 🍍 = fitted. The "±" on block-bond values is the machine's per-A-band q68 error, earned over *all* measured nuclides including this one (flag `unc_calibrated_on_card`), so a z-score here is not an independent test.
+
+| Machine | Value | Measured (or systematics) | Δ |
+|---|---|---|---|
+| block-bond BB-0 (0 fitted parameters) | 🍏 4616.2 ± 695.1 keV/nucleon | 🍌 4717.1551 keV/nucleon (AME2020) | Δ = -101 keV/nucleon = -0.8 MeV total |
+| block-bond BB-fit (9 contact energies refit to AME masses) | 🍍 5551.2 ± 1184.7 keV/nucleon | 🍌 4717.1551 keV/nucleon (AME2020) | Δ = +834 keV/nucleon = +6.7 MeV total |
+| block-bond radius (0 fitted parameters) | 🍏 2.945 ± 0.500 fm | no measured radius | — |
+
+Known failure modes ([block-bond results](../../theory/results/block-bond.md)):
+
+- **Chart-wide.** BB-0 has rms 44.8 MeV over 2,548 measured masses, against 14.6 MeV for a fixed liquid drop and 3.7 MeV for a 5-parameter refit liquid drop. BB-fit has out-of-sample rms 23.4 MeV. Block-bond v1 "does not beat conventional systematics anywhere that counts".
+- **This card's A band (2-19).** BB-0 rms 6.6 MeV, mean +1.1 MeV over 93 measured nuclides.
+- **Odd-even bookkeeping.** Block bookkeeping (t blocks, lone n/p) produces a large spurious odd-even staggering.
+- **Radii.** Charge radii are about 18 % too large chart-wide (rms 0.87 fm): the FCC α lattice has about half of saturation density.
+- **Shells.** No shell effects are modelled; errors exceed shell energies.
+
+Related card `ion-5-3-q4` (the H-like ion of this nucleus) has a 🍏 hydrogenic-1s ionization energy of 340.232 eV; see the machine notes in [machines.md](../../theory/machines.md).
+
+Not yet derived: everything else on this card (half-life, decay modes, spin, moments, levels). Gap-fill assumptions are listed in [assumptions.md](../../theory/assumptions.md).
 
 ## Sources
 

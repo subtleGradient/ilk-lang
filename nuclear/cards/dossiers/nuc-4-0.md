@@ -35,9 +35,13 @@ You can't, as a nucleus. Four-proton final states are made in multi-proton decay
 
 Subclass `dripline`. Unbound few-body systems need continuum (scattering) methods, such as Faddeev–Yakubovsky equations or complex scaling, rather than bound-state techniques. Even the tetraneutron signal is debated between theorists: some predict a resonance, others only a final-state correlation (Duer 2022 discusses the tension). A narrow pppp state 137 MeV above threshold has no conventional nuclear explanation that I found.
 
-## Theory (Binyamin's asymmetric metric/continuum mechanics): not yet derived
+## Theory (Binyamin's asymmetric metric/continuum mechanics)
 
-> Placeholder; another worker owns this section. See [../../theory/](../../theory/).
+What the property machines in [`../../theory/`](../../theory/) give for this card today (upstream rev `d2bda8d`). 🍏 = derived without this card's measured value; 🍍 = fitted. The "±" on block-bond values is the machine's per-A-band q68 error, earned over *all* measured nuclides including this one (flag `unc_calibrated_on_card`), so a z-score here is not an independent test.
+
+No machine output for `nuc-4-0` (block-bond covers AME2020 nuclides plus the WS4/FRDM 'beyond' set; this card is outside it).
+
+Not yet derived: everything else on this card (half-life, decay modes, spin, moments, levels). Gap-fill assumptions are listed in [assumptions.md](../../theory/assumptions.md).
 
 ## Sources
 

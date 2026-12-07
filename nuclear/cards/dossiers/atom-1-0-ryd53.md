@@ -46,9 +46,13 @@ Two-photon or three-photon laser excitation from a supersonic H beam (as in Seil
 
 High-n hydrogen spectroscopy is a route to the Rydberg constant and the proton-radius question. The nucleus barely matters at n = 53, which makes it an almost purely QED/geometry card. See the review by [Biraben, EPJ ST 172, 109 (2009)](https://arxiv.org/abs/0809.2985).
 
-## Theory (Binyamin's asymmetric metric/continuum mechanics): not yet derived
+## Theory (Binyamin's asymmetric metric/continuum mechanics)
 
-> Placeholder; another worker owns this section. See [../../theory/](../../theory/).
+What the property machines in [`../../theory/`](../../theory/) give for this card today (upstream rev `d2bda8d`). 🍏 = derived without this card's measured value; 🍍 = fitted. The "±" on block-bond values is the machine's per-A-band q68 error, earned over *all* measured nuclides including this one (flag `unc_calibrated_on_card`), so a z-score here is not an independent test.
+
+No machine covers this kind of card (exotic atoms, hypernuclei, antimatter and Rydberg atoms are not yet in the [property map](../../theory/property-map.md)'s built machines).
+
+Not yet derived: everything else on this card (half-life, decay modes, spin, moments, levels). Gap-fill assumptions are listed in [assumptions.md](../../theory/assumptions.md).
 
 ## Sources
 

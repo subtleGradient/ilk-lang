@@ -146,8 +146,57 @@ Measured values that disagree with each other or with models, and bookkeeping th
 
     **likely cause:** measurement for the early half-life misassignments (activities assigned before isotope separation). For the 1999 chain, our sources cite only the 2002 retraction, so the cause there is unknown from what we read.
 
+## Added in round 3 (seeds 20261211–13)
+
+21. **⁵³Ca: three half-lives that don't agree.**
+    - 🍌 90(15) ms (Langevin 1983), 🍌 230(60) ms (Mantica et al. 2008, PRC 77, 014313), 🍌 461(90) ms (NUBASE2020).
+    - The first and last differ by about 4σ.
+    - Per the FRIB abstract, Mantica et al. fitted both earlier values, found the longer one "slightly better", and noted that "a second β-decaying state could have contributed".
+    - → [nuc-20-33](../dossiers/nuc-20-33.md)
+
+    **likely cause:** measurement. Decay-curve fits of a weakly produced, neutron-rich activity contaminated by parent and daughter activities, plus a possible second (isomeric) β-decaying state. The NUBASE source was not traced.
+
+22. **²⁴⁰Pu SF branch: 5.796 vs 5.769.** NUBASE2020 gives 🍌 5.796(39) × 10⁻⁶ %. The Live Chart (ENSDF 2024) row gives 5.769(39) × 10⁻⁶ %, with the same uncertainty and the last two digits swapped. → [nuc-94-146](../dossiers/nuc-94-146.md)
+
+    **likely cause:** evaluation (a transcription error in one of the two). Identical uncertainties with swapped digits strongly suggest a typo, not a re-evaluation. Not checked against the original measurements.
+
+23. **More discovery-year disagreements** (extends item 11):
+    - ¹²⁶Nd: NUBASE2020 says 2000; FRIB credits 2025, because the 2000 report was only a conference proceeding.
+    - ¹⁹⁵Bi: NUBASE2020 says 1971; FRIB says 1970, "changed … to credit the original Russian publication".
+    - ¹²⁶Nd is also in [post-2020-discoveries.csv](post-2020-discoveries.csv).
+
+    → [nuc-60-66](../dossiers/nuc-60-66.md), [nuc-83-112](../dossiers/nuc-83-112.md)
+
+    **likely cause:** evaluation (differing discovery criteria).
+
+24. **A measured lifetime on an estimated energy.** ¹⁹⁰Pb (12⁺) has T½ 🍌 24.3(2.1) µs but E* 🥝 2665#(50#) keV (NUBASE2020). → [nuc-82-108-m2](../dossiers/nuc-82-108-m2.md)
+
+    **likely cause:** measurement limit. The isomer's decay presumably goes through an unobserved low-energy transition, so its energy is bracketed rather than measured (our reading).
+
+25. **Two measured half-lives, unknown ordering.** ¹¹⁷Cs has β⁺ activities of 🍌 8.4(6) s and 🍌 6.5(4) s. Which one is the ground state is uncertain (`*`), and both spins are systematics. → [nuc-55-62](../dossiers/nuc-55-62.md)
+
+    **likely cause:** measurement (no spectroscopy linking the two states).
+
+26. **Proton-unbound but lives 3 s.** ¹⁸¹Tl has S_p = 🍌 −163(14) keV (AME2020) yet T½ ≈ 3 s by β⁺ and α. It is listed here because it *looks* contradictory; it is not. The negative S_p is real, but a ~160 keV proton cannot tunnel through the Coulomb barrier at any observable rate. → [nuc-81-100](../dossiers/nuc-81-100.md)
+
+    **likely cause:** none (physics). This is a reminder that "unbound" (S < 0) and "short-lived" are different card properties.
+
+27. **Proton structure in muonic-hydrogen hyperfine theory.** A baryon-chiral-perturbation-theory calculation of the polarizability correction is "in significant disagreement with the current data-driven evaluations" ([Hagelstein et al., EPJC 83, 762 (2023)](https://doi.org/10.1140/epjc/s10052-023-11866-4)). That matters for the planned 1 ppm measurement. → [exotic-muonic-nuc-1-0](../dossiers/exotic-muonic-nuc-1-0.md)
+
+    **likely cause:** model (truncation of the chiral expansion versus assumptions in the dispersive evaluation).
+
+28. **"Observed chart" edges hide behind systematics rows** (extends item 16). The lightest *observed* Co is ⁵⁰Co (1987); ⁴⁷–⁴⁹Co are placeholders, and ⁴⁹Co has a T½ < 35 ns limit. The heaviest observed Al is ⁴³Al, with only a >170 ns limit and a systematic mass. → [nuc-27-19](../dossiers/nuc-27-19.md), [nuc-13-38](../dossiers/nuc-13-38.md)
+
+    **likely cause:** evaluation (placeholder rows), as in item 16.
+
 ## Mine (sampler and dossier errors caught)
 
 - **Hypernucleus ids and status.** The v1 hand list mixed id conventions and marked ²⁰⁹ΛPb "observed"; only ²⁰⁸ΛPb has been measured ([PRC 53, 1210 (1996)](https://doi.org/10.1103/PhysRevC.53.1210)). Fixed, with weights kept. → [exotic-lambda-nuc-82-126](../dossiers/exotic-lambda-nuc-82-126.md)
 - **Four-proton emission.** The first version of [nuc-10-4](../dossiers/nuc-10-4.md) said 4p emission had never been observed. ¹⁸Mg → ¹⁴O + 4p was observed in 2021 ([PRL 127, 262502](https://doi.org/10.1103/PhysRevLett.127.262502)). Corrected.
 - **A typo caught before commit.** While drafting [nuc-12-20](../dossiers/nuc-12-20.md) I typed a ³²Si half-life from memory (153 y). NUBASE2020 gives 157(7) y. Corrected; it is the reason every number is now copied from a fetched source.
+- **Arithmetic slips caught before commit (round 3).**
+  - The muonic-hydrogen draft said "about a third remain after 1 µs". With τ = 2.197 µs it is 63 %.
+  - The ²⁰³Pb draft said 9 % remains after a week; it is 11 %.
+  - The ²⁴⁰Pu draft said about 10⁶ spontaneous fissions per second per kg; it is about 5 × 10⁵.
+
+  All three were recomputed from fetched values.

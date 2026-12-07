@@ -88,8 +88,11 @@ Each dossier drawn by this stratum, and every dossier with a specific tag, has a
 | 20261208 | 10 | 60/40 (3 expensive: ¹⁹C, ²⁸¹Cn, ⁶⁰Sc) | [draws-20261208.csv](draws-20261208.csv) |
 | 20261209 | 10 | 60/40 (3 expensive: ²⁴²ᶠAm, "⁴Be", ¹⁴⁹Lu) | [draws-20261209.csv](draws-20261209.csv) |
 | 20261210 | 10 | 60/40 (5 expensive: ⁸B, ²⁴¹Np, ³²Mg, ¹²⁴Nd, ²⁶³Bh) | [draws-20261210.csv](draws-20261210.csv) |
+| 20261211 | 10 | 60/40 (4 expensive: ²³⁷Pa, ⁷²Cu, μp, ¹⁸⁰Ta) | [draws-20261211.csv](draws-20261211.csv) |
+| 20261212 | 10 | 60/40 (6 expensive: ³¹⁰123, ³⁰²119, ²⁶⁵Db, ²³⁶Np, ¹⁹⁰Pb 12⁺, ¹²²Te) | [draws-20261212.csv](draws-20261212.csv) |
+| 20261213 | 10 | 60/40 (3 expensive: ⁹¹Se, ¹⁸¹Tl, ²⁴⁰Pu; He 2³S₁ drawn again) | [draws-20261213.csv](draws-20261213.csv) |
 
-All 56 dossiers are in [`../dossiers/`](../dossiers/). Oddities found along the way are in [weird.md](weird.md).
+All 85 dossiers are in [`../dossiers/`](../dossiers/). Oddities found along the way are in [weird.md](weird.md).
 
 ## Dossier template
 
@@ -103,7 +106,7 @@ Each dossier has these sections:
 - measured properties (value, uncertainty, source)
 - open questions
 - *why conventional theory finds this hard* (expensive-tagged cards)
-- **Theory (Binyamin's asymmetric metric/continuum mechanics): not yet derived** (placeholder for the theory worker)
+- **Theory (Binyamin's asymmetric metric/continuum mechanics)**: current machine outputs and failure modes (see [Theory sections](#theory-sections))
 - sources
 
 Rules:
@@ -154,8 +157,29 @@ The shared notes these dossiers link to now exist in [`../notes/`](../notes/). I
 
 Dossier links to "isomers" now point at the existing [isomers-and-states](../notes/isomers-and-states.md).
 
-Still wanted:
-- `exotic-atoms.md` (muonic, pionic, kaonic, antiprotonic; cascade; strong shifts)
-- `alpha-clustering.md`
-- `ab-initio-methods.md` (NCSM, CC, IMSRG, lattice EFT, QMC: cost and reach)
-- `nuclear-moments.md`
+Round 3 added [exotic-atoms](../notes/exotic-atoms.md), [alpha-clustering](../notes/alpha-clustering.md), [ab-initio-methods](../notes/ab-initio-methods.md) and [nuclear-moments](../notes/nuclear-moments.md). No notes are outstanding.
+
+**Duplicates across batches.** Draws are without replacement *within* a batch only. A card drawn again in a later batch (He 2³S₁ in 20261211 and 20261213) keeps its one dossier, which lists both draws.
+
+## Theory sections
+
+Each dossier's "Theory (Binyamin …)" section lists what the property machines currently give. It is generated from `../data/derived/*.json` and `../data/measured/properties.csv` (generator kept outside the repo; rerun when the machines change):
+- 🍏 values from block-bond BB-0, alpha-bond and hydrogenic-1s
+- 🍍 values from block-bond BB-fit
+- the measured (🍌) or systematics (🥝) value it is compared with, and Δ
+- the machine's documented failure modes from [block-bond results](../../theory/results/block-bond.md)
+
+Caveats:
+- The block-bond "±" bands are earned over all measured nuclides, *including the card* (flag `unc_calibrated_on_card`), so no z-score is quoted.
+- Excited states, ions and exotic cards get an explicit "no machine covers this".
+- Upstream rev at generation: `d2bda8d`.
+
+## Post-2020 discoveries (blind-test set)
+
+[post-2020-discoveries.csv](post-2020-discoveries.csv) lists 44 nuclides first credibly observed after the NUBASE2020/AME2020 cut-off, taken from FRIB Discovery-of-Nuclides abstracts. Columns:
+- id, year, NSR key
+- NUBASE2020 status (absent, or present as systematics) and NUBASE2020's systematic values where present
+- what was measured (most are in-flight identifications only), with fruit
+- citation, URL, and dossier if one exists
+
+Because NUBASE2020 and any model tuned before 2021 could not have seen these, they are a natural blind test of predictions: existence, half-lives, Q_α/Q_p where measured. Candidate rows that turned out not to be discoveries were excluded: ²⁹⁴Lv ("not been discovered yet" per FRIB), and ²³⁶Cf and ¹⁵¹Hf (no FRIB abstract found). The list is not exhaustive. It covers the batches touched here, the ENSDF worker's `not_in_nubase.csv`, and two RIBF papers.

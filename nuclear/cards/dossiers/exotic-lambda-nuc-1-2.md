@@ -46,9 +46,13 @@ Yes. It has been known since the emulsion era; the first observation was not tra
 
 Tag `exotic_hyper`. The ΛN interaction comes from a few hundred scattering events plus hypernuclear data. CSB enters via Λ–Σ⁰ mixing. Gazda & Gal's ab initio no-core shell model with leading-order chiral EFT YN forces plus a CSB Λ–Σ⁰ mixing vertex reproduced the 0⁺/1⁺ pattern ([PRL 116, 122501 (2016)](https://doi.org/10.1103/PhysRevLett.116.122501)). Results depend on the order of the chiral YN force, and ΛNN three-body forces are poorly constrained. The same three-body forces drive the neutron-star "hyperon puzzle" ([Lonardoni et al., PRL 114, 092301 (2015)](https://doi.org/10.1103/PhysRevLett.114.092301)).
 
-## Theory (Binyamin's asymmetric metric/continuum mechanics): not yet derived
+## Theory (Binyamin's asymmetric metric/continuum mechanics)
 
-> Placeholder; another worker owns this section. See [../../theory/](../../theory/).
+What the property machines in [`../../theory/`](../../theory/) give for this card today (upstream rev `d2bda8d`). 🍏 = derived without this card's measured value; 🍍 = fitted. The "±" on block-bond values is the machine's per-A-band q68 error, earned over *all* measured nuclides including this one (flag `unc_calibrated_on_card`), so a z-score here is not an independent test.
+
+No machine covers this kind of card (exotic atoms, hypernuclei, antimatter and Rydberg atoms are not yet in the [property map](../../theory/property-map.md)'s built machines).
+
+Not yet derived: everything else on this card (half-life, decay modes, spin, moments, levels). Gap-fill assumptions are listed in [assumptions.md](../../theory/assumptions.md).
 
 ## Sources
 

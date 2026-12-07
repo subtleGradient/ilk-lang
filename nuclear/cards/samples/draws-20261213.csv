@@ -1,0 +1,16 @@
+# sampler: nuclear/cards/samples/sample.py --seed 20261213 --n 10 --strata existence:0.6,expensive:0.4
+# input ground-states.csv sha256=c942d8c12143c3454fc7f84e731ae28b9561646903fe8e60643f3d0f47227135
+# input nubase_4.mas20.txt sha256=1585a5eea86c5e17e90307c7e6e786d060049c4039e392a261ff6db977df9859
+# p_draw = probability of this card on a single draw under these strata (before de-duplication)
+# expensive_tags = every 'expensive' subclass the card belongs to, whichever stratum drew it
+draw,card_id,stratum,category,label,weight_in_category,p_draw,expensive_tags,note
+1,nuc-60-66,existence,nuclide_known,126Nd,0.166667,4.25e-05,abinitio_heavy,estimated 1# s; mass estimated
+2,atom-2-2-2s3,existence,excited_atom,helium in the metastable 2 3S1 state,1,0.00286,,metastable
+3,nuc-46-54,existence,nuclide_known,100Pd,0.536904,0.000137,abinitio_heavy,evaluated_finite 3.63 d; mass evaluated_non_extrapolated
+4,atom-2-2-ryd21,existence,excited_atom,4He Rydberg n=21,0.0103234,2.95e-05,,Rydberg
+5,nuc-21-24,existence,nuclide_known,45Sc,1,0.000255,abinitio_heavy,stable stbl; mass evaluated_non_extrapolated
+6,nuc-34-57,expensive,rprocess,91Se,0.312273,0.0002,abinitio_heavy|rprocess,evaluated_finite 270 ms; mass evaluated_non_extrapolated
+7,nuc-81-100,expensive,abinitio_heavy,181Tl,0.350459,0.000114,abinitio_heavy|heavy_odd,evaluated_finite 2.9 s; mass evaluated_non_extrapolated
+8,nuc-83-119,existence,nuclide_known,202Bi,0.473772,0.000154,abinitio_heavy|heavy_odd,evaluated_finite 1.72 h; mass evaluated_non_extrapolated
+9,nuc-94-146,expensive,fission,240Pu,0.752447,0.000392,abinitio_heavy|fission,evaluated_finite 6.561 ky; mass evaluated_non_extrapolated
+10,nuc-31-48,existence,nuclide_known,79Ga,0.350168,0.000225,abinitio_heavy|rprocess,evaluated_finite 2.848 s; mass evaluated_non_extrapolated
