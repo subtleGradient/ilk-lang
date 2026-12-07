@@ -35,8 +35,13 @@ Neighboring houses now have to revisit their chemistry with this house:
 use a specific bonding partner when writing the episode. The campus-wide
 scandal can spread much farther than the physical effect of a single decay.
 
+Electrons have no character identity: no faces, dialogue, or loyalties.
+Show the residents' electricity and magnetism through the space around
+them. For a chemical bond, animate the collective electron density
+between houses; don't imply the bare nuclei attract each other.
+
 Chemistry episode: cast the two sites in a carbon monoxide molecule as
-neighboring houses. Their shared electrons are the relationship (CO is
+neighboring houses. Their shared electron density makes the relationship visible (CO is
 usually drawn with a triple bond). If the carbon is carbon-14 and decays,
 the nuclei are now nitrogen and oxygen. With the original electron count
 the daughter pair would be NO+, also represented with a triple bond if it
