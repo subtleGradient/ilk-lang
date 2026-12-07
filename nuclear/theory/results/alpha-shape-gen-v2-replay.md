@@ -1,0 +1,32 @@
+# V2 validation on exposed M05 cores
+
+The [frozen v2 rule](alpha-shape-gen-search-rule-v2.md) requires the best
+basin to recur at least three times across at least two independently seeded
+families. Passing a local Euler-grid check alone supplies only an upper
+bound. All model energies below are \(E_\mathrm{LOCV4}\) in MeV; a negative
+energy difference favours v2. The [v1 replay](alpha-shape-gen-replay.md)
+remains the historical comparison.
+
+| Exposed core | Starts in best basin / tried | V2 best | Δ vs best v1 | Δ vs audit mesh | Verdict |
+|---|---:|---:|---:|---:|---|
+| [¹⁶O](alpha-shape-gen-v2-oxygen/checkpoint-08.json) | 8/8, all three families | −132.600757 | +0.0000005 | −0.171114 | Matches confirmed v1; no second basin observed |
+
+## Cost by α count
+
+Wall times are summed over completed start processes; fine checks are separate.
+Peak memory is per process; it is not summed over starts.
+
+| α count | Host / threads | Search wall (s) | Wall / start (s) | Fine check (s) | Search / fine peak (MiB) |
+|---:|---|---:|---:|---:|---:|
+| 4 | tosh / 3 | 86.1 | 10.8 | 1.8 | 98.1 / 95.3 |
+
+## Silicon development test
+
+[Starts 0–3](alpha-shape-gen-v2-silicon-seeds0-3.jsonl) took 3,379.7 s on
+tosh (three threads; 131.2 MiB peak). Both vertex starts reached −245.422 MeV
+without being seeded from the v1 result. The compact and mixed starts reached
+−240.985 and −226.638 MeV. Four starts are not a frozen checkpoint, and two
+hits in a single family are not confirmation.
+
+Numerical comparisons use [the v2 reporting driver](../machines/alpha_shape_gen_v2_report.py).
+No timing above was obtained on a forecast target.
