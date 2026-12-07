@@ -1,0 +1,23 @@
+# sampler: nuclear/cards/samples/sample.py --seed 20261229 --n 16 --strata existence --boost-holes 4 --focus anion:500 --anion-weight 0.08
+# boost-holes: counts come from draws-<seed>.csv logs with seed < 20261229 only, so this file replays exactly; see coverage.py
+# input ground-states.csv sha256=c942d8c12143c3454fc7f84e731ae28b9561646903fe8e60643f3d0f47227135
+# input nubase_4.mas20.txt sha256=1585a5eea86c5e17e90307c7e6e786d060049c4039e392a261ff6db977df9859
+# p_draw = probability of this card on a single draw under these strata (before de-duplication)
+# expensive_tags = every 'expensive' subclass the card belongs to, whichever stratum drew it
+draw,card_id,stratum,category,label,weight_in_category,p_draw,expensive_tags,note
+1,ion-2-2-qm1-4p,existence,anion,He- 1s2s2p 4P (metastable),0.866667,0.0549,,metastable only; no bound ground state
+2,ion-17-18-qm1,existence,anion,Cl-,1.44444,0.0915,,"bound, EA 3.612725(28) eV"
+3,ion-11-12-qm1,existence,anion,Na-,1.44444,0.0915,,"bound, EA 0.547926(25) eV"
+4,ion-53-74-qm1,existence,anion,I-,1.44444,0.0915,,"bound, EA 3.0590465(37) eV"
+5,ion-79-118-qm1,existence,anion,Au- (auride),1.44444,0.0915,,"bound, EA 2.308610(25) eV"
+6,ion-8-8-qm1,existence,anion,O-,1.44444,0.0915,,"bound, EA 1.46111297(9) eV"
+7,ion-3-4-qm1,existence,anion,Li-,1.44444,0.0915,,"bound, EA 0.618049(22) eV"
+8,ion-19-20-qm1,existence,anion,K-,1.44444,0.0915,,"bound, EA 0.501459(13) eV"
+9,ion-7-7-qm1,existence,anion,N- (does not exist),0.433333,0.0275,,"unbound, EA -0.07 eV"
+10,ion-38-50-qm1,existence,anion,Sr-,1.44444,0.0915,,"bound, EA 0.05206(6) eV"
+11,ion-4-5-qm1,existence,anion,Be- ground (does not exist),0.433333,0.0275,,"unbound, EA est. -0.5(2) eV"
+12,ion-2-2-qm1,existence,anion,He- ground (does not exist),0.433333,0.0275,,"unbound, EA est. -0.5(2) eV"
+13,ion-54-78-qm1,existence,anion,Xe- (does not exist),0.433333,0.0275,,"unbound, EA est. -0.8(2) eV"
+14,nuc-83-117,existence,nuclide_known,200Bi,0.822617,3.49e-06,abinitio_heavy|heavy_odd,evaluated_finite 36.4 m; mass evaluated_non_extrapolated
+15,ion-12-12-qm1,existence,anion,Mg- (does not exist),0.433333,0.0275,,"unbound, EA est. -0.4(2) eV"
+16,nuc-92-143-m1,existence,isomer,235U-m1,0.812539,2.09e-06,,isomer E*=0.076737 keV T1/2=25.7 m

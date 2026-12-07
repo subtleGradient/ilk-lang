@@ -495,6 +495,8 @@ def main():
                     help="reweight toward undrawn categories/regions (see coverage.py); 0 = off, replays old seeds")
     ap.add_argument("--anion-weight", type=float, default=0.0, metavar="W",
                     help="existence-stratum weight of the anion hand list (default 0, which replays old seeds)")
+    ap.add_argument("--hand-only", action="store_true",
+                    help="restrict the shape_isomer subclass to its hand list (drop the NUBASE E* > 1 MeV isomers); default off, which replays old seeds")
     ap.add_argument("--focus", default="", metavar="CAT[,CAT...][:F]",
                     help="multiply the weight of these categories/subclasses by F (default 3); recorded in the log header")
     args = ap.parse_args()
@@ -506,6 +508,8 @@ def main():
 
     pop, have_nb = build_population()
     sub = build_expensive(pop)
+    if args.hand_only:
+        sub["shape_isomer"] = [x for x in sub["shape_isomer"] if "(hand list)" in x[3]]
     sub_ids = {k: {x[0] for x in v} for k, v in sub.items()}
     CW, EW = dict(CATEGORY_WEIGHTS), dict(EXPENSIVE_SUBCLASS_WEIGHTS)
     if args.anion_weight:
@@ -523,6 +527,14 @@ def main():
                 EW[nm] *= fac
             else:
                 raise SystemExit("--focus: unknown category/subclass %r" % nm)
+    # A fully drawn (boosted to weight 0) category or subclass cannot be picked; this only
+    # happens once a hand list is drained, so it never affects older seeds.
+    for c in CW:
+        if not sum(x[2] for x in pop[c]):
+            CW[c] = 0.0
+    for c in EW:
+        if not sum(x[2] for x in sub[c]):
+            EW[c] = 0.0
     cats = list(CW)
     ctot = sum(CW.values())
     etot = sum(EW.values())
@@ -531,11 +543,11 @@ def main():
     p_of = {}
     for c in cats:
         t = sum(x[2] for x in pop[c])
-        for x in pop[c]:
+        for x in pop[c] if t else ():
             p_of[x[0]] = p_of.get(x[0], 0.0) + strata.get("existence", 0) / stot * CW[c] / ctot * x[2] / t
     for s, lst in sub.items():
         t = sum(x[2] for x in lst)
-        for x in lst:
+        for x in lst if t else ():
             p_of[x[0]] = p_of.get(x[0], 0.0) + strata.get("expensive", 0) / stot * EW[s] / etot * x[2] / t
 
     rng = random.Random(args.seed)
@@ -560,7 +572,7 @@ def main():
 
     out = args.out or os.path.join(HERE, "draws-%d.csv" % args.seed)
     with open(out, "w", newline="") as f:
-        f.write("# sampler: nuclear/cards/samples/sample.py --seed %d --n %d --strata %s%s\n" % (args.seed, args.n, args.strata, ((" --boost-holes %g" % args.boost_holes) if args.boost_holes else "") + ((" --focus %s" % args.focus) if args.focus else "") + ((" --anion-weight %g" % args.anion_weight) if args.anion_weight else "")))
+        f.write("# sampler: nuclear/cards/samples/sample.py --seed %d --n %d --strata %s%s\n" % (args.seed, args.n, args.strata, ((" --boost-holes %g" % args.boost_holes) if args.boost_holes else "") + ((" --focus %s" % args.focus) if args.focus else "") + ((" --anion-weight %g" % args.anion_weight) if args.anion_weight else "") + (" --hand-only" if args.hand_only else "")))
         if args.boost_holes:
             f.write("# boost-holes: counts come from draws-<seed>.csv logs with seed < %d only, so this file replays exactly; see coverage.py\n" % args.seed)
         f.write("# input ground-states.csv sha256=%s\n" % sha256(GROUND))

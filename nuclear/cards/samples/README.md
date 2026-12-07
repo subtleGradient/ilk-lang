@@ -106,8 +106,13 @@ Each dossier drawn by this stratum, and every dossier with a specific tag, has a
 | 20261226 | 3 | same flags (⁴ΣHe, dtμ, hypertriton) | [draws-20261226.csv](draws-20261226.csv) |
 | 20261227 | 2 | existence only, `--boost-holes 4 --focus exotic_atom:60` (μ³He⁺, ¹⁶⁶Luᵐ) | [draws-20261227.csv](draws-20261227.csv) |
 | 20261228 | 1 | existence only, `--boost-holes 4 --focus exotic_atom:200` (muonium) | [draws-20261228.csv](draws-20261228.csv) |
+| 20261229 | 16 | existence only, `--boost-holes 4 --anion-weight 0.08 --focus anion:500` (14 anions; ²⁰⁰Bi; ²³⁵ᵐU) | [draws-20261229.csv](draws-20261229.csv) |
+| 20261230 | 7 | existence only, `--boost-holes 4 --focus exotic_atom,antimatter,hypernucleus:300` (H-dibaryon, true muonium, 4 antimatter; ¹⁵⁴Ta) | [draws-20261230.csv](draws-20261230.csv) |
+| 20261231 | 13 | expensive only, `--boost-holes 4 --hand-only --focus halo,shape_isomer:300` (all 4 remaining halos, all 9 remaining shape/isomer entries) | [draws-20261231.csv](draws-20261231.csv) |
+| 20261232 | 3 | existence only, `--boost-holes 4 --anion-weight 0.08 --focus anion,antimatter:500` (Ar⁻, Ne⁻, anti-⁶Li) | [draws-20261232.csv](draws-20261232.csv) |
+| 20261233 | 6 | existence only, `--boost-holes 40 --focus excited_atom:500` (5 Rydberg, H 2S; no Li/K, see below) | [draws-20261233.csv](draws-20261233.csv) |
 
-All 191 dossiers are in [`../dossiers/`](../dossiers/). Oddities found along the way are in [weird.md](weird.md).
+All 236 dossiers are in [`../dossiers/`](../dossiers/). Oddities found along the way are in [weird.md](weird.md).
 
 ## Dossier template
 
@@ -232,6 +237,16 @@ python3 -B nuclear/cards/samples/coverage.py
 - **Effect:** the ion classes He-like, bare and low-charge, and the Hoyle state, are now covered.
 - **Still empty (fixed in round 6, below):** negative ions remain at 0. Their weight is small even after focusing (q = −1 gets 0.15 of a 1/√q-normalised distribution per element). A dedicated hand list of real negative ions (H⁻, Au⁻, Cl⁻, …) would be the next fix.
 
+### Draining the hand lists (round 7)
+
+- **`--hand-only`** (default off) restricts the `shape_isomer` subclass to its 12-entry hand list. Without it, the 567 NUBASE isomers with E* > 1 MeV (×0.3 each) outweigh the hand entries under any focus. It is recorded in the log header.
+- **Drained categories:** once every card of a category or subclass has been drawn, boosting gives it total weight 0. The sampler now sets that category's weight to 0 instead of dividing by zero. Older seeds never hit this, and all of them replay.
+- **Status after round 7:** every exotic-atom, antimatter, hypernucleus, anion, halo and shape/isomer hand entry has a dossier. Still undrawn:
+  - `nuc-4-6` (¹⁰Be molecular states)
+  - `atom-70-101-2f7` (Yb⁺ octupole clock state)
+  - Rydberg cards for ⁷Li, ³⁹K and ¹⁷⁴Yb
+- **Disclosure (seed peeking):** for the Li/K Rydberg holes I first ran seeds 20261233–37 (n = 2) into scratch files and looked at them. A Li card appeared at 20261236 and a K card at 20261235. Choosing those seeds would have been cherry-picking. I discarded the runs and kept 20261233 with n = 6 as drawn. A future round should take seeds in order from 20261234.
+
 ### Anions (round 6)
 
 `ANIONS` in [sample.py](sample.py) is a hand list of 24 atomic negative ions, category `anion` in the existence stratum ([negative ions](../notes/negative-ions.md)).
@@ -253,10 +268,19 @@ Hand-list ids use `ion-<Z>-<N>-qm1` (schema.md: `qm1` = net charge −1). The me
 
 ## Post-2020 discoveries (blind-test set)
 
-[post-2020-discoveries.csv](post-2020-discoveries.csv) lists 45 nuclides first credibly observed after the NUBASE2020/AME2020 cut-off, taken from FRIB Discovery-of-Nuclides abstracts. Columns:
+[post-2020-discoveries.csv](post-2020-discoveries.csv) lists 142 nuclides first credibly observed after the NUBASE2020/AME2020 cut-off, taken from FRIB Discovery-of-Nuclides abstracts.
+
+**Round 7 rebuild.** A systematic scan found 97 missing rows, now added ([weird.md](weird.md) item 51):
+- **Scope:** every NUBASE2020 entry without a discovery year, plus 6 nuclides past each isotopic edge.
+- **Rule:** the first parenthesised NSR key in each FRIB abstract must be dated 2021 or later.
+- **Content of the added rows:** NUBASE status and values, and the FRIB citation. `measured_values` reads "not transcribed".
+- **New `observation` column:** either `unbound resonance (invariant/decay-energy spectrum)` (11 rows) or `bound (identified in flight or via decay chain)`. Drip-line scoring must drop the resonances; `data/post2020/scripts/score.py` does not yet.
+
+Columns:
 - id, year, NSR key
 - NUBASE2020 status (absent, or present as systematics) and NUBASE2020's systematic values where present
 - what was measured (most are in-flight identifications only), with fruit
 - citation, URL, and dossier if one exists
+- `observation`: bound vs unbound resonance (round 7)
 
 Because NUBASE2020 and any model tuned before 2021 could not have seen these, they are a natural blind test of predictions: existence, half-lives, Q_α/Q_p where measured. Candidate rows that turned out not to be discoveries were excluded: ²⁹⁴Lv ("not been discovered yet" per FRIB), and ²³⁶Cf and ¹⁵¹Hf (no FRIB abstract found). The list is not exhaustive. It covers the batches touched here, the ENSDF worker's `not_in_nubase.csv`, and two RIBF papers.

@@ -207,13 +207,13 @@ def write_md(B=4.0):
     L.append("## Hand-listed categories: undrawn entries\n")
     for title, lst in (("Exotic atoms", S.EXOTIC_ATOMS), ("Antimatter", S.ANTIMATTER), ("Hypernuclei", S.HYPERNUCLEI), ("Anions", S.ANIONS)):
         un = [x for x in lst if x[0] not in d]
-        L.append("- **%s**: %d of %d undrawn: %s." % (title, len(un), len(lst), ", ".join("`%s` (%s)" % (x[0], x[1]) for x in un)))
+        L.append(("- **%s**: %d of %d undrawn: %s." % (title, len(un), len(lst), ", ".join("`%s` (%s)" % (x[0], x[1]) for x in un))) if un else "- **%s**: all %d drawn." % (title, len(lst)))
     for title, lst in (("Cluster states", S.CLUSTER_STATES), ("Metastable atoms", S.METASTABLE)):
         un = [x for x in lst if x[0] not in d]
-        L.append("- **%s**: %d of %d undrawn: %s." % (title, len(un), len(lst), ", ".join("`%s` (%s)" % (x[0], x[1]) for x in un)))
+        L.append(("- **%s**: %d of %d undrawn: %s." % (title, len(un), len(lst), ", ".join("`%s` (%s)" % (x[0], x[1]) for x in un))) if un else "- **%s**: all %d drawn." % (title, len(lst)))
     for title, lst in (("Halo list", S.HALO), ("Shape/isomer list", S.SHAPE)):
         un = [x for x in lst if x[0] not in d]
-        L.append("- **%s**: %d of %d undrawn: %s." % (title, len(un), len(lst), ", ".join("`%s`" % x[0] for x in un)))
+        L.append(("- **%s**: %d of %d undrawn: %s." % (title, len(un), len(lst), ", ".join("`%s`" % x[0] for x in un))) if un else "- **%s**: all %d drawn." % (title, len(lst)))
     L.append("")
     out = os.path.join(HERE, "coverage.md")
     open(out, "w").write("\n".join(L) + "\n")
