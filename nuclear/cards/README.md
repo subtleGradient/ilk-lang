@@ -15,7 +15,7 @@ property for every card at once from the theory.
 
 | Path | What | Writer |
 |---|---|---|
-| `schema.md` | card id grammar, property list, JSON shapes | measured-layer worker |
+| [`schema.md`](schema.md) | card id grammar, property list, JSON shapes | measured-layer worker |
 | `build/` | scripts that build measured data and the site | measured-layer worker |
 | `data/measured/` | generated measured-property JSON, one record per card | `build/` scripts |
 | `notes/` | shared footnotes: how each property is measured, sources, terms (linked, never copied onto cards) | measured-layer worker; others append new files only |
