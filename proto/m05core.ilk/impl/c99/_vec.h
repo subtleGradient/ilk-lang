@@ -471,7 +471,7 @@ static M05_ATTR void M05_F(exp_array)(double *out, const float *x, long n) {
         VD v = M05_F(set1)(0.0);
         for (int l = 0; l < M05_VW && i + l < n; l++) v[l] = (double)x[i + l];
         VD y = M05_F(exp)(v);
-        for (int l = 0; l < M05_VW && i + l < n; l++) memcpy(out + i + l, &y[l], sizeof(double));
+        for (int l = 0; l < M05_VW && i + l < n; l++) out[i + l] = y[l];
     }
 }
 

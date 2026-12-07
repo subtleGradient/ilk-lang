@@ -4729,6 +4729,117 @@
    "fails": [],
    "checked": "2026-12-07 03:44",
    "toolchain": "006bc434c892"
+  },
+  "m05core:vexp/c99@darwin-arm64": {
+   "status": "pass",
+   "hash": "a1dcd5f700e515af",
+   "cases": 16,
+   "worst_excess": -2.655e-320,
+   "evidence": [
+    "rand 8: n ∈ {1, 2, 3, 5, 64, 1000, 4096, 65537}; x ~ U(-700, 0) · tol abs 0, rel 4.5e-16  [8 cases]",
+    "rand 4: n ∈ {64, 1000, 4096, 65537}; x ~ U(-745, -700) · tol abs 4e-304, rel 4.5e-16  [4 cases]",
+    "rand 4: n ∈ {64, 1000, 4096, 65537}; x ~ U(-1, 1) · tol abs 0, rel 4.5e-16  [4 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-07 12:30",
+   "toolchain": "006bc434c892"
+  },
+  "m05core:svd/c99@darwin-arm64": {
+   "status": "pass",
+   "hash": "77809d7f1048fc08",
+   "cases": 12,
+   "worst_excess": -7.673412799744563e-12,
+   "evidence": [
+    "rand 12: n ∈ {2, 4, 5, 6, 7, 8, 9, 10, 13, 14, 20, 32}; a ~ N(0, 1) · tol abs 1e-12, rel 1e-10  [12 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-07 12:30",
+   "toolchain": "006bc434c892"
+  },
+  "m05core:proj/c99@darwin-arm64": {
+   "status": "pass",
+   "hash": "9622abc1ac4f14be",
+   "cases": 20,
+   "worst_excess": -9.955476211615536e-13,
+   "evidence": [
+    "golden 20: the nine printed core winners on euler_grid_o3(6,6,6) and (16,16,16), and two bra≠ket pairs (the GCM path) on (6,6,6) · tol abs 0, rel 1e-9"
+   ],
+   "fails": [],
+   "checked": "2026-12-07 12:32",
+   "toolchain": "006bc434c892",
+   "units": {
+    "darwin-arm64": "e93cb0ec1819fa3f"
+   }
+  },
+  "m05core:vexp/x86_64_v3@linux-x86_64": {
+   "status": "pass",
+   "hash": "c32fbba2db5d2fb6",
+   "cases": 16,
+   "worst_excess": -2.655e-320,
+   "evidence": [
+    "rand 8: n ∈ {1, 2, 3, 5, 64, 1000, 4096, 65537}; x ~ U(-700, 0) · tol abs 0, rel 4.5e-16  [8 cases]",
+    "rand 4: n ∈ {64, 1000, 4096, 65537}; x ~ U(-745, -700) · tol abs 4e-304, rel 4.5e-16  [4 cases]",
+    "rand 4: n ∈ {64, 1000, 4096, 65537}; x ~ U(-1, 1) · tol abs 0, rel 4.5e-16  [4 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-07 12:33",
+   "toolchain": "0a81476bc686"
+  },
+  "m05core:vexp/c99@linux-x86_64": {
+   "status": "pass",
+   "hash": "186fe3c1494a0e3c",
+   "cases": 16,
+   "worst_excess": -2.655e-320,
+   "evidence": [
+    "rand 8: n ∈ {1, 2, 3, 5, 64, 1000, 4096, 65537}; x ~ U(-700, 0) · tol abs 0, rel 4.5e-16  [8 cases]",
+    "rand 4: n ∈ {64, 1000, 4096, 65537}; x ~ U(-745, -700) · tol abs 4e-304, rel 4.5e-16  [4 cases]",
+    "rand 4: n ∈ {64, 1000, 4096, 65537}; x ~ U(-1, 1) · tol abs 0, rel 4.5e-16  [4 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-07 12:33",
+   "toolchain": "0a81476bc686"
+  },
+  "m05core:svd/c99@linux-x86_64": {
+   "status": "pass",
+   "hash": "f568e892c8480dd5",
+   "cases": 12,
+   "worst_excess": -7.673523822047014e-12,
+   "evidence": [
+    "rand 12: n ∈ {2, 4, 5, 6, 7, 8, 9, 10, 13, 14, 20, 32}; a ~ N(0, 1) · tol abs 1e-12, rel 1e-10  [12 cases]"
+   ],
+   "fails": [],
+   "checked": "2026-12-07 12:33",
+   "toolchain": "0a81476bc686"
+  },
+  "m05core:proj/x86_64_v3@linux-x86_64": {
+   "status": "pass",
+   "hash": "28121c5af39be04d",
+   "cases": 20,
+   "worst_excess": -9.955467537998384e-13,
+   "evidence": [
+    "golden 20: the nine printed core winners on euler_grid_o3(6,6,6) and (16,16,16), and two bra≠ket pairs (the GCM path) on (6,6,6) · tol abs 0, rel 1e-9"
+   ],
+   "fails": [],
+   "checked": "2026-12-07 12:42",
+   "toolchain": "0a81476bc686",
+   "units": {
+    "linux-x86_64-x86_64_v3": "452861252f640211"
+   }
+  },
+  "m05core:proj/c99@linux-x86_64": {
+   "status": "pass",
+   "hash": "1f3e7c595862269b",
+   "cases": 20,
+   "worst_excess": -9.955467537998384e-13,
+   "evidence": [
+    "golden 20: the nine printed core winners on euler_grid_o3(6,6,6) and (16,16,16), and two bra≠ket pairs (the GCM path) on (6,6,6) · tol abs 0, rel 1e-9"
+   ],
+   "fails": [],
+   "checked": "2026-12-07 12:42",
+   "toolchain": "0a81476bc686",
+   "units": {
+    "linux-x86_64-x86_64_v3": "452861252f640211"
+   }
   }
  },
  "history": [
@@ -6317,6 +6428,39 @@
    "unit": "1fe1755516b3f44f",
    "platform": "darwin-arm64",
    "toolchain": "006bc434c892"
+  },
+  {
+   "at": "2026-12-07 12:30:24",
+   "cmd": "check",
+   "package": "m05core",
+   "only": null,
+   "generator": null,
+   "failed": 0,
+   "unit": "7328bfd0e63b5642",
+   "platform": "linux-x86_64-x86_64_v3",
+   "toolchain": "0a81476bc686"
+  },
+  {
+   "at": "2026-12-07 12:32:47",
+   "cmd": "check",
+   "package": "m05core",
+   "only": null,
+   "generator": null,
+   "failed": 0,
+   "unit": "e93cb0ec1819fa3f",
+   "platform": "darwin-arm64",
+   "toolchain": "006bc434c892"
+  },
+  {
+   "at": "2026-12-07 12:42:42",
+   "cmd": "check",
+   "package": "m05core",
+   "only": null,
+   "generator": null,
+   "failed": 0,
+   "unit": "452861252f640211",
+   "platform": "linux-x86_64-x86_64_v3",
+   "toolchain": "0a81476bc686"
   }
  ],
  "bud": {
@@ -6987,6 +7131,12 @@
    "spec_sha256": "3fa66cf213463b67",
    "generator": null,
    "ratified": "no (fidelity port of property machine #0; a control, not a physics result)"
+  },
+  "m05core": {
+   "package": "m05core.ilk",
+   "spec_sha256": "65cd6abd060c9500",
+   "generator": null,
+   "ratified": "no (fidelity port of Binyamin's M05 Stage 2 projection; not a physics result)"
   }
  }
 }
