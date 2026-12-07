@@ -142,7 +142,7 @@ def hermite_1d(nmax, b, x):
     return out
 
 
-def gauss_1d(nmax, bA, bB, betas, nq=40, nx=6001):
+def gauss_1d(nmax, bA, bB, betas, nq=40, nx=481):
     """I[k, a, c, b, d] = int phi_a(x1) phi_c(x1) exp(-beta_k (x1-x2)^2) phi_b(x2) phi_d(x2), exact to quadrature.
 
     exp(-beta u^2) = (1/2pi) int dk sqrt(pi/beta) exp(-k^2/4beta) exp(iku). The products phi_a phi_c have
@@ -189,8 +189,8 @@ class AnchorSlater:
     """E(b_p, b_n) for a spherical closed-(sub)shell Z, N determinant with M05's operators."""
 
     def __init__(self, Z, N, nmax=None, *, sigma_mode="pair_mean", ls_factor=0.5, cm_two_body=True,
-                 zero_compliance=False, nq=40, nx=6001):
-        self.nq, self.nx = nq, nx
+                 zero_compliance=False, nq=40, nx=481, n_so=351):
+        self.nq, self.nx, self.n_so = nq, nx, n_so
         self.m, self.eng = engine()
         self.Z, self.N, self.A = Z, N, Z + N
         if nmax is None:
@@ -368,7 +368,7 @@ class AnchorSlater:
     def _spin_orbit(self, bp, bn):
         """sum_i <i| V_LS |i> with V_LS = +3 hb2/2m0 (1/r) dlambda/dr l.s, lambda folded from fits l_*."""
         m, e = self.m, self.eng
-        r = np.linspace(1e-3, 14.0, 1400)
+        r = np.linspace(1e-3, 14.0, self.n_so)
         dr = r[1] - r[0]
         dens = {q: self._radial_density(sel, b, r) for q, sel, b in (("p", self.sel_p, bp), ("n", self.sel_n, bn))}
         bx2 = e.b2        # P_ex = exp(-r^2 / 2 b_core^2) with b_core = 1.43 as in M05:971 (CHOICE-5)

@@ -8,6 +8,9 @@ rotations). The loop body mirrors M05:862-891 line for line; the physics calls a
 Usage:  python3 anchor_slater_replay.py [--gcm] [--json OUT]
 Scope:  only M05's own nine cores. No other nucleus is computed here.
 """
+import os as _os
+_os.environ.setdefault("OMP_NUM_THREADS", "1")
+_os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import hashlib
 import importlib.util
 import json
@@ -16,6 +19,7 @@ import platform
 import resource
 import socket
 import sys
+import os
 import time
 
 import numpy as np
@@ -136,7 +140,92 @@ def scan(scales):
     return out
 
 
+def _chunk(args):
+    na, sc, n_eul, lo, hi = args
+    m = load_m05()
+    eng = _ENG.get("eng") or _ENG.setdefault("eng", m.SuperNucleonEngine(b_core=1.43))
+    ie4 = m.build_ie4_ext(eng)
+    rm_o3, w0_o3 = m.euler_grid_o3(n_eul, n_eul, n_eul)
+    cfg = m.prep_su4_cfg(eng, m.polyhedron_alpha(na, sc))
+    nv, hc3, hie4, rv, nr = m.su4_proj_alphasq(eng, ie4, cfg, cfg, rm_o3[lo:hi], w0_o3[lo:hi])
+    return nv, hc3, hie4, rv, 0.5 * (cfg[11] + cfg[12])
+
+
+_ENG = {}
+
+
+def euler_convergence(cores, grids, procs):
+    """Author's single-scale Stage 2 energy with euler_grid_o3(N, N, N), the grid split across processes.
+
+    The projected sums n, h_C3, h_IE4, r (M05:783-786) are linear in the quadrature weights, so summing
+    chunk results is exact. The per-chunk rotation de-duplication (M05:614-627) only merges identical
+    rotations, so chunking does not change the result.
+    """
+    import multiprocessing as mp
+    m = load_m05()
+    out = {}
+    spec_by = {nm: (na, sc[0]) for nm, na, sc, _, _ in specs(False)}
+    with mp.get_context("fork").Pool(procs) as pool:
+        for nm in cores:
+            na, sc = spec_by[nm]
+            rows = []
+            for n_eul in grids[nm]:
+                t0 = time.perf_counter()
+                n_rot = 2 * n_eul ** 3
+                edges = np.linspace(0, n_rot, 4 * procs + 1).astype(int)
+                parts = pool.map(_chunk, [(na, sc, n_eul, int(a), int(b)) for a, b in zip(edges[:-1], edges[1:])])
+                nv = sum(p[0] for p in parts); hc3 = sum(p[1] for p in parts)
+                hie4 = sum(p[2] for p in parts); rv = sum(p[3] for p in parts); sig = parts[0][4]
+                lam = (1.0 - m.ETA_CAV_PKT * (sig / (1.0 + sig))) ** (-0.5)
+                re = float(np.sqrt(rv / nv + lam * (m.R2_EP + m.RE2_N)))
+                rows.append({"N": n_eul, "E_C3": hc3 / nv, "E_IE4": hie4 / nv, "rE": re,
+                             "wall_s": time.perf_counter() - t0})
+                print(f"{nm:5s} N={n_eul:3d} E_C3={hc3 / nv:+10.3f} E_IE4={hie4 / nv:+10.3f} rE={re:.3f} "
+                      f"t={rows[-1]['wall_s']:.1f}s", flush=True)
+            out[nm] = rows
+    return out
+
+
+def scan_converged_grid(points, n_eul, procs):
+    """Selected (core, scale) points of the scale scan at euler_grid_o3(N, N, N): is the runaway a grid artefact?"""
+    import multiprocessing as mp
+    m = load_m05()
+    out = []
+    na_by = {nm: na for nm, na, _, _, _ in specs(False)}
+    with mp.get_context("fork").Pool(procs) as pool:
+        for nm, sc in points:
+            t0 = time.perf_counter()
+            n_rot = 2 * n_eul ** 3
+            edges = np.linspace(0, n_rot, 4 * procs + 1).astype(int)
+            parts = pool.map(_chunk, [(na_by[nm], sc, n_eul, int(a), int(b)) for a, b in zip(edges[:-1], edges[1:])])
+            nv = sum(p[0] for p in parts)
+            row = {"core": nm, "scale": sc, "N": n_eul, "E_C3": sum(p[1] for p in parts) / nv,
+                   "E_IE4": sum(p[2] for p in parts) / nv, "wall_s": time.perf_counter() - t0}
+            out.append(row)
+            print(row, flush=True)
+    return out
+
+
 if __name__ == "__main__":
+    if "--scan-euler" in sys.argv:
+        pts = [("20Ne", 1.0), ("20Ne", 1.4), ("40Ca", 0.45), ("40Ca", 1.0), ("40Ca", 1.6), ("40Ca", 2.0),
+               ("56Ni", 1.0), ("56Ni", 1.6), ("56Ni", 2.2)]
+        t0 = time.perf_counter()
+        res = {"rows": scan_converged_grid(pts, 24, 4), "host": socket.gethostname(),
+               "wall_s": time.perf_counter() - t0}
+        pathlib.Path(sys.argv[sys.argv.index("--json") + 1]).write_text(json.dumps(res, indent=1))
+        sys.exit()
+    if "--euler" in sys.argv:
+        procs = int(sys.argv[sys.argv.index("--procs") + 1]) if "--procs" in sys.argv else 4
+        t0 = time.perf_counter()
+        grids = {"16O": [4, 16, 24, 32], "40Ca": [4, 24, 32, 40], "56Ni": [4, 24, 32, 40]}
+        res = euler_convergence(["16O", "40Ca", "56Ni"], grids, procs)
+        res["_meta"] = {"host": socket.gethostname(), "procs": procs, "wall_s": time.perf_counter() - t0,
+                        "peak_rss_MiB_parent": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / (1024.0 ** 2 if sys.platform == "darwin" else 1024.0),
+                        "peak_rss_MiB_child": resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss / (1024.0 ** 2 if sys.platform == "darwin" else 1024.0)}
+        print(res["_meta"])
+        pathlib.Path(sys.argv[sys.argv.index("--json") + 1]).write_text(json.dumps(res, indent=1))
+        sys.exit()
     if "--scan" in sys.argv:
         t0 = time.perf_counter()
         res = scan(np.round(np.arange(0.4, 3.41, 0.1), 2))
