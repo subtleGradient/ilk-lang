@@ -121,6 +121,8 @@ of possible repairs, not a reason to delay the first form-factor calculation.
   - **Extension to unseen N = Z:** needs either his frozen shape lists or a preregistered judgment-free generator such as free α-centre minimisation. Asked on #105 (this was today's one post, [comment](https://github.com/lilalittle/asymmetric-tensor/issues/105#issuecomment-7488724074)).
   - **M04 at `03af72a`, confirmed by a full run** (2,179 s, 6.2 GiB): Hoyle 2.80 MeV *below* the model's 3α threshold (Ex 4.758 vs 7.654 MeV); the model's ¹³C is neutron-unbound (S_n = −1.474 MeV), so ¹²C(n,γ₀) prints −1,473.9 keV.
 
+- **³H/³He form factor on M04 LOCV states (`03af72a`): PASS** (prereg `0fc79a9`, pre-output axis fix `a7b0064` disclosed, export `0156457`, score `eb016f5`, [results](../theory/results/trinucleon-ff-locv.md)). Median error 23.9% → 12.1% (³H), 25.6% → 5.3% (³He). Slope radii 1.70 / 1.78 fm. It beats the same-slope Gaussian by only 0.07 / 0.19 percentage points, so the gain is mostly radius; Argonne still wins (2.9% / 4.5%). This earns ⁴He transfer (`task-nuclear-calc-he4-ff`); no practical promotion.
+
 ## Queued for the next digest to Binyamin (one post per day)
 
 - *(Posted on #105 by the audit, 2026-12-07; no repeat needed.)* **M04 at `03af72a` (storyboard worker, first stage only, tosh):** the Hoyle block gives −87.530 MeV, 2.80 MeV *below* the model's own 3α threshold. That is Ex ≈ 4.76 MeV against 7.654 MeV measured; the docstring still says 7.466. M04 also prints the ¹²C(n,γ₀) capture line as −1,473.9 keV against 4,946.1 measured. Both are unverified single runs: confirm with a full run before posting, and frame them as code output to check.
@@ -133,3 +135,4 @@ of possible repairs, not a reason to delay the first form-factor calculation.
   - The decay feeds only the ¹¹B ground state (Q_EC 1,981.7 keV < 2,124.7 keV).
 - Odd-spin forecast: M05 Stage 3A ties Woods–Saxon on ⁵⁶Ni ± 1 spins but overbinds by 6–8 MeV, with an f splitting of about 11–12 vs 7.2–7.5 MeV; ¹⁷F is also inverted (1/2⁺ below 5/2⁺), not only ¹⁷O. Lead with the spins and N = 28 gap (6.74 vs 6.40) that hold up.
 - Today's post budget was used by the audit comment on #105. Send the rest (¹¹C template, odd-spins, storyboards) as one digest on 2026-12-08.
+- **Lead the digest with this:** his LOCV A=3 states pass the preregistered form-factor screen (³He 5.3% median), with honest caveats (mostly radius; Argonne better). ⁴He diffraction-minimum test next.
