@@ -271,9 +271,91 @@ Measured values that disagree with each other or with models, and bookkeeping th
 
     **likely cause:** model (🍊 only; no spectroscopy).
 
-39. **¹⁸⁷Re half-life uncertainty field.** NUBASE2020 prints 41.6 Gy with "0.02" in the uncertainty column. Read literally, that is 0.05 % precision, which looks implausibly tight for this measurement. → [ion-75-112-q1](../dossiers/ion-75-112-q1.md)
+39. **¹⁸⁷Re half-life uncertainty field (checked in round 6).** NUBASE2020 prints 41.6 Gy with "0.02" in the uncertainty column. Read literally, that is 0.05 % precision. → [ion-75-112-q1](../dossiers/ion-75-112-q1.md)
+    - **Not a parsing quirk.** The raw `nubase_4.mas20.txt` line has `41.6   Gy 0.02` in the T and dT columns (cols 70–88). The NUBASE2020 paper table (AMDC PDF, table line `Re −41216.5 0.7 … 41.6 Gy 0.02 5/2+ … 01Be81 T 1931`) prints the same.
+    - **The paper's own remark:** "recommended in 01Be81, based on 96Sm.A data, in agreement with 01Ga01=41.2(1.1) (direct measurement); other: 96Bo37=32.9(2.0) y for q=75+ (bare ion)".
+    - **Mismatch with its sources:** the cited direct measurement has a ±1.1 Gy uncertainty, 55 times larger. Uncertainty digits elsewhere in NUBASE match the value's last digit (⁸⁷Rb `49.7 Gy 0.3`), but here the uncertainty has a finer last digit than the value.
+    - **The other evaluation disagrees:** ENSDF (cut-off Nov 2008, via Live Chart) gives 🍌 4.33(7) × 10¹⁰ y = 43.3(7) Gy. That differs from NUBASE's 41.6 by 1.7 Gy, 2.4σ on the ENSDF uncertainty (our arithmetic).
 
-    **likely cause:** unknown. Could be a units or format quirk in our fixed-column parse; not checked against the NUBASE2020 paper.
+    **likely cause:** evaluation. Both are as printed, but the "0.02" uncertainty is not supported by any input the remark cites. A typo for 0.2 is plausible but unverified. 01Be81 (Begemann et al. 2001) was not fetched.
+
+## Added in round 6 (seeds 20261221–28: anions, exotics, halo/shape lists)
+
+40. **²²Al was "unbound" in AME2020 and is bound in reality.**
+    - AME2020 systematics: ME 🥝 18200#(400#) keV, so S_p = −7(400) keV (our arithmetic; Live Chart −9(401)).
+    - The first Penning-trap mass (LEBIT at FRIB, 2024): ME 🍌 18092.5(3) keV, so S_p = 100.4(8) keV. That is the smallest proton separation energy in the sd shell, and a proton-halo candidate.
+    - → [nuc-13-9](../dossiers/nuc-13-9.md)
+
+    **likely cause:** evaluation. The systematic value was within its own 400 keV error; it just fell on the wrong side of zero. Now resolved by measurement.
+
+41. **¹⁷Ne β⁺α branch: 3.51(1) % (NUBASE2020) vs 2.77(19) % (ENSDF).** That is a 3.9σ difference on the ENSDF uncertainty. NUBASE prints "3.51 1" in both the raw file and the paper table, citing 02Mo19. A ±0.01 % absolute uncertainty on a 3.5 % branch is suspiciously tight. → [nuc-10-7](../dossiers/nuc-10-7.md)
+
+    **likely cause:** evaluation (different input selection, or a dropped digit). Not checked against 02Mo19.
+
+42. **Stripping an atom slows its isomer.**
+    - ¹⁹²Osᵐ (10⁻, 2015 keV) has T½ 5.94(9) s neutral, but 10.5 (+1.0 −0.9) s as a hydrogen-like ion (GSI ESR, 15Ak02, quoted in the NUBASE2020 remarks). Internal-conversion channels vanish without electrons. It is the mirror image of ¹⁸⁷Re, whose decay speeds up when bare.
+    - Separately, NUBASE2020 gives discovery year 1965 for this isomer, but FRIB credits Pakkanen & Heikkinen 1973.
+    - → [nuc-76-116-m1](../dossiers/nuc-76-116-m1.md), [ion-75-112-q1](../dossiers/ion-75-112-q1.md)
+
+    **likely cause:** physics (half-life; expected); evaluation (year).
+
+43. **⁴⁴Cl half-life inputs disagree.** The inputs are 650(50) ms and 434(60) ms. NUBASE averages them to 562(106) ms with Birge ratio 2.77. → [nuc-17-27](../dossiers/nuc-17-27.md)
+
+    **likely cause:** measurement.
+
+44. **The hypertriton puzzle.**
+
+    | Quantity | Value | Source |
+    |---|---|---|
+    | B_Λ | 0.13(5) MeV | emulsion "standard" |
+    | B_Λ | 0.41(12)(11) MeV | STAR 2020 |
+    | B_Λ | 0.102(63)(67) MeV | ALICE 2023 |
+    | τ | 221(15)(19) ps | STAR 2022 |
+    | τ | 253(11)(6) ps | ALICE 2023 |
+    | τ (free Λ) | 262 ps | PDG |
+
+    → [exotic-lambda-nuc-1-1](../dossiers/exotic-lambda-nuc-1-1.md)
+
+    **likely cause:** measurement (low statistics; the newest values move toward the weak-binding picture).
+
+45. **Claimed light hypernuclei that do not hold up.**
+    - ⁶ΛH: FINUDA 2012 B_Λ 4.0(1.1) MeV, with an internal 0.98(74) MeV production/decay mismatch. J-PARC E10 2014 saw no peak (< 1.2 nb/sr).
+    - nnΛ: HypHI 2013 reported 5σ-level signals. Standard interactions do not bind it, and JLab 2022 saw only possible enhancements.
+    - → [exotic-lambda-nuc-1-4](../dossiers/exotic-lambda-nuc-1-4.md), [exotic-lambda-nuc-0-2](../dossiers/exotic-lambda-nuc-0-2.md)
+
+    **likely cause:** measurement (or unknown physics if nnΛ were real).
+
+46. **Implausible ⁹⁸Sr moment columns in `data/ensdf/levels.csv`.** The 4⁺₁ row has magnetic_moment = −1.9(2) and quadrupole = −2.1(2); the 6⁺₁ row has −1.2(3) and −1.3(2). These look like two quadrupole-moment solutions in the μ and Q columns. → [nuc-38-60](../dossiers/nuc-38-60.md)
+
+    **likely cause:** evaluation export (field mapping in the ENSDF→Live Chart layer). Not checked against the ENSDF dataset; values not used.
+
+47. **²⁶³Hsᵐ is listed with an energy but was never "discovered".** NUBASE2020 gives E* 330(110) keV with origin "AD" (α-energy difference), but only an estimated T½ (1# ms), no discovery year, and no FRIB isomer record. The ground state itself rests on 6 events. → [nuc-108-155-m1](../dossiers/nuc-108-155-m1.md)
+
+    **likely cause:** evaluation (tentative assignment carried as an entry).
+
+48. **Drip-line nuclei that theory said could not exist.**
+    - ¹¹Li: "Garvey and Kelson predicted ¹¹Li to be unbound by 2.5 MeV" (1966).
+    - ¹⁴Be: "surprising because it was thought to be unstable on the basis of both theoretical predictions and previous experiments" (1973).
+    - Both are now archetypal halos.
+    - → [nuc-3-8](../dossiers/nuc-3-8.md), [nuc-4-10](../dossiers/nuc-4-10.md)
+
+    **likely cause:** model (mass systematics have no halo/continuum physics).
+
+49. **¹⁶O's four-α condensate candidate sits lower than the cluster model puts it.**
+    - Funaki et al.'s 4α OCM: 0⁺₆ "about 2 MeV above the 4α breakup threshold".
+    - ENSDF: 15097(5) keV, 660 keV above S₄α.
+    - The counting also differs: the model's 0⁺₆ is the ENSDF ordering column's 5th 0⁺.
+    - This is the alpha-gas machine's preregistered n = 4 comparator. No machine number was computed or used here.
+    - → [nuc-8-8-L35](../dossiers/nuc-8-8-L35.md)
+
+    **likely cause:** model.
+
+50. **X17 in ⁸Be.**
+    - ATOMKI 2016: >5σ e⁺e⁻ angular excess, a "16.70±0.35±0.5 MeV" boson.
+    - MEG II 2025: "no significant signal", R₁₈.₁ < 1.2 × 10⁻⁵ (90 % CL).
+    - → [nuc-4-4](../dossiers/nuc-4-4.md)
+
+    **likely cause:** unknown (measurement/nuclear-physics background is the conventional reading).
 
 ## Mine (sampler and dossier errors caught)
 
@@ -298,3 +380,7 @@ Measured values that disagree with each other or with models, and bookkeeping th
     - ²³F means *less* F than models predict, and the "4σ" is the charge identification.
     - The 90 ms ⁵³Ca fit scored higher, not the longer one.
     - The ²⁴⁰Pu Live Chart row is the 2025 evaluation.
+- **Round 6.**
+  - The tauonium draft gave the para-annihilation width as 18.4 eV (and 0.04 fs). The correct value is 18.4 meV (36 fs): a unit slip of 1000. Fixed before writing the conclusion. Annihilation still beats the weak decay, but only by about 4×.
+  - My old `facts.py` mapped NUBASE `m1` to the FRIB isomer abstract `-1`. FRIB numbers ¹⁶⁶Lu's isomers differently ("166Lu-1" is the 2.12 min 0⁻ state). The dossier cites "166Lu-2", which is the matching 1.41 min state.
+  - ⁹⁸Sr moment columns were not transcribed (item 46).

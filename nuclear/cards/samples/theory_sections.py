@@ -154,6 +154,8 @@ def section(cid):
         elif mi:
             z, n, q = map(int, mi.groups())
             notes.append("No machine covers this card. hydrogenic-1s computes only the H-like ion (charge +%d); this ion has %d electrons. The theory's many-electron atomic pipeline is not built ([property map](../../theory/property-map.md))." % (z - 1, z - q))
+        elif re.match(r"ion-\d+-\d+-qm1", cid):
+            notes.append("No machine covers this card. It is a negative ion (one electron more than the neutral atom), and electron affinities need the many-electron atomic pipeline, which is not built ([property map](../../theory/property-map.md)).")
         else:
             notes.append("No machine covers this kind of card (exotic atoms, hypernuclei, antimatter and Rydberg atoms are not yet in the [property map](../../theory/property-map.md)'s built machines).")
     lines += pre

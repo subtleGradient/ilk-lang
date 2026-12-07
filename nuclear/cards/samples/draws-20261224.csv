@@ -1,0 +1,17 @@
+# sampler: nuclear/cards/samples/sample.py --seed 20261224 --n 10 --strata existence:0.6,expensive:0.4 --boost-holes 4 --focus exotic_atom,hypernucleus,cluster_state,halo,shape_isomer:5
+# boost-holes: counts come from draws-<seed>.csv logs with seed < 20261224 only, so this file replays exactly; see coverage.py
+# input ground-states.csv sha256=c942d8c12143c3454fc7f84e731ae28b9561646903fe8e60643f3d0f47227135
+# input nubase_4.mas20.txt sha256=1585a5eea86c5e17e90307c7e6e786d060049c4039e392a261ff6db977df9859
+# p_draw = probability of this card on a single draw under these strata (before de-duplication)
+# expensive_tags = every 'expensive' subclass the card belongs to, whichever stratum drew it
+draw,card_id,stratum,category,label,weight_in_category,p_draw,expensive_tags,note
+1,nuc-108-155-m1,existence,isomer,263Hs-m1,0.444444,2.12e-05,,isomer E*=330 keV T1/2=1# ms
+2,atom-1-0-ryd20,existence,excited_atom,1H Rydberg n=20,0.0555365,3.81e-05,,Rydberg
+3,nuc-38-60,expensive,shape_isomer,98Sr,1.15556,0.0019,abinitio_heavy|shape_isomer|rprocess,shape coexistence / isomer (hand list)
+4,nuc-17-27,existence,nuclide_known,44Cl,0.972193,8.07e-05,abinitio_heavy,evaluated_finite 562 ms; mass evaluated_non_extrapolated
+5,nuc-76-116-m1,expensive,shape_isomer,192Os-m1,0.217195,0.000373,shape_isomer,isomer E*=2015.40 keV T1/2=5.94 s
+6,nuc-10-7,expensive,halo,17Ne,1.08,0.015,halo,halo/Borromean (hand list)
+7,nuc-37-55,expensive,rprocess,92Rb,0.536182,0.000117,abinitio_heavy|rprocess,evaluated_finite 4.48 s; mass evaluated_non_extrapolated
+8,nuc-92-152,existence,nuclide_beyond,244U,2,0.000131,,neutron-rich +1 past NUBASE2020
+9,exotic-positronium-ortho,existence,exotic_atom,"ortho-positronium (e+ e-, triplet)",5,0.0255,exotic_hyper,observed
+10,exotic-tauonium,existence,exotic_atom,tauonium (tau+ tau-),0.75,0.00382,exotic_hyper,proposed

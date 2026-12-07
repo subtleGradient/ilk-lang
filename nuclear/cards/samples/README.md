@@ -98,8 +98,16 @@ Each dossier drawn by this stratum, and every dossier with a specific tag, has a
 | 20261218 | 10 | same flags (2 expensive: ¹¹²Pd, ¹²C 2⁺₂) | [draws-20261218.csv](draws-20261218.csv) |
 | 20261219 | 10 | same flags (5 expensive: ²⁰Ne 1⁻, μ⁴He⁺, ²⁵⁴No, μ⁴He atom, ⁸⁹Br) | [draws-20261219.csv](draws-20261219.csv) |
 | 20261220 | 3 | `--boost-holes 4 --focus ion,cluster_state:10` (1 expensive: the Hoyle state) | [draws-20261220.csv](draws-20261220.csv) |
+| 20261221 | 8 | 60/40, `--boost-holes 4 --anion-weight 0.08 --focus anion:30` (3 expensive: ¹¹Li, ¹⁵⁰Ba, ¹⁴Be; 4 anions) | [draws-20261221.csv](draws-20261221.csv) |
+| 20261222 | 5 | existence only, `--boost-holes 4 --anion-weight 0.08 --focus anion:60` (4 anions incl. Hg⁻, which does not exist) | [draws-20261222.csv](draws-20261222.csv) |
+| 20261223 | 10 | 60/40, `--boost-holes 4 --focus exotic_atom,hypernucleus,cluster_state,halo,shape_isomer:5` (6 expensive incl. ⁸Be, ¹⁶O 0⁺ at 15.1 MeV, ²²Al) | [draws-20261223.csv](draws-20261223.csv) |
+| 20261224 | 10 | same flags (4 expensive: ⁹⁸Sr, ¹⁹²Osᵐ, ¹⁷Ne, ⁹²Rb; plus o-Ps, tauonium) | [draws-20261224.csv](draws-20261224.csv) |
+| 20261225 | 4 | existence only, `--boost-holes 4 --focus exotic_atom,hypernucleus:40` (⁶ΛH, nnΛ, p-Ps, Ps⁻) | [draws-20261225.csv](draws-20261225.csv) |
+| 20261226 | 3 | same flags (⁴ΣHe, dtμ, hypertriton) | [draws-20261226.csv](draws-20261226.csv) |
+| 20261227 | 2 | existence only, `--boost-holes 4 --focus exotic_atom:60` (μ³He⁺, ¹⁶⁶Luᵐ) | [draws-20261227.csv](draws-20261227.csv) |
+| 20261228 | 1 | existence only, `--boost-holes 4 --focus exotic_atom:200` (muonium) | [draws-20261228.csv](draws-20261228.csv) |
 
-All 148 dossiers are in [`../dossiers/`](../dossiers/). Oddities found along the way are in [weird.md](weird.md).
+All 191 dossiers are in [`../dossiers/`](../dossiers/). Oddities found along the way are in [weird.md](weird.md).
 
 ## Dossier template
 
@@ -222,7 +230,19 @@ python3 -B nuclear/cards/samples/coverage.py
 `--focus CAT[,CAT…][:F]` multiplies the named categories' or subclasses' weights by F (default 3) after the hole boost. It is recorded in the log header, so seeds replay.
 - **Use in round 5:** the user asked to prioritise the remaining holes (ion classes, cluster states, exotic atoms). F = 3 was used on `ion, cluster_state, exotic_atom, exotic_hyper` for 20261217–19, then F = 10 on `ion, cluster_state` for a 3-card seed (20261220) that reached the Hoyle state.
 - **Effect:** the ion classes He-like, bare and low-charge, and the Hoyle state, are now covered.
-- **Still empty:** negative ions remain at 0. Their weight is small even after focusing (q = −1 gets 0.15 of a 1/√q-normalised distribution per element). A dedicated hand list of real negative ions (H⁻, Au⁻, Cl⁻, …) would be the next fix.
+- **Still empty (fixed in round 6, below):** negative ions remain at 0. Their weight is small even after focusing (q = −1 gets 0.15 of a 1/√q-normalised distribution per element). A dedicated hand list of real negative ions (H⁻, Au⁻, Cl⁻, …) would be the next fix.
+
+### Anions (round 6)
+
+`ANIONS` in [sample.py](sample.py) is a hand list of 24 atomic negative ions, category `anion` in the existence stratum ([negative ions](../notes/negative-ions.md)).
+- **Bound ground-state anions** (weight 1.0, 15 entries): H⁻, Li⁻, C⁻, O⁻, F⁻, Na⁻, Cl⁻, K⁻, Ca⁻, Sr⁻, Ba⁻, Cs⁻, I⁻, Pt⁻, Au⁻.
+- **Metastable only** (weight 0.6): He⁻ 1s2s2p ⁴P.
+- **Known not to exist** (weight 0.3, EA estimated negative): He⁻, Be⁻, N⁻, Ne⁻, Mg⁻, Ar⁻, Xe⁻, Hg⁻.
+- **Electron affinities** come from the Wikipedia *Electron affinity (data page)* compilation. Each dossier cites the primary paper given in that row.
+
+The category weight is **0 by default** so that every pre-round-6 seed replays unchanged. `--anion-weight W` turns it on and is written to the log header. Round 6 used W = 0.08 with `--focus anion:30` / `:60`, which drew 8 of the 24.
+
+Hand-list ids use `ion-<Z>-<N>-qm1` (schema.md: `qm1` = net charge −1). The metastable He⁻ uses `ion-2-2-qm1-4p`.
 
 **Why this rule.** It is simple, bounded and monotone. Holes get at most (1 + B)× their base weight, so the existence bias is kept rather than replaced: a hole that is mostly unbound noise stays rare.
 
@@ -233,7 +253,7 @@ python3 -B nuclear/cards/samples/coverage.py
 
 ## Post-2020 discoveries (blind-test set)
 
-[post-2020-discoveries.csv](post-2020-discoveries.csv) lists 44 nuclides first credibly observed after the NUBASE2020/AME2020 cut-off, taken from FRIB Discovery-of-Nuclides abstracts. Columns:
+[post-2020-discoveries.csv](post-2020-discoveries.csv) lists 45 nuclides first credibly observed after the NUBASE2020/AME2020 cut-off, taken from FRIB Discovery-of-Nuclides abstracts. Columns:
 - id, year, NSR key
 - NUBASE2020 status (absent, or present as systematics) and NUBASE2020's systematic values where present
 - what was measured (most are in-flight identifications only), with fruit

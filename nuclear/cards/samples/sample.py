@@ -58,6 +58,8 @@ CATEGORY_WEIGHTS = {
     "exotic_atom": 0.07,     # muonic, pionic, kaonic, antiprotonic, leptonic bound systems
     "antimatter": 0.05,      # antinuclei and antiatoms
     "hypernucleus": 0.05,    # nuclei containing a Lambda, Xi or Sigma
+    "anion": 0.0,            # hand list of real/unbound atomic anions; 0 by default so old seeds
+                             # replay; enable with --anion-weight (round 6)
 }
 
 UNIT_S = {
@@ -187,6 +189,37 @@ ANTIMATTER = [
     ("anti-nuc-6-6", "anticarbon-12", 0.15, "never observed"),
 ]
 
+# Atomic negative ions (round 6). (card id, label, weight, status). Weight 1.0 = bound
+# ground-state anion with a measured electron affinity; 0.6 = metastable only; 0.3 = no bound
+# anion (EA < 0, estimated). EA values are on the dossiers with sources (Wikipedia
+# "Electron affinity (data page)" and the primary papers it cites).
+ANIONS = [
+    ("ion-1-0-qm1", "H- (hydride)", 1.0, "bound, EA 0.754195(19) eV"),
+    ("ion-3-4-qm1", "Li-", 1.0, "bound, EA 0.618049(22) eV"),
+    ("ion-6-6-qm1", "C-", 1.0, "bound, EA 1.2621226(11) eV"),
+    ("ion-8-8-qm1", "O-", 1.0, "bound, EA 1.46111297(9) eV"),
+    ("ion-9-10-qm1", "F-", 1.0, "bound, EA 3.4011898(24) eV"),
+    ("ion-11-12-qm1", "Na-", 1.0, "bound, EA 0.547926(25) eV"),
+    ("ion-17-18-qm1", "Cl-", 1.0, "bound, EA 3.612725(28) eV"),
+    ("ion-19-20-qm1", "K-", 1.0, "bound, EA 0.501459(13) eV"),
+    ("ion-20-20-qm1", "Ca- (alkaline-earth anion, 4p-bound)", 1.0, "bound, EA 0.02455(10) eV"),
+    ("ion-38-50-qm1", "Sr-", 1.0, "bound, EA 0.05206(6) eV"),
+    ("ion-56-82-qm1", "Ba-", 1.0, "bound, EA 0.14462(6) eV"),
+    ("ion-55-78-qm1", "Cs-", 1.0, "bound, EA 0.4715983(38) eV"),
+    ("ion-53-74-qm1", "I-", 1.0, "bound, EA 3.0590465(37) eV"),
+    ("ion-78-117-qm1", "Pt-", 1.0, "bound, EA 2.12510(5) eV"),
+    ("ion-79-118-qm1", "Au- (auride)", 1.0, "bound, EA 2.308610(25) eV"),
+    ("ion-2-2-qm1-4p", "He- 1s2s2p 4P (metastable)", 0.6, "metastable only; no bound ground state"),
+    ("ion-2-2-qm1", "He- ground (does not exist)", 0.3, "unbound, EA est. -0.5(2) eV"),
+    ("ion-4-5-qm1", "Be- ground (does not exist)", 0.3, "unbound, EA est. -0.5(2) eV"),
+    ("ion-7-7-qm1", "N- (does not exist)", 0.3, "unbound, EA -0.07 eV"),
+    ("ion-10-10-qm1", "Ne- (does not exist)", 0.3, "unbound, EA est. -1.2(2) eV"),
+    ("ion-12-12-qm1", "Mg- (does not exist)", 0.3, "unbound, EA est. -0.4(2) eV"),
+    ("ion-18-22-qm1", "Ar- (does not exist)", 0.3, "unbound, EA est. -1.0(2) eV"),
+    ("ion-54-78-qm1", "Xe- (does not exist)", 0.3, "unbound, EA est. -0.8(2) eV"),
+    ("ion-80-122-qm1", "Hg- (does not exist)", 0.3, "unbound, EA est. -0.5(2) eV"),
+]
+
 # Hypernucleus ids follow schema.md: exotic-<hyperons>-nuc-<Z>-<N>, the
 # embedded nuc id is the nucleon core (hyperons are named in the prefix). Weights are unchanged from v1 so recorded
 # seeds replay; only ids/labels were corrected.
@@ -308,7 +341,7 @@ def build_population():
     for cid, label, w in METASTABLE:
         pop["excited_atom"].append((cid, label, w, "metastable"))
 
-    for cat, lst in (("exotic_atom", EXOTIC_ATOMS), ("antimatter", ANTIMATTER), ("hypernucleus", HYPERNUCLEI)):
+    for cat, lst in (("exotic_atom", EXOTIC_ATOMS), ("antimatter", ANTIMATTER), ("hypernucleus", HYPERNUCLEI), ("anion", ANIONS)):
         for cid, label, w, status in lst:
             pop[cat].append((cid, label, w, status))
     return pop, bool(nb)
@@ -460,6 +493,8 @@ def main():
                     help="stratum weights; 'existence' alone reproduces the batch-1 draw sequence")
     ap.add_argument("--boost-holes", type=float, default=0.0, metavar="B",
                     help="reweight toward undrawn categories/regions (see coverage.py); 0 = off, replays old seeds")
+    ap.add_argument("--anion-weight", type=float, default=0.0, metavar="W",
+                    help="existence-stratum weight of the anion hand list (default 0, which replays old seeds)")
     ap.add_argument("--focus", default="", metavar="CAT[,CAT...][:F]",
                     help="multiply the weight of these categories/subclasses by F (default 3); recorded in the log header")
     args = ap.parse_args()
@@ -473,6 +508,8 @@ def main():
     sub = build_expensive(pop)
     sub_ids = {k: {x[0] for x in v} for k, v in sub.items()}
     CW, EW = dict(CATEGORY_WEIGHTS), dict(EXPENSIVE_SUBCLASS_WEIGHTS)
+    if args.anion_weight:
+        CW["anion"] = args.anion_weight
     if args.boost_holes:
         import coverage  # same directory; computes counts from ../dossiers and draws-*.csv
         pop, sub, CW, EW, _ = coverage.boost(pop, sub, CW, EW, args.boost_holes, before_seed=args.seed)
@@ -523,7 +560,7 @@ def main():
 
     out = args.out or os.path.join(HERE, "draws-%d.csv" % args.seed)
     with open(out, "w", newline="") as f:
-        f.write("# sampler: nuclear/cards/samples/sample.py --seed %d --n %d --strata %s%s\n" % (args.seed, args.n, args.strata, ((" --boost-holes %g" % args.boost_holes) if args.boost_holes else "") + ((" --focus %s" % args.focus) if args.focus else "")))
+        f.write("# sampler: nuclear/cards/samples/sample.py --seed %d --n %d --strata %s%s\n" % (args.seed, args.n, args.strata, ((" --boost-holes %g" % args.boost_holes) if args.boost_holes else "") + ((" --focus %s" % args.focus) if args.focus else "") + ((" --anion-weight %g" % args.anion_weight) if args.anion_weight else "")))
         if args.boost_holes:
             f.write("# boost-holes: counts come from draws-<seed>.csv logs with seed < %d only, so this file replays exactly; see coverage.py\n" % args.seed)
         f.write("# input ground-states.csv sha256=%s\n" % sha256(GROUND))

@@ -1,0 +1,9 @@
+# sampler: nuclear/cards/samples/sample.py --seed 20261227 --n 2 --strata existence --boost-holes 4 --focus exotic_atom:60
+# boost-holes: counts come from draws-<seed>.csv logs with seed < 20261227 only, so this file replays exactly; see coverage.py
+# input ground-states.csv sha256=c942d8c12143c3454fc7f84e731ae28b9561646903fe8e60643f3d0f47227135
+# input nubase_4.mas20.txt sha256=1585a5eea86c5e17e90307c7e6e786d060049c4039e392a261ff6db977df9859
+# p_draw = probability of this card on a single draw under these strata (before de-duplication)
+# expensive_tags = every 'expensive' subclass the card belongs to, whichever stratum drew it
+draw,card_id,stratum,category,label,weight_in_category,p_draw,expensive_tags,note
+1,exotic-muonic-nuc-2-1-ion,existence,exotic_atom,muonic helium-3 ion (3He mu-)+,5,0.358,exotic_hyper,observed
+2,nuc-71-95-m1,existence,isomer,166Lu-m1,0.944341,2.25e-05,,isomer E*=34.37 keV T1/2=1.41 m

@@ -205,7 +205,7 @@ def write_md(B=4.0):
     L.append("")
 
     L.append("## Hand-listed categories: undrawn entries\n")
-    for title, lst in (("Exotic atoms", S.EXOTIC_ATOMS), ("Antimatter", S.ANTIMATTER), ("Hypernuclei", S.HYPERNUCLEI)):
+    for title, lst in (("Exotic atoms", S.EXOTIC_ATOMS), ("Antimatter", S.ANTIMATTER), ("Hypernuclei", S.HYPERNUCLEI), ("Anions", S.ANIONS)):
         un = [x for x in lst if x[0] not in d]
         L.append("- **%s**: %d of %d undrawn: %s." % (title, len(un), len(lst), ", ".join("`%s` (%s)" % (x[0], x[1]) for x in un)))
     for title, lst in (("Cluster states", S.CLUSTER_STATES), ("Metastable atoms", S.METASTABLE)):

@@ -1,0 +1,17 @@
+# sampler: nuclear/cards/samples/sample.py --seed 20261223 --n 10 --strata existence:0.6,expensive:0.4 --boost-holes 4 --focus exotic_atom,hypernucleus,cluster_state,halo,shape_isomer:5
+# boost-holes: counts come from draws-<seed>.csv logs with seed < 20261223 only, so this file replays exactly; see coverage.py
+# input ground-states.csv sha256=c942d8c12143c3454fc7f84e731ae28b9561646903fe8e60643f3d0f47227135
+# input nubase_4.mas20.txt sha256=1585a5eea86c5e17e90307c7e6e786d060049c4039e392a261ff6db977df9859
+# p_draw = probability of this card on a single draw under these strata (before de-duplication)
+# expensive_tags = every 'expensive' subclass the card belongs to, whichever stratum drew it
+draw,card_id,stratum,category,label,weight_in_category,p_draw,expensive_tags,note
+1,nuc-2-4,expensive,halo,6He,1.8,0.018,halo,halo/Borromean (hand list)
+2,nuc-8-8-L35,expensive,cluster_state,16O 0+ at 15.097 MeV near 4-alpha threshold,1.08,0.0217,cluster_state,alpha-cluster state (hand list)
+3,nuc-68-80-m1,expensive,shape_isomer,148Er-m1,0.0597752,0.0001,shape_isomer,isomer E*=2913.2 keV T1/2=13 us
+4,nuc-12-12,expensive,cluster_state,24Mg ground state (alpha / 12C+12C cluster structure),1,0.0202,cluster_state,alpha-cluster state (hand list)
+5,nuc-57-83,existence,nuclide_known,140La,0.734299,7.76e-05,abinitio_heavy|heavy_odd,evaluated_finite 40.289 h; mass evaluated_non_extrapolated
+6,nuc-21-13,expensive,dripline,34Sc,1.16667,0.000271,dripline,proton-rich -1 past NUBASE2020
+7,nuc-4-4,expensive,cluster_state,8Be ground state (2-alpha resonance),1.8,0.0362,cluster_state,alpha-cluster state (hand list)
+8,nuc-13-9,expensive,dripline,22Al,0.34393,6.2e-05,dripline,evaluated_finite 91.1 ms; mass estimated
+9,nuc-105-152,existence,nuclide_known,257Db,0.809038,0.000251,abinitio_heavy|heavy_odd|fission|superheavy,evaluated_finite 2.3 s; mass evaluated_non_extrapolated
+10,exotic-psh,existence,exotic_atom,positronium hydride PsH,3,0.0142,exotic_hyper,observed 1992
