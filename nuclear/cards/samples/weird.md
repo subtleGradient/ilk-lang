@@ -585,6 +585,43 @@ Measured values that disagree with each other or with models, and bookkeeping th
 
     **likely cause:** evaluation (what counts as "first observed": the activity vs the established isomeric assignment).
 
+## Added in round 14 (seed 20261241, `--no-repeat`)
+
+84. **¹²⁴Xe: an observed decay that the evaluations do not show.**
+
+    | Source | Value |
+    |---|---|
+    | XENON1T 2019 (Nature 568, 532) | 2νECEC observed, T½ = 1.8 × 10²² y (stat 0.5, syst 0.1 × 10²²), 4.4σ |
+    | XMASS 2018 (PTEP 2018, 053D03) | lower limit > 2.1 × 10²² y (90 % CL), above XENON1T's central value |
+    | NUBASE2020 | "stbl > 200 Ty" |
+    | Live Chart | "1.6E+14 Y" with decay 2B+ (no uncertainty or operator) |
+
+    → [nuc-54-70](../dossiers/nuc-54-70.md)
+
+    **likely cause:** evaluation cut-off or omission (NUBASE), plus the export operator drop (Live Chart). The XMASS/XENON1T pair is measurement tension at the 1σ level, not a contradiction.
+
+85. **A NUBASE isomer that FRIB's isomer database lacks.** ¹³⁴Xe's 7⁻ isomer at 1965.5 keV (290 ms, NUBASE discovery year 1968) has no FRIB record. FRIB's "134Xe-1" is the 5 µs (10⁺) state, and "134Xe-2" does not exist. → [nuc-54-80-m1](../dossiers/nuc-54-80-m1.md)
+
+    **likely cause:** compilation gap in FRIB.
+
+86. **Three more isomer discovery-year disagreements** (extends item 83).
+
+    | Isomer | FRIB | NUBASE2020 |
+    |---|---|---|
+    | ¹³²ᵐXe | 1965 | 1976 |
+    | ⁶²ᵐMn | 1999 ("isomerism first established") | 1983 |
+    | ⁷¹ᵐZn | 1955 | 1958 |
+
+    **likely cause:** evaluation.
+
+87. **Gaps inside the known chart.**
+    - ²⁸⁰Mt sits between ²⁷⁸Mt (2010) and ²⁸²Mt (2016), and is not observed.
+    - ²²⁴⁻²²⁸Am are unobserved, though ²²³Am (2015) is known.
+    - These are like ²⁶⁴Rf (item 65).
+    - → [nuc-109-171](../dossiers/nuc-109-171.md), [nuc-95-130](../dossiers/nuc-95-130.md)
+
+    **likely cause:** reaction kinematics (no production route), not instability.
+
 ## Mine (sampler and dossier errors caught)
 
 - **Hypernucleus ids and status.** The v1 hand list mixed id conventions and marked ²⁰⁹ΛPb "observed"; only ²⁰⁸ΛPb has been measured ([PRC 53, 1210 (1996)](https://doi.org/10.1103/PhysRevC.53.1210)). Fixed, with weights kept. → [exotic-lambda-nuc-82-126](../dossiers/exotic-lambda-nuc-82-126.md)
@@ -649,3 +686,6 @@ Measured values that disagree with each other or with models, and bookkeeping th
 - **Round 13.**
   - **Discovery-key selection.** The FRIB helper's choice of discovery key needed two fixes. NSR keys with letter suffixes ("1949KeZZ") were not matched, so ²³⁸Np would have cited a compilation. Selection now uses the discoverer FRIB names in its text and flags ambiguous cases; none were ambiguous this round.
   - **Broken sibling link.** A He Rydberg "sibling" link pointed to a non-existent card; fixed.
+- **Round 14.**
+  - **Card left out.** I skipped one card (Mo⁹⁺) in the batch script; it was caught by the count check and written.
+  - **Named effect removed.** A named effect typed from memory on ¹¹O was removed under the citation rule.
