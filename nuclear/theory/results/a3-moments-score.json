@@ -1,0 +1,79 @@
+{
+  "model_sha256": "9e0facc8e6e168502dd9174978da28ffc6faa148844b8e4032854e3620a1bd6f",
+  "tolerance_mu_N": 0.05,
+  "IA_reference": {
+    "source": "Pastore et al. 2013 Table III HH IA (AV18+UIX)",
+    "isotopes_mu_N": {
+      "3H": 2.569,
+      "3He": -1.749
+    },
+    "isoscalar_mu_N": 0.4099999999999999,
+    "isovector_mu_N": 2.159
+  },
+  "secondary_IA": {
+    "source": "Pastore et al. 2013 Table III GFMC IA (AV18+IL7)",
+    "isotopes_mu_N": {
+      "3H": 2.556,
+      "3He": -1.743
+    },
+    "statistical_unc_each_mu_N": 0.001,
+    "isoscalar_mu_N": 0.4065,
+    "isovector_mu_N": 2.1495
+  },
+  "measured": {
+    "isotopes": {
+      "3H": {
+        "mu_N": 2.97896246,
+        "unc_mu_N": 1.4e-08,
+        "card_id": "nuc-1-2",
+        "ensdf_cutoff": "30-Jun-2015"
+      },
+      "3He": {
+        "mu_N": -2.12762531,
+        "unc_mu_N": 3e-08,
+        "card_id": "nuc-2-1",
+        "ensdf_cutoff": "30-Jun-2015"
+      }
+    },
+    "isoscalar_mu_N": 0.425668575,
+    "isovector_mu_N": 2.553293885
+  },
+  "M03": {
+    "pass": false,
+    "isotopes": {
+      "3H": {
+        "mu_mu_N": 2.754071175472134,
+        "delta_IA_mu_N": 0.18507117547213392,
+        "delta_experiment_mu_N": -0.2248912845278661,
+        "pass": false
+      },
+      "3He": {
+        "mu_mu_N": -1.8724242528345232,
+        "delta_IA_mu_N": -0.12342425283452307,
+        "delta_experiment_mu_N": 0.2552010571654768,
+        "pass": false
+      }
+    },
+    "isoscalar_mu_N": 0.44082346131880534,
+    "isovector_mu_N": 2.3132477141533285
+  },
+  "M04": {
+    "pass": false,
+    "isotopes": {
+      "3H": {
+        "mu_mu_N": 2.79284734465,
+        "delta_IA_mu_N": 0.22384734465000022,
+        "delta_experiment_mu_N": -0.1861151153499998,
+        "pass": false
+      },
+      "3He": {
+        "mu_mu_N": -1.91304276,
+        "delta_IA_mu_N": -0.16404275999999984,
+        "delta_experiment_mu_N": 0.21458255000000004,
+        "pass": false
+      }
+    },
+    "isoscalar_mu_N": 0.4399022923250001,
+    "isovector_mu_N": 2.352945052325
+  }
+}
