@@ -1,7 +1,7 @@
-# atom-2-2-2s3 — helium-4 atom in the metastable 1s2s ³S₁ state ("metastable helium", He*)
+# atom-2-2-e2 — helium-4 atom in the metastable 1s2s ³S₁ state ("metastable helium", He*)
 
 Drawn twice: draw 7 of [seed 20261211](../samples/draws-20261211.csv) and draw 2 of [seed 20261213](../samples/draws-20261213.csv) · stratum `existence` · category `excited_atom` · p(draw) ≈ 2.9e-3
-(The id `atom-2-2-2s3` predates the schema's `-e<k>` NIST-level-index form; see [README](../samples/README.md).)
+(Id per [schema.md](../schema.md): `-e2` is NIST ASD level 2 of He I. The sampler's earlier id was `atom-2-2-e2`.)
 Value kinds ([provenance](../notes/provenance.md)): 🍌 measured · 🥝 systematics · 🍋 semi-empirical · 🍊 theory-calc quoted by a data source · 🍎 conventional model (named) · 🍏 Binyamin-derived · 🍍 fitted.
 
 **Verdict: exists, and it is routine. This is the lowest triplet state of helium. A single-photon decay to the singlet ground state is forbidden (both spin flip and parity), so it lives very long in vacuum, of order hours (value not verified here). It is used for laser cooling and Bose–Einstein condensation, and as a precision-spectroscopy reference.**

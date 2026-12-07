@@ -209,8 +209,8 @@ RYDBERG_ELEMENTS = [(1, 0, 1.0), (2, 2, 0.6), (3, 4, 0.6), (11, 12, 0.8), (19, 2
                     (37, 50, 1.5), (55, 78, 1.2), (38, 50, 0.6), (70, 104, 0.4)]
 METASTABLE = [
     ("atom-1-0-2s", "hydrogen in the metastable 2S state", 1.0),
-    ("atom-2-2-2s3", "helium in the metastable 2 3S1 state", 1.0),
-    ("atom-38-50-3p0", "strontium-88 in 5s5p 3P0 (clock state)", 0.6),
+    ("atom-2-2-e2", "helium in the metastable 1s2s 3S1 state (NIST ASD level 2)", 1.0),
+    ("atom-38-50-e2", "strontium-88 in 5s5p 3P0 (clock state; NIST ASD level 2)", 0.6),
     ("atom-70-101-2f7", "ytterbium-171+ 2F7/2 octupole clock state", 0.6),
 ]
 
@@ -458,6 +458,8 @@ def main():
     ap.add_argument("--out", default=None, help="CSV path (default samples/draws-<seed>.csv)")
     ap.add_argument("--strata", default="existence:0.6,expensive:0.4",
                     help="stratum weights; 'existence' alone reproduces the batch-1 draw sequence")
+    ap.add_argument("--boost-holes", type=float, default=0.0, metavar="B",
+                    help="reweight toward undrawn categories/regions (see coverage.py); 0 = off, replays old seeds")
     args = ap.parse_args()
     strata = {}
     for part in args.strata.split(","):
@@ -468,20 +470,24 @@ def main():
     pop, have_nb = build_population()
     sub = build_expensive(pop)
     sub_ids = {k: {x[0] for x in v} for k, v in sub.items()}
-    cats = list(CATEGORY_WEIGHTS)
-    ctot = sum(CATEGORY_WEIGHTS.values())
-    etot = sum(EXPENSIVE_SUBCLASS_WEIGHTS.values())
+    CW, EW = dict(CATEGORY_WEIGHTS), dict(EXPENSIVE_SUBCLASS_WEIGHTS)
+    if args.boost_holes:
+        import coverage  # same directory; computes counts from ../dossiers and draws-*.csv
+        pop, sub, CW, EW, _ = coverage.boost(pop, sub, CW, EW, args.boost_holes, before_seed=args.seed)
+    cats = list(CW)
+    ctot = sum(CW.values())
+    etot = sum(EW.values())
 
     # Exact single-draw probability of each card id under the mixture.
     p_of = {}
     for c in cats:
         t = sum(x[2] for x in pop[c])
         for x in pop[c]:
-            p_of[x[0]] = p_of.get(x[0], 0.0) + strata.get("existence", 0) / stot * CATEGORY_WEIGHTS[c] / ctot * x[2] / t
+            p_of[x[0]] = p_of.get(x[0], 0.0) + strata.get("existence", 0) / stot * CW[c] / ctot * x[2] / t
     for s, lst in sub.items():
         t = sum(x[2] for x in lst)
         for x in lst:
-            p_of[x[0]] = p_of.get(x[0], 0.0) + strata.get("expensive", 0) / stot * EXPENSIVE_SUBCLASS_WEIGHTS[s] / etot * x[2] / t
+            p_of[x[0]] = p_of.get(x[0], 0.0) + strata.get("expensive", 0) / stot * EW[s] / etot * x[2] / t
 
     rng = random.Random(args.seed)
     draws, seen = [], set()
@@ -492,10 +498,10 @@ def main():
         # so '--strata existence' replays the original batch-1 sequence.
         stratum = list(strata)[0] if len(strata) == 1 else weighted_pick(rng, list(strata), lambda s: strata[s])
         if stratum == "existence":
-            cat = weighted_pick(rng, cats, lambda c: CATEGORY_WEIGHTS[c])
+            cat = weighted_pick(rng, cats, lambda c: CW[c])
             cid, label, w, note = weighted_pick(rng, pop[cat], lambda x: x[2])
         else:
-            cat = weighted_pick(rng, list(EXPENSIVE_SUBCLASS_WEIGHTS), lambda c: EXPENSIVE_SUBCLASS_WEIGHTS[c])
+            cat = weighted_pick(rng, list(EW), lambda c: EW[c])
             cid, label, w, note = weighted_pick(rng, sub[cat], lambda x: x[2])
         if cid in seen or "non-exist" in note:  # without replacement; retracted states rejected
             continue
@@ -505,7 +511,9 @@ def main():
 
     out = args.out or os.path.join(HERE, "draws-%d.csv" % args.seed)
     with open(out, "w", newline="") as f:
-        f.write("# sampler: nuclear/cards/samples/sample.py --seed %d --n %d --strata %s\n" % (args.seed, args.n, args.strata))
+        f.write("# sampler: nuclear/cards/samples/sample.py --seed %d --n %d --strata %s%s\n" % (args.seed, args.n, args.strata, (" --boost-holes %g" % args.boost_holes) if args.boost_holes else ""))
+        if args.boost_holes:
+            f.write("# boost-holes: counts come from draws-<seed>.csv logs with seed < %d only, so this file replays exactly; see coverage.py\n" % args.seed)
         f.write("# input ground-states.csv sha256=%s\n" % sha256(GROUND))
         f.write("# input nubase_4.mas20.txt sha256=%s%s\n" % (sha256(NUBASE), "" if have_nb else " (fallback isomer list used)"))
         f.write("# p_draw = probability of this card on a single draw under these strata (before de-duplication)\n")

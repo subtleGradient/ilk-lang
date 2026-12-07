@@ -189,6 +189,46 @@ Measured values that disagree with each other or with models, and bookkeeping th
 
     **likely cause:** evaluation (placeholder rows), as in item 16.
 
+## Added in round 4 (seeds 20261214–16, hole-boosted)
+
+29. **¹⁰He lifetime: the evaluations differ by a factor of about 6.**
+    - NUBASE2020: T½ = 🍌 260(40) ys.
+    - ENSDF (2004 cut-off): width Γ = 🍌 0.3(2) MeV. The Live Chart converts this to 1.5 × 10⁻²¹ s.
+    - Using NUBASE's own T½ ≈ 4.562 × 10⁻²² s / Γ[MeV], 260 ys ↔ Γ ≈ 1.75 MeV.
+    - → [nuc-2-8](../dossiers/nuc-2-8.md)
+
+    **likely cause:** evaluation (ENSDF's A = 10 cut-off is 2004; later measurements are newer) plus measurement (unbound-resonance widths depend on the production reaction and final-state interactions).
+
+30. **A limit turned into a value.** ²²C β⁻2n is "< 37 %" in NUBASE2020, but the Live Chart API row shows β⁻2n = 37 %. → [nuc-6-16](../dossiers/nuc-6-16.md)
+
+    **likely cause:** evaluation or export (the limit operator dropped in the API).
+
+31. **²⁹F branches:** NUBASE2020 has β⁻n 🍌 60(40) %. The Live Chart API row lists "β⁻n 100 (80) %" *and* "β⁻ 100 %". → [nuc-9-20](../dossiers/nuc-9-20.md)
+
+    **likely cause:** evaluation or export.
+
+32. **Third superheavy with impossible branches.** ²⁶⁷Rf in ENSDF (2021) has SF 100 % *and* α 33.3 %, a sum of 133 %. NUBASE2020 has SF = 100 %. It is the same evaluator and cut-off as ²⁷³Hs and ²⁸¹Cn (item 14). → [nuc-104-163](../dossiers/nuc-104-163.md)
+
+    **likely cause:** evaluation or export. Three cases from one 2021 evaluation strongly suggest a systematic field-mapping issue. Worth reporting to the data provider after checking the ENSDF file itself.
+
+33. **²²⁸ᵐFr: a 1 MeV isomer that outlives its ground state, on thin evidence.**
+    - E* = 🍌 1004(30) keV, T½ = 🍌 180(110) s (ground state 38 s); no spin; decay "IT ?, β⁻ ?"; discovery year 2008 (NUBASE2020).
+    - The FRIB isomer database has no abstract for it.
+    - → [nuc-87-141-m1](../dossiers/nuc-87-141-m1.md)
+
+    **likely cause:** unknown, leaning measurement. A single report with a ±60 % half-life and unidentified decay.
+
+34. **¹²⁷Cd: a β-decaying isomer found only in 2019.**
+    - The 11/2⁻ state at 🍌 285(8) keV (360 ms) was established by a mass measurement (origin code MD) in 2019, decades after the 1986 discovery.
+    - Ground-state half-lives: 🍌 480(100) ms (NUBASE2020), 🍌 0.37(7) s (ENSDF 2009), 0.43(3) s (1986).
+    - → [nuc-48-79](../dossiers/nuc-48-79.md)
+
+    **likely cause:** measurement. Two β-decaying states with similar half-lives were unresolved in early work, so older half-lives mix them.
+
+35. **The chart keeps moving under the sampler** (extends items 16 and 28). ¹⁸¹Er was drawn as "beyond NUBASE2020" but was discovered in 2026 (RIKEN). It is now in [post-2020-discoveries.csv](post-2020-discoveries.csv). → [nuc-68-113](../dossiers/nuc-68-113.md)
+
+    **likely cause:** evaluation cut-off.
+
 ## Mine (sampler and dossier errors caught)
 
 - **Hypernucleus ids and status.** The v1 hand list mixed id conventions and marked ²⁰⁹ΛPb "observed"; only ²⁰⁸ΛPb has been measured ([PRC 53, 1210 (1996)](https://doi.org/10.1103/PhysRevC.53.1210)). Fixed, with weights kept. → [exotic-lambda-nuc-82-126](../dossiers/exotic-lambda-nuc-82-126.md)
@@ -200,3 +240,7 @@ Measured values that disagree with each other or with models, and bookkeeping th
   - The ²⁴⁰Pu draft said about 10⁶ spontaneous fissions per second per kg; it is about 5 × 10⁵.
 
   All three were recomputed from fetched values.
+- **Round 4.**
+  - I typed the ⁸He half-life from memory as 119.1(1.2) ms; NUBASE2020 says 119.5(1.5) ms. Caught before writing.
+  - The sampler hand list's "observed 2011 (18 events)" note for anti-⁴He is unverified; the dossier does not use it.
+  - The ¹⁴²Sm draft verdict contained a self-correction ("→ wait"); now cleaned.

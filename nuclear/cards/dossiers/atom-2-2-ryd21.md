@@ -26,7 +26,7 @@ Helium Rydberg series at n ≈ 20 are well within standard laser and discharge s
 ## Look away and look back
 
 - **1 ns:** still n = 21.
-- **1 s:** decayed radiatively, or by blackbody transfer, to the ground state 1s² or to the metastable 2³S₁ ([atom-2-2-2s3](atom-2-2-2s3.md)) if it was a triplet. Lifetimes are µs-scale and grow as about n³ for low ℓ (scaling law; [Rydberg atoms](../notes/rydberg-atoms.md)).
+- **1 s:** decayed radiatively, or by blackbody transfer, to the ground state 1s² or to the metastable 2³S₁ ([atom-2-2-e2](atom-2-2-e2.md)) if it was a triplet. Lifetimes are µs-scale and grow as about n³ for low ℓ (scaling law; [Rydberg atoms](../notes/rydberg-atoms.md)).
 
 ## Measured properties
 

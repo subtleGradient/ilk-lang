@@ -1,0 +1,210 @@
+#!/usr/bin/env python3
+"""Regenerate the "Theory (Binyamin ...)" section of every dossier from the property machines.
+
+Stdlib only. Reads nuclear/cards/data/derived/*.json (machine outputs) and
+nuclear/cards/data/measured/properties.csv (measured / systematics values to compare
+against) and rewrites ONLY the section that starts with
+"## Theory (Binyamin" up to the next "## " heading. Everything else in a dossier is left
+byte-for-byte unchanged, so running it twice gives the same files (idempotent).
+
+Hand-written commentary that must survive regeneration goes inside the section between
+    <!-- theory-notes:begin -->
+    ...
+    <!-- theory-notes:end -->
+and is carried over verbatim.
+
+Usage (from the repo root):
+    python3 -B nuclear/cards/samples/theory_sections.py            # rewrite all dossiers
+    python3 -B nuclear/cards/samples/theory_sections.py --check    # exit 1 if any would change
+    python3 -B nuclear/cards/samples/theory_sections.py nuc-82-116 # print one section
+"""
+import csv, json, os, re, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+CARDS = os.path.normpath(os.path.join(HERE, ".."))
+CHECK = "--check" in sys.argv
+IDS = [a for a in sys.argv[1:] if not a.startswith("--")]
+PRINT_ONLY = bool(IDS)
+DER = os.path.join(CARDS, "data", "derived")
+
+der = {}
+for f in sorted(os.listdir(DER)):
+    if f.endswith(".json"):
+        d = json.load(open(os.path.join(DER, f)))
+        der[d["machine"]] = d
+REV = next(iter(der.values()))["upstream_rev"][:7]
+
+meas = {}
+ie_elem = {}  # atom-Z ionization_energy[k] by any observed kind (ASD values are per element)
+RANK = {"measured": 0, "systematics": 1, "semi-empirical": 2, "theory-calc": 3}
+with open(os.path.join(CARDS, "data", "measured", "properties.csv"), newline="") as fh:
+    for r in csv.DictReader(fh):
+        if r["card_id"].startswith("atom-") and r["property"].startswith("ionization_energy[") and r["kind"] in RANK:
+            k = (r["card_id"], r["property"])
+            if k not in ie_elem or RANK[r["kind"]] < RANK[ie_elem[k]["kind"]]:
+                ie_elem[k] = r
+        if r["kind"] in ("measured", "systematics") and r["property"] in ("binding_energy_per_nucleon", "charge_radius", "ionization_energy[1]"):
+            k = (r["card_id"], r["property"])
+            # prefer measured over systematics
+            if k not in meas or (meas[k]["kind"] != "measured" and r["kind"] == "measured"):
+                meas[k] = r
+
+BB = der.get("block-bond-binding", {}).get("audit", {})
+BBR = der.get("block-bond-radius", {}).get("audit", {})
+
+
+def band(a):
+    return "2-19" if a < 20 else "20-59" if a < 60 else "60-119" if a < 120 else "120-199" if a < 200 else "200+"
+
+
+def fmt_unc(v, u):
+    return "%s ± %s" % (v, u) if u not in (None, "") else str(v)
+
+
+HEAD = "## Theory (Binyamin's asymmetric metric/continuum mechanics)\n"
+
+
+def section(cid):
+    lines = [HEAD]
+    lines.append("What the property machines in [`../../theory/`](../../theory/) give for this card today (upstream rev `%s`). "
+                 "🍏 = derived without this card's measured value; 🍍 = fitted. "
+                 "The \"±\" on block-bond values is the machine's per-A-band q68 error, earned over *all* measured nuclides including this one (flag `unc_calibrated_on_card`), so a z-score here is not an independent test.\n" % REV)
+    m = re.match(r"^nuc-(\d+)-(\d+)(.*)$", cid)
+    rows = []
+    notes = []
+    pre = []
+    if m:
+        z, n, rest = int(m.group(1)), int(m.group(2)), m.group(3)
+        a = z + n
+        gid = "nuc-%d-%d" % (z, n)
+        if rest:
+            pre.append("No machine computes excited or isomeric states. The machines' ground-state values for `%s` are listed below for context only; they are not predictions for this state.\n" % gid)
+        for mach, prop, fruit, label in (("block-bond-binding", "binding_energy_per_nucleon", "🍏", "block-bond BB-0 (0 fitted parameters)"),
+                                         ("block-bond-fit-binding", "binding_energy_per_nucleon", "🍍", "block-bond BB-fit (9 contact energies refit to AME masses)"),
+                                         ("alpha-bond-binding", "binding_energy_per_nucleon", "🍏", "alpha-bond (N = Z α-conjugate only)"),
+                                         ("block-bond-radius", "charge_radius", "🍏", "block-bond radius (0 fitted parameters)"),
+                                         ("alpha-bond-radius", "charge_radius", "🍏", "alpha-bond radius")):
+            d = der.get(mach)
+            if not d or gid not in d["values"]:
+                continue
+            v = d["values"][gid]
+            mv = meas.get((gid, prop))
+            unit = v["unit"]
+            if prop == "binding_energy_per_nucleon":
+                val = "%s %.1f ± %.1f keV/nucleon" % (fruit, v["value"], v["unc"] or 0)
+                if mv:
+                    mval = float(mv["value"])
+                    dlt = v["value"] - mval
+                    comp = "%s %s keV/nucleon (%s) | Δ = %+.0f keV/nucleon = %+.1f MeV total" % (mv["fruit"], mv["value"], "AME2020" if mv["kind"] == "measured" else "AME2020 `#` systematics, not a measurement", dlt, dlt * a / 1000.0)
+                else:
+                    comp = "no measured or systematic mass | —"
+            else:
+                val = "%s %.3f ± %.3f fm" % (fruit, v["value"], v["unc"] or 0)
+                if mv:
+                    mval = float(mv["value"])
+                    dlt = v["value"] - mval
+                    comp = "%s %s ± %s fm | Δ = %+.2f fm (%+.0f %%)" % (mv["fruit"], mv["value"], mv["unc"], dlt, 100 * dlt / mval)
+                else:
+                    comp = "no measured radius | —"
+            rows.append("| %s | %s | %s |" % (label, val, comp))
+        if rows:
+            b = band(a)
+            bb = BB.get("metrics_all_measured_MeV", {}).get(b, {})
+            notes.append("Known failure modes ([block-bond results](../../theory/results/block-bond.md)):\n")
+            notes.append("- **Chart-wide.** BB-0 has rms 44.8 MeV over 2,548 measured masses, against 14.6 MeV for a fixed liquid drop and 3.7 MeV for a 5-parameter refit liquid drop. BB-fit has out-of-sample rms 23.4 MeV. Block-bond v1 \"does not beat conventional systematics anywhere that counts\".")
+            if bb:
+                notes.append("- **This card's A band (%s).** BB-0 rms %.1f MeV, mean %+.1f MeV over %d measured nuclides." % (b, bb["rms"], bb["mean"], bb["n"]))
+            if n - z >= 20:
+                notes.append("- **Neutron excess.** N − Z = %d ≥ 20: BB-0 overbinds such nuclides by a mean of +33 MeV, because the model has no symmetry energy." % (n - z))
+            if a % 2 == 1 or (z % 2 == 1 and n % 2 == 1):
+                notes.append("- **Odd-even bookkeeping.** Block bookkeeping (t blocks, lone n/p) produces a large spurious odd-even staggering.")
+            if not meas.get((gid, "binding_energy_per_nucleon")) or meas[(gid, "binding_energy_per_nucleon")]["kind"] != "measured":
+                notes.append("- **Unmeasured or `#` nuclide.** Beyond measured masses, block-bond disagrees with AME `#`/WS4/FRDM by tens to >100 MeV and \"supplies no usable information for the estimated or unmeasured region\".")
+            notes.append("- **Radii.** Charge radii are about 18 % too large chart-wide (rms 0.87 fm): the FCC α lattice has about half of saturation density.")
+            notes.append("- **Shells.** No shell effects are modelled; errors exceed shell energies.")
+        else:
+            notes.append("No machine output for `%s` (block-bond covers AME2020 nuclides plus the WS4/FRDM 'beyond' set; this card is outside it)." % gid)
+        if z >= 1:
+            h = der.get("hydrogenic-1s", {}).get("values", {})
+            hid = "atom-1-%d" % n if z == 1 else "ion-%d-%d-q%d" % (z, n, z - 1)
+            if hid in h:
+                notes.append("\nRelated card `%s` (the H-like ion of this nucleus) has a 🍏 hydrogenic-1s ionization energy of %.6g eV; see the machine notes in [machines.md](../../theory/machines.md)." % (hid, h[hid]["value"]))
+    else:
+        mi = re.match(r"^ion-(\d+)-(\d+)-q(\d+)$", cid)
+        h = der.get("hydrogenic-1s", {}).get("values", {})
+        if mi and cid in h:
+            v = h[cid]
+            z = int(mi.group(1))
+            mv = meas.get((cid, "ionization_energy[1]")) or ie_elem.get(("atom-%d" % z, "ionization_energy[%d]" % z))
+            if mv:
+                dl = v["value"] - float(mv["value"])
+                what = {"theory-calc": "NIST ASD, a QED calculation, not a measurement",
+                        "semi-empirical": "NIST ASD semi-empirical", "measured": "NIST ASD"}.get(mv["kind"], mv["kind"])
+                comp = "%s %s ± %s eV (%s; element value) | Δ = %+.4g eV (%+.1f ppm)" % (mv["fruit"], mv["value"], mv["unc"] or "?", what, dl, 1e6 * dl / float(mv["value"]))
+            else:
+                comp = "— | —"
+            rows.append("| hydrogenic-1s (Dirac point-nucleus formula with reduced mass, 0 fitted parameters) | 🍏 %.10g eV | %s |" % (v["value"], comp))
+        elif mi:
+            z, n, q = map(int, mi.groups())
+            notes.append("No machine covers this card. hydrogenic-1s computes only the H-like ion (charge +%d); this ion has %d electrons. The theory's many-electron atomic pipeline is not built ([property map](../../theory/property-map.md))." % (z - 1, z - q))
+        else:
+            notes.append("No machine covers this kind of card (exotic atoms, hypernuclei, antimatter and Rydberg atoms are not yet in the [property map](../../theory/property-map.md)'s built machines).")
+    lines += pre
+    if rows:
+        lines.append("| Machine | Value | Measured (or systematics) | Δ |")
+        lines.append("|---|---|---|---|")
+        lines += rows
+        lines.append("")
+    lines += notes
+    lines.append("")
+    lines.append("Not yet derived: everything else on this card (half-life, decay modes, spin, moments, levels). Gap-fill assumptions are listed in [assumptions.md](../../theory/assumptions.md).")
+    return "\n".join(lines) + "\n"
+
+
+NOTES_RE = re.compile(r"<!-- theory-notes:begin -->.*?<!-- theory-notes:end -->\n?", re.S)
+
+
+def rewrite(text, cid):
+    i = text.find("## Theory (Binyamin")
+    if i < 0:
+        k = text.find("\n## Sources")
+        if k < 0:
+            raise SystemExit("%s: no Theory section and no Sources heading" % cid)
+        text = text[:k + 1] + "## Theory (Binyamin's asymmetric metric/continuum mechanics)\n\n" + text[k + 1:]
+        i = text.find("## Theory (Binyamin")
+    j = text.find("\n## ", i + 5)
+    j = len(text) if j < 0 else j + 1
+    old = text[i:j]
+    keep = NOTES_RE.search(old)
+    sec = section(cid)
+    if keep:
+        # place preserved notes just before the closing "Not yet derived" line
+        k = sec.rfind("Not yet derived:")
+        sec = sec[:k] + keep.group(0).rstrip("\n") + "\n\n" + sec[k:]
+    return text[:i] + sec + "\n" + text[j:]
+
+
+def main():
+    ddir = os.path.join(CARDS, "dossiers")
+    if PRINT_ONLY:
+        for cid in IDS:
+            print(section(cid))
+        return 0
+    changed = []
+    for f in sorted(os.listdir(ddir)):
+        if not f.endswith(".md"):
+            continue
+        cid = f[:-3]
+        p = os.path.join(ddir, f)
+        old = open(p).read()
+        new = rewrite(old, cid)
+        if new != old:
+            changed.append(cid)
+            if not CHECK:
+                open(p, "w").write(new)
+    print(("would change" if CHECK else "rewrote"), len(changed), "dossier(s)", " ".join(changed))
+    return 1 if (CHECK and changed) else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -54,10 +54,6 @@ No machine computes excited or isomeric states. The machines' ground-state value
 | block-bond radius (0 fitted parameters) | 🍏 3.078 ± 0.500 fm | 🍌 2.6991 ± 0.0052 fm | Δ = +0.38 fm (+14 %) |
 | alpha-bond radius | 🍏 3.078 ± 0.586 fm | 🍌 2.6991 ± 0.0052 fm | Δ = +0.38 fm (+14 %) |
 
-Read these with care:
-- The ground-state binding of ¹⁶O comes within 0.2 MeV, but ¹⁶O sits inside alpha-bond's calibration split (A ≤ 28). The light α-conjugate regime is the one this engine was built in, so this is not evidence for the chart-wide extension (see the block-bond results).
-- **The state on this card (the 0⁺₂ at 6.049 MeV) has no 🍏 value yet.** It is the target of machine #2 `alpha-gas-0plus` (the dilute nα 0⁺ "Hoyle analogue"; [machines.md](../../theory/machines.md)). That machine's work files (`theory/results/alpha-gas-work/`) cover only n = 3 (¹²C) so far. There, the replica gives an excitation of 7.466 MeV against the measured 7.654 MeV Hoyle state. No n = 4 (¹⁶O) number exists. Note also that the usual candidate for a dilute 4α state in ¹⁶O is not the 6.049 MeV state but a higher 0⁺ near the 4α threshold (`nuc-8-8-L35` at 15.097 MeV, in the sampler's cluster list). That is general knowledge of the cluster literature, not verified here.
-
 Known failure modes ([block-bond results](../../theory/results/block-bond.md)):
 
 - **Chart-wide.** BB-0 has rms 44.8 MeV over 2,548 measured masses, against 14.6 MeV for a fixed liquid drop and 3.7 MeV for a 5-parameter refit liquid drop. BB-fit has out-of-sample rms 23.4 MeV. Block-bond v1 "does not beat conventional systematics anywhere that counts".
@@ -66,6 +62,12 @@ Known failure modes ([block-bond results](../../theory/results/block-bond.md)):
 - **Shells.** No shell effects are modelled; errors exceed shell energies.
 
 Related card `ion-8-8-q7` (the H-like ion of this nucleus) has a 🍏 hydrogenic-1s ionization energy of 871.478 eV; see the machine notes in [machines.md](../../theory/machines.md).
+
+<!-- theory-notes:begin -->
+Read these with care:
+- The ground-state binding of ¹⁶O comes within 0.2 MeV, but ¹⁶O sits inside alpha-bond's calibration split (A ≤ 28). The light α-conjugate regime is the one this engine was built in, so this is not evidence for the chart-wide extension (see the block-bond results).
+- **The state on this card (the 0⁺₂ at 6.049 MeV) has no 🍏 value yet.** It is the target of machine #2 `alpha-gas-0plus` (the dilute nα 0⁺ "Hoyle analogue"; [machines.md](../../theory/machines.md)). That machine's work files (`theory/results/alpha-gas-work/`) cover only n = 3 (¹²C) so far. There, the replica gives an excitation of 7.466 MeV against the measured 7.654 MeV Hoyle state. No n = 4 (¹⁶O) number exists. Note also that the usual candidate for a dilute 4α state in ¹⁶O is not the 6.049 MeV state but a higher 0⁺ near the 4α threshold (`nuc-8-8-L35` at 15.097 MeV, in the sampler's cluster list). That is general knowledge of the cluster literature, not verified here.
+<!-- theory-notes:end -->
 
 Not yet derived: everything else on this card (half-life, decay modes, spin, moments, levels). Gap-fill assumptions are listed in [assumptions.md](../../theory/assumptions.md).
 

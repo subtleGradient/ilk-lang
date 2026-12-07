@@ -10,7 +10,7 @@ draw,card_id,stratum,category,label,weight_in_category,p_draw,expensive_tags,not
 4,ion-34-46-q22,existence,ion,80Se +22,0.0182737,8.79e-06,,charge state +22 of 34 electrons
 5,nuc-91-146,expensive,fission,237Pa,0.433988,0.000256,abinitio_heavy|heavy_odd|fission,evaluated_finite 8.7 m; mass evaluated_non_extrapolated
 6,nuc-29-43,expensive,rprocess,72Cu,0.36376,0.000233,abinitio_heavy|rprocess,evaluated_finite 6.63 s; mass evaluated_non_extrapolated
-7,atom-2-2-2s3,existence,excited_atom,helium in the metastable 2 3S1 state,1,0.00286,,metastable
+7,atom-2-2-e2,existence,excited_atom,helium in the metastable 1s2s 3S1 state (NIST ASD level 2),1,0.00286,,metastable
 8,nuc-82-121,existence,nuclide_known,203Pb,0.52858,0.000172,abinitio_heavy|heavy_odd,evaluated_finite 51.924 h; mass evaluated_non_extrapolated
 9,exotic-muonic-nuc-1-0,expensive,exotic_hyper,muonic hydrogen (p mu-),1,0.00385,exotic_hyper,observed
 10,nuc-73-107,expensive,heavy_odd,180Ta,0.498803,0.000162,abinitio_heavy|heavy_odd,evaluated_finite 8.154 h; mass evaluated_non_extrapolated

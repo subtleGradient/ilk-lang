@@ -5,7 +5,7 @@
 # expensive_tags = every 'expensive' subclass the card belongs to, whichever stratum drew it
 draw,card_id,stratum,category,label,weight_in_category,p_draw,expensive_tags,note
 1,nuc-60-66,existence,nuclide_known,126Nd,0.166667,4.25e-05,abinitio_heavy,estimated 1# s; mass estimated
-2,atom-2-2-2s3,existence,excited_atom,helium in the metastable 2 3S1 state,1,0.00286,,metastable
+2,atom-2-2-e2,existence,excited_atom,helium in the metastable 1s2s 3S1 state (NIST ASD level 2),1,0.00286,,metastable
 3,nuc-46-54,existence,nuclide_known,100Pd,0.536904,0.000137,abinitio_heavy,evaluated_finite 3.63 d; mass evaluated_non_extrapolated
 4,atom-2-2-ryd21,existence,excited_atom,4He Rydberg n=21,0.0103234,2.95e-05,,Rydberg
 5,nuc-21-24,existence,nuclide_known,45Sc,1,0.000255,abinitio_heavy,stable stbl; mass evaluated_non_extrapolated
