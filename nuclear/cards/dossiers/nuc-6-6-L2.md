@@ -74,7 +74,7 @@ Related card `ion-6-6-q5` (the H-like ion of this nucleus) has a 🍏 hydrogenic
 <!-- theory-notes:begin -->
 **This is the theory side's flagship target.**
 - **What exists so far:** machine #2 `alpha-gas-0plus` ([machines.md](../../theory/machines.md), rank 2) solves the n-α hyperspherical problem on Binyamin's 2α potential V_BO(R). For n = 3 the replica of the monograph's Hoyle solve gives an excitation of **7.466 MeV** against the measured **🍌 7.654 MeV** (machines.md). That is a 188 keV underestimate, our arithmetic.
-- **Fruit:** the replica number is shown in prose only, not as a 🍏 card value. No `alpha-gas-0plus.json` exists in `data/derived/` yet, and the ¹²C case is the calibration seen before freezing ([alpha-gas preregistration](../../theory/results/alpha-gas-prereg.md), §3). The held-out tests are n ≥ 4 (¹⁶O, ²⁰Ne, ²⁴Mg, ²⁸Si).
+- **Fruit:** the replica number is shown in prose only, not as a 🍏 card value. No *committed* `alpha-gas-0plus.json` exists yet (status 2026-12-07: outputs exist in `data/derived/` but are uncommitted work in progress in another session, with no results write-up yet, so they are not shown here), and the ¹²C case is the calibration seen before freezing ([alpha-gas preregistration](../../theory/results/alpha-gas-prereg.md), §3). The held-out tests are n ≥ 4 (¹⁶O, ²⁰Ne, ²⁴Mg, ²⁸Si).
 - **Rerun:** when the machine publishes its JSON, rerun [`theory_sections.py`](../samples/theory_sections.py).
 <!-- theory-notes:end -->
 

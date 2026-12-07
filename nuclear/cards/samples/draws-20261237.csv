@@ -1,0 +1,36 @@
+# sampler: nuclear/cards/samples/sample.py --seed 20261237 --n 30 --strata existence:0.6,expensive:0.4 --no-repeat
+# input ground-states.csv sha256=c942d8c12143c3454fc7f84e731ae28b9561646903fe8e60643f3d0f47227135
+# input nubase_4.mas20.txt sha256=1585a5eea86c5e17e90307c7e6e786d060049c4039e392a261ff6db977df9859
+# p_draw = probability of this card on a single draw under these strata (before de-duplication)
+# expensive_tags = every 'expensive' subclass the card belongs to, whichever stratum drew it
+draw,card_id,stratum,category,label,weight_in_category,p_draw,expensive_tags,note
+1,nuc-98-152,expensive,fission,250Cf,0.652434,0.00044,abinitio_heavy|fission,evaluated_finite 13.08 y; mass evaluated_non_extrapolated
+2,nuc-57-90,expensive,rprocess,147La,0.355736,0.000326,abinitio_heavy|heavy_odd|rprocess,evaluated_finite 4.026 s; mass evaluated_non_extrapolated
+3,nuc-111-177,existence,nuclide_beyond,288Rg,0.25,5.76e-05,,neutron-rich +2 past NUBASE2020
+4,nuc-27-47,existence,nuclide_known,74Co,0.138806,0.000115,abinitio_heavy|rprocess,evaluated_finite 31.3 ms; mass estimated
+5,nuc-17-21,existence,nuclide_known,38Cl,0.457372,0.000128,,evaluated_finite 37.230 m; mass evaluated_non_extrapolated
+6,nuc-26-34,existence,nuclide_known,60Fe,0.848793,0.000274,abinitio_heavy,evaluated_finite 2.62 My; mass evaluated_non_extrapolated
+7,nuc-75-83,existence,nuclide_beyond,158Re,1,0.000531,dripline,proton-rich -1 past NUBASE2020
+8,nuc-6-5,existence,nuclide_known,11C,0.447648,0.000126,,evaluated_finite 20.3402 m; mass evaluated_non_extrapolated
+9,nuc-33-33,existence,nuclide_known,66As,0.295601,9.54e-05,abinitio_heavy,evaluated_finite 95.77 ms; mass evaluated_non_extrapolated
+10,nuc-3-4,existence,nuclide_known,7Li,1,0.000281,,stable stbl; mass evaluated_non_extrapolated
+11,nuc-29-36,existence,nuclide_known,65Cu,1,0.000323,abinitio_heavy,stable stbl; mass evaluated_non_extrapolated
+12,nuc-14-32,existence,nuclide_beyond,46Si,1,0.000231,,neutron-rich +1 past NUBASE2020
+13,atom-19-20-ryd24,existence,excited_atom,39K Rydberg n=24,0.0084496,3.96e-05,,Rydberg
+14,nuc-1-1,expensive,dripline,2H,1,0.000882,dripline,stable stbl; mass evaluated_non_extrapolated
+15,nuc-29-34,existence,nuclide_known,63Cu,1,0.000323,abinitio_heavy,stable stbl; mass evaluated_non_extrapolated
+16,nuc-54-80-m2,expensive,shape_isomer,134Xe-m2,0.0410997,0.000103,shape_isomer,isomer E*=3025.2 keV T1/2=5 us
+17,atom-70-101-2f7,existence,excited_atom,ytterbium-171+ 2F7/2 octupole clock state,0.6,0.00281,,metastable
+18,nuc-17-17-m1,existence,isomer,34Cl-m1,0.454932,6.2e-05,,isomer E*=146.360 keV T1/2=31.99 m
+19,nuc-53-77,expensive,heavy_odd,130I,0.505493,0.000209,abinitio_heavy|heavy_odd,evaluated_finite 12.36 h; mass evaluated_non_extrapolated
+20,nuc-13-26,existence,nuclide_known,39Al,0.127422,3.58e-05,,evaluated_finite 7.6 ms; mass estimated
+21,nuc-108-158,expensive,superheavy,266Hs,0.239893,0.00044,abinitio_heavy|fission|superheavy,evaluated_finite 3.0 ms; mass evaluated_non_extrapolated
+22,nuc-30-52,expensive,rprocess,82Zn,0.305562,0.000253,abinitio_heavy|rprocess,evaluated_finite 177.9 ms; mass evaluated_non_extrapolated
+23,nuc-63-102,existence,nuclide_known,165Eu,0.348264,0.000319,abinitio_heavy|heavy_odd|rprocess,evaluated_finite 2.53 s; mass evaluated_non_extrapolated
+24,nuc-48-71-m1,existence,isomer,119Cd-m1,0.411873,5.61e-05,,isomer E*=146.54 keV T1/2=2.20 m
+25,nuc-32-57,expensive,abinitio_heavy,89Ge,0.14404,4.65e-05,abinitio_heavy,estimated 60# ms; mass estimated
+26,nuc-45-52,existence,nuclide_known,97Rh,0.45427,0.000147,abinitio_heavy,evaluated_finite 30.7 m; mass evaluated_non_extrapolated
+27,nuc-111-176,existence,nuclide_beyond,287Rg,1,0.000231,,neutron-rich +1 past NUBASE2020
+28,nuc-124-185,expensive,superheavy,309E124,0.0585255,8.14e-05,superheavy,"superheavy, unnamed element"
+29,nuc-6-3,expensive,dripline,9C,0.300077,0.000265,dripline,evaluated_finite 126.5 ms; mass evaluated_non_extrapolated
+30,nuc-101-157,existence,nuclide_known,258Md,0.579596,0.000443,abinitio_heavy|heavy_odd|fission,evaluated_finite 51.59 d; mass evaluated_non_extrapolated

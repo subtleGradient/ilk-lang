@@ -45,6 +45,7 @@ What the property machines in [`../../theory/`](../../theory/) give for this car
 | block-bond BB-0 (0 fitted parameters) | 🍏 2114.2 ± 505.5 keV/nucleon | 🍌 4155.3817 keV/nucleon (AME2020) | Δ = -2041 keV/nucleon = -22.5 MeV total |
 | block-bond BB-fit (9 contact energies refit to AME masses) | 🍍 4288.7 ± 861.6 keV/nucleon | 🍌 4155.3817 keV/nucleon (AME2020) | Δ = +133 keV/nucleon = +1.5 MeV total |
 | block-bond radius (0 fitted parameters) | 🍏 3.083 ± 0.500 fm | 🍌 2.4820 ± 0.0430 fm | Δ = +0.60 fm (+24 %) |
+| odd-block-moment (block rule, hub g_l = Z/A, 0 fitted parameters) | 🍏 +3.092 ± 2.914 μN | 🍌 3.6711 μN (ENSDF) | Δ = -0.58 μN |
 
 Known failure modes ([block-bond results](../../theory/results/block-bond.md)):
 
@@ -54,9 +55,15 @@ Known failure modes ([block-bond results](../../theory/results/block-bond.md)):
 - **Radii.** Charge radii are about 18 % too large chart-wide (rms 0.87 fm): the FCC α lattice has about half of saturation density.
 - **Shells.** No shell effects are modelled; errors exceed shell energies.
 
+Moment machine notes ([odd-block-moment results](../../theory/results/odd-block-moment.md)):
+
+- **Input.** The measured ground-state Jπ (`3/2-`) sets the odd block's orbital l = 1; the moment is conditional on it.
+- **Verdict (preregistered test fails).** Chart-wide rms 1.93 μN against 1.42 μN for free Schmidt lines and 0.92 μN for quenched Schmidt; closer than free Schmidt for 39 % of 646 scored nuclei.
+- **This card is on the J = l + ½ branch,** where the hub g_l helps: rms 1.24 vs 1.59 μN for free Schmidt, closer for 67 %.
+
 Related card `ion-3-8-q2` (the H-like ion of this nucleus) has a 🍏 hydrogenic-1s ionization energy of 122.46 eV; see the machine notes in [machines.md](../../theory/machines.md).
 
-Not yet derived: everything else on this card (half-life, decay modes, spin, moments, levels). Gap-fill assumptions are listed in [assumptions.md](../../theory/assumptions.md).
+Not yet derived: everything else on this card (half-life, decay modes, spin, levels). Gap-fill assumptions are listed in [assumptions.md](../../theory/assumptions.md).
 
 ## Sources
 

@@ -60,7 +60,7 @@ Related card `ion-4-4-q3` (the H-like ion of this nucleus) has a 🍏 hydrogenic
 - **"text" V_BO convention (Numerov, s-wave):** E_R = +249 keV, Γ = 12.5 keV.
 - **"ng15" convention:** the state comes out *bound* by 177 keV.
 
-These numbers appear in prose only, not as 🍏 card values, because they are calibration, not prediction. No alpha-gas JSON exists in `data/derived/`.
+These numbers appear in prose only, not as 🍏 card values, because they are calibration, not prediction. No *committed* alpha-gas JSON exists (status 2026-12-07: outputs exist in `data/derived/` but are uncommitted work in progress in another session, with no results write-up yet, so they are not shown here).
 <!-- theory-notes:end -->
 
 Not yet derived: everything else on this card (half-life, decay modes, spin, moments, levels). Gap-fill assumptions are listed in [assumptions.md](../../theory/assumptions.md).

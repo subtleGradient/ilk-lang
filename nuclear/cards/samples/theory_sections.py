@@ -27,11 +27,24 @@ IDS = [a for a in sys.argv[1:] if not a.startswith("--")]
 PRINT_ONLY = bool(IDS)
 DER = os.path.join(CARDS, "data", "derived")
 
+# Only committed (git-tracked) machine outputs are used, so dossiers are reproducible from the
+# committed state and work in progress in another session is not published early. Files without
+# a "machine" key (auxiliary curves) are skipped.
+try:
+    import subprocess
+    TRACKED = set(subprocess.run(["git", "ls-files", "."], cwd=DER, capture_output=True, text=True, check=True).stdout.split())
+except Exception:
+    TRACKED = None
+SKIPPED_UNTRACKED = []
 der = {}
 for f in sorted(os.listdir(DER)):
     if f.endswith(".json"):
+        if TRACKED is not None and f not in TRACKED:
+            SKIPPED_UNTRACKED.append(f)
+            continue
         d = json.load(open(os.path.join(DER, f)))
-        der[d["machine"]] = d
+        if "machine" in d:
+            der[d["machine"]] = d
 REV = next(iter(der.values()))["upstream_rev"][:7]
 
 meas = {}
@@ -43,7 +56,7 @@ with open(os.path.join(CARDS, "data", "measured", "properties.csv"), newline="")
             k = (r["card_id"], r["property"])
             if k not in ie_elem or RANK[r["kind"]] < RANK[ie_elem[k]["kind"]]:
                 ie_elem[k] = r
-        if r["kind"] in ("measured", "systematics") and r["property"] in ("binding_energy_per_nucleon", "charge_radius", "ionization_energy[1]"):
+        if r["kind"] in ("measured", "systematics") and r["property"] in ("binding_energy_per_nucleon", "charge_radius", "ionization_energy[1]", "magnetic_moment"):
             k = (r["card_id"], r["property"])
             # prefer measured over systematics
             if k not in meas or (meas[k]["kind"] != "measured" and r["kind"] == "measured"):
@@ -76,6 +89,7 @@ def section(cid):
     rows = []
     notes = []
     pre = []
+    mu_card = False
     if m:
         z, n, rest = int(m.group(1)), int(m.group(2)), m.group(3)
         a = z + n
@@ -131,6 +145,34 @@ def section(cid):
             notes.append("- **Shells.** No shell effects are modelled; errors exceed shell energies.")
         else:
             notes.append("No machine output for `%s` (block-bond covers AME2020 nuclides plus the WS4/FRDM 'beyond' set; this card is outside it)." % gid)
+        ob = der.get("odd-block-moment", {}).get("values", {})
+        if gid in ob:
+            v = ob[gid]
+            fl = dict(x.split("=", 1) for x in v.get("flags", "").split(";") if "=" in x)
+            flagset = set(v.get("flags", "").split(";"))
+            mv = meas.get((gid, "magnetic_moment"))
+            if mv and mv["kind"] == "measured":
+                comp = "%s %s μN (ENSDF) | Δ = %+.2f μN" % (mv["fruit"], mv["value"], v["value"] - float(mv["value"]))
+            else:
+                comp = "no measured moment | —"
+            mu_card = not rest
+            rows.append("| odd-block-moment (block rule, hub g_l = Z/A, 0 fitted parameters) | 🍏 %+.3f ± %.3f μN | %s |" % (v["value"], v["unc"], comp))
+            notes.append("\nMoment machine notes ([odd-block-moment results](../../theory/results/odd-block-moment.md)):\n")
+            notes.append("- **Input.** The measured ground-state Jπ (`%s`) sets the odd block's orbital l = %s; the moment is conditional on it." % (fl.get("jp_input", "?"), fl.get("l", "?")))
+            notes.append("- **Verdict (preregistered test fails).** Chart-wide rms 1.93 μN against 1.42 μN for free Schmidt lines and 0.92 μN for quenched Schmidt; closer than free Schmidt for 39 % of 646 scored nuclei.")
+            jm = re.search(r"(\d+)/2", fl.get("jp_input", ""))
+            if jm and fl.get("l", "").isdigit():
+                twoj, l = int(jm.group(1)), int(fl["l"])
+                if twoj == 2 * l + 1:
+                    notes.append("- **This card is on the J = l + ½ branch,** where the hub g_l helps: rms 1.24 vs 1.59 μN for free Schmidt, closer for 67 %.")
+                elif twoj == 2 * l - 1:
+                    notes.append("- **This card is on the J = l − ½ branch,** where the machine is never closer than free Schmidt (0 of 271); the Z/A hub pushes μ the wrong way.")
+            if "ng_reported_not_scored" in flagset:
+                notes.append("- **Not a test on this nuclide:** its moment is reported in the monograph and excluded from scoring.")
+            if v.get("unc_calibrated"):
+                notes.append("- **Calibration half:** this card's element is in the error-model calibration split, so the ± band was set partly on it.")
+            if "jp_input_tentative" in flagset or "jp_input_conventional" in flagset:
+                notes.append("- **Weak input:** the Jπ input is tentative or conventional.")
         if z >= 1:
             h = der.get("hydrogenic-1s", {}).get("values", {})
             hid = "atom-1-%d" % n if z == 1 else "ion-%d-%d-q%d" % (z, n, z - 1)
@@ -170,7 +212,7 @@ def section(cid):
         lines.append("")
     lines += notes
     lines.append("")
-    lines.append("Not yet derived: everything else on this card (half-life, decay modes, spin, moments, levels). Gap-fill assumptions are listed in [assumptions.md](../../theory/assumptions.md).")
+    lines.append("Not yet derived: everything else on this card (half-life, decay modes, spin, %slevels). Gap-fill assumptions are listed in [assumptions.md](../../theory/assumptions.md)." % ("" if mu_card else "moments, "))
     return "\n".join(lines) + "\n"
 
 
@@ -203,6 +245,8 @@ def main():
         for cid in IDS:
             print(section(cid))
         return 0
+    if SKIPPED_UNTRACKED:
+        print("skipped untracked derived files (not yet committed upstream): " + " ".join(SKIPPED_UNTRACKED))
     changed = []
     for f in sorted(os.listdir(ddir)):
         if not f.endswith(".md"):

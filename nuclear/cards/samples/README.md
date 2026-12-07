@@ -114,8 +114,9 @@ Each dossier drawn by this stratum, and every dossier with a specific tag, has a
 | 20261234 | 30 | **default weights** (60/40, no boost, no focus); 21 new cards, 9 re-draws of existing dossiers | [draws-20261234.csv](draws-20261234.csv) |
 | 20261235 | 12 | default weights; 9 new, 3 re-draws (taken next in order to reach about 30 new cards) | [draws-20261235.csv](draws-20261235.csv) |
 | 20261236 | 30 | default weights + `--no-repeat` (60/40, no boost, no focus); 30 new, 0 re-draws | [draws-20261236.csv](draws-20261236.csv) |
+| 20261237 | 30 | default weights + `--no-repeat`; 30 new, including the ³⁹K Rydberg and Yb⁺ ²F₇/₂ holes | [draws-20261237.csv](draws-20261237.csv) |
 
-All 296 dossiers are in [`../dossiers/`](../dossiers/). Oddities found along the way are in [weird.md](weird.md).
+All 326 dossiers are in [`../dossiers/`](../dossiers/). Oddities found along the way are in [weird.md](weird.md).
 
 ## Dossier template
 
@@ -199,6 +200,16 @@ python3 -B nuclear/cards/samples/theory_sections.py nuc-82-116  # print one sect
 **Hand-written notes.** Text that must survive regeneration goes between `<!-- theory-notes:begin -->` and `<!-- theory-notes:end -->` inside the section; it is used on `nuc-8-8-L1`, `nuc-6-6-L2` (Hoyle) and `ion-4-5-q3`.
 
 **Automatic "not a test" flags.** The generator marks the 11 nuclides whose energies are block-bond inputs (²H … ¹⁴N), and alpha-bond's A ≤ 28 calibration nuclides, so close agreement there is not mistaken for a prediction.
+
+**Committed outputs only (round 10).** The generator reads only `data/derived/*.json` files that git tracks, and only those with a `machine` key.
+- **Why:** dossiers stay reproducible from the committed state, and another session's work in progress is not published early.
+- **Skipped files are printed.** On 2026-12-07 these were the uncommitted `alpha-gas-0plus*.json` (no `results/alpha-gas.md` yet; the JSON's selection rule is marked as a post-hoc deviation) and three `cluster-rotor-*.json`.
+- **Updating:** once they are committed, rerunning the generator adds them. The alpha-gas hand notes on ⁸Be, the Hoyle state, ¹⁶O 0⁺ at 15.1 MeV and ²⁴Mg then need revising, and alpha-gas keys its values by ground-state id, so the mapping to state cards must be added.
+
+**Moments (round 10).** `odd-block-moment.json` (machine #5, committed 608113b) adds a 🍏 μ row for odd-A ground states and, for context, on their isomer cards. Each row comes with:
+- the machine's verdict (it loses to free and quenched Schmidt lines);
+- the card's J = l ± ½ branch (the machine is never closer than free Schmidt on l − ½);
+- its "not a test" flags: monograph-reported nuclei, the calibration-half error band, and tentative Jπ input.
 
 **What each section shows:**
 - 🍏 values from block-bond BB-0, alpha-bond and hydrogenic-1s.

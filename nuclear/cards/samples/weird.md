@@ -460,6 +460,28 @@ Measured values that disagree with each other or with models, and bookkeeping th
 
     **likely cause:** source typo (FRIB abstract), propagated by my parser.
 
+## Added in round 10 (seed 20261237, `--no-repeat`)
+
+67. **The Yb⁺ ²F₇/₂ clock-state lifetime doubled by erratum.**
+    - **2021 (Lange et al., PRL 127, 213001; arXiv:2107.11229v1):** 4.98(25) × 10⁷ s = 1.58(8) y.
+    - **2026 (erratum, PRL 136, 249901; arXiv v2, 2026-05-14):** 9.96(50) × 10⁷ s = 3.16(16) y.
+    - The factor is exactly 2 and the relative uncertainty is unchanged, which suggests a factor-of-2 error in the analysis (e.g. a Rabi-frequency or polarisation convention). The cause was not traced.
+    - → [atom-70-101-2f7](../dossiers/atom-70-101-2f7.md)
+
+    **likely cause:** measurement analysis (corrected by the authors).
+
+68. **¹³⁴Xe ground state: the Live Chart prints a lower limit as a half-life.** It shows "5.8E+22 Y, 2B-" with no "≥". NUBASE2020 has only "> 11 Py (2β⁻ ?)" plus 0νββ limits. 2νββ of ¹³⁴Xe has not been observed (per NUBASE's "?"). → [nuc-54-80-m2](../dossiers/nuc-54-80-m2.md)
+
+    **likely cause:** evaluation export (the operator-drop issue in the [weird verdicts](../weird/README.md)).
+
+69. **⁸²Zn half-life inputs disagree.** NUBASE adopts 177.9(2.5) ms and sets aside 228(10) ms (12Ma37) and 155(26) ms (16Al10) as "outweighed". The 2012 value is 4.9σ high. ENSDF has 166(11) ms. → [nuc-30-52](../dossiers/nuc-30-52.md)
+
+    **likely cause:** measurement.
+
+70. **Another discovery-year disagreement** (extends items 52, 58, 64). FRIB says isomerism in ³⁴Cl was established in 1953 (Stähelin & Preiswerk); NUBASE2020 gives 1965 for ³⁴ᵐCl. → [nuc-17-17-m1](../dossiers/nuc-17-17-m1.md)
+
+    **likely cause:** evaluation.
+
 ## Mine (sampler and dossier errors caught)
 
 - **Hypernucleus ids and status.** The v1 hand list mixed id conventions and marked ²⁰⁹ΛPb "observed"; only ²⁰⁸ΛPb has been measured ([PRC 53, 1210 (1996)](https://doi.org/10.1103/PhysRevC.53.1210)). Fixed, with weights kept. → [exotic-lambda-nuc-82-126](../dossiers/exotic-lambda-nuc-82-126.md)
@@ -504,3 +526,10 @@ Measured values that disagree with each other or with models, and bookkeeping th
     - a claim that ²⁶⁸Sg was unobserved (it was found in 2023);
     - an unverified quote of the ¹³F paper title;
     - an unsourced ⁴He monopole claim, now cited to PRL 130, 152502 (2023).
+- **Round 10.** Draft slips caught before reporting:
+  - an invented sign on the ⁹C magnetic moment, plus an unfetched "mirror puzzle" claim (both removed);
+  - an "agree within 1σ" claim for ⁶⁰Fe that was 1.1σ;
+  - an unsourced historical claim on ²⁵⁸Md chemistry (removed);
+  - a cross-reference to item 51 that it did not contain (now points at the scratch scorer run).
+  - **Generator crash.** `theory_sections.py` crashed on a new auxiliary file (`alpha-gas-vbo-curve.json`, which has no `machine` key). It would also have published another session's uncommitted alpha-gas outputs. Fixed: the generator now skips files without a `machine` key and untracked files.
+  - **Stale hand notes.** My hand notes saying "no alpha-gas JSON exists" were stale, and are reworded to "no committed".
