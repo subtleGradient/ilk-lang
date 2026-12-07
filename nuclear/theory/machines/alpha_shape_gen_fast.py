@@ -1,8 +1,10 @@
 """Qualify a compiled M05 cell on the generated shapes, before using it in a search."""
 
 import argparse
+import ctypes
 import hashlib
 import json
+import os
 import platform
 import sys
 import time
@@ -12,23 +14,34 @@ import m05final_tournament as audit
 from m05final_common import ROOT, env_info, peak_rss_mib
 
 
-def attach():
+def attach(expected=None):
     sys.path.insert(0, str(Path(ROOT) / "proto/m05core.ilk"))
     import m05core
 
-    path, symbol = m05core.build_library()
+    if expected:
+        cache = Path(os.environ.get("M05CORE_CACHE") or Path.home() / ".cache/m05core")
+        path = next((p for p in cache.glob("libm05core-*")
+                     if p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest() == expected["library"]), None)
+    else:
+        path = None
+    if path is None:
+        path, symbol = m05core.build_library()
+    else:
+        symbol = expected["symbol"]
     fingerprint = dict(library=hashlib.sha256(path.read_bytes()).hexdigest(),
                        binding=hashlib.sha256(Path(m05core.__file__).read_bytes()).hexdigest(),
                        symbol=symbol, platform=platform.platform())
-    m05core.install(audit._W["m05"])
+    if expected and fingerprint != expected:
+        raise ValueError("compiled M05 library or binding changed; requalify before searching")
+    m05core.install(audit._W["m05"], m05core.Kernel(ctypes.CDLL(str(path)), symbol))
     return fingerprint
 
 
 def checked_attach(receipt):
     record = json.loads(receipt.read_text())
-    if record["fingerprint"] != attach() or not record["qualified"]:
+    if not record["qualified"]:
         raise ValueError("compiled backend lacks a matching free-shape fidelity receipt")
-    return record["fingerprint"]
+    return attach(record["fingerprint"])
 
 
 def main():

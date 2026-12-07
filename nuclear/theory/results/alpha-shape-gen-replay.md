@@ -63,6 +63,16 @@ converged, in 98.9 s on tosh (97.9 MiB). Together **8/8** converge to
 regular tetrahedron. The spread of 0.0006 MeV is much smaller than the
 0.157 MeV gained by releasing the shape.
 
+## ²⁰Ne replay
+
+[All eight starts](alpha-shape-gen-neon-restarts.jsonl) reached checked
+energies in [−165.76218, −165.76185] MeV. The lowest (restart 6, fit order
+20, checked at 28) gives \(r_\mathrm{ch}=2.87657\) fm. It is **3.94751 MeV
+below** the best entry of the audit's scale mesh, the stretched pin at
+−161.81467 MeV. No free result matches that pin under relabelling and scale.
+This comparison is against the published audit mesh; the continuous-scale
+control above applies to ¹⁶O only. Cake, two C threads, 538.6 s / 102.9 MiB.
+
 ## Cost on the nine exposed cores
 
 [Python timing fixture](alpha-shape-gen-pilot.jsonl): at Euler order 6, one

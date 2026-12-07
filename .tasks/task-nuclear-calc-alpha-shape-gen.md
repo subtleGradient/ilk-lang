@@ -30,8 +30,10 @@ Done when the validation, prereg, run and score are committed in order, with a v
 ## Status
 
 - [Exposed-core replay](../nuclear/theory/results/alpha-shape-gen-replay.md): the first
-  unrestricted ¹⁶O start beats even the continuously rescaled regular tetrahedron
-  by 0.157 MeV on a checked Euler grid. Shape, scale, orientation and timing
-  receipts are linked there. Other exposed cores are not yet validated.
+  eight starts on each of ¹⁶O and ²⁰Ne all give checked energies below their
+  tournament winners: 0.157 MeV below the continuously rescaled regular
+  tetrahedron and 3.948 MeV below the stretched pin on the audit's scale mesh.
+  Shape, scale, orientation and timing receipts are linked there. The other
+  seven exposed cores are not yet validated.
 - The forecast remains closed. No target geometry, energy, comparator or
   measurement has been evaluated. No lockbox was opened.
