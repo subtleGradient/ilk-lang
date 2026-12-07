@@ -22,7 +22,20 @@ Gaussian exp(-beta r12^2) factorise over x, y, z; each 1D factor is computed exa
 with Gauss-Hermite quadrature. Spin-orbit subshells (0f7/2 etc.) are selected by diagonalising
 10 L^2 + l.s inside a major shell. Energies are HF expectation values of one Slater determinant per species.
 
+Two-body contraction (numerics only, same operator; task-nuclear-calc-anchor-slater-scale):
+  contraction="axis" (default) never forms W[k,c,d,c',d'] = prod_axis I[k,..]. It builds the mean field of
+  a one-body source matrix axis by axis on the (n_max+1)^2 pair cube of each axis, blocked by per-axis pair
+  parity (each 1D factor conserves it), then dots it with the other density. Spin traces use the Pauli split
+  rho = (R + S.sigma)/2. Cost per Gaussian and source ~ 3 (n^2/2)^4 with n = n_max+1; memory ~ (n^2/2)^3.
+  contraction="dense" is the original n_cart^4 tensor, kept for comparison.
+Radial freedom (CHOICE-8 alternative; default n_rad_extra=0 = pure HO as before): every occupied (l, j)
+  block of n_occ orbitals is expanded in n_occ + K HO radial functions R_{n l}(r; b_q), n = 0..n_occ+K-1.
+  The occupied span is [I; Theta] (Lowdin-orthonormalised); Theta (K x n_occ per block and species) is
+  variational. Radial excitations are built in the Cartesian basis as P_{N+2} r^2 |n l j m> with the
+  standard sign of <R_{n+1 l}|r^2|R_{n l}>, so the radial functions used by the V_LS fold match.
+
 Scope: validation on M05's own cores only (4He, 16O, 40Ca, 56Ni). The CLI refuses other nuclei.
+`occupation=` (explicit subshell lists) exists for cost receipts with nonphysical occupations only.
 """
 import functools
 import hashlib
@@ -97,8 +110,9 @@ class Basis:
         self.L2 = sum(L[k] @ L[k] for k in range(3))
         self.ls = sum(np.kron(L[k], 0.5 * sig[k]) for k in range(3))   # (c, s) ordering: c major
 
-    def orbitals(self, nucleons):
-        """Spinor coefficients U (n_occ x 2 nc) filling SHELL_ORDER up to `nucleons`; closed (sub)shells only."""
+    @staticmethod
+    def select(nucleons):
+        """Subshells (n, l, 2j) filling SHELL_ORDER up to `nucleons`; closed (sub)shells only."""
         left, sel = nucleons, []
         for n, l, j2 in SHELL_ORDER:
             if left == 0:
@@ -109,25 +123,90 @@ class Basis:
             sel.append((n, l, j2)); left -= deg
         if left:
             raise ValueError("SHELL_ORDER too short")
-        rows = []
-        for n, l, j2 in sel:
-            N = 2 * n + l
-            if N > self.nmax:
-                raise ValueError("nmax too small")
-            m = np.where(self.shell == N)[0]
-            mi = np.concatenate([2 * m, 2 * m + 1])        # spinor indices (c, s) -> 2c + s
-            h = 10.0 * np.kron(self.L2, np.eye(2))[np.ix_(mi, mi)] + self.ls[np.ix_(mi, mi)]
-            ev, vc = np.linalg.eigh(h)
-            target = 10.0 * l * (l + 1) + (0.5 * l if j2 == 2 * l + 1 else -0.5 * (l + 1))
-            pick = np.where(np.abs(ev - target) < 1e-6)[0]
-            assert len(pick) == j2 + 1, (n, l, j2, ev)
-            for p in pick:
-                u = np.zeros(2 * self.nc, dtype=complex)
-                u[mi] = vc[:, p]
-                rows.append(u)
-        U = np.array(rows)
+        return sel
+
+    def subshell(self, N, l, j2):
+        """(2j+1) x 2nc spinor rows spanning the (l, j) multiplet of major shell N."""
+        if N > self.nmax:
+            raise ValueError("nmax too small")
+        m = np.where(self.shell == N)[0]
+        mi = np.concatenate([2 * m, 2 * m + 1])        # spinor indices (c, s) -> 2c + s
+        h = 10.0 * np.kron(self.L2, np.eye(2))[np.ix_(mi, mi)] + self.ls[np.ix_(mi, mi)]
+        ev, vc = np.linalg.eigh(h)
+        target = 10.0 * l * (l + 1) + (0.5 * l if j2 == 2 * l + 1 else -0.5 * (l + 1))
+        pick = np.where(np.abs(ev - target) < 1e-6)[0]
+        assert len(pick) == j2 + 1, (N, l, j2, ev)
+        rows = np.zeros((j2 + 1, 2 * self.nc), dtype=complex)
+        rows[:, mi] = vc[:, pick].T
+        return rows
+
+    def orbitals(self, nucleons):
+        """Spinor coefficients U (n_occ x 2 nc) filling SHELL_ORDER up to `nucleons`; closed (sub)shells only."""
+        sel = self.select(nucleons)
+        U = np.concatenate([self.subshell(2 * n + l, l, j2) for n, l, j2 in sel])
         assert np.allclose(U @ U.conj().T, np.eye(len(U)), atol=1e-10)
         return U, sel
+
+    def op1(self, mat1d):
+        """3D one-body operator sum_axis mat1d (nc x nc), e.g. r^2 from the 1D x^2 matrix."""
+        C = np.array(self.cart)
+        out = np.zeros((self.nc, self.nc))
+        for ax in range(3):
+            M = np.ones((self.nc, self.nc))
+            for ax2 in range(3):
+                a, c = C[:, ax2][:, None], C[:, ax2][None, :]
+                M = M * (mat1d[a, c] if ax2 == ax else (a == c))
+            out += M
+        return out
+
+    def radial_ladder(self, l, j2, nrad):
+        """[rows_0, ..., rows_{nrad-1}]: |n l j m> for n = 0..nrad-1 with consistent m labels and the standard
+        radial sign convention of radial_ho (rows_n = sign * normalised P_{l+2n} r^2 rows_{n-1})."""
+        out = [self.subshell(l, l, j2)]
+        r2 = np.kron(self.op1(onebody_1d(self.nmax, 1.0)[2]), np.eye(2))
+        spin_shell = np.repeat(self.shell, 2)
+        for n in range(1, nrad):
+            v = out[-1] @ r2                              # rows: (r^2 u)^T, r^2 real symmetric
+            v[:, spin_shell != l + 2 * n] = 0.0
+            nrm = np.linalg.norm(v, axis=1)
+            assert np.allclose(nrm, nrm[0], rtol=1e-10), nrm
+            out.append(_r2_sign(n - 1, l) * v / nrm[:, None])
+        return out
+
+    def cube(self):
+        """Per-axis pair-cube bookkeeping for the axis contraction (built once).
+
+        Pair index of 1D quanta (a, b) is a*n + b, n = nmax+1. A 1D Gaussian factor I[p,q,r,s] vanishes unless
+        p+q+r+s is even, so a source matrix in pair-parity sector (px, py, pz) yields a field in the same sector.
+        """
+        if hasattr(self, "_sec"):
+            return self._sec
+        n = self.nmax + 1
+        C = np.array(self.cart)
+        idx = np.arange(n * n)
+        par = (idx // n + idx % n) % 2
+        self.P = [np.where(par == 0)[0], np.where(par == 1)[0]]
+        pos = np.empty(n * n, dtype=np.intp)
+        for p in (0, 1):
+            pos[self.P[p]] = np.arange(len(self.P[p]))
+        pr = [(C[:, ax][:, None] * n + C[:, ax][None, :]).ravel() for ax in range(3)]
+        sec = sum(par[pr[ax]] << (2 - ax) for ax in range(3))
+        self._sec = {}
+        for s in range(8):
+            ent = np.flatnonzero(sec == s)
+            if len(ent):
+                pp = tuple((s >> (2 - ax)) & 1 for ax in range(3))
+                self._sec[s] = (ent, tuple(pos[pr[ax][ent]] for ax in range(3)), pp)
+        return self._sec
+
+
+@functools.lru_cache(maxsize=None)
+def _r2_sign(n, l):
+    """Sign of <R_{n+1 l}| r^2 |R_{n l}> in radial_ho's convention."""
+    r = np.linspace(1e-4, 40.0, 40001)
+    v = np.sum(radial_ho(n + 1, l, 1.0, r) * radial_ho(n, l, 1.0, r) * r ** 4) * (r[1] - r[0])
+    assert abs(abs(v) - np.sqrt((n + 1) * (n + l + 1.5))) < 1e-6, (n, l, v)
+    return float(np.sign(v))
 
 
 def hermite_1d(nmax, b, x):
@@ -182,6 +261,75 @@ def onebody_1d(nmax, b):
     return p2, dd, x2
 
 
+def _axis_field(Ms, X3, par):
+    """T[k, a', b', c'] = sum_{a,b,c} Mx[k,a,a'] My[k,b,b'] Mz[k,c,c'] X3[a,b,c] (pair-parity sector `par`)."""
+    Mx, My, Mz = Ms[par[0]], Ms[par[1]], Ms[par[2]]
+    k = Mx.shape[0]
+    a, b, c = X3.shape
+    T = np.matmul(Mx.transpose(0, 2, 1), X3.reshape(a, b * c)).reshape(k, Mx.shape[2], b, c)
+    T = np.matmul(My.transpose(0, 2, 1)[:, None], T)
+    return np.matmul(T, Mz[:, None])
+
+
+class AxisW:
+    """The 3D two-body tensor W[k, c, d, c', d'] = prod_axis I[k, c_ax, c'_ax, d_ax, d'_ax], never formed.
+
+    I letters p q r s = bra1 ket1 bra2 ket2. Each kind maps a source pair (in) to a field pair (out):
+      tr_dir  sum W[c,d,C,D] X[C,c] Y[D,d]   source X[C,c]=(q,p), field on (s,r) dotted with Y[D,d]
+      tr_exc  sum W[c,d,D,C] X[C,c] Y[D,d]   source (s,p), field on (q,r)
+      mf_dir  G[c,C] = sum W[c,d,C,D] R[D,d] source (s,r), field (p,q)
+      mf_exc  G[c,D] = sum W[c,d,C,D] X[C,d] source (q,r), field (p,s)
+    """
+    KINDS = {"tr_dir": ("qp", "sr"), "tr_exc": ("sp", "qr"), "mf_dir": ("sr", "pq"), "mf_exc": ("qr", "ps")}
+    TOL = 1e-13   # sources (density entries, O(1)) below this are skipped
+
+    def __init__(self, I, B):
+        self.I, self.B = I, B
+        self.sec = B.cube()
+        self._M = {}
+
+    def M(self, kind):
+        if kind not in self._M:
+            ins, outs = self.KINDS[kind]
+            k, n = self.I.shape[:2]
+            M = np.einsum(f"kpqrs->k{ins}{outs}", self.I).reshape(k, n * n, n * n)
+            self._M[kind] = [np.ascontiguousarray(M[:, P][:, :, P]) for P in self.B.P]
+        return self._M[kind]
+
+    def _fields(self, kind, X):
+        """Yield (part, entries, positions, T) for the field of X (real/imag parts, per sector)."""
+        Ms = self.M(kind)
+        parts = [(1.0, X.real)] + ([(1j, X.imag)] if np.iscomplexobj(X) else [])
+        for part, Xp in parts:
+            flat = Xp.ravel()
+            if np.abs(flat).max() < self.TOL:
+                continue
+            for ent, pos, par in self.sec.values():
+                xs = flat[ent]
+                if np.abs(xs).max() < self.TOL:
+                    continue
+                X3 = np.zeros((len(self.B.P[par[0]]), len(self.B.P[par[1]]), len(self.B.P[par[2]])))
+                X3[pos] = xs
+                yield part, ent, pos, _axis_field(Ms, X3, par)
+
+    def trace(self, kind, X, Y):
+        out = np.zeros(self.I.shape[0], dtype=complex)
+        Yf = Y.ravel()
+        for part, ent, pos, T in self._fields(kind, X):
+            out += part * (T[:, pos[0], pos[1], pos[2]] @ Yf[ent])
+        return out
+
+    def meanfield(self, kind, X, w):
+        nc = self.B.nc
+        G = np.zeros(nc * nc, dtype=complex)
+        for part, ent, pos, T in self._fields(kind, X):
+            G[ent] += part * np.tensordot(w, T, 1)[pos]
+        return G.reshape(nc, nc)
+
+
+SIGMA = np.array([[[0, 1], [1, 0]], [[0, -1j], [1j, 0]], [[1, 0], [0, -1]]], dtype=complex)
+
+
 # ----------------------------------------------------------------------------------------------
 # Calculator
 # ----------------------------------------------------------------------------------------------
@@ -189,38 +337,81 @@ class AnchorSlater:
     """E(b_p, b_n) for a spherical closed-(sub)shell Z, N determinant with M05's operators."""
 
     def __init__(self, Z, N, nmax=None, *, sigma_mode="pair_mean", ls_factor=0.5, cm_two_body=True,
-                 zero_compliance=False, nq=40, nx=481, n_so=351):
+                 zero_compliance=False, nq=40, nx=481, n_so=351, contraction="axis", n_rad_extra=0,
+                 occupation=None):
         self.nq, self.nx, self.n_so = nq, nx, n_so
         self.m, self.eng = engine()
+        if occupation is None:
+            sel = {"p": Basis.select(Z), "n": Basis.select(N)}
+        else:   # explicit subshell lists (cost receipts with nonphysical occupations only)
+            sel = {"p": list(occupation[0]), "n": list(occupation[1])}
+            Z, N = (sum(j2 + 1 for _, _, j2 in sel[q]) for q in ("p", "n"))
         self.Z, self.N, self.A = Z, N, Z + N
+        self.sel_p, self.sel_n = sel["p"], sel["n"]
+        if contraction not in ("axis", "dense"):
+            raise ValueError(contraction)
+        self.contraction, self.K = contraction, int(n_rad_extra)
+        # occupied (l, j) blocks: n = 0..n_occ-1 must all be occupied (closed spherical determinant)
+        self.blocks = {}
+        for q in ("p", "n"):
+            bl = {}
+            for n, l, j2 in sel[q]:
+                bl.setdefault((l, j2), []).append(n)
+            for key, ns in bl.items():
+                if sorted(ns) != list(range(len(ns))):
+                    raise ValueError(f"block l={key[0]} j={key[1]}/2 occupies n={ns}, not 0..n_occ-1")
+            self.blocks[q] = [(l, j2, len(ns)) for (l, j2), ns in bl.items()]
+        need = max(l + 2 * (no + self.K - 1) for q in ("p", "n") for l, _, no in self.blocks[q])
         if nmax is None:
-            nmax = max(2 * n + l for n, l, _ in SHELL_ORDER[: self._nshells(max(Z, N))])
+            nmax = need
+        elif nmax < need:
+            raise ValueError(f"nmax {nmax} < {need} needed")
         self.B = Basis(nmax)
-        self.Up, self.sel_p = self.B.orbitals(Z)
-        self.Un, self.sel_n = self.B.orbitals(N)
+        self.ladder = {q: [self.B.radial_ladder(l, j2, no + self.K) for l, j2, no in self.blocks[q]]
+                       for q in ("p", "n")}
+        self.n_theta_q = {q: sum(self.K * no for _, _, no in self.blocks[q]) for q in ("p", "n")}
+        self.n_theta = self.n_theta_q["p"] + self.n_theta_q["n"]
         self.sigma_mode, self.ls_factor, self.cm_two_body = sigma_mode, ls_factor, cm_two_body
         self.zero_compliance = zero_compliance
         e = self.eng
         self.fits = {k: (0.0 * v if zero_compliance and k[0] == "s" else v) for k, v in e.fits.items()}
-        self.rho = {"p": self._rho(self.Up), "n": self._rho(self.Un)}
+        self.set_theta(None)
 
-    @staticmethod
-    def _nshells(nuc):
-        left, k = nuc, 0
-        for _, _, j2 in SHELL_ORDER:
-            if left <= 0:
-                break
-            left -= j2 + 1; k += 1
-        return k
+    def set_theta(self, theta):
+        """Radial mixing Theta (flat, p blocks then n blocks; None = pure HO). Rebuilds orbitals and densities."""
+        theta = np.zeros(self.n_theta) if theta is None else np.asarray(theta, dtype=float)
+        assert theta.shape == (self.n_theta,)
+        self.theta = theta.copy()
+        off = 0
+        self.radC, U = {}, {}
+        for q in ("p", "n"):
+            rows, cs = [], []
+            for (l, j2, no), lad in zip(self.blocks[q], self.ladder[q]):
+                Th = theta[off: off + self.K * no].reshape(self.K, no); off += self.K * no
+                Cm = np.vstack([np.eye(no), Th])
+                w, v = np.linalg.eigh(Cm.T @ Cm)
+                Cm = Cm @ (v / np.sqrt(w)) @ v.T                       # Lowdin: same span, orthonormal columns
+                cs.append((l, j2, Cm))
+                for k in range(no):
+                    rows.append(np.tensordot(Cm[:, k], np.array(lad), 1))
+            self.radC[q] = cs
+            U[q] = np.concatenate(rows)
+        self.Up, self.Un = U["p"], U["n"]
+        for Uq in (self.Up, self.Un):
+            assert np.allclose(Uq @ Uq.conj().T, np.eye(len(Uq)), atol=1e-10)
+        self.rho = {"p": self._rho(self.Up), "n": self._rho(self.Un)}
 
     def _rho(self, U):
         nc = self.B.nc
         r = np.einsum("ia,ib->ab", U, U.conj()).reshape(nc, 2, nc, 2)   # rho[c s, c' s'] = sum_i U U*
-        return {"full": r, "R": np.einsum("asbs->ab", r)}
+        # Pauli split rho[a s, b t] = (R[a,b] delta_st + sum_k S_k[a,b] sigma_k[s,t]) / 2
+        return {"full": r, "R": np.einsum("asbs->ab", r), "S": np.einsum("asbt,kts->kab", r, SIGMA)}
 
     # 3D spatial two-body tensors W[k, c, d, c', d'] for a list of Gaussian exponents
     def _W(self, betas, bA, bB):
         I = gauss_1d(self.B.nmax, bA, bB, np.asarray(betas), self.nq, self.nx)
+        if self.contraction == "axis":
+            return AxisW(I, self.B)
         C = np.array(self.B.cart)
         # W[k, c, d, c', d'] = prod_axis I[k, c_ax, c'_ax, d_ax, d'_ax]
         W = np.ones((len(betas), self.B.nc, self.B.nc, self.B.nc, self.B.nc))
@@ -234,6 +425,13 @@ class AnchorSlater:
         """T00, T10, T01, T11 = sum_{i in A, j in B} <ij| V P_r^x P_sigma^y |ij> for each Gaussian."""
         rA, rB = self.rho[A], self.rho[B]
         RA, RB = rA["R"], rB["R"]
+        if isinstance(W, AxisW):
+            # sum_{st} rA[C t, c s] rB[D s, d t] = (RA RB + sum_k SA_k SB_k) / 2
+            T00 = W.trace("tr_dir", RA, RB)
+            T10 = W.trace("tr_exc", RA, RB)
+            T01 = 0.5 * (T00 + sum(W.trace("tr_dir", rA["S"][k], rB["S"][k]) for k in range(3)))
+            T11 = 0.5 * (T10 + sum(W.trace("tr_exc", rA["S"][k], rB["S"][k]) for k in range(3)))
+            return T00.real, T10.real, T01.real, T11.real
         Mx = np.einsum("Ctcs,Dsdt->CcDd", rA["full"], rB["full"])     # spin-swapped product
         T00 = np.einsum("kcdCD,Cc,Dd->k", W, RA, RB).real
         T10 = np.einsum("kcdDC,Cc,Dd->k", W, RA, RB).real
@@ -244,8 +442,16 @@ class AnchorSlater:
     def _meanfield(self, W5, q, qq, fitkey, like):
         """Compliance mean-field matrix on species q from species qq (5 Gaussians weighted by fits[fitkey])."""
         nc = self.B.nc
-        Wc = np.einsum("kcdCD,k->cdCD", W5, self.fits[fitkey])
         r = self.rho[qq]
+        if isinstance(W5, AxisW):
+            w = self.fits[fitkey]
+            G = np.kron(W5.meanfield("mf_dir", r["R"], w), np.eye(2))
+            if like:
+                G -= 0.5 * np.kron(W5.meanfield("mf_exc", r["R"], w), np.eye(2))
+                for k in range(3):
+                    G -= 0.5 * np.kron(W5.meanfield("mf_exc", r["S"][k], w), SIGMA[k])
+            return G
+        Wc = np.einsum("kcdCD,k->cdCD", W5, self.fits[fitkey])
         G = np.zeros((nc, 2, nc, 2), dtype=complex)
         Gd = np.einsum("cdCD,Dd->cC", Wc, r["R"])
         G += Gd[:, None, :, None] * np.eye(2)[None, :, None, :]
@@ -253,7 +459,9 @@ class AnchorSlater:
             G -= np.einsum("cdCD,Csdt->csDt", Wc, r["full"])
         return G.reshape(2 * nc, 2 * nc)
 
-    def energy(self, bp, bn, detail=False):
+    def energy(self, bp, bn, detail=False, theta=None):
+        if theta is not None:
+            self.set_theta(theta)
         m, e = self.m, self.eng
         B = self.B
         W = {}
@@ -267,14 +475,14 @@ class AnchorSlater:
             W[key + "5"] = self._W(al5, bA, bB)
         W["np5"] = self._W(al5, bn, bp)
         # --- compliance Sigma (#105 Q12): (2 J_dir - J_exc) s_qq + 2 J_dir s_pn, in orbital space
-        Gp = self._meanfield(W["pp5"], "p", "p", "s_pp", True) + self._meanfield(W["pn5"], "p", "n", "s_pn", False)
-        Gn = self._meanfield(W["nn5"], "n", "n", "s_nn", True) + self._meanfield(W["np5"], "n", "p", "s_pn", False)
+        Gp_like = self._meanfield(W["pp5"], "p", "p", "s_pp", True)
+        Gn_like = self._meanfield(W["nn5"], "n", "n", "s_nn", True)
+        Gp = Gp_like + self._meanfield(W["pn5"], "p", "n", "s_pn", False)
+        Gn = Gn_like + self._meanfield(W["np5"], "n", "p", "s_pn", False)
         Sp = self.Up.conj() @ Gp @ self.Up.T
         Sn = self.Un.conj() @ Gn @ self.Un.T
         Sp, Sn = 0.5 * (Sp + Sp.conj().T), 0.5 * (Sn + Sn.conj().T)
         # like / unlike pieces for the pair-Sigma bookkeeping
-        Gp_like = self._meanfield(W["pp5"], "p", "p", "s_pp", True)
-        Gn_like = self._meanfield(W["nn5"], "n", "n", "s_nn", True)
         tr_like_p = float((self.Up.conj() @ Gp_like @ self.Up.T).trace().real)
         tr_like_n = float((self.Un.conj() @ Gn_like @ self.Un.T).trace().real)
         tr_p, tr_n = float(Sp.trace().real), float(Sn.trace().real)
@@ -370,7 +578,8 @@ class AnchorSlater:
         m, e = self.m, self.eng
         r = np.linspace(1e-3, 14.0, self.n_so)
         dr = r[1] - r[0]
-        dens = {q: self._radial_density(sel, b, r) for q, sel, b in (("p", self.sel_p, bp), ("n", self.sel_n, bn))}
+        orbs = {q: self._radial_orbitals(q, b, r) for q, b in (("p", bp), ("n", bn))}
+        dens = {q: sum((j2 + 1) * R * R for _, j2, R in orbs[q]) / (4 * np.pi) for q in orbs}
         bx2 = e.b2        # P_ex = exp(-r^2 / 2 b_core^2) with b_core = 1.43 as in M05:971 (CHOICE-5)
 
         def fold(rho, wts, alphas):
@@ -381,28 +590,28 @@ class AnchorSlater:
             return out
 
         tot = 0.0
-        for q, qq, lk, U_sel, b in (("p", "n", "l_pp", self.sel_p, bp), ("n", "p", "l_nn", self.sel_n, bn)):
+        for q, qq, lk in (("p", "n", "l_pp"), ("n", "p", "l_nn")):
             lam = (fold(dens[q], e.fits[lk], e.al5) -
                    0.5 * fold(dens[q], e.fits[lk], e.al5 + 1.0 / (2 * bx2)) +
                    fold(dens[qq], e.fits["l_pn"], e.al5))
             dl = np.gradient(lam, dr)
             v_rad = 3.0 * m.HB2_2M0 * dl / r
-            for n, l, j2 in U_sel:
+            for l, j2, R in orbs[q]:
                 j = 0.5 * j2
                 ls = 0.5 * (j * (j + 1) - l * (l + 1) - 0.75)
                 if l == 0:
                     continue
-                R = radial_ho(n, l, b, r)
                 tot += (j2 + 1) * ls * float(np.sum(R * R * r * r * v_rad) * dr)
         return tot
 
-    @staticmethod
-    def _radial_density(sel, b, r):
-        rho = np.zeros_like(r)
-        for n, l, j2 in sel:
-            R = radial_ho(n, l, b, r)
-            rho += (j2 + 1) * R * R / (4 * np.pi)
-        return rho
+    def _radial_orbitals(self, q, b, r):
+        """[(l, 2j, R(r))] per occupied radial orbital of species q: R = sum_n C[n, k] R_{n l}(r; b)."""
+        out = []
+        for l, j2, Cm in self.radC[q]:
+            Rn = np.array([radial_ho(n, l, b, r) for n in range(Cm.shape[0])])
+            for k in range(Cm.shape[1]):
+                out.append((l, j2, Cm[:, k] @ Rn))
+        return out
 
     def minimize(self, b0=(1.7, 1.7), bounds=((0.9, 3.5), (0.9, 3.5))):
         res = minimize(lambda x: self.energy(x[0], x[1]), np.array(b0), method="L-BFGS-B", bounds=bounds,
