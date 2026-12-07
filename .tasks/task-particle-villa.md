@@ -67,6 +67,7 @@ neutron, “I just need some space.” The neutron compares the confessionals.
 
 - [ ] Pick a recurring cast and give each character a recognizable 3D silhouette.
 - [ ] Audition [the three collectible cast designs](../log/2026/12/2026-12-07-1050-coronagraph-particle-villa/collectibles.md) as toys, trading cards, T-shirt graphics and playable silhouettes. A fan should recognize the resident and the grudge without knowing any physics.
+- [ ] Cast a first litter from [the campus pet registry](../log/2026/12/2026-12-07-1050-coronagraph-particle-villa/campus-pets.md); storyboard an endorsement scandal across house politics, inter-house chemistry, and a cell district.
 - [ ] Write and storyboard one vertical short with a confessional and a reunion cutaway.
 - [ ] Build the characters and villa set, then animate, voice, caption and render the pilot.
 - [ ] Reuse the cast for a follow-up in which somebody responds to the first episode.

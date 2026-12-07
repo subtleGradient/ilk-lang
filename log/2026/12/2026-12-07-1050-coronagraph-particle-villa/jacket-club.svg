@@ -1,0 +1,234 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="1040" viewBox="0 0 1600 1040" role="img" aria-labelledby="title desc">
+  <title id="title">Jacket Club — Who had the key?</title>
+  <desc id="desc">A varsity lookbook spread. Pia grins through her teeth and points at Nell. Nell slumps into her enormous blue jacket, revealing a gold room key stitched into the red lining. The club shop shows a Carbon alumni tee and Nell's room-key trading card.</desc>
+  <defs>
+    <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.35" fill="#b8ab90"/>
+    </pattern>
+    <g id="key" stroke="#24232c" stroke-width="3" stroke-linejoin="round">
+      <path fill="#f8c64b" fill-rule="evenodd" d="M-11-21Q0-31 11-21L16-13 12-3 4 1 4 22-2 22-2 17-8 17-8 10-2 10-2 1-12-4-16-13ZM-6-15Q0-21 6-15L4-10-4-10Z"/>
+      <path d="M1 3V13M-11-15l3-5" fill="none" stroke="#fff1ac" stroke-width="2"/>
+    </g>
+    <!-- Pia: a coiled triangle; padded shoulders, squared cuffs and a single accusing digit. -->
+    <g id="pia" stroke="#24232c" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+      <!-- Bent back leg and forward, planted shoe -->
+      <path d="M132 302q28-13 52 0l-22 42-41 25-20-15 30-32z" fill="#b65e56"/>
+      <path d="M112 347l17 16-13 18-24-8z" fill="#f6ddbc"/>
+      <path d="M111 365q-11-14-20-9l-12 17-28 8q-15 5-12 15 4 7 28 5l52-12 7-14z" fill="#30303a"/>
+      <path d="M41 392q7 8 30 2l47-11m-34-14 8 6m-1-12 9 6" fill="none" stroke="#fbdfbd" stroke-width="3"/>
+      <path d="M189 298q20-13 42-7l21 48 18 17-20 15-31-26z" fill="#e79270"/>
+      <path d="M246 345l21-9 14 23-23 14z" fill="#ffdec1"/>
+      <path d="M251 359l18-11 10 5q17-3 27 4l17 11q11 11-2 16l-55-1-15-8z" fill="#342b36"/>
+      <path d="M255 373q17 8 68 3m-44-18-4 7m12-7-4 8" fill="none" stroke="#ffdec1" stroke-width="3"/>
+      <!-- Two oversize leather glove shoulders; back one gathered into the pointing sleeve -->
+      <path d="M202 151q-3-29 12-53 8-14 24-15 10-13 27-12 14-3 26 10 14 15 15 39 13-9 21 0 10 14-4 32l-25 27-52 26z" fill="#ed473f"/>
+      <path d="M220 111q-2-20 15-25m4 9q4-16 15-18m8 12q8-10 15-9m22 68q4-20 13-26" fill="none" stroke="#8f3043" stroke-width="3"/>
+      <path d="M214 138q7 33 46 37 31 1 59-35-5 24-32 43l-41 21z" fill="#ab3547" stroke="none"/>
+      <path d="M258 179q19 8 44 2l21-16 13 18-20 26q-32 24-68 8z" fill="#db3939"/>
+      <path d="M311 172l13-13 15 20-12 15z" fill="#fce1ba"/>
+      <path d="M317 168l15 20" fill="none" stroke="#c3413c"/>
+      <path d="M328 164q0-11 8-14l10-7q4-4 8-1 3 3 0 7l-4 5 28-14q13-5 15 0 3 5-9 12l-21 12q5 2 2 8l-5 4q1 6-8 10-10 3-19-5z" fill="#ffbb91"/>
+      <path d="M360 174l-10 2m12-12-11 4" fill="none" stroke-width="2.8"/>
+      <!-- Body: a cropped varsity, twist at waist, heavyweight knit elastic -->
+      <path d="M114 154q34-25 83-29l38 16q17 26 19 56l-6 38 17 35-11 24q-61 36-128 24l-21-18q6-25 3-47l-17-47z" fill="#e44843"/>
+      <path d="M112 166q2 49 24 66l7 26-12 36q-2 12 6 24l-10-1-22-18q5-28 1-49l-14-45z" fill="#a63446" stroke="none"/>
+      <path d="M119 292q71 14 136-22l4 23q-58 40-134 27l-12-9z" fill="#f6dfbc"/>
+      <path d="M119 304q74 15 137-24" fill="none" stroke-width="4" stroke="#b23642"/>
+      <path d="M196 169q9 25 13 52l9 61" fill="none"/>
+      <path d="M201 174q11 42 13 73" fill="none" stroke="#ffa278" stroke-width="2.6"/>
+      <g fill="#f5d4a5" stroke-width="2"><circle cx="207" cy="190" r="3"/><circle cx="215" cy="221" r="3"/><circle cx="219" cy="252" r="3"/></g>
+      <path d="M147 259l29-15 4 6-28 18z" fill="#fbddb6" stroke-width="2.8"/>
+      <path d="M227 190l15-6 6 6-5 6-3-3-5 2 2 13 6-2 2-5 6 2-4 10-17 5-6-25z" fill="#ffe0ab" stroke-width="2"/>
+      <!-- Front glove shoulder. A visible thumb and clustered knuckles give it its shape. -->
+      <path d="M126 164q-3-20-13-39-9-15-22-14-12-12-26-4-20-1-27 16-16 5-21 27-7 25 6 49 9 17 28 25l39 8 35-30q14-7 19-24 6-20-3-28-7-7-15 14z" fill="#f15348"/>
+      <path d="M28 175q-3 35 41 38 29 0 48-20 10-10 14-22 1 21-13 32l-28 29-40-8q-21-10-27-29z" fill="#ba3743" stroke="none"/>
+      <path d="M30 151q3-20 13-26m5 6q4-16 15-19m9 12q5-11 13-10m26 32q8 6 11 20m-15 20q9-21 19-23" fill="none" stroke="#943044" stroke-width="3.3"/>
+      <path d="M28 160q2-11 5-14m15-21 6-5" fill="none" stroke="#ffa884" stroke-width="4"/>
+      <path d="M50 218q16 11 42 7l13 27 22 6-4 22-29 4q-23-6-34-26z" fill="#dc3e40"/>
+      <path d="M54 227q10 9 26 8m-19 4 18 5" fill="none" stroke="#a73544" stroke-width="3"/>
+      <path d="M102 251l19-3 11 26-16 10z" fill="#f7dcbb"/>
+      <path d="M111 251l12 28" stroke="#bc3b42"/>
+      <path d="M124 250q6-11 13-13 6-3 10 1l3 6q12-7 16 0 3 5-5 12 8 4 2 10-7 7-21 10l-13-4z" fill="#ffb891"/>
+      <path d="M140 249l10-5m-1 15 12-5m-17 12 11-4" fill="none" stroke-width="2.6"/>
+      <!-- Back fringe and face, projecting jaw, swept widow's bangs -->
+      <path d="M117 139l-24 4 11-15-25 5 15-18-21 4 18-21-18 4 21-24q-3-29 16-49 26-30 74-24 38 4 60 34l-6 68-30 45z" fill="#24232c"/>
+      <path d="M122 82q-8-8-15-3-8 5-3 17 3 10 16 10 9 30 32 39l-4 14q26 22 53-2l-7-13q29-5 46-26l7-18 14-6q6-4-5-12l-12-10q2-27-14-39l-87 2z" fill="#ffbc91"/>
+      <path d="M128 103q11 28 42 31 31 3 57-12-16 19-33 22l7 13q-25 16-48 1l2-14q-23-11-27-41z" fill="#e48a73" stroke="none"/>
+      <path d="M123 84q-8-6-13 1m4 2 5 8" fill="none" stroke="#ae5a60" stroke-width="2.8"/>
+      <path d="M128 76l-9 15-7-22-13 7q-3-18 7-35l-16 7q12-23 39-30L116 9l20-2-6-10 25 9q29-16 56-1l-2-8q26 8 36 27l15 11-17 3 14 12-24-3 6 12-28-9 4 13-30-13 1 12-25-13-14 25-3-11-12 20z" fill="#25252f"/>
+      <path d="M119 41q17-21 45-23m6-2 15-1m20 6q10 3 16 8" fill="none" stroke="#56505b" stroke-width="3"/>
+      <path d="M152 73q12-9 33 0l12 10q-20 5-31-1zM208 79q13-10 26-12l3 8q-12 8-26 9z" fill="#fff6df" stroke-width="2.7"/>
+      <path d="M182 76l8 4-3 4-6-2zM227 72l6-2 1 6-7 2z" fill="#24232c" stroke-width="1"/>
+      <path d="M150 65q20-2 42 10m15 1q13-10 27-13" fill="none" stroke-width="6"/>
+      <path d="M197 84l7 6 8-2" fill="none" stroke-width="2.5"/>
+      <path d="M156 94q27 14 69 0-12 24-37 26-20 1-32-26z" fill="#522e3d"/>
+      <path d="M160 96q30 11 63 0l-6 9q-25 8-49 1z" fill="#fff3d8" stroke-width="2"/>
+      <path d="M187 109l-1-7m17 6 2-7m-50-13-6 4" fill="none" stroke-width="2"/>
+      <path d="M144 148l9-9q15 15 41 9l9-6 12 10-16 23-20-9-18 6z" fill="#f5dcb7"/>
+      <path d="M150 147l15 16 16-4m17 6 12-16" fill="none" stroke="#af3541" stroke-width="3"/>
+    </g>
+    <!-- Nell: a low, soft wedge, with one sleeve dragging and the other carrying the chin. -->
+    <g id="nell" stroke="#24232c" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M118 250q22-11 52 9l-20 40-46 11-14-19 37-19z" fill="#756876"/>
+      <path d="M94 287l23 11-11 16-28-7z" fill="#f9dfbf"/>
+      <path d="M95 295q-10-11-24-7l-17 10-23-2q-21-1-25 12-6 11 13 16 26 7 75-1l15-11z" fill="#333742"/>
+      <path d="M9 315q21 13 86 2m-31-22 7 8m0-12 7 8" fill="none" stroke="#ebe0c8" stroke-width="3"/>
+      <path d="M241 256l61-10 3 29 26 18-15 22-58-24z" fill="#8c7c83"/>
+      <path d="M305 281l24 7 7 15-19 12-19-17z" fill="#f9dfbf"/>
+      <path d="M317 299q6-14 17-12l20 7q29 0 39 15 5 8-5 12l-59 4-19-10z" fill="#353641"/>
+      <path d="M317 314q25 7 73 0m-40-18-5 8m13-7-5 8" fill="none" stroke="#ebe0c8" stroke-width="3"/>
+      <!-- Entire jacket pools over the feet; the far sleeve forms a sagging right pillow. -->
+      <path d="M86 146q24-35 72-48 47-12 77-47 22-27 53-16 32 11 46 61 20 47 30 99 10 39-10 59-23 24-78 20-62 20-136 6-51 5-83-14-21-15-8-48z" fill="#618cc9"/>
+      <path d="M284 59q36 28 40 85 2 36-11 64 22-11 30-36 14 43 5 62-15 27-68 22-59 24-135 8-55 4-85-13l-8 7q25 29 88 22 78 15 138-6 47 5 73-18 25-21 13-62-10-60-31-104-11-30-24-41z" fill="#3e6098" stroke="none"/>
+      <path d="M297 62q16 9 23 35m8 22 3 11" fill="none" stroke="#a9cbe8" stroke-width="4"/>
+      <path d="M327 163q-2 33-24 54m33-29q-6 22-22 33m-53 18 21-9" fill="none" stroke="#354b74" stroke-width="3.5"/>
+      <path d="M92 260q87 26 174 1l13 14q-77 31-183 5z" fill="#f4d9b5"/>
+      <path d="M100 272q88 21 171-4" fill="none" stroke="#476da7" stroke-width="4"/>
+      <path d="M180 152q-1 65 27 113" fill="none" stroke="#314566"/>
+      <path d="M186 175q1 37 17 71" fill="none" stroke="#95bade" stroke-width="2"/>
+      <g fill="#fcdfab" stroke-width="2"><circle cx="187" cy="189" r="3.5"/><circle cx="194" cy="221" r="3.5"/><circle cx="204" cy="249" r="3.5"/></g>
+      <!-- Open lower flap: contrasting lining, visibly stitched solid key -->
+      <path d="M122 162q-13 38-42 45l-38 6q7 31 34 45 28-1 56-29l16-26z" fill="#db5a55"/>
+      <path d="M48 215q14 29 33 36l34-17" fill="none" stroke="#ffa582" stroke-width="2.2" stroke-dasharray="5 5"/>
+      <use xlink:href="#key" transform="translate(91 229) rotate(33) scale(.77)"/>
+      <path d="M91 214l8 6m-6-9 8 6" fill="none" stroke="#732e40" stroke-width="2.3"/>
+      <!-- Long left sleeve and fingertips pinching the lining -->
+      <path d="M139 105q-28-14-56 2-25 15-32 41l-22 38q-13 21-4 38 9 16 37 12l15-11q19-16 30-44l32-26z" fill="#759fd6"/>
+      <path d="M40 177q12-9 20-28m-32 57q0 13 12 19m30-29q11-9 16-23" fill="none" stroke="#456ba6" stroke-width="3.2"/>
+      <path d="M47 224q12-7 18-18l16 5q-3 14-17 23z" fill="#f0d9b8"/>
+      <path d="M54 228q10-7 16-19" fill="none" stroke="#567ab2" stroke-width="3"/>
+      <path d="M65 232q4-13 15-19l8-7q6-4 8 1 1 3-4 9 9-2 10 4 0 6-12 9l-13 9z" fill="#dca384" stroke-width="3"/>
+      <!-- Face nestled into jacket, high side bunch tuft -->
+      <path d="M81 106q-4-27 17-50 18-21 49-25l21-17-1 13q31-23 52-17l-13 12q30-8 52 6l-16 6q19 4 26 20l-19 3 9 14-30 6-60 44z" fill="#414553"/>
+      <path d="M158 30q23-10 36-9m17 9 15-2" fill="none" stroke="#787782" stroke-width="3"/>
+      <path d="M92 77q19-30 60-32 36-5 63 10l16 15q12-14 22-4 9 10-2 23-8 7-20 5-9 25-35 38-32 18-74 13-27-3-40-18-6-9-4-18-11 2-14-4-4-7 12-14z" fill="#e8ae8e"/>
+      <path d="M87 118q19 20 58 16 43 1 79-32-9 23-34 35-34 17-72 9-21-5-31-17z" fill="#c08578" stroke="none"/>
+      <path d="M235 83q6-11 13-7m-6 6-6 5" fill="none" stroke="#a96e66" stroke-width="2.7"/>
+      <!-- Broad diagonal zipper brow, metal teeth and dangling pull -->
+      <path d="M80 75q19-18 48-22 36-7 74-2l4 13q-48-5-76 2-26 5-46 17z" fill="#414554" stroke-width="3.3"/>
+      <path d="M87 75l4 2m2-7 5 4m2-9 5 5m2-9 5 5m2-8 5 5m3-8 4 6m4-8 4 6m4-8 4 6m4-7 4 6m4-7 4 6m4-7 4 6m4-7 4 6m4-6 3 6m5-6 3 6m5-6 3 6" fill="none" stroke="#f2dba8" stroke-width="3"/>
+      <path d="M80 72l11-4 5 8-10 7z" fill="#f1c87b" stroke-width="2.8"/>
+      <path d="M84 79l4 1-1 17q-2 6-7 2l-2-3z" fill="#edbd72" stroke-width="2.5"/>
+      <path d="M83 92l1-5" fill="none" stroke-width="2"/>
+      <path d="M94 95q15-7 34-5-4 12-20 12-9 0-14-7zM147 84q19-9 44-9-5 15-23 18-12 2-21-9z" fill="#fff0d5" stroke-width="2.8"/>
+      <path d="M100 94l7-2 2 7q-6 4-9-5zm53-10 8-3 3 8q-8 3-11-5z" fill="#24232c" stroke-width="1.4"/>
+      <path d="M92 94q18-8 38-5m15-6q23-10 47-9" fill="none" stroke-width="4.6"/>
+      <path d="M130 98l-7 6q1 3 7 3" fill="none" stroke-width="2.6"/>
+      <path d="M136 118q14 2 27-8 8-6 16-4-6 9-19 14-13 6-24-2z" fill="#633f47" stroke-width="2.7"/>
+      <path d="M166 110l7-3-4 6z" fill="#ffe5c2" stroke="none"/>
+      <path d="M178 102l7 2m-72 6 7 2" fill="none" stroke="#aa7469" stroke-width="2.5"/>
+      <!-- Right sleeve pulled up under one cheek; splayed fingers indent it -->
+      <path d="M253 117q30 10 48 35 24 33 9 57-14 23-42 24-37 1-63-30-22-30-22-57l23-23z" fill="#729bd0"/>
+      <path d="M216 166q7 33 33 47 29 17 58-5-12 25-40 25-40 0-64-34z" fill="#527eb8" stroke="none"/>
+      <path d="M220 176q8 14 20 21m-6-19 11 12m33 24q19-1 25-12" fill="none" stroke="#3c6094" stroke-width="3"/>
+      <path d="M178 139q9-25 35-33l19 15q-17 22-37 34z" fill="#f1dcc0"/>
+      <path d="M188 146q10-22 34-32" fill="none" stroke="#4e76ac" stroke-width="4"/>
+      <path d="M179 137q-11-4-16-11-8-11-1-13 4-1 9 5-5-14 0-16 5-2 10 10-2-17 4-18 6-1 8 15 2-15 8-14 7 2 3 21l8-5q7-3 8 2 1 6-10 14l-17 13z" fill="#e8ad8f" stroke-width="3.2"/>
+    </g>
+  </defs>
+
+  <rect width="1600" height="1040" fill="#f7efdb"/>
+  <g font-family="Liberation Mono,monospace" font-size="17" font-weight="bold" fill="#24232c">
+    <text x="48" y="45" letter-spacing="2">PARTICLE VILLA   /   RESIDENT SERVICES</text>
+    <text x="1550" y="45" text-anchor="end" letter-spacing="2">CLUB ANNUAL   •   VOL. 01</text>
+  </g>
+  <path d="M48 61H1552" stroke="#24232c" stroke-width="2"/>
+  <text x="41" y="174" font-family="Liberation Sans,sans-serif" font-weight="bold" font-size="138" letter-spacing="-9" fill="#24232c">JACKET CLUB</text>
+  <g transform="translate(1077 80)" fill="#24232c">
+    <path d="M0 0h8v98H0z" fill="#dd473e"/>
+    <text x="27" y="22" font-family="Liberation Mono,monospace" font-size="16" font-weight="bold" letter-spacing="2">THE LINING INCIDENT</text>
+    <text x="24" y="72" font-family="Liberation Serif,serif" font-size="49" font-style="italic">Who had the key?</text>
+  </g>
+  <path d="M48 201H1552" stroke="#24232c" stroke-width="4"/>
+  <!-- Cast spread: substantial negative space above Nell preserves the low, sloped silhouette. -->
+  <rect x="48" y="216" width="1024" height="671" fill="#eee4cd"/>
+  <path d="M48 759q213-65 512-30 227 29 512-68v226H48z" fill="#e8dbc0"/>
+  <path d="M48 796q228-66 477-40 270 30 547-61" fill="none" stroke="#f7efdb" stroke-width="3"/>
+  <path d="M48 813q239-71 477-43 262 31 547-60" fill="none" stroke="#f7efdb" stroke-width="2"/>
+  <g fill="url(#dots)">
+    <ellipse cx="271" cy="797" rx="187" ry="15"/>
+    <ellipse cx="813" cy="802" rx="223" ry="17"/>
+  </g>
+  <text x="72" y="254" font-family="Liberation Mono,monospace" font-size="16" letter-spacing="2" fill="#494551">01 / ROOMMATES</text>
+  <g transform="translate(65 301) scale(1.23)"><use xlink:href="#pia"/></g>
+  <g transform="translate(576 398) scale(1.21)"><use xlink:href="#nell"/></g>
+  <!-- Detail badge and field-guide leader terminate at the key in the lining. -->
+  <path d="M615 386q-67 34-54 154 7 76 61 102l50 30" fill="none" stroke="#68616a" stroke-width="2.4" stroke-dasharray="6 6"/>
+  <circle cx="683" cy="675" r="19" fill="none" stroke="#f8c64b" stroke-width="3"/>
+  <g transform="translate(615 332)">
+    <circle r="58" fill="#252832"/>
+    <circle r="50" fill="none" stroke="#6d6b67" stroke-width="1.8" stroke-dasharray="3 5"/>
+    <use xlink:href="#key" transform="rotate(35) scale(1.65)"/>
+    <path d="M-39-13l-8-2m15-13-5-7m60 48 9 3" stroke="#f8c64b" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g fill="#24232c">
+    <text x="691" y="318" font-family="Liberation Mono,monospace" font-size="15" font-weight="bold" letter-spacing="2">EXHIBIT A   /   4×</text>
+    <text x="687" y="356" font-family="Liberation Serif,serif" font-size="37" font-weight="bold" font-style="italic">The spare.</text>
+    <text x="691" y="382" font-family="Liberation Sans,sans-serif" font-size="19">Sewn into the reverse.</text>
+  </g>
+  <g font-family="Liberation Serif,serif" font-weight="bold" font-style="italic" font-size="52" fill="#24232c">
+    <text x="77" y="864">Pia</text><text x="605" y="864">Nell</text>
+  </g>
+  <g font-family="Liberation Mono,monospace" font-size="15" font-weight="bold" letter-spacing="1.3" fill="#494551">
+    <text x="171" y="854">/  MAKES THE ACCUSATION</text>
+    <text x="720" y="854">/  WEARS THE EVIDENCE</text>
+  </g>
+
+  <!-- Mail-order plate: a house shirt and a genuine illustrated card front. -->
+  <rect x="1088" y="216" width="464" height="671" fill="#293d3c"/>
+  <g font-family="Liberation Mono,monospace" fill="#f4eacf" font-size="16" letter-spacing="1.5">
+    <text x="1113" y="254">02 / CLUB COUNTER</text>
+    <text x="1527" y="254" text-anchor="end">S / S</text>
+  </g>
+  <path d="M1113 269h414" stroke="#9da69a"/>
+  <g transform="translate(1184 282) rotate(-6 135 100)" stroke="#162c2c" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M78 17l34-12q20 12 45 0l40 13 48 38-23 46-30-13 5 104q-59 13-129-2l8-102-31 13-20-45z" fill="#192e30" stroke="none" transform="translate(5 7)"/>
+    <path d="M78 17l34-12q20 12 45 0l40 13 48 38-23 46-30-13 5 104q-59 13-129-2l8-102-31 13-20-45z" fill="#f2e5c9"/>
+    <path d="M110 7q18 24 48-1l6 4q-19 35-52 15l-9-15z" fill="#deccad" stroke-width="2.2"/>
+    <path d="M79 29q7 24-3 59m116-57q-8 25 0 58M29 50l20 45m192-45-22 44m-147 91q57 10 121 1" fill="none" stroke="#a3937b" stroke-width="1.6"/>
+    <g fill="#28403d" stroke="none" text-anchor="middle">
+      <text x="135" y="70" font-family="Liberation Serif,serif" font-size="26" font-weight="bold">CARBON</text>
+      <path d="M136 79q13 12 28 9-1 30-28 42-25-10-27-42 15 3 27-9z"/>
+      <text x="136" y="115" fill="#f2e5c9" font-family="Liberation Serif,serif" font-weight="bold" font-size="28">C</text>
+      <text x="136" y="146" font-family="Liberation Mono,monospace" font-weight="bold" font-size="14" letter-spacing="2">ALUMNI</text>
+    </g>
+  </g>
+  <g font-family="Liberation Sans,sans-serif" fill="#f5ecd5">
+    <text x="1115" y="518" font-size="24" font-weight="bold">Alumni tee</text>
+    <text x="1525" y="518" text-anchor="end" font-size="16">Carbon green on bone</text>
+  </g>
+  <path d="M1113 539h414" stroke="#9da69a"/>
+  <g transform="translate(1117 572) rotate(-6 85 125)">
+    <rect x="6" y="6" width="173" height="246" rx="9" fill="#1b2f30"/>
+    <rect width="173" height="246" rx="9" fill="#ecd9b6" stroke="#17292c" stroke-width="3"/>
+    <rect x="8" y="8" width="157" height="230" rx="4" fill="#e9b95e" stroke="#283438" stroke-width="1.6"/>
+    <path d="M9 52l155 47v40L9 92zm0 76 155 47v15L9 143z" fill="#f8d889"/>
+    <text x="16" y="30" fill="#253238" font-family="Liberation Mono,monospace" font-weight="bold" font-size="11">P.V. / PUBLICITY STILL</text>
+    <use xlink:href="#nell" transform="translate(8 53) scale(.392)"/>
+    <path d="M9 181h155v53H9z" fill="#314d60"/>
+    <text x="17" y="214" fill="#fff1cd" font-family="Liberation Serif,serif" font-style="italic" font-weight="bold" font-size="34">Nell</text>
+    <text x="17" y="229" fill="#fff1cd" font-family="Liberation Mono,monospace" font-size="10" letter-spacing="1.5">CARBON HOUSE</text>
+    <circle cx="144" cy="199" r="13" fill="#efd39b"/>
+    <text x="144" y="203" text-anchor="middle" font-family="Liberation Mono,monospace" font-weight="bold" font-size="12" fill="#253238">02</text>
+  </g>
+  <g fill="#f5ecd5">
+    <text x="1320" y="615" font-family="Liberation Mono,monospace" font-size="14" letter-spacing="1.5">CARD 02 / 02</text>
+    <g font-family="Liberation Serif,serif" font-weight="bold" font-style="italic" font-size="34">
+      <text x="1317" y="658">“Check my</text><text x="1317" y="692">pockets.”</text>
+    </g>
+    <path d="M1320 721h53" stroke="#e9b95e" stroke-width="4"/>
+    <g font-family="Liberation Sans,sans-serif" font-size="18">
+      <text x="1320" y="751">On the back: Nell</text>
+      <text x="1320" y="777">turns the jacket.</text>
+      <text x="1320" y="803">The key turns too.</text>
+    </g>
+  </g>
+  <g fill="#24232c">
+    <path d="M48 908H1552" stroke="#24232c" stroke-width="2"/>
+    <text x="49" y="946" font-family="Liberation Mono,monospace" font-weight="bold" font-size="16" letter-spacing="1.6">DORM RULE Nº 01</text>
+    <text x="48" y="999" font-family="Liberation Serif,serif" font-weight="bold" font-style="italic" font-size="49">Never lend a reversible jacket to a liar.</text>
+    <g font-family="Liberation Mono,monospace" font-size="16" text-anchor="end" letter-spacing="1">
+      <text x="1552" y="956">WARDROBE DEPT.</text><text x="1552" y="985">CAST PLATE   01 / 03</text>
+    </g>
+  </g>
+</svg>
