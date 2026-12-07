@@ -16,7 +16,19 @@ Standard, from the first two (written by the orchestrator, which the user flagge
 delegated):
 
 - [Carbon Fourteen](../nuclear/cards/viz/stories/c14-decay.html) (`a994215`)
-- [The ¹³C House](../nuclear/cards/viz/stories/c13-cascade.html) (`30c319c`)
+- [The ¹³C House](../nuclear/cards/viz/stories/c13-cascade.html) (`30c319c`; tone pass, 3D, Binyamin's
+  state labels and the capture-feeding note in `abe82f9`)
+- [¹²B → ¹²C: The Cascade](../nuclear/cards/viz/stories/b12-c12-cascade.html) (`261aa37`): ¹²B decay,
+  ⁸Be, the Hoyle state and its three exits, plus a detector "reunion special"
+- [Who's the Father of This Carbon?](../nuclear/cards/viz/stories/c12-paternity.html) (`5f2a41f`): ¹²C
+  paternity parody, with ¹²B vs ¹²N vs triple-α radiation fingerprints
+
+Standard added by the user on 2026-12-07 (applies to all three pages above): full over-the-top
+reality-TV tone with emojis in the drama text, but never in the physics. Each scene gets a plain-language
+"What actually happened" box, plus a decoder line wherever a metaphor implies choice or intent.
+Each scene also has a three.js scene using the vendored `../vendor/three.min.js`, with its own orbit
+handler. `?t=SECONDS` freezes the clock for render checks. Real public figures may appear only as
+parody hosts, with the disclaimer at the top and in the footer.
 
 The rules for each storyboard:
 
