@@ -11,7 +11,7 @@ Cards draw "measured" values from several evaluated sources: NUBASE2020/AME2020,
    - ¹²¹ⁿSn: 1995 vs 1992
    - ⁴⁴ᵐS: 2005 vs 2010
    - ²⁸⁰Ds: 1999 vs 2021
-4. **Branches that don't sum.** ENSDF rows exported by the Live Chart API sometimes list α 100 % *and* SF 12.5 % (²⁷³Hs, ²⁸¹Cn), or IT 100 % *and* β⁻ 1.5 % (⁹¹ᵐY). Others show 0 for a branch NUBASE gives as 13(3) % (¹¹⁷Ba β⁺p). Some of these may be API export artefacts rather than evaluation choices.
+4. **Branches that don't sum.** ENSDF rows exported by the Live Chart API sometimes list α 100 % *and* SF 12.5 % (²⁷³Hs, ²⁸¹Cn), or IT 100 % *and* β⁻ 1.5 % (⁹¹ᵐY). Others show 0 for a branch NUBASE gives as 13(3) % (¹¹⁷Ba β⁺p). The anomaly investigation found that most of these are **API export artefacts**: ENSDF limits such as `%SF LE 12.5` lose their operator in the Live Chart API. ²⁹F and ²⁷⁹Ds are genuine ENSDF values. See [livechart-dropped-branch-operators](../weird/livechart-dropped-branch-operators.md). Cards should never ingest Live Chart branch percentages as values.
 5. **Retracted states.** NUBASE keeps 16 rows flagged "non-exist" (RN); see [nubase-flags](nubase-flags.md).
 6. **Post-evaluation discoveries.** Nuclides found after 2020 (¹⁴⁹Lu 2022, ¹²⁴Nd 2025, ²⁰⁰Re 2026) are absent from NUBASE2020 or present only as systematics.
 

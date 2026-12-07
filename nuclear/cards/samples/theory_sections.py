@@ -61,6 +61,9 @@ def fmt_unc(v, u):
     return "%s ± %s" % (v, u) if u not in (None, "") else str(v)
 
 
+# Nuclides whose own monograph energies define block-bond inputs (results/block-bond.md, "Only possible win").
+BB_INPUTS = {"nuc-1-1", "nuc-1-2", "nuc-2-1", "nuc-2-2", "nuc-3-3", "nuc-3-4", "nuc-4-3", "nuc-6-6", "nuc-6-7", "nuc-6-8", "nuc-7-7"}
+
 HEAD = "## Theory (Binyamin's asymmetric metric/continuum mechanics)\n"
 
 
@@ -108,6 +111,10 @@ def section(cid):
                     comp = "no measured radius | —"
             rows.append("| %s | %s | %s |" % (label, val, comp))
         if rows:
+            if gid in BB_INPUTS:
+                notes.append("**Not a test on this nuclide:** `%s` is one of the 11 nuclides whose own monograph energies define block-bond's inputs (²H, ³H, ³He, ⁴He, ⁶Li, ⁷Li, ⁷Be, ¹²C, ¹³C, ¹⁴C, ¹⁴N; [block-bond results](../../theory/results/block-bond.md)). Agreement here is built in.\n" % gid)
+            if "alpha-bond-binding" in der and gid in der["alpha-bond-binding"]["values"] and a <= 28:
+                notes.append("**Calibration nuclide:** `%s` (A = %d) is inside alpha-bond's calibration split (A ≤ 28); its alpha-bond uncertainty band was set on these nuclides.\n" % (gid, a))
             b = band(a)
             bb = BB.get("metrics_all_measured_MeV", {}).get(b, {})
             notes.append("Known failure modes ([block-bond results](../../theory/results/block-bond.md)):\n")

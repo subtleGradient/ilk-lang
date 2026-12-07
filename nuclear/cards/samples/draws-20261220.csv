@@ -1,0 +1,10 @@
+# sampler: nuclear/cards/samples/sample.py --seed 20261220 --n 3 --strata existence:0.6,expensive:0.4 --boost-holes 4 --focus ion,cluster_state:10
+# boost-holes: counts come from draws-<seed>.csv logs with seed < 20261220 only, so this file replays exactly; see coverage.py
+# input ground-states.csv sha256=c942d8c12143c3454fc7f84e731ae28b9561646903fe8e60643f3d0f47227135
+# input nubase_4.mas20.txt sha256=1585a5eea86c5e17e90307c7e6e786d060049c4039e392a261ff6db977df9859
+# p_draw = probability of this card on a single draw under these strata (before de-duplication)
+# expensive_tags = every 'expensive' subclass the card belongs to, whichever stratum drew it
+draw,card_id,stratum,category,label,weight_in_category,p_draw,expensive_tags,note
+1,nuc-6-6-L2,expensive,cluster_state,12C Hoyle state 0+2 (7.654 MeV),2,0.0621,cluster_state,alpha-cluster state (hand list)
+2,exotic-kaonic-nuc-1-0,existence,exotic_atom,kaonic hydrogen (p K-),5,0.00539,exotic_hyper,observed
+3,ion-117-177-q89,existence,ion,294Ts +89,0.00212662,3.14e-06,,charge state +89 of 117 electrons

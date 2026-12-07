@@ -12,6 +12,6 @@ On cards, values in [NUBASE2020](https://www-nds.iaea.org/amdc/ame2020/nubase_4.
 | ²²³Ra (on the ²³¹Pa chain) | ¹⁴C | 🍌 8.9(4) × 10⁻⁸ % |
 | ²³⁷Np | ³⁰Mg | upper limit < 4 × 10⁻¹² % |
 
-**Measurement example.** Price et al. collected about 2100 tracks from ²³¹Pa in phosphate glass detectors with σ_Z = 0.23 charge units. They found B(Ne/α) = (13.4 ± 1.7) × 10⁻¹², 2.2 times the earlier Tretyakova et al. value, plus one ²³F event. Models had predicted B(Ne/F) between 3 and 400; the measurement gave 1347 (+6440 −940) ([PRC 46, 1939 (1992)](https://doi.org/10.1103/PhysRevC.46.1939)).
+**Measurement example.** Price et al. collected about 2100 tracks from ²³¹Pa in phosphate glass detectors with σ_Z = 0.23 charge units. They found B(Ne/α) = (13.4 ± 1.7) × 10⁻¹², 2.2 times the earlier Tretyakova et al. value, plus one ²³F event. Models had predicted B(Ne/F) between 3 and 400; the measurement gave 1347 (+6440 −940), so ²³F is emitted *less* often relative to ²⁴Ne than any model predicted. The paper's "4σ" refers to the charge identification of that one event ([PRC 46, 1939 (1992)](https://doi.org/10.1103/PhysRevC.46.1939); see [pa231-cluster-branch](../weird/pa231-cluster-branch.md)).
 
 **Theory.** Two families of models describe cluster decay. One is preformation plus tunnelling (α-decay-like). The other is super-asymmetric fission. Both reproduce the general trend, which follows a Geiger–Nuttall-like dependence on Q and the cluster charge, but they disagree by large factors on individual branches. Related: [decay modes](decay-modes.md), [fission](fission.md).

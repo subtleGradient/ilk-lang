@@ -460,6 +460,8 @@ def main():
                     help="stratum weights; 'existence' alone reproduces the batch-1 draw sequence")
     ap.add_argument("--boost-holes", type=float, default=0.0, metavar="B",
                     help="reweight toward undrawn categories/regions (see coverage.py); 0 = off, replays old seeds")
+    ap.add_argument("--focus", default="", metavar="CAT[,CAT...][:F]",
+                    help="multiply the weight of these categories/subclasses by F (default 3); recorded in the log header")
     args = ap.parse_args()
     strata = {}
     for part in args.strata.split(","):
@@ -474,6 +476,16 @@ def main():
     if args.boost_holes:
         import coverage  # same directory; computes counts from ../dossiers and draws-*.csv
         pop, sub, CW, EW, _ = coverage.boost(pop, sub, CW, EW, args.boost_holes, before_seed=args.seed)
+    if args.focus:
+        names, _, fac = args.focus.partition(":")
+        fac = float(fac or 3.0)
+        for nm in names.split(","):
+            if nm in CW:
+                CW[nm] *= fac
+            elif nm in EW:
+                EW[nm] *= fac
+            else:
+                raise SystemExit("--focus: unknown category/subclass %r" % nm)
     cats = list(CW)
     ctot = sum(CW.values())
     etot = sum(EW.values())
@@ -511,7 +523,7 @@ def main():
 
     out = args.out or os.path.join(HERE, "draws-%d.csv" % args.seed)
     with open(out, "w", newline="") as f:
-        f.write("# sampler: nuclear/cards/samples/sample.py --seed %d --n %d --strata %s%s\n" % (args.seed, args.n, args.strata, (" --boost-holes %g" % args.boost_holes) if args.boost_holes else ""))
+        f.write("# sampler: nuclear/cards/samples/sample.py --seed %d --n %d --strata %s%s\n" % (args.seed, args.n, args.strata, ((" --boost-holes %g" % args.boost_holes) if args.boost_holes else "") + ((" --focus %s" % args.focus) if args.focus else "")))
         if args.boost_holes:
             f.write("# boost-holes: counts come from draws-<seed>.csv logs with seed < %d only, so this file replays exactly; see coverage.py\n" % args.seed)
         f.write("# input ground-states.csv sha256=%s\n" % sha256(GROUND))

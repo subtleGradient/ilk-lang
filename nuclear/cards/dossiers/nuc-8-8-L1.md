@@ -54,6 +54,8 @@ No machine computes excited or isomeric states. The machines' ground-state value
 | block-bond radius (0 fitted parameters) | 🍏 3.078 ± 0.500 fm | 🍌 2.6991 ± 0.0052 fm | Δ = +0.38 fm (+14 %) |
 | alpha-bond radius | 🍏 3.078 ± 0.586 fm | 🍌 2.6991 ± 0.0052 fm | Δ = +0.38 fm (+14 %) |
 
+**Calibration nuclide:** `nuc-8-8` (A = 16) is inside alpha-bond's calibration split (A ≤ 28); its alpha-bond uncertainty band was set on these nuclides.
+
 Known failure modes ([block-bond results](../../theory/results/block-bond.md)):
 
 - **Chart-wide.** BB-0 has rms 44.8 MeV over 2,548 measured masses, against 14.6 MeV for a fixed liquid drop and 3.7 MeV for a 5-parameter refit liquid drop. BB-fit has out-of-sample rms 23.4 MeV. Block-bond v1 "does not beat conventional systematics anywhere that counts".

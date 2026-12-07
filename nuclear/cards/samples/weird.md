@@ -16,21 +16,27 @@ Measured values that disagree with each other or with models, and bookkeeping th
    - About a factor of 50 separates the evaluated value from the event, so the deck should not show the NUBASE2020 value alone.
    - → [nuc-110-170](../dossiers/nuc-110-170.md)
 
+   **Verdict:** [weird/ds280-half-life.md](../weird/ds280-half-life.md): NUBASE's 25(20) ms is the symmetrized form of one tentative RIKEN event; the 2021 518 µs event is statistically compatible.
+
    **likely cause:** evaluation. NUBASE2020 predates the 2021 paper and seems to rest on the earlier tentative assignment; few-event statistics make every value soft.
 
-2. **²³¹Pa cluster decay: two experiments differ by 2.2×, and the only ²³F event sits above every model.**
+2. **²³¹Pa cluster decay: two experiments differ by 2.2×, and the single ²³F event means F emission is *weaker* than every model predicts.** (Wording corrected 2026-12-07 after the [anomaly investigation](../weird/pa231-cluster-branch.md).)
    - Price et al. ([PRC 46, 1939 (1992)](https://doi.org/10.1103/PhysRevC.46.1939)) measured B(²⁴Ne/α) = (13.4 ± 1.7) × 10⁻¹², 2.2 times the earlier Tretyakova et al. value (252 events).
-   - Their single ²³F event gives B(Ne/F) = 1347 (+6440 −940), where models predict 3–400. The abstract mentions a "4σ deviation" (truncated in our copy).
+   - Their single ²³F event gives B(Ne/F) = 1347 (+6440 −940), the ratio of Ne to F emission. Models predict 3–400, i.e. relatively *more* F, so ²³F is seen *less* often than predicted.
+   - The "4σ" in the abstract is the event's **charge identification** (its separation from Ne at σ_Z = 0.23), not a deviation from models.
+   - The NUBASE/ENSDF ²³F branch is this one event re-expressed via the Ne branch; it is not an independent measurement.
    - NUBASE2020 adopts Price.
    - → [nuc-91-140](../dossiers/nuc-91-140.md)
 
-   **likely cause:** measurement for the 2.2× (track-detector efficiency or charge-identification systematics in one of the two experiments), plus unknown for the one ²³F event, which rests on Poisson statistics of a single count.
+   **likely cause:** measurement for the 2.2×, cause unresolved (the Tretyakova paper was not reachable). The ²³F case is a single count read with Poisson limits. **Verdict:** [weird/pa231-cluster-branch.md](../weird/pa231-cluster-branch.md).
 
 3. **²⁷³Hs: three half-lives in three places.**
    - NUBASE2020: 1.06(50) s.
    - ENSDF (Live Chart, 2021): 0.51 (+0.30 −0.13) s, with α 100 % *and* SF 12.5 %.
    - Wikipedia, citing a 2025 TASCA talk: 0.68 (+0.30 −0.16) s.
    - → [nuc-108-165](../dossiers/nuc-108-165.md)
+
+   **Verdict:** [weird/livechart-dropped-branch-operators.md](../weird/livechart-dropped-branch-operators.md): NUBASE symmetrizes 760 (+710 −240) ms to 1060(500) ms; ENSDF uses 7 events. The "SF 12.5 %" is ENSDF's `%SF LE 12.5` limit shown as a value by the API.
 
    **likely cause:** evaluation and measurement. Few-event statistics combined differently, and the dataset grows with each new chain. The 112.5 % branch sum is a separate export issue (see item 14).
 
@@ -102,9 +108,13 @@ Measured values that disagree with each other or with models, and bookkeeping th
 
 14. **Identical "SF 12.5 %" next to "α 100 %" on two superheavies.** The Live Chart API shows exactly α 100 % *and* SF 12.5 % for both ²⁷³Hs and ²⁸¹Cn (same evaluator, cut-off 2021-09-14). NUBASE2020 has "SF ?" for both. → [nuc-108-165](../dossiers/nuc-108-165.md), [nuc-112-169](../dossiers/nuc-112-169.md)
 
+    **Verdict:** [weird/livechart-dropped-branch-operators.md](../weird/livechart-dropped-branch-operators.md): **API export**. ENSDF says `%SF LE 12.5`, and the Live Chart has no operator field for branches.
+
     **likely cause:** evaluation or export. The identical figure on two different nuclides suggests a template or field-mapping artefact in the ENSDF→API export rather than two measurements. Not verified against the ENSDF file itself.
 
 15. **¹¹⁷Ba β⁺p:** NUBASE2020 has 13(3) %; the Live Chart API row shows 0 % for both β⁺p and β⁺α. → [nuc-56-61](../dossiers/nuc-56-61.md)
+
+    **Verdict:** [weird/livechart-dropped-branch-operators.md](../weird/livechart-dropped-branch-operators.md): ENSDF says `%B+P>0`, and the API prints 0. **API export.**
 
     **likely cause:** evaluation or export. A "?" or an unquantified branch is probably being written as 0.
 
@@ -151,14 +161,15 @@ Measured values that disagree with each other or with models, and bookkeeping th
 21. **⁵³Ca: three half-lives that don't agree.**
     - 🍌 90(15) ms (Langevin 1983), 🍌 230(60) ms (Mantica et al. 2008, PRC 77, 014313), 🍌 461(90) ms (NUBASE2020).
     - The first and last differ by about 4σ.
-    - Per the FRIB abstract, Mantica et al. fitted both earlier values, found the longer one "slightly better", and noted that "a second β-decaying state could have contributed".
+    - Mantica et al. refitted the 1983 data with fixed half-lives of 90 and 230 ms. The **90 ms fit scored higher** (R² 0.952 vs 0.924), and they called the difference not significant. They also noted that a second β-decaying state could contribute. (Corrected 2026-12-07: the earlier wording said the longer value fit better, which reverses the paper; see the [anomaly investigation](../weird/ca53-half-life.md).)
+    - Both evaluations adopt the γ-gated 🍌 461(90) ms of Crawford et al., PRC 82, 014311 (2010).
     - → [nuc-20-33](../dossiers/nuc-20-33.md)
 
-    **likely cause:** measurement. Decay-curve fits of a weakly produced, neutron-rich activity contaminated by parent and daughter activities, plus a possible second (isomeric) β-decaying state. The NUBASE source was not traced.
+    **likely cause:** measurement. Three real experiments; the γ-gated 2010 value removes daughter and background contamination, and a second β-decaying state remains possible. **Verdict:** [weird/ca53-half-life.md](../weird/ca53-half-life.md).
 
-22. **²⁴⁰Pu SF branch: 5.796 vs 5.769.** NUBASE2020 gives 🍌 5.796(39) × 10⁻⁶ %. The Live Chart (ENSDF 2024) row gives 5.769(39) × 10⁻⁶ %, with the same uncertainty and the last two digits swapped. → [nuc-94-146](../dossiers/nuc-94-146.md)
+22. **²⁴⁰Pu SF branch: 5.796 vs 5.769.** NUBASE2020 gives 🍌 5.796(39) × 10⁻⁶ %. The Live Chart row, from the 2025 ENSDF evaluation (NDS 206, 359; 2024 cut-off), gives 5.769(39) × 10⁻⁶ %, with the same uncertainty and the last two digits swapped. → [nuc-94-146](../dossiers/nuc-94-146.md)
 
-    **likely cause:** evaluation (a transcription error in one of the two). Identical uncertainties with swapped digits strongly suggest a typo, not a re-evaluation. Not checked against the original measurements.
+    **likely cause:** evaluation (a transcription error in one of the two). Both cite Bélier et al., PRC 98, 034612 (2018) with the same ±39; which one is right is unresolved. **Verdict:** [weird/pu240-sf-branch.md](../weird/pu240-sf-branch.md).
 
 23. **More discovery-year disagreements** (extends item 11):
     - ¹²⁶Nd: NUBASE2020 says 2000; FRIB credits 2025, because the 2000 report was only a conference proceeding.
@@ -197,17 +208,21 @@ Measured values that disagree with each other or with models, and bookkeeping th
     - Using NUBASE's own T½ ≈ 4.562 × 10⁻²² s / Γ[MeV], 260 ys ↔ Γ ≈ 1.75 MeV.
     - → [nuc-2-8](../dossiers/nuc-2-8.md)
 
+    **Verdict:** [weird/he10-half-life.md](../weird/he10-half-life.md): ENSDF 2004 uses the 1994 width; NUBASE2020 averages two 2010 widths of 1.76(27) MeV, giving 260(40) ys. Prefer NUBASE.
+
     **likely cause:** evaluation (ENSDF's A = 10 cut-off is 2004; later measurements are newer) plus measurement (unbound-resonance widths depend on the production reaction and final-state interactions).
 
 30. **A limit turned into a value.** ²²C β⁻2n is "< 37 %" in NUBASE2020, but the Live Chart API row shows β⁻2n = 37 %. → [nuc-6-16](../dossiers/nuc-6-16.md)
 
-    **likely cause:** evaluation or export (the limit operator dropped in the API).
+    **likely cause:** export (the limit operator dropped in the API). **Verdict:** [weird/livechart-dropped-branch-operators.md](../weird/livechart-dropped-branch-operators.md): ENSDF says `%B-2N LT 37`.
 
-31. **²⁹F branches:** NUBASE2020 has β⁻n 🍌 60(40) %. The Live Chart API row lists "β⁻n 100 (80) %" *and* "β⁻ 100 %". → [nuc-9-20](../dossiers/nuc-9-20.md)
+31. **²⁹F branches** (*not* an export bug, per the [anomaly investigation](../weird/livechart-dropped-branch-operators.md): ENSDF itself has `%B-=100$%B-N=100 80`, from 1999): NUBASE2020 has β⁻n 🍌 60(40) %. The Live Chart API row lists "β⁻n 100 (80) %" *and* "β⁻ 100 %". → [nuc-9-20](../dossiers/nuc-9-20.md)
 
-    **likely cause:** evaluation or export.
+    **likely cause:** evaluation (ENSDF and NUBASE adopt different values; nothing was lost in export).
 
 32. **Third superheavy with impossible branches.** ²⁶⁷Rf in ENSDF (2021) has SF 100 % *and* α 33.3 %, a sum of 133 %. NUBASE2020 has SF = 100 %. It is the same evaluator and cut-off as ²⁷³Hs and ²⁸¹Cn (item 14). → [nuc-104-163](../dossiers/nuc-104-163.md)
+
+    **Verdict:** [weird/livechart-dropped-branch-operators.md](../weird/livechart-dropped-branch-operators.md): ENSDF has `%A LE 33.3`. **API export.**
 
     **likely cause:** evaluation or export. Three cases from one 2021 evaluation strongly suggest a systematic field-mapping issue. Worth reporting to the data provider after checking the ENSDF file itself.
 
@@ -229,6 +244,37 @@ Measured values that disagree with each other or with models, and bookkeeping th
 
     **likely cause:** evaluation cut-off.
 
+## Added in round 5 (seeds 20261217–20, hole-boosted with `--focus`)
+
+36. **The theory side's hydrogenic-1s machine drifts from NIST as Z grows.**
+
+    | Ion | Offset from NIST |
+    |---|---|
+    | H-like Be (Z = 4) | +26 ppm |
+    | H-like F (Z = 9) | +93 ppm |
+    | H-like Gd (Z = 64) | +1471 ppm (+87 eV) |
+
+    - The machine is 🍏 from `data/derived/hydrogenic-1s.json`; NIST ASD is 🍊 bound-state-QED calculations.
+    - → [ion-4-5-q3](../dossiers/ion-4-5-q3.md), [ion-9-10-q9](../dossiers/ion-9-10-q9.md), [ion-64-94-q62](../dossiers/ion-64-94-q62.md)
+
+    **likely cause:** model. The machine's Dirac point-nucleus formula omits QED (self-energy, vacuum polarisation) and finite nuclear size, which grow steeply with Z. Expected, and not a sign of anything new. Both sides are calculations, so no experiment is involved.
+
+37. **Ordinary ions with unmeasured ionization energies.**
+    - Re⁺ (Re II): 🍋 [16.6 ± 0.5] eV.
+    - Tc⁺ (Tc II): 🍋 [15.26] eV, with no uncertainty at all.
+    - These are the *second* ionization energies of two elements, still semi-empirical in NIST ASD.
+    - → [ion-75-112-q1](../dossiers/ion-75-112-q1.md), [ion-43-54-q1](../dossiers/ion-43-54-q1.md)
+
+    **likely cause:** measurement gap. Complex open-d-shell spectra lack a firmly identified Rydberg series. Tc has no stable isotope.
+
+38. **Am⁴⁰⁺ joins the 4f-before-5s/5p club** (extends item 18). Cs-like Am XLI has NIST theoretical ground configuration [Kr]4d¹⁰4f⁹, with Am XL 4f¹⁰ and Am XLII 4f⁸. → [ion-95-148-q40](../dossiers/ion-95-148-q40.md)
+
+    **likely cause:** model (🍊 only; no spectroscopy).
+
+39. **¹⁸⁷Re half-life uncertainty field.** NUBASE2020 prints 41.6 Gy with "0.02" in the uncertainty column. Read literally, that is 0.05 % precision, which looks implausibly tight for this measurement. → [ion-75-112-q1](../dossiers/ion-75-112-q1.md)
+
+    **likely cause:** unknown. Could be a units or format quirk in our fixed-column parse; not checked against the NUBASE2020 paper.
+
 ## Mine (sampler and dossier errors caught)
 
 - **Hypernucleus ids and status.** The v1 hand list mixed id conventions and marked ²⁰⁹ΛPb "observed"; only ²⁰⁸ΛPb has been measured ([PRC 53, 1210 (1996)](https://doi.org/10.1103/PhysRevC.53.1210)). Fixed, with weights kept. → [exotic-lambda-nuc-82-126](../dossiers/exotic-lambda-nuc-82-126.md)
@@ -244,3 +290,11 @@ Measured values that disagree with each other or with models, and bookkeeping th
   - I typed the ⁸He half-life from memory as 119.1(1.2) ms; NUBASE2020 says 119.5(1.5) ms. Caught before writing.
   - The sampler hand list's "observed 2011 (18 events)" note for anti-⁴He is unverified; the dossier does not use it.
   - The ¹⁴²Sm draft verdict contained a self-correction ("→ wait"); now cleaned.
+- **Round 5.**
+  - The Ts⁸⁹⁺ draft gave an unsourced "10–20 keV" ionization-energy estimate; removed.
+  - A dossier link pointed at a non-existent card; fixed.
+  - The theory generator showed ¹²C ground-state agreement (block-bond −0.2 MeV) without saying that ¹²C is one of block-bond's input nuclides. The generator now flags the 11 input nuclides and alpha-bond's A ≤ 28 calibration split automatically.
+  - Items 2, 21 and 22 were corrected after the [anomaly investigation](../weird/README.md):
+    - ²³F means *less* F than models predict, and the "4σ" is the charge identification.
+    - The 90 ms ⁵³Ca fit scored higher, not the longer one.
+    - The ²⁴⁰Pu Live Chart row is the 2025 evaluation.

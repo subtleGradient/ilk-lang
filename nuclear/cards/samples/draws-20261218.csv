@@ -1,0 +1,17 @@
+# sampler: nuclear/cards/samples/sample.py --seed 20261218 --n 10 --strata existence:0.6,expensive:0.4 --boost-holes 4 --focus ion,cluster_state,exotic_atom,exotic_hyper:3
+# boost-holes: counts come from draws-<seed>.csv logs with seed < 20261218 only, so this file replays exactly; see coverage.py
+# input ground-states.csv sha256=c942d8c12143c3454fc7f84e731ae28b9561646903fe8e60643f3d0f47227135
+# input nubase_4.mas20.txt sha256=1585a5eea86c5e17e90307c7e6e786d060049c4039e392a261ff6db977df9859
+# p_draw = probability of this card on a single draw under these strata (before de-duplication)
+# expensive_tags = every 'expensive' subclass the card belongs to, whichever stratum drew it
+draw,card_id,stratum,category,label,weight_in_category,p_draw,expensive_tags,note
+1,exotic-muonic-nuc-1-1,existence,exotic_atom,muonic deuterium (d mu-),5,0.0156,exotic_hyper,observed
+2,nuc-53-75,existence,nuclide_known,128I,0.651387,7.64e-05,abinitio_heavy|heavy_odd,evaluated_finite 24.99 m; mass evaluated_non_extrapolated
+3,atom-11-12-ryd20,existence,excited_atom,23Na Rydberg n=20,0.0740486,5.47e-05,,Rydberg
+4,exotic-ps2,existence,exotic_atom,dipositronium molecule Ps2,3,0.00935,exotic_hyper,observed 2007
+5,nuc-46-66,expensive,abinitio_heavy,112Pd,0.807793,7.03e-05,abinitio_heavy,evaluated_finite 21.04 h; mass evaluated_non_extrapolated
+6,exotic-lambda-nuc-6-6,existence,hypernucleus,Lambda 13C,5,0.0136,exotic_hyper,observed
+7,exotic-pionic-nuc-1-0,existence,exotic_atom,pionic hydrogen (p pi-),5,0.0156,exotic_hyper,observed
+8,ion-9-10-q9,existence,ion,19F +9,0.68477,0.000338,,charge state +9 of 9 electrons
+9,ion-95-148-q40,existence,ion,243Am +40,0.00382951,1.89e-06,,charge state +40 of 95 electrons
+10,nuc-6-6-L4,expensive,cluster_state,12C 2+ at 9.870 MeV (Hoyle-band candidate),1.4,0.0142,cluster_state,alpha-cluster state (hand list)

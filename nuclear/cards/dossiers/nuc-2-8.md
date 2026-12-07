@@ -17,7 +17,7 @@ Value kinds ([provenance](../notes/provenance.md)): 🍌 measured · 🥝 system
 | [NUBASE2020](https://www-nds.iaea.org/amdc/ame2020/nubase_4.mas20.txt) | T½ = 🍌 260(40) ys; 2n = 100 %; mass excess 🍌 49200(90) keV |
 | ENSDF (2004 cut-off) via [Live Chart](https://nds.iaea.org/relnsd/v1/data?fields=ground_states&nuclides=10he) | width Γ = 🍌 0.3(2) MeV, which the API converts to T½ = 1.5(1.0) × 10⁻²¹ s; decay listed as "N" |
 
-NUBASE's own conversion is T½ [s] ≈ 4.562 × 10⁻²² / Γ [MeV] ([half-life](../notes/half-life.md)). So 260 ys corresponds to Γ ≈ 1.75 MeV, against ENSDF's 0.3 MeV (our arithmetic). That is a factor of about 6. → [weird.md](../samples/weird.md)
+NUBASE's own conversion is T½ [s] ≈ 4.562 × 10⁻²² / Γ [MeV] ([half-life](../notes/half-life.md)). So 260 ys corresponds to Γ ≈ 1.75 MeV, against ENSDF's 0.3 MeV (our arithmetic). That is a factor of about 6. **Resolved** ([verdict](../weird/he10-half-life.md)): ENSDF (2004) uses the 1994 width, while NUBASE2020 averages two 2010 widths of 1.76(27) MeV, giving 260(40) ys. Prefer NUBASE.
 
 The Live Chart also gives S_n = 🍌 −190(104) keV.
 

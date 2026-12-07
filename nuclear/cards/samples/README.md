@@ -94,8 +94,12 @@ Each dossier drawn by this stratum, and every dossier with a specific tag, has a
 | 20261214 | 10 | 60/40, `--boost-holes 4` (2 expensive: ¹⁵²Yb 10⁺, ²⁷³Sg) | [draws-20261214.csv](draws-20261214.csv) |
 | 20261215 | 10 | 60/40, `--boost-holes 4` (4 expensive: ²²⁸ᵐFr, ¹²⁷Cd, ²²C, ²⁹F) | [draws-20261215.csv](draws-20261215.csv) |
 | 20261216 | 10 | 60/40, `--boost-holes 4` (5 expensive: p̄He⁺, ¹⁵⁷Sm, ¹⁶⁰W, ¹⁶⁹Lu, ¹⁰He) | [draws-20261216.csv](draws-20261216.csv) |
+| 20261217 | 10 | 60/40, `--boost-holes 4 --focus ion,cluster_state,exotic_atom,exotic_hyper:3` (0 expensive) | [draws-20261217.csv](draws-20261217.csv) |
+| 20261218 | 10 | same flags (2 expensive: ¹¹²Pd, ¹²C 2⁺₂) | [draws-20261218.csv](draws-20261218.csv) |
+| 20261219 | 10 | same flags (5 expensive: ²⁰Ne 1⁻, μ⁴He⁺, ²⁵⁴No, μ⁴He atom, ⁸⁹Br) | [draws-20261219.csv](draws-20261219.csv) |
+| 20261220 | 3 | `--boost-holes 4 --focus ion,cluster_state:10` (1 expensive: the Hoyle state) | [draws-20261220.csv](draws-20261220.csv) |
 
-All 115 dossiers are in [`../dossiers/`](../dossiers/). Oddities found along the way are in [weird.md](weird.md).
+All 148 dossiers are in [`../dossiers/`](../dossiers/). Oddities found along the way are in [weird.md](weird.md).
 
 ## Dossier template
 
@@ -176,7 +180,9 @@ python3 -B nuclear/cards/samples/theory_sections.py nuc-82-116  # print one sect
 
 **Idempotent.** It rewrites only the text from `## Theory (Binyamin` to the next `## ` heading; running it twice changes nothing.
 
-**Hand-written notes.** Text that must survive regeneration goes between `<!-- theory-notes:begin -->` and `<!-- theory-notes:end -->` inside the section; it is used on `nuc-8-8-L1` and `ion-4-5-q3`.
+**Hand-written notes.** Text that must survive regeneration goes between `<!-- theory-notes:begin -->` and `<!-- theory-notes:end -->` inside the section; it is used on `nuc-8-8-L1`, `nuc-6-6-L2` (Hoyle) and `ion-4-5-q3`.
+
+**Automatic "not a test" flags.** The generator marks the 11 nuclides whose energies are block-bond inputs (²H … ¹⁴N), and alpha-bond's A ≤ 28 calibration nuclides, so close agreement there is not mistaken for a prediction.
 
 **What each section shows:**
 - 🍏 values from block-bond BB-0, alpha-bond and hydrogenic-1s.
@@ -210,6 +216,13 @@ python3 -B nuclear/cards/samples/coverage.py
 - **Item already drawn** × 0. Boosted draws are without replacement across the whole deck.
 
 **Reproducibility.** "Already drawn" counts only `draws-<seed>.csv` logs with a smaller seed than the current one. A boosted seed therefore replays exactly, whatever is drawn or written later; replays of 20261215 were checked byte-for-byte. `--boost-holes 0` (the default) is the original sampler, and all earlier seeds still replay.
+
+### Focus (round 5)
+
+`--focus CAT[,CAT…][:F]` multiplies the named categories' or subclasses' weights by F (default 3) after the hole boost. It is recorded in the log header, so seeds replay.
+- **Use in round 5:** the user asked to prioritise the remaining holes (ion classes, cluster states, exotic atoms). F = 3 was used on `ion, cluster_state, exotic_atom, exotic_hyper` for 20261217–19, then F = 10 on `ion, cluster_state` for a 3-card seed (20261220) that reached the Hoyle state.
+- **Effect:** the ion classes He-like, bare and low-charge, and the Hoyle state, are now covered.
+- **Still empty:** negative ions remain at 0. Their weight is small even after focusing (q = −1 gets 0.15 of a 1/√q-normalised distribution per element). A dedicated hand list of real negative ions (H⁻, Au⁻, Cl⁻, …) would be the next fix.
 
 **Why this rule.** It is simple, bounded and monotone. Holes get at most (1 + B)× their base weight, so the existence bias is kept rather than replaced: a hole that is mostly unbound noise stays rare.
 
