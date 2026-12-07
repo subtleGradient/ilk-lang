@@ -11,6 +11,19 @@ Commission a scene you would replay before commissioning a universe. Four indepe
 - **Selection:** show Tom the cold opens without a lore pitch. Keep his exact reactions: **quote it**, **steal that part**, or **skip**. A beloved joke can leave its account behind; a great camera format can survive a dud joke. The first few cards are auditions, not a vote to launch any accounts.
 - **Cross-room edit:** a producer from outside the originating room can buy a line, prop, reaction shot or ending separately. Record the source and what the cut changes. Keep the physics at the right scale: house residents are nucleons; electronic changes belong to the bonds and surroundings; show model-club conjectures as conjectures.
 
+## The feeds
+
+**Ukrainian wedding video — [Камера ще пише / The Camera's Still Rolling](wedding-camera.md):** the couple posts the few seconds they asked their videographer to *keep*. Letty asks to put her name on the wedding bread “in tiny letters.” Rue stretches the dough into the pan; the lettering grows until the camera has to pull back twice. In the chemistry short a singer crops CO₂ to look exclusive with Carbon, but the other oxygen is still audible on the harmony. “Can you crop the sound too?” “No.” The full cards are in Ukrainian.
+
+**Wildcard audition — [Gate One Is Taken](wildcard.md):** an entire account filmed from the scoring end of a Dutch *sjoelen* board. Odd prices its four gates like club seating. Rue buys the expensive shot, while Letty wins with the little €1 gate because it completes her set. Watch the velvet rope, not the score: Odd quietly moves it while everybody is still standing there. The room also has a silent failed date and a table that takes home a trophy.
+
+The other two feeds disagree about where the truth lives:
+
+- [**VillaFansubs**](k-drama.md) puts what a contestant says in white and the subtitle editor's wildly confident romantic inference in apricot. A pillow with two dents becomes evidence of an affair. Both dents belong to Rue; the foam just hadn't recovered yet. At its press conference, the pillow bows under pressure and slowly straightens to reveal its management contract. For a real nuclear change, try the photocard: a tritium neutron undergoes beta decay while Letty is signing *only proton*. Rue wants the misprint more than she wants a refund.
+- [**Слышно под переводом / You Can Hear It Under the Dub**](dub-booth.md) is for collectors who keep two copies of the same VHS for the different voice tracks. One person dubs everyone; press the tape label and the original room sound comes up. That standing ovation Rue recorded? It's hook-and-loop tape ripping as she peels the award for **modesty** off Letty's jacket. The wild card is a commemorative death mask that turns out to be a foil impression of the very-much-alive Rue's backside.
+
+Treat the different resident roles and even house isotopes as separate casting choices by feed. A formal crossover can recognize Rue by the credit she steals, even when her outfit, voice, medium and neutron/proton role don't match.
+
 ## How a bit grows legs
 
 | Scale | What carries over | Example with room 214 |
