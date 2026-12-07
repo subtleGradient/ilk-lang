@@ -29,11 +29,10 @@ Done when the validation, prereg, run and score are committed in order, with a v
 
 ## Status
 
-- [Exposed-core replay](../nuclear/theory/results/alpha-shape-gen-replay.md): the first
-  eight starts on each of ¹⁶O and ²⁰Ne all give checked energies below their
-  tournament winners: 0.157 MeV below the continuously rescaled regular
-  tetrahedron and 3.948 MeV below the stretched pin on the audit's scale mesh.
-  Shape, scale, orientation and timing receipts are linked there. The other
-  seven exposed cores are not yet validated.
+- [Exposed-core replay](../nuclear/theory/results/alpha-shape-gen-replay.md):
+  all eight starts on each of ¹⁶O, ²⁰Ne and ²⁴Mg give checked energies below
+  their tournament winners: 0.157 MeV below the continuously rescaled regular
+  tetrahedron; 3.948 and 13.335 MeV below the stretched pin and bitetrahedron
+  on the audit's scale mesh. The other six exposed cores are not yet validated.
 - The forecast remains closed. No target geometry, energy, comparator or
   measurement has been evaluated. No lockbox was opened.

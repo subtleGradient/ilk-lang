@@ -73,6 +73,16 @@ below** the best entry of the audit's scale mesh, the stretched pin at
 This comparison is against the published audit mesh; the continuous-scale
 control above applies to ¹⁶O only. Cake, two C threads, 538.6 s / 102.9 MiB.
 
+## ²⁴Mg replay
+
+[All eight starts](alpha-shape-gen-magnesium-restarts.jsonl) give checked
+energies between −200.64609 and −200.64524 MeV. The lowest (restart 5,
+fit order 20, checked at 28) has \(r_\mathrm{ch}=2.98138\) fm. It is
+**13.33521 MeV below** the audit mesh winner, the bitetrahedron
+(−187.31087 MeV). No accepted shape matches that geometry. Two restarts
+needed order 28 fits followed by order 40 checks; both reached the same
+energy within 0.001 MeV. Tosh, two C threads, 4,948.3 s / 130.5 MiB.
+
 ## Cost on the nine exposed cores
 
 [Python timing fixture](alpha-shape-gen-pilot.jsonl): at Euler order 6, one
