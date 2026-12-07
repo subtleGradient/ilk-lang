@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1480" height="980" viewBox="0 0 1480 980" role="img" aria-labelledby="title desc">
+  <title id="title">Laundry Club — The Borrowed Bomber</title>
+  <desc id="desc">A scarlet chenille varsity L points an accusing finger at a smug grey sock taking a locker-room selfie in her green bomber. Three little gold stitches and a crooked fourth identify the stolen jacket. The wardrobe sheet includes iron-on patch samples and a magnified repair.</desc>
+  <defs>
+    <linearGradient id="felt" x2=".8" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ff684b"/><stop offset=".48" stop-color="#dd383a"/><stop offset="1" stop-color="#a72c40"/></linearGradient>
+    <linearGradient id="wool" x2=".9" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#e3dfd1"/><stop offset=".58" stop-color="#b9bcb1"/><stop offset="1" stop-color="#828a84"/></linearGradient>
+    <linearGradient id="satin" x2=".94" y2=".78" gradientUnits="objectBoundingBox"><stop stop-color="#94ae98"/><stop offset=".42" stop-color="#4d8076"/><stop offset=".65" stop-color="#619084"/><stop offset="1" stop-color="#345d59"/></linearGradient>
+    <linearGradient id="locker" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#aebfb0"/><stop offset="1" stop-color="#708f84"/></linearGradient>
+    <pattern id="chenille" width="13" height="11" patternUnits="userSpaceOnUse">
+      <path d="M1 5q-1-4 2-4q3 0 2 3m2 5q-1-4 2-4q3 0 2 3" fill="none" stroke="#ffe5af" opacity=".32" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M3 5q2 2 3-1m3 6q2 1 3-1" fill="none" stroke="#5f2134" opacity=".45" stroke-width="1.4"/>
+    </pattern>
+    <pattern id="knit" width="9" height="10" patternUnits="userSpaceOnUse">
+      <path d="m1 0 3 4 3-4m-6 5 3 4 3-4" fill="none" stroke="#495852" stroke-width="1.25" opacity=".24"/>
+      <path d="m5 4 2-3m-2 8 2-3" stroke="#fff8df" opacity=".52" stroke-width="1.3"/>
+    </pattern>
+    <pattern id="weave" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+      <path d="M0 0v5" stroke="#fff1cd" opacity=".2" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1" fill="#192e30" opacity=".19"/>
+    </pattern>
+    <path id="L" d="M-105-125Q-109-139-91-142L20-150Q34-150 35-137L39-109Q40-99 26-96L18-94 23 15 62 11 63-16Q64-27 76-26L109-25Q121-25 122-10L126 68Q126 83 110 85L-83 99Q-100 100-101 83L-103 58Q-105 44-91 41L-82 39-91-92Q-107-90-107-103Z"/>
+    <g id="letter">
+      <use xlink:href="#L" transform="translate(0 7)" fill="#663237" stroke="#332b2f" stroke-width="22" stroke-linejoin="round"/>
+      <use xlink:href="#L" fill="url(#felt)" stroke="#f9dca6" stroke-width="17" stroke-linejoin="round"/>
+      <use xlink:href="#L" fill="url(#chenille)" stroke="#ba8868" stroke-width="7" stroke-dasharray="1 5" stroke-linecap="round"/>
+      <use xlink:href="#L" fill="none" stroke="#942c3b" stroke-width="3.5"/>
+      <!-- The eyelids pitch toward the repair; both pupils look to her right. -->
+      <g stroke="#362831" stroke-linejoin="round">
+        <path d="M-98-55Q-78-56-51-38Q-56-18-75-22Q-91-25-98-55ZM-43-40Q-27-54-6-59Q-7-37-22-29Q-34-24-43-40Z" fill="#fff1cf" stroke-width="4"/>
+        <path d="M-63-46q7 0 11 7q-1 13-9 12q-9-4-2-19Zm44-8 11-4q0 13-9 18q-8-2-2-14Z" fill="#362831" stroke-width="2"/>
+        <path d="M-100-58q20 1 49 20m8-2q18-16 37-19m-89 1-10-11m16 12-8-15m17 18-4-13m68 12 7-12m0 9 10-10" fill="none" stroke-width="4.8" stroke-linecap="round"/>
+        <path d="M-95-78q22-2 40 17m20-2q8-13 27-14" fill="none" stroke-width="7" stroke-linecap="round"/>
+        <path d="M-74 3q16 5 24 0q11-6 21-3q-19 19-45 3Z" fill="#6c2939" stroke-width="2.5"/>
+        <path d="M-64 4q12 0 18-3" fill="none" stroke="#f6ab91" stroke-width="2"/>
+      </g>
+      <path d="m-90-10 6-4m-1 8 7-5m60-5 6-4" stroke="#8f293a" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+    <path id="sockshape" d="M-62-115Q-68-138-40-143L19-145Q45-145 46-118L54-9Q52 9 75 19Q99 33 89 62Q84 78 58 80L-23 91Q-50 97-74 87Q-101 77-97 56Q-95 35-66 23L-46 12Q-34 4-42-18Z"/>
+    <clipPath id="sockclip"><use xlink:href="#sockshape"/></clipPath>
+    <g id="sock">
+      <use xlink:href="#sockshape" fill="url(#wool)" stroke="#303c39" stroke-width="5"/>
+      <g clip-path="url(#sockclip)">
+        <path d="M47 11Q64 16 91 14L110 87 30 90Q14 55 47 11Z" fill="#7d857f"/>
+        <path d="M38 25q30 7 61-3M30 40q34 9 72-3M27 56q39 10 72-4" fill="none" stroke="#343f41" stroke-width="6.5"/>
+        <path d="M-95 37q32 7 42 57l-69 8Z" fill="#92998e"/>
+        <use xlink:href="#sockshape" fill="url(#knit)"/>
+        <path d="M-91 37q27 9 37 52" fill="none" stroke="#5f6861" stroke-width="2" stroke-dasharray="3 3"/>
+      </g>
+      <path d="M-71-130q-3-14 13-18q45-13 93-11q13 1 15 13l5 24q2 9-9 12q-44-2-103 15q-12 4-13-9Z" fill="#adb1a6" stroke="#343e3b" stroke-width="4"/>
+      <path d="m-63-133 5 31m5-35 5 32m5-35 5 32m6-35 5 31m5-34 5 32m6-35 4 33m6-35 5 32m5-33 5 32m5-33 5 32m6-30 4 30" fill="none" stroke="#6e7770" stroke-width="3" stroke-linecap="round"/>
+      <path d="M-64-137q42-16 98-15" fill="none" stroke="#efead8" stroke-width="3"/>
+      <g stroke="#303735" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-44-70q13-12 35-6q-3 16-17 18q-11 1-18-12Zm46-8q13-12 31-9q-2 15-13 18q-12 3-18-9Z" fill="#fef1d7" stroke-width="3"/>
+        <path d="M-19-78q7-2 10 0q-2 13-9 14q-7-2-1-14Zm42-9 10-1q-1 11-9 14q-6-1-1-13Z" fill="#303735" stroke-width="1"/>
+        <path d="M-49-81q10-12 26-12m28-2q8-8 21-6" fill="none" stroke-width="5"/>
+        <path d="M-25-42q26 13 59-11q-9 26-34 27q-18 1-25-16Z" fill="#4c3939" stroke-width="3"/>
+        <path d="M-21-41q25 10 50-8q-8 11-21 15q-16 4-29-7Z" stroke="none" fill="#f1d9b5"/>
+        <path d="m-33-43 7-5m55-8 7 3" fill="none" stroke-width="2.2"/>
+      </g>
+    </g>
+    <g id="repair" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m0 2 42 4" stroke="#3b514b" stroke-width="3"/>
+      <path d="m2 7 3-10m7 11 3-10m7 11 3-10m8 10 1-8 9 9" stroke="#fbd17c" stroke-width="4"/>
+    </g>
+    <g id="lockerdoor">
+      <rect width="144" height="433" rx="5" fill="url(#locker)" stroke="#49695f" stroke-width="3"/>
+      <path d="M5 424V6h134" fill="none" stroke="#e0debc" stroke-width="3" opacity=".7"/>
+      <g fill="#526e65"><rect x="44" y="40" width="58" height="5" rx="2"/><rect x="44" y="51" width="58" height="5" rx="2"/><rect x="44" y="62" width="58" height="5" rx="2"/></g>
+      <rect x="121" y="191" width="11" height="42" rx="5" fill="#526e65"/>
+      <path d="M122 198v23" stroke="#d4d2b0" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <clipPath id="stage"><rect x="32" y="151" width="957" height="615" rx="7"/></clipPath>
+  </defs>
+  <style>
+    .mono{font-family:'DejaVu Sans Mono',monospace;font-weight:700;letter-spacing:1.6px}
+    .body{font-family:'DejaVu Sans',sans-serif}
+    .serif{font-family:'Liberation Serif',Georgia,serif;font-weight:700}
+  </style>
+  <rect width="1480" height="980" fill="#f4ecd8"/>
+  <g fill="#263a37">
+    <text x="34" y="35" class="mono" font-size="15">PARTICLE VILLA  /  RESIDENT WARDROBE</text>
+    <text x="32" y="124" class="serif" font-style="italic" font-size="99" letter-spacing="-5">Laundry Club</text>
+    <path d="M638 59v67" stroke="#a7a58e"/>
+    <text x="665" y="83" class="mono" font-size="13" fill="#975447">INCIDENT   /   03</text>
+    <text x="663" y="119" class="serif" font-size="37">The borrowed bomber</text>
+    <text x="1448" y="35" text-anchor="end" class="mono" font-size="15">TEXTILE DEPT.   /   LOOK SHEET 03</text>
+    <g transform="translate(1322 90)"><circle r="13" fill="#db4443"/><circle cx="34" r="13" fill="#b0b4a9"/><circle cx="68" r="13" fill="#628a7e"/><circle cx="102" r="13" fill="#efc576"/></g>
+  </g>
+  <!-- Hero still: the flash catches his sleeve just as she clocks the repair. -->
+  <g clip-path="url(#stage)">
+    <rect x="32" y="151" width="957" height="615" fill="#6a867c"/>
+    <g transform="translate(16 169)"><use xlink:href="#lockerdoor"/><use x="148" xlink:href="#lockerdoor"/><use x="296" xlink:href="#lockerdoor"/><use x="444" xlink:href="#lockerdoor"/><use x="592" xlink:href="#lockerdoor"/><use x="740" xlink:href="#lockerdoor"/><use x="888" xlink:href="#lockerdoor"/></g>
+    <path d="M32 151h308L74 606H32Zm394 0h61L224 606h-61Z" fill="#fff2ba" opacity=".13"/>
+    <path d="M32 614h957v152H32Z" fill="#bcc2aa"/><path d="M32 614h957v152H32Z" fill="url(#dots)"/>
+    <path d="M32 678h957m-780-64-76 152m259-152-29 152m220-152 19 152m168-152 81 152" fill="none" stroke="#91a293" stroke-width="2"/>
+    <path d="M32 574 989 543v20l-957 34Z" fill="#c98a62" stroke="#584c43" stroke-width="3"/>
+    <path d="m32 598 957-34v14L32 614Z" fill="#725848"/><path d="m95 612 8-1-2 38-12 1Zm808-29 10-1 6 32-10 1Z" fill="#58645c"/>
+    <ellipse cx="332" cy="651" rx="147" ry="10" fill="#53695f" opacity=".28"/>
+    <ellipse cx="696" cy="674" rx="142" ry="11" fill="#53695f" opacity=".28"/>
+    <g transform="translate(320 454) rotate(-6)">
+      <!-- Elbow on hip, right index extended. -->
+      <path d="M-83-33Q-134-38-150 12q-5 18 11 27l46 20 14-18-44-23q10-23 44-24Z" fill="#a7303c" stroke="#442d31" stroke-width="5"/>
+      <path d="M-92 46q6-10 13-9l19 6q9 6 1 10l-12-2q22 11 10 15q-21 6-37-7Z" fill="#ffe1b2" stroke="#493232" stroke-width="4"/>
+      <path d="M20-66Q59-62 75-44l36 12 60-18 6 17-64 24q-9 3-18 0L52-26Q35-38 17-37Z" fill="#c54043" stroke="#492c32" stroke-width="5"/>
+      <path d="M157-48q8-14 18-13l15 1 29-10q8-2 11 3q2 5-6 9l-27 13 11-1q8 3 1 9l-9 4q1 7-9 10q-14 4-32-7Z" fill="#ffe2b2" stroke="#493232" stroke-width="4.5"/>
+      <path d="m192-42 12-4m-13 11 11-4" fill="none" stroke="#a27562" stroke-width="2.5"/>
+      <g fill="#be3940" stroke="#442d31" stroke-width="5">
+        <path d="M-56 84q-1 47-17 76l14 17 22-6-11-16q23-33 28-66Z"/>
+        <path d="M45 79q-1 43 20 64l-5 30 21-2 11-37q-22-25-18-56Z"/>
+      </g>
+      <g fill="#793347" stroke="#382e34" stroke-width="5">
+        <path d="m-74 157 27 6q3 17 1 25l-17 3-5-9q-23 14-48 9q-12-6 1-14l29-10Z"/>
+        <path d="m59 162 28-4q4 9 19 13l19 3q14 4 9 13q-8 8-46 4l-29-2Z"/>
+      </g>
+      <path d="m-108 184 31-8m168 5 25 1" fill="none" stroke="#d68a82" stroke-width="3" stroke-linecap="round"/>
+      <g transform="scale(1.22)"><use xlink:href="#letter"/></g>
+    </g>
+    <g transform="translate(687 493)">
+      <!-- Wool body continues through an oversized jacket; its exposed foot is the base. -->
+      <g transform="translate(0 22) scale(1.62 1.73)"><use xlink:href="#sock"/></g>
+      <path d="M-64-17Q-105-21-131 17l-26 41q-7 18 10 31l25 11q15 4 23-9l35-36Z" fill="#ded5b9" stroke="#35473f" stroke-width="5"/>
+      <path d="m-144 66 31 17-8 17q-7 13-19 8l-17-7q-12-5-7-14Z" fill="#446d63" stroke="#35473f" stroke-width="4"/>
+      <path d="M-150 101q-1 13 8 15q7 4 10-2q13 1 13-9l-5-11Z" fill="#aeb3a7" stroke="#3a4842" stroke-width="4"/>
+      <!-- Raised selfie arm and phone. -->
+      <path d="M38-25Q62-39 85-24l31 6 25-51 29 11q-7 49-28 77q-13 18-36 14L54 20Z" fill="#e2d6b9" stroke="#35473f" stroke-width="5"/>
+      <path d="m136-63 7-20 32 10-4 23Z" fill="#456f63" stroke="#35473f" stroke-width="4"/>
+      <path d="m143-71 28 8m-323 147 32 14" fill="none" stroke="#e9cf9d" stroke-width="4"/>
+      <g transform="translate(155 -105) rotate(13)">
+        <path d="M-12 27q-10-13-7-27q2-8 7-3l5 11 16-9q13 2 9 14l-7 15Z" fill="#bdc0b3" stroke="#34443f" stroke-width="4"/>
+        <rect x="-5" y="-45" width="40" height="66" rx="7" fill="#293d3a" stroke="#1d3330" stroke-width="4"/>
+        <rect x="-1" y="-41" width="32" height="56" rx="5" fill="#cb735a"/>
+        <rect x="2" y="-37" width="11" height="19" rx="4" fill="#563f3a"/><g fill="#afc1ae"><circle cx="7.5" cy="-32" r="3"/><circle cx="7.5" cy="-24" r="3"/></g>
+        <path d="m21 0 6-2q6-1 7 4q1 3-5 6l-10 3" fill="#b5bbad" stroke="#34443f" stroke-width="3"/>
+      </g>
+      <path d="m184-158 6-12m3 20 12-5" stroke="#ffefb8" stroke-width="4" stroke-linecap="round"/>
+      <path d="M-61-23q28 22 66 15l32-21q23-3 39 18l10 75q4 28-13 38q-61 23-142 16q-24-3-24-23l5-84q1-22 27-34Z" fill="url(#satin)" stroke="#32483f" stroke-width="5"/>
+      <path d="M-61-23q28 22 66 15l32-21q23-3 39 18l10 75q4 28-13 38q-61 23-142 16q-24-3-24-23l5-84q1-22 27-34Z" fill="url(#weave)"/>
+      <path d="M-58-24q24 19 57 15l12 10-14 13q-40-2-66-26Zm72 21 23-28 14 4q-6 21-31 37Z" fill="#385e55" stroke="#33483e" stroke-width="3"/>
+      <path d="m-57-15 47 20m31-3 19-23" fill="none" stroke="#f1d6a1" stroke-width="3"/>
+      <path d="M5 9q-5 52 11 105" fill="none" stroke="#314e47" stroke-width="5"/>
+      <g fill="#f0d6a6" stroke="#3b524a" stroke-width="1.5"><circle cx="11" cy="29" r="3.5"/><circle cx="12" cy="57" r="3.5"/><circle cx="16" cy="86" r="3.5"/></g>
+      <path d="M-92 99q65 13 172-17l-2 20q-76 26-164 18Z" fill="#3c645b" stroke="#32483f" stroke-width="4"/>
+      <path d="M-86 109q78 11 162-17" fill="none" stroke="#ecd5a2" stroke-width="4"/>
+      <path d="m-71 65 28 18m78-6 29-29" stroke="#355b53" stroke-width="8" stroke-linecap="round"/>
+      <use xlink:href="#repair" transform="translate(-125 23) rotate(-7) scale(.96)"/>
+    </g>
+    <g transform="translate(58 177)"><rect width="239" height="30" rx="15" fill="#2d433c"/><circle cx="16" cy="15" r="4" fill="#f7ad80"/><text x="31" y="20" class="mono" font-size="13" fill="#fff0cc">AFTER PRACTICE  /  18:07</text></g>
+    <g transform="translate(553 176) rotate(-1)">
+      <path d="M17 0h270q18 0 18 17v24q0 16-17 16H160l-18 22 1-22H17Q0 57 0 40V18Q0 0 17 0Z" fill="#fff2d6" stroke="#35483e" stroke-width="3"/>
+      <text x="151" y="37" class="serif" text-anchor="middle" font-size="28" font-style="italic" fill="#343e34">“Vintage. One of one.”</text>
+    </g>
+    <g fill="#2c4039" class="mono" font-size="13"><text x="64" y="739">01   /   THE OWNER</text><text x="959" y="739" text-anchor="end">02   /   THE BORROWER</text></g>
+  </g>
+  <!-- Physical iron-on samples pinned to a dark display mat. -->
+  <g transform="translate(1011 151)">
+    <rect width="437" height="363" rx="7" fill="#2c4540"/>
+    <rect x="10" y="10" width="417" height="343" rx="4" fill="none" stroke="#72877a" stroke-dasharray="3 6"/>
+    <text x="24" y="40" class="mono" font-size="14" fill="#f5d39e">A   /   IRON-ON PAIR</text>
+    <text x="23" y="83" class="serif" font-size="37" fill="#fff1ce">The campus singles</text>
+    <g transform="translate(122 213) rotate(-12) scale(.7)">
+      <use xlink:href="#L" transform="translate(1 10)" stroke="#192e2a" stroke-width="25"/><use xlink:href="#letter"/>
+    </g>
+    <g transform="translate(315 224) rotate(13) scale(.74)">
+      <use xlink:href="#sockshape" transform="translate(1 8)" stroke="#182e29" stroke-width="25" stroke-linejoin="round"/>
+      <use xlink:href="#sockshape" stroke="#f3d9a6" stroke-width="17"/>
+      <use xlink:href="#sockshape" fill="none" stroke="#ad8c6a" stroke-width="10" stroke-dasharray="2 4"/>
+      <use xlink:href="#sock"/>
+    </g>
+    <g class="mono" font-size="13" text-anchor="middle" fill="#f3ddba"><text x="123" y="324">01  /  LETTY</text><text x="316" y="324">02  /  ODD</text></g>
+  </g>
+  <g transform="translate(1011 527)">
+    <rect width="437" height="239" rx="7" fill="#ead8b8"/>
+    <text x="22" y="34" class="mono" font-size="13" fill="#704a3d">B   /   SLEEVE DETAIL  ·  ENLARGED</text>
+    <rect x="22" y="52" width="393" height="92" rx="4" fill="#66867a"/>
+    <rect x="22" y="52" width="393" height="92" rx="4" fill="url(#weave)"/>
+    <path d="M22 99q97-25 177-4t216 5" fill="none" stroke="#49695d" stroke-width="2.5" stroke-dasharray="5 4"/>
+    <use xlink:href="#repair" transform="translate(125 93) scale(4.2 3.2)"/>
+    <text x="22" y="181" class="serif" font-size="28" fill="#2c4039">Three straight. One crooked.</text>
+    <text x="23" y="211" class="body" font-size="16" fill="#45584d">Her left-sleeve repair, live on his feed.</text>
+  </g>
+  <g transform="translate(32 786)">
+    <path d="M0 0h1416" stroke="#788a7b" stroke-width="2"/>
+    <g fill="#293e36"><text x="1" y="37" class="mono" font-size="14" fill="#984638">RESIDENT 01    /    FELT LETTER</text>
+      <text x="0" y="82" class="serif" font-size="43">Letty</text><text x="0" y="116" class="body" font-size="19">Keeps receipts. Makes her own repairs.</text>
+      <text x="493" y="37" class="mono" font-size="14" fill="#625e53">RESIDENT 02    /    LOST SOCK</text>
+      <text x="492" y="82" class="serif" font-size="43">Odd</text><text x="492" y="116" class="body" font-size="19">Calls it thrifting. Never leaves campus.</text>
+      <text x="980" y="37" class="mono" font-size="14" fill="#416558">SOFT GOODS    /    SHARED WARDROBE</text>
+      <text x="979" y="82" class="serif" font-size="38">One jacket fits both.</text>
+      <text x="980" y="116" class="body" font-size="18">Reversible satin. The repair stays visible.</text>
+    </g>
+    <path d="M465 22v104m488-104v104M0 144h1416" stroke="#b8b5a0"/>
+    <text x="0" y="171" class="mono" font-size="12" fill="#53675c">LAUNDRY CLUB   /   CAMPUS LOST PROPERTY</text>
+    <text x="1416" y="171" class="mono" text-anchor="end" font-size="12" fill="#53675c">COSTUME CONTINUITY   •   LC—03</text>
+  </g>
+</svg>
