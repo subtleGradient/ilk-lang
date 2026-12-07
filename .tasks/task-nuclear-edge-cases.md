@@ -1,7 +1,7 @@
 ---
 id: task-nuclear-edge-cases
 level: low
-status: in-progress
+status: pending
 blocked_by: []
 ---
 
@@ -19,9 +19,9 @@ the point), then post and record the issue link in the README index.
    - The A=3 moments come out exactly at the free nucleon values, with D-state 0%.
    - The ⁴He form-factor zero is at 22.65 vs about 10 fm⁻².
    - The correlator questions are in the [corr-states audit](../nuclear/theory/results/corr-states-audit.md).
-2. **¹⁴C GT hindrance:** B_GT is 4.05 against 1.17 × 10⁶ times smaller measured, and the decay
-   comes out at 1.8 d against 5,700 y. Do the #106 three- and four-body spectator terms act inside
-   these states?
+2. **¹⁴C GT hindrance:** B_GT is 4.05, or 1.17 × 10⁶ times the strength inferred from measured
+   log ft. The decay comes out at 1.83 d against 5,700 y. Do the #106 three- and four-body
+   spectator terms act inside these states? See the [¹⁴C GT result](../nuclear/theory/results/c14-gt.md).
 3. **M04 `03af72a` Hoyle and ¹³C:**
    - Hoyle 2.80 MeV below the model's own 3α threshold
    - ¹³C neutron-unbound (S_n = −1.474 MeV)
@@ -40,11 +40,25 @@ the point), then post and record the issue link in the README index.
    intended?
 7. **A=7:** ⁷Li line 454.65 keV printed vs 474.1 in the NG text; mirror shift 24 vs 48.5 keV
    (already asked on #110; comment there only if there is something new).
-8. **Free α-shape minima below the hand-picked shapes:** ²⁰Ne −165.76 vs −161.72 MeV (more
-   overbinding). Fold this into the existing #105 shape-list question as a comment.
+8. **Free α-shape minima below the hand-picked shapes:** ²⁰Ne −165.762 vs −161.815 MeV in
+   E_LOCV4 (more overbinding). The original −161.72 MeV reference is the E_C3 column.
+   Fold this into the existing #105 shape-list question as a comment; see the
+   [free-shape replay](../nuclear/theory/results/alpha-shape-gen-replay.md).
 
 **Pace:** post at most four new issues per day; queue the rest in the README index as "drafted",
 for the next day. Lead each with what held up.
 
 Done for this batch when every item is posted (or folded into an existing issue) and indexed.
 Leave the task pending afterwards as the standing queue.
+
+## Evidence
+
+- First batch complete on 2026-12-07: eight entries with receipts in the
+  [edge-case index](../nuclear/edge-cases/README.md). Two new issues (#113, #114), four
+  comments (#105, #107, #108, #111), and two findings already covered (#105, #110).
+- Used `gh issue view N -R lilalittle/asymmetric-tensor --json title,comments` for #103–#112
+  and checked their issue bodies. Published with `gh issue create` and `gh issue comment`
+  from the drafts in `978899b`.
+- Checked the Markdown links and replayed the committed A=3 moments and odd-spins scorers
+  locally. The posts cite the original run hosts and settings through their results links;
+  no new physics calculations were needed.

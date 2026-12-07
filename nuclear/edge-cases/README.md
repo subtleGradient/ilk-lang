@@ -29,11 +29,11 @@ The tone is curious and concise. Lead with what held up; gaps are milestones, no
 
 | File | Issue | Status |
 |---|---|---|
-| [LOCV correlated states](locv-correlated-states.md) | [#111](https://github.com/lilalittle/asymmetric-tensor/issues/111) | drafted |
-| [¹⁴C GT hindrance](c14-gt-hindrance.md) | — | drafted |
+| [LOCV correlated states](locv-correlated-states.md) | [#111 comment](https://github.com/lilalittle/asymmetric-tensor/issues/111#issuecomment-7491709481) | commented 2026-12-07 |
+| [¹⁴C GT hindrance](c14-gt-hindrance.md) | [#113](https://github.com/lilalittle/asymmetric-tensor/issues/113) | posted 2026-12-07 |
 | [M04 Hoyle and ¹³C thresholds](m04-thresholds.md) | [#105 audit comment](https://github.com/lilalittle/asymmetric-tensor/issues/105#issuecomment-7488724074) | already reported |
-| [Single-particle spectrum](single-particle-spectrum.md) | [#108](https://github.com/lilalittle/asymmetric-tensor/issues/108) | drafted |
-| [Tritium β Σ](tritium-beta-sigma.md) | — | drafted |
-| [Odd-parent α hindrance](alpha-odd-hindrance.md) | [#107](https://github.com/lilalittle/asymmetric-tensor/issues/107) | drafted |
+| [Single-particle spectrum](single-particle-spectrum.md) | [#108 comment](https://github.com/lilalittle/asymmetric-tensor/issues/108#issuecomment-7491709425) | commented 2026-12-07 |
+| [Tritium β Σ](tritium-beta-sigma.md) | [#114](https://github.com/lilalittle/asymmetric-tensor/issues/114) | posted 2026-12-07 |
+| [Odd-parent α hindrance](alpha-odd-hindrance.md) | [#107 comment](https://github.com/lilalittle/asymmetric-tensor/issues/107#issuecomment-7491709357) | commented 2026-12-07 |
 | [A=7 mirror lines](a7-mirror-lines.md) | [#110 replay comment](https://github.com/lilalittle/asymmetric-tensor/issues/110#issuecomment-7478254392) | already asked |
-| [Free α shapes](free-alpha-shapes.md) | [#105](https://github.com/lilalittle/asymmetric-tensor/issues/105) | drafted |
+| [Free α shapes](free-alpha-shapes.md) | [#105 comment](https://github.com/lilalittle/asymmetric-tensor/issues/105#issuecomment-7491709415) | commented 2026-12-07 |
