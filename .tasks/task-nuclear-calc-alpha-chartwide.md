@@ -1,7 +1,7 @@
 ---
 id: task-nuclear-calc-alpha-chartwide
 level: low
-status: in-progress
+status: done
 blocked_by: []
 ---
 
@@ -23,3 +23,21 @@ exposed. Its inputs are Q, Z and A plus constants typed into the code (see the
 2. Run, then score, in separate commits. Run on cake if it takes more than a minute.
 
 Done when prereg, run and score are committed in order, with a verdict.
+
+## Evidence
+
+- Preregistration `c9ce0e2`: [frozen protocol](../nuclear/theory/results/alpha-chartwide-prereg.md).
+- Forecast `95e3f69`: [raw predictions](../nuclear/theory/results/alpha-chartwide-run.csv)
+  and [run receipt](../nuclear/theory/results/alpha-chartwide-run.json). The
+  [prediction driver](../nuclear/theory/machines/alpha_chartwide_run.py) ran
+  via `tools/ilk-remote cake --lane alpha-wide` with one BLAS thread:
+  25.94 s wall, 147.05 MiB peak RSS; five exposed half-lives matched upstream
+  print precision. Lane removed after fetching the results.
+- Score (commit carrying this update): `python3 -B nuclear/theory/machines/alpha_chartwide_score.py`
+  on gold; byte-identical repeat at 0.22 s wall and 25.31 MiB peak RSS.
+  [Results and verdict](../nuclear/theory/results/alpha-chartwide.md) and
+  [score JSON](../nuclear/theory/results/alpha-chartwide-score.json).
+  **PASS:** even–even RMS 0.676 dex (M05), 2.164 (Viola–Seaborg), 0.750
+  (Royer), `n = 184`; 622 of 637 forecasts scored across all subsets.
+  The score overlaps 105 lockbox cards, logged in the
+  [lockbox opening list](../nuclear/gap-loop/README.md#lockbox-openings).

@@ -51,6 +51,7 @@ It guards only future tuning.
 ### Lockbox openings
 
 1. 2026-12-07, [odd-spins forecast](../theory/results/odd-spins-prereg.md) (prereg `26d4228`, score `2ed5025`): ⁵⁵Ni and ⁵⁶Ni measured S_n/S_p entered a **preregistered forecast score** of M05 Stage 3A. This was scoring a frozen model, not choosing a fix. Nothing from it may motivate a gap-loop fix. The replay also touched exposed upstream cards (³⁹Ca and ⁴⁰Ca holdout, ⁴¹Sc lockbox).
+2. 2026-12-07, [chart-wide α forecast](../theory/results/alpha-chartwide.md) (prereg `c9ce0e2`, run `95e3f69`): 108 lockbox cards entered the frozen M05 Stage 4A forecast with evaluated Qα inputs, and 105 had numeric evaluated α partial half-lives entering the score. [Score and overlapping IDs](../theory/results/alpha-chartwide-score.json); no fixes were chosen.
 
 ## Prerequisite
 
