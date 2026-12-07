@@ -14,7 +14,9 @@ element affiliation. Whole atoms aren't cast members.
 Use the [asymmetric metric tensor research](../repos/asymmetric-tensor/) and
 continuum mechanics as the show's physical premise. When a resident acts,
 let the audience see how the surrounding material moves or deforms. Use
-bosons only if a story actually needs them; leave string theory out.
+bosons only if a story actually needs them. Give string theory a recurring,
+sympathetic advocate and room for a universe with its own fictional rules.
+The continuum club has a point of view too. See [the rival model clubs](../log/2026/12/2026-12-07-1125-particle-villa-gag-derby/model-clubs.md).
 Writers' secret: one resident has been three bosons in a trench coat since
 episode one. Leave the choice of resident open until casting. Plant a tiny
 tell: in group photos their face always smiles a beat before their hand waves.
