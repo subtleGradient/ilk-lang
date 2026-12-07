@@ -8,6 +8,8 @@ Source: [Particle Villa](../../../../.tasks/task-particle-villa.md). This is a f
 
 The [six waiting challengers](challengers.md) cover a silent bedside short, basement sumo, municipal-access TV, a salt-district parade, probate farce and a live-radio stunt. They do not need six decisions today.
 
+**Reuse pass:** Tom asked for the two existing winners, the original 10/100 board (A) and floor still (C), head-to-head. Run S1 as soon as Q1 and Q2 finish. Use the exact existing pictures, couch/floor first and card second. Choosing priority does not discard either image or commission. Hold other pairs backstage until Tom casts this vote. While he is away, spend the two already queued generations on Q3/Q4 only; stock further concepts in text without extra image calls.
+
 **Q1 taste receipt — A advances; B back burner.** Tom could follow the signature, changed expression and **10 → 100** without knowing their cause. He wanted more information about *that card*. In B he understood the oppositely charged pets; the waffle, two strangers and grid gave him no relationship he cared to pursue. This is evidence about these cuts, not a vote against anime or for any particular explanation of A.
 
 **Next audition rule:** show an opening image or an unresolved beat per candidate, then stop. Keep the full board and answer backstage unless Tom asks. Listen for the question he spontaneously asks, not the one the pitch tells him to ask. “I want to know why she did that” and “I can't tell what any of this means” are different outcomes. No curiosity-fixing recap after a vote.

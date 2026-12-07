@@ -7,8 +7,8 @@ from pathlib import Path
 
 VOTES = Path(__file__).with_name("votes.tsv")
 BRACKET = [
-    ("Q1", "A", "B"), ("Q2", "C", "D"), ("Q3", "E", "F"), ("Q4", "G", "H"),
-    ("S1", "+Q1", "+Q2"), ("S2", "+Q3", "+Q4"),
+    ("Q1", "A", "B"), ("Q2", "C", "D"), ("S1", "+Q1", "+Q2"),
+    ("Q3", "E", "F"), ("Q4", "G", "H"), ("S2", "+Q3", "+Q4"),
     ("FINAL", "+S1", "+S2"), ("THIRD", "-S1", "-S2"),
 ]
 
