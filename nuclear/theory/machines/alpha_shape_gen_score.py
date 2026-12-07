@@ -30,11 +30,12 @@ def committed_forecast(prereg, run):
         raise ValueError("the preregistration must precede the forecast")
     git("merge-base", "--is-ancestor", pre, forecast)
     git("cat-file", "-e", f"{pre}:nuclear/theory/results/alpha-shape-gen-prereg.md")
+    panel = json.loads(git("show", f"{pre}:nuclear/theory/results/alpha-shape-gen-panel.json"))["counts"]
     path = "nuclear/theory/results/alpha-shape-gen-forecast.json"
     if subprocess.run(["git", "cat-file", "-e", f"{pre}:{path}"], cwd=BASE,
                       stderr=subprocess.DEVNULL).returncode == 0:
         raise ValueError("forecast already existed at preregistration")
-    return json.loads(git("show", f"{forecast}:{path}"))
+    return json.loads(git("show", f"{forecast}:{path}")), panel
 
 
 def read_cards(path, ids, label):
@@ -51,12 +52,21 @@ def read_cards(path, ids, label):
     return found
 
 
-def score(forecast, open_lockbox):
+def score(forecast, panel, open_lockbox):
     cores = forecast["cores"]
-    if [r["count"] for r in cores] != [11, 12, 15, 16, 17]:
+    if (forecast.get("rule_commit") != "5a8abb3" or not panel or
+            panel != sorted(set(panel)) or not set(panel) <= {11, 12, 15, 16, 17} or
+            [r["count"] for r in cores] != panel):
         raise ValueError("incomplete or different forecast panel")
+    if any(c["status"] not in ("restart-confirmed", "unresolved") for c in cores):
+        raise ValueError("forecast has unfinished searches")
     admitted = {f"nuc-{2*c['count']}-{2*c['count']}": c for c in cores
-                if c["accepted_starts"] == 8 and len(c["agreeing"]) >= 2}
+                if c["status"] == "restart-confirmed"}
+    unresolved = [dict(count=c["count"], status="unresolved", reason=c["reason"])
+                  for c in cores if c["status"] == "unresolved"]
+    if not admitted:
+        return dict(opened=[], admitted=[], unresolved=unresolved, rows=[], summary={},
+                    full_panel_coverage=False)
     lock = lockbox()
     opened = sorted(admitted.keys() & lock)
     if opened and not open_lockbox:
@@ -94,7 +104,8 @@ def score(forecast, open_lockbox):
         rms = {key: math.sqrt(sum(r["residuals"][key]**2 for r in matched) / len(matched))
                for key in ("M05", "LD", "HFB24")} if matched else {}
         summary[prop] = dict(n=len(matched), rms=rms)
-    return dict(opened=opened, admitted=sorted(admitted), rows=rows, summary=summary,
+    return dict(opened=opened, admitted=sorted(admitted), unresolved=unresolved,
+                full_panel_coverage=not unresolved, rows=rows, summary=summary,
                 input_sha256={p.name: hashlib.sha256(p.read_bytes()).hexdigest()
                               for p in (measured_file, model_file)})
 
@@ -107,8 +118,8 @@ def main():
     parser.add_argument("--open-lockbox", action="store_true",
                         help="only for a permitted, logged forecast comparison")
     args = parser.parse_args()
-    forecast = committed_forecast(args.prereg_commit, args.forecast_commit)
-    result = score(forecast, args.open_lockbox)
+    forecast, panel = committed_forecast(args.prereg_commit, args.forecast_commit)
+    result = score(forecast, panel, args.open_lockbox)
     with args.output.open("x") as fp:
         json.dump(result, fp, indent=2, allow_nan=False)
         fp.write("\n")

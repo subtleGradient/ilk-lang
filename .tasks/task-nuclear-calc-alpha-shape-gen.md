@@ -34,7 +34,13 @@ Done when the validation, prereg, run and score are committed in order, with a v
   below their tournament winners. The lowest differences are −0.157 MeV
   against the continuously rescaled tetrahedron and −3.948, −13.335 and
   −16.617 MeV against the audit's scale mesh. Only one of eight ²⁸Si starts
-  found the lowest minimum; its energy is not restart-confirmed. Five
-  exposed cores remain.
+  found the lowest minimum; its energy is not restart-confirmed.
+- [Frozen global-search rule](../nuclear/theory/results/alpha-shape-gen-search-rule.md),
+  `5a8abb3`: eight initial starts, four per further checkpoint, at most
+  `4*n`; three independent matches within 0.01 MeV, matching geometry and
+  radius, and a 0.002 MeV quadrature check. Unresolved results have no
+  scored model values. Apply the rule retrospectively to the first four
+  cores; extend ²⁸Si, and treat the single ³²S and ³⁶Ar runs only as
+  exploratory. No affordability decision will use target data or timing.
 - The forecast remains closed. No target geometry, energy, comparator or
   measurement has been evaluated. No lockbox was opened.

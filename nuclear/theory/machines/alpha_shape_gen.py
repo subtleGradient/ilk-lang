@@ -4,6 +4,7 @@ import argparse
 import inspect
 import itertools
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -126,7 +127,8 @@ def main():
             data.update(wall_s=time.monotonic() - begin, rss_MiB=peak_rss_mib())
             print(json.dumps(data, allow_nan=False), file=out)
 
-        write(environment=env_info(), backend=backend, mode=args.mode, counts=counts, grids=grids,
+        write(environment=env_info(), backend=backend, threads=int(os.getenv("M05CORE_THREADS", "1")),
+              mode=args.mode, counts=counts, grids=grids,
               first_restart=args.first_restart, restarts=args.restarts, iterations=args.iterations)
         for count in counts:
             for restart in range(args.first_restart, args.first_restart + args.restarts):
