@@ -132,8 +132,9 @@ Each dossier drawn by this stratum, and every dossier with a specific tag, has a
 | 20261252 | 30 | default weights + `--no-repeat`; 30 new | [draws-20261252.csv](draws-20261252.csv) |
 | 20261253 | 30 | default weights + `--no-repeat`; 30 new, including a blind-test hit (¹⁹⁰At, 2023) | [draws-20261253.csv](draws-20261253.csv) |
 | 20261254 | 30 | default weights + `--no-repeat`; 30 new, including blind-test hits ¹⁸Mg (2021) and ¹⁵⁸La (2026) | [draws-20261254.csv](draws-20261254.csv) |
+| 20261255 | 30 | default weights + `--no-repeat`; 30 new, including the first ¹⁷⁴Yb Rydberg card (last Rydberg hole) and a blind-test hit (²⁴¹U, 2023) | [draws-20261255.csv](draws-20261255.csv) |
 
-All 836 dossiers are in [`../dossiers/`](../dossiers/). Oddities found along the way are in [weird.md](weird.md).
+All 866 dossiers are in [`../dossiers/`](../dossiers/). Oddities found along the way are in [weird.md](weird.md).
 
 ## Dossier template
 

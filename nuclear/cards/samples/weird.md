@@ -925,6 +925,24 @@ Measured values that disagree with each other or with models, and bookkeeping th
 
      **likely cause:** evaluation.
 
+## Added in round 28 (seed 20261255, `--no-repeat`)
+
+139. **Live Chart ground-state and export issues, three more.**
+     - ²⁷¹Ds: the Live Chart ground state is NUBASE's 1.7 ms α-emitting isomer, not the 144 ms SF-dominated state ("*&", E* = 68(27) keV). This is the sixth such case (items 96, 102, 129). NUBASE also dates that isomer (1995) before the ground state (1998).
+     - ¹²⁵La: the Live Chart pairs the isomer's (3/2⁺) spin with the 64.8 s ground-state half-life (cf. ¹⁶⁵Ta, item 102).
+     - ¹⁷⁸Er: the Live Chart exports T½ = "160 ns", although NUBASE2020 says only "> 300 ns". The exported value is *below* the evaluated lower limit, not just the limit with its operator dropped (cf. items 82, 129).
+     - → [nuc-110-161](../dossiers/nuc-110-161.md), [nuc-57-68](../dossiers/nuc-57-68.md), [nuc-68-110](../dossiers/nuc-68-110.md)
+
+     **likely cause:** evaluation export (¹⁷⁸Er's 160 ns source not checked).
+
+140. **Blind-test hit: ²⁴¹U (2023).** NUBASE2020 lists it as an estimate; it was identified by mass spectrometry after multinucleon transfer. The post-2020 row now links the dossier, bringing linked rows to 14. → [nuc-92-149](../dossiers/nuc-92-149.md)
+
+     **likely cause:** discovery after the cut-off.
+
+141. **¹⁷³Ir spin: (1/2⁺,3/2⁺) in NUBASE2020 vs (3/2⁺,5/2⁺) in ENSDF.** → [nuc-77-96](../dossiers/nuc-77-96.md)
+
+     **likely cause:** evaluation.
+
 ## Mine (sampler and dossier errors caught)
 
 - **Hypernucleus ids and status.** The v1 hand list mixed id conventions and marked ²⁰⁹ΛPb "observed"; only ²⁰⁸ΛPb has been measured ([PRC 53, 1210 (1996)](https://doi.org/10.1103/PhysRevC.53.1210)). Fixed, with weights kept. → [exotic-lambda-nuc-82-126](../dossiers/exotic-lambda-nuc-82-126.md)
@@ -1053,3 +1071,7 @@ Measured values that disagree with each other or with models, and bookkeeping th
   - **Discovery flags.** All five FRIB ambiguity flags were correct.
   - **Memory-typed details replaced.** "GSI cold fusion" for ²⁶⁶Mt is replaced by FRIB's text, which confirms ⁵⁸Fe + ²⁰⁹Bi. An "s₁/₂–d₃/₂ inversion" remark on ⁴³Cl is removed.
   - **Wrong ordinals.** Since round 17 I had numbered blind-test hits "second", "third" and "fourth" (¹⁴⁷Yb, ⁹⁸Sn, ¹⁹⁰At) without checking the post-2020 list. Seven rows already linked dossiers from earlier rounds. The ordinals are removed from the dossiers, from items 108/127/132 and from the README rows, and item 136 now gives the counted total (13).
+- **Round 28.**
+  - **Wrong discovery paper.** The FRIB helper picked the wrong paper for ²⁷¹Ds (1994 GSI-Nachrichten → FRIB's 1995Ho04 refereed paper). Corrected; the other three flags were correct.
+  - **Wrong claim.** I called ²⁴¹U "the heaviest uranium known", but ²⁴²U (1979) is heavier. Corrected.
+  - **Claim checked.** "Highest Z on any card" for ³³⁰134 was verified by scanning dossier IDs.
