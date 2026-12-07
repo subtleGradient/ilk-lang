@@ -1,7 +1,7 @@
 ---
 id: task-nuclear-calc-c14-gt
 level: low
-status: in-progress
+status: done
 blocked_by: []
 ---
 
@@ -31,3 +31,19 @@ found that M04 at `03af72a` supplies both ground-state configuration spaces (¹�
 3. Compute, then score, in separate commits.
 
 Done when prereg, compute and score (or a documented stop) are committed in order.
+
+## Evidence
+
+- Frozen before any new A=14 matrix element: [preregistration](../nuclear/theory/results/c14-gt-prereg.md)
+  `e4efb26`. [Binding gate](../nuclear/theory/results/c14-gt-binding.md)
+  `3758d4d`: both states pass, including S₂ₙ(¹⁴C) = 6.718 MeV and S_d(¹⁴N) = 6.458 MeV.
+- On cake, `tools/ilk-remote cake --lane c14-gt` with `ilk-python` ran
+  [state export](../nuclear/theory/machines/c14_gt_states.py) (607.38 s,
+  6255.86 MiB peak RSS; `41768bc`), then the [one-body contraction](../nuclear/theory/machines/c14_gt.py)
+  (successful run 412.73 s, 92.63 MiB). [Restart disclosure](../nuclear/theory/results/c14-gt-deviations.md)
+  `3a8ac91`. [Raw result](../nuclear/theory/results/c14-gt-raw.json) committed
+  at `091a230` before running the scorer.
+- [Scorer](../nuclear/theory/machines/c14_gt_score.py), cake (0.032 s,
+  88.19 MiB); [scores and interpretation](../nuclear/theory/results/c14-gt.md).
+  B_GT=4.05114 versus 3.462 × 10⁻⁶ inferred. Both tests fail. Stage 4B at
+  Σ=0 gives 1.83 days; no ¹⁴C-specific typed Σ exists. The cake lane was removed.
