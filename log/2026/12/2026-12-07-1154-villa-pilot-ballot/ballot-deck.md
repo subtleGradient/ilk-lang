@@ -15,3 +15,5 @@ Blind pairs for Tom, in showing order. Open both pictures separately at equal si
 11. Last Wrap | last-wrap.png | Near Side | near-side.png
 12. Halftime Burial | halftime-burial.png | Dry Bay | dry-bay.png
 13. Seat F12 | seat-f12.png | Empty Chairs | empty-chairs.png
+14. Long Runner | long-runner.png | Top Step | top-step.png
+15. Ninth Girl | ninth-girl.png | Hard Hat | hard-hat.png
