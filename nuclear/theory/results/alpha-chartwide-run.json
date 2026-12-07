@@ -1,0 +1,22 @@
+{
+  "pin": "03af72a",
+  "sha256": "f49585c12193a5d1c3b29949edcc0bf976c6e8d425407f8e97ee23587b0b94ff",
+  "host": "cake",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.10",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "cpu_count": 10,
+  "time_utc": "2026-12-07T17:29:30Z",
+  "table_sha256": "4fffde6eaa1d79ec012eb0a917125ec715904cbcb755c48d3cae1f44bb4f9927",
+  "n_forecast": 637,
+  "exposed_replay_half_life_s": {
+    "212Po -> 208Pb + a": 2.417244449074967e-08,
+    "216Rn -> 212Po + a": 1.5171853586665325e-05,
+    "220Ra -> 216Rn + a": 0.00828769794230458,
+    "224Th -> 220Ra + a": 0.617387108460778,
+    "238U  -> 234Th + a": 5.33077631149971e+17
+  },
+  "wall_s": 25.93932666600449,
+  "peak_rss_mib": 147.046875
+}
