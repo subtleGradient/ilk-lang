@@ -28,6 +28,30 @@ fitting.
 6. **Ledger.** Each lap commits: gaps before (dev), the hypotheses, the fix, its price, gaps after
    (dev), then the holdout and second-observable scores in a separate later commit.
 
+## The goal: prediction on unseen samples
+
+The user's framing (2026-12-07): treat this like training a model, where theory and code changes
+are the weights. The goal is predictive value on unseen samples, not a good-looking fit. In
+model-training terms:
+
+| Training | Here |
+|---|---|
+| training set | **dev** cards ([`holdout.py`](holdout.py) says dev and [`lockbox.py`](lockbox.py) does not list them) |
+| validation set (once per lap) | **holdout**: random ~20%. Tests *interpolation* only. |
+| test set, opened rarely | **lockbox**: 726 cards at the measured edges (2 most n-rich and 2 most p-rich measured nuclides per Z, plus all post-2020 cards). Tests *extrapolation*. Open at most once every three laps, and log every opening here. List sha256 prefix `60332998bfeaf87b` at commit time. |
+| deployment | **forecasts**: committed, timestamped predictions for things not yet measured (nuclides beyond the edge, unplaced levels, gamma branches). Scored when someone measures them. This is the only fully unseen test. |
+| weights | theory equations, gap-fill choices, code |
+| parameter count / regularization | free numbers each fix adds; prefer the fix with the best validation gain per added number |
+| leakage | a fix motivated by a holdout or lockbox card; a measured value used as an input |
+| early stopping | stop a line of fixes when validation stops improving, even if dev still does |
+
+The lockbox has the same limitation as the holdout: earlier models already showed residuals there.
+It guards only future tuning.
+
+### Lockbox openings
+
+None yet.
+
 ## Prerequisite
 
 The loop can only work on cards some calculator covers. Today that is the light nuclei, A ≤ 4
