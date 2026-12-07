@@ -1,7 +1,7 @@
 ---
 id: task-nuclear-calc-trinucleon-ff-locv-self
 level: low
-status: pending
+status: in-progress
 blocked_by: []
 ---
 
