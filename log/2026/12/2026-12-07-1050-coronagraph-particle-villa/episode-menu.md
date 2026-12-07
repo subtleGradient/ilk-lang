@@ -39,3 +39,9 @@ These are editorial selections, grouped for a viewer rather than ordered by nove
 **Flat-Pack Chaebol.** The heir only takes dates at sunset. Behind frosted glass he's seven feet of devastating jawline. Move the lamp and he's a boot. The scuffed floor shows exactly where he kicks the light into place for every date. The heroine hangs his oversize smoking jacket on the lamp: “Finally. The tall one.” This one's optics and genre comedy; save it for a breather between the chemistry episodes.
 
 [Twelve dating-show reversals](lanes/r1-5.response.md)
+
+## Shoot notes after the first read-through
+
+- For the limo stunt, keep Nib's bare hand visible in the lower corner from the start. The reveal is that we watched the wrong hand. Streaks in oil alone can't establish who held on continuously.
+- A **Queen of Tears**-scale wedding can turn on one missing place card: Peach counts the two pluses in helium's nucleus and demands two guests. Pull back to the seating chart: neutral helium gets none, He⁺ gets one. The furious mother of the bride ordered two extra fish dinners. Establish the ushers' absurd net-charge seating rule *before* the bills come out. [Original wedding pitch](lanes/r1-1.response.md)
+- For a glamorous family rivalry that actually needs its nuclear premise, put neon-20 and neon-22 cousins on a conservatory stage. One boasts their family owns a spectral line. Sonify the small isotope shift on a chosen transition and the audience falls for the **interval**: neither cousin can sell it as a solo. Let the younger cousin read the first joint booking over the elder's shoulder. Use measured line positions before recording the final sound cue. [Original conservatory pitch](lanes/r1-1.response.md)

@@ -1,0 +1,201 @@
+# One placement per distinct catalog entry. C/N/G/F + original row number.
+category = "Particle Villa: playable campus-soap reversals"
+
+[[slices]]
+id = "S1"
+razor = "Release cue"
+heads = "no designated revealer"
+tails = "someone can choose when to let others see"
+
+[[slices]]
+id = "S2"
+razor = "Access"
+heads = "asymmetric access is incidental or absent"
+tails = "the beat needs two parties with unequal access to the same fact"
+
+[[slices]]
+id = "S3"
+razor = "Continuity of identity"
+heads = "recognition stays reliable or is irrelevant"
+tails = "following the same-looking entity gives the wrong account of who or what persists"
+
+[[slices]]
+id = "S4"
+razor = "Accumulation"
+heads = "the telling cue can be read at one instant"
+tails = "a sequence or comparison across time is indispensable"
+
+[[slices]]
+id = "S5"
+razor = "Bearer of motion"
+heads = "the key action need not pool several inputs into one moving thing"
+tails = "several independent inputs drive one apparent performance"
+
+[[slices]]
+id = "S6"
+razor = "Rulebook"
+heads = "ordinary perception or social knowledge suffices"
+tails = "reading the outcome requires a specialized rule, legend or convention"
+
+[[slices]]
+id = "S7"
+razor = "Underdetermination"
+heads = "the offered cue settles its focal question"
+tails = "the same cue leaves live rival accounts"
+
+[[slices]]
+id = "S8"
+razor = "Exclusive stake"
+heads = "no exclusive prize or slot drives the turn"
+tails = "one side's gain denies another the same prize or slot"
+
+[[slices]]
+id = "S9"
+razor = "Material stand-in"
+heads = "the pictured event is read on its own terms"
+tails = "the pictured shape or action is offered as a model of a different physical system"
+
+[[slices]]
+id = "S10"
+razor = "Ratifying response"
+heads = "the beat can land before a witness reacts"
+tails = "a witness's reaction or retelling constitutes the change"
+
+[[slices]]
+id = "S11"
+razor = "Couple grammar"
+heads = "the turn needs no romantic pairing"
+tails = "courtship, marriage, or its metaphor carries the turn"
+
+[[slices]]
+id = "S12"
+razor = "Spatial readout"
+heads = "the answer does not depend on where things are relative to each other"
+tails = "relative position itself makes the answer readable"
+
+[[slices]]
+id = "S13"
+razor = "Afterimage"
+heads = "the action need leave no retrievable record"
+tails = "someone reads or replays a stored trace as evidence"
+
+[stars]
+"C1 · Love Island: recoupling at the fire pit" = { S1 = "T", S2 = "T", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "T", S12 = "T", S13 = "H" }
+"C2 · Big Brother: Diary Room" = { S1 = "T", S2 = "T", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H" }
+"C3 · Survivor: the hidden immunity idol" = { S1 = "T", S2 = "T", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H" }
+"C4 · Real Housewives: reunion playback" = { S1 = "T", S2 = "T", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "T" }
+"C5 · Maury: paternity result" = { S1 = "T", S2 = "T", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "T" }
+"C6 · General Hospital: a presumed-dead partner returns" = { S1 = "T", S2 = "T", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "T", S12 = "H", S13 = "H" }
+"C7 · Days of Our Lives: evil twin" = { S1 = "H", S2 = "T", S3 = "T", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H" }
+"C8 · Boys Over Flowers: the F4 red card" = { S1 = "T", S2 = "T", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "H", S9 = "H", S10 = "T", S11 = "H", S12 = "H", S13 = "H" }
+"C9 · Business Proposal: the substitute blind date" = { S1 = "H", S2 = "T", S3 = "T", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "T", S12 = "H", S13 = "H" }
+"C10 · K-drama childhood-connection reveal" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "T" }
+"C11 · Cells at Work!: biology as an ensemble workplace" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H" }
+"C12 · Textbook nuclide chart: beta-minus decay" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "T", S13 = "H" }
+"C13 · Molecular electron-density map" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "T", S13 = "H" }
+"C14 · Liquid-drop model of the nucleus" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "T", S13 = "H" }
+"C15 · Rubber-sheet gravity demonstration" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "T", S13 = "H" }
+"N1 · Stage magic — cups and balls" = { S1 = "T", S2 = "T", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "T", S13 = "H" }
+"N2 · Professional wrestling — the hot tag" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "T", S13 = "H" }
+"N3 · Ballet partnering — the supported lean" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "T", S13 = "H" }
+"N4 · Bunraku puppetry" = { S1 = "H", S2 = "H", S3 = "T", S4 = "H", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H" }
+"N5 · Improv training — the status transaction" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "T", S13 = "H" }
+"N6 · Soccer officiating — goal-line technology" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "T", S13 = "H" }
+"N7 · Curling — the last-stone takeout" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "T", S13 = "H" }
+"N8 · Cooperative games — Keep Talking and Nobody Explodes" = { S1 = "H", S2 = "T", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H" }
+"N9 · Tabletop games — Jenga" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "T", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H" }
+"N10 · Failure investigation — fracture-surface reading" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "T" }
+"N11 · Planetary discovery — transit photometry" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "T", S7 = "T", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "T" }
+"N12 · Wind-tunnel testing — smoke filaments" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "T", S13 = "H" }
+"N14 · Architectural model testing — Gaudí's hanging chains" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "T", S13 = "H" }
+"N15 · Forensic reconstruction — the courtroom animation" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "T", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "T" }
+"G1 · Separate beds, same confidence" = { S1 = "T", S2 = "T", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "T" }
+"G2 · The guest at their own memorial" = { S1 = "T", S2 = "T", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H" }
+"G3 · The banner changes hands" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H" }
+"G4 · The breakup rumor outruns the chemistry" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "T", S8 = "H", S9 = "T", S10 = "T", S11 = "T", S12 = "H", S13 = "H" }
+"G5 · Dating both neighbors" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "H", S9 = "T", S10 = "H", S11 = "T", S12 = "T", S13 = "H" }
+"G6 · Three in a trench coat" = { S1 = "H", S2 = "T", S3 = "T", S4 = "T", S5 = "T", S6 = "H", S7 = "T", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "T" }
+"G7 · The portent in the steam" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "T", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H" }
+"G8 · The leaked screenshot" = { S1 = "T", S2 = "T", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "T" }
+"G9 · The villain edit" = { S1 = "T", S2 = "T", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "T", S8 = "H", S9 = "H", S10 = "T", S11 = "H", S12 = "H", S13 = "T" }
+"G12 · The birthmark that proves the heir" = { S1 = "H", S2 = "T", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "T", S11 = "H", S12 = "H", S13 = "T" }
+"G13 · The wrist-grab replay" = { S1 = "T", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "H", S9 = "H", S10 = "T", S11 = "T", S12 = "T", S13 = "T" }
+"G14 · The white truck" = { S1 = "H", S2 = "T", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "H", S9 = "H", S10 = "H", S11 = "T", S12 = "H", S13 = "H" }
+"G15 · “We have chemistry.”" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "T", S8 = "H", S9 = "H", S10 = "H", S11 = "T", S12 = "H", S13 = "H" }
+"F1 · Heider–Simmel animation (1944)" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "T", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "T", S13 = "H" }
+"F2 · Norman McLaren, Neighbours (1952)" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "T", S13 = "H" }
+"F3 · Jan Švankmajer, Dimensions of Dialogue (1982)" = { S1 = "H", S2 = "H", S3 = "T", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "T", S12 = "H", S13 = "H" }
+"F4 · Peter Fischli and David Weiss, The Way Things Go (1987)" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "T", S13 = "H" }
+"F5 · Theo Jansen’s Strandbeests" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H" }
+"F6 · Sachiko Kodama and Minako Takeno, Protrude, Flow" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H" }
+"F7 · Harmonograph drawings" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "T" }
+"F8 · Kelvin’s vortex atom" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "T", S8 = "H", S9 = "T", S10 = "H", S11 = "H", S12 = "H", S13 = "H" }
+"F9 · Conway’s Game of Life glider collisions" = { S1 = "H", S2 = "H", S3 = "T", S4 = "T", S5 = "H", S6 = "T", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "T", S13 = "H" }
+"F10 · Karl Sims, Evolved Virtual Creatures (1994)" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "T", S9 = "H", S10 = "H", S11 = "H", S12 = "T", S13 = "H" }
+"F11 · Jelle’s Marble Runs, Marbula One" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "T", S9 = "H", S10 = "T", S11 = "H", S12 = "T", S13 = "H" }
+"F12 · Twitch Plays Pokémon’s “Helix Fossil”" = { S1 = "H", S2 = "H", S3 = "H", S4 = "T", S5 = "T", S6 = "H", S7 = "T", S8 = "H", S9 = "H", S10 = "T", S11 = "H", S12 = "H", S13 = "H" }
+"F13 · The Sims 2 machinima soap The Strangerhood" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "T", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H" }
+"F14 · Object-show web animation, Battle for Dream Island" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "T", S7 = "H", S8 = "T", S9 = "H", S10 = "T", S11 = "H", S12 = "H", S13 = "H" }
+"F15 · K-drama kimchi-slap meme, Everybody Say Kimchi" = { S1 = "H", S2 = "H", S3 = "H", S4 = "H", S5 = "H", S6 = "H", S7 = "H", S8 = "H", S9 = "H", S10 = "H", S11 = "H", S12 = "H", S13 = "H" }
+
+[glimpses]
+"Miss Thirty-Five-and-a-Half"={S1="H",S2="H",S3="T",S4="H",S5="T",S6="T",S7="H",S8="H",S9="T",S10="T",S11="H",S12="H",S13="H"}
+"Somebody Scream for the Hole"={S1="H",S2="H",S3="T",S4="T",S5="H",S6="T",S7="H",S8="H",S9="T",S10="T",S11="H",S12="T",S13="H"}
+"Custody of the Three"={S1="H",S2="H",S3="H",S4="H",S5="H",S6="T",S7="H",S8="T",S9="T",S10="T",S11="H",S12="H",S13="H"}
+"The Other Mrs. Ground Floor"={S1="H",S2="H",S3="H",S4="H",S5="H",S6="T",S7="H",S8="H",S9="T",S10="T",S11="H",S12="T",S13="H"}
+"Half-Life Crisis Brunch"={S1="H",S2="T",S3="T",S4="T",S5="H",S6="H",S7="H",S8="H",S9="T",S10="T",S11="H",S12="H",S13="H"}
+"Peach Pit's One-Way Kiss"={S1="H",S2="H",S3="H",S4="H",S5="H",S6="T",S7="H",S8="H",S9="H",S10="T",S11="T",S12="H",S13="H"}
+"The World's Smallest Entourage"={S1="H",S2="H",S3="H",S4="T",S5="H",S6="T",S7="H",S8="H",S9="T",S10="T",S11="H",S12="H",S13="H"}
+"The Literally Empty Solo"={S1="H",S2="H",S3="H",S4="H",S5="H",S6="T",S7="H",S8="H",S9="T",S10="T",S11="H",S12="H",S13="H"}
+"Last Hand on the Alpha"={S1="H",S2="H",S3="H",S4="H",S5="H",S6="T",S7="H",S8="T",S9="T",S10="T",S11="H",S12="T",S13="H"}
+"Take a Number, Your Highness"={S1="H",S2="H",S3="H",S4="T",S5="H",S6="T",S7="H",S8="H",S9="H",S10="T",S11="H",S12="T",S13="H"}
+"Room Service for Nobody"={S1="H",S2="H",S3="T",S4="T",S5="H",S6="T",S7="H",S8="H",S9="H",S10="T",S11="H",S12="T",S13="H"}
+"No Plus-One for the Plus Sign"={S1="H",S2="H",S3="H",S4="H",S5="H",S6="T",S7="H",S8="H",S9="H",S10="T",S11="H",S12="T",S13="H"}
+"The Kiss Lid"={S1="H",S2="H",S3="H",S4="T",S5="H",S6="H",S7="H",S8="H",S9="H",S10="H",S11="T",S12="T",S13="H"}
+"Two Tickets to Pink"={S1="H",S2="H",S3="H",S4="T",S5="H",S6="H",S7="H",S8="H",S9="H",S10="H",S11="T",S12="H",S13="H"}
+"Puff-Sleeve Weather"={S1="H",S2="H",S3="H",S4="T",S5="H",S6="H",S7="H",S8="H",S9="H",S10="H",S11="T",S12="T",S13="H"}
+"The Man Who Married the Echo"={S1="H",S2="H",S3="T",S4="T",S5="H",S6="H",S7="H",S8="H",S9="H",S10="H",S11="T",S12="H",S13="H"}
+"The Good Side of My Face"={S1="H",S2="H",S3="H",S4="T",S5="H",S6="T",S7="H",S8="H",S9="H",S10="H",S11="T",S12="H",S13="H"}
+"Nib and the Unbearable Light-Up Boyfriend"={S1="H",S2="T",S3="H",S4="T",S5="H",S6="H",S7="H",S8="H",S9="H",S10="H",S11="T",S12="H",S13="H"}
+"Keep Your Million, Hold My Cone"={S1="H",S2="H",S3="H",S4="T",S5="H",S6="H",S7="H",S8="H",S9="H",S10="H",S11="T",S12="T",S13="H"}
+"Petal With a Curfew"={S1="H",S2="H",S3="H",S4="T",S5="H",S6="H",S7="H",S8="H",S9="H",S10="H",S11="T",S12="H",S13="H"}
+"My Ex Is a Dew Point"={S1="H",S2="H",S3="H",S4="T",S5="H",S6="H",S7="H",S8="H",S9="H",S10="H",S11="T",S12="H",S13="H"}
+"Left Sandwich, Right Sandwich"={S1="H",S2="H",S3="H",S4="T",S5="H",S6="H",S7="H",S8="H",S9="H",S10="H",S11="T",S12="T",S13="H"}
+"My Boyfriend, the Ad Break"={S1="T",S2="H",S3="H",S4="T",S5="H",S6="H",S7="H",S8="H",S9="H",S10="H",S11="T",S12="H",S13="H"}
+"The Villa Gets One Blanket"={S1="H",S2="H",S3="H",S4="T",S5="H",S6="H",S7="H",S8="T",S9="H",S10="H",S11="T",S12="T",S13="H"}
+"The Little Blowhard"={S1="T",S2="T",S3="H",S4="H",S5="T",S6="H",S7="H",S8="H",S9="H",S10="H",S11="H",S12="H",S13="H"}
+"The Spare Heiress"={S1="H",S2="H",S3="H",S4="T",S5="T",S6="H",S7="H",S8="H",S9="H",S10="H",S11="H",S12="T",S13="H"}
+"The Croissant Prenup"={S1="H",S2="H",S3="H",S4="H",S5="H",S6="T",S7="H",S8="T",S9="H",S10="H",S11="H",S12="T",S13="H"}
+"Kiss Cam for One"={S1="T",S2="T",S3="H",S4="H",S5="T",S6="T",S7="H",S8="T",S9="H",S10="H",S11="T",S12="T",S13="H"}
+"Five Dumplings There, One Dumpling Back"={S1="H",S2="H",S3="H",S4="H",S5="H",S6="T",S7="H",S8="H",S9="H",S10="H",S11="H",S12="H",S13="H"}
+"Last to Leave the Bath"={S1="H",S2="H",S3="H",S4="H",S5="T",S6="T",S7="H",S8="T",S9="H",S10="H",S11="H",S12="T",S13="H"}
+"The Soprano's Plumbing"={S1="H",S2="H",S3="H",S4="H",S5="T",S6="T",S7="H",S8="T",S9="H",S10="H",S11="H",S12="H",S13="H"}
+"Wedding Cake Alignment Service"={S1="H",S2="H",S3="H",S4="H",S5="T",S6="T",S7="H",S8="H",S9="H",S10="H",S11="T",S12="T",S13="H"}
+"Running Manicure"={S1="H",S2="H",S3="H",S4="H",S5="T",S6="T",S7="H",S8="T",S9="H",S10="H",S11="H",S12="T",S13="H"}
+"The Bed That Gets Better After the Divorce"={S1="H",S2="H",S3="H",S4="T",S5="T",S6="T",S7="H",S8="T",S9="H",S10="H",S11="H",S12="T",S13="H"}
+"The Six-Second Widow"={S1="H",S2="H",S3="H",S4="T",S5="T",S6="T",S7="H",S8="H",S9="H",S10="H",S11="H",S12="T",S13="H"}
+"Miss Me Sideways"={S1="H",S2="H",S3="H",S4="T",S5="T",S6="T",S7="H",S8="T",S9="H",S10="H",S11="H",S12="T",S13="H"}
+"Kiss the bride's better side"={S1="T",S2="T",S3="H",S4="H",S5="H",S6="H",S7="H",S8="H",S9="H",S10="H",S11="H",S12="T",S13="T"}
+"Hand on the honeymoon"={S1="T",S2="T",S3="T",S4="H",S5="H",S6="T",S7="H",S8="T",S9="H",S10="H",S11="H",S12="T",S13="T"}
+"Big Spoon, Little Spoon, Soup Spoon"={S1="T",S2="T",S3="H",S4="H",S5="H",S6="H",S7="H",S8="H",S9="H",S10="H",S11="H",S12="T",S13="T"}
+"The alimony accordion"={S1="T",S2="T",S3="H",S4="H",S5="H",S6="T",S7="H",S8="H",S9="H",S10="H",S11="T",S12="T",S13="T"}
+"Reverse-nap baby"={S1="T",S2="T",S3="H",S4="H",S5="H",S6="H",S7="H",S8="H",S9="H",S10="H",S11="H",S12="T",S13="T"}
+"Widow's discount"={S1="T",S2="T",S3="T",S4="H",S5="H",S6="H",S7="H",S8="T",S9="H",S10="H",S11="T",S12="T",S13="T"}
+"Send my good side to Stockholm"={S1="H",S2="T",S3="H",S4="H",S5="T",S6="T",S7="H",S8="T",S9="H",S10="H",S11="H",S12="T",S13="T"}
+"Casa Amour, towel service"={S1="T",S2="T",S3="T",S4="H",S5="H",S6="H",S7="T",S8="T",S9="H",S10="H",S11="T",S12="T",S13="T"}
+"The little minus at table nine"={S1="T",S2="T",S3="H",S4="H",S5="H",S6="T",S7="H",S8="H",S9="H",S10="H",S11="T",S12="T",S13="H"}
+"Nib's two-bedroom pretzel"={S1="H",S2="T",S3="H",S4="H",S5="T",S6="H",S7="H",S8="H",S9="H",S10="H",S11="H",S12="T",S13="T"}
+"The plus-one scallop"={S1="H",S2="H",S3="H",S4="H",S5="H",S6="T",S7="H",S8="H",S9="H",S10="H",S11="H",S12="T",S13="T"}
+"Flat-pack chaebol"={S1="T",S2="T",S3="H",S4="H",S5="H",S6="H",S7="H",S8="H",S9="H",S10="H",S11="T",S12="T",S13="T"}
+"The Unkiss Button"={S1="H",S2="H",S3="T",S4="H",S5="H",S6="H",S7="T",S8="T",S9="H",S10="T",S11="T",S12="T",S13="H"}
+"Custody of the Squeak"={S1="H",S2="H",S3="H",S4="T",S5="T",S6="H",S7="T",S8="T",S9="H",S10="T",S11="T",S12="T",S13="H"}
+"The Plus-One Plus One"={S1="H",S2="H",S3="H",S4="H",S5="H",S6="T",S7="T",S8="T",S9="H",S10="H",S11="T",S12="H",S13="H"}
+"Velvet Rope for a Smell"={S1="H",S2="H",S3="H",S4="H",S5="H",S6="T",S7="T",S8="T",S9="H",S10="T",S11="H",S12="T",S13="H"}
+"Pillow With Right of Reply"={S1="H",S2="T",S3="H",S4="H",S5="T",S6="H",S7="T",S8="T",S9="H",S10="T",S11="T",S12="T",S13="H"}
+"Little Spoon Emeritus"={S1="H",S2="T",S3="H",S4="H",S5="H",S6="T",S7="T",S8="T",S9="H",S10="H",S11="T",S12="T",S13="H"}
+"Homewrecker on Rinse"={S1="H",S2="H",S3="H",S4="H",S5="T",S6="T",S7="T",S8="T",S9="H",S10="H",S11="H",S12="T",S13="H"}
+"The Bubble Sommelier"={S1="H",S2="H",S3="H",S4="T",S5="H",S6="T",S7="T",S8="T",S9="H",S10="T",S11="H",S12="H",S13="H"}
+"Two Straws, One Slurp"={S1="H",S2="H",S3="T",S4="H",S5="H",S6="T",S7="T",S8="T",S9="H",S10="T",S11="T",S12="H",S13="H"}
+"The One-Sided Portrait Package"={S1="H",S2="H",S3="H",S4="H",S5="H",S6="T",S7="T",S8="T",S9="H",S10="T",S11="T",S12="T",S13="T"}
+"The Last Hand Off the Butter"={S1="H",S2="H",S3="H",S4="T",S5="H",S6="T",S7="T",S8="T",S9="H",S10="H",S11="H",S12="T",S13="T"}
+"Hospital Corners"={S1="H",S2="T",S3="H",S4="H",S5="H",S6="H",S7="T",S8="T",S9="H",S10="T",S11="H",S12="T",S13="H"}
