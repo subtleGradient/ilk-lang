@@ -56,10 +56,15 @@ notes), add an entry to [notes.json](notes.json). Everything else comes from the
 - **Provenance.** Each value ends with its tag (`computed`, `computed-then-tuned`, `conventional`) and a key `[S#]`.
   §8.2 of the paper gives the calculation, pin, results file and verdict. "Tuned" for M05's typed Σ and 1.12 factors
   is our classification: their origin is not stated.
-- **Sealed cards** are the gap-loop lockbox and the twelve nuclei of the heavy-anchor forecast. Predictions are shown;
-  a residual appears only where a committed results file already reports that comparison. This also covers the §8.1
-  mass-model differences.
-- **Heavy-anchor forecast:** not wired. Add its predictions, tagged pending, once a predictions commit exists.
+- **Sealed cards** are the gap-loop lockbox. Predictions are shown and the residual reads `SEALED`. The exception is
+  a round-1 source (M05, few-body, odd-spins, α) whose results file already reports that comparison. This also covers
+  the §8.1 mass-model differences. The other heavy-anchor nuclei were joined in the forecast's lap-end score and are
+  no longer sealed.
+- **Heavy-anchor forecast:** all six readings, from the committed predictions (`659d9b2`) and score (`c77891b`).
+  `†` marks a value whose numerical gate failed. Contrasts with a lockbox endpoint show `SEALED` as the measured value
+  too.
+- **Failed models stay visible** (block-bond v1/v2, cluster rotor, α-gas-3b and others). Read the verdict in §8.2
+  before using a value. The block-bond rows appear in nearly every paper, so a filled cell is not a sign of support.
 - A Woods–Saxon value is a single-particle level, matched to the lowest ENSDF level of that Jπ. A β phase space
   factor is an input to a half-life, not a half-life.
 

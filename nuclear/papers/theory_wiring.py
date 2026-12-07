@@ -5,9 +5,11 @@ Every number comes from a file **as committed at HEAD** (`git show HEAD:path`): 
 data, or a committed comparator table. An uncommitted or modified result never reaches a paper. Stdlib only.
 Nothing here is calculated beyond unit conversion, theory − measured and B = −E/A.
 
-Residuals ("Δ") on sealed cards (the gap-loop lockbox and the heavy-anchor forecast roster) are printed only
-where a committed results file already reports that comparison (`pub=True`). Predictions are always shown.
-Nothing of the heavy-anchor forecast is read: no predictions are committed, and its outputs are sealed.
+Residuals ("Δ") on sealed cards (the gap-loop lockbox) read `SEALED`. Predictions are always shown. The one
+exception: round-1 sources print a residual there where a committed results file already reports that comparison
+(`pub=True`). Everything added in round 2 (`sd()`, or `delta()` without `pub`) is `SEALED` there without exception.
+The heavy-anchor forecast is read from its committed predictions (659d9b2) and lap-end score (c77891b); the score
+holds no truth for a lockbox row.
 """
 import csv, functools, gzip, hashlib, io, json, math, re, subprocess
 from pathlib import Path
@@ -17,10 +19,7 @@ RES = "nuclear/theory/results/"
 COMP = "nuclear/cards/data/comparators/"
 AUDIT = RES + "m05-final-audit-work/"
 LOCKBOX_SHA = "60332998bfeaf87b"
-# Roster of the heavy-anchor forecast (log/2026/12/2026-12-07-astrapair-gan-heavy-anchors/FINAL.md), design only.
-ANCHORS = {f"nuc-{z}-{n}" for z, n in ((20, 28), (28, 40), (28, 50), (40, 50), (50, 50), (50, 82), (64, 82), (82, 126),
-                                        (20, 20), (28, 38), (82, 124), (28, 28))}
-WHELD = "withheld (sealed card)"
+WHELD = "SEALED"
 
 
 @functools.cache
@@ -48,7 +47,7 @@ def sealed():
     box = ns["lockbox"]()
     digest = hashlib.sha256(("\n".join(sorted(box)) + "\n").encode()).hexdigest()
     assert digest.startswith(LOCKBOX_SHA), "lockbox list changed"
-    return box | ANCHORS
+    return box
 
 
 def link(path):
@@ -471,6 +470,315 @@ def comparators(ref):
                     add(cid, key, "cv", f"{ex:.0f} ({r['orbital']})", WS, delta(cid, ex, float(lv["energy_keV"]), "{:+.0f}"))
 
 
+# --- round 2 --------------------------------------------------------------------------------------------------
+def sd(cid, model, meas, fmt="{:+.3f}"):
+    """Round-2 Δ: SEALED on every lockbox card, whether or not there is anything to compare."""
+    return WHELD if cid in sealed() else delta(cid, model, meas, fmt)
+
+
+def sg(cid, s):
+    return WHELD if cid in sealed() else s
+
+
+def excited(ref, cid, jp, above=1.0):
+    """Lowest firm J^pi level above `above` keV."""
+    rows = [r for r in ref.levels.get(cid, []) if r["jp"] == jp and "tentative" not in r["jp_flags"]
+            and "jp_multiple" not in r["jp_flags"] and r["energy_keV"] and float(r["energy_keV"]) > above]
+    return min(rows, key=lambda r: float(r["energy_keV"]), default=None)
+
+
+# heavy closed-shell anchors
+anchor_md = RES + "anchor-forecast.md"
+ANCHOR_PIN = "01ada1f span (byte-identical in 03af72a)"
+SEALED_PANELS = "four panels incomplete (lockbox SEALED)"
+READINGS = {  # reading -> (source key, short label, what, verdict from the results file)
+    "primary": ("primary", "primary (κ = ½, pair Σ̄)", f"fails Ca shift and skins; mass ordering unresolved; {SEALED_PANELS}; no chart-wide follow-up"),
+    "global": ("global stress", "particle-weighted global Σ̄", f"variant: mass ordering passes; fails Ca shift and skins; {SEALED_PANELS}"),
+    "kappa0": ("κ = 0", "κ = 0", f"variant: fails Ca shift; ordering and skins unresolved; {SEALED_PANELS}"),
+    "kappa1": ("κ = 1", "κ = 1", f"variant: mass ordering passes; fails Ca shift and skins; {SEALED_PANELS}"),
+    "secant": ("secant", "scalar secant", f"variant: mass ordering passes; fails Ca shift and skins; {SEALED_PANELS}"),
+    "curvature": ("curvature", "scalar curvature", f"variant: ordering, Ca shift and skins unresolved (large start dependence); {SEALED_PANELS}"),
+}
+for _r, (_short, _what, _verdict) in READINGS.items():
+    src(f"ah-{_r}", "computed", f"ours: spherical Slater determinant (K = 0, M05 operators) on Binyamin's #105 sketch, reading {_what}; couplings not fitted to these nuclides",
+        ANCHOR_PIN, anchor_md, f"preregistered forecast (predictions 659d9b2, scored once c77891b): {_verdict}")
+AH_CV = {k: src(f"ah-{k.lower()}", "conventional", f"{k} even-even table (BMEX e13ecb2)" + (", Ca and Pb in its calibration" if k == "UNEDF0" else ""),
+                "—", anchor_md, "frozen decision control" if k == "UNEDF0" else "shown alongside") for k in ("UNEDF0", "SLy4")}
+AH_LD = {k: src(f"ah-{k.lower()}", "conventional", what, "—", anchor_md, "frozen decision control")
+         for k, what in (("LD_G4", "Geant4 liquid drop, fixed coefficients (anchor-forecast control)"),
+                         ("LD_refit", "five-coefficient liquid drop refitted on dev cards only (anchor-forecast control)"))}
+
+
+def anchors(ref):
+    pred = js(RES + "anchor-forecast-predictions.json")
+    score = js(RES + "anchor-forecast-score.json")
+    ids = {name: v["id"] for name, v in pred["roster"].items()}
+    box = {name for name, v in ids.items() if v in sealed()}
+    assert box == {"68Ni", "66Ni", "56Ni", "100Sn"} and not score["custody"]["lockbox_opened"]
+    truth = score["truth"]
+    assert not any(box & set(truth[k]) for k in ("binding", "radii", "skins"))
+    skin_lab = "Neutron skin, r_n − r_p, intrinsic (fm)"
+
+    def skin_meas(name):
+        if name in box:
+            return None
+        t = truth["skins"].get(name)
+        return f"{t['value']} ± {t['sigma']:.3f} ({t['source']})" if t else "—"
+    for reading, (short, _, _) in READINGS.items():
+        source = f"ah-{reading}"
+        data = pred["readings"][reading]
+        for name, cid in ids.items():
+            e = data["endpoints"][name]
+            fine, flag = e["fine"], "" if e["converged"] else "†"
+            a = sum(map(int, cid.split("-")[1:]))
+            ba, r, skin = fine["B_AME_MeV"] / a * 1000, fine["rE"], fine["skin_int"]
+            add(cid, "ba", "th", f"{ba:.1f}{flag} [{short}]", source, sd(cid, ba, ref.get(cid, "binding_energy_per_nucleon_keV"), "{:+.1f}"))
+            add(cid, "rch", "th", f"{r:.3f}{flag} [{short}]", source, sd(cid, r, ref.get(cid, "charge_radius_fm")))
+            t = None if name in box else truth["skins"].get(name)
+            add(cid, "skin", "th", f"{skin:+.4f}{flag} [{short}]", source, sg(cid, f"{skin - t['value']:+.4f}" if t else "—"),
+                skin_lab, skin_meas(name) or "—")
+    # contrasts: (name, card, row label, sealed endpoint?)
+    contrasts = (("68Ni S2n", "68Ni", "S_2n from the anchor energies (MeV)", True),
+                 ("208Pb S2n", "208Pb", "S_2n from the anchor energies (MeV)", False),
+                 ("Ca mean gain", "48Ca", "Mean neutron gain (B₄₈ − B₄₀)/8 (MeV)", False),
+                 ("Sn mean gain", "132Sn", "Mean neutron gain (B₁₃₂ − B₁₀₀)/32 (MeV)", True),
+                 ("Ca shift", "48Ca", "r_ch²(⁴⁸Ca) − r_ch²(⁴⁰Ca) (fm²)", False),
+                 ("Pb-Ca skin", "208Pb", "Skin(²⁰⁸Pb) − skin(⁴⁸Ca) (fm)", False))
+    panels = {"208Pb S2n": "local_neutron_addition", "Ca mean gain": "mean_neutron_gain", "Ca shift": "ca_shift"}
+    for name, where, label, shut in contrasts:
+        cid, key = ids[where], "ah:" + name
+        for reading, (short, _, _) in READINGS.items():
+            c = pred["readings"][reading]["contrasts"][name]
+            value = c["value"]  # mean gains are stored per neutron
+            flag = "" if c["endpoints_converged"] and c.get("spread_ok", True) else "†"
+            if shut:
+                assert name in score["readings"][reading]["panels"]["local_neutron_addition" if "S2n" in name else "mean_neutron_gain"]["sealed_rows"]
+                add(cid, key, "th", f"{value:.4f}{flag} [{short}]", f"ah-{reading}", WHELD, label, WHELD)
+                continue
+            res = score["readings"][reading]
+            if name == "Pb-Ca skin":
+                row = res["Pb_minus_Ca_skin"]
+            elif name == "Ca shift":
+                row = res["panels"][panels[name]]["rows"][name]
+            else:
+                row = res["panels"][panels[name]]["open_diagnostics"]["rows"][name]
+            assert abs(row["prediction"] - value) < 1e-6, (name, reading, row["prediction"], value)
+            t = row["truth"]
+            meas = f"{t['value']:.4g}" + (f" ± {t['sigma']:.2g}" if t.get("sigma") else "") + f" ({t['source']})"
+            add(cid, key, "th", f"{value:.4f}{flag} [{short}]", f"ah-{reading}", f"{row['residual']:+.4f}", label, meas)
+            if reading == "primary":
+                for ctl, v in row["controls"].items():
+                    add(cid, key, "cv", f"{v['prediction']:.4f} [{ctl}]", AH_CV.get(ctl) or AH_LD[ctl], f"{v['residual']:+.4f}", label, meas)
+    # controls on the endpoints
+    for ctl, rows in score["controls"].items():
+        for name, v in rows.items():
+            if name not in ids:
+                continue
+            cid = ids[name]
+            a = sum(map(int, cid.split("-")[1:]))
+            source = AH_CV.get(ctl) or AH_LD[ctl]
+            ba = v["B_AME_MeV"] / a * 1000
+            add(cid, "ba", "cv", f"{ba:.1f}", source, sd(cid, ba, ref.get(cid, "binding_energy_per_nucleon_keV"), "{:+.1f}"))
+            if "rE" in v:
+                add(cid, "rch", "cv", f"{v['rE']:.3f}", source, sd(cid, v["rE"], ref.get(cid, "charge_radius_fm")))
+                t = None if name in box else truth["skins"].get(name)
+                add(cid, "skin", "cv", f"{v['skin_int']:+.4f}", source, sg(cid, f"{v['skin_int'] - t['value']:+.4f}" if t else "—"),
+                    skin_lab, skin_meas(name) or "—")
+
+
+# M04 at 03af72a: Hoyle and 13C
+M04F = src("m04-final", "computed", "M04 full run, unmodified (`trefoil_04_part2_quantum_gcm_z3_to_z7.py`; cake)", M04, audit_md,
+           "replay of printed numbers; no verdict. Hoyle state 2.800 MeV below the model's own 3α threshold; ¹³C neutron-unbound in the model")
+
+
+def m04_final(ref):
+    out = text(AUDIT + "m04/m04-full-cake.txt")
+    pick = lambda pat: float(re.search(pat, out).group(1))
+    for name, cid in (("12C", "nuc-6-6"), ("13C", "nuc-6-7")):
+        row = re.search(rf"^\s+{name} \([^)]*\)\s*\|\s*(-[\d.]+) /\s*-[\d.]+ \|\s*([\d.]+) /", out, re.M)
+        binding(cid, float(row.group(1)), M04F, ref, False)
+        radius(cid, float(row.group(2)), M04F, ref, False)
+    ex = pick(r"3a-Jacobi E=-87\.530 MeV -> Ex=([\d.]+) MeV") * 1000
+    cid = "nuc-6-6"
+    lv = excited(ref, cid, "0+")
+    assert 7600 < float(lv["energy_keV"]) < 7700
+    val = f"{ex:.0f} (Hoyle; E = −87.530 MeV, 2.800 MeV below the model's 3α threshold)"
+    level_add(cid, lv["level_idx"], "e", val, M04F)
+    add(cid, f"E:{lv['level_idx']}", "th", val, M04F, sd(cid, ex, float(lv["energy_keV"]), "{:+.0f}"))
+    s3a = pick(r"12C -> 3 x 4He\s*: S_weak =\s*([+-][\d.]+)")
+    add(cid, "s3a", "th", f"{s3a:.3f}", M04F, sg(cid, f"{s3a - 7.275:+.3f}"), "3α separation energy (MeV)", "7.275 (as printed by the code)")
+    sn = pick(r"13C -> 12C \+ n\s*: S_weak =\s*([+-][\d.]+)") * 1000
+    add("nuc-6-7", "sn", "th", f"{sn:.0f} (negative: unbound in M04; the printed ¹²C(n,γ₀) line is −1473.9 keV)", M04F,
+        sd("nuc-6-7", sn, ref.get("nuc-6-7", "s_n_keV"), "{:+.0f}"))
+    s2n = pick(r"14C -> 12C \+ 2n\s*: S_weak =\s*([+-][\d.]+)")
+    add("nuc-6-8", "s2n", "th", f"{s2n:.3f}", M04F, sd("nuc-6-8", s2n, 13.123), "S_2n (MeV)", "13.123 (as printed by the code)")
+
+
+# A = 7 mirror M1 replay
+a7_md = RES + "gamma-a7-replay.md"
+A7 = src("m04-a7", "computed", "M04 A = 7 GCM (18 hand-placed α + t/h configurations; only G_S, C_FB calibrated, at A = 2)", "01ada1f", a7_md,
+         "replay of a benchmarked control, not blind; ⁷Be* within 1.5 keV, ⁷Li* misses by 23 keV")
+A7CF = src("m04-a7-closed", "computed", "M04 closed-form cluster-limit formula (no wavefunction); inputs are measured nucleon moments, a model offset and g_l = Z/A",
+           "01ada1f", a7_md, "replay; tests the formula and the t/h moments, not the Hamiltonian")
+CKM = src("ck-a7", "conventional", "Cohen–Kurath p-shell shell model, as tabulated by Pervin, Pieper and Wiringa (2007)", "—", a7_md, "comparator")
+GFMC = src("gfmc-a7", "conventional", "GFMC, impulse approximation, Pervin, Pieper and Wiringa (2007)", "—", a7_md, "comparator")
+
+
+def a7(ref):
+    v = js(RES + "m04-work/a7-replay-cake.json")["values"]
+    md = text(a7_md)
+    two = lambda pat: [float(x.replace("−", "-")) for x in re.search(pat, md).groups()]
+    for iso, cid, k in (("Li", "nuc-3-4", "7li"), ("Be", "nuc-4-3", "7be")):
+        binding(cid, v[f"e{k}"], A7, ref, False)
+        radius(cid, v[f"re{k}"], A7, ref, False)
+        lv = lowest_level(ref, cid, "1/2-")
+        ex = (v[f"e{k}_x"] - v[f"e{k}"]) * 1000
+        level_add(cid, lv["level_idx"], "e", f"{ex:.1f}", A7)
+        level_add(cid, lv["level_idx"], "jp", "1/2- (input to the GCM projection)", A7)
+        add(cid, f"E:{lv['level_idx']}", "th", f"{ex:.1f}", A7, sd(cid, ex, float(lv["energy_keV"]), "{:+.1f}"))
+        eg, obs = two(rf"\*\*E_γ ⁷{iso}\\\* → g\.s\., keV\*\* \| \*\*([\d.]+)\*\* \| \*\*([\d.]+)\*\*")
+        add(cid, "egamma", "th", f"{eg:.3f}", A7, sg(cid, f"{eg - obs:+.3f}"), "E_γ, 1/2⁻ → 3/2⁻ (keV)", f"{obs} (ENSDF)")
+        b = v[f"bm1_{k}"]
+        bobs = two(rf"B\(M1↓; ⁷{iso}\\\*\), μ_N² \(closed form\) \| [\d.]+ = [\d.]+ W\.u\. \| [\d.]+ W\.u\. = ([\d.]+)")[0]
+        lab, meas = "B(M1; 1/2⁻ → 3/2⁻) (μN²)", f"{bobs} (ENSDF)"
+        add(cid, "bm1", "th", f"{b:.3f} (closed form)", A7CF, sg(cid, f"×{b / bobs:.3f}"), lab, meas)
+        card(cid).gammas.setdefault((lv["level_idx"], "0"), []).append((f"B(M1) {b:.3f} μN² (closed form)", A7CF))
+        ck = (4.46,) if iso == "Li" else ()
+        for x, s in [(c, CKM) for c in ck] + [(3.59 if iso == "Li" else 2.83, GFMC)]:
+            assert f"{x}" in md
+            add(cid, "bm1", "cv", f"{x}", s, sg(cid, f"×{x / bobs:.3f}"), lab, meas)
+        add(cid, "mu", "th", f"{v[f'mu_{k}_emp']:+.4f} (closed form)", A7CF,
+            sd(cid, v[f"mu_{k}_emp"], float(ref.levels[cid][0]["magnetic_moment_mu_N"] or "nan") if ref.levels[cid][0]["magnetic_moment_mu_N"] else None, "{:+.4f}"))
+    cid = "nuc-3-4"
+    mod, obs = two(r"\*\*Mirror shift E_γ\(Li\) − E_γ\(Be\), keV\*\* \| \*\*([\d.]+)\*\* \| \*\*([\d.]+)\*\*")
+    add(cid, "mirror", "th", f"{mod:.3f}", A7, sg(cid, f"{mod - obs:+.3f}"), "Mirror difference E_γ(⁷Li*) − E_γ(⁷Be*) (keV)", f"{obs}")
+    add(cid, "tau", "th", f"{v['tau_7li_fs']:.1f} (uses the measured 477.61 keV)", A7CF, sg(cid, f"×{v['tau_7li_fs'] / 104.5:.3f}"),
+        "τ of the 1/2⁻ level (fs)", "104.5 (from Γ_M1 = 6.30(31) meV, Pervin et al.)")
+
+
+# alpha-gas and alpha-gas-3b
+ag_md, ag3_md = RES + "alpha-gas.md", RES + "alpha-gas-3b.md"
+AG = src("alpha-gas", "computed", "ours: point-α hyperspherical machine with M04's α–α curve used pairwise; no fitted parameter. Lowest quasi-bound 0⁺ (our deviation D1)",
+         "d2bda8d", ag_md, "⁸Be and ¹²C are calibration; preregistered held-out n = 4–7: **no hit**, the n-trend fails")
+AGP = src("alpha-gas-prereg", "computed", "same, preregistered selection rule (largest inner rms)", "d2bda8d", ag_md,
+          "preregistered rule: no hit; unconverged for n ≥ 4")
+YS = src("yamada-schuck", "conventional", "Yamada–Schuck point-α model, PRC 69, 024309 (2004), as tabulated in the results", "—", ag_md,
+         "comparator (its 2α potential is fitted to ⁸Be)")
+AG3E = src("alpha-gas-3b-e", "computed", "ours: pairwise α-gas plus a Gaussian 3α force fixed on the ¹²C ground energy (variant e)", "d2bda8d", ag3_md,
+           "preregistered regression test: **FAIL** (n ≥ 5 collapses)")
+AG3P = src("alpha-gas-3b-bcd", "computed", "Binyamin's #106 repairs on the α-gas machine (b Pauli floor, c spectator dressing, d both)", "d2bda8d", ag3_md,
+           "regression test: right sign, **no state** for n = 5, 6; the mechanical PASS is not counted")
+
+
+def alpha_gas(ref):
+    d = js("nuclear/cards/data/derived/alpha-gas-0plus.json")["values"]
+    dx = js("nuclear/cards/data/derived/alpha-gas-0plus-ex.json")["values"]
+    meas = {"nuc-4-4": (91.84, "established"), "nuc-6-6": (379, "established; calibration"), "nuc-8-8": (660, "disputed candidate"),
+            "nuc-10-10": (4430, "tentative candidate"), "nuc-12-12": (4820, "tentative candidate"), "nuc-14-14": (None, "no candidate")}
+    ys = {"nuc-6-6": -10, "nuc-8-8": 110, "nuc-10-10": 1110, "nuc-12-12": 3130, "nuc-14-14": 5580}
+    assert set(d) == set(meas)
+    lab = "α-gas 0⁺ energy above the nα threshold (keV)"
+    for cid, v in d.items():
+        m, status = meas[cid]
+        mtxt = f"{m:+g} ({status})" if m is not None else f"— ({status})"
+        cal = "calibration, " if v.get("calibration") else ""
+        unc = f" ± {v['unc']:.0f}" if v["unc"] is not None else ""
+        ex = f", E_x = {dx[cid]['value']:.0f}" if cid in dx else ""
+        add(cid, "agas", "th", f"{v['value']:+.0f}{unc} ({cal}lowest{ex})", AG, sd(cid, v["value"], m, "{:+.0f}"), lab, mtxt)
+        if v.get("prereg_rule_value_keV") not in (None, v["value"]):
+            p = v["prereg_rule_value_keV"]
+            add(cid, "agas", "th", f"{p:+.0f} ± {v['prereg_rule_sigma_keV']:.0f} (preregistered rule)", AGP, sd(cid, p, m, "{:+.0f}"), lab, mtxt)
+        if cid in ys:
+            add(cid, "agas", "cv", f"{ys[cid]:+d}", YS, sd(cid, ys[cid], m, "{:+.0f}"), lab, mtxt)
+    lv = excited(ref, "nuc-6-6", "0+")
+    level_add("nuc-6-6", lv["level_idx"], "e", f"{dx['nuc-6-6']['value']:.0f} (α-gas, calibration)", AG)
+    # 3b: the results table, cells as written there
+    names = {"b + Pauli floor": ("b, Pauli floor", AG3P), "c + spectator (connected)": ("c, spectator", AG3P),
+             "c_x (M05 exact EOS)": ("c_x, exact EOS", AG3P), "c_lit (pair part kept)": ("c_lit", AG3P), "d = b + c": ("d = b + c", AG3P),
+             "**e, a3 = 3.0 (verdict)**": ("e, a3 = 3.0, verdict variant", AG3E), "e, a3 = 2.0": ("e, a3 = 2.0", AG3E),
+             "e, a3 = 4.5": ("e, a3 = 4.5", AG3E)}
+    found = 0
+    for line in text(ag3_md).splitlines():
+        c = [x.strip() for x in line.split("|")[1:-1]]
+        if len(c) != 6 or c[0] not in names:
+            continue
+        found += 1
+        label, source = names[c[0]]
+        for cid, cell in zip(("nuc-6-6", "nuc-8-8", "nuc-10-10", "nuc-12-12"), c[1:5]):
+            if cell in ("—", "not run", "not finished") or cell.startswith("= "):
+                continue
+            add(cid, "agas3b", "th", f"{cell.replace('**', '')} [{label}]", source, sg(cid, "see verdict (§8.2)"),
+                "α-gas 0⁺ with many-α terms, above the nα threshold (MeV)",
+                f"{meas[cid][0] / 1000:+.3f} ({meas[cid][1]})")
+    assert found == len(names), found
+
+
+# block-bond v1 / v2
+bb1_md, bb2_md = RES + "block-bond.md", RES + "block-bond-v2.md"
+BB1_V = "preregistered; **failed**: does not beat conventional systematics (rms 44.8 MeV vs 14.6 fixed liquid drop; refit 23.4 vs 3.7)"
+BB2_V = "preregistered; **failed all four criteria** (rms 288 MeV, worse than v1)"
+BB = {  # key -> (file, label, tag, source)
+    "v1": ("block-bond-binding", "BB-0", "ours: block-bond BB-0, no mass read (inputs are monograph light-nucleus energies, so ²H…¹⁴N inputs are not tests)", bb1_md, BB1_V, "computed"),
+    "v1f": ("block-bond-fit-binding", "BB-fit", "ours: block-bond BB-fit, 9 contact energies **fitted in-sample** to measured masses", bb1_md, BB1_V, "computed-then-tuned"),
+    "v2": ("block-bond-v2-binding", "BB2-0", "ours: block-bond v2 BB2-0, calibrated only on NG's light-nucleus energies", bb2_md, BB2_V, "computed"),
+    "v2f": ("block-bond-v2-fit-binding", "BB2-fit", "ours: block-bond v2 BB2-fit, 5 factors **fitted to measured masses** (a measured card gets the value from the other fold)", bb2_md, BB2_V, "computed-then-tuned"),
+}
+BBR = {"v1r": ("block-bond-radius", "BB-0", "ours: block-bond v1 radius", bb1_md, "preregistered; **failed** (radii a median 18 % too large)"),
+       "v2r": ("block-bond-v2-radius", "BB2-0", "ours: block-bond v2 radius", bb2_md, BB2_V)}
+for _k, (_f, _l, _w, _p, _v, _t) in BB.items():
+    src(f"bb-{_k}", _t, _w, "d2bda8d", _p, _v)
+for _k, (_f, _l, _w, _p, _v) in BBR.items():
+    src(f"bb-{_k}", "computed", _w, "d2bda8d", _p, _v)
+
+
+def block_bond(ref):
+    for key, (f, label, *_) in BB.items():
+        for cid, v in js(f"nuclear/cards/data/derived/{f}.json")["values"].items():
+            if cid in ref.nuc:
+                add(cid, "ba", "th", f"{v['value']:.1f} [{label}]", f"bb-{key}",
+                    sd(cid, v["value"], ref.get(cid, "binding_energy_per_nucleon_keV"), "{:+.1f}"))
+    for key, (f, label, *_) in BBR.items():
+        for cid, v in js(f"nuclear/cards/data/derived/{f}.json")["values"].items():
+            if cid in ref.nuc:
+                add(cid, "rch", "th", f"{v['value']:.3f} [{label}]", f"bb-{key}", sd(cid, v["value"], ref.get(cid, "charge_radius_fm")))
+
+
+# cluster rotor
+CR = src("cluster-rotor", "computed", "ours: rigid α-cluster rotor on the FCC geometry, Σ̄ = 0.240; no E2 data used (primary variant)", "d2bda8d",
+         RES + "cluster-rotor.md", "preregistered test: **FAIL** on both E(2⁺) and B(E2)")
+
+
+def cluster_rotor(ref):
+    meas = {r["card_id"]: r for r in table(RES + "cluster-rotor.csv") if r["variant"] == "raw"}
+    val = lambda f: js(f"nuclear/cards/data/derived/cluster-rotor-{f}.json")["values"]
+    e2, be2 = val("e2plus"), val("be2")
+    for cid, v in e2.items():
+        m = meas[cid]
+        x = v["value"]
+        em = float(m["meas_E2_keV"]) if m["meas_E2_keV"] else None
+        d = sg(cid, f"{(x - em) / em:+.2f} relative" if em else "—")
+        lv = lowest_level(ref, cid, "2+")
+        if lv:
+            level_add(cid, lv["level_idx"], "e", f"{x:.0f} (2⁺₁, cluster rotor)", CR)
+            add(cid, f"E:{lv['level_idx']}", "th", f"{x:.0f} (cluster rotor)", CR, sd(cid, x, float(lv["energy_keV"]), "{:+.0f}"))
+        else:
+            add(cid, "e2p", "th", f"{x:.0f}", CR, d, "E(2⁺₁) (keV)", f"{em:g} {m['meas_jp']} (ENSDF)" if em else "—")
+    for cid, v in be2.items():
+        m = meas[cid]
+        x = v["value"]
+        bm = float(m["meas_BE2_e2fm4"]) if m["meas_BE2_e2fm4"] else None
+        zero = x < 1e-3
+        d = "—" if not bm else "absent (predicted zero)" if zero else f"×{x / bm:.3g}"
+        add(cid, "cr-be2", "th", "0 (predicted dark)" if zero else f"{x:.3g}", CR, sg(cid, d), "B(E2; 2⁺₁ → 0⁺) (e²fm⁴)",
+            f"{bm:.3g} (ENSDF)" if bm else "—")
+        lv = lowest_level(ref, cid, "2+")
+        if lv:
+            card(cid).gammas.setdefault((lv["level_idx"], "0"), []).append((f"B(E2) {'0' if zero else format(x, '.3g')} e²fm⁴", CR))
+    beta = val("beta2")
+    for cid, v in val("q0").items():
+        add(cid, "q0", "th", f"{v['value']:+.3f} (β₂ = {beta[cid]['value']:+.3f})", CR, sg(cid, "—"), "Intrinsic Q₀ (b), with β₂", "— (not an observable)")
+
+
 @functools.cache
 def build_cached(key):
     ref = _REF[key]
@@ -480,6 +788,12 @@ def build_cached(key):
     alpha(ref)
     beta_replay(ref)
     few_body(ref)
+    anchors(ref)
+    m04_final(ref)
+    a7(ref)
+    alpha_gas(ref)
+    block_bond(ref)
+    cluster_rotor(ref)
     return CARDS
 
 

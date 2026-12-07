@@ -656,8 +656,8 @@ def main(Z, N, flags=None, fill=None):
     w("")
     w("Δ = model − measured in the row's unit unless marked (×ratio, dex, %); the conventional Δ follows its value. "
       "Each filled cell ends with its tag and source key (§8.2). Energies of levels are in keV. "
-      f"`{tw.WHELD}`: this card is in the gap-loop lockbox or the heavy-anchor roster, and no committed results file "
-      "reports that comparison.")
+      f"`{tw.WHELD}`: this card (or an endpoint of the contrast) is in the gap-loop lockbox, so no residual is shown. "
+      "`†`: a numerical gate failed.")
     w("")
     w("| Quantity | Measured (evaluated, unless noted) | Theory | Δ theory | Conventional comparator (Δ) |")
     w("|---|---|---|---|---|")
@@ -713,7 +713,7 @@ def main(Z, N, flags=None, fill=None):
                 t = f"{v} · {ref(s, '§8 theory')}"
             if i < len(extra["cv"]):
                 v, dc, s = extra["cv"][i]
-                bare = dc.startswith(("×", "agrees", "differs", "**", "withheld"))
+                bare = dc.startswith(("×", "agrees", "differs", "**", tw.WHELD, "absent"))
                 dc = "" if dc == "—" else f" ({dc})" if bare else f" (Δ {dc})"
                 c = f"{v}{dc} · {ref(s, '§8 conventional')}"
             w(f"| {lab if not i else '″'} | {measured if not i else '″'} | {t} | {d} | {c} |")
@@ -981,7 +981,7 @@ def write_fill(out, fills, papers_with):
     for sid in sorted({k[2] for k in fills}):
         tag, _, _, path, _ = tw.SRC.get(sid, ("conventional", "", "", "[models README](../cards/data/models/README.md)", ""))
         o.append(f"| `{sid}` | {tag} | {path} | {sum(v for k, v in fills.items() if k[2] == sid)} |")
-    o += ["", "Not wired: the heavy-anchor forecast. No predictions of it are committed, and its outputs are sealed."]
+    o += ["", "Heavy-anchor lockbox rows (⁵⁶Ni, ⁶⁶Ni, ⁶⁸Ni, ¹⁰⁰Sn and the contrasts using them) show predictions with `SEALED`."]
     (out / "theory-fill.md").write_text("\n".join(o) + "\n", encoding="utf-8")
 
 
