@@ -1,0 +1,36 @@
+# sampler: nuclear/cards/samples/sample.py --seed 20261249 --n 30 --strata existence:0.6,expensive:0.4 --no-repeat
+# input ground-states.csv sha256=c942d8c12143c3454fc7f84e731ae28b9561646903fe8e60643f3d0f47227135
+# input nubase_4.mas20.txt sha256=1585a5eea86c5e17e90307c7e6e786d060049c4039e392a261ff6db977df9859
+# p_draw = probability of this card on a single draw under these strata (before de-duplication)
+# expensive_tags = every 'expensive' subclass the card belongs to, whichever stratum drew it
+draw,card_id,stratum,category,label,weight_in_category,p_draw,expensive_tags,note
+1,atom-3-4-ryd160,existence,excited_atom,7Li Rydberg n=160,0.000490878,2.54e-06,,Rydberg
+2,nuc-95-133,expensive,fission,228Am,0.148148,0.00014,abinitio_heavy|heavy_odd|fission,estimated 100# ms; mass estimated
+3,nuc-104-150-m2,existence,isomer,254Rf-m2,0.19973,0.000174,shape_isomer,isomer E*=2000# keV T1/2=247 us
+4,nuc-54-72,existence,nuclide_known,126Xe,1,0.000359,abinitio_heavy,stable stbl; mass evaluated_non_extrapolated
+5,nuc-18-28,existence,nuclide_known,46Ar,0.367566,0.000132,abinitio_heavy,evaluated_finite 8.4 s; mass evaluated_non_extrapolated
+6,nuc-35-29,expensive,dripline,64Br,0.5,0.000676,dripline,proton-rich -1 past NUBASE2020
+7,nuc-42-58,existence,nuclide_known,100Mo,1,0.000359,abinitio_heavy,evaluated_finite 7.07 Ey; mass evaluated_non_extrapolated
+8,ion-38-50-q24,existence,ion,88Sr +24,0.0165559,9.82e-06,,charge state +24 of 38 electrons
+9,nuc-113-173,expensive,abinitio_heavy,286Nh,0.186652,0.000457,abinitio_heavy|heavy_odd|fission|superheavy,evaluated_finite 12 s; mass estimated
+10,nuc-84-130,existence,nuclide_known,214Po,0.19309,6.94e-05,abinitio_heavy,evaluated_finite 163.47 us; mass evaluated_non_extrapolated
+11,nuc-90-139,existence,nuclide_known,229Th,0.755467,0.000716,abinitio_heavy|heavy_odd|fission,evaluated_finite 7.916 ky; mass evaluated_non_extrapolated
+12,nuc-65-101,expensive,heavy_odd,166Tb,0.386406,0.000182,abinitio_heavy|heavy_odd,evaluated_finite 27.1 s; mass evaluated_non_extrapolated
+13,atom-1-0-ryd18,existence,excited_atom,1H Rydberg n=18,0.0216817,0.000112,,Rydberg
+14,nuc-98-153,existence,nuclide_known,251Cf,0.720459,0.000682,abinitio_heavy|heavy_odd|fission,evaluated_finite 898 y; mass evaluated_non_extrapolated
+15,nuc-39-58-m2,expensive,shape_isomer,97Y-m2,0.090581,0.000263,shape_isomer,isomer E*=3522.6 keV T1/2=142 ms
+16,nuc-36-71,existence,nuclide_beyond,107Kr,0.0277778,7.13e-06,,neutron-rich +6 past NUBASE2020
+17,nuc-72-112-m2,expensive,shape_isomer,184Hf-m2,0.133136,0.000387,shape_isomer,isomer E*=2477 keV T1/2=16 m
+18,nuc-87-115,existence,nuclide_known,202Fr,0.317428,0.000149,abinitio_heavy|heavy_odd,evaluated_finite 372 ms; mass evaluated_non_extrapolated
+19,nuc-107-171,expensive,superheavy,278Bh,0.172241,0.000421,abinitio_heavy|heavy_odd|fission|superheavy,estimated 2# s; mass estimated
+20,nuc-41-67,expensive,rprocess,108Nb,0.307526,0.000304,abinitio_heavy|rprocess,evaluated_finite 201 ms; mass evaluated_non_extrapolated
+21,nuc-9-3,existence,nuclide_beyond,12F,1,0.000676,dripline,proton-rich -1 past NUBASE2020
+22,nuc-37-46,expensive,abinitio_heavy,83Rb,0.587853,0.000211,abinitio_heavy,evaluated_finite 86.2 d; mass evaluated_non_extrapolated
+23,nuc-42-49,existence,nuclide_known,91Mo,0.443267,0.000159,abinitio_heavy,evaluated_finite 15.49 m; mass evaluated_non_extrapolated
+24,nuc-44-78,existence,nuclide_known,122Ru,0.136999,0.000136,abinitio_heavy|rprocess,evaluated_finite 25 ms; mass estimated
+25,nuc-94-144,existence,nuclide_known,238Pu,0.683041,0.000571,abinitio_heavy|fission,evaluated_finite 87.7 y; mass evaluated_non_extrapolated
+26,nuc-65-91-m1,existence,isomer,156Tb-m1,0.491873,6.86e-05,,isomer E*=88.4 keV T1/2=5.3 h
+27,nuc-96-147,existence,nuclide_known,243Cm,0.665296,0.00063,abinitio_heavy|heavy_odd|fission,evaluated_finite 29.1 y; mass evaluated_non_extrapolated
+28,nuc-63-100,expensive,rprocess,163Eu,0.366166,0.000403,abinitio_heavy|heavy_odd|rprocess,evaluated_finite 7.7 s; mass evaluated_non_extrapolated
+29,nuc-63-92,existence,nuclide_known,155Eu,0.636114,0.000299,abinitio_heavy|heavy_odd,evaluated_finite 4.742 y; mass evaluated_non_extrapolated
+30,nuc-41-66,expensive,rprocess,107Nb,0.313199,0.00031,abinitio_heavy|rprocess,evaluated_finite 286 ms; mass evaluated_non_extrapolated

@@ -781,6 +781,28 @@ Measured values that disagree with each other or with models, and bookkeeping th
 
     **likely cause:** evaluation.
 
+## Added in round 22 (seed 20261249, `--no-repeat`)
+
+116. **²⁷⁸Bh: discovered (NUBASE), 19 min (Live Chart), "not discovered yet" (FRIB).** NUBASE2020 gives a 2016 discovery year with only an estimated 2# s half-life. The Live Chart shows 19 (+55 −5) min with SF and A. FRIB says the 2016 work only proposed reassigning an old chain via an EC step. This is the same split as ²⁸⁶Rg (item 103). → [nuc-107-171](../dossiers/nuc-107-171.md)
+
+    **likely cause:** evaluation (whether a proposed reassignment counts as a discovery).
+
+117. **⁶⁸Br discovery: 1995 (NUBASE2020) vs 2019 (FRIB).** NUBASE lists ⁶⁸Br as "~40 ns, p ?" discovered 1995. FRIB credits the first observation to a 2019 RIKEN secondary-reaction experiment. → [nuc-35-29](../dossiers/nuc-35-29.md)
+
+    **likely cause:** evaluation (an earlier limit or indirect claim versus a direct observation; not checked which).
+
+118. **Tiny EC windows, opposite outcomes.** ²⁴³Cm has Q_EC = 6.9 keV and a listed EC branch of 0.29 %. ²²²Fr has Q_EC = 6(7) keV and none (item 89). → [nuc-96-147](../dossiers/nuc-96-147.md)
+
+    **likely cause:** none (²²²Fr's window may be closed, and its β⁻ is fast; ²⁴³Cm's competitor α is slow).
+
+119. **Smaller NUBASE-vs-ENSDF splits.**
+    - ¹⁶⁶Tb: Jπ (1⁻) vs (2⁻).
+    - ¹⁰⁷Nb: T½ 286(8) vs 300(9) ms.
+    - ¹⁵⁶ᵐTb: discovery 1950 (NUBASE) vs "isomerism first established" 1955 (FRIB).
+    - → [nuc-65-101](../dossiers/nuc-65-101.md), [nuc-41-66](../dossiers/nuc-41-66.md), [nuc-65-91-m1](../dossiers/nuc-65-91-m1.md)
+
+    **likely cause:** evaluation.
+
 ## Mine (sampler and dossier errors caught)
 
 - **Hypernucleus ids and status.** The v1 hand list mixed id conventions and marked ²⁰⁹ΛPb "observed"; only ²⁰⁸ΛPb has been measured ([PRC 53, 1210 (1996)](https://doi.org/10.1103/PhysRevC.53.1210)). Fixed, with weights kept. → [exotic-lambda-nuc-82-126](../dossiers/exotic-lambda-nuc-82-126.md)
@@ -875,3 +897,11 @@ Measured values that disagree with each other or with models, and bookkeeping th
 - **Round 21.**
   - **Wrong discovery paper.** The FRIB helper picked the wrong paper on two of seven ambiguity flags: ²⁷¹Hs (2006 → FRIB's 2008Dv02) and ¹⁶⁸Tm (1948 → 1949Wi03). Both are corrected.
   - **Memory-typed claims replaced.** "HsO₄ gas-phase chemistry" for ²⁷¹Hs is replaced by FRIB's COMPACT wording. A "third minimum" remark on ²³²Th's fission barrier is removed.
+- **Round 22.**
+  - **Discovery flags.** All three FRIB ambiguity flags resolved correctly.
+  - **Memory-typed claims removed or verified.**
+    - "GSI storage ring" for ¹⁸⁴Hf: replaced by FRIB's wording.
+    - ¹⁷⁸Hf aside: removed.
+    - "Odd–odd superheavies have the longest half-lives": removed.
+    - ²⁸⁶Nh as "one of the longest-lived": verified by scanning NUBASE and narrowed to "longest measured".
+    - Guessed tag line on ²²⁹Th: fixed.
