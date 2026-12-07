@@ -46,3 +46,5 @@ Results: [m05-final-audit.md](../nuclear/theory/results/m05-final-audit.md), raw
 7. Not run on new nuclei. `candidate_architectures` falls through to the 14-α list for N_α ∉ {4–10, 13}. An extension needs geometry lists, which would be our choice unless Binyamin freezes them first or we preregister a judgment-free generator.
 
 Added: full M04 at 03af72a (cake, 2178.6 s, 6.18 GiB). Confirmed: Hoyle at −87.530 MeV, 2.800 MeV below the model's 3α threshold (Ex 4.758 vs 7.654). The ¹²C(n,γ₀) line is −1473.9 keV because the model's S_n(¹³C) = −1.474 MeV.
+
+Posted the summary on [#105](https://github.com/lilalittle/asymmetric-tensor/issues/105#issuecomment-7488724074) (one comment).
