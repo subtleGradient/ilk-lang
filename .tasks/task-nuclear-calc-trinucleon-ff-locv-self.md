@@ -1,0 +1,22 @@
+---
+id: task-nuclear-calc-trinucleon-ff-locv-self
+level: low
+status: pending
+blocked_by: []
+---
+
+# Export the LOCV A=3 states from M04 ourselves and re-run the frozen form-factor test
+
+Binyamin said (#112) that the V3.4 LOCV ³H/³He wavefunctions (−8.287 / −7.419 MeV) are directly
+exportable from M04 `run_ax_z3(cfgs_3h, …)` / `run_ax_z3(cfgs_3he, …)`. Don't wait for his
+export. Extract them at `03af72a` yourself.
+
+Use the same frozen operator, rows and stop rule as
+[the first test](../nuclear/theory/results/trinucleon-ff-prereg.md), with only the wavefunction
+source changed. Prereg commit, then run, then score. Our operator already uses intrinsic
+CM-subtracted coordinates, so no Tassie–Barker factor applies. Check the M04 states'
+translation invariance; if they carry CM motion, the prereg must say how it is removed, decided
+before scoring.
+
+Done when prereg, run and score are committed in order, and the parent task
+`task-nuclear-calc-trinucleon-ff-locv` is closed or marked superseded with a link.

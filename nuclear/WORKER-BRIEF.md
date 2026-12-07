@@ -1,0 +1,57 @@
+# Worker brief (read this first)
+
+You are one of several parallel workers on the nuclear project, in the git worktree
+`/home/tom/Work/tries/2026-12-05-assembly-code-wt/nuclear` (branch `lane/nuclear`).
+
+## Ground rules
+
+- **Git.** Work only from the worktree root. Never `cd` elsewhere, never push or merge, never use
+  bare `git stash`.
+- **Read before starting:**
+  - root `AGENTS.md`
+  - [`.tasks/AGENTS.md`](../.tasks/AGENTS.md)
+  - [`tools/README.md`](../tools/README.md)
+  - your task file
+  - the files it links
+- **Status of the work:**
+  - [calculator gates and outcomes](decision-records/calculator-planning-gates.md): every
+    result so far
+  - [upstream replies](theory/upstream-replies-2026-12-07.md): Binyamin's answers
+  - [gap-loop rules](gap-loop/README.md): frozen holdout and lockbox
+- **Upstream theory:** `repos/asymmetric-tensor/` is at upstream `03af72a`. Older pins are
+  readable through local commits:
+  - `d2bda8d` via `8ae18a7`
+  - `01ada1f` via `37fbc6d`
+
+  Never edit anything under `repos/`. Patch through your own drivers.
+- **Rules of evidence:**
+  - Never invent a measurement, citation or number. Published values carry source, edition and
+    uncertainty.
+  - Keep calibration, replay, fitted and preregistered-test results separate.
+  - A preregistration is committed *before* the comparison it governs; commit order is the
+    proof.
+  - Report failures plainly.
+  - Our changes to Binyamin's theory are allowed, but they are labelled as ours.
+- **Unseen data.** Don't compute or look at anything a task reserves as unseen. Opening the
+  gap-loop lockbox gets logged.
+- **Hosts:**
+  - heavy work (more than about 1 CPU-minute) runs on cake (preferred) or tosh via
+    `tools/ilk-remote HOST --lane <your-lane> -- CMD`; never on gold
+  - copy remote outputs back before your next sync, because the sync removes non-ignored files
+    it doesn't know about
+  - clean your lane when done
+  - record host, wall time and peak memory
+- **Commits:**
+  - Several workers share the worktree. Modify only the paths your task assigns, plus your task
+    file.
+  - Stage and commit with explicit paths: `git add -- paths`, then `git commit -m MSG -- paths`.
+  - If you hit `index.lock`, wait and retry.
+  - Commit after each verified step.
+- **Task status:**
+  - set `in-progress` when you start
+  - set `done` with an `## Evidence` section (commands, files, commits, hosts, numbers) when its
+    "Done when" holds
+  - otherwise leave a `## Status` section
+- **GitHub:** don't post to Binyamin's repo. The orchestrator sends one digest a day; put
+  anything for him in your results file under "For Binyamin".
+- **Final reply:** short and factual. What was done, the key numbers, commits, and what's left.
