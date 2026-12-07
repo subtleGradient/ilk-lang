@@ -33,8 +33,12 @@ Fetched 2026-12-07 (UTC).
   `0` = valid request with no data, `1`–`5` = request errors, `6` = unknown error.
   Responses with code `0` are cached as `raw/<field>/*.invalid`. A code-`6` response (³⁸Ar gammas, transient) was
   re-fetched successfully.
-- `decay_rads` (radiation from decays, by daughter) was **not** fetched. It needs one request per
-  nuclide × radiation type and is not needed for the card properties here.
+- `decay_rads` (radiation from decays, by daughter) was not fetched *for this table set*. It was
+  fetched later (2026-12-07, 13,992 requests, none failed) for the per-nuclide papers. Fetcher:
+  `nuclear/papers/fetch_decay_rads.py`; cache: `nuclear/cards/data/raw/decay_rads/` (gitignored);
+  manifest: `nuclear/cards/data/decay_rads_manifest.csv`. The API mixes isomer decays into
+  ground-state responses and repeats X-ray lines in the γ response; see
+  [the papers README](../../../papers/README.md).
 
 ## Reproduce
 
