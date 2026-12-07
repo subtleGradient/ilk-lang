@@ -35,6 +35,17 @@ Neighboring houses now have to revisit their chemistry with this house:
 use a specific bonding partner when writing the episode. The campus-wide
 scandal can spread much farther than the physical effect of a single decay.
 
+Chemistry episode: cast the two sites in a carbon monoxide molecule as
+neighboring houses. Their shared electrons are the relationship (CO is
+usually drawn with a triple bond). If the carbon is carbon-14 and decays,
+the nuclei are now nitrogen and oxygen. With the original electron count
+the daughter pair would be NO+, also represented with a triple bond if it
+stays bound. Don't promise it survives the decay. The gossip is that every
+bond must break when someone switches letters; the chemistry question is
+what electrons and partners actually remain. For a double-bond relationship,
+stage O=C=O as a carbon house dating two oxygen houses, each double bond
+representing two shared electron pairs.
+
 Foreshadow with a trefoil knot in the coat cord or a toroidal vortex in the
 steam above a mug. If a later reveal interprets those shapes as internal
 structure, distinguish the model's interpretation from the measured decay.
