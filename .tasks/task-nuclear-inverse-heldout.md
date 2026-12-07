@@ -23,3 +23,7 @@ this work but cannot turn exposed or synthetic data into a measured holdout.
 `bb7cf3a` records source-by-source exclusions, including true measurements that
 lack the necessary calibration or uncertainty evidence. The inverse benchmark
 at `f6fdf0b` is still runnable on synthetic and exposed catalogue inputs.
+
+## Human decision
+
+[GitHub issue #3](https://github.com/subtleGradient/ilk-lang/issues/3) tracks the open decision for this task. Record the resolution here before clearing the human blocker.

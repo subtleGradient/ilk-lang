@@ -159,3 +159,9 @@ Blocker ID: `task-needs-attention-2026-12-06`
   Update: recommend a daily clean-worktree check while upstream is changing this quickly, or retain weekly.
   One manual pull verified; no recurring job installed.
 - [ ] `task-nuclear-inverse-heldout`: Can you provide (or authorize obtaining) a separately acquired, independently labeled visible hydrogen line dataset with calibrated vacuum positions, uncertainty of each line center and its calibration/reduction history? The synthetic and public catalogue benchmark can proceed without it; they cannot test a held-out measurement. See [`nuclear/inference-sources/balmer-lamp-search.md`](../../nuclear/inference-sources/balmer-lamp-search.md) for publications checked and the missing records. Alternatively, explicitly limit the requested deliverable to synthetic conformance plus exposed catalogue ranking. No outside contact or expenditure has been made.
+
+### Nuclear decisions on GitHub
+
+- [task-nuclear-define-solved](../task-nuclear-define-solved.md): [GitHub issue #1](https://github.com/subtleGradient/ilk-lang/issues/1).
+- [task-nuclear-asymmetric-tensor-updates](../task-nuclear-asymmetric-tensor-updates.md): [GitHub issue #2](https://github.com/subtleGradient/ilk-lang/issues/2).
+- [task-nuclear-inverse-heldout](../task-nuclear-inverse-heldout.md): [GitHub issue #3](https://github.com/subtleGradient/ilk-lang/issues/3).
