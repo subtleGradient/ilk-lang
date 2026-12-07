@@ -38,6 +38,8 @@ CASES = {
     "box": (0, 3, 166, 337, 508, 2188, 2412, 2662, 2878, 3001, 3076, 3091),
     "gordon": (0, 3, 109, 154, 166, 337, 508, 509),
     "r2": (0, 1, 92, 149, 320, 491, 2171, 2395, 2645, 2753, 2876, 2951, 2966),
+    # q2 indexes m04core.be2_calls: two configuration pairs for each of 12C (one and five nu) and 6Li, on rotation grids of main()'s kind
+    "q2": (0, 1, 2, 3, 4, 5),
 }
 
 
@@ -79,6 +81,13 @@ def law_helpers(np):
 _REF = {}
 
 
+def _flat(res):
+    """A kernel's result as a tuple of arrays (q2 returns {nu: (bare, half, full)})."""
+    if isinstance(res, dict):
+        return tuple(a for nu in sorted(res) for a in res[nu])
+    return res if isinstance(res, tuple) else (res,)
+
+
 def golden(lib, symbol, handle, ev, weights) -> dict:
     import numpy as np
     b = binding()
@@ -95,8 +104,8 @@ def golden(lib, symbol, handle, ev, weights) -> dict:
             _REF[key] = getattr(m04, b.FUNCTIONS[column])(*args)
         want = _REF[key]
         got = kernels.call(column, args)
-        want = want if isinstance(want, tuple) else (want,)
-        got = got if isinstance(got, tuple) else (got,)
+        want = _flat(want)
+        got = _flat(got)
         cases += 1
         if len(got) != len(want):
             fails.append(f"{column} call {index}: {len(got)} arrays, Python returns {len(want)}")
@@ -104,6 +113,8 @@ def golden(lib, symbol, handle, ev, weights) -> dict:
         # V_LS vanishes identically in spin-saturated calls (both codes return rounding noise), so an array's scale
         # is floored at 1e-6 of the call's Hamiltonian
         floor = 1e-6 * float(max(np.max(np.abs(want[1])), np.max(np.abs(want[2])))) if column == "slater" else 0.0
+        if column == "q2":  # components of Q_2 that vanish by symmetry: floored at the call's largest amplitude
+            floor = 1e-6 * float(max(np.max(np.abs(a)) for a in want))
         for n, (g, r) in enumerate(zip(got, want)):
             if g.shape != r.shape:
                 fails.append(f"{column} call {index} array {n}: shape {g.shape} != {r.shape}")

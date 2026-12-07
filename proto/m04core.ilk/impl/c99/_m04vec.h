@@ -1046,5 +1046,108 @@ done:
     return rc;
 }
 
+/* ---- q2_slater_batch: flags = number of nu; tab = nu x C2 matrix [3,3]c, sig_u[np], sig_v[np] */
+
+M04_FN void M05_F(q2_rot)(void *vctx, long e, void *scratch) {
+    M05_F(ctx) *c = (M05_F(ctx) *)vctx;
+    const m04_job *j = c->job;
+    const m04_plan *p = &c->plan;
+    M05_F(base) *b = (M05_F(base) *)scratch;
+    m04_points_eval(p, j, e, &b->pts);
+    m04_spins(p->np, j->sp_u, j->sp_v, e, b->o[0], NULL);
+    m04_spins(p->nn, j->sn_u, j->sn_v, e, b->o[1], NULL);
+    for (int s = 0; s < 2; s++) m04_minors_eval(p, &b->pts, s, b->o[s], &b->mn[s]);
+    const int nnu = (int)j->flags;
+    const cd *cmats = (const cd *)j->tab;
+    const double *sig_u = j->tab + (size_t)nnu * 18, *sig_v = sig_u + p->np;
+    cd r[2][3][M04_MAXN * M04_MAXN], dip[2][3]; /* position operator in modes, and C1 : it */
+    cd c1o[M04_MAXN * M04_MAXN];                /* protons' orbital cofactor */
+    cd raw[M04_MAXN * M04_MAXN];
+    for (int s = 0; s < 2; s++) {
+        int n = p->sp[s].na;
+        for (int m = 0; m < 3; m++) {
+            for (int i = 0; i < n; i++)
+                for (int k = 0; k < n; k++)
+                    raw[i * n + k] = cmul(b->mn[s].braw[i * n + k], b->pts.m[p->pt[s][s][i][k]][m]);
+            m04_tcong(n, b->mn[s].L, raw, b->mn[s].R, r[s][m]);
+            dip[s][m] = m04_c1_dot(&b->mn[s], r[s][m]);
+        }
+    }
+    {
+        const m04_minors *mp = &b->mn[0];
+        int n = p->np;
+        for (int a = 0; a < n; a++)
+            for (int k = 0; k < n; k++) {
+                cd s = {0.0, 0.0};
+                for (int m = 0; m < n; m++) cacc(&s, cscl(cmul(cjg(mp->u[a * n + m]), mp->v[k * n + m]), mp->p1[m]));
+                c1o[a * n + k] = cmul(mp->eta, s);
+            }
+    }
+    cd c2rr[2][9];
+    for (int s = 0; s < 2; s++)
+        for (int m = 0; m < 3; m++)
+            for (int q = 0; q < 3; q++) c2rr[s][m * 3 + q] = m04_c2_dot(&b->mn[s], r[s][m], r[s][q]);
+    const double al_p = j->x[0], al_n = j->x[1], bt_pp = j->x[2], bt_nn = j->x[3], bt_pn = j->x[4];
+    cd *out = (cd *)j->out;
+    for (int v = 0; v < nnu; v++) {
+        const cd *cm = cmats + 9 * v;
+        cd one[2], orb[M04_MAXN * M04_MAXN], dh = {0.0, 0.0}, df = {0.0, 0.0};
+        for (int s = 0; s < 2; s++) {
+            int n = p->sp[s].na;
+            for (int i = 0; i < n; i++)
+                for (int k = 0; k < n; k++) {
+                    const cd *mm = b->pts.m[p->pt[s][s][i][k]];
+                    cd y = {0.0, 0.0};
+                    for (int m = 0; m < 3; m++)
+                        for (int q = 0; q < 3; q++) cmac(&y, cmul(mm[m], cm[m * 3 + q]), mm[q]);
+                    raw[i * n + k] = cmul(b->mn[s].braw[i * n + k], y);
+                }
+            m04_hcong(n, p->sp[s].cu, raw, p->sp[s].cv, orb);
+            cd tm[M04_MAXN * M04_MAXN];
+            m04_hcong(n, b->mn[s].u, orb, b->mn[s].v, tm);
+            one[s] = cmul(b->mn[1 - s].det, m04_c1_dot(&b->mn[s], tm));
+            if (s == 0)
+                for (int a = 0; a < n; a++)
+                    for (int k = 0; k < n; k++) {
+                        double w = 1.0 + 0.5 * (sig_u[a] + sig_v[k]);
+                        cd t = cmul(c1o[a * n + k], orb[a * n + k]);
+                        cacc(&dh, cscl(t, sqrt(w) - 1.0));
+                        cacc(&df, cscl(t, w - 1.0));
+                    }
+        }
+        cd qpp = {0.0, 0.0}, qnn = {0.0, 0.0}, qpn = {0.0, 0.0};
+        for (int m = 0; m < 3; m++)
+            for (int q = 0; q < 3; q++) {
+                cmac(&qpp, cm[m * 3 + q], c2rr[0][m * 3 + q]);
+                cmac(&qnn, cm[m * 3 + q], c2rr[1][m * 3 + q]);
+                cmac(&qpn, cm[m * 3 + q], cmul(dip[0][m], dip[1][q]));
+            }
+        qpp = cmul(b->mn[1].det, qpp);
+        qnn = cmul(b->mn[0].det, qnn);
+        cd bare = cadd(cadd(cscl(one[0], al_p), cscl(one[1], al_n)),
+                       cadd(cadd(cscl(qpp, bt_pp), cscl(qnn, bt_nn)), cscl(qpn, bt_pn)));
+        long E = j->nrot;
+        out[(3 * v) * E + e] = bare;
+        out[(3 * v + 1) * E + e] = cadd(bare, cmul(b->mn[1].det, dh));
+        out[(3 * v + 2) * E + e] = cadd(bare, cmul(b->mn[1].det, df));
+    }
+}
+
+static M05_ATTR int M05_F(q2)(m04_job *j) {
+    if (m04_check(j) || j->flags < 1 || j->flags > 5) return 1;
+    M05_F(ctx) *c = (M05_F(ctx) *)calloc(1, sizeof *c);
+    if (!c) return 2;
+    c->job = j;
+    int rc = 2;
+    if (m04_plan_init(&c->plan, j) >= 0) {
+        j->stats[0] = c->plan.npt;
+        j->stats[5] = M05_VW;
+        rc = m04_each_rotation(j, M05_F(q2_rot), c, sizeof(M05_F(base)), 60);
+    }
+    m04_plan_free(&c->plan);
+    free(c);
+    return rc;
+}
+
 #undef VD
 #undef VI

@@ -524,10 +524,12 @@ static int m04_check(const m04_job *j) {
 }
 
 /* Rotations are independent items; each writes only its own outputs, so results do not depend on the thread count.
- * `work` is a rough size of one item, to keep small calls on one thread. */
+ * `work` is a rough size of one item: a call gets one thread per 1e5 of it, since starting a thread for less costs
+ * more than it saves (the pool starts its threads anew each call). */
 static int m04_each_rotation(m04_job *j, m05_item_fn fn, void *ctx, size_t scratch, long work) {
     long nth = m05_threads((long)j->nthreads);
-    if (work * j->nrot < 20000) nth = 1;
+    long worth = 1 + work * (long)j->nrot / 100000;
+    if (nth > worth) nth = worth;
     j->stats[4] = nth < j->nrot ? nth : j->nrot;
     return m05_parallel(nth, (long)j->nrot, 1, scratch, fn, ctx) ? 2 : 0;
 }

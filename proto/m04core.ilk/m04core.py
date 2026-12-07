@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Python binding of the m04core C kernels: drop-ins for four functions of M04 (upstream 03af72a).
+"""Python binding of the m04core C kernels: drop-ins for five functions of M04 (upstream 03af72a).
 
-    slater_ie_covariant   delta_t_box_unified   delta_t_gordon_perp   r2_ilam_cov
+    slater_ie_covariant   delta_t_box_unified   delta_t_gordon_perp   r2_ilam_cov   q2_slater_batch
 
 The kernels compute Binyamin's formulas; the arithmetic is ours (impl/c99/_m04vec.h lists the differences).
 
 Drop-in use, from any code that has imported the upstream module as `m04`:
 
     import m04core
-    m04core.install(m04)          # the four functions above are now the C kernels, same arguments and returns
+    m04core.install(m04)          # the five functions above are now the C kernels, same arguments and returns
 
 Standalone: with no ilk and no prebuilt library, the binding compiles impl/<tier>/*.c with $CC (default cc) into a
 cache directory ($M04CORE_CACHE, default ~/.cache/m04core). It needs NumPy, a C compiler with GNU vector
@@ -41,9 +41,9 @@ M05CORE = PKG.parent / "m05core.ilk"
 UPSTREAM = ROOT / "repos/asymmetric-tensor/Nuclear Geometry/trefoil_04_part2_quantum_gcm_z3_to_z7.py"
 SHA256 = "7d8d41dd90788d25c5709f00ed635a2996aa0190c2a3ebb18595f24c7285582f"
 CFLAGS = ["-O2", "-ffp-contract=off", "-fno-math-errno"]
-COLUMNS = ("slater", "box", "gordon", "r2")
+COLUMNS = ("slater", "box", "gordon", "r2", "q2")
 FUNCTIONS = {"slater": "slater_ie_covariant", "box": "delta_t_box_unified", "gordon": "delta_t_gordon_perp",
-             "r2": "r2_ilam_cov"}
+             "r2": "r2_ilam_cov", "q2": "q2_slater_batch"}
 MAXN = 8
 _DP = ctypes.POINTER(ctypes.c_double)
 POINTERS = ("zp_u", "bp_u", "sp_u", "cp_u", "zn_u", "bn_u", "sn_u", "cn_u",
@@ -70,11 +70,13 @@ def _has_avx2():
 
 
 def build_library(tier=None):
-    """Compile one tier's four columns into a shared library; return (path, tier)."""
+    """Compile one tier's kernel columns into a shared library; return (path, tier). A column with no file in the
+    tier takes the c99 one."""
     tier = tier or os.environ.get("M04CORE_TIER") or ("x86_64_v3" if _has_avx2() else "c99")
     cc = os.environ.get("CC", "cc")
-    srcs = [PKG / "impl" / tier / f"{c}.c" for c in COLUMNS]
-    deps = (sorted((PKG / "impl" / tier).glob("*.[ch]")) + sorted((PKG / "impl/c99").glob("_*.h")) +
+    own = {c: PKG / "impl" / tier / f"{c}.c" for c in COLUMNS}
+    srcs = [own[c] if own[c].exists() else PKG / "impl/c99" / f"{c}.c" for c in COLUMNS]
+    deps = (srcs + sorted((PKG / "impl" / tier).glob("_*.h")) + sorted((PKG / "impl/c99").glob("_*.h")) +
             [M05CORE / "impl/c99/_proj.h", M05CORE / "impl/c99/_vec.h"])
     version = subprocess.run([cc, "--version"], capture_output=True, text=True, check=True).stdout
     key = hashlib.sha256(b"".join(f.read_bytes() for f in deps) + version.encode() + platform.machine().encode())
@@ -109,7 +111,7 @@ class Kernels:
         if cells is None:
             path, self.tier = build_library(tier)
             lib = ctypes.CDLL(str(path))
-            cells = {c: getattr(lib, f"ilk_{c}__{self.tier}") for c in COLUMNS}
+            cells = {c: getattr(lib, f"ilk_{c}__{self.tier}", None) or getattr(lib, f"ilk_{c}__c99") for c in COLUMNS}
         else:
             self.tier = tier
         for fn in cells.values():
@@ -245,12 +247,29 @@ class Kernels:
                         x=(self.m04.M_P, self.m04.M_N))
         return out[0], out[1]
 
+    def q2_slater_batch(self, cfg_u, cfg_v, al_e, bt_e, gm_e, pr_e, nu_list):
+        if not self._fits(cfg_u) or not 1 <= len(nu_list) <= 5:
+            return self.original["q2"](cfg_u, cfg_v, al_e, bt_e, gm_e, pr_e, nu_list)
+        m04 = self.m04
+        job, keep, n_p, n_n, e = self._job(cfg_u, cfg_v, al_e, bt_e, gm_e, pr_e)
+        job.flags = len(nu_list)
+        m_p, m_n = m04.M_P, m04.M_N
+        m_tot = n_p * m_p + n_n * m_n
+        al_n = n_p * (m_n ** 2) / (m_tot ** 2)
+        mats = np.concatenate([np.asarray(m04._C2_MATS[nu], complex).reshape(9) for nu in nu_list])
+        tab = np.concatenate([mats.view(np.float64), np.real(cfg_u[8]), np.real(cfg_v[8])])
+        out = self._run("q2", job, keep, 3 * len(nu_list), e, tab=tab,
+                        x=(1.0 - 2.0 * m_p / m_tot + n_p * (m_p ** 2) / (m_tot ** 2), al_n,
+                           -2.0 * m_p / m_tot + n_p * (m_p ** 2) / (m_tot ** 2), al_n,
+                           -2.0 * m_n / m_tot + 2.0 * n_p * m_p * m_n / (m_tot ** 2)))
+        return {nu: (out[3 * i], out[3 * i + 1], out[3 * i + 2]) for i, nu in enumerate(nu_list)}
+
     def call(self, column, args):
         return getattr(self, FUNCTIONS[column])(*args)
 
 
 def install(m04, kernels=None):
-    """Replace the four functions of the imported upstream module by the C kernels. Returns the originals."""
+    """Replace the five functions of the imported upstream module by the C kernels. Returns the originals."""
     kernels = kernels or Kernels(m04)
     for column, name in FUNCTIONS.items():
         setattr(m04, name, getattr(kernels, name))
@@ -272,6 +291,24 @@ def load_upstream(check=True):
     finally:
         sys.dont_write_bytecode = dont
     return mod
+
+
+def be2_calls(m04, calls):
+    """The q2 calls of main()'s B(E2) steps for the 12C (eval_be2_gcm) and 6Li (eval_be2_full_k) basis: one pair
+    of configurations each, with main()'s rotation sets."""
+    out = []
+    betas = m04.clustered_beta_grid(5)[0]
+    az9, az3 = np.linspace(0.0, 2.0 * np.pi, 9, endpoint=False), np.linspace(0.0, 2.0 * np.pi / 3.0, 3, endpoint=False)
+    cfg12 = [args[1] for column, args in calls if column == "r2" and len(args[1][0]) == 6 and len(args[1][3]) == 6]
+    cfg6 = [args[1] for column, args in calls if column == "r2" and len(args[1][0]) == 3 and len(args[1][3]) == 3]
+    for cfgs, al_l, gm_l, nbeta, nus in ((cfg12, az9, az3, 5, [0]), (cfg12, az9, az3, 5, [-2, -1, 0, 1, 2]),
+                                         (cfg6, np.linspace(0.0, 2.0 * np.pi, 6, endpoint=False),
+                                          np.linspace(0.0, 2.0 * np.pi, 6, endpoint=False), 4, [-2, -1, 0, 1, 2])):
+        betas = m04.clustered_beta_grid(nbeta)[0]
+        grid = np.array([(a, b, g, p) for a in al_l for g in gm_l for b in betas for p in (1.0, -1.0)]).T
+        for u, v in ((0, -1), (len(cfgs) // 2, 1)):
+            out.append(("q2", (cfgs[u], cfgs[v], grid[0], grid[1], grid[2], grid[3], nus)))
+    return out
 
 
 def call_list(m04):
@@ -298,10 +335,11 @@ def call_list(m04):
             return one.copy(), zero
         return fn
 
-    names = (*FUNCTIONS.values(), "solve_hw_spectrum", "eval_be2_gcm", "eval_be2_full_k")
+    stubbed = [c for c in COLUMNS if c != "q2"]
+    names = (*(FUNCTIONS[c] for c in stubbed), "solve_hw_spectrum", "eval_be2_gcm", "eval_be2_full_k")
     saved = {n: getattr(m04, n) for n in names}
-    for column, name in FUNCTIONS.items():
-        setattr(m04, name, stub(column))
+    for column in stubbed:
+        setattr(m04, FUNCTIONS[column], stub(column))
     m04.solve_hw_spectrum = lambda *a, **k: (-28.0, 1.7, 0.0, 0.3)
     m04.eval_be2_gcm = lambda *a, **k: (0.0,) * 6
     m04.eval_be2_full_k = lambda *a, **k: (0.0,) * 5
@@ -316,10 +354,11 @@ def call_list(m04):
 
 @lru_cache(maxsize=1)
 def setup():
-    """(upstream module, {column: [args of its calls in main(), in order]})."""
+    """(upstream module, {column: [args of its calls in main(), in order]}; q2: the cases of be2_calls)."""
     m04 = load_upstream()
     calls = {c: [] for c in COLUMNS}
-    for column, args in call_list(m04):
+    listed = call_list(m04)
+    for column, args in listed + be2_calls(m04, listed):
         calls[column].append(args)
     return m04, calls
 

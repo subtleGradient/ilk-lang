@@ -26,6 +26,8 @@ DEFAULT = ["slater:0", "slater:3", "slater:111", "slater:510", "slater:168", "sl
 
 
 def rel(got, ref):
+    if isinstance(ref, dict):
+        got, ref = (tuple(a for n in sorted(d) for a in d[n]) for d in (got, ref))
     got, ref = (got if isinstance(got, tuple) else (got,)), (ref if isinstance(ref, tuple) else (ref,))
     out = []
     for g, r in zip(got, ref):
@@ -41,8 +43,8 @@ def main():
     for spec in sys.argv[1:] or DEFAULT:
         col, idx = spec.split(":")
         args = calls[col][int(idx)]
-        cu = args[2] if col == "slater" else args[1]
-        al = args[6] if col == "slater" else args[5] if col in ("box", "gordon") else args[3]
+        cu = args[2] if col == "slater" else args[0] if col == "q2" else args[1]
+        al = args[6] if col == "slater" else args[5] if col in ("box", "gordon") else args[2] if col == "q2" else args[3]
         t = time.perf_counter()
         ref = getattr(m04, m04core.FUNCTIONS[col])(*args)
         tp = time.perf_counter() - t

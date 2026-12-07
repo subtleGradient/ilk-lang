@@ -2,9 +2,9 @@
 """Profile the upstream M04 (03af72a), unmodified. One BLAS thread (set here, before NumPy loads).
 
     profile.py funcs  OUT.json          full main() with a timer around each module function
-    profile.py calls  OUT.json          the call list: main() with the four Hamiltonian kernels stubbed out
+    profile.py calls  OUT.json          the call list (m04core.call_list: main() with the kernels stubbed out)
     profile.py lines  SPEC...           line-level time of one call, SPEC = FUNC:INDEX of the call list
-                                        (FUNC in slater box gordon r2 q2; INDEX counts that function's calls)
+                                        (FUNC in slater box gordon r2; INDEX counts that function's calls)
 
 Also writes the printout next to OUT.json (funcs only).
 """
@@ -16,8 +16,6 @@ for _v in ("VECLIB_MAXIMUM_THREADS", "OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", 
     os.environ.setdefault(_v, "1")
 
 import contextlib  # noqa: E402
-import hashlib  # noqa: E402
-import importlib.util  # noqa: E402
 import io  # noqa: E402
 import linecache  # noqa: E402
 import platform  # noqa: E402
@@ -30,21 +28,13 @@ import numpy as np  # noqa: E402
 
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[4]
-M04 = ROOT / "repos/asymmetric-tensor/Nuclear Geometry/trefoil_04_part2_quantum_gcm_z3_to_z7.py"
-SHA = "7d8d41dd90788d25c5709f00ed635a2996aa0190c2a3ebb18595f24c7285582f"
+sys.path.insert(0, str(ROOT / "proto/m04core.ilk"))
+from m04core import UPSTREAM as M04, call_list, load_upstream as load  # noqa: E402
+
 KERNELS = {"slater": "slater_ie_covariant", "box": "delta_t_box_unified", "gordon": "delta_t_gordon_perp",
            "r2": "r2_ilam_cov", "q2": "q2_slater_batch"}
 OTHERS = ("det_and_minors", "c3_full_svd", "batch_4center_mw", "batch_euler_states", "orb_f_mats",
           "solve_hw_spectrum", "eval_be2_gcm", "eval_be2_full_k", "run_full_k_cov")
-
-
-def load():
-    if hashlib.sha256(M04.read_bytes()).hexdigest() != SHA:
-        raise SystemExit("M04 is not the pinned 03af72a file")
-    spec = importlib.util.spec_from_file_location("m04", M04)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
 
 
 def rss_mib():
@@ -127,51 +117,6 @@ def funcs(out):
            "by_shape": {k: {"calls": v[0], "s": v[1]} for k, v in sorted(by_shape.items(), key=lambda kv: -kv[1][1])}}
     Path(out).write_text(json.dumps(res, indent=1))
     real_print(json.dumps({k: res[k] for k in ("wall_s", "cpu_s", "peak_rss_mib", "self_s")}, indent=1))
-
-
-def call_list(m04):
-    """Every Hamiltonian-kernel call of main(), in order, with the kernels stubbed (n = 1, everything else 0)."""
-    seen = []
-
-    def stub(name, real_name):
-        def fn(*args, **kw):
-            seen.append((name, args))
-            e = shape_of(real_name, args)[2]
-            one, zero = np.ones(e, complex), np.zeros(e, complex)
-            if name == "slater":
-                # the 8Be WKB integrals need a well at short range, or they divide by zero
-                well = -10.0 if len(args[2][0]) == 4 and np.ptp(np.real(args[2][0])[:, 2]) < 6.0 else 0.0
-                return one, zero + well, zero + well, zero.copy()
-            if name == "box":
-                return zero
-            if name == "gordon":
-                rot_only = args[9] if len(args) > 9 else kw.get("rot_only", False)
-                return zero if rot_only else (zero, zero.copy())
-            return one.copy(), zero
-        return fn
-
-    real = {n: getattr(m04, r) for n, r in KERNELS.items()}
-    saved = {n: getattr(m04, n) for n in ("solve_hw_spectrum", "eval_be2_gcm", "eval_be2_full_k")}
-    for n, r in KERNELS.items():
-        if n != "q2":
-            setattr(m04, r, stub(n, r))
-    # zero matrices cannot be solved, so the spectrum and B(E2) steps are stubbed too (q2 calls are not listed)
-    m04.solve_hw_spectrum = lambda *a, **k: (-28.0, 1.7, 0.0, 0.3)
-    m04.eval_be2_gcm = lambda *a, **k: (0.0,) * 6
-    m04.eval_be2_full_k = lambda *a, **k: (0.0,) * 5
-    # the printed ledgers divide by stubbed zeros; only the call list matters
-    with np.errstate(all="ignore"):
-        try:
-            run_main(m04)
-        except Exception as exc:  # reported: the list must reach the last stage
-            import traceback
-            traceback.print_exc(limit=-3, file=sys.stderr)
-            print(f"call list stopped by {type(exc).__name__}", file=sys.stderr)
-    for n, r in KERNELS.items():
-        setattr(m04, r, real[n])
-    for n, f in saved.items():
-        setattr(m04, n, f)
-    return seen
 
 
 def calls_cmd(out):

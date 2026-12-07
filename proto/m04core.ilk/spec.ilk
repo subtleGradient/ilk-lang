@@ -1,7 +1,7 @@
 #! ilk 0.2
 @ratified no (fidelity port of Binyamin's M04 Full-K GCM kernels; not a physics result)
-@intent M04's four U(N_q)-covariant GCM kernels (upstream 03af72a, trefoil_04_part2_quantum_gcm_z3_to_z7.py):
-        slater_ie_covariant, delta_t_box_unified, delta_t_gordon_perp and r2_ilam_cov, in C. The physics and the
+@intent M04's five U(N_q)-covariant GCM kernels (upstream 03af72a, trefoil_04_part2_quantum_gcm_z3_to_z7.py):
+        slater_ie_covariant, delta_t_box_unified, delta_t_gordon_perp, r2_ilam_cov and q2_slater_batch, in C. The physics and the
         formulas are B. T. Bair-Mosheh's; this package only re-arranges the arithmetic. Passing here is fidelity to
         that Python, not physical accuracy.
 
@@ -63,3 +63,11 @@
         largest magnitude.
 \ev     golden 13: calls of the upstream main() across the nuclei · tol abs 0, rel 1e-9
 \cap    as slater.
+
+-- col q2 : ptr job -> int
+\in     the centre-of-mass subtracted quadrupole transition amplitudes Q_2,nu per rotation, bare and with the two
+        cavity weights, for up to five nu.
+\law    out = upstream q2_slater_batch on the same arguments, each array within the evidence tolerance times its
+        largest magnitude, floored at 1e-6 of the call's largest amplitude (components that vanish by symmetry).
+\ev     golden 6: 12C and 6Li configuration pairs on B(E2) rotation grids of main()'s kind, one and five nu · tol abs 0, rel 1e-9
+\cap    as slater; 1 <= nu <= 5.
