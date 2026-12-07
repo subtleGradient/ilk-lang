@@ -79,6 +79,7 @@ Every producer of card data writes this format, one file per producer, under its
 | `data/atomic/*.csv` | atomic-data worker |
 | `data/derived/*.json` | property machines (JSON shape in §7, flattened by the build) |
 
+| `data/post2020/properties_long.csv` | post-2020 worker: measurements published after the AME2020/NUBASE2020 cut-off, all 🍌 with flag `post_ame2020`, paper in `ref`/`ref_url`/`ref_year` |
 | `data/models/*.csv` | models worker (published conventional model tables; regenerated from `data/models/raw/` by `data/models/scripts/build.py`, which `build.py` runs when the CSVs are missing) |
 
 `build/build.py` merges every CSV in those directories whose header starts with the 9 columns below (the directory list is `LONG_DIRS`). CSVs in those directories with a different header are ignored. There are two outputs:
@@ -154,6 +155,19 @@ Flag vocabulary. Add tokens freely and document them here.
 | `delta_keV=…` | ENSDF↔NUBASE energy difference on `same_state_as` |
 | ENSDF worker: `includes_ground_state`, `jp_multiple`, `jp_bracketed`, `jp_lower_limit`, `jp_no_spin`, `jp_range`, `parity_only`, `levels_with_unknown_offset` | see `data/ensdf/` |
 | atomic worker: `theoretical`, `semiempirical`, `unc_unknown`, `asd_ref=…`, `asd_notation`, `asd_largest_eigenvector_component`, `ciaaw_notes=…`, `ciaaw_unc=…`, `range_unc=…`, `nist_notes=…`, `interval_bound`, `abridged_5_digits` | see [data/atomic/README.md](data/atomic/README.md) |
+
+## 3b. Post-2020 measurements (policy)
+
+- AME2020/NUBASE2020 (and the radii table, ENSDF, ASD) remain the **primary** 🍌 row and the **default comparison target**. `build.py:best_obs` never picks a row flagged `post_ame2020`. Post-2020 rows are extra 🍌 rows on the same card, marked **post-2020** next to the primary row on card pages. They never replace it.
+- `nuclides.csv` gains `newest_<p>`, `_unc`, `_unit`, `_source`, `_ref` and `_year` for `mass_excess`, `charge_radius` and `half_life`. The value is the most recent post-2020 measurement (by `ref_year`, excluding `superseded`/`gs_isomer_mixture`), or else the evaluation (year 2020, or 2013 for radii).
+- `coverage.csv` gains `post2020_measured` (properties with a post-2020 row) and `ame2020_estimate_now_measured` (properties whose primary value was 🥝 `#` and that now have a post-2020 🍌). `coverage-summary.csv` counts both.
+- **Blind mode** (`comparison-blind.csv`, `apples-summary.csv` with `mode = blind_post2020`): every apple is scored against one post-2020 measurement per card and property.
+  - The measurement is the `blind_scoring_pick` row, else the one with the smallest uncertainty.
+  - Rows flagged `likely_in_ame2020`, `superseded`, `gs_isomer_mixture` or `isomer_misassigned` are excluded.
+  - The AME2020/NUBASE/radii value itself is scored as a baseline (`theory_source` = its source id).
+  - Mass excesses are also converted to B/A in the AME convention, (Z·Δ(¹H) + N·Δ(n) − Δ)/A, with flag `converted_from=mass_excess`, so B/A machines are scored too.
+  - Subsets: `blind`; `blind_clean` (also without `gs_reassigned`, `derived_via_alpha_decay`, `derived_via_q2p`); `was_estimate_in_ame2020` (AME2020 had only `#`).
+  - Sign convention throughout: diff = observed − theory.
 
 ## 4. Property keys
 
@@ -321,7 +335,7 @@ Outputs:
 
 - `comparison.csv`: Binyamin machines.
 - `comparison-models.csv.gz`: models.
-- `apples-summary.csv`: per theory source × property, **against 🍌 measured only, never pooled across sources**. Columns: n, rms, median |Δ|, mean Δ, the same split into in-fit (🍍) and out-of-fit, rms z where z exists, text agreement, and warnings.
+- `apples-summary.csv`: per mode × subset × theory source × property (modes: `vs_ame2020_nubase2020`, `blind_post2020`, §3b), **against 🍌 measured only, never pooled across sources**. Columns: n, rms, median |Δ|, mean Δ, the same split into in-fit (🍍) and out-of-fit, rms z where z exists, text agreement, and warnings.
 
 **`stability_class`** (coarse, for maps): `stable`, `t_ge_1y`, `t_1s_1y`, `t_1ms_1s`, `t_lt_1ms`, `particle_unstable` (NUBASE `p-unst`), `limit_only` (only a bound), `estimated` (only a `#` value), `no_value`.
 
@@ -345,7 +359,8 @@ Cells absent from the tables have no card and are drawn as unknown. No drip line
 | `aliases.csv` | duplicate rows stored once (§3) |
 | `coverage.csv` | card × property matrix. A cell lists the kinds present as letters `M` 🍌, `S` 🥝, `E` 🍋, `T` 🍊, `D` 🍏, `F` 🍍, `C` 🍎, joined with `+`; blank means gap. `scope` is `gs`, `state` or `other`. Properties are base names: `branch[B-]` counts as `branch`. |
 | `coverage-summary.csv` | per scope and property: cards, the count per kind, measured_and_binyamin, no_measured, no_value_of_any_kind |
-| `comparison.csv`, `comparison-models.csv.gz`, `apples-summary.csv` | §7 |
+| `comparison.csv`, `comparison-models.csv.gz`, `apples-summary.csv` | §7 (default mode `vs_ame2020_nubase2020`) |
+| `comparison-blind.csv` | §3b blind mode, with `was_estimate_in_ame2020`, `clean` and `observed_ref` |
 
 ## 9. Rebuild
 

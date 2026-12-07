@@ -29,10 +29,10 @@ DATA = CARDS / 'data'
 MEAS = DATA / 'measured'
 SITE = CARDS / 'site'
 LONG = ['card_id', 'property', 'value', 'unc', 'unit', 'label', 'source_id', 'note_id', 'flags']
-EXTRA_IN = ['raw', 'ref', 'ref_year']                      # optional producer columns kept by the merge
+EXTRA_IN = ['raw', 'ref', 'ref_url', 'ref_year']                     # optional producer columns kept by the merge
 OUT = LONG + ['raw', 'kind', 'fruit', 'model', 'warning', 'ref', 'ref_url', 'ref_year', 'discovery_year',
               'rel_unc', 'sureness', 'origin']
-LONG_DIRS = ['ensdf', 'atomic', 'models']   # 'models' rows go to properties-models.csv.gz (size)
+LONG_DIRS = ['ensdf', 'atomic', 'post2020', 'models']   # 'models' rows go to properties-models.csv.gz (size)
 MODEL_DIR = 'models'
 LABELS = ('measured', 'conventional', 'derived', 'fitted')
 
@@ -194,7 +194,7 @@ def enrich(r, discovery):
         ref = f'ASD-bib:{m.group(1)}' if m else ''
     r['ref'] = ref
     m = NSR.match(ref)
-    r['ref_url'] = f'https://www.nndc.bnl.gov/nsr/nsrlink.jsp?{ref}' if m else ''
+    r['ref_url'] = r.get('ref_url', '') or (f'https://www.nndc.bnl.gov/nsr/nsrlink.jsp?{ref}' if m else '')
     r['ref_year'] = r.get('ref_year', '') or (m.group(1) if m else '')
     r['discovery_year'] = discovery.get(r['card_id'], '')
     warn = []
@@ -356,7 +356,7 @@ def merge():
             print(f'  {d}/: not long format, ignored: {" ".join(skipped)}')
     meas = defaultdict(set)
     for r in rows:
-        if r['label'] == 'measured' and 'estimated' not in r['flags']:
+        if r['label'] == 'measured' and not flagset(r['flags']) & {'estimated', 'post_ame2020'}:
             meas[r['property']].add(r['card_id'])
     rows += derived_rows(sources, machines, meas)
     discovery = {r['card_id']: r['value'] for r in rows if r['property'] == 'discovery_year'}
@@ -392,7 +392,7 @@ def merge():
     ensure_models(md_dir)
     if md_dir.is_dir():
         add_sources(md_dir / 'sources.csv')
-        with gzip.open(MEAS / 'properties-models.csv.gz', 'wt', newline='', compresslevel=6) as gz:
+        with gz_text(MEAS / 'properties-models.csv.gz') as gz:
             w = csv.DictWriter(gz, OUT, lineterminator='\n', extrasaction='ignore'); w.writeheader()
             for p in sorted(md_dir.glob('*.csv')):
                 if p.name == 'sources.csv':
@@ -414,6 +414,12 @@ def merge():
                            extrasaction='ignore'); w.writeheader()
         w.writerows(sources[k] for k in sorted(sources))
     return rows, models, sources, machines, aliases, idx
+
+
+def gz_text(path):
+    """Reproducible gzip text writer (header mtime 0), so unchanged data gives unchanged bytes."""
+    return io.TextIOWrapper(gzip.GzipFile(filename='', fileobj=open(path, 'wb'), mode='wb', mtime=0, compresslevel=6),
+                            encoding='utf-8', newline='')
 
 
 def size_policy(path, limit=50 * 2 ** 20):
@@ -447,13 +453,25 @@ def ensure_models(md_dir):
     subprocess.run([sys.executable, '-I', 'scripts/build.py'], cwd=md_dir, check=True)
 
 
-def apples_summary(comps):
-    """Per theory source x property, residuals vs MEASURED (banana) values only; never pooled across sources."""
-    groups = defaultdict(list)
-    for x in comps:
-        if x['observed_kind'] != 'measured':
-            continue
-        groups[(x['theory_source'], base(x['property']), x['unit'])].append(x)
+def apples_summary(sets):
+    """Per (mode, subset) x theory source x property, residuals vs MEASURED (banana) values only.
+    Never pooled across sources. sets = [(mode, subset, comparisons)]."""
+    out = []
+    for mode, subset, comps in sets:
+        groups = defaultdict(list)
+        for x in comps:
+            if x['observed_kind'] != 'measured':
+                continue
+            groups[(x['theory_source'], base(x['property']), x['unit'])].append(x)
+        out += _apples_rows(mode, subset, groups)
+    with (MEAS / 'apples-summary.csv').open('w', newline='') as f:
+        w = csv.DictWriter(f, list(out[0]) if out else ['theory_source'], lineterminator='\n')
+        w.writeheader(); w.writerows(out)
+    print(f'apples-summary.csv: {len(out)} (mode x subset x source x property) rows')
+    return out
+
+
+def _apples_rows(mode, subset, groups):
     out = []
 
     def stats(xs):
@@ -472,6 +490,7 @@ def apples_summary(comps):
         d = [float(x['diff']) for x in xs if x['diff'] != '']
         zs = [float(x['z']) for x in xs if x['z'] != '']
         out.append(dict(
+            mode=mode, subset=subset,
             theory_fruit=''.join(FRUIT[k] for k in kinds), theory_source=src, property=prop, unit=unit,
             n_compared=len(xs), n_numeric=n, rms=rms, median_abs=med,
             mean=f'{sum(d) / len(d):.6g}' if d else '',
@@ -481,10 +500,7 @@ def apples_summary(comps):
             text_agree=f'{sum(x["note"] == "text values equal" for x in text)}/{len(text)}' if text else '',
             n_element_level=sum('element-level' in x['note'] for x in xs),
             warning='; '.join(sorted({x['theory_warning'] for x in xs if x['theory_warning']}))[:300]))
-    with (MEAS / 'apples-summary.csv').open('w', newline='') as f:
-        w = csv.DictWriter(f, list(out[0]) if out else ['theory_source'], lineterminator='\n')
-        w.writeheader(); w.writerows(out)
-    print(f'apples-summary.csv: {len(out)} (source x property) rows')
+    return out
 
 
 # ------------------------------------------------------------------ step 3
@@ -506,12 +522,64 @@ def element_card(cid):
     return None
 
 
+def is_post(r):
+    return 'post_ame2020' in flagset(r['flags'])
+
+
 def best_obs(rows):
+    """Default comparison target: the evaluation (AME2020/NUBASE2020, radii table, ENSDF, ASD), never a post-2020 row."""
     for k in OBS_KINDS:
         for r in rows:
-            if r['kind'] == k:
+            if r['kind'] == k and not is_post(r):
                 return r
     return None
+
+
+BLIND_EXCLUDE = {'likely_in_ame2020', 'superseded', 'gs_isomer_mixture', 'isomer_misassigned'}
+NOT_CLEAN = {'gs_reassigned', 'derived_via_alpha_decay', 'derived_via_q2p'}
+D_H, D_N = Decimal('7288.971064'), Decimal('8071.31806')   # AME2020 mass excesses of 1H, n (keV)
+
+
+def blind_picks(by):
+    """One post-2020 measurement per (card, property): eligible rows only; blind_scoring_pick, else smallest unc."""
+    picks = {}
+    for c, props in by.items():
+        for q, rs in props.items():
+            el = [r for r in rs if is_post(r) and not flagset(r['flags']) & BLIND_EXCLUDE and r['kind'] == 'measured']
+            if not el:
+                continue
+            el.sort(key=lambda r: ('blind_scoring_pick' not in flagset(r['flags']), num(r['unc']) or Decimal(10) ** 9))
+            picks[(c, q)] = el[0]
+            if q == 'mass_excess':          # also score B/A theories: AME convention, exact bookkeeping
+                m = re.fullmatch(r'nuc-(\d+)-(\d+)', c)
+                v, u = num(el[0]['value']), num(el[0]['unc'])
+                if m and v is not None:
+                    z, n = int(m.group(1)), int(m.group(2))
+                    a = z + n
+                    b = dict(el[0]); b['property'] = 'binding_energy_per_nucleon'
+                    b['value'] = f'{float((z * D_H + n * D_N - v) / a):.6f}'
+                    b['unc'] = f'{float(u / a):.4g}' if u is not None else ''
+                    b['flags'] = el[0]['flags'] + ';converted_from=mass_excess'
+                    picks[(c, 'binding_energy_per_nucleon')] = b
+    return picks
+
+
+def blind_comparisons(by, models):
+    out = []
+    for (c, q), o in sorted(blind_picks(by).items()):
+        fl = flagset(o['flags'])
+        tags = dict(was_est='ame2020_estimated' in fl, clean=not fl & NOT_CLEAN)
+        theo = [r for r in by.get(c, {}).get(q, []) if r['kind'] in THEORY_KINDS] + list(models.get(c, {}).get(q, []))
+        base_row = best_obs(by.get(c, {}).get(q, []))       # AME2020 / NUBASE / radii-table baseline
+        if base_row is not None:
+            theo.append(base_row)
+        for t in theo:
+            x = compare(o, t, c, q, False)
+            x['was_estimate_in_ame2020'] = int(tags['was_est'])
+            x['clean'] = int(tags['clean'])
+            x['observed_ref'] = o.get('ref', '')
+            out.append(x)
+    return out
 
 
 def compare(o, t, card, prop, cross):
@@ -572,10 +640,20 @@ def coverage(rows, models, dossiers, aliases, idx):
                     cell[base(q)].add(r['kind'])
         cov[c] = cell
     order = [k for k, *_ in KINDS]
+    post, resolved = defaultdict(set), defaultdict(set)
+    for c, pr in by.items():
+        for q, rs in pr.items():
+            if any(is_post(r) for r in rs):
+                post[c].add(base(q))
+                b = best_obs(rs)
+                if b is not None and b['kind'] == 'systematics' and any(is_post(r) and r['kind'] == 'measured' for r in rs):
+                    resolved[c].add(base(q))
     with (MEAS / 'coverage.csv').open('w', newline='') as f:
-        w = csv.writer(f, lineterminator='\n'); w.writerow(['card_id', 'scope'] + props)
+        w = csv.writer(f, lineterminator='\n')
+        w.writerow(['card_id', 'scope', 'post2020_measured', 'ame2020_estimate_now_measured'] + props)
         for c in cards:
-            w.writerow([c, scope(c)] + ['+'.join(LETTER[k] for k in order if k in cov[c][p]) for p in props])
+            w.writerow([c, scope(c), ';'.join(sorted(post[c])), ';'.join(sorted(resolved[c]))]
+                       + ['+'.join(LETTER[k] for k in order if k in cov[c][p]) for p in props])
     summ = []
     for sc in ('gs', 'state', 'other'):
         cs = [c for c in cards if scope(c) == sc]
@@ -589,6 +667,8 @@ def coverage(rows, models, dossiers, aliases, idx):
             d['measured_and_binyamin'] = sum('measured' in x and bool(x & {'binyamin-derived', 'fitted'}) for x in cells)
             d['no_measured'] = sum('measured' not in x for x in cells)
             d['no_value_of_any_kind'] = sum(not x for x in cells)
+            d['post2020_measured'] = sum(p in post[c] for c in cs)
+            d['ame2020_estimate_now_measured'] = sum(p in resolved[c] for c in cs)
             summ.append(d)
     with (MEAS / 'coverage-summary.csv').open('w', newline='') as f:
         w = csv.DictWriter(f, list(summ[0]), lineterminator='\n'); w.writeheader(); w.writerows(summ)
@@ -614,11 +694,52 @@ def coverage(rows, models, dossiers, aliases, idx):
                 (comp if t['source_id'].startswith('derived:') else compm).append(compare(o, t, c, q, cross))
     with (MEAS / 'comparison.csv').open('w', newline='') as f:
         w = csv.DictWriter(f, COMP_COLS, lineterminator='\n'); w.writeheader(); w.writerows(comp)
-    with gzip.open(MEAS / 'comparison-models.csv.gz', 'wt', newline='') as f:
+    with gz_text(MEAS / 'comparison-models.csv.gz') as f:
         w = csv.DictWriter(f, COMP_COLS, lineterminator='\n'); w.writeheader(); w.writerows(compm)
     print(f'comparisons: {len(comp)} vs Binyamin machines, {len(compm)} vs models')
-    apples_summary(comp + compm)
+    blind = blind_comparisons(by, models)
+    with (MEAS / 'comparison-blind.csv').open('w', newline='') as f:
+        w = csv.DictWriter(f, COMP_COLS + ['was_estimate_in_ame2020', 'clean', 'observed_ref'], lineterminator='\n')
+        w.writeheader(); w.writerows(blind)
+    print(f'comparison-blind.csv: {len(blind)} rows vs post-2020 measurements '
+          f'({len({(x["card_id"], x["property"]) for x in blind})} card-properties)')
+    apples_summary([('vs_ame2020_nubase2020', 'all', comp + compm),
+                    ('blind_post2020', 'blind', blind),
+                    ('blind_post2020', 'blind_clean', [x for x in blind if x['clean']]),
+                    ('blind_post2020', 'was_estimate_in_ame2020', [x for x in blind if x['was_estimate_in_ame2020']])])
+    newest_columns(by)
     return by, cards, props, summ, comp, compm
+
+
+def newest_columns(by):
+    """nuclides.csv gains newest_<prop> columns: the most recent measurement (post-2020 if any, else the evaluation)."""
+    path = MEAS / 'nuclides.csv'
+    if not path.exists():
+        return
+    with path.open(newline='') as f:
+        rd = csv.DictReader(f)
+        rows = list(rd)
+        head = [h for h in rd.fieldnames if not h.startswith('newest_')]
+    add = []
+    for p in ('mass_excess', 'charge_radius', 'half_life'):
+        add += [f'newest_{p}', f'newest_{p}_unc', f'newest_{p}_unit', f'newest_{p}_source', f'newest_{p}_ref',
+                f'newest_{p}_year']
+    for row in rows:
+        for p in ('mass_excess', 'charge_radius', 'half_life'):
+            rs = [r for r in by.get(row['card_id'], {}).get(p, []) if r['kind'] == 'measured']
+            posts = [r for r in rs if is_post(r) and not flagset(r['flags']) & {'superseded', 'gs_isomer_mixture'}]
+            if posts:
+                r = max(posts, key=lambda r: (r.get('ref_year', ''), -(num(r['unc']) or 0)))
+                yr = r.get('ref_year', '')
+            elif rs:
+                r = rs[0]
+                yr = {'ame2020-mass': '2020', 'nubase2020': '2020', 'radii-angeli-marinova-2013': '2013'}.get(r['source_id'], '')
+            else:
+                continue
+            row.update({f'newest_{p}': r['value'], f'newest_{p}_unc': r['unc'], f'newest_{p}_unit': r['unit'],
+                        f'newest_{p}_source': r['source_id'], f'newest_{p}_ref': r.get('ref', ''), f'newest_{p}_year': yr})
+    with path.open('w', newline='') as f:
+        w = csv.DictWriter(f, head + add, lineterminator='\n', extrasaction='ignore'); w.writeheader(); w.writerows(rows)
 
 
 # ------------------------------------------------------------------ site
@@ -658,7 +779,8 @@ def fmt(r):
     pre = '&lt; ' if 'upper_limit' in fl else '&gt; ' if 'lower_limit' in fl else '~ ' if 'approx' in fl else ''
     unc = f' ± {html.escape(r["unc"])}' if r['unc'] else ''
     who = r.get('model') or r['source_id']
-    s = f'{r["fruit"]} <span class="v">{pre}{v}{unc} {html.escape(r["unit"])}</span> <span class="small">{r["kind"]}'
+    post = ' <b class="gap">post-2020</b>' if is_post(r) else (' <b>primary</b>' if r['kind'] in OBS_KINDS else '')
+    s = f'{r["fruit"]}{post} <span class="v">{pre}{v}{unc} {html.escape(r["unit"])}</span> <span class="small">{r["kind"]}'
     s += f' · <b>{html.escape(who)}</b> · sureness {r["sureness"]}'
     if r.get('rel_unc'):
         s += f' (rel {r["rel_unc"]})'
