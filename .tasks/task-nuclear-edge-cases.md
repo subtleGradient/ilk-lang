@@ -62,3 +62,15 @@ Leave the task pending afterwards as the standing queue.
 - Checked the Markdown links and replayed the committed A=3 moments and odd-spins scorers
   locally. The posts cite the original run hosts and settings through their results links;
   no new physics calculations were needed.
+
+## Next batch (queued 2026-12-07)
+
+1. **Heavy-anchor stress reading, with the stakes now measured:** comment on #105, where the
+   open-choice question already sits. Our frozen forecast of his #105 recipe (`659d9b2`) depends
+   heavily on how pair stress enters. Full quartic: mass RMS 620 MeV, radius RMS 0.71 fm (radii
+   0.36–0.97 fm small, nuclei overbound). Scalar secant: 225 MeV and 0.089 fm. Which is intended,
+   and is `poly[ch](Σ)` meant to be used past its calibrated Σ range? Lead with what held up: the
+   calculator is bounded, variational and fast (1.4 s per evaluation at i13/2).
+   Source: [anchor-forecast](../nuclear/theory/results/anchor-forecast.md).
+2. **The M04 fast-kernel edge-case draft** the M04 kernel worker filed (see
+   `nuclear/edge-cases/`), if it's a physics question rather than engineering.
