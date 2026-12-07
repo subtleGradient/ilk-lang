@@ -33,6 +33,10 @@ The rules for each storyboard:
   confessionals, reunion specials. Every beat maps to a real rule or sourced number. Exaggerate
   the tone, never the physics. Each scene adds a plain-language "What actually happened" box for
   a non-physicist, separate from the sourced fact box.
+- **Parody of real hosts** (user, 2026-12-07): real names (e.g. Maury Povich, Jerry Springer)
+  are allowed as satire. Show a visible "parody, not affiliated or endorsed" disclaimer; use no
+  likenesses, logos or branding; put nothing defamatory or sexual in their mouths and make no
+  factual claims about their real lives. Short catchphrases only, never long verbatim scripts.
 - Render-check each scene headless (chromium) before committing.
 
 Done when the user stops asking for more; each storyboard gets its own commit, listed here.
