@@ -1,0 +1,246 @@
+#!/usr/bin/env python3
+"""Python binding of the m05core C kernel: a drop-in for M05's su4_proj_alphasq (upstream 03af72a).
+
+The kernel computes Binyamin's formulas; the arithmetic is ours (impl/c99/_vec.h lists the differences).
+
+Drop-in use, from any code that has imported the upstream module as `m05`:
+
+    import m05core
+    m05core.install(m05)            # m05.su4_proj_alphasq is now the C kernel, same arguments and returns
+
+Standalone: with no ilk and no prebuilt library, the binding compiles impl/*/proj.c with $CC (default cc) into
+a cache directory ($M05CORE_CACHE, default ~/.cache/m05core). Needs a C compiler with GNU vector extensions
+(gcc or clang), pthreads and NumPy.
+
+    python3 m05core.py replay       run the upstream main() with the kernel installed and diff its printout
+                                    against trefoil_05_Output.txt
+"""
+import ctypes
+import hashlib
+import importlib.util
+import os
+import platform
+import subprocess
+import sys
+import tempfile
+from functools import lru_cache
+from pathlib import Path
+
+import numpy as np
+
+PKG = Path(__file__).resolve().parent
+ROOT = PKG.parents[1]
+CFLAGS = ["-O2", "-ffp-contract=off", "-fno-math-errno"]
+_DP = ctypes.POINTER(ctypes.c_double)
+
+SIDE_FIELDS = ("pts", "c", "fp", "fn", "dfp", "dfn", "dtp", "dtn", "ptan")
+BANK_FIELDS = ("al5", "s_pn", "s_pp", "s_nn", "betas", "vcoul", "v0_pp", "v0_nn", "v0_c1", "v0_c0",
+               "dv_pp", "dv_nn", "dv_c1", "dv_c0", "v1pp_od", "v1nn_od", "vc_od", "v0_od", "poly_vc", "poly_v0")
+SCALARS = ("coul_3b", "w3_mid", "s_pp_4", "s_pn_4", "hbar_c", "hb2_2m0", "m_p", "m_n")
+STAT_NAMES = ("rotations", "active", "representatives", "centres", "rows", "centre_lanes", "vector_width",
+              "threads")
+
+
+class Side(ctypes.Structure):
+    _fields_ = [(n, _DP) for n in SIDE_FIELDS]
+
+
+class Job(ctypes.Structure):
+    _fields_ = ([("na", ctypes.c_int64), ("nrot", ctypes.c_int64), ("nthreads", ctypes.c_int64),
+                 ("u", Side), ("v", Side), ("b_w", ctypes.c_double), ("rm", _DP), ("w0", _DP)] +
+                [(n, _DP) for n in BANK_FIELDS] + [(n, ctypes.c_double) for n in SCALARS] +
+                [("out", ctypes.c_double * 4), ("stats", ctypes.c_int64 * 8)])
+
+
+# ------------------------------------------------------------------------------------------------ the library
+
+def _has_avx2():
+    if platform.machine() not in ("x86_64", "AMD64"):
+        return False
+    try:
+        return " avx2" in Path("/proc/cpuinfo").read_text()
+    except OSError:
+        return False
+
+
+def build_library(tier=None):
+    """Compile one tier of the proj column into a shared library; return (path, symbol)."""
+    tier = tier or os.environ.get("M05CORE_TIER") or ("x86_64_v3" if _has_avx2() else "c99")
+    cc = os.environ.get("CC", "cc")
+    src = PKG / "impl" / tier / "proj.c"
+    deps = [src, PKG / "impl/c99/_proj.h", PKG / "impl/c99/_vec.h"]
+    version = subprocess.run([cc, "--version"], capture_output=True, text=True, check=True).stdout
+    key = hashlib.sha256(b"".join(f.read_bytes() for f in deps) + version.encode() + platform.machine().encode())
+    cache = Path(os.environ.get("M05CORE_CACHE") or Path.home() / ".cache/m05core")
+    lib = cache / f"libm05core-{tier}-{key.hexdigest()[:16]}.{'dylib' if sys.platform == 'darwin' else 'so'}"
+    if not lib.exists():
+        cache.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=cache) as tmp:
+            out = Path(tmp) / lib.name
+            shared = ["-dynamiclib"] if sys.platform == "darwin" else ["-shared", "-fPIC"]
+            subprocess.run([cc, *CFLAGS, *shared, f"-I{PKG / 'impl/c99'}", "-o", out, src, "-lm", "-pthread"],
+                           check=True)
+            os.replace(out, lib)
+    return lib, f"ilk_proj__{tier}"
+
+
+class Kernel:
+    """One loaded cell. `lib` may be a ctypes library (ilk's build) with `symbol`; otherwise it is compiled."""
+
+    def __init__(self, lib=None, symbol=None, tier=None, nthreads=None):
+        if lib is None:
+            path, symbol = build_library(tier)
+            lib = ctypes.CDLL(str(path))
+        self.fn = getattr(lib, symbol or "ilk_proj")
+        self.fn.argtypes, self.fn.restype = [ctypes.POINTER(Job)], ctypes.c_int
+        self.symbol = symbol
+        self.nthreads = int(os.environ.get("M05CORE_THREADS", "0")) if nthreads is None else nthreads
+
+    def run(self, m05, eng, ie, cfg_u, cfg_v, rm_all, w0_all):
+        """-> ([n_acc, h_c3_acc, h_locv_acc, r_acc], [eight counters])"""
+        keep = []
+
+        def arr(a, shape):
+            x = np.ascontiguousarray(a, dtype=np.float64)
+            if x.shape != shape:
+                raise ValueError(f"shape {x.shape} != {shape}")
+            keep.append(x)
+            return x.ctypes.data_as(_DP)
+
+        na, nrot = len(cfg_u[0]), len(w0_all)
+        job = Job()
+        job.na, job.nrot, job.nthreads = na, nrot, self.nthreads
+
+        def side(cfg):
+            pts, _, c, fp, fn, dfp, dfn, dtp, dtn, ptan = cfg[:10]
+            m = (na, na)
+            return Side(arr(pts, (na, 3)), arr(c, m), arr(fp, m), arr(fn, m), arr(dfp, m), arr(dfn, m),
+                        arr(dtp, m), arr(dtn, m), arr(ptan, (na, 3, 3)))
+
+        job.u, job.v = side(cfg_u), side(cfg_v)
+        job.b_w = float(cfg_u[1])
+        job.rm, job.w0 = arr(rm_all, (nrot, 3, 3)), arr(w0_all, (nrot,))
+        bank = {
+            "al5": eng.al5, "s_pn": eng.fits["s_pn"], "s_pp": eng.fits["s_pp"], "s_nn": eng.fits["s_nn"],
+            "betas": eng.betas, "vcoul": eng.sog["VCoul_erf"],
+            "v1pp_od": eng.odd_sog["V1_pp_od"], "v1nn_od": eng.odd_sog["V1_nn_od"],
+            "vc_od": eng.odd_sog["VC_pn_od"], "v0_od": eng.odd_sog["V0_pn_od"],
+            "poly_vc": eng.poly["VC_pn_ev"], "poly_v0": eng.poly["V0_pn_ev"],
+            **{n: ie[n] for n in ("v0_pp", "v0_nn", "v0_c1", "v0_c0", "dv_pp", "dv_nn", "dv_c1", "dv_c0")},
+        }
+        for name in BANK_FIELDS:
+            shape = (5,) if name in ("al5", "s_pn", "s_pp", "s_nn") else (5, 28) if name.startswith("poly") else (28,)
+            setattr(job, name, arr(bank[name], shape))
+        job.coul_3b, job.w3_mid = float(ie["coul_3b"]), float(ie["w3_mid"])
+        job.s_pp_4, job.s_pn_4 = float(eng.s_pp_4), float(eng.s_pn_4)
+        job.hbar_c, job.hb2_2m0 = float(m05.HBAR_C), float(m05.HB2_2M0)
+        job.m_p, job.m_n = float(m05.M_P), float(m05.M_N)
+        rc = self.fn(ctypes.byref(job))
+        if rc:
+            raise RuntimeError(f"m05core kernel failed: {({1: 'bad size', 2: 'out of memory'}).get(rc, rc)}")
+        return [job.out[i] for i in range(4)], [job.stats[i] for i in range(8)]
+
+
+def install(m05, kernel=None):
+    """Replace m05.su4_proj_alphasq by the C kernel (same arguments, same five returns). Returns the original."""
+    kernel = kernel or Kernel()
+    original = m05.su4_proj_alphasq
+
+    def su4_proj_alphasq(eng, ie, cfg_u, cfg_v, rm_all, w0_all):
+        out, stats = kernel.run(m05, eng, ie, cfg_u, cfg_v, rm_all, w0_all)
+        return (*out, stats[2])
+
+    m05.su4_proj_alphasq = su4_proj_alphasq
+    return original
+
+
+# ------------------------------------------------------------------------------------------------ the cases
+
+# The nine printed tournament winners (M05 audit, nuclear/theory/results/m05-final-audit.md):
+# label -> (N_alpha, index into candidate_architectures, scale in fm)
+CORES = {"16O": (4, 0, 1.60), "20Ne": (5, 1, 1.70), "24Mg": (6, 0, 1.98), "28Si": (7, 1, 2.35),
+         "32S": (8, 0, 2.05), "36Ar": (9, 0, 2.18), "40Ca": (10, 0, 2.32), "52Fe": (13, 0, 2.55),
+         "56Ni": (14, 1, 2.68)}
+
+
+@lru_cache(maxsize=1)
+def setup():
+    """The upstream module (sha256 checked), its engine and its four-body coefficients."""
+    spec = importlib.util.spec_from_file_location("m05final_common",
+                                                  ROOT / "nuclear/theory/machines/m05final_common.py")
+    common = importlib.util.module_from_spec(spec)
+    dont = sys.dont_write_bytecode
+    sys.dont_write_bytecode = True
+    try:
+        spec.loader.exec_module(common)
+        m05 = common.load_m05()
+    finally:
+        sys.dont_write_bytecode = dont
+    eng = m05.SuperNucleonEngine(b_core=1.43)
+    return m05, eng, m05.build_ie4_ext(eng)
+
+
+@lru_cache(maxsize=None)
+def config(core, factor=1.0):
+    m05, eng, _ = setup()
+    na, arch, sc = CORES[core]
+    return m05.prep_su4_cfg(eng, m05.candidate_architectures(na)[arch][1](factor * sc))
+
+
+@lru_cache(maxsize=None)
+def grid(n):
+    return setup()[0].euler_grid_o3(n, n, n)
+
+
+def golden_cases():
+    labels = [f"{c}@{n}" for n in (6, 16) for c in CORES]
+    return labels + ["16O:gcm@6", "28Si:gcm@6"]
+
+
+def case(label):
+    """label = CORE@N or CORE:gcm@N (bra at 0.94 s, ket at 1.06 s, as the author's use_gcm path)."""
+    name, n = label.split("@")
+    rm, w0 = grid(int(n))
+    if name.endswith(":gcm"):
+        core = name[:-4]
+        return config(core, 0.94), config(core, 1.06), rm, w0
+    cfg = config(name)
+    return cfg, cfg, rm, w0
+
+
+def replay():
+    """The upstream main(), unmodified except that su4_proj_alphasq is the C kernel."""
+    import contextlib
+    import io
+    import textwrap
+    import time
+    m05 = setup()[0]
+    kernel = Kernel()
+    install(m05, kernel)
+    buf = io.StringIO()
+    argv, sys.argv = sys.argv, ["m05"]
+    t0 = time.time()
+    try:
+        with contextlib.redirect_stdout(buf):
+            m05.main()
+    finally:
+        sys.argv = argv
+    wall = time.time() - t0
+    wrap = lambda text: [w for line in text.splitlines() for w in (textwrap.wrap(line, 79, drop_whitespace=False,
+                         replace_whitespace=False) or [""])]
+    ref = (ROOT / "repos/asymmetric-tensor/Nuclear Geometry/trefoil_05_Output.txt").read_text()
+    a = [s.rstrip() for s in wrap(ref) if s.strip()]
+    b = [s.rstrip() for s in wrap(buf.getvalue()) if s.strip()]
+    import difflib
+    diff = [d for d in difflib.unified_diff(a, b, "trefoil_05_Output.txt", "with m05core", lineterm="", n=0)]
+    print(buf.getvalue())
+    print(f"== m05core replay: {kernel.symbol}, main() wall {wall:.1f} s")
+    print("\n".join(diff) or "== no differences")
+
+
+if __name__ == "__main__":
+    if sys.argv[1:] == ["replay"]:
+        replay()
+    else:
+        print(__doc__)
+        raise SystemExit(2)
