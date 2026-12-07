@@ -50,7 +50,7 @@ It guards only future tuning.
 
 ### Lockbox openings
 
-None yet.
+1. 2026-12-07, [odd-spins forecast](../theory/results/odd-spins-prereg.md) (prereg `26d4228`, score `2ed5025`): ⁵⁵Ni and ⁵⁶Ni measured S_n/S_p entered a **preregistered forecast score** of M05 Stage 3A. This was scoring a frozen model, not choosing a fix. Nothing from it may motivate a gap-loop fix. The replay also touched exposed upstream cards (³⁹Ca and ⁴⁰Ca holdout, ⁴¹Sc lockbox).
 
 ## Prerequisite
 
