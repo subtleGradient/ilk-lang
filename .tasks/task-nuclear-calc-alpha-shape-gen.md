@@ -26,3 +26,12 @@ If Binyamin supplies frozen shape lists on #105 first, run those too, as a secon
 variant.
 
 Done when the validation, prereg, run and score are committed in order, with a verdict.
+
+## Status
+
+- [Exposed-core replay](../nuclear/theory/results/alpha-shape-gen-replay.md): the first
+  unrestricted ¹⁶O start beats even the continuously rescaled regular tetrahedron
+  by 0.157 MeV on a checked Euler grid. Shape, scale, orientation and timing
+  receipts are linked there. Other exposed cores are not yet validated.
+- The forecast remains closed. No target geometry, energy, comparator or
+  measurement has been evaluated. No lockbox was opened.
