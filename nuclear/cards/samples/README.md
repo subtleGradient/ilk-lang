@@ -133,8 +133,9 @@ Each dossier drawn by this stratum, and every dossier with a specific tag, has a
 | 20261253 | 30 | default weights + `--no-repeat`; 30 new, including a blind-test hit (¹⁹⁰At, 2023) | [draws-20261253.csv](draws-20261253.csv) |
 | 20261254 | 30 | default weights + `--no-repeat`; 30 new, including blind-test hits ¹⁸Mg (2021) and ¹⁵⁸La (2026) | [draws-20261254.csv](draws-20261254.csv) |
 | 20261255 | 30 | default weights + `--no-repeat`; 30 new, including the first ¹⁷⁴Yb Rydberg card (last Rydberg hole) and a blind-test hit (²⁴¹U, 2023) | [draws-20261255.csv](draws-20261255.csv) |
+| 20261256 | 30 | default weights + `--no-repeat`; 30 new (last round before the user paused dataset growth on 2026-12-07) | [draws-20261256.csv](draws-20261256.csv) |
 
-All 866 dossiers are in [`../dossiers/`](../dossiers/). Oddities found along the way are in [weird.md](weird.md).
+All 896 dossiers are in [`../dossiers/`](../dossiers/). Oddities found along the way are in [weird.md](weird.md).
 
 ## Dossier template
 
@@ -248,10 +249,11 @@ How the values are shown:
 - its "not a test" flags: monograph-reported nuclei, the calibration-half error band, and tentative Jπ input.
 
 **What each section shows:**
-- 🍏 values from block-bond BB-0, alpha-bond and hydrogenic-1s.
-- 🍍 values from block-bond BB-fit.
+- 🍏 values from block-bond BB-0, block-bond v2 BB2-0 and v2 radius, alpha-bond and hydrogenic-1s.
+- 🍍 values from block-bond BB-fit and v2 BB2-fit.
 - The comparison value and Δ. The comparison is 🍌 or 🥝 for nuclei. For H-like ions it is the NIST ASD element value, which may be 🍊 (a QED calculation), and it is labelled as such.
 - The block-bond failure modes documented in [block-bond results](../../theory/results/block-bond.md).
+- **Block-bond v2 (round 13).** Rows from `block-bond-v2-*.json` (committed in 17fb028) on every nuclide card the machine covers, with the preregistered verdict from [block-bond v2 results](../../theory/results/block-bond-v2.md): it fails all four criteria (`7d4878f`), worse than v1. Each card also gets the cause (dineutron immersion overbinding) and, where it applies, the neutron-excess note (N − Z ≥ 10) or the α-conjugate success-region note (N = Z, 8 ≤ A ≤ 40).
 
 **Caveats:**
 - The block-bond "±" bands are earned over all measured nuclides including the card, so no z-score is quoted.

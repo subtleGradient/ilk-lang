@@ -943,6 +943,32 @@ Measured values that disagree with each other or with models, and bookkeeping th
 
      **likely cause:** evaluation.
 
+## Added in round 29 (seed 20261256, `--no-repeat`)
+
+142. **¹⁷Be: a FRIB record that exists only to retract a typo.** "17 Be has been listed in a table in a paper by Dmitriev and Molin (1981DmZZ), however, that was a typographical error and should have read 7 Be." → [nuc-4-13](../dossiers/nuc-4-13.md)
+
+     **likely cause:** typo in a 1981 report, corrected by the compilation.
+
+143. **Live Chart half-life below NUBASE's lower limit, a second case.** ⁹⁴Se's ground state is "> 300 ns" in NUBASE2020 but "150 ns" in the Live Chart. This is the same pattern as ¹⁷⁸Er (item 139: "160 ns" vs "> 300 ns"). → [nuc-34-60-m1](../dossiers/nuc-34-60-m1.md)
+
+     **likely cause:** evaluation export (source of the exported number not checked).
+
+144. **Negative excitation energies in NUBASE2020.** A scan of the raw file finds 10 isomer rows with E* < 0, for example ⁹¹Ruᵐ at −340 keV, ¹⁵⁴Pmᵐ at −230 keV and ¹⁵²Tmᵐ at −100 keV. In each the "isomer" lies *below* the listed ground state within uncertainties; these are cases where the level order is unsettled. Three more rows are listed at exactly 0 keV (e.g. ¹⁹²ᵐAt, 0(40)). (Found while checking item 145's claim.)
+
+     **likely cause:** evaluation convention for unresolved level order.
+
+145. **²³⁵ᵐU really is the second-lowest measured isomer.** The scan ranks it after ²²⁹ᵐTh among isomers with measured, non-zero excitation energies (8.15 eV, then 76.7 eV). → [nuc-92-143-m2](../dossiers/nuc-92-143-m2.md)
+
+     **likely cause:** none; a verified ranking.
+
+146. **Smaller items.**
+     - ²⁷⁰Hs: decay modes listed in opposite order (NUBASE α ≈ 100 %; Live Chart SF first).
+     - ¹⁷³Au: the Live Chart lists proton emission, which NUBASE does not.
+     - ²⁷⁰Ds: a K-isomer that outlives its ground state 20-fold.
+     - → [nuc-108-162](../dossiers/nuc-108-162.md), [nuc-79-94](../dossiers/nuc-79-94.md), [nuc-110-160](../dossiers/nuc-110-160.md)
+
+     **likely cause:** evaluation export (first two); none (third).
+
 ## Mine (sampler and dossier errors caught)
 
 - **Hypernucleus ids and status.** The v1 hand list mixed id conventions and marked ²⁰⁹ΛPb "observed"; only ²⁰⁸ΛPb has been measured ([PRC 53, 1210 (1996)](https://doi.org/10.1103/PhysRevC.53.1210)). Fixed, with weights kept. → [exotic-lambda-nuc-82-126](../dossiers/exotic-lambda-nuc-82-126.md)
@@ -1075,3 +1101,7 @@ Measured values that disagree with each other or with models, and bookkeeping th
   - **Wrong discovery paper.** The FRIB helper picked the wrong paper for ²⁷¹Ds (1994 GSI-Nachrichten → FRIB's 1995Ho04 refereed paper). Corrected; the other three flags were correct.
   - **Wrong claim.** I called ²⁴¹U "the heaviest uranium known", but ²⁴²U (1979) is heavier. Corrected.
   - **Claim checked.** "Highest Z on any card" for ³³⁰134 was verified by scanning dossier IDs.
+- **Round 29.**
+  - **Wrong discovery paper.** The FRIB helper picked the wrong paper for ²⁸⁹Fl (1999 → FRIB's 2004Og07). Corrected; ¹²⁴Sn's flag was correct.
+  - **Wrong comparison.** I wrote that NIST quotes P II "more precisely than" P I, but P I is more precise (15 µeV vs 40 µeV). Corrected.
+  - **Claim checked.** "Second-lowest isomer" for ²³⁵ᵐU was first marked as general knowledge, then verified by scanning NUBASE (item 145). The scan also produced item 144.
