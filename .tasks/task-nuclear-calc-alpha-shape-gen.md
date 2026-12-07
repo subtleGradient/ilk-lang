@@ -44,3 +44,9 @@ Done when the validation, prereg, run and score are committed in order, with a v
   exploratory. No affordability decision will use target data or timing.
 - The forecast remains closed. No target geometry, energy, comparator or
   measurement has been evaluated. No lockbox was opened.
+- [V2 search rule](../nuclear/theory/results/alpha-shape-gen-search-rule-v2.md)
+  frozen at `b1ce2c4`: fresh compact and tetrahedral-growth seeds, full
+  descent from Euler order 10, and three independent hits spanning at least
+  two seed families. Revalidate on all nine exposed cores. V1 receipts stay
+  separate and set the energy benchmarks. V2 has no forecast credit until
+  it confirms or beats the low ²⁸Si basin and its costs are measured.

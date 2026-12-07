@@ -54,7 +54,7 @@ def read_cards(path, ids, label):
 
 def score(forecast, panel, open_lockbox):
     cores = forecast["cores"]
-    if (forecast.get("rule_commit") != "5a8abb3" or not panel or
+    if (forecast.get("rule_commit") != "b1ce2c4" or forecast.get("method") != "v2" or not panel or
             panel != sorted(set(panel)) or not set(panel) <= {11, 12, 15, 16, 17} or
             [r["count"] for r in cores] != panel):
         raise ValueError("incomplete or different forecast panel")

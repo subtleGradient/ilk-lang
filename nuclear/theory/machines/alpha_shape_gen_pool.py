@@ -10,6 +10,9 @@ from alpha_shape_gen_replay import same_shape
 from m05final_common import env_info, peak_rss_mib
 
 
+RULE_COMMITS = {"v1": "5a8abb3", "v2": "b1ce2c4"}
+
+
 def collect(paths, counts, method="v1"):
     attempts = {count: {} for count in counts}
     sources = {}
@@ -139,7 +142,7 @@ def pool(paths, counts, evaluate=None, cost_stop=False, method="v1"):
         core = summarize(count, endpoints, cost_stop, method)
         core["endpoints"] = endpoints
         cores.append(core)
-    return dict(rule_commit="5a8abb3", method=method, sources=sources, cores=cores)
+    return dict(rule_commit=RULE_COMMITS[method], method=method, sources=sources, cores=cores)
 
 
 def main():
