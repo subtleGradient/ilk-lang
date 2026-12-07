@@ -54,6 +54,16 @@ def row(per, rule, h10per=None):
            "lowest_real": per[PRIMARY_K]["lowest_real_box40"] if PRIMARY_K in per else None,
            "barrier": per[PRIMARY_K]["cap_meta"]["barrier_top"] if PRIMARY_K in per else None}
     out["converged"] = out["sigma_K"] is not None and out["sigma_K"] <= CONV_TOL
+    # post-prereg qualifiers (deviation D3b-2/3 in results/alpha-gas-3b.md); they do not change "score"
+    if PRIMARY_K in per:
+        m = per[PRIMARY_K]["meta"]
+        out["barrier_found"] = m["barrier_rho"] < 0.95 * max(float(b) for b in m["boxes"]) and m["barrier_top"] > m["pocket_U"]
+        st = per[PRIMARY_K]["states"]
+        near = min(st, key=lambda t: abs(t["E"] - out["E"])) if (st and out["E"] is not None) else None
+        out["box_dE_nearest"] = near["dE_box"] if near else None
+        out["box_stable_nearest"] = bool(near and near["stable"] and abs(near["E"] - out["E"]) < 0.05)
+        lr = out["lowest_real"] or []
+        out["E_true_lowest"] = min([out["E"]] + lr) if out["E"] is not None else (min(lr) if lr else None)
     return out
 
 
@@ -72,6 +82,19 @@ def score(tab, rule):
                   "dist": abs(r["E"] - cand), "dist_pairwise": abs(base - cand),
                   "converged": r["converged"], "positive": r["E"] > 0, "closer": closer}
     res["both"] = all(res[n]["pass"] for n in CAND)
+    # qualified score (post-prereg): also require that alpha_gas.barrier() found an interior crest
+    # (not the box edge) and that the selected state is box-stable (moves < 10 keV, 40/50/60 fm).
+    # barrier() takes the global minimum beyond 2 fm, so it misses a pocket shallower than the
+    # far-box potential; diag.py checks that case directly.
+    for n in CAND:
+        r = tab.get(n)
+        if r and r.get("E") is not None:
+            res[n]["qualified_pass"] = bool(res[n]["pass"] and r.get("barrier_found") and r.get("box_stable_nearest"))
+            res[n]["barrier_found"], res[n]["box_stable"] = r.get("barrier_found"), r.get("box_stable_nearest")
+            res[n]["E_true_lowest"] = r.get("E_true_lowest")
+        else:
+            res[n]["qualified_pass"] = False
+    res["both_qualified"] = all(res[n]["qualified_pass"] for n in CAND)
     return res
 
 
@@ -93,9 +116,10 @@ def main(argv=None):
                 f = lambda x: "  -   " if x is None else f"{x:+.3f}"
                 print(f"  {rule:6s} n={n} E={f(r['E'])} K12={f(r['E_K12'])} sK={f(r['sigma_K'])}"
                       f" h10={f(r['h10_K12'])} G={f(r['Gamma'])} rms={f(r['rms'])}"
-                      f" conv={r['converged']} low3={[round(x, 3) for x in (r['lowest_real'] or [])]}")
+                      f" conv={r['converged']} barrier_found={r.get('barrier_found')} boxstable={r.get('box_stable_nearest')}"
+                      f" boxdE={f(r.get('box_dE_nearest'))} low3={[round(x, 3) for x in (r['lowest_real'] or [])]}")
             sc = out[tag][rule]["score"]
-            print(f"  {rule:6s} SCORE both={sc['both']} " + " ".join(
+            print(f"  {rule:6s} SCORE both={sc['both']} qualified={sc['both_qualified']} " + " ".join(
                 f"n{n}:{'PASS' if sc[n]['pass'] else 'fail'}" for n in CAND))
     if a.json:
         json.dump(out, open(a.json, "w"), indent=1, default=str)

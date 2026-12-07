@@ -1,0 +1,61 @@
+== a
+  lowest n=3 E=+0.372 K12=+0.380 sK=+0.008 h10=  -    G=+0.000 rms=+6.706 conv=True barrier_found=True boxstable=True boxdE=+0.000 low3=[0.372, 0.502, 0.668]
+  lowest SCORE both=False qualified=False n5:fail n6:fail
+  prereg n=3 E=+0.372 K12=+0.380 sK=+0.008 h10=  -    G=+0.000 rms=+6.706 conv=True barrier_found=True boxstable=True boxdE=+0.000 low3=[0.372, 0.502, 0.668]
+  prereg SCORE both=False qualified=False n5:fail n6:fail
+== b
+  lowest n=5 E=+1.114 K12=+1.119 sK=+0.006 h10=  -    G=+0.116 rms=+36.739 conv=True barrier_found=False boxstable=False boxdE=+0.084 low3=[1.215, 1.432, 1.735]
+  lowest n=6 E=+1.861 K12=+1.865 sK=+0.005 h10=  -    G=+0.845 rms=+37.855 conv=True barrier_found=False boxstable=False boxdE=+0.190 low3=[2.041, 2.314, 2.746]
+  lowest SCORE both=True qualified=False n5:PASS n6:PASS
+  prereg n=5 E=+2.440 K12=+2.075 sK=+0.364 h10=  -    G=+1.485 rms=+39.915 conv=False barrier_found=False boxstable=False boxdE=+0.033 low3=[1.215, 1.432, 1.735]
+  prereg n=6 E=+2.283 K12=+2.284 sK=+0.001 h10=  -    G=+1.462 rms=+39.815 conv=True barrier_found=False boxstable=False boxdE=+0.026 low3=[2.041, 2.314, 2.746]
+  prereg SCORE both=False qualified=False n5:fail n6:fail
+== c
+  lowest n=3 E=+0.494 K12=+0.506 sK=+0.011 h10=+0.506 G=+0.001 rms=+7.030 conv=True barrier_found=True boxstable=True boxdE=+0.002 low3=[0.492, 0.504, 0.669]
+  lowest n=4 E=+0.851 K12=+0.898 sK=+0.047 h10=  -    G=+0.005 rms=+8.872 conv=True barrier_found=False boxstable=True boxdE=+0.003 low3=[0.613, 0.783, 0.848]
+  lowest n=5 E=+0.727 K12=+0.734 sK=+0.006 h10=  -    G=+0.070 rms=+35.764 conv=True barrier_found=False boxstable=False boxdE=+0.061 low3=[0.759, 0.926, 1.113]
+  lowest n=6 E=+1.184 K12=+1.097 sK=+0.088 h10=  -    G=+0.030 rms=+31.039 conv=True barrier_found=False boxstable=False boxdE=+0.077 low3=[0.936, 1.11, 1.364]
+  lowest SCORE both=True qualified=False n5:PASS n6:PASS
+  prereg n=3 E=+0.494 K12=+0.506 sK=+0.011 h10=+0.506 G=+0.001 rms=+7.030 conv=True barrier_found=True boxstable=True boxdE=+0.002 low3=[0.492, 0.504, 0.669]
+  prereg n=4 E=+1.984 K12=+1.917 sK=+0.067 h10=  -    G=+1.179 rms=+14.542 conv=True barrier_found=False boxstable=False boxdE=+0.081 low3=[0.613, 0.783, 0.848]
+  prereg n=5 E=+2.061 K12=+2.078 sK=+0.016 h10=  -    G=+1.344 rms=+40.312 conv=True barrier_found=False boxstable=False boxdE=+0.019 low3=[0.759, 0.926, 1.113]
+  prereg n=6 E=+1.741 K12=+1.741 sK=+0.000 h10=  -    G=+0.872 rms=+40.872 conv=True barrier_found=False boxstable=False boxdE=+0.046 low3=[0.936, 1.11, 1.364]
+  prereg SCORE both=False qualified=False n5:fail n6:fail
+== c_lit
+  lowest n=3 E=-0.309 K12=-0.305 sK=+0.004 h10=  -    G=+0.000 rms=+5.953 conv=True barrier_found=True boxstable=True boxdE=+0.000 low3=[-0.309, 0.495, 0.656]
+  lowest SCORE both=False qualified=False n5:fail n6:fail
+  prereg n=3 E=-0.309 K12=-0.305 sK=+0.004 h10=  -    G=+0.000 rms=+5.953 conv=True barrier_found=True boxstable=True boxdE=+0.000 low3=[-0.309, 0.495, 0.656]
+  prereg SCORE both=False qualified=False n5:fail n6:fail
+== c_x
+  lowest n=3 E=+0.500 K12=+0.511 sK=+0.012 h10=  -    G=+0.001 rms=+7.051 conv=True barrier_found=True boxstable=True boxdE=+0.003 low3=[0.496, 0.505, 0.669]
+  lowest SCORE both=False qualified=False n5:fail n6:fail
+  prereg n=3 E=+0.500 K12=+0.511 sK=+0.012 h10=  -    G=+0.001 rms=+7.051 conv=True barrier_found=True boxstable=True boxdE=+0.003 low3=[0.496, 0.505, 0.669]
+  prereg SCORE both=False qualified=False n5:fail n6:fail
+== d
+  lowest n=5 E=+1.117 K12=+1.122 sK=+0.006 h10=  -    G=+0.116 rms=+36.752 conv=True barrier_found=False boxstable=False boxdE=+0.087 low3=[1.221, 1.438, 1.746]
+  lowest n=6 E=+1.867 K12=+1.872 sK=+0.005 h10=  -    G=+0.854 rms=+37.873 conv=True barrier_found=False boxstable=False boxdE=+0.201 low3=[2.06, 2.332, 2.763]
+  lowest SCORE both=True qualified=False n5:PASS n6:PASS
+  prereg n=5 E=+2.440 K12=+2.075 sK=+0.364 h10=  -    G=+1.485 rms=+39.881 conv=False barrier_found=False boxstable=False boxdE=+0.036 low3=[1.221, 1.438, 1.746]
+  prereg n=6 E=+2.282 K12=+3.148 sK=+0.866 h10=  -    G=+1.471 rms=+39.881 conv=False barrier_found=False boxstable=False boxdE=+0.076 low3=[2.06, 2.332, 2.763]
+  prereg SCORE both=False qualified=False n5:fail n6:fail
+== e2.0
+  lowest n=5 E=-47.443 K12=-47.443 sK=+0.000 h10=  -    G=+0.000 rms=+2.372 conv=True barrier_found=True boxstable=False boxdE=+0.018 low3=[-888.94, -713.15, -609.324]
+  lowest n=6 E=-54.413 K12=-54.412 sK=+0.002 h10=  -    G=+0.000 rms=+3.410 conv=True barrier_found=True boxstable=False boxdE=+0.060 low3=[-2073.401, -1837.007, -1717.869]
+  lowest SCORE both=False qualified=False n5:fail n6:fail
+  prereg n=5 E=-0.491 K12=-0.486 sK=+0.004 h10=  -    G=+0.000 rms=+3.031 conv=True barrier_found=True boxstable=False boxdE=+0.013 low3=[-888.94, -713.15, -609.324]
+  prereg n=6 E=+2.588 K12=+4.227 sK=+1.639 h10=  -    G=+1.623 rms=+22.514 conv=False barrier_found=True boxstable=False boxdE=+0.098 low3=[-2073.401, -1837.007, -1717.869]
+  prereg SCORE both=False qualified=False n5:fail n6:fail
+== e3.0
+  lowest n=3 E=-7.275 K12=-7.275 sK=+0.000 h10=-7.274 G=+0.000 rms=+1.456 conv=True barrier_found=True boxstable=True boxdE=+0.000 low3=[-7.275, 0.176, 0.502]
+  lowest n=5 E=-56.269 K12=-56.268 sK=+0.001 h10=  -    G=+0.000 rms=+3.589 conv=True barrier_found=True boxstable=True boxdE=+0.007 low3=[-596.136, -499.215, -481.396]
+  lowest n=6 E=-56.677 K12=-55.254 sK=+1.423 h10=  -    G=+0.000 rms=+3.831 conv=False barrier_found=True boxstable=False boxdE=+0.014 low3=[-1376.387, -1246.645, -1244.116]
+  lowest SCORE both=False qualified=False n5:fail n6:fail
+  prereg n=3 E=-7.275 K12=-7.275 sK=+0.000 h10=-7.274 G=+0.000 rms=+1.456 conv=True barrier_found=True boxstable=True boxdE=+0.000 low3=[-7.275, 0.176, 0.502]
+  prereg n=5 E=+2.502 K12=+3.043 sK=+0.541 h10=  -    G=+1.769 rms=+18.945 conv=False barrier_found=True boxstable=False boxdE=+0.004 low3=[-596.136, -499.215, -481.396]
+  prereg n=6 E=+2.027 K12=+2.125 sK=+0.098 h10=  -    G=+1.018 rms=+24.295 conv=True barrier_found=True boxstable=False boxdE=+0.027 low3=[-1376.387, -1246.645, -1244.116]
+  prereg SCORE both=False qualified=False n5:fail n6:fail
+== e4.5
+  lowest n=5 E=-58.079 K12=-58.028 sK=+0.051 h10=  -    G=-0.000 rms=+4.207 conv=True barrier_found=True boxstable=True boxdE=+0.003 low3=[-345.341, -326.648, -299.147]
+  lowest SCORE both=False qualified=False n5:fail n6:fail
+  prereg n=5 E=+2.252 K12=+2.320 sK=+0.068 h10=  -    G=+1.342 rms=+20.741 conv=True barrier_found=True boxstable=False boxdE=+0.034 low3=[-345.341, -326.648, -299.147]
+  prereg SCORE both=False qualified=False n5:fail n6:fail
