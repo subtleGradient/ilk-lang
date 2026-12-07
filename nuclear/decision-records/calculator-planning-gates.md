@@ -35,3 +35,27 @@ not by itself predict a spectrum.
 
 Until these gates are met, neither a third chart-wide fit nor a faster
 implementation of a failed fit answers the scientific question.
+
+## Scope of revisions
+
+The continuum is the working premise. The trefoil geometry, constitutive laws,
+cluster reduction, projector and numerical implementation are revisable
+hypotheses, not axioms. Preserve the published version as a control. Give each
+extension its own name, equation, motivation and input ledger; attribute it to
+this project, not to Binyamin, unless the source actually states it.
+
+For the three-cluster example, compare (a) the original pair-only interaction,
+(b) each reading of the projector with the same interaction, and (c) a
+spectator-dependent interaction with the projector held fixed. This separates
+exclusion from a genuine change in interaction energy. If deriving (c) proves
+impractical, a smooth, bounded response to local continuum strain is a legitimate
+new hypothesis, not a result of the published theory. Specify its low-density
+limit, high-density limit and any free scale before scoring it. Test combinations
+only after the individual changes; keep a conventional cluster control to ask
+whether the continuum construction actually adds information.
+
+A result that suggested a change is development data for that change, even if
+it was held out for the preceding version. A repair may improve the old case
+and still fail as physics. Freeze the repaired version and test a different
+observable or roster, recording failures as well as gains. No author approval
+is required to test a labelled extension.
