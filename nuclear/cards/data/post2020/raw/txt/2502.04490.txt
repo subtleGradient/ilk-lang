@@ -1,0 +1,811 @@
+                                                    High-precision direct decay energy measurements of the electron-capture decay of 97 Tc
+                                                   Zhuang Ge,1, ∗ Tommi Eronen,1, † Vasile Alin Sevestrean,2, 3, 4, ‡ Marlom Ramalho,1 Ovidiu Niţescu,2, 4 Stefan
+                                                 Ghinescu,2, 3, 4 Sabin Stoica,2 Jouni Suhonen,1, 2, § Antoine de Roubin,5, 6, ¶ Dmitrii Nesterenko,1 Anu Kankainen,1
+                                               Pauline Ascher,6 Samuel Ayet San Andres,7 Olga Beliuskina,1 Pierre Delahaye,8 Mathieu Flayol,6 Mathias Gerbaux,6
+                                              Stéphane Grévy,6 Marjut Hukkanen,1, 9 Arthur Jaries,1 Ari Jokinen,1 Audric Husson,6 Daid Kahl,10, ∗∗ Joel Kostensalo,11
+                                                   Jenni Kotila,12, 13 Iain Moore,1 Stylianos Nikas,1 Jouni Ruotsalainen,1 Marek Stryjczyk,1 and Ville Virtanen1
+                                                                    1 Department of Physics, University of Jyväskylä, P.O. Box 35, FI-40014, Jyväskylä, Finland
+                                                                                2 International Centre for Advanced Training and Research in Physics,
+                                                                                         P.O. Box MG12, 077125 Bucharest-Măgurele, Romania
+                                                                                     3 Faculty of Physics, University of Bucharest, 405 Atomistilor,
+                                                                                                                                                 ,
+                                                                                           P.O. Box MG11, 077125 Bucharest-Măgurele, Romania
+                                                                               4 “Horia Hulubei” National Institute of Physics and Nuclear Engineering,
+                                                                                 30 Reactorului, POB MG-6, RO-077125 Bucharest-Măgurele, Romania
+                                                                            5 KU Leuven, Instituut voor Kern- en Stralingsfysica, B-3001 Leuven, Belgium
+
+
+
+
+arXiv:2502.04490v2 [nucl-ex] 20 Sep 2025
+                                                                 6 Université de Bordeaux, CNRS/IN2P3, LP2I Bordeaux, UMR 5797, F-33170 Gradignan, France
+                                                                                  7 Instituto de Fisica Corpuscular, CSIC-UV, 46980, Gradignan, Spain
+                                                                             8 GANIL, CEA/DSM-CNRS/IN2P3, Bd Henri Becquerel, 14000 Caen, France
+                                                             9 Centre d’Etudes Nucléaires de Bordeaux Gradignan, UMR 5797 CNRS/IN2P3 - Université de Bordeaux,
+                                                                                 19 Chemin du Solarium, CS 10120, F-33175 Gradignan Cedex, France
+                                                                       10 Extreme Light Infrastructure - Nuclear Physics, Horia Hulubei National Institute for
+                                                                    R&D in Physics and Nuclear Engineering (IFIN-HH), Bucharest-Magurele 077125, Romania
+                                                                        11 Natural Resources Institute Finland, Yliopistokatu 6B, FI-80100, Joensuu, Finland
+                                                         12 Finnish Institute for Educational Research, University of Jyväskylä, P.O. Box 35, FI-40014, Jyväskylä, Finland
+                                                     13 Center for Theoretical Physics, Sloane Physics Laboratory Yale University, New Haven, Connecticut 06520-8120, USA
+                                                                                                        (Dated: September 23, 2025)
+                                                              A direct measurement of the ground-state-to-ground-state electron-capture decay Q (QEC ) value of 97 Tc has
+                                                           been conducted employing the high resolving power phase-imaging ion-cyclotron-resonance technique with the
+                                                           double Penning trap mass spectrometer JYFLTRAP. The resulting QEC value for 97 Tc is 324.82(21) keV, ex-
+                                                           hibiting a precision approximately 19 times higher than the value adopted in the newest Atomic Mass Evaluation
+                                                           (AME2020) and differing by 1.2σ . Furthermore, by combining this refined Q value with nuclear energy-level
+                                                           data for the decay-daughter 97 Mo, a potential ultra-low Q-value transition 97 Tc (9/2+ , ground state) → 97 Mo∗
+                                                           (320(1) keV), was detected. The ground-state-to-excited-state electron-capture decay Q value (Q∗EC ) of this
+                                                           transition was determined to be 4.8(10) keV, confirming it to be energetically allowed with a confidence level of
+                                                           exceeding 4σ . The captures of electrons occupying the L and higher shells for this transition are energetically
+                                                           allowed, giving a value of 2.0(10) keV for the closest distance of Q∗EC to the allowed binding energy of the L1
+                                                           shell. To predict partial half-lives and energy-release distributions for this transition, the atomic self-consistent
+                                                           many-electron Dirac–Hartree–Fock–Slater method and the nuclear shell model have been employed. Dominant
+                                                           correction terms such as exchange and overlap corrections, as well as shake-up and shake-off effects, were in-
+                                                           cluded in the final results. Moreover, in the case of a possible allowed transition, the normalized distribution of
+                                                           released energy in the electron-capture decay of 97 Tc to the excited 320-keV state of 97 Mo, is compared with
+                                                           that of 163 Ho, which is being used for electron-neutrino-mass determination. A pseudo-experiment technique
+                                                           was introduced to calculate error propagation in half-life and the 68% confidence interval for normalized energy
+                                                           distributions.
+
+
+                                                                   I.   INTRODUCTION                                     trinos do not participate in electromagnetic or strong interac-
+                                                                                                                         tions, thus allowing them to pass through matter unimpeded.
+                                              Neutrinos are electrically neutral fermions that interact only             Up to now, three neutrino flavors have been found: electron
+                                           via the weak force and gravity, and they have an incredibly                   neutrino (νe ), muon neutrino (νµ ), and tau neutrino (ντ ). For
+                                           tiny rest mass compared to other elementary particles. Neu-                   each neutrino, there also exists a corresponding antineutrino,
+                                                                                                                         which also has spin of 1/2 and no electric charge [1]. Although
+                                                                                                                         neutrinos were initially thought to be massless as assumed by
+                                                                                                                         the standard model (SM), the three neutrino mass eigenstates
+                                           ∗ Corresponding author; zhuang.z.ge@jyu.fi
+                                                                                                                         do not show a one-to-one correspondence to the three flavors,
+                                           † Corresponding author; tommi.eronen@jyu.fi
+                                           ‡ Corresponding author; sevestrean.alin@theory.nipne.ro
+                                                                                                                         each flavor being a quantum superposition of all three mass
+                                           § Corresponding author; jouni.t.suhonen@jyu.fi
+                                                                                                                         states [2]. Neutrinos oscillate between flavors, making their
+                                           ¶ Present address: Université de Caen Normandie, CNRS/IN2P3, LPC Caen         detection even more intriguing [3–5]. Neutrino-oscillation ex-
+                                             UMR6534, F-14000 Caen, France                                               periments reveal that at least two neutrino-mass eigenstates
+                                           ∗∗ Present address: Facility for Rare Isotope Beams, Michigan State Univer-
+                                                                                                                         have a non-zero rest mass, leading to a mass difference be-
+                                             sity, 640 South Shaw Lane East Lansing, MI 48824, USA                       tween the three mass eigenstates. Laboratory experiments and
+                                                                                                                                       2
+
+cosmological observations have provided experimental data            gs EC Q value for 97 Tc using the JYFLTRAP Penning-trap
+on differences in the squares of the neutrino masses, an up-         mass spectrometer. The precise Q value obtained, along with
+per limit on their sum, and an upper limit on the mass of the        current nuclear energy-level information for excited states of
+electron (anti)neutrino. Among these experiments, the most           97 Tc, is employed to refine the gs-to-es Q values. The pos-
+
+direct and model-independent way to pin down the exact mass          sible ultra-low Q-value transition in 97 Tc is verified with the
+value of the electron antineutrino (mν e ) is to measure the elec-   newly determined experimental data. We confirm the tran-
+tron energy spectrum of single β − decay, e.g., the Karlsruhe        sition to be energetically allowed. To explore the viabil-
+Tritium Neutrino (KATRIN) experiment [6–8], which has re-            ity of this transition for neutrino-mass detection, we utilize
+cently pushed the absolute electron antineutrino mass scale          two computational methods: the atomic self-consistent many-
+boundary to 0.45 eV/c2 at the 90% confidence level (CL) [9].         electron Dirac–Hartree–Fock–Slater method and the nuclear
+KATRIN will finally set the mν e upper limit with a sensitivity      shell model. These approaches enable us to predict the par-
+of 0.2 eV/c2 at 90% CL. Other single-β − -decay experiments,         tial half-lives and energy-release distributions for the relevant
+Project 8 and PTOLEMY project, using cyclotron radiation             EC-decay transition.
+emission spectroscopy and the development of atomic tritium
+sources, will eventually allow a sensitivity of tritium-based
+neutrino-mass experiments to mν e beyond the design sensi-                          II.   EXPERIMENTAL METHOD
+tivity of KATRIN [10, 11] down to 0.04 eV/c2 . An alterna-
+tive method, employing electron capture in 163 Ho (ECHo), an            The experiment was carried out at the Ion Guide Iso-
+experiment to calorimetrically measure the electron-capture          tope Separator On-Line facility (IGISOL) at the University of
+(EC) deexcitation spectrum [12–14], has set a current limit of       Jyväskylä, Finland [36, 37]. Figure 1 gives a schematic view
+150 eV/c2 for the electron neutrino mass [14].                       of the experimental setup.
+   In single-β − -decay experiments aimed at determining the
+mass of the electron antineutrino, a Q value of the decay as                              2
+small as possible is sought. A smaller Q value leads to a                                                             5
+higher fraction of effective decays within a given energy in-                             3       4
+terval ∆E near the endpoint region. Currently, the running                      1
+direct (anti)neutrino-mass-determination experiments rely ex-
+clusively on ground-state-to-ground-state (gs-to-gs) decay                                                                 6
+cases, such as 3 H (β − decay) and 163 Ho (EC). However, ongo-
+ing intensive searches are actively exploring isotopes having        FIG. 1. (Color online). Schematic view of the IGISOL facility. The
+                                                                     97 Tc+ ions were generated via proton-induced fusion-evaporation re-
+low Q-value ground-state-to-excited-state (gs-to-es) β − /EC
+decays [15–18] using high-precision Penning-trap mass spec-          actions on a natural Mo target in the IGISOL target chamber (1).
+trometry (PTMS) including JYFLTRAP, LEBIT, CPT, ISO-                 Simultaneously, stable 97 Mo+ ions were created at the offline ion
+                                                                     source station (2) using glow discharge. An electrostatic kicker
+TRAP, and SHIPTRAP Penning traps [19–33]. PTMS is the
+                                                                     (3) was utilized for ion-beam selection. A dipole magnet (4) se-
+most precise and accurate technique for determining atomic           lected singly-charged ions with the same mass number. The RFQ-
+masses and Q values. It remains the only direct method ca-           CB (5) was employed for ion cooling and bunching, and the final Q-
+pable of measuring decay Q values to sub-keV precision or            value and mass measurements were performed with the JYFLTRAP
+better, allowing verification of potential ultra-low (< 1 keV)       Penning-trap setup (6).
+Q-value transitions.
+   For the nuclide 97 Tc, there exists a potential low Q-value         97 Tc ions were generated in fusion-evaporation reactions
+gs-to-es EC transition, 97 Tc (9/2+ , ground state) → 97 Mo∗         between a natural molybdenum target foil irradiated with a
+(320(1) keV [34], excited state), that could be employed for         few µA of a proton beam of energy 45 MeV produced by
+neutrino-mass detection. This speculated allowed transition,         the K-130 cyclotron. The secondary ions were stopped in
+having a gs-to-es Q-value of 0.0(41) keV deduced from the            a small volume gas cell filled with helium at a pressure of
+existing experimental data [34, 35], makes itself a candidate        around 100 mbar as shown in Fig. 1. There, the ions end up
+for an ultra-low Q-value transition. However, the Q value            mainly singly charged from charge-exchange reactions. The
+of the decay to the excited state in the daughter nucleus is         predominantly singly charged ions are extracted from the gas
+known with only 4.1 keV precision. This uncertainty arises           cell by helium gas flow and are guided with electric fields fa-
+from the combined uncertainties in the gs-to-gs EC Q value (4        cilitated by differential pumping and a sextupole ion guide
+keV) adopted from [35] and in the excitation energy (1 keV)          (SPIG) [38]. Subsequently, the ions were accelerated using a
+from [34]. As a result, a definitive conclusion regarding its        30 kV electric potential and transported to the 55◦ dipole mag-
+energetic feasibility cannot be drawn solely from the current        net for isobaric mass separation with a typical mass resolv-
+experimental information. To further determine whether this          ing power of approximately 500. The isobarically separated
+specific decay is energetically feasible and whether it falls into   ions with mass-to-charge ratio A/q = 97 (including reaction
+the ultra-low category, experimental measurements of the gs-         products such as 97 Nb+ , 97m Tc+ , 97 Tc+ , and 97 Mo+ ) were
+to-gs decay Q value and the excitation energy of the state in        then directed to a radiofrequency-quadrupole cooler-buncher
+the daughter nucleus are required.                                   (RFQ-CB) [39], where they underwent accumulation, cool-
+   Here, we present the first direct measurement of the gs-to-       ing, and bunching. To produce the decay-daughter ion 97 Mo+
+                                                                                                                                                      3
+
+samples, an offline glow-discharge ion source was used [40].           To minimize any shifts in the νc ratio of the 97 Tc+ -97 Mo+
+Additionally, a 90◦ electrostatic bender, as presented in Fig. 1,   pair, the positions of the phase spots for the magnetron and
+selectively guided ions either from the online target station       reduced cyclotron motions were carefully chosen to maintain
+or the offline ion source for downstream transmission to the        the angle αc within a few degrees. This was done to account
+RFQ-CB.                                                             for the conversion of the reduced cyclotron motion to the mag-
+   The cooled and bunched ions from the RFQ-CB, were                netron motion and the potential distortion of the ion-motion
+further directed to the JYFLTRAP [41], which consists of            projection onto the detector, ensuring that the shift remained
+two cylindrical Penning traps within a 7-T superconducting          well below 10−10 [46]. Figure 2 shows a representative mea-
+solenoid, for the final mass and Q-value measurements. The          surement with "reduced cyclotron" and "magnetron" phase
+first trap, filled with helium buffer gas, serves as a purifica-    spots relative to the center spot. During the measurements,
+tion trap and is employed for isobaric purification using the       the excitation delay of ν+ was systematically scanned over
+sideband buffer gas cooling technique [42] with a resolving         one magnetron period, while the extraction delay varied over
+power of approximately 105 . To select the 97 Tc+ ion samples,      one cyclotron period, accounting for any residual motion that
+this method could separate the aforementioned ions of 97 Nb+ ,      might have affected the spots. The interleaved measurements
+but lacked sufficient mass resolving power to eliminate 97 Mo+      of νc for 97 Tc+ -97 Mo+ ions had a total data accumulation time
+and 97m Tc+ ions.                                                   of approximately 4.9 hours.
+   Mono-isotopic samples of 97 Tc+ were therefore prepared             The gs-to-gs EC Q value (QEC ), the mass difference of the
+using the coupling of the dipolar excitation with Ramsey’s          decay pair, can be derived from their measured cyclotron fre-
+method of time-separated oscillatory fields [43] and the phase-                          νc,d
+                                                                    quency ratio R (= νc,p    ):
+imaging ion-cyclotron-resonance (PI-ICR) technique [44, 45],
+as described in [30]. A Ramsey-type dipole excitation fre-
+quency scan in the second trap, employing a 2 ms (On) - 98          QEC = (M p − Md )c2 = (R − 1)(Md − qme )c2 + (R · Bd − B p ),
+ms (Off) - 2 ms (On) excitation pattern, was used. The ions                                                                    (3)
+of interest were selectively chosen by filtering through posi-      where M p and Md are the masses of the parent and daughter
+tional gates using PI-ICR identification with a 436 ms phase        atoms, and me the mass of an electron. The electron bind-
+accumulation time.                                                  ing energies of the parent and daughter atoms, denoted as B p
+   The PI-ICR method [44, 45] is used to measure the Q value        and Bd , are neglected due to their small values (on the order
+via the actual measurements of the cyclotron frequency,             of a few eVs [48]), and R is close to 1. Given that both the
+                                                                    parent and daughter ions share the same A/q value and their
+                                 1 q                                relative mass difference ∆M/M < 10−4 , the mass-dependent
+                         νc =        B,                      (1)
+                                2π m                                error becomes insignificant compared to the statistical uncer-
+                                                                    tainty achieved in the measurements. Additionally, the con-
+where m is the mass of the ion, q the charge and B the
+                                                                    tribution of uncertainty to the Q value arising from the mass
+magnetic field of the trap. The PI-ICR technique is around
+                                                                    uncertainty of the daughter ion chosen as a reference, 0.16
+25 times faster than the conventional time-of-flight ion-
+                                                                    keV/c2 for 97 Mo [35], can be safely disregarded.
+cyclotron-resonance (TOF-ICR) method used to achieve the
+same precision with a similar experimental condition [44–47].
+                                                                                                                                            counts
+The scheme of the PI-ICR technique used at JYFLTRAP [45]                        20 97Mo                        20 97Mo                          180
+relies on the direct measurements of the magnetron motion                              Mag. Phase spot                    Cyc. Phase spot
+                                                                                                                                                154
+and the reduced cyclotron motion at the same time while pro-                    15                             15
+                                                                                                                                                129
+jecting the radial ion motion onto a position-sensitive MCP                     10                             10
+
+                                                                       Y (mm)
+detector. The angle αc between the two phase images of the                                                                                      103
+                                                                                      Mag.                           Cyc.
+projected radial motions, obtained from two timing patterns                     5 motion                        5                               78
+                                                                                                                    motion
+for determining the cyclotron frequency νc , is defined with re-                                  !−                               !+
+                                                                                                                                                52
+                                                                                0                               0
+spect to the center spot: αc = α+ − α− . Specifically, α+ and
+                                                                                                                                                27
+α− correspond to the polar angles of the magnetron and re-                      -5           Center spot       -5           Center spot         1
+duced cyclotron motion phases. The cyclotron frequency νc
+                                                                                     -10   -5  0           5        -10     -5      0   5
+is determined from the αc measurements during the phase ac-
+                                                                                           X (mm)                                X (mm)
+cumulation time tacc :
+                              αc + 2πnc                             FIG. 2. (Color online). Example 97 Mo+ ion spots of center, re-
+                       νc =             ,                    (2)    duced cyclotron (Cyc.) phase and magnetron (Mag.) phase on the 2-
+                                2πtacc
+                                                                    dimensional position-sensitive MCP detector after a typical PI-ICR
+where nc represents the full number of revolutions of the mea-      excitation pattern with an accumulation time of 436 ms. The Mag.
+sured ions. To unambiguously assign nc in Eq. (2), different        phase spot is demonstrated on the left side and the Cyc. phase spot on
+accumulation times were used for 97 Tc+ . The actual measure-       the right. The angle difference between these two spots in relation to
+ments employed an accumulation time of 436 ms to determine          the center is employed to calculate the cyclotron frequency νc . The
+                                                                    color in each pixel corresponds to the number of ions as illustrated
+the final cyclotron frequency νc for both 97 Tc+ and 97 Mo+
+                                                                    by color bars.
+ions, ensuring that any leaked isobaric contaminant would not
+overlap with the ions of interest.
+                                                                                                                                                                                          4
+
+
+TABLE I. Final results from the analysis of the mean cyclotron fre-                                                                 1σ conf. area (AME2020)
+                                                                                                                      8                             AME2020               332
+quency ratio between the ground state of daughter 97 Mo and parent                                                                   1σ conf. area (this work)
+
+
+
+                                                                                                 -
+                                                                                                                                                     this work
+(97 Tc, 9/2+ ) nuclei. Frequency ratio R, QEC values (in keV) and the                                                                                  PI-ICR             330
+mass excess (in keV/c2 ) of parent nuclei determined in this work are
+
+
+
+
+                                                                           νc(97Mo+)/νc(97Tc+) - R (10-8)
+                                                                                                                      3                                                   328
+listed in comparison with the AME2020 values [35].
+                                                                                                                                                                          326
+
+                                                                                                                                                                                Q (keV)
+                             R              QEC        mass excess                                                                                                        324
+97 Tc (AME2020)                                                                                                    -2
+                                       320.0(40) -87224.0(40)                                                                                                             322
+97 Tc (This Work) 1.00 000 359 84(23) 324.82(21) -87219.88(26)
+                                                                                                                                                                          320
+                                                                                                                   -7                                                     318
+                                                                                                                                                                          316
+              III.   RESULTS AND DISCUSSION
+                                                                                                              -12                                                         314
+                                                                                                                           0                    10                   20
+   From the measurements of the cyclotron frequency ratio R,                                                                        Number of measurement
+QEC was calculated via Eq. 3. As shown in Fig. 3, 20 PI-ICR
+measurement data sets were collected for 97 Tc+ -97 Mo+ . In            FIG. 3. (Color online). The measured experimental results from
+less than 5 minutes, a full scanning measurement (one cy-               this work compared to the literature values [35, 53]. The devi-
+cle) of the magnetron phase, reduced cyclotron phase and                ations of the individually measured cyclotron frequency ratios R
+center spot in sequence was completed for each ion species              (νc (97 Mo+ )/νc (97 Tc+ )) from the measured value R (left axis) and
+of the decay pair 97 Tc+ -97 Mo+ . In the analysis, we deter-           Q value (right axis) in this work are compared to values adopted
+mined the position of each spot using the maximum likeli-               from AME2020. The red points with uncertainties represent individ-
+hood method. After summing a few cycles to obtain reason-               ual measurements using the PI-ICR method. Vertical brown dashed
+                                                                        lines separate measurements conducted at different time slots. The
+able counts for fitting, phase angles were calculated based on
+                                                                        weighted average value R (referenced in Table I) is depicted by the
+the determined positions of the phase spots as demonstrated             solid red line, and its 1σ uncertainty band is shaded in red. The
+in Fig. 2. These phase angles allowed us to deduce the cy-              dashed blue line illustrates the difference between our new value and
+clotron frequencies of each ion species. By linearly inter-             the one referenced in AME2020, with its 1σ uncertainty area shaded
+polating the νc of the daughter ion 97 Mo+ (reference) to the           in blue.
+time of the measurement of the parent ion 97 Tc+ (ion of in-
+terest), the cyclotron frequency ratio R was derived. To min-                                                                                 97Mo                    97Tc
+imize potential cyclotron frequency shifts resulting from ion-
+ion interactions [50, 51], a median ion rate was constrained to
+1-2 ions per bunch during the measurements. Bunches with
+fewer than five detected ions per bunch were considered dur-                                                                              {9/2+}                   9/2+     (gs)
+                                                                                                                           0                                          4.21(16) My
+ing the data analysis. In the analysis, the count-rate related                                                                 M1
+
+
+
+                                                                                                            Energy (keV)
+                                                                                                                                                                 #$
+frequency shifts were not observed. The temporal fluctuation                                                               2   L2
+of the magnetic field δB (νc )/νc = ∆t × 2.01 × 10−12 /min [44]                                                                L1              !∗ (new)              $%
+                                                                                                                                                                   !"#
+is taken in account in the final results. Here, ∆t represents the                                                          4
+time interval between consecutive reference measurements.
+                                                                                                                           6
+The contribution of magnetic field fluctuations to the final fre-
+quency ratio uncertainty was less than 10−10 , as the parent-                                                                          5/2+      (gs)
+daughter measurements were interleaved with intervals less                                                                                     stable
+than 10 minutes. Additionally, the frequency shifts in the
+PI-ICR measurement caused by ion image distortions were                 FIG. 4. (Color online). Partial EC scheme of 97 Tc decaying to 5/2+
+ignored, as they were well below the statistical uncertainty.           ground and {9/2+ } final states, the spin-parity assignment being un-
+Furthermore, the fact that decay pair ions 97 Tc+ -97 Mo+ are           certain for the latter state. The dashed green horizontal lines extend-
+                                                                        ing from the left indicate the threshold energy for the marked electron
+mass doublets, cancels out many systematic uncertainties in
+                                                                        orbitals from which the EC can happen. The boxes with a red hor-
+the cyclotron frequency ratio. The weighted mean ratio R of             izontal line show the QEC value using data from literature [35, 53]
+all single frequency ratios was calculated, considering the in-         with 1σ uncertainty in comparison to the Q value from this work
+ner and outer errors to deduce the Birge ratio [52]. The max-           (hatched blue box). Our results indicate that EC to the {9/2+ } state
+imum of the inner and outer errors served as the weight for             can occur only from the L1 orbital or higher, while the data from
+computing R. Results of our analysis including all data sets,           literature cannot give a conclusive clue of whether there are any al-
+in comparison to literature values, are presented in Fig. 3 and         lowed electron orbitals higher than the K orbital for EC to occur.
+Table I. The final daughter-to-parent frequency ratio R with its
+uncertainty is determined to be 1.000 003 598 4(23), resulting
+in a gs-to-gs Q value of 324.82(21) keV.                                from the evaluated masses in AME2020 [35, 53]. The mea-
+   The gs-to-gs QEC value of 324.82(21) keV obtained from               sured QEC value has a deviation of 4.8(40) keV from the
+this work, which represents the first direct measurement, is            AME2020 value and is ≈1σ larger.
+approximately 19 times more precise than the value deduced                 In the case of EC, the closer is the Q value of the decay to
+                                                                                                                                                        5
+
+
+TABLE II. Potential candidate transitions from the initial state (ground state) of the parent nucleus 97 Tc (9/2+ ) to the final states in the daughter
+nucleus 97 Mo. The first column lists the excited final state of 97 Mo for the low Q value transition. The decay type is provided in the second
+column. The third to sixth columns present the derived decay QEC values, sourced from literature (Lit.) [35] and this work (T. W.), respectively.
+The seventh column displays the experimental excitation energy E ∗ [34]. The eight column shows the confidence level (σ ) of the Q∗EC being
+positive. Columns nine to eleven, denoted as ∆x, represent the distance of QEC values to the binding energy εx of the electrons in the daughter
+atoms, sourced from [49]. Spin-parity assignments and energy values enclosed in braces {} signify uncertain assignments or uncertainties in
+excitation energy, resulting in uncertainties in the decay type or decay energy. All decay-energy and energy-level values are in units of keV.
+                                  Qgs−gs         Qgs−gs          Q∗EC        Q∗EC                      Q/δ Q         ∆L1           ∆L2        ∆M1
+         Final state                                                                        E∗
+                                  (Lit.)         (T. W.)         (Lit.)     (T. W.)                    (T. W.)     (T. W.)       (T. W.)     (T. W.)
+    97 Mo (1/2 : 9/2+ )         320.0(40)      324.82(21)      0.0(41)      4.8(10)     320.0(10)        4.8       2.0(10)      2.2(10)      4.3(10)
+97 Mo (5/2+ , ground state)     320.0(40)      324.82(21)
+
+
+
+one of the ionization energies of the captured electrons, the                               IV.    THEORETICAL PREDICTIONS
+larger the resonance enhancement of the rate near the end-
+point, where the effects of a non-vanishing neutrino mass are                    Two calculation methods are employed to predict the dis-
+relevant. Which orbital electrons take part in the EC process                 tribution of energy released in the decay, the transition half-
+and the absolute Q values of the decays are crucial for mod-                  life and their error spread, namely the atomic many-electron
+elling the spectrum shape near the endpoint. The current pre-                 Dirac–Hartree–Fock–Slater (DHFS) self-consistent method
+cision deduced from literature [34, 35, 53] does not allow a                  and the Nuclear Shell Model (NSM) many-nucleon frame-
+definitive conclusion on whether any other electron orbitals                  work. For the atomic-structure calculations we made use of
+allow EC to occur for the transition 97 Tc (9/2+ ) → 97 Mo∗                   the RADIAL subroutine package [54], which also contains the
+(320.0 keV). In this work, the high-precision Q-value mea-                    DHFS.F code, while for the NSM we employed the NuShel-
+surement allows an unambiguous characterization of all the                    lXMSU code [55].
+possible lines in the EC spectrum at a significance level of at
+                                                                                 In our calculation we consider the initial atom in its ground
+least 2σ for the transition. This makes the modeling of its
+                                                                              state. The electronic structure of the final atom is constructed
+shape possible. The high-precision EC energy measured from
+                                                                              starting from the configuration of the initial atom with an elec-
+this work, together with the nuclear energy level data from
+                                                                              tron hole in the shell from where it was captured. When the
+Ref. [34] of the excited state of 97 Mo as tabulated in Table II,
+                                                                              nucleus captures the electron, the other electrons (the specta-
+was used to determine the gs-to-es Q value (Q∗EC ) of the can-
+                                                                              tor electrons) undergo processes that impact the decay rate. A
+didate state. The newly determined Q∗EC confirms that the de-
+                                                                              couple of important corrections related to these processes are
+cay of the ground state of 97 Tc to the excited state of interest             considered [33]: exchange and overlap corrections, shake-up
+is energetically allowed with a confidence level of more than                 and shake-off effects.
+4σ , as shown in Table II. A comparison of the Q values of
+                                                                                 The atomic shells are denoted using the main quantum
+the gs-to-es EC transition from this work to the value derived
+                                                                              number n, and the relativistic quantum number κ as x = (n, κ).
+from AME2020 is shown in Fig. 4. As tabulated in Table II,
+                                                                              In order to compute the released energy distribution of an al-
+∆x gives the distance of the Q∗EC value to the binding energy
+                                                                              lowed EC event we sum all the contributions from the atomic
+εx [49] of the electrons in the allowed daughter atomic shells
+                                                                              shells with the relativistic quantum number κ = ±1 as:
+(x = L1, L2, and other electrons from s levels and p1/2 levels
+from the third and higher shells). For the state with the excita-
+tion energy of 320.0(10) keV, the captures of electrons occu-                                G2β                                  Γx /(2π)
+                                                                                ρ(E ′ ) =             nxCx βx2 Bx Sx pν Eν                           . (4)
+pying the L1 and higher shells for the transition 97 Tc (9/2+ )                             (2π)2 ∑
+                                                                                                  x                          (E ′ − εx )2 + Γ2x /4
+→ 97 Mo∗ are energetically allowed as indicated in Fig. 4. The
+transition 97 Tc (9/2+ ) → 97 Mo∗ (320.0 keV), giving the val-                   Here we employ two corrections, namely the exchange and
+ues of 2.0(10) keV and 2.2(10) keV for the distance of Q∗EC to                overlap correction represented by the Bx factor and the shake-
+the allowed binding energies εL1 = 2.866 keV and εL2 = 2.625                  up and shake-off corrections introduced as the Sx factor [56].
+keV [49], is potentially of the allowed Fermi plus Gamow-                     The Coulomb amplitude is calculated for the initial atom and
+Teller type. This transition is of high interest for future neu-              is represented by βx . The Cabibbo angle θC and the Fermi
+trino mass determination due to a possible high branching ra-                 constant GF are present in Gβ = GF cos θC . The relative oc-
+tio. To confirm whether the emitted neutrino energy 2.0(10)                   cupancy of the shell is denoted as nx . The energy and mo-
+keV is ultra-low, further high-precision measurements of the                  mentump of the emitted neutrino are represented as Eν and
+excitation energy of the state are required. Moreover, the par-               pν = Eν2 − m2ν , with mν being the neutrino mass. A recent
+ity of this state needs to be determined to verify the decay type             improvement [57] in the computation of the relaxation energy
+of the transition to this state.                                              following the capture is the usage of total binding energy as
+                                                                              εx = |Tg.s. | − |Tx |, where Tg.s. indicates the energy of the final
+                                                                              atom in its ground state, while x represents the energy of the
+                                                                              excited state of the final atom with a hole in the x shell. The
+                                                                                                                                                 6
+
+
+TABLE III. Computed half-lives for the EC decay of 97 Tc to the excited state (320.0 keV) in 97 Mo, with the Q∗EC value shown in Table II. The
+errors are computed according to the approach presented in Sec. IV A. The used interaction is jj45pnb. LCS denotes Lowest Captured Shell
+LCS      Decay      Total half-life     L1             L2                   M1            M2           N1          N2          O1
+          type         (104 yr)       (104 yr)       (107 yr)             (104 yr)      (106 yr)     (105 yr)    (107 yr)    (106 yr)
+L1      allowed        19+17
+                          −0.7         46+120
+                                         −26          2.2+5.0
+                                                         −1.2              47+32
+                                                                             −17          26+18
+                                                                                            −10      20+12
+                                                                                                        −7        13+8
+                                                                                                                     −4        42+25
+                                                                                                                                 −15
+L2      allowed         93+7
+                           −6            −           570+4000
+                                                         −340             169+50
+                                                                              −34         91+27
+                                                                                            −18      60+18
+                                                                                                        −12       38+11
+                                                                                                                    −8        127+40
+                                                                                                                                  −25
+                    Total half-life      L1             L2                  L3             M1          M2          M3           M4          M5
+                      (1016 yr)       (1023 yr)      (1024 yr)           (1018 yr)      (1021 yr)   (1023 yr)   (1018 yr)    (1021 yr)   (1016 yr)
+L1      2nd UF         11+6.1
+                          −3.4        1.0+50
+                                         −0.92        3.1+84
+                                                         −2.7             5.3+38
+                                                                             −4.0        4.4+15
+                                                                                            −3.1     2.3+7.2
+                                                                                                        −1.6     2.0+3.1
+                                                                                                                    −1.1     1.1+1.7
+                                                                                                                                 −0.62    11+6.2
+                                                                                                                                             −3.4
+L2      2nd UF         33+2.5
+                          −1.9           −           +2326
+                                                  4.9−4.5 × 107        4.1+21
+                                                                          −2.7 × 10
+                                                                                    4    215+59
+                                                                                            −38      98+26
+                                                                                                        −17      24+4.0
+                                                                                                                    −2.8      12+1.9
+                                                                                                                                 −1.4     35+2.6
+                                                                                                                                             −2.0
+                    Total half-life      L1             L2                  L3             M1          M2          M3           M4          M5
+                      (1021 yr)       (1028 yr)      (1030 yr)           (1024 yr)      (1026 yr)   (1028 yr)   (1023 yr)    (1026 yr)   (1021 yr)
+L1      4th NUF        10+10
+                          −3.6        5.7+1066
+                                         −5.5         1.4+116
+                                                         −1.3             2.6+58
+                                                                             −2.3        5.0+31
+                                                                                            −4.0     2.5+1.4
+                                                                                                        −2.0     2.6+8.4
+                                                                                                                    −1.8     1.4+4.2
+                                                                                                                                 −0.10    7.2+11
+                                                                                                                                             −3.9
+L2      4th NUF        74+11
+                          −8.3           −           +25320
+                                                  6.1−5.9 × 109        1.9+26
+                                                                          −1.5 × 10
+                                                                                    6   900+340
+                                                                                            −210    380+140
+                                                                                                        −87      110+29
+                                                                                                                     −19      51+12
+                                                                                                                                 −8.4     78+12
+                                                                                                                                             −8.8
+
+
+
+
+Γx represents the intrinsic line-widths of Breit–Wigner reso-
+nances centered at εx and they were taken from [58].
+   The spin of the 320-keV excited state in 97 Mo is uncertain,
+ranging within a range of J f = 1/2+ − 9/2+ . This means that
+the decay transition from the Ji = 9/2+ ground state of 97 Tc
+to the 320-keV state could be allowed (J f = 9/2+ and J f =
+7/2+ ), second-forbidden non-unique (2nd NUF) in the case
+of J f = 5/2+ , second-forbidden unique (2nd UF) in the case
+of J f = 3/2+ and fourth-forbidden non-unique (4th NUF) in
+the case of J f = 1/2+ . In the case of an allowed transition,
+the nuclear structure part is represented by the C factor
+
+                       1
+                            g2 |MF |2 + g2A |MGT |2 ,
+                                                   
+             Cx =                                                (5)
+                    2Ji + 1 V
+with gV being the weak vector coupling, and gA and Ji being
+the weak axial coupling and the angular momentum of the ini-
+tial nucleus. The Fermi nuclear matrix element is denoted by
+MF and the Gamow-Teller nuclear matrix element is denoted
+as MGT .
+   To compute the decay probability λ we employ the formal-
+ism described in [59]:
+
+
+                            G2β                                             FIG. 5. Normalized distributions of released energy as a function
+                      λ=          nxCx fx Sx ,                   (6)
+                           2π 3 ∑
+                                                                            of E in the statistical approach, Sec. IV A. We represented the 68%
+                                  x                                         confidence interval shaded in blue with a dark blue contour. The blue
+                                                                            lines indicate the 1σ distributions. The black line represents the me-
+where fx = π2 p2ν βx2 Bx . For allowed transition we used the sim-          dian value of the normalized energy distribution at each energy point.
+plified approach for the Cx factor in Eq. 5, while for the unique           The plots are for EC decay of 97 Tc to the excited state of interest in
+and non-unique forbidden transitions, Cx is defined as:                     97 Mo with a Q∗ = 4.8(10) keV assuming allowed transition type.
+                                                                                             EC
+                                                                            The Q value follows a broad Gaussian distribution. For 97.3% of the
+                                                                            elements in the distribution, the L1 channel is energetically possible
+      h 
+                (1)
+                              
+                                      (1)
+                                          i2                               (bottom plot). For 1.2% of them, the L1 channel is energetically for-
+  Cx = ML kx , kν + sign(κx )mL kx , kν                                     bidden, but the L2 channel is possible (top plot).
+         h                                  i2
+                     (2)                   (2)
+       + ML kx , kν + sign(κx )mL kx , kν
+       h      
+                      (2)
+                                       
+                                               (2)
+                                                   i2                         In Table III, we present the predicted half-lives and associ-
+      + ML+1 kx , kν + sign(κx )mL+1 kx , kν           . (7)                ated uncertainties for the decay of 97 Tc to the excited state of
+                                                                            97 Mo, corresponding to the experimental energy E ∗ = 320.0
+
+  The M and m factors are defined in [59].                                  keV, across all relevant atomic shells. Due to the uncertainty
+                                                                                                                                                      7
+
+                                                                                       shows the high dependence of the normalized distribution on
+        1
+                          M1                      N1                        L1         the value of Q∗EC , especially in the interesting region at the
+               N1
+                         M2                      N2                     L2 M 2
+                                                                              M1
+                                                                                       end of the spectrum. The greatest impact on the error of Q∗EC
+             N2
+                                                                                       comes from the uncertainty in the energy of the level of inter-
+     10 -4
+                                                                                       est in the final nucleus. Thus a better assessment of the energy
+                                                                                       of this level is necessary in order to have a more well-defined
+             10 -11
+                                                                                       distribution of energy at Q∗EC .
+     10 -8
+             10 -14
+                                                                                          The current measurement of the value of Q∗EC with the asso-
+                                                                                       ciated error does not give a definite picture of the capture pro-
+             10 -17                                                                    cess. In order to investigate the implications of the associated
+    10 -12
+                                                                                       uncertainties in the case of an allowed transition, we present
+             10 -20
+                 - 2.0        - 1.5      - 1.0        - 0.5       0.0                  in Fig. 6 a comparison between the normalized distribution of
+      - 4000                    - 3000                        - 2000     - 1000    0
+                                                                                       the released energy as a function of the energy, E − Q∗EC , for
+                                                                                       the decay of 97 Tc to the excited state of 97 Mo with Q∗EC = 3.8
+                                                                                       keV, within 1 σ range of the experimental central value, and
+                                                                                       163 Ho to the ground state of 163 Dy with Q
+                                                                                                                                       EC = 2.8623 keV.
+FIG. 6. Normalized distributions of released energy in the EC decay                    As can be seen in the enlarged scale in the inset of Fig. 6,
+of 97 Tc in the transitions to the excited state of 97 Mo, of interest                 the neutrino-mass-sensitive region provides a higher EC event
+here, as functions of E − Q∗EC , assuming allowed transition type. The
+                                                                                       rate for 97 Tc for this Q value, making it comparable with the
+blue line corresponds to the decay to the excited final state of energy
+E ∗ = 320.0 keV and with Q∗EC = 3.8 keV, which is 1σ away from
+                                                                                       rate for 163 Ho. Also, this inset shows exactly the impact of
+the central value of Q∗EC = 4.8 keV. L1, L2, M1, and N1 indicate                       the neutrino mass on the shape of the spectrum and how it
+subshells from which the electron was captured. The M2, N2 and O1                      could be highlighted. A strong 97 Tc source can be produced
+subshells are harder to distinguish and are not labeled.                               via the (p, n) reaction with 19 MeV protons on an enriched
+                                                                                       97 Mo target (cross-section ≈206 mbarn from theoretical cal-
+
+                                                                                       culation with TALYS [60]). With a 10 mA beam and 1 month
+of the angular momentum of the final state, we considered                              irradiation, we estimate producing ∼ 1019 atoms, sufficient
+multiple possible values. By computing the energy levels us-                           for a neutrino mass experiment requiring sub-keV sensitivity
+ing the jj45pnb interaction, we obtained a few possible values                         over one year if the allowed transition can be confirmed. The
+for J in the vicinity of 320 keV, namely 7/2, 3/2, and 1/2. Thus,                      long half-life of about 4 My for 97 Tc renders it a good candi-
+we have the possible decay types allowed, 2nd unique for-                              date for future long-term neutrino-mass measurements if the
+bidden, and 4th non-unique forbidden. The matrix elements                              considered transition is of the allowed type. In case the tran-
+needed for the half-life were computed with the same jj45pnb                           sition is of forbidden type, it is not relevant for neutrino-mass
+interaction. We also used the glekpn interaction for the al-                           measurements as witnessed by the very long half-lives of the
+lowed transition; the computed half-life was an order of mag-                          transition in Table III.
+nitude smaller. Comparing the half-life for the excited state
+transition with the total half-life measured, 4.21 × 106 years
+[34], one observes that for the allowed transition, the com-                                              A.   Statistical approach
+puted half-life is in tension with the measured one. As such,
+this is most likely due to the assumed angular momentum J of                              In order to calculate the propagation of errors in the half-
+the excited final state, which thus should be verified by new                          life and the 68% band in the normalized distributions of re-
+spectroscopic measurements. Considering the uncertainty in                             leased energy as shown in Fig. 5, we employed the pseudo-
+the Q value, the capture from the L1 shell is uncertain but we                         experiment technique. This method involves sampling of pa-
+retain this possibility in our computations. However, the cap-                         rameters that potentially fluctuate from probability distribu-
+ture from the L2 shell is certainly possible. As can be seen,                          tion functions (PDFs). For each set of parameters, the half-life
+there is a significant difference between the upper and lower                          times and the normalized distribution of released energy are
+error because the Q-value spans a considerable interval of val-                        computed, thus obtaining their PDFs. The central values are
+ues, and it appears at various powers in the half-life formula.                        obtained as medians of the PDFs. For the two-sided bounds,
+   In Fig. 5 we present the normalized distributions of released                       we took the element at 0.16 and 0.84 of the CPDFs. The un-
+energy within a shaded-in-blue 68% confidence band between                             certainties are reported as the difference between each bound
+the blue curves assuming an allowed transition. Considering a                          and the median value.
+Gaussian distribution for the Q-value, 97.3% of cases permit                              We took into account Q∗EC and gA as sources of uncertainty.
+the capture of an electron from the L1 shell (bottom plot). In                         Assuming a Gaussian distribution of Q∗EC , in about 2.7% cases
+1.2% the L1 channel is energetically impossible but the cap-                           the capture from the L1 sub-shell will not be energetically
+ture from the L2 sub-shell is possible (top plot). The other                           possible. Thus, we split the sampled values into groups and
+1.5% of cases were not presented here, due to their decreas-                           considered two in the current study. For the first group, the
+ing probability of occurrence. The black line represents the                           capture of the L1 electron is possible (L1 allowed), while for
+median values for each energy point in the graph. The inter-                           the second, the L1 channel is energetically forbidden, and the
+val was obtained as described in section IV A. This analysis                           L2 channel is energetically possible (L1 forbidden). For each
+                                                                                                                                          8
+
+group, we plotted the median and the 1σ band of the normal-            around 10s eV, reducing Q∗EC uncertainty to ≈10s eV. Phase-
+ized distribution of released energy. For the distribution of gA       space factor analysis and gamma coincidence further con-
+we have used a uniform distribution with values between 0.7            strain rates, ensuring viability for sub-eV sensitivity, as with
+and 1.0. The error propagation based on gA was taken into ac-          159 Dy [62]. The atomic self-consistent many-electron Dirac–
+
+count only for the allowed transition. We consider a number of         Hartree–Fock–Slater method and the nuclear shell model were
+106 pseudo-experiments. In particular, for the normalized dis-         utilized to predict the partial decay half-lives and energy dis-
+tributions of released energy, we constructed a uniform grid of        tributions of gs-to-es EC transitions in 97 Tc with low Q values.
+104 points for E. In each point, the procedure described above         To calculate error propagation in half-life and the 68% confi-
+was applied.                                                           dence interval for normalized energy distributions, a pseudo-
+                                                                       experiment technique was introduced. Multiple corrections,
+                                                                       such as exchange, overlap, shake-up, and shake-off effects,
+             V.   CONCLUSION AND OUTLOOK                               were accounted for in these predictions for modeling the spec-
+                                                                       trum shape near the endpoint.
+   A direct high-precision gs-to-gs EC-decay Q-value mea-
+surement of 97 Tc (9/2+ )→97 Mo (5/2+ ) was performed using
+the PI-ICR technique at the JYFLTRAP Penning-trap mass
+spectrometer. A Q value of 324.82(21) keV was obtained and                                 ACKNOWLEDGMENTS
+the precision was improved by a factor of around 19 com-
+pared to literature. The measurement also improved the mass               We acknowledge the staff of the Accelerator Laboratory
+excess of 97 Tc , -87219.88(26) keV/c2 , by a factor of 15 com-        of University of Jyväskylä (JYFL-ACCLAB) for providing
+pared to the previously measured value. With the refined gs-           stable online beam. We thank the support by the Academy
+to-gs Q value, the candidate transition of 97 Tc (9/2+ )→97 Mo∗        of Finland with projects No. 306980, 312544, 275389,
+(320.0 keV) was validated to be energetically allowed. This            284516, 295207, 314733, 315179, 327629, 320062, 354589,
+also allows an unambiguous characterization of all the pos-            345869 and 354968. The support by the EU Horizon 2020
+sible lines in the EC spectrum of this transition at a signif-         research and innovation program under grant No. 771036
+icance level of at least 2σ . The transition to the 320.0-keV          (ERC CoG MAIDEN) is acknowledged. This project has re-
+state has a small distance of 2.0(1.0) keV for the gs-to-es Q∗EC       ceived funding from the European Union’s Horizon 2020 re-
+to the binding energy of the electrons in the allowed daughter         search and innovation programme under grant agreement No.
+atomic shell L1. For further confirmation of whether this low-         861198–LISA–H2020-MSCA-ITN-2019. V.A.S., O.N., S.S.,
+est emitted neutrino energy is ultra-low, the excitation energy        J.S., and J.K. acknowledge support from the NEPTUN project
+needs to be determined with higher precision and accuracy.             (PNRR-I8/C9-CF264, Contract No. 760100/23.05.2023 of
+Also, to define the nature of the transition, allowed or for-          the Romanian Ministry of Research, Innovation and Digi-
+bidden, a spectroscopic measurement of the angular momen-              tization). The work leading to this publication was sup-
+tum of the final state should be performed. A highly charged           ported by the Deutsche Forschungsgemeinschaft (DFG, Ger-
+ion (HCI) Penning trap will refine the gs-to-gs QEC to a few           man Research Foundation) - AY 155/2-1. This project has
+eV [61], and cryogenic detectors, e.g., Transition Edge Sen-           received funding from the European Union’s Horizon Europe
+sors (TES) or Metallic Magnetic Calorimeters (MMCs) at low             Research and Innovation programme under Grant Agreement
+temperatures, will measure the 320.0 keV excitation energy to          No 101057511 (EURO-LABS).
+
+
+
+
+ [1] S. T. Petcov, Adv. High Energy Phys. 2013, 1 (2013).                   van, J. Hill, C. K. Jung, K. Martens, C. Mauger, C. Mc Grew,
+ [2] J. Lesgourgues and S. Pastor, Physics Reports 429, 307 (2006).         E. Sharkey, B. Viren, C. Yanagisawa, W. Doki, K. Miyano,
+ [3] Y. Fukuda, T. Hayakawa, E. Ichihara, K. Inoue, K. Ishi-                H. Okazawa, C. Saji, M. Takahata, Y. Nagashima, M. Takita,
+     hara, H. Ishino, Y. Itow, T. Kajita, J. Kameda, S. Kasuga,             T. Yamaguchi, M. Yoshida, S. B. Kim, M. Etoh, K. Fu-
+     K. Kobayashi, Y. Kobayashi, Y. Koshio, M. Miura, M. Naka-              jita, A. Hasegawa, T. Hasegawa, S. Hatakeyama, T. Iwamoto,
+     hata, S. Nakayama, A. Okada, K. Okumura, N. Sakurai, M. Sh-            M. Koga, T. Maruyama, H. Ogawa, J. Shirai, A. Suzuki,
+     iozawa, Y. Suzuki, Y. Takeuchi, Y. Totsuka, S. Yamada, M. Earl,        F. Tsushima, M. Koshiba, M. Nemoto, K. Nishijima, T. Fu-
+     A. Habig, E. Kearns, M. D. Messier, K. Scholberg, J. L.                tagami, Y. Hayato, Y. Kanaya, K. Kaneyuki, Y. Watanabe,
+     Stone, L. R. Sulak, C. W. Walter, M. Goldhaber, T. Barszczxak,         D. Kielczewska, R. A. Doyle, J. S. George, A. L. Stachyra, L. L.
+     D. Casper, W. Gajewski, P. G. Halverson, J. Hsu, W. R. Kropp,          Wai, R. J. Wilkes, and K. K. Young, Physical Review Letters
+     L. R. Price, F. Reines, M. Smy, H. W. Sobel, M. R. Va-                 81, 1562 (1998), arXiv:9807003 [hep-ex].
+     gins, K. S. Ganezer, W. E. Keig, R. W. Ellsworth, S. Tasaka,       [4] SNO Collaboration, Physical Review Letters 89, 1 (2002),
+     J. W. Flanagan, A. Kibayashi, J. G. Learned, S. Matsuno,               arXiv:0204008 [nucl-ex].
+     V. J. Stenger, D. Takemori, T. Ishii, J. Kanzaki, T. Kobayashi,    [5] M. Gerbino and M. Lattanzi, Frontiers in Physics 5 (2018),
+     S. Mine, K. Nakamura, K. Nishikawa, Y. Oyama, A. Sakai,                10.3389/fphy.2017.00070.
+     M. Sakuda, O. Sasaki, S. Echigo, M. Kohama, A. T. Suzuki,          [6] G. Drexlin, V. Hannen, S. Mertens,             and C. Wein-
+     T. J. Haines, E. Blaufuss, B. K. Kim, R. Sanford, R. Svo-              heimer, Advances in High Energy Physics 2013, 1 (2013),
+     boda, M. L. Chen, Z. Conner, J. A. Goodman, G. W. Sulli-               arXiv:1307.0101.
+                                                                                                                                              9
+
+[7] M. Aker, K. Altenmüller, M. Arenz, M. Babutzka, J. Barrett,              son, W. Rodejohann, C. Rodenbeck, M. Ryšavý, R. Sack,
+    S. Bauer, M. Beck, A. Beglarian, J. Behrens, T. Bergmann,                A. Saenz, P. Schäfer, A. Schaller, L. Schimpf, K. Schlösser,
+    U. Besserer, K. Blaum, F. Block, S. Bobien, K. Bokeloh,                  M. Schlösser, L. Schlüter, S. Schneidewind, M. Schrank,
+    J. Bonn, B. Bornschein, L. Bornschein, H. Bouquet, T. Brunst,            B. Schulz, A. Schwemmer, M. Šefĉík, V. Sibille, D. Sieg-
+    T. S. Caldwell, L. La Cascio, S. Chilingaryan, W. Choi,                  mann, M. Slezák, M. Steidl, M. Sturm, M. Sun, D. Tcherni-
+    T. J. Corona, K. Debowski, M. Deffert, M. Descher, P. J.                 akhovski, H. H. Telle, L. A. Thorne, T. Thümmler, N. Titov,
+    Doe, O. Dragoun, G. Drexlin, J. A. Dunmore, S. Dyba,                     I. Tkachev, K. Urban, K. Valerius, D. Vénos, A. P. V. Hernán-
+    F. Edzards, L. Eisenblätter, K. Eitel, E. Ellinger, R. En-               dez, C. Weinheimer, S. Welte, J. Wendel, J. F. Wilkerson,
+    gel, S. Enomoto, M. Erhard, D. Eversheim, M. Fedkevych,                  J. Wolf, S. Wüstling, W. Xu, Y. R. Yen, S. Zadoroghny, and
+    A. Felden, S. Fischer, B. Flatt, J. A. Formaggio, F. M. Frän-            G. Zeller, Nature Physics 18, 160 (2022).
+    kle, G. B. Franklin, H. Frankrone, F. Friedel, D. Fuchs,             [9] KATRIN Collaboration et al., Science 388, 180 (2025).
+    A. Fulst, D. Furse, K. Gauda, H. Gemmeke, W. Gil, F. Glück,         [10] A. A. Esfahani, D. M. Asner, S. Böser, R. Cervantes,
+    S. Görhardt, S. Groh, S. Grohmann, R. Grössle, R. Gumb-                  C. Claessens, L. de Viveiros, P. J. Doe, S. Doeleman, J. L.
+    sheimer, M. Ha Minh, M. Hackenjos, V. Hannen, F. Harms,                  Fernandes, M. Fertl, E. C. Finn, J. A. Formaggio, D. Furse,
+    J. Hartmann, N. Haußmann, F. Heizmann, K. Helbing, S. Hick-              M. Guigue, K. M. Heeger, A. M. Jones, K. Kazkaz, J. A.
+    ford, D. Hilk, B. Hillen, D. Hillesheimer, D. Hinz, T. Höhn,             Kofron, C. Lamb, B. H. LaRoque, E. Machado, E. L. McBride,
+    B. Holzapfel, S. Holzmann, T. Houdy, M. A. Howe, A. Huber,               M. L. Miller, B. Monreal, P. Mohanmurthy, J. A. Nikkel, N. S.
+    T. M. James, A. Jansen, A. Kaboth, C. Karl, O. Kazachenko,               Oblath, W. C. Pettus, R. G. H. Robertson, L. J. Rosenberg,
+    J. Kellerer, N. Kernert, L. Kippenbrock, M. Kleesiek, M. Klein,          G. Rybka, D. Rysewyk, L. Saldaña, P. L. Slocum, M. G. Stern-
+    C. Köhler, L. Köllenberger, A. Kopmann, M. Korzeczek,                    berg, J. R. Tedeschi, T. Thümmler, B. A. VanDevender, L. E.
+    A. Kosmider, A. Kovalík, B. Krasch, M. Kraus, H. Krause,                 Vertatschitsch, M. Wachtendonk, J. Weintroub, N. L. Woods,
+    L. Kuckert, B. Kuffner, N. Kunka, T. Lasserre, T. L. Le,                 A. Young, and E. M. Zayas, Journal of Physics G: Nuclear and
+    O. Lebeda, M. Leber, B. Lehnert, J. Letnev, F. Leven, S. Lichter,        Particle Physics 44, 054004 (2017).
+    V. M. Lobashev, A. Lokhov, M. MacHatschek, E. Malcherek,            [11] M. Betti, M. Biasotti, A. Boscá, F. Calle, N. Canci, G. Cavoto,
+    K. Müller, M. Mark, A. Marsteller, E. L. Martin, C. Melzer,              C. Chang, A. Cocco, A. Colijn, J. Conrad, N. D’Ambrosio,
+    A. Menshikov, S. Mertens, L. I. Minter, S. Mirz, B. Monreal,             N. D. Groot, P. de Salas, M. Faverzani, A. Ferella, E. Ferri,
+    P. I. Morales Guzmán, K. Müller, U. Naumann, W. Ndeke,                   P. Garcia-Abia, I. García-Cortés, G. G. Gomez-Tejedor,
+    H. Neumann, S. Niemes, M. Noe, N. S. Oblath, H. W. Ortjo-                S. Gariazzo, F. Gatti, C. Gentile, A. Giachero, J. Gud-
+    hann, A. Osipowicz, B. Ostrick, E. Otten, D. S. Parno, D. G.             mundsson, Y. Hochberg, Y. Kahn, A. Kievsky, M. Lisanti,
+    Phillips, P. Plischke, A. Pollithy, A. W. Poon, J. Pouryamout,           C. Mancini-Terracciano, G. Mangano, L. Marcucci, C. Mari-
+    M. Prall, F. Priester, M. Röllig, C. Röttele, P. C. Ran-                 ani, J. Martínez, M. Messina, A. Molinero-Vela, E. Monticone,
+    itzsch, O. Rest, R. Rinderspacher, R. G. Robertson, C. Ro-               A. Moroño, A. Nucciotti, F. Pandolfi, S. Parlati, S. Pastor, J. Pe-
+    denbeck, P. Rohr, C. Roll, S. Rupp, M. Ryšavý, R. Sack,                  drós, C. P. de los Heros, O. Pisanti, A. Polosa, A. Puiu, I. Rago,
+    A. Saenz, P. Schäfer, L. Schimpf, K. Schlösser, M. Schlösser,            Y. Raitses, M. Rajteri, N. Rossi, I. Rucandio, R. Santorelli,
+    L. Schlüter, H. Schön, K. Schönung, M. Schrank, B. Schulz,               K. Schaeffner, C. Tully, M. Viviani, F. Zhao, and K. Zurek,
+    J. Schwarz, H. Seitz-Moskaliuk, W. Seller, V. Sibille, D. Sieg-          Journal of Cosmology and Astroparticle Physics 2019, 047
+    mann, A. Skasyrskaya, M. Slezák, A. Špalek, F. Spanier,                  (2019).
+    M. Steidl, N. Steinbrink, M. Sturm, M. Suesser, M. Sun,             [12] L. Gastaldo, K. Blaum, A. Doerr, C. E. Düllmann, K. Eberhardt,
+    D. Tcherniakhovski, H. H. Telle, T. Thümmler, L. A. Thorne,              S. Eliseev, C. Enss, A. Faessler, A. Fleischmann, S. Kempf,
+    N. Titov, I. Tkachev, N. Trost, K. Urban, D. Vénos, K. Va-               M. Krivoruchenko, S. Lahiri, M. Maiti, Y. N. Novikov, P. C.
+    lerius, B. A. Vandevender, R. Vianden, A. P. Vizcaya Hernán-             Ranitzsch, F. Simkovic, Z. Szusc, and M. Wegner, Journal of
+    dez, B. L. Wall, S. Wüstling, M. Weber, C. Weinheimer,                   Low Temperature Physics 176, 876 (2014), arXiv:1306.2655.
+    C. Weiss, S. Welte, J. Wendel, K. J. Wierman, J. F. Wilker-         [13] L. Gastaldo, K. Blaum, K. Chrysalidis, T. Day Goodacre,
+    son, J. Wolf, W. Xu, Y. R. Yen, M. Zacher, S. Zadorozhny,                A. Domula, M. Door, H. Dorrer, C. E. Düllmann, K. Eberhardt,
+    M. Zbořil, and G. Zeller, Physical Review Letters 123, 1                S. Eliseev, C. Enss, A. Faessler, P. Filianin, A. Fleischmann,
+    (2019), arXiv:1909.06048.                                                D. Fonnesu, L. Gamer, R. Haas, C. Hassel, D. Hengstler,
+[8] M. Aker, A. Beglarian, J. Behrens, A. Berlev, U. Besserer,               J. Jochum, K. Johnston, U. Kebschull, S. Kempf, T. Kieck,
+    B. Bieringer, F. Block, B. Bornschein, L. Bornschein,                    U. Köster, S. Lahiri, M. Maiti, F. Mantegazzini, B. Marsh,
+    M. Böttcher, T. Brunst, T. S. Caldwell, R. M. D. Carney, L. L.           P. Neroutsos, Y. N. Novikov, P. C. Ranitzsch, S. Rothe,
+    Cascio, S. Chilingaryan, W. Choi, K. Debowski, M. Deffert,               A. Rischka, A. Saenz, O. Sander, F. Schneider, S. Scholl,
+    M. Descher, D. D. Barrero, P. J. Doe, O. Dragoun, G. Drexlin,            R. X. Schüssler, C. Schweiger, F. Simkovic, T. Stora, Z. Szücs,
+    K. Eitel, E. Ellinger, R. Engel, S. Enomoto, A. Felden, J. A.            A. Türler, M. Veinhard, M. Weber, M. Wegner, K. Wendt, and
+    Formaggio, F. M. Fränkle, G. B. Franklin, F. Friedel, A. Fulst,          K. Zuber, European Physical Journal: Special Topics 226, 1623
+    K. Gauda, W. Gil, F. Glück, R. Grössle, R. Gumbsheimer,                  (2017).
+    V. Gupta, T. Höhn, V. Hannen, N. Haußmann, K. Helbing,              [14] C. Velte, F. Ahrens, A. Barth, K. Blaum, M. Braß, M. Door,
+    S. Hickford, R. Hiller, D. Hillesheimer, D. Hinz, T. Houdy,              H. Dorrer, C. E. Düllmann, S. Eliseev, C. Enss, P. Fil-
+    A. Huber, A. Jansen, C. Karl, F. Kellerer, J. Kellerer, M. Klein,        ianin, A. Fleischmann, L. Gastaldo, A. Goeggelmann, T. D.
+    C. Köhler, L. Köllenberger, A. Kopmann, M. Korzeczek,                    Goodacre, M. W. Haverkort, D. Hengstler, J. Jochum, K. John-
+    A. Kovalík, B. Krasch, H. Krause, N. Kunka, T. Lasserre,                 ston, M. Keller, S. Kempf, T. Kieck, C. M. König, U. Köster,
+    T. L. Le, O. Lebeda, B. Lehnert, A. Lokhov, M. Machatschek,              K. Kromer, F. Mantegazzini, B. Marsh, Y. N. Novikov, F. Pique-
+    E. Malcherek, M. Mark, A. Marsteller, E. L. Martin, C. Melzer,           mal, C. Riccio, D. Richter, A. Rischka, S. Rothe, R. X.
+    A. Menshikov, S. Mertens, J. Mostafa, K. Müller, S. Niemes,              Schüssler, C. Schweiger, T. Stora, M. Wegner, K. Wendt,
+    P. Oelpmann, D. S. Parno, A. W. P. Poon, J. M. L. Poy-                   M. Zampaolo, and K. Zuber, The European Physical Journal
+    ato, F. Priester, M. Röllig, C. Röttele, R. G. H. Robert-                C 79 (2019), 10.1140/epjc/s10052-019-7513-x.
+                                                                                                                                           10
+
+[15] C. M. Cattadori, M. De Deo, M. Laubenstein, L. Pandola, and             W. Porter, G. Savard, K. Sharma, and L. Varriano, Physics Let-
+     V. I. Tretyak, Physics of Atomic Nuclei 70, 127 (2007).                 ters B 858, 139037 (2024).
+[16] M. Haaranen and J. Suhonen, The European Physical Journal A        [32] Z. Ge, T. Eronen, M. Ramalho, A. de Roubin, D. A.
+     49, 1 (2013).                                                           Nesterenko, A. Kankainen, O. Beliuskina, R. de Groote,
+[17] J. Suhonen, Physica Scripta 89, 54032 (2014).                           S. Geldhof, W. Gins, M. Hukkanen, A. Jokinen, Á. Kos-
+[18] H. Ejiri, J. Suhonen, and K. Zuber, Physics Reports 797, 1              zorús, J. Kotila, J. Kostensalo, I. D. Moore, P. Pirinen,
+     (2019).                                                                 A. Raggio, S. Rinta-Antila, V. A. Sevestrean, J. Suhonen,
+[19] R. Sandler, G. Bollen, N. D. Gamage, A. Hamaker, C. Izzo,               V. Virtanen, and A. Zadvornaya, Eur. Phys. J. A 60 (2024),
+     D. Puentes, M. Redshaw, R. Ringle, and I. Yandow, Physical              https://doi.org/10.1140/epja/s10050-024-01317-3.
+     Review C 100, 1 (2019), arXiv:1906.03335.                          [33] Z. Ge, T. Eronen, V. A. Sevestrean, O. Niţescu, S. Sto-
+[20] J. Karthein, D. Atanasov, K. Blaum, S. Eliseev, P. Filianin,            ica, M. Ramalho, J. Suhonen, A. de Roubin, D. Nesterenko,
+     D. Lunney, V. Manea, M. Mougeot, D. Neidherr, Y. Novikov,               A. Kankainen, P. Ascher, S. Ayet San Andres, O. Beliuskina,
+     L. Schweikhard, A. Welker, F. Wienholtz, and K. Zuber, Hy-              P. Delahaye, M. Flayol, M. Gerbaux, S. Grévy, M. Hukka-
+     perfine Interactions 240, 1 (2019), arXiv:1905.05510.                   nen, A. Jaries, A. Jokinen, A. Husson, D. Kahl, J. Kostensalo,
+[21] A. De Roubin, J. Kostensalo, T. Eronen, L. Canete, R. P. De             J. Kotila, I. Moore, S. Nikas, M. Stryjczyk, and V. Virtanen,
+     Groote, A. Jokinen, A. Kankainen, D. A. Nesterenko, I. D.               Physics Letters B 859, 139094 (2024).
+     Moore, S. Rinta-Antila, J. Suhonen, and M. Vilén, Physical         [34] “National nuclear data center,” Available at https://www.
+     Review Letters 124, 1 (2020), arXiv:2002.08282.                         nndc.bnl.gov/ (2020/4/7) (2021).
+[22] Z. Ge, T. Eronen, A. de Roubin, D. A. Nesterenko, M. Hukka-        [35] M. Wang, W. Huang, F. Kondev, G. Audi, and S. Naimi, Chi-
+     nen, O. Beliuskina, R. de Groote, S. Geldhof, W. Gins,                  nese Physics C 45, 030003 (2021).
+     A. Kankainen, A. Koszorús, J. Kotila, J. Kostensalo, I. D.         [36] I. D. Moore, T. Eronen, D. Gorelov, J. Hakala, A. Jokinen,
+     Moore, A. Raggio, S. Rinta-Antila, J. Suhonen, V. Virtanen,             A. Kankainen, V. S. Kolhinen, J. Koponen, H. Penttilä, I. Poh-
+     A. P. Weaver, A. Zadvornaya, and A. Jokinen, Physical Review            jalainen, M. Reponen, J. Rissanen, A. Saastamoinen, S. Rinta-
+     C 103, 065502 (2021).                                                   Antila, V. Sonnenschein, and J. Äystö, Nuclear Instruments
+[23] Z. Ge, T. Eronen, K. S. Tyrin, J. Kotila, J. Kostensalo, D. A.          and Methods in Physics Research, Section B: Beam Interac-
+     Nesterenko, O. Beliuskina, R. de Groote, A. de Roubin,                  tions with Materials and Atoms 317, 208 (2013).
+     S. Geldhof, W. Gins, M. Hukkanen, A. Jokinen, A. Kankainen,        [37] V. S. Kolhinen, T. Eronen, D. Gorelov, J. Hakala, A. Joki-
+     A. Koszorús, M. I. Krivoruchenko, S. Kujanpää, I. D. Moore,             nen, K. Jokiranta, A. Kankainen, M. Koikkalainen, J. Kopo-
+     A. Raggio, S. Rinta-Antila, J. Suhonen, V. Virtanen, A. P.              nen, H. Kulmala, M. Lantz, A. Mattera, I. D. Moore, H. Pent-
+     Weaver, and A. Zadvornaya, Phys. Rev. Lett. 127, 272301                 tilä, T. Pikkarainen, I. Pohjlainen, M. Reponen, S. Rinta-Antila,
+     (2021).                                                                 J. Rissanen, C. Rodríguez Triguero, K. Rytkönen, A. Saasta-
+[24] Z. Ge, T. Eronen, A. de Roubin, K. Tyrin, L. Canete, S. Geld-           moinen, A. Solders, V. Sonnenschein, and J. Äystö, Nuclear
+     hof, A. Jokinen, A. Kankainen, J. Kostensalo, J. Kotila,                Instruments and Methods in Physics Research, Section B: Beam
+     M. Krivoruchenko, I. Moore, D. Nesterenko, J. Suhonen, and              Interactions with Materials and Atoms 317, 506 (2013).
+     M. Vilén, Physics Letters B 832, 137226 (2022).                    [38] P. Karvonen, I. D. Moore, T. Sonoda, T. Kessler, H. Penttilä,
+[25] T. Eronen, Z. Ge, A. de Roubin, M. Ramalho, J. Kosten-                  K. Peräjärvi, P. Ronkanen, and J. Äystö, Nuclear Instruments
+     salo, J. Kotila, O. Beliushkina, C. Delafosse, S. Geldhof,              and Methods in Physics Research, Section B: Beam Interactions
+     W. Gins, M. Hukkanen, A. Jokinen, A. Kankainen, I. Moore,               with Materials and Atoms 266, 4794 (2008).
+     D. Nesterenko, M. Stryjczyk, and J. Suhonen, Physics Letters       [39] A. Nieminen, J. Huikari, A. Jokinen, J. Äystö, P. Campbell, and
+     B 830, 137135 (2022).                                                   E. C. Cochrane, Nuclear Instruments and Methods in Physics
+[26] Z. Ge, T. Eronen, A. de Roubin, J. Kostensalo, J. Suhonen,              Research, Section A: Accelerators, Spectrometers, Detectors
+     D. A. Nesterenko, O. Beliuskina, R. de Groote, C. Delafosse,            and Associated Equipment 469, 244 (2001).
+     S. Geldhof, W. Gins, M. Hukkanen, A. Jokinen, A. Kankainen,        [40] M. Vilén, L. Canete, B. Cheal, A. Giatzoglou, R. de Groote,
+     J. Kotila, A. Koszorús, I. D. Moore, A. Raggio, S. Rinta-Antila,        A. de Roubin, T. Eronen, S. Geldhof, A. Jokinen, A. Kankainen,
+     V. Virtanen, A. P. Weaver, and A. Zadvornaya, Phys. Rev. C              I. D. Moore, D. A. Nesterenko, H. Penttilä, I. Pohjalainen,
+     106, 015502 (2022).                                                     M. Reponen, and S. Rinta-Antila, Nuclear Instruments and
+[27] M. Ramalho, Z. Ge, T. Eronen, D. A. Nesterenko, J. Jaati-               Methods in Physics Research, Section B: Beam Interactions
+     nen, A. Jokinen, A. Kankainen, J. Kostensalo, J. Kotila, M. I.          with Materials and Atoms 463, 382 (2020).
+     Krivoruchenko, J. Suhonen, K. S. Tyrin, and V. Virtanen, Phys.     [41] T. Eronen, V. S. Kolhinen, V. V. Elomaa, D. Gorelov, U. Hager,
+     Rev. C 106, 015501 (2022).                                              J. Hakala, A. Jokinen, A. Kankainen, P. Karvonen, S. Kopecky,
+[28] N. D. Gamage, R. Sandler, F. Buchinger, J. A. Clark, D. Ray,            I. D. Moore, H. Penttilä, S. Rahaman, S. Rinta-Antila, J. Ris-
+     R. Orford, W. S. Porter, M. Redshaw, G. Savard, K. S. Sharma,           sanen, A. Saastamoinen, J. Szerypo, C. Weber, and J. Äystö,
+     and A. A. Valverde, Phys. Rev. C 106, 045503 (2022).                    European Physical Journal A 48, 1 (2012).
+[29] D. K. Keblbeck, R. Bhandari, N. D. Gamage, M. Horana Gam-          [42] G. Savard, S. Becker, G. Bollen, H. J. Kluge, R. B. Moore,
+     age, K. G. Leach, X. Mougeot, and M. Redshaw, Phys. Rev. C              T. Otto, L. Schweikhard, H. Stolzenberg, and U. Wiess, Physics
+     107, 015504 (2023).                                                     Letters A 158, 247 (1991).
+[30] Z. Ge, T. Eronen, A. de Roubin, M. Ramalho, J. Kosten-             [43] T. Eronen, V.-V. Elomaa, U. Hager, J. Hakala, A. Jokinen,
+     salo, J. Kotila, J. Suhonen, D. A. Nesterenko, A. Kankainen,            A. Kankainen, S. Rahaman, J. Rissanen, C. Weber, and
+     P. Ascher, O. Beliuskina, M. Flayol, M. Gerbaux, S. Grévy,              J. Äystö, Nuclear Instruments and Methods in Physics Research
+     M. Hukkanen, A. Husson, A. Jaries, A. Jokinen, I. D. Moore,             Section B: Beam Interactions with Materials and Atoms 266,
+     P. Pirinen, J. Romero, M. Stryjczyk, V. Virtanen, and A. Zad-           4527 (2008), proceedings of the XVth International Conference
+     vornaya, Phys. Rev. C 108, 045502 (2023).                               on Electromagnetic Isotope Separators and Techniques Related
+[31] A. Valverde, F. Kondev, B. Liu, D. Ray, M. Brodeur, D. Bur-             to their Applications.
+     dette, N. Callahan, A. Cannon, J. Clark, D. Hoff, R. Orford,
+                                                                                                                                        11
+
+[44] D. A. Nesterenko, T. Eronen, Z. Ge, A. Kankainen, and            [52] R. T. Birge, Physical Review 40, 207 (1932).
+     M. Vilen, Eur. Phys. J. A 57, 302 (2021).                        [53] W. Huang, M. Wang, F. Kondev, G. Audi, and S. Naimi, Chi-
+[45] D. A. Nesterenko, T. Eronen, A. Kankainen, L. Canete, A. Joki-        nese Physics C 45, 030002 (2021).
+     nen, I. D. Moore, H. Penttilä, S. Rinta-Antila, A. de Roubin,    [54] F. Salvat and J. M. Fernández-Varea, Computer Physics Com-
+     and M. Vilen, European Physical Journal A 54, 0 (2018).               munications 240, 165 (2019).
+[46] S. Eliseev, K. Blaum, M. Block, A. Dörr, C. Droese, T. Ero-      [55] B. Brown and W. Rae, Nuclear Data Sheets 120, 115 (2014).
+     nen, M. Goncharov, M. Höcker, J. Ketter, E. M. Ramirez,          [56] X. Mougeot, Applied Radiation and Isotopes 134, 225 (2018).
+     D. A. Nesterenko, Y. N. Novikov, and L. Schweikhard, Ap-         [57] V. A. Sevestrean, O. Niţescu, S. Ghinescu, and S. Stoica, Phys.
+     plied Physics B: Lasers and Optics 114, 107 (2014).                   Rev. A 108, 012810 (2023).
+[47] S. Eliseev, K. Blaum, M. Block, C. Droese, M. Goncharov,         [58] J. CAMPBELL and T. PAPP, Atomic Data and Nuclear Data
+     E. Minaya Ramirez, D. A. Nesterenko, Y. N. Novikov, and               Tables 77, 1 (2001).
+     L. Schweikhard, Physical Review Letters 110, 82501 (2013).       [59] W. Bambynek, H. Behrens, M. H. Chen, B. Crasemann, M. L.
+[48] A. Kramida, Yu. Ralchenko, J. Reader, and and NIST ASD                Fitzpatrick, K. W. D. Ledingham, H. Genz, M. Mutterer, and
+     Team, NIST Atomic Spectra Database (ver. 5.8), [Online].              R. L. Intemann, Rev. Mod. Phys. 49, 77 (1977).
+     Available: https://physics.nist.gov/asd [2021,                   [60] Koning, Arjan, Hilaire, Stephane, and Goriely, Stephane, Eur.
+     January 19]. National Institute of Standards and Technology,          Phys. J. A 59, 131 (2023).
+     Gaithersburg, MD. (2020).                                        [61] C. Schweiger, M. Braß, V. Debierre, M. Door, H. Dorrer,
+[49] “X-ray data booklet,” Available at https://xdb.lbl.gov                C. E. Düllmann, C. Enss, P. Filianin, L. Gastaldo, Z. Harman,
+     (2021/05/01) (2021).                                                  M. W. Haverkort, J. Herkenhoff, P. Indelicato, C. H. Keitel,
+[50] A. Kellerbauer, K. Blaum, G. Bollen, F. Herfurth, H. J.               K. Kromer, D. Lange, Y. N. Novikov, D. Renisch, A. Rischka,
+     Kluge, M. Kuckein, E. Sauvan, C. Scheidenberger, and                  R. X. Schüssler, S. Eliseev, and K. Blaum, Nature Physics 20,
+     L. Schweikhard, European Physical Journal D 22, 53 (2003).            921 (2024).
+[51] C. Roux, K. Blaum, M. Block, C. Droese, S. Eliseev, M. Gon-      [62] L. Gastaldo, Journal of Low Temperature Physics 209, 804
+     charov, F. Herfurth, E. M. Ramirez, D. A. Nesterenko, Y. N.           (2022).
+     Novikov, and L. Schweikhard, The European Physical Journal
+     D 67, 1 (2013).
+

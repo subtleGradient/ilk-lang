@@ -1,0 +1,62 @@
+# Hand-curated non-mass values.  arxiv | nuclide | property | line | value as printed | unc override | unit | flags | note
+# Charge radii are absolute rms charge radii R_ch (fm) as tabulated by the paper (they depend on the
+# paper's reference radius; see note). When a paper prints stat and syst parts separately we give
+# the quadrature sum as `unc override` and say so in flags.
+@ 2106.10378 | BECOLA (NSCL/MSU) | collinear laser spectroscopy | 54Ni
+2106.10378 | 54Ni | charge_radius | 20 | 3.737 | | fm | |
+@ 2210.01924 | BECOLA (NSCL/MSU) + COLLAPS (ISOLDE) | collinear laser spectroscopy | 54-56Ni
+2210.01924 | 54Ni | charge_radius | 173 | 3.7366 | 0.0034 | fm | unc_combined=stat13+sys31 | reference Rc(60Ni)
+2210.01924 | 55Ni | charge_radius | 175 | 3.7252 | 0.0038 | fm | unc_combined=stat32+sys21 |
+2210.01924 | 56Ni | charge_radius | 177 | 3.7226 | 0.0027 | fm | unc_combined=stat03+sys27 |
+@ 2112.03382 | COLLAPS (ISOLDE) + BECOLA | collinear laser spectroscopy | 58-70Ni
+2112.03382 | 59Ni | charge_radius | 245 | 3.782 | | fm | | Rc(60Ni)=3.806(2) fm reference
+2112.03382 | 61Ni | charge_radius | 247 | 3.817 | | fm | |
+2112.03382 | 62Ni | charge_radius | 248 | 3.835 | | fm | |
+2112.03382 | 63Ni | charge_radius | 249 | 3.842 | | fm | |
+2112.03382 | 64Ni | charge_radius | 250 | 3.854 | | fm | |
+2112.03382 | 65Ni | charge_radius | 251 | 3.856 | | fm | |
+2112.03382 | 66Ni | charge_radius | 252 | 3.870 | | fm | |
+2112.03382 | 67Ni | charge_radius | 253 | 3.873 | | fm | |
+2112.03382 | 68Ni | charge_radius | 254 | 3.886 | | fm | |
+2112.03382 | 70Ni | charge_radius | 255 | 3.910 | | fm | |
+@ 2309.02037 | BECOLA (NSCL/MSU) | collinear laser spectroscopy | Si
+2309.02037 | 32Si | charge_radius | 181 | 3.153 | | fm | |
+@ 2309.02839 | BECOLA (NSCL/MSU) | collinear laser spectroscopy | Sc N=20 kink
+2309.02839 | 40Sc | charge_radius | 151 | 3.514 | 0.0252 | fm | unc_combined=stat3+sys25 |
+2309.02839 | 41Sc | charge_radius | 152 | 3.503 | 0.0202 | fm | unc_combined=stat1+sys20 |
+@ 2504.12001 | COLLAPS (ISOLDE) / IGISOL | collinear laser spectroscopy | neutron-rich Sc
+2504.12001 | 47Sc | charge_radius | 186 | 3.526 | 0.018 | fm | unc_combined=stat1+sys18 |
+2504.12001 | 48Sc | charge_radius | 187 | 3.512 | 0.027 | fm | unc_combined=stat1+sys27 |
+2504.12001 | 49Sc | charge_radius | 188 | 3.505 | 0.035 | fm | unc_combined=stat1+sys35 |
+@ 2404.06046 | COLLAPS (ISOLDE) | collinear laser spectroscopy | Ge N=40
+2404.06046 | 68Ge | charge_radius | 142 | 4.036 | 0.0085 | fm | unc_combined=stat3+sys8 |
+2404.06046 | 69Ge | charge_radius | 143 | 4.029 | 0.0082 | fm | unc_combined=stat2+sys8 |
+2404.06046 | 71Ge | charge_radius | 149 | 4.032 | 0.0054 | fm | unc_combined=stat2+sys5 |
+@ 2504.17060 | CRIS (ISOLDE) | collinear resonance ionization spectroscopy | Sn 104-134
+2504.17060 | 104Sn | charge_radius | 176 | 4.512 | | fm | | reference Rc(124Sn)=4.675(1) fm
+2504.17060 | 105Sn | charge_radius | 177 | 4.522 | | fm | |
+2504.17060 | 106Sn | charge_radius | 178 | 4.539 | | fm | |
+2504.17060 | 107Sn | charge_radius | 179 | 4.547 | | fm | |
+2504.17060 | 133Sn | charge_radius | 218 | 4.718 | | fm | |
+2504.17060 | 134Sn | charge_radius | 219 | 4.731 | | fm | |
+@ 2605.09139 | collinear laser spectroscopy (FRIB/BECOLA) | collinear laser spectroscopy | Al proton drip line
+2605.09139 | 25Al | charge_radius | 258 | 3.060 | | fm | | total unc; reference Rch(27Al)=3.0614(29) fm
+2605.09139 | 24Al | charge_radius | 260 | 3.063 | | fm | |
+2605.09139 | 23Al | charge_radius | 264 | 3.083 | | fm | |
+2605.09139 | 22Al | charge_radius | 266 | 3.081 | | fm | |
+@ 2503.07841 | IGISOL collinear laser spectroscopy (Jyväskylä) | collinear laser spectroscopy | neutron-rich Ru
+2503.07841 | 106Ru | charge_radius | 162 | 4.5353 | | fm | | reference <rc2>^1/2(102Ru)=4.481(2) fm
+2503.07841 | 107Ru | charge_radius | 164 | 4.5438 | | fm | |
+2503.07841 | 108Ru | charge_radius | 166 | 4.5569 | | fm | |
+2503.07841 | 109Ru | charge_radius | 168 | 4.5662 | | fm | |
+2503.07841 | 110Ru | charge_radius | 169 | 4.5731 | | fm | |
+2503.07841 | 111Ru | charge_radius | 170 | 4.5803 | | fm | |
+2503.07841 | 112Ru | charge_radius | 171 | 4.5884 | | fm | |
+2503.07841 | 114Ru | charge_radius | 174 | 4.6011 | | fm | |
+@ 2605.08413 | muonic X-ray spectroscopy (PSI) | muonic atom X-ray spectroscopy | stable Cl
+2605.08413 | 35Cl | charge_radius | 54 | 3.3333 | | fm | |
+2605.08413 | 37Cl | charge_radius | 54 | 3.3444 | | fm | |
+@ 2608.17052 | laser spectroscopy (14C) | optical isotope shift | 14C
+2608.17052 | 14C | charge_radius | 210 | 2.4885 | | fm | | relative to Rc(12C)=2.4829(19) fm from muonic spectroscopy
+@ 2210.10674 | JYFLTRAP (IGISOL, Jyväskylä) | Penning trap (decay in trap) | 112Rh half-life
+2210.10674 | 112Rh | half_life | 301 | 2.22 | | s | | half-life determined in this work (table footnote a)

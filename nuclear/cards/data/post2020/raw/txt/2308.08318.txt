@@ -1,0 +1,315 @@
+                                           Precision mass measurement of 173 Hf for nuclear structure of 173 Lu and the γ process
+
+                                              A. Jariesa,∗, M. Stryjczyka,∗, A. Kankainena,∗, T. Eronena , Z. Gea,b , M. Hukkanena,c , I.D. Moorea , M. Mougeota ,
+                                                                             A. Raggioa , W. Rattanasakuldiloka , J. Ruotsalainena
+                                            a University of Jyvaskyla, Department of Physics, Accelerator laboratory, P.O. Box 35(YFL) FI-40014 University of Jyvaskyla, Finland
+                                                                       b GSI Helmholtzzentrum für Schwerionenforschung, 64291 Darmstadt, Germany
+                                                              c Université de Bordeaux, CNRS/IN2P3, LP2I Bordeaux, UMR 5797, F-33170 Gradignan, France
+
+
+
+
+                                           Abstract
+                                           We report on the precise mass measurement of the 173 Hf isotope performed at the Ion Guide Isotope Separa-
+
+
+
+
+arXiv:2308.08318v2 [nucl-ex] 24 Dec 2023
+                                           tor On-Line facility using the JYFLTRAP double Penning trap mass spectrometer. The new mass-excess value,
+                                           ME = −55390.8(30) keV, is in agreement with the literature while being nine times more precise. The newly deter-
+                                           mined 173 Hf electron-capture Q value, QEC = 1490.2(34) keV, allows us to firmly reject the population of an excited
+                                           state at 1578 keV in 173 Lu and 11 transitions tentatively assigned to the decay of 173 Hf. Our refined mass value of
+                                           173
+                                               Hf reduces mass-related uncertainties in the reaction rate of 174 Hf(γ, n)173 Hf. Thus, the rate for the main photo-
+                                           disintegration destruction channel of the p nuclide 174 Hf in the relevant temperature region for the γ process is better
+                                           constrained.
+                                           Keywords: Binding energies and masses, Mass spectrometers, Penning trap
+
+
+                                           1. Introduction                                                      1469(28) keV [8] rendered the decay spectroscopy results
+                                                                                        173                     incompatible. In addition to the high-energy transitions,
+                                              The radioactive neutron-deficient         72 Hf101isotope
+                                                                                                                a 1578-keV excited state in 173 Lu proposed in the work by
+                                           (T1/2 = 23.6(1) h [1]) was identified for the first time in
+                                                                                                                Funk et al. [4], was also found to be inconsistent with the
+                                           1951 [2]. Since then, its decay to 173 Lu was studied in sev-
+                                                                                                                new QEC value. An independent evaluation of the 173 Hf
+                                           eral experiments, see Ref. [3] and references therein. The
+                                                                                                                mass and, consequently, of the QEC value would enable a
+                                           current knowledge of the 173 Hf decay is based primarily
+                                                                                                                resolution of the aforementioned issues. Such a measure-
+                                           on the two most recent studies, reported by Funk et al.
+                                                                                                                ment would allow us to unambiguously establish whether
+                                           [4] and by Brenner et al. [5]. In both of these works the
+                                                                                                                the high-energy transitions were correctly assigned and
+                                           radioactive isotope of interest was produced by irradiat-
+                                                                                                                verify the presence of the 1587-keV state.
+                                           ing enriched Yb targets (172,173 Yb in Ref. [4] and 172 Yb
+                                           in Ref. [5]) with an α beam. The isotope of interest was                In addition to the nuclear spectroscopy interest, the
+                                           extracted by means of chemical separation and the γ-ray              mass of 173 Hf is also of relevance for the astrophysical p
+                                           radiation following the decay was measured using Ge(Li)              process, also known as the γ process [9, 10]. The pro-
+                                           detectors. In addition, in Ref. [4] the conversion electrons         cess proceeds mainly via photodisintegration reactions and
+                                           were detected using a Si(Li) detector.                               takes place in thermonuclear and core-collapse supernovae,
+                                              At the time of 173 Hf decay studies publication [4, 5],           when the shock wave passes through the O-Ne layer at
+                                           the electron-capture Q value (QEC ) estimated from the               typical temperatures of around 1.5-4 GK. The γ process
+                                           systematics was 1600 keV [6]. Nonetheless, several γ-ray             produces altogether 35 stable isotopes. The production
+                                           and conversion-electron transitions with an energy above             of heavier p-process isotopes, such as the long-lived ra-
+                                           1.6 MeV were tentatively assigned to its decay [4, 5]. To            dionuclide 174 Hf (T1/2 = 2.0(4) × 1015 y [1]), is very sen-
+                                           resolve this disagreement Funk et al. assumed that the               sitive to temperature [11]. This is due to the competi-
+                                           QEC value is 1900 keV [4]. On the other hand, Brenner et             tion between two highly temperature-dependent reactions,
+                                           al. indicated that they assigned weak high-energy γ rays             namely, (γ, α) and (γ, n). As the level densities are high for
+                                           to the decay of 173 Hf when these transitions could not be           such heavy isotopes, the reaction rates are typically calcu-
+                                           associated with known impurities [5].                                lated using the statistical Hauser-Feshbach (HF) approach
+                                              A mass measurement of 173 Hf performed at the GSI                 [12]. Precise knowledge of the corresponding ground-state
+                                           storage ring [7] and the resulting decrease of QEC to                properties of the target nucleus and residual nuclei, such
+                                                                                                                as masses, is needed for the HF calculations [10].
+                                             ∗ Corresponding authors
+
+                                               Email addresses: arthur.a.jaries@jyu.fi (A. Jaries),
+                                                                                                                   In this work, we constrain the mass-related uncertain-
+                                           marek.m.stryjczyk@jyu.fi (M. Stryjczyk), anu.kankainen@jyu.fi        ties related to the 174 Hf(γ, n)173 Hf reaction via a high-
+                                           (A. Kankainen)                                                       precision mass measurement of 173 Hf at the JYFLTRAP
+                                           Preprint submitted to The European Physical Journal A                                                               December 27, 2023
+double Penning trap. The results are discussed in the con-                                                                         5
+text of the nuclear structure and the astrophysical γ pro-                       Cyclotron
+cess.                                                                       20   Motion
+                                                                                                         173
+                                                                                                               Lu +                4
+
+
+
+
+                                                                                                                                   Number of detected ions
+2. Experimental method and results                                          10
+                                                                                                                                   3
+                                                                   y (mm)    0
+   The experiment was performed at the Ion Guide Isotope
+Separator On-Line (IGISOL) facility [13, 14] at the Uni-
+versity of Jyväskylä, Finland. Both the 173 Hf isotope of
+                                                                                   173
+                                                                                         Yb+                                       2
+interest and the 173 Yb reference-mass isotope, were pro-
+duced in a fusion-evaporation reaction of a 50-MeV α
+                                                                            10                                        173
+                                                                                                                            Hf +
+beam, delivered by the K130 cyclotron with an average                                                                              1
+current of 1.1 pµA, and a 1.75 mg/cm2 -thick nat Yb tar-
+get mounted within the light-ion ion guide. The reaction
+                                                                            20
+products were stopped in a helium-filled gas cell operating
+                                                                                  20           10      0 10                 20     0
+at about 250 mbar. The ions were subsequently extracted
+with gas flow and guided to the high-vacuum region of the
+                                                                                                    x (mm)
+mass separator using a sextupole ion guide [15], acceler-
+ated by a 30-kV potential and mass-separated by a 55◦
+dipole magnet. The continuous beam was injected into               Figure 1: Projection of the cyclotron motion of 173 Hf+ and the iso-
+                                                                   baric contaminants of 173 Lu+ and 173 Yb+ ions onto the position-
+the radio-frequency quadrupole cooler-buncher [16] where           sensitive detector obtained with the PI-ICR technique using a phase
+it was cooled and bunched. From there the radioactive              accumulation time tacc = 584 ms. The total number of ions is 764
+ion beam was finally delivered to the JYFLTRAP double              and the number of ions per bunch has not been limited for this figure.
+Penning trap [17].
+   In JYFLTRAP, the singly-charged A = 173 ions were
+                                                                   Table 1: A comparison of the energy difference between 173 Hf and
+first cooled, purified to contain only 173 Yb, 173 Lu and          173 Yb (∆E), the mass excess of 173 Hf (ME(173 Hf)) and its electron-
+173
+    Hf, and centered using a mass-selective buffer gas             capture Q value (QEC (173 Hf)) between this work and AME20 [8].
+cooling technique [18] in the first trap. After that,              The cyclotron frequency ratio r = νc,ref /νc determined in this work
+                                                                   using the PI-ICR technique is also reported.
+the ions were sent to the second (measurement) trap
+where their charge-over-mass-dependent (q/m) cyclotron               Quantity                   AME20             This work
+frequency νc = qB/(2πm) in a magnetic field B was mea-               r = νc,ref /νc                               1.000 013 411(19)
+sured by using a phase-imaging ion cyclotron resonance               ∆E (keV)                   2139(28)          2160.4(30)
+(PI-ICR) technique [19–22].                                          ME(173 Hf) (keV)           −55 412(28)       −55 390.8(30)
+   Using the PI-ICR technique, the cyclotron frequency νc            QEC (173 Hf) (keV)         1469(28)          1490.2(34)
+of an ion is obtained from the phase differences between its
+radial in-trap motions during a phase accumulation time
+tacc (see Fig. 1). In the present case, tacc value was set         speed of light in vacuum. The contribution from elec-
+to 584 ms to avoid an overlap between the projections of           tron binding energies are on the order of a few eV and
+173
+    Hf (ion of interest), 173 Lu (isobaric contaminant) and        have thus been neglected. To reduce any systematic un-
+173
+    Yb (reference mass). The final mass value for 173 Hf is        certainty due to ion-ion interactions, the count rate was
+obtained by measuring a cyclotron frequency ratio between          limited to one detected ion per bunch. The systematic un-
+173
+    Hf and 173 Yb. For the 173 Yb reference, the mass excess       certainties due to the magnetron phase advancement, the
+reported in the Atomic Mass Evaluation 2020 (AME20),               angle error and the temporal magnetic field fluctuation
+MElit. = −57551.234(11) keV [8] and based on the Pen-              δB/B = 2.01(25) × 10−12 min−1 × δt with δt being the
+ning trap measurement [23] was used. The measurements              time between the measurements were taken into account
+of the ion of interest and the reference ion were alternated       [22]. However, their effect (δr/r ∼ 6 × 10−9 , ∼ 2 × 10−9
+every ∼5 minutes to account for the temporal magnetic              and ∼ 2 × 10−11 , respectively) is much smaller compared
+field fluctuations.                                                to the statistical uncertainty (δr/r ∼ 2 × 10−8 ).
+   The energy difference between 173 Yb and 173 Hf isotopes,          The experimental results are summarized in Table 1.
+∆E, was calculated using the cyclotron frequency ratio             The calculated ∆E value and the deduced mass excess
+r = νc,ref. /νc of singly-charged ions of both species:            of 173 Hf (ME(173 Hf) = ME(173 Yb) + ∆E) are in agree-
+                                                                   ment with the literature (ME − MElit. = 21(28) keV),
+               ∆E = (r − 1)[mref − me ]c2 ,             (1)        however, our result is nine times more precise. To
+                                                                   obtain QEC (173 Hf) = ME(173 Hf) − ME(173 Lu), the
+with me and mref being the masses of a free electron and           MElit. (173 Lu) = −56881.0(16) keV was taken from
+the atomic mass of 173 Yb, respectively, and c being the           AME20 [8] and it leads to QEC (173 Hf) = 1490.2(34) keV.
+                                                               2
+The updated value agrees with the literature
+(1469(28) keV [8]), however, it is eight times more
+precise.
+   The agreement between the mass measurements re-
+ported in Ref. [7] and this work allows us to unambigu-
+ously reject the hypothesis of the 1578-keV state being
+populated in the β decay of 173 Hf. We can also remove
+seven transitions (1505, 1551.0, 1557.7, 1749, 1778.4, 1836
+and 1897 keV) assigned to the decay of 173 Hf in Ref. [4]
+and four transitions (1512.5, 2043.0, 2127.7 and 2613.1
+keV) from Ref. [5]. We note that there are two transitions
+at 1485.1 keV [4] and at 1488.9 keV [5] which are within
+2σ of the updated QEC value, therefore, they cannot be
+unambiguously removed or kept in the 173 Hf decay scheme.
+   There are several possible explanations why the afore-
+mentioned transitions were incorrectly assigned to the de-
+cay of 173 Hf. All of them have a very low absolute intensity        Figure 2: Astrophysical reaction rate ratio using the mass of 173 Hf
+                                                                     determined in this work (JYFLTRAP) and the AME20 mass values
+(Iγ < 10−3 ) which hindered the γ − γ coincidence analy-             for the 174 Hf(γ, n)173 Hf reaction as a function of temperature. The
+sis. The radioactive samples were prepared using chemical            (γ, n) is the main photodisintegration destruction channel of 174 Hf
+separation methods which are known to have a limited                 down to temperatures of 2 GK.
+reliability. As a result, transitions originating from differ-
+ent species could also be observed. In addition, the low
+                                                                     rate uncertainties for the main destruction channel of the
+QEC value prevented the β − γ coincidence analysis as the
+                                                                     p nuclide 174 Hf were significantly reduced in this work, e.g.
+vast majority of the decays underwent the electron capture
+                                                                     from ≈14% to ≈2.4% at 2.0 GK.
+channel [3]. This could result in an accidental assignment
+of the background transitions to the decay scheme.
+   The more precise mass value of 173 Hf is also relevant for        3. Conclusions
+constraining the calculated photodisintegration reaction
+rate on the p nuclide 174 Hf. Although the natural abun-                The mass of 173 Hf was measured with high precision us-
+dance of the radionuclide 174 Hf is rather low, 0.16(1)%,            ing the PI-ICR method at the JYFLTRAP double Penning
+it has been shown that it can be used as a tracer to ex-             trap. The result is in agreement with the literature data,
+plore the distribution of supernova material in the early            however, it is nine times more precise. The updated QEC
+solar system [24]. Constraining the photodisintegration              value of 173 Hf allowed us to exclude one excited state and
+reaction rates of 174 Hf has an impact not only on the               11 transitions in the daughter nucleus 173 Lu, previously
+174
+    Hf abundance but also on the lighter p nuclide abun-             assigned to the decay 173 Hf. The high-precision mass mea-
+dances as the process eventually proceeds to lighter ele-            surement also constrained the calculated (γ, n) photodis-
+ments via (γ, p) and (γ, α) reactions. Here we constrain the         integration rate on the p nucleus 174 Hf.
+174
+    Hf(γ, n)173 Hf reaction rate with the new, more precise
+mass value of 173 Hf (see Fig. 2). The astrophysical reaction
+rates were calculated with the TALYS-1.96 code [25], using           Acknowledgments
+the default phenomenological level density model based on
+the Fermi gas model and the local optical model potential               This project has received funding from the European
+parametrization [25]. The masses of 173 Hf and 174 Hf were           Union’s Horizon 2020 research and innovation programme
+adopted from this work (JYFLTRAP) and AME20 [8] and                  under grant agreements No. 771036 (ERC CoG MAIDEN)
+varied up or down by 1σ to obtain the maximum and min-               and No. 861198–LISA–H2020-MSCA-ITN-2019 and from
+imum Q values for the reaction of interest.                          the Academy of Finland projects No. 295207, 306980,
+   The updated Q value for the 174 Hf(γ, n)173 Hf reaction           327629, 354589 and 354968. J.R. acknowledges financial
+resulted in a reaction rate decrease by up to 13% for the            support from the Vilho, Yrjö and Kalle Väisälä Founda-
+relevant temperature region compared to the rate calcu-              tion.
+lated with the AME20 masses, see Fig. 2. The (γ, n)
+reaction is the main photodisintegration destruction chan-
+nel of 174 Hf for temperatures down to 2 GK below which              References
+the (γ, α) starts to dominate. The total photodisintegra-
+tion reaction rate, however, decreases significantly at those         [1] F. Kondev, M. Wang, W. Huang, S. Naimi, G. Audi, The
+                                                                          NUBASE2020 evaluation of nuclear physics properties, Chi-
+lower temperatures. Although there are also many other                    nese Physics C 45 (3) (2021) 030001. doi:10.1088/1674-1137/
+uncertainties related to the reaction rates and the p-nuclide             abddae.
+abundances (see e.g. [26, 27]), the mass-related reaction                 URL https://dx.doi.org/10.1088/1674-1137/abddae
+
+                                                                 3
+ [2] G. Wilkinson, H. G. Hicks, Radioactive Isotopes of Lutetium                  J. Uusitalo, M. Vilén, V. Virtanen, Radioactive ion beam ma-
+     and Hafnium, Phys. Rev. 81 (1951) 540–543. doi:10.1103/                      nipulation at the IGISOL-4 facility, EPJ Web Conf. 239 (2020)
+     PhysRev.81.540.                                                              17002. doi:10.1051/epjconf/202023917002.
+     URL https://link.aps.org/doi/10.1103/PhysRev.81.540                          URL https://doi.org/10.1051/epjconf/202023917002
+ [3] V. Shirley, Nuclear Data Sheets for A = 173, Nuclear Data               [15] P. Karvonen, I. Moore, T. Sonoda, T. Kessler, H. Penttilä,
+     Sheets 75 (2) (1995) 377–488. doi:10.1006/ndsh.1995.1026.                    K. Peräjärvi, P. Ronkanen, J. Äystö, A sextupole ion beam
+     URL https://www.sciencedirect.com/science/article/pii/                       guide to improve the efficiency and beam quality at IGISOL,
+     S0090375285710265                                                            Nuclear Instruments and Methods in Physics Research Section
+ [4] E. G. Funk, D. R. Zolnowski, M. C. Madden, R. A. Belt, J. W.                 B: Beam Interactions with Materials and Atoms 266 (21) (2008)
+     Mihelich, Decay of 173 Hf and measurement of the half-life of the            4794–4807. doi:10.1016/j.nimb.2008.07.022.
+     128.3-keV state in 173 Lu, Phys. Rev. C 10 (1974) 2015–2033.                 URL https://www.sciencedirect.com/science/article/pii/
+     doi:10.1103/PhysRevC.10.2015.                                                S0168583X08009191
+     URL https://link.aps.org/doi/10.1103/PhysRevC.10.2015                   [16] A. Nieminen, J. Huikari, A. Jokinen, J. Äystö, P. Campbell,
+ [5] D. S. Brenner, R. Kishore, R. A. Meyer, Single-particle states               E. Cochrane, Beam cooler for low-energy radioactive ions, Nu-
+     of 173 Lu observed in decay of 173 Hf, Phys. Rev. C 11 (1975)                clear Instruments and Methods in Physics Research Section A:
+     1712–1718. doi:10.1103/PhysRevC.11.1712.                                     Accelerators, Spectrometers, Detectors and Associated Equip-
+     URL https://link.aps.org/doi/10.1103/PhysRevC.11.1712                        ment 469 (2) (2001) 244–253. doi:10.1016/S0168-9002(00)
+ [6] A. Wapstra, N. Gove, Part i. atomic mass table, Atomic Data                  00750-6.
+     and Nuclear Data Tables 9 (4) (1971) 267–301. doi:10.1016/                   URL https://www.sciencedirect.com/science/article/pii/
+     S0092-640X(09)80001-6.                                                       S0168900200007506
+     URL https://www.sciencedirect.com/science/article/pii/                  [17] T. Eronen, V. S. Kolhinen, V. V. Elomaa, D. Gorelov, U. Hager,
+     S0092640X09800016                                                            J. Hakala, A. Jokinen, A. Kankainen, P. Karvonen, S. Kopecky,
+ [7] Y. Litvinov, H. Geissel, T. Radon, F. Attallah, G. Audi,                     I. D. Moore, H. Penttilä, S. Rahaman, S. Rinta-Antila, J. Ris-
+     K. Beckert, F. Bosch, M. Falch, B. Franzke, M. Haus-                         sanen, A. Saastamoinen, J. Szerypo, C. Weber, J. Äystö,
+     mann, M. Hellström, T. Kerscher, O. Klepper, H.-J. Kluge,                   JYFLTRAP: a Penning trap for precision mass spectroscopy
+     C. Kozhuharov, K. Löbner, G. Münzenberg, F. Nolden,                        and isobaric purification, The European Physical Journal A
+     Y. Novikov, W. Quint, Z. Patyk, H. Reich, C. Scheidenberger,                 48 (4) (2012) 46. doi:10.1140/epja/i2012-12046-1.
+     B. Schlitt, M. Steck, K. Sümmerer, L. Vermeeren, M. Winkler,                URL https://doi.org/10.1140/epja/i2012-12046-1
+     T. Winkler, H. Wollnik, Mass measurement of cooled neutron-             [18] G. Savard, S. Becker, G. Bollen, H.-J. Kluge, R. Moore, T. Otto,
+     deficient bismuth projectile fragments with time-resolved Schot-             L. Schweikhard, H. Stolzenberg, U. Wiess, A new cooling tech-
+     tky mass spectrometry at the FRS-ESR facility, Nuclear Physics               nique for heavy ions in a Penning trap, Physics Letters A 158 (5)
+     A 756 (1) (2005) 3–38. doi:10.1016/j.nuclphysa.2005.03.                      (1991) 247–252. doi:10.1016/0375-9601(91)91008-2.
+     015.                                                                         URL https://www.sciencedirect.com/science/article/pii/
+     URL https://www.sciencedirect.com/science/article/pii/                       0375960191910082
+     S037594740500357X                                                       [19] S. Eliseev, K. Blaum, M. Block, C. Droese, M. Goncharov,
+ [8] M. Wang, W. Huang, F. Kondev, G. Audi, S. Naimi, The                         E. Minaya Ramirez, D. A. Nesterenko, Y. N. Novikov,
+     AME 2020 atomic mass evaluation (II). Tables, graphs and                     L. Schweikhard, Phase-Imaging Ion-Cyclotron-Resonance Mea-
+     references, Chinese Physics C 45 (3) (2021) 030003. doi:                     surements for Short-Lived Nuclides, Phys. Rev. Lett. 110 (2013)
+     10.1088/1674-1137/abddaf.                                                    082501. doi:10.1103/PhysRevLett.110.082501.
+     URL https://dx.doi.org/10.1088/1674-1137/abddaf                              URL https://link.aps.org/doi/10.1103/PhysRevLett.110.
+ [9] S. E. Woosley, W. M. Howard, The p-processes in supernovae.,                 082501
+     The Astrophysical Journal Supplement Series 36 (1978) 285–              [20] S. Eliseev, K. Blaum, M. Block, A. Dörr, C. Droese, T. Ero-
+     304. doi:10.1086/190501.                                                     nen, M. Goncharov, M. Höcker, J. Ketter, E. M. Ramirez,
+[10] M. Arnould, S. Goriely, The p-process of stellar nucleosynthesis:            D. A. Nesterenko, Y. N. Novikov, L. Schweikhard, A phase-
+     astrophysics and nuclear physics status, Physics Reports 384 (1)             imaging technique for cyclotron-frequency measurements, Ap-
+     (2003) 1–84. doi:10.1016/S0370-1573(03)00242-4.                              plied Physics B 114 (1) (2014) 107–128.            doi:10.1007/
+     URL https://www.sciencedirect.com/science/article/pii/                       s00340-013-5621-0.
+     S0370157303002424                                                            URL https://doi.org/10.1007/s00340-013-5621-0
+[11] W. Rapp, J. Görres, M. Wiescher, H. Schatz, F. Käppeler,              [21] D. A. Nesterenko, T. Eronen, A. Kankainen, L. Canete, A. Joki-
+     Sensitivity of p-Process Nucleosynthesis to Nuclear Reaction                 nen, I. D. Moore, H. Penttilä, S. Rinta-Antila, A. de Roubin,
+     Rates in a 25 M⊙ Supernova Model, The Astrophysical Journal                  M. Vilen, Phase-Imaging Ion-Cyclotron-Resonance technique
+     653 (1) (2006) 474. doi:10.1086/508402.                                      at the JYFLTRAP double Penning trap mass spectrometer,
+     URL https://dx.doi.org/10.1086/508402                                        The European Physical Journal A 54 (9) (2018) 154. doi:
+[12] W. Hauser, H. Feshbach, The Inelastic Scattering of Neutrons,                10.1140/epja/i2018-12589-y.
+     Phys. Rev. 87 (1952) 366–373. doi:10.1103/PhysRev.87.366.                    URL https://doi.org/10.1140/epja/i2018-12589-y
+     URL https://link.aps.org/doi/10.1103/PhysRev.87.366                     [22] D. A. Nesterenko, T. Eronen, Z. Ge, A. Kankainen, M. Vilen,
+[13] I. Moore, T. Eronen, D. Gorelov, J. Hakala, A. Jokinen,                      Study of radial motion phase advance during motion excita-
+     A. Kankainen, V. Kolhinen, J. Koponen, H. Penttilä, I. Poh-                 tions in a Penning trap and accuracy of JYFLTRAP mass spec-
+     jalainen, M. Reponen, J. Rissanen, A. Saastamoinen, S. Rinta-                trometer, The European Physical Journal A 57 (11) (2021) 302.
+     Antila, V. Sonnenschein, J. Äystö, Towards commissioning the               doi:10.1140/epja/s10050-021-00608-3.
+     new IGISOL-4 facility, Nuclear Instruments and Methods in                    URL https://doi.org/10.1140/epja/s10050-021-00608-3
+     Physics Research Section B: Beam Interactions with Materials            [23] R. Rana, M. Höcker, E. G. Myers, Atomic masses of
+     and Atoms 317 (2013) 208–213, XVIth International Conference                 strontium and ytterbium, Phys. Rev. A 86 (2012) 050502.
+     on ElectroMagnetic Isotope Separators and Techniques Related                 doi:10.1103/PhysRevA.86.050502.
+     to their Applications, December 2–7, 2012 at Matsue, Japan.                  URL          https://link.aps.org/doi/10.1103/PhysRevA.86.
+     doi:10.1016/j.nimb.2013.06.036.                                              050502
+     URL https://www.sciencedirect.com/science/article/pii/                  [24] S. T. Peters, C. Münker, M. Pfeifer, B.-M. Elfers, P. Sprung,
+     S0168583X13007143                                                            Distribution of p-process 174 Hf in early solar system materials
+[14] H. Penttilä, O. Beliuskina, L. Canete, A. de Roubin, T. Eronen,             and the origin of nucleosynthetic Hf and W isotope anomalies
+     M. Hukkanen, A. Kankainen, I. Moore, D. Nesterenko, P. Pa-                   in Ca–Al rich inclusions, Earth and Planetary Science Letters
+     padakis, I. Pohjalainen, M. Reponen, S. Rinta-Antila, J. Sarén,             459 (2017) 70–79. doi:10.1016/j.epsl.2016.11.009.
+
+
+                                                                         4
+     URL https://www.sciencedirect.com/science/article/pii/
+     S0012821X16306434
+[25] A. Koning, S. Hilaire, S. Goriely, TALYS: modeling of nuclear
+     reactions, Eur. Phys. J. A 59 (6) (2023) 131. doi:10.1140/
+     epja/s10050-023-01034-3.
+     URL https://doi.org/10.1140/epja/s10050-023-01034-3
+[26] N. Nishimura, T. Rauscher, R. Hirschi, A. S. J. Murphy, G. Ces-
+     cutti, C. Travaglio, Uncertainties in the production of p nu-
+     clides in thermonuclear supernovae determined by Monte Carlo
+     variations, Monthly Notices of the Royal Astronomical Society
+     474 (3) (2017) 3133–3139. doi:10.1093/mnras/stx3033.
+     URL https://doi.org/10.1093/mnras/stx3033
+[27] T. Rauscher, N. Nishimura, R. Hirschi, G. Cescutti, A. S. J.
+     Murphy, A. Heger, Uncertainties in the production of p nuclei
+     in massive stars obtained from Monte Carlo variations, Monthly
+     Notices of the Royal Astronomical Society 463 (4) (2016) 4153–
+     4166. doi:10.1093/mnras/stw2266.
+     URL https://doi.org/10.1093/mnras/stw2266
+
+
+
+
+                                                                       5
+

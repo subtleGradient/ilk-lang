@@ -1,0 +1,623 @@
+Title:
+
+Mass measurements of 99-101In challenge ab initio nuclear theory of the nuclide 100Sn.
+
+Author list:
+
+        M. Mougeot,1,2 D. Atanasov,2 J. Karthein,1,2 R. N. Wolf,3 P. Ascher,4 K. Blaum,1
+       K. Chrysalidis,2 G. Hagen,5,6 J.D. Holt,7,8 W.J. Huang,1 G.R. Jansen,9, I. Kulikov,10
+  Yu. A. Litvinov,10 D. Lunney,11 V. Manea,2,11 T. Miyagi,7 T. Papenbrock,5,6 L. Schweikhard,12
+          A. Schwenk,13,14,1 T. Steinsberger,1 S.R. Stroberg,15 Z. H. Sun,5,6 A. Welker,2
+                        F. Wienholtz,2,12,13 S.G. Wilkins, 2 and K. Zuber 16
+Affiliations:
+               1 Max-Planck-Institut für Kernphysik, Saupfercheckweg 1, 69117 Heidelberg, Germany
+                                          2 CERN, 1211 Geneva, Switzerland
+ 3 ARC Centre of Excellence for Engineered Quantum Systems, School of Physics, The University of Sydney, NSW
+        2006, Australia4 Centre d'Etudes Nucléaires de Bordeaux Gradignan, UMR 5797 CNRS/IN2P3 - Université de
+                      Bordeaux, 19 Chemin du Solarium, CS 10120, F-33175 Gradignan Cedex, France
+        5 Department of Physics and Astronomy, University of Tennessee, Knoxville, Tennessee 37996, USA
+               6 Physics Division, Oak Ridge National Laboratory, Oak Ridge, Tennessee 37831, USA
+                        7 TRIUMF, 4004 Wesbrook Mall, Vancouver, BC V6T 2A3, Canada
+         8 Department of Physics, McGill University, 3600 Rue University, Montreal, QC H3A 2T8, Canada
+ 9 National Center for Computational Sciences, Oak Ridge National Laboratory, Oak Ridge, Tennessee 37831, USA
+              10 GSI Helmholtzzentrum für Schwerionenforschung GmbH, 64291 Darmstadt, Germany
+                       11 CNRS/IN2P3, IJCLab, Université Paris-Saclay, 91405 Orsay, France
+                      12 Institut für Physik, Universität Greifswald, 17487 Greifswald, Germany
+              13 Technische Universität Darmstadt, Department of Physics, 64289 Darmstadt, Germany
+14 ExtreMe Matter Institute EMMI, GSI Helmholtzzentrum für Schwerionenforschung GmbH, 64291 Darmstadt, Germany
+                    15 Physics Department, University of Washington, Seattle, WA 98195, USA
+                            16 Technische Universität Dresden, 01069 Dresden, Germany
+
+Abstract:
+The tin isotope 100Sn is of singular interest for nuclear structure due to its closed-shell proton
+and neutron conﬁgurations. It is also the heaviest nucleus comprising protons and neutrons in
+equal number — a feature that enhances the contribution of the short-range proton–neutron
+pairing interaction and strongly influences its decay via the weak interaction. Decay studies in
+the region of 100Sn have attempted to prove its doubly magic character1 but few have studied it
+from an ab initio theoretical perspective2,3 and none of these has addressed the odd-proton
+neighbours, which are inherently more difficult to describe but crucial for a complete test of
+nuclear forces. Here we present direct mass measurement of the exotic odd-proton nuclide 100In,
+the beta-decay daughter of 100Sn, and of 99In with one proton less than 100Sn. We use advanced
+mass spectrometry techniques to measure 99In, which is produced at a rate of only a few ions
+per second, and to resolve the ground and isomeric states in 101In. The experimental results are
+compared with ab initio many-body calculations. The 100-fold improvement in precision of the
+100
+    In mass value highlights a discrepancy in the atomic mass values of 100Sn deduced from recent
+beta-decay results4,5.
+
+The nuclear landscape is shaped by the underlying strong, weak, and electromagnetic forces. The
+most salient features are the pillars of enhanced differential binding energy associated with closed
+shell configurations, the most striking example of which is Z = 50 (tin), featuring the largest number
+of b-stable isotopes (10) of all elements. These nuclides lie between the closed neutron shells N =
+50 and 82, conferring particular importance to the nuclides 100Sn and 132Sn. The neutron-rich 132Sn
+                                                                                                         1
+can be synthesized in comfortable quantities6. This is not so for 100Sn, forming the limit of proton
+stability due to its extreme neutron deficiency, only just staving off the Coulomb repulsion of the 50
+protons. This rare combination of like closed shells causes 100Sn to have one of the strongest beta
+transitions and makes it the heaviest self-conjugate nucleus on the nuclear chart.
+
+Nuclei in the immediate vicinity of 100Sn offer important insight for understanding the single neutron
+and proton states in this region and constitute an excellent proxy for the study of 100Sn itself. However,
+experiments were so far only feasible with in-beam gamma-ray spectroscopy performed at fusion-
+evaporation and fragmentation facilities4,5,7–10. By direct determination of the nuclear binding energy,
+high-precision atomic mass measurements provide a crucial model-independent probe of the struc-
+tural evolution of exotic nuclei. Precision mass measurements are traditionally performed at Isotope
+Separation On Line (ISOL) facilities, however the production of medium-mass, neutron-deficient
+nuclides at such facilities is prohibitively difficult, explaining the lack of accurate mass values in the
+region. Measurements performed recently at the FRS-Ion Catcher at GSI11 and the CSRe storage-ring
+in Langzhou12 (both high-energy, heavy-ion fragmentation facilities) recently extended direct mass
+measurements to the 101In ground and isomeric states. However, the 100In mass value is still con-
+strained 63% indirectly through its beta-decay link to 100Cd13.
+
+Thus, the first experimental challenge overcome in this work was the production and separation of
+the successfully studied 99,100,101g,101mIn states. A detailed schematic of the necessary stages, from
+radioactive ion beam production to beam purification, preparation and measurement, is shown in
+Fig. 1. The exotic indium isotopes were produced at the ISOLDE on-line isotope separator located at
+CERN. A 1.4-GeV proton beam impinged on a thick lanthanum carbide target, producing a swath of
+neutron-deficient radioactive species of various chemical elements. After diffusion from the heated
+target, the indium atoms of interest were selectively ionized using a two-step resonance laser ioniza-
+tion scheme provided by the ISOLDE Resonant Ionization Laser Ion Source (RILIS)14. The ion beam
+was extracted from the source and accelerated to an energy of 40 keV. The mass number (A = Z+N)
+of interest was selected by using ISOLDE’s High-Resolution dipole mass Separator (HRS) and de-
+livered to the ISOLTRAP on-line mass spectrometer15.
+
+
+
+
+Figure 1 | High-precision mass measurements of neutron-deficient indium isotopes with ISOLTRAP at
+                                                                                                        2
+ISOLDE/CERN. Radioactive atoms were produced by nuclear reactions of 1.4 GeV protons impinging on a thick lan-
+thanum carbide target. Short-lived indium atoms diffusing from the target were selectively ionized using a two-step laser
+excitation scheme. The extracted ion beam was mass separated and injected into a radio-frequency ion trap, where it was
+bunched and cooled. The beam was then processed by a multi-reflection time-of-flight mass separator (MR-ToF MS) to
+separate the indium ions from the isobaric contaminants. When the precision Penning trap was used for the mass meas-
+urement, further cooling and purification of the beam was achieved using a helium buffer-gas-filled preparation Penning
+trap. In the case of 99In, for which the production yield was too low, the MR-ToF MS was used to perform the mass
+measurement. Reference alkali ions were provided by the ISOLTRAP offline ion source (see text for details).
+
+The ions were first accumulated in ISOLTRAP’s linear radio-frequency quadrupole cooler and
+buncher trap16. The extracted bunches were subsequently decelerated by a pulsed drift cavity to an
+energy of 3.2 keV before being purified by the multi-reflection time-of-flight mass separator (MR-
+ToF MS)17, where multiple passages between two electrostatic mirrors rapidly separate the short-
+lived indium ions from much more abundant molecules of approximately the same mass. For all
+investigated isotopes, surviving molecular ions 80-82Sr19F+ were predominant in the ISOLDE beam.
+After a typical trapping time of about 25 ms, a resolving power in excess of m/Dm=105 was achieved.
+This combination of speed and high resolving power enables the MR-ToF to perform precise mass
+measurements of very short-lived species (see Methods). Because of its low production yield of < 10
+ions s-1, 99In was measured with this latter method only (see typical MR-ToF MS spectrum in Fig. 2).
+
+The rate of 100In and 101In after the MR-ToF MS was sufficient to perform Penning-trap mass meas-
+urements. For 100In the conventional Time-of-Flight Ion-Cyclotron-Resonance (ToF-ICR) technique
+was used (see Methods). Even-N neutron-deficient indium isotopes are known to exhibit long lived
+isomeric states lying a few hundred keV above the corresponding ground state, owing to the close
+energy proximity between the pg9/2 and pp1/2 states and their large spin difference. As a result, the
+A = 101 indium beam delivered to ISOLTRAP was a mixture of such two states so that the novel
+phase-imaging ion-cyclotron-resonance technique (PI-ICR)18,19 had to be used to resolve them and
+ensure the accuracy of the ground-state mass value (see Methods for more details).
+
+Table 1 summarizes our experimental results and compares them to the literature. The ISOLTRAP
+mass values for the ground and isomeric states of 101In agree well with averages obtained from Refs.
+11,12
+      . The excitation energy is determined to be 668(11) keV, reducing the uncertainty by a factor of
+four. The ToF-ICR measurement of 101gIn is in excellent agreement with the value measured using
+PI-ICR. 100In is found to be 130 keV more bound while the mass uncertainty is improved by almost
+a factor of 90. The mass of 99In is measured for the first time.
+
+              Half-                                                                      ME (keV)           ME (keV)
+                         Method       Ref. nuclides           Ratio r or CToF
+             life (s)                                                                    this work          Literature
+  99                                  80
+    In        3.1(2)    MR-ToF MS       Sr19F+/85Rb+     CToF = 0.50076578(567)         -61429(77)       -61380#(300#)
+                                      81
+                        MR-ToF MS       Sr19F+/85Rb+     CToF = 0.50060677(139)         -64187(20)
+  100
+       In    5.83(17)                                                                                     -64310(180)
+                                            85
+                         ToF-ICR                 Rb+     rref,x= 1.1768824946(283)     -64178.2(22)
+                                            85
+                         ToF-ICR                 Rb+     rref,x= 1.1886042835(590)     -68545.4(47)
+ 101g
+        In   15.1(11)                                                                                      -68545(12)
+                                           82
+                          PI-ICR                Sr19F+   rref,x= 1.0000952633(432)     -68542.5(69)
+ 101m                                      82
+        In     10#        PI-ICR                Sr19F+   rref,x= 1.0001023696(659)     -67874.5(83)        -67907(36)
+
+Table 1 | Summary of the mass values obtained in this work. (columns 1-7) isotope, half-life20, measurement
+method (MR-ToF MS: multi-reflection time-of-flight mass spectrometer; ToF-ICR: time-of-flight ion-cyclotron reso-
+nance; or PI-ICR: phase-imaging ion-cyclotron resonance), reference (Ref.) nuclide used for the calibration, experimental
+frequency ratio r or ToF constant CToF, and the resulting mass excess [ME = M(atomic mass) – A(Atomic mass number)
+× u(atomic mass unit)]. For comparison, the results from the 2016 Atomic-Mass Evaluation (AME2016)21 are listed for
+99,100
+      In (# indicates extrapolated mass value). For 101g,mIn the values are the weighted average of two recent measurements
+performed at the FRS IonCatcher in GSI11 and at the CSRe in Lanzhou12. The atomic mass values of the reference nuclides
+
+                                                                                                                         3
+are m(85Rb) = 84911789.738(5) μu, m(81Sr19F) = 99921615 (3) μu, m(82Sr19F) = 100916803(6) μu (from AME2016). The
+mass of the 80Sr19F reference was also measured during this run with the ToF-ICR technique using 85Rb as reference
+yielding a frequency r = 1.1650090659(365), as a result the corresponding m(80Sr19F) = 98922914(3) μu was used.
+
+Since the 100Sn AME2016 mass excess value of -57280(300) keV21 is derived from that of 100In and
+the b-decay energy of Ref.4, our new 100In result improves the 100Sn mass excess to -57148(240) keV.
+However, combining our result with the more recently published b-decay Q-value from Ref.5 yields
+a 100Sn mass excess of -56488(160) keV. For both decay energies, the 100Sn mass is found to be more
+bound than previously inferred. In addition, the almost two standard deviations between the Q-values
+from Refs. 4,5 yield 100Sn mass values which differ by 650 keV. We examine the consequences below
+and resolve this inconsistency.
+
+Because the binding energy is a large quantity, finite differences are commonly used for assessing
+changes in nuclear structure from the mass surface. Shown in Fig. 2 (open grey symbols) is the two-
+neutron empirical shell-gap defined as D2n(Z,N0)=ME(Z,N0-2)-2ME(Z,N0)+ME(Z,N0+2), where
+ME(Z,N0) = Matomic(Z,N0) – (Z+N0) × u(atomic mass unit) is the mass excess of a nucleus with Z
+protons and a magic neutron number N0. It shows a local maximum at the crossing of a magic proton
+number, a phenomenon, known as “mutually enhanced magicity”22.
+
+          a)
+
+
+
+
+          b)
+
+
+
+           c)
+
+
+
+
+                                                                                                                4
+Figure 2 | Overview of the experimental results. a) A typical A = 99 MR-ToF MS spectrum obtained after 1000
+revolutions. The solid red lines represent the Gaussian fit PDF scaled to the histogram within the used fit range. The blue
+band indicates the restricted fit range used for the 82Sr19F peak analysis. b) Unbinned time-of-flight data used to perform
+the mass evaluation. The red vertical bars represent the uncertainty of the mean of the time-of-flight distributions at the
+±1-sigma confidence level. An overview of the experimental data can be found in the Methods section. c) Empirical two-
+neutron shell gap D2n(Z,N0) as a function of proton number Z for the neutron magic numbers N0 = 28,50 (open grey
+symbols). The solid grey symbols show the corresponding value of the quantity D2n(Z,N0+2). At Z = 50 the solid red point
+corresponds to the value of D2n(Z,N0+2) calculated using the new masses from this work and the b-decay energy from
+Hinke et al.4 while the open blue circle is using the value from Lubos et al.5. The inset shows a 2.5 magnification of the
+D2n(Z,N0+2) curve from Z = 44 to 50.
+
+Since the lack of mass data for the N=48 isotopes of In (Z = 49), Cd (Z = 48) and Ag (Z = 47) prevents
+deriving this quantity out to 100Sn we adapt an approach proposed in Ref. 23 using D2n(Z,N0+2), which
+is inversely correlated to D2n(Z,N0) (filled grey symbols in Fig. 2c). With this difference, a local min-
+imum is observed because the binding energy of the magic neutron number appears in D2n(Z,N0+2)
+with opposite sign. The case of N = 28 is shown in Fig. 2 for illustration. Our new data allows
+extending D2n(Z,N0+2) to Z = 49 (indium) and indicates a slight downward trend towards Z = 50 (see
+inset in Fig. 2) , as expected for a doubly magic 100Sn. Eliminating the contribution of the 100In ground-
+state mass uncertainty in the calculation of the 100Sn mass directly allows confronting the nuclear
+structure implications of the two Q-values from Refs.4,5 and a global picture now emerges for this
+region. As shown, the Q-value reported by Lubos et al.5 yields a 100Sn mass value which is at odds
+with the expected trend of D2n(Z,N0+2) to Z = 49 (open blue point in the bottom panel of Figure 2),
+whereas the value of Hinke et al.4 yields a 100Sn mass which agrees with the trend within experimental
+uncertainties and is in line with our observation for Z = 49. In other words, while the Q-value reported
+in Ref. 4 follows the expectation of a doubly-magic 100Sn, the more recent (and higher statistics) Q-
+value reported in Ref. 5 yields a 100Sn mass value which suggests quite the opposite. Such a conclu-
+sion is at odds with new ab initio many-body calculations as discussed below.
+
+In recent years, there has been great progress advancing ab initio calculations in medium-mass nuclei
+24,25
+      up to the tin isotopes2 based on modern nuclear forces derived from chiral effective field theory
+of the strong interaction, QCD. Most ab initio approaches are benchmarked on even-even nuclei,
+which are considerably simpler to compute, but this excludes from the benchmark effects that are
+only visible in odd nuclei. Among those are the single-particle states accessible to the unpaired nu-
+cleon and their interaction with the states of the even-even core, the blocking effect on pairing corre-
+lations and, in the case of odd-odd nuclei, the residual interaction between the unpaired proton and
+neutron. The latter two give rise to an odd-even-staggering (OES) of binding energies which can be
+quantified by a three-point estimator. Odd systems thus provide a complementary and stringent test-
+ing ground for novel theoretical approaches. Among ab initio approaches, the valence space formu-
+lation of the in-medium similarity renormalization (VS-IMSRG) group26 is able to access a broad
+range of closed and open-shell nuclei in the nuclear chart27. In addition, we will explore the novel
+shell-model coupled-cluster method (SMCC)28 for the first time in this region. Both the VS-IMSRG
+and coupled-cluster calculations provide access to a broad range of observables, such as first ab initio
+calculations of beta decays – up to 100Sn3. The VS-IMSRG was also recently shown to adequately
+describe both OES of nuclear masses and charge radii in neutron-rich odd-Z copper (Z=29) isotopes29.
+Here we present new VS-IMSRG and SMCC results that allow direct comparisons to the odd-Z nu-
+clides adjacent to the iconic 100Sn nucleus.
+
+We have performed cross-shell VS-IMSRG30 and SMCC calculations using the 1.8/2.0 (EM) two-
+nucleon (NN) and three-nucleon (3N) interactions of Ref. 31. This interaction is fit to the properties
+of nuclear systems with only A = 2, 3 and 4 nucleons (with 3N couplings adjusted to reproduce the
+triton binding energy and the 4He charge radius) and gives accurate results for ground-state energies
+of light and medium-mass nuclei27,32. To further explore the sensitivity to chiral EFT interactions, we
+
+
+                                                                                                                         5
+also consider the NN + 3N(lnl) interaction33 that has proven to constitute a valuable addition to ex-
+isting chiral Hamiltonians in medium mass nuclei34 but has yet to be tested in heavier systems. Fi-
+nally, we show the first results for the 100Sn region with the DNNLOGO(394) interaction35. Calcula-
+tions with the DNNLOGO(394) interaction and NN + 3N(lnl) were performed using the SMCC and
+VS-IMSRG methods, respectively. Technical details regarding these computations can be found in
+the Methods section.
+
+
+
+
+             a)
+
+
+
+
+             b)
+
+
+
+
+              c)
+
+
+
+
+Figure 3 | Comparison of experimental three-point estimators of the odd-even staggering with theoretical results.
+a) Three-point empirical formula of the neutron odd-even staggering in the indium (Z = 49) isotopic chain as a function
+of the neutron number. b) Three-point empirical formula of the neutron odd-even staggering in the tin (Z = 50) isotopic
+chain as a function of the neutron number. The solid black line represents the same quantity computed considering the
+extrapolated 103Sn mass value given in the AME202036,37. c) Three-point empirical formula of the proton odd-even stag-
+gering along the N = 50 isotonic chain as a function of the proton number. The points resulting from the 100Sn mass
+deduced with the Q-values from Hinke et al.4 and Lubos et al.5 are plotted using the same colors as in Fig. 2. (see text for
+details).
+
+
+
+Figure 3a presents the experimental three-point empirical formula of the OES, D3n(Z,N) =0.5×(-
+1)N[ME(Z,N-1)-2ME(Z,N)+ME(Z,N+1)] for the odd-Z indium isotopic chain. Figure 3a also shows the
+trends of D3n(Z,N) calculated with the ab initio methods described above. Both many-body methods
+                                                                                                                          6
+using the 1.8/2.0 (EM) interaction yield D3n(Z,N) trends that agree with our experimental results. The
+differences between both methods are within estimated theoretical uncertainties (See Methods for
+details). Calculations performed with the DNNLOGO(394) and NN + 3N(lnl) interactions slightly un-
+derestimate the energy but closely follow the experimental trend, like the more explored 1.8/2.0 (EM)
+interaction. All in all, the predictions vary with the choice of many-body method and nuclear Hamil-
+tonian in a range of 500keV but with all methods yielding excellent trends.
+
+Figure 3b shows the experimental trend of D3n(Z,N) for the tin chain (solid grey line). The experi-
+mental N=53 point in Fig. 3b deviates from the regular odd-even behavior of the three-point empirical
+formula of the OES. This deviation is most likely explained by the AME201621 103Sn mass which is
+known indirectly via its b-decay link to 103In38,39. In fact, in the latest version of the AME36,37, this
+experimental mass value was found to violate the smoothness of the mass surface in this region to
+such a degree that the evaluators recommended replacing it value by an extrapolated value. The
+D3n(Z,N) trend for the tin chain obtained with the 103Sn AME2020 extrapolated value (solid black line
+in Fig. 3b) appears more regular and is better reproduced by the various theoretical calculations.
+Hence, as for Z = 49, in Z = 50 the relative agreement of the theoretical predictions with experiment
+is good overall. The successful benchmarking of the ab initio calculations by the new indium masses
+give confidence in their predictions towards 100Sn, only one nucleon away. At N = 51, the discrepancy
+observed between the Q-values reported in Hinke et al.4 and Lubos et al.5 is again highlighted, with
+that of Ref. 4 more in line with our theoretical results. Since the uncertainties of the light tin masses
+are not as stringent as our new indium results, we also compare our predictions with the three-point
+proton odd-even staggering as a function of proton number in Figure 3c. Again, our new calculations
+agree with the experimental trend all the way up to Z = 48, yielding a staggering of similar magnitude
+and differing only in absolute values. At Z = 49 the evolution of all theoretical trends clearly favor
+the Hinke et al.4 Q-value over that of Lubos et al.5.
+
+In conclusion, we have measured the most exotic masses accessible with present-day facilities in the
+100
+    Sn region. Our mass measurements of 99,100,101g,101mIn were made possible only by employing the
+most advanced mass spectrometry techniques. The high-precision data is used to explore the trends
+of binding energies in the direct vicinity of 100Sn. The 90-fold improvement in the 100In mass amplifies
+a discrepancy existing in the b-decay Q-values used to derive the 100Sn mass. The new precision mass
+data allows for the first time extending the experimental knowledge of binding energy to only one
+proton below 100Sn. The 100Sn region constitutes the frontier for the fast developing ab initio nuclear
+theoretical approaches. We performed systematic calculations for the first time in the odd-Z indium
+isotopic chain employing the VS-IMSRG and SMCC methods with three different chiral effective
+field theory Hamiltonians. Combined with calculations for the neighboring even-Z nuclides, we
+demonstrate good agreement between experiment and theoretical trends for the three-point neutron
+and proton odd-even staggering formulations. From these comparisons, we conclude that of the dis-
+crepant Q-values of Hinke et al.4 and Lubos et al.5, the Hinke et al. Q-value is favored both by simple
+extrapolations of experimental trends and by the ab initio predictions. Our new mass values thus
+provide a successful benchmark and increased confidence for these theoretical approaches concerning
+the iconic 100Sn.
+
+Acknowledgements: We thank the ISOLDE technical group and the ISOLDE Collaboration for their
+support. We acknowledge the support of the Max Planck Society, the French Institut National de
+Physique Nucléaire et de Physique des Particules (IN2P3), the European Research Council (ERC)
+through the European Union’s Horizon 2020 research and innovation program (grant agreement No.
+682841 “ASTRUm” and 654002 “ENSAR2”), and the Bundesministerium für Bildung und For-
+schung (grants Nos. 05P15ODCIA, 05P15HGCIA, 05P18HGCIA, and 05P18RDFN1). J.K.
+acknowledges the support of a Wolfgang Gentner Ph.D. scholarship of the BMBF (05E12CHA). This
+work was supported by the U.S. Department of Energy, Office of Science, Office of Nuclear Physics,
+under Awards No. DE-FG02-96ER40963. This material is based upon work supported by the U.S.
+                                                                                                       7
+Department of Energy, Office of Science, Office of Advanced Scientific Computing Research and
+Office of Nuclear Physics, Scientific Discovery through Advanced Computing (SciDAC) program
+under Award Number DE-SC0018223. TRIUMF receives funding via a contribution through the Na-
+tional Research Council of Canada, with additional support from NSERC. Computer time was pro-
+vided by the Innovative and Novel Computational Impact on Theory and Experiment (INCITE) Pro-
+gram. This research used resources of the Oak Ridge Leadership Computing Facility located at Oak
+Ridge National Laboratory, which is supported by the Office of Science of the Department of Energy
+under Contract No. DE-AC05-00OR22725. The VS-IMSRG computations were performed with an
+allocation of computing resources on Cedar at WestGrid and Compute Canada, and on the Oak Clus-
+ter at TRIUMF managed by the University of British Columbia department of Advanced Research
+Computing (ARC)
+
+Author Contribution: MM, DA, JK, PA, IK, YL, VM, TS, AW, and FW performed the experiment.
+MM, DA, JK and RNW performed the data analysis. KC and SGW setup the resonant laser ionization
+scheme. WJH performed the update of the AME with the latest experimental results. GH, JDH, GRJ,
+TM, TP, SRS and ZHS performed the theoretical calculations. KB, VM, DL, AS, LS, KZ and MM
+prepared the manuscript. All authors discussed the results and contributed to the manuscript at all
+stages.
+
+Methods:
+
+MR-ToF MS mass measurement and analysis
+The relation between the time of flight t of a singly charged ion of interest and its mass mion is given
+by: t = a (mion)1/2 + b where a and b are device-specific calibration parameters. These can be deter-
+mined from the measured flight times t1,2 of two reference ions with well-known masses mion,1 and
+mion,2. From the time-of-flight information of all the singly charged species, the mass of an ion is then
+calculated from the relation mion1/2 = CToF Dref + 0.5 Sref with Dref = mion,11/2- mion,21/2, Sref = mion,11/2 +
+mion,21/2and CToF = [2t- t1- t2]/[2(t1- t2)]24. The ions' flight times were recorded with a 100 ps resolution.
+The peaks corresponding to the indium ions of interest were unambiguously identified by their dis-
+appearance when blocking the RILIS lasers. The mean of the ToF distribution corresponding to each
+ion species was estimated using the unbinned maximum-likelihood method, assuming a Gaussian
+probability density function (PDF). To cope with the pronounced asymmetries observed in the shape
+of the time-of-flight distribution, a restricted fit range was used (see Fig. 2). The dependence of the
+time-of-flight fit to these tails was compared to an analysis using the asymmetric PDF from Ref.40.
+The difference between the extracted mean ToF was subsequently treated as a systematic time-of-
+flight uncertainty and was found to be the dominating contribution in the final uncertainty. When too
+many ions are trapped in the MR-ToF MS, space-charge effects can cause the time-of-flight differ-
+ence between two species to shift, affecting the accuracy of the mass determination. To mitigate this
+effect the count rate was always kept below 8 ions/cycle, which has proven to be a safe limit from
+previous tests. Nonetheless, count-rate effects were investigated and were found not to be statistically
+relevant. In the case of 99In, an additional source of systematic uncertainty was considered. The sen-
+sitivity of the extracted time-of-flight to the presence of a possible isomeric state was studied em-
+ploying a Monte Carlo approach. We assumed that the ratio of ground and isomeric states for 99In
+was similar to that observed for 101In (i.e., 25:1), because the two states in 99In are expected to have
+the same spin and parity. Our procedure yields a conservative estimate since the target release effi-
+ciencies (expected to be lower for 99In than 101In due to shorter half-lives) are not taken into account.
+The result of this study was treated as an additional systematic uncertainty which was added in quad-
+rature. Note that our MR-ToF MS mass value for 100In is in good agreement with our Penning-trap
+value (see Table 1).
+
+Principle of Penning-trap mass spectrometry
+Penning-trap mass spectrometry relies upon the determination of the free cyclotron frequency
+
+                                                                                                              8
+νC=qB/(2πmion) of an ion species stored in magnetic field B and charge q. Comparing νC to the fre-
+quency νC,ref of a species of well-known mass yields the frequency ratio r = νC,ref/νC from which the
+atomic mass value of the ion of interest can be directly calculated. For singly charged ions, the atomic
+mass of the species of interest is thus expressed as matom = r (matom,ref - me) + me, where me is the
+electron mass41. As contributions from electron binding energies are orders of magnitude smaller than
+the statistical uncertainty, they are neglected here.
+
+ToF-ICR mass measurements and analysis
+The mass of 100In was measured using the well-established ToF-ICR technique using both the one-
+pulse excitation42 and the two-pulse, Ramsey-type excitation43. In this method, the free-cyclotron
+frequency of an ion is directly determined. From one experimental cycle to the next, the frequency of
+an excitation pulse is varied. Following this excitation, the ions are ejected from trap and their time-
+of-flight to a downstream micro-channel plate detector is measured. The response of the ions to the
+applied excitation is a resonant process whose resonance frequency is νC and for which a minimum
+of the time-of-flight is observed. In the Ramsey scheme, two excitation pulses coherent in phase and
+separated by a waiting time are applied. The measured Ramsey-type ToF-ICR resonance for 100In is
+shown in Fig. 4a. For the same total excitation time, this method offers a three-fold precision im-
+provement when compared to the single-pulse ToF-ICR method. In both cases, the analysis was per-
+formed using the EVA analysis software and the various sources of systematic uncertainties were
+treated according to Ref. 44. A mass value for 101In was likewise measured and agrees with a value
+determined by PI-ICR (see below) within one combined standard deviation.
+
+PI-ICR mass measurements and analysis
+In order to separate the A = 101 isomers, the recently introduced Phase-Imaging Ion-Cyclotron-Res-
+onance technique was used18. With this method, the radial frequency of ions prepared on a pure cy-
+clotron or magnetron orbit is determined through the measurement of the phase they accumulate in a
+time tacc using the projection of their motion onto a position-sensitive multi-channel plate detector.
+The PI-ICR technique offers several advantages over the regular ToF-ICR technique. Firstly, it is a
+non-scanning technique which greatly reduces the number of ions required to perform a measurement,
+i.e., only 5-10 ions are required where a minimum of 50-100 are required for ToF-ICR. While the
+resolving power of the ToF-ICR method is entirely limited by the excitation time, the resolving power
+of PI-ICR depends on the observation time and the ion-distribution spot size projected on the detector.
+
+
+
+
+                                                                                                      9
+           a)
+
+
+
+
+                    b)
+
+
+
+
+Figure 4| Overview of experimental results (continued). a), Ramsey ToF-ICR resonance of 100In+ containing about
+160 ions. A Ramsey pattern of TRFon-TRFoff-TRFon = 50 ms – 500 ms – 50 ms was used for this measurement. The solid
+red line corresponds to the least-square adjustment of the theoretical line shape to the data. b), PI-ICR ion-projection
+image of 101In+. In a phase-accumulation of about 65 ms a mass resolving power in excess of 106 was reached allowing
+for the ground (blue) and isomeric (red) states to be separated by the angle Fgs,m which directly determines the nuclear
+excitation energy. The centre (black) of the projected ion motion is obtained in a separate measurement.
+
+A three-step measurement scheme allows for the direct determination of νc. First, a position meas-
+urement is performed without preparing the ions on a specific motion radius, yielding the position of
+the center of the ions' motion. In a second step, the ions are prepared on a pure magnetron orbit, left
+to evolve freely during a time tacc and their position is measured. Finally, the ions are prepared on a
+pure reduced cyclotron orbit, left to evolve freely during the same time tacc and their position is again
+measured. The integer number of revolutions n- and n+, performed in steps 2 and 3 respectively, the
+phase accumulation time tacc and the angle F between the ions’ positions obtained in steps 2 and 3
+can be related to νc following the relation νc = [2p(n-+ n+) + F]/ tacc. In step 3, the phase accumulation
+is performed at the modified cyclotron frequency, so is mass dependent. The position of each ion spot
+was extracted using the unbinned maximum-likelihood method, assuming a 2D multivariate Gaussian
+distribution45. Figure 4 shows a typical PI-ICR image obtained in step 3 after ~65 ms of phase accu-
+mulation. If in principle the angle Fgs,m between the ground and isomeric state directly reflects the
+energy difference between the two states, the mass of both states was measured separately in order to
+
+                                                                                                                     10
+mitigate systematical effects. The PI-ICR method was used to study the isomeric composition of the
+100
+    In beam. Hence, we can exclude the presence of a long-lived state with an excitation energy larger
+than 20 keV in the 100In beam delivered to ISOLTRAP’s measurement Penning trap.
+
+VS-IMSRG calculations
+The VS-IMSRG calculations26,46 were performed in a spherical harmonic-oscillator basis including
+up to 15 major shells in the single-particle basis with an oscillator frequency ℏw = 16 MeV. The 3N
+interaction configurations were restricted up to e1+e2+e3 £ E3max = 16 for the 1.8/2.0(EM) interaction
+(to compare with SMCC calculations) and E3max = 22 for the NN + 3N(lnl) interaction. We first
+transform to the Hartree-Fock basis, then use the Magnus Formulation of the IMSRG47 to construct
+an approximate unitary transformation to decouple a 78Ni core with a proton p1/2, p3/2, f5/2, g9/2 and
+neutron s1/2, d3/2, d5/2, g7/2, h11/2 valence space. Using the ensemble normal-ordering introduced in26,
+we approximately include effects of 3N interactions between valence nucleons, such that a specific
+valence-space Hamiltonian is constructed for each nucleus to be studied. The final diagonalization is
+performed using the KSHELL shell-model code48. To estimate theoretical uncertainties in this frame-
+work, we note that in the limit of no IMSRG truncations, results would be independent of the chosen
+reference state for the ensemble normal ordering procedure. Therefore, we examine the reference-
+state dependence of the observables discussed above. Normal ordering with respect to either a filled
+neutron g7/2 or d5/2 orbits, we find approximately 1MeV uncertainty for absolute or one-neutron sep-
+aration energies. However, for all quantities shown in Fig. 3, this estimated uncertainty is approxi-
+mately 0.1 MeV.
+
+SMCC calculations
+The SMCC approach generates effective interactions and operators through the decoupling of a core
+from a valence space. We start from a single Hartree-Fock 100Sn reference state, computed in a har-
+monic oscillator basis comprising up to 11 major oscillator shells and an oscillator frequency ℏw =
+16 MeV. The 3N interaction was restricted to E3max = 16ℏw. The doubly closed-shell 100Sn core is
+decoupled by a coupled-cluster calculations including singles, doubles and the leading-order triples
+excitations (CCSDT-1 approximation). We note that triples excitations were performed in the full
+model-space, without any truncations. Thisx was made possible by employing the Nuclear Tensor
+Contraction Library (NTCL)49 developed to run at scale on Summit, the U.S. Department of Energy’s
+200 petaflop supercomputer operated by the Oak Ridge Leadership Computing Facility (OLCF) at
+Oak Ridge National Laboratory. The SMCC calculations then proceed via a second similarity trans-
+formation that decouples a particle-hole valence-space defined by the proton pfg9/2 holes and neutron
+g7/2sd single-particle states. The SMCC decoupling only includes the one- and two-body parts of the
+CCSDT-1 similarity-transformed Hamiltonian. To estimate theoretical uncertainties, we note that the
+calculation of doubly-magic nuclei such as 100Sn or 78Ni and their neighbors are ideally suited for the
+coupled-cluster method, because the reference state is closed shell2,46. Comparison of the SMCC re-
+sults for 101Sn with those from Ref2 exhibit differences on single-particle energies of about 0.2 MeV.
+We therefore estimate that our theoretical uncertainties on D3n(Z,N) are about ±0.2 MeV.
+
+Code Availibity:
+
+The analysis codes used for the ToF-ICR and MRToF-MS data are available from the corresponding
+author upon reasonable request. A second MRToF-MS analysis code used in this study is available
+at this address: https://github.com/jonas-ka/mr-tof-analysis. The PI-ICR analysis code used in this
+study is available at this address: https://github.com/jonas-ka/pi-icr-analysis. The code used for the
+VS-IMSRG calculations is available at https://github.com/ragnarstroberg/imsrg. The source code of
+KSHELL is available in Ref.48.
+
+References:
+
+                                                                                                     11
+1.    Faestermann, T., Górska, M. & Grawe, H. The structure of 100Sn and neighbouring nuclei.
+      Prog. Part. Nucl. Phys. 69, 85–130 (2013).
+2.    Morris, T. D. et al. Structure of the Lightest Tin Isotopes. Phys. Rev. Lett. 120, 152503
+      (2018).
+3.    Gysbers, P. et al. Discrepancy between experimental and theoretical β-decay rates resolved
+      from first principles. Nat. Phys. 15, 428–431 (2019).
+4.    Hinke, C. B. et al. Superallowed Gamow–Teller decay of the doubly magic nucleus 100Sn.
+      Nature 486, 341–345 (2012).
+5.    Lubos, D. et al. Improved Value for the Gamow-Teller Strength of the Sn 100 Beta Decay.
+      Phys. Rev. Lett. 122, 222502 (2019).
+6.    Jones, K. L. et al. The magic nature of 132 Sn explored through the single-particle states of
+      133 Sn. Nature 465, 454–457 (2010).
+7.    Lewitowicz, M. et al. Identification of the doubly-magic nucleus 100Sn in the reaction
+      112Sn+natNi at 63 MeV/nucleon. Phys. Lett. B 332, 20–24 (1994).
+8.    Sümmerer, K. et al. Identification and decay spectroscopy of 100Sn at the GSI projectile
+      fragment separator FRS. Nucl. Phys. A 616, 341–345 (1997).
+9.    Park, J. et al. β decays of the heaviest N=Z-1 nuclei and proton instability of 97In. Phys. Rev.
+      C 97, 051301(R) (2018).
+10.   Park, J. et al. New and comprehensive β - and βp-decay spectroscopy results in the vicinity
+      of 100Sn. Phys. Rev. C 99, 034313 (2019).
+11.   Hornung, C. et al. Isomer studies in the vicinity of the doubly-magic nucleus 100Sn:
+      Observation of a new low-lying isomeric state in 97Ag. Phys. Lett. B 802, 135200 (2020).
+12.   Xu, X. et al. Masses of ground and isomeric states of 101In and configuration-dependent
+      shell evolution in odd- A indium isotopes. Phys. Rev. C 100, 051303(R) (2019).
+13.   Plettner, C. et al. β decay of 100In. Phys. Rev. C 66, 044319 (2002).
+14.   Fedosseev, V. et al. Ion beam production and study of radioactive isotopes with the laser ion
+      source at ISOLDE. J. Phys. G Nucl. Part. Phys. 44, 084006 (2017).
+15.   Mukherjee, M. et al. ISOLTRAP: An on-line Penning trap for mass spectrometry on short-
+      lived nuclides. Eur. Phys. J. A 35, 1–29 (2008).
+16.   Herfurth, F. et al. A linear radiofrequency ion trap for accumulation, bunching, and
+      emittance improvement of radioactive ion beams. Nucl. Instruments Methods Phys. Res. Sect.
+      A Accel. Spectrometers, Detect. Assoc. Equip. 469, 254–275 (2001).
+17.   Wolf, R. N. et al. ISOLTRAP’s multi-reflection time-of-flight mass separator/spectrometer.
+      Int. J. Mass Spectrom. 349, 123–133 (2013).
+18.   Eliseev, S. et al. A phase-imaging technique for cyclotron-frequency measurements. Appl.
+      Phys. B 114, 107–128 (2014).
+19.   Manea, V. et al. First Glimpse of the N=82 Shell Closure below Z=50 from Masses of
+      Neutron-Rich Cadmium Isotopes and Isomers. Phys. Rev. Lett. 124, 92502 (2020).
+20.   Audi, G., Kondev, F. G., Wang, M., Huang, W. J. & Naimi, S. The NUBASE2016
+      evaluation of nuclear properties. Chinese Phys. C 41, 030001 (2017).
+21.   Wang, M. et al. The AME2016 atomic mass evaluation (II). Tables, graphs and references.
+      Chinese Phys. C 41, 030003 (2017).
+22.   Schmidt, K.-H. & Vermeulen, D. Mutual Support of Magicities. in Atomic Masses and
+      Fundamental Constants 6 119–128 (Springer US, 1980). doi:10.1007/978-1-4684-3716-
+      4_13.
+23.   Welker, A. et al. Binding Energy of Cu 79: Probing the Structure of the Doubly Magic Ni 78
+      from only One Proton Away. Phys. Rev. Lett. 119, 192502 (2017).
+24.   Wienholtz, F. et al. Masses of exotic calcium isotopes pin down nuclear forces. Nature 498,
+      346–349 (2013).
+25.   Garcia Ruiz, R. F. et al. Unexpectedly large charge radii of neutron-rich calcium isotopes.
+      Nat. Phys. 12, 594–598 (2016).
+26.   Stroberg, S. R. et al. Nucleus-Dependent Valence-Space Approach to Nuclear Structure.
+
+                                                                                                   12
+      Phys. Rev. Lett. 118, 032502 (2017).
+27.   Stroberg, S. R., Holt, J. D., Schwenk, A. & Simonis, J. Ab Initio Limits of Atomic Nuclei.
+      Phys. Rev. Lett. 126, 022501 (2021).
+28.   Sun, Z. H., Morris, T. D., Hagen, G., Jansen, G. R. & Papenbrock, T. Shell-model coupled-
+      cluster method for open-shell nuclei. Phys. Rev. C 98, 054320 (2018).
+29.   de Groote, R. P. et al. Measurement and microscopic description of odd–even staggering of
+      charge radii of exotic copper isotopes. Nat. Phys. 16, 620–624 (2020).
+30.   Miyagi, T., Stroberg, S. R., Holt, J. D. & Shimizu, N. Ab initio multishell valence-space
+      Hamiltonians and the island of inversion. Phys. Rev. C 102, 034320 (2020).
+31.   Hebeler, K., Bogner, S. K., Furnstahl, R. J., Nogga, A. & Schwenk, A. Improved nuclear
+      matter calculations from chiral low-momentum interactions. Phys. Rev. C 83, 31301 (2011).
+32.   Simonis, J., Stroberg, S. R., Hebeler, K., Holt, J. D. & Schwenk, A. Saturation with chiral
+      interactions and consequences for finite nuclei. Phys. Rev. C 96, 14303 (2017).
+33.   Somà, V., Navrátil, P., Raimondi, F., Barbieri, C. & Duguet, T. Novel chiral Hamiltonian
+      and observables in light and medium-mass nuclei. Phys. Rev. C 101, 14318 (2020).
+34.   Mougeot, M. et al. Examining the N=28 shell closure through high-precision mass
+      measurements of Ar 46-48. Phys. Rev. C 102, 14301 (2020).
+35.   Jiang, W. G. et al. Accurate bulk properties of nuclei from A=2 to ∞ from potentials with Δ
+      isobars. Phys. Rev. C 102, 54301 (2020).
+36.   Huang, W. J., Wang, M., Kondev, F. G., Audi, G. & Naimi, S. The AME 2020 atomic mass
+      evaluation (I). Evaluation of input data, and adjustment procedures. Chinese Phys. C 45,
+      30002 (2021).
+37.   Wang, M., Huang, W. J., Kondev, F. G., Audi, G. & Naimi, S. The AME 2020 atomic mass
+      evaluation (II). Tables, graphs and references. Chinese Phys. C 45, 30003 (2021).
+38.   Mukha, I. et al. Studies of β-delayed proton decays of N≃Z nuclei around 100Sn at the GSI-
+      ISOL facility. Nucl. Phys. A 746, 66–70 (2004).
+39.   Kavatsyuk, O. et al. Beta decay of 103Sn. Eur. Phys. J. A 25, 211–222 (2005).
+40.   Lan, K. & Jorgenson, J. W. A hybrid of exponential and Gaussian functions as a simple
+      model of asymmetric chromatographic peaks. J. Chromatogr. A 915, 1–13 (2001).
+41.   Sturm, S. et al. High-precision measurement of the atomic mass of the electron. Nature 506,
+      467–470 (2014).
+42.   König, M., Bollen, G., Kluge, H. J., Otto, T. & Szerypo, J. Quadrupole excitation of stored
+      ion motion at the true cyclotron frequency. Int. J. Mass Spectrom. Ion Process. 142, 95–116
+      (1995).
+43.   George, S. et al. Ramsey Method of Separated Oscillatory Fields for High-Precision Penning
+      Trap Mass Spectrometry. Phys. Rev. Lett. 98, 162501 (2007).
+44.   Kellerbauer, A. et al. From direct to absolute mass measurements: A study of the accuracy of
+      ISOLTRAP. Eur. Phys. J. D 22, 53–64 (2003).
+45.   Karthein, J. jonas-ka/pi-icr-analysis. https://zenodo.org/record/3965767#.YAhUly1Q3BI
+      (2020) doi:10.5281/ZENODO.3965767.
+46.   Stroberg, S. R., Hergert, H., Bogner, S. K. & Holt, J. D. Nonempirical Interactions for the
+      Nuclear Shell Model: An Update. Annu. Rev. Nucl. Part. Sci. 69, 307–362 (2019).
+47.   Morris, T. D., Parzuchowski, N. M. & Bogner, S. K. Magnus expansion and in-medium
+      similarity renormalization group. Phys. Rev. C - Nucl. Phys. 92, 34331 (2015).
+48.   Shimizu, N., Mizusaki, T., Utsuno, Y. & Tsunoda, Y. Thick-restart block Lanczos method
+      for large-scale shell-model calculations. Comput. Phys. Commun. 244, 372–384 (2019).
+49.   NTCL–Nuclear Tensor Contraction Library. https://github.com/gustav-jansen/ntcl.
+
+
+
+
+                                                                                               13
+

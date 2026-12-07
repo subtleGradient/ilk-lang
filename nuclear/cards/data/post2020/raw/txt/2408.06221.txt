@@ -1,0 +1,619 @@
+                                             Prominent bump in the two-neutron separation energies of neutron-rich lanthanum
+                                                         isotopes revealed by high-precision mass spectrometry
+
+                                                               A. Jaries,1, 2, ∗ M. Stryjczyk,1, † A. Kankainen,1, ‡ T. Eronen,1 O. Beliuskina,1
+                                                               T. Dickel,3, 4 M. Flayol,5 Z. Ge,1, 3 M. Hukkanen,1, 5 M. Mougeot,1 S. Nikas,1
+                                                              I. Pohjalainen,1 A. Raggio,1 M. Reponen,1 J. Ruotsalainen,1 and V. Virtanen1
+                                                                    1
+                                                                       University of Jyvaskyla, Department of Physics, Accelerator laboratory,
+                                                                           P.O. Box 35(YFL) FI-40014 University of Jyvaskyla, Finland
+                                                                              2
+                                                                                Helsinki Institute of Physics, FI-00014, Helsinki, Finland
+                                                              3
+                                                                GSI Helmholtzzentrum für Schwerionenforschung GmbH, 64291 Darmstadt, Germany
+                                                              4
+                                                                II. Physikalisches Institut, Justus Liebig Universität Gießen, 35392 Gießen, Germany
+                                                        5
+                                                          Université de Bordeaux, CNRS/IN2P3, LP2I Bordeaux, UMR 5797, F-33170 Gradignan, France
+                                                           We report on high-precision atomic mass measurements of 148-153 La and 151 Ce performed with the
+
+
+
+
+arXiv:2408.06221v2 [nucl-ex] 18 Dec 2024
+                                                        JYFLTRAP double Penning trap using the Phase-Imaging Ion-Cyclotron-Resonance technique. The
+                                                        masses of 152,153 La were experimentally determined for the first time. We confirm the sharp kink
+                                                        in the two-neutron separation energies at the neutron number N = 93 in the cerium (Z = 58) iso-
+                                                        topic chain. Our precision mass measurements of the most exotic neutron-rich lanthanum (Z = 57)
+                                                        isotopes reveal a unexpected sudden increase in two-neutron separation energies from N = 92 to
+                                                        N = 93. Unlike in the cerium isotopic chain, the kink is not sharp but extends to N = 94 forming
+                                                        a prominent bump. The gain in energy is about 0.4 MeV, making it one of the strongest changes in
+                                                        two-neutron separation energies over the whole chart of nuclides, away from nuclear shell closures.
+                                                        The results, correlated with a predicted onset of quadrupole deformation for N ≥ 92, call for further
+                                                        studies to elucidate the structure of neutron-rich lanthanum isotopes.
+
+
+                                              Penning-trap mass spectrometry can probe one of the           as mass measurements, see e.g. Ref. [15] and references
+                                           fundamental properties of a nucleus, its mass, with high         therein. The mass measurements in the neutron-rich iso-
+                                           precision [1, 2]. Nuclear binding energies BE are directly       topic chains between Z = 37 and Z = 42 [16–21] revealed
+                                           related to atomic masses, and provide information on,            a strong kink in the S2n values at N ≈ 60, deviating from
+                                           e.g., interactions between nucleons (neutrons and pro-           a linear trend by up to 2 MeV. This change has been asso-
+                                           tons), nuclear shell structure and deformation (see e.g.         ciated with shape coexistence [15], deformed and spheri-
+                                           Refs. [3, 4]). Even subtle changes in nuclear structure          cal orbitals crossing each other [22], and quantum phase
+                                           can be probed via differences in binding energies along          transition [23].
+                                           an isotopic chain, when observing abrupt deviations from            In the neutron-rich rare-earth region, the onset of
+                                           the otherwise rather linear trend of the two-neutron sep-        strong quadrupole deformation at N ≈ 90 was discovered
+                                           aration energies S2n = BE(Z, N ) − BE(Z, N − 2), where           already in the 1950s and associated with the breaking up
+                                           Z and N denote the number of protons and neutrons,               of the h11/2 shell [24–26]. This change in nuclear struc-
+                                           respectively.                                                    ture is observed as a kink or a broader bump in the S2n
+                                              The most prominent example observed throughout the            values for isotopic chains from praseodymium (Z = 59)
+                                           entire chart of nuclides is a sharp drop of the S2n values       to dysprosium (Z = 66), increasing the S2n values by up
+                                           after crossing a magic neutron number, associated with a         to 1.5 MeV [27]. The kinks have been later interpreted as
+                                           nuclear shell closure. Outside closed neutron shells, no-        being due to first-stage quantum shape phase transition
+                                           table changes in the S2n trends have only been identified        from spherical to prolate deformation [28]. However, re-
+                                           in three regions, located at N ≈ 32, N ≈ 60 and N ≈ 90.          cent calculations have indicated that the structure may
+                                           In the first region, the high-precision mass measurements        not be as simple as traditionally predicted but can also
+                                           of K [5], Ca [6, 7], Sc [8, 9], Ti and V [9] isotopes at TI-     include triaxiality, shape coexistence and octupolar de-
+                                           TAN, ISOLTRAP and BigRIPS-SLOWRI showed a sud-                   formation (see e.g. Ref. [29]).
+                                           den decrease in the S2n values, by about 3 MeV, between            The masses of neutron-rich isotopes ranging from the
+                                           N = 32 and N = 34. This behavior indicates a strong              barium (Z = 56) to holmium (Z = 67) isotopic chains
+                                           shell closure at N = 32 and it might be interpreted as           have been extensively studied with the JYFLTRAP Pen-
+                                           an emergence of a new magic number [4]. At the same              ning trap [30, 31] and the Canadian Penning trap (CPT)
+                                           time, the results of laser-spectroscopy studies contradict       [32–35]. In the case of the neutron-rich barium iso-
+                                           this interpretation [10, 11].                                    topes, a relatively flat trend in the S2n values is observed.
+                                             In the N ≈ 60 region, onset of deformation was pre-            While the lanthanum (Z = 57) and cerium (Z = 58) iso-
+                                           dicted [12, 13] and experimentally discovered [14] already       topic chains exhibit a small kink in the S2n values at
+                                           in 1970. Since then, it has been intensively studied by          N = 93, the lack of precise experimental data hinders
+                                           γ-, conversion-electron- and laser-spectroscopy, as well         drawing clear conclusions on possible structural effects.
+                                                                                                                                                   2
+
+The masses of 149,151 La are known with a limited preci-
+sion of 200 and 440 keV [27, 36, 37], respectively, and the              20                    20                        5
+                                                                              Magnetron             Cyclotron
+mass of 150 La is known from a high-precision mass mea-                       phase                 phase
+
+
+
+
+                                                                                                                         Number of detected ions
+surement performed at CPT [34]. In the case of 151 Ce93                                                                  4
+                                                                         10                    10
+isotope, the deviation from a smooth trend could be ex-
+                                                                                                                         3
+                                                                y (mm)
+plained by the presence of a long-lived isomer proposed in                                               +
+the ENSDF evaluation [38] but not observed in Ref. [32].                  0                     0
+   In addition to poorly known mass values, the under-                                                                   2
+standing of possible structural changes in the lanthanum                 10                    10
+isotopic chain around N ≈ 93 is hindered by the scarcity
+                                                                                                                         1
+of spectroscopic information [39]. The most neutron-rich                      a)                    b)          152La+
+                                                                         20 10         0    10 20 10         0     10    0
+lanthanum isotope studied via γ-ray spectroscopy to date
+remains 149 La (N = 92) where a strong quadrupole de-
+                                                                                   x (mm)                x (mm)
+formation is predicted to develop [40, 41]. The γ-ray         Figure 1. Phase projection of a) the magnetron and b) cy-
+spectroscopy on 145 La88 and 147 La90 have shown evi-         clotron motion of 152 La+ ions on the position-sensitive detec-
+dence of octupole correlations [42–45], similarly to the      tor with the PI-ICR technique using tacc = 92 ms. The polar
+neighboring even-Z chains of barium [46–54] and cerium        angles of the magnetron (α− ) and cyclotron (α+ ) phase spots
+[53–57], where strong indications of octupole deformation     are indicated with an arc. The average cyclotron excitation
+and correlations have been observed and predicted for         radius is marked with the dashed circle on b).
+nuclei around 146 Ba by density functional theory (DFT)
+calculations [58].
+   In this Letter, we report on the precise mass mea-         on the detector. A typical PI-ICR figure obtained in this
+surements of neutron-rich 148−153 La and 151 Ce isotopes      work is shown on Fig. 1.
+performed with the JYFLTRAP double Penning-trap                  The magnetic field strength B was determined using
+                                                              133
+mass spectrometer [59, 60] using the Phase-Imaging Ion-           Cs as a reference. The atomic mass was determined
+Cyclotron-Resonance (PI-ICR) method [61–64]. Our              from the frequency ratio between the reference ions and
+work unveils a prominent bump in the S2n values at            ions of interest (both singly charged), r = νc,ref /νc , as
+N ≈ 92 − 94 for the lanthanum isotopic chain, indicat-        m = r(mref − me ) + me , where me is the free-electron
+ing a sudden change in the nuclear structure. We also         mass. The number of detected ions per bunch was limited
+confirm the sharp kink in the S2n values at N = 93 for        to up to one to reduce the effects coming from ion-ion
+the cerium isotopes.                                          interactions [71]. Systematic effects due to the temporal
+   The measurements were performed at the Ion Guide           fluctuations of the magnetic field, mass dependency, and
+Isotope Separator On-Line (IGISOL) facility [65]. The         the distortion of the ions’ motion projection, were taken
+neutron-rich rare-earth isotopes were produced using a        into account, together with a residual uncertainty. The
+25-MeV proton beam with up to 20 µA of intensity              contribution of these effects is detailed in Ref. [64]. A
+impinging on a 15-mg/cm2 -thick nat U target. The fis-        thorough description of the experimental methods used
+sion fragments, mostly singly charged, were stopped in        in this work can be found in Ref. [31].
+a helium-filled gas cell [66, 67] (at about 300 mbar) be-        The determined frequency ratios r and the correspond-
+fore being extracted out through a sextupole ion guide        ing mass-excess (ME) values are reported in Table I, to-
+[68]. The ions were further accelerated to 30q kV and         gether with the comparison to the Atomic Mass Evalu-
+separated based on their mass-to-charge ratio m/q using       ation 2020 (AME20) [27]. The masses of 152,153 La were
+a 55 degree dipole magnet. The continuous beam was            experimentally determined for the first time and are in
+cooled and bunched with the Radiofrequency Quadrupole         agreement with the AME20 extrapolations based on sys-
+Cooler-Buncher [69] and sent to JYFLTRAP.                     tematics. With the PI-ICR technique, the precision for
+   The mass-selective buffer-gas cooling technique [70]       all studied nuclides was greatly improved. The results
+was applied in the first trap of JYFLTRAP to select           are in agreement with the previously known mass val-
+the ions of interest for the mass measurements, which         ues [32, 34, 37] except for 149 La, which deviates by more
+were performed with the PI-ICR method [61–64] in the          than 1σ from the value based on a β-decay study [36]. We
+second trap. The ion’s free space cyclotron frequency         observed only one state in 151 Ce, similarly to the CPT
+νc = qB/(2πm), where B is the magnetic field strength         measurement [32], thus not supporting the existence of a
+in the trap, was determined based on the detected radial      long-lived isomer proposed in the ENSDF evaluation [38].
+eigenmotion phase spots on a position-sensitive detector         Figure 2 shows two-neutron separation energies for the
+after a chosen accumulation time tacc and nc revolutions      isotopic chains from caesium (Z = 55) to promethium
+[61–64], following νc = [(α+ −α− )+2πnc ]/(2πtacc ), where    (Z = 61) based on AME20 [27], including our new re-
+α± are the polar angles of the cyclotron (+) and mag-         sults on 148−153 La and 151 Ce, as well as the recent CPT
+netron (−) phase images with respect to the trap center       measurements for cerium, praseodymium and prome-
+                                                                                                                                       3
+
+
+Table I. Summary of the nuclides studied during the mass measurement campaign using 133 Cs as a reference, together with their
+respective half-lives T1/2 and assigned spin-parity J π from NUBASE20 [72]. The different accumulation tacc times with which
+the PI-ICR method was performed and the frequency ratios r = νc,ref /νc,ion obtained from the measurements are reported.
+The extracted mass excesses from this work MEJYFLTRAP are compared to the AME20 literature values MEAME20 [27] and the
+calculated differences (Diff.) are respectively shown. Values extrapolated from systematics are marked with a # symbol.
+Nuclide            T1/2          Jπ         tacc (ms)   r = νc,ref /νc,ion        MEJYFLTRAP (keV)       MEAME20 (keV)   Diff. (keV)
+ 148
+     La            1.414(25) s   (2− )      551         1.113 067 600(22)         −62 698.5(28)          −62 709(19)     11(19)
+ 149
+     La            1.071(22) s   (3/2− )    344         1.120 613 668(23)         −59 988.3(28)          −60 220(200)    232(200)
+ 150
+     La            504(15) ms    (3+ )      313         1.128 167 562(28)         −56 309.4(35)          −56 311.1(25)   2(4)
+ 151
+     La            465(24) ms    1/2+ #     210         1.135 714 229(23)         −53 524.5(29)          −53 310(440)a   −215(440)
+ 152
+     La            287(16) ms    2− #       92          1.143 273 524(85)         −49 178(11)            −49 290(300)#   112(300)#
+ 153
+     La            245(18) ms    1/2+ #     83          1.150 823 06(30)          −46 038(37)
+                                            177         1.150 823 12(15)          −46 031(18)
+                                                        Weighted average:         −46 032(16)            −46 060(300)#   28(300)#
+ 151
+       Ce          1.76(6) s     (3/2− )    335         1.135 652 075(22)         −61 219.7(27)          −61 225(18)b    5(18)
+a Also −53 542(17) keV in Ref. [73].
+b Also −61 230(15) keV in Ref. [73].
+
+
+
+
+                                                                                         11.5
+              14                                        AME20
+                                                        JYFLTRAP
+                                                                                                              BSkG3    WS4
+                                                                                                              UNEDF1   DZ
+                                                        CPT                              11.0                 SKP      AME20
+              13                                                                                              FRDM2012 JYFLTRAP
+                                                                                         10.5
+              12
+
+  S2n (MeV)                                                                  S2n (MeV)
+                                                                                         10.0
+              11
+                                                                                          9.5
+              10
+                                                    Pm Sm                                 9.0
+              9                               Ce Pr Nd
+                                           Ba La                                          8.5
+              8             Cs                                                                  La (Z=57)
+              86 88 90 92 94 96 98 100 102                                                8.0 86 88 90 92 94 96 98
+                      Neutron number N                                                                Neutron number N
+
+Figure 2. Two-neutron separation energies S2n based on the              Figure 3. Two-neutron separation energies S2n determined
+new JYFLTRAP mass measurements from this work (in red)                  from this work (in red), together with the S2n calculated from
+in comparison with the experimental AME20 values [27] (in               the AME20 experimental mass values [27] (in black) and vari-
+black). For the cerium (Ce), praseodymium (Pr) and prome-               ous mass models, namely DZ [74], WS4 [75], FRDM2012 [76],
+thium (Pm) isotopic chains, also the recent CPT values are              UNEDF1 [77], SKP [78] and BSkG3 [79].
+shown [35] (in blue).
+
+                                                                        N [39].
+thium isotopic chains [35]. The values were obtained                      In this work, we provide new, precise S2n values for
+from the mass-excesses as S2n (Z, N ) = ME(Z, N − 2) −                  neutron-rich lanthanum isotopes and extend the known
+ME(Z, N ) + 2MEn , where MEn = 8071.3181(4) keV is                      values up to 153 La (see Fig. 2). These reveal a pro-
+the neutron mass excess [27]. While the heavier isotopic                nounced ≈0.4 MeV bump in the S2n values at neutron
+chains in the rare-earth region exhibit prominent kinks                 numbers N = 93 − 94. Moreover, we can confirm the
+at N ≈ 90 due to onset of strong quadrupole deforma-                    sharp small kink in the cerium S2n values at N = 93
+tion, the effect seems to vanish when moving to lower                   with the measurement of 151 Ce.
+proton numbers according to AME20 values. This is in                      The experimental S2n values of lanthanum isotopes
+accordance with the energies of the first 2+ states, which              are compared to various mass models in Fig. 3. None
+decrease steeply at N ≥ 88 for the even-even nuclei in the              of the models, which include both phenomenological
+region but much less so for the lower-Z isotopic chains of              macroscopic-microscopic and self-consistent mean-field
+cerium and barium, which reach the minimum at larger                    approaches [83] based on energy density functionals
+                                                                                                                                                                                                4
+
+
+                                                                                                                                                                   5/2[
+                5.6           3/2
+                                                5/2[
+                                                     532]            a)   6.5                                      5]                 b)   5.7                         532
+                                                                                                                                                                          ]                c)
+0)                               [54                          62                1/2                          /2[50
+                                       1]                                          [66                    11
+                                                        60                            0]                      5/2[642                                              3/2[411]
+                                                                                                                          ]
+                      3/2[4                                                                                                                                                62
+
+
+S.p. energy (
+                           22]                  58                                                       90             3/2                      3/2[4
+                5.4                                                       6.3                      88                         [52
+                                                                                                                                 1]        5.5        22]           60
+                                       4]                                                    1/2         3/2                                                  58                3/2
+                                  [40                        1/2[4                               [53
+                              9/2                                  20]                                    [65                                                                      [54
+                                                 1/2                                                0]        1]
+                                                                                                                                                                                      1]
+                                   1/2               [55                               1/2
+                                       [43                                                                              3/2                              4]
+                                                       0]                                  [54
+                                            1                                                                                                                             1/2
+                5.2           ]
+                                              6.1                    [53
+                                                                            5.3 9/2[40
+                                                                                            1]
+                                                                         2]                                                                                                [550]
+
+                 0.15 0.20 0.25 0.30 0.35 0.40 0.15 0.20 0.25 0.30 0.35 0.40 0.15 0.20 0.25 0.30 0.35 0.40
+                                                                                      Deformation parameter
+Figure 4. Single-particle diagrams adapted from Ref. [80] for a) protons around Z = 58, b) neutrons around N = 88, and c)
+neutrons around N = 60. The levels are plotted with the deformation parameter δ(≈ 0.95β) as defined in [81]. Even and odd
+parity are shown with solid and dashed lines, respectively. In all three regions, the upward-sloping extruder orbital crosses the
+downward-sloping deformation-driving orbitals. For the N = 88 and N = 60 regions, this has served an explanation for the
+observed shape coexistence and onset of ground-state deformation (see e.g. Ref. [15, 23, 29, 82].
+
+
+(EDFs), can reproduce the bump observed at N = 93−94                                                     recent study of neutron-rich barium isotopes from the
+but remain compatible with a rather smooth linear de-                                                    ISOLDE Decay Station indicates an increasing collectiv-
+crease in the S2n values. It should be noted that the mass                                               ity in 148−150 Ba towards prolate deformation [91]. The
+models have typical root-mean-square uncertainties of a                                                  findings of these shape changes are further supported by
+few hundred keVs and have challenges to reproduce the                                                    theoretical calculations for the barium [91] and cerium
+observed kinks in the N ≈ 60 and N ≈ 90 regions (see                                                     [82] chains, both indicating octupolar deformation for
+e.g. Refs. [30, 84]). Moreover, the odd-A and odd-odd                                                    lighter isotopes and shape coexistence, evolving toward
+nuclei are not explicitly calculated in EDF-based mass                                                   prolate ground-state deformation at heavier isotopes.
+models but estimated from the pairing gap of neighbor-                                                      For the lanthanum isotopes, the spectroscopic studies
+ing even-even nucleus, or if calculated at the Hartree-                                                  of the most exotic isotope studied so far, 149 La [40, 41],
+Fock-Bogoliubov level using the quasiparticle blocking                                                   propose a transition from octupolar to prolate defor-
+procedure, various polarization effects may appear and                                                   mation at N ≥ 92. This coincides with the onset of
+affect the predictions [83]. Thus, the situation presented                                               the bump in the two-neutron separation energies, see
+in Fig. 3 is not unusual.                                                                                Fig. 2. Urban et al. [90] have discussed the potential
+   The N ≈ 60 and N ≈ 90 regions have been extensively                                                   role of the 9/2+ [404] proton extruder orbital in creat-
+studied and the prominent kinks in the S2n values ob-                                                    ing deformation in the neutron-rich A ≈ 150 region. The
+served in multiple isotopic chains (see e.g. Refs. [15, 85]                                              9/2+ [404] proton extruder brings in two additional pro-
+and references therein). At the same time, in the case                                                   tons to the Fermi level that can be further transferred to
+of the lanthanum isotopes, our mass measurements pro-                                                    the 3/2− [541] deformation-driving down-sloping orbital
+vide the first experimental data indicating structural                                                   (see Fig. 4a) [92]. The mechanism would be analogous to
+changes beyond N = 92 and suggest that the bump at                                                       the neutron extruder orbitals 11/2− [505] and 9/2+ [404]
+N = 93 − 94 in the S2n values is a unique feature of this                                                (see Figs. 4b and c), which bring neutrons to the Fermi
+one element, accompanied with a smaller sharp kink for                                                   surface that can be transferred to deformation-driving
+the cerium isotopes at N = 93. While definite conclu-                                                    intruder orbitals.
+sions on the nature of the structural change cannot be                                                      While the neutron extruder orbitals and their role in
+drawn based on masses, spectroscopic studies can shed                                                    the onset of deformation observed at N = 88 − 90 [25]
+light on it.                                                                                             and N ≈ 60 [92] has been highlighted in the past, the role
+   The region of neutron-rich barium to cerium isotopes                                                  of the 9/2+ [404] proton extruder orbital has remained in-
+is complex in structure, including both octupole and                                                     conclusive. The prominent bump in the two-neutron sep-
+quadrupole deformations and shape coexistence. An                                                        aration energies of the lanthanum isotopes at N = 93−94
+island of octupole deformation centered around 146 Ba                                                    and the smaller, sharp kink for the cerium isotopes at
+[86, 87] expands to neighbouring lanthanum and cerium                                                    N = 93 serve potential evidence for such a phenomenon.
+chains. For the latter, the spectroscopic studies sug-                                                   The location of the bump at a higher neutron number
+gest a gradual transition from octupolar correlations in                                                 than in the heavier isotopic chains might also be ex-
+150,152
+        Ce [88, 89] to a rigid rotor at 154 Ce [90]. The                                                 plained by the proton extruder orbital. Namely, proton-
+                                                                                                                            5
+
+neutron interactions play a crucial role in creating defor-     [2] J. Dilling, K. Blaum, M. Brodeur, and S. Eliseev,
+mation which correlates with the number of valence pro-             Penning-trap mass measurements in atomic and nuclear
+tons and neutrons [93, 94]. The proton extruder brings              physics, Annual Review of Nuclear and Particle Science
+in two more valence protons, requiring two more neu-                68, 45 (2018).
+                                                                [3] D. Lunney, J. M. Pearson, and C. Thibault, Recent
+trons to reach the same number of valence protons and               trends in the determination of nuclear masses, Rev. Mod.
+neutrons as compared to the heavier isotopic chains [90].           Phys. 75, 1021 (2003).
+   In this Letter we have reported on the high-precision        [4] T. Otsuka, A. Gade, O. Sorlin, T. Suzuki, and Y. Utsuno,
+mass measurements of 148−153 La and 151 Ce performed                Evolution of shell structure in exotic nuclei, Rev. Mod.
+using the PI-ICR technique with the JYFLTRAP dou-                   Phys. 92, 015002 (2020).
+ble Penning trap. With the new mass data, we could              [5] M. Rosenbusch, P. Ascher, D. Atanasov, C. Barbieri,
+                                                                    D. Beck, K. Blaum, C. Borgmann, M. Breitenfeldt, R. B.
+pin down the trends in the two-neutron separation ener-
+                                                                    Cakirli, A. Cipollone, S. George, F. Herfurth, M. Kowal-
+gies S2n . Our value for 151 Ce confirms the small peak at          ska, S. Kreim, D. Lunney, V. Manea, P. Navrátil, D. Nei-
+N = 93 in the cerium chain, coinciding with the transi-             dherr, L. Schweikhard, V. Somà, J. Stanja, F. Wienholtz,
+tional region from octupolar to quadrupolar deformation             R. N. Wolf, and K. Zuber, Probing the N = 32 Shell Clo-
+previously studied via γ-ray spectroscopy. Our measure-             sure below the Magic Proton Number Z = 20: Mass Mea-
+ments extend the limits of the known lanthanum masses               surements of the Exotic Isotopes 52,53 K, Phys. Rev. Lett.
+and reveal around 0.4-MeV bump in the S2n values at                 114, 202501 (2015).
+                                                                [6] A. T. Gallant, J. C. Bale, T. Brunner, U. Chowdhury,
+neutron numbers N = 92 − 94, a unique feature within                S. Ettenauer, A. Lennarz, D. Robertson, V. V. Simon,
+the neighboring isotopic chains not reproduced by any               A. Chaudhuri, J. D. Holt, A. A. Kwiatkowski, E. Mané,
+studied mass models. The observed change in the S2n                 J. Menéndez, B. E. Schultz, M. C. Simon, C. Andreoiu,
+trend agrees with the predicted onset of quadrupole de-             P. Delheij, M. R. Pearson, H. Savajols, A. Schwenk, and
+formation at N ≥ 92 that could be potentially caused by             J. Dilling, New precision mass measurements of neutron-
+the 9/2+ [404] proton extruder orbital. This could be a             rich calcium and potassium isotopes and three-nucleon
+plausible explanation for the localisation of the bump,             forces, Phys. Rev. Lett. 109, 032506 (2012).
+                                                                [7] F. Wienholtz, D. Beck, K. Blaum, C. Borgmann,
+as analogously neutron extruder orbitals play the main              M. Breitenfeldt, R. B. Cakirli, S. George, F. Her-
+role for the other well-known kinks in two-neutron sepa-            furth, J. D. Holt, M. Kowalska, S. Kreim, D. Lunney,
+ration energies. Finally, we note that the mass evolution           V. Manea, J. Menéndez, D. Neidherr, M. Rosenbusch,
+of neutron-rich isotopes further away from stability is             L. Schweikhard, A. Schwenk, J. Simonis, J. Stanja, R. N.
+crucial for astrophysical calculations, as being one of the         Wolf, and K. Zuber, Masses of exotic calcium isotopes
+key inputs in the determination of neutron-capture reac-            pin down nuclear forces, Nature 498, 346 (2013).
+tion rates. Specifically, the isotopes reported in this work    [8] E. Leistenschneider, E. Dunling, G. Bollen, B. A. Brown,
+                                                                    J. Dilling, A. Hamaker, J. D. Holt, A. Jacobs, A. A.
+and the possible structural changes in their vicinity were          Kwiatkowski, T. Miyagi, W. S. Porter, D. Puentes,
+predicted to be of pivotal importance in the r-process              M. Redshaw, M. P. Reiter, R. Ringle, R. Sandler, C. S.
+[95–98]. A better understanding of the nuclear structure            Sumithrarachchi, A. A. Valverde, and I. T. Yandow (The
+in this region is thus of broader interest for the physics          LEBIT Collaboration and the TITAN Collaboration),
+community and calls for more extensive experimental and             Precision Mass Measurements of Neutron-Rich Scandium
+theoretical studies.                                                Isotopes Refine the Evolution of N = 32 and N = 34
+                                                                    Shell Closures, Phys. Rev. Lett. 126, 042501 (2021).
+   We acknowledge the funding from the European
+                                                                [9] S. Iimura, M. Rosenbusch, A. Takamine, Y. Tsunoda,
+Union’s Horizon 2020 research and innovation pro-                   M. Wada, S. Chen, D. S. Hou, W. Xian, H. Ishiyama,
+gramme under Grant Agreement No. 771036 (ERC                        S. Yan, P. Schury, H. Crawford, P. Doornenbal, Y. Hi-
+CoG MAIDEN), No. 101057511 (EURO-LABS) and                          rayama, Y. Ito, S. Kimura, T. Koiwai, T. M. Kojima,
+No. 861198–LISA–H2020-MSCA-ITN-2019 and from the                    H. Koura, J. Lee, J. Liu, S. Michimasa, H. Miyatake, J. Y.
+Research Council of Finland projects No. 354589, No.                Moon, S. Naimi, S. Nishimura, T. Niwase, A. Odahara,
+295207, No. 306980, No. 327629 and No. 354968. The                  T. Otsuka, S. Paschalis, M. Petri, N. Shimizu, T. Sonoda,
+                                                                    D. Suzuki, Y. X. Watanabe, K. Wimmer, and H. Wollnik,
+financial support provided by the Vilho, Yrjö and Kalle
+                                                                    Study of the N = 32 and N = 34 Shell Gap for Ti and
+Väisälä Foundation is acknowledged by J. Ruotsalainen.              V by the First High-Precision Multireflection Time-of-
+We thank Markus Kortelainen for insightful discussions.             Flight Mass Measurements at BigRIPS-SLOWRI, Phys.
+                                                                    Rev. Lett. 130, 012501 (2023).
+                                                               [10] R. F. Garcia Ruiz, M. L. Bissell, K. Blaum, A. Ekström,
+                                                                    N. Frömmgen, G. Hagen, M. Hammen, K. Hebeler,
+                                                                    J. D. Holt, G. R. Jansen, M. Kowalska, K. Kreim,
+  ∗
+     arthur.a.jaries@jyu.fi                                         W. Nazarewicz, R. Neugart, G. Neyens, W. Nörter-
+  †
+     marek.m.stryjczyk@jyu.fi                                       shäuser, T. Papenbrock, J. Papuga, A. Schwenk, J. Si-
+   ‡
+     anu.kankainen@jyu.fi                                           monis, K. Wendt, and D. T. Yordanov, Unexpectedly
+ [1] T. Eronen, A. Kankainen, and J. Äystö, Ion traps in nu-        large charge radii of neutron-rich calcium isotopes, Na-
+     clear physics—Recent results and achievements, Progress        ture Physics 12, 594 (2016).
+     in Particle and Nuclear Physics 91, 259 (2016).           [11] Á. Koszorús, X. F. Yang, W. G. Jiang, S. J. Novario,
+                                                                                                                               6
+
+     S. W. Bai, J. Billowes, C. L. Binnersley, M. L. Bis-              G. de France, C. A. Ur, V.-V. Elomaa, T. Eronen,
+     sell, T. E. Cocolios, B. S. Cooper, R. P. de Groote,              J. Hakala, A. Jokinen, A. Kankainen, I. D. Moore, J. Ris-
+     A. Ekström, K. T. Flanagan, C. Forssén, S. Franchoo,              sanen, A. Saastamoinen, J. Szerypo, C. Weber, and
+     R. F. G. Ruiz, F. P. Gustafsson, G. Hagen, G. R. Jansen,          J. Äystö, Shape coexistence in the odd-odd nucleus 98 Y:
+     A. Kanellakopoulos, M. Kortelainen, W. Nazarewicz,                The role of the g9/2 neutron extruder, Phys. Rev. C 96,
+     G. Neyens, T. Papenbrock, P.-G. Reinhard, C. M. Rick-             044333 (2017).
+     etts, B. K. Sahoo, A. R. Vernon, and S. G. Wilkins,          [23] T. Togashi, Y. Tsunoda, T. Otsuka, and N. Shimizu,
+     Charge radii of exotic potassium isotopes challenge nu-           Quantum Phase Transition in the Shape of Zr isotopes,
+     clear theory and the magic character of N = 32, Nature            Phys. Rev. Lett. 117, 172502 (2016).
+     Physics 17, 439 (2021).                                      [24] P. Brix, Zum Isotopieverschiebungseffekt in den Atom-
+[12] D. Arseniev, A. Sobiczewski, and V. Soloviev, Equilib-            spektren der Seltenen Erden, Z. Phys. 132, 579 (1952).
+     rium deformations of neutron-rich nuclei in the A ≈ 100      [25] B. R. Mottelson and S. G. Nilsson, Classification of the
+     region, Nucl. Phys. A 139, 269 (1969).                            Nucleonic States in Deformed Nuclei, Phys. Rev. 99,
+[13] R. Sheline, I. Ragnarsson, and S. Nilsson, Shell struc-           1615 (1955).
+     ture for deformed nuclear shapes, Phys. Lett. B 41, 115      [26] P. Kleinheinz, R. K. Sheline, M. R. Maier, R. M. Di-
+     (1972).                                                           amond, and F. S. Stephens, Shape Coexistence and Its
+[14] E. Cheifetz, R. C. Jared, S. G. Thompson, and J. B.               Cause in 151 Gd, Phys. Rev. Lett. 32, 68 (1974).
+     Wilhelmy, Experimental Information Concerning Defor-         [27] M. Wang, W. Huang, F. Kondev, G. Audi, and S. Naimi,
+     mation of Neutron Rich Nuclei in the A ∼ 100 Region,              The AME 2020 atomic mass evaluation (II). Tables,
+     Phys. Rev. Lett. 25, 38 (1970).                                   graphs and references, Chinese Physics C 45, 030003
+[15] P. E. Garrett, M. Zielińska, and E. Clément, An exper-            (2021).
+     imental view on shape coexistence in nuclei, Progress in     [28] F. Iachello, Analytic Description of Critical Point Nuclei
+     Particle and Nuclear Physics 124, 103931 (2022).                  in a Spherical-Axially Deformed Shape Phase Transition,
+[16] H. Raimbault-Hartmann, G. Audi, D. Beck, G. Bollen,               Phys. Rev. Lett. 87, 052502 (2001).
+     M. de Saint Simon, H.-J. Kluge, M. König, R. Moore,          [29] T. Otsuka, Y. Tsunoda, T. Abe, N. Shimizu, and
+     S. Schwarz, G. Savard, and J. Szerypo, High-accuracy              P. Van Duppen, Underlying Structure of Collective
+     mass determination of neutron-rich rubidium and stron-            Bands and Self-Organization in Quantum Systems, Phys.
+     tium isotopes, Nuclear Physics A 706, 3 (2002).                   Rev. Lett. 123, 222502 (2019).
+[17] U. Hager, T. Eronen, J. Hakala, A. Jokinen, V. S. Kolhi-     [30] M. Vilen, J. M. Kelly, A. Kankainen, M. Brodeur,
+     nen, S. Kopecky, I. Moore, A. Nieminen, M. Oinonen,               A. Aprahamian, L. Canete, T. Eronen, A. Jokinen,
+     S. Rinta-Antila, J. Szerypo, and J. Äystö, First Pre-             T. Kuta, I. D. Moore, M. R. Mumpower, D. A.
+     cision Mass Measurements of Refractory Fission Frag-              Nesterenko, H. Penttilä, I. Pohjalainen, W. S. Porter,
+     ments, Phys. Rev. Lett. 96, 042504 (2006).                        S. Rinta-Antila, R. Surman, A. Voss, and J. Äystö, Pre-
+[18] S. Rahaman, U. Hager, V. V. Elomaa, T. Eronen,                    cision Mass Measurements on Neutron-Rich Rare-Earth
+     J. Hakala, A. Jokinen, A. Kankainen, P. Karvonen, I. D.           Isotopes at JYFLTRAP: Reduced Neutron Pairing and
+     Moore, H. Penttilä, S. Rinta-Antila, J. Rissanen, A. Saas-        Implications for r-Process Calculations, Phys. Rev. Lett.
+     tamoinen, T. Sonoda, and J. Äystö, Precise atomic                 120, 262701 (2018).
+     masses of neutron-rich Br and Rb nuclei close to the r-      [31] A. Jaries, S. Nikas, A. Kankainen, T. Eronen, O. Be-
+     process path, The European Physical Journal A 32, 87              liuskina, T. Dickel, M. Flayol, Z. Ge, M. Hukkanen,
+     (2007).                                                           M. Mougeot, I. Pohjalainen, A. Raggio, M. Reponen,
+[19] U. Hager, A. Jokinen, V.-V. Elomaa, T. Eronen,                    J. Ruotsalainen, M. Stryjczyk, and V. Virtanen, Probing
+     J. Hakala, A. Kankainen, S. Rahaman, J. Rissanen,                 the N = 104 midshell region for the r process via pre-
+     I. Moore, S. Rinta-Antila, A. Saastamoinen, T. Sonoda,            cision mass spectrometry of neutron-rich rare-earth iso-
+     and J. Äystö, Precision mass measurements of neutron-             topes with the JYFLTRAP double Penning trap, Phys.
+     rich yttrium and niobium isotopes, Nuclear Physics A              Rev. C 110, 045809 (2024).
+     793, 20 (2007).                                              [32] G. Savard, J. Wang, K. Sharma, H. Sharma, J. Clark,
+[20] V. V. Simon, T. Brunner, U. Chowdhury, B. Eberhardt,              C. Boudreau, F. Buchinger, J. Crawford, J. Greene,
+     S. Ettenauer, A. T. Gallant, E. Mané, M. C. Simon,                S. Gulick, A. Hecht, J. Lee, A. Levand, N. Scielzo,
+     P. Delheij, M. R. Pearson, G. Audi, G. Gwinner, D. Lun-           W. Trimble, J. Vaz, and B. Zabransky, Studies of
+     ney, H. Schatz, and J. Dilling, Penning-trap mass spec-           neutron-rich isotopes with the CPT mass spectrometer
+     trometry of highly charged, neutron-rich Rb and Sr iso-           and the CARIBU project, International Journal of Mass
+     topes in the vicinity of A ≈ 100, Phys. Rev. C 85, 064308         Spectrometry 251, 252 (2006).
+     (2012).                                                      [33] J. Van Schelt, D. Lascar, G. Savard, J. A. Clark, S. Cald-
+[21] R. Klawitter, A. Bader, M. Brodeur, U. Chowdhury,                 well, A. Chaudhuri, J. Fallis, J. P. Greene, A. F. Levand,
+     A. Chaudhuri, J. Fallis, A. T. Gallant, A. Grossheim,             G. Li, K. S. Sharma, M. G. Sternberg, T. Sun, and B. J.
+     A. A. Kwiatkowski, D. Lascar, K. G. Leach, A. Lennarz,            Zabransky, Mass measurements near the r-process path
+     T. D. Macdonald, J. Pearkes, S. Seeraji, M. C. Simon,             using the Canadian Penning Trap mass spectrometer,
+     V. V. Simon, B. E. Schultz, and J. Dilling, Mass measure-         Phys. Rev. C 85, 045805 (2012).
+     ments of neutron-rich Rb and Sr isotopes, Phys. Rev. C       [34] R. Orford, A phase-imaging technique for precision mass
+     93, 045807 (2016).                                                measurements of neutron-rich nuclei with the Canadian
+[22] W. Urban, M. Czerwiński, J. Kurpeta, T. Rząca-Urban,              Penning Trap mass spectrometer, Ph.D. thesis, McGill
+     J. Wiśniewski, T. Materna, L. W. Iskra, A. G. Smith,              University (2018).
+     I. Ahmad, A. Blanc, H. Faust, U. Köster, M. Jentschel,       [35] R. Orford, N. Vassh, J. A. Clark, G. C. McLaugh-
+     P. Mutti, T. Soldner, G. S. Simpson, J. A. Pinston,               lin, M. R. Mumpower, D. Ray, G. Savard, R. Surman,
+                                                                                                                               7
+
+     F. Buchinger, D. P. Burdette, M. T. Burkey, D. A.                  R. V. F. Janssens, T. L. Khoo, and M. W. Drigert,
+     Gorelov, J. W. Klimes, W. S. Porter, K. S. Sharma, A. A.           Octupole deformation in neutron-rich barium isotopes,
+     Valverde, L. Varriano, and X. L. Yan, Searching for the            Phys. Rev. Lett. 57, 3257 (1986).
+     origin of the rare-earth peak with precision mass mea-        [47] J. Hamilton, A. Ramayya, S. Zhu, G. Ter-Akopian,
+     surements across Ce–Eu isotopic chains, Phys. Rev. C               Y. Oganessian, J. Cole, J. Rasmussen, and M. Stoyer,
+     105, L052802 (2022).                                               New insights from studies of spontaneous fission with
+[36] A. Syntfeld, H. Mach, R. Kaczarowski, W. Kurcewicz,                large detector arrays, Progress in Particle and Nuclear
+     W. Płóciennik, W. Urban, B. Fogelberg, and P. Hoff,                Physics 35, 635 (1995).
+     Study of 149 Ce levels populated in the β − decay of 149 La   [48] M. Jones, W. Urban, J. Durell, M. Leddy, W. Phillips,
+     and signature splitting of the neutron i13/2 band, Nuclear         A. Smith, B. Varley, I. Ahmad, L. Morss, M. Bentaleb,
+     Physics A 710, 221 (2002).                                         E. Lubkiewicz, and N. Schulz, Parities and multipolari-
+[37] R. Knöbel, M. Diwisch, H. Geissel, Y. A. Litvinov,                 ties of gamma rays in neutron-rich odd-mass Ba nuclei,
+     Z. Patyk, W. R. Plaß, C. Scheidenberger, B. Sun, H. We-            Nuclear Physics A 605, 133 (1996).
+     ick, F. Bosch, D. Boutin, L. Chen, C. Dimopoulou,             [49] S. J. Zhu, J. H. Hamilton, A. V. Ramayya, M. G. Wang,
+     A. Dolinskii, B. Franczak, B. Franzke, M. Hausmann,                E. F. Jones, J. K. Hwang, B. R. S. Babu, W. C. Ma,
+     C. Kozhuharov, J. Kurcewicz, S. A. Litvinov, M. Matoš,             G. L. Long, M. Li, L. Y. Zhu, J. K. Deng, T. N. Ginter,
+     M. Mazzocco, G. Münzenberg, S. Nakajima, C. Nocif-                 J. Kormicki, J. D. Cole, R. Aryaeinejad, Y. K. Dard-
+     oro, F. Nolden, T. Ohtsubo, A. Ozawa, J. Stadlmann,                enne, M. W. Drigert, G. T. Akopian, Y. T. Oganessian,
+     M. Steck, T. Suzuki, P. M. Walker, M. Winkler, and                 A. Daniel, J. O. Rasmussen, M. A. Stoyer, I. Y. Lee,
+     T. Yamaguchi, New results from isochronous mass mea-               S. Y. Chu, K. E. Gregorich, M. F. Mohar, S. G. Prussin,
+     surements of neutron-rich uranium fission fragments with           N. R. Johnson, and F. K. McGowan, High spin octupole
+     the FRS-ESR-facility at GSI, The European Physical                 correlations in the N = 85, 139 Xe and 141 Baisotones,
+     Journal A 52, 138 (2016).                                          Journal of Physics G: Nuclear and Particle Physics 23,
+[38] B. Singh, Nuclear Data Sheets for A = 151, Nuclear Data            L77 (1997).
+     Sheets 110, 1 (2009).                                         [50] J. Hamilton, A. Ramayya, J. Hwang, J. Kormicki,
+[39] From ENSDF database as of 06 Aug 2024. Version avail-              B. Babu, A. Sandulescu, A. Florescu, W. Greiner, G. Ter-
+     able at http://www.nndc.bnl.gov/ensarchivals/.                     Akopian, Y. Oganessian, A. Daniel, S. Zhu, M. Wang,
+[40] A. Syntfeld, H. Mach, W. Płóciennik, W. Kurcewicz, and             T. Ginter, J. Deng, W. Ma, G. Popeko, Q. Lu, E. Jones,
+     B. Fogelberg, First structure information on the exotic            R. Dodder, P. Gore, W. Nazarewicz, J. Rasmussen,
+     149
+         La from the β − -decay of 149 Ba, The European Physi-          S. Asztalos, I. Lee, S. Chu, K. Gregorich, A. Macchi-
+     cal Journal A - Hadrons and Nuclei 20, 359 (2004).                 avelli, M. Mohar, S. Prussin, M. Stoyer, R. Lougheed,
+[41] W. Urban, T. Rząca-Urban, A. Syntfeld-Każuch, J. L.                K. Moody, J. Wild, L. Bernstein, J. Becker, J. Cole,
+     Durell, A. G. Smith, B. J. Varley, and I. Ahmad, Near-             R. Aryaeinejad, Y. Dardenne, M. Drigert, K. Butler-
+     yrast structure of the 149 La nucleus, Phys. Rev. C 76,            Moore, R. Donangelo, and H. Griffin, New cold and ultra
+     037301 (2007).                                                     hot binary and cold ternary spontaneous fission modes
+[42] W. Urban, W. R. Phillips, J. L. Durell, M. A. Jones,               for 252 Cf and new band structures with gammasphere,
+     M. Leddy, C. J. Pearson, A. G. Smith, B. J. Varley,                Progress in Particle and Nuclear Physics 38, 273 (1997).
+     I. Ahmad, L. R. Morss, M. Bentaleb, E. Lubkiewicz, and        [51] Z. S. jiang (S J Zhu), W. Mu-ge, J. H. Hamilton,
+     N. Schulz, Octupole correlations in neutron rich, odd-A            A. V. Ramayya, B. R. S. Babu, W. C. Ma, L. Gui-
+     lanthanum nuclei, Phys. Rev. C 54, 945 (1996).                     lu, D. Jing-kang, Z. Ling-yan, L. Ming, T. N. Ginter,
+[43] S. J. Zhu, J. H. Hamilton, A. V. Ramayya, M. G. Wang,              J. Komicki, J. D. Cole, R. Aryaeinejad, Y. K. Dard-
+     J. K. Hwang, E. F. Jones, L. K. Peker, B. R. S. Babu,              enne, M. W. Drigert, J. O. Rasmussen, T. Y. Oganessian,
+     G. Drafta, W. C. Ma, G. L. Long, L. Y. Zhu, M. Li,                 M. A. Stoyer, S. Y. Chu, K. E. Gregorich, M. F. Mohar,
+     C. Y. Gan, T. N. Ginter, J. Kormicki, J. K. Deng, D. T.            S. G. Prussin, I. Y. Lee, N. R. Johnson, and F. K. Mc-
+     Shi, W. E. Collins, J. D. Cole, R. Aryaeinejad, M. W.              Gowan, Reflection Asymmetric Shapes in the Neutron-
+     Drigert, J. O. Rasmussen, R. Donangelo, J. Gilat, S. Asz-          Rich 140,143 Ba Isotopes, Chinese Physics Letters 14, 569
+     talos, I. Y. Lee, A. O. Macchiavelli, S. Y. Chu, K. E. Gre-        (1997).
+     gorich, M. F. Mohar, M. A. Stoyer, R. W. Lougheed, K. J.      [52] W. Urban, M. Jones, J. Durell, M. Leddy, W. Phillips,
+     Moody, J. F. Wild, S. G. Prussin, G. M. Ter-Akopian,               A. Smith, B. Varley, I. Ahmad, L. Morss, M. Bentaleb,
+     A. V. Daniel, and Y. T. Oganessian, Octupole corre-                E. Lubkiewicz, and N. Schulz, Octupole correlations in
+     lations in neutron-rich 145,147 La nuclei: Coriolis-limit-         neutron-rich, even-even barium isotopes, Nuclear Physics
+     coupling bands with aligned h11/2 proton, Phys. Rev. C             A 613, 107 (1997).
+     59, 1316 (1999).                                              [53] S. Zhu, Q. Lu, J. Hamilton, A. Ramayya, L. Peker,
+[44] J. Wiśniewski, W. Urban, T. Rząca-Urban, A. G. Smith,              M. Wang, W. Ma, B. Babu, T. Ginter, J. Ko-
+     J. F. Smith, G. S. Simpson, I. Ahmad, and J. P. Greene,            rmicki, D. Shi, J. Deng, W. Nazarewicz, J. Rasmussen,
+     Parity-doublet structure in the 147 57 La90 nucleus, Phys.         M. Stoyer, S. Chu, K. Gregorich, M. Mohar, S. Aszta-
+     Rev. C 96, 064301 (2017).                                          los, S. Prussin, J. Cole, R. Aryaeinejad, Y. Dardenne,
+[45] M. A. Cardona, D. Hojman, B. Roussière, I. Deloncle,               M. Drigert, K. Moody, R. Loughed, J. Wild, N. Johnson,
+     N. Barré-Boscher, M. C. Mhamed, E. Cottereau, B. I.                I. Lee, F. McGowan, G. Ter-Akopian, and Y. Oganessian,
+     Dimitrov, G. T. Gavrilov, A. Gottardo, C. Lau, S. Roc-             Octupole deformation in 142,143 Ba and 144 Ce: new band
+     cia, S. Tusseau-Nenez, D. Verney, and M. S. Yavahchova,            structures in neutron-rich Ba-isotopes, Physics Letters B
+     145
+         Ba β − decay: Excited states and half-lives in neutron-        357, 273 (1995).
+     rich 145 La, Phys. Rev. C 103, 034308 (2021).                 [54] W. Phillips, R. Janssens, I. Ahmad, H. Emling, R. Holz-
+[46] W. R. Phillips, I. Ahmad, H. Emling, R. Holzmann,                  mann, T. Khoo, and M. Drigert, Octupole correlation
+                                                                                                                                 8
+
+     effects near Z = 56, N = 88, Physics Letters B 212, 402            moinen, S. Rinta-Antila, V. Sonnenschein, and J. Äystö,
+     (1988).                                                            Towards commissioning the new IGISOL-4 facility, Nu-
+[55] Y. J. Chen, S. J. Zhu, J. H. Hamilton, A. V. Ramayya,              clear Instruments and Methods in Physics Research Sec-
+     J. K. Hwang, M. Sakhaee, Y. X. Luo, J. O. Rasmussen,               tion B: Beam Interactions with Materials and Atoms
+     K. Li, I. Y. Lee, X. L. Che, H. B. Ding, and M. L. Li,             317, 208 (2013).
+     Search for octupole correlations in neutron-rich 148 Ce nu-   [66] H. Penttilä, V. V. Elomaa, T. Eronen, J. Hakala, A. Joki-
+     cleus, Phys. Rev. C 73, 054316 (2006).                             nen, A. Kankainen, I. D. Moore, S. Rahaman, S. Rinta-
+[56] S. J. Zhu, M. Sakhaee, J. H. Hamilton, A. V. Ramayya,              Antila, J. Rissanen, V. Rubchenya, A. Saastamoinen,
+     N. T. Brewer, J. K. Hwang, S. H. Liu, E. Y. Yeoh, Z. G.            C. Weber, and J. Äystö, Fission yield studies at the igisol
+     Xiao, Q. Xu, Z. Zhang, Y. X. Luo, J. O. Rasmussen,                 facility, The European Physical Journal A 48, 43 (2012).
+     I. Y. Lee, K. Li, and W. C. Ma, Observation of new            [67] A. Al-Adili, K. Jansson, M. Lantz, A. Solders,
+     levels and proposed octupole correlations in neutron-rich          D. Gorelov, C. Gustavsson, A. Mattera, I. Moore,
+     150
+         Ce, Phys. Rev. C 85, 014330 (2012).                            A. Prokofiev, V. Rakopoulos, et al., Simulations of the
+[57] H. J. Li, S. J. Zhu, J. H. Hamilton, A. V. Ramayya, J. K.          fission-product stopping efficiency in IGISOL, The Euro-
+     Hwang, Z. G. Xiao, M. Sakhaee, J. Y. Guo, S. W. Chen,              pean Physical Journal A 51, 1 (2015).
+     N. T. Brewer, S. H. Liu, K. Li, E. Y. Yeoh, Z. Zhang,         [68] P. Karvonen, I. Moore, T. Sonoda, T. Kessler, H. Pent-
+     Y. X. Luo, J. O. Rasmussen, I. Y. Lee, G. Ter-Akopian,             tilä, K. Peräjärvi, P. Ronkanen, and J. Äystö, A sex-
+     A. Daniel, Y. T. Oganessian, and W. C. Ma, Identifica-             tupole ion beam guide to improve the efficiency and beam
+     tion of a new side-band and proposed octupole correla-             quality at IGISOL, Nuclear Instruments and Methods in
+     tions in very neutron-rich 152 Ce, Phys. Rev. C 86, 067302         Physics Research Section B: Beam Interactions with Ma-
+     (2012).                                                            terials and Atoms 266, 4794 (2008).
+[58] Y. Cao, S. E. Agbemava, A. V. Afanasjev,                      [69] A. Nieminen, J. Huikari, A. Jokinen, J. Äystö, P. Camp-
+     W. Nazarewicz, and E. Olsen, Landscape of pear-                    bell, and E. Cochrane, Beam cooler for low-energy ra-
+     shaped even-even nuclei, Phys. Rev. C 102, 024311                  dioactive ions, Nuclear Instruments and Methods in
+     (2020).                                                            Physics Research Section A: Accelerators, Spectrometers,
+[59] V. Kolhinen, S. Kopecky, T. Eronen, U. Hager, J. Hakala,           Detectors and Associated Equipment 469, 244 (2001).
+     J. Huikari, A. Jokinen, A. Nieminen, S. Rinta-Antila,         [70] G. Savard, S. Becker, G. Bollen, H.-J. Kluge, R. Moore,
+     J. Szerypo, and J. Äystö, JYFLTRAP: a cylindrical Pen-             T. Otto, L. Schweikhard, H. Stolzenberg, and U. Wiess,
+     ning trap for isobaric beam purification at IGISOL, Nu-            A new cooling technique for heavy ions in a penning trap,
+     clear Instruments and Methods in Physics Research Sec-             Physics Letters A 158, 247 (1991).
+     tion A: Accelerators, Spectrometers, Detectors and As-        [71] A. Kellerbauer, K. Blaum, G. Bollen, F. Herfurth, H.-J.
+     sociated Equipment 528, 776 (2004).                                Kluge, M. Kuckein, E. Sauvan, C. Scheidenberger, and
+[60] T. Eronen, V. S. Kolhinen, V. V. Elomaa, D. Gorelov,               L. Schweikhard, From direct to absolute mass measure-
+     U. Hager, J. Hakala, A. Jokinen, A. Kankainen, P. Kar-             ments: A study of the accuracy of ISOLTRAP, The Eu-
+     vonen, S. Kopecky, I. D. Moore, H. Penttilä, S. Rahaman,           ropean Physical Journal D - Atomic, Molecular, Optical
+     S. Rinta-Antila, J. Rissanen, A. Saastamoinen, J. Sz-              and Plasma Physics 22, 53 (2003).
+     erypo, C. Weber, and J. Äystö, JYFLTRAP: a Penning            [72] F. Kondev, M. Wang, W. Huang, S. Naimi, and G. Audi,
+     trap for precision mass spectroscopy and isobaric purifi-          The NUBASE2020 evaluation of nuclear physics proper-
+     cation, The European Physical Journal A 48, 46 (2012).             ties, Chinese Physics C 45, 030001 (2021).
+[61] S. Eliseev, K. Blaum, M. Block, C. Droese, M. Gon-            [73] S. Kimura, M. Wada, H. Haba, H. Ishiyama, S. Ishizawa,
+     charov, E. Minaya Ramirez, D. A. Nesterenko, Y. N.                 Y. Ito, T. Niwase, M. Rosenbusch, P. Schury, and
+     Novikov, and L. Schweikhard, Phase-imaging ion-                    A. Takamine, Comprehensive mass measurement study
+     cyclotron-resonance measurements for short-lived nu-               of 252 Cf fission fragments with MRTOF-MS and detailed
+     clides, Phys. Rev. Lett. 110, 082501 (2013).                       study of masses of neutron-rich Ce isotopes, Phys. Rev.
+[62] S. Eliseev, K. Blaum, M. Block, A. Dörr, C. Droese,                C 110, 045810 (2024).
+     T. Eronen, M. Goncharov, M. Höcker, J. Ketter,                [74] Z. Niu, B. Sun, and J. Meng, Influence of nuclear
+     E. M. Ramirez, D. A. Nesterenko, Y. N. Novikov,                    physics inputs and astrophysical conditions on the Th/U
+     and L. Schweikhard, A phase-imaging technique for                  chronometer, Phys. Rev. C 80, 065806 (2009).
+     cyclotron-frequency measurements, Applied Physics B           [75] B. Zhao and S. Q. Zhang, The r-process with the Newly
+     114, 107 (2014).                                                   Developed High-precision Mass Model WS4, The Astro-
+[63] D. A. Nesterenko, T. Eronen, A. Kankainen, L. Canete,              physical Journal 874, 5 (2019).
+     A. Jokinen, I. D. Moore, H. Penttilä, S. Rinta-Antila,        [76] P. Möller, A. Sierk, T. Ichikawa, and H. Sagawa, Nuclear
+     A. de Roubin, and M. Vilen, Phase-Imaging Ion-                     ground-state masses and deformations: FRDM(2012),
+     Cyclotron-Resonance technique at the JYFLTRAP dou-                 Atomic Data and Nuclear Data Tables 109-110, 1
+     ble Penning trap mass spectrometer, The European                   (2016).
+     Physical Journal A 54, 154 (2018).                            [77] M. Kortelainen, J. McDonnell, W. Nazarewicz, P.-G.
+[64] D. A. Nesterenko, T. Eronen, Z. Ge, A. Kankainen, and              Reinhard, J. Sarich, N. Schunck, M. V. Stoitsov, and
+     M. Vilen, Study of radial motion phase advance during              S. M. Wild, Nuclear energy density optimization: Large
+     motion excitations in a Penning trap and accuracy of               deformations, Phys. Rev. C 85, 024304 (2012).
+     JYFLTRAP mass spectrometer, The European Physical             [78] J. Dobaczewski, H. Flocard, and J. Treiner, Hartree-
+     Journal A 57, 302 (2021).                                          Fock-Bogolyubov description of nuclei near the neutron-
+[65] I. Moore, T. Eronen, D. Gorelov, J. Hakala, A. Joki-               drip line, Nuclear Physics A 422, 103 (1984).
+     nen, A. Kankainen, V. Kolhinen, J. Koponen, H. Pent-          [79] G. Grams, W. Ryssens, G. Scamps, S. Goriely, and
+     tilä, I. Pohjalainen, M. Reponen, J. Rissanen, A. Saasta-          N. Chamel, Skyrme-Hartree-Fock-Bogoliubov mass mod-
+                                                                                                                               9
+
+     els on a 3D mesh: III. From atomic nuclei to neutron         [90] W. Urban, T. Rząca-Urban, A. G. Smith, G. S. Simpson,
+     stars, The European Physical Journal A 59, 270 (2023).            and J. P. Greene, First observation of excited states in
+[80] G. Andersson, S. Larsson, G. Leander, P. Möller, S. Nils-         the 154 Ce96 nucleus: Rigid rotation at Z = 58, Phys.
+     son, I. Ragnarsson, S. Åberg, R. Bengtsson, J. Dudek,             Rev. C 102, 064321 (2020).
+     B. Nerlo-Pomorska, K. Pomorski, and Z. Szymański, Nu-        [91] R. Lică, G. Benzoni, T. R. Rodríguez, M. J. G. Borge,
+     clear shell structure at very high angular momentum, Nu-          L. M. Fraile, H. Mach, A. I. Morales, M. Madurga,
+     clear Physics A 268, 205 (1976).                                  C. O. Sotty, V. Vedia, H. De Witte, J. Benito, R. N.
+[81] S. G. Nilsson, Binding states of individual nucleons in           Bernard, T. Berry, A. Bracco, F. Camera, S. Ceruti,
+     strongly deformed nuclei, Dan. Mat. Fys. Medd. 29, 1              V. Charviakova, N. Cieplicka-Oryńczak, C. Costache,
+     (1955).                                                           F. C. L. Crespi, J. Creswell, G. Fernandez-Martínez,
+[82] P. Alexa, M. Abolghasem, G. Thiamova, D. Bonatsos,                H. Fynbo, P. T. Greenlees, I. Homm, M. Huyse,
+     T. R. Rodríguez, and P.-G. Reinhard, Macroscopic and              J. Jolie, V. Karayonchev, U. Köster, J. Konki, T. Kröll,
+     microscopic description of phase transition in cerium iso-        J. Kurcewicz, T. Kurtukian-Nieto, I. Lazarus, M. V.
+     topes, Phys. Rev. C 106, 054304 (2022).                           Lund, N. Mărginean, R. Mărginean, C. Mihai, R. E. Mi-
+[83] M. Bender, P.-H. Heenen, and P.-G. Reinhard, Self-                hai, A. Negret, A. Orduz, Z. Patyk, S. Pascu, V. Puck-
+     consistent mean-field models for nuclear structure, Rev.          nell, P. Rahkila, E. Rapisarda, J. M. Regis, L. M. Rob-
+     Mod. Phys. 75, 121 (2003).                                        ledo, F. Rotaru, N. Saed-Samii, V. Sánchez-Tembleque,
+[84] M. Hukkanen, W. Ryssens, P. Ascher, M. Bender, T. Ero-            M. Stanoiu, O. Tengblad, M. Thuerauf, A. Turturica,
+     nen, S. Grévy, A. Kankainen, M. Stryjczyk, O. Be-                 P. Van Duppen, and N. Warr (IDS Collaboration), Evo-
+     liuskina, Z. Ge, S. Geldhof, M. Gerbaux, W. Gins,                 lution of deformation in neutron-rich Ba isotopes up to
+     A. Husson, D. Nesterenko, A. Raggio, M. Reponen,                  A = 150, Phys. Rev. C 97, 024305 (2018).
+     S. Rinta-Antila, J. Romero, A. de Roubin, V. Virta-          [92] W. Urban, T. Rząca-Urban, J. Wiśniewski, I. Ahmad,
+     nen, and A. Zadvornaya, Precision mass measurements               A. G. Smith, and G. S. Simpson, Structure of 0+ excita-
+     in the zirconium region pin down the mass surface across          tions in the mass A ≈ 100 region: 0+ 2 bands in
+                                                                                                                        98
+                                                                                                                           Sr and
+     the neutron midshell at N = 66, Physics Letters B 856,            100
+                                                                           Zr, Phys. Rev. C 99, 064325 (2019).
+     138916 (2024).                                               [93] R. F. Casten, D. D. Warner, D. S. Brenner, and R. L.
+[85] K. Heyde and J. L. Wood, Shape coexistence in atomic              Gill, Relation between the Z = 64 Shell Closure and the
+     nuclei, Rev. Mod. Phys. 83, 1467 (2011).                          Onset of Deformation at N = 88 − 90, Phys. Rev. Lett.
+[86] W. Nazarewicz, P. Olanders, I. Ragnarsson, J. Dudek,              47, 1433 (1981).
+     G. Leander, P. Möller, and E. Ruchowsa, Analysis of          [94] J. Dobaczewski, W. Nazarewicz, J. Skalski, and
+     octupole instability in medium-mass and heavy nuclei,             T. Werner, Nuclear Deformation: A Proton-Neutron Ef-
+     Nucl. Phys. A 429, 269 (1984).                                    fect?, Phys. Rev. Lett. 60, 2254 (1988).
+[87] W. Nazarewicz and S. L. Tabor, Octupole shapes and           [95] J. J. Cowan, C. Sneden, J. E. Lawler, A. Aprahamian,
+     shape changes at high spins in the Z≊58, N≊88 nuclei,             M. Wiescher, K. Langanke, G. Martínez-Pinedo, and F.-
+     Phys. Rev. C 45, 2226 (1992).                                     K. Thielemann, Origin of the heaviest elements: The
+[88] H. J. Li, S. J. Zhu, J. H. Hamilton, A. V. Ramayya, J. K.         rapid neutron-capture process, Rev. Mod. Phys. 93,
+     Hwang, Z. G. Xiao, M. Sakhaee, J. Y. Guo, S. W. Chen,             015002 (2021).
+     N. T. Brewer, S. H. Liu, K. Li, E. Y. Yeoh, Z. Zhang,        [96] R. Surman, J. Engel, J. R. Bennett, and B. S. Meyer,
+     Y. X. Luo, J. O. Rasmussen, I. Y. Lee, G. Ter-Akopian,            Source of the Rare-Earth Element Peak in r -Process Nu-
+     A. Daniel, Y. T. Oganessian, and W. C. Ma, Identifica-            cleosynthesis, Phys. Rev. Lett. 79, 1809 (1997).
+     tion of a new side-band and proposed octupole correla-       [97] M. R. Mumpower, G. C. McLaughlin, and R. Surman,
+     tions in very neutron-rich 152 Ce, Phys. Rev. C 86, 067302        Formation of the rare-earth peak: Gaining insight into
+     (2012).                                                           late-time r-process dynamics, Phys. Rev. C 85, 045801
+[89] S. J. Zhu, M. Sakhaee, J. H. Hamilton, A. V. Ramayya,             (2012).
+     N. T. Brewer, J. K. Hwang, S. H. Liu, E. Y. Yeoh, Z. G.      [98] Y. Hao, Y. Niu, and Z. Niu, Sensitivity of the r-process
+     Xiao, Q. Xu, Z. Zhang, Y. X. Luo, J. O. Rasmussen,                rare-earth peak abundances to nuclear masses, Physics
+     I. Y. Lee, K. Li, and W. C. Ma, Observation of new                Letters B 844, 138092 (2023).
+     levels and proposed octupole correlations in neutron-rich
+     150
+         Ce, Phys. Rev. C 85, 014330 (2012).
+

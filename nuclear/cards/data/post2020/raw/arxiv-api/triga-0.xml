@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/eMtLTbjePIHL/H4+KKV7m+v4gBg</id>
+  <title>arXiv Query: search_query=abs:TRIGA-TRAP AND submittedDate:"202101010000 TO 202612312359"&amp;id_list=&amp;start=0&amp;max_results=200</title>
+  <updated>2026-12-07T04:06:35Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=abs:TRIGA-TRAP+AND+submittedDate:%22202101010000+TO+202612312359%22&amp;start=0&amp;max_results=200&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>200</opensearch:itemsPerPage>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2311.00712v2</id>
+    <title>$τ$SPECT: A spin-flip loaded magnetic ultracold neutron trap for a determination of the neutron lifetime</title>
+    <updated>2024-08-22T16:26:25Z</updated>
+    <link href="https://arxiv.org/abs/2311.00712v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2311.00712v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The confinement of ultracold neutrons (UCNs) in a three dimensional magnetic field gradient trap allows for a measurement of the free neutron lifetime with superior control over spurious loss channels and can provide a large kinetic energy acceptance to enhance statistical sensitivity. In this paper, we present the first successful implementation of a pulsed spin-flip based loading scheme for a three-dimensional magnetic UCN trap. The measurements with the $τ$SPECT experiment were performed at the pulsed UCN source of the research reactor TRIGA Mainz. We report on detailed investigations of major systematic effects influencing the neutron storage time, statistically limited by the size of the recorded data set. The extracted neutron storage time constant of $τ= 859(16)\mathrm{s}$ is compatible with, but not to be interpreted as, a measurement of the free neutron lifetime.</summary>
+    <category term="physics.ins-det" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-10-25T07:48:44Z</published>
+    <arxiv:comment>15 pages, 19 figures, version accepted for publication in Journal of Physics G</arxiv:comment>
+    <arxiv:primary_category term="physics.ins-det"/>
+    <arxiv:journal_ref>J. Phys. G: Nucl. Part. Phys. 51 115103 (2024)</arxiv:journal_ref>
+    <author>
+      <name>J. Auler</name>
+      <arxiv:affiliation>Institute of Physics, Johannes Gutenberg University Mainz, Mainz, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. Engler</name>
+      <arxiv:affiliation>Department of Chemistry - TRIGA site, Johannes Gutenberg University Mainz, Mainz, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>K. Franz</name>
+      <arxiv:affiliation>Department of Chemistry - TRIGA site, Johannes Gutenberg University Mainz, Mainz, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>J. Kahlenberg</name>
+      <arxiv:affiliation>Institute of Physics, Johannes Gutenberg University Mainz, Mainz, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>J. Karch</name>
+      <arxiv:affiliation>Institute of Physics, Johannes Gutenberg University Mainz, Mainz, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>N. Pfeifer</name>
+      <arxiv:affiliation>Institute of Physics, Johannes Gutenberg University Mainz, Mainz, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>K. Roß</name>
+      <arxiv:affiliation>Department of Chemistry - TRIGA site, Johannes Gutenberg University Mainz, Mainz, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>C. -F. Strid</name>
+      <arxiv:affiliation>Institute of Physics, Johannes Gutenberg University Mainz, Mainz, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>N. Yazdandoost</name>
+      <arxiv:affiliation>Institute of Physics, Johannes Gutenberg University Mainz, Mainz, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>E. Adamek</name>
+      <arxiv:affiliation>Institute of Physics, Johannes Gutenberg University Mainz, Mainz, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>S. Kaufmann</name>
+      <arxiv:affiliation>Department of Chemistry - TRIGA site, Johannes Gutenberg University Mainz, Mainz, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Ch. Schmidt</name>
+      <arxiv:affiliation>Institute of Physics, Johannes Gutenberg University Mainz, Mainz, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>P. Blümler</name>
+      <arxiv:affiliation>Institute of Physics, Johannes Gutenberg University Mainz, Mainz, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. Fertl</name>
+      <arxiv:affiliation>Institute of Physics, Johannes Gutenberg University Mainz, Mainz, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>W. Heil</name>
+      <arxiv:affiliation>Institute of Physics, Johannes Gutenberg University Mainz, Mainz, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>D. Ries</name>
+      <arxiv:affiliation>Department of Chemistry - TRIGA site, Johannes Gutenberg University Mainz, Mainz, Germany</arxiv:affiliation>
+      <arxiv:affiliation>Paul Scherrer Institut, Villigen, Switzerland</arxiv:affiliation>
+    </author>
+    <arxiv:doi>10.1088/1361-6471/ad727b</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1088/1361-6471/ad727b" title="doi"/>
+  </entry>
+</feed>

@@ -1,0 +1,935 @@
+                                           Island of Inversion in neutron-rich cobalt isotopes revealed from mass measurements
+
+                                            M. Flayol,1 P. Ascher,1, ∗ D.D. Dao,2 M. Gerbaux,1 S. Grévy,1 F. Nowacki,2 A. de Roubin,1, 3 D. Atanasov,1, 4
+                                              B. Blank,1 L. Canete,5, 6 Q. Délignac,1 T. Eronen,7 Z. Ge,7 M. Hukkanen,1, 7 A. Jaries,7 A. Kankainen,7
+                                                   I.D. Moore,7 M. Mougeot,7 A. Raggio,7 J. Ruotsalainen,7 M. Stryjczyk,7, 8 and V. Virtanen7, 5
+                                                       1
+                                                        Université de Bordeaux, CNRS/IN2P3, LP2I Bordeaux, UMR 5797, F-33170 Gradignan, France
+                                                                2
+                                                                  Université de Strasbourg, CNRS, IPHC UMR 7178, F-67000 Strasbourg, France
+                                                  3
+                                                    Université de Caen Normandie, ENSICAEN, CNRS/IN2P3, LPC Caen UMR6534, F-14000 Caen, France
+                                                               4
+                                                                 SCK·CEN, Belgian Nuclear Research Centre, Boeretang 200, 2400 Mol, Belgium
+                                                                                5
+                                                                                  Grand Accélérateur National d’Ions Lourds (GANIL),
+                                                                           Bd Henri Becquerel, BP 55027, F-14076 Caen Cedex 5, France
+                                                                                6
+                                                                                  Normandie Univ., UNICAEN, F-14000 Caen, France
+                                                                      7
+                                                                        University of Jyväskylä, Department of Physics, Accelerator Laboratory,
+                                                                          P.O. Box 35(JYFL), FI-40014, University of Jyväskylä, Finland
+                                                                   8
+                                                                     Institut Laue-Langevin, 71 Avenue des Martyrs, F-38042 Grenoble, France
+
+
+
+
+arXiv:2609.10754v1 [nucl-ex] 9 Sep 2026
+                                                                                             (Dated: September 11, 2026)
+                                                           Mass measurements of the ground and isomeric states of 68 – 70Co have been performed using the
+                                                        JYFLTRAP Penning-trap mass spectrometer at the IGISOL facility. The masses were measured,
+                                                        either for the first time for the isomeric states of 68Co and 70Co, or with greatly improved precision
+                                                        for the others, removing ambiguities in the mass surface beyond N = 40. The ordering of the low
+                                                        and high-spin states in 68Co and 70Co has also been established. The results, supported by Large-
+                                                        Scale Shell Model and Discrete Non-Orthogonal Shell-Model calculations, show a gradual lowering
+                                                        of intruder states with increasing neutron number, eventually leading to an inversion in 70Co. These
+                                                        findings clarify previously proposed contradictory interpretations. Finally, we demonstrate the im-
+                                                        portance of including induced effective 3N forces for a consistent description of binding energies in
+                                                        the island of inversion near N = 40.
+
+
+                                             Introduction - The nuclear mass, directly related to the        called island of inversion (IoI) [6–10].
+                                          binding energy, is a fundamental property of atomic nu-               As nucleons are added to or removed from 68 Ni, the
+                                          clei that provides insight into subtle changes in nuclear          nucleus experiences significant changes in its shape and
+                                          structure. Binding energies serve as key benchmarks for            structure. It has been shown in [11] that removing pro-
+                                          testing nuclear shell-model predictions, such as the evolu-        tons from 68 Ni weakens the neutron pf -gd gap. This can
+                                          tion and strength of shell closures at magic neutron (N )          be interpreted as the effect of the tensor force between
+                                          and proton (Z) numbers. Additionally, high-precision               the πf7/2 and νf5/2 orbitals [12]. Similarly, adding neu-
+                                          mass spectrometry, in particular with the Penning-trap             trons in the g9/2 orbital reduces the proton gap between
+                                          Phase-Imaging Ion-Cyclotron-Resonance (PI-ICR) tech-               the f7/2 and f5/2 orbitals. These changes facilitate both
+                                          nique [1], enables the measurement of the binding ener-            proton and neutron excitations across the Z = 28 and
+                                          gies of low-energy long-lived isomeric states that are in-         N = 40 gaps, respectively, leading to nucleon configu-
+                                          accessible to conventional spectroscopy techniques. Ex-            rations with quadrupole correlations that in turn favor
+                                          citation energies of isomers provide additional valuable           non-spherical shapes. The intruder states with such con-
+                                          information on nuclear structure and potential shape co-           figurations, involving particle-hole (ph) excitations, can
+                                          existence and are therefore essential for detailed nuclear         even become the ground state for cases with the strongest
+                                          structure studies.                                                 quadrupole correlations, giving rise to the IoI. 66 Fe and
+                                                                                                             64
+                                             This work focuses on the N = 40 region near the semi-              Cr, with two and four fewer protons than 68 Ni, respec-
+                                          doubly magic 68 Ni nucleus, characterized by a closed              tively, exhibit prolate shapes [13–17], with the deforma-
+                                          Z = 28 proton shell and an N = 40 neutron sub-shell.               tion reaching a maximum in 64 Cr, at the center of the
+                                          Experimental signatures in 68 Ni, such as a relatively high        IoI.
+                                          first-excited 2+ state energy and a small B(E2; 0+ → 2+ )             Shape coexistence and intruder states have also been
+                                          strength compared to neighboring isotopes [2, 3], support          observed in neutron-rich cobalt isotopes, which have only
+                                          the presence of a sub-shell closure at N = 40, although            one proton less than Ni. In the odd-even 65−69 Co iso-
+                                          it remains moderate compared to other well-established             topes, a (1/2− ) state, interpreted as a configuration with
+                                          shell closures. Additionally, the presence of low-lying de-        one proton excitation across Z = 28, has been observed
+                                          formed excited states in 68 Ni [4, 5] highlights the com-          [18], with an excitation energy decreasing from 1.095 MeV
+                                          plexity of this region, located on the shores of the so-           in 65 Co to 182(100) keV in 69Co [19]. This (1/2− ) state
+                                                                                                             appeared to remain above the “spherical” (7/2− ) ground
+                                                                                                             state in 69 Co, although its excitation energy in 69 Co was
+                                          ∗ Contact author: ascher@lp2ib.in2p3.fr                            not known precisely.
+                                                                                                                        2
+
+   The neutron-rich odd-odd 68−70 Co isotopes also
+present two long-lived states identified in β-decay studies              69Co+                   Tacc = 79 ms
+[20, 21]: a (6− , 7− ) state corresponding to the “normal”
+configuration and a low-spin intruder state exhibiting de-
+formation. For 68 Co and 70 Co, neither the level ordering
+                                                                                                      m
+nor the excitation energies were known.
+   The unknown state orderings have led to ambiguities                    center
+in the mass trend of the Co isotopic chain. In particular,                                𝜟𝝓+
+Canete et al. [19] demonstrated, by measuring the masses
+of both the ground and isomeric states of 69 Co, that the
+previous measurement by Izzo et al. [22] had mistakenly
+assigned the isomer to the ground state. Similar misas-
+signments may have occurred in 68 Co and 70 Co, for which                                g.s.
+only a single state was observed. These ambiguities lead
+to different trends in the two-neutron separation energy
+(S2n ) along the isotopic chain, as shown in Ref. [19]: ei-
+ther a smooth evoultion from N = 39 to N = 43, or a
+sudden change in trend at N = 43. Precise mass mea-            Figure 1: Ion projection of 69 Co+ on the position-
+surements are therefore crucial to clarify the mass surface    sensitive detector after magnetron damping only ("cen-
+in this region.                                                ter") and after rotation at the reduced cyclotron fre-
+   In this context, we report mass measurements of the         quency for Tacc . The ground state ("g.s.") and isomeric
+ground and isomeric states in 68−70 Co. The experimen-         state ("m") are clearly separated in phase by ∆ϕ+ .
+tal setup and data analysis are detailed in the following
+sections, followed by a discussion of the results and their
+implications for nuclear structure. These data contribute      the frequency ratios, the mass excesses as well as the
+to a refining of the Lenzi-Nowacki-Poves-Sieja (LNPS)          spin-parity and half-life orderings of the two long-lived
+interaction [9] and a broader study of binding energies        states in 68 Co and 70 Co (presented later in this paper).
+in this region.                                                   For 69 Co, the mass excesses of both the isomeric and
+                                                               ground states obtained in this work are in agreement with
+   Results - The experiment was carried out at the Ion         Ref. [19], confirming that the authors of Ref. [22] likely
+Guide Isotope Separator On-Line (IGISOL) facility [23]         measured the isomeric state, or a mixture strongly dom-
+using the JYFLTRAP double Penning-trap mass spec-              inated by it. The mass uncertainties have been greatly
+trometer [24] at the University of Jyväskylä, Finland.         reduced compared to Ref. [19], with a 14-fold improve-
+Details about the beam production and preparation are          ment for the isomeric state. For 68 Co and 70 Co, the
+given in the Supplemental Material. The masses of the          mass excesses of the isomeric states were measured for
+ground and isomeric states of 68−70 Co were indepen-           the first time, and the precision of the ground-state mass
+dently measured for the first time using the PI-ICR tech-      excesses were improved. Our results indicate that the
+nique [1, 25]. The cyclotron frequency νc = qB/(2πm) of        mass measurement of 70 Co at JYFLTRAP [19] and 68 Co
+an ion with a mass m and a charge q in a magnetic field B      at LEBIT [22] most likely corresponded to the ground
+was determined from the angular difference between the         state, or to a mixture dominated by the ground state.
+projections of the radial cyclotron (ϕ+ ) and magnetron        The present mass measurements of pure ground states al-
+(ϕ− ) phases, accumulated during a time Tacc , onto a          lows us to clarify the mass surface, that will be described
+position-sensitive detector (see the time patterns in [26]).   and interpreted in the discussion section.
+Figure 1 shows a measurement for 69 Co, where the iso-            In addition to the mass measurements, the ordering of
+meric state (m) on the right and the ground state (g.s.)       the two long-lived states in 68 Co and 70 Co was investi-
+at the bottom are clearly separated. The phase differ-         gated. In previous β−decay experiments [20, 29–31], two
+ence measured between the two states ∆ϕ+ corresponds           states had been identified for each isotope, with tentative
+to an excitation energy of 148.3(76) keV. The magnetic         spin-parity assignments and half-life measurements, but
+field strength B was determined using reference isobaric       the ground vs. isomeric state ordering could not be
+ions present in the beam. Finally, the atomic mass was         established. Using the PI-ICR technique, the two states
+derived from the cyclotron frequency ratio r between the       can be clearly resolved. By varying the accumulation
+reference ion and the ion of interest. Comprehensive de-       time (Tacc ) and counting ions, one can determine which
+tails on the systematic aspects of the PI-ICR technique        of the two half-lives provides the best agreement with
+at JYFLTRAP can be found in [25, 26]. In this work,            the data. Count rates were normalized to a stable
+statistical uncertainties were highly dominant.                reference ion present in the beam, to account for beam
+   Table I summarizes the results of this work, including      fluctuations. Since Tacc was not the only parameter
+                                                                                                                                           3
+
+   Table I: Half-lives (T1/2 ) and spin-parities (I π ) based on NUBASE 2020 [27], mass-excess values from this work
+                                                                       ∗               ∗
+   (MEexp ) and from AME 2020 (MEAM E ) [28] as well as previous (Elit   ) and new (Eexp ) excitation energies for the
+   isomeric states. The values in bold correspond to the cases where the state ordering was newly established in this
+   work. The symbol "#" denotes a value based on extrapolations. In the last column, the singly-charged ions used to
+   determine the frequency ratios r = νref /ν are listed.
+
+                                                                                    ∗          ∗
+                                  T1/2 [ms]       Iπ      MEexp [keV] MEAM E [keV] Eexp [keV] Elit [keV]      r = νref /ν     Ref
+                        68
+                             Co    200(20)       (7− )    −51652.5(7)    −51643(4)                          1.000290095(8)    68
+                                                                                                                                   Zn
+                   68m                              −                                                                         68
+                             Co 1600(300) (2 ) −51573.0(21) −51490(150)# 79.5(22) 150(150)# 1.000291352(32)                        Zn
+                    69
+                         Co        180(20)      (7/2− ) −50320.2(63)     −50390(90)                         0.999997612(72) 69m Co
+                   69m
+                             Co    750(250)     1/2− # −50171.9(43)      −50213(13)   148.3(76)   170(90)   1.000298364(65)   69
+                                                                                                                                   Ga
+                    70                              +                                                                         70
+                         Co        508(7)        (1 ) −46508.1(17)       −46525(11)                         1.000353979(18)        Zn
+                   70m
+                             Co    112(7)        (7− ) −46239.7(47) −46330(200)# 268.4(50) 200(200)# 1.000358107(68)          70
+                                                                                                                                   Zn
+
+
+   modified in the different measurements, the relative                           1p1/2 , 0g9/2 , and 1d5/2 orbitals for neutrons, on top of
+   rates before any accumulation in the cooler-buncher                            an inert 48 Ca core. The Hamiltonian is the LNPS effec-
+   and the traps (and thus expected to be constant)                               tive interaction [33] which has been very successful in the
+   were computed assuming one or the other possible                               studied region [34, 35]. In this work, new experimental
+   half-lives, as illustrated for 70 Co in Figure 2. A reduced                    constraints on proton core excitations in 73 Co have been
+   chi-square analysis of the fits provides strong statistical                    adopted [36]. The remaining physics dealing with the
+   support for the state assignments (> 2σ). For 70 Co, the                       Island of Inversion is left unchanged.
+   long-lived low-spin state has clearly been identified as                          Figure 3 shows the comparison between the experi-
+   the ground state, whereas for 68 Co, the data strongly                         mental low-lying spectra of 65,67−71 Co and theoretical
+   favors the short-lived high-spin state as the ground state.                    calculations. For the even-N cobalt isotopes (see the left
+                                                                                  panel of Figure 3) , the agreement is very good, showing
+                                                                                  a rapid lowering of the first excited 1/2− state, reach-
+                                                               2                  ing a minimum in 69 Co. This energy is expected to in-
+    100                             T1/2 fixed at 112 ms, NDF = 2.65              crease again in 71 Co. The configurations of these states,
+                                                                                  in terms of the number of particle-hole excitations across
+       50                                                                         Z = 28 and N = 40, are shown in the inset of Figure 3.
+                                                                                  Details of proton and neutron excitations above Z = 28
+
+N70Co/N70Zn
+                                                                                  and N = 40, respectively, are given in Table 1 of the Sup-
+                                                               2
+                                                                                  plemental Material. One can observe a normal structure
+              4                     T1/2 fixed at 508 ms, NDF = 0.47              for the 7/2− ground state and an intruder configuration
+                                                                                  for the 1/2− isomeric state in 67,69,71 Co.
+              3                                                                      For the odd-odd cobalt isotopes (see the right panel of
+                                                                                  Figure 3), the situation is more complex, with compet-
+                                                                                  ing positive- and negative-parity states within a narrow
+                  0.5             0.6        0.7         0.8       0.9     1.0    energy range. Nevertheless, the reproduction is satisfac-
+                                        Cycle length [s]                          tory, particularly for 70 Co, where a positive-parity state
+                                                                                  becomes the ground state, with a high-spin negative-
+   Figure 2: Ratio of the initial 70 Co ground-state rate to
+                                                                                  parity state lying at a few hundreds of keV. The configu-
+   the initial 70 Zn rate as a function of the cycle length. The
+   70                                                                             ration of the ground state, shown in the inset of Figure 3,
+      Co ground-state rate is calculated using the two exper-
+                                                                                  corresponds to an intruder configuration. This inversion
+   imentally known half-life values (112 ms for the upper
+                                                                                  is only present in 70 Co and appears at the transition be-
+   panel and 508 ms for the lower panel) from [31]. The red
+                                                                                  tween the deformation regime in iron isotopes and the
+   and yellow curves correspond to non-linear least-squares
+                                                                                  normal regime in nickel isotopes. The present experimen-
+   fits assuming a constant value in both scenarios.
+                                                                                  tal ground-state assignment and its associated theoretical
+                                                                                  interpretation are at variance with another recent beta-
+     Discussion - In the following, the deduced spec-                             decay study [37], but are consistent with the scenario
+   troscopy is interpreted using Large Scale Shell-Model                          proposed by Morales et al. in their beta-decay study of
+   (LSSM) [32] diagonalizations. The valence space is com-                        A = 70 nuclei [30].
+   posed of the pf shell for protons and the 1p3/2 , 0f5/2 ,                         For additional insight into shape coexistence, we per-
+                                                                                                                                                                                                                                                                                           4
+
+                                                                                                                                                                     Ground state
+
+
+
+
+                                                                                                       Number of ph excitations
+                                                                                                                                                                          Isomer
+
+
+
+                           1367 1/2−
+
+
+
+
+ Excitation energy (keV)
+                                       1095 (1/2−)
+
+
+
+                                                      760
+                                                                                                                                   67Co 68Co 69Co 70Co 71
+                                                                                                                                                          Co                                 c)
+                                                            1/2−
+
+                                                                                                                                  651   1/2−                                                                                            609               2−
+                                                                                                                                                                                              552       2+
+                                                                   491   (1/2− )                                                                                                                                                     383                  1+
+                                                                                                                                                                                                                                  366                      6−
+                                                                                                                                                                                                                                  357                      7−
+                                                                                                                                                                                            227         7−−                          276                  2+ 268       (7−)
+                                                                                   175   1/2− 148 (1/2−)
+                                                                                                                                                                                         226             6
+                                                                                                                                                                                            145         2−
+                                                                                                                                                                                            107         1+ 80              (2−)         75                3+
+                                7/2−        (7/2− )         7/2−         (7/2− )         7/2−     (7/2− )                                   7/2−            (7/2− )                                     3+                 (7− )                          1+           (1+ )
+               0
+                            LSSM        Exp.           LSSM         Exp.           LSSM         Exp.                               LSSM                 Exp.                                      LSSM             Exp.                    LSSM                 Exp.
+                                65Co                        67Co                         69Co                                               71Co                                                      68Co                                            70Co
+                                                                         Odd-Even                                                                                         a)                                               Odd-Odd                                                    b)
+
+Figure 3: Energy spectra for 65,67−71 Co calculated with LSSM and compared to experimental data, (a) for odd-even
+nuclei and (b) for odd-odd ones. The levels assigned and measured in this work are shown in red. (c) Calculated
+number of particle-hole excitations for the ground and isomeric states, shown in blue and orange, respectively.
+
+
+form Discrete Non-Orthogonal Shell-Model (DNO-SM)                                                                                                           70                                                               70
+                                                                                                                                                                     Fe                                                               Co
+calculations. With this recent development [38, 39], we                                                                                                     0.4 60                                                           0.4 60
+
+diagonalize the same effective interaction within the same                                                                                  01+ 0.                        6
+                                                                                                                                                                           7  50                             11+ 0.                     50
+                                                                                                                                                                                                                                        6
+                                                                                                                                                                                                                                                      8
+                                                                                                                                                                                                                                                                                       10
+                                                                                                                                                                                                                                                                                       9
+                                                                                                                                                        3                          40                                    3                       40
+valence space as in LSSM in a basis set of the most rel-                                                                                                         8
+                                                                                                                                                                               8              γ (deg)                             8
+                                                                                                                                                                                                                                  7
+                                                                                                                                                                                                                                                               γ (deg)                 8
+                                                                                                                                                                                                                                                                                       7
+                                                                                                                                                                                        30                                                   7
+                                                                                                                                                                                                                                                      30
+
+
+
+                                                                                                                                                                                                                                                                       Energy (MeV)
+                                                                                                                                                  0.2        5
+                                                                                                                                                                                                                   0.2        5
+evant deformed Hartree-Fock states defined by β (axial                                                                                                                                                                                                                                 6
+                                                                                                                                                                                                                                                                                       5
+                                                                                                                                                                                         20                                                               20
+deformation) and γ (triaxial) degrees of freedom (see [38]                                                                                  0.1                                                              0.1                                                                       4
+                                                                                                                                                                                                                                                                                       3
+                                                                                                                                                                                             10                                                            10
+for details of this expansion). Figure S1 of the Supple-                                                                                                                                                                                                                               2
+                                                                                                                                        0
+                                                                                                                                                                                     5
+                                                                                                                                                                                                        0
+                                                                                                                                                                                                                                                  5                                    1
+mental Material shows the resulting Potential Energy                                                                                                                                       0      β                                                         0   β                      0
+                                                                                                                                            0       0.1          0.2           0.3       0.4                0        0.1          0.2       0.3           0.4
+Surfaces (PES) and expansions of the wave-functions.
+For each even-N cobalt isotope, we compute the 7/2−                                                                                 Figure 4: Parentage of the ground-state and intruder
+ground state and the first excited 1/2− intruder state,                                                                             structures between the even-even deformed 70 Fe and the
+whereas for each corresponding nickel isotope (Z + 1, N ),                                                                          odd-odd 70 Co following the wave-function decomposition
+we compute the ground state and the excited proton-                                                                                 onto the quadrupole (β, γ) deformation components. The
+intruder 0+ state. The cobalt and corresponding nickel                                                                              orange circles represent the probability of each deformed
+ground states all exhibit spherical components and sim-                                                                             configuration into the correlated wavefunction.
+ilar PES patterns, whereas the excited states are domi-
+nated by strongly deformed configurations. This similar-
+ity reflects the coupling of a proton hole in cobalt to a
+                                                                                                                                    the shell-model, binding energies can be determined in-
+prolate-deformed nickel core.
+                                                                                                                                    dependently of the spectroscopy by adding to the Hamil-
+   We discuss now the structure of the 1+ ground state
+                                                                                                                                    tonian terms that depend only on the total number of
+of 70 Co. Figure 4 shows the PES and the expansion of
+                                                                                                                                    valence protons and neutrons. In the present work, we
+the wave-functions in the PES for both 70 Fe and 70 Co
+                                                                                                                                    supplement the LNPS Hamiltonian with such a "mas-
+ground states. The collective character of 70 Fe, evidenced
+                                                                                                                                    ter" monopole two-body (V2N ) or two- plus three-body
+by its low-lying 2+ state at 480(13) keV [40], is well re-
+                                                                                                                                    (V2N +V3N ) term. Details are given in the Supplemental
+produced in the calculations, showing sizable deformed
+                                                                                                                                    Material, where the deviations between experimental and
+components with β= 0.2-0.3. A similar pattern is found
+                                                                                                                                    shell-model binding energies are also shown (see Fig. S2).
+for 70 Co, which is one proton particle and one neutron
+                                                                                                                                    This comparison yields rms deviations of only 0.514 MeV
+hole coupled to 70 Fe, supporting its deformed character.
+                                                                                                                                    and 0.214 MeV when using quadratic and cubic master
+  Finally, we calculate the binding energies for the cobalt                                                                         terms, respectively. The inclusion of the three-nucleon
+and the neighboring iron and nickel chains for 28 ≤ N ≤                                                                             term thus significantly improves the reproduction of the
+47. The original LNPS interaction was not constrained                                                                               experimental masses. The origin of such a correction is
+on binding energies, with the f7/2 single-particle energy                                                                           consistent with the findings of ab-initio theory on the
+set to zero relative to 40 Ca. As shown in [42, 43], within                                                                         need for three-body forces for mass description [44] but
+                                                                                                                          5
+
+                                                             discussed earlier in the spectroscopy beyond N ∼ 40.
+              26                      2N   3N
+                               LNPS+V +V
+              24                     AME20
+              22                    this work                   In summary, mass measurements of 68−70 Co were per-
+              20                                             formed using the JYFLTRAP setup at the IGISOL fa-
+
+
+  S2n (MeV)
+                                                             cility. The isomeric and ground states could be sepa-
+              18
+                                                             rated, their binding energies individually measured and
+              16                                             the ordering of the states established. These results clar-
+              14                                Ni
+                                                             ified the mass surface in this region, showing an excellent
+              12                                             agreement of the derived S2n values with LSSM calcu-
+              10                                             lations. Finally, an inversion between the intruder and
+                                                     Co
+               8                                             the near-spherical state was revealed in 70 Co. Although
+                                                Fe
+               6                                             this inversion appears to be singular, with a predicted
+                   30 32 34 36 38 40 42 44 46 48             1/2− intruder state in 71 Co at 650 keV, these findings
+                           Neutron number                    highlight the need for further mass measurements toward
+                                                             more neutron-rich cobalt isotopes.
+Figure 5: Two-neutron separation energies for iron,             The authors would like to thank the mobility sup-
+cobalt and nickel isotopes, derived from experimental        port from Projet International de Coopération Scien-
+mass values, shown in black for the data from litera-        tifique Manipulation of Ions in Traps and Ion sourCes
+ture [28, 41], and in blue for this work. Calculations       for Atomic and Nuclear Spectroscopy (MITICANS)
+with the LNPS+V2N +V3N interaction are shown in red.         of CNRS. D.D.D. and F.N. acknowledge the financial
+For better clarity, the iron and nickel values have been     support from CNRS/IN2P3, France, via ABI-CONFI
+shifted by −2 and +2 MeV, respectively.                      and ABI-CONFI-II Master projects. D.D.D. acknowl-
+                                                             edges the financial support from CNRS/IN2P3, France,
+                                                             through the budget for early-career CNRS researcher.
+also with Many-Body Perturbation Theory derivations of
+                                                             A.K. acknowledges the support from the Research Coun-
+valence-space effective interactions [45, 46].
+                                                             cil of Finland under the grants No. 354968, 369714 and
+   Figure 5 shows the S2n values for the iron, cobalt and
+                                                             374065 and from the European Union’s Horizon 2020 re-
+nickel isotopic chains, derived from experimental mass
+                                                             search and innovation program under Grant Agreement
+values and compared with LSSM calculations using the
+                                                             No. 771036 (ERC CoG MAIDEN).
+V 2N +V 3N correction (see Fig. S4 in the Supplemental
+Material for V 2N only). The excellent reproduction of
+binding energies with the V 2N +V 3N master term trans-
+lates into a very good description of the experimental
+S2n trends. As the cobalt isotopes can be viewed as a         [1] S. Eliseev, K. Blaum, M. Block, A. Dörr, C. Droese,
+single proton hole on top of spherical nickel isotopes, we        T. Eronen, M. Goncharov, M. Höcker, J. Ket-
+observe a rather similar trend in S2n for both chains,            ter, E. Ramirez, D. Nesterenko, Y. Novikov, and
+up to N = 41. The small structures arise mainly                   L. Schweikhard, A phase-imaging technique for
+from the monopole part of the interaction, and thus               cyclotron-frequency measurements, Applied Physics
+                                                                  B: Lasers and Optics 114, 396 (2013).
+from the progressive filling of the orbitals. In contrast,    [2] R. Broda, B. Fornal, W. Królas, T. Pawłat, D. Bazzacco,
+the iron chain, characterized by a gradual increase of            S. Lunardi, C. Rossi-Alvarez, R. Menegazzo, G. de An-
+collectivity, shows a more regular evolution [41]. From           gelis, P. Bednarczyk, J. Rico, D. De Acuña, P. J. Daly,
+N = 41, both cobalt and nickel exhibit increased shape            R. H. Mayer, M. Sferrazza, H. Grawe, K. H. Maier, and
+coexistence, where the ground states contain a sizable            R. Schubart, N=40 Neutron subshell closure in the 68 Ni
+amount of particle-hole excitations. As a result, a steep         nucleus, Phys. Rev. Lett. 74, 868 (1995).
+rise is observed in the multipole part of the S2n in both     [3] O. Sorlin, S. Leenhardt, C. Donzaud, J. Duprat,
+                                                                  F. Azaiez, F. Nowacki, H. Grawe, Z. Dombrádi, F. Amor-
+chains (Fig. S3 of the Supp. Mat.), which becomes                 ini, A. Astier, D. Baiborodin, M. Belleguic, C. Borcea,
+even larger at the intruder inversion in 70 Co. Finally,          C. Bourgeois, D. M. Cullen, Z. Dlouhy, E. Dragulescu,
+the delicate balance between mean-field evolution and             M. Górska, S. Grévy, D. Guillemaud-Mueller, G. Hage-
+pairing + quadrupole correlations nearly equilibrates,            mann, B. Herskind, J. Kiener, R. Lemmon, M. Lewitow-
+producing almost a plateau in the S2n evolution of the            icz, S. M. Lukyanov, P. Mayet, F. de Oliveira San-
+cobalt isotopes. Moving further towards N = 50, the               tos, D. Pantalica, Y.-E. Penionzhkevich, F. Pougheon,
+                                                                  A. Poves, N. Redon, M. G. Saint-Laurent, J. A. Scarpaci,
+intruder correlations are hindered by Pauli blocking and
+                                                                  G. Sletten, M. Stanoiu, O. Tarasov, and C. Theisen,
+the trend recovers a smooth decrease, similar to the              68
+                                                                     Ni: Magicity versus superfluidity, Phys. Rev. Lett. 88,
+nickel chain. In conclusion, the S2n evolution showing a          092501 (2002).
+trend change in cobalt isotopes can be understood as a        [4] Y. Tsunoda, T. Otsuka, N. Shimizu, M. Honma, and
+fingerprint of the shape coexistence and intruder mixing          Y. Utsuno, Novel shape evolution in exotic Ni isotopes
+                                                                                                                                  6
+
+     and configuration-dependent shell structure, Phys. Rev.              S. Kanno, Y. Kondo, T. Kubo, K. Kurita, K. Kusaka,
+     C 89, 031301 (2014).                                                 T. Minemura, T. Motobayashi, T. Nakabayashi, T. Naka-
+ [5] S. Suchyta, S. N. Liddick, Y. Tsunoda, T. Otsuka,                    mura, T. Nakao, M. Niikura, T. Okumura, T. K. Ohnishi,
+     M. B. Bennett, A. Chemey, M. Honma, N. Larson, C. J.                 H. Sakurai, S. Shimoura, R. Sugo, D. Suzuki, M. K.
+     Prokop, S. J. Quinn, N. Shimizu, A. Simon, A. Spyrou,                Suzuki, M. Tamaki, K. Tanaka, Y. Togano, and K. Ya-
+     V. Tripathi, Y. Utsuno, and J. M. VonMoss, Shape co-                 mada, Development of large deformation in 62 Cr, Phys.
+     existence in 68 Ni, Phys. Rev. C 89, 021301 (2014).                  Rev. Lett. 102, 012502 (2009).
+ [6] C. Thibault, R. Klapisch, C. Rigaud, A. M. Poskanzer,           [17] J. Ljungvall, A. Görgen, A. Obertelli, W. Korten, E. Clé-
+     R. Prieels, L. Lessard, and W. Reisdorf, Direct measure-             ment, G. de France, A. Bürger, J.-P. Delaroche, A. De-
+     ment of the masses of 11 Li and 26−32 Na with an on-line             wald, A. Gadea, L. Gaudefroy, M. Girod, M. Hack-
+     mass spectrometer, Phys. Rev. C 12, 644 (1975).                      stein, J. Libert, D. Mengoni, F. Nowacki, T. Pissulla,
+ [7] M. Bernas, P. Dessagne, M. Langevin, J. Payet,                       A. Poves, F. Recchia, M. Rejmund, W. Rother, E. Sahin,
+     F. Pougheon, and P. Roussel, Magic features of 68 Ni,                C. Schmitt, A. Shrivastava, K. Sieja, J. J. Valiente-
+     Physics Letters B 113, 279 (1982).                                   Dobón, K. O. Zell, and M. Zielinska, Onset of collectivity
+ [8] O. Sorlin and M.-G. Porquet, Nuclear magic numbers:                  in neutron-rich Fe isotopes: Toward a new island of in-
+     New features far from stability, Progress in Particle and            version?, Phys. Rev. C 81, 061301 (2010).
+     Nuclear Physics 61, 602 (2008).                                 [18] S. N. Liddick, W. B. Walters, C. J. Chiara, R. V. F.
+ [9] S. M. Lenzi, F. Nowacki, A. Poves, and K. Sieja, Island of           Janssens, B. Abromeit, A. Ayres, A. Bey, C. R. Bingham,
+     inversion around 64 Cr, Phys. Rev. C 82, 054301 (2010).              M. P. Carpenter, L. Cartegni, J. Chen, H. L. Crawford,
+[10] D. Steppenbeck, S. Takeuchi, N. Aoi, P. Doornenbal,                  I. G. Darby, R. Grzywacz, J. Harker, C. R. Hoffman,
+     M. Matsushita, H. Wang, H. Baba, N. Fukuda, S. Go,                   S. Ilyushkin, F. G. Kondev, N. Larson, M. Madurga,
+     M. Honma, J. Lee, K. Matsui, S. Michimasa, T. Moto-                  D. Miller, S. Padgett, S. V. Paulauskas, M. M. Raja-
+     bayashi, D. Nishimura, T. Otsuka, H. Sakurai, Y. Shiga,              bali, K. Rykaczewski, D. Seweryniak, S. Suchyta, and
+     P.-A. Söderström, T. Sumikama, H. Suzuki, R. Taniuchi,               S. Zhu, Analogous intruder behavior near Ni, Sn, and Pb
+     Y. Utsuno, J. J. Valiente-Dobón, and K. Yoneda, Evi-                 isotopes, Phys. Rev. C 92, 024319.
+     dence for a new nuclear ‘magic number’ from the level           [19] L. Canete, S. Giraud, A. Kankainen, B. Bastin,
+     structure of 54 Ca, Nature 502, 207 (2013).                          F. Nowacki, A. Poves, P. Ascher, T. Eronen, V. Alcindor,
+[11] F. Nowacki, A. Obertelli, and A. Poves, The neutron-rich             A. Jokinen, A. Khanam, I. D. Moore, D. A. Nesterenko,
+     edge of the nuclear landscape: Experiment and theory,                F. De Oliveira Santos, H. Penttilä, C. Petrone, I. Poh-
+     Progress in Particle and Nuclear Physics 120, 103866                 jalainen, A. De Roubin, V. A. Rubchenya, M. Vilen, and
+     (2021).                                                              J. Äystö, Erratum: Precision mass measurements of 67 Fe
+[12] T. Otsuka, T. Suzuki, M. Honma, Y. Utsuno, N. Tsun-                  and 69,70 Co: Nuclear structure toward N=40 and impact
+     oda, K. Tsukiyama, and M. Hjorth-Jensen, Novel fea-                  on r-process reaction rates [Phys. Rev. C 101 , 041304(R)
+     tures of nuclear forces and shell evolution in exotic nuclei,        (2020)], Phys. Rev. C 103, 029902.
+     Phys. Rev. Lett. 104, 012501 (2010).                            [20] W. F. Mueller, B. Bruyneel, S. Franchoo, M. Huyse,
+[13] W. Rother, A. Dewald, H. Iwasaki, S. M. Lenzi,                       U. Köster, K.-L. Kratz, K. Kruglov, Y. Kudryavtsev,
+     K. Starosta, D. Bazin, T. Baugher, B. A. Brown,                      B. Pfeiffer, R. Raabe, I. Reusen, P. Thirolf, P. Van Dup-
+     H. L. Crawford, C. Fransen, A. Gade, T. N. Ginter,                   pen, J. Van Roosbroeck, L. Vermeeren, W. B. Walters,
+     T. Glasmacher, G. F. Grinyer, M. Hackstein, G. Ilie,                 L. Weissman, and A. Wöhr, Beta decay of neutron-rich
+     J. Jolie, S. McDaniel, D. Miller, P. Petkov, T. Pissulla,            Co: Probing single-particle states at and above the N=40
+     A. Ratkiewicz, C. A. Ur, P. Voss, K. A. Walsh, D. Weis-              subshell closure, AIP Conference Proceedings 481, 264
+     shaar, and K.-O. Zell, Enhanced Quadrupole Collectivity              (1999).
+     at N=40: The Case of Neutron-Rich Fe Isotopes, Phys.            [21] W. F. Mueller, B. Bruyneel, S. Franchoo, M. Huyse,
+     Rev. Lett. 106, 022502 (2011).                                       J. Kurpeta, K. Kruglov, Y. Kudryavtsev, N. V.
+[14] S. Lunardi, S. M. Lenzi, F. D. Vedova, E. Farnea,                    S. V. Prasad, R. Raabe, I. Reusen, P. Van Dup-
+     A. Gadea, N. Marginean, D. Bazzacco, S. Beghini, P. G.               pen, J. Van Roosbroeck, L. Vermeeren, L. Weissman,
+     Bizzeti, A. M. Bizzeti-Sona, D. Bucurescu, L. Cor-                   Z. Janas, M. Karny, T. Kszczot, A. Płochocki, K.-L.
+     radi, A. N. Deacon, G. d. Angelis, E. Fioretto, S. J.                Kratz, B. Pfeiffer, H. Grawe, U. Köster, P. Thirolf, and
+     Freeman, M. Ionescu-Bujor, A. Iordachescu, P. Mason,                 W. B. Walters, Beta decay of 66 Co, 68 Co and 70 Co, Phys.
+     D. Mengoni, G. Montagnoli, D. R. Napoli, F. Nowacki,                 Rev. C 61, 054308 (2000).
+     R. Orlandi, G. Pollarolo, F. Recchia, F. Scarlassara,           [22] C. Izzo, G. Bollen, M. Brodeur, M. Eibach, K. Gulyuz,
+     J. F. Smith, A. M. Stefanini, S. Szilner, C. A. Ur,                  J. D. Holt, J. M. Kelly, M. Redshaw, R. Ringle, R. San-
+     J. J. Valiente-Dobón, and B. J. Varley, Spectroscopy of              dler, S. Schwarz, S. R. Stroberg, C. S. Sumithrarachchi,
+     neutron-rich Fe isotopes populated in the 64 Ni+238 U re-            A. A. Valverde, and A. C. C. Villari, Precision mass
+     action, Phys. Rev. C 76, 034303 (2007).                              measurements of neutron-rich Co isotopes beyond N=40,
+[15] M. Hannawald, T. Kautzsch, A. Wöhr, W. B. Walters,                   Phys. Rev. C 97, 014309 (2018).
+     K.-L. Kratz, V. N. Fedoseyev, V. I. Mishin, W. Böhmer,          [23] I. D. Moore, T. Eronen, D. Gorelov, J. Hakala, A. Joki-
+     B. Pfeiffer, V. Sebastian, Y. Jading, U. Köster, J. Lettry,          nen, A. Kankainen, V. S. Kolhinen, J. Koponen, H. Pent-
+     H. L. Ravn, and t. I. Collaboration, Decay of neutron-               tilä, I. Pohjalainen, M. Reponen, J. Rissanen, A. Saasta-
+     rich Mn nuclides and deformation of heavy Fe isotopes,               moinen, S. Rinta-Antila, V. Sonnenschein, and J. Äystö,
+     Phys. Rev. Lett. 82, 1391 (1999).                                    Towards commissioning the new IGISOL-4 facility, Nu-
+[16] N. Aoi, E. Takeshita, H. Suzuki, S. Takeuchi, S. Ota,                clear Instruments and Methods in Physics Research Sec-
+     H. Baba, S. Bishop, T. Fukui, Y. Hashimoto, H. J. Ong,               tion B: Beam Interactions with Materials and Atoms
+     E. Ideguchi, K. Ieki, N. Imai, M. Ishihara, H. Iwasaki,              317, 208 (2013).
+                                                                                                                                 7
+
+[24] T. Eronen, V. S. Kolhinen, V.-V. Elomaa, D. Gorelov,              metry and Configuration Coexistence in 74 Zn: Sugges-
+     U. Hager, J. Hakala, A. Jokinen, A. Kankainen, P. Kar-            tion for a Northern Extension of the N = 40 Island of
+     vonen, S. Kopecky, I. D. Moore, H. Penttilä, S. Rahaman,          Inversion, Phys. Rev. Lett. 130, 122502 (2023).
+     S. Rinta-Antila, J. Rissanen, A. Saastamoinen, J. Sz-        [35] A. Gade et al., In-beam spectroscopy reveals competing
+     erypo, C. Weber, and J. Äystö, JYFLTRAP: a Penning                nuclear shapes in the rare isotope 62 Cr, Nat. Phys. 21,
+     trap for precision mass spectroscopy and isobaric purifi-         37 (2025).
+     cation, The European Physical Journal A 48, 46 (2012).       [36] D. P. Scriven, Nuclear structure studies of neutron rich
+[25] D. Nesterenko, T. Eronen, A. Kankainen, L. Canete,                cobalt isotopes, 2025 Fall Meeting of the APS Division
+     A. Jokinen, I. D. Moore, H. Penttilä, S. Rinta-Antila,            of Nuclear Physics (2025).
+     A. de Roubin, and M. Vilen, Phase-Imaging Ion-               [37] C. Dembski et al., Extreme shape coexistence observed
+     Cyclotron-Resonance technique at the JYFLTRAP dou-                in 70 Co, Commun. Phys. 8, 77 (2025).
+     ble Penning trap mass spectrometer, The European             [38] D. D. Dao and F. Nowacki, Nuclear structure within a
+     Physical Journal A 54, 154 (2018).                                discrete nonorthogonal shell model approach: New fron-
+[26] D. Nesterenko, T. Eronen, Z. Ge, A. Kankainen, and                tiers, Phys. Rev. C 105, 054314 (2022).
+     M. Vilen, Study of radial motion phase advance during        [39] D. D. Dao and F. Nowacki, Exact solutions of the nu-
+     motion excitations in a Penning trap and accuracy of              clear shell-model secular problem: Discrete nonorthog-
+     JYFLTRAP mass spectrometer, The European Physical                 onal shell model within a variation-after-projection ap-
+     Journal A 57, https://doi.org/10.1140/epja/s10050-021-            proach, Phys. Rev. C 114, 014327 (2026).
+     00608-3 (2021).                                              [40] C. Santamaria, C. Louchart, A. Obertelli, V. Werner,
+[27] F. G. Kondev, M. Wang, W. J. Huang, S. Naimi, and                 P. Doornenbal, F. Nowacki, G. Authelet, H. Baba,
+     G. Audi, The NUBASE2020 evaluation of nuclear physics             D. Calvet, F. Château, A. Corsi, A. Delbart, J.-M.
+     properties, Chinese Physics C 45, 030001 (2021).                  Gheller, A. Gillibert, T. Isobe, V. Lapoux, M. Mat-
+[28] W. J. Huang, M. Wang, F. G. Kondev, G. Audi, and                  sushita, S. Momiyama, T. Motobayashi, M. Niikura,
+     S. Naimi, The AME 2020 atomic mass evaluation (I).                H. Otsu, C. Péron, A. Peyaud, E. C. Pollacco, J.-Y.
+     Evaluation of input data, and adjustment procedures*,             Roussé, H. Sakurai, M. Sasano, Y. Shiga, S. Takeuchi,
+     Chinese Physics C 45, 030002 (2021).                              R. Taniuchi, T. Uesaka, H. Wang, K. Yoneda, F. Browne,
+[29] F. Flavigny, D. Pauwels, D. Radulov, I. J. Darby,                 L. X. Chung, Z. Dombradi, S. Franchoo, F. Giacoppo,
+     H. De Witte, J. Diriken, D. V. Fedorov, V. N. Fedosseev,          A. Gottardo, K. Hadynska-Klek, Z. Korkulu, S. Koyama,
+     L. M. Fraile, M. Huyse, V. S. Ivanov, U. Köster, B. A.            Y. Kubota, J. Lee, M. Lettmann, R. Lozeva, K. Matsui,
+     Marsh, T. Otsuka, L. Popescu, R. Raabe, M. D. Seliver-            T. Miyazaki, S. Nishimura, L. Olivier, S. Ota, Z. Pa-
+     stov, N. Shimizu, A. M. Sjödin, Y. Tsunoda, P. Van den            tel, N. Pietralla, E. Sahin, C. Shand, P.-A. Söderström,
+     Bergh, P. Van Duppen, J. Van de Walle, M. Venhart,                I. Stefan, D. Steppenbeck, T. Sumikama, D. Suzuki,
+     W. B. Walters, and K. Wimmer, Characterization of the             Z. Vajta, J. Wu, and Z. Xu, Extension of the N=40 Is-
+     low-lying 0+ and 2+ states in 68 Ni via beta decay of the         land of Inversion towards N=50: Spectroscopy of 66 Cr,
+     low-spin 68 Co isomer, Phys. Rev. C 91, 034310 (2015).            70,72
+                                                                             Fe, Phys. Rev. Lett. 115, 192501 (2015).
+[30] A. I. Morales, G. Benzoni, H. Watanabe, Y. Tsunoda,          [41] W. S. Porter, B. Ashrafkhani, J. Bergmann, C. Brown,
+     T. Otsuka, S. Nishimura, F. Browne, R. Daido, P. Door-            T. Brunner, J. D. Cardona, D. Curien, I. Dedes,
+     nenbal, Y. Fang, G. Lorusso, Z. Patel, S. Rice, L. Sin-           T. Dickel, J. Dudek, E. Dunling, G. Gwinner, Z. Hock-
+     clair, P.-A. Söderström, T. Sumikama, J. Wu, Z. Y. Xu,            enbery, J. D. Holt, C. Hornung, C. Izzo, A. Jacobs,
+     A. Yagi, R. Yokoyama, H. Baba, R. Avigo, F. L. B.                 A. Javaji, B. Kootte, G. Kripkó-Koncz, E. M. Lykiar-
+     Garrote, N. Blasi, A. Bracco, F. Camera, S. Ceruti,               dopoulou, T. Miyagi, I. Mukul, T. Murböck, W. R. Plaß,
+     F. C. L. Crespi, G. d. Angelis, M.-C. Delattre, Z. Dom-           M. P. Reiter, J. Ringuette, C. Scheidenberger, R. Silwal,
+     bradi, A. Gottardo, T. Isobe, I. Kojouharov, N. Kurz,             C. Walls, H. L. Wang, Y. Wang, J. Yang, J. Dilling, and
+     I. Kuti, K. Matsui, B. Melon, D. Mengoni, T. Miyazaki,            A. A. Kwiatkowski, Mapping the N = 40 island of in-
+     V. Modamio-Hoybjor, S. Momiyama, D. R. Napoli,                    version: Precision mass measurements of neutron-rich Fe
+     M. Niikura, R. Orlandi, H. Sakurai, E. Sahin, D. Sohler,          isotopes, Phys. Rev. C 105, L041301 (2022).
+     H. Schaffner, R. Taniuchi, J. Taprogge, Z. Vajta, J. J.      [42] A. Abzouzi, E. Caurier, and A. P. Zuker, Influence of
+     Valiente-Dobón, O. Wieland, and M. Yalcinkaya, Type               saturation properties on shell-model calculations, Phys.
+     II shell evolution in A=70 isobars from the N≥40 island           Rev. Lett. 66, 1134 (1991).
+     of inversion, Physics Letters B 765, 328 (2017).             [43] E. Caurier, G. Martínez-Pinedo, F. Nowacki, A. Poves,
+[31] K. Siegl, A. M. Keeler, R. Grzywacz, N. T. Brewer, B. P.          J. Retamosa, and A. P. Zuker, Full 0ℏω shell model cal-
+     Crider, A. Fijalkowska, S. Go, M. Hall, J. H. Hamilton,           culation of the binding energies of the 1f 7/2 nuclei, Phys.
+     S. V. Ilyushkin, T. King, S. Liddick, M. Madurga, P. D.           Rev. C 59, 2033 (1999).
+     O’Malley, S. V. Paulauskas, M. M. Rajabali, S. Z. Taylor,    [44] T. Otsuka, T. Suzuki, J. D. Holt, A. Schwenk, and
+     E. H. Wang, Z. Y. Xu, and C. Zachary, Beta-delayed neu-           Y. Akaishi, Three-Body Forces and the Limit of Oxygen
+     tron spectroscopy of 70,72 Co ground-state and isomeric-          Isotopes, Phys. Rev. Lett. 105, 032501 (2010).
+     state decays, Phys. Rev. C 109, 064309 (2024).               [45] A. Poves and A. Zuker, Theoretical spectroscopy and the
+[32] E. Caurier, G. Martínez-Pinedo, F. Nowacki, A. Poves,             fp shell, Phys. Rep. 70, 235 (1981).
+     and A. P. Zuker, The shell model as a unified view of        [46] L. Coraggio, A. Covello, A. Gargano, N. Itaco, and
+     nuclear structure, Rev. Mod. Phys. 77, 427 (2005).                T. Kuo, Effective shell-model hamiltonians from realis-
+[33] S. M. Lenzi, F. Nowacki, A. Poves, and K. Sieja, Island of        tic nucleon–nucleon potentials within a perturbative ap-
+     inversion around 64 Cr, Phys. Rev. C 82, 054301 (2010).           proach, Annals of Physics 327, 2125 (2012).
+[34] M. Rocchini et al., First Evidence of Axial Shape Asym-
+  Supplemental Material: Island of Inversion in neutron-rich cobalt isotopes revealed
+                              from mass measurements
+
+
+   This Supplemental Material contains further details of      larger configurational spaces. It has been recently devel-
+the various experimental and theoretical approaches used       oped to a variation-after-projection (VAP) extension on
+in this work.                                                  angular momemtum. The VAP approach was introduced
+                                                               in Refs. [14–16] and more recently in [17]. In our case,
+                                                               the nuclear states are parametrized in terms of intrin-
+ I.   EXPERIMENT: BEAM PRODUCTION AND                          sic non-orthogonal Slater determinants which, while pre-
+              PREPARATION                                      serving the particle numbers, break the rotational and
+                                                               parity symmetries. Both symmetries are restored con-
+    The nuclei of interest were produced through fission in-   sistently, with the use of angular momentum projection
+duced by 35-MeV protons impinging into a 15 mg/cm2-            techniques, by the minimization of the projected energy.
+thick uranium-molybdenum alloy target. The fission             These double variation calculations thus directly deter-
+fragments were stopped and thermalized in a helium-            mine the involved intrinsic Slater states and their corre-
+filled gas cell and extracted by a gas flow and electric       sponding mixing amplitudes. For a more detailed pre-
+fields via a sextupole ion guide [1]. The ions were ac-        sentation, we refer to our recent work in Ref. [18].
+                                                                                                                       −
+celerated to 30 qkeV and transported through a 55◦             In Fig. S1, we show the DNO-SM calculations for the 72
+dipole magnet with an approximate mass resolving power                             −
+                                                               ground-state and 21 intruder state in odd-mass 67−69 Co
+M/∆M of 500. This step allowed for mass separation,
+ensuring that only ions with similar mass-to-charge ra-        as well as the corresponding 0+  1,2 ground and intruder
+tios (A/q) to the ions of interest (IoI) were selected. The    states in 68−70 Ni. For each case, the wavefunction ex-
+ions were then directed to a radiofrequency quadrupole         pansion in the Potential Energy Surface is shown, with
+(RFQ) cooler-buncher [2] and extracted with the recently       orange circles indicating the various components of the
+commissioned mini-buncher [3], before being sent to the        state in the (β, γ) plane.
+JYFLTRAP mass spectrometer [4].
+    This spectrometer consists of two cylindrical Penning
+traps operating in a 7 T magnetic field. The first trap,
+filled with helium buffer gas, is used to perform isobaric                B.    Binding energy calculations
+purification using the buffer-gas cooling technique [5]. It
+also provides an A/q separation, being usually 200 to 600
+times greater than the one of the dipole magnet. After            To evaluate binding energies, we start from the
+this cleaning step, the ions of interest were transferred to   monopole master term extraction from the Duflo-Zuker
+the second trap for the precise mass measurements us-          microscopic mass formula [19, 20]: a general shell-model
+ing the PI-ICR technique [6, 7]. This technique is based       Hamiltonian can be split into its monopole and multipole
+on the measurement of the phase evolution of radial ion        parts H = Hm + HM where Hm is reponsible for satura-
+motions in the Penning trap. The radial position in the        tion properties and shell evolution, and HM carries the
+trap is projected onto a position-sensitive MCP detec-         correlations (pairing, quadrupole, octupole ...). The gen-
+tor. In this work, the cyclotron frequency of the ions was     eral form of the monopole Hamiltonian contains all scalar
+directly measured, using the time pattern shown in the         particle number operators n̂i and can be written as
+Fig. 3 of Ref [8].
+                                                                                      X                X
+                                                                               Hm =       εi .n̂i +         Vij n̂i .n̂j
+                                                                                      i                ij
+                II.   CALCULATIONS                                                               X                         (1)
+                                                                                             +         Vijk n̂i n̂j n̂k
+ A.   Large-Scale Shell Model (LSSM) and Discrete                                                ijk
+      Non-Orthogonal Shell Model (DNO-SM)
+                                                               where i, j, k label proton and neutron single particle or-
+   For the exact LSSM calculations, shell-model diagonal-      bitals, and Vij /Vijk are the centroids of the interaction
+ization was performed using the ANTOINE code [9, 10]           expressed as linear combinations of the interaction ma-
+allowing for up to 13p-13h excitations across the Z = 28,      trix elements (see II.B in [21]). One can then rewrite (1)
+N = 40 shell gaps for most of the nuclei. The low-lying        to extract one subset of two-body (three-body) matrix el-
+sprectrum is computed for each nucleus of interest and we      ements (TBME) responsible for the masses only, without
+extract in Table I the orbital occupancies in the valence      altering the spectroscopy [22]. In practice, this amounts
+space. The DNO shell model [11–13] is an alternative           to extract the same quantity from each of the individ-
+tool to solve the secular shell-model eigenvalue problem       ual centroids. This procedure has been used in Ref. [23]
+in the same valence space and interaction, but allowing        and contains two and two+three body contributions for
+                                                                                                                                                                                                                                                                                                                                                                                                           2
+
+like-particles and proton-neutron interactions:                                                                                                                                                           formula for EC from [20]:
+
+                                                                                                                                                                                                                                                                                                                              Z2
+                                                                                                                                                                                                                                                                                         EC = +0.7                                                                                                        (3)
+                                                                                                                                                                                                                                                                                                                             A1/3
+                                                                                             master
+                                                                                            Hm      = εν .n + επ .z
+                                                                                                                                                                                                          where Z and A are the total proton and mass numbers,
+           2N n(n − 1)    2N z(z − 1)    2N                                                                                                                                                               respectively.
+         +Vνν .        + Vππ .        + Vνπ .nz
+                                                             2                                                     2                                                                                      Fig. S2 shows the results of the fit of the residuals be-
+                                                                                                                                                                                            (2)
+     3N n(n − 1)(n − 2)    3N z(z − 1)(z − 2)                                                                                                                                                             tween the LNPS initial calculations and the experimental
+   +Vννν .              + Vπππ .
+                                                         6                                                                                       6                                                        data from AME and data from this work. The quadratic
+                                               3N n(n − 1)      3N     z(z − 1)                                                                                                                           (left) and cubic (right) master terms from Eq. 2 are
+                                             +Vννπ .       z + Vνππ .n                                                                                                                                    shown. After calculations of the total binding energies
+                                                                                        2                                                                        2
+                                                                                                                                                                                                          for iron, cobalt and nickel chains, the two-neutron sepa-
+                                                                                                                                                                                                          ration energies are shown in Figure S4 and in Figure 5
+                P                                                                                                                                                                                         of the main article for the V2N and V2N +V3N master
+Here n̂, ẑ =     i n̂i are the valence neutron and pro-                                                                                                                                                  terms respectively.
+ton numbers respectively, and the various total centroids                                                                                                                                                    Finally, for better insight into the physics at play, we
+   2N    2N
+Vνν   , Vππ ... are linear combinations of all the Vij /Vijk                                                                                                                                              decompose the total Hamiltonian into its monopole part
+centroids defined in (1) [22]. In the present case, the                                                                                                                                                   Hm , which carries the mean-field evolution, and its mul-
+48
+   Ca core is asymmetric and induces distinct proton and                                                                                                                                                  tipole part HM , which carries the correlations. For each
+neutron parameters, with no charge symmetry retained.                                                                                                                                                     state, we evaluate their relative contributions to the to-
+                                                                                                                                                                                                          tal binding energies and plot their S2N evolution in Fig-
+  The Coulomb energies are evaluated using the simple                                                                                                                                                     ure S3 for each isotopic chain.
+
+
+                                     67                                                                                          67                                                                                 69                                                                                          69
+                                                 Co                                                                                          Co                                                                                  Co                                         5
+                                                                                                                                                                                                                                                                                                                             Co                                         5
+                                     0.4 60                                        7                                             0.4 60                                        7                                        0.4 60                                                                                      0.4 60
+
+      7/21- 0.                                                                                   1/21- 0.                                                                                     7/21- 0.                                                                                    1/21- 0.
+                                                                          8                                                                                           8
+                                                                                                                                                                                                                                                                6                                                                                           6
+                                                             50                                                                                          50                                                         9
+                                                                                                                                                                                                                                                     50                                                         9
+                                                                                                                                                                                                                                                                                                                                                 50
+                                                                          9                                                                                           9                                                                          4                                                                                           4
+               3                         9               6               40                              3                           9               6               40                                3                8
+                                                                                                                                                                                                                                                              407                                  3                8
+                                                                                                                                                                                                                                                                                                                                                          407
+                                             8
+                                                     5                                 γ (deg)                                           8
+                                                                                                                                                 5                                 γ (deg)                                  7                3                                  γ (deg)                                 7                3                                  γ (deg)
+                   0.2                       7       4           7
+                                                                              30                               0.2                       7       4           7
+                                                                                                                                                                          30                            0.2                 6
+                                                                                                                                                                                                                             5
+                                                                                                                                                                                                                                                      5                30                           0.2                 6
+                                                                                                                                                                                                                                                                                                                         5
+                                                                                                                                                                                                                                                                                                                                                  5                30
+                                 3                                             20                                            3                                             20                                                                                           20                                                                                          20
+         0.1                                                                                         0.1                                                                                          0.1                                                                                         0.1                                                                                                    10
+                                                             3                                                                                           3
+                                                                                       10                                                                                          10                                                                                           10                                                                                          10                       9
+     0                                   4
+                                                                                 0               0                                   4
+                                                                                                                                                                             0                0                                                                           0               0                                                                           0
+                                                                                                                                                                                                                                                                                                                                                                                                     8
+                                                                                            β                                                                                           β                                                                                            β                                                                                           β                   7
+         0                 0.1               0.2                 0.3           0.4                   0                 0.1               0.2                 0.3           0.4                    0       0.1                   0.2                   0.3               0.4                   0       0.1                   0.2                   0.3               0.4
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                      Energy (MeV)
+                                     68                                                                                          68                                                                                 70                                                                                          70                                                                                   6
+                                                 Ni                                                                                          Ni                                                                                  Ni                                                                                          Ni                                                                      5
+                                     0.4 60                                                                                      0.4 60                                                                                 0.4 60                                                                                      0.4 60                                                                           4
+         01+                                                                                         03+                                                                                          01+                                                                                         02+
+                                                                                                                                                                                                                                                                        7                                                                                           7
+                                                             50                                                                                          50                                                                                          50                                                                                          50                                                  3
+                            0.3
+                                                                         40
+                                                                                                                        0.3
+                                                                                                                                                                     40
+                                                                                                                                                                                                              0.3
+                                                                                                                                                                                                                                                              40
+                                                                                                                                                                                                                                                                   8
+                                                                                                                                                                                                                                                                                                          0.3
+                                                                                                                                                                                                                                                                                                                                                          40
+                                                                                                                                                                                                                                                                                                                                                               8
+                                                                                                                                                                                                                                                                                                                                                                                                     2
+                                                                                       γ (deg)                                                                                     γ (deg)                                       9           7
+                                                                                                                                                                                                                                                               9
+                                                                                                                                                                                                                                                                                γ (deg)                                      9           7
+                                                                                                                                                                                                                                                                                                                                                           9
+                                                                                                                                                                                                                                                                                                                                                                            γ (deg)                  1
+                                                  9
+                                                                              30                                                              9
+                                                                                                                                                                          30                                                         8
+                                                                                                                                                                                                                                                                       30                                                        8
+                                                                                                                                                                                                                                                                                                                                                                   30
+                   0.2
+                                         6
+                                                 8                                                             0.2
+                                                                                                                                     6
+                                                                                                                                             8                                                          0.2                              6
+                                                                                                                                                                                                                                                                                                    0.2                              6
+                                                                                                                                                                                                                                                                                                                                                                                                     0
+                                     5                                                                                           5                                                                                                           5                                                                                           5
+                                 4                                                                                           4                                                                                          3                                                                                           3
+                                                                               20                                                                                          20                                  2                     4                                  20                                 2                     4                                  20
+         0.1                                     7
+                                                                 6
+                                                                                                     0.1                                     7
+                                                                                                                                                             6
+                                                                                                                                                                                                  0.1                                                                                         0.1
+                                                                                                                                                                                                                                                          3                                                                                           3
+                       3                                             5                 10                          3                                             5                 10                     1
+                                                                                                                                                                                                                                                                                10                    1
+                                                                                                                                                                                                                                                                                                                                                                            10
+                   2                             7                                                             2                             7                                                                                                            2                                                                                           2
+               1                                                                                           1
+     0                                                                           0               0                                                                           0                0                                                                           0               0                                                                           0
+                                                                                            β                                                                                           β                                                                                            β                                                                                           β
+         0                 0.1               0.2                 0.3           0.4                   0                 0.1               0.2                 0.3           0.4                    0       0.1                   0.2                   0.3               0.4                   0       0.1                   0.2                   0.3               0.4
+
+
+Figure S1: Parentage of the ground-state and intruder structures between odd-mass 67,69 Co and even-even 68,70 Ni
+following the wave-function decomposition onto the quadrupole (β, γ) deformation components. The orange circles
+represent the probability of each deformed configuration into the correlated wavefunction.
+                                                                                                                3
+
+
+
+
+              AME−LNPS                                                AME−LNPS
+                    V2N                                                 V2N+V3N
+
+
+
+
+        −45                                                     −45
+                 Fe                                                      Fe
+
+
+
+
+ ∆BE (MeV)                                               ∆BE (MeV)
+        −55                                                     −55
+                 Co                                                      Co
+
+
+
+
+        −65      Ni                                             −65      Ni
+
+
+
+
+        −75                                                     −75
+              28 30 32 34 36 38 40 42 44 46                           28 30 32 34 36 38 40 42 44 46
+                      Neutron number                                          Neutron number
+Figure S2: Difference between experiment and shell model based binding energies ∆BE using two-body (V2N ) and two-
+body + three-body (V2N + V3N ) master terms for Fe, Co and Ni. The experimental mass data is from literature [24,
+25], except the masses from this work.
+                                                                                                                           4
+
+
+
+
+                                  E*exp E*theo 1f 7 2p 3 1f 5   2p 1   1g 9 2d 5 ∆nπ (p 3 + f 5 + p 1 ) ∆nν (g 9 + d 5 )
+                                                  2    2    2      2     2     2         2          2   2      2     2
+
+                      Nuclide I π
+              67
+                   Co 7/2−        0.000 0.000 6.65 0.19 0.14 0.019                           0.35
+                                               8.00 3.89 5.22 1.58 1.22 0.09                                  1.32
+                              −
+                      1/2         0.492 0.760 5.25 0.74 0.77 0.24                         1.77
+                                               8.00 3.79 3.65 0.54 3.47 0.55                                 4.02
+              68
+                   Co 7−          0.000 0.227 6.65 0.19 0.14 0.019                           0.35
+                                               8.00 3.91 5.40 1.62 1.97 0.091                                 1.06
+                          −
+                      2           0.080 0.145 5.21 0.76 0.79 0.24                         1.79
+                                               8.00 3.85 3.71 0.46 4.35 0.62                                 3.97
+              69
+                   Co 7/2−        0.000 0.000 6.44 0.32 0.21 0.034                           0.58
+                                               8.00 3.89 5.17 1.37 3.28 0.28                                  1.54
+                              −
+                      1/2         0.148 0.175 5.23 0.71 0.82 0.24                         1.77
+                                               8.00 3.85 3.93 0.66 4.81 0.74                                 3.55
+              70
+                   Co 1+          0.000 0.000 5.29 0.65 0.83 0.23                         1.71
+                                               8.00 3.93 4.14 1.14 5.13 0.66                                 2.79
+                          −
+                      7           0.268 0.357 6.49 0.29 0.19 0.029                           0.51
+                                               8.00 3.92 5.46 1.44 3.90 0.27                                  1.17
+              71
+                   Co 7/2−        0.000 0.000 6.45 0.31 0.21 0.031                           0.55
+                                               8.00 3.93 5.51 1.45 4.69 0.42                                  1.11
+                      1/2−        -     0.651 5.36 0.61 0.80 0.23                         1.64
+                                               8.00 3.92 4.84 1.34 5.20 0.69                                 1.89
+
+
+Table I: Occupations of valence-shell orbitals in LSSM calculations for ground state and isomeric states in 67−71 Co. For
+each state, proton and neutron occupations are given in the first and second line, respectively. ∆nπ correspond to the
+number of proton excitations to the upper pf orbitals, whereas ∆nν correspond to the number of neutron excitations
+to the upper gd orbitals. Intruder structures are indicated in bold. Experimental and theoretical excitation energies,
+E*exp and E*theo , are given in MeV.
+                                                                                                                    5
+
+
+              30                                                         26
+                                     LNPS S2n(Hm)                                            LNPS+V2N
+                                     LNPS S2n(HM)                        24                    AME20
+              20                          LNPS tot                       22                   this work
+                                                                         20
+
+  S2n (MeV)                                                  S2n (MeV)
+              10                                                         18
+                                                                         16
+               0                                                         14                               Ni
+                                                                         12
+              -10                                                        10
+                      Ni (Z=28)                                                                                Co
+                                                                          8
+                                                                                                          Fe
+              -20                                                         6
+                    30 32 34 36 38 40 42 44 46                                30 32 34 36 38 40 42 44 46 48
+                            Neutron number                                            Neutron number
+              30                                           Figure S4: Two-neutron separation energies for iron,
+                     LNPS S2n(Hm)
+                     LNPS S2n(HM)                          cobalt and nickel isotopes, derived from experimental
+              20          LNPS tot                         mass values, shown in black for the data from litera-
+                                                           ture [24, 25], and in blue for this work, and calculated
+
+
+  S2n (MeV)
+              10                                           with the LNPS+V2N interaction (green). For better clar-
+                                                           ity, the iron and nickel values have been shifted by −2
+                                                           and +2 MeV, respectively.
+               0
+
+              -10
+                      Co (Z=27)
+
+              -20
+                    30 32 34 36 38 40 42 44 46
+                            Neutron number
+              30
+                                     LNPS S2n(Hm)
+                                     LNPS S2n(HM)
+              20                          LNPS tot
+
+
+
+
+  S2n (MeV)
+              10
+
+               0
+
+              -10
+                      Fe (Z=26)
+
+              -20
+                    30 32 34 36 38 40 42 44 46
+                            Neutron number
+
+Figure S3: S2n evolution of the total, monopole (Hm) and
+multipole hamiltonian (HM) for the nickel (top), cobalt
+(middle) and iron (bottom) isotopes.
+                                                                                                                                 6
+
+
+
+
+ [1] P. Karvonen, I. D. Moore, T. Sonoda, T. Kessler,                  onal shell model within a variation-after-projection ap-
+     H. Penttilä, K. Peräjärvi, P. Ronkanen, and J. Äystö,        proach, Phys. Rev. C 114, 014327 (2026).
+     A sextupole ion beam guide to improve the efficiency         [13] D. D. Dao and F. Nowacki, First complete shell-model de-
+     and beam quality at IGISOL, Nuclear Instruments and               scription of low-lying spectroscopy in 254 No, Phys. Rev.
+     Methods in Physics Research Section B: Beam Interac-              C 114, L021302 (2026).
+     tions with Materials and Atoms 266, 4794 (2008).             [14] K. W. Schmid, F. Grümmer, and A. Faessler, Nuclear
+ [2] A. Nieminen, J. Huikari, A. Jokinen, J. Äystö, P. Camp-         structure theory in spin- and number-conserving quasi-
+     bell, and E. C. A. Cochrane, Beam cooler for low-energy           particle configuration spaces: General formalism, Phys.
+     radioactive ions, Nuclear Instruments and Methods in              Rev. C 29, 291 (1984).
+     Physics Research Section A: Accelerators, Spectrometers,     [15] K. W. Schmid, F. Grümmer, and A. Faessler, Nuclear
+     Detectors and Associated Equipment 469, 244 (2001).               structure theory in spin- and number-conserving quasi-
+ [3] V. Virtanen, T. Eronen, A. Kankainen, O. Beliuskina,              particle configuration spaces: First applications, Phys.
+     P. Campbell, R. Delaplanche, Z. Ge, R. de Groote,                 Rev. C 29, 308 (1984).
+     M. Hukkanen, A. Jaries, R. Kronholm, I. Moore, A. Rag-       [16] K. Schmid, On the use of general symmetry-projected
+     gio, A. de Roubin, J. Ruotsalainen, and M. Schuh, Minia-          Hartree–Fock–Bogoliubov configurations in variational
+     turised cooler-buncher for reduction of longitudinal emit-        approaches to the nuclear many-body problem, Prog.
+     tance at IGISOL, Nuclear Instruments and Methods in               Part. Nucl. Phys. 52, 565 (2004).
+     Physics Research Section A: Accelerators, Spectrome-         [17] N. Shimizu, Y. Tsunoda, Y. Utsuno, and T. Otsuka, Vari-
+     ters, Detectors and Associated Equipment 1072, 170186             ational approach with the superposition of the symmetry-
+     (2025).                                                           restored quasiparticle vacua for nuclear shell-model cal-
+ [4] T. Eronen, V. S. Kolhinen, V.-V. Elomaa, D. Gorelov,              culations, Phys. Rev. C 103, 014312 (2021).
+     U. Hager, J. Hakala, A. Jokinen, A. Kankainen, P. Kar-       [18] D. D. Dao and F. Nowacki, Exact solutions of the nu-
+     vonen, S. Kopecky, I. D. Moore, H. Penttilä, S. Rahaman,         clear shell-model secular problem: Discrete nonorthog-
+     S. Rinta-Antila, J. Rissanen, A. Saastamoinen, J. Sz-             onal shell model within a variation-after-projection ap-
+     erypo, C. Weber, and J. Äystö, JYFLTRAP: a Penning              proach, Phys. Rev. C 114, 014327 (2026).
+     trap for precision mass spectroscopy and isobaric purifi-    [19] A. P. Zuker, On the microscopic derivation of a mass
+     cation, The European Physical Journal A 48, 46 (2012).            formula, Nuclear Physics A 576, 65 (1994).
+ [5] G. Savard, A new cooling technique for heavy ions in a       [20] J. Mendoza-Temis, J. G. Hirsch, and A. P. Zuker, The
+     Penning trap, Physics Letters A 158, 247 (1991).                  anatomy of the simplest Duflo–Zuker mass formula, Nu-
+ [6] S. Eliseev, K. Blaum, M. Block, A. Dörr, C. Droese,              clear Physics A 843, 14 (2010).
+     T. Eronen, M. Goncharov, M. Höcker, J. Ket-                 [21] E. Caurier, G. Martı́nez-Pinedo, F. Nowacki, A. Poves,
+     ter, E. Ramirez, D. Nesterenko, Y. Novikov, and                   and A. P. Zuker, The shell model as a unified view of
+     L. Schweikhard, A phase-imaging technique for                     nuclear structure, Rev. Mod. Phys. 77, 427 (2005).
+     cyclotron-frequency measurements, Applied Physics            [22] A. Abzouzi, E. Caurier, and A. P. Zuker, Influence of
+     B: Lasers and Optics 114, 396 (2013).                             saturation properties on shell-model calculations, Phys.
+ [7] D. Nesterenko, T. Eronen, A. Kankainen, L. Canete,                Rev. Lett. 66, 1134 (1991).
+     A. Jokinen, I. D. Moore, H. Penttilä, S. Rinta-Antila,      [23] E. Caurier, G. Martı́nez-Pinedo, F. Nowacki, A. Poves,
+     A. de Roubin, and M. Vilen, Phase-Imaging Ion-                    J. Retamosa, and A. P. Zuker, Full 0ℏω shell model cal-
+     Cyclotron-Resonance technique at the JYFLTRAP dou-                culation of the binding energies of the 1f 7/2 nuclei, Phys.
+     ble Penning trap mass spectrometer, The European                  Rev. C 59, 2033 (1999).
+     Physical Journal A 54, 154 (2018).                           [24] W. J. Huang, M. Wang, F. G. Kondev, G. Audi, and
+ [8] D. Nesterenko, T. Eronen, Z. Ge, A. Kankainen, and                S. Naimi, The AME 2020 atomic mass evaluation (I).
+     M. Vilen, Study of radial motion phase advance during             Evaluation of input data, and adjustment procedures*,
+     motion excitations in a Penning trap and accuracy of              Chinese Physics C 45, 030002 (2021).
+     JYFLTRAP mass spectrometer, The European Physical            [25] W. S. Porter, B. Ashrafkhani, J. Bergmann, C. Brown,
+     Journal A 57, https://doi.org/10.1140/epja/s10050-021-            T. Brunner, J. D. Cardona, D. Curien, I. Dedes,
+     00608-3 (2021).                                                   T. Dickel, J. Dudek, E. Dunling, G. Gwinner, Z. Hock-
+ [9] E. Caurier, G. Martı́nez-Pinedo, F. Nowacki, A. Poves,            enbery, J. D. Holt, C. Hornung, C. Izzo, A. Jacobs,
+     and A. P. Zuker, The shell model as a unified view of             A. Javaji, B. Kootte, G. Kripkó-Koncz, E. M. Lykiar-
+     nuclear structure, Rev. Mod. Phys. 77, 427 (2005).                dopoulou, T. Miyagi, I. Mukul, T. Murböck, W. R. Plaß,
+[10] Acta Phys. Pol B 30, 705 (1999).                                  M. P. Reiter, J. Ringuette, C. Scheidenberger, R. Silwal,
+[11] D. D. Dao and F. Nowacki, Nuclear structure within a              C. Walls, H. L. Wang, Y. Wang, J. Yang, J. Dilling, and
+     discrete nonorthogonal shell model approach: New fron-            A. A. Kwiatkowski, Mapping the N = 40 island of in-
+     tiers, Phys. Rev. C 105, 054314 (2022).                           version: Precision mass measurements of neutron-rich Fe
+[12] D. D. Dao and F. Nowacki, Exact solutions of the nu-              isotopes, Phys. Rev. C 105, L041301 (2022).
+     clear shell-model secular problem: Discrete nonorthog-
+

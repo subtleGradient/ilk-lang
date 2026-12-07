@@ -1,0 +1,594 @@
+                                                                Nuclear Charge Radii of the Nickel Isotopes 58−68,70 Ni
+
+                                              S. Malbrunot-Ettenauer,1, ∗ S. Kaufmann,2, † S. Bacca ,3, 4 C. Barbieri ,5, 6, 7 J. Billowes,8 M. L. Bissell,8
+                                                     K. Blaum ,9 B. Cheal,10 T. Duguet,11, 12 R. F. Garcia Ruiz,8, 1, ‡ W. Gins,12, § C. Gorges,2
+                                                   G. Hagen     ,13, 14 H. Heylen,9, 1 J. D. Holt ,15, 16 G. R. Jansen ,13, 17 A. Kanellakopoulos,12, ¶
+                                               M. Kortelainen ,18 T. Miyagi,15 P. Navrátil ,15 W. Nazarewicz ,19 R. Neugart,9, 20 G. Neyens,1, 12 W.
+                                                  Nörtershäuser       ,2, ∗∗ S. J. Novario,14, 13 T. Papenbrock ,14, 13 T. Ratajczyk,2 P.-G. Reinhard,21
+                                                   L. V. Rodríguez,1, 9, 22 R. Sánchez ,23 S. Sailer,24 A. Schwenk ,2, 25, 9 J. Simonis,3 V. Somà,11
+                                              S. R. Stroberg,26 L. Wehner,20 C. Wraith,10 L. Xie,8 Z. Y. Xu,12 X. F. Yang ,27, 12 and D. T. Yordanov22
+                                                                1
+                                                                         Experimental Physics Department, CERN, CH-1211 Geneva 23, Switzerland
+                                                         2
+                                                                Institut für Kernphysik, Technische Universität Darmstadt, D-64289 Darmstadt, Germany
+                                                                                  3
+                                                                                    Institut für Kernphysik and PRISMA+ Cluster of Excellence,
+                                                                              Johannes Gutenberg-Universität Mainz, D-55128 Mainz, Germany
+                                               4
+
+
+
+
+arXiv:2112.03382v1 [nucl-ex] 6 Dec 2021
+                                                 Helmholtz-Institut Mainz, GSI Helmholtzzentrum für Schwerionenforschung GmbH, D-64291 Darmstadt, Germany
+                                                                  5
+                                                                    Department of Physics, University of Surrey, Guildford, GU2 7XH, United Kingdom
+                                                            6
+                                                              Dipartimento di Fisica, Università degli Studi di Milano, Via Celoria 16, 20133 Milano, Italy
+                                                                                7
+                                                                                  INFN, Sezione di Milano, Via Celoria 16, 20133 Milano, Italy
+                                                    8
+                                                      School of Physics and Astronomy, The University of Manchester, Manchester, M13 9PL, United Kingdom
+                                                                             9
+                                                                               Max-Planck-Institut für Kernphysik, D-69117 Heidelberg, Germany
+                                                       10
+                                                          Oliver Lodge Laboratory, Oxford Street, University of Liverpool, Liverpool, L69 7ZE, United Kingdom
+                                                                            11
+                                                                               IRFU, CEA, Université Paris-Saclay, 91191 Gif-sur-Yvette, France
+                                                                      12
+                                                                         KU Leuven, Instituut voor Kern- en Stralingsfysica, B-3001 Leuven, Belgium
+                                                                 13
+                                                                    Physics Division, Oak Ridge National Laboratory, Oak Ridge, Tennessee 37831, USA
+                                                            14
+                                                               Department of Physics and Astronomy, University of Tennessee, Knoxville, TN 37996, USA
+                                                                             15
+                                                                                TRIUMF 4004 Wesbrook Mall, Vancouver BC V6T 2A3, Canada
+                                                                      16
+                                                                         Department of Physics, McGill University, Montréal, QC H3A 2T8, Canada
+                                                   17
+                                                      National Center for Computational Sciences, Oak Ridge National Laboratory, Oak Ridge, TN 37831, USA
+                                                                                          18
+                                                                                             Department of Physics, University of Jyväskylä,
+                                                                                P.O. Box 35 (YFL), FI-40014 University of Jyväskylä, Finland
+                                                                                19
+                                                                                    Department of Physics and Astronomy and FRIB Laboratory,
+                                                                                Michigan State University, East Lansing, Michigan 48824, USA
+                                                             20
+                                                                Institut für Kernchemie, Johannes Gutenberg-Universität Mainz, D-55128 Mainz, Germany
+                                                           21
+                                                              Institut für Theoretische Physik II, Universität Erlangen-Nürnberg, 91058 Erlangen, Germany
+                                              22
+                                                 Institut de Physique Nucléaire, CNRS-IN2P3, Université Paris-Sud, Université Paris-Saclay, 91406 Orsay, France
+                                                               23
+                                                                  GSI Helmholtzzentrum für Schwerionenforschung GmbH, D-64291 Darmstadt, Germany
+                                                                               24
+                                                                                   Technische Universität München, D-80333 München, Germany
+                                          25
+                                             ExtreMe Matter Institute EMMI, GSI Helmholtzzentrum für Schwerionenforschung GmbH, D-64291 Darmstadt, Germany
+                                                                       26
+                                                                          Department of Physics, University of Washington, Seattle, WA 98195, USA
+                                          27
+                                             School of Physics and State Key Laboratory of Nuclear Physics and Technology, Peking University, Beijing 100871, China
+                                                        Collinear laser spectroscopy is performed on the nickel isotopes 58−68,70 Ni, using a time-resolved
+                                                      photon counting system. From the measured isotope shifts, nuclear charge radii Rc are extracted
+                                                      and compared to theoretical results. Three ab initio approaches all employ, among others, the
+                                                      chiral interaction NNLOsat , which allows an assessment of their accuracy. We find agreement with
+                                                      experiment in differential radii δ rc2 for all employed ab initio methods and interactions, while
+                                                      the absolute radii are consistent with data only for NNLOsat . Within nuclear density functional
+                                                      theory, the Skyrme functional SV-min matches experiment more closely than the Fayans functional
+                                                      Fy(∆r, HFB).
+
+
+                                             Introduction. — The accurate description of rich             changes and short-ranged interactions [8–10]. A signif-
+                                          physics phenomena encountered in atomic nuclei remains          icant theoretical effort has been dedicated to the descrip-
+                                          a formidable challenge for contemporary nuclear theory.         tion of electromagnetic properties such as nuclear charge
+                                          The long-term goal of nuclear physics is thus to develop a      radii Rc . Since charge radii can be measured with high
+                                          universal framework to consistently describe atomic nu-         accuracy, they serve as robust benchmarks for nuclear
+                                          clei across the entire nuclear chart. Research in recent        theory. Presently, the region of medium- to heavy-mass
+                                          years has led to remarkable advances in nuclear many-           nuclei constitutes the testing ground for developing the
+                                          body methods [1–7] as well as in the development of nu-         coherent theoretical nuclear framework. An important
+                                          clear forces based on chiral effective field theory (EFT),      element of this endeavor is to connect ab initio models
+                                          rooted in symmetries of QCD and based on pion ex-               to nuclear density functional theory (DFT). In addition
+                                                                                                                                                                                                                      2
+
+to ab initio calculations, well-calibrated energy density                                      rel. frequency (GHz)                                            integrated counts
+                                                                                                                                                                                          1 0 ×10³
+                                                                                                                                                                                                 (b) 5 7
+                                                                                           0             1   2          3                             2         4          6          8
+                                                                                                                               (a)
+functionals, such as the Fayans functional, are capable of
+                                                                                     5 7
+a successful description of nuclear charge radii for multi-
+ple isotopic chains ranging from potassium (Z = 19) all                              5 6                                                          0
+                                                                                                                                                                                                      5 6
+
+
+                                                                    time (µs)                                                    color coding                                                               time (µs)
+                                                                                                                                                  1 0
+the way to tin (Z = 50) [11–17].                                                     5 5                                                          2 0
+                                                                                                                                                  3 0
+                                                                                                                                                                                                      5 5
+                                                                                                                                                  4 0
+   In this Letter, we report nuclear charge radii of nickel                          5 4                                                          5 0                                                 5 4
+                                                                                                                                                  6 0
+isotopes (Ni, Z = 28) which, in terms of Rc , constitutes                            5 3                                                                                                              5 3
+
+                                                                                                                               (c)
+                                                                                                    Ni
+                                                                                               65
+the last unexplored "magic" isotopic chain in this mass
+                                                                                                                 data
+                                                                                                                                                                                             (d)
+                                                                                                                 fit to data
+                                                                                                                                                          Ni
+region. While the charge radius of 68 Ni was reported                                                                                           70
+                                                                               1 0 0 0
+
+
+
+
+                                                               integrated counts                                                                                                                              integrated counts
+earlier [18], we here present additionally the results for                         8 0 0                                                                                                              1 7 5
+59,63,65−67,70
+               Ni. The experimental data are compared                              6 0 0
+                                                                                                                                                                                                      1 5 0
+with two DFT approaches as well as three independent                                                                                                                                                  1 2 5
+                                                                                   4 0 0
+ab initio methods based on chiral EFT interactions.                                                                                                                                                   1 0 0
+   Experiment. — The experiment at ISOLDE/CERN                                                                                                  2 ,2                2 ,3       2 ,4       2 ,5
+                                                                                               rel. frequency (GHz)
+                                                                                           0             1   2          3
+
+has been described previously in [18]. Details on the                                                                                                     rel. frequency (GHz)
+
+general setup can be found in [19]. In brief, Ni isotopes
+                                                                     FIG. 1. Frequency-time spectrum of a 65 Ni resonance (a), the
+were produced in a uranium carbide target bombarded
+                                                                     temporal ion-bunch structure (b) and the laser-spectroscopic
+with proton pulses of 1.4-GeV energy. Ions were formed               resonance spectrum (c). In (d), a resonance of 70 Ni is shown.
+by resonant laser ionization with RILIS [20] and acceler-            See text for details.
+ated in a first and a second beamtime to about 30 keV
+and 40 keV, respectively. Different ISOLDE targets were
+used with the aim to increase production and to suppress             hard-wired gates set during a beamtime. Comparable
+isobars, but they behaved comparably. After mass selec-              schemes have previously been employed at other laser
+tion in a high-resolution mass separator, the ions were              experiments with bunched ion beams [29–33]. A typi-
+injected into the radio-frequency quadrupole (RFQ) ion               cal spectrum recorded with TILDA is shown for 65 Ni in
+beam cooler and buncher ISCOOL [21] where they were                  Fig. 1(a): The x-axis represents the laser frequency cal-
+accumulated for typically 10 − 100 ms. After extraction              culated from the scanning voltage at the charge exchange
+as a short ion bunch, the ions were transported to the               cell, while the y-axis is the time elapsed since the RFQ
+collinear laser spectroscopy beam line COLLAPS, where                extraction pulse was recorded. The color represents the
+the beam was superimposed with a co-propagating laser                number of photons detected within a 100-ns interval dur-
+beam. Bunching reduces the otherwise dominant back-                  ing 900 extractions from the RFQ. The time structure of
+ground of scattered laser light compared to a continuous             the ion bunch is shown in Fig. 1(b), where the counts at
+beam [22]. The ion beam energy was determined by the                 a specified time are integrated over all frequencies. Simi-
+high-voltage applied to ISCOOL, which was recorded by                larly, summing all counts at a fixed frequency within the
+a precision high-voltage divider. In the first beamtime              (adjustable) time intervall between 53 and 57 µs reveals
+a 30-kV divider was available, while a 50-kV divider was             the resonance spectrum of the isotope in Fig. 1(c).
+provided by PTB Braunschweig later on. This allowed                     According to an analysis with ISOLTRAP’s multi-
+independent voltage calibrations and the use of a higher             reflection time-of-flight mass spectrometer [34], the beam
+beam energy, favorable for laser-spectroscopic resolution.           of the most exotic isotope 70 Ni was dominated by the
+   Laser spectroscopy on the neutral Ni atoms was per-               isobar 70 Ga with a ratio of of ≈ 1 : 104 . The large
+formed after neutralization of the ions in a charge-                 amount of isobaric ions can cause an overfilling of IS-
+exchange cell [23, 24] filled with potassium vapor.                  COOL and a corresponding shift in beam-energy due to
+A frequency-doubled single-mode cw titanium-sapphire                 the ions’ space-charge potential, which can degrade the
+laser stabilized with a high-resolution wavemeter [25, 26]           accuracy of the spectroscopic measurements. Moreover,
+was used to excite the 3d9 4s 3D3 → 3d9 4p 3P2 transition            non-resonant light emitted by the unwanted ions after
+at 352.45 nm. The wavemeter was calibrated regularly                 collisional excitation or neutralization in the charge ex-
+with a stabilized helium-neon laser. Fluorescence pho-               change cell will reduce the sensitivity for 70 Ni. To sup-
+tons from spontaneous emission were detected by four                 press 70 Ga, we took advantage of the different target-
+photomultiplier tubes. All isotopes were measured al-                release properties of the two elements: the beam gate
+ternating with the reference isotope 60 Ni to compensate             at ISOLDE, allowing the ions to be transported to the
+for remaining long-term drifts in ion velocity or laser fre-         experiments, stayed closed during the first 2 s after the
+quency.                                                              proton impact. Then, most of the more volatile 70 Ga
+   For the present work, a new data acquisition system               had been released from the target while the remaining
+called “TILDA” [27] was employed for the first time at               fraction of 70 Ni (T1/2 = 6 s) was accumulated for 1.2 s in
+COLLAPS. It is based on photon tagging with reference                the RFQ and then sent as a single bunch to COLLAPS,
+to ISCOOL’s release trigger [28] and relaxes the need for            before the next proton pulse arrived. A 70 Ni resonance
+                                                                                                                                    3
+
+is shown in Fig. 1(d).                                              and (iii) N N +3N (lnl) [46], which reproduce ground-
+   Analysis. — Isotope shifts δν 60,A = ν A − ν 60 for all          state and excitation energies throughout the medium-
+isotopes were calculated from their respective center fre-          and heavy mass region, but generally underpredict ab-
+quency ν A with respect to the center frequency ν 60 of the         solute charge radii [6, 7, 50]. The present work addresses
+reference isotope 60 Ni. Both beamtimes were analyzed               a long sequence of charge radii along the Ni isotopic chain
+individually and a linear displacement in their isotope             for the first time with three ab initio techniques, using
+shifts was corrected by introducing a correction to the             these three nuclear interactions. This provides a new,
+main acceleration voltage within the uncertainty of the             stringent accuracy benchmark of state-of-the-art meth-
+corresponding voltage dividers. The main acceleration               ods which implement different computational schemes.
+voltage of 30 kV (1st beamtime) was reduced by 3.5 V and            Importantly, a thorough evaluation of theoretical uncer-
+the 40 kV (2nd beamtime) was increased by 2.5 V in the              tainties is carried out for each many-body technique, as
+analysis. A still remaining scatter in the isotope shifts           briefly described in the following.
+of individual isotopes as obtained in the two beamtimes                The self-consistent Green’s function (SCGF) ap-
+could not be explained by their statistical uncertainties.          proach [51–53] is a full-space correlation-expansion
+However, this variation was not systematic and could not            method applicable to the description of medium-mass
+be traced back to definite reasons individually. There-             nuclei [7, 46, 54–58]. Nickel isotopes were recently ad-
+fore, an additional statistical uncertainty was added to            dressed in Ref. [46] where the calculation of radii, how-
+all isotopes, such that the scatter appeared statistically          ever, was not optimized and lacked theoretical uncer-
+reasonable, i.e., the χ2red calculated from the deviations          tainties. Here, we present nickel charge radii with a full
+between the final isotope shifts of the two beamtimes               analysis of basis convergence and an assessment of asso-
+and their average was reduced to 1. Results are listed              ciated theoretical errors. To this end, SCGF calculations
+in Table I. The changes in mean-square nuclear charge               are performed in the Gorkov ADC(2) scheme [59, 60] us-
+             60,A        A        60
+radii δ rc2       ≡ rc2 − rc2        are obtained using the         ing a spherical harmonic-oscillator basis including up to
+field-shift factor F = −783(94) MHz/fm2 and the mass-               14 major shells (emax ≡ max(2n + l) = 13), with ma-
+shift factor Mα=396 = 950(5) GHz u, as explained in [18].           trix elements of three-body operators further restricted
+These values are in excellent agreement with indepen-               to e3max = 16. Theoretical errors comprise uncertainties
+dent measurements reported in [35]. Negligible devia-               arising from both many-body and model-space trunca-
+tions from our values in [18] arise from a correction in            tions. The former are estimated from differences between
+the analysis code but lead only to insignificant changes            ADC(2) and ADC(3) [61, 62] calculations, available for
+                                               60,A
+of δ rc2 values. The uncertainties of δ rc2         are dom-
+inated by the correlated error based on the uncertainty of
+                                           1/2
+F . The absolute charge radii Rc ≡ rc2          are obtained
+             60,A                                                   TABLE I. Measured isotope shifts δν 60,A relative to 60 Ni with
+from δ rc2          by utilising Rc (60 Ni) = 3.806(2) fm [36].     statistical uncertainties in parentheses and systematic uncer-
+                                                                    tainties in square brackets. Values for the stable isotopes and
+  Theory. — Ab initio approaches compute the mean-                  68
+                                                                       Ni are those from [18]. The statistical uncertainty includes
+square charge radius rc2 starting from the calculated               variations between the two beamtimes that are partially of
+point-proton mean-square radius hrp2 i,                             systematic but uncorrelated origin and change statistically
+                                                                    from isotope to isotope, while the systematic uncertainty is
+                              N 2                  3~2              restricted to the correlated uncertainty caused by the high-
+    rc2 = hrp2 i + hRp2 i +     hRn i + hr2 iso +         ,   (1)   voltage measurement. The extracted change in mean-square
+                              Z                   4m2p c2           charge radius δ rc2
+                                                                                          60,A
+                                                                                                and the total charge radii Rc are
+                                                                    listed with the total uncertainties. Please note that there
+where hRp2 i and hRn2 i are the mean-square charge radii of         are diminutive corrections (flips in the last digit) in δ rc2
+                                                                                                                                  60,A
+
+the proton and the neutron respectively, hr2 iso denotes a          compared to [18] caused by a correction in the analysis code.
+spin-orbit correction [1, 37] and the last term corresponds                                            60,A
+                                                                        A    δν 60,A /MHz        δ rc2     /fm2       Rc /fm
+to the relativistic Darwin-Foldy correction [38], with mp               58 −509.1(25)[42]            −0.275(8)         3.770(2)
+being the proton mass [39]. The intrinsic (i.e. with re-                59 −214.3(27)[22]            −0.180(9)         3.782(2)
+spect to the center of mass) squared charge radius oper-                60    0.0                      0.0             3.806(2)
+ator [1, 40, 41] is employed for hrp2 i in all calculations. In         61  280.8(27)[20]              0.082(5)        3.817(2)
+the present work, the values of hRp2 i = 0.709 fm2 [42, 43]             62  503.9(25)[39]              0.223(5)        3.835(2)
+                                                                        63  784.9(26)[57]              0.277(8)        3.842(2)
+and hRn2 i = −0.106 fm2 [44] were used.                                 64 1027.2(25)[77]              0.367(10)       3.854(2)
+   We employ the following two- plus three-nucleon (3N)                 65 1317.5(26)[94]              0.385(18)       3.856(3)
+interactions from chiral EFT: (i) NNLOsat [45], which                   66 1526.8(26)[113]             0.493(17)       3.870(3)
+gives a good description of charge radii in light and                   67 1796.6(26)[130]             0.514(25)       3.873(3)
+mid-mass isotopes but somewhat underbinds finite nu-                    68 1992.3(27)[147]             0.619(24)       3.886(3)
+clei [1, 2, 7, 12, 15, 46, 47]; (ii) 1.8/2.0(EM) [6, 48, 49],           70 2377.2(49)[181]             0.806(24)       3.910(3)
+                                                                                                                                4
+
+closed-shell isotopes. The latter are evaluated from a              ing energies [85, 86] and that isotopic shifts of charge radii
+range of oscillator frequencies, ~Ω, within 2 MeV from              in the calcium chain were added to the optimization data
+the optimal values.                                                 set. The rms charge radii are computed directly from the
+   The valence-space in-medium similarity renormaliza-              nuclear charge form factor. The latter is obtained from
+tion group (VS-IMSRG) method [63–69] decouples a                    folding the proton and neutron densities with the intrin-
+valence-space Hamiltonian and consistent operators from             sic charge and magnetic densities of the nucleons, for de-
+the full-space problem via an approximate unitary trans-            tails see Ref. [87]. The calculations are done with codes
+formation. To obtain charge radii, we first decouple the            allowing for deformed ground states, for SV-min with
+core and valence-space intrinsic proton mean-squared ra-            SkyAx [88], and for Fy(∆r, HFB) with a version of HF-
+dius operator and then apply Eq. (1). We use the IM-                BTHO [89] extended to Fayans EDF. Results for spher-
+SRG(2) approximation where induced operators are trun-              ical nuclei have been counter-checked with our spherical
+cated at the two-body level and the ensemble normal or-             BCS/HFB code, the one which was used for the calibra-
+dering procedure [67, 70], which captures the physics of            tion of both functionals [13, 84]. DFT parametrizations
+3N forces between valence particles. We take the neutron            carry statistical uncertainties [84] as well as systematic
+p3/2 , p1/2 , f5/2 , g9/2 valence space outside a 56 Ni core, de-   errors related to principle limitations of the model [90].
+couple a valence-space Hamiltonian for each isotope stud-              Discussion. — Theoretical and experimental nuclear
+ied and diagonalize with the kshell code [71] to obtain             charge radii are compared in Fig. 2. Charge radii Rc pro-
+expectation values for the intrinsic proton mean-square             vide a comparison on the absolute scale, while the differ-
+radius operator. While model-space uncertainties are ob-            ential charge radii δ rc2 probe local variations in the
+tained analogously to SCGF, errors due to the many-                 nuclear charge distribution more closely, since various
+body method cannot be estimated currently [72]. The                 theoretical uncertainties cancel in δ rc2 . For instance,
+emax /e3max and basis choices are as in Ref. [6].                   the errors on Rc in DFT contain a sizable, nearly con-
+   The coupled-cluster method performs a similarity                 stant offset along the chain reflecting a certain vibrational
+transformation of the Hamiltonian and decouples a ref-              softness for all Ni isotopes. These vibrational corrections
+erence state from its n-particle–n-hole (np-nh) excita-             enhance total radii and are thus predominantly positive,
+tions [73–76]. This method was used to compute the                  but are greatly reduced in δ rc2 .
+structure of doubly-magic nuclei and their neighbours                  For SV-min based DFT as well as for all ab initio cal-
+[2, 3, 18, 77–79] and can also be extended to open-shell            culations based on NNLOsat , the overall agreement with
+nuclei [80]. Our calculations for nickel isotopes employ            experiment is very good. For both, Rc and δ rc2 , the
+a single-particle basis of up to 13 harmonic oscillator             experimental values are within, or very close to, the the-
+shells with a frequency ~Ω = 16 MeV; matrix elements                oretical error band, which is of the order of ≈ 1 %. The
+of three-nucleon forces are truncated at e3max = 16.                same holds for the differential radii δ rc2 when consider-
+We start from an axially symmetric Hartree-Fock ref-                ing ab initio results for the other employed nuclear inter-
+erence, normal-order the resulting Hamiltonian with re-             actions, see Fig. 2(d), while those deviate notably from
+spect to this state, and truncate it at the two-body                experiment in the absolute charge radii Rc , as shown in
+level [81, 82]. The ensuing coupled-cluster calculations            Fig. 2(c). This is in line with the expectation from pre-
+employ the CCSD approximation, i.e., 1p-1h and 2p-2h                vious work [7, 15].
+excitations of the reference are fully decoupled. While                Within the same nuclear many-body method, calcula-
+this captures (only) about 90% of the correlation energy,           tions of Rc with NNLOsat disagree with the results of
+the omission of 3p-3h excitations has a much smaller ef-            both 1.8/2.0(EM) and N N +3N (lnl). This illustrates
+fect on radii and introduces an estimated 1% uncertainty.           the sensitivity of Rc on the accurate encoding of the
+Uncertainties from the finite model space are estimated             relevant physics for medium-mass nuclei into nuclear
+from the difference between calculations in 11 and 13               forces [45, 49]. On the other hand, a comprehensive as-
+harmonic oscillator shells. Overall, we estimate coupled-           sessment of uncertainties due to a many-body method
+cluster uncertainties on Rc to be +2%/-1%.                          itself remains a challenge. Employing the same nu-
+   The fourth theory considered is nuclear DFT [83].                clear interaction in conjunction with different many-body
+Here, we focus on non-relativistic energy density func-             methods is one way to evaluate many-body uncertain-
+tionals (EDF) and employ two EDF parametrizations,                  ties. As shown in Fig. 2(a) and 2(b), the results of
+namely SV-min [84] as representative of the widely used             SCGF, VS-IMSRG, and coupled cluster theory, all utilis-
+Skyrme functionals and Fy(∆r, HFB) as the recent exam-              ing NNLOsat , agree with each other within the theoretical
+ple of a Fayans functional [13]. Both have the basic struc-         uncertainties, thus, providing strong evidence for the ac-
+ture in common and are calibrated with the same fitting             curacy of the methods. Small differences can be seen for
+                                                                    56
+strategy to the same large body of nuclear ground state                Ni where uncertainties of SCGF and VS-IMSRG do not
+data (energy, radii, surface thickness, ...) as described in        overlap. Note that the error bars in VS-IMSRG account
+[84]. The Fayans functional Fy(∆r, HFB) differs in that             for model-space uncertainties only. We have confirmed
+it contains additional gradient terms in surface and pair-          that the latter are consistent in size across different meth-
+                                                                                                                                            5
+
+                  4.0                                                              the (presently unused) isovector term in the pairing func-
+                                                                                   tional, see Ref. [92].
+                  3.9
+                                                                                      Summary — Collinear laser spectroscopy of short-lived
+    Rc (fm)       3.8                                                              nickel isotopes 58−68,70 Ni was performed. The extracted
+                  3.7
+                                                                                   nuclear mean-square charge radii Rc benchmark theoret-
+                                                                                   ical work applying density functional theory as well as
+                  3.6        0.04 fm ≈1 %
+                                                                            (a)    three ab initio methods. When the same chiral EFT-
+                                                                                   based nuclear potential NNLOsat is utilized in all ab ini-
+                  1.5
+                             experiment                                            tio calculations, their results show excellent consistency
+
+                                           }                                       and they agree well with experiment. Calculations ex-
+                  1.0        Coupled Cluster
+
+
+δ ⟨ r2c ⟩ (fm )
+2
+                             SCGF               NNLOsat
+                                                                                   ploiting other nuclear interactions perform equally well
+                  0.5        VS-IMSRG
+                                                                                   for δ rc2 , but struggle in reproducing the absolute radii.
+                  0.0
+                                                                                   Interestingly, in the absence of prominent features such
+                                                                                   as unusually-large odd-even staggering or kinks in Rc ,
+             -0.5                                                           (b)           Sept. 24th,2021
+                                                                                   which have been successfully described by Fayans-based
+                                                                                   functionals, Skyrme-based DFT yields results closer to
+                  4.0
+                                                                                   experiment. Overall, this comparative work combining
+                  3.9                                                              experiment, density functional theory and ab initio cal-
+    Rc (fm)       3.8                                                              culations establishes a theoretical accuracy of ∼ 1% for
+                                                                                   the description of nuclear charge radii in the Ni region.
+                  3.7
+
+                  3.6
+                                                                            (c)                   ACKNOWLEDGMENTS
+                  1.5
+                             SCGF N N +3N (lnl)
+                  1.0        VS-IMSRG EM 1.8/2.0                                      We acknowledge the support of the ISOLDE Col-
+
+δ ⟨ r2c ⟩ (fm )
+2
+                             DFT Fy(∆r, HFB)                                       laboration and technical teams, the ISOLTRAP group,
+                  0.5        DFT SV-min                                            and funding from the European Union’s Horizon 2020
+                                                                                   programme under grant agreement no. 654002. We
+                  0.0
+                                                                                   thank the Physikalisch Technische Bundesanstalt (PTB)
+             -0.5                                                           (d)    Braunschweig for the loan of a precision high-voltage di-
+                                                                                   vider. This work was supported by the Max-Planck So-
+                        56    58      60        62    64   66    68   70      72
+                                               mass number (A)                     ciety, the Deutsche Forschungsgemeinschaft (DFG, Ger-
+                                                                                   man Research Foundation) – Project-Id 279384907 –
+                                                                           60,A
+FIG. 2. Nuclear charge radii Rc and differentials δ rc2      of                    SFB 1245, the Collaborative Research Center [The Low-
+Ni isotopes with respect to 60 Ni as reference. Experimental                       Energy Frontier of the Standard Model (SFB 1044)],
+data are compared to theoretical results. See text for details.                    the Cluster of Excellence “Precision Physics, Fundamen-
+                                                                                   tal Interactions, and Structure of Matter” (PRISMA+
+                                                                                   EXC 2118/1) funded by DFG within the German Excel-
+ods.                                                                               lence Strategy – Projektnummer 39083149 –, the BMBF
+   With respect to nuclear charge radii, the Fayans func-                          under Contracts No. 05P18RDCIA, 05P18RDFN1, and
+tional has been very successful in describing an odd-even                          05P19RDFN1, the FWO (Belgium), GOA 15/010 from
+staggering as well as characteristic kinks typically found                         KU Leuven, NSERC, and the Office of Nuclear Physics,
+at shell closures [12, 13, 15–17]. In contrast, DFT uti-                           U.S. Department of Energy, under grant Nos. DE-
+lizing Skyrme functionals such as SV-min generally fails                           FG02-96ER40963, DE-SC0013365, No. DE-SC0018083,
+to reproduce both. However, compared to the large odd-                             and DESC0018223 (NUCLEI SciDAC-4 collaboration).
+even staggering in Ca [12, 13] or the sizeable kink at                             Computer time was provided by the Innovative and Novel
+N = 82 in Sn [17], charge radii along the measured Ni                              Computational Impact on Theory and Experiment (IN-
+isotopes do not exhibit these features very prominently.                           CITE) programme. This research used resources of
+Interestingly, the SV-min follows in this case the experi-                         the Oak Ridge Leadership Computing Facility located
+mental trend more closely compared to Fy(∆r, HFB), see                             at Oak Ridge National Laboratory, which is supported
+Fig. 2(d). On closer inspection, analogous conclusions for                         by the Office of Science of the Department of Energy
+the mid-shell region also hold for the charge radii of Cu                          under contract No. DE-AC05-00OR22725. The cal-
+[15] and Sn isotopes [17]. A potential deficiency of the                           culations presented in this work were also performed
+present Fayans functional could be its lack of an isovec-                          on “Mogon II” at Johannes Gutenberg-Universität in
+tor component in its pairing part [91]. Hence, future                              Mainz. Computational resources for DFT calculations
+efforts in Fayans-based DFT will focus on pinning down                             were partly provided by the CSC-IT Center for Science
+                                                                                                                              6
+
+Ltd. (Finland). SCGF calculations were performed by                    J. D. Holt, G. R. Jansen, M. Kowalska, K. Kreim,
+using HPC resources from GENCI-TGCC, France (Con-                      W. Nazarewicz, R. Neugart, G. Neyens, W. Nörter-
+tract No. A007057392) and at the DiRAC Complex-                        shäuser, T. Papenbrock, J. Papuga, A. Schwenk, J. Simo-
+ity system at the University of Leicester, UK (BIS Na-                 nis, K. A. Wendt, and D. T. Yordanov, Nature Physics
+                                                                       12, 594 (2016).
+tional E-infrastructure capital grant No. ST/K000373/1            [13] A. J. Miller, K. Minamisono, A. Klose, D. Garand, C. Ku-
+and STFC grant No. ST/K0003259/1). This work                           jawa, J. D. Lantis, Y. Liu, B. Maaß, P. F. Mantica,
+was also supported by consolidated grants from STFC                    W. Nazarewicz, W. Nörtershäuser, S. V. Pineda, P. G.
+(UK) - ST/L005516/1, ST/L005670/1, ST/L005794/1,                       Reinhard, D. M. Rossi, F. Sommer, C. Sumithrarachchi,
+ST/P004423/1, and ST/P004598/1. TRIUMF receives                        A. Teigelhöfer, and J. Watkins, Nature Physics 15, 432
+federal funding via a contribution agreement with the                  (2019).
+National Research Council of Canada.                              [14] K. Minamisono, D. M. Rossi, R. Beerwerth, S. Fritzsche,
+                                                                       D. Garand, A. Klose, Y. Liu, B. Maaß, P. F. Man-
+                                                                       tica, A. J. Miller, P. Müller, W. Nazarewicz, W. Nörter-
+                                                                       shäuser, E. Olsen, M. R. Pearson, P.-G. Reinhard, E. E.
+                                                                       Saperstein, C. Sumithrarachchi, and S. V. Tolokonnikov,
+  ∗
+                                                                       Phys. Rev. Lett. 117, 252501 (2016).
+     stephan.ettenauer@cern.ch                                    [15] R. P. de Groote, J. Billowes, C. L. Binnersley, M. L.
+  †
+     present address: Institut für Kernchemie, Johannes                Bissell, T. E. Cocolios, T. Day Goodacre, G. J. Farooq-
+     Gutenberg-Universität Mainz, D-55128 Mainz, Germany               Smith, D. V. Fedorov, K. T. Flanagan, S. Franchoo, R. F.
+   ‡
+     present address: Massachusetts Institute of Technology,           Garcia Ruiz, W. Gins, J. D. Holt, Á. Koszorús, K. M.
+     Cambridge, MA, USA                                                Lynch, T. Miyagi, W. Nazarewicz, G. Neyens, P. G. Rein-
+   §
+     present address: Department of Physics, University of             hard, S. Rothe, H. H. Stroke, A. R. Vernon, K. D. A.
+     Jyväskylä, P.O. Box 35 (YFL), FI-40014 Jyväskylä, Fin-            Wendt, S. G. Wilkins, Z. Y. Xu, and X. F. Yang, Na-
+     land                                                              ture Physics 16, 620 (2020).
+   ¶
+     Present address: HEPIA Geneva, HES-SO, 1202 Geneva,          [16] M. Hammen, W. Nörtershäuser, D. L. Balabanski, M. L.
+     Switzerland                                                       Bissell, K. Blaum, I. Budinčević, B. Cheal, K. T. Flana-
+  ∗∗
+     wnoertershaeuser@ikp.tu-darmstadt.de                              gan, N. Frömmgen, G. Georgiev, C. Geppert, M. Kowal-
+ [1] G. Hagen, A. Ekström, C. Forssén, G. R. Jansen,                   ska, K. Kreim, A. Krieger, W. Nazarewicz, R. Neugart,
+     W. Nazarewicz, T. Papenbrock, K. A. Wendt, S. Bacca,              G. Neyens, J. Papuga, P.-G. Reinhard, M. M. Rajabali,
+     N. Barnea, B. Carlsson, C. Drischler, K. Hebeler,                 S. Schmidt, and D. T. Yordanov, Phys. Rev. Lett. 121,
+     M. Hjorth-Jensen, M. Miorelli, G. Orlandini, A. Schwenk,          102501 (2018).
+     and J. Simonis, Nature Physics 12, 186 (2016).               [17] C. Gorges, L. V. Rodríguez, D. L. Balabanski, M. L. Bis-
+ [2] T. D. Morris, J. Simonis, S. R. Stroberg, C. Stumpf,              sell, K. Blaum, B. Cheal, R. F. Garcia Ruiz, G. Georgiev,
+     G. Hagen, J. D. Holt, G. R. Jansen, T. Papenbrock,                W. Gins, H. Heylen, A. Kanellakopoulos, S. Kauf-
+     R. Roth, and A. Schwenk, Phys. Rev. Lett. 120, 152503             mann, M. Kowalska, V. Lagaki, S. Lechner, B. Maaß,
+     (2018).                                                           S. Malbrunot-Ettenauer, W. Nazarewicz, R. Neugart,
+ [3] P. Gysbers, G. Hagen, J. D. Holt, G. R. Jansen,                   G. Neyens, W. Nörtershäuser, P.-G. Reinhard, S. Sailer,
+     T. D. Morris, P. Navrátil, T. Papenbrock, S. Quaglioni,           R. Sánchez, S. Schmidt, L. Wehner, C. Wraith, L. Xie,
+     A. Schwenk, S. R. Stroberg, and K. A. Wendt, Nature               Z. Y. Xu, X. F. Yang, and D. T. Yordanov, Phys. Rev.
+     Physics 15, 428 (2019).                                           Lett. 122, 192502 (2019).
+ [4] H. Hergert, Front. in Phys. 8, 379 (2020).                   [18] S. Kaufmann, J. Simonis, S. Bacca, J. Billowes, M. L.
+ [5] P. Arthuis, C. Barbieri, M. Vorabbi, and P. Finelli, Phys.        Bissell, K. Blaum, B. Cheal, R. F. G. Ruiz, W. Gins,
+     Rev. Lett. 125, 182501 (2020).                                    C. Gorges, G. Hagen, H. Heylen, A. Kanellakopou-
+ [6] S. R. Stroberg, J. D. Holt, A. Schwenk, and J. Simonis,           los, S. Malbrunot-Ettenauer, M. Miorelli, R. Neugart,
+     Phys. Rev. Lett. 126, 022501 (2021).                              G. Neyens, W. Nörtershäuser, R. Sánchez, S. Sailer,
+ [7] V. Somà, C. Barbieri, T. Duguet, and P. Navrátil, Eur.            A. Schwenk, T. Ratajczyk, L. V. Rodríguez, L. Wehner,
+     Phys. J. A 57, 135 (2021).                                        C. Wraith, L. Xie, Z. Y. Xu, X. F. Yang, and D. T.
+ [8] E. Epelbaum, H.-W. Hammer, and U.-G. Meißner, Rev.                Yordanov, Phys. Rev. Lett. 124, 132502 (2020).
+     Mod. Phys. 81, 1773 (2009).                                  [19] R. Neugart, J. Billowes, M. L. Bissell, K. Blaum,
+ [9] R. Machleidt and D. Entem, Phys. Rep. 503, 1 (2011).              B. Cheal, K. T. Flanagan, G. Neyens, W. Nörtershäuser,
+[10] H.-W. Hammer, S. König, and U. van Kolck, Rev. Mod.               and D. T. Yordanov, J. Phys. G 44, 064002 (2017).
+     Phys. 92, 025004 (2020).                                     [20] B. A. Marsh, Rev. Sci. Instrum. 85, 02B923 (2014).
+[11] Á. Koszorús, X. F. Yang, W. G. Jiang, S. J. Novario,         [21] H. Frånberg, P. Delahaye, J. Billowes, K. Blaum,
+     S. W. Bai, J. Billowes, C. L. Binnersley, M. L. Bis-              R. Catherall, F. Duval, O. Gianfrancesco, T. Giles,
+     sell, T. E. Cocolios, B. S. Cooper, R. P. de Groote,              A. Jokinen, M. Lindroos, D. Lunney, E. Mane, and
+     A. Ekström, K. T. Flanagan, C. Forssén, S. Franchoo,              I. Podadera, Nucl. Instr. Meth. Phys. Res. B 266, 4502
+     R. F. G. Ruiz, F. P. Gustafsson, G. Hagen, G. R. Jansen,          (2008).
+     A. Kanellakopoulos, M. Kortelainen, W. Nazarewicz,           [22] A. Nieminen, P. Campbell, J. Billowes, D. H. Forest,
+     G. Neyens, T. Papenbrock, P. G. Reinhard, C. M. Rick-             J. A. R. Griffith, J. Huikari, A. Jokinen, I. D. Moore,
+     etts, B. K. Sahoo, A. R. Vernon, and S. G. Wilkins,               R. Moore, G. Tungate, and J. Äystö, Phys. Rev. Lett.
+     Nature Physics 17, 439 (2021).                                    88, 094801 (2002).
+[12] R. F. Garcia Ruiz, M. L. Bissell, K. Blaum, A. Ekström,      [23] A. Mueller, F. Buchinger, W. Klempt, E. Otten, R. Neu-
+     N. Frömmgen, G. Hagen, M. Hammen, K. Hebeler,                     gart, C. Ekström, and J. Heinemeier, Nucl. Phys. A 403,
+                                                                                                                              7
+
+     234 (1983).                                                 [37] C. J. Horowitz and J. Piekarewicz, Phys. Rev. C 86,
+[24] A. Klose, K. Minamisono, C. Geppert, N. Frömmgen,                045503 (2012).
+     M. Hammen, J. Krämer, A. Krieger, C. Levy, P. Mantica,      [38] J. L. Friar, J. Martorell, and D. W. L. Sprung, Phys.
+     W. Nörtershäuser, and S. Vinnikova, Nucl. Instr. Meth.           Rev. A 56, 4579 (1997).
+     Phys. Res. A 678, 114 (2012).                               [39] F. Heiße, F. Köhler-Langes, S. Rau, J. Hou, S. Junck,
+[25] M. Verlinde, K. Dockx, S. Geldhof, K. König, D. Studer,          A. Kracke, A. Mooser, W. Quint, S. Ulmer, G. Werth,
+     T. E. Cocolios, R. P. de Groote, R. Ferrer, Y. Kudryavt-         K. Blaum, and S. Sturm, Phys. Rev. Lett. 119, 033001
+     sev, T. Kieck, I. Moore, W. Nörtershäuser, S. Raeder,            (2017).
+     P. van den Bergh, P. van Duppen, and K. Wendt, Ap-          [40] G. Hagen, T. Papenbrock, D. J. Dean, and M. Hjorth-
+     plied Physics B 126, 85 (2020).                                  Jensen, Phys. Rev. C 82, 034330 (2010).
+[26] K. König, P. Imgram, J. Krämer, B. Maaß, K. Mohr,           [41] A. Cipollone, C. Barbieri, and P. Navrátil, Phys. Rev.
+     T. Ratajczyk, F. Sommer, and W. Nörtershäuser, Ap-               C 92, 014306 (2015).
+     plied Physics B 126, 86 (2020).                             [42] R. Pohl, A. Antognini, F. Nez, F. D. Amaro, F. Biraben,
+[27] S. Kaufmann, T. Beyer, K. Blaum, M. Block, E. D.                 J. M. R. Cardoso, D. S. Covita, A. Dax, S. Dhawan,
+     Ch, K. Eberhardt, M. Eibach, C. Geppert, C. Gorges,              L. M. P. Fernandes, A. Giesen, T. Graf, T. W. Hän-
+     J. Grund, M. Hammen, J. Krämer, N. Sz, W. Nörter-                sch, P. Indelicato, L. Julien, C.-Y. Kao, P. Knowles,
+     shäuser, D. Renisch, F. Schneider, and K. Wendt, J.              E.-O. Le Bigot, Y.-W. Liu, J. M. Lopes, L. Ludhova,
+     Phys. Conf. Ser. 599, 012033 (2015).                             C. M. B. Monteiro, F. Mulhauser, T. Nebel, P. Rabi-
+[28] A. Kanellakopoulos, X. F. Yang, M. L. Bissell, M. L. Re-         nowitz, J. M. F. dos Santos, L. A. Schaller, K. Schuh-
+     itsma, S. W. Bai, J. Billowes, K. Blaum, A. Borschevsky,         mann, C. Schwob, D. Taqqu, J. F. C. A. Veloso, and
+     B. Cheal, C. S. Devlin, R. F. Garcia Ruiz, H. Heylen,            F. Kottmann, Nature 466, 213 (2010).
+     S. Kaufmann, K. König, Á. Koszorús, S. Lech-                [43] W. Xiong, A. Gasparian, H. Gao, D. Dutta, M. Khan-
+     ner, S. Malbrunot-Ettenauer, R. Neugart, G. Neyens,              daker, N. Liyanage, E. Pasyuk, C. Peng, X. Bai, L. Ye,
+     W. Nörtershäuser, T. Ratajczyk, L. V. Rodríguez,                 K. Gnanvo, C. Gu, M. Levillain, X. Yan, D. W. Hig-
+     S. Sels, S. J. Wang, L. Xie, Z. Y. Xu, and D. T. Yor-            inbotham, M. Meziane, Z. Ye, K. Adhikari, B. Al-
+     danov, Phys. Rev. C 102, 054331 (2020).                          jawrneh, H. Bhatt, D. Bhetuwal, J. Brock, V. Burk-
+[29] A. Voss, M. R. Pearson, J. Billowes, F. Buchinger,               ert, C. Carlin, A. Deur, D. Di, J. Dunne, P. Ekanayaka,
+     B. Cheal, J. E. Crawford, A. A. Kwiatkowski, C. D. P.            L. El-Fassi, B. Emmich, L. Gan, O. Glamazdin, M. L.
+     Levy, and O. Shelbaya, Phys. Rev. Lett. 111, 122501              Kabir, A. Karki, C. Keith, S. Kowalski, V. Lagerquist,
+     (2013).                                                          I. Larin, T. Liu, A. Liyanage, J. Maxwell, D. Meekins,
+[30] M. Lochmann, R. Jöhren, C. Geppert, Z. Andelkovic,               S. J. Nazeer, V. Nelyubin, H. Nguyen, R. Pedroni,
+     D. Anielski, B. Botermann, M. Bussmann, A. Dax,                  C. Perdrisat, J. Pierce, V. Punjabi, M. Shabestari,
+     N. Frömmgen, M. Hammen, V. Hannen, T. Kühl, Y. A.                A. Shahinyan, R. Silwal, S. Stepanyan, A. Subedi, V. V.
+     Litvinov, R. Lopez-Coto, T. Stöhlker, R. C. Thomp-               Tarasov, N. Ton, Y. Zhang, and Z. W. Zhao, Nature
+     son, J. Vollbrecht, A. Volotka, C. Weinheimer, W. Wen,           575, 147 (2019).
+     E. Will, D. Winters, R. Sanchez, and W. Nörtershäuser,      [44] A. A. Filin, V. Baru, E. Epelbaum, H. Krebs, D. Möller,
+     Phys. Rev. A 90, 030501 (2014).                                  and P. Reinert, Phys. Rev. Lett. 124, 082501 (2020).
+[31] D. M. Rossi, K. Minamisono, B. R. Barquest, G. Bollen,      [45] A. Ekström, G. R. Jansen, K. A. Wendt, G. Hagen,
+     K. Cooper, M. Davis, K. Hammerton, M. Hughes, P. F.              T. Papenbrock, B. D. Carlsson, C. Forssén, M. Hjorth-
+     Mantica, D. J. Morrissey, R. Ringle, J. A. Rodriguez,            Jensen, P. Navrátil, and W. Nazarewicz, Phys. Rev. C
+     C. A. Ryder, S. Schwarz, R. Strum, C. Sumithrarachchi,           91, 051301(R) (2015).
+     D. Tarazona, and S. Zhao, Rev. Sci. Instr. 85, 093503       [46] V. Somà, P. Navrátil, F. Raimondi, C. Barbieri, and
+     (2014).                                                          T. Duguet, Phys. Rev. C 101, 014318 (2020).
+[32] R. F. Garcia Ruiz, A. R. Vernon, C. L. Binnersley, B. K.    [47] H. Heylen, C. S. Devlin, W. Gins, M. L. Bissell,
+     Sahoo, M. Bissell, J. Billowes, T. E. Cocolios, W. Gins,         K. Blaum, B. Cheal, L. Filippin, R. F. G. Ruiz, M. Gode-
+     de Groote, R. P, K. T. Flanagan, A. Koszorus, K. M.              froid, C. Gorges, J. D. Holt, A. Kanellakopoulos, S. Kauf-
+     Lynch, G. Neyens, C. M. Ricketts, Wendt, K. D A, S. G.           mann, A. Koszorús, K. König, S. Malbrunot-Ettenauer,
+     Wilkins, and X. F. Yang, Phys. Rev. X 8, 041005 (2018).          T. Miyagi, R. Neugart, G. Neyens, W. Nörtershäuser,
+[33] R. de Groote, A. de Roubin, P. Campbell, B. Cheal,               R. Sánchez, F. Sommer, L. V. Rodríguez, L. Xie, Z. Y.
+     C. Devlin, T. Eronen, S. Geldhof, I. Moore, M. Repo-             Xu, X. F. Yang, and D. T. Yordanov, Phys. Rev. C 103,
+     nen, S. Rinta-Antila, and M. Schuh, Nucl. Instr. Meth.           014318 (2021).
+     Phys. Res. B 463, 437 (2020).                               [48] K. Hebeler, S. K. Bogner, R. J. Furnstahl, A. Nogga, and
+[34] R. Wolf, F. Wienholtz, D. Atanasov, D. Beck, K. Blaum,           A. Schwenk, Phys. Rev. C 83, 031301(R) (2011).
+     C. Borgmann, F. Herfurth, M. Kowalska, S. Kreim, Y. A.      [49] J. Simonis, S. R. Stroberg, K. Hebeler, J. D. Holt, and
+     Litvinov, D. Lunney, V. Manea, D. Neidherr, M. Rosen-            A. Schwenk, Phys. Rev. C 96, 014303 (2017).
+     busch, L. Schweikhard, J. Stanja, and K. Zuber, In-         [50] T. Miyagi, S. R. Stroberg, P. Navrátil, K. Hebeler, and
+     ternational Journal of Mass Spectrometry 349-350, 123            J. D. Holt, (2021), arXiv:2104.04688 [nucl-th].
+     (2013).                                                     [51] W. H. Dickhoff and C. Barbieri, Prog. Part. Nucl. Phys.
+[35] K. König, F. Sommer, J. Lantis, K. Minamisono,                   52, 377 (2004).
+     W. Nörtershäuser, S. Pineda, and R. Powel, Phys. Rev.       [52] A. Carbone, A. Cipollone, C. Barbieri, A. Rios, and
+     C 103, 054305 (2021).                                            A. Polls, Phys. Rev. C 88, 054326 (2013).
+[36] G. Fricke and K. Heilig, Landolt- Börnstein, Group I: El-   [53] V. Somà, Front. in Phys. 8, 340 (2020).
+     ementary Particles, Nuclei and Atoms Vol. 20 (Springer,     [54] F. Raimondi and C. Barbieri, Phys. Rev. C 99, 054327
+     Berlin, Heidelberg, New York) (2004).                            (2019).
+                                                                                                                              8
+
+[55] C. Barbieri, N. Rocco, and V. Somà, Phys. Rev. C 100,        [65] S. R. Stroberg, H. Hergert, J. D. Holt, S. K. Bogner, and
+     062501 (2019).                                                    A. Schwenk, Phys. Rev. C 93, 051301(R) (2016).
+[56] A. Idini, C. Barbieri, and P. Navrátil, Phys. Rev. Lett.     [66] H. Hergert, S. K. Bogner, T. D. Morris, A. Schwenk, and
+     123, 092501 (2019).                                               K. Tsukiyama, Phys. Rept. 621, 165 (2016).
+[57] S. Chen, J. Lee, P. Doornenbal, A. Obertelli, C. Bar-        [67] S. R. Stroberg, A. Calci, H. Hergert, J. D. Holt, S. K.
+     bieri, Y. Chazono, P. Navrátil, K. Ogata, T. Otsuka,              Bogner, R. Roth, and A. Schwenk, Phys. Rev. Lett. 118,
+     F. Raimondi, V. Somà, Y. Utsuno, K. Yoshida, H. Baba,             032502 (2017).
+     F. Browne, D. Calvet, F. Château, N. Chiga, A. Corsi,        [68] S. R. Stroberg, S. K. Bogner, H. Hergert, and J. D. Holt,
+     M. L. Cortés, A. Delbart, J.-M. Gheller, A. Giganon,              Ann. Rev. Nucl. Part. Sci. 69, 307 (2019).
+     A. Gillibert, C. Hilaire, T. Isobe, J. Kahlbow,              [69] T. Miyagi, S. R. Stroberg, J. D. Holt, and N. Shimizu,
+     T. Kobayashi, Y. Kubota, V. Lapoux, H. N. Liu, T. Mo-             Phys. Rev. C 102, 034320 (2020).
+     tobayashi, I. Murray, H. Otsu, V. Panin, N. Paul,            [70] T. D. Morris, N. M. Parzuchowski, and S. K. Bogner,
+     W. Rodriguez, H. Sakurai, M. Sasano, D. Steppenbeck,              Phys. Rev. C 92, 034331 (2015).
+     L. Stuhl, Y. L. Sun, Y. Togano, T. Uesaka, K. Wim-           [71] N. Shimizu, T. Mizusaki, Y. Utsuno, and Y. Tsunoda,
+     mer, K. Yoneda, N. Achouri, O. Aktas, T. Aumann,                  Computer Physics Communications 244, 372 (2019).
+     L. X. Chung, F. Flavigny, S. Franchoo, I. Gašparić,          [72] M. Heinz, A. Tichai, J. Hoppe, K. Hebeler, and
+     R.-B. Gerst, J. Gibelin, K. I. Hahn, D. Kim, T. Koi-              A. Schwenk, Phys. Rev. C 103, 044318 (2021).
+     wai, Y. Kondo, P. Koseoglou, C. Lehr, B. D. Linh,            [73] F. Coester, Nucl. Phys. 7, 421 (1958).
+     T. Lokotko, M. MacCormick, K. Moschner, T. Naka-             [74] H. Kümmel, K. H. Lührmann, and J. G. Zabolitzky,
+     mura, S. Y. Park, D. Rossi, E. Sahin, D. Sohler, P.-              Phys. Rep. 36, 1 (1978).
+     A. Söderström, S. Takeuchi, H. Törnqvist, V. Vaquero,        [75] R. J. Bartlett and M. Musiał, Rev. Mod. Phys. 79, 291
+     V. Wagner, S. Wang, V. Werner, X. Xu, H. Yamada,                  (2007).
+     D. Yan, Z. Yang, M. Yasuda, and L. Zanetti, Phys. Rev.       [76] G. Hagen, T. Papenbrock, M. Hjorth-Jensen, and D. J.
+     Lett. 123, 142501 (2019).                                         Dean, Rep. Prog. Phys. 77, 096302 (2014).
+[58] Y. Sun, A. Obertelli, P. Doornenbal, C. Barbieri, Y. Cha-    [77] G. Hagen, M. Hjorth-Jensen, G. R. Jansen, R. Machleidt,
+     zono, T. Duguet, H. Liu, P. Navrátil, F. Nowacki,                 and T. Papenbrock, Phys. Rev. Lett. 109, 032502 (2012).
+     K. Ogata, T. Otsuka, F. Raimondi, V. Somà, Y. Ut-            [78] G. Hagen, G. R. Jansen, and T. Papenbrock, Phys. Rev.
+     suno, K. Yoshida, N. Achouri, H. Baba, F. Browne,                 Lett. 117, 172501 (2016).
+     D. Calvet, F. Château, S. Chen, N. Chiga, A. Corsi,          [79] C. G. Payne, S. Bacca, G. Hagen, W. G. Jiang, and
+     M. Cortés, A. Delbart, J.-M. Gheller, A. Giganon,                 T. Papenbrock, Phys. Rev. C 100, 061304 (2019).
+     A. Gillibert, C. Hilaire, T. Isobe, T. Kobayashi,            [80] S. J. Novario, G. Hagen, G. R. Jansen, and T. Papen-
+     Y. Kubota, V. Lapoux, T. Motobayashi, I. Murray,                  brock, Phys. Rev. C 102, 051303 (2020).
+     H. Otsu, V. Panin, N. Paul, W. Rodriguez, H. Saku-           [81] G. Hagen, T. Papenbrock, D. J. Dean, A. Schwenk,
+     rai, M. Sasano, D. Steppenbeck, L. Stuhl, Y. Togano,              A. Nogga, M. Włoch, and P. Piecuch, Phys. Rev. C
+     T. Uesaka, K. Wimmer, K. Yoneda, O. Aktas, T. Au-                 76, 034302 (2007).
+     mann, L. Chung, F. Flavigny, S. Franchoo, I. Gasparić,       [82] R. Roth, S. Binder, K. Vobig, A. Calci, J. Langhammer,
+     R.-B. Gerst, J. Gibelin, K. Hahn, D. Kim, T. Koi-                 and P. Navrátil, Phys. Rev. Lett. 109, 052501 (2012).
+     wai, Y. Kondo, P. Koseoglou, J. Lee, C. Lehr, B. Linh,       [83] M. Bender, P.-H. Heenen, and P.-G. Reinhard, Rev.
+     T. Lokotko, M. MacCormick, K. Moschner, T. Naka-                  Mod. Phys. 75, 121 (2003).
+     mura, S. Park, D. Rossi, E. Sahin, D. Sohler, P.-A. Söder-   [84] P. Klüpfel, P.-G. Reinhard, T. J. Bürvenich, and J. A.
+     ström, S. Takeuchi, H. Törnqvist, V. Vaquero, V. Wag-             Maruhn, Phys. Rev. C 79, 034310 (2009).
+     ner, S. Wang, V. Werner, X. Xu, H. Yamada, D. Yan,           [85] S. A. Fayans, JETP Lett. 68, 169 (1998).
+     Z. Yang, M. Yasuda, and L. Zanetti, Physics Letters B        [86] S. A. Fayans, S. V. Tolokonnikov, E. L. Trykov, and
+     802, 135215 (2020).                                               D. Zawischa, Nucl. Phys. A 676, 49 (2000).
+[59] V. Somà, T. Duguet, and C. Barbieri, Phys. Rev. C 84,        [87] P.-G. Reinhard and W. Nazarewicz, Phys. Rev. C 103,
+     064317 (2011).                                                    054310 (2021).
+[60] V. Somà, C. Barbieri, and T. Duguet, Phys. Rev. C 89,        [88] P.-G. Reinhard, B. Schuetrumpf, and J. Maruhn, Comp.
+     024323 (2014).                                                    Phys. Comm. 258, 107603 (2021).
+[61] C. Barbieri and A. Carbone, Lect. Notes Phys. 936, 571       [89] M. Stoitsov, N. Schunck, M. Kortelainen, N. Michel,
+     (2017).                                                           H. Nam, E. Olsen, J. Sarich, and S. Wild, Comp. Phys.
+[62] F. Raimondi and C. Barbieri, Phys. Rev. C 97, 054308              Comm. 184, 1592 (2013).
+     (2018).                                                      [90] M. Kortelainen, J. Erler, W. Nazarewicz, N. Birge,
+[63] K. Tsukiyama, S. K. Bogner, and A. Schwenk, Phys.                 Y. Gao, and E. Olsen, Phys. Rev. C 88, 031305 (2013).
+     Rev. C 85, 061304(R) (2012).                                 [91] P.-G. Reinhard and W. Nazarewicz, Phys. Rev. C 95,
+[64] S. K. Bogner, H. Hergert, J. D. Holt, A. Schwenk,                 064328 (2017).
+     S. Binder, A. Calci, J. Langhammer, and R. Roth, Phys.       [92] R. Bollapragada, M. Menickelly, W. Nazarewicz,
+     Rev. Lett. 113, 142501 (2014).                                    J. O’Neal, P.-G. Reinhard, and S. M. Wild, J. Phys.
+                                                                       G 48, 024001 (2021).
+

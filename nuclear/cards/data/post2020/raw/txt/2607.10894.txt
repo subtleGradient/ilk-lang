@@ -1,0 +1,1808 @@
+                                           Precision masses of neutron-rich platinum and gold nuclei reveal
+                                             enhanced N = 126 shell strength below doubly-magic 208Pb
+                                              David Freire-Fernández1,2,* , Rui-Jiu Chen3,1,* , Usama Ahmed4 , Helena M. Albers1 ,
+                                             Jelena Bardak1,5 , Carsten Brandau1 , Jeroen P. Bormans4,1 , R. Burcu Cakirli6 , Rikel
+                                             Chakma7 , Maeve Cockshutt8,24 , Iris Dillmann8,24 , Dmytro Dmytriiev1,25 , Siddharth
+                                             Doshi9 , Carlo Forconi1,2 , Oliver Forstner1,10 , Wenwen Ge3 , Jan Glorius1 , Magdalena
+                                               Górska1 , Chris J. Griffin8 , Alexandre Gumberidze1 , Regina Hess1 , Pierre-Michel
+                                           Hillenbrand1,26 , Nicolas J. Hubbard1 , Calum Jones11 , Beatriz Jurado12 , Kanika13 , Filip
+                                           G. Kondev7 , Gregor Kosir14 , Wolfram Korten15,* , Christophor Kozhuharov1 , Johan Emil
+                                             Larsson4,16,1 , Guy Leckenby12 , Hongfu Li3 , Menglan Liu17 , Sergey Litvinov1 , Yuri A.
+                                            Litvinov1,2,* , Zhong Liu3 , Bernd Lorentz1 , Hannes Mayr4 , Esther B. Menz1,2 , Tetsuaki
+                                            Moriguchi18 , Clemens M. Nickel4 , Zachary Nunns11 , Fatma Cagla Ozturk19 , Nikolaos
+                                              Petridis1 , Zsolt Podolyak11 , Shahab Sanjari20,1 , Ragandeep Singh Sidhu11 , Markus
+
+
+
+
+arXiv:2607.10894v1 [nucl-ex] 12 Jul 2026
+                                            Steck1,† , Thomas Stöhlker1,10,21 , Jelena Vesic14 , Meng Wang3 , Qian Wang3 , Philip M.
+                                           Walker11 , Helmut Weick1 , Michael Weinert1,2 , Kathrin Wimmer2 , Boguslaw Włoch12,26,1 ,
+                                           Xing Xu3 , Takayuki Yamaguchi22 , Xinliang Yan3 , Yue Yu3 , Cenxi Yuan23 , Min Zhang3 ,
+                                                                           Yuhu Zhang3 , and Xu Zhou3
+                                           1
+                                               GSI Helmholtzzentrum für Schwerionenforschung GmbH, 64291 Darmstadt, Germany
+                                                         2
+                                                           Institut für Kernphysik, Universität zu Köln, 50937 Cologne, Germany
+                                                 3
+                                                   State Key Laboratory of Heavy Ion Science and Technology, Institute of Modern
+                                                                Physics, Chinese Academy of Sciences, 730000 Lanzhou, China
+                                           4
+                                             Institut für Kernphysik, Technische Universität Darmstadt, 64289 Darmstadt, Germany
+                                                         5
+                                                           Department of Physics, University of Novi Sad, 21000 Novi Sad, Serbia
+                                                             6
+                                                               Max-Planck Institut für Kernphysik, 69117 Heidelberg, Germany
+                                                    7
+                                                      Physics Division, Argonne National Laboratory, Lemont, Illinois 60439, USA
+                                                                           8
+                                                                             TRIUMF, Vancouver, BC V6T 2A3, Canada
+                                            9
+                                              School of Architecture, Technology and Engineering, University of Brighton, Brighton,
+                                                                                            BN2 4GJ, UK
+                                                                         10
+                                                                            Helmholtz-Institut Jena, 07743 Jena, Germany
+                                              11
+                                                 School of Mathematics and Physics, University of Surrey, Guildford, GU2 7XH, UK
+                                                      12
+                                                         Université de Bordeaux, CNRS, LP2i Bordeaux, 33170 Gradignan, France
+                                                               13
+                                                                  Imperial College London, London, SW7 2AZ, United Kingdom
+                                                                         14
+                                                                            Jožef Stefan Institute, 1000 Ljubljana, Slovenia
+                                                            15
+                                                               IRFU, CEA, Université Paris-Saclay, 91191 Gif-sur-Yvette, France
+                                            16
+                                                Helmholtz Forschungsakademie Hessen für FAIR (HFHF), GSI Helmholtzzentrum für
+                                                                    Schwerionenforschung GmbH, 64291 Darmstadt, Germany
+                                                                17
+                                                                   Institute for Basic Science, 34126 Daejeon, Republic of Korea
+                                                18
+                                                   Institute of Pure and Applied Sciences, University of Tsukuba, Tsukuba 305-8571,
+                                                                                                Japan
+                                                           19
+                                                              Department of Physics, Istanbul University, 34134 Istanbul, Turkey
+                                                       20
+                                                          Waldorf School Frankfurt am Main, 60433 Frankfurt am Main, Germany
+                                           21
+                                               Institute of Optics and Quantum Electronics, Friedrich Schiller University Jena, 07743
+                                                                                           Jena, Germany
+                                                          22
+                                                             Department of Physics, Saitama University, Saitama 338-8570, Japan
+
+
+                                                                                       1
+23
+   Sino-French Institute of Nuclear Engineering and Technology, Sun Yat-sen University,
+                             Zhuhai, Guangdong 519082, China
+24
+   Department of Physics and Astronomy, University of Victoria, Victoria, BC V8P 5C2,
+                                           Canada
+           25
+              Deutsches Elektronen Synchrotron DESY, 15738 Zeuthen, Germany
+     26
+        Facility for Antiproton and Ion Research in Europe GmbH, 64291 Darmstadt,
+                                          Germany
+      *
+        Corresponding authors: D.FreireFernandez@gsi.de, ChenRJ13@impcas.ac.cn,
+                             W.Korten@cea.fr, Y.Litvinov@gsi.de
+                                         †
+                                           Deceased.
+
+                                            July 14, 2026
+
+
+                                               Abstract
+          The heaviest stable nuclei in the universe owe their existence to quantum shell structure,
+      the grouping of protons and neutrons into discrete energy levels separated by gaps [1]. The
+      largest known neutron shell gap in stable nuclei, at N = 126, stabilizes doubly-magic 208 Pb
+      and is responsible for the characteristic abundance peak of heavy elements near gold and
+      platinum produced by the rapid neutron-capture process (r-process) [2]. Whether this shell
+      gap persists as protons are removed from lead is a question central to both nuclear struc-
+      ture [3] and the modeling of heavy-element synthesis [4], yet it has remained unanswered
+      due to the extraordinary difficulty of producing the relevant neutron-rich nuclei. Direct ex-
+      perimental knowledge in this region was essentially absent. Here we report the first precision
+      mass measurements of 203,204 Pt and 204,205,206 Au, performed at GSI using a novel combi-
+      nation of Schottky and isochronous mass spectrometry in a heavy-ion storage ring. The
+      N = 126 isotones 204 Pt and 205 Au are more strongly bound than the extrapolated trend
+      of the previously known mass surface [5] by 403 and 464 keV, respectively, revealing an
+      unexpectedly enhanced N = 126 shell strength below doubly-magic 208 Pb. Furthermore,
+      the proton-neutron interaction strength [6] exhibits a hitherto unobserved bifurcation at
+      N = 126 as protons are removed from 208 Pb. Our results redefine the nuclear mass surface
+      in the neutron-rich heavy-element region and provide direct experimental benchmarks for
+      theoretical models whose extrapolations toward more exotic nuclei are essential for r-process
+      nucleosynthesis calculations.
+
+
+Shell evolution below 208 Pb
+Shell closures are among the clearest signatures of quantum many-body structure in atomic nu-
+clei. They produce enhanced binding and characteristic discontinuities in one- and two-nucleon
+separation energies, giving rise to the traditional magic numbers 2, 8, 20, 28, 50, 82 and 126. These
+numbers were explained by the nuclear shell model as the consequence of large gaps between
+single-particle orbitals [7, 8]. Because nuclear binding energies are obtained directly from mea-
+sured masses, precision mass spectrometry provides one of the most sensitive probes of shell
+evolution far from stability [9, 10].
+     The magic numbers were established near stability, but radioactive-beam experiments have
+shown that shell structure can change substantially in exotic nuclei [1, 11, 12]. Classical shell
+closures such as N = 8 and N = 20 weaken in neutron-rich systems, whereas new closures emerge
+at N = 14, 16, 32 and 34, and a proton shell closure at Z = 14 has recently been identified in
+22 Si [13]. These observations demonstrate that shell gaps are not immutable constants, but
+
+depend on the balance of single-particle energies, correlations, deformation and proton–neutron
+interactions.
+     Shell structure in neutron-rich nuclei is also central to the rapid neutron-capture process,
+r-process, which is responsible for producing about half of the elements heavier than iron. This
+
+                                                    2
+ a                             AME2020 measured
+                               AME2020 extrapolated
+                                                             This work extrapolated
+                                                             Stable nuclides
+                                                                                                         b
+                               This work
+
+                                                                                                                 1.50               DZ               FRDM12
+                   82 (Pb)    204   205    206   207   208     209    210   211       212                                           AME2020          BSk21
+                                                                                                                 1.25               This work        WS4+RBF
+                    81 (Tl)   203   204    205   206   207     208    209   210       211                                           Shell model
+
+
+
+
+                                                                                                ME− MEDZ (MeV)
+                                                                                                                 1.00
+
+
+
+
+ Proton Number Z
+                   80 (Hg)    202   203    204   205   206     207    208   209       210
+                                                                                                                 0.75
+                   79 (Au)    201   202    203   204   205     206    207   208       209
+                                                                                                                 0.50
+                   78 (Pt)    200   201    202   203   204     205    206   207       208
+                                                                                                                 0.25
+                    77 (Ir)   199   200    201   202   203     204    205
+                                                                                                                 0.00
+                   76 (Os)    198   199    200   201   202     203
+                                                                                                                 -0.25
+                                                                                                                         76   77     78         79   80        81   82
+                              122   123    124   125   126    127    128    129       130                                Os    Ir    Pt         Au   Hg        Tl   Pb
+                                             Neutron Number N                                                                       Proton Number Z
+
+
+Supplementary Figure 1: Nuclear masses below doubly-magic 208 Pb. (a) A part of nuclear
+chart around N = 126 illustrating nuclear masses from the Atomic Mass Evaluation (AME2020)
+[5]. Black, gray and white colors indicate known masses for stable and radioactive nuclei, and
+extrapolated masses, respectively. The five masses measured in this work are shown in red.
+Updated AME values are drawn in orange (see text). (b) Mass-excess residuals of N = 126
+isotones relative to the Duflo–Zuker (DZ) mass model, ∆M E = M E −M EDZ . Black filled circles
+denote AME2020 values based on experimental input, whereas grey open circles denote AME2020
+extrapolated values [5]; red stars denote the new 204 Pt and 205 Au masses. Representative global
+and shell-model calculations are also shown. The new masses replace extrapolated anchors below
+mercury and show additional binding at N = 126.
+
+
+gives rise to element-abundance peaks near A ∼ 80, 130 and 195 associated with the N = 50,
+82 and 126 shell closures, respectively [2, 14]. The N = 126 closure is particularly important for
+the formation of the third abundance peak, yet it remains the least experimentally constrained
+of the major neutron shell closures in the heavy neutron-rich region.
+     The scarcity of data below 208 Pb reflects the difficulty of producing and identifying these
+nuclei. Below doubly magic 208 Pb, directly measured masses of N = 126 isotones had been
+available only for the neighboring nuclei 207 Tl and 206 Hg, see Fig. 1 (a). The 206 Hg mass was
+determined directly only recently [15], replacing the value based on the 210 Pb(α)206 Hg α-decay
+link measured more than six decades ago [16]. As a result, the evolution of the N = 126 shell
+closure toward lower proton numbers has so far been inferred mostly from theoretical models.
+However, it is well known that global mass models diverge rapidly in regions lacking experimental
+data [17, 18].
+     Known masses and their extrapolations had suggested a reduction of the N = 126 shell
+strength below 208 Pb, in analogy with the shell gap reduction observed in the isotones above
+208 Pb. However, r-process simulations based on such a weakened shell closure reproduce the third
+
+abundance peak only under highly neutron-rich conditions and modified β-decay rates [4]. Direct
+mass measurements below mercury are therefore needed both to test the local shell evolution
+and to benchmark the models used for extrapolations toward the astrophysical r-process path.
+     Here, we report the first mass measurements of 203,204 Pt125,126 and 204,205,206 Au125,126,127 .
+The nuclei 204 Pt and 205 Au double the number of directly measured N = 126 isotones below
+lead, extending experimental knowledge two proton numbers beyond mercury, see Fig. 1 (a). The
+neighboring N = 125 and N = 127 masses determine the local 78 Pt and 79 Au mass-surface slopes
+across the shell closure. Together, these data test the persistence of the N = 126 shell below
+82 Pb and provide new benchmarks for models in this region of the mass surface.
+
+
+                                                                                            3
+    A comparison of the known N = 126 masses with representative calculations is shown in
+Fig. 1 (b). All values are displayed as mass-excess residuals relative to the Duflo–Zuker (DZ)
+mass model [19]. The models include the Finite-Range Droplet Model (FRDM12) [20], the
+Weizsäcker–Skyrme mass model with radial-basis-function correction (WS4+RBF) [21], the
+Hartree-Fock-Bogoliubov model with the BSk21 functional (BSk21) [22], and shell-model calcu-
+lations constrained near 208 Pb [3]. The spread among model predictions grows rapidly toward
+lower proton numbers, illustrating the need for direct experimental anchors below mercury.
+
+
+Experimental details and data analysis
+The experiment was performed at GSI Helmholtzzentrum für Schwerionenforschung in Darm-
+stadt, Germany (GSI). The relevant part of the facility is shown schematically in Fig. 1 (a). A
+208 Pb primary beam was accelerated to 512 AMeV by the UNILAC linear accelerator and the
+
+SIS-18 heavy-ion synchrotron, rebunched and extracted every ∼ 4 s in short pulses of approxi-
+mately 0.5 µs. The extracted beams impinged on a 1.8 g cm−2 9 Be production target. Projectile
+fragmentation was the dominant nuclear reaction producing a cocktail of heavy neutron-rich
+fragments. After the target, the fragments emerged as highly charged ions with no or only a few
+bound electrons [23]. The ion-optical system was centred on hydrogen-like 204 Pt77+ , thereby
+defining the central magnetic rigidity (Bρ) of the transport line,
+                                               p   mvγ
+                                        Bρ =     =     ,
+                                               q    q
+where p, m, q, v and γ are the ion momentum, mass, charge state, velocity and relativistic Lorentz
+factor, respectively. The fragments produced in the nuclear reactions had large momentum
+spreads. Consequently, multiple nuclear species within the magnetic-rigidity acceptance were
+simultaneously transported and injected into the Experimental Storage Ring (ESR) [24].
+    Production of exotic nuclei at relativistic energies is well studied at GSI [25]. Removing pro-
+tons, while retaining nearly all neutrons from 208 Pb, produced neutron-rich Pt and Au isotopes
+near N = 126, which is a rare cold fragmentation reaction [26]. Access to N = 127 in 206 Au
+requires charge-exchange channels [27]. The production rates of all nuclear species, their atomic
+charge state distributions, and transmission efficiencies were simulated with the transport code
+LISE++ [28, 29].
+    In the ESR, for two stored ions with different mass-to-charge ratios, the relative revolution-
+frequency difference is [30]
+
+                                                             γ 2 ∆v
+                                                                
+                               ∆f          ∆(m/q)
+                                   = −αp            + 1− 2             ,                        (1)
+                                f            m/q             γt     v
+
+    where αp = 1/γt2 is the momentum-compaction factor and γt is the transition Lorentz factor
+of the ring [30]. The ESR was operated in an isochronous ion-optical mode [31], see Methods.
+For ions fulfilling γ ≃ γt = 1.4, the velocity-dependent term vanishes to first order and the
+revolution frequency becomes a measure for m/q. The primary beam energy was chosen such
+that the energy of 204 Pt77+ ions after the production target, taking into account nuclear reaction
+kinematics and energy loss processes, matched the isochronicity condition. Small inhomogeneities
+of magnetic fields of the ESR magnets result in γt variations across the ESR aperture [32]. To
+maximize the mass resolving power, the ESR acceptance was reduced with mechanical scrapers,
+while the width and shape of the stored-ion frequency distributions were monitored online.
+    The combined Schottky+Isochronous Mass Spectrometry (S+IMS) technique [33, 34], see
+Methods, has been utilized to measure revolution frequencies of stored ions non-destructively.
+For this purpose, a 410 MHz resonant Schottky cavity was used [35]. In short, every particle
+circulated in the ESR with a revolution frequency of about 2 MHz, thereby exciting the cavity
+with a pulse-like current, known as Schottky noise. The resulting signal is a superposition
+
+                                                4
+                                                cocktail beam of various
+a            208
+                   Pb at 512 A MeV           fragments centered at Pt
+                                                                     204 77+
+
+
+
+
+                                                                                              ge
+                   on                                                                       ra
+             ra ti                                                                    sto
+           le
+    ac
+      ce
+
+
+
+               Heavy!ion                                                            Experimental
+              synchrotron                                                           Storage"Ring
+
+
+
+
+b
+
+
+
+
+                                                                                          Frequency"(MHz)
+c
+
+
+
+
+d                                               e
+
+
+              205
+                    Hg 77+                                                205m
+                                                                                 Au 77+
+                                                                                            205g
+                                                                                                   Au 77+
+
+
+
+                                                Residuals"x10!4
+                                                                  0.25
+                                                                     0
+                                                                  !0.25
+
+
+
+
+                              (Figure 1 caption on next page)
+
+
+                                            5
+Supplementary Figure 1: Production, storage and non-destructive detection of neutron-
+rich ions. (a) A 208 Pb beam at 512 AMeV was fragmented in a 9 Be target and the resulting
+cocktail beam was injected into the experimental storage ring ESR. The transport line and the
+ESR were tuned centering on 204 Pt77+ ions. Other nuclei with known and unknown masses
+within the ion-optical acceptance of the machine were transmitted and stored as well. The
+insert shows the cavity-based Schottky detector resonant at ∼ 413.5 MHz, which was utilized to
+measure the revolution frequencies of the stored ions. (b) The averaged broadband Schottky
+frequency spectrum (note the logarithmic scale). (c) Example of local frequency regions selected
+for mass calibration (note the interrupted frequency scale). The regions shown correspond to
+harmonic number h = 214 (see text) and are for the 205 Au77+ ions. Vertical markers denote
+the centroids employed in the mass calibration, where the reference masses (black) are used to
+determine the unknown mass of interest (red). (d) An isolated peak of 205 Hg77+ ions utilized
+to define the peak shape template in this local frequency region (note the linear scale). (e)
+Decomposition of the overlapping peaks of 205m Au77+ (isomeric state, orange) and 205g Au77+
+(ground state, blue) ions. The total fit (red) describes well the measured data (black points) as
+confirmed by the residuals plot.
+
+
+
+of the Schottky and thermal noise. The tunable resonance frequency was set to 413.5 MHz,
+corresponding to the overlapping 213th and 214th harmonics of the revolution frequencies of the
+stored ions. The signal from the cavity was amplified and sampled. The subsequent Fast Fourier
+Transform (FFT) was used to create revolution frequency spectra, see Fig. 1 (b). According
+to Eq.1, the revolution frequencies contain information on the particle mass-to-charge ratio.
+The areas under the frequency peaks reflect the corresponding numbers of stored ions [36, 37].
+The parameters of the FFT were optimized offline. The technique is capable of measuring the
+revolution frequency of a single stored ion within a few milliseconds [34]. This work represents
+the first application of the S+IMS technique to broadband mass measurements.
+    A total of 11,452 injections of fresh ions into the ESR were processed and the revolution
+frequency spectra were analyzed. Frequency drifts in different spectra, that are common for
+all peaks, were corrected. These drifts were due to instabilities of the ESR magnets and the
+activation of the septum magnet at each injection. The aligned spectra were summed together.
+The resulting spectrum was used for the identification of frequency peaks. This procedure is well
+established in isochronous mass spectrometry [38, 39], see Methods. An additional advantage of
+the S+IMS is that the same spectrum is measured at several harmonics thereby providing an
+independent identification cross-check.
+    The slits selected a narrow range from the broad momentum distributions of the injected
+particles. Hence, it can safely be assumed that all orbits allowed by the slits were populated
+with the same probability. The measured frequency distribution is non-Gaussian and reflects the
+remaining nonlinearities of γt . The shape of the peaks alters slowly as a function of frequency
+as a consequence of moving away from the isochronous region. However, within a small range
+of frequencies the peak shape is preserved. The regions used to determine the masses reported
+here are indicated in Fig. 1 (b) and one of them is zoomed in Fig. 1 (c). All the other regions
+used in this work are shown in Extended Data Fig. 4.
+    In addition to the ions of interest, there were multiple ion species present in the spectra which
+have well-known masses. In particular, less-exotic isobars in the same atomic charge state lie in
+immediate proximity to the ions of interest, see Fig. 1 (b-c). The nuclides with known masses
+were used for calibrating the frequency scale, see Methods.
+    A representative example of the peak shape is shown in Fig. 1 (d) for the case of 205 Hg77+ .
+This peak was used to construct a template to fit all peak shapes within the region. The quality
+of the method is illustrated in Fig. 1 (e) where two components of the overlapping peaks of
+the ground and isomeric states of 205 Au77+ are clearly decomposed. The known mass-to-charge
+
+
+                                                 6
+Supplementary Table 1: Ground-state masses across N = 126. Mass excesses from this work
+(MEGSI ) are compared to literature values taken from AME2020 (MEAME2020 ) [5]. The symbol
+# denotes extrapolated values. The uncertainty of ∆ME is dominated by the uncertainties of
+extrapolated AME2020 values.
+
+                Atom      N    MEGSI (keV)    MEAME2020 (keV)     ∆ME (keV)
+                203 Pt   125   −19742(37)      −19510(200)#       −232(203)#
+                204 Pt   126    −18023(7)      −17620(200)#       −403(200)#
+                204 Au   125    −20618(2)      −20390(200)#       −228(200)#
+                205 Au   126   −19034(10)      −18570(200)#       −464(200)#
+                206 Au   127   −14322(21)      −14190(300)#       −133(301)#
+
+
+ratios, taken from the latest Atomic Mass Evaluation (AME2020) [5], were fitted with low-order
+polynomials to obtain the unknown masses, see Methods. The reliability of the approach was
+tested by re-determining the known masses. More details on the template construction, ion
+identification, reference-ion selection, fitting procedure and error propagation can be found in
+Methods and Supplementary Materials.
+
+
+Mass surface across N = 126
+We report ground-state masses of neutron-rich platinum and gold nuclei spanning the N = 126
+shell closure. The measured set comprises the N = 125 isotones, 203 Pt and 204 Au, the N = 126
+isotones, 204 Pt and 205 Au, and the N = 127 gold isotope, 206 Au. The data therefore constrain
+the local platinum and gold mass surface on both sides of N = 126.
+    The results are summarized in Table 1. The quoted uncertainties, denoted here by σfit+sys ,
+include statistical uncertainties of the peak and calibration fitting (σfit ). The systematic un-
+certainty (σsys ) was estimated with a standard procedure adopted in storage ring mass spec-
+trometry [40]: The mass of each reference ion was re-determined assuming it is unknown, see
+Methods, and the obtained values were compared to the literature ones. The systematical un-
+certainty (σsys ) was calculated by forcing the corresponding reduced χ2ν = 1.
+    Preliminary mass excess values of ME(204 Au) = −20648(24) keV and ME(205 Au) = −19067(31) keV
+were reported in a doctoral thesis [41]. These masses were measured by a different technique
+applying multi-reflection time-of-flight spectrometer at the ion-catcher setup of GSI [42,43]. Our
+values agree, respectively, within 1.25σ and 1.01σ. Hence, in the case of 205 Au, both measure-
+ments show a large deviation to the AME2020 extrapolation.
+    Several isomeric states were observed in the spectra, as illustrated by the 205m Au-205g Au
+doublet in Fig. 1 (e). The 205m Au state was known previously from spectroscopic studies [44],
+but the present measurement provides the direct determination of its mass. The excitation energy
+obtained from our ground-state mass, Ex (205m Au) = 930(14) keV, agrees within 1.54σ with the
+value Ex = 907(5) keV reported in the NUBASE2020 evaluation [45], providing an additional
+consistency check of the peak assignment and centroid extraction routines. The aforementioned
+thesis work [41] also reports the excitation energy of the 205m Au isomer extracted from the
+measured masses of Ex = 953(53) keV, which is in excellent agreement (−0.43σ) with our value.
+Observed isomeric states were included in the spectral decomposition procedure to avoid biasing
+the ground-state centroids. The present work focuses on the ground-state masses listed in Table 1;
+extracted data on isomeric states will be discussed elsewhere. Details on all calibrations and the
+corresponding uncertainties are provided in the Supplementary Materials.
+
+
+
+
+                                               7
+Increased shell strength below Pb
+The new masses for all five nuclei shown in Table 1 indicate that these nuclei are more strongly
+bound than the respective extrapolations in the AME2020. In particular, the stronger binding
+of N = 126 Au and Pt isotones alters the previously deduced weakening trend of this neutron
+shell [4].
+    Various finite-difference mass filters are implemented to isolate nuclear structure properties,
+see Methods. To quantify the shell strength, the empirical shell gap ∆2n is typically used, which
+is the difference of two-neutron separation energies. The required N = 128 masses for 206 Pt and
+207 Au are not yet experimentally known and, hence, the extrapolated values need to be taken.
+
+Because the new masses differ substantially from the AME2020 extrapolations, a local update
+of the AME was carried out to achieve the most reliable predictions of the required masses, see
+Methods. The employed AME database contains all experimental data available including the
+masses reported here. The obtained values for Ir, Pt and Au isotopes are given in Methods
+and will be published in the forthcoming issue of the AME, AME2026.The resulting N = 126
+shell-gap indicator is shown in Fig. 2 (a). The new masses raise the Pt and Au shell-gap values
+by 0.496 and 0.717 MeV, respectively, relative to the AME2020 baseline, reversing the smooth
+weakening trend previously inferred from extrapolated masses. The effect of a stronger binding
+of N = 126 isotones is clearly seen in the change of the downward trend of ∆2n as compared to
+AME2020. The asymmetry in behavior of the shell gap values for N = 126 isotones below and
+above doubly-magic 208 Pb is striking.
+    In regions at the edge of the known mass surface, the availability of experimental masses to
+extract ∆2n is often very limited. In such cases, other mass filters can be applied to estimate
+the robustness of shell closures. We considered two complementary finite-difference observables
+that test the local mass surface curvature with reduced dependence on unmeasured neighbours.
+    First, a so-termed shifted gap ∆2n (N = 124) can be considered to obtain qualitative infor-
+mation on the evolution of ∆2n (N = 126). It has been shown for both, proton and neutron shell
+closures [46], that the shifted gap follows the trend of the empirical shell gap with an opposite
+sign. This implies that the increased N = 126 shell strength in Au shall be accompanied by a
+decreased shifted gap at N = 124. The shifted gap is illustrated in the same figure with the
+empirical shell gap data (Fig. 2 (a)), where the abrupt change in Au is clearly observed.
+    Second, one-neutron shell-gap indicator ∆1n , defined as a finite difference of one-neutron
+separation energies, provides a direct local test of the separation-energy discontinuity across a
+given neutron number. The ∆1n values are plotted in Fig. 2 (b), where the enhanced shell
+strength in Au and Pt is clearly seen in comparison to the AME2020 baseline.
+    The stronger N = 126 shell has important consequences for the r-process. The r-process
+simulations assuming the decreasing shell trend given by the AME2020, see Fig. 2 (a), found
+it challenging to reproduce the narrow A = 195 peak of solar elemental abundances [4]. Our
+results alter these conclusions. Quantifying the precise impact will require dedicated network
+calculations with the updated mass surface, which we encourage.
+    The even N = 126 206 Hg isotone was investigated with (d, p) transfer reactions to measure
+binding energies of several single-particle neutron orbitals in the N +1 207 Hg isotope lying beyond
+the closed shell [47]. The results obtained, combined with data on lead and polonium isotones,
+allowed the establishment of trends for these orbitals toward lighter isotones, thereby predicting
+that N = 126 nuclei become unbound with respect to neutron emission (Sn = 0) at around
+Z ∼ 64. As a consequence, the r-process path near the N = 126 waiting point is constrained by
+nuclear structure in a way that strongly depends on the single-particle level ordering, creating a
+bottleneck more significant than the one at N = 82 [48]. The baseline for these studies is given
+by the respective ground state masses. In this context, our results lead to a shallower trend,
+hence, keeping the rest of the discussion in [47] unaltered, the limit of the nuclear existence would
+be shifted toward even lower-Z nuclei.
+    Large-scale shell-model calculations with a dedicated Hamiltonian were reported recently [3],
+
+                                                 8
+    a                AME2020        This work     Shell model
+                                                                           b
+             5                                       Δ2n (N = 126)                         Pt
+                                                     Δ2n (N = 124)                    3
+
+
+                                                                          Δ1n (MeV)
+             4
+                                                                                      2
+
+
+
+
+ Δ2n (MeV)
+             3                                                                        1
+
+
+
+             2                                                                        3    Au
+
+
+
+
+                                                                          Δ1n (MeV)
+                                                                                      2
+             1
+
+                                                                                      1
+
+             0
+                 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92                       120   122      124    126      128   130
+                 Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U
+                                                                                                      Neutron number N
+                               Proton number Z
+
+Supplementary Figure 2: Neutron shell-gap indicators. (a) The empirical shell gap
+∆2n (Z, N = 126) and the shifted gap ∆2n (Z, N = 124) values are shown as a function of pro-
+ton number. Filled symbols denote values based on experimentally known masses in AME2020.
+Open symbols show the data containing extrapolated data in AME2020. Red symbols denote
+data obtained in this work. Purely experimental values are shown in full symbols and data
+containing the updated AME extrapolations, see Methods, are shown with open symbols. The
+shell model calculations [3] are added for reference. (b) One-neutron shell-gap ∆1n for platinum
+(top) and gold (bottom) isotopes as a function of neutron number. The notation is the same as
+in panel (a). The red diamond symbol indicates the value extracted solely from updated AME
+extrapolations.
+
+
+in which the entire region “south” of 208 Pb was examined, including the 74 W-82 Pb N = 126
+isotones. One key result of that study is that the N = 126 shell gap is predicted to be robust
+from Z = 82 down to Z = 68 with only a minor reduction. Our results confirm this conclusion,
+although our data indicate a trend toward a stronger shell closure. A small, but physically
+important, 0.1 MeV modification to the proton-proton two-body matrix elements was introduced
+specifically to improve the description of binding energies in the Au, Pt, and Ir isotopes [3].
+This shows that even state-of-the-art shell models require empirical tuning in this region. The
+corresponding shell model results are included in Figs. 1 (b) and 2 (a). Our masses now provide
+the first direct experimental constraints to guide future refinements of this interaction.
+    In this work we updated the aforementioned shell-model calculations. The Yuan22 inter-
+action, see Methods, provides the best overall description of the new Pt and Au ground-state
+binding energies. While the modified interaction improves the description of selected excited
+states in 204 Pt, in particular through changes in the (πs1/2 d5/2 ) monopole matrix elements, it
+worsens the calculated ground-state binding energy of 204 Pt.
+    Within the present uncertainties, and despite including one extrapolated mass in each ∆2n (N =
+126) calculation for Z = 78 and Z = 79, the direct Pt and Au masses support a sizeable N = 126
+shell effect at both platinum and gold as seen in Fig. 2 (a, b). The additional binding at N = 126
+cannot by itself identify the microscopic origin of the shell stabilization. It may reflect changes
+in single-particle spacings, quadrupole correlations, proton-neutron monopole terms or a combi-
+nation of these effects [49]. Furthermore, the measured masses replace extrapolated anchors in
+the region where model predictions diverge, and they show that the N = 126 shell effect remains
+
+
+                                                                      9
+                  500
+                          Pt
+                          Au
+                          This work
+                  450     Hg
+                          Tl
+                          Pb
+                  400
+
+
+
+     Vpn (keV)   350
+
+
+
+                  300
+
+
+
+                  250
+
+
+
+                        120              122                   124                   126
+                                           Neutron number N
+
+Supplementary Figure 3: Proton–neutron interactions near N = 126. Average proton–
+neutron interaction strengths δVpn are shown for Pt, Au, Hg, Tl and Pb nuclei with N ≤ 126.
+Red stars mark the values directly modified by the new masses: 205 Au, which uses the new 205 Au
+and 204 Pt masses, and 206 Hg, which uses the new 204 Pt mass. All other input masses are taken
+from AME2020 [5]. The new points reveal a bifurcation between the Au–Hg and Tl–Pb trends
+at N = 126, suggesting a local change in the proton–neutron interactions below mercury.
+
+
+robust at least down to platinum.
+    We also extracted the average proton-neutron interaction, δVpn , defined in the Methods, from
+the updated mass surface. Only experimental values, from this work and AME2020, were used.
+The resulting values are displayed in Fig. 3. In particular, the values derived from the new
+platinum and gold masses reveal a bifurcation between the 79 Au–80 Hg and 81 Tl–82 Pb nuclei at
+N = 126. Observing such an effect for nuclei filling in the N = 82 − 126 shell is an unexpected
+result and suggests that the proton—neutron interaction evolves significantly as different orbitals
+are emptied just below the closed shells at 208 Pb. To give a microscopic interpretation based
+on experimental data, we would require yet experimentally unavailable δVpn data points for
+lighter isotones. Although such measurements are highly complex, the future data will elucidate
+whether the observed bifurcation is a part of a broader hole–hole proton–neutron correlation
+pattern below the N = 126 shell closure. In particular, direct masses of the next N = 126
+isotones, 203 Ir and 202 Os, together with their neighboring N = 125 and N = 127 masses, will be
+decisive for testing whether the observed trend persists below platinum.
+    The new 204 Pt and 205 Au masses increase the binding relative to the AME2020 extrapolations
+at N = 126 by > 400 keV. This additional binding strengthens the empirical shell-gap systematics
+below doubly-magic 208 Pb, challenges extrapolations that predicted a smoother weakening of the
+shell closure, and provides direct benchmarks for local microscopic calculations and global mass
+models in this heavy neutron-rich region of the nuclear chart. Yet unknown masses of lower-Z
+
+                                                10
+N = 126 isotones and their neighbours are needed to conclude whether the persistent shell effect
+and the observed pattern of the proton–neutron interaction continue below platinum.
+
+
+
+
+                                              11
+Methods
+Mass filters
+Atomic masses can be straightforwardly converted to nuclear binding energies. The masses of
+bound electrons and their total electron binding energy need to be taken into account. For a
+nucleus with proton number Z, neutron number N , and atomic mass Mat (Z, N ), the nuclear
+binding energy is given as
+
+                          B(Z, N ) = Zmp c2 + N mn c2 − Mnuc (Z, N )c2 ,                        (2)
+
+where Mnuc (Z, N )c2 = Mat (Z, N )c2 − Zme c2 + Ebind (Z). Here mp , mn and me are the proton,
+neutron and electron rest masses, respectively, and Ebind (Z) is the total electronic binding energy
+of the neutral atom [50].
+    For the highly charged ions used in the mass calibration, the corresponding charge-state-
+dependent electron binding energies [50] were included explicitly in the ionic mass-to-charge
+ratios.
+    The one- and two-neutron separation energies are defined as
+
+                              Sn (Z, N ) = B(Z, N ) − B(Z, N − 1),                              (3)
+
+and
+                              S2n (Z, N ) = B(Z, N ) − B(Z, N − 2).                             (4)
+   The empirical neutron shell-gap indicator is conventionally given as a difference of two-
+neutron separation energies
+
+                            ∆2n (Z, N ) = S2n (Z, N ) − S2n (Z, N + 2).                         (5)
+
+   The one-neutron shell-gap indicator is defined as a finite difference of one-neutron separation
+energies
+                           ∆1n (Z, N ) = Sn (Z, N ) − Sn (Z, N + 1).                           (6)
+   An additional indicator that can be employed to probe the shell effect is the single-particle
+neutron energy splitting at the Fermi level, defined in [18] as
+
+                             ∆en (Z, N ) = Sn (Z, N ) − Sn (Z, N + 2),                          (7)
+
+which is less practical in our context since it requires the masses of N = 128 isotones.
+    The average proton–neutron interaction strength, δVpn [6, 51, 52], can be extracted from
+double differences of binding-energies separately for even–even, even–odd, and odd–even systems,
+respectively
+
+         ee          1
+      δVpn  (Z, N ) =  [(B(Z, N ) − B(Z, N − 2)) − (B(Z − 2, N ) − B(Z − 2, N − 2))] ,          (8)
+                     4
+         eo          1
+      δVpn  (Z, N ) = [(B(Z, N ) − B(Z, N − 1)) − (B(Z − 2, N ) − B(Z − 2, N − 1))] ,           (9)
+                     2
+         oe          1
+      δVpn  (Z, N ) = [(B(Z, N ) − B(Z, N − 2)) − (B(Z − 1, N ) − B(Z − 1, N − 2))] .          (10)
+                     2
+   All finite-difference observables used here were obtained with standard Gaussian uncertainty
+propagation. The quoted uncertainties include the new mass uncertainties and, where applicable,
+AME2020 uncertainties for neighboring or extrapolated masses.
+
+
+
+
+                                                12
+Combined Schottky+Isochronous Mass Spectrometry
+Mass measurements were performed at the Experimental Storage Ring (ESR) at GSI, Darmstadt,
+using a novel combination of Schottky and Isochronous mass spectrometry (S+IMS) [33,34]. As
+described by Eq. 1, the revolution frequency of a stored ion depends on both its mass-to-charge
+ratio m/q and its velocity. The key challenge is that the large velocity spread of secondary
+reaction products – typically ∆v/v ∼ 10−3 – broadens the frequency distribution and limits
+mass resolving power unless the velocity dependence is eliminated.
+    In conventional Schottky mass spectrometry (SMS) [53], the velocity spread is reduced to
+∆v/v ∼ 10−7 by electron cooling [54], after which the revolution frequency becomes an accurate
+measure of m/q alone. However, electron cooling takes several seconds, making SMS unsuitable
+for the short-lived nuclei.
+    In isochronous mass spectrometry (IMS) [55, 56], no cooling is required. Instead, the ring
+is tuned to a special ion-optical mode in which the Lorentz factor of the stored ions equals the
+transition energy parameter of the ring, γ = γt [30]. Under this condition, faster ions travel on
+longer orbits and slower ions on shorter ones, such that all ions with the same m/q ratio circulate
+with the same revolution frequency regardless of their velocity. Frequencies are measured using
+a time-of-flight detector equipped with a thin carbon foil [57,58]. However, due to energy loss in
+the foil, this technique is quasi-destructive – ions are lost within a few hundred revolutions [59]
+– precluding lifetime measurements alongside mass determination.
+    A non-destructive Schottky detection [60] can be a way to depart from such “quasi-destructive”
+measurements. However, the first generation of capacitive detectors required tens of seconds for
+detecting a single ion [61]. The newly developed resonant cavity-based detectors boosted the
+sensitivity [62, 63], thereby enabling their application to studying short-lived nuclei. In the
+S+IMS technique employed here, such Schottky diagnostic is applied in the isochronous mode.
+Non-destructive detection enables the mass and lifetime of each stored ion to be determined in a
+single measurement – a capability not available with conventional IMS. The isochronous tuning
+of the ring minimizes the velocity dependence of the frequency, allowing the Schottky signal to
+serve as a direct mass measurement without the need for cooling.
+    The S+IMS technique was pioneered at the ESR of GSI [64] and later employed at the
+experimental cooler-storage ring CSRe at HIRFL center in Lanzhou [33]. The development of
+highly-sensitive Schottky cavities allowed access to short-lived nuclei [62, 63]. The first applica-
+tion was the measurement of the isolated nuclear 2-photon decay in 72 Ge [34]. Here we report
+the first use of the S+IMS technique for broadband mass measurements.
+
+Resonant cavity Schottky detector
+Revolution frequencies of stored ions were measured using a resonant cavity Schottky pickup
+installed in the ESR arc section [63]. A photograph of the detector is depicted in the insert of
+Fig. 1 (a). The detector is a cavity resonator operating at 410 MHz, designed to couple to the
+longitudinal Schottky noise signal induced by the periodic passage of stored ions. Each stored
+ion, circulating with a characteristic revolution frequency, generates a weak periodic electromag-
+netic (EM) signal in the cavity. The cavity resonates at harmonics of the revolution frequency,
+amplifying the signal and enabling detection of single ions. The detector features a quality factor
+Q ∼ 3000 and a simulated shunt impedance of 473 kΩ. Two independent tuning mechanisms are
+implemented. The resonance frequency is adjusted by motorized copper plungers inserted into
+the cavity volume, which modify the effective cavity volume and hence the resonant frequency.
+The Q value – and therefore the sensitivity – is varied by motorized insertion of a dissipative
+blade at the cavity rim where the magnetic field of the fundamental mode is maximum, reducing
+the Q without significantly affecting the characteristic shunt impedance.
+    The signal from the cavity is amplified and Fourier analyzed, producing a frequency spec-
+trum in which each stored ion species appears as a narrow peak at its characteristic revolution
+
+
+                                                13
+frequency and its harmonics. The non-destructive nature of the detection – the ions are not
+disturbed by the measurement – allows continuous monitoring of each ion’s frequency over its
+entire storage lifetime, enabling simultaneous determination of mass and nuclear lifetime within
+a single measurement.
+    In addition to the 410 MHz cavity, an older less-sensitive 245 MHz cavity was used as a
+back-up detector [62].
+
+Data processing
+Two commercial spectrum analyzers were used to sample amplified signals from 245 MHz [62]
+and 410 MHz [63,65] cavities producing complex data consisting of in-phase and quadrature (IQ)
+components. They were triggered by an injection event provided by the GSI accelerator control
+system. In addition, a continuous acquisition system NTCAP [66] recorded the IQ data at a
+sampling rate of 10 MS s−1 . In total, 11,452 injections were recorded.
+    Data from the 410 MHz cavity were used in the present analysis. Each IQ record was trans-
+formed into a spectrogram utilizing Fast Fourier Transform (FFT). Non-overlapping 25-ms frames
+and the Blackman–Harris windowing function were used. With the 10 MS s−1 sampling rate,
+each FFT frame contained 250,000 complex samples, corresponding to a frequency-bin width of
+40 Hz. The first 0.5 s in every injection were excluded from the analysis to reduce sensitivity
+to very short-lived species and to remove electronic distortion due to activated injection septum
+magnet. The final revolution frequency spectra were in the time interval 0.5 s ≤ t ≤ 3.75 s. This
+retained 130 frames per injection. Altogether, 1,488,760 individual spectra were produced.
+    Small variations of magnetic fields of the ESR cause temporal drifts of revolution frequencies
+common for all ion species. The high intensity peaks were used to correct for these drifts.
+Afterwards the spectra were averaged.
+    A robust penalized least-squares estimator [67] removed the smooth detector baseline. The
+baseline was constrained by a second-derivative smoothness penalty and iteratively reweighted so
+that narrow positive Schottky peaks did not bias the baseline upward. The corrected spectrum
+was
+                                    Scorr (f ) = Savg (f ) − B(f ),                           (11)
+where B(f ) is the fitted baseline. The smoothing parameter was λ = 3 × 1010 , the convergence
+tolerance was 10−5 , and at most 20 iterations were used. The same baseline procedure was used
+in the visualization and for the local spectral regions entering the empirical-template fits.
+     Each peak in the spectrum was unambiguously assigned to the corresponding ion species
+using two independent approaches. In the first approach, the transport code LISE++ [28, 29]
+was utilized to simulate the production, transmission and injection of ions. The results were
+implemented into the customized code RionID [68]. In the second approach, a comprehensive
+list of ion species was created from the AME2020 database including the isomeric states. In
+both cases the best match between the measured and reference spectrum was taken as a valid
+identification. The complication of the data from 410 MHz cavity is that adjacent harmonics
+of the revolution frequency overlap and may lead to an erroneous peak assignment. To exclude
+such possibility, the identification was cross-checked on the spectrum from the 245 MHz cavity,
+where only a single harmonics is present.
+
+Peak shape extraction
+Masses of nuclei of interest were determined through short-range interpolations. The fitting
+ranges are indicated in Fig. 1 (b) and zoomed in Fig. 1 (c) and in Extended Data Fig. 4.
+   The Schottky frequency peaks are non-Gaussian and asymmetric, reflecting the remaining
+non-linearity of γt . In each local region, a nearby high-statistics, uncontaminated reference peak
+was used to construct an empirical line-shape template T (u). The template was represented in
+
+
+
+                                                14
+linear power, normalized to unit area and re-centered to zero centre of gravity. Target regions
+containing K components were fitted with
+                                                K                  
+                                                X       1    f − µk
+                             M (f ) = B(f ) +         Ak T            ,                       (12)
+                                                        sk     sk
+                                                k=1
+
+    where B(f ) is a low-order residual background, Ak is the integrated area of component k, sk
+is a scale factor, and µk is the fitted centre-of-gravity frequency. The fitted µk centroid values
+were used for the mass determination.
+    Centroid uncertainties were obtained from residual bootstrap resampling and template-bootstrap
+propagation. Fit-window, background-order, component-number, scale-constraint and template-
+edge variations were used as systematic checks. For the 205m Au77+ –205g Au77+ doublet, illustrated
+in Fig. 1 (e), the two components were fitted simultaneously with the same empirical template.
+
+Local mass calibration
+For a reference ion with mass number A, charge state q, atomic ground-state mass excess M Egs ,
+charge-state-dependent electron binding energy Ebind , and a possible isomeric excitation energy
+Eiso , the ionic mass-to-charge ratio was calculated as
+                            
+                            m         Au + M Egs + Eiso − qme + Ebind
+                                    =                                  ,                    (13)
+                             q ref                    qu
+where u stands for the atomic mass unit. The excitation-energy term was included only for
+reference ions assigned to known long-lived isomeric states.
+    Obtained centroids µ were transformed to the first harmonic of the revolution frequency,
+which was done by dividing the measured frequency by the corresponding harmonic number.
+In each local region, a low-order polynomial function was used to fit the references. The num-
+ber of references was 4-7 and polynomials up to 3rd order were employed, see more details in
+Supplementary Materials.
+    Unknown masses were obtained by evaluating the fitted polynomials and propagating the full
+coefficient covariance matrix. The fitted ionic mass was converted back to the atomic mass.
+    We employed the standard method to estimate systematic uncertainty of the fitting method
+[40]. Each of the reference masses was considered unknown and re-determined from the remaining
+reference masses. The literature (mlit ) and re-determined (mcal ) masses were compared by
+building a reduced χ2ν -estimator
+                                                N
+                                          1 X (mlit,i − mcal,i )2
+                                χ2ν =             2 + σ2          ,                           (14)
+                                        N −p    σlit     sys
+                                              i=1    i
+
+
+where N is the number of reference masses, and p is the number of fitted parameters. The
+systematic uncertainty was deduced by forcing the reduced χ2ν = 1. Details on all fits are given
+in Supplementary Materials.
+
+Shell-model calculation
+Shell-model calculations were performed in the valence space 50 ≤ Z ≤ 82 and 82 ≤ N ≤ 184.
+Cross-shell neutron excitations across the N = 126 shell gap were not included in the ground-
+state binding-energy calculations. Two effective interactions were considered. The first one is the
+Yuan22 interaction introduced in Ref. [3], which combines the Kuo–Herling interaction [69] with
+the VMU LS force [70]. The second one includes the modifications proposed in Ref. [71], built on
+Ref. [3] and incorporating phenomenological adjustments to selected two-body matrix elements
+introduced in Refs. [72, 73]. All calculations were carried out with the KSHELL code [74].
+
+
+                                                    15
+Supplementary Table 2: Extrapolated mass excess values. Updated AME extrapolations
+(MEAME2026 ) and MEAME2020 ) for the nuclei required to extract two-neutron shell gap, see Fig. 2.
+The employed up-to-date AME network contains the experimental mass value of 201 Ir, which was
+adopted here and which will be reported elsewhere. The symbol # denotes extrapolated values.
+
+                      Atom     N MEAME2026 (keV) MEAME2020 (keV)
+                      201 Ir  124     −19617(13)∗        −19840(200)#
+                      203 Ir  126    −14370(400)#        −16640(300)#
+                      205 Ir  128    −5640(500)#          −5600(500)#
+                      205 Pt  127    −13040(300)#        −12820(300)#
+                      206 Pt  128    −9550(300)#          −9240(300)#
+                      207 Au  128    −10850(300)#        −10640(300)#
+                           ∗ experimental value in the updated AME
+
+
+
+Masses of N = 128 isotones 207 Au and 206 Pt
+The empirical shell-gap indicator ∆2n requires masses of nuclei beyond those directly measured
+in this work, specifically the N = 128 isotones 206 Pt and 207 Au. These masses have not been
+measured experimentally and were not yet accessible at present facilities.
+    The AME extrapolation procedure [5] follows the smooth trend of the nuclear mass surface
+in regions where experimental data are absent, assuming local regularity of the mass surface.
+Extrapolated values are provided only for a few nuclei in the immediate vicinity of the last
+known masses, and carry deliberately generous uncertainties to reflect the intrinsic limitations
+of the approach. These uncertainties are propagated through all finite-difference observables
+computed here and are reflected in the error bars shown in Fig. 2 (a, b). We note that the
+smooth-surface assumption underlying the AME extrapolation is known to be less reliable in the
+vicinity of shell closures and/or shape changes, where the mass surface exhibits characteristic
+discontinuities. In this context, our new masses for N = 125 and N = 127 gold isotopes constrain
+the local slope on both sides of the closure, whereas for platinum isotopes the N = 125 point is
+available.
+    The new extrapolations utilized the up-to-date AME network containing all available exper-
+imental mass data including our new masses reported here. The obtained values are listed in
+Table 2 and will be a part of the forthcoming AME2026 release. These data were employed to
+calculate ∆2n down to iridium (Z = 77) in Fig. 2 (a).
+
+Data availability
+The mass values generated in this study are provided in Table 1. The minimum dataset required
+to reproduce the mass calibration, including processed frequency centroids, reference-ion lists,
+local calibration inputs, covariance matrices and derived mass-filter tables, will be deposited in
+a DOI-minting repository before publication.
+
+Code availability
+The analysis used RionID, a publicly available Python package for ion identification, archived
+under DOI 10.5281/zenodo.8169341 and installable from PyPI. The custom Python routines
+used to reproduce the figures, tables and reported masses will be deposited in a DOI-minting
+repository before publication. Code not required for reproducibility of the present results will be
+documented separately where appropriate.
+
+
+
+
+                                                16
+Use of artificial intelligence tools
+Large language models were used during manuscript preparation to assist with wording, structure
+and copy-editing. The authors reviewed and verified all scientific content, numerical values,
+interpretations, references and conclusions, and take full responsibility for the final manuscript.
+
+Acknowledgments
+The results presented here are based on the joint experiment G-22-00206 and G-22-00018, which
+was performed at the ESR storage ring of the GSI Helmholtzzentrum für Schwerionenforschung,
+Darmstadt (Germany) in the context of FAIR Phase-0 research program.
+    The authors thank the GSI accelerator operations team and the ESR technical staff for
+excellent support during the experiment.
+    Work at Argonne National Laboratory was supported by the U.S. Department of Energy,
+Office of Science, Office of Nuclear Physics, under Contract Nos. DE-AC02-06CH11357 and DE-
+SC0023688. X.Z. acknowledges support from the National Natural Science Foundation of China
+under Grant No. 12305126. H.M. acknowledges support from the German Federal Ministry
+of Research, Technology and Space (BMFTR) under Grant No. 05P21RDCI2. This work was
+supported by the Slovenian Research and Innovation Agency (ARIS) under Grant Nos. I0-E005
+and P1-0102. D.F.-F. and E.B.M. acknowledge support from the project “NRW-FAIR”, funded
+through the programme “Netzwerke 2021”, an initiative of the Ministry of Culture and Science
+of the State of North Rhine-Westphalia. C.Y. acknowledges support from the National Natural
+Science Foundation of China under Grant No. 12475129. This work is supported by the Euro-
+pean Research Council (ERC) under the European Union’s Horizon 2020 research and innovation
+program (ERC-advanced grant NECTAR, Grant No. 884715). T.Y. and T.M. acknowledge sup-
+port from the JSPS KAKENHI Grant Number 23KK0055. M.C., I.D., and C.J.G. acknowledge
+funding by the Natural Sciences and Engineering Research Council of Canada.
+    We remember Dr. Markus Steck, who over many years built and refined the experimental
+capabilities of the ESR storage ring at GSI, enabling a generation of precision experiments
+including the one reported here. His expertise, dedication and enthusiasm were an inspiration
+to all who worked with him.
+
+Author contributions
+U.A., H.A., J.B., C.B., J.P.B., R.C., M.C., I.D., D.D., D.F.-F., C.F., O.F., W.G., J.G., M.G.,
+C.J.G., A.G., R.H., P.-M.H., N.J.H., C.J., B.J., K., G.K., F.G.K., W.K., C.K., J.E.L., G.L., H.L.,
+S.L., Y.A.L., Z.L., B.L., H.M., E.B.M., T.M., C.M.N., Z.N., F.C.O., N.P., Z.P., S.S., R.S.S., M.S.,
+T.S., J.V., Q.W., H.W., M.W., K.W., B.W., T.Y., X.X., X.Y., Y.Y., X.Z., and M.Z conducted
+the experiment. W.K., Y.A.L. and S.S. acted as spokespersons on the experiment. R.J.C., S.D.,
+C.F., D.F.-F., J.G., F.K., W.K., G.L., Y.A.L., Z.N., Z.P., R.S.S., M.W., Q.W., P.M.W., X.X.,
+X.Y., Y.Y., and Y.Z. formed the coordination group. R.C., D.F.-F., X.Y. and Y.Y., conducted
+the data analysis. R.C. and F.G.K. performed updated AME extrapolations. M.L. and C.Y.
+conducted shell model investigations. R.B.C. addressed proton-neutron interaction. R.B.C.,
+D.F.-F., and Y.A.L. drafted the manuscript. All co-authors read and improved the manuscript
+and contributed to the interpretation of the results.
+
+Competing interests
+The authors declare no competing interests.
+
+
+
+
+                                                17
+Extended Data                                                                           spectrum              reported ion              calibrant                isomer
+
+
+
+                       203
+                             Pt77 + region, h = 213
+
+                       a
+                                  Tl78 +                                                                          Pt75 +                                  Pt77 +
+                10−2
+
+
+
+
+ Power (arb.)
+                10−3              206m            Hg78 +
+                                                                                                                  198                                     203
+                                                                                                                                                                                  Au77 +
+                10−4                              206               Tl78 +                                                                                                        203               Hg77 +
+                                                                    206
+                                                                                                                                                                                                    203
+                10−5
+
+                10−6
+                                     412.285                                            412.290                            412.380                 412.385                     412.660                       412.665
+                               Frequency (MHz)                                                                Frequency (MHz)                                             Frequency (MHz)
+                       204
+                             Au77 + / 204Pt77 + region, h = 214
+
+                10−1 b
+                               Hg78 +                                                                       Pt77 +                                                                 Pt76 +
+
+
+
+
+ Power (arb.)
+                10−2
+                               207                         Tl78 +                                           204
+                                                                                                                              Au77 +                                               201
+                                                                                                                                                                                                 Au76 +
+                                                                      Tl78 +                                                              Hg77 +
+                10−3
+                                                           207m                                                               204                                                                201
+
+                                                                               Pb78 +
+                10−4                                                  207
+                                                                                                                                          204
+
+                10−5                                                           207
+
+
+
+                                413.192                                                 413.200       413.552                            413.560                      413.926                     413.932
+                                         Frequency (MHz)                                                                      Frequency (MHz)                                  Frequency (MHz)
+                       206
+                             Au78 + region, h = 214
+                10−1
+                       c
+                                                                                                   Au78 +
+                                           76 +
+
+
+
+
+ Power (arb.)
+                                           Pt
+                                           201                                                     206                                                  Tl78 +
+                10−3
+                                                                                                                                                        206m          Hg78 +
+                                                                                                                                                                      206            Tl78 +
+                10−5                                                                                                                                                                 206
+
+
+
+                              413.928                               413.930                                                414.216                                                            414.224
+                           Frequency (MHz)                                                                                             Frequency (MHz)
+
+
+Supplementary Figure 4: Extended Data Fig. 1 | Fitting regions for the remaining re-
+ported masses. (a–c) Regions of the averaged Schottky spectrum used for the local mass
+determinations of 206 Au78+ , 203 Pt77+ , and 204 Au77+ /204 Pt77+ , respectively. Red markers indi-
+cate the ground-state masses reported in the main text; dotted markers indicate nearby reference
+ions used for local calibration or assignment. The harmonic number h is given in each panel,
+and break marks denote omitted frequency intervals within the same local setting.
+
+
+
+
+                                                                                                                               18
+References
+ [1] Takaharu Otsuka, Alexandra Gade, Olivier Sorlin, Toshio Suzuki, and Yutaka Utsuno. Evo-
+     lution of shell structure in exotic nuclei. Rev. Mod. Phys., 92:015002, 2020.
+
+ [2] John J. Cowan, Christopher Sneden, James E. Lawler, Ani Aprahamian, Michael Wiescher,
+     Karlheinz Langanke, Gabriel Martínez-Pinedo, and Friedrich-Karl Thielemann. Origin of
+     the heaviest elements: The rapid neutron-capture process. Rev. Mod. Phys., 93:015002,
+     2021.
+
+ [3] Cenxi Yuan, Menglan Liu, Noritaka Shimizu, Zsolt Podolyák, Toshio Suzuki, Takaharu
+     Otsuka, and Zhong Liu. Shell-model study on spectroscopic properties in the region “south”
+     of 208 Pb. Physical Review C, 106(4):044314, 2022.
+
+ [4] Mengke Li, Gail C. McLaughlin, and Rebecca Surman. Implications of a weakening N=126
+     shell closure away from stability for r-process astrophysical conditions. Physics Letters B,
+     872:140109, 2026.
+
+ [5] M. Wang, W.J. Huang, F.G. Kondev, G. Audi, and S. Naimi. The AME2020 atomic mass
+     evaluation (ii). tables, graphs and references. Chinese Physics C, 45:030003, 2021. The
+     numerical table used was taken from the Atomic Mass Data Center: https://www-nds.
+     iaea.org/amdc/.
+
+ [6] J.-Y. Zhang, R.F. Casten, and D.S. Brenner. Empirical proton-neutron interaction energies.
+     Linearity and saturation phenomena. Phys. Lett. B, 227:1 – 5, 1989.
+
+ [7] Maria Goeppert Mayer. On closed shells in nuclei. ii. Phys. Rev., 75:1969–1970, Jun 1949.
+
+ [8] Otto Haxel, J. Hans D. Jensen, and Hans E. Suess. On the "magic numbers" in nuclear
+     structure. Phys. Rev., 75:1766–1766, Jun 1949.
+
+ [9] Klaus Blaum. High-accuracy mass spectrometry with stored ions. Phys. Rep., 425:1 – 78,
+     2006.
+
+[10] T. Yamaguchi, H. Koura, Yu.A. Litvinov, and M. Wang. Masses of exotic nuclei. Prog.
+     Part. Nucl. Phys., 120:103882, 2021.
+
+[11] R. Kanungo, C. Nociforo, A. Prochazka, T. Aumann, D. Boutin, D. Cortina-Gil, B. Davids,
+     M. Diakaki, F. Farinon, H. Geissel, R. Gernhäuser, J. Gerl, R. Janik, B. Jonson, B. Kindler,
+     R. Knöbel, R. Krücken, M. Lantz, H. Lenske, Y. Litvinov, B. Lommel, K. Mahata, P. Maier-
+     beck, A. Musumarra, T. Nilsson, T. Otsuka, C. Perro, C. Scheidenberger, B. Sitar, P. Str-
+     men, B. Sun, I. Szarka, I. Tanihata, Y. Utsuno, H. Weick, and M. Winkler. One-Neutron
+     Removal Measurement Reveals 24 O as a New Doubly Magic Nucleus. Phys. Rev. Lett.,
+     102:152501, 2009.
+
+[12] Yanlin Ye, Xiaofei Yang, Hiroyoshi Sakurai, and Baishan Hu. Physics of exotic nuclei. Nat.
+     Rev. Phys., 7:21–37, 2025.
+
+[13] Y. M. Xing, Y. F. Luo, Y. H. Zhang, M. Wang, X. H. Zhou, J. G. Li, K. H. Li, Q. Yuan,
+     Y. F. Niu, J. Y. Guo, J. C. Pei, F. R. Xu, G. de Angelis, Yu. A. Litvinov, K. Blaum,
+     I. Tanihata, T. Yamaguchi, Y. Yu, X. Zhou, H. S. Xu, Z. Y. Chen, R. J. Chen, H. Y. Deng,
+     C. Y. Fu, W. W. Ge, W. J. Huang, H. Y. Jiao, H. F. Li, T. Liao, J. Y. Shi, M. Si, M. Z. Sun,
+     P. Shuai, X. L. Tu, Q. Wang, X. Xu, X. L. Yan, Y. J. Yuan, and M. Zhang. Z = 14 Magicity
+     Revealed by the Mass of the Proton Dripline Nucleus 22 Si. Phys. Rev. Lett., 135:012501,
+     2025.
+
+
+
+                                               19
+[14] E. Margaret Burbidge, G. R. Burbidge, William A. Fowler, and F. Hoyle. Synthesis of the
+     Elements in Stars. Rev. Mod. Phys., 29:547–650, 1957.
+
+[15] T. Day Goodacre, A. V. Afanasjev, A. E. Barzakh, L. Nies, B. A. Marsh, S. Sels, U. C.
+     Perera, P. Ring, F. Wienholtz, A. N. Andreyev, P. Van Duppen, N. A. Althubiti, B. Andel,
+     D. Atanasov, R. S. Augusto, J. Billowes, K. Blaum, T. E. Cocolios, J. G. Cubiss, G. J.
+     Farooq-Smith, D. V. Fedorov, V. N. Fedosseev, K. T. Flanagan, L. P. Gaffney, L. Ghys,
+     A. Gottberg, M. Huyse, S. Kreim, P. Kunz, D. Lunney, K. M. Lynch, V. Manea, Y. Martinez
+     Palenzuela, T. M. Medonca, P. L. Molkanov, M. Mougeot, J. P. Ramos, M. Rosenbusch,
+     R. E. Rossel, S. Rothe, L. Schweikhard, M. D. Seliverstov, P. Spagnoletti, C. Van Bev-
+     eren, M. Veinhard, E. Verstraelen, A. Welker, K. Wendt, R. N. Wolf, A. Zadvornaya, and
+     K. Zuber. Charge radii, moments, and masses of mercury isotopes across the N = 126 shell
+     closure. Phys. Rev. C, 104:054322, 2021.
+
+[16] P Kauranen. Alpha branching in the decay of Pb210 and Bi210 ; a new mercyry isotope Hg206 .
+     Annales Academiae Scientiarum Fennicae, series A VI (Finland), 6:96, 1962.
+
+[17] A. Sobiczewski, Yu.A. Litvinov, and M. Palczewski. Detailed illustration of the accuracy of
+     currently used nuclear-mass models. Atomic Data and Nuclear Data Tables, 119:1–32, 2018.
+
+[18] Landon Buskirk, Kyle Godbey, Witold Nazarewicz, and Wojciech Satuła. Nucleonic shells
+     and nuclear masses. Phys. Rev. C, 109:044311, 2024.
+
+[19] J. Duflo and A.P. Zuker. Microscopic mass formulas. Phys. Rev. C, 52:R23(R)–R27(R),
+     1995.
+
+[20] P. Möller, A.J. Sierk, T. Ichikawa, and H. Sagawa. Nuclear ground-state masses and defor-
+     mations: FRDM(2012). Atomic Data and Nuclear Data Tables, 109-110:1–204, 2016.
+
+[21] Ning Wang, Min Liu, Xizhen Wu, and Jie Meng. Surface diffuseness correction in global
+     mass formula. Physics Letters B, 734:215–219, 2014.
+
+[22] S. Goriely, N. Chamel, and J. M. Pearson. Further explorations of Skyrme-Hartree-Fock-
+     Bogoliubov mass formulas. XII: Stiffness and stability of neutron-star matter. Physical
+     Review C, 82:035804, 2010.
+
+[23] C. Scheidenberger and H. Geissel. Penetration of relativistic heavy ions through matter.
+     Nucl. Instr. Meth. B, 135(1-4):25–34, February 1998.
+
+[24] Bernhard Franzke. The heavy ion storage and cooler ring project ESR at GSI. Nucl. Instr.
+     Meth. B, 24-25:18 – 25, 1987.
+
+[25] H Geissel, G Munzenberg, and K Riisager. Secondary Exotic Nuclear Beams. Annual Review
+     of Nuclear and Particle Science, 45(1):163–203, December 1995.
+
+[26] J. Benlliure, K.-H. Schmidt, D. Cortina-Gil, T. Enqvist, F. Farget, A. Heinz, A.R. Junghans,
+     J. Pereira, and J. Taieb. Production of neutron-rich isotopes by cold fragmentation in the
+     reaction 197 Au + Be at 950 A MeV. Nuclear Physics A, 660:87–100, 1999.
+
+[27] J.L. Rodríguez-Sánchez, J. Benlliure, I. Vidaña, H. Lenske, C. Scheidenberger, J. Vargas,
+     H. Alvarez-Pol, J. Atkinson, T. Aumann, Y. Ayyad, S. Beceiro-Novo, K. Boretzky, M. Caa-
+     maño, E. Casarejos, D. Cortina-Gil, P. Díaz Fernández, A. Estrade, H. Geissel, E. Haet-
+     tner, A. Kelić-Heil, Yu.A. Litvinov, C. Paradela, D. Pérez-Loureiro, S. Pietri, A. Proc-
+     hazka, M. Takechi, Y.K. Tanaka, H. Weick, and J.S. Winfield. Study of ∆ excitations in
+     medium-mass nuclei with peripheral heavy ion charge-exchange reactions. Physics Letters
+     B, 807:135565, 2020.
+
+
+                                               20
+[28] O.B. Tarasov and D. Bazin. LISE++: Radioactive beam production with in-flight separa-
+     tors. Nucl. Instr. Meth. B, 266(19-20):4657–4664, October 2008.
+
+[29] O. B. Tarasov and D. Bazin. The LISE++ software for fragment separator simulations.
+     Nuclear Instruments and Methods in Physics Research Section B: Beam Interactions with
+     Materials and Atoms, 376:348–352, 2016.
+
+[30] Bernhard Franzke, Hans Geissel, and Gottfried Münzenberg. Mass and lifetime measure-
+     ments of exotic nuclei in storage rings. Mass Spectrometry Reviews, 27:428–469, 2008.
+
+[31] Markus Steck and Yuri A. Litvinov. Heavy-ion storage rings and their use in precision
+     experiments with highly charged ions. Prog. Part. Nucl. Phys., 115:103811, 2020.
+
+[32] M Hausmann, F Attallah, K Beckert, F Bosch, A Dolinskiy, H Eickhoff, M Falch,
+     B Franczak, B Franzke, H Geissel, Th Kerscher, O Klepper, H.-J Kluge, C Kozhuharov,
+     K.E.G Löbner, G Münzenberg, F Nolden, Yu.N Novikov, T Radon, H Schatz, C Schei-
+     denberger, J Stadlmann, M Steck, T Winkler, and H Wollnik. First isochronous mass
+     spectrometry at the experimental storage ring ESR. Nucl. Instr. Meth. A, 446:569 – 580,
+     2000.
+
+[33] X. L. Tu, X. C. Chen, J. T. Zhang, P. Shuai, K. Yue, X. Xu, C. Y. Fu, Q. Zeng, X. Zhou,
+     Y. M. Xing, J. X. Wu, R. S. Mao, L. J. Mao, K. H. Fang, Z. Y. Sun, M. Wang, J. C. Yang,
+     Yu. A. Litvinov, K. Blaum, Y. H. Zhang, Y. J. Yuan, X. W. Ma, X. H. Zhou, and H. S.
+     Xu. First application of combined isochronous and Schottky mass spectrometry: Half-lives
+     of fully ionized 49 Cr24+ and 53 Fe26+ atoms. Phys. Rev. C, 97:014321, 2018.
+
+[34] D. Freire-Fernández, W. Korten, R. J. Chen, S. Litvinov, Yu. A. Litvinov, M. S. Sanjari,
+     H. Weick, F. C. Akinci, H. M. Albers, M. Armstrong, A. Banerjee, K. Blaum, C. Brandau,
+     B. A. Brown, C. G. Bruno, J. J. Carroll, X. Chen, C. J. Chiara, M. L. Cortes, S. F. Dellmann,
+     I. Dillmann, D. Dmytriiev, O. Forstner, H. Geissel, J. Glorius, A. Görgen, M. Górska,
+     C. J. Griffin, A. Gumberidze, S. Harayama, R. Hess, N. Hubbard, K. E. Ide, Ph. R. John,
+     R. Joseph, B. Jurado, D. Kalaydjieva, Kanika, F. G. Kondev, P. Koseoglou, G. Kosir, Ch.
+     Kozhuharov, I. Kulikov, G. Leckenby, B. Lorenz, J. Marsh, A. Mistry, A. Ozawa, N. Pietralla,
+     Zs. Podolyák, M. Polettini, M. Sguazzin, R. S. Sidhu, M. Steck, Th. Stöhlker, J. A. Swartz,
+     J. Vesic, P. M. Walker, T. Yamaguchi, and R. Zidarova. Measurement of the isolated nuclear
+     two-photon decay in 72 Ge. Phys. Rev. Lett., 133:022502, 2024.
+
+[35] M. S. Sanjari, D. Dmytriiev, Yu. A. Litvinov, O. Gumenyuk, R. Hess, R. Joseph, S. A.
+     Litvinov, M. Steck, and Th. Stöhlker. A 410 MHz resonant cavity pickup for heavy ion
+     storage rings. Rev. Sci. Int., 91(8):083303, August 2020.
+
+[36] Yuri A Litvinov and Fritz Bosch. Beta decay of highly charged ions. Rep. Prog. Phys.,
+     74:016301, 2011.
+
+[37] Fritz Bosch, Yuri A. Litvinov, and Thomas Stöhlker. Nuclear physics with unstable ions at
+     storage rings. Prog. Part. Nucl. Phys., 73:84 – 140, 2013.
+
+[38] X.L. Tu, M. Wang, Yu.A. Litvinov, Y.H. Zhang, H.S. Xu, Z.Y. Sun, G. Audi, K. Blaum,
+     C.M. Du, W.X. Huang, Z.G. Hu, P. Geng, S.L. Jin, L.X. Liu, Y. Liu, B. Mei, R.S. Mao,
+     X.W. Ma, H. Suzuki, P. Shuai, Y. Sun, S.W. Tang, J.S. Wang, S.T. Wang, G.Q. Xiao,
+     X. Xu, J.W. Xia, J.C. Yang, R.P. Ye, T. Yamaguchi, X.L. Yan, Y.J. Yuan, Y. Yamaguchi,
+     Y.D. Zang, H.W. Zhao, T.C. Zhao, X.Y. Zhang, X.H. Zhou, and W.L. Zhan. Precision
+     isochronous mass measurements at the storage ring CSRe in Lanzhou. Nucl. Instr. Meth.
+     A, 654:213 – 218, 2011.
+
+
+
+                                               21
+[39] Y.M. Xing, Y.H. Zhang, M. Wang, Yu.A. Litvinov, R.J. Chen, X.C. Chen, C.Y. Fu, H.F.
+     Li, P. Shuai, M. Si, et al. Particle identification and revolution time corrections for the
+     isochronous mass spectrometry in storage rings. Nuclear Instruments and Methods in
+     Physics Research Section A: Accelerators, Spectrometers, Detectors and Associated Equip-
+     ment, 941:162331, 2019.
+
+[40] Yu.A. Litvinov, H. Geissel, T. Radon, F. Attallah, G. Audi, K. Beckert, F. Bosch,
+     M. Falch, B. Franzke, M. Hausmann, M. Hellström, Th. Kerscher, O. Klepper, H.-J. Kluge,
+     C. Kozhuharov, K.E.G. Löbner, G. Münzenberg, F. Nolden, Yu.N. Novikov, W. Quint,
+     Z. Patyk, H. Reich, C. Scheidenberger, B. Schlitt, M. Steck, K. Sümmerer, L. Vermeeren,
+     M. Winkler, Th. Winkler, and H. Wollnik. Mass measurement of cooled neutron-deficient
+     bismuth projectile fragments with time-resolved Schottky mass spectrometry at the FRS-
+     ESR facility. Nucl. Phys. A, 756:3 – 38, 2005.
+
+[41] Daler Amanbayev. Mass measurements at the N=Z and N=126 limits at the FRS Ion
+     Catcher and development of the Cryogenic Stopping Cell for the Super-FRS. PhD thesis,
+     Justus-Liebig-Universität Gießen, 2023.
+
+[42] Wolfgang R. Plaß, Timo Dickel, Sivaji Purushothaman, Peter Dendooven, Hans Geissel,
+     Jens Ebert, Emma Haettner, Christoph Jesch, Manjeet Ranjan, Moritz P. Reiter, Helmut
+     Weick, Faiza Amjad, Samuel Ayet, Martin Diwisch, Araceli Estradé, Francesco Farinon, Flo-
+     rian Greiner, Nasser Kalantar-Nayestanaki, Ronja Knöbel, Julien Lang, Iain D. Moore, Ivan
+     Mukha, Cristina Nociforo, Martin Petrick, Marek Pfützner, Stéphane Pietri, Adam Proc-
+     hazka, Ann-Kathrin Rink, Sami Rinta-Antila, Daniel Schäfer, Christoph Scheidenberger,
+     Manabu Takechi, Yoshiki K. Tanaka, John S. Winfield, and Mikhail I. Yavor. The FRS Ion
+     Catcher: A facility for high-precision experiments with stopped projectile and fission frag-
+     ments. Nuclear Instruments and Methods in Physics Research Section B: Beam Interactions
+     with Materials and Atoms, 317:457–462, 2013.
+
+[43] Timo Dickel, Wolfgang R. Plaß, Andreas Becker, Uwe Czok, Hans Geissel, Emma Haettner,
+     Christoph Jesch, Wolfgang Kinsel, Martin Petrick, Christoph Scheidenberger, Andreas Si-
+     mon, and Mikhail I. Yavor. A high-performance multiple-reflection time-of-flight mass spec-
+     trometer and isobar separator for the research with exotic nuclei. Nuclear Instruments and
+     Methods in Physics Research Section A: Accelerators, Spectrometers, Detectors and Associ-
+     ated Equipment, 777:172–188, 2015.
+
+[44] Zs. Podolyák, G.F. Farrelly, P.H. Regan, A.B. Garnsworthy, S.J. Steer, M. Górska, J. Ben-
+     lliure, E. Casarejos, S. Pietri, J. Gerl, H.J. Wollersheim, R. Kumar, F. Molina, A. Al-
+     gora, N. Alkhomashi, G. Benzoni, A. Blazhev, P. Boutachkov, A.M. Bruce, L. Caceres, I.J.
+     Cullen, A.M. Denis Bacelar, P. Doornenbal, M.E. Estevez, Y. Fujita, W. Gelletly, H. Geis-
+     sel, H. Grawe, J. Grebosz, R. Hoischen, I. Kojouharov, S. Lalkovski, Z. Liu, K.H. Maier,
+     C. Mihai, D. Mücher, B. Rubio, H. Schaffner, A. Tamii, S. Tashenov, J.J. Valiente-Dobón,
+     P.M. Walker, and P.J. Woods. Proton–hole excitation in the closed shell nucleus 205 Au.
+     Physics Letters B, 672(2):116–119, 2009.
+
+[45] F.G. Kondev, M. Wang, W.J. Huang, S. Naimi, and G. Audi. The NUBASE2020 evaluation
+     of nuclear physics properties. Chinese Physics C, 45(3):030001, 2021.
+
+[46] Vladimir Manea, Maxime Mougeot, and David Lunney. The empirical shell gap revisited in
+     light of recent high precision mass spectrometry data. The European Physical Journal A,
+     59(2):22, 2023.
+
+[47] T. L. Tang, B. P. Kay, C. R. Hoffman, J. P. Schiffer, D. K. Sharp, L. P. Gaffney, S. J.
+     Freeman, M. R. Mumpower, A. Arokiaraj, E. F. Baader, P. A. Butler, W. N. Catford,
+
+
+                                               22
+    G. de Angelis, F. Flavigny, M. D. Gott, E. T. Gregor, J. Konki, M. Labiche, I. H. Lazarus,
+    P. T. MacGregor, I. Martel, R. D. Page, Zs. Podolyák, O. Poleshchuk, R. Raabe, F. Recchia,
+    J. F. Smith, S. V. Szwec, and J. Yang. First exploration of neutron shell structure below
+    lead and beyond N=126. Physical Review Letters, 124(6):062502, 2020.
+
+[48] Matthew R. Mumpower, Rebecca Surman, D.-L. Fang, Toshihiko Kawano, and Ani Apra-
+     hamian. The impact of individual nuclear properties on r-process nucleosynthesis. Progress
+     in Particle and Nuclear Physics, 86:86–126, 2016.
+
+[49] P. Federman and S. Pittel. Towards a unified microscopic description of nuclear deformation.
+     Physics Letters, 69B(4):385–388, 1977.
+
+[50] G.C. Rodrigues, P. Indelicato, J.P. Santos, P. Patte, and F. Parente. Systematic calculation
+     of total atomic energies of ground state configurations. At. Data Nucl. Data Tab., 86:117–
+     233, 2004.
+
+[51] R.B. Cakirli, D. S. Brenner, R. F. Casten, and E. A. Millmann. Proton-neutron interactions
+     and the new atomic masses. Phys. Rev. Lett., 94:638 – 645, 2005.
+
+[52] D. S. Brenner, R. B. Cakirli, and R. F. Casten. Valence proton-neutron interactions through-
+     out the mass surface. Phys. Rev. C, 73:034315, Mar 2006.
+
+[53] T. Radon, Th. Kerscher, B. Schlitt, K. Beckert, T. Beha, F. Bosch, H. Eickhoff, B. Franzke,
+     Y. Fujita, H. Geissel, M. Hausmann, H. Irnich, H. C. Jung, O. Klepper, H.-J. Kluge,
+     C. Kozhuharov, G. Kraus, K. E. G. Löbner, G. Münzenberg, Yu. Novikov, F. Nickel,
+     F. Nolden, Z. Patyk, H. Reich, C. Scheidenberger, W. Schwab, M. Steck, K. Sümmerer,
+     and H. Wollnik. Schottky Mass Measurements of Cooled Proton-Rich Nuclei at the GSI
+     Experimental Storage Ring. Phys. Rev. Lett., 78:4701–4704, 1997.
+
+[54] M. Steck, P. Beller, K. Beckert, B. Franzke, and F. Nolden. Electron cooling experiments
+     at the ESR. Nucl. Instr. Meth. A, 532:357 – 365, 2004.
+
+[55] M. Hausmann, J. Stadlmann, F. Attallah, K. Beckert, P. Beller, F. Bosch, H. Eickhoff,
+     M. Falch, B. Franczak, B. Franzke, H. Geissel, Th. Kerscher, O. Klepper, H.-J. Kluge,
+     C. Kozhuharov, Yu.A. Litvinov, K.E.G. Löbner, G. Münzenberg, N. Nankov, F. Nolden,
+     Yu.N. Novikov, T. Ohtsubo, T. Radon, H. Schatz, C. Scheidenberger, M. Steck, Z. Sun,
+     H. Weick, and H. Wollnik. Isochronous mass measurements of hot exotic nuclei. Hyperfine
+     Interactions, 132:289–295, 2001.
+
+[56] J Stadlmann, M Hausmann, F Attallah, K Beckert, P Beller, F Bosch, H Eickhoff, M Falch,
+     B Franczak, B Franzke, H Geissel, Th Kerscher, O Klepper, H J Kluge, C Kozhuharov, Yu A
+     Litvinov, K E G Löbner, M Matos, G Münzenberg, N Nankov, F Nolden, Yu N Novikov,
+     T Ohtsubo, T Radon, H Schatz, C Scheidenberger, M Steck, H Weick, and H Wollnik. Direct
+     mass measurement of bare short-lived 44 V, 48 Mn, 41 Ti and 45 Cr ions with isochronous mass
+     spectrometry. Phys. Lett. B, 586:27–33, 2004.
+
+[57] J. Trötscher, K. Balog, H. Eickhoff, B. Franczak, B. Franzke, Y. Fujita, H. Geissel, Ch.
+     Klein, J. Knollmann, A. Kraft, K.E.G. Löbner, A. Magel, G. Münzenberg, A. Przewloka,
+     D. Rosenauer, H. Schäfer, M. Sendor, D.J. Vieira, B. Vogel, Th. Winkelmann, and H. Woll-
+     nik. Mass measurements of exotic nuclei at the ESR. Nucl. Instr. Meth. B, 70:455 – 458,
+     1992.
+
+[58] Bo Mei, Xiaolin Tu, Meng Wang, Hushan Xu, Ruishi Mao, Zhengguo Hu, Xinwen Ma,
+     Youjin Yuan, Xueying Zhang, Peng Geng, Peng Shuai, Yongdong Zang, Shuwen Tang,
+     Peng Ma, Wan Lu, Xinshuai Yan, Jiawen Xia, Guoqing Xiao, Zhongyan Guo, Hongbin
+
+
+                                               23
+    Zhang, and Ke Yue. A high performance time-of-flight detector applied to isochronous mass
+    measurement at CSRe. Nucl. Instr. Meth. A, 624:109 – 113, 2010.
+
+[59] Y H Zhang, Yu A Litvinov, T Uesaka, and H S Xu. Storage ring mass spectrometry for
+     nuclear structure and astrophysics research. Phys. Scripta, 91:073002, 2016.
+
+[60] J Borer, Peter Bramham, H G Hereward, K Hübner, Wolfgang Schnell, and L Thorndahl.
+     Non-destructive diagnostics of coasting beams with Schottky noise. In Proceedings, IXth
+     International Conference on High Energy Accelerators, SLAC, Stanford, 2-7 May 1974,
+     pages 53–56, May 1974.
+
+[61] Yu.A. Litvinov, H. Geissel, Yu.N. Novikov, Z. Patyk, T. Radon, C. Scheidenberger, F. Attal-
+     lah, K. Beckert, F. Bosch, M. Falch, B. Franzke, M. Hausmann, Th. Kerscher, O. Klepper,
+     H.-J. Kluge, C. Kozhuharov, K.E.G. Löbner, G. Münzenberg, F. Nolden, M. Steck, and
+     H. Wollnik. Precision experiments with time-resolved Schottky mass spectrometry. Nucl.
+     Phys. A, 734:473 – 476, 2004.
+
+[62] F. Nolden, P. Hülsmann, Yu.A. Litvinov, P. Moritz, C. Peschke, P. Petri, M.S. Sanjari,
+     M. Steck, H. Weick, J.X. Wu, Y.D. Zang, S.H. Zhang, and T.C. Zhao. A fast and sensitive
+     resonant Schottky pick-up for heavy ion storage rings. Nucl. Instr. Meth. A, 659:69 – 77,
+     2011.
+
+[63] M. S. Sanjari, D. Dmytriiev, Yu. A. Litvinov, O. Gumenyuk, R. Hess, R. Joseph, S. A.
+     Litvinov, M. Steck, and Th. Stöhlker. A 410 MHz resonant cavity pickup for heavy ion
+     storage rings. Rev. Sci. Instr., 91:083303, 2020.
+
+[64] P.M. Walker, Yu. A. Litvinov, and H. Geissel. The ILIMA project at FAIR. Int. J. Mass
+     Spectrom., 349-350:247 – 254, 2013.
+
+[65] M S Sanjari, P Hülsmann, F Nolden, A Schempp, J X Wu, D Atanasov, F Bosch,
+     C Kozhuharov, Yu A Litvinov, P Moritz, C Peschke, P Petri, D Shubina, M Steck, H Weick,
+     N Winckler, Y D Zang, and T C Zhao. A resonant schottky pickup for the study of highly
+     charged ions in storage rings. Physica Scripta, 2013(T156):014088, sep 2013.
+
+[66] C Trageser, C Brandau, C Kozhuharov, Yu A Litvinov, A Müller, F Nolden, S Sanjari,
+     and T Stöhlker. A new data acquisition system for Schottky signals in atomic physics
+     experiments at GSI’s and FAIR’s storage rings. Physica Scripta, 2015(T166):014062, nov
+     2015.
+
+[67] Qian Wang, Xin-Liang Yan, Xiang-Cheng Chen, Peng Shuai, Meng Wang, and Yu-Hu
+     Zhang. Spectral baseline estimation using penalized least squares with weights derived
+     from the Bayesian method. Nuclear Science and Techniques, 33(11):148, November 2022.
+
+[68] David Freire-Fernández and George Hudson-Chang. RionID: Collection of code for the
+     identification of ringed ions in Python. Zenodo, 8169341, 2023.
+
+[69] E.K. Warburton and B.A. Brown. Appraisal of the Kuo-Herling shell-model interaction and
+     application to A =210–212 nuclei. Physical Review C, 43(2):602–617, 1991.
+
+[70] Menglan Liu and Cenxi Yuan. Recent progress in configuration–interaction shell model. Int.
+     J. Mod. Phys. E, 32(12):2330003, 2023.
+
+[71] Menglan Liu, Cenxi Yuan, Guangxin Zhang, Yinu Zhang, and Chong Qi. Isomerism in the
+     southeastern region of 208 Pb induced by the π0h11/2 hole. Sci. China- Phys. Mech. Astron,
+     68:122011, 2025.
+
+
+
+                                              24
+[72] S. J. Steer, Zs. Podolyák, S. Pietri, M. Górska, H. Grawe, K. H. Maier, P. H. Regan,
+     D. Rudolph, A. B. Garnsworthy, R. Hoischen, et al. Isomeric states observed in heavy
+     neutron-rich nuclei populated in the fragmentation of a 208 Pb beam. Phys. Rev. C,
+     84:044313, Oct 2011.
+
+[73] T. T. Yeung, A. I. Morales, J. Wu, M. Liu, C. Yuan, S. Nishimura, V. H. Phong, N. Fukuda,
+     J. L. Tain, T. Davinson, et al. First exploration of monopole-driven shell evolution above
+     the N = 126 shell closure: New millisecond isomers in 213 Tl and 215 Tl. Phys. Rev. Lett.,
+     133:072501, Aug 2024.
+
+[74] Noritaka Shimizu, Takahiro Mizusaki, Yutaka Utsuno, and Yusuke Tsunoda. Thick-restart
+     block Lanczos method for large-scale shell-model calculations. Comput. Phys. Commun.,
+     244:372–384, 2019.
+
+
+
+
+                                              25
+                              Supplementary Materials
+Precision masses of neutron-rich platinum and gold nuclei reveal enhanced N = 126 shell
+                          strength below doubly-magic 208 Pb
+
+
+     The scope of this Supplementary Materials is restricted to the quantities reported in
+the main manuscript, namely the details on the determination the ground-state masses of 203 Pt,
+204 Pt, 204 Au, 205g Au, and 206 Au, together with the resolved isomeric state 205m Au. Provided are
+
+the calibration, uncertainty treatment, and consistency checks that support the reported mass
+surface across the N = 126 shell closure.
+
+
+Supplementary Note 1: local mass calibration and uncertainty
+treatment
+Masses were determined from local Schottky frequency intervals rather than from a single global
+calibration, see Fig. 2 in the manuscript. In each interval the measured revolution-frequency
+coordinate x was mapped to ionic mass-to-charge ratio through a polynomial function
+                                                p−1
+                                  m               X                        x − x0
+                                          (x) =         ak z k ,     z=            .                        (15)
+                                  q                                         xscale
+                                                  k=0
+
+Here x0 and xscale are numerical centering and scaling constants chosen separately for each
+local setting. The polynomial order was selected based on the result of the re-determination of
+calibration masses routine, see Methods, and on the frequency distribution of calibrant peaks.
+Unknown masses were then obtained by evaluating the fitted polynomial at the corresponding
+empirical-template centroid of the Schottky peak, see Methods, and propagating the centroid
+uncertainty and the full calibration covariance matrix.
+     Ionic mass-to-charge ratios were converted to neutral-atom mass excesses by adding the cor-
+responding electron masses and applying the charge-state-dependent electron-binding correction,
+see Methods. This conversion was applied consistently to all ions, and the reported mass excess
+values (M E) correspond to neutral atoms throughout.
+     The uncertainties quoted for each reported state are σfit+sys . The σfit contains the uncer-
+tainties of the peak-centroid determination, the propagated local-calibration covariance, and the
+contribution due to calibrant-mass errors. The method to estimate σsys is described in Methods.
+It is based on the re-determination of every reference mass assuming it is unknown.
+
+Supplementary Table 3: Details for the reported ground-state masses. The listed frev values
+correspond to the real revolution frequency of the ions in the ESR (first harmonic). The mass
+excesses are given for neutral atoms. ∆M E is the difference to the value extrapolated in the
+Atomic Mass Evaluation (AME2020).
+
+         State    q     frev (MHz)        σf rev (Hz)        M E (keV)     ∆M E (keV)      σfit+sys (keV)
+         203
+             Pt   77+     1.937356           0.04319           -19741.88         -231.88           37.07
+         204
+             Pt   77+     1.932489           0.03521           -18023.27         -403.27            6.92
+         204
+             Au   77+     1.932502           0.00497           -20618.36         -228.36            1.75
+         205
+             Au   77+     1.927650           0.04488           -19034.32         -464.32           10.18
+         206
+             Au   78+     1.935581           0.03402           -14322.94         -132.94           20.65
+
+
+
+
+                                                          26
+Supplementary Note 2: local calibration settings
+
+Supplementary Table 4: Local calibration settings for the reported masses. The independent
+determination of 205g Au and 205m Au masses for q = 78+ charge state is provided as an additional
+consistency check; the reported values are from the q = 77+ setting. Listed are the employed
+polynomial fir degree (Degree), number of free parameters (p), number of calibration masses
+(Ncal ), and the reduced χ2ν of the systematic error estimation routine, see Methods.
+
+          Setting           Reported state(s)         Degree   p     Ncal    σsys (keV)   χ2ν
+          205               205m
+              Au, q = 77+        Au, 205g Au              3    4        7            0    χ2ν = 0.3
+          204
+              Au–204 Pt     204
+                                Au, 204 Pt                2    3        6            0    χ2ν = 0.3
+          206               206
+              Au                Au                        1    2        4        18.89    χ2ν = 1.5
+          203               203
+              Pt                Pt                        1    2        5        36.06    χ2ν = 25.8
+          205
+              Au, q = 78+   consistency check only        2    3        6        85.71    χ2ν = 27.5
+
+
+The 204 Au–204 Pt setting has a special local geometry. The reported A = 204 peaks lie very close
+to the 204 Hg77+ reference peak, whereas the remaining reference ions form two more distant
+groups. The A = 204 masses are therefore best described as locally anchored interpolations
+constrained primarily by 204 Hg77+ and validated by the surrounding reference network. The
+dominance of the local anchor is quantified in Supplementary Table 6.
+
+Supplementary Table 5: Re-determined masses of reference ions in the local settings. The nearby
+204 Hg77+ anchor was not removed in the 204 Au–204 Pt validation because omitting it would turn
+
+the test into a long-range extrapolation. Listed are the revolution frequencies of the reference ions
+(frev ), deviation to the tabulated value from AME2020 (∆M ELOO ), the combined uncertainty
+(σLOO+AME2020 ), and the empirical systematic uncertainty σsys assigned to the corresponding
+local setting.
+
+ Setting             Reference ion    frev (MHz)      ∆M ELOO (keV)          σLOO+AME2020 (keV)          σsys
+ 205 Au, q = 77+     208 Tl78+           1.926025                   -13.21                      22.71    0.00
+ 205 Au, q = 77+     208 Pb78+           1.926050                  +12.76                       22.00    0.00
+ 205 Au, q = 77+     205 Hg77+           1.927666                   +5.05                       11.29    0.00
+ 205 Au, q = 77+     205 Tl77+           1.927674                    -5.33                      11.35    0.00
+ 205 Au, q = 77+     202 Pt76+           1.929326                  +19.95                       26.18    0.00
+ 205 Au, q = 77+     202 Au76+           1.929335                   +4.57                       23.93    0.00
+ 205 Au, q = 77+     202 Hg76+           1.929351                   -12.52                      18.64    0.00
+ 204 Au–204 Pt       207 Hg78+           1.930801                   -15.04                      38.03    0.00
+ 204 Au–204 Pt       207 Tl78+           1.930825                   +2.14                        8.85    0.00
+ 204 Au–204 Pt       207 Pb78+           1.930832                    -2.15                      11.31    0.00
+ 204 Au–204 Pt       201 Pt76+           1.934245                   -24.08                      50.92    0.00
+ 204 Au–204 Pt       201 Au76+           1.934259                  +24.27                       51.33    0.00
+ 206 Au              201 Pt76+           1.934245                   -51.86                      50.10   35.75
+ 206 Au              201 Au76+           1.934259                  +50.70                       49.73   35.75
+ 206 Au              206 Hg78+           1.935615                  +22.86                       21.36   35.75
+ 206 Au              206 Tl78+           1.935622                   -23.06                      21.47   35.75
+                                                                                  Continued on next page
+
+
+                                                     27
+Supplementary Table 5: Re-determined masses of reference ions in the local settings. Continued.
+
+ Setting             Calibrant          frev (MHz)       ∆M ELOO (keV)           σLOO+AME2020 (keV)         σsys
+
+ 203 Pt              206m Tl78+            1.935608                     -14.76                     13.29   36.06
+ 203 Pt              206 Hg78+             1.935615                    +24.30                      21.19   36.06
+ 203 Pt              206 Tl78+             1.935622                     +2.58                      11.90   36.06
+ 203 Pt              203 Au77+             1.937373                    +40.61                       4.68   36.06
+ 203 Pt              203 Hg77+             1.937384                     -40.88                      4.71   36.06
+ 205 Au, q = 78+     203 Au77+             1.937373                    +38.93                       4.71   85.71
+ 205 Au, q = 78+     203 Hg77+             1.937384                     -39.28                      4.68   85.71
+ 205 Au, q = 78+     200 Pt76+             1.939186                    +52.86                      21.79   85.71
+ 205 Au, q = 78+     205 Hg78+             1.940426                     -45.97                     22.42   85.71
+ 205 Au, q = 78+     202 Pt77+             1.942241                   +102.90                      34.16   85.71
+ 205 Au, q = 78+     202 Au77+             1.942250                     -78.00                     34.18   85.71
+
+
+Supplementary Note 3: Flow of information
+
+Supplementary Table 6: Principal calibrant influences on the reported masses. The variance
+fractions quantify the relative weight of each listed calibrant in the final mass determination.
+Only the dominant contributors are given.
+
+              Reported mass       Dominant calibrant(s)                Variance fraction(s)
+              205m    77+         205   77+ 205    77+ 208     78+
+                   Au                 Hg ;        Tl ;        Tl       0.61147; 0.19890; 0.17200
+              205g
+                   Au77+          205
+                                      Hg77+ ; 205 Tl77+ ; 208 Tl78+    0.65196; 0.21909; 0.11731
+              204
+                  Pt77+           204
+                                      Hg77+                            0.99929
+              204
+                  Au77+           204
+                                      Hg77+                            0.99973
+                                  206 78+ 206
+              206
+                  Au78+               Tl ;      Hg78+                  0.91944; 0.08022
+              203
+                  Pt77+           203   77+ 203
+                                      Hg ;        Au77+                0.53526; 0.46385
+
+
+The high precision of the reported mass values of 204 Au and 204 Pt reflects their proximity to
+204 Hg77+ . The results are obtained via local interpolations anchored by the nearest reference
+
+ion, while the surrounding reference network tests the consistency of the local calibration curve.
+
+
+Supplementary Note 4: 205 Au doublet
+The reported 205 Au values are obtained from the q = 77+ setting. In this setting, the resolved
+doublet gives
+                         M E(205m Au) = −18104.64(9.52)fit+sys keV,                        (16)
+                            M E(205g Au) = −19034.32(10.18)fit+sys keV.                                    (17)
+The resulting excitation energy of the resolved isomeric partner is
+
+                                   Ex (205m Au) = 929.68(13.94) keV,                                       (18)
+
+where the uncertainty is an independent quadrature of the two σfit+sys values. Correlations in
+the local calibration would reduce this uncertainty, so this estimate is deliberately conservative.
+
+
+                                                       28
+Supplementary Table 7: Independent consistency check for the 205 Au doublet. The q = 78+
+setting has been used only to test the consistency with q = 77+ setting.
+
+  State     Charge state   frev (MHz)   M E (keV)   σfit+sys (keV)   Difference from q = 77+ (keV)
+  205m
+       Au   77+              1.927645   -18104.64            9.52                               –
+  205m
+       Au   78+              1.940404   -18065.93           89.06                   +38.71(89.57)
+  205g
+       Au   77+              1.927650   -19034.32           10.18                               –
+  205g
+       Au   78+              1.940408   -18938.95           89.29                   +95.37(89.87)
+
+
+
+Supplementary Note 5: Figure 1 b data
+
+
+
+
+                                               29
+     Supplementary Table 8: Mass-excess values used in Fig. 1. Numerical inputs for the N = 126 isotonic mass-
+     excess comparison. All values are neutral-atom mass excesses in MeV. The AME2020 column is retained separately
+     to show the extrapolated values replaced by the new measurements. The plotted residuals in Fig. 1 are obtained by
+     subtracting the predictions by Duflo—Duker (DZ) mass model, ∆ME = ME − MEDZ .
+
+     Nuclide   Z    N    MEAME20 σAME20          MEexp    σexp Source         FRDM12 WS4+RBF              DZ    BSk21 Yuan22 SM
+     202
+         Os    76   126   −12.530     0.400   −12.530 0.400 AME2020#           −13.780     −12.658   −13.610   −13.580      −12.842
+     203
+         Ir    77   126   −14.370     0.400   −14.370 0.400 AME2020#           −15.260     −14.408   −15.230   −15.440      −14.839
+30   204
+         Pt    78   126   −17.620     0.200   −18.023 0.007 This work          −18.330     −17.807   −18.400   −18.220      −17.803
+     205
+         Au    79   126   −18.570     0.200   −19.034 0.010 This work          −18.880     −18.514   −19.120   −19.060      −19.043
+     206
+         Hg    80   126 −20.945728    0.020 −20.945728 0.020 AME2020           −20.880     −21.063   −21.360   −21.110      −20.927
+     207
+         Tl    81   126 −21.034436    0.005 −21.034436 0.005 AME2020           −20.410     −20.818   −21.060   −21.210      −21.072
+     208
+         Pb    82   126 −21.748519    0.011 −21.748519 0.011 AME2020           −20.920     −21.810   −22.290   −22.060      −21.786
+       # denotes an AME2020 value extrapolated from systematic trends.
+       FRDM12 denotes the Finite-Range Droplet Model; WS4+RBF denotes the Weizsäcker–Skyrme mass model with radial-basis-function
+       correction; DZ denotes the Duflo–Zuker mass model used as the baseline for the residuals plot; BSk21 denotes the Hartree-Fock-
+       Bogoliubov model with Brussels–Skyrme-v.21 functional; Yuan22 SM denotes the shell-model calculation.
+Supplementary Note 6: Figure 3 data
+The numerical values entering Fig. 3 (a) are listed separately for the shifted shell gap ∆2n (Z, N =
+124) in Supplementary Table 9 and the conventional shell gap ∆2n (Z, N = 126) in Supplementary
+Table 10. The one-neutron shell gap used in Figs. 3 (b,c) are listed in Supplementary Table 11.
+
+Supplementary Table 12: Shell-model two-neutron shell gap used in Fig. 3 (a). Values
+of ∆2n (N = 126) and ∆2n (N = 124) calculated from the Yuan22 shell-model binding energies.
+
+                 Z    Element     N      ∆2n (N = 126) (MeV)        ∆2n (N = 124) (MeV)
+                 76     Os        126                      3.206                  0.599
+                 77     Ir        126                      3.508                  0.665
+                 78     Pt        126                      3.522                  0.696
+                 79     Au        126                      3.860                  0.803
+                 80     Hg        126                      3.958                  0.962
+                 81     Tl        126                      4.574                  0.785
+                 82     Pb        126                      5.015                  0.652
+
+
+
+Supplementary Table 13: Shell-model one-neutron shell gap used in Fig. 3 (b,c). Values
+of ∆1n calculated from the Yuan22 shell-model binding energies.
+
+                             Z     Element    N      Nuclide       ∆1n (MeV)
+                                                         200
+                             78         Pt    122             Pt       2.042
+                                                         202
+                             78         Pt    124             Pt       1.698
+                                                          204
+                             78         Pt    126             Pt       2.915
+                                                          206
+                             78         Pt    128             Pt       1.409
+                                                         199
+                             79         Au    120            Au        1.567
+                                                         201
+                             79         Au    122            Au        1.466
+                                                         203
+                             79         Au    124            Au        1.344
+                                                         205
+                             79         Au    126            Au        2.853
+                                                         207
+                             79         Au    128            Au        1.208
+
+
+
+Supplementary Note 7: Figure 4 data
+The tabulated values in Supplementary Notes 5–7 are the numerical source data for Figs. 1,
+3 and 4. Machine-readable versions will be deposited together with the processed calibration
+inputs in the data repository as described in the Data Availability statement.
+
+
+
+
+                                                    31
+     Supplementary Table 9: Shifted two-neutron shell gap used in Fig. 3 (a). Values of ∆2n (Z, 124) =
+     S2n (Z, 124) − S2n (Z, 126). The column “Mass combination” lists the mass-excess coefficients entering the
+     finite difference, ∆2n (Z, 124) = M E(Z, 122) − 2M E(Z, 124) + M E(Z, 126). Rows with missing mass
+     components are not plotted.
+
+     Variant             Z Element Nuclide Value (MeV) Unc. (MeV) Mass combination                              Source category
+
+     AME2020#            76    Os    202 Os         0.970       0.748   198 Os : +1; 200 Os : −2; 202 Os : +1   AME2020#
+     AME2020#            77    Ir    203 Ir         0.911       0.567   199 Ir : +1; 201 Ir : −2; 203 Ir : +1   AME2020#
+     NewExp+AME2026#     77    Ir    203 Ir         0.465       0.403   199 Ir : +1; 201 Ir : −2; 203 Ir : +1   NewExp+AME2026#
+     AME2020#            78    Pt    204 Pt         1.165       0.207   200 Pt : +1; 202 Pt : −2; 204 Pt : +1   AME2020#
+     NewExp              78    Pt    204 Pt         0.762       0.055   200 Pt : +1; 202 Pt : −2; 204 Pt : +1   NewExp+AME2020
+     AME2020#            79    Au    205 Au         1.316       0.200   201 Au : +1; 203 Au : −2; 205 Au : +1   AME2020#
+     NewExp              79    Au    205 Au         0.852       0.012   201 Au : +1; 203 Au : −2; 205 Au : +1   NewExp+AME2020
+32   AME2020             80    Hg    206 Hg         1.089       0.020   202 Hg : +1; 204 Hg : −2; 206 Hg : +1   AME2020
+     AME2020             81    Tl    207 Tl         0.846       0.006   203 Tl : +1; 205 Tl : −2; 207 Tl : +1   AME2020
+     AME2020             82    Pb    208 Pb         0.713       0.003   204 Pb : +1; 206 Pb : −2; 208 Pb : +1   AME2020
+     AME2020             83    Bi    209 Bi         0.785       0.007   205 Bi : +1; 207 Bi : −2; 209 Bi : +1   AME2020
+     AME2020             84    Po    210 Po         0.797       0.005   206 Po : +1; 208 Po : −2; 210 Po : +1   AME2020
+     AME2020             85    At    211 At         0.893       0.016   207 At : +1; 209 At : −2; 211 At : +1   AME2020
+     AME2020             86    Rn    212 Rn         0.895       0.014   208 Rn : +1; 210 Rn : −2; 212 Rn : +1   AME2020
+     AME2020             87    Fr    213 Fr         0.944       0.027   209 Fr : +1; 211 Fr : −2; 213 Fr : +1   AME2020
+     AME2020             88    Ra    214 Ra         0.933       0.023   210 Ra : +1; 212 Ra : −2; 214 Ra : +1   AME2020
+     AME2020             89    Ac    215 Ac         0.892       0.060   211 Ac : +1; 213 Ac : −2; 215 Ac : +1   AME2020
+     AME2020             90    Th    216 Th         1.020       0.026   212 Th : +1; 214 Th : −2; 216 Th : +1   AME2020
+     AME2020             91    Pa    217 Pa         1.100       0.175   213 Pa : +1; 215 Pa : −2; 217 Pa : +1   AME2020
+
+       The 218 U ∆2n (N = 124) value is not plotted because the N = 122 component is missing.
+       Filled-star ∆2n (Z, N = 124) values for Pt and Au do not require N = 128 masses.
+       The symbol # denotes a value that contains at least one extrapolated AME input.
+     Supplementary Table 10: Two-neutron shell-gap used in Fig. 3 (a). Values of ∆2n (Z, 126) =
+     S2n (Z, 126) − S2n (Z, 128). The column “Mass combination” lists the mass-excess coefficients
+     entering the finite difference, ∆2n (Z, 126) = M E(Z, 124) − 2M E(Z, 126) + M E(Z, 128). Rows
+     with missing mass components are not plotted.
+
+     Variant             Z Element Nuclide Value      Unc. Mass combination                           Source category
+
+     AME2020#            77    Ir    203 Ir   3.300   0.964   201 Ir : +1; 203 Ir : −2; 205 Ir : +1   AME2020#
+     NewExp+AME2026#     77    Ir    203 Ir   3.483   0.943   201 Ir : +1; 203 Ir : −2; 205 Ir : +1   NewExp+AME2026#
+     AME2020#            78    Pt    204 Pt   3.308   0.501   202 Pt : +1; 204 Pt : −2; 206 Pt : +1   AME2020#
+     NewExp+AME2026#     78    Pt    204 Pt   3.804   0.302   202 Pt : +1; 204 Pt : −2; 206 Pt : +1   NewExp+AME2026#
+     AME2020#            79    Au    205 Au   3.357   0.500   203 Au : +1; 205 Au : −2; 207 Au : +1   AME2020#
+     NewExp+AME2026#     79    Au    205 Au   4.075   0.301   203 Au : +1; 205 Au : −2; 207 Au : +1   NewExp+AME2026#
+     AME2020             80    Hg    206 Hg   3.936   0.051   204 Hg : +1; 206 Hg : −2; 208 Hg : +1   AME2020
+     AME2020             81    Tl    207 Tl   4.603   0.013   205 Tl : +1; 207 Tl : −2; 209 Tl : +1   AME2020
+33   AME2020             82    Pb    208 Pb   4.983   0.003   206 Pb : +1; 208 Pb : −2; 210 Pb : +1   AME2020
+     AME2020             83    Bi    209 Bi   4.604   0.007   207 Bi : +1; 209 Bi : −2; 211 Bi : +1   AME2020
+     AME2020             84    Po    210 Po   4.068   0.003   208 Po : +1; 210 Po : −2; 212 Po : +1   AME2020
+     AME2020             85    At    211 At   3.831   0.009   209 At : +1; 211 At : −2; 213 At : +1   AME2020
+     AME2020             86    Rn    212 Rn   3.394   0.012   210 Rn : +1; 212 Rn : −2; 214 Rn : +1   AME2020
+     AME2020             87    Fr    213 Fr   3.286   0.017   211 Fr : +1; 213 Fr : −2; 215 Fr : +1   AME2020
+     AME2020             88    Ra    214 Ra   2.907   0.017   212 Ra : +1; 214 Ra : −2; 216 Ra : +1   AME2020
+     AME2020             89    Ac    215 Ac   2.782   0.030   213 Ac : +1; 215 Ac : −2; 217 Ac : +1   AME2020
+     AME2020             90    Th    216 Th   2.465   0.027   214 Th : +1; 216 Th : −2; 218 Th : +1   AME2020
+     AME2020             91    Pa    217 Pa   2.278   0.111   215 Pa : +1; 217 Pa : −2; 219 Pa : +1   AME2020
+     AME2020#            92    U     218 U    2.290   0.108   216 U : +1; 218 U : −2; 220 U : +1      AME2020#
+
+       The 202 Os ∆2n (N = 126) value is not plotted because 204 Os is not available in the adopted surface.
+       For Pt and Au, the open-star ∆2n (Z, N = 126) values contain extrapolated N = 128 neighbours, 206 Pt and
+       207
+           Au, respectively.
+       The symbol # denotes a value that contains at least one extrapolated AME input.
+     Supplementary Table 11: One-neutron shell gap used in Fig. 3 (b,c). Values of ∆1n (Z, N ) = Sn (Z, N ) −
+     Sn (Z, N + 1) for Pt and Au. The mass combination column lists the neutral-atom mass-excess coefficients entering
+     the finite difference.
+
+     Variant              Element Z     N     Nuclide Value (MeV) Unc. (MeV) Mass combination                          Source
+
+     AME2020              Pt       78   120   198 Pt        2.000      0.005   197 Pt : +1; 198 Pt : −2; 199 Pt : +1   AME2020
+     AME2020              Pt       78   122   200 Pt        2.069      0.064   199 Pt : +1; 200 Pt : −2; 201 Pt : +1   AME2020
+     AME2020#             Pt       78   124   202 Pt        2.134      0.212   201 Pt : +1; 202 Pt : −2; 203 Pt : +1   AME2020#
+     NewExp               Pt       78   124   202 Pt        1.902      0.072   201 Pt : +1; 202 Pt : −2; 203 Pt : +1   NewExp+AME2020
+     AME2020#             Pt       78   126   204 Pt        2.910      0.539   203 Pt : +1; 204 Pt : −2; 205 Pt : +1   AME2020#
+     NewExp+AME2020#      Pt       78   126   204 Pt        3.484      0.301   203 Pt : +1; 204 Pt : −2; 205 Pt : +1   NewExp+AME2020#
+     AME2020#             Pt       78   128   206 Pt        1.520      0.781   205 Pt : +1; 206 Pt : −2; 207 Pt : +1   AME2020#
+     AME2026#             Pt       78   128   206 Pt        2.140      0.781   205 Pt : +1; 206 Pt : −2; 207 Pt : +1   AME2026#+AME2020#
+34
+     AME2020              Au       79   120   199 Au        1.367      0.027   198 Au : +1; 199 Au : −2; 200 Au : +1   AME2020
+     AME2020              Au       79   122   201 Au        1.208      0.036   200 Au : +1; 201 Au : −2; 202 Au : +1   AME2020
+     AME2020#             Au       79   124   203 Au        1.544      0.201   202 Au : +1; 203 Au : −2; 204 Au : +1   AME2020#
+     NewExp               Au       79   124   203 Au        1.316      0.026   202 Au : +1; 203 Au : −2; 204 Au : +1   NewExp+AME2020
+     AME2020#             Au       79   126   205 Au        2.560      0.539   204 Au : +1; 205 Au : −2; 206 Au : +1   AME2020#
+     NewExp               Au       79   126   205 Au        3.128      0.024   204 Au : +1; 205 Au : −2; 206 Au : +1   NewExp
+     AME2020#             Au       79   128   207 Au        1.180      0.735   206 Au : +1; 207 Au : −2; 208 Au : +1   AME2020#
+     NewExp+AME2026#      Au       79   128   207 Au        1.468      0.671   206 Au : +1; 207 Au : −2; 208 Au : +1   NewExp+AME2026#
+     AME2020#             Au       79   130   209 Au        1.230      0.943   208 Au : +1; 209 Au : −2; 210 Au : +1   AME2020#
+
+       The 208 Pt ∆1n point is not plotted because the N = 131 component is missing.
+       For Au at N = 126, the updated ∆1n value is determined entirely from the three consecutive masses 204 Au, 205 Au, and 206 Au
+       measured in this work. This point is therefore plotted as a filled red star in Fig. 3 (c).
+       The Pt N = 126 updated ∆1n value contains the extrapolated 205 Pt mass and is therefore plotted as an open red star in Fig. 3 (b).
+     Supplementary Table 14: Average proton–neutron interaction strengths
+     used in Fig. 4. The table lists the updated δVpn values obtained from the mass
+     surface used in this work. All δVpn values and uncertainties are given in keV. The
+     labels ee and oe denote the corresponding even–even and odd-Z, even-N mass
+     filters defined in Methods.
+
+      Z    Element    N    Nuclide   Filter   δVpn (keV)   σ (keV)   Mass inputs entering the updated value
+
+     78       Pt     120   198 Pt     ee        354.4         10.0   AME2020
+     79       Au     120   199 Au     oe        347.3          1.1   AME2020
+     79       Au     122   201 Au     oe        305.9         10.2   AME2020
+     79       Au     124   203 Au     oe        324.9         16.3   AME2020
+     79       Au     126   205 Au     oe        279.8         14.5   AME2020 + 204 Pt, 205 Au from this work
+     80       Hg     120   200 Hg     ee        322.4          0.6   AME2020
+     80       Hg     122   202 Hg     ee        286.7          5.1   AME2020
+     80       Hg     124   204 Hg     ee        313.0          8.1   AME2020
+     80       Hg     126   206 Hg     ee        231.2          8.5   AME2020 + 204 Pt from this work
+35   81       Tl     120   201 Tl     oe        286.2         15.7   AME2020
+     81       Tl     122   203 Tl     oe        369.2          7.1   AME2020
+     81       Tl     124   205 Tl     oe        357.3          1.0   AME2020
+     81       Tl     126   207 Tl     oe        479.0         10.6   AME2020
+     82       Pb     120   202 Pb     ee        285.2          2.7   AME2020
+     82       Pb     122   204 Pb     ee        331.8          1.0   AME2020
+     82       Pb     124   206 Pb     ee        332.7          0.5   AME2020
+     82       Pb     126   208 Pb     ee        426.9          5.1   AME2020
+
+          The updated 205 Au value uses the new 205 Au and 204 Pt masses. The updated 206 Hg value
+          uses the new 204 Pt mass.
+          Values for Os are not listed because the corresponding ee filters require neighbouring Z = 74
+          masses that are not available in the adopted mass surface.
+          Uncertainties were obtained by Gaussian propagation of the input mass uncertainties. Corre-
+          lations between masses are not included unless explicitly stated in the calibration covariance.
+          AME2020 denotes the evaluated atomic-mass surface used for the remaining input masses.
+          Where AME2020 extrapolated values enter a derived observable in other tables, they are
+          indicated by the standard # notation.
+

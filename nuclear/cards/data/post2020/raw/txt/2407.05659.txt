@@ -1,0 +1,1508 @@
+                                            Isochronous mass spectrometry at the RIKEN Rare-RI Ring
+                                                                                                   facility
+
+                                            D. Nagae,1, 2, 3, ∗ S. Omika,4, 1 Y. Abe,1 Y. Yamaguchi,1 F. Suzaki,1, 5 K. Wakayama,4
+                                              N. Tadano,4 R. Igosawa,4 K. Inomata,4 H. Arakawa,4 K. Nishimuro,4 T. Fujii,4
+                                             T. Mitsui,4 T. Yamaguchi,4, 6 T. Suzuki,4 S. Suzuki,7 T. Moriguchi,7 M. Amano,7
+                                          D. Kamioka,7 A. Ozawa,7 S. Naimi,1 Z. Ge,1, 4 Y. Yanagisawa,1 H. Baba,1 S. Michimasa,8
+
+
+
+
+arXiv:2407.05659v1 [nucl-ex] 8 Jul 2024
+                                             S. Ota,8 G. Lorusso,9 Yu.A. Litvinov,10 M. Wakasugi,1 T. Uesaka,1 and Y. Yano1
+                                                                     1
+                                                                         RIKEN Nishina Center, RIKEN, 2-1 Hirosawa,
+                                                                                   Wako-shi, Saitama 351-0198, Japan
+                                                                             2
+                                                                                 Research Center for SuperHeavy Elements,
+                                                                             Kyushu University, 744 Motooka, Nishi-ku,
+                                                                                  Fukuoka-shi, Fukuoka 819-0395, Japan
+                                                                                   3
+                                                                                       Laboratory for Zero-Carbon Energy,
+                                                                     Tokyo Institute of Technology, 2-12-1 Ookayama,
+                                                                                    Meguro-ku, Tokyo 152-8550, Japan
+                                                      4
+                                                          Department of Physics, Saitama University, Shimo-Okubo 255,
+                                                                     Sakura-ku Saitama-shi, Saitama, 338-8570 Japan
+                                                                                   5
+                                                                                       Advanced Science Research Center,
+                                                                         Japan Atomic Energy Agency, 2-4 Shirakata,
+                                                                     Tokai-mura, Naka-gun, Ibaraki 319-1195, Japan
+                                                                 6
+                                                                     Tomonaga Center for the History of the Universe,
+                                                                                  University of Tsukuba, 1-1-1 Tennodai,
+                                                                                  Tsukuba-shi, Ibaraki, 305-8571, Japan
+                                                                          7
+                                                                              Institute of Physics, University of Tsukuba,
+                                                                1-1-1 Tennodai, Tsukuba-shi, Ibaraki 305-8571, Japan
+                                                                8
+                                                                    Center for Nuclear Study, The University of Tokyo,
+                                                                      2-1 Hirosawa, Wako, Saitama 351-0198, Japan
+                                                                         9
+                                                                             Department of Physics, University of Surrey,
+                                                                         Guildford, Surrey GU2 7XH, United Kingdom
+                                                           10
+                                                                GSI Helmholtzzentrum für Schwerionenforschung GmbH,
+
+                                                                                                      1
+Planckstraße 1, 64291 Darmstadt, Germany
+           (Dated: July 9, 2024)
+
+
+
+
+                   2
+                                             Abstract
+     A dedicated isochronous storage ring, named the Rare-RI Ring, was constructed at the RI Beam
+Factory of RIKEN, aiming at precision mass measurements of nuclei located in uncharted territories
+of the nuclear chart. The Rare-RI Ring employs the isochronous mass spectrometry technique with
+the goal to achieve a relative mass precision of 10−6 within a measurement time of less than 1 ms.
+The performance of the facility was demonstrated through mass measurements of neutron-rich
+nuclei with well-known masses. Velocity or magnetic rigidity is measured for every particle prior to
+its injection into the ring, wherein its revolution time is accurately determined. The latter quantity
+is used to determine the mass of the particle, while the former one is needed for non-isochronicity
+corrections. Mass precisions on the order of 10−5 were achieved in the first commissioning, which
+demonstrates that Rare-RI Ring is a powerful tool for mass spectrometry of short-lived nuclei.
+
+
+
+
+I.     INTRODUCTION
+
+
+      Mass is a fundamental quantity of an atomic nucleus which directly reflects its binding
+energy. Systematic studies of nuclear masses reveal information regarding the evolution
+of nuclear structure such as shell closures, changes of shapes, nucleon-nucleon correlations,
+weak and electromagnetic interactions, the equation of state for nuclear matter, and bor-
+ders of nuclear existence [1]. Nuclear masses are particularly important for modeling the
+processes of synthesis of chemical elements in stellar environments [2]. Data on nuclear
+masses are nearly complete for most of the nucleosynthesis processes with the exception of
+the rapid neutron capture process (r process) [3]. The r process occurs in violent stellar
+events characterized by a high neutron density. Presently favored are binary neutron star
+mergers, which is supported by the identification of strontium in the lightcurve analysis [4]
+of so far the only observed kilonova AT2017gfo [5, 6], which is related to the gravitational
+wave detection GW170817 [7]. Numerous rapid captures of free neutrons drive matter to-
+wards the neutron drip line. Therefore, the nuclei involved in the r process are extremely
+neutron rich and as a rule short lived. The neutron capture and photodisintegration reaction
+rates critically depend on the neutron separation energy, which is the difference of masses
+of the corresponding parent and daughter nuclei and a free neutron. Sensitivity studies of
+∗
+     nagae.d.aa@m.titech.ac.jp
+
+
+                                                 3
+r-process simulations for uncertainties of nuclear masses [8–10] indicate that masses need to
+be known with accuracy of better than 100 keV/c2 .
+   Various approaches developed for precision mass measurements of exotic nuclei [1] include
+Penning traps [11–15], multi-reflection time-of-flight mass spectrographs [16–19], and heavy-
+ion storage rings [20–23]. Altogether, a vast amount of mass data was provided for both
+neutron-rich and neutron-deficient nuclei [1]. In some cases uncertainties of the mass values
+can reach sub-keV level. However, precise mass measurements of exotic nuclei relevant for
+the r process remain challenging due to their short lifetimes and vanishingly small production
+rates. Only a few successful measurements have been reported so far; see, e.g., [24–29].
+   The RIKEN RI Beam Factory (RIBF) is an accelerator complex consisting of several
+linacs and cyclotrons [30]. The RIBF is currently the most powerful radioactive isotope
+(RI) beam production facility, giving access to many neutron-rich nuclei in the vicinity of
+the r process. To profit from this RIBF capability, a special cyclotron-like storage ring,
+named the Rare-RI Ring, was constructed at RIBF [31]. The Rare-RI Ring is designed
+to conduct mass measurements by utilizing isochronous mass spectrometry. The envisioned
+relative mass precision is δm/m ≈ 10−6 . Since the measurement time is approximately 1 ms,
+the technique is quick enough to cover basically all relevant nuclear species.
+   Driving accelerators at other existing heavy-ion storage rings—ESR at GSI [32], and CSRe
+at IMP [33]—are heavy-ion synchrotrons. Synchrotrons and storage rings are synchronized
+and operate with bunched beams ejected and/or injected within one revolution in both
+machines [34]. Thus, the entire beam is ejected within several hundred nanoseconds. Neither
+particle identification nor velocity determination are feasible in the beam-line and have thus
+to be done inside the ring, which is often challenging [35–41].
+   In contrast, the Rare-RI Ring is coupled to a cyclotron. The quasicontinuous beam struc-
+ture makes possible, by utilizing commonly used timing, tracking and ionization detectors,
+the particle identification as well as velocity measurement of every ion prior to its injection
+into the ring. However, the very short injection time effectively picks out only a single ion
+from the beam. Since various particles are produced in nuclear reactions at random times,
+the injection must be synchronized only with an ion of interest, which requires its prior iden-
+tification. All of these were realized in a special individual-ion injection method, initially
+proposed in Ref. [42].
+   In the present study, we report the first commissioning mass measurements using nuclei
+
+                                             4
+with well-known masses as well as the developed analysis methods. The first mass measure-
+ments at the storage ring in RIKEN were reported by us in Ref. [43]. That measurement
+became possible after a thorough characterization and development of the corresponding
+instrumentation. In the preset work we report the details of the employed experimental
+technique and the initial commissioning results.
+
+
+II.     PRINCIPLE OF MASS MEASUREMENTS
+
+
+      In the isochronous mass spectrometry, an isochronous condition (isochronism) of the
+storage-ring optics is tuned using a reference nucleus whose rest mass m0 is well known.
+As a result, the revolution times of the reference particles T0 with the mass-to-charge ratio
+m0 /q0 are constant, and are independent of their momenta. They are given by
+
+                                                   m0 1
+                                        T0 = 2π          ,                                   (1)
+                                                   q0 B0
+
+where B0 is the magnetic flux density. For a nucleus of interest with a mass-to-charge
+ratio m1 /q1 = m0 /q0 ± ∆(m/q), the isochronism is not fulfilled [44]. The corresponding
+revolution times T1 depend on particle momenta and the distribution of T1 rapidly becomes
+wider with increasing ∆(m/q). It is assumed that ions with the same magnetic rigidities Bρ
+have identical mean orbit lengths in the ring. If one of these ions is a reference, the following
+equations are satisfied:
+                                          m0           m1
+                                  Bρ =       β0 γ0 c =    β1 γ1 c,                           (2)
+                                          q0           q1
+                                           β0 T0 = β1 T1 ,                                   (3)
+
+where β0,1 and γ0,1 are the velocity in units of light speed c and the relativistic Lorentz
+factor, respectively. The subscripts 0 and 1 label the reference nucleus and the nucleus of
+interest, respectively. The mass-to-charge ratio m1 /q1 can be derived from Eqs. (2) and (3)
+as follows:
+                                m1   m0 T1 γ0
+                                   =
+                                q1   q0 T0 γ1
+                                           v
+                                     m0 T1 u              1 − β12
+                                   =       u
+                                                          n  o2                            (4)
+                                     q0 T0
+                                           t
+                                                            T1
+                                                       1−   T0
+                                                                  β1
+                                        m0 T1′
+                                    =          ,
+                                        q0 T0
+
+                                                   5
+where T1′ denotes T1 corrected by β1 . This correction is indispensable and directly affects
+the attainable mass precision. The relative differential of m1 /q1 is given as:
+
+                         δ(m1 /q1 )    δ(m0 /q0 )       δ(T1 /T0 )     δβ1
+                                    =             + γ02            +k      ,
+                          m1 /q1         m0 /q0          T1 /T0         β1
+                                              2                                             (5)
+                                     β12        T1            β12
+                           k=−             +                             .
+                                   1 − β12      T0    1 − (T1 /T0 )2 β12
+
+The mass of the nucleus of interest is determined with a precision of 10−6 when T0,1 and β1
+are known to a precision of 10−6 and 10−4 , respectively. The coefficient k is on the order of
+10−2 for ∆(m/q)/(m0 /q0 ) of 10−2 .
+   m1 /q1 can as well be obtained by using the revolution time T1 corrected by Bρ:
+
+                                m1   m0 T1 γ0
+                                   =
+                                q1   q0 T0 γ1
+                                           v
+                                           u                     2
+                                   =       u1 + 1− (T0 /T
+                                     m0 T1 u                  1)
+                                     q0 T0 t      (m0 /q0 )
+                                                               2                              (6)
+                                                    Bρ
+                                                            c
+                                        m0 T1′′
+                                    =           .
+                                        q0 T0
+
+T1′′ is the magnetic-rigidity correction to T1 . In this case, the relative differential of m1 /q1
+is given as:
+                        δ(m1 /q1 )    δ(m0 /q0 )    δ(T1 /T0 )    δBρ
+                                   =κ            +λ            +µ     .                       (7)
+                         m1 /q1        m0 /q0        T1 /T0       Bρ
+
+Here, κ, λ, and µ are given as follows:
+
+                                           {(m0 /q0 ) c}2
+                          κ=                                       ,
+                             {(m0 /q0 ) c}2 + (Bρ)2 1 − (T0 /T1 )2
+                                                      
+
+                                     {(m0 /q0 ) c}2 + (Bρ)2
+                          λ=                                       ,                          (8)
+                             {(m0 /q0 ) c}2 + (Bρ)2 1 − (T0 /T1 )2
+                                                    
+
+                                     (Bρ)2 1 − (T0 /T1 )2
+                                            
+                          µ=                                       .
+                             {(m0 /q0 ) c}2 + (Bρ)2 1 − (T0 /T1 )2
+                                                    
+
+
+The coefficients κ, λ, and µ are on the order of 1, 1, and 10−2, respectively. Thus, the
+mass of the nucleus of interest is determined with a precision of 10−6 when T0,1 , and Bρ
+are determined to a precision of 10−6 and 10−4 , respectively. In the Rare-RI Ring, m1 /q1 is
+determined by measuring the revolution times T0 and T1 corrected by β1 or Bρ.
+
+                                                    6
+238
+      U beam      F0
+                  Be target         F3
+                                    Plastic scintillator                F6
+                                    PPAC                                PPAC
+                                    Ionization chamber
+                                    PPAC
+
+
+
+
+       F1                                            BigRIPS
+       Achromatic degrader    F2
+                              Plastic scintillator
+                              Energy degrader
+
+
+                                                                                      Trigger signal
+                                                                   High-Resolution
+                                                                                                                  ELC
+                                                                   Beamline           Kicker
+                                                                                      magnet
+                                                                        S0
+                                                                        E-MCP(C)
+                                                                                                       Rare-RI
+                                                                                        ILC1           Ring
+                10 m
+                                                                             SHARAQ
+                                                                                                                 ILC2
+                                                                                       Injection beam line
+
+
+FIG. 1. Layout of the beamlines and the Rare-RI Ring at RIBF. The Rare-RI Ring is located
+downstream of the SHARAQ spectrometer. The red arrow indicates the path of the trigger signals
+utilizing the high-speed coaxial tube. Detectors placed in the long-injection beamline are indicated.
+The E-MCP(C) [48] is a time-of-flight detector equipped with a carbon foil.
+
+
+III.        THE RARE-RI RING FACILITY
+
+
+       A schematic layout of the Rare-RI Ring and the detector configuration used in the dis-
+cussed experiment are shown in Figs. 1 and 2. The Rare-RI Ring is placed downstream of a
+long-injection beamline starting from the production target at F0 and consisting of the high-
+acceptance multi-stage fragment separator BigRIPS [45], the high-resolution beamline [46],
+the SHARAQ spectrometer [46, 47], and the injection beam line of the Rare-RI Ring it-
+self. The long-injection beamline is mandatory to achieve the individual-ion injection [42]
+simultaneously with its precise β measurement at 10−4 resolution.
+       The Rare-RI Ring consists of six sectors, each of which has four dipole magnets. To
+achieve the isochronous ion optical setting, two dipole magnets on both ends of each sector
+are equipped with ten independent single-turn trim coils. Isochronism on the order of 10−6
+can be achieved by adjusting the currents in the trim coils.
+
+                                                               7
+   Because the Rare-RI Ring is coupled to a cyclotron, the injection of a quasicontinuous
+beam from a cyclotron into the ring is not compatible. A particle-by-particle injection
+method into the ring, the so-called individual-ion injection method [42], was established.
+For its realization, a fast response kicker system [49] was developed. The trigger signal for
+the kicker system is generated by an ion of interest in the plastic scintillator at the focal
+plane F3; see Fig. 1. To excite the kicker magnets before the arrival of the ion, the signal is
+transferred to the kicker system using a high-speed coaxial tube [50]. The achieved signal
+propagation speed was 98.6% of the speed of light. Then, a thyratron switch promptly
+excites the kicker magnets. We adopted traveling-wave-type kicker magnets to generate a
+high magnetic field amplitude with a short rise time.
+
+   The momentum acceptance of the Rare-RI Ring is designed to be ±0.5%. The transverse
+acceptances are 150π and 30π mm mrad in the horizontal and vertical planes, respectively.
+The residual gas pressure in the Rare-RI Ring ranges from 2.5 × 10−6 to 4.0 × 10−5 Pa
+achieved without baking. Although the pressure is not at ultrahigh vacuum level, it is
+sufficient to store particles for approximately 2000 turns.
+
+
+
+
+IV.   FIRST DEMONSTRATION OF MASS MEASUREMENT
+
+
+   The first mass measurement of exotic nuclei was performed on five fully stripped nuclei,
+namely 79 As, 78 Ge, 77 Ga, 76 Zn, and 75 Cu, all of which have well-known masses tabulated in
+the Atomic Mass Evaluation, AME2020 [53]. 78 Ge was chosen to be the reference particle
+for tuning the beam transport and isochronous ion optics of the ring. The masses, revolution
+times, and time-of-flights (TOFs) between F3 and S0 of 79 As, 78 Ge, 77 Ga, and 76 Zn were
+used to fix the parameters for the velocity β and magnetic rigidity Bρ determination, which
+is further detailed below. Subsequently, the mass of 75 Cu was obtained relative to the mass
+and revolution time of 78 Ge.
+
+   The procedure for determining the mass at the Rare-RI Ring is divided into the following
+five steps: (1) production of RIs; (2) injection of RIs into the ring; (3) circulation confir-
+mation of RIs in the ring; (4) fine-tuning of the isochronous optical setting; (5) storage for
+several thousands of turns and extraction of RIs. The timing signals at the injection and
+extraction provide the total TOF.
+
+                                             8
+                                                                      R-MD3                    ELC
+                                                                        Plastic scintillator   Plastic scintillator
+                                                                                               Ionization chamber
+                                                                                               NaI(Tl)
+
+
+
+           Kicker magnets
+                                             Resonant Schottky pick-up
+                                                                                                          Extraction
+                                                               R-MD2                                      septa
+                                                                Plastic scintillator
+
+                                            Dipole magnets
+
+                                            Dipole magnets
+                                            with trim coils
+
+                  MCPC
+                   E-MCP(C)
+                                                       R-MD5
+                                                       d-ray detector                               R-MD1
+                                                                                                     Plastic scintillator
+
+                     R-MD4
+                     Plastic scintillator
+
+
+
+                                                                      Injection septa
+                                                       ILC2
+                                                       Plastic scintillator
+            ILC1                                       PPAC
+             PPAC
+             Plastic scintillator
+
+
+
+FIG. 2. Structure of the Rare-RI Ring with the detector setup. Plastic scintillators placed at R-
+MD1, R-MD2, and R-MD3 were used to determine the trajectories of the injected ions. A plastic
+scintillator at R-MD4 was used to verify synchronization of the kicker timing with the particle
+arrival and the kicking angle. The E-MCP(C) [48] and δ-ray detector [51] were utilized to confirm
+the storage of particles. A resonant Schottky pickup [52] was installed for precise tuning of the
+isochronous optics by using long-lived species. For particle identification, an ionization chamber
+and a NaI(Tl) counter were set up at the ring ejection channel ELC to measure the energy loss
+and total energy, respectively.
+
+
+
+   A.   RIs production and events selection
+
+
+   Exotic nuclei near 78 Ge were produced via in-flight fission of 238 U beams impinging at an
+energy of 345 MeV/nucleon on a 10-mm-thick 9 Be target. Fission fragments have a large
+momentum spread of several percent and only a small fraction of them could be transported
+and injected into the ring. By considering an additional momentum-broadening effect in
+
+                                                        9
+degraders and detectors mounted in BigRIPS, a momentum slit at the dispersive focal plane
+F1 of the BigRIPS was set to ±2 mm, corresponding to ±0.09% in momentum.
+   Standard particle separation was achieved by a combined analysis of the magnetic rigidity
+and energy loss in the degraders. In this experiment, the magnetic rigidity of the BigRIPS
+was adjusted to enhance the purity of 78 Ge, which was approximately 40% at F3. A wedge-
+shaped achromatic degrader made of 5-mm-thick aluminum was inserted at F1. A slit
+with a ±2 mm opening at the achromatic focal plane F2 was used to remove undesired
+contaminants. An additional energy degrader made of 5.6-mm-thick aluminum placed at F2
+was used for fine tuning the energy of the fragments. The beam energy of 78 Ge at F3 was
+approximately 175 MeV/nucleon.
+   The energy deposit ∆E in the ionization chamber at F3 and the TOF between F2 and F3
+were measured for particle identification. A typical particle-identification plot is presented
+in Fig. 3. All the nuclei which generate the trigger signal are indicated by the green dots.
+To select the valid events, a Gaussian fitting was applied to the ∆E and TOF spectra. In
+this analysis, the selection gates of ±2.6 standard deviations were applied for both the ∆E
+and TOF spectra, as indicated by the blue symbols in Fig. 3.
+
+
+
+   B.   Injection of RIs into the ring
+
+
+   The fission fragments identified at F3 were transported to the ring via the long-injection
+beamline. Several detectors were placed along it for beam diagnostics. The momenta of the
+nuclei of interest were measured at the dispersive focal plane F6 of the BigRIPS by using a
+position-sensitive parallel-plate avalanche counter (PPAC) [54]. The momentum dispersion
+at F6 (DF6 ) was measured in this experiment to be 72.5(6) mm/%.
+   Afterwards, the fission fragments passed through the septum magnets and arrived at the
+kicker magnets. After the accomplishment of the beam tuning, the detectors placed in the
+long-injection beamline were removed, except for those placed at F2, F3, F6, and S0. The
+fission fragments were then individually injected into the ring utilizing the fast-response
+kicker system [49]. The flight time of the ions from F3 to the kicker was approximately
+1 µs. The magnetic field of the kicker reached a flat top 950 ns after the trigger signal was
+generated at F3. This includes the time delays needed for the signal propagation from F3
+to the kicker, internal kicker electronic processing, and the response of the magnet itself. To
+
+                                             10
+                            4800
+
+                                                  79
+                            4600                       As
+                                                            78
+                                                                 Ge
+                            4400
+                                                                      77
+                                                                           Ga
+                            4200                                                 76
+                                                                                      Zn
+
+
+           DE (arb. unit)
+                                                                                            75
+                            4000
+                                                                                                 Cu
+                                    Z = 32
+                            3800
+                                        Z = 31
+                                                                                                  N = 47
+                            3600                  Z = 30
+
+                                                             Z = 29                              N = 46
+                            3400
+                                                                                           N = 45
+                            3200
+                                   49        50                  51         52              53            54
+                                                                  Time (ns)
+
+FIG. 3. Particle identification plot. The vertical and horizontal axes represent the energy deposit
+in the ionization chamber and the TOF between F2 and F3, respectively. The green, blue, and
+red dots indicate all ions causing valid trigger events, namely the particles identified and selected
+at F3, and the ions injected, stored, extracted from the ring and selected at ELC, respectively.
+
+
+synchronize the particle arrival and the excitation of the magnetic field, an additional 50 ns
+delay was implemented. A typical waveform of the kicker magnetic field and a histogram of
+arrival times of the ions of interest at R-MD4 are shown in Fig. 4. As a result, the entire
+range of the ions of interest could be injected in a single optimized timing setting.
+
+
+   C.   Confirmation of circulation of RIs
+
+
+   Since only a single ion is injected at a time, standard beam diagnostics is insufficiently
+sensitive. The first challenge is to control whether an injected particle is revolving in the
+ring. The circulation of the stored particles was confirmed using an in-ring TOF detector,
+
+                                                                 11
+                                      400                                                                       100
+
+                                      350
+
+
+
+
+             Magnetic field (Gauss)
+                                      300                                                                        80
+
+
+
+
+                                                                                                                       Counts / 0.1 ns
+                                      250                        78
+                                                                      Ge
+                                                                               77
+                                                                                    Ga                           60
+                                      200
+
+                                      150
+                                                                                                                 40
+                                      100
+                                                                                76
+                                       50                                            Zn
+                                                                                                                 20
+                                        0                       79                  75
+                                                                     As                  Cu
+                                      -50                                                                          0
+                                        200.0   300.0   400.0   500.0               600.0     700.0   800.0   900.0
+
+                                                                     Time (ns)
+
+
+FIG. 4. Waveform of the kicker magnetic field and a histogram of the arrival times of particles
+of interest. Only the successfully injected particles are considered. The zero of the time scale
+corresponds to the time when the trigger signal arrived at the kicker, that is the time at F3 with a
+constant offset of about 1 µs. The left and right vertical axes are the magnetic field and counting
+rates per 0.1 ns, respectively.
+
+
+
+
+termed E-MCP, equipped with a carbon foil [E-MCP(C)] [48] placed at MCPC; see Fig. 2.
+The obtained time spectra of 78 Ge, 77 Ga, and 76 Zn are shown in Fig. 5. The observed
+periodic time signals indicate that particle circulation was successfully achieved. Stored
+78
+     Ge ions circulated for about 60 turns.
+
+
+      The corresponding revolution times were obtained through the analysis described in detail
+in Ref. [48]. The results are presented in Table I. The amounts of 79 As and 75 Cu were
+insufficient for deducing their revolution times directly. Nevertheless, the revolution times
+for 79 As and 75 Cu can be deduced using Eq. (3) and 78 Ge as reference. In this analysis,
+the β values of 79 As, 75 Cu, and 78 Ge can be calculated by taking the magnetic rigidity
+of Bρ = 4.8513 Tm as measured by an NMR probe located in the ring. The calculated
+revolution times for 79 As and 75 Cu are also presented in Table I. After the circulation of
+the ions in the ring was confirmed, the destructive E-MCP(C) was removed from the ring
+aperture.
+
+                                                                          12
+                           10000                                                78
+                                                                                     Ge
+
+
+           Counts / 1 ns
+                            1000
+
+
+                             100
+
+
+                              10
+
+
+                               1
+
+                           10000                                                77
+                                                                                     Ga
+
+
+           Counts / 1 ns
+                            1000
+
+
+                             100
+
+
+                              10
+
+
+                               1
+
+                           10000                                                76
+                                                                                     Zn
+
+
+           Counts / 1 ns
+                            1000
+
+
+                             100
+
+
+                              10
+
+
+                               1
+                                   0   2   4   6   8        10   12   14   16   18    20
+
+                                                       Time ( m s)
+
+FIG. 5. Time signals of 78 Ge, 77 Ga, and 76 Zn taken from Ref. [48]. Noise at 0–1 µs is due to the
+kicker magnets.
+
+
+   D.   Fine-tuning of the isochronous ion optics
+
+
+   The quality of the isochronous ion optics is decisive for mass determination in isochronous
+mass spectrometry. The optics is extremely sensitive to the applied magnetic fields and their
+quality. The currents of the trim coils incorporated into the dipole magnets of the ring were
+tuned to obtain the required magnetic-field distribution. The magnetic field setting was
+optimized for the reference particle, 78 Ge, by monitoring the correlation between the TOF
+from S0 to ELC (TOFS0ELC ) and the particle momentum, which was measured at F6 prior to
+
+                                                       13
+     TABLE I. Measured and calculated revolution times of stored ions. See text for more details.
+                  RI Measured revolution time (ns) Calculated revolution time (ns)
+                 79 As                                           368.404
+                 78 Ge          373.121(2)
+                 77 Ga          378.192(3)
+                 76 Zn          383.615(5)
+                 75 Cu                                           389.448
+
+
+
+the injection into the ring. If isochronous ion optics is perfectly optimized for the reference
+particle 78 Ge, the TOFS0ELC (78 Ge) will be constant and independent of momentum. Thus,
+the quality of the isochronous ion optics is quantified by the momentum dependence on
+TOFS0ELC (78 Ge). In this experiment, second-order ion-optical tuning was adopted.
+      Green symbols in Fig. 6 demonstrate the momentum dependence of the TOFS0ELC of
+78
+     Ge reference particles. In this figure, the abscissa axis is the momentum (p) deviation
+from the momentum at a weighted average position at F6 (p0 ), dp/p0 = (p − p0 )/p0 . The
+momentum deviation was calculated using the position information of the events at F6 (PF6 ),
+the weighted average of PF6 (PF6avg ) described in Sec. V B, and the momentum dispersion at
+F6 (DF6 ) as dp/p0 = (PF6 − PF6avg )/DF6 . The E-MCP(C) at S0 and the plastic scintillator
+at ELC were used to measure TOFS0ELC . Owing to the second-order tuning of the magnetic
+fields, a small third-order dependence appeared in the correlation between TOFS0ELC (78 Ge)
+and the momentum. A precision of TOFS0ELC (78 Ge) was achieved to be 4.7 ppm (standard
+deviation) for a momentum spread of ±0.3%.
+
+
+
+      E.   Storage and extraction of RIs and TOF measurement
+
+
+      After a defined storage time, the particles were extracted from the ring using the same
+kicker magnets and the same magnetic field distribution as the one used for the injection.
+Two storage-time intervals were set, namely 700.6 µs to extract 79 As, 78 Ge, 77 Ga, and 75 Cu,
+and 700.4 µs for 76 Zn.
+      Total flight time TOFS0ELC spectra are shown in Fig. 6. In contrast to the TOFS0ELC of
+78
+     Ge, momentum dependences are clearly observed in TOFS0ELC for 79 As, 77 Ga, 76 Zn, and
+
+                                                14
+                         701600
+
+
+
+
+                         701500
+
+
+
+
+                         701400
+
+
+
+             Time (ns)
+                         701300
+
+
+
+
+                         701200
+
+
+
+
+                         701100
+                                  -0.5   -0.4   -0.3   -0.2   -0.1     0.0   0.1   0.2   0.3   0.4   0.5
+                                                                   dp / p0 (%)
+
+
+FIG. 6. Momentum dependence of the total flight time TOFS0ELC . The red, green, blue, black,
+and purple circles indicate 79 As, 78 Ge, 77 Ga, 76 Zn, and 75 Cu, respectively.
+
+
+75
+     Cu. The TOFS0ELC of approximately 0.7 ms was used instead of measuring revolution
+times in the ring turn by turn. The latter would be advantageous, but the corresponding
+detector needs to be non-destructive, which remains a challenge. The previously discussed
+E-MCP(C) counter introduces energy losses in the carbon foil, which limits the particle
+storage to only a few tens of turns, whereas about 2000 revolutions are needed to achieve
+the anticipated mass precision.
+
+      The number of turns for each particle was determined using the revolution time and the
+time interval between injection and extraction. The obtained turn numbers N are listed
+in Table II. In the mass determination, the listed turn numbers were incremented by 2 in
+consideration that the sum of the flight path lengths from S0 to the kicker and from the
+kicker to ELC is approximately twice the ring circumference.
+
+      A long-range time-to-digital converter (Acqiris TC842 [55]) was used to measure the total
+
+                                                              15
+TOFS0ELC defined by the start signal from the E-MCP(C) at S0 and the stop signal from
+the plastic scintillator at ELC. The signals from the E-MCP(C), plastic scintillator, and the
+trigger detector were processed through a constant fraction discrimination (Ortec935 [56])
+before being fed into the Acqiris TC842.
+
+
+TABLE II. Numbers of turns, N , of stored 79 As, 78 Ge, 77 Ga, 76 Zn, and 75 Cu. See text for more
+details.
+                                     RI Number of turns N
+                                    79 As          1902
+                                    78 Ge          1878
+                                    77 Ga          1853
+                                    76 Zn          1826
+                                    75 Cu          1799
+
+
+
+
+V.     MASS DETERMINATION
+
+
+     To determine m1 /q1 using Eqs. (4) and (6), the revolution times T0,1 and the velocity β1
+or magnetic rigidity Bρ need to be known. The revolution times T0,1 were calculated using
+the corresponding TOFS0ELC and N. Since T1 can be corrected by using either β1 or Bρ,
+there are two analytical methods for determining m1 /q1 .
+
+
+     A.    Extracted events selection
+
+
+     As described in Sec. IV A, the fission fragments were identified at F3 prior to injection.
+Furthermore, the fragments were also identified at ELC as successfully extracted events.
+The extracted events were defined as those that had proper TOF stop data from the plastic
+scintillator at ELC. In addition, events were selected from a particle identification at ELC
+using the total energy E and ∆E information obtained by the NaI(Tl) counter and ionization
+chamber, respectively, as shown in Fig 7. The selection gates of ±3.0 and ±1.5 standard
+deviations were applied to both the E and ∆E spectra, respectively. The selected valid
+extraction events obtained in a 3-hour-accumulation period are plotted and indicated by the
+
+                                              16
+                           2000
+
+
+
+
+                           1800
+
+
+
+
+           E (arb. unit)
+                           1600
+
+
+
+                                                                                  79
+                           1400                                                        As
+
+                                                                             78
+                                                                                  Ge
+                           1200                                    77
+                                                                        Ga
+                                                        76
+                                        75
+                                             Cu              Zn
+
+                           1000
+                                  700         800                 900        1000           1100
+
+                                                       DE (arb. unit)
+
+FIG. 7. Particle identification plot at ELC. The open and filled circles indicate the events selected
+at F3 and the events selected at ELC, respectively.
+
+
+red dots in Fig. 3. The number of selected extraction events is listed in Table III.
+
+
+
+
+   B.   Velocity determination
+
+
+   Absolute values of velocity β are crucial for correcting T1 via Eq. (4). Each β value was
+calculated employing TOF from F3 to S0, TOFF3S0 , as:
+
+
+                                                         LF3S0
+                                              β=                    ,                              (9)
+                                                    c (TOFF3S0 + O)
+
+
+where LF3S0 is the flight path length between F3 and S0, and O is the offset of the measured
+TOFF3S0 . To obtain LF3S0 and O, we assume that the velocities between F3 and S0, vF3S0 ,
+
+                                                       17
+TABLE III. Numbers of extracted events of 79 As, 78 Ge, 77 Ga, 76 Zn, and 75 Cu. See text for more
+details.
+                                      RI Number of events
+                                     79 As          7
+                                     78 Ge      218
+                                     77 Ga       94
+                                     76 Zn       45
+                                     75 Cu          9
+
+
+
+and between S0 and ELC, vS0ELC , are the same. Thus, the following equations hold:
+                                LF3S0        Lring
+                                           =       ,
+                           TOFF3S0 + O       T0,1
+                                                                                             (10)
+                                             LF3S0
+                                 TOFF3S0 =           T0,1 − O,
+                                             Lring
+where Lring = 60.335(2) m is the flight length in the ring, see Sec. V C. To obtain the precise
+velocities, we used momentum-corrected TOFF3S0−cor and T0,1−cor instead of TOFF3S0 and
+T0,1 in Eq. (10) using the following equations:
+
+                         TOFF3S0−cor = TOFF3S0 − a (PF6 − PF6avg ) ,
+                                                                                             (11)
+                               T0,1−cor = T0,1 − a′ (PF6 − PF6avg ) ,
+where a (a′ ) denotes the slope of the TOFF3S0 –position(momentum) (T0,1 –position) corre-
+lation. The slopes of the correlations were obtained by a fitting analysis using a first-order
+polynomial. An example of the correlation plot of T1 for 76 Zn is shown by the black filled
+circles in Fig. 8. The momentum dependence of T1 is clearly seen and can be corrected
+accordingly. The corrected T1 , T1−cor , is indicated by the black open circles in Fig. 8. The
+momentum dependence was sufficiently reduced through this procedure. The same analysis
+was performed for 79 As, 78 Ge, 77 Ga, and 76 Zn.
+   Figure 9 depicts the position distributions for each stored nuclear species at the dispersive
+focal plane F6. The weighted average position, PF6avg = 0.04(44) mm, is indicated by the
+blue line in Fig. 9, which was obtained by considering the weighted average of the individual
+weighted average positions of 79 As, 78 Ge, 77 Ga, and 76 Zn.
+   LF3S0 and O were determined through a linear fit according to Eq. (10) of the correlation
+plot between TOFF3S0−cor and T0,1−cor , as shown in Fig. 10. The uncertainties of TOFF3S0−cor
+
+                                               18
+                         383.62
+
+
+
+
+             Time (ns)
+                         383.60
+
+
+
+
+                         383.58
+                              -30.0   -20.0   -10.0        0.0   10.0     20.0      30.0
+                                                Position at F6 (mm)
+
+
+FIG. 8. Correlation between T1 (T1−cor ) and the position at F6 for 76 Zn. The black filled circles
+indicate T1 and the blue line represents a straight-line fit result. The black open circles indicate
+T1−cor .
+
+
+were about 0.3 to 1.6 ps, while the fit residua [TOFF3S0−cor (exp)−TOFF3S0−cor (fit)] were
+within ±10 ps. The resultant LF3S0 and O values are LF3S0 = 84.465(5) m and O =
+313.47(2) ns. The β values of 75 Cu were calculated event-by-event using Eq. (9) adopting
+the measured TOFF3S0 , flight length LF3S0 , and offset O.
+      Based on the principle of mass measurement, β1 T1 of 75 Cu should coincide with β0 T0 .
+However, the experimental β1 T1 of 75 Cu exhibited a small difference. Possible reasons for
+this disagreement may be the momentum-dependent flight path lengths and energy losses
+in the PPAC at F6, which could not be accurately considered. These effects are sources of
+systematic uncertainties. To account for them, we introduced a correction factor for β1 of
+75
+     Cu to match β0 T0 . The correction factor is defined as the ratio R = β0 T0 /β1 T1 (75 Cu) at
+PF6avg . To obtain the ratio R, the experimental β0 T0 and β1 T1 (75 Cu) as a function of the F6
+position were fitted using the first-order polynomial, as shown in Fig. 11. The fit results of
+the βT values at the F6 weighted average position were used to calculate the ratio R giving
+R = 1.00023(20) for 75 Cu. The final β taken for the mass determination was obtained via
+β1−cor = Rβ1 .
+
+
+
+
+                                                      19
+                                         5
+                                                                                    79
+                                                                                         As
+
+
+
+                        Counts / 1 mm
+
+
+
+                                         0
+                                                                                    78
+                                                                                         Ge
+                                        15
+
+
+
+                        Counts / 1 mm
+                                        10
+
+                                         5
+
+                                         0
+                                                                                    77
+                                                                                         Ga
+
+
+
+                        Counts / 1 mm
+                                         5
+
+
+
+
+                                         0
+                                                                                    76
+                                                                                         Zn
+
+
+
+                        Counts / 1 mm
+                                         5
+
+
+
+
+                                         0
+                                                                                    75
+                                                                                         Cu
+
+
+
+                        Counts / 1 mm
+
+
+
+                                         0
+                                             -30   -20   -10     0      10     20        30
+
+                                                         Position at F6 (mm)
+
+
+FIG. 9. Position distribution of each isotope at F6. The blue line indicates the weighted average
+position (PF6avg ). See text for more details.
+
+
+
+
+                                                          20
+                              240
+
+                              230
+
+
+
+
+           TOF 3S0-cor (ns)
+                              220                                                                     76
+                                                                                                           Zn
+                              210                                                     77
+                                                                                           Ga
+                                                                            78
+                                                                                 Ge
+                              200
+                                                          79
+                                                               As
+                              190
+
+                              180
+                                 360                       370                             380                       390
+                                                                      T0,1-cor (ns)
+
+
+FIG. 10. Relationship between TOFF3S0−cor and T0,1−cor . The blue line is a linear fit result. All
+error bars are smaller than the symbol size.
+
+
+
+
+                              202.5
+
+                                          75
+                                               Cu
+                              202.0       78
+                                               Ge
+
+
+                              201.5
+           bT
+                              201.0
+
+
+                              200.5
+
+
+                               200.0
+                                    -25    -20      -15    -10         -5         0   5          10   15        20    25
+                                                                    Position at F6 (mm)
+
+
+FIG. 11. βT as a function of position at F6 for 75 Cu and 78 Ge. The solid lines are fit results. See
+text for more details.
+
+
+
+
+                                                                     21
+      C.   Magnetic rigidity determination
+
+
+      The absolute magnetic rigidities of each particle are crucial for correcting T1 via Eq. (6).
+The magnetic rigidities were not directly measured for each event and were thus calculated
+using the following equation:
+
+                                                                            
+                                                      (PF6 − PF6avg )
+                               Bρ = Bρring         1+                            ,           (12)
+                                                           DF6
+
+where Bρring is the mean value of the magnetic rigidity of the ring, PF6 is the F6 position,
+PF6avg is the weighted average position at F6, and DF6 = 72.5(6) mm/% is the dispersion
+measured at F6.
+      Based on the definition of magnetic rigidity, the relationship between m/q (u/q) and Bρ
+is:
+                                              p
+                                   m   Bρ   Bρ 1 − (v/c)2
+                                     =    =               ,                                  (13)
+                                   q   γv        v
+
+where u and v denote the unified atomic mass unit, and velocity, respectively. The velocity,
+respectively can be expressed as l/t with a flight length l and time-of-flight t. Hence, the
+relationship between t and Bρ is obtained:
+
+                                                 2        2      2
+                                   2          l          m           l
+                                   t =                            +      .                   (14)
+                                             Bρ          q           c
+
+      To evaluate Bρring , the momentum-corrected revolution times T0,1−cor and the mean ring
+circumference Lring are taken as t and l, respectively, in Eq. (14). Figure 12 presents t2 as
+a function of the squared mass-to-charge ratio (m/q)2 from AME2020 [53]. A linear fitting
+analysis using Eq. (14) provided Bρ = Bρring and l = Lring as free parameters. Consequently,
+Bρring and Lring were obtained to be Bρring = 4.8457(2) Tm and Lring = 60.335(2) m.
+Whereas the uncertainties of the t2 data points are about 0.1 to 0.3 ns2 , the corresponding
+uncertainties of the fit residua [t2 (exp) − t2 (fit)] are as small as ±0.1 ns2 . The obtained
+magnetic field in the analysis was different from that measured by the NMR probe in the
+ring described in Sec. IV C. This difference could be attributed to the fact that the NMR
+probe in the ring was not installed at a position corresponding to the momentum at PF6avg .
+The magnetic rigidities of each particle were determined through Eq. (12).
+
+                                                    22
+                        155000
+
+                                                                                    76
+                        150000                                                           Zn
+
+
+            t 2 (ns2)
+                                                                77
+                        145000                                       Ga
+                                           78
+                                                Ge
+                        140000
+                                 79
+                                      As
+                        135000
+
+
+                        130000
+                                 5.7        5.9             6.1               6.3             6.5
+                                                            2             2
+                                                       (m/q) ((u/q) )
+
+
+FIG. 12. Relationship between t2 and (m/q)2 according to Eq. (14). The blue line indicates the
+result of the fitting analysis. The error bars of t2 are smaller than the symbol size.
+
+
+   D.   Revolution times in the Rare-RI Ring
+
+
+   The revolution times T0,1 = TOFS0ELC /(N + 2) obtained for 78 Ge and 75 Cu are shown
+in Fig. 13 as a function of the momentum measured at F6. Because isochronism is fulfilled
+for the reference 78 Ge, the momentum dependence of T0 of 78 Ge is not observed; however,
+that of 75 Cu is apparent and can be corrected using β or Bρ. Figure 13 (bottom) presents
+T1′′ , which is corrected by Bρ. The mean T0 value was 373.1098(1) ns, and the mean T1′′
+value was 395.961(1) ns. Therefore, the uncertainty of T0 is on the order of 10−7 and that
+of T1′′ is on the order of 10−6 . The uncertainty of T0 mainly stems from the magnetic field
+instabilities and time resolutions of the timing detectors at S0 and ELC.
+
+
+
+
+                                                  23
+                         373.14
+                                                                                           78
+                                                                                                Ge
+                         373.12
+
+              T0 (ns)
+
+                         373.10
+
+
+
+
+                         373.08
+                              -0.5   -0.4   -0.3   -0.2   -0.1     0.0   0.1   0.2   0.3   0.4       0.5
+                                                               dp / p0 (%)
+
+                         389.49
+                                                                                           75
+                                                                                                Cu
+                         389.47
+
+              T1 (ns)
+
+                         389.45
+
+
+
+
+                         389.43
+
+
+
+
+                         395.97
+
+              T1” (ns)
+                         395.95
+
+
+
+
+                         395.93
+                              -0.5   -0.4   -0.3   -0.2   -0.1     0.0   0.1   0.2   0.3   0.4       0.5
+                                                               dp / p0 (%)
+
+
+FIG. 13. Top and middle: Relationship between T0,1 as a function of the momentum. Bottom: Bρ
+corrected T1′′ of 75 Cu.
+
+
+
+
+                                                          24
+   E.   Masses
+
+
+   The m1 /q1 values were evaluated for each event by adopting the corresponding T1 , β,
+and Bρ in Eqs. (4) and (6). In the analyses, a constant T0 value of 373.1098 ns was used.
+Because the mass of 75 Cu is well known, comparing the obtained experimental values to
+the literature values from AME2020 [53] allows the verification of the present mass deter-
+mination procedure. Figure 14 presents the m1 /q1 spectra of 75 Cu obtained using the β and
+Bρ corrections. The m1 /q1 value m1 /q1 (β) = 2.583644(27) u/q was obtained by employ-
+ing the β correction and m1 /q1 (Bρ) = 2.583650(11) u/q by employing the Bρ correction.
+Figure 15 presents a comparison of the experimental m1 /q1 values with the literature m/q
+value [m1 /q1 (AME2020) = 2.58364357(3) u/q]. The differences between the experimental
+and literature values is less than 1 × 10−5 u/q. The mass excess (ME) values obtained in
+these measurements are ME(β) = −54460(740) keV and ME(Bρ) = −54310(290) keV,
+while the literature mass excess value is ME(AME2020) = −54470.2(7) keV [53].
+   The total uncertainty for the β correction analysis was deduced via
+                         s       2         2          2         2
+                 m1              m1          m1           m1          m1
+              δ         =      δ        + δ          + δ        + δ         ,                  (15)
+                 q1 β            q1 sta       q1 T0       q1 β1        q1 R
+
+where δ(m1 /q1 )sta is the statistical uncertainty of m1 /q1 , and δ(m1 /q1 )T0 , δ(m1 /q1 )β1 , and
+δ(m1 /q1 )R are propagated statistical uncertainties from T0 , β1 , and R corrections, respec-
+tively. For the Bρ correction analysis, the total uncertainty is given as
+                v
+                u m1 2
+              u                  2           2             2          2
+      m1                           m1           m1               m1           m1
+   δ          = t   δ        + δ           + δ             + δ            + δ           ,
+       q1 Bρ          q1 sta       q1 T0         q1 Bρring       q1 DF6       q1 PF6avg
+                                                                                               (16)
+where δ(m1 /q1 )Bρring , δ(m1 /q1 )DF6 , and δ(m1 /q1 )PF6avg are the uncertainties due to the error
+propagation from Bρring , DF6 , and PF6avg , respectively. Because the relative uncertainty of
+δ(m0 /q0 )/(m0 /q0 ) is negligible (≈ 3 × 10−8 ), we neglected this contribution in the analyses.
+   The statistical uncertainties of m1 /q1 values were obtained using the standard deviation,
+σ, of the m1 /q1 distribution and the number of events, n, using the equation δ(m1 /q1 )sta =
+   √
+σ/ n. These uncertainties were deduced to be δ(m1 /q1 )sta (β) = 1.3 × 10−5 u/q and
+δ(m1 /q1 )sta (Bρ) = 8.9 × 10−6 u/q for the β and Bρ corrections, respectively. The time
+fluctuations of the ring magnetic field change the time-of-flight in the ring and broaden the
+peak width of the m/q spectrum. As a result, it affects the statistical uncertainty of m1 /q1 .
+
+                                               25
+                    5
+                                                                    75
+                                                                         Cu (b)
+                    4
+
+                    3
+
+           Counts
+                    2
+
+                    1
+
+                    0
+                                                                   75
+                                                                        Cu (Br)
+                    4
+
+                    3
+
+           Counts
+                    2
+
+                    1
+
+                    0
+                        2.58340      2.58360         2.58380            2.58400
+                                            m/q (u/q)
+
+FIG. 14. m1 /q1 spectra of 75 Cu obtained adopting the β and Bρ corrections. The blue line
+indicates the literature value.
+
+
+   Figure 16 (a) presents the typical time fluctuations of the magnetic field of a dipole
+magnet during the measurement period. The magnitude of the fluctuation shown in Fig. 16
+(b) was estimated to be 2.3 × 10−6 T (standard deviation), while the average magnetic
+field was 1.2035462 T. A momentum dependence of the T1′ and T1′′ values also affects the
+statistical uncertainty of m1 /q1 . As shown in Fig. 13(bottom), the momentum dependence
+of the T1′′ value remained observable. This dependence arises from the inaccurately known
+β or Bρ.
+   The uncertainty of T0 depends on the quality of isochronous optics and timing resolution
+of the detectors. The main contribution to the uncertainty of T0 stems from the optics
+imperfections, because the time resolution of the detectors was on the order of several tens
+of ps. The uncertainties were deduced to be δ(m1 /q1 )T0 = 1.2 × 10−6 u/q and 1.1 × 10−6 u/q
+
+                                           26
+           m/q (EXP) - m/q (AME2020)
+                                       4.0×10-5
+
+
+                                       2.0×10-5
+
+
+                                       0.0×100
+
+
+                                       -2.0×10-5
+
+
+                                       -4.0×10-5
+
+                                                   b correction   Br correction
+
+FIG. 15. Difference of the experimental 75 Cu m/q values for two correction methods and the
+literature value.
+
+for the β and Bρ corrections, respectively. The uncertainties of β, R, Bρring , DF6 , and PF6avg
+depend on the statistics and fitting procedure. The contributions of each uncertainty and
+the total uncertainties are listed in Table IV.
+   The total obtained uncertainties were δ(m1 /q1 )β = 2.7 × 10−5 u/q and δ(m1 /q1 )Bρ =
+1.1×10−5 u/q for the β and Bρ correction approaches, respectively. These values correspond
+to δ(m1 )β = 740 keV and δ(m1 )Bρ = 290 keV. These uncertainties are about 10 times larger
+than the uncertainties of the upgraded isochronous mass measurements in CSRe [37, 39,
+40], but comparable to the uncertainties of the original isochronous mass measurements in
+ESR [27, 28, 57].
+   Significant contributions to the total uncertainties were due to the statistical uncertainty
+of m1 /q1 and uncertainty arising from the correction factor R in the β correction procedure.
+For the Bρ correction routine, the statistical uncertainty m1 /q1 was the main contributor
+to the total uncertainty. These results suggest that the improvement in the instabilities of
+the magnetic fields and the determination of accurate β and Bρ values are essential. In
+this study, simple methods to obtain β and Bρ were adopted. However, the analysis can be
+further improved to obtain more accurate β and/or Bρ.
+
+
+
+
+                                                         27
+TABLE IV. Uncertainties considered in the determination of the m1 /q1 value for 75 Cu. Heading
+β and Bρ stand for the employed correction method.
+                                                                         Contribution         β (u/q)        Bρ (u/q)
+
+                                                                         δ(m1 /q1 )sta       1.3 × 10−5 8.9 × 10−6
+                                                                         δ(m1 /q1 )T0        1.2 × 10−6 1.1 × 10−6
+                                                                         δ(m1 /q1 )β         6.7 × 10−6          –
+                                                                         δ(m1 /q1 )R         2.3 × 10−5          –
+                                                                         δ(m1 /q1 )Bρring            –       3.3 × 10−6
+                                                                         δ(m1 /q1 )DF6               –       4.3 × 10−7
+                                                                         δ(m1 /q1 )PF6avg            –       5.1 × 10−6
+
+                                                                         δ(m1 /q1 )          2.7 × 10−5 1.1 × 10−5
+
+
+
+
+                                              1.00×105
+                                                               (a)                                                        (b)
+
+
+
+
+           Difference of Magnetic field (T)
+                                              5.00×106
+
+
+
+
+                                              0.00×100
+
+
+
+
+                                              -5.00×10-6
+
+
+
+
+                                              -1.00×10-5
+                                                           0         1    2     3        4       5       6      7               1000   2000
+
+                                                                                       Time (hours)                        Counts /1.00×10-6 T
+
+
+
+FIG. 16. (a) Time variation of the magnetic field. The differences from the average magnetic field
+are plotted. (b) The projection of Fig. 16 (a).
+
+
+
+
+                                                                                              28
+VI.    CONCLUSION
+
+
+   This study describes the first isochronous mass spectrometry implemented in the Rare-RI
+Ring, which was conducted on nuclei with well-known masses and preceded the first mass
+measurements of new results reported in Ref. [43]. Individual-ion injection method, ion
+injection, storage, and extraction, together with TOF measurements in the ring applied to
+exotic nuclei have successfully been achieved. Consequently, the known mass of 75 Cu was
+re-measured under the strict conditions of short measurement durations. The measurement
+time of approximately 0.7 ms is excellently suited for pinning down yet unmeasured masses
+of the most exotic nuclei.
+   We established two analytical methods for the mass determination employing either β or
+Bρ corrections. The obtained mass accuracies and uncertainties were on the order of the
+10−6 u/q and 10−5 u/q, respectively for both, β and Bρ, correction methods. The major
+sources of the total uncertainty for the β correction analysis were the statistical uncertainty
+of m1 /q1 and the uncertainty of R; whereas for the Bρ correction analysis, it was the
+statistical uncertainty of m1 /q1 . The instabilities of the magnetic fields of the Rare-RI Ring
+and the momentum dependence of m1 /q1 affected the statistical uncertainty of the m1 /q1
+value. This study suggests further improvements of the stability of the magnetic fields of
+the Rare-RI Ring to facilitate more accurate determination of β and Bρ values.
+   Nonetheless, the obtained mass of 75 Cu is in satisfactory agreement with the literature
+value. The Rare-RI Ring facility has proved to be a powerful tool for mass measurements of
+rare RIs. Following the first results reported in [43], the Rare-RI Ring will be used for further
+mass measurements of short-lived nuclei, especially for nuclei involved in the r process.
+
+
+
+VII.   ACKNOWLEDGMENTS
+
+
+   The authors thank the accelerator staff of RIKEN Ring Cyclotron for support during the
+experiment. This experiment on the Rare-RI Ring was performed at the RI beam factory
+operated by RIKEN Nishina Center and CNS, University of Tokyo under the Experimen-
+tal Program MS-EXP16-10. This work was supported by the RIKEN Pioneering Project
+funding and JSPS KAKENHI Grants No. 26287036, No. 25105506, No. 15H00830, and
+No. 17H01123. YAL received funding from the European Research Council (ERC) under
+
+                                              29
+the European Union’s Horizon 2020 research and innovation programme (Grant Agreement
+No. 682841 “ASTRUm”).
+
+
+
+
+ [1] T. Yamaguchi et al., Masses of exotic nuclei, Progress in Particle and Nuclear Physics 120, 103882 (2021).
+ [2] John J. Cowan et al., Origin of the heaviest elements: The rapid neutron-capture process,
+    Reviews of Modern Physics 93, 015002 (2021).
+ [3] C.J. Horowitz et al., r-process nucleosynthesis: connecting rare-isotope beam facilities with
+    the cosmos, Journal of Physics G: Nuclear and Particle Physics 46, 083001 (2019).
+ [4] Darach Watson et al., Identification of strontium in the merger of two neutron stars,
+    Nature 574, 497 (2019).
+ [5] B.P. Abbott et al., Multi-messenger Observations of a Binary Neutron Star Merger,
+    The Astrophysical Journal Letters 848, L12 (2017).
+ [6] M. R. Drout et al., Light curves of the neutron star merger GW170817/SSS17a: Implications
+    for r-process nucleosynthesis, Science 358, 1570 (2017).
+ [7] B.P.    Abbott        et   al.    (LIGO        Scientific   Collaboration   and    Virgo    Collaboration),
+    GW170817:        Observation of Gravitational Waves from a Binary Neutron Star Inspiral,
+    Phys. Rev. Lett. 119, 161101 (2017).
+ [8] B. Sun et al., Application of the relativistic mean-field mass model to the r-process and the
+    influence of mass uncertainties, Physical Review C 78, 025806 (2008).
+ [9] D.     Martin    et    al.,      Impact   of     Nuclear    Mass   Uncertainties    on     the   r   Process,
+    Physical Review Letters 116, 121101 (2016).
+[10] X.F. Jiang et al., Sensitivity Study of r-process Abundances to Nuclear Masses,
+    The Astrophysical Journal 915, 29 (2021).
+[11] Jens Dilling et al., Penning-Trap Mass Measurements in Atomic and Nuclear Physics,
+    Annual Review of Nuclear and Particle Science 68, 45 (2018).
+[12] G. Bollen, Radioactive Ion Beams and Penning Traps, Nuclear Physics A 616, 457c (1997).
+[13] J. Dilling et al., The SHIPTRAP project: A capture and storage facility at GSI for heavy
+    radionuclides from SHIP, Hyperfine Interactions 127, 491 (2000).
+[14] V.S. Kolhinen et al., JYFLTRAP: a cylindrical Penning trap for isobaric beam purification at
+    IGISOL, Nuclear Instruments and Methods in Physics Research Section A 528, 776 (2004).
+
+                                                          30
+[15] R.     Ringle      et        al.,      Precision     mass      measurements          with         LEBIT     at      MSU,
+    International Journal of Mass Spectrometry 251, 300 (2006).
+[16] R.N. Wolf et al., ISOLTRAP’s multi-reflection time-of-flight mass separator/spectrometer,
+    International Journal of Mass Spectrometry 349-350, 123 (2013).
+[17] P.     Schury        et        al.,      A     high-resolution          multi-reflection         time-of-flight      mass
+    spectrograph             for           precision      mass         measurements            at        RIKEN/SLOWRI,
+    Nuclear Instruments and Methods in Physics Research B 335, 39 (2014).
+[18] W.R.       Plaß      et        al.,      The       FRS      Ion     Catcher      -        A      facility   for     high-
+    precision        experiments               with       stopped        projectile       and          fission     fragments,
+    Nuclear Instruments and Methods in Physics Research B 317, 457 (2013).
+[19] Christian Jesch et al., The MR-TOF-MS isobar separator for the TITAN facility at TRIUMF,
+    Hype. Int. 235, 97 (2015).
+[20] Yu.A. Litvinov et al., Mass measurement of cooled neutron-deficient bismuth projec-
+    tile fragments with time-resolved Schottky mass spectrometry at the FRS-ESR facility,
+    Nuclear Physics A 756, 3 (2005).
+[21] M. Hausmann et al., First isochronous mass spectrometry at the experimental storage ring
+    ESR, Nuclear Instruments and Methods in Physics Research Section A 446, 569 (2000).
+[22] M.   Hausmann             et    al.,    Isochronous      Mass       Measurements          of     Hot   Exotic      Nuclei,
+    Hyperfine Interactions 132, 289 (2001).
+[23] X.L. Tu et al., Precision isochronous mass measurements at the storage ring CSRe in Lanzhou,
+    Nuclear Instruments and Methods in Physics Research Section A 654, 213 (2011).
+[24] S. Baruah et al., Mass Measurements beyond the Major r-Process Waiting Point 80 Zn,
+    Physical Review Letters 101, 262501 (2008).
+[25] B. Sun et al., Nuclear structure studies of short-lived neutron-rich nuclei with
+    the     novel      large-scale          isochronous    mass        spectrometry       at    the      FRS-ESR       facility,
+    Nuclear Physics A 812, 1 (2008).
+[26] D.   Atanasov           et     al.,     Precision    Mass      Measurements          of        129−131 Cd   and     Their
+    Impact      on      Stellar          Nucleosynthesis      via      the    Rapid       Neutron        Capture       Process,
+    Physical Review Letters 115, 232501 (2015).
+[27] R. Kn̈obel et al., First direct mass measurements of stored neutron-rich 129,130,131 Cd isotopes
+    with FRS-ESR, Physics Letters B 754, 288 (2016).
+
+
+                                                              31
+[28] R.   Kn̈obel      et    al.,   New       results      from     isochronous          mass       measurements         of
+    neutron-rich       uranium      fission      fragments        with     the      FRS-ESR-facility           at     GSI,
+    The European Physical Journal A 52, 138 (2016).
+[29] M. Vilen et al., Precision Mass Measurements on Neutron-Rich Rare-Earth Isotopes
+    at JYFLTRAP: Reduced Neutron Pairing and Implications for r-Process Calculations,
+    Physical Review Letters 120, 262701 (2018).
+[30] Y.   Yano,      The      RIKEN         RI     Beam          Factory     Project:           A     status        report,
+    Nuclear Instruments and Methods in Physics Research Section B 261, 1009 (2007).
+[31] A. Ozawa et al., The rare-RI ring, Progress of Theoretical and Experimental Physics 2012, 03C009 (2012).
+[32] B.   Franzke,     The     heavy    ion      storage     and     cooler       ring    project     ESR      at     GSI,
+    Nuclear Instruments and Methods in Physics Research Section B 24/25, 18 (1987).
+[33] The heavy ion cooler-storage-ring project (HIRFL-CSR) at Lanzhou, Nuclear Instruments and
+    Methods in Physics Research Section A”, volume = ”488”, pages = ”11–25”, year = ”2002”,
+    author = ”J.W. Xia et al.”, doi = ”https://doi.org/10.1016/S0168-9002(02)00475-8”.
+[34] Markus Steck and Yuri A. Litvinov, Heavy-ion storage rings and their use in precision experi-
+    ments with highly charged ions, Progress in Particle and Nuclear Physics 115, 103811 (2020).
+[35] H. Geissel and Yu.A. Litvinov, Precision experiments with relativistic exotic nuclei at GSI,
+    Journal of Physics G: Nuclear and Particle Physics 31, S1779 (2005).
+[36] H. Geissel et al., A new experimental approach for isochronous mass measurements of short-
+    lived exotic nuclei with the FRS-ESR facility, Hyperfine Interactions 173, 49 (2006).
+[37] M. Wang et al., Bρ-defined isochronous mass spectrometry: An approach for high-precision
+    mass measurements of short-lived nuclei, Phys. Rev. C 106, L051301 (2022).
+[38] H.      Geissel         et      al.,        Novel            isochronous            features       for          FRS-
+    ESR         experiments            with             stored           exotic          projectile           fragments,
+    Nuclear Instruments and Methods in Physics Research Section B 541, 305 (2023).
+[39] M. Zhang et al., Bρ-defined isochronous mass spectrometry and mass measurements of 58 Ni
+    fragments, The European Physical Journal A 59, 27 (2023).
+[40] X. Zhou et al., Mass measurements show slowdown of rapid proton capture process at waiting-
+    point nucleus 64 Ge, Nature Physics (2023).
+[41] M. Wang et al., Mass Measurement of Upper f p-Shell N                                 =    Z − 2 and N              =
+    Z − 1 Nuclei and the Importance of Three-Nucleon Force along the N = Z Line,
+
+
+                                                        32
+    Physical Review Letters 130, 192501 (2023).
+[42] I. Meshkov et al., Individual rare radioactive ion injection, cooling and storage in a ring,
+    Nuclear Instruments and Methods in Physics Research Section A 523, 262 (2004).
+[43] H.F. Li et al., First Application of Mass Measurements with the Rare-RI Ring
+    Reveals the Solar r-Process Abundance Trend at A                                 =    122 and A            =    123,
+    Physical Review Letters 128, 152701 (2022).
+[44] Y.H. Zhang et al., Storage ring mass spectrometry for nuclear structure and astrophysics
+    research, Physica Scripta 91, 073002 (2016).
+[45] Toshiyuki Kubo, In-flight RI beam separator BigRIPS at RIKEN and elsewhere in Japan,
+    Nuclear Instruments and Methods in Physics Research Section B 204, 97 (2003).
+[46] S. Michimasa et al., SHARAQ spectrometer for high-resolution studies for RI-induced reac-
+    tions, Nuclear Instruments and Methods in Physics Research Section B 317, 305 (2013).
+[47] T.      Uesaka        et     al.,       The         high          resolution     SHARAQ            spectrometer,
+    Nuclear Instruments and Methods in Physics Research Section B 266, 4218 (2008).
+[48] D.      Nagae        et     al.,       Development            and        operation        of       an      electro-
+    static      time-of-flight           detector        for       the        Rare        RI         storage       Ring,
+    Nuclear Instruments and Methods in Physics Research Section A 986, 164713 (2021).
+[49] H.   Miura      et   al.,   Performance        of    a     Fast     Kicker     Magnet     for    Rare-RI      Ring,
+    Part of Proceedings, 13th Heavy Ion Accelerator Technology Conference (HIAT2015) , MOPA23 (2015).
+[50] Shunichiro Omika et al., Development of Experimental Devices for Precise Mass Measurements
+    at the Rare-RI Ring Facility, JPS Conference Proceedings 35, 011026 (2021).
+[51] S. Omika et al., Development of a new in-ring beam monitor in the Rare-RI Ring,
+    Nuclear Instruments and Methods in Physics Research Section B 463, 241 (2020).
+[52] F. Suzaki et al., Design study of a resonant Schottky pick-up for the Rare-RI Ring project,
+    Nuclear Instruments and Methods in Physics Research Section B 317, 636 (2013).
+[53] Meng Wang et al., The AME 2020 atomic mass evaluation (II). Tables, graphs and references,
+    Chinese Physics C 45, 030003 (2021).
+[54] H. Kumagai et al., Development of Parallel Plate Avalanche Counter (PPAC) for BigRIPS
+    fragment separator, Nuclear Instruments and Methods in Physics Research Section B 317, 717 (2013).
+[55] Acqiris - Time-to-Digital Converter TC842, .
+[56] ORTEC - Quad Constant-Fraction 200-MHz Discriminator 935, .
+
+
+                                                         33
+[57] J. Stadlmann et al., Direct mass measurement of bare short-lived 44 V, 48 Mn, 41 Ti and 45 Cr
+    ions with isochronous mass spectrometry, Physics Letters B 586, 27 (2004).
+
+
+
+
+                                              34
+

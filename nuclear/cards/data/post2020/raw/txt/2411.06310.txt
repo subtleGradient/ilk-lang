@@ -1,0 +1,876 @@
+                                              Mass measurements of neutron-rich nuclides using the Canadian Penning Trap to
+                                                        inform predictions in the r-process rare-earth peak region
+                                             D. Ray,1, 2, ∗ N. Vassh,3, † B. Liu,4, 2 A.A. Valverde,1, 2 M. Brodeur,4 J.A. Clark,2, 1 G.C. McLaughlin,5 M.R.
+                                            Mumpower,6 R. Orford,7 W.S. Porter,4 G. Savard,2, 8 K. S. Sharma,1 R. Surman,4 F. Buchinger,9 D.P. Burdette,2
+                                               N. Callahan,2 A.T. Gallant,10 D.E.M. Hoff,10 K. Kolos,10 F.G. Kondev,2 G. E. Morgan,2, 11 F. Rivero,4
+                                              D. Santiago-Gonzalez,2 N.D. Scielzo,10 L. Varriano,2, 8, ‡ C.M. Weber,12 G. E. Wilson,11, 2 and X.L. Yan13
+                                                       1
+                                                         Department of Physics and Astronomy, University of Manitoba, Winnipeg, MB, R3T 2N2, Canada
+                                                                         2
+                                                                           Physics Division, Argonne National Laboratory, Lemont, IL 60439, USA
+                                                                            3
+                                                                              TRIUMF, 4004 Wesbrook Mall, Vancouver, BC V6T 2A3, Canada
+                                                         4
+                                                           Department of Physics and Astronomy, University of Notre Dame, Notre Dame, IN 46556, USA
+                                                           5
+                                                             Department of Physics, North Carolina State University, Raleigh, North Carolina 27695, USA
+                                                            6
+                                                              Theoretical Division, Los Alamos National Laboratory, Los Alamos, New Mexico 87545, USA
+                                                            7
+
+
+
+
+arXiv:2411.06310v2 [nucl-ex] 12 Nov 2024
+                                                              Nuclear Science Division, Lawrence Berkeley National Laboratory, Berkeley, CA 94720, USA
+                                                                         8
+                                                                           Department of Physics, University of Chicago, Chicago, IL 60637, USA
+                                                                      9
+                                                                        Department of Physics, McGill University, Montreal, QC H3A 2T8, Canada
+                                                10
+                                                   Nuclear and Chemical Sciences Division, Lawrence Livermore National Laboratory, Livermore, CA 94550, USA
+                                                       11
+                                                          Department of Physics and Astronomy, Louisiana State University, Baton Rouge, LA 70803, USA
+                                                     12
+                                                        School of Physics and Astronomy, University of Minnesota Twin Cities, MN, Minnesota 55455, USA
+                                                                 13
+                                                                    Institute of Modern Physics, Chinese Academy of Sciences, Lanzhou 730000, China
+                                                              Studies aiming to determine the astrophysical origins of nuclei produced by the rapid neutron
+                                                           capture process (r process) rely on nuclear properties as inputs for simulations. The solar abundances
+                                                           can be used as a benchmark for such calculations, with the r-process rare-earth peak (REP) around
+                                                           mass number (A) 164 being of special interest due to its presently unknown origin. With the
+                                                           advancement of rare isotope beam production over the last decade and improvement in experimental
+                                                           sensitivities, many of these REP nuclides have become accessible for measurement. Masses are one
+                                                           of the most critical inputs as they impact multiple nuclear properties, namely the neutron-separation
+                                                           energies, neutron capture rates, β-decay rates, and β-delayed neutron emission probabilities. In this
+                                                           work, we report masses of 20 neutron-rich nuclides (along the Ba, La, Ce, Pr, Nd, Pm, Gd, Dy and
+                                                           Ho isotopic chains) produced at the CAlifornium Rare Isotope Breeder Upgrade (CARIBU) facility
+                                                           at Argonne National Laboratory. The masses were measured with the Canadian Penning trap
+                                                           (CPT) mass spectrometer using the Phase-Imaging Ion-Cyclotron-Resonance (PI-ICR) technique.
+                                                           We then use these new masses along with previously published CPT masses to inform predictions
+                                                           for a Markov Chain Monte Carlo (MCMC) procedure aiming to identify the astrophysical conditions
+                                                           consistent with both solar data and mass measurements. We show that the MCMC responds to this
+                                                           updated mass information, producing refined results for both mass predictions and REP abundances.
+
+
+                                                              I.   INTRODUCTION                                 systems to probe the nuclear properties responsible for
+                                                                                                                these structures seen in abundances.
+                                              Looking at the relative abundance of elements in the                 A feature that is especially interesting to study is that
+                                           solar system for hints of the astrophysical conditions that          of the rare-earth peak around mass number A = 164 seen
+                                           led to the formation of elements heavier than iron has               in the solar abundances, which is tied to the r process.
+                                           been central to nuclear astrophysics from its very begin-            Since the r process involves nuclei far more neutron-rich
+                                           ning [1]. Synthesis of about half of these elements is at-           than other astrophysical processes, nuclear data of highly
+                                           tributed to the rapid neutron capture process (r process),           unstable short-lived systems are needed to inform calcu-
+                                           of which our knowledge is still limited. Early studies indi-         lations. Atomic masses are an extremely important piece
+                                           cated the significance of structures or ‘peaks’ in the abun-         of data as shown by sensitivity studies [2–4]. Particu-
+                                           dances, corresponding to stable neutron-rich species like            larly over the last decade, mass measurements of neutron-
+                                           those at neutron shell closures. Over the last decade, this          rich isotopes of rare-earth elements La (proton number
+                                           line of investigation has led to experimental campaigns              Z = 57), Ce (Z = 58), Pr (Z = 59), Nd (Z = 60),
+                                           around the world pursuing measurements of neutron-rich               Pm (Z = 61), Sm (Z = 62), Eu (Z = 63), and Gd
+                                                                                                                (Z = 64) have entered the regime of interest for rare-
+                                                                                                                earth peak formation [5–8]. The masses of these nuclides,
+                                           ∗ Corresponding author:
+                                                                                                                measured with the Canadian Penning Trap mass spec-
+                                                                    dray@triumf.ca; Present address: TRI-
+                                             UMF, 4004 Wesbrook Mall, Vancouver, BC V6T 2A3, Canada
+                                                                                                                trometer (CPT) [9, 10] have been used to constrain the
+                                           † Corresponding author: nvassh@triumf.ca                             r-process conditions that can reproduce the peak [11].
+                                           ‡ Present address: Center for Experimental Nuclear Physics and       However, a powerful aspect of these measurements that
+                                             Astrophysics, University of Washington, Seattle, WA 98195,         is not captured by individual impact studies is their in-
+                                             USA                                                                fluence when considered as a full suite of new informa-
+                                                                                                                            2
+
+tion. In this work, the mass values are incorporated into                                                          8
+a Markov chain Monte Carlo (MCMC) procedure (out-                      8   tacc = 480.510 ms
+lined in Ref. [11]) to see how its mass predictions respond                                                        7
+when informed with the complete set of Z = 57−64 mea-                      147Nd2 +
+surements conducted by the CPT over the last decade.                   4                               147Ce2 +    6
+   The experimental methods and latest mass measure-
+
+                                                              Y [mm]
+                                                                                                                   5
+                                                                                                                   counts
+ment results of neutron-rich isotopes of elements Ba, La,
+Ce, Pr, Nd, Pm, Gd, Dy and Ho, including first mea-                    0
+                                                                                                                   4
+surements of 152 La and 168 Gd, are discussed first. Next,
+the mass values are applied in an r-process abundance
+impact study to observe their direct influence on predic-              4                                           3
+tions for the r-process rare-earth peak. Lastly, the sen-                                                          2
+sitivity of the MCMC method to the suite of measure-                                           147Pr2 +
+ments achieved by the CPT campaign is demonstrated
+                                                                       8                                           1
+by showing how this data refine the MCMC mass predic-                      8      4        0      4         8
+tions in the regions beyond current measurements. Thus,
+both the direct and indirect impact on abundances that
+                                                                                      X [mm]
+can be achieved with measurements along neighboring
+isotopic chains are highlighted.                              FIG. 1. Position spectrum of a final phase measurement of
+                                                              147
+                                                                  Nd2+ ions with tacc = 480.510 ms. Also shown are spots
+                                                              of two isobaric species present in the beam: 147 Pr2+ and
+                                                              147
+                                                                  Ce2+ .
+          II.   EXPERIMENTAL METHOD
+
+   The nuclides were produced at the CAlifornium Rare         ions’ magnetron (ν− ) and reduced cyclotron (ν+ ) radial
+Isotope Breeder Upgrade (CARIBU) facility [12] at Ar-         eigenmotions. For each measurement, the ions first accu-
+gonne National Laboratory using a ∼ 0.5 Ci 252 Cf source,     mulate a ν+ phase over some accumulation time tacc . At
+which spontaneously decays with a fission branch of           that point a νc excitation is applied converting their ν+
+3.1028(7)% [13]. The fission fragments were stopped,          motion to ν− motion. They next accumulate a ν− phase
+cooled and extracted in a large volume gas catcher [14]       over time T − tacc before exiting the trap, where T is the
+using high purity helium gas and a combination of ra-         total measurement time in the trap excluding the dura-
+diofrequency (RF) and direct current (DC) fields. The         tions of different RF excitations. Two measurements are
+extracted ions, belonging to multiple species with A rang-    conducted, a reference phase measurement where tacc = 0
+ing from 80 to 180 and charge states (q) of primarily 1+      with the observed phase mostly from ν− motion, and a
+or 2+, underwent a first stage of selection by passing        final phase measurement where tacc > 0 with both mo-
+through an isobar separator [15], consisting of a pair of     tions contributing to the observed phase. By measuring
+dipole magnets tuned to select ions of a selected A/q.        the phase difference ϕc , νc can be determined as:
+The continuous stream of ions then passed through an RF                                   ϕc + 2πN
+quadrupole cooler-buncher, where their energy spread                               νc =            ,                   (1)
+                                                                                            2πtacc
+was reduced and they were converted into a bunched
+beam released every 50 ms. The bunched beam was fur-          where N is the total number of complete cyclotron rev-
+ther mass resolved using a multi-reflection time-of-flight    olutions a target-nuclide ion completes in time tacc . Ini-
+(MR-TOF) mass separator [16]. For the current mea-            tial measurements varying tacc from single to hundreds
+surements, the ions were held inside the MR-TOF for           of ms are conducted to identify all the species present
+15 − 20 ms enabling achievement of a mass resolution          in the beam. A longer tacc is then selected for precision
+that can reach R = m/∆m ≈ 100,000, enough to sepa-            measurement such that all the beam species get resolved
+rate ions of different isobaric species in the beam. At the   and manifest as separate final spots. This can be seen
+exit of the MR-TOF, the mass-resolved bunched beam            in Fig. 1, where the measurement of 147 Nd was being
+passed through a Bradbury-Nielsen gate where the nu-          conducted at tacc = 480.510 ms using a beam that also
+clides of interest were selected. These selected ions were    contained ions of other isobaric species namely 147 Pr and
+then sent to the CARIBU low-energy experimental area,         147
+                                                                  Ce. A simple mean-shift algorithm [20] was used to
+where they would undergo further cooling inside a linear      cluster the data before performing a Gaussian fit to find
+Paul trap before being injected into the CPT.                 the spot-centroids and conducting further analysis.
+   Once captured and trapped in the CPT, the cy-                 The biggest systematic effect observed at the CPT
+clotron frequency (νc ) of the ions was measured using the    arises from the residual ν− motion the ions possess at
+Phase-Imaging Ion-Cyclotron-Resonance (PI-ICR) tech-          the onset of the ν+ excitation [18]. This motion carries
+nique [17]. A detailed description of the measurement         over to the detected final phase, resulting in a sinusoidal
+procedure at the CPT can be found in Ref. [18, 19].           dependence of the measured νc on the tacc around the
+In short, it consists of simultaneous measurement of the      true cyclotron frequency (ν c ). To accurately correct for
+                                                                                                                                       3
+
+                                                     c data                                       III.   RESULTS
+           0.03                                     Best fit
+                                                     c and 1 band
+           0.02                                                                 Masses of 20 isotopes are presented in this work, in-
+           0.01
+                                                                             cluding first reported masses of 152 La and 168 Gd, and
+  c [Hz]
+                                                                             first direct mass measurement of an isomer of 168 Ho.
+           0.00                                                              Additionally, 155 Ce and 168 Gd, produced from a 10−5 %
+   c       0.01                                                              branch of 252 Cf fission, and 152 La, 169 Dy and 168,169 Ho,
+                                                                             populated from a 10−4 branch, comprise some of the
+           0.02
+                                                                             most weakly produced isotopes from 252 Cf-fission whose
+           0.03                                                              masses have been measured. A summary of the results,
+                                                                             along with those published in the latest version of the
+                  0.4800    0.4802      0.4804      0.4806    0.4808
+                                         tacc [s]                            Atomic Mass Evaluation (AME2020) [13, 23] is shown in
+                                                                             Table I, while a comparison between the two is shown in
+                                                                             Fig. 3. Also included in Table I are results from other
+FIG. 2. Measured νc values for 147 Nd2+ ions using eight dis-
+tinct tacc values between 480.0 ms and 480.9 ms. The red                     literature that were reported after the publication of the
+dashed line represents a fit [18] of the data. The green hori-               AME2020.
+zontal line and bar shows the true ν c .
+
+                                                                                             A.   Individual nuclides
+this effect, a series of νc measurements are conducted by
+varying tacc over at least one ν− period, and are then fit                   A = 147 : 147 Ba, 147 La, 147 Ce, 147 Pr and 147 Nd
+to the model described in Ref. [18] to obtain ν c . Fig-                        The mass excess values reported in AME2020 [23] for
+ure 2 shows this sinusoidal behavior observed during the                     147
+                                                                                Ba and 147 Ce are mainly based on CPT TOF-ICR
+measurement of 147 Nd. Another systematic effect that                        measurements from Ref. [26]. The current CPT PI-ICR
+is considered during analysis is a shift in the true ref-                    measurements are around 2σ heavier with uncertain-
+erence phase due to the non-zero phase advance of the                        ties smaller by factors of about 10 and 3, respectively.
+isobaric contaminants in the trap during the short exci-                     The 147 La mass excess reported here agrees with the
+tation pulses. This was corrected following the procedure                    AME2020 [23] value, also adapted from Ref. [26], with
+in Ref. [18]. The strength of the magnetic field is deter-                   4-times smaller errors. The AME2020 [23] mass ex-
+mined by measuring νc of a calibrant (Cal) species, with                     cess for 147 Pr mass excess is an average of multiple β-
+νc close to the target nuclide and having a well-known                       endpoint measurements [27–29]. The present CPT-
+mass, around the same tacc . Next, the ratio of these two                    measured value is 2σ heavier, and around 5 times more
+ν c is determined: r = ν c,Cal /ν c . A systematic shift from                precise. The AME2020 [23] mass value of 147 Nd is a
+differences in the measurement angles between the target                     combination of two (n, γ) [30, 31] and a (d, p) [32] mea-
+and calibrant nuclides was accounted for by applying a                       surements. The CPT-measured mass excess agrees with
+correction to r as described in Ref. [21]. To take a cau-                    the AME2020 value.
+tious approach, the same shift was also added in quadra-
+ture to the uncertainties. Effects related to the difference                 A = 150 : 150 Ce, 150 Pr
+in A/q between the calibrant and measured nuclide have
+been determined to be less than 4.1 ppb/u from mea-                             The 150 Ce and 150 Pr masses in the AME2020 [23] are
+surements of isotopes of well-known masses [21]. This                        also evaluated based on results from Ref. [26]. The cur-
+shift was applied to the measured masses, and also added                     rent results agree with the AME2020, with increased pre-
+in quadrature to the final uncertainties to be conserva-                     cision of factors around 4 and 7, respectively.
+tive. Additional systematic effects including magnetic                       A = 151 : 151 La, 151 Ce, 151 Pr, 151 Nd, and 151 Pm
+field drift, ion-ion interactions, non-circular projection
+from the trap to the detector and electric field instabili-                     The 151 La mass in the AME2020 [23] is from measure-
+ties have been studied, and observed to have a cumula-                       ments done at the FRS-ESR, GSI [33, 34]. The CPT
+tive effect of less-than 3.2 ppb [19, 22]. This was added                    result here agrees with the AME2020, while being 250
+in quadrature to the uncertainties of the measurements.                      times more precise. The 151 Ce and 151 Pr masses in the
+The mass (M ) is determined from:                                            AME2020 [23] were adapted mainly from Ref. [26]. The
+                                                                             results here agree with both, with uncertainties smaller
+                            q                                                by factors of 14 and 10. The AME2020 [23] 151 Nd mass
+                  M =r            (MCal − qCal me ) + qme ,            (2)
+                           qCal                                              is an average of (n, γ) measurements [31, 35], while that
+                                                                             of 151 Pm is a combination of a (3 He, d) [36] and a β-
+where me is the mass of an electron. The electron bind-                      endpoint [37] measurement. The CPT-measured masses
+ing energies for the isotopes presented here are over an                     for both nuclides are around 2.5σ lighter, while the pre-
+order of magnitude smaller than the achieved precision                       cision for 151 Pm has been improved by a factor of about
+in measured masses, and were therefore ignored.                              4. Since the publication of the AME2020, the masses of
+                                                                                                                                                       4
+
+
+                                       10
+
+
+             ME (This work AME2020)
+                                        0
+                                       10
+                                      500
+                                      250
+
+
+                       [keV]
+                                        0
+                                      250
+                                                                                                              AME2020 : Measured
+                                      500                                                                     AME2020 : Extrapolated
+                                                B
+                                            147 a
+                                           151 a
+                                           152 a
+                                           147 a
+                                           150 e
+                                           151 e
+                                           155 e
+                                                L
+                                                L
+                                                L
+                                                C
+                                                C
+                                                C
+                                                C
+                                            147 e
+                                        147 150 r
+                                            151 r
+                                            155 r
+                                           1 4 7 Pr
+                                           151 d
+                                          151 d
+                                          154 m
+                                          168 m
+                                          169 dP
+                                               P
+                                               GN
+                                                NP
+                                                 P
+                                                 P
+                                          168 y
+                                         168 Ho
+                                             m
+                                          169 oDH
+                                                Ho
+FIG. 3. Comparison between mass excess (ME) from this work and the AME2020 [13, 23]. The upper panel shows the
+comparisons, zoomed in on the results from this work to highlight the precisions presented here, shown by the grey bars.
+
+
+TABLE I. Summary of measurements presented in this work, including the isotopes whose masses were measured, their half-
+lives, the calibrant ions used, the ν c ratio r, and mass excess values from this work and from literature.
+
+      Target                          Half-life     Calibrant          ν c ratio                          Atomic Mass Excess [keV]
+       Ion                         t1/2 [13]          Ion           r = ν c,Cal /ν c     CPT (this work)      AME2020 [13, 23]       Other literature
+  147
+        Ba2+                      893(1) ms          C6 H+
+                                                         6        0.941 325 693(14)       -60301.9(20)          -60264(20)                   -
+  147
+      La2+                       4.026(2) s          C6 H+
+                                                         6        0.941 281 904(18)        -66668.8(27)           -66678(11)               -
+  151
+      La2+                      465(24) ms           C6 H+
+                                                         6        0.966 998 054(12)        -53529.1(17)          -53310(440)          -53542(17) a
+  152
+      La2+                      287(16) ms           C6 H+
+                                                         6        0.973 434 310(40)        -49194.7(58)         -49290(300)#               -
+  147
+      Ce2+                         56.4(1) s         C6 H+
+                                                         6        0.941 244 992(21)        -72035.7(30)            -72014(9)               -
+  150
+      Ce2+                         6.05(7) s         C6 H+
+                                                         6        0.960 513 648(20)        -64864.5(29)           -64847(12)               -
+  151
+      Ce2+                         1.76(6) s         C6 H+
+                                                         6       0.966 945 166 6(89)       -61218.9(13)           -61225(18)          -61230(15) a
+  155
+      Ce2+                        313(7) ms          C6 H+
+                                                         6        0.992 664 505(41)          -47616(6)          -47780(300)#          -47576(31) a
+  147
+      Pr2+                      13.39(4) m           C6 H+
+                                                         6        0.941 221 309(20)        -75479.2(29)           -75444(16)               -
+  150
+      Pr2+                      6.19 (16) s         150
+                                                      Nd2+       1.000 038 476 9(59)       -68306.7(14)            -68301(9)               -
+  151
+      Pr2+                      18.90 (7) s          C6 H+
+                                                         6       0.966 906 935 0(83)       -66777.8(12)           -66780(12)               -
+  155
+      Pr2+                       1.47 (3) s          C6 H+
+                                                         6        0.992 610 781(15)        -55427.2(21)           -55415(17)          -55431(14) a
+  147
+        Nd2+                    10.98 (1) d          C6 H+
+                                                         6        0.941 202 947(23)        -78149.0(33)          -78146.8(13)              -
+  151
+        Nd2+                    12.44(7) m           C6 H+
+                                                         6        0.966 878 257(11)        -70947.6(16)          -70943.2(11)         -70945(20) a
+ 151
+       Pm2+                     28.40 (4) h          C6 H+
+                                                         6       0.966 861 393 6(95)       -73399.5(14)            -73386(5)          -73386(24) a
+154
+      Pm2+ b                     2.68(7) m          154
+                                                      Nd2+        0.999 980 968(71)         -68308(10)            -68267(25)          -68303(27) a
+  168
+        Gd2+                      3.03(16) s         84
+                                                          Kr+     1.000 746 569(36)        -48171.2(56)         -48150(300)#                    -
+  169        2+                                      84    +
+        Dy                            39(8) s             Kr      1.006 658 281(10)        -55516.3(16)          -55600(300)         -55523.1(57) c
+  168
+      Ho2+                       2.99(7) m           84
+                                                        Kr+       1.000 670 819(21)        -60012.8(33)           -60060(30)               -
+ 168m
+      Ho2+                        132(4) s           84
+                                                        Kr+       1.000 671 194(21)        -59954.2(33)           -60000(30)               -
+  169
+      Ho2+                       4.72 (1) m          85
+                                                        Rb+       0.994 778 711(25)        -58789.1(40)           -58796(20)         -58820.7(47) c
+
+(a)                         (b)                                                                                                           (c)
+      Ref. [24]                       Uncertainty inflated due to possible mixture of ground and isomeric states. See text for details.         Ref. [25]
+
+
+151
+   La, 151 Nd and 151 Pm have been measured using the                                  porting uncertainties smaller by factors of about 10, 13
+MR-TOF mass spectrograph at RIKEN [24]. The CPT                                        and 17, respectively. The authors of [24] also reported
+results presented here agree with all of them, while re-                               the mass of 151 Ce, claiming their observed peak could
+                                                                                                                        5
+
+be a mixture of the ground and the isomeric state. No           in Ref. [24]. The results presented here agree to ∼1σ with
+isomer is reported in the AME2020 [13] or was observed          Ref. [24] for both, while reporting uncertainties that are
+during the CPT measurement. The experiment was con-             smaller by factors of 5 and 6.5, respectively.
+ducted with tacc ≈ 480 ms, which would be enough to
+resolve any isomers with excitation energies of > 30 keV.       A = 168 : 168 Gd and 168,168m Ho
+This result agrees with the reported masses in Ref. [24]           This is the first reported measurement of the 168 Gd
+with a ∼12-times improved precision.                            mass, with an extrapolated mass being recorded in the
+                                                                AME2020 [23]. The main limiting factor in the assigned
+A = 152 : 152 La
+                                                                uncertainty here is low statistics as the isotope is pro-
+  This is the first direct measurement of the mass of           duced from a 10−5 % branch of 252 Cf fission [38]. The
+152                                                             168
+   La, with the AME2020 [23] reporting extrapolated val-            Ho mass in AME2020 [23] is taken from a β-endpoint
+ues. The measurement precision of ∼ 4 × 10−8 achieved           measurement [45], while its isomer mass was calcu-
+at the CPT was limited by 152 La being produced from a          lated from the excitation energy of 59(1) keV obtained
+10−4 % branch of 252 Cf fission [38], as well as by its short   from decay studies [46]. The CPT-measured masses for
+                                                                168,168m
+half-life (t1/2 ) of 287(16) ms [13].                                    Ho are ∼1.5σ lighter than the AME2020 [13, 23]
+                                                                numbers for both the states. The 58.6(36) keV ex-
+A = 154 : 154 Pm                                                citation energy measured at the CPT agrees with the
+                                                                NUBASE2020 value [13]. The mass uncertainties re-
+   The existence of two long-lived states in 154 Pm is well     ported here are smaller by a factor of 9 than that in
+established following early β-decay spectroscopy stud-          the AME2020 for both states.
+ies [39–42]. The NUBASE2020 evaluation [13] associates
+the longer-lived activity (t1/2 = 2.68(7) m) with the           A = 169 : 169 Dy and 169 Ho
+ground state and the J π = (4+) assignment is proposed,
+while the isomer is assigned J π = (1−) and related to             The 169 Dy and 169 Ho masses in the AME2020 [23]
+the shorter-lived activity (t1/2 = 1.73(10) m). However,        are adapted mainly from β-endpoint measurements from
+the excitation energy (and mass) of the isomer is not well      Ref. [47] and [48], respectively. The results reported
+known. The value of −230(50) keV for the excitation en-         here agree with the AME2020 values for both the nu-
+ergy of the isomer in Ref. [13] is spurious and is based on     clides, with improved precisions of factors ∼190 and ∼5,
+β-decay end point measurements [43] that suffer from in-        respectively. Both masses have been measured by the
+complete knowledge of the decay schemes for the ground          JYFLTRAP double Penning trap [25], and are around 1σ
+state and the isomer.                                           and 5σ lighter than the CPT results here. Furthermore,
+   Both states belong to a ∼0.3% branch from 252 Cf fis-        the CPT-measured mass of 169 Dy is about 3.5 times more
+sion according to literature [38]. While measuring the          precise. Upon publication of Ref. [25], the CPT data for
+mass of 154 Pm, a thorough search for the isomeric state        particle identification and measurement of 169 Ho were re-
+was conducted. A potential isomer with excitation en-           examined, confirming the reported result. The disagree-
+ergy between 10 and 20 keV was observed at certain accu-        ment indicates a remeasurement of this mass is worth
+mulation times, but due to some technical issues it could       pursuing in the future.
+not be conclusively identified and measured. As a result,
+the uncertainty on the mass of the ground state was in-
+flated considering a possible mixture of equal proportion                         IV.   DISCUSSION
+between the ground state and an isomeric state of exci-
+tation energy of 20 keV. The result agrees within 1.6σ of                A.   Comparison with mass models
+the AME2020 value [23] with an uncertainty smaller by
+a factor of about 2.5. The CPT ground state mass also             The measured mass results were compared against pre-
+agrees with the value reported in Ref [24], but is a factor     dictions from five commonly used mass models. These in-
+of ∼2.5 more precise. The authors of Ref. [24] did not          clude microscopic approaches namely the Hartree-Fock-
+observe the isomeric state.                                     Bogoliubov (HFB-27) [49] and the Duflo-Zuker (DZ) [50]
+                                                                mass models, macroscopic-microscopic models like the
+A = 155 : 155 Ce and 155 Pr                                     Weizsäcker-Skyrme (WS4) [51] and the Finite Range
+   The AME2020 [23] reports an extrapolated mass for            Droplet Model (FRDM2012) [52], and the global Koura-
+155
+    Ce, while that for 155 Pr was taken from a CPT              Tachibana-Uno-Yamada (KTUY) [53] mass model [54].
+TOF-ICR measurement [44]. The low production of                 The comparison is presented in Fig. 4 and Table II as
+155
+    Ce, belonging to a 10−5 % fission branch [38], along        mass differences between the predictions and measure-
+with its short t1/2 of 313(7) ms [13] limited the precision     ments of the 20 isotopes persented here. Additionally, the
+achieved with the current measurements. The current             mass differences between the mass-model predictions and
+CPT results agree with the AME2020 values for both the          AME2020 results [13, 23] for all experimentally measured
+nuclides, while reporting an eight-times improvement in         masses are shown in Table II. The differences are pre-
+the precision of 155 Pr. Both isotopes have been reported       sented in the form of absolute mass differences ( ∆M ),
+                                                                                                                                                                         6
+
+                                                          WS4 (2014)                               B.        Two-neutron separation energy
+                             1.5                          KTUY (2005)
+                                                          HFB-27 (2014)
+
+
+
+
+ME (This work mass models)
+                                                          DZ (1995)            A key contribution of masses in r-process calculations
+                             1.0                          FRDM2012 (2012)
+                                                                            is through the neutron separation energy (Sn ) [2], given
+                             0.5                                            as Sn (Z, N ) = M (Z, N − 1) − M (Z, N ) + mn , where
+
+
+
+           [MeV]
+                                                                            M (Z, N ) is the mass of a nuclide with Z protons and N
+                             0.0                                            neutrons, and mn is the mass of a neutron. However,
+                                                                            due to the odd-even effects in nuclear binding energies
+                             0.5
+                                                                            described by the pairing term in the semi-empirical mass
+                             1.0                                            formula, the two-neutron separation energy, defined as
+                                                                            S2n (Z, N ) = M (Z, N − 2) − M (Z, N ) + 2mn can also
+                             147        147 e                               give useful insights into the local nuclear structure that
+                                B
+                             147 a
+                                L
+                             151 a      150Pr
+                                        151 rP                    Ho
+                                     C                                      impacts element formation. The S2n of all the elements
+                             152La
+                             147La
+                             150Ce
+                                        155 rP
+                                      1 4 7 Pr
+                                      151 d N
+                                      1 5 1 Nd
+                                           P
+                                C
+                             151 e
+                                C
+                             155 e    154 m
+                                      168 m
+                                      169GdP
+                                           D
+                                       168 y
+                                     168 Ho
+                                                                            whose masses are presented here are calculated using the
+                                          m
+                                       169 oH
+                                                                            AME2020 [23] values and the masses reported here (see
+ FIG. 4. Comparison between mass excesses (ME) from this                    Fig. 5).
+ work and five mass models, namely WS4 [51], KTUY [53],
+ HFB-27 [49], DZ [50], and FRDM2012 [52].
+                                                                                        18                                                 AME2020 (measured)
+                                                                                                                                           AME2020 (extrapolated)
+                                                                                                                                           Recalculated with this work
+                                                                                        16
+
+                                                                                        14
+ and the root mean square mass differences (σ). The                         S2n [MeV]   12
+ mass models do not compare well against the current
+ measurements, or the previously measured data from the                                 10
+                                                                                                                                                                      Ho
+ AME2020 [13, 23]. Best agreement is found in the case                                   8
+                                                                                                                                          Pr Nd Pm         Gd Dy
+ of the WS4, while the KTUY has the worst agreement                                                                               Ba La Ce
+ with the current measurements. A similar trend can be                                   80             85       90         95       100          105           110
+                                                                                                                      Neutron number (N)
+ found between the models and the AME2020. The de-
+ viations arise from the theoretical description of the nu-
+ cleus, which uses a number of free parameters depending                    FIG. 5. Two neutron separation energy curves calculated with
+                                                                            mass data from the AME2020 [23] and masses presented in
+ on the models. These parameters when fitted to mea-
+                                                                            this work.
+ sured masses allow the models to extrapolate better for
+ unknown nuclides [54]. With the development of new ad-
+                                                                               A steep dip in the S2n curve would indicate a shell
+ vanced rare isotope beam facilities [55–59], more exotic
+                                                                            closure, as can be seen around N ∼ 82 corresponding
+ nuclides will be accessible for precision measurements,
+                                                                            to the neutron magic number 82. On the other hand, a
+ enabling better predictions and extrapolations from the
+                                                                            slight positive kink in the curves could imply the presence
+ models.
+                                                                            of some nuclear deformation [7, 60]. Such kinks can be
+                                                                            found over the region N ∼ 89 − 94 in elements Ba−Dy
+                                                                            with the AME2020 [23] masses. Calculations made with
+                                                                            masses of isotopes of Ba−Pm from this work agree fairly
+ TABLE II. Comparison of masses from different mass models                  well with this trend.
+ with the masses of 20 isotopes reported in this work, and all
+ experimentally measured masses in the AME2020. The dif-
+ ferences are expressed in the form of absolute mass differences                              V.    ASTROPHYSICAL IMPLICATIONS
+ ( ∆M ), and the root mean square mass differences (σ).
+
+                                         Comparison, in keV, with              The impact of CPT mass measurements on the for-
+                       Mass models                                          mation of the r-process rare-earth abundance peak was
+                                      this work          AME2020
+                                                                            examined by first considering a hot astrophysical outflow
+                                     ∆M        σ      ∆M          σ
+                                                                            with moderate neutron-richness (Ye = Yp /(Yp + Yn ) =
+     WS4 (2014) [51]                  89      109     136        185        0.2) (see Fig. 6). To do so, a baseline was determined
+    KTUY (2005) [53]                 580      712     575        742        from the Duflo-Zuker (DZ) masses [50] and then the
+    HFB-27 (2014) [49]               311      368     366        508        CPT masses were applied to inform the neutron capture
+     DZ (1995) [50]                  229      308     293        420        rates, β-decay rates, β-delayed neutron emission proba-
+    FRDM (2012) [52]                 404      460     408        595        bilities and separation values that enter the nucleosyn-
+                                                                            thesis calculations, as shown in Ref. [11]. Two sets of
+                                                                            results were compared: those utilizing just the previ-
+                                                                            ous CPT measurements (which includes publications be-
+                                                                                                                                               7
+
+tween 2016 and 2022 [5–8]) and those with the full CPT                         10 4
+measurement set, including the new measurements pre-
+sented here. Note AME2016 and AME2020 data was not
+used in these calculations as the goal was to assess the
+impact of CPT measurements alone (some of which were
+reported in AME2020). Since masses newly probed by
+
+                                                                   Abundance
+this work include 152 La, 155 Ce1 and 168 Gd, Fig. 6 shows
+that it is these neutron-rich Z = 57, 58 measurements
+which most impact the abundances, with only very mi-                           10 5
+nor differences in the abundance prediction near A ∼ 168.
+This is because the finalization of abundances mostly                                   Hot wind DZ
+                                                                                        Hot wind DZ+CPT 2016 2022
+takes place below Z = 64 in the astrophysical conditions                                Hot wind DZ+CPT 2016 present
+                                                                                        Solar
+considered here. Although the impact primarily comes
+from incorporating the Z = 58 mass measurements, note                             145   150     155     160     165    170   175   180   185
+                                                                                                         A (Mass Number)
+that the Z = 57 measurement presented here enabled
+updated predictions for neutron emission probabilities
+(Pn ) for 151,152 La. These were previously taken to be          FIG. 6. Abundance pattern predictions for a hot astrophysical
+P0 = 0.85/P1 = 0.15 and P0 = 0.74/P1 = 0.26 [61] re-             condition of moderate neutron-richness (as in [11]) given DZ
+                                                                 mass prediction across the nuclear chart (grey) then updated
+spectively. With the CPT masses, they were found using
+                                                                 with CPT mass measurements. The comparison shows results
+the BeoH code [62–64] to be P0 = 0.94/P1 = 0.06 and              given CPT mass measurements prior to this work (pink) as
+P0 = 0.56/P1 = 0.44 respectively. Thus the new values            well as when the new Z = 57, Z = 58, and Z = 64 neutron-
+show a decrease in the predicted one neutron emission            rich measurements presented here are also considered (or-
+probability of 151 La and an increase for 152 La. Due to         ange). The solar data shown is a symmeterized version of [65]
+the remaining dependence on DZ masses, this calculation          as in [11].
+does not produce a rare-earth peak consistent with solar
+data since it is ultimately missing the ability to hold nu-
+clei in place near A = 164 (i.e. cause a ‘pile-up’ in abun-      to form a rare-earth peak, although the light blue band
+dances). However it is clear that the suite of CPT masses        appears to have the most difficulty hitting the Solar data
+across the nuclear chart completely change abundance             error bars at the peak.
+predictions on the left side of the rare-earth peak. Addi-          The most critical mass region for the formation of the
+tionally, these measurements begin to encroach upon the          rare-earth peak is centered at Z = 60 for the hot sce-
+region of the nuclear chart which most influences peak           nario and on Z = 58 for the cold scenario (see [11]),
+formation, evidenced by the differences seen in Fig. 6           and therefore the parameterization used to determine the
+near A = 164.                                                    isotropic mass structure is centered on these elements,
+   The abundances in Fig. 6 were then used as a baseline                                                    2
+                                                                 M (Z, N ) = MDZ (Z, N )+aN e−(Z−C) /2f . The physics of
+for MCMC calculations which seek to predict the masses
+                                                                 the built-in fall-off, controlled by f , is that isotopic chains
+capable of forming the rare-earth peak observed in the
+                                                                 far from the central element contribute very little toward
+solar abundances. In Fig. 7, two distinct types of mod-
+                                                                 the formation of the rare-earth peak and this method has
+erately neutron-rich (Ye = 0.2) conditions were explored,
+                                                                 little predictive power as to what these masses are. This
+as can be found in accretion disk winds, i.e. the ‘hot’
+                                                                 manifests as the decreasing thinness of the red and blue
+and ‘cold’ cases in [11]. In previous works [11, 67, 68],
+                                                                 bands as one gets further from the central isotopic chains.
+the MCMC predictions were not only informed via the χ2
+                                                                 The previous calculations hinted towards hot conditions
+fit to solar abundances but also constrained by their rms
+                                                                 as those being compatible with both CPT measurements
+deviation from AME2012 data. Those results are repli-
+                                                                 and solar abundance data. This was deduced from the
+cated here by the darker red and blue bands in Fig. 7.
+                                                                 agreement between the hot case mass predictions after
+The nuclear mass data was updated informing the calcu-
+                                                                 N = 100 and the CPT measurement of 164 Sm (N = 102).
+lation to use the full suite of CPT masses measured over
+                                                                 This can be seen in Fig. 7. Keeping in mind that the cold
+the last decade which is shown as the lighter red and blue
+                                                                 case formation scenario is less sensitive to Sm masses, the
+bands in Fig. 7. It can be seen in Fig. 7 that the MCMC
+                                                                 cold case is additionally slightly disfavored.
+method is indeed sensitive to new information through
+the CPT mass incorporation into σrms . In addition, the             Thus with the hot case of primary interest, the new
+mass prediction bands were taken from Fig. 7 and prop-           result was determined from 50 parallel MCMC runs so
+agated through to nucleosynthesis calculations as shown          that the statistics of the new and old results are directly
+in Fig. 8. As can be seen in Fig. 8, all scenarios are able      comparable. For the cold case, 35 MCMC runs were
+                                                                 conducted as a test of whether the general mass trend
+                                                                 survives. This means the cold case error band here (light
+                                                                 blue) could be underestimated by roughly 0.05 MeV, as
+1 these  calculations were conducted before the publication of   discussed in [67], and therefore small discrepancies such
+  Ref. [24]                                                      as those between the light blue band and the CPT masses
+                                                                                                                                                        8
+
+              1.5
+                     La (Z=57)                        Ce (Z=58)                        Sm (Z=62)                        Gd (Z=64)
+              1.0
+
+
+
+M MDZ [MeV]
+              0.5
+
+              0.0     AME2012
+                      CPT 2018,2020,2022
+              0.5     CPT 2024 (this work)                                                                               Hot Wind AME2012
+                      CPT 2024 first measurements                                                                        Hot Wind CPT
+              1.5 94 96 98 100 102 104 106 108 110 94 96 98 100 102 104 106 108 110 94 96 98 100 102 104 106 108 110 94 96 98 100 102 104 106 108 110
+
+              1.0
+
+
+
+M MDZ [MeV]
+              0.5
+
+              0.0
+
+              0.5                                                                                                          Cold Wind AME2012
+                                                                                                                           Cold Wind CPT
+                    94 96 98 100 102 104 106 108 110 94 96 98 100 102 104 106 108 110 94 96 98 100 102 104 106 108 110 94 96 98 100 102 104 106 108 110
+                         Neutron Number (N)               Neutron Number (N)               Neutron Number (N)               Neutron Number (N)
+
+FIG. 7. MCMC mass predictions for the isotopic chains of La (Z=57), Ce (Z=58), Sm (Z=62), and Gd (Z=64) (from left to
+right) for both a hot astrophysical wind (top row) and a cold wind (bottom row). The darker colored band shows previously
+published result [11] which made use of AME2012 [66] masses only to inform the MCMC method. The lighter colored bands
+show the new results where AME2016 + all CPT measured masses are instead informing the calculations. The previously
+published results made use of 50 parallel MCMC runs; here the new lighter colored bands are determined from 50 runs in the
+hot wind case and 35 runs in the cold wind case. Note that the measurements presented in this work are highlighted separately
+from past CPT published masses, with the cases that are the first precision Penning Trap measurements featured in purple.
+
+
+at Z = 58 should not be viewed as significant. Even                                refined given that the bands for the mass predictions have
+when informed by extended mass data set provided by                                adjusted themselves based on the new CPT mass infor-
+the CPT, the cold wind mass trend behavior at N = 100                              mation at lower neutron numbers. This directly demon-
+remains, so measurements of nuclei nearby to and includ-                           strates the ability of mass measurements across isotopic
+ing Z = 58 and N = 100 would be informative. How-                                  chains to inform extrapolations and statistical methods
+ever, with the available data the hot wind continues to                            seeking to assign mass values based on trends in the nu-
+be slightly favored by the MCMC analysis for the reasons                           clear data at lower neutron numbers. The suite of CPT
+discussed earlier.                                                                 data for Z = 57 − 64 measured over the last decade are
+   Additionally, the previous work highlighted the impor-                          not only informing nucleosynthesis calculations directly
+tance of N = 104 measurements in confirming the hot                                as inputs but also indirectly constraining abundances be-
+wind’s predicted mechanism of rare-earth peak forma-                               yond their direct reach via their influence on extrapola-
+tion (as highlighted by the dip in the red band of the                             tions and predictions for masses at higher neutron num-
+figure implying this region to be of enhanced stability                            bers.
+thereby causing the abundance pile-up that forms the
+peak). Unfortunately, the N = 104 measurement pre-
+sented in this work cannot be used to exclude the hot                                                  VI.    CONCLUSIONS
+conditions since peak formation is not significantly influ-
+enced by Z = 64 isotopes, as was demonstrated by Fig. 6.                              In this work, new mass measurements in the neutron-
+The CPT Z = 64, N = 104 measurement suggests that                                  rich rare-earth region have been presented, that are im-
+if there is a nuclear structure feature at N = 104 respon-                         portant to understand the ultimate origin of the r-process
+sible for the rare-earth peak, it is localized to proton                           rare-earth abundance peak. This work builds off of pre-
+numbers Z < 64.                                                                    vious efforts performed with the CPT at CARIBU and
+   Lastly, the significant increase in precision in the abun-                      analyzes for the first time the impact of the full suite of
+dance predictions from the refined MCMC predictions is                             CPT measurements on statistical methods. The aim was
+discussed. In Fig. 8, such refined abundance predictions                           to pin down the astrophysical conditions, consistent with
+can be seen to be especially prominent on the left side                            both measured masses and solar abundance data. Al-
+of the rare-earth peak, reminiscent of the result demon-                           though the measurements presented here encroach upon
+strated in Fig. 6 that CPT masses are directly influential                         the N = 104 region that the MCMC method finds to
+for A < 164 abundances. However, here it can be seen                               be key for rare-earth peak formation, it has been demon-
+that the peak at A = 164 and beyond is also significantly                          strated that the isotopic chain of Z = 64 is unfortunately
+                                                                                                                                     9
+
+              10 4                                                            CPT mass measurements directly impacting abundance
+                                                                              predictions on the left side of the rare-earth peak when
+                                                                              incorporated into the nuclear data that determines the
+                                                                              nucleosynthesis predictions. Importantly, the additional
+                                                                              indirect impact of such measurements, when they are
+                                                                              used to inform statistical methods such as MCMC aim-
+
+  Abundance
+                                                                              ing to predict the unknown masses of neutron-rich nu-
+                                                                              clei, has been demonstrated for the first time. It is
+                                                                              through such collaborative efforts between theory and
+              10 5                                                            experiment, with dedicated investigations of specific re-
+                       Hot wind DZ33                                          gions of the nuclear chart, that the astrophysical origin
+                       Hot wind MCMC+AME2012
+                       Hot wind MCMC+CPT                                      of r-process elements could be teased out over the next
+                       Solar
+                                                                              decade.
+                 145      150       155         160         165   170   175
+                                          A (Mass Number)
+              10 4
+                                                                                            ACKNOWLEDGMENTS
+
+
+                                                                                 This work was performed with the support of US
+                                                                              Department of Energy, Office of Nuclear Physics un-
+
+  Abundance
+                                                                              der Contract No. DE-AC02-06CH11357 (ANL), the
+                                                                              Natural Sciences and Engineering Research Council of
+                                                                              Canada under Grant No. SAPPJ-2018-00028, and the
+              10 5                                                            US National Science Foundation under Grant No. PHY-
+                       Cold wind DZ33                                         2011890 and PHY-2310059. This research used resources
+                       Cold wind MCMC+AME2012
+                       Cold wind MCMC+CPT                                     of ANL’s ATLAS facility, which is a DOE Office of Sci-
+                       Solar                                                  ence User Facility. N.V. acknowledges the support of
+                 145      150       155         160         165   170   175   the Natural Sciences and Engineering Research Council
+                                          A (Mass Number)
+                                                                              of Canada (NSERC). Additional support was provided
+                                                                              by the U.S. Department of Energy through contract
+FIG. 8. Rare-earth peak abundance predictions after apply-                    numbers DE-FG02-02ER41216 (G.C.M), DE-FG02-95-
+ing the masses determined by the MCMC method for the                          ER40934 (R.S.), and LA22-ML-DE-FOA-2440 (G.C.M.
+hot wind (top) and cold wind (bottom) conditions consid-                      and R.S.). R.S. and G.C.M also acknowledge support
+ered here. The comparison shows the abundance range found
+                                                                              by the National Science Foundation Grants No. PHY-
+given past MCMC predictions informed by AME2012 (darker
+band) versus the results given the refined predictions which
+                                                                              1630782 and PHY-2020275 (Network for Neutrinos, Nu-
+make use of the CPT mass measurements for neutron-rich                        clear Astrophysics and Symmetries). M. R. M. ac-
+rare-earths (lighter band). For reference, the grey line shows                knowledges support from the Directed Asymmetric Net-
+the baseline abundance predictions prior to the MCMC ad-                      work Graphs for Research (DANGR) initiative at Los
+justments given the DZ mass model.                                            Alamos National Laboratory (LANL). LANL is operated
+                                                                              by Triad National Security, LLC, for the National Nu-
+                                                                              clear Security Administration of U.S. Department of En-
+too near stability to significantly impact rare-earth for-                    ergy (Contract No. 89233218CNA000001). G. C. M.
+mation. Since an enhanced stability at N = 104 from                           and R.S. acknowledge support through Exascale Nuclear
+a nuclear property like deformation could be localized                        Astrophysics for FRIB (ENAF) a DOE SciDac project.
+to lower mass numbers in the nuclear chart, this indi-                        This work was also partially supported by the Office of
+cates that future measurements at lower proton numbers                        Defense Nuclear Nonproliferation Research & Develop-
+are needed to be carried out at next generation facili-                       ment (DNN R&D), National Nuclear Security Adminis-
+ties like FRIB [55], the N=126 Factory [56], FAIR [57],                       tration, U.S. Department of Energy. This work was per-
+ARIEL [58], and KISS [59].                                                    formed in part under the auspices of the U.S. Department
+   Nevertheless, this work explicitly demonstrates the im-                    of Energy by Lawrence Livermore National Laboratory
+pact that pushing the boundaries along neighboring iso-                       with support from LDRD project 24-ERD02 and under
+topic chains can have on r-process predictions, with the                      Contract DE-AC52-07NA27344.
+
+
+
+
+ [1] E. M. Burbidge, G. R. Burbidge, W. A. Fowler, and                         [2] M. Mumpower, R. Surman, G. McLaughlin,          and
+     F. Hoyle, Reviews of Modern Physics 29, 547 (1957).
+                                                                                                                               10
+
+     A. Aprahamian, Progress in Particle and Nuclear Physics     [16] T. Y. Hirsh, N. Paul, M. Burkey, A. Aprahamian,
+     86, 86 (2016).                                                   F. Buchinger, S. Caldwell, J. A. Clark, A. F. Levand,
+ [3] M. R. Mumpower, R. Surman, D.-L. Fang, M. Beard,                 L. L. Ying, S. T. Marley, G. E. Morgan, A. Nystrom,
+     P. Möller, T. Kawano, and A. Aprahamian, Phys. Rev.             R. Orford, A. P. Galván, J. Rohrer, G. Savard, K. S.
+     C 92, 035807 (2015).                                             Sharma, and K. Siegl, Nuclear Instruments and Methods
+ [4] S. Brett, I. Bentley, N. Paul, R. Surman, and A. Apra-           in Physics Research Section B: Beam Interactions with
+     hamian, The European Physical Journal A 48, 184                  Materials and Atoms 376, 229 (2016), proceedings of the
+     (2012).                                                          XVIIth International Conference on Electromagnetic Iso-
+ [5] R. Orford, N. Vassh, J. A. Clark, G. C. McLaughlin,              tope Separators and Related Topics (EMIS2015), Grand
+     M. R. Mumpower, G. Savard, R. Surman, A. Apra-                   Rapids, MI, U.S.A., 11-15 May 2015.
+     hamian, F. Buchinger, M. T. Burkey, D. A. Gorelov,          [17] S. Eliseev, K. Blaum, M. Block, C. Droese, M. Gon-
+     T. Y. Hirsh, J. W. Klimes, G. E. Morgan, A. Nystrom,             charov, E. M. Ramirez, D. Nesterenko, Y. N. Novikov,
+     and K. S. Sharma, Phys. Rev. Lett. 120, 262702 (2018).           and L. Schweikhard, Physical Review Letters 110,
+ [6] R. Orford, F. G. Kondev, G. Savard, J. A. Clark, W. S.           082501 (2013).
+     Porter, D. Ray, F. Buchinger, M. T. Burkey, D. A.           [18] R. Orford, J. Clark, G. Savard, A. Aprahamian,
+     Gorelov, D. J. Hartley, J. W. Klimes, K. S. Sharma, A. A.        F. Buchinger, M. Burkey, D. Gorelov, J. Klimes, G. Mor-
+     Valverde, and X. L. Yan, Phys. Rev. C 102, 011303                gan, A. Nystrom, W. Porter, D. Ray, and K. Sharma,
+     (2020).                                                          Nuclear Instruments and Methods in Physics Research
+ [7] R. Orford, A phase-imaging technique for precision mass          Section B: Beam Interactions with Materials and Atoms
+     measurements of neutron-rich nuclei with the Canadian            463, 491 (2020).
+     Penning Trap mass spectrometer, Ph.D. thesis, McGill        [19] D. Ray, Mass measurements of neutron-rich nuclides for
+     University (2018).                                               the astrophysical r process using the Canadian Penning
+ [8] R. Orford, N. Vassh, J. A. Clark, G. C. McLaugh-                 trap mass spectrometer, Ph.D. thesis, University of Man-
+     lin, M. R. Mumpower, D. Ray, G. Savard, R. Surman,               itoba (2022).
+     F. Buchinger, D. P. Burdette, M. T. Burkey, D. A.           [20] D. Comaniciu and P. Meer, IEEE Transactions on Pat-
+     Gorelov, J. W. Klimes, W. S. Porter, K. S. Sharma, A. A.         tern Analysis and Machine Intelligence 24, 603 (2002).
+     Valverde, L. Varriano, and X. L. Yan, Phys. Rev. C 105,     [21] B. Liu, M. Brodeur, J. A. Clark, I. Dedes, J. Dudek, F. G.
+     L052802 (2022).                                                  Kondev, D. Ray, G. Savard, A. A. Valverde, D. P. Bur-
+ [9] G. Savard, R. Barber, D. Beeching, F. Buchinger,                 dette, A. M. Houff, R. Orford, W. S. Porter, F. Rivero,
+     J. Crawford, S. Gulick, X. Feng, E. Hagberg, J. Hardy,           K. S. Sharma, and L. Varriano, “Precise mass measure-
+     V. Koslowsky, J. Lee, R. Moore, K. Sharma, and                   ment of the 108,110,112,114,116 rh ground state and isomeric
+     M. Watson, Nuclear Physics A 626, 353 (1997), proceed-           state(s),” (2024), arXiv:2410.00389 [nucl-ex].
+     ings of the Third International Conference on Nuclear       [22] D. Ray, A. A. Valverde, M. Brodeur, F. Buchinger,
+     Physics at Storage Rings.                                        J. A. Clark, B. Liu, G. E. Morgan, R. Orford, W. S.
+[10] G. Savard, R. C. Barber, C. Boudreau, F. Buchinger,              Porter, G. Savard, K. S. Sharma, and X. L. Yan,
+     J. Caggiano, J. Clark, J. E. Crawford, H. Fukutani,              “Phase-imaging ion-cyclotron-resonance mass spectrom-
+     S. Gulick, J. C. Hardy, A. Heinz, J. K. P. Lee, R. B.            etry with the canadian penning trap at caribu,” (2024),
+     Moore, K. S. Sharma, J. Schwartz, D. Seweryniak, G. D.           arXiv:2407.13802 [physics.ins-det].
+     Sprouse, and J. Vaz, in Atomic Physics at Accelerators:     [23] M. Wang, W. Huang, F. Kondev, G. Audi, and S. Naimi,
+     Mass Spectrometry, edited by D. Lunney, G. Audi, and             Chinese Physics C 45, 030003 (2021).
+     H.-J. Kluge (Springer Netherlands, Dordrecht, 2001) pp.     [24] S. Kimura, M. Wada, H. Haba, H. Ishiyama, S. Ishizawa,
+     223–230.                                                         Y. Ito, T. Niwase, M. Rosenbusch, P. Schury, and
+[11] N. Vassh, G. C. McLaughlin, M. R. Mumpower, and                  A. Takamine, Phys. Rev. C 110, 045810 (2024).
+     R. Surman, The Astrophysical Journal 907, 98 (2021).        [25] A. Jaries, S. Nikas, A. Kankainen, T. Eronen, O. Be-
+[12] G. Savard, S. Baker, C. Davids, A. Levand, E. Moore,             liuskina, T. Dickel, M. Flayol, Z. Ge, M. Hukkanen,
+     R. Pardo, R. Vondrasek, B. Zabransky, and G. Zinkann,            M. Mougeot, I. Pohjalainen, A. Raggio, M. Reponen,
+     Nuclear Instruments and Methods in Physics Research              J. Ruotsalainen, M. Stryjczyk, and V. Virtanen, “Prob-
+     Section B: Beam Interactions with Materials and Atoms            ing the n=104 midshell region for the r process via
+     266, 4086 (2008).                                                precision mass spectrometry of neutron-rich rare-earth
+[13] F. Kondev, M. Wang, W. Huang, S. Naimi, and G. Audi,             isotopes with the JYFLTRAP double Penning trap,”
+     Chinese Physics C 45, 030001 (2021).                             (2024), arXiv:2405.08511 [nucl-ex].
+[14] G. Savard, A. Levand, and B. Zabransky, Nuclear In-         [26] G. Savard, J. Wang, K. Sharma, H. Sharma, J. Clark,
+     struments and Methods in Physics Research Section B:             C. Boudreau, F. Buchinger, J. Crawford, J. Greene,
+     Beam Interactions with Materials and Atoms 376, 246              S. Gulick, A. Hecht, J. Lee, A. Levand, N. Scielzo,
+     (2016), proceedings of the XVIIth International Confer-          W. Trimble, J. Vaz, and B. Zabransky, International
+     ence on Electromagnetic Isotope Separators and Related           Journal of Mass Spectrometry 251, 252 (2006), Ultra-
+     Topics (EMIS2015), Grand Rapids, MI, U.S.A., 11-15               accurate mass spectrometry and related topics - Dedi-
+     May 2015.                                                        cated to H.-J. Kluge on the occasion of his 65th birthday
+[15] C. N. Davids and D. Peterson, Nuclear Instruments and            anniversary.
+     Methods in Physics Research Section B: Beam Interac-        [27] D. Hoffman and W. Daniels, Journal of Inorganic and
+     tions with Materials and Atoms 266, 4449 (2008), pro-            Nuclear Chemistry 26, 1769 (1964).
+     ceedings of the XVth International Conference on Elec-      [28] H. Yamamoto, Y. Ikeda, K. Kawade, T. Katoh, and
+     tromagnetic Isotope Separators and Techniques Related            T. Nagahara, Journal of Inorganic and Nuclear Chem-
+     to their Applications.                                           istry 43, 855 (1981).
+                                                                                                                             11
+
+[29] T. Ikuta, A. Taniguchi, H. Yamamoto, K. Kawade, and               Vierinen, and P. A. Wilmarth, Phys. Rev. C 42, R1171
+     Y. Kawase, Journal of the Physical Society of Japan 64,           (1990).
+     3244 (1995), https://doi.org/10.1143/JPSJ.64.3244.           [48] K. Miyano and T. Kuroyanagi, Nuclear Physics 49, 315
+[30] R. Roussille, J. Pinston, H. Börner, H. Koch, and                (1963).
+     D. Heck, Nuclear Physics A 246, 380 (1975).                  [49] S. Goriely and R. Capote, Phys. Rev. C 89, 054318
+[31] R. Firestone, H. Choi, R. Lindstrom, G. Mol-                      (2014).
+     nar, S. Mughabghab, R. Paviotti-Corcuera, Z. Revay,          [50] J. Duflo and A. P. Zuker, Phys. Rev. C 52, R23 (1995),
+     A. Trkov, C. Zhou, and V. Zerkin, Lawrence Berkeley               arXiv:nucl-th/9505011 [nucl-th].
+     National Laboratory Publications (2004).                     [51] N. Wang, M. Liu, X. Wu, and J. Meng, Physics Letters
+[32] C. Wiedner, A. Heusler, J. Solf, and J. Wurm, Nuclear             B 734, 215 (2014).
+     Physics A 103, 433 (1967).                                   [52] P. Möller, A. Sierk, T. Ichikawa, and H. Sagawa, Atomic
+[33] M. Matos, Isochronous mass measurements of short-lived            Data and Nuclear Data Tables 109-110, 1 (2016).
+     neutron rich nuclides at the FRS-ESR facilities, Ph.D.       [53] H. Koura, T. Tachibana, M. Uno, and M. Yamada,
+     thesis, Citeseer (2004).                                          Progress of Theoretical Physics 113, 305 (2005).
+[34] R. Knöbel, M. Diwisch, H. Geissel, Y. A. Litvinov,          [54] D. Lunney, J. M. Pearson, and C. Thibault, Rev. Mod.
+     Z. Patyk, W. R. Plaß, C. Scheidenberger, B. Sun, H. We-           Phys. 75, 1021 (2003).
+     ick, F. Bosch, D. Boutin, L. Chen, C. Dimopoulou,            [55] T. Glasmacher, B. Sherrill, W. Nazarewicz, A. Gade,
+     A. Dolinskii, B. Franczak, B. Franzke, M. Hausmann,               P. Mantica, J. Wei, G. Bollen, and B. Bull, Nuclear
+     C. Kozhuharov, J. Kurcewicz, S. A. Litvinov, M. Matoš,           Physics News 27, 28 (2017).
+     M. Mazzocco, G. Münzenberg, S. Nakajima, C. Nocif-          [56] G. Savard, M. Brodeur, J. Clark, R. Knaack, and
+     oro, F. Nolden, T. Ohtsubo, A. Ozawa, J. Stadlmann,               A. Valverde, Nuclear Instruments and Methods in
+     M. Steck, T. Suzuki, P. M. Walker, M. Winkler, and                Physics Research Section B: Beam Interactions with Ma-
+     T. Yamaguchi, The European Physical Journal A 52,                 terials and Atoms 463, 258 (2020).
+     138 (2016).                                                  [57] I. Selyuzhenkov, Journal of Physics: Conference Series
+[35] J. Pinston, R. Roussille, H. Börner, W. Davidson,                1685, 012020 (2020).
+     P. Jeuch, H. Koch, K. Schreckenbach, and D. Heck, Nu-        [58] J. Dilling and R. Krücken, “The experimental facilities
+     clear Physics A 270, 61 (1976).                                   at isac,” in ISAC and ARIEL: The TRIUMF Radioac-
+[36] O. Straume, G. Løvhøiden, and D. Burke, Zeitschrift für          tive Beam Facilities and the Scientific Program, edited
+     Physik A Atoms and Nuclei 295, 259 (1980).                        by J. Dilling, R. Krücken, and L. Merminga (Springer
+[37] U. Bertelsen, G. Ewan, and H. Nielsen, Nuclear Physics            Netherlands, Dordrecht, 2014) pp. 111–114.
+     50, 657 (1964).                                              [59] H.      Miyatake       and    K.     collaboration,   AIP
+[38] T. England and B. Rider, ENDF-349, LA-UR-94-3106,                 Conference          Proceedings        2319,        080006
+     Los Alamos National Laboratory (1994).                            (2021),               https://pubs.aip.org/aip/acp/article-
+[39] J. D’auria, D. Ostrom, and S. Gujrathi, Nuclear Physics           pdf/doi/10.1063/5.0036990/14225313/080006 1 online.pdf.
+     A 178, 172 (1971).                                           [60] F. Iachello, Phys. Rev. Lett. 87, 052502 (2001).
+[40] O. Tannila and J. Kantele, Zeitschrift für Physik A         [61] P. Möller, B. Pfeiffer, and K.-L. Kratz, Phys. Rev. C 67,
+     Hadrons and nuclei 251, 87 (1972).                                055802 (2003).
+[41] I. Preiss and J. Labrecque, Journal of Inorganic and Nu-     [62] T. Kawano, P. Möller, and W. B. Wilson, Phys. Rev. C
+     clear Chemistry 35, 1057 (1973).                                  78, 054601 (2008).
+[42] H. Yamamoto, K. Kawade, H. Fukaya, and T. Katoh,             [63] M. R. Mumpower, T. Kawano, and P. Möller, Phys. Rev.
+     Journal of the Physical Society of Japan 37, 10 (1974).           C 94, 064317 (2016).
+[43] W. Huang, M. Wang, F. Kondev, G. Audi, and S. Naimi,         [64] M. R. Mumpower, T. Kawano, and T. M. Sprouse, Phys.
+     Chinese Physics C 45, 030002 (2021).                              Rev. C 106, 065805 (2022).
+[44] J. Van Schelt, D. Lascar, G. Savard, J. A. Clark, S. Cald-   [65] M. Arnould, S. Goriely, and K. Takahashi, Physics Re-
+     well, A. Chaudhuri, J. Fallis, J. P. Greene, A. F. Levand,        ports 450, 97 (2007), arXiv:0705.4512 [astro-ph].
+     G. Li, K. S. Sharma, M. G. Sternberg, T. Sun, and B. J.      [66] G. Audi, M. Wang, A.H. Wapstra, F.G. Kondev, M. Mac-
+     Zabransky, Phys. Rev. C 85, 045805 (2012).                        Cormick, X. Xu, and B. Pfeiffer, Chinese Physics C 36,
+[45] K. Kawade, H. Yamamoto, K. Tsuchiya, and T. Katoh,                1287 (2012).
+     Journal of the Physical Society of Japan 34, 857 (1973).     [67] N. Vassh, G. C. McLaughlin, M. R. Mumpower, and
+[46] R. Chasteler, J. Nitschke, R. Firestone, K. Vierinen, and         R. Surman, Frontiers in Physics 10, 1046638 (2022).
+     P. Wilmarth, Physical review C 42, R1796 (1990).             [68] N. Vassh, G. C. McLaughlin, M. R. Mumpower, and
+[47] R. M. Chasteler, J. M. Nitschke, R. B. Firestone, K. S.           R. Surman, arXiv e-prints , arXiv:2202.09437 (2022),
+                                                                       arXiv:2202.09437 [nucl-th].
+

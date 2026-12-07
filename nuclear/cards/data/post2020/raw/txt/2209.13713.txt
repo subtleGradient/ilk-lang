@@ -1,0 +1,519 @@
+                                             Studying Gamow-Teller transitions and the assignment of isomeric and ground states at
+                                                                                   N = 50
+
+                                           Ali Mollaebrahimia,b,c,∗, Christine Hornungb , Timo Dickelb,c , Daler Amanbayevb , Gabriella Kripko-Konczb , Wolfgang R. Plaßb,c ,
+                                            Samuel Ayet San Andrésb,c , Sönke Beckb,c , Andrey Blazhevd , Julian Bergmannb , Hans Geisselb,c , Magdalena Górskac , Hubert
+                                                      Grawec,1 , Florian Greinerb , Emma Haettnerc , Nasser Kalantar-Nayestanakia , Ivan Miskunb , Frédéric Nowackie ,
+                                           Christoph Scheidenbergerb,c,f , Soumya Bagchib,c,g,h , Dimiter L. Balabanskii , Ziga Brencicj , Olga Charviakovak , Paul Constantini ,
+                                              Masoumeh Dehghanc , Jens Ebertb , Lizzy Gröfb , Oscar Halll , Muhsin N. Harakeha , Satbir Kaurh , Anu Kankainenm,n , Ronja
+                                           Knöbelc , Daria A. Kostylevab,c , Natalia Kurkovao , Natalia Kuzminchukc , Israel Mardorp,q , Dragos Nichitai,r , Jan-Hendrik Ottob ,
+                                           Zygmunt Patykk , Stephane Pietric , Sivaji Purushothamanc , Moritz Pascal Reiterl , Ann-Kathrin Rinkb , Heidi Roeschc,s , Anamaria
+                                           Spătarui,r , Goran Stanict , Alexandru Statei,r , Yoshiki K. Tanakau , Matjaz Venceljj , Helmut Weickc , John S. Winfieldc,2 , Michael I.
+                                                                                                      Yavorv , Jianwei Zhaoc
+                                                                   a Nuclear Energy Group, ESRIG, University of Groningen, Zernikelaan 25, 9747 AA, Groningen, The Netherlands
+
+
+
+
+arXiv:2209.13713v1 [nucl-ex] 27 Sep 2022
+                                                                        b II. Physikalisches Institut, Justus-Liebig-Universität, Heinrich-Buff-Ring 16, Gießen, 35392, Germany
+                                                                        c GSI Helmholtzzentrum für Schwerionenforschung GmbH, Planckstraße 1, Darmstadt, 64291, Germany
+                                                                             d Institut für Kernphysik, Universität zu Köln, Universitätsstraße 16, Köln, D-50937, Germany
+                                                                                     e Université de Strasbourg, CNRS, IPHC UMR, Strasbourg, 7178, F-67000, France
+                                                          f Helmholtz Research Academy Hesse for FAIR (HFHF), GSI Helmholtz Center for Heavy Ion Research, , Gießen, 35392, Germany
+                                                                             g Indian Institute of Technology (Indian School of Mines), Jharkhand, Dhanbad, 826004, India
+                                                                                           h Saint Mary’s University, 923 Robie St, Halifax, NS B3H 3C3, Canada
+                                                                i Extreme Light Infrastructure-Nuclear Physics (ELI-NP), Strada Reactorului 30, Bucharest-Măgurele, 077125, Romania
+                                                                                      j Jozef Stefan Institute, Jamova cesta 39, Ljubljana, SI-1000 Ljubljana, Slovenia
+                                                                                       k National Centre for Nuclear Research, Pasteur 7, Warszawa, 02-093, Poland
+                                                                                             l University of Edinburgh, , Edinburgh, EH9 3FD, United Kingdom
+                                                                                          m University of Jyväskylä, Seminaarinkatu 15, Jyväskylä, 40014, Finland
+                                                                                                  n Helsinki Institute of Physics, , Helsinki, 00014, Finland
+                                                                                          o Flerov Laboratory of Nuclear Reactions, JINR, Dubna, 141980, Russia
+                                                                                                       p Tel Aviv University, , Tel Aviv, 6997801, Israel
+                                                                                                  q Soreq Nuclear Research Center, , Yavne, 81800, Israel
+                                                  r Doctoral School in Engineering and Applications of Lasers and Accelerators, University Polytechnica of Bucharest, , Bucharest, 060811, Romania
+                                                                                     s Technische Universität Darmstadt, Karolinenpl. 5, Darmstadt, D-64289, Germany
+                                                                                            t Johannes Gutenberg-Universität Mainz, , Mainz, 55099, Germany
+                                                                          u High Energy Nuclear Physics Laboratory, RIKEN, 2-1 Hirosawa, Wako, Saitama, 351-0198, Japan
+                                                                                        v Institute for Analytical Instrumentation, RAS, , Petersburg, 190103, Russia
+
+
+
+
+                                           Abstract
+                                           Direct mass measurements of neutron-deficient nuclides around the N = 50 shell closure below 100 Sn were performed at the FRS
+                                           Ion Catcher (FRS-IC) at GSI, Germany. The nuclei were produced by projectile fragmentation of 124 Xe, separated in the fragment
+                                           separator FRS and delivered to the FRS-IC. The masses of 14 ground states and two isomers were measured with relative mass
+                                           uncertainties down to 1×10−7 using the multiple-reflection time-of-flight mass spectrometer of the FRS-IC, including the first direct
+                                           mass measurements of 98 Cd and 97 Rh. A new QEC = 5437 ± 67 keV was obtained for 98 Cd, resulting in a summed Gamow-Teller
+                                           (GT) strength for the five observed transitions (0+ −→ 1+ ) as B(GT) = 2.94+0.32
+                                                                                                                        −0.28 . Investigation of this result in state-of-the-art shell
+                                           model approaches sheds light into a better understanding of the GT transitions in even-even isotones at N = 50. The excitation
+                                           energy of the long-lived isomeric state in 94 Rh was determined for the first time to be 293 ± 21 keV. This, together with the shell
+                                           model calculations, allows the level ordering in 94 Rh to be understood.
+                                           Keywords:
+                                           Mass spectrometry, multiple-reflection time-of-flight mass spectrometer, N = 50, Gamow-Teller transition, B(GT) value, nuclear
+                                           shell structure, isomers, isomer-to-ground state ratio, exotic nuclei
+
+
+                                                                                                                                  1. Introduction
+                                              ∗ Corresponding author
+
+                                                Email address: Ali.mollaebrahimi@exp2.physik.uni-giessen.de
+                                           (Ali Mollaebrahimi)
+                                                                                                                                     The mass of a nucleus reflects its total binding energy and
+                                              1 Deceased                                                                          can be measured directly by high-precision mass spectrome-
+                                              2 Deceased                                                                          try. The mass is one of the most fundamental properties in the
+                                           Preprint submitted to Physics Letters B                                                                                                     September 29, 2022
+study of nuclear structure [1]. Isotopes in the medium-heavy             2. Experiment
+and neutron-deficient region near the N = 50 and N = Z lines
+are of special interest for nuclear structure studies as this re-           The FRS Ion Catcher (FRS-IC) [30] is an experimental setup
+gion of the nuclear chart exhibits numerous unique phenomena             installed at the final focal plane of the fragment separator FRS
+[2, 3, 4, 5, 6]. Of these isotopes, the heaviest doubly-magic            [31] at GSI. The FRS in combination with the FRS-IC enables
+N = Z nucleus, 100 Sn, is the most desirable to study and attracts       experiments with trapped exotic nuclei. The FRS-IC consists
+considerable attention [7, 8]. Independent measurements of the           of three main parts: (i) the gas-filled Cryogenic Stopping Cell
+properties of 100 Sn, such as the QEC value [9, 10] or the produc-       (CSC) [32, 33, 34] for slowing-down and thermalization of
+tion cross-section [11] do not agree, which called for additional        the exotic nuclei produced at relativistic energies, (ii) a radio-
+investigations [12]. Associated with the contradicting experi-           frequency quadrupole (RFQ) beamline [29, 35, 36, 37] for
+mental results for the QEC are also large discrepancies in the           mass-selective transport and differential pumping, (iii) the MR-
+Gamow-Teller strength B(GT). In general, strong resonances               TOF-MS [28, 29] for performing direct mass measurements,
+in Gamow-Teller (GT) transitions are observed for the isotopes           which entails a unique combination of performance parameters
+decaying by β+ or Electron Capture (EC) processes. The reso-             - fast (∼ms), accurate, broadband and non-scanning [28] op-
+nance is known to occur as a result of the interaction between           eration. The mass measurement is done by injecting ions into
+the nucleons in the configuration of 1g9/2 and 1g7/2 orbitals near       the isochronous Time-Of-Flight (TOF) analyzer and confining
+the N = Z = 50 shell closure [13, 14, 15, 16] and the accessible         them for a given number of turns between two electrostatic mir-
+Gamow-Teller strength distribution within the large QEC values           rors. The ions with different mass-to-charge ratio (m/q), obtain
+close to the proton drip-line. Necessary input parameters for            different velocities and are spatially separated in their path-line
+the determination of the B(GT) are the QEC values, half-lives,           in the TOF analyzer. The mass-range selector (MRS) [28] at the
+decay branching ratios and the level scheme of daughter nuclei.          center of the analyzer can also cut a certain range of masses by
+The most precise determination of QEC value is obtained by               applying deflecting pulses while ions pass through it. The ions
+direct mass measurements of the mother and daughter nuclei.              are then ejected from the TOF analyzer by opening the exit mir-
+However, the production of exotic isotopes close to the proton           ror toward the detector for recording the TOF for the different
+drip-line and in the vicinity of the N = Z line is challenging           m/q species.
+due to the very low production cross sections. As a result, their           In the experiments reported here, the exotic nuclei and
+mass has often been measured indirectly with poor mass accu-             their isomeric states were produced via projectile fragmenta-
+racy and not for all relevant isotopes so far.                           tion in two experiments. Experiment I was performed with
+                                                                         an 800 MeV/u 124 Xe projectile beam with an intensity of up
+                                                                         to 1.5 · 109 ions per spill, a typical spill length of 3 s and a
+   By measuring the masses of nuclei, one can also study the
+                                                                         repetition rate of 0.2 Hz on a beryllium production target with
+appearance of excited metastable states, known as nuclear iso-
+                                                                         an areal density of 8045 mg/cm2 . The FRS was centered on
+mers. The properties of nuclear isomers [17, 18, 19] are also            98
+                                                                            Cd. The mono-energetic degrader at the central focal plane
+of great importance for understanding the structure of nuclei.
+                                                                         had an areal density of 737 mg/cm2 . The fragments were then
+Nuclear-shape deformations and excitation of nucleons in their
+                                                                         stopped and thermalized in the cryogenic stopping cell of the
+shell levels can result in a major spin change compared to
+                                                                         FRS-IC operating with helium at 85±1 K and 110±5 mbar cor-
+the corresponding ground state. Isomeric states can be in-
+                                                                         responding to an areal gas density of 6.57±0.34 mg/cm2 , and
+vestigated by high-precision mass spectrometry, yielding di-
+                                                                         with a mean ion extraction time of about 80 ms from the CSC.
+rect proof of their existence and determination of their exci-
+                                                                         The ions were then transported to MR-TOF-MS for the high-
+tation energy relative to the ground state. During the last two
+                                                                         precision mass measurements. Experiment II was performed
+decades, high-resolution direct mass measurements of isomers
+                                                                         with a 600 MeV/u 124 Xe projectile beam with an intensity of
+were mainly performed with storage rings [20, 21] and Penning
+                                                                         up to 1 · 109 ions per spill, with a typical spill length of 500 ms
+traps [22, 23]. The recent improvement of the MR-TOF-MS
+                                                                         and a repetition rate of 0.25 Hz on a beryllium production target
+(Multiple-Reflection Time-Of-Flight Mass Spectrometer) tech-
+                                                                         with an areal density of 1622 mg/cm2 . The centered fragment in
+nique with high resolving power [24] has facilitated the dis-
+                                                                         the FRS was 94 Rh. The mono-energetic degrader at the central
+covery and study of low-lying isomeric states [25, 26]. The
+                                                                         focal plane had an areal density of 737 mg/cm2 . The CSC oper-
+FRS Ion Catcher (FRS-IC) at the fragment separator [27] at
+                                                                         ated at a pressure of 75±5 mbar and a temperature of 82±1 K,
+GSI offers unique conditions for production and high-precision
+                                                                         corresponding to an areal density of 4.64±0.31 mg/cm2 helium.
+measurements of the ground-state and isomeric-state masses of
+                                                                         This results in a mean ion extraction time of about 200 ms from
+exotic nuclei [28, 29, 30].
+                                                                         CSC. In both experiments, a mass resolving power of 400,000
+                                                                         to 500,000 was achieved.
+   The nuclear structure at N = 50 was studied experimentally               The development and validation of the MR-TOF-MS data
+by studying 14 isotopes and 2 isomers in that region of the nu-          analysis procedure is presented in a separate publication [38].
+clear chart, and the results where used to benchmark state-of-           To convert time-of-flight into mass calibrant ions are used;
+the-art large scale shell-model calculations and thus provide an         all (see Tab. 1) have have negligible small mass uncertain-
+improved basis for the predictions of the nuclear structure of           ties. Mass values, their uncertainties and rates of the measured
+100
+    Sn.                                                                  isotopes are obtained after fitting the mass peaks to a Hyper
+                                                                     2
+Exponentially-Modified Gaussian (Hyper-EMG) function [39].               are from the β-end-point energy measurement with QEC =
+The procedure allows accurate mass determination even for the            5430 ± 40 keV published in a conference proceeding [48] and
+most challenging conditions, including very low numbers of               in a non-peer-reviewed laboratory report [49] and QEC =
+events and overlapping mass peaks. Unresolved isomeric states            5330 ± 140 keV evaluated based on a semi-empirical method
+are reflected as an additional uncertainty contribution to the           [50]. The high sensitivity and reliability of the MR-TOF-MS
+evaluation of the ground-state mass (AME, appendix B4 [40]).             setup provides the possibility of a mass measurement with a
+In the mass measurements reported in Ref. [24], a total relative         very-low number of identified ions. This has been verified in
+uncertainty down to 1.7 · 10−8 was achieved.                             previous experiments using the FRS-IC [25, 24]. A further
+                                                                         benchmark is the high mass-accuracy achieved with only 5-6
+3. Results                                                               counts (97 Pd and 100 Pd) in this paper. 98 Cd (7 counts) was an-
+                                                                         alyzed using the same technique, see (Figure 1). An expected
+   The mass measurements are summarized in Table 1. The                  background of 1.7 ± 0.2 counts under the peak is determined
+Birge ratio [41] is calculated for the isotopes with known di-           from the measurement. The probability of having 7 background
+rect mass measurements to be 0.86, thus showing the excel-               events based on the expected background is only 0.15%. The
+lent agreement with literature values. For 97 Ag, the isomer-            possibility that an unexpected contamination peak lies beneath
+to-ground-state ratio of 0.079 ± 0.019 was obtained and is in            the 98 Cd is included in the uncertainty of the mass value. From
+agreement with Ref. [25]. As the mass accuracy reported here             the particle identification of the FRS and the known efficien-
+is similar to the one reported in [25] we calculate the weighted         cies of the setup we expect 4 events of 98 Cd, thus in very good
+average of the mass excess value to −70914 ± 10 keV                      agreement with the measured rate. A mass excess value of
+   The excitation energy of the isomeric state in 94g,m Rh is mea-       −67633 ± 60 keV was determined for the ground state of 98 Cd.
+sured for the first time and is determined to be 293±21 keV. The         Note that the production of 98 Cd by projectile fragmentation
+measured mass distribution of 94g,m Rh ions and the correspond-          of 124 Xe has a cross section of 18 nb [11] only, which further
+ing fitted curves are shown in Figure 1, where two measure-              illustrates the high sensitivity of the FRS-IC.
+ments are combined and weighted by their errors. For the 94 Rh
+nucleus, two states with half-lives of the order of a minute are         4. Assigned Level scheme for the nuclide 94 Rh
+reported in literature. The relative order of the two states and
+their assigned spins is currently under discussion. In NUBASE               From our mass measurement, it was possible to directly mea-
+2020 [42], the ground state is assigned to the (4)+ state with a         sure the excitation energy of 293 ± 21 keV for the isomeric
+half-life of 70.6 s. For the isomeric state, a spin-parity of (8)+       state of 94m Rh for the first time, a similar excitation energy of
+and a half-life of 25.8 s with only an extrapolated value for ex-        270.09 ± 0.08 keV as for the (4)+ isomer in the neighboring
+                                                                         92
+citation energy (#300 keV) has been reported. The spin-parity               Tc isotope. This is already a strong indication that both iso-
+assignment of the ground state is based on a β end-point mea-            topes should have a similar level scheme for the first excited
+surement of the (4)+ state, which was reported originally as a           states; (8)+ ground state and (4)+ isomeric state [42]. From
+(3)+ state, with a half-life of 70.6 s [43]. In this reference, a        other isotonic chains in this region of the chart of nuclei, one
+QEC -value of 10.0±0.4 MeV for 94 Rh decaying to 94 Ru was re-           would expect an increase in excitation energy with increasing
+ported and it was assigned to the isomeric state of 94m Rh. How-         number of protons. This expected effect is in agreement with
+ever, shell model calculations [44] disagree with this assign-           the excitation energy of 94 Rh measured here compared to the
+ment, predicting the state with 70.6 s half-life to be an excited        excitation energy in 92 Tc.
+state at 145 keV with spin-parity (4)+ and the (8)+ state to be             Previously, 94 Rh was investigated in Penning-trap measure-
+the ground state with 25.8 s half-life.                                  ments at JYFLTRAP [52]. There, only one state was measured
+   The ground state of 97 Rh is measured for the first time in           in the fusion reaction 40 Ca+58 Ni. This reaction was also stud-
+a direct mass measurement. The previous mass evaluation is               ied at SHIP at GSI [53]. In this measurement, the grow-in
+from the β-end-point energy QEC = 3520 ± 40 keV. This value              behaviour of the 25.8 s and the 70.6 s states were compared.
+is a weighted average of two different measurements [45, 46].            The 25.8 s (high spin) state is produced directly in the reaction,
+The ground state of 97 Rh and the low-lying isomeric state 97m Rh        while the 70.6 s state (lower spin) showed a feeding from the β
+are fitted by using a double Hyper-EMG function with a fixed             decay of 94 Pd. Based on the results from Kurcewicz et al. [53]
+distance between the ground state and the isomeric state of              and employing an additional study of the states in 94 Ru, Weber
+258.76 ± 0.18 keV known from gamma spectroscopy [47]. This               et al. [52] assigned the mass measured at JYFLTRAP to the (8)+
+allows the determination of the ground-state mass even though            state, following the argument that fusion-evaporation reactions
+the isomeric state is not fully resolved. An isomer-to-ground            generally tend to produce higher spin states. In addition to the
+state ratio of 0.064 ± 0.043 was determined. Our measurement             ME value of the (8)+ state in 94 Rh, the ground state masses of
+                                                                         94
+improves the uncertainty by more than a factor 2 and shows                  Pd and 94 Ru were measured at JYFLTRAP and SHIPTRAP
+that the nucleus is 50 keV less bound compared to the previous           [52]. With the subsequent measurement of these three isotopes,
+indirect measurements.                                                   it was possible to determine QEC -values of the β-decays of 94 Pd
+   The mass of ground-state of 98 Cd is measured directly for            and of the (8)+ state of 94 Rh. This has yielded QEC -values of
+the first time. The previous indirect measurements, which are            6809.6±6.3 keV and 9673.1±5.9 keV, respectively. The QEC -
+the basis of the mass value reported in the AME2020 [40],                values of the β decays of 94 Pd and of the 70.6 s state of 94 Rh,
+                                                                     3
+   Nuclide            Calibrant                  Number of                ME/EXFRS−IC         ME/EXAME20            Difference       Number        Exp.
+                                             Isochronous Turn                / keV                / keV               / keV          of events
+   94
+      Ru             12 19
+                       C3 F3                    625 (A = 94)              −82556 ± 34          −82584 ± 3            28 ± 34             69         (II)
+   94
+      Rh∗       12
+                  C2 O F3 /12 C19
+                   16 19
+                               3 F3             625 (A = 94)              −72885 ± 20          −72908 ± 3            23 ± 20            338         (II)
+   94m
+       Rh∗        C2 O F3 /12 C19
+                12 16 19
+                               3 F3             625 (A = 94)               293 ± 21                  -                   -               64         (II)
+   96
+      Ru               96
+                            Pd                  800 (A = 97)              −86075 ± 28         −86080 ± 0.17           5 ± 28             15          (I)
+   96
+      Rh                 96
+                            Pd                  800 (A = 97)              −79655 ± 40          −79688 ± 10           33 ± 41             10          (I)
+   97
+      Rh                 96
+                            Pd                  800 (A = 97)              −82550 ± 19         −82600 ± 40 ‡          50 ± 44             77          (I)
+   97m
+       Rh                96
+                            Pd                  800 (A = 97)                 fixed            258.76 ± 0.18              -                4         (I)
+   97
+      Pd                 96
+                            Pd                  800 (A = 97)              −77824 ± 59          −77806 ± 5           −18 ± 59              6          (I)
+   97
+      Ag                 96
+                            Pd                  800 (A = 97)              −70940 ± 19          −70904 ± 12          −36 ± 22             54          (I)
+   97m
+       Ag                96
+                            Pd                  800 (A = 97)               608 ± 73             620 ± 40            −12± 48              4          (I)
+   98
+      Pd                 96
+                            Pd                  800 (A = 97)              −81326 ± 21          −81321 ± 5            −5 ± 22            102          (I)
+   98
+      Cd                 96
+                            Pd                  800 (A = 97)              −67633 ± 60         −67640 ± 50 †           7 ± 78              7          (I)
+   99
+      Ag               12 19
+                         C2 F4                  800 (A = 99)              −76709 ± 33          −76712 ± 6             3 ± 33             53          (I)
+   100
+       Pd              12 19
+                         C2 F4                 850 (A = 100)              −85202 ± 60          −85213 ± 18           11 ± 63              5          (I)
+   100
+       Ag              12 19
+                         C2 F4                  800 (A = 99)              −78095 ± 31          −78138 ± 5            43 ± 32             12          (I)
+   100
+       Cd              12 19
+                         C2 F4             800,850 (A = 99, 100)          −74194 ± 12          −74195 ± 2            0.7 ± 12            74          (I)
+   101
+       In              12 19
+                         C2 F4                 850 (A = 100)              −68559 ± 25          −68545 ± 12          −14 ± 28             17          (I)
+
+Table 1: Measured mass excess (ME) values for ground states and the excitation energies of isomers (EX). † Value reported in AME2020 [40] based on an indirect
+measurement (private communication) [49] and semi-empirical method [50]. ‡ Indirect measurement from beta end-point measurements. ∗ Assignment to ground
+and isomeric states previously uncertain. For the nuclides with previously known masses a Birge ratio of 0.86 was obtained.
+
+
+which was assigned to a spin-parity of (4)+ , were obtained via                   Teller operators. The corresponding hamiltonian is the SDGN
+the total γ-ray absorption techniques [54]. They measured QEC -                   effective interaction [60, 61, 62, 9] which provides excellent
+values of 6700±320 keV and 9750±320 keV, respectively. The                        spectroscopy in the A = 90 − 120 region. The largest diagonal-
+ME value of 94 Rh was investigated by the Canadian Penning                        isations achieved in this study were for the Yrast band of 94 Rh
+Trap (CPT) mass spectrometer [55, 56] as well. In this mea-                       with 15 · 109 basis states dimension.
+surement, only one state was observed and they followed the                       The results yield a good agreement with experiment except for
+same arguments as Weber et al. to assign the measured value to                    the relative isomer position in the HB approach. This, how-
+the (8)+ in 94 Rh.                                                                ever, should not be an argument for the existence of isospin-
+                                                                                  asymmetry in the interaction, as JUN45 is an isospin symmet-
+   The ME value of the present experiment for the ground state
+                                                                                  ric interaction and reproduces the isomer energy very well. The
+of 94 Rh is 23±20 keV higher than the AME2020 value. For the
+                                                                                  deviations for the newly established energy of the 1+ state in
+isomeric state, the literature data are very controversial. The                   94
+                                                                                     Rh as observed in Gamow-Teller (GT) decay of 94 Pd are due
+directly-measured excitation energy with the MR-TOF-MS in
+                                                                                  to their content of core-excited configurations. This is demon-
+combination with the spin-parity assignment above disentan-
+                                                                                  strated in the calculation including sdg model space where the
+gles the level scheme of 94 Rh and fixes all levels on an absolute
+                                                                                  agreement is remarkable.
+scale, which have only been measured relative to the isomeric
+state. The resulting level scheme is shown in Figure 2. The
+additional information on the level scheme are taken from the                     5. Systematic studies of nuclides at the N = 50 shell closure
+Evaluated Nuclear Structure Data File (ENSDF), published in
+Ref. [57].
+                                                                                     The nuclear structure and shell evolution around the N = 50
+   Calculations in several different shell model approaches were                  shell closure can be studied by direct mass measurements.
+performed. The πν(p1/2 , g9/2 ) model space and a 76 Sr core were                 Two-neutron separation energy and shell gap are among the
+used with an empirically fitted isospin-asymmetric interaction                    observables which can be derived from these mass measure-
+[58] (GF) and an isospin-symmetric empirical fit (HB) [44].                       ments. The shifted two-neutron shell gap (shifted for N + 2
+The latter served as the basis for a comprehensive binding en-                    due to lack of experimental data for N = 48) is described as
+ergy extrapolation in the triangle 76 Sr, 88 Sr and 100 Sn relative to            ∆2n (Z, N + 2) = M(Z, N) − 2 · M(Z, N + 2) + M(Z, N + 4) [12].
+88
+   Sr [44]. Furthermore, Large Scale Shell Model (LSSM) cal-                      This observable is also the basis for the argument in a recent
+culations have been performed in the full πν r3g model space                      article by M. Mougeot et al. [12] about the correct QEC value
+between 56 Ni and 100 Sn using the JUN45 interaction [59] and in                  and the corresponding binding energy reported for the doubly-
+the full n = 4 harmonic oscillator sdg shell. This latter valence                 magic 100 Sn. Currently there exist two contradictory measure-
+space has the advantage of incorporating Z, N = 50 core exci-                     ments [9, 10]. Figure 3 shows ∆2n for N = 50. The sudden
+tations and contains full 0~ω correlations for E2 and Gamow-                      jump based on the QEC measured in Ref. [10] was unfavored
+                                                                              4
+                                                                                        Figure 3: The shifted two-neutron shell gap at N = 50. The gray circles are the
+                                                                                        literature values [40], the dark blue triangle and light blue square are from Ref.
+                                                                                        [12] rejecting the recent QEC measured [10] due to a sudden unexpected jump
+                                                                                        in the shifted two-neutron shell gap. The red stars show ∆2n influenced by the
+                                                                                        improved mass values of 97 Ag (weighted average of this work and [25]), 97 Rh
+                                                                                        and 98 Cd reported in this work.
+
+
+                                                                                        in comparison to the theoretical ab-initio calculations and the
+                                                                                        behaviour of ∆2n for N = 28. The red stars show ∆2n influenced
+                                                                                        by the improved mass values of 97 Ag (weighted average of this
+                                                                                        work and [25]), 97 Rh and 98 Cd reported in this work. Now all
+                                                                                        N = 50 isotones are measured directly, besides 100 Sn, with high
+                                                                                        precision. These results confirm the general trend in the N = 50
+Figure 1: Mass spectrum of 98 Cd ions (top panel) and 94 Rh ions (bottom panel).
+                                                                                        isotones and thus further support the conclusion made in [12]
+For 98 Cd the data were fitted with a Hyper-EMG function with one exponential           about favouring the QEC reported in Ref. [10].
+tail on each side. For 94 Rh the ground state (red curve) and isomeric state
+(blue curve) were fitted with a double Hyper-EMG with one exponential tail on
+the left side. An isomer-to-ground state ratio of 0.19(4) was determined. The           6. Gamow-Teller transition’s strength
+histogram of the measured spectrum (black data points) is only drawn to guide
+the eye; the data analysis was based on the unbinned data (rug graph) below the            The Gamow-Teller transition in beta decay refers to a con-
+mass spectrum using the weighted Maximum Likelihood procedure described                 figuration in which the spins of the emitted electron and an-
+in Ref. [51].
+                                                                                        tineutrino (or positron and neutrino) are parallel, coupling to
+                                                                                        total spin S = 1, leading to an angular momentum change
+                                                                                        ∆J = 0, ±1 between the initial and final states of the nucleus.
+                                                                                        The transition probability or strength of the decay strongly de-
+                                                                                        pends on the underlying shell structure and it is usually dis-
+                                                                                        tributed among several states. The strength of the beta-decay is
+                                                                                        usually referred to for direct comparison of the transition prob-
+                                                                                        ability in different nuclei, independent of energy and atomic
+                                                                                        number Z in mother nuclei, and can be described as follows for
+                                                                                        a single-state transition [10]:
+                                                                                                                     2π3 ~7 ln(2)                  3885 ± 14 s
+                                                                                               B(GT) =                                         =
+                                                                                                           m2e c4G2F Vud
+                                                                                                                      2
+                                                                                                                         (G A /GV )2 f t1/2         f (Z, 0 )t1/2
+                                                                                        where f (z, 0 )t1/2 value is the comparative half-life calculated
+Figure 2: Experimental level scheme of 94 Rh versus shell model calculations
+for various interactions and model spaces. The suggested assignment of the              by knowing the decay energy QEC , half-life t1/2 and the decay
+spins of the ground and isomeric states is based on previous Penning trap mea-          scheme. The f (z, 0 )t1/2 value is proportional to the fifth power
+surements of the long-lived state and the direct measurement of both states and         of QEC , thus very sensitive in B(GT) determinations. G A /GV is
+thus the excitation energy in this work. The red color shows the entangled states       the weak coupling constant. G F and Vud are the Fermi coupling
+affected by the direct measurement of isomer. The further level information is
+taken from the ENSDF, published in Ref. [57].                                           constant and the CKM matrix element, respectively. c is speed
+                                                                                        of light and me is electron mass.
+                                                                                    5
+                                                                                       delayed high-resolution gamma-spectroscopy could be consid-
+                                                                                       ered as reliable, while generally only total absorption gamma-
+                                                                                       spectroscopy can guarantee the correct estimation of all decay
+                                                                                       branches, especially the ones de-exciting by low-intensity high-
+                                                                                       energy gamma-cascades. This is known as the so-called Pande-
+                                                                                       monium problem (Refs. [68, 69]). For 100 Sn (N = Z = 50) so
+                                                                                       far the highest GT strengths have been reported [9, 13, 10] for
+                                                                                       the decay of 100 Sn to the single state of 1+ in 100 In. Figure 4
+                                                                                       represents the GT strength of the even-even isotones on N = 50
+                                                                                       (top panel), where the main strength comes from a change of
+                                                                                       proton from the shell 1g9/2 to a neutron in shell 1g7/2 during the
+                                                                                       beta transition, separated by a large energy gap at N = 50.
+                                                                                       A new QEC = 5437 ± 67 for 98 Cd nuclide was deduced from
+                                                                                       the mass of 98 Cd measured in this work and the mass of daugh-
+                                                                                       ter nuclide 98 Ag from literature [40]. The new QEC value has
+                                                                                       an uncertainty that is less than half of that of the extrapolated
+                                                                                       value (QEC = 5330 ± 140) reported in Ref. [50]. The old
+                                                                                       values were obtained from the beta end-point energy measure-
+                                                                                       ments (QEC = 5430 ± 40) reported in a conference proceeding
+                                                                                       [48] and a non peer-reviewed GSI report [49]. Using the new
+                                                                                       QEC from this work, the improved half-life (t1/2 = 9.29 ± 0.1 s)
+                                                                                       from Ref. [70] and the log( f t) values calculated from Ref. [71]
+Figure 4: The Gamow-Teller strength B(GT) for (0+ −→ 1+ ) transitions for              together with the recent decay scheme presented in Ref. [72],
+even-even N = 50 isotones (top panel) and N = 52 isotones (bottom panel). The
+B(GT) values are calculated based on the latest information from the nuclear
+                                                                                       the summed Gamow-Teller strength (B(GT)) for the five ob-
+data sheets. The black star at Z = 48 shows the previously-reported value for          served transitions (0+ −→ 1+ ) is B(GT) = 2.94+0.32 −0.28 (red circle
+98 Cd as in Ref. [50]. The black triangle shows the value reported in Ref. [48].
+                                                                                       in figure 4). The new GT strength has almost a factor 3 im-
+The red circle shows the new B(GT) value calculated for 98 Cd based on the             proved uncertainty and is still consistent with the previously re-
+first direct mass measurement (this work) and all the recent information. The
+non-filled black squares shows the B(GT) values for 100 Sn reported in Refs. [9]       ported value of B(GT) = 3.5+0.8 −0.7 in Ref. [50] and in agreement
+and [10]; the non-filled circle shows the new updated value [9] considering the        with the value reported in Refs. [49, 48] of B(GT) = 2.9 ± 0.2.
+improved half-life uncertainty [42]. The shell model calculations summing the          The new B(GT) value resulting from the direct mass measure-
+GT strength for the experimentally observed decaying states (solid line) or for        ment of 98 Cd avoids possible systematic errors in beta end-point
+the total strength contained in the QEC window (dashed line).
+                                                                                       energy measurements of Q-values. In addition, we note that
+                                                                                       the previously reported B(GT) values were based only on ob-
+                                                                                       servation of feeding to four transitions and a less-precise half-
+   The experimentally observed GT strengths accessible within                          life [50, 49, 48] (black star and black triangle at Z = 48). The
+the respective QEC windows have shown to be systematically                             direct measurement reported here confirms the previous indi-
+lower than the predicted ones by the nuclear shell model (see                          rect and non peer-reviewed results, thus the general discussions
+for example Ref. [63]). A hindrance factor resulting from di-                          with respect to the GT hindrance factor, in Refs. [50, 73] and
+viding the theoretical by the experimental B(GT) values is cal-                        most recently in Ref. [14] are still correct.
+culated and often discussed as having two origins. The first                              The first attempt to describe the the Gamow-Teller strength
+one due to the calculation being performed in a limited (trun-                         in the vicinity of 100 Sn was with the Shell Model Monte Carlo
+cated) model space as compared to a calculation in a full (non-                        (SMMC) approach [74] but provided only the total GT strength,
+truncated) model space, containing all orbitals within a major                         and without assessing the spectroscopy and ph core excitations.
+oscillator shell. The second is due to higher-order correlations                       State-of-the-art large scale shell (LSSM) model calculations
+that have very similar average values for the p-, sd-, f p-shells                      within the sdg valence space and GDSN interaction are pre-
+(see Refs. [64, 65, 66]). This higher-order “global” suppres-                          sented in Figure 4. The LSSM calculations allow configura-
+sion of the expected beta-decay rates was often simulated by an                        tions with up to 6p-6h excitations across the Z = N = 50 closed
+effective coupling constant quenched by a factor of about 0.75                         shell, and the “standard” quenching factor of (0.75)2 u 0.56 as
+[63, 14]. Recently, this quenching factor was explained using                          discussed above. These results are compared with the experi-
+chiral effective field theory combined with two-body currents                          mental values for the N = 50 and N = 52 (Figure 4) isotones.
+although small corrections are still possible due to neglected                         In both, the protons and neutrons in the beta decay experience
+higher-order contributions to currents and Hamiltonians in that                        the same transition from π1g9/2 to ν1g7/2 , although for N = 52
+approach [67]. As one approaches 100 Sn and the QEC values                             there is already a partial occupation of ν1g7/2 shell which re-
+increase, all of the GT strength lies within the QEC window and                        duces the GT strength. Two sets of calculations are shown, ei-
+the GT resonances can be studied in β+ decay. Another aspect                           ther summing the GT strength for the observed decaying states
+is that the GT strength centroids for even-even nuclei are lower                       (solid line) or for the total strength contained in the QEC win-
+than for the odd-mass nuclei, and thus decay studies using beta-                       dow (dashed line), thus it indicates experimentally not observed
+                                                                                   6
+GT strength. In both cases, the theoretical systematics suggest           LOEWE Center HICforFAIR, by HGS-HIRe, and by Justus-
+a relatively smooth trend towards and including Z = 50. The               Liebig-Universität Gießen and GSI under the JLU-GSI strate-
+approach to only considering the experimentally known transi-             gic Helmholtzpartnership agreement. The paper was partly fi-
+tion in the B(GT) model calculations is done for the first time.          nanced by the international project “PMW” of the Polish Minis-
+It shows a remarkable good agreement between experiment and               ter of Science and Higher Education; active in the period 2022-
+theory and clearly favors the B(GT) value as reported in the pa-          2024; grant Nr 5237/GSI-FAIR/2022/0.
+per of Lubos et al., [10].
+                                                                          References
+7. Conclusions
+                                                                           [1] C. Scheidenberger, Nuclear Physics A 751, 209 (2005).
+                                                                           [2] V. Isacker et al., Phys. Rev. Lett. 74, 4607 (1995).
+   Mass measurements of isotopes near the N = 50 shell clo-                [3] I. Bentley and S. Frauendorf, Physical Review C 88, 014322 (2013).
+sure have been performed, including 14 ground-state masses                 [4] I. Mukha et al., Nature 439, 298 (2006).
+and two isomers. Among them, the mass of 98 Cd and 97 Rh                   [5] A. Hamaker et al., Nature Physics 17, 1408 (2021).
+and the excitation energy of 94m Rh have been measured di-                 [6] E. Haettner et al., Phys. Rev. Lett. 106, 122501 (2011).
+                                                                           [7] T. Faestermann et al., Prog. in Part. and Nucl. Phys. 69, 85 (2013).
+rectly. For 94 Rh, four different shell model calculations have            [8] M. Górska, Physics 4, 364 (2022).
+been performed and together with the measure excitation en-                [9] C. B. Hinke et al., Nature 486, 341 (2012).
+ergy (293 ± 21 keV) allow to understand the level ordering and            [10] D. Lubos et al., Phys. Rev. Lett. 122, 222502 (2019).
+spin-parity assignments of the ground and the isomeric states.            [11] H. Suzuki et al., Nucl. Instrum. Meth. B 317, 756 (2013).
+                                                                          [12] M. Mougeot et al., Nature Physics 17, 1099 (2021).
+The controversy of the QEC values for 100 Sn [9, 10, 12] was in-          [13] A. Juodagalvis et al., Physical Review C 72, 024306 (2005).
+vestigated with two approaches, the shifted two-neutron shell             [14] L. Batist et al., The Eur. Phys. Jour. A 46, 45 (2010).
+gap ∆2n (Z, N + 2) and the Gamow-Teller strength B(GT). The               [15] M. Karny et al., Nuclear Physics A 640, 3 (1998).
+previously only indirectly measured isotopes that have an influ-          [16] Z. Hu et al., Phys. Rev. C 60, 024315 (1999).
+                                                                          [17] P. M. Walker and Z. Podolyák, “Nuclear isomers,” in Handbook of Nu-
+ence on ∆2n (Z, N + 2) at N = 50 have been measured directly                   clear Physics (Springer Nature Singapore, Singapore, 2020).
+and confirm the previously known trends. So if one follows the            [18] P. Walker, Nuclear Physics A 834, 22c (2010).
+arguments laid out in Ref. [12], this supports the QEC reported           [19] G. D. Dracoulis et al., Reports on Progress in Physics 79, 076301 (2016).
+                                                                          [20] L. Chen et al., Phys. Rev. Lett. 110, 122502 (2013).
+in Ref. [9]. In addition to this, a systematic comparison of              [21] B. Franzke et al., Mass Spectrometry Reviews 27, 428 (2008).
+experimental and theoretical B(GT) values for even-even iso-              [22] M. Block et al., Phys. Rev. Lett. 100, 132501 (2008).
+tones at N = 50 and N = 52 was performed. For 98 Cd the                   [23] K. Blaum, Physics Reports 425, 1 (2006).
+B(GT) value is determined to be 2.94+0.32−0.28 , for the first time
+                                                                          [24] I. Mardor et al., Phys. Rev. C 103, 034319 (2021).
+                                                                          [25] C. Hornung et al., Physics Letters B 802, 135200 (2020).
+by direct measurements. Large scale shell-model calculations              [26] S. Beck et al., Phys. Rev. Lett. 127, 112501 (2021).
+have been performed for the full B(GT) strength and, more im-             [27] H. Geissel et al., Phys. Rev. Lett. 68, 3412 (1992).
+portantly, also only for the experimentally known transitions,            [28] T. Dickel et al., Nucl. Instrum. Meth. A 777, 172 (2015).
+enabling for the first time a direct comparison between the-              [29] W. R. Plaß et al., Nucl. Instrum. Meth. B 266, 4560 (2008).
+                                                                          [30] W. R. Plaß et al., Nucl. Instrum. Meth. B 317, 457 (2013).
+ory and experiment. The experimental and theoretical value                [31] H. Geissel et al., Nucl. Instrum. Meth. B 70, 286 (1992).
+are in perfect agreement. The large scale shell-model calcula-            [32] M. Ranjan et al., Europhys. Lett. 96, 52001 (2011).
+tions clearly support the B(GT) as reported in Ref. [10]. The             [33] S. Purushothaman et al., Europhys. Lett. 104, 42001 (2013).
+∆2n (Z, N + 2) and B(GT) investigations for 100 Sn come to con-           [34] M. Ranjan et al., Nucl. Instrum. Meth. A 770, 87 (2015).
+                                                                          [35] M. P. Reiter, Pilot experiments with relativistic uranium projectile and fis-
+tradictory results. Therefore, the current situation calls for new             sion fragments thermalized in a cryogenic gas-filled stopping cell, Ph.D.
+and improved experiments which could solve the ambiguity of                    thesis, Universität Gießen (2015).
+the QEC of 100 Sn and consequently B(GT) value, for example               [36] I. Miskun et al., GSI Sci. Rep. 2014 2015-1, 146 p. (2015).
+by a direct mass measurement of 100 Sn at the FRS-IC.                     [37] E. Haettner et al., Nucl. Inst. Meth. A 880, 138 (2018).
+                                                                          [38] S. Ayet San Andrés et al., Phys. Rev. C 99, 064313 (2019).
+                                                                          [39] S. Purushothaman et al., Int. J. Mass Spectrom. 421, 245 (2017).
+                                                                          [40] F. Kondev et al., Chinese Physics C 45, 030001 (2021).
+Acknowledgments                                                           [41] R. N. Kacker et al., Nati. Inst. of Stan. and Tech. 115, 453 (2010).
+                                                                          [42] F. Kondev et al., Chin. Phys. C 45, 030001 (2021).
+  The authors acknowledge a long-standing collaboration with              [43] K. Oxorn et al., Zeit. for Phys. A 294, 389 (1980).
+Hubert Grawe and John S. Winfield and deeply regret their                 [44] H. Herndl et al., Nuclear Physics A 627, 35 (1997).
+                                                                          [45] B. Basu et al., Nuclear Physics 33, 347 (1962).
+passing. The results presented here are based on the ex-                  [46] V. L. Chikhladze et al., Theoretical Physics 43, 453 (1962).
+periment S474, which was performed at the FRS at the                      [47] W. Plueckebaum, Zeit. for Phys. A 273, 393 (1975).
+GSI Helmholtzzentrum für Schwerionenforschung, Darmstadt                 [48] A. Stolz et al., AIP conference proceeding 638, 259 (2002).
+(Germany) in the context of FAIR Phase-0. The results pre-                [49] A. Stolz et al., GSI Scientific Reports 1, 7 (2001).
+                                                                          [50] A. Plochocki et al., Zeit. for Phys. A 342, 43 (1992).
+sented in this paper are based on work performed before Febru-            [51] S. Ayet San Andrés, Developments for Multiple-Reflection Time-of-Flight
+ary 24th 2022. This work was supported by the German Federal                   Mass Spectrometers and their Application to High Resolution Mass Mea-
+Ministry for Education and Research (BMBF) under contracts                     surements of Exotic Nuclei, Ph.D. thesis, Universität Gießen (2018).
+                                                                          [52] C. Weber et al., Physical Review C 78, 054310 (2008).
+no. 05P19RGFN1 and 05P21RGFN1, by the German Research                     [53] W. Kurcewicz et al., Zeit. for Phys. A 308, 21 (1982).
+Foundation (DFG) under contract no. SCHE 1969/2-1, by the                 [54] L. Batist et al., Eur. Phys. Jour. A 29, 175 (2006).
+Hessian Ministry for Science and Art (HMWK) through the                   [55] J. A. Clark et al., Eur. Phys. Jour. A 25, 629 (2005).
+
+                                                                      7
+[56] J. Fallis et al., Phys. Rev. C 84, 045807 (2011).
+[57] D. Abriola et al., Nuclear Data Sheets 107, 2423 (2006).
+[58] R. Gross et al., Nuclear Physics A 267, 85 (1976).
+[59] M. Honma et al., Phys. Rev. C 80, 064323 (2009).
+[60] A. Blazhev et al., Phys. Rev. C 69, 064304 (2004).
+[61] M. Siciliano et al., Phys. Lett. B 806, 135474 (2020).
+[62] H. Grawe et al. (RISING), Phys. Lett. B 820, 136591 (2021).
+[63] I. Towner, Physics Reports 155, 263 (1987).
+[64] B. H. Wildenthal et al., Phys. Rev. C 28, 1343 (1983).
+[65] W.-T. Chou et al., Phys. Rev. C 47, 163 (1993).
+[66] G. Martı́nez-Pinedo et al., Phys. Rev. C 53, R2602 (1996).
+[67] P. Gysbers et al., Nature Physics 15, 428 (2019).
+[68] J. Hardy et al., Physics Letters B 71, 307 (1977).
+[69] J. Hardy et al., Physics Letters B 136, 331 (1984).
+[70] J. Park et al., Phys. Rev. C 99, 034313 (2019).
+[71] “log(ft) calculator (https://www.nndc.bnl.gov/logft/),” (nndc).
+[72] J. Chen et al., Nuclear Data Sheets 164, 1 (2020).
+[73] Z. Hu et al., Physical Review C 60, 024315 (1999).
+[74] D. Dean et al., Physics Letters B 367, 17 (1996).
+
+
+
+
+                                                                       8
+

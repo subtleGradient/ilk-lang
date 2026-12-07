@@ -1,0 +1,1496 @@
+                                                    Charge radii, moments and masses of mercury isotopes across the N = 126 shell closure
+
+                                                T. Day Goodacre,1, 2, 3, ∗ A.V. Afanasjev,4 A.E. Barzakh,5 L. Nies,2, 6 B.A. Marsh,2 S. Sels,2, 7 U.C. Perera,4 P. Ring,8
+                                              F. Wienholtz,2, 6, † A.N. Andreyev,9, 10 P. Van Duppen,7 N.A. Althubiti,1, 11 B. Andel,7, 12 D. Atanasov,13, ‡ R.S. Augusto,3
+                                                 J. Billowes,1 K. Blaum,13 T.E. Cocolios,1, 7 J.G. Cubiss,9 G.J. Farooq-Smith,1, 7, § D.V. Fedorov,5 V.N. Fedosseev,2
+                                              K.T. Flanagan,1, 14 L.P. Gaffney,7, 15, ¶ L. Ghys,7, 16 A. Gottberg,3, 17 M. Huyse,7 S. Kreim,13, 2 P. Kunz,3, 18 D. Lunney,19, ∗∗
+                                               K.M. Lynch,1, 2 V. Manea,13, ∗∗ Y. Martinez Palenzuela,7, 2 T.M. Medonca,2 P.L. Molkanov,5 M. Mougeot,2 J.P. Ramos,2
+                                               M. Rosenbusch,6, †† R.E. Rossel,2, 20 S. Rothe,2 L. Schweikhard,6 M.D. Seliverstov,5 P. Spagnoletti,15 C. Van Beveren,7
+                                                    M. Veinhard,2 E. Verstraelen,7 A. Welker,2, 21 K. Wendt,20 R.N. Wolf,13, 6, ‡‡ A. Zadvornaya,7 and K. Zuber21
+                                                                                   1
+                                                                                         Department of Physics and Astronomy, School of Natural Science,
+                                                                                      The University of Manchester, Manchester, M13 9PL, United Kingdom
+                                                                                                      2
+                                                                                                        CERN, CH-1211 Geneva 23, Switzerland
+                                                                                                        3
+                                                                                                          TRIUMF, Vancouver V6T 2A3, Canada
+
+
+
+
+arXiv:2111.10468v1 [nucl-ex] 19 Nov 2021
+                                                                           4
+                                                                             Department of Physics and Astronomy, Mississippi State University, MS 39762, USA
+                                                                        5
+                                                                          Petersburg Nuclear Physics Institute, NRC Kurchatov Institute, Gatchina 188300, Russia
+                                                                                    6
+                                                                                      Universität Greifswald, Institut für Physik, 17487 Greifswald, Germany
+                                                                                 7
+                                                                                   KU Leuven, Instituut voor Kern- en Stralingsfysica, B-3001 Leuven, Belgium
+                                                                            8
+                                                                              Fakultät für Physik, Technische Universität München, D-85748 Garching, Germany
+                                                                                9
+                                                                                  Department of Physics, University of York, York, YO10 5DD, United Kingdom
+                                                               10
+                                                                  Advanced Science Research Center (ASRC), Japan Atomic Energy Agency (JAEA), Tokai-mura, Japan
+                                                                                11
+                                                                                   Physics Department, Faculty of Science, Jouf University, Aljouf, Saudi Arabia
+                                                          12
+                                                             Department of Nuclear Physics and Biophysics, Comenius University in Bratislava, 84248 Bratislava, Slovakia
+                                                                          13
+                                                                             Max-Planck-Institut für Kernphysik, Saupfercheckweg 1, 69117 Heidelberg, Germany
+                                                                14
+                                                                   The Photon Science Institute, The University of Manchester, Manchester, M13 9PL, United Kingdom
+                                                                                            15
+                                                                                               School of Computing, Engineering, and Physical Sciences,
+                                                                                      University of the West of Scotland, Paisley PA1 2BE, United Kingdom
+                                                                           16
+                                                                              Belgian Nuclear Research Center SCK•CEN, Boeretang 200, B-2400 Mol, Belgium
+                                                                    17
+                                                                       University of Victoria, Department of Physics and Astronomy, Victoria, BC V8W 2Y2, Canada
+                                                                             18
+                                                                                Department of Physics, Simon Fraser University, Burnaby, BC, V5A 1S6, Canada
+                                                                                              19
+                                                                                                 CSNSM-IN2P3, Université de Paris Sud, Orsay, France
+                                                                               20
+                                                                                  Institut für Physik, Johannes Gutenberg-Universität, D-55099 Mainz, Germany
+                                                                   21
+                                                                      Institut für Kern- und Teilchenphysik, Technische Universität Dresden, Dresden 01069, Germany
+                                                                                                              (Dated: November 23, 2021)
+                                                            Combining laser spectroscopy in a Versatile Arc Discharge and Laser Ion Source, with Penning-trap mass
+                                                            spectrometry at the CERN-ISOLDE facility, this work reports on mean-square charge radii of neutron-rich
+                                                            mercury isotopes across the N = 126 shell closure, the electromagnetic moments of 207 Hg and more precise mass
+                                                            values of 206−208 Hg. The odd-even staggering (OES) of the mean square charge radii and the kink at N = 126
+                                                            are analyzed within the framework of covariant density functional theory (CDFT), with comparisons between
+                                                            different functionals to investigate the dependence of the results on the underlying single-particle structure. The
+                                                            observed features are defined predominantly in the particle-hole channel in CDFT, since both are present in the
+                                                            calculations without pairing. However, the magnitude of the kink is still affected by the occupation of the ν1i11/2
+                                                            and ν2g9/2 orbitals with a dependence on the relative energies as well as pairing
+
+
+                                                                                                                                               I.   INTRODUCTION
+
+                                                                                                                             The kink in the relative mean square charge radii (δhr2 i)
+                                           ∗ tdaygoodacre@triumf.ca                                                       at the N = 126 shell closure has long been considered as a
+                                           † Present address:   Institut für Kernphysik, Technische Universität Darm-   benchmark for testing theoretical calculations. Traditionally
+                                              stadt, 64289 Darmstadt, Germany.                                            the lead isotopic chain was employed [1–5], but new experi-
+                                            ‡ Present address: CERN, 1211, Geneva 23, Switzerland.
+                                            § Present address: Department of Oncology Physics, Edinburgh Cancer Cen-
+                                                                                                                          mental results in this region revealing the systemics of other
+                                              tre, Western General Hospital, Edinburgh, EH4 2XU, United Kingdom
+                                                                                                                          isotopic chains [6–9], mass measurements, and odd-even stag-
+                                            ¶ Present address: Department of Physics, University of Liverpool, Liver-     gering (OES) in charge radii offer the opportunity to broaden
+                                              pool, L69 7ZE, United Kingdom                                               this benchmark. The droplet model is unable to reproduce this
+                                           ∗∗ Present address: Université Paris-Saclay, CNRS/IN2P3, IJCLab, 91405
+                                                                                                                          kink because of the absence of single-particle degrees of free-
+                                              Orsay, France.
+                                           †† Present address: Wako Nuclear Science Center (WNSC), Institute of Parti-    dom [10]. Early non-relativistic mean field approaches were
+                                              cle and Nuclear Studies (IPNS), High Energy Accelerator Research Orga-      also incapable of reproducing a kink at 208 Pb [11], while con-
+                                              nization (KEK), Wako, Saitama 351-0198, Japan                               versely, relativistic mean field approaches were demonstrated
+                                           ‡‡ Present address: ARC Centre of Excellence for Engineered Quantum Sys-
+                                                                                                                          to be successful in doing so [2].
+                                              tems, School of Physics, The University of Sydney, NSW 2006, Australia.        Two alternative modifications were suggested to correct this
+                                                                                                                                                                                    2
+
+deficiency in non-relativistic models. The first relies on the
+modification of the spin-orbit interaction, either through a fit-
+                                                                      a)                                Nd:YAG               NB Ti:Sa
+                                                                                                                                        761 nm
+                                                                                                                                                  3ω
+                                                                                                                                                                   254 nm
+
+                                                                                                                                                               532 nm
+ting procedure (see Refs. [3, 12]) or via the introduction of a                                         Nd:YVO4
+                                                                    Laser
+density dependence (see Refs. [13, 14]). This leads to a rea-       room                                Nd:YAG                Dye 615 nm         2ω
+                                                                                                                                                              313 nm
+sonable reproduction of the experimental isotope shifts (see
+
+                                                                    Target/separator
+Refs. [3, 15]). The second approach (employing so-called
+                                                                                                             Molten Pb
+Fayans functionals) introduces gradient terms into the pair-                                                             VADLIS
+ing and surface terms of the functional [4, 16, 17]. This sig-
+
+                                                                          area
+nificantly improves the general description of experimental                                             p+                           General Purpose
+data, however, discrepancies are still apparent in the lead and                                                                      Separator
+                                                                                                  1.4 GeV proton beam
+tin isotopic chains [18]. Moreover, pairing becomes a dom-                                                                                                            Faraday cup
+inant contributor to the kink and OES [18], in contradiction                                            MagneToF
+with the results obtained in relativistic Hartree-Bogoliubov        Experimental                        detector
+(RHB) calculations with the DD-ME2 functional and non-                                                  Penning                     MR-ToF MS             RFQ C-B
+relativistic Hartree-Fock-Bogoliubov (NR-HFB) calculations              hall                              traps
+with the M3Py-P6a functional presented in Ref. [9].
+   This work is an in-depth follow-up to Ref. [9], which re-                                      : Laser light                   : Telescope          : Radioactive ion beam
+ported on the δhr2 i of mercury isotopes across N=126 and                                         : Mirror                        : Prism              : Extraction electrode
+employed these results, together with existing lead data, to
+compare RHB and NR-HFB approaches. A new OES mech-                    b)                                Reaction
+anism was additionally suggested, related to the staggering in                                          products
+the occupation of the different neutron orbitals in odd- and
+                                                                      Helical
+even-A nuclei and facilitated by particle-vibration coupling         chimney                                                            Magnet
+(PVC) in odd-A nuclei. Here we report on the magnetic-              350-550 oC
+dipole and electric-quadrupole moments of 207 Hg, new and
+improved mass measurements of 206−208 Hg and a detailed the-                                                                       Anode cavity                             Laser
+oretical study within the RHB framework to better understand                                                                       (+HV)+bias V                             light
+the kinks and OES in lead and mercury isotopes. Multiple                                           Pb
+state-of-the-art covariant energy density functionals (CEDFs)                                    400-700 oC
+are employed (NL3* [19], DD-PC1 [20], DD-ME2 [21] and
+DD-MEδ [22]) to assess the dependence of the theoretical re-
+                                                                                                        Cathode
+sults on the underlying single-particle structure. The global                                           ≈2000 oC                                       + HV             GND
+performance of these functionals in describing ground state
+properties such as masses and charge radii of even-even nu-                                       RILIS-Mode bias≈10 V, VADIS-Mode bias 100-200 V
+clei has been tested in Refs. [23] and [24].
+   This article is arranged as follows. The experimental tech-        c) 700
+niques are presented in Sec. II. The radiogenic production                                                                                                         RILIS - mode
+                                                                                                 600
+of 207,208 Hg in a molten target is discussed in Sec. III. Ex-                                                                                                     VADIS - mode
+perimental results on mean square charge radii, - dipole and                                     500
+electric-quadrupole moments and masses are summarized in
+
+
+
+                                                                              Ion Current (pA)
+Sec. IV. The discussion of experimental results is presented                                     400
+in Sec. V. Theoretical formalism and theoretical analysis of
+the kinks and OES in charge radii are presented in Sec. VI, to-                                  300
+gether with their dependence on the underlying single-particle
+                                                                                                 200
+structure and pairing and a comparison of experimental and
+calculated binding energies. Finally, we give a brief summary                                    100
+in Sec. VII.
+                                                                                                    0
+                                                                                                                   0          4        8       12             16       20
+            II.   EXPERIMENTAL TECHNIQUE                                                                                           Anode Voltage (V)
+
+                                                                    FIG. 1. a) Overview of the experimental setup for the production and study
+The neutron-rich mercury isotopes were studied at the                 of mercury isotopes. b) Schematic of a VADLIS coupled to a molten lead
+ISOLDE facility [25] as part of a wider experimental cam-                target via a temperature controlled chimney. c) The variation in the
+paign which investigated both ends of the isotopic chain [9,          RILIS-mode and VADIS-mode ion currents on mass A=197 for differing
+                                                                       anode bias voltages. See text for additional details and the definition of
+26, 27]. The mercury nuclei were produced using the Isotope
+                                                                                                      acronyms.
+Separator On-Line (ISOL) method [28, 29] and studied via in-
+source resonance ionization spectroscopy [30, 31] as depicted
+in Fig. 1(a).
+                                                                                                                                                                                                        3
+
+   A molten lead target (thickness 170 g/cm2 ) was bombarded           a)                                                                b)
+with 1.4-GeV protons, resulting in a cocktail of reaction prod-                                                                                               14
+
+
+
+
+                                                                                                                                        Counts (arb. units)
+                                                                                                                                                                     Pb
+                                                                                               7                                                                   208
+                                                                                          10                                                                  12
+ucts which effused via a temperature controlled chimney [32]                                   6                                                              10
+                                                                                          10                                                                                              Hg
+                                                                                                                                                                                        208
+into the anode volume of a Versatile Arc Discharge and Laser                                                                                                   8
+                                                                                          10
+                                                                                               5
+                                                                                                                  RILIS+VADIS-mode                             6
+Ion Source (VADLIS) [33]. The target and ion source were                                                          RILIS-mode                                   4
+
+
+
+
+                                                                    Counts (arb. units)
+                                                                                               4
+biased at 30 kV and laser light from the ISOLDE Resonance                                 10                      RILIS-mode+MR-ToF                            2
+                                                                                                                                                               0
+Ionization Laser Ion Source (RILIS) [34] was directed into                                10
+                                                                                               3                                                                          34.761               34.762
+                                                                                                                                                                            Time (ms)
+the anode volume for multi-step resonance ionization [35] of
+mercury isotopes. A {λ1 |λ2 | λ3 } = {254 nm|313 nm|532 nm}
+                                                                                          10
+                                                                                               2
+                                                                                                                                           c)14
+                                                                                               1
+                                                                                          10                                                                         Pb
+                                                                                                                                                                   208
+
+
+
+
+                                                                                                                                        Counts (arb. units)
+                                                                                                                                                              12
+ionization scheme [36] was applied, with the first (254 nm)                                    0                                                              10
+                                                                                          10
+resonant transition used to investigate the hyperfine structure                                                                                                8
+                                                                                     10
+                                                                                           -1                                                                  6
+(hfs) and isotope shifts in the 5d10 6s2 1 S0 → 5d10 6s6p 3 P◦1                                                                                                4
+                                                                                           -2
+atomic transition.                                                                   10                                                                        2
+                                                                                                          00        00   0     00 000                          0
+   The ions were accelerated by the electric field resulting                                       - 60        - 30         30    6                                      34.761                34.762
+                                                                                                                 Frequency (MHz)                                             Time (ms)
+from the grounded extraction electrode depicted in Fig. 1(a)
+and Fig. 1(b) to form a 30-keV radioactive ion beam (RIB).
+                                                                        FIG. 2. a) Ion rate on mass A=208 measured by the MR-ToF MS detector
+The ISOLDE General Purpose Separator [25] was employed                     for a given frequency tripled laser frequency. The RILIS+VADIS-mode is
+for mass separation before the RIB was directed to either                 dominated by VADIS ionized 208 Pb, the count rate was estimated based on
+a Faraday cup for direct ion current measurement or to the                    Faraday cup measurements. Further discussion in the text. b) and c)
+ISOLTRAP radio frequency quadrupole cooler-buncher (RFQ                        time-of-flight spectra on mass A=208, measured downstream of the
+                                                                          MR-ToF MS with the VADLIS in RILIS-mode and the lasers on resonance
+C-B) [37]. Downstream of the RFQ C-B, the RIB was in-                     and off-resonance, respectively. The y-axis scales of b) and c) are identical.
+jected into the Multi-Reflection Time-of-Flight Mass Spec-
+trometer (MR-ToF MS) [38] for either isobaric separation and
+subsequent detection [39] or for mass measurements, either          with RILIS+VADIS-mode. This enabled the MR-ToF MS to
+by measuring the time-of-flight of the ions [40] or by utilizing    be employed for selective detection and for determining the
+the downstream Penning traps [41].                                  mass of 208 Hg. Time-of-flight spectra recorded on and off res-
+   The lead target-VADLIS combination was required to avoid         onance with the MR-ToF MS are shown in Fig. 2(b) and 2(c),
+the overwhelming isobaric francium contamination present on         respectively. By applying time gates in the ToF spectra, it was
+masses A=207, 208 when employing a standard UCx target              possible to separate the 208 Hg signal from the remaining iso-
+with a hot cavity surface ion source for the laser light-atom       baric contamination.
+interaction region [42]. Alternative approaches have struggled
+to suppress certain isotopes of francium, and would addition-
+ally be expected to result in a factor of ≈20 reduction of the                             III.                RADIOGENIC PRODUCTION OF 207,208 Hg IN A
+signal of interest [43, 44].                                                                                        MOLTEN LEAD TARGET
+   A schematic of the VADLIS is presented in Fig. 1(b) to-
+gether with the relative bias of the components. In the                Considering the natural lead (206−208 Pb) target material used
+standard Versatile Arc Discharge Ion Source (VADIS)-mode            for this experiment, the creation of mercury isotopes with N ≤
+of operation, atoms and molecules are ionized by electrons          126 is comparatively well understood as the result of spalla-
+that are emitted from the ≈2000 ◦ C cathode and accelerated         tion reactions induced by the incident 1.4 GeV proton beam.
+into the anode volume by a relative anode voltage of 100-           However, when going beyond N = 126 (206 Hg) the production
+200 V [45]. The selective RILIS-mode of operation was em-           mechanism changes, and a range of other processes may be-
+ployed for this experiment, where the anode voltage is opti-        come relevant [46, 47] including secondary reactions induced
+mized for laser-ion extraction while maintaining it below what      by the light and energetic products of the primary spallation
+is required for significant electron impact ionization [33]. Fig-   reactions. The production of 207 Hg via 208 Pb(n, 2p)207 Hg is
+ure 1(c) presents the on-line optimization of the RILIS-mode        a good example of such a process, and was first reported at
+with radiogenically produced 197 Hg. The RILIS-mode and             an ISOL facility in Ref. [48]. The mechanism for produc-
+VADIS-mode related signals were separated by blocking and           ing 208 Hg is significantly more exotic, as evidenced by a fac-
+unblocking the laser light exciting the 254-nm transition. A        tor of 2400 decrease in the measured ion rate between 207 Hg
+clear maximum is visible with a near-negligible background          and 208 Hg. There are a number of potential production chan-
+with the anode voltage set to ≈8 V. The alternative, apply-         nels including 208 Pb(t,3p)208 Hg, 208 Pb(α,4p)208 Hg, or reac-
+ing the RILIS lasers with a 100-200 V anode bias (termed            tions with radiogenically produced 209 Pb (t1/2 ≈ 3 h) or 210 Pb
+RILIS+VADIS-mode) would have resulted in significant iso-           (t1/2 ≈ 22 y) which build up within the target during the ex-
+baric contamination and a reduced signal-to-noise ratio as a        periment.
+result of the competing ionization processes.                          The in-target production of mercury isotopes was cal-
+   The benefits of combining the RILIS-mode of opera-               culated via ABRABLA [49, 50], FLUKA [51, 52] and
+tion with the ISOLTRAP MR-ToF MS are highlighted in                 Geant4 [53–55] simulations. The results are assessed by con-
+Fig. 2(a). Operating in RILIS-mode reduced the isobaric             sidering the isotope specific extraction and ionization efficien-
+208
+    Pb background by seven orders of magnitude compared             cies (ε), determined by dividing the measured yield by the cal-
+                                                                                                                                                                                               4
+
+                                                                Hg 184Hg 185Hg 207Hg 206Hg
+                                                              183                              208
+                                                                                                   Hg                   Hg
+                                                                                                                  202,203
+                                                                                                                               110 atoms/µC for 208 Hg, significantly below the estimated rate
+                                                                                                                               of ≈56,000 atoms/µC calculated considering a 1% extraction
+
+
+
+
+ε (measured yield/calculated in-target production)
+                                                     1x10-1                                                                    and ionization efficiency. This suggests that 208 Pb(t,3p)208 Hg
+                                                                                                                               reactions only contribute to a fraction of the observed 208 Hg
+                                                                                                                               yields. Based on this, we tentatively conclude that the ob-
+                                                                                                                               served 208 Hg production is the result of a combination of mul-
+                                                                                                                               tiple reaction channels.
+                                                     1x10-2
+
+
+                                                                                                                                             IV.   EXPERIMENTAL RESULTS
+                                                                                                          Exp/ABRABLA
+                                                                                                          Exp/FLUKA
+                                                     1x10-3                                               Exp/Geant4              A.   Laser spectroscopy of mercury isotopes across N=126
+                                                                                                          ε=0.012
+                                                                                                          ε=0.0062
+                                                                                                          ε=0.027                 Mean square charge radii, magnetic-dipole and electric-
+                                                                                                                               quadrupole moments were studied via the measurement of
+                                                     1x10-4
+                                                                                                                               isotope shifts and hfs in the 254-nm transition. Sample spectra
+                                                                                                                               are presented in Fig. 4(a), with the (substate weighted) cen-
+                                                               1x101        1x102        1x103          1x104          1x105   troids indicated with solid black lines.
+                                                                                        t1/2 (s)
+                                                                                                                                  Reference scans of 198 Hg were taken periodically to moni-
+      FIG. 3. Ionization and release efficiency (ε) as a function of the half-life of                                          tor the stability of the experimental setup, with a 10 h interval.
+                            mercury isotopes from a molten lead target. The results from ABRABLA,                              Multiple measurements of the hfs of each isotope were taken
+                              FLUKA and Geant4 simulations are compared. See text for details.                                 (2×202,203 Hg, 3×206,207 Hg, 5×208 Hg) and the fitting of the
+                                                                                                                               resulting spectra was cross-checked using multiple software
+                                                                                                                               packages: Origin 2016 with a chi-squared minimization [57]
+     culated in-target production. Figure 3 presents the relation-                                                             performed with a Levenberg-Marquardt algorithm [58, 59],
+     ship between ε and half-life for the mercury isotopes mea-                                                                the SATLAS open source Python package [60] and a similar
+     sured with the MR-ToF during this experimental campaign.                                                                  program written in ROOT [61]. The results are presented in
+     For 202 Hg (stable) and 203 Hg (t1/2 ≈47 days) the half-lives are                                                         Table I, together with literature data (202,203,206 Hg) for com-
+     set at 1×105 s to facilitate their inclusion. The data is fitted us-                                                      parison. Relative mean square charge radii, electric dipole
+     ing Eq. (4) from Ref. [42], with the hollow data points omitted                                                           and magnetic quadrupole moments were extracted from the
+     from the fits to enable them to converge. As expected, ε gen-                                                             spectra by applying standard methods, these are summarized
+     erally increases with increasing half-life, and stabilizes at a                                                           in Appendix A.
+     point where the half-life is sufficiently long compared to the                                                               The nuclear spin of 207 Hg could not be determined un-
+     release time.                                                                                                             ambiguously because the spectroscopic transition is between
+        All of the results broadly agree with an extraction and                                                                atomic states with electronic spins J=0 and J=1. I π = 9/2+
+     ionization efficiency of approximately 1% for sufficiently                                                                was assumed for the analysis of the 207 Hg measurements
+     long-lived isotopes. ABRABLA [49] is not capable of re-                                                                   based on Refs. [48, 64]. The extracted isotope shifts for
+                                                                                                                               202,203
+     producing the secondary reactions required for the produc-                                                                        Hg are in good agreement with literature. The same is
+     tion of 207,208 Hg, however, as it is commonly used for cal-                                                              true for the neutron deficient isotopes that were re-measured
+     culating in-target production, it is useful for benchmark-                                                                during this experimental campaign [26, 27]. The 500-MHz
+     ing the other codes for this application. FLUKA [52] was                                                                  discrepancy between the δν206,198 value of [65] and this work
+     found to reproduce some 207 Hg production, though based                                                                   is discussed in [66]. The general agreement of the extracted
+     on Fig. 3 the rate appears to be underestimated. The                                                                      δvA,198 and hyperfine a and b factors with the previously pub-
+     Geant4 (geant4−10−07) simulations employing the Liege                                                                     lished literature values further validates the method of in-
+     (QGSP INCLXX HP) model [54] combined with the native                                                                      source resonance ionization spectroscopy with a VADLIS ion
+     de-excitation code were the most successful in reproducing                                                                source.
+     both 207 Hg and 208 Hg production, though with an apparent
+     overestimation of the latter. Discrepancies with the Geant4
+     results may be a consequence of the necessity to scale from                                                                             B.    Mass spectrometry of 206−208 Hg
+     the simulation of a reduced density target, which was required
+     to enable a feasible simulation time.                                                                                        The masses of 206−208 Hg were measured, employing differ-
+        While 208 Hg production was not present in the FLUKA                                                                   ent techniques with respect to earlier experiments that are ref-
+     results, the simulations presented the possibility to inves-                                                              erenced in the AME2020 [67]. A short outline of the time-of-
+     tigate the 208 Pb(t,3p)208 Hg channel. The results for tri-                                                               flight methods that were used in our experiment can be found
+     tium production (using FLUKA2021.0) were convoluted with                                                                  in Appendix B. A summary of the measured values is pre-
+     cross-section data from TENDL17 [56] over a 40-200 MeV                                                                    sented in Table II and a comparison with the AME2020 is
+     interval. This resulted in an in-target production rate of                                                                shown in Figure 5.
+                                                                                                                                                                        5
+
+
+
+         a) 20                                                                       b) 650
+                              198
+                                  Hg                                                                                                        206
+                                                                                                                                               Hg
+                      10                                                                                            600
+
+
+
+
+                                                                                     Mean time of flight (μs)
+                       0                                                                                            550
+                      20
+                              202
+                                  Hg
+
+                      10                                                                                            500
+
+                       0
+                      20
+                              203
+                                  Hg                                                                                450
+
+
+
+
+Counts (arb. units)
+                      10
+                                                                                                                    400
+                                                                                                                          -4         -2        -0          2        4
+                       0                                                                                                    Excitation frequency - 442 128.9 (Hz)
+                              206
+                                  Hg
+                                                                                     c)
+                      10                                                                                            650
+                                                                                                                                            207
+                                                                                                                                               Hg
+                       5
+                                                                                                                    600
+                       0
+
+
+
+
+                                                                                         Mean time of flight (μs)
+                      15
+                              207
+                                  Hg
+                      10                                                                                            550
+                       5
+                       0                                                                                            500
+                              208
+                                  Hg
+                       1
+                                                                                                                    450
+                      0.5
+                       0                                                                                            400
+                            -60          -40          -20       0        20                                               -2        -1            -0       1        2
+                                    Relative laser frequency (GHz)                 Mean time of flight Excitation frequency - 439 982.5 (Hz)
+
+     FIG. 4. (a) Hfs spectra of the measured isotopes, the (substate weighted) centroids are indicated with solid black lines. The y-axis represents the number of
+        “counts per shot” from the RFQ C-B. (b) and c) Sample plots of the measured time-of-flight ion-cyclotron resonances. (b) Measurement of 206 Hg using a
+       Ramsey-type excitation scheme with an excitation time of 2 × 60 ms separated by 480 ms. (c) Measurement of 207 Hg using a single-pulse excitation scheme
+                                                                    with an excitation time of 1.2 s.
+
+
+
+
+    TABLE I. Extracted isotope shifts in the 254-nm line with respect to 198 Hg, hyperfine a and b factors of the 5d10 6s6p 3 P◦1 state and literature values
+recalculated from the compilations of [62] and [63]. The spin assignment of 207 Hg is discussed in the text. Statistical uncertainties are listed in parentheses and
+                                        the systematic uncertainties related to F254 and M are listed in curly brackets.
+
+
+
+                             Isotope     Iπ         δvA,198      a          b         δhr2 iA,198       µ      Qs          Ref.
+                                A                  (MHz)       (MHz)     (MHz)          (fm2 )        (µN )    (b)
+                               202       0      -10 100(180)                        0.197(3){14}                     This work & [9]
+                                               -10 102.4(4.2)                      0.1973(2){152}                          [62]
+                              203       5/2− -11 870(200) 5070(90) -20(250) 0.232(5){17} 0.843(15) 0.03(35) This work & [9]
+                                                -11 750(180) 4991.33(4) -249.2(3) 0.2296(35) {180} 0.8300(7) 0.40(4)     [62, 63]
+                              206        0      -20 930(160)                        0.409(3){30}                     This work & [9]
+                                                 -20 420(80)                      0.3987(16){308}                          [62]
+                              207      (9/2+ ) -25 790(190) -4500(60) 530(250) 0.503(4){38} -1.373(20) -0.73(37) This work & [9]
+                              208        0      -32 030(160)                        0.625(3){47}                     This work & [9]
+                                                                                                                                                             6
+
+                           50
+
+                           40
+
+
+
+
+ISOLTRAP - AME2020 [keV]
+                           30
+
+                           20
+
+                           10
+
+                           0
+
+                           10
+
+                           20                                                                                    νg9/2
+
+                           30
+                                206Hg                 207Hg              208Hg
+
+      FIG. 5. Difference between the ISOLTRAP mass measurements of this
+      work and the corresponding AME20 values (black), including the AME20
+                                 error band (grey).
+                                                                                        FIG. 6. Squares: experimental g-factors for N = 127 isotones
+                                                                                 (νg9/2 [74, 75, 78, 79] and this work). The g-factor of 210 Bi is deduced from
+                                                                                  measurements of isomer states, see text for details. Dashed line shows the
+   The atomic mass of 206 Hg was previously deduced from                                Schmidt value for νg9/2 shell. Triangles: E(2+ )−2 values of the
+α-decay measurements [68]. Our measurements of 206 Hg, us-                       corresponding N = 126 even-even nuclei (see the corresponding scale on the
+ing the Time-of-Flight Ion-Cyclotron-Resonance (ToF-ICR)                                  right-hand side of the figure) experimental data from [80].
+technique, represent the first direct determination of the mass
+of this nucleus. For the ToF-ICR measurements in a Penning
+trap, two excitation schemes were employed: a single pulse
+                                                                                 tones 209 Pb, 211 Po are plotted in Fig. 6 together with the
+excitation of 400 ms, as well as a Ramsey-type scheme [69],
+                                                                                 Schmidt value, the energies of the first excited 2+ states
+presented in Figure 4b, where two excitation pulses of 60 ms
+                                                                                 (E(2+ )−2 ) of the N=126 cores and g(210 Bi) calculated from
+were applied, separated by a waiting time of 480 ms.
+                                                                                 the measured magnetic moments of the 5– , 7– and 9– isomeric
+   The masses of 207 Hg and 208 Hg have been determined pre-
+                                                                                 states [74, 75] using the additivity relation and assuming a
+viously by storage-ring measurements at GSI using Schottky
+                                                                                 pure [πh9/2 ⊗ νg9/2 ] configuration for these states. The inverse
+mass spectrometry [70–72]. In the present experiment, ToF-
+                                                                                 square of E(2+ ) is of particular relevance due to its approxi-
+ICR measurements were performed for 207 Hg with a single-
+                                                                                 mate proportionality to the second-order perturbation theory
+pulse excitation of 1.2 s (see Figure 4c). For 208 Hg, the hyper-
+                                                                                 correction [76, 77].
+fine structure was measured in five different laser scans, using
+ISOLTRAP’s MR-ToF MS as mass separator and ion counter.                             The experimentally determined g-factors differ signifi-
+Mass data were extracted from the scans by summing individ-                      cantly from the Schmidt value gS chmidt =−0.425 and there is a
+ual binned data per scan step into a single histogram, resulting                 noticeable Z-dependence. The deviation of the g-factor of the
+in one histogram per scan. The ToF-distributions correspond-                     magic 209 Pb isotope was explained in non-relativistic [81, 82]
+ing to singly charged ions of the isotope of interest, 208 Hg+ ,                 and relativistic [83] approaches by taking into account correc-
+and to an on-line reference ion, 208 Pb+ , were aligned as out-                  tions for the meson exchange current and first and second or-
+lined in [73] and fitted by employing an unbinned maximum-                       der core polarization (CP). The configuration admixture con-
+likelihood estimation where the fit function was constructed                     tributing to the magnetic dipole moment in the first order of
+as an Exponential-Gaussian-Hybrid (EGH) to account for the                       perturbation theory corresponds to a particle-hole excitation
+tails of the ToF-distributions towards longer flight times. The                  from an orbit j = l + 1/2 to its spin-orbit partner j = l–1/2
+mass was extracted by calculating the average CToF of the five                   (CP1 correction [84]). In the second order of perturbation the-
+scans, using the 208 Pb+ present in the RIB and 133 Cs+ from an                  ory, the most important magnetic moment correction stems
+off-line ion source as reference ions. The results we report are                 from the odd-particle coupling with the lowest 2+ excitation
+in general agreement with the literature and improve upon the                    of the core (CP2 correction [76, 77]). In the vicinity of the
+precision.                                                                       doubly magic 208 Pb, the most important Z-dependent CP1 cor-
+                                                                                 rection corresponds to the proton (h−1   11/2 h9/2 ) particle-hole ex-
+                                                                                 citation. A corresponding increase in the occupancy of the
+                                                                                 πh9/2 orbital with the increase of Z, reduces the probability
+                                              V.   DISCUSSION
+                                                                                 of proton (h−111/2 h9/2 ) core excitations, thereby decreasing the
+                                                                                 magnitude of the CP1 correction. The opposite is apparent in
+                                        A.   Magnetic moment of 207 Hg           Fig. 6, where the deviation from the Schmidt value increases
+                                                                                 between 209            211
+                                                                                           82 Pb and 84 Po, thus CP1 corrections do not appear
+   A value of g(207 Hg)=−0.305(6) was deduced based on the                       to be the dominant driver for the g-factor Z-dependence. Ad-
+results presented in Table I. The g-factors of the νg9/2 iso-                    ditionally, meson exchange corrections have been shown to
+                                                                                                                                                             7
+
+ TABLE II. Mass-measurement results for the mercury isotopes, given either as the ratio R of cyclotron frequencies from ToF-ICR or as the CToF from the
+MR-ToF MS. The computed mass excess values Mexc from this work are compared to the literature values found in [67]. Additionally, half-lives T1/2 from [67]
+ are given as well as the reference ions that were used to extract the mass values. The mass excesses are given in terms of energy divided by the square of the
+                                                                        speed of light c0 .
+
+             Isotope  T1/2   Ref. ions             CToF                 R           Mexc, ISOLTRAP Mexc, AME20 |∆TRAP-AME20 |
+                     (min)                                                            (keV/c0 2 )  (keV/c0 2 )   (keV/c0 2 )
+                                      +
+             206
+                 Hg 8.32(7)    133
+                                   Cs                /         1.549 807 228 2(661) −20 932.1(82) −20 946(20)      13(22)
+             207
+                 Hg 2.9(2)     133
+                                   Cs+               /         1.557 367 639 6(489) −16 446.2(61) −16 487(30)      41(31)
+             208
+                 Hg 42(5) 208 Pb+ , 133 Cs+ 0.500 108 969(255)           /           −13 279(20) −13 270(30)        9(36)
+
+
+have a weak A dependence in the vicinity of 208 Pb [77, 85].                                  VI.   THEORETICAL INTERPRETATION
+It could then be suggested that CP2 corrections are primarily
+responsible for the Z-dependence of the discrepancy with the                       A.    Theoretical framework and the details of the calculations
+Schmidt value.
+   The same mechanism (particle-quadrupole-vibration cou-                             A theoretical interpretation of experimental data is per-
+pling) was used to explain the magnetic moment evolution                          formed within the framework of covariant density functional
+in the vicinity of the magic numbers [76, 77]. This expla-                        theory [88] using the RHB computer code for spherical nu-
+nation is supported by the apparent correspondence of the                         clei first employed in Ref. [9]. This code enables the block-
+energies of the first excited 2+ states of the N=126 cores                        ing of selected single-particle orbitals and allows for fully
+and the g-factors of the N=127 isotones in Fig. 6. Con-                           self-consistent calculations of the ground and excited states
+sidering that E(2+ ,208 Pb)≈4.1 MeV, E(2+ ,206 Hg)≈1.1 MeV                        in even-even and odd-A spherical nuclei. In the pairing chan-
+and E(2+ ,210 Po)≈1.2 MeV [80], the admixture of the                              nel, the RHB code employs a separable version of the Gogny
+(2+ ,νi13/2 )9/2+ should be larger for 207 Hg and 211 Po than for                 pairing [89] with the pairing strength defined in Ref. [23].
+209
+    Pb, resulting in an increased CP2 correction. It is worth                         Several restrictions/constraints are employed in the present
+noting that this interpretation indicates the importance of                       paper. First, we consider only spherical nuclei (i.e. for which
+                                                                                  D E1/2                  D E1/2
+particle-vibration coupling in the description of the ground-                       β22     < 0.1 where β22       is the mean-square deformation
+state properties of the odd-A nuclei in the vicinity of shell clo-                                                  D E
+sure. This same mechanism proves to be decisive for explana-                      deduced from experimental δ r2 using the droplet model
+tion of the charge radii behavior in this region of the chart of                  (see Refs. [90, 91]).) This restriction corresponds to N ≥ 116
+the nuclides (see Sec. VI).                                                       and N ≥ 121 for lead and mercury isotopes, respectively, and
+                                                                                  it was already used in our earlier paper [9].
+                                                                                      Second, two different procedures labeled as “LES” and
+                                                                                  “EGS” are used for the blocking in odd-A nuclei, and the re-
+                                                                                  sults of the respective calculations are labeled by these abbre-
+                                                                                  viations. In the LES (lowest in energy solution) procedure, the
+                 B.    Quadrupole moment of 207 Hg                                lowest in energy configuration is used, which is similar to all
+                                                                                  earlier calculations of OES in non-relativistic DFTs [4, 17]. In
+                                                                                  the EGS (experimental ground state) procedure, the configu-
+   Quadrupole moments near the closed proton and neutron                          ration with the spin and parity of the blocked state correspond-
+shells have a predominantly single-particle nature and are usu-                   ing to those of the experimental ground state is employed, al-
+ally well described by the shell-model formula:                                   though it is not necessarily the lowest in energy. The need for
+                                                                                  this procedure is due to the following considerations. First, the
+                                                                                  nodal structure of the wavefunctions and neutron radius of the
+                                      2 j − 1 D 2E                                single-neutron orbital depend on its quantum numbers such as
+                        Q = −ee f f            r                         (1)
+                                      2j + 1       j                              total and orbital angular momenta (see Refs. [3, 5, 92]). Thus,
+                                                                                  the occupation of different neutron single-particle states im-
+                                                                                  pacts the resulting charge radii (see Refs. [3, 5] and the dis-
+where j is the spin of the odd particle, hr2 i j is its mean square               cussion of Fig. 7(a) below). Second, the structure of the exper-
+radius and ee f f is an effective charge. Taking hr2 i j from                     imental ground states in odd-A nuclei is reproduced globally
+Ref. [86], one obtains: ee f f (207 Hg; ν2g9/2 )=2.4(13) e. This                  only in approximately 40% of the nuclei in the non-relativistic
+neutron effective charge is noticeably larger than the value of                   and relativistic DFTs [93, 94]1 .
+the “universal” neutron ee f f = 0.95 e which describes fairly
+well the measured quadrupole moments for all closed-shell ±1
+nuclear states in the vicinity of 208 Pb [87]. This points to the
+rapid increase of a quadrupole core polarization when moving                       1 The inclusion of particle-vibrational coupling increases the accuracy of
+
+away from the magic Z=82, similar to that observed for the                          the description of the single-particle configurations in odd-A nuclei (see
+proton ee f f when moving away from the magic N=126 [87].                           Refs. [95, 96]).
+                                                                                                                                                                8
+
+    If there is a mismatch in the structure of experimental and                  where N0 is the lowest even neutron number at N > 126 with
+calculated ground states the impact of the blocked orbital on                    measured isotopic shift: N0 = 132 for 84 Po [6, 99], 85 At [100],
+the physical observable of interest (charge radius, deforma-                     86 Rn [90, 101], 87 Fr [102–104], 88 Ra [105], and N0 = 138 for
+                                                                                 89
+tions, binding etc.) in odd-A is expected to deviate from the                       Ac [106]. For the 82 Pb and 83 Bi isotopes, the data for the nu-
+value observed in experiment. The consequences of this mis-                      clei with N = 124, 126, 128 were taken from [78] and [8], re-
+match exist for the deformations of one-quasiparticle states                     spectively. Note that for the Bi and Pb isotopes, for which the
+(see Ref. [94]), odd-even staggerings in charge radii (see                       N = 128 data are available, N0 −1262
+                                                                                                                         δhr2 iN0 ,126 ≈ δhr2 i128,126
+Ref. [9]) and binding energies (see Ref. [97]). Note that the                    (N0 = 130 for Bi and N0 = 132 for Pb) since differential radii
+latter is used to define pairing indicators. In such a situation                 increase nearly linearly for the N > 126 nuclei under study.
+it is safer to use the blocked solution with the structure corre-                   The third is the three-point indicator
+sponding to experimental ground state (even if it leads to an
+excited solution) for the description of charge radii since mod-                    ∆hr2 i(3) (N)=
+erate shift in the energy of single-particle stateDhasE negligible                               1h                                      i
+                                                                                                = hr2 i(N − 1) + hr2 i(N + 1) − 2hr2 i(N) =
+effect on its neutron single-particle rms radius r2 .                                            2
+                                                                sp
+                                                                                                 1h 2                                 i
+                                                                                                = rch (N − 1) + rch
+                                                                                                                 2
+                                                                                                                    (N + 1) − 2rch
+                                                                                                                                2
+                                                                                                                                   (N)      (6)
+                                                                                                 2
+              B.   Charge radii and related indicators                           which quantifies OES in charge radii.
+
+  The charge radii were calculated from the corresponding
+point proton radii as                                                              C.    The kink in charge radii and its relation to underlying
+                                                                                               single-particle structure and pairing
+                               q
+                       rch =        r2 + 0.64 fm                          (2)
+                                                                                    The differential charge radii of the Pb and Hg isotopes are
+        D E                                                                      shown in Fig. 7. One can see that all of the employed CEDFs
+where r2 stands for mean square radius of proton density                         generate a kink at N = 126 and that the best description is
+distribution and the factor 0.64 accounts for the finite-size of                 provided by the CEDF DD-ME2. Thus, it is important to un-
+the proton.                                                                      derstand which physical features determine the differences be-
+   Three indicators are commonly used to facilitate the quanti-                  tween the functionals. For that we look at the energies of the
+tative comparison of the experimental results with those from                    neutron single-particle states and their occupation probabili-
+theoretical calculations. The first is differential mean-square                  ties.
+charge radius2                                                                      The energies of neutron single-particle states obtained in
+       D EN,N 0 D E      D E                                                     the 208 Pb nucleus with the employed CEDFs are shown in
+      δ r2     = r2 (N) − r2 (N 0 ) = rch
+                                       2         2
+                                          (N) − rch (N 0 ) (3)                   Fig. 8. One can see close similarities in the predictions of the
+                                                                                 energies and relative positions of the 2 f5/2 , 3p3/2 and 3p1/2
+where N 0 is the neutron number of the reference nucleus.                        states occupied in the N ≤ 126 nuclei. In contrast, the dif-
+  The second one is the ξeven indicator                                          ferences are more pronounced for the 1i11/2 and 2g9/2 orbitals
+                                                                                 located above the N = 126 shell closure. In all functionals, the
+                                    δhr2 i128,126                                1i11/2 orbital is the lowest in energy3 but the energy gap be-
+                          ξeven =                 ,                       (4)
+                                    δhr2 i126,124                                tween these two orbitals strongly depends on the functional. It
+                                                                                 is smallest in DD-ME2, gets larger in NL3* and DD-PC1 and
+introduced in Ref. [8, 66]. It provides a quantitative measure                   become extremely large in DD-MEδ. Because of this feature,
+                                    D EN,126
+of the change of the slope (i.e. δ r2         /δN) of differential               and the fact that the kink in charge radii at N = 126 is defined
+charge radii as a function of neutron number N at N = 126.                       by the interplay of the occupation of these two orbitals, we
+The applicability of ξeven is restricted by the limited availabil-               focus our discussion on the N > 126 nuclei.
+ity of the data for the N=128 isotones because for 84 ≤ Z ≤ 88                      Let us analyze the slope of differential radii defined as
+                                                                                   D EN,N 0
+they have half-lives (t1/2 ) <300 µs [98] which limits the po-                   δ r2       /δN. Note that in such an analysis we consider only
+tential for laser spectroscopy measurements. Thus, in these                      even-even nuclei. The results of the calculations without pair-
+cases the ξeven indicator is replaced by                                         ing indicate that this slope is almost the same for N < 1264
+                                                                                 and N > 126 nuclei when only the 2g9/2 states are occupied
+                                2     δhr2 iN0 ,126
+                   ξeven
+                    ∗
+                         =                          ,                     (5)    above N = 126 (see Fig. 7(a) for Pb isotopes and Fig. 7(b)
+                             N0 − 126 δhr2 i126,124
+
+
+                                                                                 3 The order of these two orbitals is inverted in the majority of non-relativistic
+2 This quantity is frequently written as a function of mass number A. How-
+                                                                                   functionals (see Refs. [3, 5]) and in many of them this creates a problem in
+  ever, we prefer to define it as a function of neutron number N since this        the description of the kink in charge radii at N = 126.
+                                     D EN,N 0
+  allows to see the behavior of the δ r2      curves at neutron shell closures   4 The averaged slopes for the N < 126 nuclei are almost the same in the
+
+  for different isotopic chains.                                                   calculations with and without pairing (see Ref. [92] for detail).
+                                                                                                                                                               9
+
+
+                             0.8
+
+                                     a) Pb                           .
+                                                                         1/2
+                                                                                                   DD-ME2
+                                                                                                   DD-ME δ
+                                                                                                                        b) Hg
+                             0.6                                   1ι1                             DD-PC1
+                                                                                                   NL3*                    1/2
+                                                                                                   expt              1ι.
+                             0.4                                                                                       1
+
+
+                     [fm ]
+                   2
+                                                                               9/2
+                             0.2                                          2g
+                                                                                                                                  9/2
+                                                                                                                            2g
+                   2 N,126
+
+                     δ<r >
+                               0
+
+
+                             -0.2
+
+
+                             -0.4
+
+
+                               114     118        122       126          130         134 118         122         126             130
+                                                                         Neutron number N
+                  D EN,126
+  FIG. 7. The δ r2          values of the Pb and Hg isotopes obtained in the RHB calculations with indicated CEDFs. The experimental data are taken from
+                          D EN,126
+  Refs. [9, 62, 78]. The δ r2       values, obtained in the calculations with CEDF NL3* without pairing under the condition that either only ν1i11/2 or only
+                       ν2g9/2 orbitals are occupied in the N > 126 nuclei, are shown by blue dashed and dash-dotted lines, respectively.
+
+
+                                                                                                               D EN,N 0
+for Hg isotopes). As a consequence, there would be either no                         of this interplay on the δ r2      /δN slope.
+kink or a very small kink in the charge radii at N = 126. How-
+                                                                                        The large energy gap of 1.27 MeV between the 2g9/2 and
+ever, the situation drastically changes when only 1i11/2 states
+                                                                                     1i11/2 states in the DD-MEδ functional (see Fig. 8) is respon-
+are occupied above N = 126. This leads to a substantial in-
+                 D EN,N 0                                                            sible for a predominant occupation of the lower lying 1i11/2
+crease of the δ r2        /δN slope and as a result to a creation                    states (see Fig. 9(a)). Considering the N = 134 nucleus
+of large kink in the charge radii at N = 126. This is related                        as an example, the eight neutrons outside of the N = 126
+to the fact that the neutron 1i11/2 orbital is the n = 1 orbital                     shell closure are located almost entirely in the 1i11/2 sub-
+which overlaps more strongly with the majority of the proton                         shell (v21i11/2 ≈ 7.1) with only a small portion occupying 2g9/2
+orbitals than the n = 2 neutron 2g9/2 orbital [5]. As a conse-                                                                  D EN,N 0
+quence, it provides a larger pull of the 1i11/2 neutron states on                    (v22g9/2 ≈ 0.5). This leads to a large δ r2         /δN slope (see
+proton orbitals via the symmetry energy. This is despite the                         Fig. 7). Note that this slope is the largest among the consid-
+fact that in 208 Pb the rms radius of the neutron 1i11/2 orbital                     ered functionals and it is not far away from the one obtained
+(for example, rch = 6.4131 fm in DD-ME2) is smaller than                             in the calculations without pairing, when only the 1i11/2 states
+that of the neutron 2g9/2 one (for example, rch = 7.0227 fm in                       are occupied in the nuclei with N > 126 (see Fig. 7). The
+DD-ME2) by ≈ 0.6 fm in all employed CEDFs.                                           reduction of the gap between the 2g9/2 and 1i11/2 orbitals in
+   The inclusion of pairing modifies the situation in the N >                        the DD-PC1, NL3* and, especially, DD-ME2 functionals (see
+126 nuclei in such a way that both of these orbitals become                          Figs. 8 and 9(b)) is responsible for a decrease of the difference
+partially occupied (see Fig. 9(a)). Note that we consider a                          in the occupation of these orbitals (see Fig. 9). For these three
+cumulative occupation probability v2state which provides infor-                      functionals, the eight neutrons outside of the N = 126 shell
+mation on the filling of a given j-subshell: v2state could take any                  closure in the N = 134 nucleus are still located predominantly
+value between 0 (unoccupied subshell) and 2 j + 1 (fully oc-                         in the 1i11/2 subshell (v21i11/2 ≈ 4.7) but with a significant por-
+cupied j-subshell). Pairing also leads to a partial occupation                       tion also found in 2g9/2 (v22g9/2 ≈ 2.5). This leads a reduction
+of the single-particle states located above the N = 148 gap                                    D EN,N 0
+                                                                                     of the δ r2         /δN slope as compared with the case of the
+(see Fig. 8), but their occupation probabilities are relatively
+small because of the presence of this gap. Thus, for the sake                        DD-MEδ functional. One can see in Fig. 7 that the experimen-
+                                                                                            D EN,N 0
+of simplicity we focus our discussion on the interplay of the                        tal δ r2        /δN slope in the N > 126 nuclei is reproduced
+occupation of the 2g9/2 and 1i11/2 states and the consequences                       with comparable accuracy by the DD-ME2, NL3* and DD-
+                                                                                                                                                          10
+
+                                   0                                                       type of pairing interaction employed in the calculations and
+                                                                                           its strength. It also indicates that the magnitude of the kink in
+                                                                                           charge radii at N = 126 depends on the relative balance of the
+                                                                     148                   occupation of the 2g9/2 and 1i11/2 orbitals. In general, the sub-
+
+
+
+
+Single-neutron energies ei [MeV]
+                                   -2   2g9/2                                              stantial occupation of the 1i11/2 orbital and the kink can be ob-
+                                                                                           tained even when the 2g9/2 orbital is located lower in energy
+                                        1i11/2                                             than the 1i11/2 orbital (but still within its vicinity).This, for
+                                                                                           example, takes place in the non-relativistic HFB (NR-HFB)
+                                   -4                                                      calculations with the semirealistic M3Y-P6a interaction, the
+                                                                                           spin-orbit properties of which were modified [13] to improve
+                                        208                                                the description of the charge radii of proton-magic nuclei [13–
+                                              Pb                                           15]. However, these calculations underestimate the kink. A
+                                                                     126                   similar situation exists in the Skyrme DFT calculations with
+                                   -6                                                      the SLy4mod functional presented in Ref. [5].
+
+
+                                                                                                       D.   Odd-even staggering in charge radii
+                                        3p1/2
+                                   -8
+                                        3p3/2                                                 It was shown in Ref. [9] both in the RHB calculations
+                                        2f5/2                                              with DD-ME2 and in the NR-HFB studies with semi-realistic
+                                        1i13/2                                             M3Y-P6a interaction that OES in charge radii is best repro-
+                                                                                    NL3*
+                                                   DD-ME2   DD-MEδ
+                          -10                                                              duced when the EGS procedure is applied in odd-A nuclei.
+
+                                                                           DD-PC1
+                                                                                           In contrast, the experimental OES is significantly underesti-
+                                                                                           mated when the LES procedure is used in odd-A nuclei in the
+                                                                                           RHB framework for all nuclei under study and for N < 126
+                                                                                           nuclei in the NR-HFB approach. The same behavior is ob-
+   FIG. 8. The energies of neutron single-particle states at spherical shape in            served also in the results of RHB calculations with CEDFs
+208 Pb obtained in the calculations without pairing with the indicated CEDFs.
+
+   Solid and dashed connecting lines are used for positive- and negative-parity            DD-MEδ, DD-PC1 and NL3*, the results of which are shown
+                      states. Spherical gaps are indicated.                                in Fig. 11. This figure shows also that there is some depen-
+                                                                                                                                D E(3)
+                                                                                           dence of the magnitude of the ∆ r2          (N) values on the em-
+                                                                                           ployed functional which comes from the differences in the en-
+PC1 functionals. Note that with increasing neutron number N                                ergies of the single-particle states and their occupations (see
+the single-particle states become more bound, but for a given                              Figs. 8 and 9).
+functional, the relative energies of the 2g9/2 and 1i11/2 states                              Particle-vibration coupling (PVC) plays a critical role in the
+change only slightly (see Fig. 9(b)). As a consequence, the                                emergence of such significant OES in charge radii because it
+occupation probabilities of the single-particle states behave as                           leads to the nucleonic configuration with the blocked state cor-
+almost linear functions of neutron number (see Fig. 9(a)).                                 responding to the experimental ground state (see Ref. [9] for
+   The magnitude of the kink in charge radii at N = 126 is bet-                            details). Let us illustrate that with the case of the N > 126 Pb
+ter quantified by the ξeven and ξeven
+                                  ∗
+                                      indicators defined in Eqs.                           nuclei. In the odd-A isotopes, the PVC coupling lowers the
+(4) and (5), respectively. Experimentally available values of                              2g9/2 state below the 1i11/2 state making it the ground state
+these indicators (both for even-even and odd nuclei) and cal-                              despite the fact that at the mean field level (as well as in even-
+culated (only for even-even nuclei) are compared in Fig. 10.                               even nuclei) the energy of the 2g9/2 state is higher than that of
+Mercury is the first element below Z=82 and only the second                                the 1i11/2 state (see Fig. 5 of Ref. [95]). Although these results
+even-Z element for which ξeven is experimentally determined;                               were obtained with NL3*, a comparable effect of PVC on rel-
+the kink in the mercury charge radii is of a similar magnitude                             ative energies of these states is expected in other functionals.
+to that of lead. Only experimental ξeven∗
+                                             indicators are avail-                         However, the feasibility of such a scenario also crucially de-
+able for Z > 83 nuclei. Note that experimental ξeven and ξeven ∗
+                                                                                           pends on the relative energies of the single-particle orbitals of
+indicators form a smooth curve which indicates that neither                                interest at the mean field level. For example, if the energy
+addition nor subtraction of proton(s) from the Z = 82 nuclei                               gap between the 2g9/2 and 1i11/2 states is too large (like in the
+affects drastically a kink in charge radii at N = 126. Fig-                                case of the DD-MEδ functional, see Figs. 8 and 9(b)), the im-
+ure 10 clearly shows that the best reproduction of this trend                              pact of the PVC would most likely not be enough to make the
+is achieved by the CEDF DD-ME2. Other functionals (in-                                     2g9/2 state as a ground state. This functional however suffers
+cluding the Fayans Fy(∆r) functional) deviate somewhat from                                from some significant deficiencies in the Z > 82 region which
+experimental data.                                                                         probably are the consequences of the overly large energy gap
+   This analysis clearly indicates that the evolution of charge                            between these two states. For example, it does not predict oc-
+radii with neutron and proton numbers is sensitive to the de-                              tupole deformed actinides [109] and predicts fission barriers
+tails of underlying singe-particle structure and the occupation                            in superheavy nuclei which are too small to make them rel-
+probabilities of these states. Note that the latter depends on the                         atively stable [110]. One has to keep in mind, however, that
+                                                                                                                                                                                                                                11
+
+                                                                                                                                                                                -2
+                                                                                                                    DD-ME δ
+                                                                       a)                                                                                2g9/2           b)
+                                                               0.5                                                                                                 DD-ME δ
+
+
+
+
+                                                                                                                                                                                       Neutron single-particle energies [MeV]
+                                                                                                                                                                                -2.5
+
+
+
+
+                        Occupation probabilities [V /(2j+1)]
+                                                                                                                    DD-PC1
+
+                                                                                    1i 11/2                         NL3*                                           NL3*
+                        2
+                                                               0.4                                                                                                 DD-PC1
+                                                                                                                    DD-ME2                                         DD-ME2       -3
+                                                                                                                                                            138
+                                                               0.3
+                                                                                                                                                                   DD-ME2
+                                                                                                                    DD-ME2                                         NL3*
+                                                                                                                                                                                -3.5
+                                                                                                                    NL3*
+                                                               0.2
+                                                                                                                    DD-PC1                                         DD-PC1
+                                                                                                                                        1i 11/2
+
+                                                                                                                                                                                -4
+                                                               0.1                                                                           126
+                                                                                                    2g9/2
+                                                                                                                    DD-ME δ
+                                                                                                                                                                   DD-ME δ
+                                                                0                                                                                                               -4.5
+                                                                126          128      130           132        134                126      128    130     132    134
+                                                                                                                           Neutron number N
+  FIG. 9. (a) The evolution of the cumulative occupation probabilities v2state of the neutron 2g9/2 and 1i11/2 orbitals as a function of neutron number in the
+ N ≥ 126 Pb nuclei for the indicated CEDFs. (b) The evolution of the energies of these single-particle states as a function of neutron number. Note that both
+types of physical quantities are calculated in canonical basis. The neutron shell closure at N = 126 and the energy gap between the 2g9/2 and 1i11/2 orbitals at
+ N = 138 are indicated. Note that this figure is based on the results of the calculations of even-even nuclei. Dashed ellipses envelope the states with the same
+                                                                             structure.
+
+
+
+           3 .2                                                                                                                     density are fitted to finite nuclei and the full density depen-
+                                                                                                                                    dence of the parameters is derived from ab-initio calculations.
+           2 .8                                                                                                                     On the contrary, the other interactions contain an additional 2
+                                                                                                                                    (NL3*), 4 (DD-ME2) or 6 (DD-PC1) phenomenological pa-
+           2 .4                                                                                                                     rameters for the fine-tuning of the density dependence.
+
+           2 .0
+*e v e n
+, 
+           1 .6                                                                               e x p t.               F y ( ∆r )
+ e v e n
+
+                                                                                               D D -M E 2           D D -M E δ                          Binding energies and ∆(3)
+  
+                                                                                                                                                   E.                         E indicators
+
+           1 .2                                                                                 D D -P C 1            N L 3 *
+
+                  H g                                            P b   B i    P o    A t      R n       F r   R a    A c               Empirical approaches considering binding energies can
+                  8 0                                            8 2          8 4             8 6             8 8           9 0
+                                                                                                                                    help with understanding the interplay between nucleons. With
+
+                                                                                      Z
+                                                                                                                                    exception of the DD-MEδ functional, there is a good agree-
+                                                                                                                                    ment between the calculated and the experimental binding
+                                                                                                                                    energies for both lead and mercury isotopes. For 198−214 Pb
+  FIG. 10. Experimental and calculated ξeven (for Z ≤ 83) and ξeven
+                                                               ∗    (for                                                            and 201−208 Hg nuclei, the rms deviations from experiment
+  Z ≥ 84) indicators. Note that the calculated results are presented only for
+                                                                                                                                    are 1.3 MeV and 0.6 MeV for NL3* CEDF, 1.3 MeV and
+even-even nuclei. The experimental values are determined using Eq. (4) and
+    Eq. (5), using data from [8, 9, 62, 78] and the references listed in the                                                        1.1 MeV for DD-ME2, 1.8 MeV and 2.1 MeV for DD-PC1,
+ explanation of Eq. (5), while the calculated ones are from the charge radii                                                        and 4.0 MeV and 3.9 MeV for DD-MEδ, respectively. To
+ defined in the present paper and in Ref. [23] which is publicly available at                                                       highlight the odd-even staggering of binding energies along
+ Ref. [107]. The ξeven (Pb) value for Fayans Fy(∆r) functional was extracted                                                        the isotopic chains, an indicator in the form of
+                    from the data presented in Ref. [18]).
+
+                                                                                                                                                        1
+                                                                                                                                         ∆(3)
+                                                                                                                                          E (Z, N) =      [B(Z, N − 1) − 2B(Z, N) + B(Z, N + 1)] (7)
+                                                                                                                                                        2
+the interaction DD-MEδ is different from the other interac-
+tions discussed here. It is the most microscopic one among                                                                          was used. Where B(N, Z) is the binding energy for a nucleus
+considered functionals: only four parameters at the saturation                                                                      with proton number Z and neutron number N. The odd-even
+                                                                                                                                                      12
+
+                            0.06
+                                     a) Pb (Z=82)                                                 b) Hg (Z=80)
+                            0.04
+
+
+
+
+          ∆<r > (N) [fm ]
+        2                   0.02
+
+
+                               0
+        2 (3)
+
+                            -0.02
+                                                                                                                DD-ME2
+                                                                                                                DD-MEδ
+                            -0.04                                                                               DD-PC1
+                                                                                                                NL3*
+                                                                                                                expt
+
+                            -0.06
+                                    118          122            126                130       122          124          126          128
+                                                                            Neutron number N
+                                                        D E(3)
+  FIG. 11. Comparison of experimental and theoretical ∆ r2 (N) values for isotopes of lead (a) and mercury (b) , respectively. The EGS procedure is
+         employed in odd-A nuclei. Experimental data are taken from Refs. [9, 62, 108]. Vertical orange dot-dot-dashed lines indicate N = 126.
+
+
+
+staggerings in the binding energies5 ∆(3)E are reproduced rea-                       DD-MEδ functional (see Fig. 12) which is characterized by a
+sonably well (see Fig. 12), especially when the LES are used                         large energy gap between the 2g9/2 and 1i11/2 subshells (see
+in odd-A nuclei. The level of agreement is comparable with                           Fig. 8). Comparing these uncertainties, it is safer to use the
+that provided by the Fayans Fy(∆r) functionals in Ref. [17].                         LES procedure in the definition of the ∆(3)
+                                                                                                                              E indicators and their
+   Figure 12 also illustrates the challenges faced by all exist-                     association with pairing indicators (see detailed discussion in
+ing theories. Polarization effects in deformation/radial density                     Ref. [97]). Note that the calculations somewhat overestimate
+distributions and pairing depend on blocked state in odd-A                           experimental ∆(3)
+                                                                                                     E indicators. The PVC provides additional
+nuclei. Thus, on the one hand, the ∆(3)   E indicators are dis-                      binding (on the level of few 100 keV) to the ground states of
+torted by incorrect polarizations effects when a wrong (as                           odd-A nuclei. Thus, its inclusion into the calculations is ex-
+compared with experiment) state is used for the ground state                         pected to decrease the calculated ∆(3)
+                                                                                                                         E and, as a consequence,
+of odd-A nucleus. The related uncertainties in binding ener-                         to improve the description of experimental data.
+gies due to polarization effects in the pairing channel are on
+the level of 150 keV and those due to deformation/radial den-
+sity distribution polarization effects are more difficult to esti-
+                                                                                                         VII.   CONCLUSION
+mate but are expected typically to be less than 100 keV. On
+the other hand, large theoretical uncertainties in the predic-
+tions of single-particle energies (see Refs. [94–96] and Fig. 8)                        The kink in the δhr2 i systematics of the mercury isotopic
+reveal themselves when the ∆(3) E indicators are defined using
+                                                                                     chain has been analyzed considering a variety of dimension-
+the EGS procedure in odd-A nuclei. This is especially pro-                           less parameters and employed in the comparison of the results
+nounced in the calculations for the N > 126 nuclei with the                          of a range of covariant energy density functionals. The results
+                                                                                     of mass measurements of 206−208 Hg are presented which im-
+                                                                                     prove upon the precision of previously measured values. The
+5 This quantity is frequently used as a pairing indicator. However, in no way        observed Z dependence of the g-factors of I=9/2, N=127 iso-
+  it should be considered as a clean measure of pairing correlations since it is     tones is interpreted as the result of CP2 corrections. The mag-
+  polluted by time-odd mean fields and particle-vibration coupling in odd-A          nitude of the extracted neutron effective charge for 207 Hg sug-
+  nuclei (see detailed discussion in Ref. [97]).                                     gests a rapidly increasing quadrupole core polarization when
+                                                                                                                                                                                        13
+
+
+                                   P b                                                    H g                               and Technological Development under grant agreements
+                                                                                                                            267194 (COFUND), 262010 (ENSAR), 289191 (LA3 NET)
+               2                                                                                                            and 267216 (PEGASUS). This project has received fund-
+                                                        D D -M E 2
+                                                                                                                            ing from the European Union’s Horizon 2020 research and
+               0                                                                                                            innovation programme grant agreement No 654002 (EN-
+                                                                                                                            SAR2). This material is based upon work supported by the
+             -2
+                                                                                                                            US Department of Energy, Office of Science, Office of Nu-
+               2
+                                                          N L 3 *                                                           clear Physics under Award No. DE-SC0013037, and by
+                                                                                                                            the Deutsche Forschungsgemeinschaft (DFG, German Re-
+               0
+                                                                                                                            search Foundation) under under Germany’s Excellence Strat-
+
+∆ (M e V )
+             -2                                                                                                             egy EXC-2094-390783311, ORIGINS. S.S. acknowledges a
+               2
+                                                                                                                            SB PhD grant from the former Belgian Agency for Innova-
+                                                         D D -P C 1
+(3 )E
+                                                                                                                            tion by Science and Technology (IWT), now incorporated in
+               0                                                                                                            FWO-Vlaanderen. This work was supported by the RFBR
+                                                                                                                            according to the research project N 19-02-00005; the ERC
+             -2                                                                                                             Consolidator Grant No. 648381; the IUAP-Belgian State Sci-
+               2
+                                                        D D -M E d
+                                                                                                                            ence Policy (BRIX network P7/12), FWO-Vlaanderen (Bel-
+                                                                                                                            gium) and GOA’s 10/010 and 10/05 and starting grant STG
+               0
+                                                                                                                            15/031 from KU Leuven; the Science and Technology Fa-
+             -2                                                     e x p t
+                                                                                                                            cilities Council Consolidated Grant Nos. ST/F012071/1 and
+                   1 1 8   1 2 2     1 2 6     1 3 0   1 3 4         E 1 1G 8 S   1 2 2             1 2 6   1 3 0   1 3 4   ST/P003885/1, Continuation Grant No. ST/J000159/1 and
+                                         N                            L E S                     N                           Ernest Rutherford Grant No. ST/L002868/1; the Slovak Re-
+                                                                                                                            search and Development Agency, contract No. APVV-14-
+     FIG. 12. Experimental and calculated odd-even staggerings in binding                                                   0524; the French IN2P3, the BMBF (German Federal Min-
+    energies ∆(3)
+              E of the Pb and Hg isotopes under study. The calculated results
+                                                                                                                            istry for Education and Research) grants Nos. 05P12HGCI1,
+          are defined for the EGS and LES procedures in odd-A nuclei.                                                       05P15HGCIA, 05E18CHA, and 05P18HGCIA.
+
+
+  moving away from the Z=82 proton shell.                                                                                     Appendix A: Nuclear observables in the hyperfine structure
+     The theoretical analysis of charge radii and related indica-
+  tors in the Pb and Hg isotopic chain has been performed within
+  the RHB framework using several CEDFs characterized by                                                                       Nuclear observables were extracted from the experimen-
+  different single-particle properties. This analysis supports the                                                          tally measured hfs through the application of standard meth-
+                                                 D EN,N 0                                                                   ods [90]. The substate weighted centroid ν0 and the hyper-
+  conclusion that the kink at N = 126 in δ r2             originates                                                        fine a and b parameters were extracted from the fitted spectra,
+  from the occupation of the ν1i11/2 orbital located above the                                                              where the shift ∆νF of the state F of the hyperfine multiplet
+  N = 126 shell gap. The pairing effect does not play a critical                                                            from ν0 is given as
+  role here since the kink is present also in the calculations with-
+  out pairing. This is in contrast to non-relativistic Skyrme and
+  Fayans functionals, in which the pairing becomes a dominant                                                                              K     K(K + 1) − I(I + 1)J(J + 1)
+                                                                                                                                                 3
+  contributor to the kink and OES [18]. However, the pairing                                                                     ∆νF = a     +b4                             ,        (A1)
+                                                                                                                                           2       2(2I − 1)(2J − 1)I J
+  plays an important role in defining the magnitude of the kink
+  which depends on the balance of the occupation of the 1i11/2                                                              where K=(F(F + 1) − I(I + 1) − J(J − 1)), I is the nuclear spin
+  and 2g9/2 orbitals. This balance sensitively depends on the rel-                                                          and J is the atomic angular momentum. The extraction of
+  ative energies of these two orbitals. The DD-ME2 functional                                                                                                  0
+                                                                                                                            ν0 enabled the calculation of δνA,A , the isotope shift between
+  provides the best description of kinks at N = 126 not only                                                                A the isotope under investigation and A0 a reference isotope.
+  in the Pb and Hg isotopes but also in all isotopic chains for                                                                      0
+                                                                                                                            δhr2 iA,A , the change in the mean square charge radius of A
+  which experimental data is available. A reasonable descrip-                                                               with respect A0 was extracted as
+  tion of OES in charge radii has been achieved with all em-
+  ployed functionals. This confirms a new mechanism of OES
+  suggested in Ref. [9] which is related to the staggering in the                                                                           0                  0        A − A0
+  occupation of neutron orbitals between odd and even isotopes                                                                        δνA,A = Fλ K(Z)δhr2 iA,A + M ×           ,      (A2)
+                                                                                                                                                                         AA0
+  facilitated by PVC in odd-mass nuclei.
+                                                                                                                            where for the spectroscopic transition F254nm           =
+                                                                                                                            −55.36 GHz fm−2 [62], K(Z = 80) = 0.931 (taking
+                           VIII.             ACKNOWLEDGEMENTS                                                               into account [111, 112]) is a calculable correction factor
+                                                                                                                            and M is the mass shift factor representing the sum of
+    This project has received funding through the Euro-                                                                     the normal mass shift (MN MS ) and the specific mass shift
+  pean Union’s Seventh Framework Programme for Research                                                                     (M(Z = 80) = (1 ± 0.5) · MN MS [62]).
+                                                                                                                                         14
+
+  The magnetic moments µA were calculated as                              above, the setup consists of four ion traps for beam prepara-
+                                                                          tion and mass measurements. First, a linear radio-frequency
+                             IA    aA                                     quadrupole trap was used to accumulate, cool and bunch the
+             µA = µre f ×        ×      × (1 +re f ∆A )          (A3)
+                            Ire f are f                                   quasi-continuous radioactive ion beam delivered by ISOLDE
+                                                                          [37]. Using a pulsed drift tube, the energy of the bunched
+where the isomer 199m Hg (I = 13/2) was used as a refer-                  beam is then reduced from the initial 30 keV to 3.2 keV.
+ence nucleus with µ(199m Hg) = −1.0147(8) µN [113] and                       Ions are captured by the Multi-Reflection Time-of-Flight
+a(199m Hg) = −2298.3(2) MHz [113]. An additional cor-                     Mass Spectrometer/Mass Separator (MR-ToF MS) [38] us-
+rection for the hyperfine anomaly (HFA) is included for                   ing the in-trap lift electrode [123], following this, they un-
+the µ values presented in Table I. Moskowitz and Lom-                     dergo a certain number of revolutions in-between the mirror
+bardi [114] demonstrated that for mercury isotopes the “Bohr-             electrodes  of the device. Here, the time-of-flight is given as
+Weisskopf” component (A1 ∆ABW 2
+                                ) [115] is dominant, thus the                   √
+                                                                          t = a m + b, where a and b are device-dependent parameters.
+“Breit-Rosenthal” component (A1 ∆ABR2 ) [116] can be ignored.             Due to the mass-dependence of the trapped ions moving at the
+The following relation between the magnetic moments and                   same kinetic energy, the different isobaric species separate in
+the HFA, the so called Moskowitz-Lombardi (ML) rule was                   time-of-flight. In mass-spectrometry mode, the MR-ToF MS
+used, determining A1 ∆ABW
+                        2
+                          [115] as                                        can be used to determine the mass of the ion of interest by
+                                         !                                using well known reference masses to account for the calibra-
+                                   1   1          1                       tion parameters a and b. This is done by expressing the mass
+              A1
+                    ∆ABW
+                       2
+                         = ±α ×      −     ,I = l± ,             (A4)
+                                   µ1 µ2          2                       m using the so-called CT oF -value [40]:
+
+where α = 1 × 10−2 and l is the orbital momentum of the last                                
+                                                                                m1/2 = CT oF m1/2  1/2
+                                                                                                        1  1/2
+                                                                                                        + m1 + m1/2
+                                                                                                                    
+                                                                                                                      ,
+                                                                                              1 − m2     2       2                     (B1)
+neutron. The ML rule was verified later by the microscopic
+theory [117]. The application of the ML rule to estimate the
+Bohr-Weisskopf correction of the magnetic moment of 207 Hg                where m1 , m2 and t1 , t2 are the masses and time-of-flights of
+is justified based on the successful reproduction of the exper-           the two reference species, respectively, and CT oF = (2t − t1 −
+imental HFA by this rule for neutron single particle states in            t2 )/ [2(t1 − t2 )]. An example of a time-of-flight spectrum is
+mercury nuclei across a rather large range of masses [114].               presented in Figs. 2(b) and 2(c).
+   For previously measured isotopes and isomers the maxi-                     In mass-separation mode, the MR-ToF MS selectively
+mum deviation of the experimental A1 ∆199        BW from the ML cal-
+                                                                          ejects the ions of interest towards the Penning traps lo-
+culation is equal to 2×10−3 . Correspondingly, we conserva-               cated downstream of the setup. In the so-called prepara-
+tively estimated the error of the ML prediction for 207 ∆199              tion Penning trap, the ions are captured and cooled using a
+                                                                     BW
+                                                                          mass-selective buffer-gas method to improve beam emittance
+as 5×10−3 . The uncertainty of this correction was estimated
+                                                                          [124] and to further reduce contamination. Subsequently,
+based on the omitted A1 ∆ABR2 correction. It was shown in [118]
+                                                                          the ions are ejected and recaptured in the precision Penning
+that A1 ∆ABR2 is proportional to δhr2 iA1 ,A2 . Thus 207 ∆199
+                                                          BR for
+                                                                 207
+                                                                     Hg   trap in which the high precision mass measurement is per-
+can be estimated by scaling the calculated ∆BR [119]. It
+                                                     201 199
+                                                                          formed. In the present measurement, this is achieved by em-
+should be noted that 205 ∆203 BR for thallium isotopes, calculated        ploying the Time-of-Flight Ion Cyclotron Resonance tech-
+in [119] by solving the one-electron Dirac equation, practi-              nique (ToF-ICR), which determines the cyclotron frequency
+cally coincides with that calculated in [118] by the Dirac-Fock           of the trapped ions by scanning the frequency of an applied
+approach. Taking into account the independence of the A1 ∆ABR2            quadrupolar electric field [125]. This frequency can be writ-
+correction on the details of the atomic calculations and the              ten as ωc = qB    m , where q is the electric charge of the ion, B
+uncertainty of δhr2 i, we estimate the uncertainty of this cor-           is the magnetic field, and m is the ion mass. By performing
+rection as 10%.                                                           cross-reference measurements with known mass calibrants,
+   The spectroscopic quadrupole moments QAs were calculated               the mass m of the ion of interest can be extracted by compar-
+using the relation                                                        ing its cyclotron frequency with that of a well-known mass.
+                                                                          Expressed as a frequency ratio
+                                   bA        201
+                                                   Hg
+                         QAs =              Qs          ,        (A5)
+                                  b201 Hg                                                            ωc,re f    m
+                                                                                                R=           =       ,                 (B2)
+              201
+                                                                                                      ωc       mre f
+                    Hg
+where       Q s =0.387(6)    b     (from      [120])    and
+b201 Hg =−280.107(5) MHz [121]. The results are presented in              the magnetic field and the charge cancel out. For the atomic
+Table I.                                                                  mass, the electron mass is added to the measured ion mass.
+                                                                          The ionization energy is negligible.
+                                                                             Expressing the ion masses in MR-ToF MS and ToF-ICR
+            Appendix B: Mass spectrometry methods                         measurements via the CT oF -value and the frequency ratio R,
+                                                                          respectively, facilitates an easy recalculation of the mass of in-
+  The mass measurements were performed with the                           terest in case one of the employed reference masses are mea-
+ISOLTRAP mass-spectrometer [122]. As described in parts                   sured more precisely in the future.
+                                                                                                                                              15
+
+
+
+
+ [1] N. Tajima, P. Bonche, H. Flocard, P. H. Heenen, and M. S.            [14] H. Nakada and T. Inakura, Effects of three-nucleon spin-orbit
+     Weiss, Self-consistent calculation of charge radii of Pb iso-             interaction on isotope shifts of Pb nuclei, Physical Review C
+     topes, Nuclear Physics A 551, 434 (1993).                                 91, 021302 (2015).
+ [2] M. Sharma, G. Lalazissis, and P. Ring, Anomaly in the charge         [15] H. Nakada, Irregularities in nuclear radii at magic numbers,
+     radii of Pb isotopes, Physics Letters B 317, 9 (1993).                    Physical Review C 100, 044310 (2019).
+ [3] P.-G. Reinhard and H. Flocard, Nuclear effective forces and          [16] S. Fayans, E. Trykov, and D. Zawischa, Influence of effective
+     isotope shifts, Nuclear Physics A 584, 467 (1995).                        spin-orbit interaction on the collective states of nuclei, Nuclear
+ [4] S. Fayans, S. Tolokonnikov, E. Trykov, and D. Zawischa, Nu-               Physics A 568, 523 (1994).
+     clear isotope shifts within the local energy-density functional      [17] P.-G. Reinhard and W. Nazarewicz, Toward a global descrip-
+     approach, Nuclear Physics A 676, 49 (2000).                               tion of nuclear charge radii: Exploring the Fayans energy den-
+ [5] P. M. Goddard, P. D. Stevenson, and A. Rios, Charge radius                sity functional, Physical Review C 95, 064328 (2017).
+     isotope shift across the N = 126 shell gap, Physical Review          [18] C. Gorges, L. V. Rodrı́guez, D. L. Balabanski, M. L. Bissell,
+     Letters 110, 032503 (2013).                                               K. Blaum, B. Cheal, R. F. Garcia Ruiz, G. Georgiev, W. Gins,
+ [6] T. Cocolios, W. Dexters, M. Seliverstov, A. Andreyev, S. An-              H. Heylen, A. Kanellakopoulos, S. Kaufmann, M. Kowal-
+     talic, A. E. Barzakh, B. Bastin, J. Büscher, I. Darby, D. Fe-            ska, V. Lagaki, S. Lechner, B. Maaß, S. Malbrunot-Ettenauer,
+     dorov, V. Fedosseyev, K. Flanagan, S. Franchoo, S. Fritzsche,             W. Nazarewicz, R. Neugart, G. Neyens, W. Nörtershäuser, P.-
+     G. Huber, M. Huyse, M. Keupers, U. Köster, Y. Kudryavt-                  G. Reinhard, S. Sailer, R. Sánchez, S. Schmidt, L. Wehner,
+     sev, E. Mané, B. Marsh, P. Molkanov, R. Page, A. Sjoedin,                C. Wraith, L. Xie, Z. Xu, X. F. Yang, and D. T. Yordanov,
+     I. Stefan, J. Van de Walle, P. Van Duppen, M. Venhart,                    Laser Spectroscopy of Neutron-Rich Tin Isotopes: A Discon-
+     S. Zemlyanoy, M. Bender, and P.-H. Heenen, Early Onset of                 tinuity in Charge Radii across the N=82 Shell Closure, Physi-
+     Ground State Deformation in Neutron Deficient Polonium Iso-               cal Review Letters 122, 192502 (2019).
+     topes, Physical Review Letters 106, 052503 (2011).                   [19] G. A. Lalazissis, S. Karatzikos, R. Fossion, D. P. Arteaga,
+ [7] G. J. Farooq-Smith, T. E. Cocolios, J. Billowes, M. L. Bis-               A. V. Afanasjev, and P. Ring, The effective force nl3 revisited,
+     sell, I. Budinčević, T. Day Goodacre, R. P. de Groote, V. N.            Phys. Lett. B671, 36 (2009).
+     Fedosseev, K. T. Flanagan, S. Franchoo, R. F. Garcia Ruiz,           [20] T. Nikšić, D. Vretenar, and P. Ring, Relativistic nuclear energy
+     H. Heylen, R. Li, K. M. Lynch, B. A. Marsh, G. Neyens, R. E.              density functionals: adjusting parameters to binding energies,
+     Rossel, S. Rothe, H. H. Stroke, K. D. A. Wendt, S. G. Wilkins,            Phys. Rev. C 78, 034318 (2008).
+     and X. F. Yang, Laser and decay spectroscopy of the short-           [21] G. A. Lalazissis, T. Nikšić, D. Vretenar, and P. Ring, New rela-
+     lived isotope 214 Fr in the vicinity of the N = 126 shell closure,        tivistic mean-field interaction with density-dependent meson-
+     Physical Review C 94, 054305 (2016).                                      nucleon couplings, Phys. Rev. C 71, 024312 (2005).
+ [8] A. E. Barzakh, D. V. Fedorov, V. S. Ivanov, P. L. Molkanov,          [22] X. Roca-Maza, X. Viñas, M. Centelles, P. Ring, and P. Schuck,
+     F. V. Moroz, S. Y. Orlov, V. N. Panteleev, M. D. Seliverstov,             Relativistic mean-field interaction with density-dependent
+     and Y. M. Volkov, Shell effect in the mean square charge radii            meson-nucleon vertices based on microscopical calculations,
+     and magnetic moments of bismuth isotopes near N = 126,                    Phys. Rev. C 84, 054309 (2011).
+     Physical Review C 97, 014322 (2018).                                 [23] S. Agbemava, A. Afanasjev, D. Ray, and P. Ring, Global per-
+ [9] T. Day Goodacre, A. V. Afanasjev, A. E. Barzakh, B. A.                    formance of covariant energy density functionals: Ground
+     Marsh, S. Sels, P. Ring, H. Nakada, A. N. Andreyev, P. Van                state observables of even-even nuclei and the estimate of the-
+     Duppen, N. A. Althubiti, B. Andel, D. Atanasov, J. Billowes,              oretical uncertainties, Physical Review C 89, 054320 (2014).
+     K. Blaum, T. E. Cocolios, J. G. Cubiss, G. J. Farooq-Smith,          [24] A. V. Afanasjev and S. E. Agbemava, Covariant energy den-
+     D. V. Fedorov, V. N. Fedosseev, K. T. Flanagan, L. P. Gaffney,            sity functionals: Nuclear matter constraints and global ground
+     L. Ghys, M. Huyse, S. Kreim, D. Lunney, K. M. Lynch,                      state properties, Phys. Rev. C 93, 054310 (2016).
+     V. Manea, Y. Martinez Palenzuela, P. L. Molkanov, M. Rosen-          [25] R. Catherall, W. Andreazza, M. Breitenfeldt, A. Dorsival,
+     busch, R. E. Rossel, S. Rothe, L. Schweikhard, M. D. Seliver-             G. Focker, T. Gharsa, G. T.J., J.-L. Grenard, F. Locci, P. Mar-
+     stov, P. Spagnoletti, C. Van Beveren, M. Veinhard, E. Verstrae-           tins, S. Marzari, J. Schipper, A. Shornikov, and T. Stora, The
+     len, A. Welker, K. Wendt, F. Wienholtz, R. N. Wolf, A. Zad-               ISOLDE facility, Journal of Physics G: Nuclear and Particle
+     vornaya, and K. Zuber, Laser Spectroscopy of Neutron-Rich                 Physics 44, 094002 (2017).
+     207,208
+             Hg Isotopes: Illuminating the Kink and Odd-Even Stag-        [26] B. A. Marsh, T. Day Goodacre, S. Sels, Y. Tsunoda, B. An-
+     gering in Charge Radii across the N = 126 shell closure, Phys-            del, A. N. Andreyev, N. A. Althubiti, D. Atanasov, A. E.
+     ical Review Letters 126, 032502 (2021).                                   Barzakh, J. Billowes, K. Blaum, T. E. Cocolios, J. G. Cubiss,
+[10] W. Myers and K.-H. Schmidt, An update on droplet-model                    J. Dobaczewski, G. J. Farooq-Smith, D. V. Fedorov, V. N. Fe-
+     charge distributions, Nuclear Physics A 410, 61 (1983).                   dosseev, K. T. Flanagan, L. P. Gaffney, L. Ghys, M. Huyse,
+[11] R. C. Thompson, A. Hanser, K. Bekk, G. Meisel, and                        S. Kreim, D. Lunney, K. M. Lynch, V. Manea, Y. Martinez
+     D. Frölich, High resolution measurements of isotope shifts               Palenzuela, P. L. Molkanov, T. Otsuka, A. Pastore, M. Rosen-
+     in lead, Zeitschrift für Physik A Atoms and Nuclei 305, 89               busch, R. E. Rossel, S. Rothe, L. Schweikhard, M. D. Seliver-
+     (1982).                                                                   stov, P. Spagnoletti, C. Van Beveren, P. Van Duppen, M. Vein-
+[12] M. M. Sharma, G. Lalazissis, J. König, and P. Ring, Isospin              hard, E. Verstraelen, A. Welker, K. Wendt, F. Wienholtz, R. N.
+     Dependence of the Spin-Orbit Force and Effective Nuclear Po-              Wolf, A. Zadvornaya, and K. Zuber, Characterization of the
+     tentials, Physical Review Letters 74, 3744 (1995).                        shape-staggering effect in mercury nuclei, Nature Physics 14,
+[13] H. Nakada, Further evidence for three-nucleon spin-orbit in-              1163 (2018).
+     teraction in isotope shifts of nuclei with magic proton num-         [27] S. Sels, T. Day Goodacre, B. A. Marsh, A. Pastore,
+     bers, Physical Review C 92, 044307 (2015).                                W. Ryssens, Y. Tsunoda, N. Althubiti, B. Andel, A. N. An-
+                                                                                                                                       16
+
+     dreyev, D. Atanasov, A. E. Barzakh, M. Bender, J. Billowes,      [35] V. Letokhov, Laser Photoionization Spectroscopy, 1st ed.
+     K. Blaum, T. E. Cocolios, J. G. Cubiss, J. Dobaczewski, G. J.         (ACADEMIC PRESS INC., London, 1987) p. 357.
+     Farooq-Smith, D. V. Fedorov, V. N. Fedosseev, K. T. Flanagan,    [36] T. Day Goodacre, J. Billowes, K. Chrysalidis, D. V. Fedorov,
+     L. P. Gaffney, L. Ghys, P.-H. Heenen, M. Huyse, S. Kreim,             V. N. Fedosseev, B. A. Marsh, P. L. Molkanov, R. E. Rossel,
+     D. Lunney, K. M. Lynch, V. Manea, Y. Martinez Palenzuela,             S. Rothe, C. Seiffert, and K. D. A. Wendt, RILIS-ionized mer-
+     T. M. Medonca, P. L. Molkanov, T. Otsuka, J. P. Ramos,                cury and tellurium beams at ISOLDE CERN, Hyperfine Inter-
+     R. E. Rossel, S. Rothe, L. Schweikhard, M. D. Seliverstov,            actions 238, 41 (2017).
+     P. Spagnoletti, C. Van Beveren, P. Van Duppen, M. Vein-          [37] F. Herfurth, J. Dilling, A. Kellerbauer, G. Bollen, S. Henry,
+     hard, E. Verstraelen, A. Welker, K. Wendt, F. Wienholtz,              H. J. Kluge, E. Lamour, D. Lunney, R. B. Moore, C. Schei-
+     R. N. Wolf, and A. Zadvornaya, Shape staggering of midshell           denberger, S. Schwarz, G. Sikler, and J. Szerypo, A linear ra-
+     mercury isotopes from in-source laser spectroscopy compared           diofrequency ion trap for accumulation, bunching, and emit-
+     with density-functional-theory and Monte Carlo shell-model            tance improvement of radioactive ion beams, Nuclear Instru-
+     calculations, Physical Review C 99, 044306 (2019).                    ments and Methods in Physics Research Section A: Accelera-
+[28] O. Kofoed-Hansen and K. O. Nielsen, Short-Lived Krypton               tors, Spectrometers, Detectors and Associated Equipment 469,
+     Isotopes and Their Daughter Substances, Physical Review 82,           254 (2001).
+     96 (1951).                                                       [38] R. Wolf, F. Wienholtz, D. Atanasov, D. Beck, K. Blaum,
+[29] Y. Blumenfeld, T. Nilsson, and P. Van Duppen, Facilities and          C. Borgmann, F. Herfurth, M. Kowalska, S. Kreim, Y. A.
+     methods for radioactive ion beam production, Physica Scripta          Litvinov, D. Lunney, V. Manea, D. Neidherr, M. Rosenbusch,
+     T152, 014023 (2013).                                                  L. Schweikhard, J. Stanja, and K. Zuber, ISOLTRAP’s multi-
+[30] G. D. Alkhazov, A. E. Barzakh, V. P. Denisov, K. A. Mezilev,          reflection time-of-flight mass separator/spectrometer, Interna-
+     Y. N. Novikov, V. N. Panteleyev, A. V. Popov, E. P. Sudentas,         tional Journal of Mass Spectrometry 349-350, 123 (2013).
+     V. S. Letokhov, V. I. Mishin, V. N. Fedoseyev, S. V. Andreyev,   [39] R. N. Wolf, D. Beck, K. Blaum, C. Böhm, C. Borgmann,
+     D. S. Vedeneyev, and A. D. Zyuzikov, A new highly efficient           M. Breitenfeldt, F. Herfurth, A. Herlert, M. Kowalska,
+     method of atomic spectroscopy for nuclides far from stability,        S. Kreim, D. Lunney, S. Naimi, D. Neidherr, M. Rosenbusch,
+     Nuclear Instruments and Methods in Physics Research Sec-              L. Schweikhard, J. Stanja, F. Wienholtz, and K. Zuber, On-line
+     tion B: Beam Interactions with Materials and Atoms 69, 517            separation of short-lived nuclei by a multi-reflection time-of-
+     (1992).                                                               flight device, Nuclear Instruments and Methods in Physics Re-
+[31] B. A. Marsh, B. Andel, A. N. Andreyev, S. Antalic,                    search Section A: Accelerators, Spectrometers, Detectors and
+     D. Atanasov, A. E. Barzakh, B. Bastin, C. Borgmann, L. Cap-           Associated Equipment 686, 82 (2012).
+     poni, T. E. Cocolios, T. Day Goodacre, M. Dehairs, X. Derkx,     [40] F. Wienholtz, D. Beck, K. Blaum, C. Borgmann, M. Bre-
+     H. De Witte, D. V. Fedorov, V. N. Fedosseev, G. J. Focker,            itenfeldt, R. B. Cakirli, S. George, F. Herfurth, J. D. Holt,
+     D. A. Fink, K. T. Flanagan, S. Franchoo, L. Ghys, M. Huyse,           M. Kowalska, S. Kreim, D. Lunney, V. Manea, J. Menéndez,
+     N. Imai, Z. Kalaninova, U. Köster, S. Kreim, N. Kesteloot,           D. Neidherr, M. Rosenbusch, L. Schweikhard, A. Schwenk,
+     Y. Kudryavtsev, J. Lane, N. Lecesne, V. Liberati, D. Lunney,          J. Simonis, J. Stanja, R. N. Wolf, and K. Zuber, Masses of
+     K. M. Lynch, V. Manea, P. L. Molkanov, T. Nicol, D. Pauwels,          exotic calcium isotopes pin down nuclear forces, Nature 498,
+     L. Popescu, D. Radulov, E. Rapisarda, M. Rosenbusch, R. E.            346 (2013).
+     Rossel, S. Rothe, L. Schweikhard, M. D. Seliverstov, S. Sels,    [41] R. N. Wolf, D. Beck, K. Blaum, C. Böhm, C. Borgmann,
+     A. M. Sjödin, V. Truesdale, C. Van Beveren, P. Van Duppen,           M. Breitenfeldt, N. Chamel, S. Goriely, F. Herfurth,
+     K. Wendt, F. Wienholtz, R. N. Wolf, and S. G. Zemlyanoy,              M. Kowalska, S. Kreim, D. Lunney, V. Manea, E. Mi-
+     New developments of the in-source spectroscopy method at              naya Ramirez, S. Naimi, D. Neidherr, M. Rosenbusch,
+     RILIS/ISOLDE, Nuclear Instruments and Methods in Physics              L. Schweikhard, J. Stanja, F. Wienholtz, and K. Zuber, Plumb-
+     Research Section B: Beam Interactions with Materials and              ing Neutron Stars to New Depths with the Binding Energy of
+     Atoms 317, 550 (2013).                                                the Exotic Nuclide 82 Zn, Physical Review Letters 110, 041101
+[32] J. Lettry, R. Catherall, G. Cyvoct, P. Drumm, A. Evensen,             (2013).
+     M. Lindroos, O. Jonsson, E. Kugler, J. Obert, J. Putaux,         [42] S. Lukić, F. Gevaert, A. Kelić, M. Ricciardi, K. Schmidt, and
+     J. Sauvage, K. Schindl, H. Ravn, and E. Wildner, Release from         O. Yordanov, Systematic comparison of ISOLDE-SC yields
+     ISOLDE molten metal targets under pulsed proton beam con-             with calculated in-target production rates, Nuclear Instruments
+     ditions, Nuclear Instruments and Methods in Physics Research          and Methods in Physics Research Section A: Accelerators,
+     Section B: Beam Interactions with Materials and Atoms 126,            Spectrometers, Detectors and Associated Equipment 565, 784
+     170 (1997).                                                           (2006).
+[33] T. Day Goodacre, J. Billowes, R. Catherall, T. E. Cocolios,      [43] D. A. Fink, T. E. Cocolios, A. N. Andreyev, S. Antalic,
+     B. Crepieux, D. V. Fedorov, V. Fedosseev, L. P. Gaffney,              A. E. Barzakh, B. Bastin, D. V. Fedorov, V. N. Fedosseev,
+     T. Giles, A. Gottberg, K. M. Lynch, B. A. Marsh, T. M.                K. T. Flanagan, L. Ghys, A. Gottberg, M. Huyse, N. Imai,
+     Mendonça, J. P. Ramos, R. E. Rossel, S. Rothe, S. Sels,              T. Kron, N. Lecesne, K. M. Lynch, B. A. Marsh, D. Pauwels,
+     C. Sotty, T. Stora, C. Van Beveren, and M. Veinhard, Blur-            E. Rapisarda, S. D. Richter, R. Rossel, S. Rothe, M. D. Se-
+     ring the boundaries between ion sources: The application of           liverstov, A. M. Sjödin, C. Van Beveren, P. Van Duppen, and
+     the RILIS inside a FEBIAD type ion source at ISOLDE, Nu-              K. D. A. Wendt, In-Source Laser Spectroscopy with the Laser
+     clear Instruments and Methods in Physics Research Section B:          Ion Source and Trap: First Direct Study of the Ground-State
+     Beam Interactions with Materials and Atoms 376, 39 (2016).            Properties of 217,219 Po, Physical Review X 5, 011018 (2015).
+[34] V. Fedosseev, K. Chrysalidis, T. Day Goodacre, B. Marsh,         [44] D. A. Fink, S. D. Richter, K. Blaum, R. Catherall, B. Crepieux,
+     S. Rothe, C. Seiffert, and K. Wendt, Ion beam production              V. N. Fedosseev, A. Gottberg, T. Kron, B. A. Marsh, C. Mat-
+     and study of radioactive isotopes with the laser ion source at        tolat, S. Raeder, R. E. Rossel, S. Rothe, F. Schwellnus, M. D.
+     ISOLDE, Journal of Physics G: Nuclear and Particle Physics            Seliverstov, M. Sjödin, T. Stora, P. Suominen, and K. D. A.
+     44, 084006 (2017).                                                    Wendt, On-line implementation and first operation of the
+                                                                                                                                        17
+
+     Laser Ion Source and Trap at ISOLDE/CERN, Nuclear Instru-              J. Sulkimo, M. Takahata, S. Tanaka, E. Tcherniaev, E. Safai
+     ments and Methods in Physics Research Section B: Beam In-              Tehrani, M. Tropeano, P. Truscott, H. Uno, L. Urban, P. Urban,
+     teractions with Materials and Atoms 344, 83 (2015).                    M. Verderi, A. Walkden, W. Wander, H. Weber, J. Wellisch,
+[45] L. Penescu, R. Catherall, J. Lettry, and T. Stora, Develop-            T. Wenaus, D. Williams, D. Wright, T. Yamada, H. Yoshida,
+     ment of high efficiency Versatile Arc Discharge Ion Source at          and D. Zschiesche, Geant4—a simulation toolkit, Nuclear In-
+     CERN ISOLDE, Review of Scientific Instruments 81, 02A906               struments and Methods in Physics Research Section A: Accel-
+     (2010).                                                                erators, Spectrometers, Detectors and Associated Equipment
+[46] Y. Tall, S. Cormon, M. Fallot, Y. Foucher, A. Guertin,                 506, 250 (2003).
+     T. Kirchner, L. Zanini, M. Andersson, K. Berg, H. Frånberg,       [54] J. Allison, K. Amako, J. Apostolakis, P. Arce, M. Asai,
+     F. Gröschel, E. Manfrin, W. Wagner, M. Wohlmuther, P. Ever-           T. Aso, E. Bagli, A. Bagulya, S. Banerjee, G. Barrand,
+     aerts, U. Köster, H. Ravn, E. Noah Messomo, C. Jost, and              B. Beck, A. Bogdanov, D. Brandt, J. Brown, H. Burkhardt,
+     Y. Kojima, Volatile elements production rates in a proton-             P. Canal, D. Cano-Ott, S. Chauvie, K. Cho, G. Cirrone,
+     irradiated molten lead-bismuth target, in ND2007 (EDP Sci-             G. Cooperman, M. Cortés-Giraldo, G. Cosmo, G. Cut-
+     ences, Les Ulis, France, 2007).                                        tone, G. Depaola, L. Desorgher, X. Dong, A. Dotti,
+[47] J. Rodrı́guez-Sánchez, J. Benlliure, I. Vidaña, H. Lenske,           V. Elvira, G. Folger, Z. Francis, A. Galoyan, L. Garnier,
+     C. Scheidenberger, J. Vargas, H. Alvarez-Pol, J. Atkin-                M. Gayer, K. Genser, V. Grichine, S. Guatelli, P. Guèye,
+     son, T. Aumann, Y. Ayyad, S. Beceiro-Novo, K. Boretzky,                P. Gumplinger, A. Howard, I. Hřivnáčová, S. Hwang, S. In-
+     M. Caamaño, E. Casarejos, D. Cortina-Gil, P. Dı́az Fernández,        certi, A. Ivanchenko, V. Ivanchenko, F. Jones, S. Jun,
+     A. Estrade, H. Geissel, E. Haettner, A. Kelić-Heil, Y. Litvi-         P. Kaitaniemi, N. Karakatsanis, M. Karamitros, M. Kelsey,
+     nov, C. Paradela, D. Pérez-Loureiro, S. Pietri, A. Prochazka,         A. Kimura, T. Koi, H. Kurashige, A. Lechner, S. Lee,
+     M. Takechi, Y. Tanaka, H. Weick, and J. Winfield, Study of             F. Longo, M. Maire, D. Mancusi, A. Mantero, E. Mendoza,
+     ∆ excitations in medium-mass nuclei with peripheral heavy              B. Morgan, K. Murakami, T. Nikitina, L. Pandola, P. Pa-
+     ion charge-exchange reactions, Physics Letters B 807, 135565           procki, J. Perl, I. Petrović, M. Pia, W. Pokorski, J. Que-
+     (2020).                                                                sada, M. Raine, M. Reis, A. Ribon, A. Ristić Fira, F. Ro-
+[48] B. Jonson, O. Nielsen, L. Westgaard, and J. Zylicz, The decay          mano, G. Russo, G. Santin, T. Sasaki, D. Sawkey, J. Shin,
+     207
+         Hg to 207 Tl, in 4th International Conference on Nuclei Far        I. Strakovsky, A. Taborda, S. Tanaka, B. Tomé, T. Toshito,
+     from Stability (Helsingør, Denmark, 1981) pp. 640–643.                 H. Tran, P. Truscott, L. Urban, V. Uzhinsky, J. Verbeke,
+[49] J.-J. Gaimard and K.-H. Schmidt, A reexamination of the                M. Verderi, B. Wendt, H. Wenzel, D. Wright, D. Wright,
+     abrasion-ablation model for the description of the nuclear             T. Yamashita, J. Yarba, and H. Yoshida, Recent developments
+     fragmentation reaction, Nuclear Physics A 531, 709 (1991).             in Geant4, Nuclear Instruments and Methods in Physics Re-
+[50] A. Junghans, M. de Jong, H.-G. Clerc, A. Ignatyuk,                     search Section A: Accelerators, Spectrometers, Detectors and
+     G. Kudyaev, and K.-H. Schmidt, Projectile-fragment yields              Associated Equipment 835, 186 (2016).
+     as a probe for the collective enhancement in the nuclear level    [55] F. H. Garcia, C. Andreoiu, and P. Kunz, Calculation of in-
+     density, Nuclear Physics A 629, 635 (1998).                            target production rates for isotope beam production at TRI-
+[51] A. Ferrari, P. R. Sala, A. Fasso, and J. Ranft, FLUKA: a multi-        UMF, Nuclear Instruments and Methods in Physics Research
+     particle transport code, Tech. Rep. (CERN, Geneva, 2005).              Section B: Beam Interactions with Materials and Atoms 412,
+[52] T. Böhlen, F. Cerutti, M. Chin, A. Fassò, A. Ferrari, P. Or-         174 (2017).
+     tega, A. Mairani, P. Sala, G. Smirnov, and V. Vlachoudis, The     [56] A. Koning and D. Rochman, Modern Nuclear Data Evaluation
+     FLUKA Code: Developments and Challenges for High En-                   with the TALYS Code System, Nuclear Data Sheets 113, 2841
+     ergy and Medical Applications, Nuclear Data Sheets 120, 211            (2012).
+     (2014).                                                           [57] OriginLab, 15.5.3 Theory of Nonlinear Curve Fitting.
+[53] S. Agostinelli, J. Allison, K. Amako, J. Apostolakis,             [58] K. Levenberg, A method for the solution of certain non-linear
+     H. Araujo, P. Arce, M. Asai, D. Axen, S. Banerjee,                     problems in least squares, Quarterly of Applied Mathematics
+     G. Barrand, F. Behner, L. Bellagamba, J. Boudreau,                     2, 164 (1944).
+     L. Broglia, A. Brunengo, H. Burkhardt, S. Chauvie, J. Chuma,      [59] D. Marquardt, An Algorithm for Least-Squares Estimation of
+     R. Chytracek, G. Cooperman, G. Cosmo, P. Degtyarenko,                  Nonlinear Parameters, Journal of the Society for Industrial and
+     A. Dell’Acqua, G. Depaola, D. Dietrich, R. Enami, A. Fe-               Applied Mathematics 11, 431 (1963).
+     liciello, C. Ferguson, H. Fesefeldt, G. Folger, F. Foppiano,      [60] W. Gins, R. P. de Groote, M. L. Bissell, C. Granados Buitrago,
+     A. Forti, S. Garelli, S. Giani, R. Giannitrapani, D. Gibin,            R. Ferrer, K. M. Lynch, G. Neyens, and S. Sels, Analysis of
+     J. Gómez Cadenas, I. González, G. Gracia Abril, G. Gree-             counting data: Development of the SATLAS Python package,
+     niaus, W. Greiner, V. Grichine, A. Grossheim, S. Guatelli,             Computer Physics Communications 222, 286 (2018).
+     P. Gumplinger, R. Hamatsu, K. Hashimoto, H. Hasui,                [61] R. Brun and F. Rademakers, ROOT — An object oriented
+     A. Heikkinen, A. Howard, V. Ivanchenko, A. Johnson,                    data analysis framework, Nuclear Instruments and Methods in
+     F. Jones, J. Kallenbach, N. Kanaya, M. Kawabata, Y. Kawa-              Physics Research Section A: Accelerators, Spectrometers, De-
+     bata, M. Kawaguti, S. Kelner, P. Kent, A. Kimura, T. Ko-               tectors and Associated Equipment 389, 81 (1997).
+     dama, R. Kokoulin, M. Kossov, H. Kurashige, E. Lamanna,           [62] G. Ulm, S. K. Bhattacherjee, P. Dabkiewicz, G. Huber, H. J.
+     T. Lampén, V. Lara, V. Lefebure, F. Lei, M. Liendl, W. Lock-          Kluge, T. Kühl, H. Lochmann, E. W. Otten, K. Wendt, S. A.
+     man, F. Longo, S. Magni, M. Maire, E. Medernach, K. Mi-                Ahmad, W. Klempt, and R. Neugart, Isotope shift of 182 Hg
+     namimoto, P. Mora de Freitas, Y. Morita, K. Murakami,                  and an update of nuclear moments and charge radii in the iso-
+     M. Nagamatu, R. Nartallo, P. Nieminen, T. Nishimura, K. Oht-           tope range 181 Hg-206 Hg, Zeitschrift für Physik A Hadrons and
+     subo, M. Okamura, S. O’Neale, Y. Oohata, K. Paech, J. Perl,            nuclei 325, 247 (1986).
+     A. Pfeiffer, M. Pia, F. Ranjard, A. Rybin, S. Sadilov, E. Di      [63] J. Bonn, G. Huber, H. J. Kluge, and E. W. Otten, Spins,
+     Salvo, G. Santin, T. Sasaki, N. Savvas, Y. Sawada, S. Scherer,         moments and charge radii in the isotopic series 181 Hg-191 Hg,
+     S. Sei, V. Sirotenko, D. Smith, N. Starkov, H. Stoecker,               Zeitschrift für Physik A Atoms and Nuclei 276, 203 (1976).
+                                                                                                                                            18
+
+[64] T. L. Tang, B. P. Kay, C. R. Hoffman, J. P. Schiffer, D. K.         [74] C. V. K. Baba, T. Faestermann, D. B. Fossan, and D. Proetel,
+     Sharp, L. P. Gaffney, S. J. Freeman, M. R. Mumpower,                     Magnetic Moments of the 7− and 5− (πg9/2 , νg9/2 ) States in
+                                                                              210
+     A. Arokiaraj, E. F. Baader, P. A. Butler, W. N. Catford,                     Bi, Physical Review Letters 29, 496 (1972).
+     G. de Angelis, F. Flavigny, M. D. Gott, E. T. Gregor, J. Konki,     [75] M. R. Pearson, P. Campbell, K. Leerungnavarat, J. Billowes,
+     M. Labiche, I. H. Lazarus, P. T. MacGregor, I. Martel, R. D.             I. S. Grant, M. Keim, J. Kilgallon, I. D. Moore, R. Neugart,
+     Page, Z. Podolyák, O. Poleshchuk, R. Raabe, F. Recchia, J. F.           M. Neuroth, S. Wilbert, and t. I. Collaboration, Nuclear mo-
+     Smith, S. V. Szwec, and J. Yang, First Exploration of Neu-               ments and charge radii of bismuth isotopes, Journal of Physics
+     tron Shell Structure below Lead and beyond N=126, Physical               G: Nuclear and Particle Physics 26, 1829 (2000).
+     Review Letters 124, 062502 (2020).                                  [76] K. Heyde, Nuclear moments as a test of shell-model and col-
+[65] P. Dabkiewicz, Laserspektroskopische bestimmung der formi-               lective model descriptions of the nucleus, Hyperfine Interac-
+     somerie in 185 Hg und der isotopieverschiebung von 206Hg,                tions 75, 67 (1992).
+     Ph.D. thesis, Chapters 6 and 7, The Johannes Gutenberg Uni-         [77] A. Arima and H. Sagawa, The effect of particle-vibration cou-
+     versity of Mainz (1980).                                                 pling due to the collective 2+ state on the magnetic moments
+[66] T. Day Goodacre, Developments of the ISOLDE RILIS                        of Tl-isotopes, Physics Letters B 173, 351 (1986).
+     for radioactive ion beam production and the results of              [78] M. Anselment, W. Faubel, S. Göring, A. Hanser, G. Meisel,
+     their application in the study of exotic mercury isotopes,               H. Rebel, and G. Schatz, The odd-even staggering of the nu-
+     Ph.D. thesis, Chapter 11, The University of Manchester,                  clear charge radii of Pb isotopes, Nuclear Physics A 451, 471
+     https://cds.cern.ch/record/2254839/ (2016).                              (1986).
+[67] M. Wang, W. Huang, F. Kondev, G. Audi, and S. Naimi, The            [79] M. Seliverstov, T. Cocolios, W. Dexters, A. Andreyev, S. An-
+     AME 2020 atomic mass evaluation (II). Tables, graphs and                 talic, A. Barzakh, B. Bastin, J. Büscher, I. Darby, D. Fedorov,
+     references*, Chinese Physics C 45, 030003 (2021).                        V. Fedosseev, K. Flanagan, S. Franchoo, G. Huber, M. Huyse,
+[68] P. Kauranen, Alpha branching in the decay of 210 Pb and 210 Bi.          M. Keupers, U. Köster, Y. Kudryavtsev, B. Marsh, P. Molka-
+     a new mercury isotope 206 Hg, Ann. Acad. Sci. Fennicae, Ser.             nov, R. Page, A. Sjödin, I. Stefan, P. Van Duppen, M. Ven-
+     A VI 96 (1962).                                                          hart, and S. Zemlyanoy, Electromagnetic moments of odd-A
+                                                                              193−203,211
+[69] S. George, S. Baruah, B. Blank, K. Blaum, M. Breiten-                                Po isotopes, Physical Review C 89, 034323 (2014).
+     feldt, U. Hager, F. Herfurth, A. Herlert, A. Kellerbauer, H.-J.     [80] B. Pritychenko, M. Birch, B. Singh, and M. Horoi, Tables of
+     Kluge, M. Kretzschmar, D. Lunney, R. Savreux, S. Schwarz,                E2 transition probabilities from the first 2+ states in even-even
+     L. Schweikhard, and C. Yazidjian, Ramsey Method of Sepa-                 nuclei, Atomic Data and Nuclear Data Tables 107, 1 (2016).
+     rated Oscillatory Fields for High-Precision Penning Trap Mass       [81] A. Arima, K. Shimizu, W. Bentz, and H. Hyuga, Nuclear Mag-
+     Spectrometry, Physical Review Letters 98, 162501 (2007).                 netic Properties and Gamow-teller Transitions, in Advances in
+[70] L. Chen, Investigation of stored neutron-rich nuclides in the            Nuclear Physics Volume 18, edited by J. Negele and E. Vogt
+     element range of Pt-U with the FRS-ESR facility at 360-400               (1987) pp. 1–106.
+     MeV/u, Ph.D. thesis, Chapter 4, Justus-Liebig-Universität,         [82] A. Arima and L. J. Huang-Lin, Magnetic dipole transitions in
+     http://geb.uni-giessen.de/geb/volltexte/2008/6474,          Otto-        the vicinity of 208 Pb, Physics Letters B 41, 429 (1972).
+     Behaghel-Str. 8, 35394 Gießen (2008).                               [83] J. Li, J. Wei, J. Hu, P. Ring, and J. Meng, Relativistic descrip-
+[71] L. Chen, Y. A. Litvinov, W. Plaß, K. Beckert, P. Beller,                 tion of magnetic moments in nuclei with doubly closed shells
+     F. Bosch, D. Boutin, L. Caceres, R. Cakirli, J. Carroll, R. Cas-         plus or minus one nucleon, Physical Review C 88, 064307
+     ten, R. Chakrawarthy, D. Cullen, I. Cullen, B. Franzke,                  (2013).
+     H. Geissel, J. Gerl, M. Górska, G. Jones, A. Kishada,              [84] A. Arima and H. Horie, Configuration Mixing and Magnetic
+     R. Knöbel, C. Kozhuharov, S. Litvinov, Z. Liu, S. Mandal,               Moments of Odd Nuclei, Progress of Theoretical Physics 12,
+     F. Montes, G. Münzenberg, F. Nolden, T. Ohtsubo, Z. Patyk,              623 (1954).
+     Z. Podolyák, R. Propri, S. Rigby, N. Saito, T. Saito, C. Schei-    [85] I. Towner, F. Khanna, and O. Häusser, Magnetic moments in
+     denberger, M. Shindo, M. Steck, P. Ugorowski, P. Walker,                 N = 126 isotones and core polarisation blocking, Nuclear
+     S. Williams, H. Weick, M. Winkler, H.-J. Wollersheim, and                Physics A 277, 285 (1977).
+     T. Yamaguchi, Schottky Mass Measurement of the 208 Hg Iso-          [86] H. Sagawa and A. Arima, Static and dynamic quadrupole mo-
+     tope: Implication for the Proton-Neutron Interaction Strength            ments of high-spin isomers in the Pb-region, Physics Letters
+     around Doubly Magic 208 Pb, Physical Review Letters 102,                 B 202, 15 (1988).
+     122503 (2009).                                                      [87] G. Neyens, Nuclear magnetic and quadrupole moments for nu-
+[72] L. Chen, W. R. Plaß, H. Geissel, R. Knöbel, C. Kozhuharov,              clear structure research on exotic nuclei, Reports on Progress
+     Y. A. Litvinov, Z. Patyk, C. Scheidenberger, K. Siegień-                in Physics 66, 633 (2003).
+     Iwaniuk, B. Sun, H. Weick, K. Beckert, P. Beller, F. Bosch,         [88] D. Vretenar, A. V. Afanasjev, G. Lalazissis, and P. Ring, Rela-
+     D. Boutin, L. Caceres, J. J. Carroll, D. M. Cullen, I. J. Cullen,        tivistic Hartree-Bogoliubov theory: static and dynamic aspects
+     B. Franzke, J. Gerl, M. Górska, G. A. Jones, A. Kishada,                of exotic nuclear structure, Physics Reports 409, 101 (2005).
+     J. Kurcewicz, S. A. Litvinov, Z. Liu, S. Mandal, F. Montes,         [89] Y. Tian, Z. Ma, and P. Ring, A finite range pairing force for
+     G. Münzenberg, F. Nolden, T. Ohtsubo, Z. Podolyák, R. Pro-             density functional theory in superfluid nuclei, Physics Letters
+     pri, S. Rigby, N. Saito, T. Saito, M. Shindo, M. Steck, P. M.            B 676, 44 (2009).
+     Walker, S. Williams, M. Winkler, H. J. Wollersheim, and             [90] E. Otten, Nuclear Radii and Moments of Unstable Isotopes,
+     T. Yamaguchi, New results on mass measurements of stored                 in Treatise on Heavy Ion Science (Springer US, Boston, MA,
+     neutron-rich nuclides in the element range from Pt to U with             1989) pp. 517–638.
+     the FRS-ESR facility at, Nuclear Physics A 882, 71 (2012).          [91] D. Berdichevsky and F. Tondeur, Nuclear core densities, iso-
+[73] P. Fischer, S. Knauer, G. Marx, and L. Schweikhard, Non-                 tope shifts, and the parametrization of the droplet model,
+     isobaric time-of-flight correction for isobar resolving in mr-tof        Zeitschrift für Physik A Hadrons and nuclei 322, 141 (1985).
+     mass spectrometry, International Journal of Mass Spectrome-         [92] U. Perera, A. V. Afanasjev, and P. Ring, in preparation, to be
+     try 432, 44 (2018).                                                      submitted to Phys. Rev. C.
+                                                                                                                                             19
+
+ [93] L. Bonneau, P. Quentin, and P. Möller, Global microscopic                 P. Creemers, H. Grawe, R. de Groote, P. Delahaye,
+      calculations of ground-state spins and parities for odd-mass               X. Fléchard, S. Franchoo, S. Fritzsche, L. P. Gaffney, L. Ghys,
+      nuclei, Phys. Rev. C 76, 024320 (2007).                                    W. Gins, C. Granados, R. Heinke, L. Hijazi, M. Huyse,
+ [94] A. V. Afanasjev and S. Shawaqfeh, Deformed one-                            T. Kron, Y. Kudryavtsev, M. Laatiaoui, N. Lecesne, M. Loise-
+      quasiparticle states in covariant density functional theory,               let, F. Lutton, I. D. Moore, Y. Martı́nez, E. Mogilevskiy,
+      Phys. Lett. B 706, 177 (2011).                                             P. Naubereit, J. Piot, S. Raeder, S. Rothe, H. Savajols, S. Sels,
+ [95] E. Litvinova and A. Afanasjev, Dynamics of nuclear single-                 V. Sonnenschein, J.-C. Thomas, E. Traykov, C. Van Beveren,
+      particle structure in covariant theory of particle-vibration cou-          P. Van den Bergh, P. Van Duppen, K. Wendt, and A. Zadvor-
+      pling: from light to superheavy nuclei, Physical Review C 84,              naya, Towards high-resolution laser ionization spectroscopy of
+      014305 (2011).                                                             the heaviest elements in supersonic gas jet expansion, Nature
+ [96] A. Afanasjev and E. Litvinova, Impact of collective vibrations             Communications 8, 14520 (2017).
+      on quasiparticle states of open-shell odd-mass nuclei and pos-       [107] Mass        Explorer:           DFT       mass      tables     at
+      sible interference with the tensor force, Physical Review C 92,            http://massexplorer.frib.msu.edu/content/DFTMassTables.html.
+      044317 (2015).                                                       [108] M. Anselment, K. Bekk, A. Hanser, H. Hoeffgen, G. Meisel,
+ [97] S. Teeti and A. V. Afanasjev, Global study of separable pairing            S. Göring, H. Rebel, and G. Schatz, Charge radii and mo-
+      interaction in covariant density functional theory, Phys. Rev. C           ments of tin nuclei by laser spectroscopy, Physical Review C
+      103, 034310 (2021).                                                        34, 1052 (1986).
+ [98] G. Audi, F. Kondev, M. Wang, W. Huang, and S. Naimi,                 [109] S. E. Agbemava, A. V. Afanasjev, and P. Ring, Octupole de-
+      The NUBASE2016 evaluation of nuclear properties, Chinese                   formation in the ground states of even-even nuclei: a global
+      Physics C 41, 030001 (2017).                                               analysis within the covariant density functional theory, Phys.
+ [99] D. Kowalewska, K. Bekk, S. Göring, A. Hanser, W. Kalber,                  Rev. C 93, 044304 (2016).
+      G. Meisel, and H. Rebel, Phys. Rev. A 44 (1991).                     [110] S. E. Agbemava, A. V. Afanasjev, D. Ray, and P. Ring, Assess-
+[100] A. E. Barzakh, J. G. Cubiss, A. N. Andreyev, M. D. Seliver-                ing theoretical uncertainties in fission barriers of superheavy
+      stov, B. Andel, S. Antalic, P. Ascher, D. Atanasov, D. Beck,               nuclei, Phys. Rev. C 95, 054324 (2017).
+      J. Bieroń, K. Blaum, C. Borgmann, M. Breitenfeldt, L. Cap-          [111] G. Torbohm, B. Fricke, and A. Rosén, State-dependent vol-
+      poni, T. E. Cocolios, T. Day Goodacre, X. Derkx, H. De Witte,              ume isotope shifts of low-lying states of group-II a and -II b
+      J. Elseviers, D. V. Fedorov, V. N. Fedosseev, S. Fritzsche,                elements, Physical Review A 31, 2038 (1985).
+      L. P. Gaffney, S. George, L. Ghys, F. P. Heßberger, M. Huyse,        [112] G. Fricke and K. Heilig, Nuclear Charge Radii, 1st ed.,
+      N. Imai, Z. Kalaninová, D. Kisler, U. Köster, M. Kowal-                  edited by H. Schopper, Landolt-Börnstein - Group I Elemen-
+      ska, S. Kreim, J. F. W. Lane, V. Liberati, D. Lunney, K. M.                tary Particles, Nuclei and Atoms, Vol. 20 (Springer-Verlag,
+      Lynch, V. Manea, B. A. Marsh, S. Mitsuoka, P. L. Molka-                    Berlin/Heidelberg, 2004) pp. 1–419.
+      nov, Y. Nagame, D. Neidherr, K. Nishio, S. Ota, D. Pauwels,          [113] R. J. Reimann and M. N. McDermott, Precision Magnetic Mo-
+      L. Popescu, D. Radulov, E. Rapisarda, J. P. Revill, M. Rosen-              ment Determinations for 43-min 199m Hg, Physical Review C 7,
+      busch, R. E. Rossel, S. Rothe, K. Sandhu, L. Schweikhard,                  2065 (1973).
+      S. Sels, V. L. Truesdale, C. Van Beveren, P. Van den Bergh,          [114] P. Moskowitz and M. Lombardi, Distribution of nuclear mag-
+      P. Van Duppen, Y. Wakabayashi, K. D. A. Wendt, F. Wien-                    netization in mercury isotopes, Physics Letters B 46, 334
+      holtz, B. W. Whitmore, G. L. Wilson, R. N. Wolf, and K. Zu-                (1973).
+      ber, Inverse odd-even staggering in nuclear charge radii and         [115] A. Bohr and V. Weisskopf, The Influence of Nuclear Struc-
+      possible octupole collectivity in 217,218,219 At revealed by in-           ture on the Hyperfine Structure of Heavy Elements, Physical
+      source laser spectroscopy, Phys. Rev. C 99, 054317 (2019).                 Review 77, 94 (1950).
+[101] W. Borchers, R. Neugart, E. W. Otten, H. T. Duong, G. Ulm,           [116] J. Rosenthal and G. Breit, The Isotope Shift in Hyperfine
+      and K. Wendt, Hyperfine structure and isotope shift investi-               Structure, Physical Review 41, 459 (1932).
+      gations in 202–222 Rn for the study of nuclear structure beyond      [117] T. Fujita and A. Arima, Magnetic hyperfine structure of
+      Z = 82, Hyperfine Interactions 34, 25 (1987).                              muonic and electronic atoms, Nuclear Physics A 254, 513
+[102] I. Budinčević, J. Billowes, M. L. Bissell, T. E. Cocolios, R. P.         (1975).
+      de Groote, S. De Schepper, V. N. Fedosseev, K. T. Flana-             [118] A.-M. Mårtensson-Pendrill, Magnetic Moment Distributions
+      gan, S. Franchoo, R. F. Garcia Ruiz, H. Heylen, K. M. Lynch,               in Tl Nuclei, Physical Review Letters 74, 2184 (1995).
+      B. A. Marsh, G. Neyens, T. J. Procter, R. E. Rossel, S. Rothe,       [119] H. Rosenberg and H. Stroke, Effect of a Diffuse Nuclear
+      I. Strashnov, H. H. Stroke, and K. D. A. Wendt, Laser spec-                Charge Distribution on the Hyperfine-Structure Interaction,
+      troscopy of francium isotopes at the borders of the region of              Physical Review A 5, 1992 (1972).
+      reflection asymmetry, Phys. Rev. C 90, 014317 (2014).                [120] J. Bieroń, P. Pyykkö, and P. Jönsson, Nuclear quadrupole mo-
+[103] A. Coc, C. Thibault, F. Touchard, H. T. Duong, P. Juncar,                  ment of 201Hg, Physical Review A 71, 012502 (2005).
+      S. Liberman, J. Pinard, J. Lermé, J. L. Vialle, S. Büttgenbach,    [121] R. Kohler, Detection of Double Resonance by Frequency
+      A. C. Mueller, and A. Pesnelle, Hyperfine structures and iso-              Change: Application to 201 Hg, Physical Review 121, 1104
+      tope shifts of 207−213,220−228 Fr; Possible evidence of octupolar          (1961).
+      deformation, Physics Letters B 163, 66 (1985).                       [122] M. Mukherjee, D. Beck, K. Blaum, G. Bollen, J. Dilling,
+[104] V. A. Dzuba, W. R. Johnson, and M. S. Safronova, Calculation               S. George, F. Herfurth, A. Herlert, A. Kellerbauer, H. J. Kluge,
+      of isotope shifts for cesium and francium, Phys. Rev. A 72,                S. Schwarz, L. Schweikhard, and C. Yazidjian, Isoltrap: An
+      022503 (2005).                                                             on-line penning trap for mass spectrometry on short-lived nu-
+[105] L. W. Wansbeek, S. Schlesser, B. K. Sahoo, A. E. L.                        clides, The European Physical Journal A 35, 1 (2008).
+      Dieperink, C. J. G. Onderwater, and R. G. E. Timmermans,             [123] R. N. Wolf, G. Marx, M. Rosenbusch, and L. Schweikhard,
+      Charge radii of radium isotopes, Phys. Rev. C 86, 015503                   Static-mirror ion capture and time focusing for electrostatic
+      (2012).                                                                    ion-beam traps and multi-reflection time-of-flight mass ana-
+[106] R. Ferrer, A. Barzakh, B. Bastin, R. Beerwerth, M. Block,                  lyzers by use of an in-trap potential lift, International Journal
+                                                                                                                                     20
+
+      of Mass Spectrometry 313, 8 (2012).                                  Letters A 158, 247 (1991).
+[124] G. Savard, S. Becker, G. Bollen, H.-J. Kluge, R. Moore,        [125] M. König, G. Bollen, H.-J. Kluge, T. Otto, and J. Szerypo,
+      T. Otto, L. Schweikhard, H. Stolzenberg, and U. Wiess, A new         Quadrupole excitation of stored ion motion at the true cy-
+      cooling technique for heavy ions in a Penning trap, Physics          clotron frequency, International Journal of Mass Spectrometry
+                                                                           and Ion Processes 142, 95 (1995).
+

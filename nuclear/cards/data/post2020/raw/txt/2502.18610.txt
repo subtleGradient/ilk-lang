@@ -1,0 +1,562 @@
+                                             Exploring the Onset of Collectivity Approaching N=40 through Manganese Masses
+
+                                                     C. Chambers,1, ∗ M.P. Reiter,2, 1, 3 A. T. Gallant,4 M. Yavor,2, 5, † C. Andreoiu,6, 7 C. Babcock,1
+                                                     J. Bergmann,2 T. Dickel,2, 8 J. Dilling,9, 10, 11 E. Dunling,1, 12 G. Gwinner,13 Z. Hockenbery,1, 14
+                                                   J.D. Holt,1, 14 R. Klawitter,1, 15 B. Kootte,1, 13, 16 Y. Lan,1, 10 J. Lassen,1 E. Leistenschneider,1, 10, 17
+                                                         R. Li,1, 18 T. Miyagi,1, 19 M. Mostamand,1, 13, 20 W.R. Plaß,2, 21 C. Scheidenberger,2, 21
+                                                          R. Thompson,22 M. Vansteenkiste,1, 23, 24 M.E. Wieser,22 and A.A. Kwiatkowski1, 25
+                                                                1
+                                                                        TRIUMF, 4004 Wesbrook Mall, Vancouver, British Columbia V6T 2A3, Canada
+                                                                         2
+                                                                           II. Physikalisches Institut, Justus-Liebig-Universität, 35392 Gießen, Germany
+                                                                  3
+                                                                    School of Physics and Astronomy, University of Edinburgh, Edinburgh EH9 3FD, UK
+                                                    4
+                                                      Physicial Life Sciences Directorate, Lawrence Livermore National Laboratory, Livermore, CA 94550, USA
+                                                       5
+                                                         Institute for Analytical Instrumentation, Russian Academy of Sciences, 190103 St. Petersburg, Russia
+                                                                   6
+                                                                     Department of Chemistry, Simon Fraser University, Burnaby, BC V5A 1S6, Canada
+                                                                     7
+                                                                       Department of Physics, Simon Fraser University, Burnaby, BC V5A 1S6, Canada
+
+
+
+
+arXiv:2502.18610v1 [nucl-ex] 25 Feb 2025
+                                                                  8
+                                                                     GSI Helmholtzzentrum für Schwerionenforschung GmbH, 64291 Darmstadt, Germany
+                                                                               9
+                                                                                 TRIUMF, 4004 Wesbrook Mall, Vancouver, BC V6T 2A3, Canada
+                                                    10
+                                                       Department of Physics & Astronomy, University of British Columbia, Vancouver, BC V6T 1Z1, Canada
+                                                                                   11
+                                                                                      Oak Ridge National Laboratory, Oak Ridge, TN 37830, USA
+                                                                       12
+                                                                          Department of Physics, University of York, York, YO10 5DD, United Kingdom
+                                                           13
+                                                              Department of Physics & Astronomy, University of Manitoba, Winnipeg, MB R3T 2N2, Canada
+                                                                         14
+                                                                            Department of Physics, McGill University, Montreal, QC H3A 2T8, Canada
+                                                                               15
+                                                                                  Max-Planck-Institut für Kernphysik, Heidelberg D-69117, Germany
+                                                                           16
+                                                                              Department of Physics, University of Jyväskylä, 40014 Jyväskylä, Finland
+                                                                               17
+                                                                                  Lawrence Berkeley National Laboratory, Berkeley, CA 94720, USA
+                                                                     18
+                                                                         Department of Physics, University of Windsor, Windsor, ON N9B 3P4, Canada
+                                                                19
+                                                                   Center for Computational Sciences, University of Tsukuba, Ibaraki-ken 305-8577, Japan
+                                                                                    20
+                                                                                       Paul Scherrer Institute PSI, 5232 Villigen PSI, Switzerland
+                                                      21
+                                                          GSI Helmholtzzentrum für Schwerionenforschung GmbH, Planckstraße 1, 64291 Darmstadt, Germany
+                                                            22
+                                                               Department of Physics and Astronomy, University of Calgary, Calgary, AB T2N 1N4, Canada
+                                                          23
+                                                             Department of Physics and Astronomy, University of Waterloo, Waterloo, ON N2L 3G1, Canada
+                                                                       24
+                                                                          Department of Physics, University of Toronto, Toronto, ON M5S 1A7, Canada
+                                                           25
+                                                              Department of Physics and Astronomy, University of Victoria, Victoria, BC V8P 5C2, Canada
+                                                                                                      (Dated: February 27, 2025)
+                                                          Isotopes in the region of the nuclear chart below 68 Ni have been the subject of intense experimental
+                                                        and theoretical effort due to the potential onset of a new “island of inversion” when crossing the
+                                                        harmonic oscillator subshell closure at N = 40. We have measured the masses of 64−68 Mn using
+                                                        TITAN’s multiple-reflection time-of-flight mass spectrometer, resulting in the first precision mass
+                                                        measurements of 67 Mn and 68 Mn. These results are compared to ab initio calculations and modern
+                                                        shell model calculations and show an increase in collectivity approaching N = 40.
+
+
+                                              The region around (Z, N ) ≈ (28, 40) has been a focus          large B(E2) values, one expects a sharp drop at 68 Ni,
+                                           of much experimental effort due to observation of the             which only supports a relatively weak subshell closure.
+                                           large E(2+ 1 ) value in
+                                                                   68
+                                                                      Ni [1, 2], which had been initially       Measurements in the manganese isotopes further point
+                                           interpreted as a N = 40 neutron-subshell closure. How-            to the onset of collectivity towards N = 40. Co-linear
+                                           ever, it has been argued that the large energy difference         laser spectroscopy measurements of the g-factor show a
+                                           between the 0+ ground state and 2+ excited state in 68 Ni         decrease towards N = 40 [6], while measurements of the
+                                           is the result of mixing of two underlying 0+ configurations       charge radius increase towards N = 40 [7]. Both are in-
+                                           [3, 4]. In particular, it seems to be the same underlying         dicative of the onset of deformation. Shell model calcula-
+                                           physics at play in 68 Ni as in 90 Zr, mainly, the interplay       tions in this region show a parallel increase in the neutron
+                                           between closed shells at Z = 28 and Z = 50 and the                occupancies towards N = 40 and in the proton occupan-
+                                           harmonic oscillator subshell closure at Z, N = 40. This           cies across the N = 28 shell gap [7]. Recently, the excited
+                                           behavior has been explained as the excitation of protons          states of the odd-even isotopes 63,65,67 Mn have been stud-
+                                           across the Z = 28 shell closure and the resulting gain in         ied, and show strongly-coupled rotational bands that are
+                                           correlation energy due to pairing correlations and resid-         to be expected in deformed odd A nuclei [8]. This points
+                                           ual proton-neutron interactions [3]. The systematics in           to the sensitive and complex interplay between the pro-
+                                           this area point towards an onset of collectivity towards          tons in the pf shell and the neutrons in the pf and gd
+                                           N = 40 [5]. For example, given both the systematics of            shells.
+                                           the mass surface in the nickel isotopes and the relatively
+                                                                                                                Above the Mn isotopes, in the Fe isotopic chain, mea-
+                                                                                                                             2
+
+
+
+
+FIG. 1. Overview of the ISAC and TITAN facilies. The two-
+step resonant laser ionization scheme used for Mn utilizes an
+energetically lower autoioinizing (AI) state than referenced in
+[18, 19].
+
+
+surements of the reduced E2 transition probabilities
+                                                                  FIG. 2.      (color online) Time-of-flight spectra for A = 67
+B(E2; 2+ → 0+ ) in the even-even isotopes clearly show            showing the large amount of contamination from the surface
+a region of enhanced collectivity at N = 40 [9]. The two-         ionized beams of 51 V16 O+ and 134 Ba2+ . The red lines are
+neutron separation energies do not show any indication            fits to the full spectrum of peaks with hyper-EMG lineshapes
+of a subshell closure beyond N = 40 [10]. One-proton              [26, 27].
+knockout reactions [11] in the Cr isotopes approaching
+N = 40 have shown a transition from a spherical vibra-
+tor to a deformed rigid rotor behavior in the low lying           ton beam. After extraction from the target, the beams
+yrast states. Recent mass measurements in the Fe and              of Mn isotopes were resonantly laser ionized using TRI-
+Co isotopic chains have very smooth two-neutron separa-           UMF’s Resonant Ionization Laser Ion Source (TRILIS)
+tion energies past N = 40 [12–14], while the mass surface         [24]. The resonance ionization scheme for Mn used a sec-
+in both the Mn and Cr isotopic chains show an increasing          ond excitation step into an autoioinizing (AI) state of
+trend towards collectivity as indicated by the flattening         lower excitation energy than referenced in the literature
+of the two-neutron separation energies towards N = 40             [18, 19] as shown in Fig. 1. Both excitation steps were
+[15, 16]. This trend in the Cr mass surface is reminis-           driven in saturation, with measured saturation powers
+cent of the behavior of the Mg isotopic chain through             of 30 mW and 260 mW for the first and second excita-
+the island of inversion [13, 17].                                 tion step respectively. During the experiment lasers were
+   Here we present the results of precision mass measure-         operated at about 100 mW and 350 mW output power.
+ments of 64−68 Mn with TITAN’s MR-TOF-MS, extend-                 All laser powers were measured on the laser table with a
+ing the mass surface in this region to N = 43, and per-           50% laser beam transport efficiency into the 3 mm diam-
+forming the first precision mass measurement of 67 Mn             eter ionization volume of the ISAC hot cavity target ion
+and 68 Mn. These results are compared to state-of-the-            source. Details of the laser system and laser ion source
+art ab initio shell model calculations, and implications          are given in [25] and references therein.
+for the subshell gap at N = 40 are discussed.                        Along with the desired Mn beams, surface ionized con-
+                                                                  taminant species of Ni+ , Co+ , Fe+ , Zn+ , Ba2+ , and vari-
+                                                                  ous diatomic oxide molecules and fluoride molecules were
+EXPERIMENTAL DESCRIPTION AND RESULTS                              also delivered. Typically, the TOF spectra were domi-
+                                                                  nated by oxides formed with 16 O and the highest abun-
+  The mass measurements were performed using the                  dant stable isobar 16 mass units below the A of interest,
+Multiple-Reflection Time-of-Flight Mass Spectrometer              and Ba2+ . These contaminant species beams served both
+(MR-TOF-MS) device [20–22] of TRIUMF’s Ion Trap                   as calibrations and also as cross-checks on the stability
+for Atomic and Nuclear science (TITAN) shown in Fig.              and accuracy of the MR-TOF-MS measurements.
+1. The beams of Mn were produced at TRIUMF’s Iso-                    The extracted beams were delivered continuously to
+tope Separator and Accelerator (ISAC) facility [23] by            TITAN’s Radiofrequency Quadrupole (RFQ) cooler and
+bombarding a UCx target with a 480 MeV, 9.8 µA pro-               buncher [28], where collisions with a helium buffer gas
+                                                                                                                          3
+
+cooled the beams. The cold ion bunches were sent to
+the MR-TOF-MS. A dedicated RFQ ion trap in the MR-
+TOF-MS collected and prepared the beam which was fur-
+ther cooled for ≈ 13ms. After cooling, the ions were
+injected into the mass analyzer for either 500 or 595
+isochronous turns and one time-focusing shift turn. The
+time-focusing shift turn creates a TOF focus of the ion
+bunches on the MCP [29]. This produces peak widths of
+approximately 23 ns for time-of-flights of ≈ 9.7 ms, result-
+ing in resolving powers of ≈ 210 000. Clear, unambiguous
+identification of the Mn peak was accomplished by turn-
+ing the ionization lasers on and off, as demonstrated in
+Fig. 2 for 67 Mn.
+   The atomic masses Ma can be determined from the
+fitted peak positions using Ma = q(C(tion − t0 )2 + me ),      FIG. 3.    (color online) Mass of 51 V16 O+ based on 67 Ga+
+where me is the mass of an electron, q is the charge           calibration obtained at different intensities. A clear linear
+                                                               shift can be seen.
+state of the ion, tion is the fitted centroid of the ion’s
+time-of-flight, C is a device dependent calibration, and
+t0 is a small offset to account for signal delay and prop-
+                                                               MR-TOF-MS cycle at which point the MCP detector
+agation. The time offset t0 is a constant, independent
+                                                               and DAQ systems started to be affected by dead-time
+of the ions being measured, and was determined from
+                                                               effects. The given rate per cycle was corrected for dead-
+a single turn spectrum using 39 K+ and 41 K+ . System-
+                                                               time effects based on the known single-ion event width
+atic contributions, such as device dependent systemat-
+                                                               of 1.6 ns. The later, was estimated from a simultaneous
+ics related to ringing from non-ideal electrode switch-
+                                                               measurement of 39 K and 41 K ions at different intensities.
+ing, time-dependent drifts, etc., were determined to be
+                                                               Each mass spectrum was analyzed according to the pre-
+∆M/M ≈ 3 × 10−7 following the description in [30].
+                                                               vious procedure and the masses of 51 V16 O+ and 134 Ba2+
+This uncertainty has since been improved upon and is
+                                                               based on a 67 Ga+ calibration were obtained. Fig. 3 shows
+now below ∆M/M ≈ 1 × 10−7 for most measurements,
+                                                               the variation of the mass of 51 V16 O+ . A clear shift of the
+as reported in [22]. In order to reduce ion-ion depen-
+                                                               mass value even up to ≈ 2 ppm can be seen as function
+dent shifts the measurements of 64−65 Mn were performed
+                                                               of beam intensity. Based on a linear fit we obtained a
+with on average less than one ion per MR-TOF-MS cy-
+                                                               systematic shift of 16 ± 2 ppb per ion for 51 V16 O+ and
+cle. However, due to much stronger isobaric background,
+                                                               24 ± 3 ppb per ion for 134 Ba2+ .
+the measurements of 66,67,68 Mn had to be performed at
+higher rates and systematic shifts arising from ion-ion           This confirms for low intensities, particularly below
+interaction had to be considered.                              ≈ 15 ions per MR-TOF-MS cycle, ion-ion dependent
+                                                               shifts are smaller compared to the other systematic con-
+                                                               tributions.
+          Ion-Ion Interaction Considerations                      To better understand the nature and behaviour of the
+                                                               observed ion-ion dependent shifts on the mass accuracy
+   At high intensities, MR-TOF-MS operation is limited         SIMION[43] simulations were performed at different in-
+due to ion-ion interaction [31–33] at times even fully         tensities. An ion ensemble at mass 67 u was simulated
+preventing separation of different ion species, effects of-    containing the five major ion species measured in the on-
+ten refereed to as self-bunching or peak coalescence [34–      line spectrum. As shown in Fig. 2 mass 67 u delivered
+39]. However, already at more moderate intensities space       at ISAC is dominated by 51 V16 O+ and 134 B2+ ions, with
+charge effects start to effect high precision mass measure-    the remaining species 67 Ga+ , 48 T19 F+ and 67 Mn+ mak-
+ments causing systematic shifts [40–42].                       ing up less then 2% of the total beam composition. To
+   To estimate the magnitude of those effects on the mass      ensure sufficient statistics for fitting each simulation con-
+accuracy of the TITAN MR-TOF system a set of short             tained 1500 ions. The SIMION build-in charge weight-
+mass measurements of 51 V16 O+ and 134 Ba2+ were per-          ing factor was then adjusted for each species to result
+formed at different overall ion beam intensities. The          in an total ion intensity of 50 and 100 simultaneously
+measured rate was corrected for both the transmission          flying ions while also ensuring the relative composition
+efficiency from zero to 500 turns of about 40% during          matches the delivered beam from ISAC. The simulated
+this experiment and the detection efficiency of the MCP        spectra were fitted and the relative movement of the in-
+detector itself of about 40% to obtain the total number        dividual peaks in comparison to 67 Ga+ was assessed.
+of simultaneously flying ions. Measurements were per-             In simulation, the 51 V16 O+ and 134 Ba2+ peaks shift by
+formed up to about 100 simultaneously flying ions per          about 15 ppm per ion and 20 ppm per ion, respectively.
+                                                                                                                            4
+
+This is in excellent agreement with the experimentally
+observed shifts. Investigating the behaviour of the indi-
+vidual species further shows a rather different behaviour
+between the dominant ion species in comparison to the
+weaker ones, such as 67 Mn+ and 67 Ga+ . The weaker
+species all seem to be pushed in the same direction by the
+rather concentrated charge density in the middle of the
+ion ensemble (51 V16 O+ and 134 B2+ ). As a consequence,
+a reduced systematic shift is obtained for the mass of
+67
+   Mn+ of only 4 ppb per ion in simulation. However,
+given the limited statistics of the online measurement,
+this effect could not be investigated experimentally. This
+indicates that the effects of ion-ion interaction on the
+mass accuracy are in fact subtle and need to be assessed
+on a case by case basis.
+   Our experimental ion-ion contribution of 16 ± 2 ppb
+per ion for singly charged ions should be seen as an up-
+per limit systematic effect. Nonetheless, the uncertainty
+                                                              FIG. 4.     (color online) Mass differences of 65 Ni, 64−65 Cu,
+of the final mass values was increased according to the       66−68
+                                                                    Zn, and 64−68 Mn between AME2020 and the present
+upper limit of the shift, which was combined in quadra-       MR-TOF-MS measurements. The gray bands represent the
+ture with the other systematic and statistical uncertain-     1σ error bars on the AME2020 value. The AME2020 values
+ties. For the measurements of 66 Mn, 67 Mn and 68 Mn,         for 66,67 Mn are extrapolations.
+measured at 18, 34 and 19 ions per cycle, relative uncer-
+tainties of 2.9, 5.4 and 3 × 10−7 were added to obtain the
+final uncertainty reported in Tab. I.                         TABLE I. Mass excesses as measured by the MR-TOF-MS.
+                                                              The reference isotope for each measurement is indicated in
+                                                              the table. The uncertainties on the TITAN mass excesses in-
+                                                              cludes the systematic effects. Also included are the literature
+                                                              results from AME2020 [45]. Uncertainties marked with a #
+                  Final Mass Results
+                                                              are extrapolated values in the AME2020.
+                                                               Isotope(Reference)    METITAN (keV)       MEAME2020 (keV)
+   The results of our measurements are summarized in              65
+                                                                     Ni(65 Ga)         −65145 (21)         −65125.8 (0.5)
+Tab. I, and the differences when compared to the                  64
+                                                                     Cu(64 Ni)         −65413 (28)         −65424.4 (0.4)
+AME2020 are shown in Fig. 4. The individual contri-               65
+                                                                     Cu(65 Ga)         −67276 (19)         −67263.7 (0.6)
+                                                                  66
+butions to the final uncertainty were added in quadra-               Zn(66 Ga)         −68910 (27)         −68899.2 (0.7)
+                                                                  67
+ture. The mass values of 65 Ni, 64,65 Cu, and 66−68 Zn are           Zn(67 Ga)         −67878 (40)         −67880.3 (0.8)
+                                                                  68
+well known and our measurements are in good agree-                   Zn(68 Ga)         −70009 (27)         −70007.1 (0.8)
+                                                                  64
+ment, which is an important cross check for our MR-                  Mn(64 Ni)         −42963 (19)         −42989     (4)
+                                                                  65
+TOF-MS results. One additional (potential) source of                 Mn(65 Ga)         −40967 (19)         −40967     (4)
+                                                                  66
+                                                                     Mn(66 Ga)         −36750 (26)         −36750 (11)
+systematic error in the present measurements would be             67
+                                                                     Mn(67 Ga)         −33874 (39)         −33580 (200#)
+long-lived isomeric states in the odd-odd Mn nuclides             68
+                                                                     Mn(68 Ga)         −29020 (30)         −28920 (300#)
+that may have been delivered simultaneously with the
+ground state. In 64,66 Mn, the half-lives of any long-lived
+isomeric states have been measured to be below 1 ms [44],                            DISCUSSION
+and thus would not survive the ion preparation sequence
+prior to being injected into the MR-TOF-MS. No iso-
+                                                                 An important method to visualize shell structure and
+meric states have been observed in 68 Mn, however, if one
+                                                              collectivity in the mass surface is the two-neutron sep-
+were to exist, we believe that, based on systematics of the
+                                                              aration energy S2n , which is a measure of the binding
+Mn isotopic chain, the half-life of this state should also
+                                                              energy of the valence neutrons. The two-neutron separa-
+be short enough that it would not impact our measure-
+                                                              tion energy is defined as
+ment. In the cases of 64−66 Mn the AME2020 values are
+dominated by the measurements from [5]. The present
+measurements are in good agreement, with the largest                   S2n = B(Z, N ) − B(Z, N − 2)
+deviation of only 1σ at 64 Mn. The mass values obtained                                                                  (1)
+                                                                           = −M (Z, N ) + M (Z, N − 2) + 2mn ,
+for 67 Mn and 68 Mn are the first precision measurements
+of these isotopes, and shows increased binding relative to    where B(Z, N ) is the binding energy, M (Z, N ) is the
+the AME2020, as seen in Fig. 4.                               atomic mass, and mn is the neutron mass. Fig. 5 shows
+                                                                                                                             5
+
+                                                                             14
+                                                                                                            ����� [�ℏω ]
+                                                                                                            ����� [���� ]
+                                                                             12                             ����� [��]
+                                                                                                            ���-��
+                                                                                                            �����-�
+
+
+
+                                                                S2 n (MeV)
+                                                                                                            ������
+                                                                             10
+
+
+                                                                             8
+
+
+                                                                             6
+
+                                                                              36   38      40         42         44         46
+                                                                                        Neutron Number N
+
+                                                                FIG. 6. (color online) Comparison experimental and theo-
+                                                                retical S2n values in the Mn isotopic chain. Open points are
+                                                                the AME2016, filled points are the present measurements, the
+                                                                red, dotted line is the HFB-29, the green, dashed line is the
+                                                                ERFSI-Q, the orange, dot-dashed line is the UNEDF1, in ad-
+FIG. 5.     (color online) Two-neutron separation (S2n ) val-   dition to three different VS-IMSRG calculations described in
+ues in the vicinity of N = 40. Open circles are from the        the text.
+AME2020, excluding extrapolated values, while the filled cir-
+cles in the Mn chain are from the present work. The V, Cr,
+Mn, and Fe isotopic chains have been updated with the mea-      chiral effective field theory [52]. In particular we use
+surements from [14, 16, 46, 47] respectively.                   the 1.8/2.0(EM) interaction of Refs [53, 54], which is fit
+                                                                only to properties of few-body systems, but neverthe-
+                                                                less accurately reproduces ground-state energies to the
+S2n values in the vicinity of N = 40. As observed by            tin region [55–57], including physics in between calcium
+other mass measurements in this region [14, 16, 46, 47],        and nickel [12, 14, 16, 46, 58, 59]. We use the imsrg++
+there is no sharp drop in S2n across N = 40 indicating          code [60] in the IMSRG(2) approximation where induced
+that no strong neutron subshell closure exists here. There      operators are truncated at the two-body level in the Mag-
+is a strong opening that appears between Cr and Mn at           nus expansion [61]. The ensemble normal ordering proce-
+N = 41, which may be a result of 65 Cr being the expected       dure of Ref. [62] captures the physics of 3N forces between
+center summit of the N=40 island of inversion [16].             valence particles. While we always use pf orbits for the
+   In Fig. 6, we show the Mn S2n values, along with             proton valence space, we explore several choices for the
+several different theoretical calculations. In general, the     neutron space in order to best capture the physics across
+energy density functional results with the HFB-29 [48],         N = 40: for [0h̄ω] we take neutron pf orbits for N < 40
+ESTFI-Q [49], and UNEDF1 [50] functionals, agree quite          and neutron sdg orbits for N > 40, and for [pf g9 ] we take
+well with experimental values below N = 40. After               the p3/2 , p1/2 , f5/2 , and g9/2 neutron orbits. In addition
+N = 40, however, the ETSFI-Q and UNEDF1 results                 for IMSRG [MS], we use the newly proposed multi-shell
+exhibit too little binding with increasing neutron num-         VS-IMSRG technique [63] with the pf g9 neutron valence
+ber, while, in contrast, the HFB-29 agrees remarkably           space, removing spurious center-of-mass components via
+well over the entire range. Neither ETFSI-Q nor HFB-            the procedure outlined therein.
+29 gives a pronounced subshell closure at N = 40, while            Both the [0h̄ω] and [pf g9 ] calculations generally under-
+the UNEDF1 calculation shows a clear change in slope at         bind the experimental S2n values presented, noting that
+N = 40, indicating a subshell closure. In order to further      the [pf g9 ] calculations evolve in a similar manner to the
+elucidate the onset of collectivity near N = 40 through         AME2020 extrapolated values, while still underbinding
+the mass surface we also compare to predictions from            relative to the present measurements. The new results
+state-of-the-art ab initio calculations from the valence-       do capture an increase in collectivity at N = 40, how-
+space formulation of the in-medium similarity renormal-         ever, they still follow the trend of the [pf g9 ] calculations,
+ization group (VS-IMSRG) [51], which enable calcula-            which is similar to that seen in the chromium isotopic
+tions of all open-shell nuclei accessible with the standard     chain [15], with an analogous underbinding beginning at
+shell model approach. These calculations are performed          N = 36. As discussed there, the underbinding of the
+with two- (N N ) and three-nucleon (3N ) forces based on        IMSRG calculations in this region is likely due, at least
+                                                                                                                         6
+
+                                                                To better understand the onset of collectivity in the
+                                                              Mn isotopes across N = 40, we determined the neutron
+                                                              pairing gap from the present mass measurements.
+                                                                The neutron pairing gap can be approximated as
+
+                                                                                (−1)N +1
+                                                                 Pn (Z, N ) =            (Sn (Z, N + 1) − 2Sn (Z, N )
+                                                                                   4                                    (2)
+                                                                                + Sn (Z, N − 1)),
+
+                                                              where Sn (Z, N ) is the one-neutron separation energy.
+                                                              The neutron pairing gap for the Mn isotopic chain is
+                                                              shown in Fig. 7.
+                                                                 There is an increase in the pairing gap from N = 38
+                                                              through to N = 40 and then decreasing beyond N = 40,
+                                                              which indicates an increase in collectivity. This increase
+                                                              in the pairing gap is most likely related to neutrons oc-
+                                                              cupying higher lying orbitals, with a corresponding de-
+                                                              crease in the extent of correlation when neutrons states
+                                                              are populated past N = 40.
+                                                                 In Fig. 7 we also compare the Mn neutron pairing gap
+FIG. 7. (color online) The empirical neutron pairing gaps     to the odd-Z isotopic chains of Cu and Co. In the case of
+from AME2020 as a function of neutron number for the odd-     Cu (Z = 29), the neutron pairing gap is relatively con-
+Z isotopic chains of Cu, Co, and Mn (open symbols) and        stant, which most likely indicates a relatively constant
+the present work for Mn (blue circles). Also shown is the
+prediction from the IMSRG [MS] calculation (green dashed
+                                                              gap between single particle energies for the different or-
+line).                                                        bitals. In contrast, the Co and Mn isotopic chains exhibit
+                                                              opposite behavior, where the Cu chain dips, reaching a
+                                                              minimum at N = 38, while in the Mn chain peaks, reach-
+in part, to the truncation of the many-body terms at the      ing a maximum at N = 39. The increase in the neutron
+IMSRG(2) level, where work is currently in progress to        pairing gap indicates that neutrons are beginning to oc-
+estimate the next many-body order [64] on the N = 40          cupy higher orbitals from N = 38. This was also observed
+island of inversion.                                          by ISOLTRAP [5] in their measurement of isotopes in
+   This is in juxtaposition to VS-IMSRG calculations in       the same region. The IMSRG [MS] calculation follows
+the proton and neutron shells pf5/2 g9/2 for the Ni iso-      the same behavior as in the Co chain, also reaching a
+topes, which adequately predicts the behavior across          minimum at N = 38. While it is difficult to separate
+N = 40 [12]. As has been noted in other shell-model           possible shell effects from collective behavior, the oppo-
+calculations in this region, the d5/2 orbital becomes im-     site behavior of the data and ab initio calculations in the
+portant in the mid-shell N = 40 nuclei below 68 Ni, as        Mn chain point towards an increase in collectivity ap-
+particle-hole excitations across this diminished gap drive    proaching N = 40 which are not fully captured by the
+the onset of collectivity [65, 66]. In contrast to the is-    calculations.
+land of inversion near N = 20 where the ground state
+wave functions are dominated by 2p − 2h excitations, the
+wave functions below 68 Ni are dominated by 4p − 4h ex-                                SUMMARY
+citations with 64 Cr having the largest gain in correlation
+energy [66]. We also note that the ground-state of 68 Ni         We have measured the neutron-rich 64−68 Mn isotopes
+is largely made up of 0p − 0h and 2p − 2h configurations,     with the multiple-reflection time-of-flight mass spectrom-
+and the IMSRG calculations are able to reproduce the          eter device at TITAN and for the first time investigated
+S2n values near N = 40. In the VS-IMSRG approach,             effects of ion-ion interactions on the mass accuracy of an
+the too-large gap at N = 40 likely energetically inhibits     MR-TOF-MS with short-lived ions. The observed behav-
+p−h excitations in the region, to begin with, and further-    ior is well matched by simulation allowing the systematic
+more collectivity in general is a challenge to capture in     effect to be characterized for high-rate measurements.
+ab initio approaches, unless for example, novel collective    These final measurements represent the first precision re-
+references are employed [67]. In addition there is a non-     sults of 67 Mn and 68 Mn, extending the measured masses
+negligible dependence on the assumed filling of neutron       well past the N = 40 subshell closure to N = 43. The
+orbits for inclusion of 3N forces between valence parti-      results were compared to state-of-the-art ab initio calcu-
+cles, which may also influence the differences observed       lations, where large discrepancies, peaking at N = 41, to
+between [pf g9 ] and [MS] calculations.                       the experimental data were found. These discrepancies
+                                                                                                                                7
+
+point to the importance of multiparticle-multihole exci-          [12] C. Izzo, G. Bollen, M. Brodeur, M. Eibach, K. Gulyuz,
+tations in this region, which are not fully captured in the            J. D. Holt, et al., Phys. Rev. C 97, 014309 (2018).
+ab initio calculations. The new masses expand the mass            [13] L. Canete, S. Giraud, A. Kankainen, B. Bastin,
+surface and provide an important testing ground for the                F. Nowacki, A. Poves, et al., Phys. Rev. C 101,
+                                                                       041304(R) (2020).
+development of next generation ab initio models in the            [14] W. S. Porter, B. Ashrafkhani, J. Bergmann, C. Brown,
+theoretically challenging region around N = 40.                        T. Brunner, J. D. Cardona, D. Curien, I. Dedes,
+                                                                       T. Dickel, J. Dudek, E. Dunling, G. Gwinner, Z. Hock-
+                                                                       enbery, J. D. Holt, C. Hornung, C. Izzo, A. Jacobs,
+               ACKNOWLEDGEMENTS                                        A. Javaji, B. Kootte, G. Kripkó-Koncz, E. M. Lykiar-
+                                                                       dopoulou, T. Miyagi, I. Mukul, T. Murböck, W. R. Plaß,
+   The authors would like to thank M. Good for his con-                M. P. Reiter, J. Ringuette, C. Scheidenberger, R. Silwal,
+                                                                       C. Walls, H. L. Wang, Y. Wang, J. Yang, J. Dilling, and
+tinual support and J. Menéndez for his valuable dis-
+                                                                       A. A. Kwiatkowski, Phys. Rev. C 105, L041301 (2022).
+cussions. We are grateful to S. R. Stroberg for the               [15] M. Mougeot, D. Atanasov, K. Blaum, K. Chrysalidis,
+imsrg++ code used to perform the calculations. This                    T. D. Goodacre, D. Fedorov, et al., Phys. Rev. Lett. 120,
+work was supported by Canadian agencies NSERC and                      232501 (2018).
+CFI, the U.S. Department of Energy by Lawrence Liv-               [16] R. Silwal, C. Andreoiu, B. Ashrafkhani, J. Bergmann,
+ermore National Laboratory under Contract No. DE-                      T. Brunner, J. Cardona, K. Dietrich, E. Dunling,
+AC52-07NA27344, Brazil’s CNPq (grant 249121/2013-                      G. Gwinner, Z. Hockenbery, J. Holt, C. Izzo, A. Jacobs,
+                                                                       A. Javaji, B. Kootte, Y. Lan, D. Lunney, E. Lykiar-
+1), the Canada-UK Foundation, German institution
+                                                                       dopoulou, T. Miyagi, M. Mougeot, I. Mukul, T. Murböck,
+BMBF (grants 05P15RGFN1 and 05P12RGFN8) and by                         W. Porter, M. Reiter, J. Ringuette, J. Dilling, and
+the JLU and GSI under the JLU-GSI strategic Helmholtz                  A. Kwiatkowski, Physics Letters B 833, 137288 (2022).
+partnership agreement. J. Lassen, R. Li and M. Mosta-             [17] A. Chaudhuri, C. Andreoiu, T. Brunner, U. Chowdhury,
+mand acnowledge support from TRIUMF. M. Mosta-                         S. Ettenauer, A. T. Gallant, et al., Phys. Rev. C 88,
+mand further acknowledges funding through the Univer-                  054317 (2013).
+sity of Manitoba graduate fellowship. For the purpose of          [18] E. Saloman, Spectrochim. Acta B 49, 251 (1994).
+                                                                  [19] Y. Kudryavtsev, R. Ferrer, M. Huyse, P. Van den Bergh,
+open access, the author has applied a Creative Commons
+                                                                       P. Van Duppen, and L. Vermeeren, Rev. of Sci. Instrum.
+Attribution (CC BY) licence to any Author Accepted                     85, 02B915 (2014), https://doi.org/10.1063/1.4850695.
+Manuscript version arising from this submission.                  [20] C. Jesch, T. Dickel, W. R. Plaß, D. Short, S. Ayet San
+                                                                       Andres, J. Dilling, H. Geissel, F. Greiner, J. Lang, K. G.
+                                                                       Leach, W. Lippert, C. Scheidenberger, and M. I. Yavor,
+                                                                       Hyperfine Interactions 235, 97 (2015).
+                                                                  [21] T. Dickel, S. A. San Andrés, S. Beck, J. Bergmann,
+  ∗
+     Corresponding author: cchambers2@triumf.ca                        J. Dilling, F. Greiner, et al., Hyperfine Interactions 240,
+  †
+     Results presented here were obtained before 2022.                 62 (2019).
+ [1] M. Bernas, P. Dessagne, M. Langevin, J. Payet,               [22] M. Reiter, S. A. S. Andrés, J. Bergmann, T. Dickel,
+     F. Pougheon, and P. Roussel, Phys. Lett. B 113, 279               J. Dilling, A. Jacobs, A. Kwiatkowski, W. Plaß, C. Schei-
+     (1982).                                                           denberger, D. Short, C. Will, C. Babcock, E. Dunling,
+ [2] R. Broda, B. Fornal, W. Królas, T. Pawlat, D. Bazzacco,          A. Finlay, C. Hornung, C. Jesch, R. Klawitter, B. Kootte,
+     S. Lunardi, et al., Phys. Rev. Lett. 74, 868 (1995).              D. Lascar, E. Leistenschneider, T. Murböck, S. Paul, and
+ [3] K. Heyde and J. L. Wood, Rev. Mod. Phys. 83, 1467                 M. Yavor, Nuclear Instruments and Methods in Physics
+     (2011).                                                           Research Section A: Accelerators, Spectrometers, Detec-
+ [4] D. Pauwels, J. L. Wood, K. Heyde, M. Huyse, R. Julin,             tors and Associated Equipment 1018, 165823 (2021).
+     and P. Van Duppen, Phys. Rev. C 82, 027304 (2010).           [23] M. Dombsky, D. Bishop, P. Bricault, D. Dale, A. Hurst,
+ [5] S. Naimi, G. Audi, D. Beck, K. Blaum, C. Böhm,                   K. Jayamanna, et al., Rev. Sci. Instrum. 71, 978 (2000),
+     C. Borgmann, et al., Phys. Rev. C 86, 014325 (2012).              https://doi.org/10.1063/1.1150364.
+ [6] H. Heylen, C. Babcock, J. Billowes, M. L. Bissell,           [24] J. Lassen, P. Bricault, M. Dombsky, J. P. Lavoie, M. Gill-
+     K. Blaum, P. Campbell, et al., Phys. Rev. C 92, 044311            ner, T. Gottwald, et al., AIP Conference Proceedings
+     (2015).                                                           1104, 9 (2009).
+ [7] H. Heylen, C. Babcock, R. Beerwerth, J. Billowes, M. L.      [25] J. Lassen, R. Li, S. Raeder, X. Zhao, T. Dekker,
+     Bissell, K. Blaum, et al., Phys. Rev. C 94, 054321 (2016).        H. Heggen, et al., Hyperfine Interact. 238, 33 (2017).
+ [8] X. Liu, Z. Liu, B. Ding, P. Doornenbal, A. Obertelli,        [26] S. Purushothaman, S. Ayet San Andrés, J. Bergmann,
+     S. Lenzi, et al., Phys. Lett. B 784, 392 (2018).                  T. Dickel, J. Ebert, H. Geissel, C. Hornung, W. Plaß,
+ [9] W. Rother, A. Dewald, H. Iwasaki, S. M. Lenzi,                    C. Rappold, C. Scheidenberger, Y. Tanaka, and M. Ya-
+     K. Starosta, D. Bazin, et al., Phys. Rev. Lett. 106,              vor, International Journal of Mass Spectrometry 421,
+     022502 (2011).                                                    245 (2017).
+[10] R. Ferrer, M. Block, C. Bachelet, B. R. Barquest,            [27] S. Paul, https://github.com/RobbenRoll/emgfit.
+     G. Bollen, C. M. Campbell, et al., Phys. Rev. C 81,          [28] T. Brunner, M. Smith, M. Brodeur, S. Ettenauer, A. Gal-
+     044318 (2010).                                                    lant, V. Simon, A. Chaudhuri, A. Lapierre, E. Mané,
+[11] T. Braunroth, A. Dewald, H. Iwasaki, S. M. Lenzi, M. Al-          R. Ringle, M. Simon, J. Vaz, P. Delheij, M. Good,
+     bers, V. M. Bader, et al., Phys. Rev. C 92, 034306 (2015).        M. Pearson, and J. Dilling, Nucl. Instrum. Meth. A 676,
+                                                                                                                               8
+
+     32 (2012).                                                   [43] D. A. Dahl, International Journal of Mass Spectrometry
+[29] T. Dickel, M. I. Yavor, J. Lang, W. R. Plaß, W. Lippert,          200, 10.1016/S1387-3806(00)00305-5 (2000).
+     H. Geissel, and C. Scheidenberger, International Journal     [44] S. N. Liddick, S. Suchyta, B. Abromeit, A. Ayres, A. Bey,
+     of Mass Spectrometry 412, 1 (2017).                               C. R. Bingham, et al., Phys. Rev. C 84, 061305(R)
+[30] S. Ayet San Andrés, C. Hornung, J. Ebert, W. R. Plaß,            (2011).
+     T. Dickel, H. Geissel, C. Scheidenberger, J. Bergmann,       [45] M. Wang, W. Huang, F. Kondev, G. Audi, and S. Naimi,
+     F. Greiner, E. Haettner, C. Jesch, W. Lippert, I. Mar-            Chinese Physics C 45, 030003 (2021).
+     dor, I. Miskun, Z. Patyk, S. Pietri, A. Pihktelev, S. Pu-    [46] S. Michimasa, M. Kobayashi, Y. Kiyokawa, S. Ota,
+     rushothaman, M. P. Reiter, A.-K. Rink, H. Weick, M. I.            R. Yokoyama, D. Nishimura, D. S. Ahn, H. Baba,
+     Yavor, S. Bagchi, V. Charviakova, P. Constantin, M. Di-           G. P. A. Berg, M. Dozono, N. Fukuda, T. Furuno,
+     wisch, A. Finlay, S. Kaur, R. Knöbel, J. Lang, B. Mei,           E. Ideguchi, N. Inabe, T. Kawabata, S. Kawase,
+     I. D. Moore, J.-H. Otto, I. Pohjalainen, A. Prochazka,            K. Kisamori, K. Kobayashi, T. Kubo, Y. Kubota, C. S.
+     C. Rappold, M. Takechi, Y. K. Tanaka, J. S. Winfield,             Lee, M. Matsushita, H. Miya, A. Mizukami, H. Na-
+     and X. Xu, Phys. Rev. C 99, 064313 (2019).                        gakura, H. Oikawa, H. Sakai, Y. Shimizu, A. Stolz,
+[31] M. Rosenbusch,         S. Kemnitz,        R. Schneider,           H. Suzuki, M. Takaki, H. Takeda, S. Takeuchi, H. Tok-
+     L. Schweikhard,        R. Tschiersch, and R. N.                   ieda, T. Uesaka, K. Yako, Y. Yamaguchi, Y. Yanagi-
+     Wolf, AIP Conference Proceedings 1521, 53                         sawa, K. Yoshida, and S. Shimoura, Phys. Rev. Lett. 125,
+     (2013),             https://pubs.aip.org/aip/acp/article-         122501 (2020).
+     pdf/1521/1/53/11508094/53 1 online.pdf.                      [47] Z. Meisel, S. George, S. Ahn, D. Bazin, B. A. Brown,
+[32] H. B. Pedersen, D. Strasser, S. Ring, O. Heber, M. L.             J. Browne, J. F. Carpino, H. Chung, R. H. Cyburt,
+     Rappaport, Y. Rudich, I. Sagi, and D. Zajfman, Phys.              A. Estradé, M. Famiano, A. Gade, C. Langer, M. Matoš,
+     Rev. Lett. 87, 055001 (2001).                                     W. Mittig, F. Montes, D. J. Morrissey, J. Pereira,
+[33] H. B. Pedersen, D. Strasser, B. Amarant, O. Heber, M. L.          H. Schatz, J. Schatz, M. Scott, D. Shapira, K. Smith,
+     Rappaport, and D. Zajfman, Phys. Rev. A 65, 042704                J. Stevens, W. Tan, O. Tarasov, S. Towers, K. Wimmer,
+     (2002).                                                           J. R. Winkelbauer, J. Yurkon, and R. G. T. Zegers, Phys.
+[34] D. Strasser, O. Heber, S. Goldberg, and D. Zajfman,               Rev. C 101, 052801 (2020).
+     Journal of Physics B: Atomic, Molecular and Optical          [48] S. Goriely, Nuc. Phys. A 933, 68 (2015).
+     Physics 36, 953 (2003).                                      [49] J. Pearson, R. Nayak, and S. Goriely, Phys. Lett. B 387,
+[35] D. Grinfeld, A. E. Giannakopulos, I. Kopaev,                      455 (1996).
+     A. Makarov, M. Monastyrskiy, and M. Skoblin,                 [50] M. Kortelainen, J. McDonnell, W. Nazarewicz, P.-G.
+     European Journal of Mass Spectrometry 20, 131 (2014),             Reinhard, J. Sarich, N. Schunck, M. V. Stoitsov, and
+     https://doi.org/10.1255/ejms.1265.                                S. M. Wild, Phys. Rev. C 85, 024304 (2012).
+[36] R. Hipple and S. Lund, in North American Particle Acc.       [51] S. R. Stroberg, S. K. Bogner, H. Hergert, and J. D. Holt,
+     Conf. (2019).                                                     Ann. Rev. Nucl. Part. Sci. 69, 307 (2019).
+[37] L. Schweikhard, in Proceedings of Science (2014) p. 011.     [52] E. Epelbaum, H.-W. Hammer, and Ulf-G. Meißner, Rev.
+[38] M. Rosenbusch,         S. Kemnitz,        R. Schneider,           Mod. Phys. 81, 1773 (2009).
+     L. Schweikhard,        R. Tschiersch, and R. N.              [53] K. Hebeler, S. K. Bogner, R. J. Furnstahl, A. Nogga, and
+     Wolf, AIP Conference Proceedings 1521, 53                         A. Schwenk, Phys. Rev. C 83, 031301(R) (2011).
+     (2013),             https://pubs.aip.org/aip/acp/article-    [54] J. Simonis, S. R. Stroberg, K. Hebeler, J. D. Holt, and
+     pdf/1521/1/53/11508094/53 1 online.pdf.                           A. Schwenk, Phys. Rev. C 96, 014303 (2017).
+[39] F. Maier, F. Buchinger, L. Croquette, P. Fischer,            [55] S. R. Stroberg, J. D. Holt, A. Schwenk, and J. Simonis,
+     H. Heylen, F. Hummer, C. Kanitz, A. Kwiatkowski,                  Phys. Rev. Lett. 126, 022501 (2021).
+     V. Lagaki,       S. Lechner,       E. Leistenschneider,      [56] T. D. Morris, J. Simonis, S. R. Stroberg, C. Stumpf,
+     G. Neyens, P. Plattner, A. Roitman, M. Rosen-                     G. Hagen, J. D. Holt, et al., Phys. Rev. Lett. 120, 152503
+     busch, L. Schweikhard, S. Sels, M. Vilen, F. Wienholtz,           (2018).
+     and S. Malbrunot-Ettenauer, Nuclear Instruments and          [57] V. Manea, J. Karthein, D. Atanasov, M. Bender,
+     Methods in Physics Research Section A: Accelerators,              K. Blaum, T. E. Cocolios, S. Eliseev, A. Herlert,
+     Spectrometers, Detectors and Associated Equipment                 J. D. Holt, W. J. Huang, Y. A. Litvinov, D. Lunney,
+     1056, 168545 (2023).                                              J. Menéndez, M. Mougeot, D. Neidherr, L. Schweikhard,
+[40] H. Stewart, D. Grinfeld, J. Petzoldt, B. Hage-                    A. Schwenk, J. Simonis, A. Welker, F. Wienholtz, and
+     dorn, M. Skoblin, A. Makarov, and C. Hock,                        K. Zuber, Phys. Rev. Lett. 124, 092502 (2020).
+     Journal of Mass Spectrometry 59, e5006 (2024),               [58] X. Xu et al., Phys. Rev. C 99, 064303 (2019).
+     https://analyticalsciencejournals.onlinelibrary.wiley.com/doi/pdf/10.1002/jms.5006.
+                                                                  [59] E. Leistenschneider et al. (TITAN), Phys. Rev. Lett. 126,
+[41] B. Kozlov, G. Galeev, M. Gavrik, Y. Hasin, S. Kir-                042501 (2021).
+     illov, A. Monakhov, A. Trufanov, M. Yavor, and A. Ver-       [60] S. R. Stroberg, https://github.com/ragnarstroberg/
+     entchikov, Space charge effects in multireflecting time-of        imsrg.
+     of-flight mass spectrometer (2006).                          [61] T. D. Morris, N. M. Parzuchowski, and S. K. Bogner,
+[42] T. Dickel, W. Plaß, A. Becker, U. Czok, H. Geissel,               Phys. Rev. C 92, 034331 (2015).
+     E. Haettner, C. Jesch, W. Kinsel, M. Petrick, C. Schei-      [62] S. R. Stroberg, A. Calci, H. Hergert, J. D. Holt, S. K.
+     denberger, A. Simon, and M. Yavor, Nuclear Instruments            Bogner, R. Roth, and A. Schwenk, Phys. Rev. Lett. 118,
+     and Methods in Physics Research Section A: Acceler-               032502 (2017).
+     ators, Spectrometers, Detectors and Associated Equip-        [63] T. Miyagi, S. R. Stroberg, J. D. Holt, and N. Shimizu,
+     ment 777, 172 (2015).                                             Phys. Rev. C 102, 034320 (2020).
+                                                                                                                             9
+
+[64] B. C. He and S. R. Stroberg, Phys. Rev. C 110, 044317      [66] S. M. Lenzi, F. Nowacki, A. Poves, and K. Sieja, Phys.
+     (2024).                                                         Rev. C 82, 054301 (2010).
+[65] L. Coraggio, A. Covello, A. Gargano, and N. Itaco, Phys.   [67] J. M. Yao, B. Bally, J. Engel, R. Wirth, T. R. Rodrı́guez,
+     Rev. C 89, 024319 (2014).                                       and H. Hergert, Phys. Rev. Lett. 124, 232501 (2020).
+

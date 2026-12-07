@@ -1,0 +1,2397 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/Bs5jAVFetuO1oAgmsLLLPcnOf6s</id>
+  <title>arXiv Query: search_query=abs:"collinear laser spectroscopy" AND cat:nucl-ex AND submittedDate:"202101010000 TO 202612312359"&amp;id_list=&amp;start=0&amp;max_results=200</title>
+  <updated>2026-12-07T04:04:54Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=abs:%22collinear+laser+spectroscopy%22+AND+(cat:nucl-ex+AND+submittedDate:%22202101010000+TO+202612312359%22)&amp;start=0&amp;max_results=200&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>200</opensearch:itemsPerPage>
+  <opensearch:totalResults>30</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2608.17052v2</id>
+    <title>Accurate Charge Radius Measurement of $^{14}$C Confronts Ab Initio Theory</title>
+    <updated>2026-09-11T07:32:13Z</updated>
+    <link href="https://arxiv.org/abs/2608.17052v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.17052v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Located at the neutron shell closure $N = 8$, the long-lived radioactive isotope $^{14}$C plays a critical role in geochronology and nuclear structure studies. Despite its widespread use, the nuclear charge radius of $^{14}$C has remained less precisely known compared to its stable counterpart $^{12}$C. Here, we report a high-precision determination of the $^{14}$C charge radius using collinear laser spectroscopy at the COALA setup at TU Darmstadt, improving upon the precision of previous muonic measurements by a factor $5$ and revealing a $1.9σ$ discrepancy of combined uncertainty, indicating a likely underestimated uncertainty in the muonic determination. This measurement challenges state-of-the-art ab initio nuclear theory calculations, including auxiliary field diffusion Monte Carlo, the valence-space in-medium similarity renormalization group, and the no-core shell model, augmented by neural-network techniques. With $^{12}$C and $^{14}$C now forming one of the most precisely characterized even-even isotope pairs, these results also enable improved QED tests.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-17T18:57:01Z</published>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Phys. Rev. Lett. (2026)</arxiv:journal_ref>
+    <author>
+      <name>Kristian König</name>
+    </author>
+    <author>
+      <name>Patrick Müller</name>
+    </author>
+    <author>
+      <name>Tobias Gesser</name>
+    </author>
+    <author>
+      <name>Emily Burbach</name>
+    </author>
+    <author>
+      <name>Stefano Gandolfi</name>
+    </author>
+    <author>
+      <name>Matthias Heinz</name>
+    </author>
+    <author>
+      <name>Phillip Imgram</name>
+    </author>
+    <author>
+      <name>Alessandro Lovato</name>
+    </author>
+    <author>
+      <name>Pieter Maris</name>
+    </author>
+    <author>
+      <name>Takayuki Miyagi</name>
+    </author>
+    <author>
+      <name>Wilfried Nörtershäuser</name>
+    </author>
+    <author>
+      <name>Robert Roth</name>
+    </author>
+    <author>
+      <name>Julien Spahn</name>
+    </author>
+    <author>
+      <name>Achim Schwenk</name>
+    </author>
+    <arxiv:doi>10.1103/f5s7-1t7w</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/f5s7-1t7w" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2605.26922v1</id>
+    <title>Experimental and theoretical studies of hyperfine structures in $^{21}$Na</title>
+    <updated>2026-05-26T12:19:29Z</updated>
+    <link href="https://arxiv.org/abs/2605.26922v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2605.26922v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We measured the hyperfine structure constants, $A(3s^2S_{1/2})$ and $A(3p^2P_{1/2})$, of the neutron-deficient isotope $^{21}\text{Na}$ using CLaSsy, a setup dedicated to collinear laser spectroscopy at RAON. The hyperfine structure constants of $^{21}\text{Na}$ were measured to be $103.6(10)_{\mathrm{stat}}(9)_{\mathrm{syst}}$ MHz for $A(3p^2P_{1/2})$ and $954.9(11)_{\mathrm{stat}}(25)_{\mathrm{syst}}$ MHz for $A(3s^2S_{1/2})$. A systematic comparison with the state-of-the-art ab-initio relativistic coupled cluster calculations shows the role of higher-order correlation effects such as triple excitations in $^{21}$Na. Furthermore, the measurement demonstrates a capability of the CLaSsy setup to conduct collinear laser spectroscopy experiments with a radioactive beam.</summary>
+    <category term="physics.atom-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-05-26T12:19:29Z</published>
+    <arxiv:primary_category term="physics.atom-ph"/>
+    <author>
+      <name>Junho Won</name>
+    </author>
+    <author>
+      <name>Jeongsu Ha</name>
+    </author>
+    <author>
+      <name>Deuk Soon Ahn</name>
+    </author>
+    <author>
+      <name>Sunghoon Ahn</name>
+    </author>
+    <author>
+      <name>Vivek Chavan</name>
+    </author>
+    <author>
+      <name>Anastasiia Chekhovska</name>
+    </author>
+    <author>
+      <name>Gyoungmo Gu</name>
+    </author>
+    <author>
+      <name>Kevin Insik Hahn</name>
+    </author>
+    <author>
+      <name>Seongjin Heo</name>
+    </author>
+    <author>
+      <name>Jangyong Huh</name>
+    </author>
+    <author>
+      <name>Dahee Kim</name>
+    </author>
+    <author>
+      <name>Do Gyun Kim</name>
+    </author>
+    <author>
+      <name>Dong Geon Kim</name>
+    </author>
+    <author>
+      <name>Jung Bog Kim</name>
+    </author>
+    <author>
+      <name>Sunji Kim</name>
+    </author>
+    <author>
+      <name>Yeong Seok Kim</name>
+    </author>
+    <author>
+      <name>Yung Hee Kim</name>
+    </author>
+    <author>
+      <name>Zeren Korkulu</name>
+    </author>
+    <author>
+      <name>Donghyeon Kwak</name>
+    </author>
+    <author>
+      <name>Jens Lassen</name>
+    </author>
+    <author>
+      <name>Jin Ho Lee</name>
+    </author>
+    <author>
+      <name>Jung Woo Lee</name>
+    </author>
+    <author>
+      <name>Chaeyeong Lim</name>
+    </author>
+    <author>
+      <name>Joochun Park</name>
+    </author>
+    <author>
+      <name>Ben Ohayon</name>
+    </author>
+    <author>
+      <name>Sung Jong Park</name>
+    </author>
+    <author>
+      <name>Xesus Pereira-Lopez</name>
+    </author>
+    <author>
+      <name>Peter Plattner</name>
+    </author>
+    <author>
+      <name>Sung Jae Pyeun</name>
+    </author>
+    <author>
+      <name>Liss V. Rodríguez</name>
+    </author>
+    <author>
+      <name>B. K. Sahoo</name>
+    </author>
+    <author>
+      <name>Taeksu Shin</name>
+    </author>
+    <author>
+      <name>Changwook Son</name>
+    </author>
+    <author>
+      <name>Yonghyun Son</name>
+    </author>
+    <author>
+      <name>Jaehyeon Song</name>
+    </author>
+    <author>
+      <name>Laszlo Stuhl</name>
+    </author>
+    <author>
+      <name>Kyoungho Tshoo</name>
+    </author>
+    <author>
+      <name>Hiroshi Watanabe</name>
+    </author>
+    <author>
+      <name>Yeong Heum Yeon</name>
+    </author>
+    <author>
+      <name>Hee Jung Yim</name>
+    </author>
+    <author>
+      <name>Hoon Yu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.15533v1</id>
+    <title>Towards Collinear Laser Spectroscopy of Radioactive Molecules Utilizing In-trap Produced Molecular Ion Beam</title>
+    <updated>2026-03-16T16:57:49Z</updated>
+    <link href="https://arxiv.org/abs/2603.15533v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.15533v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Molecules containing short-lived isotopes, namely radioactive molecules, are among the most promising candidates for probing new physics beyond the Standard Model, although their production and spectroscopic measurements remain technically challenging. Here, we demonstrate an integrated methodology that combines formation of molecular ion beams in a radiofrequency quadrupole cooler-buncher with collinear laser spectroscopy. As a proof-of-principle experiment, we successfully produce molecular ions such as $\rm BaF^+$ and $\rm YbF^+$ via in-trap ion-molecule reactions and perform high-resolution laser spectroscopy of the target molecule $\rm ^{138}BaF$. Vibrational and rotational structures of $\rm ^{138}BaF$ across different electronic states are obtained using resonance-enhanced multiphoton ionization schemes, confirming the feasibility of the proposed methodology. This work establishes a practical route for future formation and spectroscopic studies of short-lived radioactive molecules, such as those containing $\rm ^{225}Ra$, at radioactive ion beam facilities.</summary>
+    <category term="physics.atom-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-16T16:57:49Z</published>
+    <arxiv:primary_category term="physics.atom-ph"/>
+    <arxiv:journal_ref>Phys. Rev. Research 8, 033285 (2026)</arxiv:journal_ref>
+    <author>
+      <name>W. C. Mei</name>
+    </author>
+    <author>
+      <name>S. J. Chen</name>
+    </author>
+    <author>
+      <name>X. F. Yang</name>
+    </author>
+    <author>
+      <name>J. H. Lv</name>
+    </author>
+    <author>
+      <name>D. Y. Chen</name>
+    </author>
+    <author>
+      <name>H. R. Hu</name>
+    </author>
+    <author>
+      <name>Y. F. Guo</name>
+    </author>
+    <author>
+      <name>Z. Yan</name>
+    </author>
+    <author>
+      <name>Y. P. Jing</name>
+    </author>
+    <author>
+      <name>C. Zhang</name>
+    </author>
+    <author>
+      <name>Y. P. Lin</name>
+    </author>
+    <author>
+      <name>T. X. Gao</name>
+    </author>
+    <author>
+      <name>X. Shen</name>
+    </author>
+    <author>
+      <name>S. W. Bai</name>
+    </author>
+    <author>
+      <name>R. F. Garcia Ruiz</name>
+    </author>
+    <author>
+      <name>J. Yang</name>
+    </author>
+    <author>
+      <name>Y. L. Ye</name>
+    </author>
+    <arxiv:doi>10.1103/68s7-71qt</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/68s7-71qt" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2508.20197v1</id>
+    <title>Spectral line-shape in collinear laser spectroscopy after atomic charge exchange</title>
+    <updated>2025-08-27T18:20:16Z</updated>
+    <link href="https://arxiv.org/abs/2508.20197v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2508.20197v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Collinear laser spectroscopy experiments on fast, neutral beams have been extensively used for studies on short-lived radioactive nuclei, taking advantage of its high sensitivity. The resulting resonance line-shape is known to show significant distortion, due to the energy exchange during the charge-exchange neutralization process, which can cause large systematic uncertainty in the determined centroid. A model for the line shape was constructed and simulated to be compared to measured Al, Si, and Ni hyperfine spectra. It is shown that the distortion is caused mainly by the transfer of electron into many different energy levels in the projectile atom and subsequent decays, rather than secondary inelastic collisions, which were often assumed in the line shape analysis before. The model can also be applied to other projectile-alkali pairs, providing a reliable line-shape with less fitting parameters than conventional phenomenological models.</summary>
+    <category term="physics.atom-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-08-27T18:20:16Z</published>
+    <arxiv:comment>34 pages, 10 figures</arxiv:comment>
+    <arxiv:primary_category term="physics.atom-ph"/>
+    <arxiv:journal_ref>Spectrochimica Acta Part B 233, 107280 (2025)</arxiv:journal_ref>
+    <author>
+      <name>Adam Dockery</name>
+    </author>
+    <author>
+      <name>Kei Minamisono</name>
+    </author>
+    <author>
+      <name>Alejandro Ortiz Cortes</name>
+    </author>
+    <author>
+      <name>Brooke Rickey</name>
+    </author>
+    <arxiv:doi>10.1016/j.sab.2025.107280</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.sab.2025.107280" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2506.18552v1</id>
+    <title>A new beamline for Resonant Excitation of Beams with Electromagnetic fields and Lasers (REBEL) and Stopping and Trapping of Radioactive Isotopes for Precision Experiments (STRIPE)</title>
+    <updated>2025-06-23T11:59:49Z</updated>
+    <link href="https://arxiv.org/abs/2506.18552v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.18552v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present two newly constructed experimental setups - REBEL (Resonant Excitation of Beams with Electromagnetic fields and Lasers) and STRIPE (Stopping and Trapping of Radioactive Isotopes for Precision Experiments) - integrated into a single offline beamline at KU Leuven. REBEL is designed for collinear laser spectroscopy of ion bunches following isobaric separation with a multireflection time-of-flight mass spectrometer, enabling high-sensitivity measurements of mass-selected fast-ion beams. In contrast, STRIPE focuses on the deceleration, trapping, and laser cooling of ions in a segmented linear Paul trap, optimized for long interrogation times and precision spectroscopy. The shared infrastructure features stable high-voltage operation ($&lt;10$ ppm), modular vacuum sections, and a fast-beam switchyard to route ions to either experiment. Initial results include a mass-resolving power of $R \approx 12900$ in REBEL and successful ion trapping and laser cooling of ions with a kinetic energy of 10 keV in STRIPE, with improved performance achieved using a frequency-modulated cooling laser. This dual-system platform enables the development and benchmarking of advanced spectroscopy and trapping techniques and is compatible with future operation at radioactive ion beam facilities.</summary>
+    <category term="physics.ins-det" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.app-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.atom-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-06-23T11:59:49Z</published>
+    <arxiv:primary_category term="physics.ins-det"/>
+    <author>
+      <name>Phillip Imgram</name>
+    </author>
+    <author>
+      <name>Dinko Atanasov</name>
+    </author>
+    <author>
+      <name>Michail Athanasakis-Kaklamanakis</name>
+    </author>
+    <author>
+      <name>Paul Van den Bergh</name>
+    </author>
+    <author>
+      <name>Tobias Christen</name>
+    </author>
+    <author>
+      <name>Ruben de Groote</name>
+    </author>
+    <author>
+      <name>Ágota Koszorús</name>
+    </author>
+    <author>
+      <name>Gerda Neyens</name>
+    </author>
+    <author>
+      <name>Stefanos Pelonis</name>
+    </author>
+    <arxiv:doi>10.1063/5.0287178</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1063/5.0287178" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2504.17060v2</id>
+    <title>Charge Radii Measurements of Exotic Tin Isotopes in the Proximity of $N=50$ and $N=82$</title>
+    <updated>2025-11-27T13:41:56Z</updated>
+    <link href="https://arxiv.org/abs/2504.17060v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2504.17060v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We report nuclear charge radii for the isotopes $^{104-134}$Sn, measured using two different collinear laser spectroscopy techniques at ISOLDE-CERN. These measurements clarify the arch-like trend in charge radii along the isotopic chain and reveal an odd-even staggering that is more pronounced near the $N=50$ and $N=82$ shell closures. The observed local trends are well described by both nuclear density functional theory and valence space in-medium similarity renormalization group calculations. Both theories predict appreciable contributions from beyond-mean-field correlations to the charge radii of the neutron-deficient tin isotopes. The models, however, fall short of reproducing the magnitude of the known $B(E2)$ transition probabilities, highlighting the remaining challenges in achieving a unified description of both ground-state properties and collective phenomena.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-04-23T19:11:05Z</published>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>F. P. Gustafsson</name>
+    </author>
+    <author>
+      <name>L. V. Rodríguez</name>
+    </author>
+    <author>
+      <name>R. F. Garcia Ruiz</name>
+    </author>
+    <author>
+      <name>T. Miyagi</name>
+    </author>
+    <author>
+      <name>S. W. Bai</name>
+    </author>
+    <author>
+      <name>D. L. Balabanski</name>
+    </author>
+    <author>
+      <name>C. L. Binnersley</name>
+    </author>
+    <author>
+      <name>M. L. Bissell</name>
+    </author>
+    <author>
+      <name>K. Blaum</name>
+    </author>
+    <author>
+      <name>B. Cheal</name>
+    </author>
+    <author>
+      <name>T. E. Cocolios</name>
+    </author>
+    <author>
+      <name>G. J. Farooq-Smith</name>
+    </author>
+    <author>
+      <name>K. T. Flanagan</name>
+    </author>
+    <author>
+      <name>S. Franchoo</name>
+    </author>
+    <author>
+      <name>A. Galindo-Uribarri</name>
+    </author>
+    <author>
+      <name>G. Georgiev</name>
+    </author>
+    <author>
+      <name>W. Gins</name>
+    </author>
+    <author>
+      <name>C. Gorges</name>
+    </author>
+    <author>
+      <name>R. P. de Groote</name>
+    </author>
+    <author>
+      <name>H. Heylen</name>
+    </author>
+    <author>
+      <name>J. D. Holt</name>
+    </author>
+    <author>
+      <name>A. Kanellakopoulos</name>
+    </author>
+    <author>
+      <name>J. Karthein</name>
+    </author>
+    <author>
+      <name>S. Kaufmann</name>
+    </author>
+    <author>
+      <name>Á. Koszorús</name>
+    </author>
+    <author>
+      <name>K. König</name>
+    </author>
+    <author>
+      <name>V. Lagaki</name>
+    </author>
+    <author>
+      <name>S. Lechner</name>
+    </author>
+    <author>
+      <name>B. Maass</name>
+    </author>
+    <author>
+      <name>S. Malbrunot-Ettenauer</name>
+    </author>
+    <author>
+      <name>W. Nazarewicz</name>
+    </author>
+    <author>
+      <name>R. Neugart</name>
+    </author>
+    <author>
+      <name>G. Neyens</name>
+    </author>
+    <author>
+      <name>W. Nörtershäuser</name>
+    </author>
+    <author>
+      <name>T. Otsuka</name>
+    </author>
+    <author>
+      <name>P. -G. Reinhard</name>
+    </author>
+    <author>
+      <name>N. Rondelez</name>
+    </author>
+    <author>
+      <name>E. Romero-Romero</name>
+    </author>
+    <author>
+      <name>C. M. Ricketts</name>
+    </author>
+    <author>
+      <name>S. Sailer</name>
+    </author>
+    <author>
+      <name>R. Sánchez</name>
+    </author>
+    <author>
+      <name>S. Schmidt</name>
+    </author>
+    <author>
+      <name>A. Schwenk</name>
+    </author>
+    <author>
+      <name>S. R. Stroberg</name>
+    </author>
+    <author>
+      <name>N. Shimizu</name>
+    </author>
+    <author>
+      <name>Y. Tsunoda</name>
+    </author>
+    <author>
+      <name>A. R. Vernon</name>
+    </author>
+    <author>
+      <name>L. Wehner</name>
+    </author>
+    <author>
+      <name>S. G. Wilkins</name>
+    </author>
+    <author>
+      <name>C. Wraith</name>
+    </author>
+    <author>
+      <name>L. Xie</name>
+    </author>
+    <author>
+      <name>Z. Y. Xu</name>
+    </author>
+    <author>
+      <name>X. F. Yang</name>
+    </author>
+    <author>
+      <name>D. T. Yordanov</name>
+    </author>
+    <arxiv:doi>10.1103/wbdx-k3cd</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/wbdx-k3cd" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2504.12001v1</id>
+    <title>Charge radii of neutron-rich scandium isotopes and the seniority symmetry in the $0f_{7/2}$ shell</title>
+    <updated>2025-04-16T11:53:55Z</updated>
+    <link href="https://arxiv.org/abs/2504.12001v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2504.12001v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Nuclear charge radii of neutron-rich $^{47-49}$Sc isotopes were measured using collinear laser spectroscopy at CERN-ISOLDE. The new data reveal that the charge radii of scandium isotopes exhibit a distinct trend between $N=20$ and $N=28$, with $^{41}$Sc and $^{49}$Sc isotopes having similar values, mirroring the closeness of the charge radii of $^{40}$Ca and $^{48}$Ca. Theoretical models that successfully interpret the radii of calcium isotopes could not account for the observed behavior in scandium radii, in particular the reduced odd-even staggering. Remarkably, the inclusion of the new $^{49}$Sc radius data has unveiled a similar trend in the charge radii of $N=28$ isotones and $Z=20$ isotopes when adding the neutrons atop the $^{40}$Ca core and the protons atop the $^{48}$Ca core, respectively. We demonstrate that this trend is consistent with the prediction of the seniority model.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-04-16T11:53:55Z</published>
+    <arxiv:comment>Version accepted for publication in Phys. Rev. Lett</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>S. W. Bai</name>
+    </author>
+    <author>
+      <name>X. F. Yang</name>
+    </author>
+    <author>
+      <name>Á. Koszorús</name>
+    </author>
+    <author>
+      <name>J. C. Berengut</name>
+    </author>
+    <author>
+      <name>J. Billowes</name>
+    </author>
+    <author>
+      <name>M. L. Bissell</name>
+    </author>
+    <author>
+      <name>K. Blaum</name>
+    </author>
+    <author>
+      <name>A. Borschevsky</name>
+    </author>
+    <author>
+      <name>P. Campbell</name>
+    </author>
+    <author>
+      <name>B. Cheal</name>
+    </author>
+    <author>
+      <name>C. S. Devlin</name>
+    </author>
+    <author>
+      <name>K. T. Flanagan</name>
+    </author>
+    <author>
+      <name>R. F. Garcia Ruiz</name>
+    </author>
+    <author>
+      <name>H. Heylen</name>
+    </author>
+    <author>
+      <name>J. D. Holt</name>
+    </author>
+    <author>
+      <name>B. S. Hu</name>
+    </author>
+    <author>
+      <name>A. Kanellakopoulos</name>
+    </author>
+    <author>
+      <name>J. Krämer</name>
+    </author>
+    <author>
+      <name>V. Lagaki</name>
+    </author>
+    <author>
+      <name>B. Maaß</name>
+    </author>
+    <author>
+      <name>S. Malbrunot-Ettenauer</name>
+    </author>
+    <author>
+      <name>T. Miyagi</name>
+    </author>
+    <author>
+      <name>K. König</name>
+    </author>
+    <author>
+      <name>M. Kortelainen</name>
+    </author>
+    <author>
+      <name>W. Nazarewicz</name>
+    </author>
+    <author>
+      <name>R. Neugart</name>
+    </author>
+    <author>
+      <name>G. Neyens</name>
+    </author>
+    <author>
+      <name>W. Nörtershäuser</name>
+    </author>
+    <author>
+      <name>P. -G. Reinhard</name>
+    </author>
+    <author>
+      <name>M. L. Reitsma</name>
+    </author>
+    <author>
+      <name>L. V. Rodríguez</name>
+    </author>
+    <author>
+      <name>F. Sommer</name>
+    </author>
+    <author>
+      <name>Z. Y. Xu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2503.20637v2</id>
+    <title>Development and Characterization of a High-Resolution and High-Sensitivity Collinear Resonance Ionization Spectroscopy Setup</title>
+    <updated>2025-05-21T14:06:36Z</updated>
+    <link href="https://arxiv.org/abs/2503.20637v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2503.20637v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>With the recent implementation of a radio-frequency quadrupole (RFQ) cooler-buncher and a multi-step laser resonance ionization technique, our previously developed collinear laser spectroscopy setup has been successfully upgraded into a fully functional collinear resonance ionization spectroscopy system. The new system was fully characterized using a bunched ion beam at 30~keV, during which hyperfine structure spectra of $^{85,87}$Rb isotopes were measured. An overall efficiency exceeding 1:200 (one resonant ion detected for every 200 ions after the RFQ cooler-buncher) was achieved while maintaining a spectral resolution of 100 MHz. Under these conditions, the extracted hyperfine structure parameters and isotope shift for $^{85,87}$Rb show excellent agreement with the literature values. These results demonstrate the system's capability to perform high-resolution and high-sensitivity laser spectroscopy of neutron-rich Rb isotopes, which are expected to be produced at the Beijing Radioactive Ion-beam Facility at a rate of approximately 100 particles per second.</summary>
+    <category term="physics.ins-det" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.acc-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-03-26T15:32:37Z</published>
+    <arxiv:primary_category term="physics.ins-det"/>
+    <author>
+      <name>H. R. Hu</name>
+    </author>
+    <author>
+      <name>Y. F. Guo</name>
+    </author>
+    <author>
+      <name>X. F. Yang</name>
+    </author>
+    <author>
+      <name>Z. Yan</name>
+    </author>
+    <author>
+      <name>W. C. Mei</name>
+    </author>
+    <author>
+      <name>S. J. Chen</name>
+    </author>
+    <author>
+      <name>Y. S. Liu</name>
+    </author>
+    <author>
+      <name>P. Zhang</name>
+    </author>
+    <author>
+      <name>S. W. Bai</name>
+    </author>
+    <author>
+      <name>D. Y. Chen</name>
+    </author>
+    <author>
+      <name>Y. C. Liu</name>
+    </author>
+    <author>
+      <name>S. J. Wang</name>
+    </author>
+    <author>
+      <name>Q. T. Li</name>
+    </author>
+    <author>
+      <name>Y. L. Ye</name>
+    </author>
+    <author>
+      <name>C. Y. He</name>
+    </author>
+    <author>
+      <name>J. Yang</name>
+    </author>
+    <author>
+      <name>Z. Y. Liu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2503.13732v1</id>
+    <title>Collinear laser spectroscopy on neutron-rich actinium isotopes</title>
+    <updated>2025-03-17T21:39:38Z</updated>
+    <link href="https://arxiv.org/abs/2503.13732v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2503.13732v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>High-resolution collinear laser spectroscopy of neutron-rich actinium has been performed at TRIUMF's isotope separator and accelerator facility ISAC. By probing the $7s^2~^1S_0$ $\rightarrow$ $6d7p~^1P_1$ ionic transition, the hyperfine structures and optical isotope shifts in $^{225, 226, 228, 229}\!$Ac$^+$ have been measured. This allows precise determinations of the changes in mean-square charge radii, magnetic dipole moments, and electric quadrupole moments of these actinium isotopes. The improved precision of charge radii and magnetic moments clears the ambiguity in the odd-even staggering from previous studies. The electric quadrupole moments of $^{225, 226, 228, 229}\!$Ac are determined for the first time.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.atom-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-03-17T21:39:38Z</published>
+    <arxiv:comment>34 pages, 10 figures and 3 tables</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>Ruohong Li</name>
+    </author>
+    <author>
+      <name>Andrea Teigelhöfer</name>
+    </author>
+    <author>
+      <name>Jiguang Li</name>
+    </author>
+    <author>
+      <name>Jacek Bieroń</name>
+    </author>
+    <author>
+      <name>András Gácsbaranyi</name>
+    </author>
+    <author>
+      <name>Jake Johnson</name>
+    </author>
+    <author>
+      <name>Per Jönsson</name>
+    </author>
+    <author>
+      <name>Victoria Karner</name>
+    </author>
+    <author>
+      <name>Mingxuan Ma</name>
+    </author>
+    <author>
+      <name>Martin Radulov</name>
+    </author>
+    <author>
+      <name>Mathias Roman</name>
+    </author>
+    <author>
+      <name>Monika Stachura</name>
+    </author>
+    <author>
+      <name>Jens Lassen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2503.07841v2</id>
+    <title>Fingerprints of triaxiality in the charge radii of neutron-rich Ruthenium</title>
+    <updated>2025-11-18T16:49:10Z</updated>
+    <link href="https://arxiv.org/abs/2503.07841v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2503.07841v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present the first measurements with a new collinear laser spectroscopy setup at the Argonne Tandem Linac Accelerator System utilizing its unique capability to deliver neutron-rich refractory metal isotopes produced by the spontaneous fission of 252Cf. We measured isotope shifts from optical spectra for nine radioactive ruthenium isotopes 106-114Ru, reaching deep into the mid-shell region. The extracted charge radii are in excellent agreement with predictions from the Brussels-Skyrme-on-a-Grid models that account for the triaxial deformation of nuclear ground states in this region. We show that triaxial deformation impacts charge radii in models that feature shell effects, in contrast to what could be concluded from a liquid drop analysis. This indicates that this exotic type of deformation should not be neglected in regions where it is known to occur, even if its presence cannot be unambiguously inferred through laser spectroscopy.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-03-10T20:38:52Z</published>
+    <arxiv:comment>12 Pages, 8 Figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Phys. Rev. Lett. 135, 202501 (2025)</arxiv:journal_ref>
+    <author>
+      <name>Bernhard Maass</name>
+    </author>
+    <author>
+      <name>Wouter Ryssens</name>
+    </author>
+    <author>
+      <name>Michael Bender</name>
+    </author>
+    <author>
+      <name>Daniel P. Burdette</name>
+    </author>
+    <author>
+      <name>Jason Clark</name>
+    </author>
+    <author>
+      <name>Adam Dockery</name>
+    </author>
+    <author>
+      <name>Guilherme Grams</name>
+    </author>
+    <author>
+      <name>Max Horst</name>
+    </author>
+    <author>
+      <name>Phillip Imgram</name>
+    </author>
+    <author>
+      <name>Kristian König</name>
+    </author>
+    <author>
+      <name>Kei Minamisono</name>
+    </author>
+    <author>
+      <name>Patrick Müller</name>
+    </author>
+    <author>
+      <name>Peter Müller</name>
+    </author>
+    <author>
+      <name>Wilfried Nörtershäuser</name>
+    </author>
+    <author>
+      <name>Skyy V. Pineda</name>
+    </author>
+    <author>
+      <name>Simon Rausch</name>
+    </author>
+    <author>
+      <name>Laura Renth</name>
+    </author>
+    <author>
+      <name>Brooke Rickey</name>
+    </author>
+    <author>
+      <name>Daniel Santiago-Gonzalez</name>
+    </author>
+    <author>
+      <name>Guy Savard</name>
+    </author>
+    <author>
+      <name>Felix Sommer</name>
+    </author>
+    <author>
+      <name>Adrian A. Valverde</name>
+    </author>
+    <arxiv:doi>10.1103/81h5-wjkd</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/81h5-wjkd" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2502.10740v3</id>
+    <title>Commissioning of a radiofrequency quadrupole cooler-buncher for collinear laser spectroscopy</title>
+    <updated>2025-07-24T14:23:01Z</updated>
+    <link href="https://arxiv.org/abs/2502.10740v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2502.10740v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A RadioFrequency Quadrupole (RFQ) cooler-buncher system has been developed and implemented in a collinear laser spectroscopy setup. This system is dedicated to convert a continuous ion beam into short bunches, while enhancing beam quality and reducing energy spread. The functionality of the RFQ cooler-buncher has been verified through offline tests with stable rubidium and indium beam, delivered from a surface ion source and a laser ablation ion source, respectively. With a transmission efficiency exceeding 60\%, bunched ion beams with a full width at half maximum of approximately 2~$μ$s in the time-of-flight spectrum have been successfully achieved. The implementation of the RFQ cooler-buncher system also significantly improves the overall transmission efficiency of the collinear laser spectroscopy setup.</summary>
+    <category term="physics.ins-det" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.acc-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-02-15T09:45:32Z</published>
+    <arxiv:primary_category term="physics.ins-det"/>
+    <author>
+      <name>Yin-Shen Liu</name>
+    </author>
+    <author>
+      <name>Han-Rui Hu</name>
+    </author>
+    <author>
+      <name>Xiao-Fei Yang</name>
+    </author>
+    <author>
+      <name>Wen-Cong Mei</name>
+    </author>
+    <author>
+      <name>Yang-Fan Guo</name>
+    </author>
+    <author>
+      <name>Zhou Yan</name>
+    </author>
+    <author>
+      <name>Shao-Jie Chen</name>
+    </author>
+    <author>
+      <name>Shi-wei Bai</name>
+    </author>
+    <author>
+      <name>Shu-Jing Wang</name>
+    </author>
+    <author>
+      <name>Yong-Chao Liu</name>
+    </author>
+    <author>
+      <name>Peng Zhang</name>
+    </author>
+    <author>
+      <name>Dong-Yang Chen</name>
+    </author>
+    <author>
+      <name>Yan-Lin Ye</name>
+    </author>
+    <author>
+      <name>Qi-Te Li</name>
+    </author>
+    <author>
+      <name>Jie Yang</name>
+    </author>
+    <author>
+      <name>Stephan Malbrunot-Ettenauer</name>
+    </author>
+    <author>
+      <name>Simon Lechner</name>
+    </author>
+    <author>
+      <name>Carina Kanitz</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2410.15807v2</id>
+    <title>Binding energies, charge radii, spins and moments: odd-odd Ag isotopes and discovery of a new isomer</title>
+    <updated>2024-12-05T10:37:16Z</updated>
+    <link href="https://arxiv.org/abs/2410.15807v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2410.15807v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We report on the masses and hyperfine structure of ground and isomeric states in $^{114,116,118,120}$Ag isotopes, measured with the phase-imaging ion-cyclotron-resonance technique (PI-ICR) with the JYFLTRAP mass spectrometer and the collinear laser spectroscopy beamline at the Ion Guide Isotope Separator On-Line (IGISOL) facility, Jyväskylä, Finland. We measured the masses and excitation energies, electromagnetic moments, and charge radii, and firmly established the nuclear spins of the long-lived states. A new isomer was discovered in $^{118}$Ag and the half-lives of $^{118}$Ag long-lived states were reevaluated. We unambiguously pinned down the level ordering of all long-lived states, placing the inversion of the $I = 0^-$ and $I = 4^+$ states at $A = 118$ $(N = 71)$. Lastly, we compared the electromagnetic moments of each state to empirical single-particle moments to identify the dominant configuration where possible.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.atom-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-10-21T09:23:43Z</published>
+    <arxiv:comment>11 pages paper (excl. references) + 3 pages of supplementary material</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Phys. Rev. C 111, 014329 (2025)</arxiv:journal_ref>
+    <author>
+      <name>B. van den Borne</name>
+    </author>
+    <author>
+      <name>M. Stryjczyk</name>
+    </author>
+    <author>
+      <name>R. P. de Groote</name>
+    </author>
+    <author>
+      <name>A. Kankainen</name>
+    </author>
+    <author>
+      <name>D. A. Nesterenko</name>
+    </author>
+    <author>
+      <name>L. Al Ayoubi</name>
+    </author>
+    <author>
+      <name>P. Ascher</name>
+    </author>
+    <author>
+      <name>O. Beliuskina</name>
+    </author>
+    <author>
+      <name>M. L. Bissell</name>
+    </author>
+    <author>
+      <name>J. Bonnard</name>
+    </author>
+    <author>
+      <name>P. Campbell</name>
+    </author>
+    <author>
+      <name>L. Canete</name>
+    </author>
+    <author>
+      <name>B. Cheal</name>
+    </author>
+    <author>
+      <name>C. Delafosse</name>
+    </author>
+    <author>
+      <name>A. de Roubin</name>
+    </author>
+    <author>
+      <name>C. S. Devlin</name>
+    </author>
+    <author>
+      <name>T. Eronen</name>
+    </author>
+    <author>
+      <name>R. F. Garcia Ruiz</name>
+    </author>
+    <author>
+      <name>S. Geldhof</name>
+    </author>
+    <author>
+      <name>M. Gerbaux</name>
+    </author>
+    <author>
+      <name>W. Gins</name>
+    </author>
+    <author>
+      <name>S. Grévy</name>
+    </author>
+    <author>
+      <name>M. Hukkanen</name>
+    </author>
+    <author>
+      <name>A. Husson</name>
+    </author>
+    <author>
+      <name>P. Imgram</name>
+    </author>
+    <author>
+      <name>Á. Koszorús</name>
+    </author>
+    <author>
+      <name>R. Mathieson</name>
+    </author>
+    <author>
+      <name>I. D. Moore</name>
+    </author>
+    <author>
+      <name>G. Neyens</name>
+    </author>
+    <author>
+      <name>I. Pohjalainen</name>
+    </author>
+    <author>
+      <name>M. Reponen</name>
+    </author>
+    <author>
+      <name>S. Rinta-Antila</name>
+    </author>
+    <author>
+      <name>M. Vilen</name>
+    </author>
+    <author>
+      <name>V. Virtanen</name>
+    </author>
+    <author>
+      <name>A. P. Weaver</name>
+    </author>
+    <author>
+      <name>A. Zadvornaya</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevC.111.014329</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevC.111.014329" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.13668v2</id>
+    <title>Electromagnetic moments of the odd-mass nickel isotopes $^{59-67}$Ni</title>
+    <updated>2024-05-30T12:12:51Z</updated>
+    <link href="https://arxiv.org/abs/2405.13668v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2405.13668v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The magnetic dipole and the spectroscopic quadrupole moments of the nuclear ground states in the odd-mass nickel isotopes $^{59-67}$Ni have been determined using collinear laser spectroscopy at the CERN-ISOLDE facility. They are compared to ab initio valence-space in-medium similarity renormalization group (VS-IMSRG) calculations including contributions of two-body currents as well as to shell-model calculations. The two-body-current contributions significantly improve the agreement with experimental data, reducing the mean-square deviation from the experimental moments by a factor of 3 to 5, depending on the employed interaction. For all interactions, the largest contributions are obtained for the $5/2^-$ ($7/2^-$) isotopes $^{65}$Ni ($^{55}$Ni), which is ascribed to the high angular momentum of the $f$ orbitals. Our results demonstrate that the inclusion of two-body-current contributions to the magnetic moment in an isotopic chain of complex nuclei can be handled by the VS-IMSRG and can outperform phenomenological shell-model calculations using effective $g$-factors in the nickel region.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-05-22T14:09:22Z</published>
+    <arxiv:comment>Published in Physics Letters B, 10 pages, 3 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Physics Letters B 854 (2024) 138737</arxiv:journal_ref>
+    <author>
+      <name>P. Müller</name>
+    </author>
+    <author>
+      <name>S. Kaufmann</name>
+    </author>
+    <author>
+      <name>T. Miyagi</name>
+    </author>
+    <author>
+      <name>J. Billowes</name>
+    </author>
+    <author>
+      <name>M. L. Bissell</name>
+    </author>
+    <author>
+      <name>K. Blaum</name>
+    </author>
+    <author>
+      <name>B. Cheal</name>
+    </author>
+    <author>
+      <name>R. F. Garcia Ruiz</name>
+    </author>
+    <author>
+      <name>W. Gins</name>
+    </author>
+    <author>
+      <name>C. Gorges</name>
+    </author>
+    <author>
+      <name>H. Heylen</name>
+    </author>
+    <author>
+      <name>A. Kanellakopoulos</name>
+    </author>
+    <author>
+      <name>S. Malbrunot-Ettenauer</name>
+    </author>
+    <author>
+      <name>R. Neugart</name>
+    </author>
+    <author>
+      <name>G. Neyens</name>
+    </author>
+    <author>
+      <name>W. Nörtershäuser</name>
+    </author>
+    <author>
+      <name>T. Ratajczyk</name>
+    </author>
+    <author>
+      <name>L. V. Rodríguez</name>
+    </author>
+    <author>
+      <name>R. Sánchez</name>
+    </author>
+    <author>
+      <name>S. Sailer</name>
+    </author>
+    <author>
+      <name>A. Schwenk</name>
+    </author>
+    <author>
+      <name>L. Wehner</name>
+    </author>
+    <author>
+      <name>C. Wraith</name>
+    </author>
+    <author>
+      <name>L. Xie</name>
+    </author>
+    <author>
+      <name>Z. Y. Xu</name>
+    </author>
+    <author>
+      <name>X. F. Yang</name>
+    </author>
+    <author>
+      <name>D. T. Yordanov</name>
+    </author>
+    <arxiv:doi>10.1016/j.physletb.2024.138737</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.physletb.2024.138737" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2405.05112v1</id>
+    <title>High Voltage Determination and Stabilization for Collinear Laser Spectroscopy Applications</title>
+    <updated>2024-05-08T15:09:00Z</updated>
+    <link href="https://arxiv.org/abs/2405.05112v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2405.05112v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Fast beam collinear laser spectroscopy is the established method to investigate nuclear ground state properties such as the spin, the electromagnetic moments, and the charge radius of exotic nuclei. These are extracted with high precision from atomic observables, i.e., the hyperfine splitting and its the isotope shift, which becomes possible due to a large reduction of the Doppler broadening by compressing the velocity width of the ion beam through electrostatic acceleration. With the advancement of the experimental methods and applied devices, e.g., to measure and stabilize the laser frequency, the acceleration potential became the dominant systematic uncertainty contribution. To overcome this, we present a custom-built high-voltage divider, which was developed and tested at the German metrology institute (PTB), and a feedback loop that enabled collinear laser spectroscopy to be performed at a 100-kHz level. Furthermore, we describe the impact of field penetration into the laser-ion-interaction region. This strongly affects the determined isotope shifts and hyperfine splittings, if Doppler tuning is applied, i.e., the ion beam energy is altered instead of scanning the laser frequency. Using different laser frequencies that were referenced to a frequency comb, the field penetration was extracted laser spectroscopically. This allowed us to define an effective scanning potential to still apply the faster and easier Doppler tuning without introducing systematic deviations.</summary>
+    <category term="physics.ins-det" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-05-08T15:09:00Z</published>
+    <arxiv:primary_category term="physics.ins-det"/>
+    <arxiv:journal_ref>Rev. Sci. Instrum. 95, 083307 (2024)</arxiv:journal_ref>
+    <author>
+      <name>Kristian König</name>
+    </author>
+    <author>
+      <name>Finn Köhler</name>
+    </author>
+    <author>
+      <name>Julian Palmes</name>
+    </author>
+    <author>
+      <name>Henrik Badura</name>
+    </author>
+    <author>
+      <name>Adam Dockery</name>
+    </author>
+    <author>
+      <name>Kei Minamisono</name>
+    </author>
+    <author>
+      <name>Johann Meisner</name>
+    </author>
+    <author>
+      <name>Patrick Müller</name>
+    </author>
+    <author>
+      <name>Wilfried Nörtershäuser</name>
+    </author>
+    <author>
+      <name>Stephan Passon</name>
+    </author>
+    <arxiv:doi>10.1063/5.0218649</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1063/5.0218649" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2404.06046v1</id>
+    <title>Nuclear charge radii of germanium isotopes around $N$ = 40</title>
+    <updated>2024-04-09T06:15:33Z</updated>
+    <link href="https://arxiv.org/abs/2404.06046v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2404.06046v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Collinear laser spectroscopy measurements were performed on $^{68-74}$Ge isotopes ($Z = 32$) at ISOLDE-CERN, by probing the $4s^2 4p^2 \, ^3\!P_1 \rightarrow 4s^2 4p 5s \, ^3\!P_1^o$ atomic transition (269~nm) of germanium. Nuclear charge radii are determined via the measured isotope shifts, revealing a larger local variation than the neighboring isotopic chains. Nuclear density functional theory with the Fayans functionals Fy($Δr$,HFB) and Fy(IVP), and the SV-min Skyrme describes the experimental data for the differential charge radii $δ\langle r^{2} \rangle$ and charge radii $R_{\rm c}$ within the theoretical uncertainties. The observed large variation in the charge radii of germanium isotopes is better accounted for by theoretical models incorporating ground state quadrupole correlations. This suggests that the polarization effects due to pairing and deformation contribute to the observed large odd-even staggering in the charge radii of the Ge isotopic chain.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-04-09T06:15:33Z</published>
+    <arxiv:comment>6 pages,5 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>S. J. Wang</name>
+    </author>
+    <author>
+      <name>A. Kanellakopoulos</name>
+    </author>
+    <author>
+      <name>X. F. Yang</name>
+    </author>
+    <author>
+      <name>S. W. Bai</name>
+    </author>
+    <author>
+      <name>J. Billowes</name>
+    </author>
+    <author>
+      <name>M. L. Bissell</name>
+    </author>
+    <author>
+      <name>K. Blaum</name>
+    </author>
+    <author>
+      <name>B. Cheal</name>
+    </author>
+    <author>
+      <name>C. S. Devlin</name>
+    </author>
+    <author>
+      <name>R. F. Garcia Ruiz</name>
+    </author>
+    <author>
+      <name>J. Z. Han</name>
+    </author>
+    <author>
+      <name>H. Heylen</name>
+    </author>
+    <author>
+      <name>S. Kaufmann</name>
+    </author>
+    <author>
+      <name>K. Konig</name>
+    </author>
+    <author>
+      <name>A. Koszorus</name>
+    </author>
+    <author>
+      <name>S. Lechner</name>
+    </author>
+    <author>
+      <name>S. Malbrunot-Ettenauer</name>
+    </author>
+    <author>
+      <name>W. Nazarewicz</name>
+    </author>
+    <author>
+      <name>R. Neugart</name>
+    </author>
+    <author>
+      <name>G. Neyens</name>
+    </author>
+    <author>
+      <name>W. Nortershauser</name>
+    </author>
+    <author>
+      <name>T. Ratajczyk</name>
+    </author>
+    <author>
+      <name>P. -G. Reinhard</name>
+    </author>
+    <author>
+      <name>L. V. Rodrıguez</name>
+    </author>
+    <author>
+      <name>S. Sels</name>
+    </author>
+    <author>
+      <name>L. Xie</name>
+    </author>
+    <author>
+      <name>Z. Y. Xu</name>
+    </author>
+    <author>
+      <name>D. T. Yordanov</name>
+    </author>
+    <author>
+      <name>Y. M. Yu</name>
+    </author>
+    <arxiv:doi>10.1016/j.physletb.2024.138867</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.physletb.2024.138867" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2311.15943v1</id>
+    <title>Collinear laser spectroscopy of highly charged ions produced with an electron beam ion source</title>
+    <updated>2023-11-27T15:50:21Z</updated>
+    <link href="https://arxiv.org/abs/2311.15943v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2311.15943v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Collinear laser spectroscopy has been performed on He-like C$^{4+}$ ions extracted from an electron beam ion source (EBIS). In order to determine the transition frequency with the highest-possible accuracy, the lineshape of the fluorescence response function was studied for pulsed and continuous ion extraction modes of the EBIS in order to optimize its symmetry and linewidth. We found that the best signal-to-noise ratio is obtained using the continuous beam mode for ion extraction. Applying frequency-comb-referenced collinear and anticollinear laser spectroscopy, we achieved a measurement accuracy of better than 2\,MHz including statistical and systematic uncertainties. The origin and size of systematic uncertainties, as well as further applications for other isotopes and elements are discussed.</summary>
+    <category term="physics.atom-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-11-27T15:50:21Z</published>
+    <arxiv:primary_category term="physics.atom-ph"/>
+    <author>
+      <name>Phillip Imgram</name>
+    </author>
+    <author>
+      <name>Kristian König</name>
+    </author>
+    <author>
+      <name>Bernhard Maaß</name>
+    </author>
+    <author>
+      <name>Patrick Müller</name>
+    </author>
+    <author>
+      <name>Wilfried Nörtershäuser</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevA.108.062809</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevA.108.062809" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2311.15863v1</id>
+    <title>Collinear Laser Spectroscopy of $2\,{}^3\!S_1 \rightarrow 2\,{}^3\!P_{\!J}$ transitions in helium-like $^{12}\mathrm{C}^{4+}$</title>
+    <updated>2023-11-27T14:31:39Z</updated>
+    <link href="https://arxiv.org/abs/2311.15863v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2311.15863v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Transition frequencies and fine-structure splittings of the $2\,{}^3\!S_1 \rightarrow 2\,{}^3\!P_{\!J}$ transitions in helium-like $^{12}\mathrm{C}^{4+}$ were measured by collinear laser spectroscopy on a 1-ppb level. Accuracy is increased by more than three orders of magnitude with respect to previous measurements, enabling tests of recent non-relativistic QED calculations including terms up to $mα^7$. Deviations between the theoretical and experimental values are within theoretical uncertainties and are ascribed to $mα^8$ and higher-order contributions in the series expansion of the NR-QED calculations. Finally, prospects for an all-optical charge radius determination of light isotopes are evaluated.</summary>
+    <category term="physics.atom-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-11-27T14:31:39Z</published>
+    <arxiv:primary_category term="physics.atom-ph"/>
+    <author>
+      <name>Phillip Imgram</name>
+    </author>
+    <author>
+      <name>Kristian König</name>
+    </author>
+    <author>
+      <name>Bernhard Maaß</name>
+    </author>
+    <author>
+      <name>Patrick Müller</name>
+    </author>
+    <author>
+      <name>Wilfried Nörtershäuser</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevLett.131.243001</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevLett.131.243001" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2311.01110v1</id>
+    <title>Electromagnetic moments of the antimony isotopes $^{112-133}$Sb</title>
+    <updated>2023-11-02T09:34:18Z</updated>
+    <link href="https://arxiv.org/abs/2311.01110v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2311.01110v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Nuclear moments of the antimony isotopes $^{113-133}$Sb are measured by collinear laser spectroscopy and used to benchmark phenomenological shell-model and \textit{ab initio} calculations in the valence-space in-medium similarity renormalization group (VS-IMSRG). The shell-model calculations reproduce the electromagnetic moments over all Sb isotopes when suitable effective $g$-factors and charges are employed. Good agreement is achieved by VS-IMSRG for magnetic moments on the neutron-deficient side for both odd-even and odd-odd Sb isotopes while its results deviate from experiment on the neutron-rich side. When the same effective $g$-factors are used, VS-IMSRG agrees with experiment nearly as well as the shell model. Hence, the wave functions are very similar in both approaches and missing contributions to the M1 operator are identified as the cause of the discrepancy of VS-IMSRG with experiment. Electric quadrupole moments remain more challenging for VS-IMSRG.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-11-02T09:34:18Z</published>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>S. Lechner</name>
+    </author>
+    <author>
+      <name>T. Miyagi</name>
+    </author>
+    <author>
+      <name>Z. Y. Xu</name>
+    </author>
+    <author>
+      <name>M. L. Bissell</name>
+    </author>
+    <author>
+      <name>K. Blaum</name>
+    </author>
+    <author>
+      <name>B. Cheal</name>
+    </author>
+    <author>
+      <name>C. S. Devlin</name>
+    </author>
+    <author>
+      <name>R. F. Garcia Ruiz</name>
+    </author>
+    <author>
+      <name>J. S. M. Ginges</name>
+    </author>
+    <author>
+      <name>H. Heylen</name>
+    </author>
+    <author>
+      <name>J. D. Holt</name>
+    </author>
+    <author>
+      <name>P. Imgram</name>
+    </author>
+    <author>
+      <name>A. Kanellakopoulos</name>
+    </author>
+    <author>
+      <name>Á. Koszorús</name>
+    </author>
+    <author>
+      <name>S. Malbrunot-Ettenauer</name>
+    </author>
+    <author>
+      <name>R. Neugart</name>
+    </author>
+    <author>
+      <name>G. Neyens</name>
+    </author>
+    <author>
+      <name>W. Nörtershäuser</name>
+    </author>
+    <author>
+      <name>P. Plattner</name>
+    </author>
+    <author>
+      <name>L. V. Rodríguez</name>
+    </author>
+    <author>
+      <name>G. Sanamyan</name>
+    </author>
+    <author>
+      <name>S. R. Stroberg</name>
+    </author>
+    <author>
+      <name>Y. Utsuno</name>
+    </author>
+    <author>
+      <name>X. F. Yang</name>
+    </author>
+    <author>
+      <name>D. T. Yordanov</name>
+    </author>
+    <arxiv:doi>10.1016/j.physletb.2023.138278</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.physletb.2023.138278" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2310.15291v1</id>
+    <title>Nuclear charge radius of $^{26m}$Al and its implication for V$_{ud}$ in the quark-mixing matrix</title>
+    <updated>2023-10-23T18:56:56Z</updated>
+    <link href="https://arxiv.org/abs/2310.15291v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2310.15291v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Collinear laser spectroscopy was performed on the isomer of the aluminium isotope $^{26m}$Al. The measured isotope shift to $^{27}$Al in the $3s^{2}3p\;^{2}\!P^\circ_{3/2} \rightarrow 3s^{2}4s\;^{2}\!S_{1/2}$ atomic transition enabled the first experimental determination of the nuclear charge radius of $^{26m}$Al, resulting in $R_c$=\qty{3.130\pm.015}{\femto\meter}. This differs by 4.5 standard deviations from the extrapolated value used to calculate the isospin-symmetry breaking corrections in the superallowed $β$ decay of $^{26m}$Al. Its corrected $\mathcal{F}t$ value, important for the estimation of $V_{ud}$ in the CKM matrix, is thus shifted by one standard deviation to \qty{3071.4\pm1.0}{\second}.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-10-23T18:56:56Z</published>
+    <arxiv:comment>5 pages, 2 figures, submitted to Phys. Rev. Lett</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Phys. Rev. Lett. 131, 222502 (2023)</arxiv:journal_ref>
+    <author>
+      <name>P. Plattner</name>
+    </author>
+    <author>
+      <name>E. Wood</name>
+    </author>
+    <author>
+      <name>L. Al Ayoubi</name>
+    </author>
+    <author>
+      <name>O. Beliuskina</name>
+    </author>
+    <author>
+      <name>M. L. Bissell</name>
+    </author>
+    <author>
+      <name>K. Blaum</name>
+    </author>
+    <author>
+      <name>P. Campbell</name>
+    </author>
+    <author>
+      <name>B. Cheal</name>
+    </author>
+    <author>
+      <name>R. P. de Groote</name>
+    </author>
+    <author>
+      <name>C. S. Devlin</name>
+    </author>
+    <author>
+      <name>T. Eronen</name>
+    </author>
+    <author>
+      <name>L. Filippin</name>
+    </author>
+    <author>
+      <name>R. F. García Ruíz</name>
+    </author>
+    <author>
+      <name>Z. Ge</name>
+    </author>
+    <author>
+      <name>S. Geldhof</name>
+    </author>
+    <author>
+      <name>W. Gins</name>
+    </author>
+    <author>
+      <name>M. Godefroid</name>
+    </author>
+    <author>
+      <name>H. Heylen</name>
+    </author>
+    <author>
+      <name>M. Hukkanen</name>
+    </author>
+    <author>
+      <name>P. Imgram</name>
+    </author>
+    <author>
+      <name>A. Jaries</name>
+    </author>
+    <author>
+      <name>A. Jokinen</name>
+    </author>
+    <author>
+      <name>A. Kanellakopoulos</name>
+    </author>
+    <author>
+      <name>A. Kankainen</name>
+    </author>
+    <author>
+      <name>S. Kaufmann</name>
+    </author>
+    <author>
+      <name>K. König</name>
+    </author>
+    <author>
+      <name>Á. Koszorús</name>
+    </author>
+    <author>
+      <name>S. Kujanpää</name>
+    </author>
+    <author>
+      <name>S. Lechner</name>
+    </author>
+    <author>
+      <name>S. Malbrunot-Ettenauer</name>
+    </author>
+    <author>
+      <name>P. Müller</name>
+    </author>
+    <author>
+      <name>R. Mathieson</name>
+    </author>
+    <author>
+      <name>I. Moore</name>
+    </author>
+    <author>
+      <name>W. Nörtershäuser</name>
+    </author>
+    <author>
+      <name>D. Nesterenko</name>
+    </author>
+    <author>
+      <name>R. Neugart</name>
+    </author>
+    <author>
+      <name>G. Neyens</name>
+    </author>
+    <author>
+      <name>A. Ortiz-Cortes</name>
+    </author>
+    <author>
+      <name>H. Penttilä</name>
+    </author>
+    <author>
+      <name>I. Pohjalainen</name>
+    </author>
+    <author>
+      <name>A. Raggio</name>
+    </author>
+    <author>
+      <name>M. Reponen</name>
+    </author>
+    <author>
+      <name>S. Rinta-Antila</name>
+    </author>
+    <author>
+      <name>L. V. Rodríguez</name>
+    </author>
+    <author>
+      <name>J. Romero</name>
+    </author>
+    <author>
+      <name>R. Sánchez</name>
+    </author>
+    <author>
+      <name>F. Sommer</name>
+    </author>
+    <author>
+      <name>M. Stryjczyk</name>
+    </author>
+    <author>
+      <name>V. Virtanen</name>
+    </author>
+    <author>
+      <name>L. Xie</name>
+    </author>
+    <author>
+      <name>Z. Y. Xu</name>
+    </author>
+    <author>
+      <name>X. F. Yang</name>
+    </author>
+    <author>
+      <name>D. T. Yordanov</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevLett.131.222502</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevLett.131.222502" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2309.02839v1</id>
+    <title>Surprising charge-radius kink in the Sc isotopes at N=20</title>
+    <updated>2023-09-06T08:53:57Z</updated>
+    <link href="https://arxiv.org/abs/2309.02839v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2309.02839v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Charge radii of neutron deficient 40Sc and 41Sc nuclei were determined using collinear laser spectroscopy. With the new data, the chain of Sc charge radii extends below the neutron magic number N=20 and shows a pronounced kink, generally taken as a signature of a shell closure, but one notably absent in the neighboring Ca, K and Ar isotopic chains. Theoretical models that explain the trend at N=20 for the Ca isotopes cannot reproduce this puzzling behavior.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-09-06T08:53:57Z</published>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Phys. Rev. Lett. 131, 102501 (2023)</arxiv:journal_ref>
+    <author>
+      <name>Kristian König</name>
+    </author>
+    <author>
+      <name>Stephan Fritzsche</name>
+    </author>
+    <author>
+      <name>Gaute Hagen</name>
+    </author>
+    <author>
+      <name>Jason D. Holt</name>
+    </author>
+    <author>
+      <name>Andrew Klose</name>
+    </author>
+    <author>
+      <name>Jeremy Lantis</name>
+    </author>
+    <author>
+      <name>Yuan Liu</name>
+    </author>
+    <author>
+      <name>Kei Minamisono</name>
+    </author>
+    <author>
+      <name>Takayuki Miyagi</name>
+    </author>
+    <author>
+      <name>Witold Nazarewicz</name>
+    </author>
+    <author>
+      <name>Thomas Papenbrock</name>
+    </author>
+    <author>
+      <name>Skyy V. Pineda</name>
+    </author>
+    <author>
+      <name>Robert Powel</name>
+    </author>
+    <author>
+      <name>Paul-Gerhard Reinhard</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevLett.131.102501</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevLett.131.102501" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2309.02037v2</id>
+    <title>Nuclear charge radii of silicon isotopes</title>
+    <updated>2023-09-08T07:31:22Z</updated>
+    <link href="https://arxiv.org/abs/2309.02037v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2309.02037v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The nuclear charge radius of $^{32}$Si was determined using collinear laser spectroscopy. The experimental result was confronted with ab initio nuclear lattice effective field theory, valence-space in-medium similarity renormalization group, and mean field calculations, highlighting important achievements and challenges of modern many-body methods. The charge radius of $^{32}$Si completes the radii of the mirror pair $^{32}$Ar - $^{32}$Si, whose difference was correlated to the slope $L$ of the symmetry energy in the nuclear equation of state. Our result suggests $L \leq 60$\,MeV, which agrees with complementary observables.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-09-05T08:28:38Z</published>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Phys. Rev. Lett. 133, 059901 (2024)</arxiv:journal_ref>
+    <author>
+      <name>Kristian König</name>
+    </author>
+    <author>
+      <name>Julian C. Berengut</name>
+    </author>
+    <author>
+      <name>Anastasia Borschevsky</name>
+    </author>
+    <author>
+      <name>Alex Brinson</name>
+    </author>
+    <author>
+      <name>B. Alex Brown</name>
+    </author>
+    <author>
+      <name>Adam Dockery</name>
+    </author>
+    <author>
+      <name>Serdar Elhatisari</name>
+    </author>
+    <author>
+      <name>Ephraim Eliav</name>
+    </author>
+    <author>
+      <name>Ronald F. Garcia Ruiz</name>
+    </author>
+    <author>
+      <name>Jason D. Holt</name>
+    </author>
+    <author>
+      <name>Bai-Shan Hu</name>
+    </author>
+    <author>
+      <name>Jonas Karthein</name>
+    </author>
+    <author>
+      <name>Dean Lee</name>
+    </author>
+    <author>
+      <name>Yuan-Zhuo Ma</name>
+    </author>
+    <author>
+      <name>Ulf-G. Meißner</name>
+    </author>
+    <author>
+      <name>Kei Minamisono</name>
+    </author>
+    <author>
+      <name>Alexander V. Oleynichenko</name>
+    </author>
+    <author>
+      <name>Skyy Pineda</name>
+    </author>
+    <author>
+      <name>Sergey D. Prosnyak</name>
+    </author>
+    <author>
+      <name>Marten L. Reitsma</name>
+    </author>
+    <author>
+      <name>Leonid V. Skripnikov</name>
+    </author>
+    <author>
+      <name>Adam Vernon</name>
+    </author>
+    <author>
+      <name>Andrei Zaitsevski</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevLett.132.162502</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevLett.132.162502" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2302.14637v1</id>
+    <title>RAPTOR: a new collinear laser ionization spectroscopy and laser-radiofrequency double-resonance experiment at the IGISOL facility</title>
+    <updated>2023-02-17T15:09:48Z</updated>
+    <link href="https://arxiv.org/abs/2302.14637v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2302.14637v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>RAPTOR, Resonance ionization spectroscopy And Purification Traps for Optimized spectRoscopy, is a new collinear resonance ionization spectroscopy device constructed at the Ion Guide Isotope Separator On-Line (IGISOL) facility at the University of Jyväskylä, Finland. By operating at beam energies of under 10 keV, the footprint of the experiment is reduced compared to more traditional collinear laser spectroscopy beamlines. In addition, RAPTOR is coupled to the JYFLTRAP Penning trap mass spectrometer, opening a window to laser-assisted nuclear-state selective purification, serving not only the mass measurement program, but also supporting post-trap decay spectroscopy experiments. Finally, the low-energy ion beams used for RAPTOR will enable high-precision laser-radiofrequency double-resonance experiments, resulting in spectroscopy with linewidths below 1 MHz. In this contribution, the technical layout of RAPTOR and a selection of ion-beam optical simulations for the device are presented, along with a discussion of the current status of the commissioning experiments.</summary>
+    <category term="physics.ins-det" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-02-17T15:09:48Z</published>
+    <arxiv:comment>EMIS 2022 conference, 4 figures</arxiv:comment>
+    <arxiv:primary_category term="physics.ins-det"/>
+    <author>
+      <name>Sonja Kujanpää</name>
+    </author>
+    <author>
+      <name>Andrea Raggio</name>
+    </author>
+    <author>
+      <name>Ruben de Groote</name>
+    </author>
+    <author>
+      <name>Michail Athanasakis-Kaklamanakis</name>
+    </author>
+    <author>
+      <name>Michael Block</name>
+    </author>
+    <author>
+      <name>Anita Candiello</name>
+    </author>
+    <author>
+      <name>Wouter Gins</name>
+    </author>
+    <author>
+      <name>Agota Koszorus</name>
+    </author>
+    <author>
+      <name>Iain Moore</name>
+    </author>
+    <author>
+      <name>Mikael Reponen</name>
+    </author>
+    <author>
+      <name>Jessica Warbinek</name>
+    </author>
+    <arxiv:doi>10.1016/j.nimb.2023.05.014</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.nimb.2023.05.014" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2211.03623v1</id>
+    <title>Modelling of transient interference phenomena in collinear laser spectroscopy</title>
+    <updated>2022-11-07T15:19:47Z</updated>
+    <link href="https://arxiv.org/abs/2211.03623v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2211.03623v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Collinear laser spectroscopy of fast atomic beams has been established as one of the main tools to perform precision experiments with atoms containing short-lived nuclei. Although highly sensitive, the spectral resolution of these techniques is typically limited to several MHz. Here, we study the use of transient interference phenomena to potentially improve the experimental resolution. Previous attempts to implement Ramsey-type measurements with fast beams were limited by the lack of understanding of the observed line shapes. By using a simple model, we provide a satisfactory description of the previously observed line shapes, and propose alternative experimental schemes to improve the resolution in fast ion-beam experiments.</summary>
+    <category term="physics.atom-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-11-07T15:19:47Z</published>
+    <arxiv:comment>7 pages without references, 8 figures</arxiv:comment>
+    <arxiv:primary_category term="physics.atom-ph"/>
+    <author>
+      <name>Jovan Jovanovic</name>
+    </author>
+    <author>
+      <name>Ronald Fernando Garcia Ruiz</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevA.107.013104</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevA.107.013104" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2210.01924v1</id>
+    <title>Charge radii of $^{55,56}$Ni reveal a surprisingly similar behavior at $N=28$ in Ca and Ni isotopes</title>
+    <updated>2022-10-04T21:47:52Z</updated>
+    <link href="https://arxiv.org/abs/2210.01924v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2210.01924v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Nuclear charge radii of $^{55,56}$Ni were measured by collinear laser spectroscopy. The obtained information completes the behavior of the charge radii at the shell closure of the doubly magic nucleus $^{56}$Ni. The trend of charge radii across the shell closures in calcium and nickel is surprisingly similar despite the fact that the $^{56}$Ni core is supposed to be much softer than the $^{48}$Ca core. The very low magnetic moment $μ(^{55}\mathrm{Ni})=-1.108(20)\,μ_N$ indicates the impact of M1 excitations between spin-orbit partners across the $N,Z=28$ shell gaps. Our charge-radii results are compared to \textit{ab initio} and nuclear density functional theory calculations, showing good agreement within theoretical uncertainties.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-10-04T21:47:52Z</published>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Phys. Rev. Lett. 129, 132501 (2022)</arxiv:journal_ref>
+    <author>
+      <name>F. Sommer</name>
+    </author>
+    <author>
+      <name>K. König</name>
+    </author>
+    <author>
+      <name>D. M. Rossi</name>
+    </author>
+    <author>
+      <name>N. Everett</name>
+    </author>
+    <author>
+      <name>D. Garand</name>
+    </author>
+    <author>
+      <name>R. P. de Groote</name>
+    </author>
+    <author>
+      <name>J. D. Holt</name>
+    </author>
+    <author>
+      <name>P. Imgram</name>
+    </author>
+    <author>
+      <name>A. Incorvati</name>
+    </author>
+    <author>
+      <name>C. Kalman</name>
+    </author>
+    <author>
+      <name>A. Klose</name>
+    </author>
+    <author>
+      <name>J. Lantis</name>
+    </author>
+    <author>
+      <name>Y. Liu</name>
+    </author>
+    <author>
+      <name>A. J. Miller</name>
+    </author>
+    <author>
+      <name>K. Minamisono</name>
+    </author>
+    <author>
+      <name>T. Miyagi</name>
+    </author>
+    <author>
+      <name>W. Nazarewicz</name>
+    </author>
+    <author>
+      <name>W. Nörtershäuser</name>
+    </author>
+    <author>
+      <name>S. V. Pineda</name>
+    </author>
+    <author>
+      <name>R. Powel</name>
+    </author>
+    <author>
+      <name>P. -G. Reinhard</name>
+    </author>
+    <author>
+      <name>L. Renth</name>
+    </author>
+    <author>
+      <name>E. Romero-Romero</name>
+    </author>
+    <author>
+      <name>R. Roth</name>
+    </author>
+    <author>
+      <name>A. Schwenk</name>
+    </author>
+    <author>
+      <name>C. Sumithrarachchi</name>
+    </author>
+    <author>
+      <name>A. Teigelhöfer</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevLett.129.132501</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevLett.129.132501" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2203.09111v2</id>
+    <title>Electromagnetic moments of scandium isotopes and $N=28$ isotones in the distinctive $0f_{7/2}$ orbit</title>
+    <updated>2022-03-23T01:57:52Z</updated>
+    <link href="https://arxiv.org/abs/2203.09111v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2203.09111v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The electric quadrupole moment of $^{49}$Sc was measured by collinear laser spectroscopy at CERN-ISOLDE to be $Q_{\rm s}=-0.159(8)$ $e$b, and a nearly tenfold improvement in precision was reached for the electromagnetic moments of $^{47,49}$Sc. The single-particle behavior and nucleon-nucleon correlations are investigated with the electromagnetic moments of $Z=21$ isotopes and $N=28$ isotones as valence neutrons and protons fill the distinctive $0f_{7/2}$ orbit, respectively, located between magic numbers, 20 and 28. The experimental data are interpreted with shell-model calculations using an effective interaction, and ab-initio valence-space in-medium similarity renormalization group calculations based on chiral interactions. These results highlight the sensitivity of nuclear electromagnetic moments to different types of nucleon-nucleon correlations, and establish an important benchmark for further developments of theoretical calculations.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-03-17T06:32:27Z</published>
+    <arxiv:comment>Accepted by Physics Letters B (2022)</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>S. W. Bai</name>
+    </author>
+    <author>
+      <name>Á. Koszorús</name>
+    </author>
+    <author>
+      <name>B. S. Hu</name>
+    </author>
+    <author>
+      <name>X. F. Yang</name>
+    </author>
+    <author>
+      <name>J. Billowes</name>
+    </author>
+    <author>
+      <name>C. L. Binnersley</name>
+    </author>
+    <author>
+      <name>M. L. Bissell</name>
+    </author>
+    <author>
+      <name>K. Blaum</name>
+    </author>
+    <author>
+      <name>P. Campbell</name>
+    </author>
+    <author>
+      <name>B. Cheal</name>
+    </author>
+    <author>
+      <name>T. E. Cocolios</name>
+    </author>
+    <author>
+      <name>R. P. de Groote</name>
+    </author>
+    <author>
+      <name>C. S. Devlin</name>
+    </author>
+    <author>
+      <name>K. T. Flanagan</name>
+    </author>
+    <author>
+      <name>R. F. Garcia Ruiz</name>
+    </author>
+    <author>
+      <name>H. Heylen</name>
+    </author>
+    <author>
+      <name>J. D. Holt</name>
+    </author>
+    <author>
+      <name>A. Kanellakopoulos</name>
+    </author>
+    <author>
+      <name>J. Krämer</name>
+    </author>
+    <author>
+      <name>V. Lagaki</name>
+    </author>
+    <author>
+      <name>B. Maaß</name>
+    </author>
+    <author>
+      <name>S. Malbrunot-Ettenauer</name>
+    </author>
+    <author>
+      <name>T. Miyagi</name>
+    </author>
+    <author>
+      <name>R. Neugart</name>
+    </author>
+    <author>
+      <name>G. Neyens</name>
+    </author>
+    <author>
+      <name>W. Nörtershäuser</name>
+    </author>
+    <author>
+      <name>L. V. Rodríguez</name>
+    </author>
+    <author>
+      <name>F. Sommer</name>
+    </author>
+    <author>
+      <name>A. R. Vernon</name>
+    </author>
+    <author>
+      <name>S. J. Wang</name>
+    </author>
+    <author>
+      <name>X. B. Wang</name>
+    </author>
+    <author>
+      <name>S. G. Wilkins</name>
+    </author>
+    <author>
+      <name>Z. Y. Xu</name>
+    </author>
+    <author>
+      <name>C. X. Yuan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2203.07859v1</id>
+    <title>Construction and commissioning of the collinear laser spectroscopy system at BRIF</title>
+    <updated>2022-03-11T11:46:18Z</updated>
+    <link href="https://arxiv.org/abs/2203.07859v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2203.07859v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We have constructed a collinear laser spectroscopy (CLS) system installed at the Beijing Radioactive Ion-beam Facility (BRIF), aiming to investigate the nuclear properties of unstable nuclei. The first on-line commissioning experiment of this system was performed using the continuous stable ($^{39}$K) and unstable ($^{38}$K) ion beams produced by impinging a 100-MeV proton beam on a CaO target. Hyperfine structure spectra of these two isotopes are reasonably reproduced, and the extracted magnetic dipole hyperfine parameters and isotope shift agree with the literature values. The on-line experiment demonstrates the overall functioning of this CLS system, opening new opportunities for laser spectroscopy measurement of unstable isotopes at BRIF and other radioactive ion beam facilities in China.</summary>
+    <category term="physics.ins-det" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-03-11T11:46:18Z</published>
+    <arxiv:primary_category term="physics.ins-det"/>
+    <author>
+      <name>S. J. Wang</name>
+    </author>
+    <author>
+      <name>X. F. Yang</name>
+    </author>
+    <author>
+      <name>S. W. Bai</name>
+    </author>
+    <author>
+      <name>Y. C. Liu</name>
+    </author>
+    <author>
+      <name>P. Zhang</name>
+    </author>
+    <author>
+      <name>Y. S. Liu</name>
+    </author>
+    <author>
+      <name>H. R. Hu</name>
+    </author>
+    <author>
+      <name>H. W. Li</name>
+    </author>
+    <author>
+      <name>B. Tang</name>
+    </author>
+    <author>
+      <name>B. Q. Cui</name>
+    </author>
+    <author>
+      <name>C. Y. He</name>
+    </author>
+    <author>
+      <name>X. Ma</name>
+    </author>
+    <author>
+      <name>Q. T. Li</name>
+    </author>
+    <author>
+      <name>J. H. Chen</name>
+    </author>
+    <author>
+      <name>K. Ma</name>
+    </author>
+    <author>
+      <name>L. S. Yang</name>
+    </author>
+    <author>
+      <name>Z. Y. Hu</name>
+    </author>
+    <author>
+      <name>W. L. Pu</name>
+    </author>
+    <author>
+      <name>Y. Chen</name>
+    </author>
+    <author>
+      <name>Y. F. Guo</name>
+    </author>
+    <author>
+      <name>Z. Y. Du</name>
+    </author>
+    <author>
+      <name>Z. Yan</name>
+    </author>
+    <author>
+      <name>F. L. Liu</name>
+    </author>
+    <author>
+      <name>H. R. Wang</name>
+    </author>
+    <author>
+      <name>G. Q. Yang</name>
+    </author>
+    <author>
+      <name>Y. L. Ye</name>
+    </author>
+    <author>
+      <name>B. Guo</name>
+    </author>
+    <arxiv:doi>10.1016/j.nima.2022.166622</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.nima.2022.166622" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2201.08332v1</id>
+    <title>Ground State Magnetic Dipole Moment of $^{40}$Sc</title>
+    <updated>2022-01-20T17:59:22Z</updated>
+    <link href="https://arxiv.org/abs/2201.08332v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2201.08332v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The hyperfine coupling constants of the proton dripline odd-odd $^{40}$Sc nucleus were deduced from the hyperfine spectrum of the $3d4s\,^3\text{D}_2$\,$\leftrightarrow$\,$3d4p\,^3\text{F}^\circ_3$ transition in Sc II, measured by the bunched beam collinear laser spectroscopy technique. The ground state magnetic dipole and electric quadrupole moments were determined for the first time as $μ$\,=\,$+5.57(4)(2)\,μ_N$ and $Q$\,=\,$+42(38)(28)\,e^2\;{\rm fm^2}$, respectively. The magnetic moment is well reproduced by the additivity rule with magnetic moments of neighboring odd-even nuclei in the vicinity of the doubly-magic $^{40}$Ca nucleus. An ab-initio multishell valence-space Hamiltonian was also employed to calculate the magnetic moment of $^{40}$Sc, which spans across the $sd$ and $fp$ nuclear shells, where we obtained good agreements.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-01-20T17:59:22Z</published>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>Robert Powel</name>
+    </author>
+    <author>
+      <name>B. Alex Brown</name>
+    </author>
+    <author>
+      <name>Jason D. Holt</name>
+    </author>
+    <author>
+      <name>Andrew Klose</name>
+    </author>
+    <author>
+      <name>Kristian König</name>
+    </author>
+    <author>
+      <name>Jeremy Lantis</name>
+    </author>
+    <author>
+      <name>Kei Minamisono</name>
+    </author>
+    <author>
+      <name>Takayuki Miyagi</name>
+    </author>
+    <author>
+      <name>Skyy Pineda</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevC.105.034310</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevC.105.034310" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2112.03382v1</id>
+    <title>Nuclear Charge Radii of the Nickel Isotopes $^{58-68,70}$Ni</title>
+    <updated>2021-12-06T22:07:41Z</updated>
+    <link href="https://arxiv.org/abs/2112.03382v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2112.03382v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Collinear laser spectroscopy is performed on the nickel isotopes $^{58-68,70}$Ni, using a time-resolved photon counting system. From the measured isotope shifts, nuclear charge radii $R_c$ are extracted and compared to theoretical results. Three ab initio approaches all employ, among others, the chiral interaction NNLO$_{\rm sat}$, which allows an assessment of their accuracy. We find agreement with experiment in differential radii $δ\left\langle r_\mathrm{c}^2 \right\rangle$ for all employed ab initio methods and interactions, while the absolute radii are consistent with data only for NNLO$_{\rm sat}$. Within nuclear density functional theory, the Skyrme functional SV-min matches experiment more closely than the Fayans functional Fy($Δr$,HFB).</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-12-06T22:07:41Z</published>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Phys. Rev. Lett. 128, 022502 (2021)</arxiv:journal_ref>
+    <author>
+      <name>S. Malbrunot-Ettenauer</name>
+    </author>
+    <author>
+      <name>S. Kaufmann</name>
+    </author>
+    <author>
+      <name>S. Bacca</name>
+    </author>
+    <author>
+      <name>C. Barbieri</name>
+    </author>
+    <author>
+      <name>J. Billowes</name>
+    </author>
+    <author>
+      <name>M. L. Bissell</name>
+    </author>
+    <author>
+      <name>K. Blaum</name>
+    </author>
+    <author>
+      <name>B. Cheal</name>
+    </author>
+    <author>
+      <name>T. Duguet</name>
+    </author>
+    <author>
+      <name>R. F. Garcia Ruiz</name>
+    </author>
+    <author>
+      <name>W. Gins</name>
+    </author>
+    <author>
+      <name>C. Gorges</name>
+    </author>
+    <author>
+      <name>G. Hagen</name>
+    </author>
+    <author>
+      <name>H. Heylen</name>
+    </author>
+    <author>
+      <name>J. D. Holt</name>
+    </author>
+    <author>
+      <name>G. R. Jansen</name>
+    </author>
+    <author>
+      <name>A. Kanellakopoulos</name>
+    </author>
+    <author>
+      <name>M. Kortelainen</name>
+    </author>
+    <author>
+      <name>T. Miyagi</name>
+    </author>
+    <author>
+      <name>P. Navrátil</name>
+    </author>
+    <author>
+      <name>W. Nazarewicz</name>
+    </author>
+    <author>
+      <name>R. Neugart</name>
+    </author>
+    <author>
+      <name>G. Neyens</name>
+    </author>
+    <author>
+      <name>W. Nörtershäuser</name>
+    </author>
+    <author>
+      <name>S. J. Novario</name>
+    </author>
+    <author>
+      <name>T. Papenbrock</name>
+    </author>
+    <author>
+      <name>T. Ratajczyk</name>
+    </author>
+    <author>
+      <name>P. -G. Reinhard</name>
+    </author>
+    <author>
+      <name>L. V. Rodríguez</name>
+    </author>
+    <author>
+      <name>R. Sánchez</name>
+    </author>
+    <author>
+      <name>S. Sailer</name>
+    </author>
+    <author>
+      <name>A. Schwenk</name>
+    </author>
+    <author>
+      <name>J. Simonis</name>
+    </author>
+    <author>
+      <name>V. Somà</name>
+    </author>
+    <author>
+      <name>S. R. Stroberg</name>
+    </author>
+    <author>
+      <name>L. Wehner</name>
+    </author>
+    <author>
+      <name>C. Wraith</name>
+    </author>
+    <author>
+      <name>L. Xie</name>
+    </author>
+    <author>
+      <name>Z. Y. Xu</name>
+    </author>
+    <author>
+      <name>X. F. Yang</name>
+    </author>
+    <author>
+      <name>D. T. Yordanov</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevLett.128.022502</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevLett.128.022502" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2106.10378v1</id>
+    <title>Charge Radius of Neutron-deficient $^{54}$Ni and Symmetry Energy Constraints Using the Difference in Mirror Pair Charge Radii</title>
+    <updated>2021-06-18T22:40:53Z</updated>
+    <link href="https://arxiv.org/abs/2106.10378v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2106.10378v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The nuclear root-mean-square charge radius of $^{54}$Ni was determined with collinear laser spectroscopy to be $R(^{54}$Ni) = 3.737\,(3)~fm. In conjunction with the known radius of the mirror nucleus $^{54}$Fe, the difference of the charge radii was extracted as $ΔR_{\rm ch}$ = 0.049\,(4)~fm. Based on the correlation between $ΔR_{\rm ch}$ and the slope of the symmetry energy at nuclear saturation density ($L$), we deduced $20 \le L \le 70$\,MeV. The present result is consistent with the $L$ from the binary neutron star merger GW170817, favoring a soft neutron matter EOS, and barely consistent with the PREX-2 result within 1$σ$ error bands. Our result indicates the neutron-skin thickness of $^{48}$Ca as 0.15\,-\,0.19\,fm.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-06-18T22:40:53Z</published>
+    <arxiv:comment>6 total pages, 3 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Phys.Rev.Lett. 127, 182503 (2021)</arxiv:journal_ref>
+    <author>
+      <name>Skyy V. Pineda</name>
+    </author>
+    <author>
+      <name>Kristian König</name>
+    </author>
+    <author>
+      <name>Dominic M. Rossi</name>
+    </author>
+    <author>
+      <name>B. Alex Brown</name>
+    </author>
+    <author>
+      <name>Anthony Incorvati</name>
+    </author>
+    <author>
+      <name>Jeremy Lantis</name>
+    </author>
+    <author>
+      <name>Kei Minamisono</name>
+    </author>
+    <author>
+      <name>Wilfried Nörtershäuser</name>
+    </author>
+    <author>
+      <name>Jorge Piekarewicz</name>
+    </author>
+    <author>
+      <name>Robert Powel</name>
+    </author>
+    <author>
+      <name>Felix Sommer</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevLett.127.182503</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevLett.127.182503" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2102.01988v1</id>
+    <title>Proton-neutron pairing correlations in the self-conjugate nucleus $^{42}$Sc</title>
+    <updated>2021-02-03T10:11:24Z</updated>
+    <link href="https://arxiv.org/abs/2102.01988v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2102.01988v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Collinear laser spectroscopy of the $N=Z=21$ self-conjugate nucleus $^{42}$Sc has been performed at the JYFL IGISOL IV facility in order to determine the change in nuclear mean-square charge radius between the $I^π=0^{+}$ ground state and the $I^π=7^{+}$ isomer via the measurement of the $^{42\mathrm{g},42\mathrm{m}}$Sc isomer shift. New multi-configurational Dirac-Fock calculations for the atomic mass shift and field shift factors have enabled a recalibration of the charge radii of the $^{42-46}$Sc isotopes which were measured previously. While consistent with the treatment of proton-neutron, proton-proton and neutron-neutron pairing on an equal footing, the reduction in size for the isomer is observed to be of a significantly larger magnitude than that expected from both shell model and ab-initio calculations.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-02-03T10:11:24Z</published>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Phys. Lett. B 819, 136439 (2021)</arxiv:journal_ref>
+    <author>
+      <name>Agota Koszorus</name>
+    </author>
+    <author>
+      <name>Liam Vormawah</name>
+    </author>
+    <author>
+      <name>Randolf Beerwerth</name>
+    </author>
+    <author>
+      <name>Mark Bissell</name>
+    </author>
+    <author>
+      <name>Paul Campbell</name>
+    </author>
+    <author>
+      <name>Bradley Cheal</name>
+    </author>
+    <author>
+      <name>Charlie Devlin</name>
+    </author>
+    <author>
+      <name>Tommi Eronen</name>
+    </author>
+    <author>
+      <name>Stephan Fritzsche</name>
+    </author>
+    <author>
+      <name>Sarina Geldhof</name>
+    </author>
+    <author>
+      <name>Hanne Heylen</name>
+    </author>
+    <author>
+      <name>Jason Holt</name>
+    </author>
+    <author>
+      <name>Ari Jokinen</name>
+    </author>
+    <author>
+      <name>Sam Kelly</name>
+    </author>
+    <author>
+      <name>Iain Moore</name>
+    </author>
+    <author>
+      <name>Takayuki Miyagi</name>
+    </author>
+    <author>
+      <name>Sami Rinta-Antila</name>
+    </author>
+    <author>
+      <name>Annika Voss</name>
+    </author>
+    <author>
+      <name>Calvin Wraith</name>
+    </author>
+    <arxiv:doi>10.1016/j.physletb.2021.136439</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.physletb.2021.136439" title="doi"/>
+  </entry>
+</feed>

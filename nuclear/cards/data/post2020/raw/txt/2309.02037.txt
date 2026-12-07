@@ -1,0 +1,631 @@
+                                                                            Nuclear charge radii of silicon isotopes
+                                               Kristian König ,1, 2, ∗ Julian C. Berengut,3 Anastasia Borschevsky,4 Alex Brinson,5 B. Alex Brown ,1, 6
+                                                   Adam Dockery ,1, 6 Serdar Elhatisari ,7, 8 Ephraim Eliav,9 Ronald F. Garcia Ruiz,5, † Jason D.
+                                               Holt ,10, 11 Bai-Shan Hu ,12, 13 Jonas Karthein ,5 Dean Lee ,1, 6 Yuan-Zhuo Ma ,1, 6 Ulf-G. Meißner ,8
+                                                 Kei Minamisono ,1, 6, ‡ Alexander V. Oleynichenko ,14 Skyy Pineda,1, 15 Sergey D. Prosnyak ,14, 16
+                                                   Marten L. Reitsma,4 Leonid V. Skripnikov ,14, 16 Adam Vernon ,5 and Andréi Zaitsevskii 14, 17
+                                                               1
+                                                               Facility for Rare Isotope Beams, Michigan State University, East Lansing 48824, USA
+                                                                             2
+                                                                               Technische Universtität Darmstadt, 64289 Darmstadt, Germany
+                                                                      3
+                                                                        School of Physics, University of New South Wales, NSW 2052, Australia
+                                                                                   4
+                                                                                     University of Groningen, 9747 Groningen, Netherlands
+                                                              5
+                                                                Massachusetts Institute of Technology, Department of Physics, Cambridge, MA 02139
+                                                          6
+                                                            Department of Astronomy and Physics, Michigan State University, East Lansing 48824, USA
+
+
+
+
+arXiv:2309.02037v2 [nucl-ex] 8 Sep 2023
+                                           7
+                                             Faculty of Natural Sciences and Engineering, Gaziantep Islam Science and Technology University, Gaziantep 27010, Turkey
+                                                                           8
+                                                                             Helmholtz-Institut für Strahlen- und Kernphysik and Bethe Center
+                                                                          for Theoretical Physics, Universität Bonn, D-53115 Bonn, Germany
+                                                                            9
+                                                                              School of Chemistry, Tel Aviv University, 69978 Tel Aviv, Israel
+                                                                                10
+                                                                                   TRIUMF, Vancouver, British Colombia, V6T 2A3 Canada
+                                                                   11
+                                                                      Department of Physics, McGill University, Montréal, QC H3A 2T8, Canada
+                                                12
+                                                   National Center for Computational Sciences, Oak Ridge National Laboratory, Oak Ridge, Tennessee 37831, USA
+                                                              13
+                                                                 Physics Division, Oak Ridge National Laboratory, Oak Ridge, Tennessee 37831, USA
+                                          14
+                                             Petersburg Nuclear Physics Institute named by B. P. Konstantinov of NRC “Kurchatov Institute”, Gatchina 188300, Russia
+                                                                 15
+                                                                    Department of Chemistry, Michigan State University, East Lansing 48824, USA
+                                                          16
+                                                             Saint Petersburg State University, 7/9 Universitetskaya nab., St. Petersburg, 199034 Russia
+                                               17
+                                                  Department of Chemistry, M. V. Lomonosov Moscow State University, Leninskie gory 1/3, Moscow, 119991 Russia
+                                                                                                  (Dated: September 11, 2023)
+                                                         The nuclear charge radius of 32 Si was determined using collinear laser spectroscopy. The ex-
+                                                       perimental result was confronted with ab initio nuclear lattice effective field theory, valence-space
+                                                       in-medium similarity renormalization group, and mean field calculations, highlighting important
+                                                       achievements and challenges of modern many-body methods. The charge radius of 32 Si completes
+                                                       the radii of the mirror pair 32 Ar - 32 Si, whose difference was correlated to the slope L of the sym-
+                                                       metry energy in the nuclear equation of state. Our result suggests L ≤ 60 MeV, which agrees with
+                                                       complementary observables.
+
+
+                                             Introduction. Recent advances in many-body methods,            a pair of mirror nuclei as a proxy for the neutron-skin
+                                          the continuous increase in computing power, and the de-           thickness [11–13], for which the correlation on L was re-
+                                          velopment of inter-nucleon potentials derived from Chiral         cently discussed in [14–18]. Enhanced sensitivity is ex-
+                                          Effective Field Theory (Chiral-EFT), are leading up to            pected thanks to possibly large isospin asymmetry if one
+                                          a new era of precision nuclear theory calculations with           of the mirror nuclei is a radioactive nucleus [12, 19], hence
+                                          quantifiable uncertainties [1–3]. Besides the description         contrasting most previous studies on stable nuclei due to
+                                          of diverse nuclear properties, even extremely neutron-            technical reasons.
+                                          rich matter, such as neutron stars, can now be addressed
+                                                                                                               Despite the compelling progress in nuclear theory, sig-
+                                          [4, 5].
+                                                                                                            nificant long-standing challenges persist in our under-
+                                             The properties of neutron stars are governed by the
+                                                                                                            standing of nuclei [20]. For instance, obtaining a simul-
+                                          nuclear equation of state (EOS) and affect, for instance,
+                                                                                                            taneous description of the binding energy and nuclear
+                                          the forms of gravitational waves from a binary neutron
+                                                                                                            charge radii has proven to be a major challenge [20–
+                                          star merger [6] or the character of super heavy nuclei
+                                                                                                            23]. Moreover, it is still unclear if effective theories con-
+                                          [7]. However, despite the broad experimental efforts, the
+                                                                                                            strained to a finite number of nuclei can provide reliable
+                                          form of the EOS, especially the slope L in the symme-
+                                                                                                            calculations of infinite nuclear matter at supersaturation
+                                          try energy, could only be constrained to a limited range
+                                                                                                            density [5, 12, 24, 25]. Therefore, precision measurements
+                                          [8–10] insufficient for precise model predictions. An al-
+                                                                                                            of charge radii for nuclei with large proton-to-neutron
+                                          ternative approach to constrain L based on the concept
+                                                                                                            asymmetries are critical in guiding the progress of nu-
+                                          of charge symmetry of the nuclear interaction was sug-
+                                                                                                            clear theory and the description of nuclear matter.
+                                          gested recently. It uses the differences of charge radii of
+                                                                                                              The investigation of nuclear charge radii of Si isotopes
+                                                                                                            (Z = 14), in particular, highlights several questions of
+                                          ∗ kkoenig@ikp.tu-darmstadt.de                                     great interest. The charge radius of 32 Si, measured in
+                                          † rgarciar@mit.edu
+                                                                                                            this work, sets a new constraint on L when combined with
+                                          ‡ minamiso@frib.msu.edu
+                                                                                                            data of its mirror partner 32 Ar [26]. Furthermore, nuclear
+                                                                                                                           2
+
+charge radii of Si isotopes play a critical role in studies of   tributed through spontaneous decays. In this cascade
+the appearance or disappearance of nuclear magic num-            decay, low-lying meta-stable states tend to be populated.
+bers [27, 28] and the emergence of exotic nuclear shapes,        One of these meta-stable states (3s2 3p2 1 S0 , 15,394.370
+e.g., bubble nuclei [29, 30]. From the theoretical side,         cm−1 [39]) was used as the lower state for the laser spec-
+recent progress was made in calculating these properties         troscopy. Based on a simulation [33], about 2% of the
+by several many-body methods [20, 30].                           total population reached this 1 S0 state at the time ions
+   However, previous to our work, only measurements for          arrived in the fluorescence detection region (FDR) in-
+the nuclear charge radii of stable silicon isotopes were         stalled 70 cm downstream of the CEC.
+available [31, 32]. This is partly because nuclear charge           The atoms in the 3s2 3p2 1 S0 state were excited
+radii measurements of short-lived Si isotopes pose ma-           with laser light at 391 nm to the 3s2 3p4s 1 Po1 state at
+jor challenges in production and extraction from the             40,991.884 cm−1 . With a probability of 93 %, the ex-
+thick targets of Isotope Separator Online (ISOL) facil-          cited electrons decay at 288 nm to the 3s2 3p2 1 D2 state
+ities. Moreover, silicon is a highly reactive element and        at 6,298.850 cm−1 [39], which allowed us to perform laser-
+likely to form molecular compounds unsuitable for laser          background-free spectroscopy by eliminating the scat-
+spectroscopy experiments. Here, we present measure-              tered 391-nm light. Therefore, we used a Hamamatsu
+ments of the differential charge radius of 32 Si obtained        H11870-09 photo-multiplier tube (PMT) with a quan-
+from collinear laser spectroscopy of 28,29,30,32 Si isotopes     tum efficiency of ≈ 7 % at 288 nm but a four orders of
+after the molecular break-up of SiO molecules. The ex-           magnitude lower sensitivity at 391 nm. Additionally, we
+periment was performed at the BECOLA setup at the                placed an absorption filter (Hoya U340) in front of the
+Facility for Rare Isotope Beams (FRIB).                          PMT, which transmits more than 50 % of the UV light
+   Experiment. The stable 28,29,30 Si isotopes used as a         but absorbs 99.8 % of the scattered 391 nm laser light.
+reference for the isotope shift measurements were pro-           The fluorescence light was collected with an elliptical mir-
+duced in a Penning-ionization gauge (PIG) ion source             ror with MIRO coating from ALANOD, which is highly
+[33] with cathodes of natural silicon. The radioactive           reflective in the deep UV light. The PMT was placed
+32
+   Si beam was generated with an oven-ion source (OIS)           outside the vacuum chamber at the second focal point.
+of the batch-mode ion source system (BMIS) [34]. The             To achieve resonance between atom and laser frequency,
+OIS is a CERN/ISOLDE target ion source unit, in which            Doppler tuning was applied. The atom velocity was al-
+Si powder containing 32 Si was installed and heated up to        tered by applying a small scanning potential difference
+1500◦C to surface ionize Si atoms. The beam, generated           of < 50 V to the CEC, causing Doppler shifts of the
+∼20 m upstream of BECOLA, first went through a dipole            transition frequency, while the laser frequency was kept
+magnet for mass selection. Due to a 1000:1 contamina-            constant. The employed laser was a continuous-wave Ti-
+tion of 32 S relative to 32 Si at mass 32, a mass-48 beam        sapphire laser (Matisse TS, Sirah Lasertechnik) operated
+was selected instead. This mass component was the most           at 782 nm and pumped by a frequency-doubled Nd-YAG
+populated from the BMIS and contained mostly singly-             solid-state laser (Millennia eV, Spectra Physics). The
+charged 32 Si16 O.                                               782-nm light was guided to a cavity-based frequency dou-
+   At BECOLA [35, 36], the ions were first fed into a            bler (Wavetrain, Spectra Physics), creating the 391-nm
+helium-gas-filled radio-frequency quadrupole (RFQ) ion           light. This light was transported via an optical fiber to
+trap [37] floated at a potential of 29813 V. The helium-         the beamline and irradiated in collinear geometry. In
+buffer gas pressure was set to 120 mTorr. Since the beam         front of the optical fiber, an acousto-optical modulator
+energy from the ion sources was 30 keV, the injection            (AOM) was used to block the laser beam. Spectroscopy
+energy into the RFQ was about 190 eV. This injection             was performed with a laser power of 4 mW and a laser-
+energy was sufficient to break the SiO molecules by col-         beam diameter of 2 mm at the interaction region. The
+lisions with the helium buffer gas to be left with bare          short-term frequency stabilization was realized via side-
+singly charged Si ions required for laser spectroscopy. At       of-fringe locking to a reference cavity. For long-term
+a 100 V lower injection energy, no laser spectroscopy sig-       stabilization, the cavity length was controlled by feed-
+nal was observed due to a low dissociation efficiency. At        back from a wavelength meter (WSU30, HighFinesse)
+a 100 V higher injection energy, the stopping efficiency         calibrated every minute to a helium-neon laser (SL 03,
+in the RFQ was decreased, and only a weak resonance              SIOS Meßtechnik).
+signal was observed. The resulting bare singly charged              To avoid optical depopulation along the 70 cm flight
+Si ions were cooled by collisions with the He buffer gas         path between CEC and FDR by the strong UV decay,
+and then extracted as a continuous beam.                         the AOM was used to chop the laser beam so that only
+   Since Si+ ions are not accessible by laser spectroscopy       unprobed atoms were excited in the FDR. A continu-
+due to the lack of transitions in the optical regime,            ous ion beam was chosen over a bunched beam to avoid
+the ions were first neutralized with Na vapor inside the         uncertainties caused by a varying temporal overlap be-
+charge-exchange cell (CEC) [38]. The CEC was heated              tween the ion bunch with a time spread of typically 1 µs
+to 410◦ C, leading to a 50 % neutralization efficiency of        and the time width of the laser (0.3 µs). More details
+the incoming ion beam. During the charge exchange                on the experimental method are presented in the sup-
+process, many electronic states are populated and redis-         plementary material. Examples of the measured spectra
+                                                                                                                                                               3
+
+                                                                        28
+                                                                          Si                   TABLE I. Measured isotope shifts δν A,28 = ν A − ν 28 relative
+                                                                                               to 28 Si, differential δhr 2 i, and absolute Rch charge radii. The
+                                                                                               Rch of the stable Si isotopes and 32 Ar are taken from [31].
+
+
+
+
+  Signal intensity (arb. units)
+                                                             29
+                                                               Si                              The charge radius of 32 Si was extracted from the isotope shift
+                                                                                               and the atomic factors given in Tab. II.
+                                                                                                                δν A,28          δhr 2 iA,28    Rch
+                                                     30
+                                                      Si                                                        (MHz)              (fm2 )       (fm)
+                                                                                               28
+                                                                                                  Si             0                   0          3.1224 (24) [31]
+                                                                                               29
+                                  32                                                              Si     -425.1 (1.1) (2.1)     -0.030 (36)     3.1176 (52) [31]
+                                    Si                                                         30
+                                                                                                  Si     -805.0 (1.1) (2.1)      0.070 (29)     3.1336 (40) [31]
+                                                                                               32
+                                                                                                  Si    -1505.3 (3.1) (2.1)     0.195 (76)      3.153 (12)
+                                                                                               32
+                                                                                                  Ar             -                   -          3.3468 (62) [31]
+                            -2000            -1500         -1000        -500       0   500
+                                                      Relative frequency (MHz)
+                                                                                               TABLE II. Total mass-shift K (MS) and field-shift F (el) pa-
+FIG. 1. Normalized resonance spectra of 28,29,30,32 Si. Inelas-                                rameters from a King fit with the measured Si radii [31], from
+tic collisions during the charge exchange process led to slightly                              two different atomic calculations, and from a combined anal-
+asymmetric line shapes and were considered in the fit func-                                    ysis. In the latter case, the first set of calculations (A) was
+tion [38]. The frequency is relative to the centroid of 28 Si.                                 used to constrain the field-shift parameter in the King-fit pro-
+                                                                                               cedure. These ”combined” K (MS) and F (el) were used in the
+                                                                                               further analysis and validated by a second independent set of
+are shown in Fig. 1. For the isotope 29 Si with nuclear                                        atomic calculations (B).
+spin I = 1/2, the measured hyperfine splitting allowed
+the determination of the magnetic hyperfine parameter                                                  Series                   K (MS)                 F (el)
+                                                                                                                               (GHz u)              (MHz/fm2 )
+Aupper = −252.5(6) MHz. To reduce systematic contri-
+                                                                                                     King fit                 −341.1 (2.2)           114 (76)
+butions (e.g., from the wavelength meter), at least five                                         Calculation A                                        97.0 (8)
+different laser-frequency sets at different beam energies                                      Constrained King fit           −340.8 (1.4)            97.0 (8)
+were measured as detailed in [40]. The results are listed                                        Calculation B                 −373 (24)             93.7(3.7)
+in Tab. I together with the literature values of the nuclear
+charge radii of the stable isotopes [31].
+   The present isotope shifts and absolute radii [31]
+were used in a King fit procedure [41] to extract the                                          in a charge radius of R(32 Si) = 3.153 (12) fm. Fig. 2 com-
+mass and field-shift constants, K MS and F el . The                                            pares the experimental findings with theoretical results
+limited amount of reference isotopes, however, restricted                                      from three different complementary many-body methods:
+the accuracy, particularly for F el . Hence, additional                                        i. Density function calculations (DFT) using two func-
+atomic calculations (method A in Tab. II) were utilized                                        tionals, NL3* and SVmin, [42, 43]; ii. Valence-Space In-
+to constrain the field-shift parameter in the King                                             Medium Similarity Renormalization Group (VS-IMSRG)
+fit. The results of the combined determination of                                              calculations [44–46] using two parametrizations of the
+K MS = −340.8 (1.4) GHz u and F el = 97.0 (8) MHz/fm2                                          inter-nucleon interaction, EM1.8 2.0, which generally re-
+enable an increased precision in the determination of                                          produces ground-state energies well, but underpredicts
+nuclear charge radii and are used in the further analysis.                                     absolute charge radii [47, 48], and ∆N2 LOGO , including
+Additionally, an independent set of atomic calculations                                        explicit ∆-degrees of freedom showing an improved de-
+(method B) confirmed the determined atomic parame-                                             scription of radii [49]; and iii. nuclear lattice effective
+ters (see Table II). Details of the atomic calculations can                                    field theory calculations [20]. Further details of the cal-
+be found in the supplementary material.                                                        culations are included in the supplementary material.
+                                                                                                  As seen in Fig. 2, the theoretical results exhibit diverg-
+  Nuclear charge radii vs nuclear theory. The extracted                                        ing trends as a function of the neutron number. Within
+atomic factors were used to determine the differential                                         uncertainties, the lattice and the DFT calculation using
+mean square charge radius δhr2 i of 32 Si, using the ex-                                       the SVmin functional show a good agreement with the
+pression                                                                                       experiment. Interestingly, VS-IMSRG results with the
+                                                                                               EM1.8 2.0 interaction deviate from the experimental
+                                                                    ′          ′
+                                              2 A,A′        δν A,A − µA,A K (MS)               trend in contrast to other regions of the nuclear chart
+                                           δhr i          =                      ,       (1)   where the same interaction has provided a good de-
+                                                                    F (el)
+                                       ′
+                                                                                               scription of differential charge radii [23, 50, 51]. The
+with µA,A = (mA −mA′ )/((mA +me )(mA′ +me )), where                                            calculations with the ∆N2 LOGO (394) interaction are
+mA,A′ and me are the atomic masses of Si and the elec-                                         closer to the experimental data, especially with 28,29,32 Si,
+tron mass, respectively. With the isotope shift given in                                       but fall short in reproducing 30 Si. Furthermore, the
+Tab. I, we obtained δhr2 i32,28 = 0.195 (76) fm2 resulting                                     VS-IMSRG results predict very different trends beyond
+                                                                                                                             4
+
+                                                                  figure without meaning of their y-axis position. These
+                                                                  constraints come from the Pb neutron-skin thickness
+                                                                  (PREX II) [56], the GW170817 binary neutron star
+                                                                  merger [57], the nuclear electric dipole polarizability αD
+                                                                  [58], and the 54 Ni−54 Fe mirror-pair radii [54]. Our result
+                                                                  agrees well with most of the other findings. However,
+                                                                  the PREX II evaluation from Ref. [56] indicates a
+                                                                  stiffer nuclear EOS. For comparison, our theoretical
+                                                                  results for ∆Rch and L from lattice and VS-IMSRG
+                                                                  calculations are depicted in Fig. 3. As VS-IMSRG
+                                                                  calculations are not developed yet to calculate proper-
+                                                                  ties of nuclear matter, we used our calculated charge
+                                                                  radii differences and literature values of L using the
+                                                                  ∆N2 LOGO and EM1.8 2.0 interactions [25, 59]. The
+                                                                  VS-IMSRG calculations overestimate ∆Rch , while the
+                                                                  lattice calculations yield a slightly smaller value, mainly
+FIG. 2. Experimental and theoretical differential mean square     due to an underestimation of Rch (32 Ar) compared to
+charge radii of Si. Only the nuclear lattice calculation pro-     experimental data. The results for L, however, are
+vided an uncertainty which is plotted as a gray band. To-         in good agreement with complementary calculations
+gether with the DFT calculations using the SVmin functional,
+                                                                  available in the literature, such as Quantum Monte
+the lattice results agree with the experimental results.
+                                                                  Carlo [60, 61], energy density functionals [62, 63], chiral
+                                                                  effective field theory calculations [5], and a combined
+                                                                  analysis of astrophysical data with PREX II and chiral
+A = 32 compared to lattice and DFT. A major recent
+                                                                  effective field theory [64]. All of those theoretical results
+achievement of nuclear lattice calculations has been the
+                                                                  agree with our experimental constraint of L ≤ 60 MeV.
+description of absolute nuclear charge radii [20]. Such
+absolute results are shown, in Fig. 5 in the supplemen-
+tary material. The VS-IMSRG calculations significantly               Conclusions and Outlook. We performed collinear laser
+underestimate the nuclear size, which is an unsolved              spectroscopy of 28,29,30,32 Si and determined the nuclear
+challenge for most of the ab-initio calculations of medium        charge radius of 32 Si. Our experimental result provides
+and heavy mass nuclei, largely stemming from the input            an essential benchmark for the development of theoreti-
+chiral interactions themselves [22, 23, 52]. On the other         cal models and is in good agreement with ab initio lattice
+hand, DFT calculations using the SVmin functional                 predictions and DFT calculations using the SVmin func-
+overestimate the radii, while the NL3* functional yields          tional. In contrast to the results for different regions of
+good overall radii but misses the experimental trend.             the nuclear chart [23, 52], VS-IMSRG calculations fall
+                                                                  short of reproducing the charge radii of silicon isotopes.
+   Mirror radii and nuclear matter. Within the DFT                Beyond A = 32, the applied theoretical models signifi-
+framework, the sensitivity of the mirror charge radii dif-        cantly deviate in their trends, motivating further research
+ference, ∆Rch = Rp (N, Z)−Rp (Z, N ), to L, was found to          of neutron-rich silicon isotopes.
+be correlated with |N − Z|× L [8, 12, 13], where N and Z             The present radius of 32 Si, combined with the liter-
+are the neutron and proton numbers, respectively. This            ature value of 32 Ar, allowed testing the correlation be-
+correlation has already been applied to set constraints           tween the nuclear mirror radii differences and the slope
+on L in 36 Ca-36 S, 38 Ca-38 Ar [53] and 54 Ni-54 F [54] pairs.   of the symmetry energy of the equation of state of the nu-
+Since the nuclear charge radius of 32 Ar is known [26], our       clear matter. The result suggests a value of L ≤ 60 MeV,
+measurement of 32 Si completes the 32 Ar-32 Si pair with          that is in good agreement with constraints obtained from
+|N –Z| = 4. The experimental values are listed in Tab. I,         other mirror pairs [53, 54] and different experimental ob-
+and yield ∆Rch = Rch (32 Si) − Rch (32 Ar) = 0.194 (14) fm.       servables, such as gravitational waves of the binary neu-
+   To illustrate the correlation between ∆Rch and                 tron star merger [6] and nuclear reactions [65].
+L, DFT calculations were performed for 48 Skyrme                     The silicon isotopic chain further exhibits unique fea-
+energy-density functionals (EDF) [55], and the results            tures that make these nuclear systems particularly chal-
+are shown in Fig. 3. The colors in the figure indicate            lenging and attractive for our understanding of the nu-
+the assumed values for the neutron skin of 208 Pb:                clear many-body problem. Of special future interest is
+0.12 fm (red), 0.16 fm (orange), 0.20 fm (green), and             the study of the suggested “doubly-magic” nuclei 34 Si
+0.24 fm (blue). These calculations are analogous to               [66] and 42 Si [28, 67], as well as the suggested “bubble”
+those carried out for the A = 36 mirror pair 36 Ca -              structure in 34 Si [29, 30, 68]. Moreover, a future charge
+36
+   S in [53], and are described in the supplementary              radius measurement of the neutron-deficient isotope 22 Si
+material. The correlation and our extracted value of              could be combined with its mirror 22 O to form their mir-
+∆Rch yield a constraint of L ≤ 60 MeV. As a reference,            ror radii difference with the largest proton-neutron asym-
+other experimental constraints of L are shown in the              metry |N − Z| = 6 of all reasonably accessible pairs, thus
+                                                                                                                               5
+
+                                   EM1.8_2.0                         and PHY-21-10365, and the U.S. Department of Energy
+                                                                     under the grants DE-SC0021176, DE-SC0021152, DE-
+                                        N2LOgo                       SC0013365, DE-SC0023658, SciDAC-5 NUCLEI Collab-
+                                                        PREX II      oration. Calculations of isotope shift constants have
+                            0.25    GW 170817                        been supported by the Russian Science Foundation Grant
+
+
+
+
+  ∆Rch (32Ar - 32Si) (fm)
+                                      D                             No. 19-72-10019. We thank the Center for Informa-
+                                       ∆Rch(54Ni54Fe)
+                                                                     tion Technology of the University of Groningen for their
+                                                                     support and for providing access to the Peregrine high-
+                                                                     performance computing cluster. JK acknowledges the
+                                                                     support of a Feodor Lynen Fellowship of the Alexander-
+                            0.20                                     von-Humboldt Foundation. YZM was supported by the
+                                                                     National Natural Science Foundation of China under
+                                                                     Grants No. 12105106 and China Postdoctoral Science
+                                                                     Foundation under Grant No. BX20200136. The work of
+                                                                     UGM and SE was supported in part by the European Re-
+                                                                     search Council (ERC) under the European Union’s Hori-
+                            0.15                     Lattice         zon 2020 research and innovation program (grant agree-
+                                                                     ment No. 101018170). The work of UGM was further
+                               0               50              100
+                                                    L (MeV)          supported by VolkswagenStiftung (Grant no. 93562) and
+                                                                     by the CAS President’s International Fellowship Initia-
+FIG. 3. ∆Rch (32 Ar−32 Si) as a function of L. The experimen-        tive (PIFI) (Grant No. 2018DM0034). For the lattice cal-
+tal 1σ constraint of ∆Rch is indicated by the horizontal dashed      culations, we acknowledge computational resources pro-
+lines. The solid circles are the results of Skyrme EDF, and the      vided by the Oak Ridge Leadership Computing Facility
+crosses are for the CODF calculations. The overlapping area,         through the INCITE award “Ab-initio nuclear structure
+highlighted in gray, shows our constraint for L ≤ 60 MeV. It         and nuclear reactions”, the Southern Nuclear Science
+is in good agreement with the result from the 54 Ni-54 Fe pair       Computing Center, the Gauss Centre for Supercomput-
+[54], with the findings from the electric dipole polarizability      ing e.V. (www.gauss-centre.eu) for computing time on
+αD [58], the neutron star merger GW 170817 [57] but smaller          the GCS Supercomputer JUWELS at the Jülich Super-
+than the PREX II result [56]. Please note that those are
+                                                                     computing Centre (JSC), and the Institute for Cyber-
+only plotted as reference on the L axis and are not correlated
+to ∆Rch . From our theoretical calculations on the lattice           Enabled Research at Michigan State University. VS-
+and from VS-IMSRG calculations with the EM1.8 2.0 and                IMSRG calculations are supported by NSERC under
+∆N2 LOGO interaction, we deduced ∆Rch and related those              grants SAPIN-2018-00027 and RGPAS-2018-522453 as
+with corresponding calculations for L [20, 25, 49].                  well as the Arthur B. McDonald Canadian Astroparti-
+                                                                     cle Physics Research Institute. We thank S. R. Stroberg
+                                                                     for the imsrg++ code [69] used to perform these calcula-
+resulting in the highest sensitivity to L.                           tions. Computations were performed with an allocation
+                                                                     of computing resources on Cedar at WestGrid and the
+                                                                     Digital Research Alliance of Canada.
+                                     ACKNOWLEDGMENTS
+
+  This work was supported in part by the National
+Science Foundation under Grant No. PHY-21-11185
+
+
+
+
+ [1] E. Epelbaum, H.-W. Hammer, and U.-G. Meißner,                        Phys. Rev. Lett. 119, 161101 (2017).
+     Rev. Mod. Phys. 81, 1773 (2009).                                 [7] W. Nazarewicz, Nat. Phys. 14, 537 (2018).
+ [2] H. Hergert, Front. Phys. 8, 379 (2020).                          [8] X.        Roca-Maza          and        N.        Paar,
+ [3] B. Hu, W. Jiang, T. Miyagi, Z. Sun, A. Ekström,                     Prog. Part. Nucl. Phys. 101, 96 (2018).
+     C. Forssén, G. Hagen, J. D. Holt, T. Papenbrock, S. R.          [9] C. J. Horowitz, E. F. Brown, Y. Kim, W. G. Lynch,
+     Stroberg, and I. Vernon, Nat. Phys. 18, 1196 (2022).                 R. Michaels, A. Ono, J. Piekarewicz, M. B. Tsang, and
+ [4] C. D. Capano, I. Tews, S. M. Brown, B. Margalit, S. De,              H. H. Wolter, J. Phys. G 41, 093001 (2014).
+     S. Kumar, D. A. Brown, B. Krishnan, and S. Reddy,               [10] X. Vinas, M. Centelles, X. Roca-Maza, and M. Warda,
+     Nat. Astron. 4, 625 (2020).                                          Eur. Phys. J. A 50, 27 (2014).
+ [5] C. Drischler, R. J. Furnstahl, J. A. Melendez, and D. R.        [11] N. Wang and T. Li, Phys. Rev. C 88, 011301 (2013).
+     Phillips, Phys. Rev. Lett. 125, 202702 (2020).                  [12] B. A. Brown, Phys. Rev. Lett. 119, 122502 (2017).
+ [6] B.     P.     Abbot      et    al.    (LIGO     Scientific      [13] J.       Yang         and         J.       Piekarewicz,
+     Collaboration        and       Virgo      Collaboration),            Phys. Rev. C 97, 014314 (2018).
+                                                                                                                        6
+
+[14] P.-G.       Reinhard       and      W.       Nazarewicz,        Prog. Part. Nucl. Phys. 129, 104005 (2023).
+     Phys. Rev. C 105, L021301 (2022).                          [33] C. Ryder, K. Minamisono, H. Asberry, B. Isher-
+[15] B.      A.      Brown       and     K.      Minamisono,         wood, P. Mantica, A. Miller, D. Rossi, and R. Strum,
+     Phys. Rev. C 106, L011304 (2022).                               Spectrochim. Acta Part B At. Spectrosc. 113, 16 (2015).
+[16] Y. N. Huang, Z. Z. Li,               and Y. F. Niu,        [34] C. Sumithrarachchi, Y. Liu, S. Rogers, S. Schwarz,
+     Phys. Rev. C 107, 034319 (2023).                                G. Bollen, N. Gamage, A. Henriques, A. Lapierre,
+[17] R. An, S. Sun, L.-G. Cao, and F.-S. Zhang, (2023),              R. Ringle, I. Yandow, A. Villari, K. Domnanich,
+     arXiv:2303.14667 [nucl-th].                                     S. Satija, G. Severin, M. Au, J. Ballof, Y. V. Gar-
+[18] P. Bano, S. P. Pattnaik, M. Centelles, X. Viñas, and           cia, M. Owen, E. Reis, S. Rothe, and S. Stegemann,
+     T. R. Routray, Phys. Rev. C 108, 015802 (2023).                 Nucl. Instrum. Methods Phys. Res. B 541, 301 (2023).
+[19] J. Piekarewicz, Phys. Rev. C 83, 034319 (2011).            [35] K. Minamisono, P. Mantica, A. Klose, S. Vin-
+[20] S. Elhatisari, L. Bovermann, E. Epelbaum, D. Frame,             nikova, A. Schneider, B. Johnson, and B. Barquest,
+     F. Hildenbrand, M. Kim, Y. Kim, H. Krebs, T. A. Lähde,         Nucl. Instrum. Methods Phys. Res. A 709, 85 (2013).
+     D. Lee, N. Li, B.-N. Lu, Y. Ma, U.-G. Meißner, G. Ru-      [36] D. M. Rossi, K. Minamisono, B. R. Barquest, G. Bollen,
+     pak, S. Shen, Y.-H. Song, and G. Stellin, (2022),               K. Cooper, M. Davis, K. Hammerton, M. Hughes,
+     arXiv:2210.17488 [nucl-th].                                     P. F. Mantica, D. J. Morrissey, R. Ringle, J. A.
+[21] A. Ekström, G. R. Jansen, K. A. Wendt, G. Ha-                  Rodriguez, C. A. Ryder, S. Schwarz, R. Strum,
+     gen, T. Papenbrock, B. D. Carlsson, C. Forssén,                C. Sumithrarachchi, D. Tarazona,          and S. Zhao,
+     M. Hjorth-Jensen, P. Navrátil, and W. Nazarewicz,              Rev. Sci. Instrum. 85, 093503 (2014).
+     Phys. Rev. C 91, 051301 (2015).                            [37] B. Barquest, G. Bollen, P. Mantica, K. Minamisono,
+[22] R. F. Garcia Ruiz, M. L. Bissell, K. Blaum,                     R. Ringle, S. Schwarz,        and C. Sumithrarachchi,
+     A. Ekström, N. Frömmgen, G. Hagen, M. Ham-                    Nucl. Instrum. Methods Phys. Res. A 866, 18 (2017).
+     men, K. Hebeler, J. D. Holt, G. R. Jansen,                 [38] A. Klose, K. Minamisono, C. Geppert, N. Frömmgen,
+     M. Kowalska, K. Kreim, W. Nazarewicz, R. Neugart,               M. Hammen, J. Krämer, A. Krieger, C. Levy,
+     G. Neyens, W. Nörtershäuser, T. Papenbrock, J. Papuga,        P. Mantica, W. Nörtershäuser,       and S. Vinnikova,
+     A. Schwenk, J. Simonis, K. A. Wendt, and D. T. Yor-             Nucl. Instrum. Methods Phys. Res. A 678, 114 (2012).
+     danov, Nat. Phys. 12, 594 (2016).                          [39] NIST, “Atomic Spectra Database Ionization Energies Form,”
+[23] R. de Groote, J. Billowes, C. Binnersley, M. Bis-               (2021).
+     sell, T. Cocolios, T. Day Goodacre, G. Farooq-Smith,       [40] K. König, F. Sommer, J. Lantis, K. Minamisono,
+     D. Fedorov, K. Flanagan, S. Franchoo, R. Gar-                   W. Nörtershäuser, S. Pineda,          and R. Powel,
+     cia Ruiz, W. Gins, J. Holt, A. Koszorus, T. Miyagi,             Phys. Rev. C 103, 054305 (2021).
+     W. Nazarewicz, G. Neyens, P. Reinhard, and X. Yang,        [41] W. H. King, Isotope Shifts in Atomic Spectra (Springer
+     Nat. Phys. 16, 620 (2020).                                      Science+Business Media , New York, 1984).
+[24] M. B. Tsang, J. R. Stone, F. Camera, P. Danielewicz,       [42] S. E. Agbemava, A. V. Afanasjev, D. Ray, and P. Ring,
+     S. Gandolfi, K. Hebeler, C. J. Horowitz, J. Lee,                Phys. Rev. C 89, 054320 (2014).
+     W. G. Lynch, Z. Kohley, R. Lemmon, P. Möller,             [43] P. Klüpfel, P.-G. Reinhard, T. J. Bürvenich, and J. A.
+     T. Murakami, S. Riordan, X. Roca-Maza, F. Sammar-               Maruhn, Phys. Rev. C 79, 034310 (2009).
+     ruca, A. W. Steiner, I. Vidaña, and S. J. Yennello,       [44] S. R. Stroberg, A. Calci, H. Hergert, J. D.
+     Phys. Rev. C 86, 015803 (2012).                                 Holt, S. K. Bogner, R. Roth,           and A. Schwenk,
+[25] G. Hagen, A. Ekström, C. Forssén, G. R. Jansen,               Phys. Rev. Lett. 118, 032502 (2017).
+     W. Nazarewicz, T. Papenbrock, K. A. Wendt, S. Bacca,       [45] S. R. Stroberg, S. K. Bogner, H. Hergert, and J. D. Holt,
+     N. Barnea, B. Carlsson, C. Drischler, K. Hebeler,               Ann. Rev. Nucl. Part. Sci. 69, 307 (2019).
+     M. Hjorth-Jensen, M. Miorelli, G. Orlandini, A. Schwenk,   [46] T. Miyagi, S. R. Stroberg, J. D. Holt, and N. Shimizu,
+     and J. Simonis, Nat. Phys. 12, 186 (2016).                      Phys. Rev. C 102, 034320 (2020).
+[26] A. Klein, B. Brown, U. Georg, M. Keim, P. Lievens,         [47] J. Simonis, S. R. Stroberg, K. Hebeler, J. D. Holt, and
+     R. Neugart, M. Neuroth, R. Silverans, L. Vermeeren, and         A. Schwenk, Phys. Rev. C 96, 014303 (2017).
+     ISOLDE Collaboration, Nucl. Phys. A 607, 1 (1996).         [48] S. R. Stroberg, J. D. Holt, A. Schwenk, and J. Simonis,
+[27] J. Piekarewicz, J. Phys. G 34, 467 (2007).                      Phys. Rev. Lett. 126, 022501 (2021).
+[28] J. Fridmann, I. Wiedenhoever, A. Gade, L. Baby,            [49] W. G. Jiang, A. Ekström, C. Forssén, G. Ha-
+     D. Bazin, B. Brown, C. Campbell, J. Cook, P. Cottle,            gen,    G. R. Jansen,            and T. Papenbrock,
+     E. Diffenderfer, D. Dinca, T. Glasmacher, P. Hansen,            Phys. Rev. C 102, 054301 (2020).
+     K. Kemper, J. Lecouey, W. Mueller, H. Olliver,             [50] S.           Malbrunot-Ettenauer           et        al.,
+     E. Rodriguez-Vieitez, J. Terry,      and K.-i. Yoneda,          Phys. Rev. Lett. 128, 022502 (2022).
+     Nature 435, 922 (2005).                                    [51] F. Sommer, K. König, D. M. Rossi, N. Everett,
+[29] A. Mutschler, A. Lemasson, O. Sorlin, D. Bazin,                 D. Garand, R. P. de Groote, J. D. Holt, P. Imgram,
+     C. Borcea, R. Borcea, Z. Dombrádi, J.-P. Ebran,                A. Incorvati, C. Kalman, A. Klose, J. Lantis, Y. Liu,
+     A. Gade, H. Iwasaki, E. Khan, A. Lepailleur, F. Recchia,        A. J. Miller, K. Minamisono, T. Miyagi, W. Nazarewicz,
+     T. Roger, F. Rotaru, D. Sohler, M. Stanoiu, S. Stroberg,        W. Nörtershäuser, S. V. Pineda, R. Powel, P.-G.
+     J. Tostevin, and K. Wimmer, Nat. Phys. 13, 152 (2017).          Reinhard, L. Renth, E. Romero-Romero, R. Roth,
+[30] T. Duguet, V. Somà, S. Lecluse, C. Barbieri, and               A. Schwenk, C. Sumithrarachchi, and A. Teigelhöfer,
+     P. Navrátil, Phys. Rev. C 95, 034319 (2017).                   Phys. Rev. Lett. 129, 132501 (2022).
+[31] I.        Angeli         and        K.        Marinova,    [52] Á. Koszorús, X. F. Yang, W. G. Jiang, S. J. Novario,
+     Atomic Data and Nuclear Data Tables 99, 69 (2013).              S. W. Bai, J. Billowes, C. L. Binnersley, M. L. Bis-
+[32] X. Yang, S. Wang, S. Wilkins, and R. Garcia Ruiz,
+     sell, T. E. Cocolios, B. S. Cooper, R. P. de Groote,        [71] DIRAC, a relativistic ab initio electronic structure pro-
+     A. Ekström, K. T. Flanagan, C. Forssén, S. Franchoo,           gram, Release DIRAC19 (2019), written by A. S. P.
+     R. F. G. Ruiz, F. P. Gustafsson, G. Hagen, G. R. Jansen,         Gomes, T. Saue, L. Visscher, H. J. Aa. Jensen, and R.
+     A. Kanellakopoulos, M. Kortelainen, W. Nazarewicz,               Bast, with contributions from I. A. Aucar, V. Bakken,
+     G. Neyens, T. Papenbrock, P. G. Reinhard, C. M. Rick-            K. G. Dyall, S. Dubillard, U. Ekstroem, E. Eliav, T.
+     etts, B. K. Sahoo, A. R. Vernon, and S. G. Wilkins,              Enevoldsen, E. Fasshauer, T. Fleig, O. Fossgaard, L.
+     Nat. Phys. 17, 439 (2021).                                       Halbert, E. D. Hedegaard, T. Helgaker, J. Henriksson,
+[53] B. A. Brown, K. Minamisono, J. Piekarewicz, H. Herg-             M. Ilias, Ch. R. Jacob, S. Knecht, S. Komorovsky, O.
+     ert, D. Garand, A. Klose, K. König, J. D. Lantis,               Kullie, J. K. Laerdahl, C. V. Larsen, Y. S. Lee, H. S.
+     Y. Liu, B. Maaß, A. J. Miller, W. Nörtershäuser, S. V.         Nataraj, M. K. Nayak, P. Norman, M. Olejniczak, J.
+     Pineda, R. C. Powel, D. M. Rossi, F. Sommer, C. Sum-             Olsen, J. M. H. Olsen, Y. C. Park, J. K. Pedersen, M.
+     ithrarachchi, A. Teigelhöfer, J. Watkins, and R. Wirth,         Pernpointner, R. Di Remigio, K. Ruud, P. Salek, B.
+     Phys. Rev. Research 2, 022035 (2020).                            Schimmelpfennig, B. Senjean, A. Shee, J. Sikkema, A.
+[54] S. V. Pineda, K. König, D. M. Rossi, B. A.                      J. Thorvaldsen, J. Thyssen, J. van Stralen, M. L. Vidal,
+     Brown, A. Incorvati, J. Lantis, K. Minamisono,                   S. Villaume, O. Visser, T. Winther, and S. Yamamoto
+     W. Nörtershäuser, J. Piekarewicz, R. Powel, and F. Som-        (see http://diracprogram.org). (accessed on 4 February
+     mer, Phys. Rev. Lett. 127, 182503 (2021).                        2022).
+[55] B. A. Brown, Phys. Rev. Lett. 111, 232502 (2013).           [72] R. Saue, T. Bast, A. S. P. Gomes, H. J. A. Jensen,
+[56] B. T. Reed, F. J. Fattoyev, C. J. Horowitz, and                  L. Visscher, I. A. Aucar, R. Di Remigio, K. G. Dyall,
+     J. Piekarewicz, Phys. Rev. Lett. 126, 172503 (2021).             E. Eliav, E. Fasshauer, T. Fleig, L. Halbert, E. D. Hede-
+[57] C.        A.       Raithel        and        F.      Özel,      gard, B. Helmich-Paris, M. Ilias, C. R. Jacob, S. Knecht,
+     Astrophys. J. 885, 121 (2019).                                   J. K. Laerdahl, M. L. Vidal, M. K. Nayak, M. Olejniczak,
+[58] X. Roca-Maza, X. Viñas, M. Centelles, B. K. Agrawal,            J. M. H. Olsen, M. Pernpointner, B. Senjean, A. Shee,
+     G. Colò, N. Paar, J. Piekarewicz, and D. Vretenar,              A. Sunaga, and J. N. P. van Stralen, J. Chem. Phys.
+     Phys. Rev. C 92, 064304 (2015).                                  152, 204104 (2020).
+[59] W. G. Jiang, A. Ekström, C. Forssén, G. Ha-               [73] K. G. Dyall, Theor. Chem. Acc. 135, 128 (2016).
+     gen,    G. R. Jansen,             and T. Papenbrock,        [74] A. Landau,         E. Eliav,         and U. Kaldor,
+     Phys. Rev. C 102, 054301 (2020).                                 Intermediate Hamiltonian Fock-space coupled-cluster method ,
+[60] A.       W.       Steiner       and       S.    Gandolfi,        Vol. 39 (Academic Press, 2001) pp. 171–188.
+     Phys. Rev. Lett. 108, 081102 (2012).                        [75] F. P. Gustafsson, C. M. Ricketts, M. L. Reitsma, R. F.
+[61] S. Gandolfi, J. Carlson, S. Reddy, A. Steiner, and               Garcia Ruiz, S. W. Bai, J. C. Berengut, J. Billowes, C. L.
+     R. Wiringa, Eur. Phys. J. A 50, 10 (2013).                       Binnersley, A. Borschevsky, T. E. Cocolios, B. S. Cooper,
+[62] P.-G. Reinhard, X. Roca-Maza, and W. Nazarewicz,                 R. P. de Groote, K. T. Flanagan, A. Koszorús, G. Neyens,
+     Phys. Rev. Lett. 127, 232501 (2021).                             H. A. Perrett, A. R. Vernon, Q. Wang, S. G. Wilkins, and
+[63] P.-G. Reinhard, X. Roca-Maza, and W. Nazarewicz,                 X. F. Yang, Phys. Rev. A 102, 052812 (2020).
+     Phys. Rev. Lett. 129, 232501 (2022).                        [76] A. V. Oleynichenko, A. Zaitsevskii, and E. Eliav, in
+[64] R. Essick, I. Tews, P. Landry,          and A. Schwenk,          Supercomputing , Vol. 1331, edited by V. Voevodin and
+     Phys. Rev. Lett. 127, 192701 (2021).                             S. Sobolev (Springer International Publishing, Cham,
+[65] M. B. Tsang, J. R. Stone, F. Camera, P. Danielewicz,             2020) pp. 375–386.
+     S. Gandolfi, K. Hebeler, C. J. Horowitz, J. Lee,            [77] A. V. Oleynichenko, A. Zaitsevskii, L. V. Skripnikov,
+     W. G. Lynch, Z. Kohley, R. Lemmon, P. Möller,                   and E. Eliav, Symmetry 12, 1101 (2020).
+     T. Murakami, S. Riordan, X. Roca-Maza, F. Sammar-           [78] V. M. Shabaev, Theor. Math. Phys. 63, 588 (1985).
+     ruca, A. W. Steiner, I. Vidaña, and S. J. Yennello,        [79] C. W. P. Palmer, J. Phys. B: At. Mol. Opt. Phys. 20, 5987 (1987).
+     Phys. Rev. C 86, 015803 (2012).                             [80] V. M. Shabaev, Sov. J. Nucl. Phys. 47, 69 (1988).
+[66] P. Baumann, A. Huck, G. Klotz, A. Knipper, G. Walter,       [81] V.     M.     Shabaev     and     A.     N.    Artemyev,
+     G. Marguier, H. Ravn, C. Richard-Serre, A. Poves, and            J. Phys. B: At. Mol. Opt. Phys. 27, 1307 (1994).
+     J. Retamosa, Phys. Lett. B 228, 458 (1989).                 [82] G. Penyazkov, S. D. Prosnyak, A. E. Barzakh, and L. V.
+[67] B. Bastin, S. Grévy, D. Sohler, O. Sorlin, Z. Dombrádi,        Skripnikov, J. Chem. Phys. 158, 114110 (2023).
+     N. L. Achouri, J. C. Angélique, F. Azaiez, D. Bai-         [83] V. A. Dzuba, V. V. Flambaum, and M. G. Kozlov,
+     borodin, R. Borcea, C. Bourgeois, A. Buta, A. Bürger,           Phys. Rev. A 54, 3948 (1996).
+     R. Chapman, J. C. Dalouzy, Z. Dlouhy, A. Drouard,           [84] E.     V.      Kahl      and      J.     C.     Berengut,
+     Z. Elekes, S. Franchoo, S. Iacob, B. Laurent, M. Lazar,          Comput. Phys. Commun. 238, 232 (2019).
+     X. Liang, E. Liénard, J. Mrazek, L. Nalpas, F. Ne-         [85] Y.-Z. Ma, Z. Lin, B.-N. Lu, S. Elhatisari, D. Lee, N. Li,
+     goita, N. A. Orr, Y. Penionzhkevich, Z. Podolyák,               U.-G. Meißner, A. W. Steiner, and Q. Wang, (2023),
+     F. Pougheon, P. Roussel-Chomaz, M. G. Saint-Laurent,             arXiv:2306.04500 [nucl-th].
+     M. Stanoiu, I. Stefan, F. Nowacki, and A. Poves,            [86] T. Miyagi, S. R. Stroberg, P. Navrátil, K. Hebeler, and
+     Phys. Rev. Lett. 99, 022503 (2007).                              J. D. Holt, Phys. Rev. C 105, 014302 (2022).
+[68] J.     Yao,      H.      Mei,            and    Z.      Li, [87] K. Hebeler, S. K. Bogner, R. J. Furnstahl, A. Nogga, and
+     Phys. Lett. B 723, 459 (2013).                                   A. Schwenk, Phys. Rev. C 83, 031301(R) (2011).
+[69] S. R. Stroberg, “https://github.com/ragnarstroberg/imsrg,” .[88] N. Shimizu, T. Mizusaki, Y. Utsuno, and Y. Tsunoda,
+[70] K. R. Anton, S. L. Kaufman, W. Klempt, G. Moruzzi,               Comput. Phys. Commun. 244, 372 (2019).
+     R. Neugart, E. W. Otten,              and B. Schinzler,     [89] B.     A.      Brown      and      W.     A.      Richter,
+     Phys. Rev. Lett. 40, 642 (1978).                                 Phys. Rev. C 74, 034315 (2006).
+                                                                 [90] B. A. Brown, Phys. Rev. C 58, 220 (2006).
+          SUPPLEMENTARY MATERIAL
+
+   Methods. A schematic of the BECOLA setup is
+depicted in Fig. 4. First measurements were performed
+with stable Si beam from the PIG source in order to
+optimize the system in terms of efficiency, signal-to-noise
+ratio (SNR) and line shape. Due to the branching ratio
+of the upper state, 94 % of the atoms are lost into a dark
+state after one excitation. Since the time of flight was
+≈ 1.6 µs to pass the 70-cm distance between CEC and            FIG. 4. Schematic of the BECOLA beamline. In the radio-
+FDR, in which already laser-ion interactions were taking       frequency-quadrupole trap (RFQ) the beam was cooled and
+place, higher laser intensities led to a decreasing SNR        extracted as a continuous beam. Laser and ion beams were
+                                                               superimposed and aligned through two 3-mm apertures at
+and to a distorted line shape. In order to overcome this,
+                                                               2.1 m distance. The beam was neutralized through charge-
+the AOM was used to chop the laser beam. By blocking           exchange reactions with Na vapor. Fluorescence light was
+the laser beam for 1.6 µs, there were always unprobed          collected by an elliptical mirror set and guided to a photo-
+atoms in the FDR. Then, the beam was unblocked for             multiplier tube (PMT) outside the vacuum chamber. Further
+0.3 µs, which corresponds to the time of flight through        ion optics for beam deflection and collimation are not shown.
+the FDR. Since the dark pumping was strongly reduced,
+a relatively high laser power of 4 mW with a laser beam
+diameter of 2 mm was used, which yielded the highest           ing the relativistic Fock-Space coupled cluster method
+SNR. Compared to lower laser powers, the impact on             with single, double, and triple excitation amplitudes (FS-
+the line shape was marginal. Nevertheless, inelastic           CCSDT) [77]. The calculations were carried out using
+atom-atom collisions during the charge-exchange process        the manually extended AE3Z [73] basis set, which in-
+caused a tail to slower atom velocities [38, 70] as can be     cluded the addition of 5s-, 3p-, 2d-, and 1f -type diffuse
+seen in Fig. 1. An electronic coincidence unit was used        functions to the original AE3Z [73] basis set. The Dirac-
+to accept only PMT signals while the AOM was on to             Coulomb Hamiltonian was employed, and the calcula-
+avoid background counts during the AOM-off times, e.g.,        tions were performed using the dirac [71, 72] and exp-
+from the continuous ion beam. The continuous beam              t [76, 77] codes. A further correction on the extended ba-
+was preferred over a bunched beam to avoid uncertain-          sis set was calculated using the Fock-Space coupled clus-
+ties caused by a varying temporal overlap between the          ter method with single and double excitation amplitudes
+ion bunch with a time width of 1 µs and the laser (0.3 µs).    (FS-CCSD) method. In these calculations, the basis set
+                                                               was expanded to the manually extended AAE4Z [73] ba-
+   Atomic calculations. In method A, the field-shift con-      sis set. This expansion included the addition of 7s-, 7p-,
+stant was calculated using the Fock-Space coupled cluster      5d-, and 6f -type diffuse functions, as well as 2p-, 4d-,
+method with single and double excitation amplitudes in         3f -type tight functions in an even tempered fashion, and
+the dirac code [71, 72]. The augmented ACV4Z [73]              4h-type functions. In these calculations all electrons were
+basis set, with two additional layers of diffuse functions     included in correlation treatment and the virtual energy
+added in an even tempered fashion, was employed and all        cutoff was set to 500 a.u. In method B we considered two
+electrons and virtual orbitals were included in the corre-     sources of theoretical uncertainty: (i) basis set incom-
+lating space. The model space consisted of the 3p 4s (3d       pleteness, which was conservatively estimated by com-
+4p 5s 5p 4f 4d) orbitals, where the orbitals in parenthe-      paring results obtained with the extended AAE4Z and
+ses are in the intermediate Hamiltonian model space [74].      extended AE3Z basis sets within the FS-CCSD method,
+The uncertainty is estimated using the same approach as        and (ii) uncertainty arising from the treatment of elec-
+in [75]. In addition we include the effect of full triple      tronic correlation effects incompletely. This was esti-
+cluster amplitudes by employing the exp-t code [76, 77]        mated by calculating the difference between the results
+within the V4Z [73] basis set, keeping the 1s electrons        obtained using the FS-CCSDT and FS-CCSD methods
+frozen and setting the virtual cutoff at 5 a.u. to include     within the AE3Z basis set. The total uncertainty for
+the 4-7s 3-7p 3-5d 4-5f 6g orbitals in the active virtual      each atomic factor was calculated as the square root of
+space. The approaches of method A are analogous to the         the sum of the squares of these two uncertainties. The re-
+one used for the isotope shift constants of Sn in [75] and     sulting values of the normal and specific mass shift atomic
+we refer there for more details on the methodology.            constants are 418(17) GHz u and −791(17) GHz u, re-
+   In method B, we have used expressions for the rela-         spectively.
+tivistic nuclear recoil Hamiltonian [78–81] to calculate the      The mass-shift factors were also calculated within
+normal and specific mass shift constants. Corresponding        a complementary approach using of a combination of
+matrix elements were calculated within the code devel-         configuration interaction and many-body perturbation
+oped in Ref. [82]. The field shift constant F has been         theory (CI+MBPT) [83], using the AMBiT code [84].
+defined as F = dν/d r2 . Electronic structure calcu-           The CI calculation included all single and double
+lations of isotopic shift constants were performed us-         excitations from the reference configurations (3p2 , 3p4s)
+                                3.25        Experiment        Lattice        Skyrme EDF        throughout the study. We decoupled a proton sd and
+                                            EM1.8_2.0         NL3*                             neutron sdf7/2 p3/2 multishell valence space Hamiltonian
+                                3.20
+                                             N2LOGO           SVmin                            above 16 O core for 26−36 Si. The final exact diagonaliza-
+
+
+
+
+ Nuclear charge radius R (fm)
+                                                                                               tion was performed using the KShell shell-model code
+                                3.15                                                           [88].
+
+                                3.10                                                              EDF and CODF calculations. The orbital occupation
+                                                                                               numbers for the spherical EDF calculations were con-
+                                3.05                                                           strained to those calculated in the sd model space with
+                                                                                               the USDB Hamiltonian [89]. The orbital occupations for
+                                                                                               32
+                                3.00                                                              Si are given in Table III. The occupation numbers for
+                                                                                               32
+                                                                                                  Ar are the same as those for 32 Si but with the protons
+                                2.95
+                                                                                               and neutrons interchanged.
+                                       26      28        30             32      34        36
+                                                                                                  These calculations are analogous to those carried out
+                                                                A
+                                                                                               for the A = 36 mirror pair 36 Ca - 36 S in [53]. For
+                                                                                               A = 36 [53] it was found that the Skyrme results for ∆Rch
+FIG. 5. Experimentally and theoretically determined root-                                      were shifted compared to those obtained with covariant
+mean square charge radii R of Si. The band of orange lines                                     density-functional (CODF) calculations. This difference
+show the results for R obtained with the 12 Skyrme EDF                                         was traced to the difference in the form of the spin-
+points colored orange in 3 that correspond to an assumed                                       orbit potential between EDF and CODF. The Skyrme
+208
+    Pb neutron skin of 0.16 fm.                                                                EDF spin-orbit potential as used in [12] and in Fig. 3,
+                                                                                               has both isoscalar (IS) and isovector (IV) p-wave com-
+                                                                                               ponents. In contrast, the CODF spin-orbit potential is
+up to 20spdfg, while hole excitations from the 3s orbital                                      purely IS. When the Skyrme spin-orbit form was changed
+were included. The MBPT basis included all virtual                                             to purely IS form as used, for example, in [90], the EDF
+orbitals up to 40spdfgh and one-, two- and three-body                                          and CODF results agreed rather well for A = 36. The
+MBPT diagrams involving the reference configurations                                           Skyrme results for A = 32 obtained with a purely IS
+were included. The obtained result of −367 GHz u for                                           potential are shown by the colored crosses in Fig. 3. In
+the total mass shift is in good agreement with the values                                      contrast to A = 36, for A = 32 the IS+IV and IS results
+listed in Tab. II, providing an independent confirmation                                       are similar, as they were for A = 54 [54].
+of these results.                                                                                 The analysis for the A = 54 pair 54 Ni - 54 Fe in [54]
+                                                                                               included a correction to the spherical EDF calculations
+                                                                                               for the quadrupole deformation. The correction was ob-
+   Nuclear lattice effective field theory calculations. Our                                    tained from the data for the B(E2) 0+            +
+                                                                                                                                         1 to 21 transition
+ab initio lattice results for L were determined from                                           in 54 Fe, together with shell-model calculations for both
+the calculations of pure neutron matter in Ref. [20].                                          54
+                                                                                                  Fe and 54 Ni. For the A = 32 pair, the B(E2 )(0+        +
+                                                                                                                                                   1 → 21 )
+The lattice simulations for the charge radii are new                                           needed for the deformation correction can be obtained
+calculations based upon the N3LO chiral interactions                                           from experiment. Then the corrections were calculated
+described in Ref. [20] with two additional improvements                                        using the formulation in [54]: For 32 Ar, B(E2 ) = 54(14)
+made. Rather than a global fit to all nuclei, we fit                                           e2 fm4 and δRp (32 Ar) = 0.0069 fm, and for 32 Si, B(E2) =
+                                    (l)       (t)
+the three-nucleon coefficients cE and cE to ensure                                             26(7) and δRp (32 Si) = 0.0055(14) fm. The total correc-
+good agreement with the binding energies of the silicon                                        tion for A = 32 is δRp (32 Ar) - δRp (32 Si) = 0.0014(22) fm.
+isotopic chain. We also use the rank-one operator                                              This is small compared to the experimental value of ∆Rch
+method introduced in Ref. [85] to compute the charge                                           = 0.194(14) fm.
+radii.
+
+   VS-IMSRG calculations. Valence-Space In-Medium                                              TABLE III. The sd shell orbital occupation numbers for 32 Si
+Similarity Renormalization Group calculations [46] were                                        obtained with the USDB Hamiltonian.
+performed by working in a 13 major-shell harmonic
+                                                                                               orbital                   proton                    neutron
+oscillator (HO) space with an additional cut E3max =24                                          0d3/2                     0.22                     2.55
+truncation on storage of three-nucleon (3N) matrix                                              1s1/2                     0.43                     1.61
+elements [86]. The two plus three-nucleon EM1.8 2.0                                             0d5/2                     5.35                     5.84
+[47, 87] and ∆N2 LOGO [49] interactions were employed
+

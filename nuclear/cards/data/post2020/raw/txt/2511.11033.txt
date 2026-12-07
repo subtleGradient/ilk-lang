@@ -1,0 +1,534 @@
+                                                                     New Ground State in 149 La Removes
+                                                         Two-Neutron-Separation-Energy Anomaly in Lanthanum Isotopes
+
+                                                      S. Kimura,1, ∗ M. Wada,1, 2, 3 H. Haba,4 Y. Hirayama,1 H. Ishiyama,4 Y. Ito,1 T. Niwase,5, †
+                                                          M. Rosenbusch,4 P. Schury,1 H. Ueno,4 Y.X. Watanabe,1 and Y. Yamanouchi5, 4, 1
+                                                                   1
+                                                                      Wako Nuclear Science Center, Institute of Particle and Nuclear Studies,
+                                                                      High Energy Accelerator Research Organization, Wako 351-0198, Japan
+                                                            2
+                                                              Advanced Energy Science and Technology GuangDong Laboratory, Huizhou 516007, China
+                                                      3
+                                                        Institute of Modern Physics, Huizhou branch, Chinese Academy of Science, Huizhou 516000, China
+                                                                  4
+                                                                    RIKEN Nishina Center for Accelerator-Based Science, Wako 351-0198, Japan
+                                                                      5
+                                                                        Department of Physics, Kyushu University, Fukuoka 819-0395, Japan
+                                                                                              (Dated: April 7, 2026)
+                                                           Nuclear mass is a key indicator of how the nuclear shell structure evolves. The recent mass
+                                                        measurement study of neutron-rich lanthanum isotopes [A. Jaries, et al., Phys. Rev. Lett. 134,
+
+
+
+
+arXiv:2511.11033v3 [nucl-ex] 6 Apr 2026
+                                                        042501(2025)] reveals the presence of a distinct prominence in their two-neutron separation energies.
+                                                        However, its presence has been called into question based on the results of another mass determi-
+                                                        nation [B. Liu, Ph.D. thesis, University of Notre Dame (2025)]. In this letter, we report an effort to
+                                                        clarify these contradictory results through the use of the simultaneous mass-lifetime measurement of
+                                                        the neutron-rich lanthanum isotope 149 La using a multi-reflection time-of-flight mass spectrograph
+                                                        combined with a β-TOF detector. The peak corresponding to a β-decaying state was observed in
+                                                        the time-of-flight spectra at a position of 221(6) keV/c2 lighter than the reported 149 La mass in A.
+                                                        Jaries, et al., but our measured result is in excellent agreement with the mass value reported in
+                                                        B. Liu. We have concluded that this peak is the ground state of 149 La. With this, the previously
+                                                        reported distinct prominence in the two-neutron separation energies disappears, while a new kink
+                                                        structure, similar to that in the cerium isotopes, appears. Comparison with theoretical models
+                                                        suggests that a nuclear shape transition from octupole deformation to another type of deformation
+                                                        occurs around N = 91 and is likely the cause of this kink structure.
+
+
+                                             Nuclear interactions can be sorted into two compo-              [10], but it has recently been rejected [11].
+                                          nents: monopole and multipole parts. The former cor-                  Distinct changes in S2n trends also indicate nuclear
+                                          responds to the effect of the spherical mean field, while          shape transitions and are observed at N ≈ 60 and
+                                          the latter part majorly includes lower-order components,           N ≈ 90 on the neutron-rich side. The former was ini-
+                                          i.e., quadrupole and octupole deformations. The com-               tially confirmed in zirconium with N = 58 − 60 [12] and
+                                          petition between them determines the intrinsic nuclear             later across rubidium to molybdenum isotopes [13–18].
+                                          shape. The transitions of nuclear shape can be found               At N ≈ 90, the bumps in the S2n trends for the rare-
+                                          in sudden changes of the nuclear binding energy (BE),              earth isotopes are observed by direct mass measurements
+                                          which serves as a key indicator for nuclear structure evo-         [19–25].
+                                          lution.                                                               The rare-earth region with N ≈ 90 is located near
+                                             The two-neutron separation energy, defined as                   the area centered on the neutron-rich barium isotope
+                                          S2n (N, Z) = BE(N, Z)−BE(N −2, Z), is one of the useful            146
+                                                                                                                 Ba90 , which is one of only two regions where the
+                                          indicators to discuss nuclear structure evolution [1]. One         strongest octupole correlations are predicted (the other is
+                                          of the important nuclear-physics quantities characterized          around the neutron-deficient radium isotope 224 Ra) [26].
+                                          by S2n is the neutron magic number, which appears as               This region is a suitable venue for examining nuclear the-
+                                          a drop in the S2n trend. In regions far from stability             ories due to the presence of various shape-related phe-
+                                          on the nuclear chart, traditional magic numbers vanish             nomena, such as shape coexistence and static octupole
+                                          while new ones emerge. Direct mass measurements sup-               deformation. Thus, the experimental information on how
+                                          port the neutron magic number N = 32 in calcium [2],               nuclear deformation evolves around 146 Ba is necessary to
+                                          first suggested by β-end point measurements [3]. Fur-              improve the understanding of the multipole contributions
+                                          ther studies revealed magicities at N = 32 and N = 34              in the nuclear force.
+                                          in the isotopes from potassium to scandium [4–7]. How-
+                                                                                                                The recent advance in the region around 146 Ba is the
+                                          ever, the charge radii measurements [8, 9] do not support
+                                                                                                             mass measurement of the neutron-rich lanthanum iso-
+                                          the N = 32 shell in potassium and calcium. For titanium
+                                                                                                             topes 148−153 La91−96 with the JYFLTRAP double Pen-
+                                          and vanadium, a shell closure at N = 40 was proposed
+                                                                                                             ning trap spectrometer at the University of Jyväskylä
+                                                                                                             [27] (hereafter denoted as “JYFL”); this study reveals
+                                                                                                             the presence of a prominent bump in the S2n plot of
+                                          ∗ sota.kimura@kek.jp                                               the neutron-rich lanthanum isotope series. The authors
+                                          † Present address: Department of Physics, School of Science and    claimed that this prominence is unlike that in the cerium
+                                            Technology, Meiji University, Kawasaki, 214-8571, Japan          isotope series, and the evolution in S2n from N = 94 to 95
+                                                                                                                                                                                                                                2
+
+                                 (a) TOF spectrum of A/q = 149 with 252Cf source
+
+                                                                                                              Expected position                                    -60000                                      JYFL,natU(p,f)
+
+
+
+
+                                                                                                                                                 ME(149La) (keV)
+                                                                                                     149La+   based on JYFL data
+                        102                             149Pr+              149Ce+
+                                                                                                                                                                   -60100
+
+
+
+ Counts per 0.4 ns
+                                                                                                                                                                   -60200                                      CPT,252Cf(sf)
+                        101
+                                                                                                                                                                            q=        q=         q=         q=
+                                                                                                                                                                              2+ 2       1+ 2       2+ 2       1+ 2
+                                                                                                                                                                                , 48       , 48       , 52       , 52
+                                                                                                                                                                                   Cm         Cm         Cf         Cf
+                        100
+                                                                                                                                                 FIG. 2. The black dots show the measured mass excess values
+                                     -400             0 -200  200     400    600                                                  800            of 149 La. Charge state and production method are labeled
+                                                     TOF - 17719886 (ns)                                                                         on the horizontal scale. The cyan- and orange-colored bands
+                                 (b) TOF spectrum of A/q = 74.5 with 248Cm source                                                                indicate the reported mass excess values by JYFL and CPT,
+                        103
+                                                                                                                                                 respectively.
+
+                                                                  149Ce2+
+
+                        102                   149Pr2+                                               149La2+
+                                                                                        148Ce1H2+
+
+
+
+
+ Counts per 0.2 ns
+                                                                                                                                                 221.6(32) keV/c2 from the mass reported in JYFL. Con-
+                                                                                                                                  149Ba2+
+                                                                                                                      148La1H2+
+                                                                                                                                                 sidering the high mass resolving power of Penning trap
+                                                                                                                                                 mass spectrometry, this difference is astounding. Since
+                        101
+                                    149Nd2+
+                                                                                                                                                 their measurements were carried out with different charge
+                                                                                                                                                 states, q = 1+ for JYFL and q = 2+ for CPT, it is pos-
+                                                                                                                                                 sible that one group inadvertently has misidentified the
+                        100                                                                                                                      ion. If the CPT result accurately reflects the mass of the
+                                                                                                                                                 149
+                                                                                                                                                     La ground state, it significantly alters the S2n trend
+                                         -200          0             200           400                                                           from that reported in JYFL and thus impacts the nu-
+                                                     TOF - 9948238 (ns)
+                                                                                                                                                 clear structure evolution in the neutron-rich lanthanum
+                                 (c) Decay spectrum correlated with the 149La2+ events in (b)
+                            60                                                                                                                   isotopes, which are situated in the mid-shell region.
+                                   χ2 = 1.069                                           1.6
+                                                                                                                                                    We will point out the relation between this issue and
+                                                                             T1/2 (s)
+                            50                                                                                                                   the production methods. The discovery of 149 La was re-
+                                                                                        1.2
+                                                                                                                                                 ported by Engler et al. [29] in 1979. Since then, several
+
+
+
+        Counts per 150 ms
+                            40                                                          0.8                                                      experimental half-lives have been reported; in all cases
+                            30                                                                         isW
+                                                                                                    Th .33
+                                                                                                       f
+                                                                                                    Re .32
+                                                                                                           or                                    [29–33], induced fission of uranium isotopes was used to
+                                                                                                       f
+                                                                                                    Re .31
+                                                                                                    Re
+                                                                                                       f
+                                                                                                    Re .30
+                                                                                                       f
+                                                                                                    Re .29
+                                                                                                       f                                         produce it. Their results are quite similar, and their
+                                                                                                                                       k
+                            20                                                                                                                   weighted average is the present adopted value [34]. How-
+                                                                                                                                                 ever, no half-life measurement with a spontaneous fission
+                            10                                                                                                                   source had been reported. For its mass, as discussed
+                                                                                                                                                 above, two different values are reported by the JYFL
+                             0
+                                              -5                 0          5         10                              15                    20   and CPT groups. They employed different production
+                                                                 Time after implantation (s)                                                     methods: proton-induced fission of uranium nat U(p, f) for
+                                                                                                                                                 JYFL and spontaneous fission of californium 252 Cf(sf) for
+FIG. 1. (a) TOF spectrum of the singly-charged A = 149 iso-                                                                                      CPT. In addition, the prompt γ-ray measurement with
+bar series produced from the 252 Cf source. The red-colored                                                                                      248
+                                                                                                                                                     Cm(sf) pointed out that there eventually might be a
+lines indicate the fit results. The vertical dashed line repre-                                                                                  long-lived isomeric state [35]. Thus, it is possible that
+sents the expected peak position of 149 La based on the JYFL
+                                                                                                                                                 differences in production methods might account for the
+result. (b) the same as (a), but for doubly-charged ions with
+the 248 Cm source. (c) Decay spectrum of the TOF-event-                                                                                          discrepancy between these mass determinations if a long-
+correlated β-decay events in (b). A comparison of the 149 La                                                                                     lived isomeric state exists.
+half-life with the literature values is also presented. For all                                                                                     The recent development of the α/β-TOF (time-of-
+panels, the red-colored lines indicate the fit results.                                                                                          flight) detectors allows for simultaneous measurements
+                                                                                                                                                 of nuclear mass and decay properties [36, 37]. Our pre-
+                                                                                                                                                 vious efforts in measuring the masses of superheavy [38]
+is one of the strongest changes in the chart of nuclides in                                                                                      and heavy nuclides [39], combined with α-decay proper-
+the region away from shell closures. However, another                                                                                            ties, indicate that simultaneous measurements are use-
+mass measurement study with the Canadian Penning                                                                                                 ful for unambiguous event identification. In this letter,
+Trap at CARIBU facility at Argonne National Labora-                                                                                              we demonstrate that the simultaneous mass-lifetime mea-
+tory [28] (“CPT”) has reported a contradictory result for                                                                                        surement solves the issue regarding the mass of the 149 La
+the atomic mass of 149 La92 ; the CPT result is lighter by                                                                                       ground state.
+                                                                                                                                                         3
+
+                                                                                     (a) Two-neutron separation energy
+TABLE I. Weighted-average mass excess values ME [44]. The
+149
+    Ce was used as the mass reference for all measurements.                                                                    AME20
+                                                                              11.0                                       CARIBU[22,24]
+MElit indicates the literature’s mass excess values, and ∆ME                                                                      JYFL
+represents the differences between MElit and the mass ex-                                                                    This Work
+cess values of the present study: ∆ME ≡ ME − MElit . The
+
+                                                                  S2n (MeV)
+detailed measurement results are given in the Supplemental                    10.0
+Material.
+                                                                                                                                                 58Ce
+Nuclide      ME (keV)      MElit. (keV) Ref. of lit.     ∆ME                   9.0
+149
+       Nd −74 373(13)     −74 375.5(21)    AME20          3(14)                                                                                57La
+                                                                                                                                   56Ba
+ 149
+       Pr −71 059.5(52)   −71 056.5(13)     CPT         −3(5)
+                                                                               8.0
+ 149
+       La −60 209.7(50)   −60 209.9(16)     CPT           0(5)                       86        88       90         92         94          96            98
+
+                          −59 988.3(28)    JYFL        −221(6)                                              Neutron number
+                                                                                     (b) Two-neutron shell gap in La isotopes
+ 149
+       Ba −52 821.5(84)   −52 830.6(25)    AME20          9(9)                           FRDM12                  WS4            AME20
+                                                                                         KTUY05                 DZ31               JYFL
+                                                                                           HFB24                BLM           This Work
+                                                                               1.5
+
+                                                                               1.2
+   The experiment was conducted using a multi-
+reflection time-of-flight mass spectrograph (MRTOF-                            0.9
+
+                                                                  Δ2n (MeV)
+MS) at RIKEN [40] combined with a β-TOF detector                               0.6
+[37]. The details of the experimental setup are available
+                                                                               0.3
+elsewhere [23]. The 149 La ions were produced via sponta-
+neous fission using two different sources: 9.25 MBq 252 Cf                      0
+and 67 kBq 248 Cm. The measurements were carried out                          -0.3
+for both singly and doubly charged ion states, for each                              86        88       90         92         94          96            98
+fission source: the TOF spectra were taken with four                                                      Neutron number
+different conditions in total.                                                       (c) Deformation parameter of La isotopes evaluated in FRDM12
+                                                                               0.3
+   The analysis strategy for extracting nuclear masses                                    β2
+from TOFs is the same as used in [23], and for the TOF                                    β3
+                                                                               0.2
+correlated β-decay events, we refer to [41]. Here, we re-
+iterate the essential points of the analysis. The single
+                                                                               0.1
+reference method [42] was employed for extracting mass
+                                                                  β
+values; the ion mass mX is given by mX = ρ2 mref , where
+                                                                                0
+mref is the mass of the reference ion and ρ is the TOF
+ratio defined by ρ ≡ (tX − t0 )/(tref − t0 ). tX and tref
+are the TOFs of the analyte and the mass reference, re-                       -0.1
+spectively, and t0 is the systematic offset depending on
+the measurement system. The peaks were fitted with                            -0.2
+                                                                                     86        88       90         92         94          96            98
+a modified exponential Gaussian hybrid function previ-
+                                                                                                             Neutron number
+ously shown to provide high accuracy [23] to determine
+ρ. The isobaric mass references were used for mass deter-
+                                                                  FIG. 3. (a) Two-neutron separation energies of the barium,
+mination. With this, the uncertainty caused by the error
+                                                                  lanthanum, and cerium isotope series. (b) Two-neutron shell
+of the systematic offset t0 is δ(ρ2 )sys /ρ2 ≲ 10−9 [43] and      gap of the lanthanum isotope series. For details regarding
+is negligible in the present study.                               the theoretical predictions, see the main text. (c) The nu-
+   The observed peak position of 149 La is significantly          clear deformation parameters β in the FRDM12. β2 and β3
+different from the predicted position based on the JYFL           correspond to the quadrupole and the octupole deformations,
+                                                                  respectively.
+result, as shown in Figs. 1 (a) and (b). No visible sign of a
+second peak, which would correspond to the ions with the
+149
+    La mass measured by the JYFL group, was observed
+at the predicted position in any case. The analysis re-           more bound than the JYFL result and in excellent agree-
+sults of each measurement are presented in Fig. 2, and            ment with the CPT result. For other nuclides present in
+their weighted average values are given in Table I. The           our measurement, our results are consistent with the lit-
+updated mass value for 149 Ce reported in CPT [28] was            erature value within 1σ.
+used as the mass reference. Taking all our measurements              For another cross-check, the TOF-event-correlated β-
+into account, the extracted mass excess (ME) value of             decay events were analyzed for 149 La2+ ions fed by the
+149                                                               248
+    La is ME = −60209.7(50) keV, which is 221(6) keV                  Cm source; the β-decay spectrum in Fig. 1(c) shows
+                                                                                                                        4
+
+that the observed peaks correspond to radioactive ions         relations weaken as the neutron number increases from
+with a half-life of 0.90(13) s, not molecules of stable iso-   N = 90 to 92 [52], which is consistent with the trend of
+topes. This value is in agreement with the literature value    deformation parameters in the FRDM12. Neither level
+of 1.091(34) s [34], differing by less than 1.5σ. The fit of   schemes nor spectroscopic information are available for
+the β-decay spectrum comprises a decay curve, which in-        the lanthanum isotopes of N ≥ 93. For 148,150 Ba92,94 ,
+cludes the contribution from the daughter nuclide, and         the cores of 149,151 La, the presence of an increasing col-
+a constant background. The half-life of daughter nuclide       lectivity towards prolate deformation is pointed out, but
+149
+    Ce was the fixed parameter in the fit process, and its     the definite octupole character still remains [53]. With
+value was taken from [34]. The relative detection effi-        this situation, their type of deformation has been un-
+ciency of 149 Ce was estimated through simulation using        clear. Therefore, one can conclude that a nuclear shape
+Geant4 [45]. As a result, it ranges from 0.53 to 0.62, and     transition from octupole deformation to another type of
+the uncertainty of the extracted half-life includes the in-    deformation is the main cause of the behaviors of S2n
+fluence of this ambiguity. The total count rate of the         and ∆2n around N = 91.
+A = 149 isobar series at the β-TOF detector was around            By considering the presence of the two β-decaying
+0.06 cps during the measurement.                               states, the issue with the spin-parity assignment in the
+   Based on these measurement results, we can conclude         level scheme of 149 La could be resolved. It has been
+that the observed 149 La corresponds to a ground state.        studied using two different methods: the β-delayed γ-ray
+In contrast, the present measurement results suggest that      spectroscopy of 149 Ba [54] (“Sy04”) and the prompt γ-ray
+the state previously studied in JYFL might correspond          measurements of 248 Cm(sf) [35] (“Ur07”). The observed
+to a long-lived isomeric state, assuming that spontaneous      γ-transitions belong to different bands, and no overlap
+and induced fissions can produce different final states of     is confirmed. In Ur07, the authors conclude that the γ-
+the same fragments.                                            transition by 248 Cm(sf) ends at the 7/2− state, based on
+   The new mass value of 149 La significantly alters the       the nuclear level evolution of the odd-A lanthanum iso-
+S2n trend of the lanthanum isotopes at N = 92 and 94           topes. However, the other results from Sy04 and the
+reported by JYFL, as shown in Fig. 3 (a). The previ-           measured 149 Ce level scheme following the β-decay of
+                                                               149
+ously reported distinct prominence around N = 93 has               La [55] (which employed 235 U(n, f) for production)
+disappeared, while a kink structure appears at the same        suggest the ground state spin of 3/2. With this, Ur07
+point. Then, the S2n trend of lanthanum isotopes now           also points out the possibility that this 7/2− state could
+shows a similar pattern to that of cerium isotopes.            be a long-lived isomeric state with an excitation energy of
+   The kink structure in the S2n plot of lanthanum             less than 35 keV; however, such a low-lying isomeric state
+isotopes can be understood as a result of a nuclear            has not yet been observed. In the present measurement,
+shape transition from octupole to another type of de-          we use 248 Cm(sf) as the production method; therefore,
+formation.     The two-neutron shell gap of the lan-           the newly identified β-decaying state should be the same
+thanum isotopes, defined by ∆2n (N, Z) = S2n (N, Z) −          as the 7/2− state observed in Ur07. Then the 7/2− state
+S2n (N + 2, Z) [1], is plotted in Fig. 3 (b) alongside sev-    is located lower than the 3/2 state, and the constraint
+eral theoretical predictions: the finite-range liquid-drop     on the excitation energy of the 7/2− state is now unnec-
+model (FRDM12) [46], the model of Koura-Tachibana-             essary. Consequently, a tentative spin assignment, which
+Uno-Yamada (KTUY05) [47], the Skyrme-Hartree-Fock-             is consistent with all previous experimental results con-
+Bogoliubov mass formula with the BSk24 parameter set           cerning the 149 La level scheme, becomes available.
+(HFB24) [48], the macroscopic-microscopic model with              In summary, we conducted a simultaneous mass-
+surface diffuseness correction (WS4) [49], the Duflo-          lifetime measurement of 149 La. The peak corresponding
+Zuker parametrized mass formula with 31 parameters             to a β-decaying state was observed in the TOF spectra
+(DZ31) [50], and the Bayesian machine learning mass            at a position of 221(6) keV/c2 lighter than the recent
+model (BML) [51]. The valley-like shape can be con-            JYFL result. Therefore, we can conclude that the
+firmed in the ∆2n plot, and the bottom reaches negative        observed 149 La corresponds to its ground state. With
+values. This indicates a significant change in the nuclear     this, the distinct prominence in the S2n plot in the
+shell structure, observed at N = 91 from the CPT and           lanthanum isotope series disappears, replaced by a kink
+the present measurements, whereas the result from JYFL         structure around N = 92, which is similar to that in the
+shows them at N = 91 and 92. Among the theoretical             cerium isotopes. The FRDM12 reproduces the trend of
+models, the FRDM12 well reproduces this trend in ∆2n in        lanthanum isotopes’ ∆2n . This suggests that a nuclear
+the range of 87 ≤ N ≤ 94. Figure 3 (c) shows the nuclear       shape transition from octupole deformation to another
+deformation parameters calculated in the FRDM12. One           type of deformation occurs around N = 91 and is likely
+notable aspect in the evolution of deformation parame-         the cause of this kink structure.
+ters is the disappearance of the octupole component β3
+around N = 91. In contrast, the quadrupole component             Acknowledgments–This work was supported by the
+β2 slightly enhances at the same point. The prompt γ-          Japan Society for the Promotion of Science, KAKENHI,
+ray measurements of 145,147 La indicate that octupole cor-     Grants No. 17H06090, No. 22H04946, No. 23K13132,
+                                                                                                                               5
+
+and No. 23K13137.                                                     R. Yokoyama, D. Nishimura, D. S. Ahn, H. Baba,
+                                                                      G. P. A. Berg, M. Dozono, N. Fukuda, T. Furuno,
+                                                                      E. Ideguchi, N. Inabe, T. Kawabata, S. Kawase,
+                                                                      K. Kisamori, K. Kobayashi, T. Kubo, Y. Kubota, C. S.
+                                                                      Lee, M. Matsushita, H. Miya, A. Mizukami, H. Na-
+ [1] D. Lunney, J. M. Pearson, and C. Thibault, Rev. Mod.             gakura, H. Oikawa, H. Sakai, Y. Shimizu, A. Stolz,
+     Phys. 75, 1021 (2003).                                           H. Suzuki, M. Takaki, H. Takeda, S. Takeuchi, H. Tok-
+ [2] F. Wienholtz, D. Beck, K. Blaum, C. Borgmann,                    ieda, T. Uesaka, K. Yako, Y. Yamaguchi, Y. Yanagi-
+     M. Breitenfeldt, R. B. Cakirli, S. George, F. Her-               sawa, K. Yoshida, and S. Shimoura, Phys. Rev. Lett. 125,
+     furth, J. D. Holt, M. Kowalska, S. Kreim, D. Lunney,             122501 (2020).
+     V. Manea, J. Menéndez, D. Neidherr, M. Rosenbusch,         [11] S. Iimura, M. Rosenbusch, A. Takamine, Y. Tsunoda,
+     L. Schweikhard, A. Schwenk, J. Simonis, J. Stanja, R. N.         M. Wada, S. Chen, D. S. Hou, W. Xian, H. Ishiyama,
+     Wolf, and K. Zuber, Nature 498, 346 (2013).                      S. Yan, P. Schury, H. Crawford, P. Doornenbal, Y. Hi-
+ [3] A. Huck, G. Klotz, A. Knipper, C. Miehé, C. Richard-            rayama, Y. Ito, S. Kimura, T. Koiwai, T. M. Kojima,
+     Serre, G. Walter, A. Poves, H. L. Ravn, and G. Marguier,         H. Koura, J. Lee, J. Liu, S. Michimasa, H. Miyatake,
+     Phys. Rev. C 31, 2226 (1985).                                    J. Y. Moon, S. Naimi, S. Nishimura, T. Niwase, A. Oda-
+ [4] M. Rosenbusch, P. Ascher, D. Atanasov, C. Barbieri,              hara, T. Otsuka, S. Paschalis, M. Petri, N. Shimizu,
+     D. Beck, K. Blaum, C. Borgmann, M. Breitenfeldt, R. B.           T. Sonoda, D. Suzuki, Y. X. Watanabe, K. Wimmer,
+     Cakirli, A. Cipollone, S. George, F. Herfurth, M. Kowal-         and H. Wollnik, Phys. Rev. Lett. 130, 012501 (2023).
+     ska, S. Kreim, D. Lunney, V. Manea, P. Navrátil, D. Nei-   [12] S. Rinta-Antila, S. Kopecky, V. S. Kolhinen, J. Hakala,
+     dherr, L. Schweikhard, V. Somà, J. Stanja, F. Wienholtz,        J. Huikari, A. Jokinen, A. Nieminen, J. Äystö, and J. Sz-
+     R. N. Wolf, and K. Zuber, Phys. Rev. Lett. 114, 202501           erypo, Phys. Rev. C 70, 011301 (2004).
+     (2015).                                                     [13] U. Hager, T. Eronen, J. Hakala, A. Jokinen, V. S. Kol-
+ [5] S. Michimasa, M. Kobayashi, Y. Kiyokawa, S. Ota, D. S.           hinen, S. Kopecky, I. Moore, A. Nieminen, M. Oinonen,
+     Ahn, H. Baba, G. P. A. Berg, M. Dozono, N. Fukuda,               S. Rinta-Antila, J. Szerypo, and J. Äystö, Phys. Rev.
+     T. Furuno, E. Ideguchi, N. Inabe, T. Kawabata,                   Lett. 96, 042504 (2006).
+     S. Kawase, K. Kisamori, K. Kobayashi, T. Kubo, Y. Kub-      [14] S. Rahaman, U. Hager, V.-V. Elomaa, T. Eronen,
+     ota, C. S. Lee, M. Matsushita, H. Miya, A. Mizukami,             J. Hakala, A. Jokinen, A. Kankainen, P. Karvonen, I. D.
+     H. Nagakura, D. Nishimura, H. Oikawa, H. Sakai,                  Moore, H. Penttilä, S. Rinta-Antila, J. Rissanen, A. Saas-
+     Y. Shimizu, A. Stolz, H. Suzuki, M. Takaki, H. Takeda,           tamoinen, T. Sonoda, and J. Äystö, The European Phys-
+     S. Takeuchi, H. Tokieda, T. Uesaka, K. Yako, Y. Yam-             ical Journal A 32, 87 (2007).
+     aguchi, Y. Yanagisawa, R. Yokoyama, K. Yoshida, and         [15] U. Hager, A. Jokinen, V.-V. Elomaa, T. Eronen,
+     S. Shimoura, Phys. Rev. Lett. 121, 022506 (2018).                J. Hakala, A. Kankainen, S. Rahaman, J. Rissanen,
+ [6] Z. Meisel, S. George, S. Ahn, D. Bazin, B. A. Brown,             I. Moore, S. Rinta-Antila, A. Saastamoinen, T. Sonoda,
+     J. Browne, J. F. Carpino, H. Chung, R. H. Cyburt,                and J. Äystö, Nuclear Physics A 793, 20 (2007).
+     A. Estradé, M. Famiano, A. Gade, C. Langer, M. Matoš,     [16] V. V. Simon, T. Brunner, U. Chowdhury, B. Eberhardt,
+     W. Mittig, F. Montes, D. J. Morrissey, J. Pereira,               S. Ettenauer, A. T. Gallant, E. Mané, M. C. Simon,
+     H. Schatz, J. Schatz, M. Scott, D. Shapira, K. Smith,            P. Delheij, M. R. Pearson, G. Audi, G. Gwinner, D. Lun-
+     J. Stevens, W. Tan, O. Tarasov, S. Towers, K. Wimmer,            ney, H. Schatz, and J. Dilling, Phys. Rev. C 85, 064308
+     J. R. Winkelbauer, J. Yurkon, and R. G. T. Zegers, Phys.         (2012).
+     Rev. C 101, 052801 (2020).                                  [17] R. Klawitter, A. Bader, M. Brodeur, U. Chowdhury,
+ [7] E. Leistenschneider, E. Dunling, G. Bollen, B. A. Brown,         A. Chaudhuri, J. Fallis, A. T. Gallant, A. Grossheim,
+     J. Dilling, A. Hamaker, J. D. Holt, A. Jacobs, A. A.             A. A. Kwiatkowski, D. Lascar, K. G. Leach, A. Lennarz,
+     Kwiatkowski, T. Miyagi, W. S. Porter, D. Puentes,                T. D. Macdonald, J. Pearkes, S. Seeraji, M. C. Simon,
+     M. Redshaw, M. P. Reiter, R. Ringle, R. Sandler, C. S.           V. V. Simon, B. E. Schultz, and J. Dilling, Phys. Rev. C
+     Sumithrarachchi, A. A. Valverde, and I. T. Yandow (The           93, 045807 (2016).
+     LEBIT Collaboration and the TITAN Collaboration),           [18] D. Lunney, V. Manea, M. Mougeot, L. Nies, N. A.
+     Phys. Rev. Lett. 126, 042501 (2021).                             Althubiti, D. Atanasov, K. Blaum, A. Herlert, W.-J.
+ [8] R. F. Garcia Ruiz, M. L. Bissell, K. Blaum,                      Huang, J. Karthein, I. Kulikov, Y. A. Litvinov, D. Neid-
+     A. Ekström, N. Frömmgen, G. Hagen, M. Ham-                     herr, T. R. Rodrı́guez, M. Rosenbusch, L. Schweikhard,
+     men, K. Hebeler, J. D. Holt, G. R. Jansen,                       T. Steinsberger, A. Welker, F. Wienholtz, and R. N.
+     M. Kowalska, K. Kreim, W. Nazarewicz, R. Neugart,                Wolf, Phys. Rev. C 112, 034307 (2025).
+     G. Neyens, W. Nörtershäuser, T. Papenbrock, J. Papuga,    [19] J. Van Schelt, D. Lascar, G. Savard, J. A. Clark, S. Cald-
+     A. Schwenk, J. Simonis, K. . A. Wendt, and D. T. Yor-            well, A. Chaudhuri, J. Fallis, J. P. Greene, A. F. Levand,
+     danov, Nature Physics 12, 594 (2016).                            G. Li, K. S. Sharma, M. G. Sternberg, T. Sun, and B. J.
+ [9] Á. Koszorús, X. F. Yang, W. G. Jiang, S. J. Novario,           Zabransky, Phys. Rev. C 85, 045805 (2012).
+     S. W. Bai, J. Billowes, C. L. Binnersley, M. L. Bis-        [20] R. Orford, N. Vassh, J. A. Clark, G. C. McLaughlin,
+     sell, T. E. Cocolios, B. S. Cooper, R. P. de Groote,             M. R. Mumpower, G. Savard, R. Surman, A. Apra-
+     A. Ekström, K. T. Flanagan, C. Forssén, S. Franchoo,           hamian, F. Buchinger, M. T. Burkey, D. A. Gorelov,
+     R. F. G. Ruiz, F. P. Gustafsson, G. Hagen, G. R. Jansen,         T. Y. Hirsh, J. W. Klimes, G. E. Morgan, A. Nystrom,
+     A. Kanellakopoulos, M. Kortelainen, W. Nazarewicz,               and K. S. Sharma, Phys. Rev. Lett. 120, 262702 (2018).
+     G. Neyens, T. Papenbrock, P.-G. Reinhard, C. M. Rick-       [21] R. Orford, F. G. Kondev, G. Savard, J. A. Clark, W. S.
+     etts, B. K. Sahoo, A. R. Vernon, and S. G. Wilkins, Na-          Porter, D. Ray, F. Buchinger, M. T. Burkey, D. A.
+     ture Physics 17, 439 (2021).                                     Gorelov, D. J. Hartley, J. W. Klimes, K. S. Sharma, A. A.
+[10] S. Michimasa, M. Kobayashi, Y. Kiyokawa, S. Ota,                 Valverde, and X. L. Yan, Phys. Rev. C 102, 011303(R)
+                                                                                                                             6
+
+     (2020).                                                     [35] W. Urban, T. Rza¸ca-Urban, A. Syntfeld-Każuch, J. L.
+[22] R. Orford, N. Vassh, J. A. Clark, G. C. McLaugh-                 Durell, A. G. Smith, B. J. Varley, and I. Ahmad, Phys.
+     lin, M. R. Mumpower, D. Ray, G. Savard, R. Surman,               Rev. C 76, 037301 (2007).
+     F. Buchinger, D. P. Burdette, M. T. Burkey, D. A.           [36] T. Niwase, M. Wada, P. Schury, H. Haba, S. Ishizawa,
+     Gorelov, J. W. Klimes, W. S. Porter, K. S. Sharma, A. A.         Y. Ito, D. Kaji, S. Kimura, H. Miyatake, K. Morimoto,
+     Valverde, L. Varriano, and X. L. Yan, Phys. Rev. C 105,          K. Morita, M. Rosenbusch, H. Wollnik, T. Shanley, and
+     L052802 (2022).                                                  Y. Benari, Nuclear Instruments and Methods in Physics
+[23] S. Kimura, M. Wada, H. Haba, H. Ishiyama, S. Ishizawa,           Research Section A: Accelerators, Spectrometers, Detec-
+     Y. Ito, T. Niwase, M. Rosenbusch, P. Schury, and                 tors and Associated Equipment 953, 163198 (2020).
+     A. Takamine, Phys. Rev. C 110, 045810 (2024).               [37] T. Niwase, W. Xian, M. Wada, M. Rosenbusch, S. Chen,
+[24] D. Ray, N. Vassh, B. Liu, A. A. Valverde, M. Brodeur,            A. Takamine, J. Liu, S. Iimura, D. Hou, S. Yan,
+     J. A. Clark, G. C. McLaughlin, M. R. Mumpower, R. Or-            H. Ishiyama, H. Miyatake, S. Nishimura, D. Kaji, K. Mo-
+     ford, W. S. Porter, G. Savard, K. S. Sharma, R. Surman,          rimoto, Y. Hirayama, Y. X. Watanabe, S. Kimura,
+     F. Buchinger, D. P. Burdette, N. Callahan, A. T. Gallant,        P. Schury, and H. Wollnik, Progress of Theoretical and
+     D. E. M. Hoff, K. Kolos, F. G. Kondev, G. E. Morgan,             Experimental Physics 2023, 031H01 (2023).
+     F. Rivero, D. Santiago-Gonzalez, N. D. Scielzo, L. Var-     [38] P. Schury, T. Niwase, M. Wada, P. Brionnet, S. Chen,
+     riano, C. M. Weber, G. E. Wilson, and X. L. Yan, Mass            T. Hashimoto, H. Haba, Y. Hirayama, D. S. Hou,
+     measurements of neutron-rich nuclides using the cana-            S. Iimura, H. Ishiyama, S. Ishizawa, Y. Ito, D. Kaji,
+     dian penning trap to inform predictions in the r-process         S. Kimura, H. Koura, J. J. Liu, H. Miyatake, J.-Y. Moon,
+     rare-earth peak region (2024), arXiv:2411.06310.                 K. Morimoto, K. Morita, D. Nagae, M. Rosenbusch,
+[25] A. Spătaru, G. Kripkó-Koncz, T. Dickel, C. Hornung,            A. Takamine, Y. X. Watanabe, H. Wollnik, W. Xian,
+     W. R. Plaß, P. Constantin, D. Amanbayev, S. Ayet                 and S. X. Yan, Phys. Rev. C 104, L021304 (2021).
+     San Andrés, D. L. Balabanski, S. Beck, J. Bergmann,        [39] T. Niwase, M. Wada, P. Schury, P. Brionnet, S. D.
+     H. Geissel, N. Kalantar-Nayestanaki, J. Kehat, I. Mar-           Chen, T. Hashimoto, H. Haba, Y. Hirayama, D. S.
+     dor, N. Minkov, A. Mollaebrahimi, C. Scheidenberger,             Hou, S. Iimura, H. Ishiyama, S. Ishizawa, Y. Ito,
+     M. Wasserheß, H. Wilsenach, and J. Zhao, Phys. Rev. C            D. Kaji, S. Kimura, J. Liu, H. Miyatake, J. Y. Moon,
+     111, 054307 (2025).                                              K. Morimoto, K. Morita, D. Nagae, M. Rosenbusch,
+[26] P. A. Butler, Journal of Physics G: Nuclear and Particle         A. Takamine, T. Tanaka, Y. X. Watanabe, H. Woll-
+     Physics 43, 073002 (2016).                                       nik, W. Xian, and S. X. Yan, Phys. Rev. C 104, 044617
+[27] A. Jaries, M. Stryjczyk, A. Kankainen, T. Eronen, O. Be-         (2021).
+     liuskina, T. Dickel, M. Flayol, Z. Ge, M. Hukkanen,         [40] P. Schury, M. Wada, Y. Ito, F. Arai, S. Naimi, T. Sonoda,
+     M. Mougeot, S. Nikas, I. Pohjalainen, A. Raggio, M. Re-          H. Wollnik, V. Shchepunov, C. Smorra, and C. Yuan,
+     ponen, J. Ruotsalainen, and V. Virtanen, Phys. Rev.              Nuclear Instruments and Methods in Physics Research
+     Lett. 134, 042501 (2025).                                        Section B: Beam Interactions with Materials and Atoms
+[28] B. Liu, Ph.D. thesis, University of Notre Dame (2025).           335, 39 (2014).
+[29] G. Engler, Y. Nir-El, M. Shmid, and S. Amiel, Phys. Rev.    [41] S. Kimura, M. Wada, H. Haba, S. Ishizawa, T. Niwase,
+     C 19, 1948 (1979).                                               M. Rosenbusch, and P. Schury, RIKEN Accel. Prog. Rep.
+[30] R. A. Warner and P. L. Reeder, Radiation Effects 94, 27          57, 8 (2024).
+     (1986).                                                     [42] Y. Ito, P. Schury, M. Wada, S. Naimi, T. Sonoda,
+[31] P. L. Reeder, R. A. Warner, M. D. Edmiston, R. L. Gill,          H. Mita, F. Arai, A. Takamine, K. Okada, A. Ozawa,
+     and A. Piotrowski, New delayed-neutron precursors from           and H. Wollnik, Phys. Rev. C 88, 011306(R) (2013).
+     tristan (American Chemical Society, 1986) pp. 171–176,      [43] S. Kimura, Y. Ito, D. Kaji, P. Schury, M. Wada, H. Haba,
+     0.                                                               T. Hashimoto, Y. Hirayama, M. MacCormick, H. Miy-
+[32] G. Rudstam, K. Aleklett, and L. Sihver, Atomic Data              atake, J. Y. Moon, K. Morimoto, M. Mukai, I. Mur-
+     and Nuclear Data Tables 53, 1 (1993).                            ray, A. Ozawa, M. Rosenbusch, H. Schatz, A. Takamine,
+[33] J. Wu, S. Nishimura, G. Lorusso, P. Möller, E. Ideguchi,        T. Tanaka, Y. X. Watanabe, and H. Wollnik, High pre-
+     P.-H. Regan, G. S. Simpson, P.-A. Söderström, P. M.            cision mass measurements of intermediate-mass neutron-
+     Walker, H. Watanabe, Z. Y. Xu, H. Baba, F. Browne,               deficient nuclei via mrtof-ms, in Proceedings of 10th In-
+     R. Daido, P. Doornenbal, Y. F. Fang, N. Fukuda,                  ternational Conference on Nuclear Physics at Storage
+     G. Gey, T. Isobe, Z. Korkulu, P. S. Lee, J. J. Liu,              Rings (STORI’17) (2021).
+     Z. Li, Z. Patel, V. Phong, S. Rice, H. Sakurai, L. Sin-     [44] See supplemental material [url] for the measurement re-
+     clair, T. Sumikama, M. Tanaka, A. Yagi, Y. L. Ye,                sults with each condition.
+     R. Yokoyama, G. X. Zhang, D. S. Ahn, T. Alharbi,            [45] S. Agostinelli et al., Nuclear Instruments and Methods in
+     N. Aoi, F. L. Bello Garrote, G. Benzoni, A. M. Bruce,            Physics Research Section A: Accelerators, Spectrometers,
+     R. J. Carroll, K. Y. Chae, Z. Dombradi, A. Estrade,              Detectors and Associated Equipment 506, 250 (2003).
+     A. Gottardo, C. J. Griffin, N. Inabe, D. Kameda,            [46] P. Möller, A. Sierk, T. Ichikawa, and H. Sagawa, Atomic
+     H. Kanaoka, I. Kojouharov, F. G. Kondev, T. Kubo,                Data and Nuclear Data Tables 109-110, 1 (2016).
+     S. Kubono, N. Kurz, I. Kuti, S. Lalkovski, G. J. Lane,      [47] H. Koura, T. Tachibana, M. Uno, and M. Yamada,
+     E. J. Lee, T. Lokotko, G. Lotay, C.-B. Moon, D. Mu-              Progress of Theoretical Physics 113, 305 (2005).
+     rai, H. Nishibata, I. Nishizuka, C. R. Nita, A. Odahara,    [48] S. Goriely, N. Chamel, and J. M. Pearson, Phys. Rev. C
+     Z. Podolyák, O. J. Roberts, H. Schaffner, C. Shand,             88, 024308 (2013).
+     Y. Shimizu, H. Suzuki, H. Takeda, J. Taprogge,              [49] N. Wang, M. Liu, X. Wu, and J. Meng, Physics Letters
+     S. Terashima, Z. Vajta, and S. Yoshida, Phys. Rev. Lett.         B 734, 215 (2014).
+     118, 072701 (2017).                                         [50] J. Duflo and A. Zuker, Phys. Rev. C 52, R23 (1995).
+[34] Evaluated Nuclear Structure Data File.                      [51] Z. M. Niu and H. Z. Liang, Phys. Rev. C 106, L021303
+                                                                                                                           7
+
+     (2022).                                                           ledo, F. Rotaru, N. Saed-Samii, V. Sánchez-Tembleque,
+[52] W. Urban, W. R. Phillips, J. L. Durell, M. A. Jones,              M. Stanoiu, O. Tengblad, M. Thuerauf, A. Turturica,
+     M. Leddy, C. J. Pearson, A. G. Smith, B. J. Varley,               P. Van Duppen, and N. Warr (IDS Collaboration), Phys.
+     I. Ahmad, L. R. Morss, M. Bentaleb, E. Lubkiewicz, and            Rev. C 97, 024305 (2018).
+     N. Schulz, Phys. Rev. C 54, 945 (1996).                      [54] A. Syntfeld, H. Mach, W. Plóciennik, W. Kurcewicz,
+[53] R. Lică, G. Benzoni, T. R. Rodrı́guez, M. J. G. Borge,           and B. Fogelberg, The European Physical Journal A -
+     L. M. Fraile, H. Mach, A. I. Morales, M. Madurga,                 Hadrons and Nuclei 20, 359 (2004).
+     C. O. Sotty, V. Vedia, H. De Witte, J. Benito, R. N.         [55] A. Syntfeld, H. Mach, R. Kaczarowski, W. Kurcewicz,
+     Bernard, T. Berry, A. Bracco, F. Camera, S. Ceruti,               W. Plóciennik, W. Urban, B. Fogelberg, and P. Hoff,
+     V. Charviakova, N. Cieplicka-Oryńczak, C. Costache,              Nuclear Physics A 710, 221 (2002).
+     F. C. L. Crespi, J. Creswell, G. Fernandez-Martı́nez,
+     H. Fynbo, P. T. Greenlees, I. Homm, M. Huyse,
+     J. Jolie, V. Karayonchev, U. Köster, J. Konki, T. Kröll,             SUPPLEMENTAL MATERIALS
+     J. Kurcewicz, T. Kurtukian-Nieto, I. Lazarus, M. V.
+     Lund, N. Mărginean, R. Mărginean, C. Mihai, R. E. Mi-
+     hai, A. Negret, A. Orduz, Z. Patyk, S. Pascu, V. Puck-         The measured square of the TOF ratio ρ2 of each mea-
+     nell, P. Rahkila, E. Rapisarda, J. M. Regis, L. M. Rob-      surement is tabulated in Table II.
+                                                                                                                             8
+
+
+TABLE II. Measured square of time-of-flight ratio ρ2 and the extracted mass excess values ME. The ions of 149 Cen+ (n = 1, 2)
+were used as the refernce of ρ. ME(149 Ce) = −66674.0(12) keV [28] was adopted for calculating the ME values listed below.
+MElit indicates the literature’s mass excess values, and ∆ME represents the differences between MElit and the mass excess
+values of the present study: ∆ME ≡ ME − MElit .
+
+ Species                  ρ2         δ(ρ2 )/ρ2         ME (keV)             MElit. (keV)        Ref. of lit.    ∆ME (keV)
+248
+      Cm source, q = 2+
+149
+      Nd2+      0.99994442(20)      2.0 × 10−7      −74 384(28)           −74 375.5(21)          AME20             −8(28)
+149     2+                                  −8
+      Pr        0.999968367(56)     5.6 × 10        −71 062.3(79)         −71 056.5(13)            CPT             −6(8)
+149        2+                               −8
+      La        1.000046602(56)     5.6 × 10        −60 209.2(78)         −60 209.9(16)            CPT               1(8)
+149        2+                               −8
+      Ba        1.000099854(62)     6.2 × 10        −52 821.7(86)         −52 830.6(25)          AME20             −9(9)
+
+
+248
+      Cm source, q = 1+
+ 149
+       Pr+      0.99996840(19)      1.9 × 10−7      −71 058(26)           −71 056.5(13)            CPT             −1(26)
+ 149       +                                −7
+       La       1.00004678(19)      1.9 × 10        −60 185(26)           −60 209.9(16)            CPT             25(26)
+
+
+252
+      Cf source, q = 2+
+149
+      Nd2+      0.99994453(11)      1.1 × 10−7      −74 370(15)           −74 375.5(21)          AME20               6(15)
+149     2+                                  −8
+      Pr        0.999968505(98)     9.8 × 10        −71 043(14)           −71 056.5(13)            CPT             13(14)
+149        2+                               −7
+      La        1.00004660(10)      1.0 × 10        −60 210(14)           −60 209.9(16)            CPT               0(14)
+149        2+                               −7
+      Ba        1.00009990(30)      3.0 × 10        −52 815(42)           −52 830.6(25)          AME20             15(42)
+
+
+252
+      Cf source, q = 1+
+ 149
+       Pr+      0.999968374(58)     5.8 × 10−8      −71 062.2(81)         −71 056.5(13)            CPT             −6(8)
+ 149       +                                −8
+       La       1.000046577(55)     5.6 × 10        −60 212.6(78)         −60 209.9(16)            CPT             −3(8)
+

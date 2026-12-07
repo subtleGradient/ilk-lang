@@ -1,0 +1,509 @@
+                                            High-precision mass measurement of 103 Sn restores smoothness of the mass surface
+
+                                                       C. M. Ireland,1, 2, ∗ F. M. Maier,1 G. Bollen,1, 2 S. E. Campbell,1, 2 X. Chen,1 H. Erington,1, 2
+                                                        N. D. Gamage,1 M. J. Gutiérrez,3, 4 C. Izzo,1 E. Leistenschneider,5 E. M. Lykiardopoulou,5
+                                                       R. Orford,5 W. S. Porter,6 D. Puentes,1, 2 M. Redshaw,7 R. Ringle,1, 2 S. Rogers,1 S. Schwarz,1
+                                                       L. Stackable,1 C. S. Sumithrarachchi,1 A. A. Valverde,8 A. C. C. Villari,1 and I. T. Yandow1, 2
+                                                                     1
+                                                                         Facility for Rare Isotope Beams, East Lansing, Michigan, 48824, USA
+                                                   2
+                                                       Department of Physics and Astronomy, Michigan State University, East Lansing, Michigan 48824, USA
+                                                                       3
+                                                                         Institut für Physik, Universität Greifswald, 17487 Greifswald, Germany
+                                                                  4
+                                                                    GSI Helmholtzzentrum für Schwerionenforschung, D-64291 Darmstadt, Germany
+                                                        5
+                                                          Nuclear Science Division, Lawrence Berkeley National Laboratory, Berkeley, California 94720, USA
+                                                             6
+                                                               Department of Physics and Astronomy, University of Notre Dame, Notre Dame, IN, USA
+                                                           7
+                                                             Department of Physics, Central Michigan University, Mount Pleasant, Michigan 48859, USA
+                                                                          8
+                                                                            Physics Divison, Argonne National Laboratory, Argonne, IL, USA
+                                                                                                 (Dated: October 8, 2024)
+
+
+
+
+arXiv:2410.04650v1 [nucl-ex] 6 Oct 2024
+                                                         As a step towards the ultimate goal of a high-precision mass measurement of doubly-magic 100 Sn, the
+                                                         mass of 103 Sn was measured at the Low Energy Beam and Ion Trap (LEBIT) located at the Facility
+                                                         for Rare Isotope Beams (FRIB). Utilizing the time-of-flight ion cyclotron resonance (ToF-ICR)
+                                                         technique, a mass uncertainty of 3.7 keV was achieved, an improvement by more than an order of
+                                                         magnitude compared to a recent measurement performed in 2023 at the Cooler Storage Ring (CSRe)
+                                                         in Lanzhou. Although the LEBIT and CSRe mass measurements of 103 Sn are in agreement, they
+                                                         diverge from the experimental mass value reported in the 2016 version of the Atomic Mass Evaluation
+                                                         (AME2016), which was derived from the measured Qβ + value and the mass of 103 In. In AME2020,
+                                                         this indirectly measured 103 Sn mass was classified as a ‘seriously irregular mass’ and replaced with
+                                                         an extrapolated value, which aligns with the most recent measured values from CSRe and LEBIT.
+                                                         As such, the smoothness of the mass surface is confidently reestablished for 103 Sn. Furthermore,
+                                                         LEBIT’s mass measurement of 103 Sn enabled a significant reduction in the mass uncertainties of
+                                                         five parent isotopes which are now dominated by uncertainties in their respective Q-values.
+
+
+                                                              I. INTRODUCTION                                cussions in Refs. [8–13]. The isotopes located northeast
+                                                                                                             of 100 Sn on the nuclear chart form an island of enhanced
+                                                                                                             α and proton decay whose existence originates from the
+                                             Atomic nuclei composed of specific numbers of protons           double magicity of 100 Sn and the proximity to the proton
+                                          and neutrons known as magic numbers show particularly              drip-line [14]. They show a large Gamow-Teller β-decay
+                                          energetically favorable configurations. For example, the           strength [6], super-allowed α decay [15–20], and poten-
+                                          binding energy of these nuclei is significantly higher than        tially cluster [21–23] and two-proton emission [24, 25].
+                                          what the semi-empirical mass formula [1], derived from             Moreover, these isotopes play a role in stellar nucleosyn-
+                                          the liquid drop model of the nucleus, would predict. Un-           thesis as the astrophysical rapid proton (rp) capture pro-
+                                          derstanding the microscopic origins of this phenomenon,            cess dies out in this region [14, 26–30]. Precise knowledge
+                                          known as nuclear shell evolution, is a central focus of            of their binding energies, and thus their masses, are nec-
+                                          contemporary nuclear physics [2, 3]. The isotope 100 Sn is         essary to establish the energy balances of the relevant
+                                          often referred to as the ‘holy grail of nuclear structure re-      decays and transitions in this process.
+                                          search’, as it is the heaviest known proton-bound nucleus
+                                                                                                                Since the decay chains of 104 Sb, 107 Te, 108 I, 111 Xe,
+                                          among the self-conjugate (N = Z) nuclei, which is ex-
+                                                                                                             and 112 Cs are terminated in 103 Sn (see Fig. 1), a pre-
+                                          pected to be doubly magic with neutron and proton shell
+                                                                                                             cise knowledge of the mass of 103 Sn is required to de-
+                                          closures at N = 50 and Z = 50, respectively. Compre-
+                                                                                                             termine the masses of these five isotopes based on their
+                                          hensive reviews of the existing literature on 100 Sn can be
+                                                                                                             respective Q-values known from decay spectroscopy [31].
+                                          found in Refs. [4, 5]. Significant experimental efforts are
+                                                                                                             However, the mass of 103 Sn has been a topic of de-
+                                          underway to measure the properties of 100 Sn. Its prox-
+                                                                                                             bate. The 2016 version of the Atomic Mass Evaluation
+                                          imity to the proton drip-line makes it one of the rarest
+                                                                                                             (AME2016) [32] reported an experimental mass excess
+                                          nuclei to study. As such, only its half-life, β-endpoint
+                                                                                                             of −66970(70) keV for 103 Sn derived from the Qβ + value
+                                          energy and mass are known so far [6, 7]. Unfortunately,
+                                                                                                             and the mass of 103 In, but significant inconsistencies with
+                                          the limited precision of the latter does not provide suf-
+                                                                                                             theoretical predictions, see e.g. Ref. [8], and mass sur-
+                                          ficient clarity regarding the nuclear shell evolution along
+                                                                                                             face trends led to its replacement with an extrapolated
+                                          the proton drip-line.
+                                                                                                             value of −67090(100) keV in AME2020 [31]. A subse-
+                                             The properties of nuclei close to 100 Sn are also of high       quent direct mass measurement at the Cooler Storage
+                                          interest for nuclear structure studies, see e.g. recent dis-       Ring (CSRe) in Lanzhou in 2023 yielded a mass excess
+                                                                                                                                          2
+
+            𝜹𝑴𝑬 < 20 keV
+                                                                                was passed to the Advanced Rare Isotope Separator
+                                                                         56
+                                                                                (ARIS) [40] for purification. In preparation for stopping
+            𝜹𝑴𝑬 < 100 keV                                               112Cs
+                                                                                the ions in a gas stopper, the momentum of the puri-
+                                                                 55
+                                                                                fied beam was compressed using an Al wedge of 1004 µm
+            𝜹𝑴𝑬 ≥ 100 keV
+                                                108Xe   109Xe   110Xe   111Xe
+                                                                                thickness at an angle of 2.67 mrad, followed by a 611 µm
+                                         54
+            Observed decay                                                      thick Al degrader. An optimal degrader angle of 17 de-
+                                                                                grees was determined adjusting the effective thickness
+            Predicted decay                             108I    109I    110I
+                                                 53                             seen by the incoming beam. This process prepared the
+                                                                                beam for acceptance into the Advanced Cryogenic Gas
+                                104Te   105Te   106Te   107Te   108Te   109Te
+                           52                                                   Stopper (ACGS) [41], which utilizes helium buffer gas
+                                                                                to stop the beam. After stopping, radio-frequency (RF)
+                                 51     104Sb   105Sb   106Sb   107Sb   108Sb
+                                                                                carpet surfing [42] was used to guide the ions to an extrac-
+                                                                                tion orifice. After extraction, the ions passed through an
+50   99Sn     100Sn   101Sn     102Sn   103Sn   104Sn   105Sn   106Sn   107Sn   RF quadrupole for differential pumping and were accel-
+                                                                                erated to 30 keV. A dipole magnet with resolving power
+      49        50         51    52      53      54      55      56      57
+                                                                                ≈ 1500 selected all ion species with a mass-to-charge ra-
+                                                                                tio A/Q=51.5, including 103 Sn2+ . The choice of a half-
+FIG. 1. The nuclear landscape in the region of 100 Sn. Indi-
+                                                                                integer A/Q was motivated by the increased purity of
+vidual isotopes are colored based on their mass excess uncer-
+tainties δME prior to this work. A dashed border around an                      the beam delivered to LEBIT. At LEBIT, the continu-
+isotope refers to an extrapolated mass. The mass excesses of                    ous ion beam was injected into a linear buffer-gas-filled
+isotopes marked with a thick solid border were improved in                      Paul trap cooler-buncher [43] for accumulation, cooling
+this work. Directly observed and predicted decay chains are                     and bunching of the ion beam. Following the extrac-
+illustrated by thick orange and thin grey arrows, respectively,                 tion of the ions from the Paul trap as well-defined ion
+representing either proton (solid) or alpha (dashed) decay.                     bunches with reduced emittance, the ions were guided
+                                                                                into LEBIT’s 9.4 T hyperbolic Penning trap [44].
+                                                                                   In the Penning trap, the ions were confined in three-
+of −67138(68) keV [33], which is in good agreement with                         dimensions by a homogeneous magnetic field B and a
+the extrapolated value in AME2020, restoring confidence                         quadrupolar electrostatic field. The motion of an ion in
+in the smoothness of the mass surface. An independent                           a Penning trap is characterized by three eigenfrequen-
+and more precise mass measurement of 103 Sn would fur-                          cies: an axial frequency νz and two radial frequencies,
+ther validate this finding and would serve as a crucial                         ν− (magnetron frequency) and ν+ (reduced-cyclotron fre-
+anchor for the masses of 104 Sb, 107 Te, 108 I, 111 Xe, and                     quency), where typically ν− ≪ νz < ν+ . For an ideal
+112
+    Cs.                                                                         trap, the cyclotron frequency νc of an ion can be approx-
+   In this work, we report on high-precision Penning trap                       imated as the sum of its radial frequencies [45],
+mass measurements of 103 Sn performed at the Low En-
+ergy Beam and Ion Trap (LEBIT) [34] located at the                                                    νc = ν+ + ν− .                    (1)
+Facility of Rare Isotope Beams (FRIB) using the time-
+of-flight ion cyclotron (ToF-ICR) technique [35–37]. Be-                        Penning traps enable a precise determination of the
+yond its relevance to nuclear structure and astrophysics,                       mass m of the ion of interest by measuring its cyclotron
+the high precision mass measurement of 103 Sn serves as a                       frequency νc = qB/(2πm) relative to that of a well-
+step towards a measurement of 100 Sn. With the ongoing                          known reference ion νc,ref = qref B/(2πmref ). The cy-
+ramp-up of beam intensity [38], FRIB is expected to pro-                        clotron frequency ratio R is given by
+duce 100 Sn, as well as many of its neighbors, at rates of
+                                                                                                         νc          q · mref
+a few ions per second in the near future, paving the way                                          R=             =            ,         (2)
+for exceptional research opportunities and deeper insights                                              νc,ref       qref · m
+into the evolution of the nuclear shells in the vicinity of                     where q and qref are the charges and m and mref are
+doubly magic 100 Sn.                                                            the masses of the ion of interest and the reference ion,
+                                                                                respectively.
+                                                                                   In this work, the mass of 103 Sn2+ was determined
+II. EXPERIMENTAL METHOD AND ANALYSIS                                            using the ToF-ICR technique [35–37]. Extracted ions
+                                                                                from the cooler-buncher were steered off-axis relative to
+   A beam of radioactive 103 Sn was produced via pro-                           trap center upon injection into the Penning trap using
+jectile fragmentation. A 124 Xe primary beam was ac-                            a Lorentz steerer [46], inducing initial magnetron mo-
+celerated in FRIB’s superconducting Linear Accelerator                          tion. The remaining isobaric contaminants at A/Q =
+[39] to an energy of 228 MeV/u and sent to a 2.015 mm                           51.5 were cleaned using dipolar RF excitation applied to
+thick 12 C target, creating a cocktail of ion species that                      the central ring electrode near their respective reduced
+                                                                                                                                              3
+
+
+
+                      52                                                               3 10 7
+
+
+
+Time-of-Flight ( s)
+                      50                                                                    0
+                                                                   R R
+                      48
+                             Fit                                                       3 10 7
+                      46     Data
+                           10       5           0         5   10                                0        2         4       6       8
+                                        RF   2791203 (Hz)                                                    measurement number
+
+FIG. 2. A summed ToF-ICR spectrum of all 8 individual cy-          FIG. 3. Cyclotron frequency ratios R with respect to the
+clotron frequency measurements taken for 103 Sn2+ using the        average ratio R̄ = 1.010779605(29). The gray bar shows the
+LEBIT 9.4 T Penning trap mass spectrometer. A χ2 mini-             ±1σ uncertainty in R̄.
+mization fit to the analytical curve described in [37], depicted
+in red, was used to determine the frequency νRF = νc occuring
+at the minimum time-of-flight. The width of the central dip
+corresponds to the inverse of the applied 250 ms quadrupolar
+                                                                                       67000
+
+
+                                                                   mass excess (keV)
+excitation time.
+
+                                                                                       67050
+cyclotron frequencies [47]. A quadrupolar RF pulse ap-
+plied for a chosen 250 ms of excitation time within a
+frequency range near that of the expected cyclotron fre-
+                                                                                       67100
+quency for 103 Sn2+ converted the slow magnetron motion
+to fast reduced cyclotron motion. The ions were subse-                                 67150
+quently ejected and their time-of-flight to a microchannel
+                                                                                               AME2016   AME2020        CSRe      This work
+plate (MCP) detector was recorded. Figure 2 shows the
+ions’ time-of-flight as a function of the applied quadrupo-        FIG. 4. Mass excess for 103 Sn compared with literature
+lar frequency νRF . When νRF approached νc , the ions’             (AME2016 [32], AME2020 [31] and CSRe [33]).
+radial energy increased, resulting in a shorter flight time
+to the detector. This led to a time-of-flight minimum
+when νRF = νc . Measurements of the ion of interest                of δR ≈ 2 × 10−10 /u [48]. Additionally, non-linear tem-
+for 250 ms of quadrupolar excitation time and measure-             poral shifts in the magnetic field at LEBIT contribute
+ments of the stable molecular reference 12 C3 1 H2 14 N1 +         δR < 10−9 per hour [49]. To counter these, regular refer-
+for 500 ms of excitation time were interleaved to yield the        ence measurements were performed. The maximum ion
+average ratio R̄, weighted by each measurement’s uncer-            cutoff ≤ 5 also allowed the uncertainty due to ion-ion in-
+tainty. The mass of 103 Sn was determined according to             teractions to be δR ≈ 10−8 . These various uncertainties
+Eq. 2 accounting for the mass of the missing electron(s).          are negligible in comparison to the statistical precision
+The electron’s binding energy itself is neglected, as it is        of the measurement (≈ 10−7 ). The cyclotron frequency
+smaller than the statistical uncertainty of R̄.                    ratio R was periodically checked against the expected
+                                                                   R determined from masses obtained from AME2020 as
+                                                                   measurements were performed to verify that it did not
+                                    III. RESULTS                   correspond to (molecular) isobars within the uncertainty
+                                                                   of the measurement. No such isobars were plausible, pro-
+   Eight ToF-ICR measurements of 103 Sn2+ were taken               viding confirmation that what was measured was indeed
+                                                                   103
+over the course of approximately eight hours. The mea-                 Sn2+ .
+sured frequency ratios of the individual measurements are
+shown in Fig. 3 relative to that of the stable reference.
+The weighted average mass ratio R̄ = 1.010779605(29)                                                 IV. DISCUSSION
+corresponds to a mass excess of −67125.9(3.7) keV for
+103
+    Sn.                                                               Our mass value of 103 Sn agrees with the previous
+   Several systematic effects add an uncertainty δR to R̄.         measurement conducted at CSRe [33], while improving
+Mass-dependent shifts related to inhomogeneity in the              the precision by more than an order of magnitude, see
+magnetic field and trap imperfections were studied at              Fig. 4. However, both of these measurements deviate
+LEBIT in detail and are known to add an uncertainty                from the mass reported experimentally in AME2016 [32],
+                                                                                                                                                          4
+
+                                                                                 chart with respect to 100 Sn, see Fig. 1. The mass ex-
+                                                                                 cesses of these five isotopes were calculated based on our
+                 1.8                                                             high-precision 103 Sn measurement and the respective Q-
+                 1.6                                                             values, see Tab. I,
+                 1.4
+
+3n(Z, N) (MeV)
+                                                                                   ME (107 Te) = ME (103 Sn) + ME (α) + Qα (107 Te),
+                 1.2                                                              ME (111 Xe) = ME (107 Te) + ME (α) + Qα (111 Xe),
+                 1.0                                                              ME (112 Cs) = ME (111 Xe) + ME (p) + Qp (112 Cs),                      (3)
+                 0.8                                                                ME (    108
+                                                                                                  I) = ME (   107
+                                                                                                                    Te) + ME (p) + Qp (   108
+                                                                                                                                                I) and
+                                                                                         104                  108                        108
+                 0.6             SMCC 1.8/2.0 (EM)         SMCC NNLOGO(394)       ME (         Sb) = ME (           I) − ME (α) − Qα (         I).
+                                 VS-IMSRG 1.8/2.0 (EM)     AME2020*
+                 0.4             VS-IMSRG NN + 3N (InI)    This work + AME2020   The respective mass excesses can be found in Tab. II.
+                       51   52          53        54      55      56        57   Their uncertainties are now dominated by the uncertain-
+                                                  N                              ties of the respective Q-values and not by the uncertainty
+                                                                                 in the mass excess of 103 Sn. Since the astrophysical rp-
+FIG. 5. Three-point estimator for the odd-even staggering
+                                                                                 process is terminated in this region [14, 26–30], these
+for the tin isotopic chain (Z = 50) as a function of neutron                     isotopes play a vital role in our understanding of stel-
+number N . The experimental data (grey and black curve) is                       lar nucleosynthesis. Precise mass determinations, and
+taken from AME2020 [31] except for 103 Sn. The black curve                       ideally direct mass measurements in the future, aid in
+takes our new mass measurement of 103 Sn into account. The                       establishing the energy balances of the relevant decays
+grey curve utilizes the experimental mass of 103 Sn as reported                  and transitions.
+in AME2016 [32], which was replaced with an extrapolated
+value in AME2020 . Beside of this mass of 103 Sn the masses
+reported in AME2020 are used. The theoretical results of the                     TABLE I. Measured Q-values as reported in AME2020 [31]
+valence-space formulation of the in-medium similarity renor-                     and used for the mass excess calculation of the five parent
+malization group (VS-IMSRG) as well as shell-model coupled-                      isotopes of 103 Sn presented in Tab. II.
+cluster (SMCC) calculations are taken from Ref. [8].
+                                                                                                         Q-value (keV)              references
+                                                                                    Qp (108 I)                 597(13)               Ref. [26]
+which was derived indirectly from the known mass of                                 Qp (112 Cs)                816(4)             Refs. [52, 53]
+103
+    In and the β-decay energy Qβ + between 103 Sn and                               Qα (107 Te)               4010(5)            Refs. [26, 54–56]
+103
+    In [32, 50, 51]. Assuming that the atomic mass M
+                                                                                    Qα (108 I)                 4099(5)            Refs. [26, 52]
+of 103 In is well known, we calculate a new Qβ + value
+                                                                                    Qα (111 Xe)               3710(60)            Refs. [54–57]
+based on our measured mass of 103 Sn and the AME2020
+mass of 103 In [31], Qβ + = M (103 Sn) − M (103 In). Our
+updated Qβ + value is 7506(10) keV, compared to the
+previous value of 7660(70) keV. This discrepancy indi-                           TABLE II. Measured mass excess of 103 Sn and calculated
+cates a limited understanding of the full decay processes,                       mass excesses based on the 103 Sn measurement from this work
+possibly due to internal gamma conversion or undetected                          (left) compared to the result from CSRe [33] (right).
+weak decay branches in Refs. [50, 51]. In AME2020 [31],
+the mass of 103 Sn was classified as a ‘seriously irregu-                                             ME,LEBIT (keV)            ME,CSRe (keV)
+lar mass’ and replaced by an extrapolated value, which                                103
+                                                                                          Sn           −67125.9(3.7)              −67138(68)
+perfectly matches our new measurement. Consequently,                                  104
+                                                                                          Sb            −59329(15)                −59340(70)
+the smoothness of the mass surface around 103 Sn is con-                              107
+                                                                                          Te            −60691(6)                 −60700(70)
+fidently restored. Taking our new mass value of 103 Sn                                108
+into account, the experimental trend of the three-point                                   I             −52805(14)                −52820(70)
+                                                                                      111
+estimator for the odd-even staggering ∆3n (Z, N ) = 0.5 ·                                 Xe            −54556(60)                −54570(90)
+                                                                                      112
+(−1)N [ME (Z, N −1)−2ME (Z, N )+ME (Z, N +1)] along                                       Cs            −46451(60)                −46460(90)
+the tin isotopic chain is relatively well reproduced by var-
+ious theoretical models that are discussed in detail in
+Ref. [8], see Fig. 5. This increases confidence in the pre-                                             V. CONCLUSIONS
+dictive power of these theoretical calculations for 100 Sn.
+   Furthermore, our new high-precision mass measure-                               The first Penning trap mass measurement of 103 Sn
+ment of 103 Sn significantly reduces the mass uncertainty                        was performed at LEBIT [34] and a mass excess of
+of the alpha and proton emitters 104 Sb, 107 Te, 108 I, 111 Xe                   −67125.9(3.7) keV was obtained. This value improves
+and 112 Cs, which are located northeast of the nuclear                           the precision of the previous measurement [33] by more
+                                                                                                                                 5
+
+than an order of magnitude and restores confidence in the           [8] M. Mougeot, D. Atanasov, J. Karthein, R. N. Wolf,
+smoothness of the nuclear mass surface. Furthermore,                    P. Ascher, K. Blaum, K. Chrysalidis, G. Hagen, J. D.
+the masses of five parent alpha/proton emitters calcu-                  Holt, W. J. Huang, G. R. Jansen, I. Kulikov, Y. A.
+lated from this improved measurement of 103 Sn have be-                 Litvinov, D. Lunney, V. Manea, T. Miyagi, T. Papen-
+                                                                        brock, L. Schweikhard, A. Schwenk, T. Steinsberger,
+come well-anchored and their mass uncertainties are now                 S. R. Stroberg, Z. H. Sun, A. Welker, F. Wienholtz, S. G.
+dominated by their respective Q-values. The closed neu-                 Wilkins, and K. Zuber, Mass measurements of 99−101 In
+tron and proton shells at N = 50 and Z = 50 of 100 Sn                   challenge ab initio nuclear theory of the nuclide 100 Sn,
+provide a unique testing ground for our understanding                   Nature Physics 17, 1099 (2021).
+of nuclear forces and shell evolution. Our measurement              [9] L. Nies, D. Atanasov, M. Athanasakis-Kaklamanakis,
+of 103 Sn, just three neutrons away from 100 Sn, lays the               M. Au, K. Blaum, J. Dobaczewski, B. S. Hu, J. D.
+foundation for future high-precision mass measurements                  Holt, J. Karthein, I. Kulikov, Y. A. Litvinov, D. Lun-
+                                                                        ney, V. Manea, T. Miyagi, M. Mougeot, L. Schweikhard,
+of 100 Sn.                                                              A. Schwenk, K. Sieja, and F. Wienholtz, Isomeric exci-
+                                                                                                m
+                                                                        tation energy for 99 In from mass spectrometry reveals
+                                                                        constant trend next to doubly magic 100 Sn, Phys. Rev.
+               ACKNOWLEDGEMENTS                                         Lett. 131, 022502 (2023).
+                                                                   [10] J. Park, R. Krücken, A. Blazhev, D. Lubos,
+                                                                        R. Gernhäuser, M. Lewitowicz, S. Nishimura, D. S.
+  This material is based upon work supported by the                     Ahn, H. Baba, B. Blank, P. Boutachkov, F. Browne,
+U.S. Department of Energy, Office of Science, Office                    I. Čeliković, G. de France, P. Doornenbal, T. Faester-
+of Nuclear Physics and used resources of the Facility                   mann, Y. Fang, N. Fukuda, J. Giovinazzo, N. Goel,
+                                                                        M. Górska, H. Grawe, S. Ilieva, N. Inabe, T. Isobe,
+for Rare Isotope Beams (FRIB) Operations, which is a
+                                                                        A. Jungclaus, D. Kameda, G. D. Kim, Y.-K. Kim, I. Ko-
+DOE Office of Science User Facility under Award Num-                    jouharov, T. Kubo, N. Kurz, Y. K. Kwon, G. Lorusso,
+ber DE-SC0023633. This work was conducted with the                      K. Moschner, D. Murai, I. Nishizuka, Z. Patel, M. M.
+support of Michigan State University, the US National                   Rajabali, S. Rice, H. Sakurai, H. Schaffner, Y. Shimizu,
+Science Foundation under contracts nos. PHY-1565546                     L. Sinclair, P.-A. Söderström, K. Steiger, T. Sumikama,
+and PHY-2111185, the DOE, Office of Nuclear Physics                     H. Suzuki, H. Takeda, Z. Wang, H. Watanabe, J. Wu, and
+under contract no. DE-AC02-06CH11357, DE-AC02-                          Z. Y. Xu, Spectroscopy of 99 Cd and 101 In from β decays
+                                                                        of 99 In and 101 Sn, Phys. Rev. C 102, 014304 (2020).
+05CH11231, DE-SC0022538, and DE-SC0022538. S.E.C.
+                                                                   [11] M. Reponen, R. P. de Groote, L. Al Ayoubi, O. Be-
+acknowledges support from the DOE NNSA SSGF under                       liuskina, M. L. Bissell, P. Campbell, L. Cañete, B. Cheal,
+DE-NA0003960.                                                           K. Chrysalidis, C. Delafosse, A. de Roubin, C. S. De-
+                                                                        vlin, T. Eronen, R. F. Garcia Ruiz, S. Geldhof, W. Gins,
+                                                                        M. Hukkanen, P. Imgram, A. Kankainen, M. Korte-
+                                                                        lainen, Á. Koszorús, S. Kujanpää, R. Mathieson, D. A.
+                                                                        Nesterenko, I. Pohjalainen, M. Vilén, A. Zadvornaya, and
+   ∗
+     ireland@frib.msu.edu                                               I. D. Moore, Evidence of a sudden increase in the nuclear
+ [1] D. Benzaid, S. Bentridi, A. Kerraci, and N. Amrani,                size of proton-rich silver-96, Nature Communications 12,
+     Bethe–Weizsäcker semiempirical mass formula coeffi-               4596 (2021).
+     cients 2019 update based on AME2016, Nuclear Science          [12] C. Hornung, D. Amanbayev, I. Dedes, G. Kripko-Koncz,
+     and Techniques 31, 9 (2020).                                       I. Miskun, N. Shimizu, S. Ayet San Andrés, J. Bergmann,
+ [2] O. Sorlin and M.-G. Porquet, Nuclear magic numbers:                T. Dickel, J. Dudek, J. Ebert, H. Geissel, M. Górska,
+     New features far from stability, Progress in Particle and          H. Grawe, F. Greiner, E. Haettner, T. Otsuka, W. R.
+     Nuclear Physics 61, 602 (2008).                                    Plaß, S. Purushothaman, A.-K. Rink, C. Scheiden-
+ [3] R. Kanungo, A new view of nuclear shells, Physica                  berger, H. Weick, S. Bagchi, A. Blazhev, O. Charviakova,
+     Scripta 2013, 014002 (2013).                                       D. Curien, A. Finlay, S. Kaur, W. Lippert, J.-H. Otto,
+ [4] T. Faestermann, M. Górska, and H. Grawe, The structure            Z. Patyk, S. Pietri, Y. K. Tanaka, Y. Tsunoda, and J. S.
+     of 100 Sn and neighbouring nuclei, Progress in Particle and        Winfield, Isomer studies in the vicinity of the doubly-
+     Nuclear Physics 69, 85 (2013).                                     magic nucleus 100 Sn: Observation of a new low-lying
+ [5] M. Górska, Trends in the Structure of Nuclei near 100 Sn,         isomeric state in 97 Ag, Physics Letters B 802, 135200
+     Physics 4, 364 (2022).                                             (2020).
+ [6] C. Hinke, M. Böhmer, P. Boutachkov, T. Faestermann,          [13] J. Karthein, C. Ricketts, R. Ruiz, J. Billowes, C. Bin-
+     H. Geissel, J. Gerl, R. Gernhäuser, M. Górska, A. Got-           nersley, T. Cocolios, J. Dobaczewski, G. Farooq-Smith,
+     tardo, H. Grawe, et al., Superallowed Gamow–Teller de-             K. Flanagan, G. Georgiev, et al., Electromagnetic prop-
+     cay of the doubly magic nucleus 100 Sn, Nature 486, 341            erties of indium isotopes elucidate the doubly magic char-
+     (2012).                                                            acter of 100 Sn, arXiv preprint arXiv:2310.15093 (2023).
+ [7] M. Chartier, G. Auger, W. Mittig, A. Lépine-Szily,           [14] L. Cartegni, C. Mazzocchi, R. Grzywacz, I. G. Darby,
+     L. K. Fifield, J. M. Casandjian, M. Chabert, J. Fermé,            S. N. Liddick, K. P. Rykaczewski, J. C. Batchelder,
+     A. Gillibert, M. Lewitowicz, M. Mac Cormick, M. H.                 L. Bianco, C. R. Bingham, E. Freeman, C. Goodin, C. J.
+     Moscatello, O. H. Odland, N. A. Orr, G. Politi, C. Spi-            Gross, A. Guglielmetti, D. T. Joss, S. H. Liu, M. Maz-
+     taels, and A. C. C. Villari, Mass Measurement of 100 Sn,           zocco, S. Padgett, R. D. Page, M. M. Rajabali, M. Ro-
+     Phys. Rev. Lett. 77, 2400 (1996).                                  moli, P. J. Sapple, J. Thomson, and H. V. Watkins, Ex-
+                                                                                                                                6
+
+     perimental study of the decays of 112 Cs and 111 Xe, Phys.        792, 187 (2019).
+     Rev. C 85, 014312 (2012).                                    [27] H. Schatz, A. Aprahamian, V. Barnard, L. Bildsten,
+[15] K. Auranen, D. Seweryniak, M. Albers, A. D.                       A. Cumming, M. Ouellette, T. Rauscher, F.-K. Thiele-
+     Ayangeakaa, S. Bottoni, M. P. Carpenter, C. J. Chiara,            mann, and M. Wiescher, End point of the rp process on
+     P. Copp, H. M. David, D. T. Doherty, J. Harker, C. R.             accreting neutron stars, Phys. Rev. Lett. 86, 3471 (2001).
+     Hoffman, R. V. F. Janssens, T. L. Khoo, S. A. Kuvin,         [28] V.-V. Elomaa, G. K. Vorobjev, A. Kankainen, L. Batist,
+     T. Lauritsen, G. Lotay, A. M. Rogers, J. Sethi, C. Scho-          S. Eliseev, T. Eronen, J. Hakala, A. Jokinen, I. D. Moore,
+     ley, R. Talwar, W. B. Walters, P. J. Woods, and S. Zhu,           Y. N. Novikov, H. Penttilä, A. Popov, S. Rahaman,
+     Superallowed α decay to doubly magic 100 Sn, Phys. Rev.           J. Rissanen, A. Saastamoinen, H. Schatz, D. M. Seliv-
+     Lett. 121, 182501 (2018).                                         erstov, C. Weber, and J. Äystö, Quenching of the snsbte
+[16] R. D. Macfarlane and A. Siivola, New region of alpha              cycle in the rp process, Phys. Rev. Lett. 102, 252501
+     radioactivity, Phys. Rev. Lett. 14, 114 (1965).                   (2009).
+[17] D. Seweryniak, K. Starosta, C. N. Davids, S. Gros, A. A.     [29] H. Grawe, K. Langanke, and G. Martı́nez-Pinedo, Nu-
+     Hecht, N. Hoteling, T. L. Khoo, K. Lagergren, G. Lotay,           clear structure and astrophysics, Reports on Progress in
+     D. Peterson, A. Robinson, C. Vaman, W. B. Walters,                Physics 70, 1525 (2007).
+     P. J. Woods, and S. Zhu, α decay of 105 Te, Phys. Rev. C     [30] C. Mazzocchi, R. Grzywacz, S. N. Liddick, K. P.
+     73, 061301 (2006).                                                Rykaczewski, H. Schatz, J. C. Batchelder, C. R. Bing-
+[18] S. N. Liddick, R. Grzywacz, C. Mazzocchi, R. D. Page,             ham, C. J. Gross, J. H. Hamilton, J. K. Hwang,
+     K. P. Rykaczewski, J. C. Batchelder, C. R. Bingham,               S. Ilyushkin, A. Korgul, W. Królas, K. Li, R. D. Page,
+     I. G. Darby, G. Drafta, C. Goodin, C. J. Gross, J. H.             D. Simpson, and J. A. Winger, α Decay of 109 I and Its
+     Hamilton, A. A. Hecht, J. K. Hwang, S. Ilyushkin, D. T.           Implications for the Proton Decay of 105 Sb and the As-
+     Joss, A. Korgul, W. Królas, K. Lagergren, K. Li, M. N.           trophysical Rapid Proton-Capture Process, Phys. Rev.
+     Tantawy, J. Thomson, and J. A. Winger, Discovery of               Lett. 98, 212501 (2007).
+     109
+         Xe and 105 Te: Superallowed α decay near doubly          [31] M. Wang, W. Huang, F. Kondev, G. Audi, and S. Naimi,
+     magic 100 Sn, Phys. Rev. Lett. 97, 082501 (2006).                 The AME 2020 atomic mass evaluation (II). Tables,
+[19] Z. Janas, C. Mazzocchi, L. Batist, A. Blazhev,                    graphs and references*, Chinese Physics C 45, 030003
+     M. Górska, M. Kavatsyuk, O. Kavatsyuk, R. Kirchner,              (2021).
+     A. Korgul, M. La Commara, K. Miernik, I. Mukha,              [32] W. Meng, G. Audi, F. G. Kondev, W. Huang, S. Naimi,
+     A. Plochocki, E. Roeckl, and K. Schmidt, Measurements             and X. Xing, The AME2016 atomic mass evaluation (II).
+     of 110 Xe and 106 Te decay half-lives, The European Phys-         Tables, graphs and references, Chinese Physics C 41,
+     ical Journal A - Hadrons and Nuclei 23, 197 (2005).               030003 (2017).
+[20] L. Capponi, J. F. Smith, P. Ruotsalainen, C. Scho-           [33] Y. M. Xing, C. X. Yuan, M. Wang, Y. H. Zhang, X. H.
+     ley, P. Rahkila, K. Auranen, L. Bianco, A. J. Boston,             Zhou, Y. A. Litvinov, K. Blaum, H. S. Xu, T. Bao, R. J.
+     H. C. Boston, D. M. Cullen, X. Derkx, M. C. Drum-                 Chen, C. Y. Fu, B. S. Gao, W. W. Ge, J. J. He, W. J.
+     mond, T. Grahn, P. T. Greenlees, L. Grocutt, B. Ha-               Huang, T. Liao, J. G. Li, H. F. Li, S. Litvinov, S. Naimi,
+     dinia, U. Jakobsson, D. T. Joss, R. Julin, S. Juutinen,           P. Shuai, M. Z. Sun, Q. Wang, X. Xu, F. R. Xu, T. Ya-
+     M. Labiche, M. Leino, K. G. Leach, C. McPeake, K. F.              maguchi, X. L. Yan, J. C. Yang, Y. J. Yuan, Q. Zeng,
+     Mulholland, P. Nieminen, D. O’Donnell, E. S. Paul,                M. Zhang, and X. Zhou, Isochronous mass measurements
+     P. Peura, M. Sandzelius, J. Sarén, B. Saygi, J. Sorri,           of neutron-deficient nuclei from 112 Sn projectile fragmen-
+     S. Stolze, A. Thornthwaite, M. J. Taylor, and J. Uusitalo,        tation, Phys. Rev. C 107, 014304 (2023).
+     Direct observation of the 114 Ba →110 Xe →106 Te →102        [34] R. Ringle, S. Schwarz, and G. Bollen, Penning trap mass
+     Sn triple α-decay chain using position and time correla-          spectrometry of rare isotopes produced via projectile
+     tions, Phys. Rev. C 94, 024314 (2016).                            fragmentation at the lebit facility, International Journal
+[21] A. Florescu and A. Insolia, Microscopic calculation for           of Mass Spectrometry 349-350, 87 (2013), 100 years of
+     α and heavier cluster emissions from proton rich Ba and           Mass Spectrometry.
+     Ce isotopes, Phys. Rev. C 52, 726 (1995).                    [35] G. Bollen, R. B. Moore, G. Savard, and H. Stolzen-
+[22] S. Kumar and R. K. Gupta, Measurable decay modes of               berg, The accuracy of heavy-ion mass measurements
+     barium isotopes via exotic cluster emissions, Phys. Rev.          using time of flight-ion cyclotron resonance in a pen-
+     C 49, 1922 (1994).                                                ning trap, Journal of Applied Physics 68, 4355 (1990),
+[23] S. Kumar, D. Bir, and R. K. Gupta, 100 daughter α-nuclei          https://doi.org/10.1063/1.346185.
+     cluster decays of some neutron-deficient Xe to Gd par-       [36] S. Becker, G. Bollen, F. Kern, H.-J. Kluge, R. Moore,
+     ents: Sn radioactivity, Phys. Rev. C 51, 1762 (1995).             G. Savard, L. Schweikhard, and H. Stolzenberg, Mass
+[24] J. Dobaczewski and W. Nazarewicz, Limits of proton sta-           measurements of very high accuracy by time-of-flight ion
+     bility near 100 Sn, Phys. Rev. C 51, R1070 (1995).                cyclotron resonance of ions injected into a penning trap,
+[25] E. Olsen, M. Pfützner, N. Birge, M. Brown,                       International Journal of Mass Spectrometry and Ion Pro-
+     W. Nazarewicz, and A. Perhac, Landscape of two-proton             cesses 99, 53 (1990).
+     radioactivity, Phys. Rev. Lett. 110, 222501 (2013).          [37] M. König, G. Bollen, H.-J. Kluge, T. Otto, and J. Sz-
+[26] K. Auranen, D. Seweryniak, M. Albers, A. Ayangeakaa,              erypo, Quadrupole excitation of stored ion motion at the
+     S. Bottoni, M. Carpenter, C. Chiara, P. Copp, H. David,           true cyclotron frequency, International Journal of Mass
+     D. Doherty, J. Harker, C. Hoffman, R. Janssens, T. Khoo,          Spectrometry and Ion Processes 142, 95 (1995).
+     S. Kuvin, T. Lauritsen, G. Lotay, A. Rogers, C. Scholey,     [38] J. Wei, H. Ao, B. Arend, S. Beher, G. Bollen, N. Bult-
+     J. Sethi, R. Talwar, W. Walters, P. Woods, and S. Zhu,            man, F. Casagrande, W. Chang, Y. Choi, S. Co-
+     Proton decay of 108 I and its significance for the termi-         gan, C. Compton, M. Cortesi, J. Curtin, K. David-
+     nation of the astrophysical rp-process, Physics Letters B         son, X. Du, K. Elliott, B. Ewert, A. Facco, A. Fila,
+                                                                                                                                7
+
+     K. Fukushima, V. Ganni, A. Ganshyn, J. Gao, T. Glas-         [48] K. Gulyuz, J. Ariche, G. Bollen, S. Bustabad, M. Eibach,
+     macher, J. Guo, Y. Hao, W. Hartung, N. Hasan,                     C. Izzo, S. J. Novario, M. Redshaw, R. Ringle, R. San-
+     M. Hausmann, K. Holland, H. C. Hseuh, M. Ikegami,                 dler, S. Schwarz, and A. A. Valverde, Determination of
+     D. Jager, S. Jones, N. Joseph, T. Kanemura, S.-H. Kim,            the direct double-β-decay Q value of 96 Zr and atomic
+     P. Knudsen, B. Kortum, E. Kwan, T. Larter, R. E.                  masses of 90−92,94,96 Zr and92,94−98,100 Mo, Phys. Rev. C
+     Laxdal, M. Larmann, K. Laturkar, J. LeTourneau, Z.-               91, 055501 (2015).
+     Y. Li, S. Lidia, G. Machicoane, C. Magsig, P. Man-           [49] R. Ringle, T. Sun, G. Bollen, D. Davies, M. Facina,
+     willer, F. Marti, T. Maruta, A. McCartney, E. Metz-               J. Huikari, E. Kwan, D. J. Morrissey, A. Prinke,
+     gar, S. Miller, Y. Momozaki, D. Morris, M. Mugerian,              J. Savory, P. Schury, S. Schwarz, and C. S. Sum-
+     I. Nesterenko, C. Nguyen, W. O’Brien, K. Openlander,              ithrarachchi, High-precision penning trap mass measure-
+     P. N. Ostroumov, M. Patil, A. S. Plastun, J. Popielarski,         ments of 37,38 Ca and their contributions to conserved vec-
+     L. Popielarski, M. Portillo, J. Priller, X. Rao,                  tor current and isobaric mass multiplet equation, Phys.
+     M. Reaume, H. Ren, K. Saito, M. Smith, M. Steiner,                Rev. C 75, 055503 (2007).
+     A. Stolz, O. B. Tarasov, B. Tousignant, R. Walker,           [50] I. Mukha, L. Batist, F. Becker, A. Blazhev, A. Brüchle,
+     X. Wang, J. Wenstrom, G. West, K. Witgen, M. Wright,              J. Döring, M. Gorska, H. Grawe, T. Faestermann,
+     T. Xu, Y. Xu, Y. Yamazaki, T. Zhang, Q. Zhao,                     C. Hoffman, et al., Studies of β-delayed proton decays
+     S. Zhao, K. Dixon, M. Wiseman, M. Kelly, K. Hosoyama,             of N ≈ Z nuclei around 100 Sn at the GSI-ISOL facility,
+     and S. Prestemon, Accelerator commissioning and rare              Nuclear Physics A 746, 66 (2004).
+     isotope identification at the facility for rare isotope      [51] O. Kavatsyuk, M. Kavatsyuk, L. Batist, A. Banu,
+     beams, Modern Physics Letters A 37, 2230006 (2022),               F. Becker, A. Blazhev, W. Brüchle, J. Döring, T. Faester-
+     https://doi.org/10.1142/S0217732322300063.                        mann, M. Górska, H. Grawe, Z. Janas, A. Jungclaus,
+[39] R. York, G. Bollen, C. Compton, A. Crawford,                      M. Karny, R. Kirchner, M. La Commara, S. Man-
+     M. Doleans, T. Glasmacher, W. Hartung, F. Marti,                  dal, C. Mazzocchi, I. Mukha, S. Muralithar, C. Plet-
+     J. Popielarski, J. Vincent, et al., Frib: A new acceler-          tner, A. Plochocki, E. Roeckl, M. Romoli, M. Schädel,
+     ator facility for the production of rare isotope beams,           R. Schwengner, and J. Żylicz, Beta decay of 103 Sn, The
+     SRF2009, Berlin, September (2009).                                European Physical Journal A - Hadrons and Nuclei 25,
+[40] M. Hausmann, A. Aaron, A. Amthor, M. Avilov, L. Ban-              211 (2005).
+     dura, R. Bennett, G. Bollen, T. Borden, T. Burgess,          [52] R. D. Page, P. J. Woods, R. A. Cunningham, T. Davin-
+     S. Chouhan, et al., Design of the advanced rare isotope           son, N. J. Davis, A. N. James, K. Livingston, P. J.
+     separator aris at frib, Nuclear Instruments and Methods           Sellin, and A. C. Shotter, Decays of odd-odd N-Z=2 nu-
+     in Physics Research Section B: Beam Interactions with             clei above 100 Sn: The observation of proton radioactivity
+     Materials and Atoms 317, 349 (2013).                              from 112 Cs, Phys. Rev. Lett. 72, 1798 (1994).
+[41] K. Lund, G. Bollen, D. Lawton, D. Morrissey, J. Ottar-       [53] P. T. Wady, J. F. Smith, E. S. Paul, B. Hadinia, C. J.
+     son, R. Ringle, S. Schwarz, C. Sumithrarachchi, A. Vil-           Chiara, M. P. Carpenter, C. N. Davids, A. N. Deacon,
+     lari, and J. Yurkon, Online tests of the advanced cryo-           S. J. Freeman, A. N. Grint, R. V. F. Janssens, B. P. Kay,
+     genic gas stopper at nscl, Nuclear Instruments and Meth-          T. Lauritsen, C. J. Lister, B. M. McGuirk, M. Petri, A. P.
+     ods in Physics Research Section B: Beam Interactions              Robinson, D. Seweryniak, D. Steppenbeck, and S. Zhu,
+     with Materials and Atoms 463, 378 (2020).                         γ-ray spectroscopy of the odd-odd N = Z + 2 deformed
+[42] G. Bollen, “ion surfing” with radiofrequency carpets,             proton emitter 112 Cs, Phys. Rev. C 85, 034329 (2012).
+     International Journal of Mass Spectrometry 299, 131          [54] D. Schardt, R. Kirchner, O. Klepper, W. Reisdorf,
+     (2011).                                                           E. Roeckl, P. Tidemand-Petersson, G. Ewan, E. Hagberg,
+[43] S. Schwarz, G. Bollen, R. Ringle, J. Savory, and                  B. Jonson, S. Mattsson, and G. Nyman, Alpha decay
+     P. Schury, The lebit ion cooler and buncher, Nuclear In-          studies of tellurium, iodine, xenon and cesium isotopes,
+     struments and Methods in Physics Research Section A:              Nuclear Physics A 326, 65 (1979).
+     Accelerators, Spectrometers, Detectors and Associated        [55] F. Heine, T. Faestermann, A. Gillitzer, J. Homolka,
+     Equipment 816, 131 (2016).                                        M. Köpf, and W. Wagner, Proton and alpha radioactivity
+[44] R. Ringle, G. Bollen, A. Prinke, J. Savory, P. Schury,            of very neutron deficient Te, I, Xe and Cs isotopes, stud-
+     S. Schwarz, and T. Sun, The LEBIT 9.4T Penning trap               ied after electrostatic separation, Zeitschrift für Physik
+     mass spectrometer, Nuclear Instruments and Methods in             A Hadrons and Nuclei 340, 225 (1991).
+     Physics Research Section A: Accelerators, Spectrometers,     [56] L. Capponi, J. F. Smith, P. Ruotsalainen, C. Scholey,
+     Detectors and Associated Equipment 604, 536 (2009).               P. Rahkila, L. Bianco, A. J. Boston, H. C. Boston,
+[45] G. Gabrielse, Why is sideband mass spectrometry possi-            D. M. Cullen, X. Derkx, M. C. Drummond, T. Grahn,
+     ble with ions in a Penning trap?, Phys. Rev. Lett. 102,           P. T. Greenlees, L. Grocutt, B. Hadinia, U. Jakobsson,
+     172501 (2009).                                                    D. T. Joss, R. Julin, S. Juutinen, M. Labiche, M. Leino,
+[46] R. Ringle, G. Bollen, A. Prinke, J. Savory, P. Schury,            K. G. Leach, C. McPeake, K. F. Mulholland, P. Niemi-
+     S. Schwarz, and T. Sun, A “lorentz” steerer for ion injec-        nen, D. O’Donnell, E. S. Paul, P. Peura, M. Sandzelius,
+     tion into a penning trap, International Journal of Mass           J. Sarén, B. Saygi, J. Sorri, S. Stolze, A. Thornth-
+     Spectrometry 263, 38 (2007).                                      waite, M. J. Taylor, and J. Uusitalo, Delayed or absent
+[47] K. Blaum, D. Beck, G. Bollen, P. Delahaye, C. Guénaut,           π(h11/2 )2 alignment in 111 Xe, Phys. Rev. C 101, 014313
+     F. Herfurth, A. Kellerbauer, H.-J. Kluge, D. Lunney,              (2020).
+     S. Schwarz, L. Schweikhard, and C. Yazidjian, Popula-        [57] D. Schardt, T. Batsch, R. Kirchner, O. Klepper,
+     tion inversion of nuclear states by a Penning trap mass           W. Kurcewicz, E. Roeckl, and P. Tidemand-Petersson,
+     spectrometer, Europhysics Letters 67, 586 (2004).                 Alpha decay of neutron-deficient isotopes with 52 ≤ Z ≤
+                                                                       55, including the new isotopes 106 Te (T1/2 = 60 µs) and
+                                               8
+
+110
+      Xe, Nuclear Physics A 368, 153 (1981).
+

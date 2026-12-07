@@ -1,0 +1,442 @@
+                                                   Precision mass measurements of 74-76 Sr using TITAN’s Multiple Reflection
+                                                                      Time-of-Flight Mass Spectrometer
+
+                                                  Z. Hockenbery,1, 2 T. Murböck,1, 3 B. Ashrafkhani,1, 4 J. Bergmann,3 C. Brown,1, 5 T. Brunner,2 J.
+                                                Cardona,1, 6 T. Dickel,3, 7 E. Dunling,1 J. D. Holt,1, 2 C. Hornung,7 B. S. Hu,8, 9 C. Izzo,10 A. Jacobs,11
+                                                  A. Javaji,1, 6 S. Kakkar,1, 6 B. Kootte,1, 6 G. Kripko-Koncz,3, 12 Ali Mollaebrahimi,7 D. Lascar,13 E.
+                                                   M. Lykiardopoulou,1, 14 I. Mukul,1 S. F. Paul,1 W. R. Plaß,3, 7 W. S. Porter,1, 14 M. P. Reiter,5 J.
+                                              Ringuette,1, 15 H. Schatz,10, 16, 17 C. Scheidenberger,3, 7, 18 C. Walls,1 Y. Wang,1, 14 and A. A. Kwiatkowski1, 19
+                                                                 1
+                                                                      TRIUMF, 4004 Wesbrook Mall, Vancouver, British Columbia V6T 2A3, Canada
+                                                      2
+                                                            Department of Physics, McGill University, 3600 Rue University, Montréal, QC H3A 2T8, Canada
+                                                                 3
+                                                                   II. Physikalisches Institut, Justus-Liebig-Universität Gießen, 35392 Gießen, Germany
+                                                          4
+                                                            Department of Physics and Astronomy, University of Calgary, Calgary, Alberta T2N 1N4, Canada
+                                                          5
+                                                            School of Physics and Astronomy, University of Edinburgh, Edinburgh EH9 3FD, United Kingdom
+                                                      6
+                                                        Department of Physics and Astronomy, University of Manitoba, Winnipeg, Manitoba R3T 2N2, Canada
+
+
+
+
+arXiv:2501.06723v1 [nucl-ex] 12 Jan 2025
+                                                        7
+                                                          GSI Helmholtzzentrum für Schwerionenforschung GmbH, Planckstraße 1, 64291 Darmstadt, Germany
+                                                8
+                                                  National Center for Computational Sciences, Oak Ridge National Laboratory, Oak Ridge, Tennessee 37831, USA
+                                                                 9
+                                                                   Physics Division, Oak Ridge National Laboratory, Oak Ridge, Tennessee 37831, USA
+                                                                         10
+                                                                            Facility for Rare Isotope Beams, East Lansing, Michigan 48859, USA
+                                                                                11
+                                                                                   Argonne National Laboratory, Lemont, Illinois 60439, USA
+                                                                                   12
+                                                                                      Helmholtz Research Academy Hesse for FAIR (HFHF),
+                                                               GSI Helmholtz Center for Heavy Ion Research, Campus Gießen, 35392 Gießen, Germany
+                                                              13
+                                                                 Center for Fundamental Physics, Northwestern University, Evanston, Illinois 60208, USA
+                                            14
+                                               Department of Physics and Astronomy, University of British Columbia, Vancouver, British Columbia V6T 1Z1, Canada
+                                                                   15
+                                                                      Department of Physics, Colorado School of Mines, Golden, Colorado 80401, USA
+                                                     16
+                                                        Department of Physics and Astronomy, Michigan State University, East Lansing, Michigan 48824, USA
+                                                                            17
+                                                                               Joint Institute for Nuclear Astrophysics Center for the Evolution
+                                                                            of the Elements (JINA-CEE), East Lansing, Michigan 48854, USA
+                                                                                 18
+                                                                                    Helmholtz Forschungsakademie Hessen für FAIR (HFHF),
+                                                              GSI Helmholtzzentrum für Schwerionenforschung, Campus Gießen, 35392 Gießen, Germany
+                                                  19
+                                                     Department of Physics and Astronomy, University of Victoria, Victoria, British Columbia V8P 5C2, Canada
+                                                             We report precision mass measurements of 74-76 Sr performed with the TITAN multiple-reflection
+                                                          time-of-flight mass spectrometer. This marks a first time mass measurement of 74 Sr and gives
+                                                          increased mass precision to both 75 Sr and 76 Sr which were previously measured using storage ring
+                                                          and Penning trap methods, respectively. This completes the A = 74, T = 1 isospin triplet and
+                                                          gives increased precision to the A = 75, T = 1/2 isospin doublet which are both the heaviest
+                                                          experimentally evaluated triplets and doublets to date. The new data allow us to evaluate coefficients
+                                                          of the isobaric multiplet mass equation for the first time at A = 74, and with increased precision
+                                                          at A = 75. With increased precision of 75 Sr, we confirm the recent measurement reported by CSRe
+                                                          which was used to remove a staggering anomaly in the doublets. New ab initio valence-space in-
+                                                          medium similarity renormalization group calculations of the T = 1 triplet are presented at A = 74.
+                                                          We also investigate the impact of the new mass data on the reaction flow of the rapid proton capture
+                                                          process in type I x-ray bursts using a single-zone model.
+
+
+                                              Isospin symmetry is based on the observation that pro-           small contribution from isospin-violating interactions of
+                                           tons (p) and neutrons (n) have the same spin, nearly                nuclear origin [4, 5]. Understanding exactly how these
+                                           identical masses [1], and exhibit very similar pp, nn and           isospin-violating interactions manifest in the structure of
+                                           pn scattering lengths [2]. Within the isospin framework,            nuclei near N = Z has relevance to unitarity tests of
+                                           protons and neutrons are described as particles distin-             the Cabibbo-Kobayashi-Maskawa (CKM) quark-mixing
+                                           guished by their isospin projection Tz , analogous to pro-          matrix [6, 7], and the rapid proton capture process (rp-
+                                           jections of angular momentum. Based on this symmetry,               process) in type I x-ray bursts [8–10].
+                                           one would assume that isobaric nuclei which share the
+                                                                                                                  A method for studying the nature of isospin symmetry
+                                           same nucleon number A = N + Z but differ in their neu-
+                                                                                                               breaking near N = Z is the Isobaric Multiplet Mass Equa-
+                                           tron (N) and proton (Z) numbers, exhibit similar struc-
+                                                                                                               tion (IMME) [11]. An isobaric multiplet is a set of nuclear
+                                           ture. This is indeed true, as the study of nuclear iso-
+                                                                                                               states with the same isospin T, and spin-parity Jπ , but
+                                           bars mirrored about the N = Z line is an important av-
+                                                                                                               with differing isospin projections Tz = (N−Z)/2. As long
+                                           enue for understanding isospin symmetry in nuclei [3].
+                                                                                                               as isospin-violating interactions can be expressed as two-
+                                           Isospin is however broken by the difference in electric
+                                                                                                               body forces of a tensor of rank two, the IMME states that
+                                           charge and mass between protons and neutrons, and a
+                                                                                                               the mass difference between these isobaric analog states
+                                                                                                                        2
+
+follows a quadratic form:                                      initio theory has prompted an interest in using alter-
+                                                               native methods such as VS-IMSRG theory [25, 26] and
+  ME(α, T, Tz ) = a(α, T) + b(α, T)Tz + c(α, T)T2z      (1)
+                                                               the no-core shell-model [27]. Ab initio methods hold the
+where ME is the mass excess and the other quantum              key promise of providing a more robust quantification of
+numbers of the system are encapsulated in α. The co-           isospin symmetry breaking corrections, however, careful
+efficients a, b, and c are empirically determined through      benchmarking against experimental data is required to
+fitting isobaric analog state data deduced from measure-       make sure the predicted symmetry breaking correction
+ments of nuclear masses and level energies [11]. The most      factors meet accuracy demands for CKM unitarity tests.
+recent extensive evaluation of the IMME was performed             Comparisons between theoretical and experimental
+by MacCormick and Audi who used experimental mass              IMME coefficients provide an ideal test bed to probe the
+and nuclear level structure data in the A = 10−60 region       reliability of theoretical nuclear forces and the isospin
+to evaluate multiplets with T = 1/2 up to 3 [11].              symmetry breaking corrections determined from them.
+   Attempts to theoretically reproduce the T = 1/2 dou-        Recent VS-IMSRG calculations of the triplet c coeffi-
+blet b coefficients have shown mixed results. These b          cients of all A = 4n + 2 nuclei in the A = 10 − 74 range
+coefficients are extracted from ground state mass data         agreed with experimental coefficients within 250 keV, but
+of odd-A nuclei and their global trend shows a charac-         lacked the precision to improve upon available isospin
+teristic staggering pattern between the A = 4n + 1 and         symmetry breaking corrections [25]. To obtain improved
+A = 4n + 3 nuclei (where n is a positive integer). This        correction terms, refinements of theory guided by further
+staggering pattern has been explained as due to an in-         benchmarking against experimental data are needed.
+crease in Coulomb repulsion between spin anti-aligned             This letter reports on precision mass measurements of
+protons [12–14]. Evaluation of the A = 69 − 75 dou-            neutron-deficient 74-76 Sr. Our measurement of 75 Sr pro-
+blets based on mass data from the 2020 Atomic Mass             vides independent confirmation of the storage ring mea-
+Evaluation (AME2020) [15] indicated a confounding de-          surement by Wang et al.[21], supporting the removal of
+parture from the regular staggering pattern. This stag-        the staggering anomaly reported by Li et al. [20]. The
+gering anomaly was first noted by Kaneko et al. [16]           new 74 Sr mass value allows us to extend the triplet coef-
+who were unable to reproduce it using a modern shell-          ficients into otherwise unexplored regions of the nuclear
+model approach with inclusion of Coulomb and isospin           chart. Multi-shell VS-IMSRG calculations [28–30] at
+non-conserving nuclear forces. Theoretical approaches          A = 74 were performed using two new χEFT-derived in-
+such as density functional theory (DFT) [17] and valence-      teractions to explore the chiral nuclear force. We also in-
+space in-medium similarity renormalization group (VS-          vestigated the impact of the new strontium masses on the
+IMSRG) [18] were also unsuccessful in reproducing this         rp-process using a single-zone type-I x-ray burst model
+anomaly. Further discussion of the anomaly is given by         [31].
+Tu et al. [19]. It was recently shown by Li et al. [20] that      The experiment took place at TRIUMF’s Ion Trap for
+the increased mass precision of 71 Kr and 75 Sr reported by    Atomic and Nuclear science (TITAN) [32], an experi-
+Wang et al. [21] remove this staggering anomaly. Wang          mental installation for precision mass measurements and
+et al only reported four counts of 75 Sr during their exper-   in-trap nuclear decay spectroscopy. The measurements
+iment, therefore independent confirmation of the mass          were performed using TITAN’s multiple-reflection time-
+would strengthen the result of the rectified staggering        of-flight mass spectrometer (MR-ToF-MS) [33, 34] which
+phase.                                                         provided the means to overcome the low production cross
+   Isospin symmetry breaking in nuclei plays an impor-         sections and high in-beam contamination typical for this
+tant role in testing CKM matrix unitarity via precise          region of the nuclear chart. The primary radioactive ion
+determination of the up-down element Vud [7]. Extrac-          beam (RIB) was produced using the isotope separation
+tions of Vud rely on global comparisons of superallowed        on-line method [35] at TRIUMF’s Isotope Separator and
+β-decay Ft-values. These Ft-values are determined from         Accelerator (ISAC) facility [36]. A 50 µA, 480 MeV p+
+experimentally deduced ft-values which are corrected to        beam was impinged onto a niobium target to produce the
+be nucleus-independent using theoretical corrections for       neutron-deficient strontium isotopes of interest. To en-
+radiative and isospin symmetry breaking effects. Recent        hance the signal-to-background ratio, the strontium iso-
+re-evaluations of the radiative corrections have led to        topes were selectively ionized by TRIUMF’s Resonant
+an increased deviation in CKM matrix unitarity [22–24],        Ionization Laser Ion Source (TRILIS) using a two-step
+thus leaving the isospin symmetry breaking corrections as      excitation scheme into an autoionizing state [37, 38]. Fol-
+the leading contributor to uncertainty in Vud [6]. Precise     lowing production, ISAC’s magnetic mass separator sys-
+extraction of the isospin symmetry breaking corrections        tem [36] filtered the RIB down to a range of a single
+                                                                                                               m
+is therefore a major task for this field to progress.          mass unit using a mass separation power of ∆m      ≈ 2000.
+   While isospin symmetry breaking corrections for su-         The continuous RIB was guided at 20 keV into TITAN’s
+perallowed β-decays have so far been primarily extracted       helium-filled Radio-Frequency Quadrupole (RFQ) trap
+via shell-model calculations [7], recent progress in ab        [39] for beam cooling and bunching. The prepared RIB
+                                                                                                                            3
+
+bunches were lowered to a transport energy of 1.3 keV us-
+ing a pulsed drift tube and supplied at a repetition rate of
+50 Hz to the buffer-gas-filled RFQ ion transport section
+of the MR-ToF-MS [40].
+   The TITAN MR-ToF-MS consists of a buffer-gas-filled
+RFQ ion transport section followed by a linear Paul trap
+and the ToF mass analyzer. The linear Paul trap pre-
+pares and injects cold ion bunches into the mass ana-
+lyzer, a symmetric assembly of two opposing ion mirrors.
+At the end of the ToF analysis, the ions are released
+through the back mirror onto a MagneTOF® detector
+[41] which records the ion ToF. During this experiment,
+the MR-ToF-MS was operated in a mass-selective retrap-
+ping mode [42, 43], allowing the device to operate as an
+isobaric mass purifier and mass spectrometer. To this
+end, the ions were injected at two separate stages into
+the mass analyzer. The mass-selective re-trapping was
+done after 20–40 isochronous turns in the mass analyzer.
+The ions were then injected back into the mass analyzer
+for the mass measurement stage which involved 756–842
+isochronous laps, resulting in mass resolving powers of
+       m                                                       FIG. 1. Mass spectra obtained at A = 74. The spectra have
+R = ∆m    = 400, 000−530, 000. The mass-selective retrap-
+                                                               been drift corrected using the time resolved calibration pro-
+ping mode strongly suppressed isobaric contamination,          cedure and fitted using Hyper-EMG peak shapes. Error bars
+allowing a factor of 10 higher beam intensity during the       are ±1σ assuming Poisson statistics in each bin. Multi-peak
+measurement of 74 Sr. At each mass unit, the resonant          fits to the data (red line) and the underlying single peak fits
+laser ionization scheme was temporarily blocked, result-       (dashed lines) are indicated. Unambiguous identification of
+                                                               74
+ing in a substantial reduction in Sr yield (see Fig. 1),          Sr is demonstrated with the TRILIS lasers which were tuned
+thus verifying the correct identification of isotope in the    to selectively ionize only strontium.
+mass spectrum. More details of the TITAN MR-ToF-MS
+can be found in [40].
+   During the experiment, each ToF was converted to a          to a lack of suitable isobaric reference species, the 74 Sr
+mass-to-charge ratio ( mz ) using the relation [44],           mass was determined using 148 Sm2+ as a mass calibrant.
+                     m    c(t − t0 )2                          Statistical and systematic mass uncertainties were evalu-
+                       =                                (2)    ated following the procedures and methods described in
+                     z   (1 + bNit )2
+                                                               [44, 45, 47]. For 75,76 Sr, a non-ideal extraction of the ions
+where t0 , b, and c are calibration parameters, and Nit        from the mass analyzer dominated the mass uncertainty,
+is the number of isochronous turns completed by the            while for 74 Sr the dominant contribution was statistical
+species. The calibration parameters c and t0 were de-          uncertainty.
+termined before the experiment with reference ions of
+well-known mass.                                                  The mass results are summarized in Table I with a
+   After the experiment, a time-resolved calibration was       comparison to literature values. Our measurement of
+                                                               76
+performed to correct for low frequency (sub-Hz) fluctu-           Sr is in excellent agreement with a Penning trap mass
+ations in the mirror electrode voltages and thermal ex-        measurement at ISOLTRAP [49], providing independent
+pansion of the mass analyzer which cause a fluctuation in      confirmation of the value and improving the mass pre-
+the ToF during the measurement. Time-resolved calibra-         cision by a factor of three. Recently, the experimental
+tions were performed for each spectrum according to the        cooler storage ring (CSRe) in Lanzhou reported the first
+procedure outlined in [44]. To deduce peak positions and       direct mass measurement of 75 Sr [21]. Our measurement
+their respective mass values, each spectrum was fitted         is a variance-weighted mean determined from three in-
+using the maximum likelihood approach implemented in           dependent measurements and improves upon the CSRe
+the emgfit Python package [45]. The fits were performed        mass precision by a factor of 15. Our value is in good
+using Hyper-Exponentially Modified Gaussian (Hyper-            agreement with the CSRe value within uncertainty. Our
+EMG) peak shapes [46] whose tail order was determined          final mass value of 74 Sr is a variance-weighted mean ob-
+using the procedure described in [47]. After fitting, a        tained from two independent measurements. This con-
+final mass calibration was performed using mass peaks          stitutes the first time that the ground state mass of 74 Sr
+in the spectrum with well-known literature values. Iso-        has been measured.
+baric rubidium ions were used to calibrate 75,76 Sr. Due         To visualize the staggering behavior of the doublet b
+                                                                                                                               4
+
+Nuclide        T1/2 (ms)       Ncounts      Mass calibrant                             Mass excess (keV)
+                                                                  Literature values       TITAN          TITAN - Literature
+  74                                           148
+       Sr      27.6(2.7)      36(12)                 Sm2+         -40 830#(100#)1       -40 970(31)          -140(105)
+  75                                            75
+       Sr        88(3)        424(22)                Rb+          -46 620(220)1         -46 273(10)          347(220)
+                                                                  -46 200(150)2
+  76                                            76
+       Sr      7 890(70)      2 108(46)              Rb+          -54 250(30)1             -54 257(9)              -7(31)
+
+
+TABLE I. Summary of mass measurements performed in this work. All masses were measured as singly charged ions. The
+third column of the table gives Ncounts , which is the number of counts determined by the area of the fitted mass peak.
+ 1
+     Values from the Atomic Mass Evaluation (AME) 2020 [48] (# indicates extrapolations on the mass surface).
+ 2
+     Value determined at the CSRe [21].
+
+
+coefficients, we consider the quantity,
+
+                   ∆b = b(A) − b(A − 2)                     (3)
+
+which is plotted in Fig. 2. Data from the AME2020
+updated with recent storage ring measurements [21] is
+shown with the black curve. As explained in [20], the
+mass measurements of 71 Kr and 75 Sr reported in [21]
+removed the staggering anomaly previously reported in
+[16, 19]. Theoretical data from a modified homoge-
+neously charged-sphere approximation [11] and Density
+Functional Theory (DFT) [17] do well to reproduce the
+experimental data. However, the measurement of 75 Sr
+reported by [21] was limited to four counts and is there-
+fore dominated by a large uncertainty of 150 keV. As seen         FIG. 2. The difference between the doublet b coefficients
+                                                                  of adjacent isospin doublets. AME2020 values updated with
+from the red curve in Fig. 2, the inclusion of our new 75 Sr
+                                                                  recent storage ring measurements [21] (black) show the char-
+value is in good agreement with the previous value and            acteristic staggering pattern from A = 10 − 75. Our measure-
+also reduces the uncertainty by a factor of 15. This in           ment of 75 Sr improves upon the precision of the value reported
+turn supports the rectification of the doublet staggering         in [21] and confirms the continued staggering phase of ∆b up
+phase that was shown in [20].                                     to A = 75. For comparison, DFT calculations (green) [50]
+   An interesting feature of the doublet b coefficients is a      and a modified homogeneously charged-sphere model (blue)
+dampening of the staggering amplitude in the A = 43−55            [11] show good agreement.
+f7/2 subshell (visible in Fig. 2). Theoretical models
+have demonstrated some success in reproducing this fea-
+ture, although they are in disagreement about the un-             eight mass units. The experimental trend of the triplet
+derlying mechanisms responsible for it. An extended               c coefficients is shown for A = 4n + 2 nuclei in Fig. 3
+Skyrme pn-mixed DFT approach [50] reproduced the f7/2             including the new data point. This confirms that the
+dampening, but noted that the inclusion of isospin non-           relatively constant trend displayed by the A = 4n + 2 c
+conserving forces increased the staggering amplitude. A           coefficients continues to higher masses.
+nuclear shell-model approach with modern effective in-               Results from a theoretical VS-IMSRG calculation by
+teractions [16] also reproduced the f7/2 dampening, al-           Martin et al. [25] predict a similarly constant trend, but
+though the staggering amplitude was instead decreased             consistently over-calculate by 50 − 150 keV and diverge
+with the inclusion of isospin non-conserving forces. In ad-       near A = 54, 58. In a follow-up to the calculations by
+dition to the f7/2 dampening, Ba̧czyk et al. [17, 50] pre-        Martin et al. [25], we perform new VS-IMSRG calcu-
+dicted a dampening in the g9/2 subshell at A = 83. Pre-           lations for the A = 74 triplet. In the original work,
+cision mass measurements at higher masses are needed              two sets of χEFT-derived NN+3N interactions were used:
+to test these theoretical indications.                            1.8/2.0(EM) [52], which reproduce ground-state energies
+   Experimentally evaluated triplet data has recently be-         across the medium-mass region [53, 54] and N2 LOsat [55].
+come available up to A = 66 through direct mass mea-              The authors used a storage truncation on 3N forces of
+surements of 58 Zn[21], 60 Ga [47], 62 Ge[21], and 66 Se          e3max = 16, but we have extended to e3max = 24 using
+[21, 51]. Experimental evaluations at higher masses have          a novel storage scheme [56]. We then explored the chiral
+so far been impossible due to a lack of data. Our mea-            nuclear force with two new χEFT-derived interactions
+surement of 74 Sr completes the A = 74 triplet which              ∆N2 LOGO [57] and N3 LO+3Nlnl [58, 59]. Following the
+is now the heaviest experimentally evaluated triplet by           same procedure as Martin et al. we estimated the IMSRG
+                                                                                                                                5
+
+                                                                   this Q-value.
+                                                                      To investigate the impact of the new strontium mass
+                                                                   values on predictions of type-I x-ray bursts we used a self-
+                                                                   consistent single-zone model [31]. The single-zone model
+                                                                   was first benchmarked using reaction rate Q-values deter-
+                                                                   mined from current mass uncertainties in the AME2020.
+                                                                   The proton-capture Q-values were extremized by vary-
+                                                                   ing the masses of the respective initial and final nucleus
+                                                                   by ±3σ. The Hauser-Feshbach reaction code TALYS 2.0
+                                                                   [64] was then used to calculate the astrophysical reaction
+                                                                   rates 73 Rb(p, γ)74 Sr, 74 Rb(p, γ)75 Sr, 75 Rb(p, γ)76 Sr, and
+                                                                   76
+                                                                      Sr(p, γ)77 Y. The competing photodisintegration rates
+                                                                   were calculated from detailed balance. Included in the
+                                                                   calculations is an estimate of the unmeasured 77 Y mass
+                                                                   which was calculated from the well-known 77 Sr using the
+                                                                   Coulomb displacement energy (CDE) method [65]. To
+FIG. 3. The triplet c coefficients for A = 4n + 2 nu-              evaluate the impact of the new mass data on x-ray burst
+clei. AME2020 values updated with storage ring measure-            observables, the same procedure was then repeated using
+ments of 58 Zr, 62 Ge and 66 Se [21] (black) show the relatively
+                                                                   the new mass values.
+constant trend of the c coefficient. Our new value of 74 Sr
+(red star) shows that this relatively constant trend continues.       The new masses better pin down the rp-process re-
+VS-IMSRG calculations (filled curves) from [25] are in good        action flow between the 72 Kr and 76 Sr waiting points.
+agreement, but consistently over-calculate the coefficient by      Namely, we find a stronger 74 Rb β-decay branch and a
+50 − 150 keV. VS-IMSRG calculations using two new χEFT-            reduction in mass flowing beyond the 76 Sr waiting point.
+derived interactions at A = 74 (unfilled squares) do not show      The uncertainties induced by nuclear masses for the 76 Sr
+a marked improvement.                                              waiting point bypass 76 Sr(p,γ) have been reduced from
+                                                                   50% to 20%, with the remaining uncertainty arising from
+                                                                   the unmeasured 77 Y mass that is needed together with
+truncation error using different choices for the reference         the 76 Sr mass to obtain the important 76 Sr p-capture Q-
+nucleus: 1) self referenced, 2) Tz = +1, 3) Tz = 0, and            value. The new masses reduce the 76 Sr bypass flow fur-
+4) Tz = −1.                                                        ther from 2% to just 0.7%, which leads to an increased
+   It can be seen in Fig. 3 that increasing the model              production of stable A = 74 ashes. The previous mass
+space for 3N forces in the 1.8/2.0(EM) interaction does            induced uncertainty for the A = 74 ashes was 16% and
+not significantly improve agreement with the experimen-            is now a negligible 0.7%. A more precise future measure-
+tal data. It can also be seen that neither of the two              ment of the 77 Y mass would be desirable to confirm these
+new interactions, ∆N2 LOGO and N3 LO+3Nlnl , show a                results.
+marked improvement. However, there are still avenues                  In summary, precision mass measurements of neutron-
+that VS-IMSRG can take to improve agreement with                   deficient strontium ions were performed with TITAN’s
+experimental results. IMSRG(3) is a relatively new it-             MR-ToF-MS, providing a first time measurement of 74 Sr
+eration of the VS-IMSRG method [60], which explicitly              and improved mass precision of both 75 Sr and 76 Sr.
+keeps three-body operators during the flow. While it is            These measurements complete the heaviest experimen-
+not yet computationally feasible to perform IMSRG(3)               tally evaluated isospin doublet measured to date and
+at such high masses, it is expected that better agreement          give improved precision to the heaviest isospin triplet,
+with experiment would be demonstrated.                             allowing us to study isospin symmetry breaking using
+   The new strontium mass values also affect the nuclear           the IMME. Our measurement of 75 Sr is in good agree-
+reaction flows of the rp-process in x-ray bursts. In par-          ment with a storage ring measurement [21] and improves
+ticular, the new more precise 75 Sr mass removes mass              upon the precision by a factor of 15. This value sup-
+uncertainties from determining the 74 Rb(p,γ) vs β-decay           ports the rectification of the doublet staggering phase
+branching. This branching affects the rp-process produc-           that was shown in [20]. The new data also extend the
+tion of the p-nucleus 74 Se [61–63], and is thus important         IMME coefficients for isospin triplets to A = 74 which
+for assessing the possibility of the rp-process contribut-         is far higher than previously reached and confirms the
+ing to the origin of the light p-nuclei. The improved 76 Sr        constant trend of the c coefficients. New VS-IMSRG cal-
+mass provides an important constraint for the Q-value              culations at A = 74 were performed to explore the chi-
+of the 76 Sr(p,γ)77 Y reaction and thus on a possible pro-         ral nuclear force with two new interactions, but did not
+ton capture bypass of the 76 Sr waiting point in the rp-           show a marked improvement over previous calculations
+process [61]. The precise measurement of the 76 Sr mass            by Martin et al. [25]. In a single zone x-ray burst model,
+is an important first step to reduce the uncertainty of            the new masses altered the reaction flow in the Sr region
+                                                                                                                              6
+
+significantly, though the resulting impact on observables      [16] K. Kaneko, Y. Sun, T. Mizusaki, and S. Tazaki, Phys.
+was found to be relatively small.                                   Rev. Lett. 110, 172505 (2013).
+   TITAN is funded by the Natural Sciences and En-             [17] P. Bączyk, W. Satuła, J. Dobaczewski, and
+                                                                    M. Konieczka, Journal of Physics G: Nuclear and
+gineering Research Council (NSERC) of Canada and
+                                                                    Particle Physics 46, 03LT01 (2019).
+through TRIUMF by the National Research Council                [18] H. H. Li et al., Phys. Rev. C 107, 014302 (2023).
+(NRC). This work was partially supported by the Na-            [19] X. Tu, Y. Sun, Y. Zhang, H. Xu, K. Kaneko, Y. A. Litvi-
+tional Science Foundation under Award Nos. PHY-                     nov, and M. Wang, Journal of Physics G: Nuclear and
+1430152 (JINA Center for the Evolution of the Ele-                  Particle Physics 41, 025104 (2014).
+ments), OISE-1927130 (IReNA), PHY-2209429, the U.S.            [20] H. F. Li, X. Xu, Y. Sun, K. Kaneko, X. Zhou, M. Zhang,
+Department of Energy, Office of Science, under SciDAC-              W. J. Huang, X. H. Zhou, Y. A. Litvinov, M. Wang, and
+                                                                    Y. H. Zhang, Phys. Rev. C 110, L021301 (2024).
+5 (NUCLEI collaboration), the German Federal Ministry
+                                                               [21] M. Wang et al., Phys. Rev. Lett. 130, 192501 (2023).
+for Education and Research (BMBF) under contracts no.          [22] C.-Y. Seng, M. Gorchtein, H. H. Patel, and M. J.
+05P19RGFN1 and 05P21RGFN1, the German Research                      Ramsey-Musolf, Phys. Rev. Lett. 121, 241804 (2018).
+Foundation (DFG) under contract no. 422761894, by              [23] C.-Y. Seng, M. Gorchtein, and M. J. Ramsey-Musolf,
+HGS-HIRe, and by Justus-Liebig-Universität Gießen and               Phys. Rev. D 100, 013001 (2019).
+GSI under the JLU-GSI strategic Helmholtz partnership          [24] A. Czarnecki, W. J. Marciano, and A. Sirlin, Phys. Rev.
+agreement. The IMSRG code used is ragnar_imsrg [66].                D 100, 073008 (2019).
+                                                               [25] M. S. Martin, S. R. Stroberg, J. D. Holt, and K. G. Leach,
+Theoretical efforts were further supported by NSERC un-
+                                                                    Phys. Rev. C 104, 014324 (2021).
+der grants SAPIN-2018-00027, RGPAS-2018-522453 and             [26] R. Stroberg, Isospin Breaking in the IMSRG (2023) 2023,
+the Arthur B. McDonald Canadian Astroparticle Physics               Workshop on Progress in Ab Initio Nuclear Theory.
+Research Institute. Computations were based on the             [27] M. Gennari, Standard Model corrections to Fermi decays
+performed with an allocation of computing resources on              in NCSM (2023) 2023, workshop on Progress in Ab Initio
+Cedar at WestGrid and Compute Canada. For the pur-                  Nuclear Theory.
+pose of open access, the author has applied a Creative         [28] H. Hergert, S. K. Bogner, T. D. Morris, A. Schwenk, and
+                                                                    K. Tsukiyama, Phys. Rept. 621, 165 (2016).
+Commons Attribution (CC BY) licence to any Author
+                                                               [29] S. R. Stroberg, A. Calci, H. Hergert, J. D. Holt, S. K.
+Accepted Manuscript version arising from this submis-               Bogner, R. Roth, and A. Schwenk, Phys. Rev. Lett. 118,
+sion.                                                               032502 (2017).
+                                                               [30] T. Miyagi, S. R. Stroberg, J. D. Holt, and N. Shimizu,
+                                                                    Phys. Rev. C 102, 034320 (2020).
+                                                               [31] H. Schatz, A. Aprahamian, V. Barnard, L. Bildsten,
+                                                                    A. Cumming, M. Ouellette, T. Rauscher, F.-K. Thiele-
+ [1] E. Tiesinga, P. J. Mohr, D. B. Newell, and B. N. Taylor,       mann, and M. Wiescher, Phys. Rev. Lett. 86, 3471
+     Journal of Physical and Chemical Reference Data                (2001).
+     50, 033105 (2021), https://pubs.aip.org/aip/jpr/article-  [32] J. Dilling, P. Bricault, M. Smith, and H.-J. Kluge, Nu-
+     pdf/doi/10.1063/5.0064853/16697641/033105_1_online.pdf.        clear Instruments and Methods in Physics Research Sec-
+ [2] Y. H. Lam, N. A. Smirnova, and E. Caurier, Phys. Rev.          tion B: Beam Interactions with Materials and Atoms
+     C 87, 054304 (2013).                                           204, 492 (2003), 14th International Conference on Elec-
+ [3] M. Bentley and S. Lenzi, Progress in Particle and Nuclear      tromagnetic Isotope Separators and Techniques Related
+     Physics 59, 497 (2007).                                        to their Applications.
+ [4] W. Ormand and B. Brown, Nuclear Physics A 491, 1          [33] C. Jesch et al., Hyperfine Interactions 235, 97 (2015).
+     (1989).                                                   [34] T. Dickel et al., Hyperfine Interactions 240, 1 (2019).
+ [5] J. Nolen Jr and J. Schiffer, Annual Review of Nuclear     [35] Y. Blumenfeld, T. Nilsson, and P. V. Duppen, Physica
+     Science 19, 471 (1969).                                        Scripta T152, 014023 (2013).
+ [6] J. C. Hardy and I. S. Towner, Phys. Rev. C 102, 045501    [36] J. Dilling, R. Krücken, and L. Merminga, Ariel overview,
+     (2020).                                                        in ISAC and ARIEL: The TRIUMF Radioactive Beam
+ [7] I. S. Towner and J. C. Hardy, Phys. Rev. C 77, 025501          Facilities and the Scientific Program, edited by J. Dilling,
+     (2008).                                                        R. Krücken, and L. Merminga (Springer Netherlands,
+ [8] W.-J. Ong et al., Phys. Rev. C 95, 055806 (2017).              Dordrecht, 2014) pp. 253–262.
+ [9] M. Saxena et al., Physics Letters B 829, 137059 (2022).   [37] M. Baig, M. Yaseen, R. Ali, A. Nadeem, and S. Bhatti,
+[10] O. Klochko and N. A. Smirnova, Phys. Rev. C 103,               Chemical Physics Letters 296, 403 (1998).
+     024316 (2021).                                            [38] J. Lassen, Spectrochimica Acta Part B: Atomic Spec-
+[11] M. MacCormick and G. Audi, Nuclear Physics A 925, 61           troscopy (forthcoming).
+     (2014).                                                   [39] T. Brunner et al., Nuclear Instruments and Methods in
+[12] E. Feenberg and G. Goertzel, Phys. Rev. 70, 597 (1946).        Physics Research Section A: Accelerators, Spectrometers,
+[13] J. Jänecke, Phys. Rev. 147, 735 (1966).                        Detectors and Associated Equipment 676, 32 (2012).
+[14] J. Jänecke, Systematics of Coulomb Energies and Exci-     [40] M. Reiter et al., Nuclear Instruments and Methods in
+     tation Energies of Isobaric Analogue States, in Atomic         Physics Research Section A: Accelerators, Spectrome-
+     Masses, edited by R. C. Barber (1967) p. 583.                  ters, Detectors and Associated Equipment 1018, 165823
+[15] W. Huang, M. Wang, F. Kondev, G. Audi, and S. Naimi,           (2021).
+     Chinese Physics C 45, 030002 (2021).                      [41] Magnetof: A new class of robust sub-nanosecond tof de-
+                                                                                                                             7
+
+     tectors with exceptional dynamic range., https://www.              Phys. Rev. Lett. 126, 022501 (2021).
+     etp-ms.com/file-repository/8, accessed: 2023-08-30.           [55] A. Ekström, G. R. Jansen, K. A. Wendt, G. Hagen,
+[42] T. Dickel et al., Nuclear Instruments and Methods in               T. Papenbrock, B. D. Carlsson, C. Forssén, M. Hjorth-
+     Physics Research Section A: Accelerators, Spectrometers,           Jensen, P. Navrátil, and W. Nazarewicz, Phys. Rev. C
+     Detectors and Associated Equipment 777, 172 (2015).                91, 051301(R) (2015).
+[43] T. Dickel, M. I. Yavor, J. Lang, W. R. Plaß, W. Lippert,      [56] T. Miyagi, S. R. Stroberg, P. Navrátil, K. Hebeler, and
+     H. Geissel, and C. Scheidenberger, International Journal           J. D. Holt, Phys. Rev. C 105, 014302 (2022).
+     of Mass Spectrometry 412, 1 (2017).                           [57] W. G. Jiang, A. Ekström, C. Forssén, G. Hagen, G. R.
+[44] S. Ayet San Andrés et al., Phys. Rev. C 99, 064313                 Jansen, and T. Papenbrock, Phys. Rev. C 102, 054301
+     (2019).                                                            (2020).
+[45] S. F. Paul, emgfit - Fitting of time-of-flight mass spectra   [58] E. Leistenschneider et al., Phys. Rev. Lett. 120, 062503
+     with hyper-EMG models (2022).                                      (2018).
+[46] S. Purushothaman et al., International Journal of Mass        [59] V. Somà, P. Navrátil, F. Raimondi, C. Barbieri, and
+     Spectrometry 421, 245 (2017).                                      T. Duguet, Phys. Rev. C 101, 014318 (2020).
+[47] S. F. Paul et al., Phys. Rev. C 104, 065803 (2021).           [60] M. Heinz, A. Tichai, J. Hoppe, K. Hebeler, and
+[48] M. Wang, W. Huang, F. Kondev, G. Audi, and S. Naimi,               A. Schwenk, Phys. Rev. C 103, 044318 (2021).
+     Chinese Physics C 45, 030003 (2021).                          [61] H. Schatz et al., Physics Reports 294, 167 (1998).
+[49] G. Sikler et al., Nuclear Physics A 763, 45 (2005).           [62] N. N. Weinberg, L. Bildsten, and H. Schatz, The Astro-
+[50] P. Bączyk, J. Dobaczewski, M. Konieczka, W. Satuła,                physical Journal 639, 1018 (2006).
+     T. Nakatsukasa, and K. Sato, Physics Letters B 778, 178       [63] Y. Herrera, G. Sala, and J. José, Astronomy and Astro-
+     (2018).                                                            physics 678, A156 (2023).
+[51] X. Zhou et al., Nature Physics 19, 1091 (2023).               [64] A. J. Koning, S. Hilaire, and M. C. Duijvestijn, in In-
+[52] J. Simonis, S. R. Stroberg, K. Hebeler, J. D. Holt, and            ternational Conference on Nuclear Data for Science and
+     A. Schwenk, Phys. Rev. C 96, 014303 (2017).                        Technology (EDP Sciences, 2007) pp. 211–214.
+[53] T. D. Morris et al., Phys. Rev. Lett. 120, 152503 (2018).     [65] H. Schatz and W.-J. Ong, The Astrophysical Journal
+[54] S. R. Stroberg, J. D. Holt, A. Schwenk, and J. Simonis,            844, 139 (2017).
+                                                                   [66] S. R. Stroberg, https://github.com/ragnarstroberg/imsrg.
+

@@ -1,0 +1,1338 @@
+                                                                    Ground-state and decay properties of neutron-rich 106 Nb
+
+                                                A. J. Mitchell,1, a R. Orford,2, 3, b G. J. Lane,1 C. J. Lister,4 P. Copp,4, c J. A. Clark,3 G. Savard,3, 5
+                                             J. M. Allmond,6 A. D. Ayangeakaa,7, 8 S. Bottoni,3, d M. P. Carpenter,3 P. Chowdhury,4 D. A. Gorelov,3, 9
+                                           R. V. F. Janssens,7, 8 F. G. Kondev,3 U. Patel,1, e D. Seweryniak,3 M. L. Smith,1, f Y. Y. Zhong,1 and S. Zhu3, g
+                                                                            1
+                                                                              Department of Nuclear Physics, Research School of Physics,
+                                                                        The Australian National University, Canberra, ACT 2601, Australia
+                                                                 2
+                                                                   Department of Physics, McGill University, Montreal, Quebec H3A 2T8, Canada
+                                                                        3
+                                                                          Physics Division, Argonne National Laboratory, Argonne, IL 60439
+                                                      4
+                                                        Department of Physics and Applied Physics, University of Massachusetts Lowell, Lowell, MA 01854
+                                                                         5
+                                                                           Department of Physics, University of Chicago, Chicago, IL 60637
+                                                                     6
+                                                                       Physics Division, Oak Ridge National Laboratory, Oak Ridge, TN 37830
+                                          7
+                                            Department of Physics and Astronomy, University of North Carolina at Chapel Hill, Chapel Hill, North Carolina 27599-3255
+                                                        8
+                                                          Triangle Universities Nuclear Laboratory, Duke University, Durham, North Carolina 27708-2308
+                                                   9
+                                                     Department of Physics and Astronomy, University of Manitoba, Winnipeg, Manitoba R3T 2N2, Canada
+
+
+
+
+arXiv:2102.03996v1 [nucl-ex] 8 Feb 2021
+                                                                                              (Dated: February 9, 2021)
+                                                           The ground-state properties of neutron-rich 106 Nb and its β decay into 106 Mo have been studied
+                                                        using the CARIBU radioactive-ion-beam facility at Argonne National Laboratory. Niobium-106 ions
+                                                        were extracted from a 252 Cf fission source and mass separated before being delivered as low-energy
+                                                        beams to the Canadian Penning Trap, as well as the X-Array and SATURN β-decay-spectroscopy
+                                                        station. The measured 106 Nb ground-state mass excess of -66202.0(13) keV is consistent with a
+                                                        recent measurement but has three times better precision; this work also rules out the existence of a
+                                                        second long-lived, β-decaying state in 106 Nb above 5 keV in excitation energy. The decay half-life of
+                                                        106
+                                                            Nb was measured to be 1.097(21) s, which is 8% longer than the adopted value. The level scheme
+                                                        of the decay progeny, 106 Mo, has been expanded up to ≈4 MeV. The distribution of decay strength
+                                                        and considerable population of excited states in 106 Mo of J ≥ 3 emphasises the need to revise the
+                                                        adopted J π = 1− ground-state spin-parity assignment of 106 Nb; it is more likely to be J ≥ 3.
+
+                                                        PACS numbers: 23.40.-s, 21.60.Fw, 23.20.Lv
+                                                        Keywords: nuclear mass, β decay, γ decay, radiation detection, neutron-rich nuclei
+
+
+                                                               I.   INTRODUCTION                               each nuclide’s Q-value for β decay back towards stabil-
+                                                                                                               ity, thereby modulating the timescale of the entire pro-
+                                            Atomic nuclei that bridge the chart of nuclides between            cess. To a large extent, this parabolic shape is a result
+                                          the so-called ‘valley of stability’ and ‘neutron drip-line’          of the bulk properties of nuclear matter and is captured
+                                          play diverse roles in nuclear science. As well as providing          by even the simplest liquid drop models. However, when
+                                          important tests of fundamental nuclear-structure theory,             inspected in detail, nuclear structure plays a significant
+                                          quantitative measurements of their ground-state and de-              role in modulating r-process isotope production [3].
+                                          cay properties provide highly valued constraints of stellar             The most prominent structure effects are the major
+                                          nucleosynthesis models [1] and decay-heat calculations               shell closures at N = 50, 82, and 126, which cause bot-
+                                          for the nuclear energy sector [2].                                   tlenecks in the r-process flow and enhanced abundance of
+                                            The flow of r-process nucleosynthesis across the                   elements produced at these locations [4]. Beyond that,
+                                          neutron-rich landscape is largely dictated by the near-              smaller effects, like shell-driven areas of large deforma-
+                                          parabolic shape of the valley of stability. Variations in            tion, shape coexistence, nuclear isomers, and anoma-
+                                          binding energy per nucleon along isobaric chains deter-              lously slow β decays (caused by large spin differences,
+                                          mine both the extreme limit of the neutron drip-line and             or poor overlap of parent and daughter wave functions)
+                                                                                                               result in more modest modulations in the final r-process
+                                                                                                               stable-isotope production. The exact locus of the r-
+                                          a Email: aj.mitchell@anu.edu.au                                      process is still not accurately known, and most nuclei
+                                          b Present address:  Nuclear Science Division, Lawrence Berkeley      on the expected path are yet to be produced and mea-
+                                            National Laboratory, Berkeley, California 94720, USA.              sured. Experimental study of these nuclei is a major goal
+                                          c Present address: Physics Division, Argonne National Laboratory,
+
+                                            Argonne, IL 60439                                                  of new, ‘next-generation’ radioactive-beam facilities cur-
+                                          d Present address: Universita’ degli Studi di Milano, Instituto      rently under construction. Many important cases are re-
+                                            Nazionale di Fisica Nucleare, Milano 20133, Italy                  fractory elements, whose production is suppressed with
+                                          e Present address:    Department of Physics, Duke University,        current Isotope Separation On-Line (ISOL) techniques.
+                                            Durham, North Carolina 27701
+                                          f Present address: Australian Nuclear Science and Technology Or-     However, a growing number of recent results have yielded
+                                            ganisation, Lucas Heights, NSW 2234, Australia                     a wealth of nuclear-structure information and consider-
+                                          g Present address: Brookhaven National Laboratory, Upton, NY
+                                                                                                               able progress is being made in pushing into this neutron-
+                                            11973                                                              rich region with existing infrastructure, motivated by
+                                                                                                                         2
+
+both astrophysical and nuclear-structure reasons.              surement was conducted using the Phase-Imaging
+   This specific research is aimed at clarifying the mass      Ion-Cyclotron-Resonance (PI-ICR) technique [11]. In
+and spin of highly deformed 106 Nb, and at seeking a           this method, a position-sensitive micro-channel plate is
+long-lived, low-lying β-decaying isomer, similar to those      used to infer the phase of the orbital motion of trapped
+found in 100,102,104 Nb. Such isomers are ubiquitous in        ions at some given time. The cyclotron frequency (νc )
+odd-odd nuclei in the region; a consequence of near-           is determined by measuring the change in phase during
+degenerate structures of pure pf -shell, or g-shell, parent-   a period of excitation-free accumulation (tacc ). After
+age. The structure of the progeny, 106 Mo, has been            time tacc in the Penning trap, the ions are ejected
+well investigated through prompt-fission-fragment γ-ray        and the position of the ions at the detector plane is
+spectroscopy, but our β-decay study populated a wealth         measured. Ions acquire a mass-dependent phase during
+of new low-spin levels and offers access to particle-hole      the accumulation time and form clusters (or spots) at
+states not seen in prompt fission. During the preparation      some radius from the projected trap centre. The angle
+of this manuscript, a similar β-decay study performed at       between these spots and a mass-independent reference
+the RIKEN RI Beam Factory was published [5]. The               spot is measured (φc ) and the cyclotron frequency is
+results presented below are in broad agreement with the        given by:
+findings of the RIKEN work, although some details differ,
+both in the data and in their interpretation.                                              φc + 2πN
+                                                                                    νc =            ,                  (1)
+                                                                                             2πtacc
+
+              II.   EXPERIMENT DETAILS                         where N is the integer number of revolutions during the
+                                                               time tacc . The technique provides high sensitivity and
+   This work was performed at the CAlifornium Rare             resolution, and is therefore also well-suited to search for
+Isotope Breeder Upgrade (CARIBU) facility at Argonne           low-lying or weakly produced isomers. A 1-s accumula-
+National Laboratory. Here, neutron-rich radioactive nu-        tion time results in a mass resolution of R ≈ 1.5 × 107 .
+clei produced in the spontaneous fission of 252 Cf are ex-     Details of the implementation of this measurement tech-
+tracted and thermalised in the CARIBU gas catcher. The         nique at the CPT are introduced in Refs. [12, 13].
+species of interest is mass-selected by an isobar separa-
+tor, bunched, and delivered to the required experimental
+area. Details relevant to the reported experiments are                   B. X-ARRAY AND SATURN
+provided below. For a more detailed description of the                 DECAY-SPECTROSCOPY STATION
+CARIBU facility, we refer the reader to existing litera-
+ture, for example Ref. [6]. Here, we report on the first          The β-decay properties of 106 Nb were investigated us-
+dedicated inspection of the ground-state and decay prop-       ing the X-Array and SATURN decay-spectroscopy sta-
+erties of 106 Nb via complementary nuclear mass measure-       tion [14]. The decay-spectroscopy station consists of up
+ments and β-delayed γ-ray spectroscopy.                        to five high-efficiency High-Purity Germanium (HPGe)
+                                                               clover-style γ-ray detectors, and a plastic scintillator of-
+                                                               fering almost complete solid-angle coverage. The system
+         A.     CANADIAN PENNING TRAP                          has been demonstrated to be a powerful spectroscopy
+                                                               device with low-intensity, radioactive-ion beams [15]. A
+   A mass measurement was performed using the Cana-            low-energy beam of mass-separated 106 Nb ions, bunched
+dian Penning Trap (CPT) [7] to confirm the accuracy of         and delivered at 100-ms intervals, was deposited on a
+the reported 106 Nb ground-state mass [8]. At CARIBU,          movable aluminized-mylar tape located in the geometric
+106
+    Nb ions were extracted from the gas catcher in a 2+        centre of the array at a rate of 100-200 ions/second. The
+charge state, and a bunched beam was produced at a             X-Array configuration described in Ref. [14] was modified
+repetition rate of 10 Hz. To remove unwanted contami-          slightly for this experiment. The clover detector located
+nant ions from the beam, the new Multi-Reflection Time-        on the left-hand-side of the X-Array, as observed by the
+Of-Flight (MR-TOF) mass separator [9] was employed.            oncoming beam particles, was removed and replaced with
+Ion bunches were captured in the MR-TOF and allowed            five unshielded LaBr3 scintillators. The purpose here was
+to isochronously cycle between the two ion mirrors for         to test the capacity of the modified X-Array to measure
+a duration of 10 ms, wherein a mass resolving power            excited-state lifetimes. Unfortunately, due to the high
+of R = m/∆m > 50, 000 was achieved. A Bradbury-                level of room-background, no useful information was ex-
+Nielsen Gate [10] at the MR-TOF exit was used to se-           tracted from the LaBr3 detector data, and so these are
+lectively transfer 106 Nb2+ ions to the low-energy experi-     not discussed any further here.
+mental area, while suppressing other A = 106 isobars by           Despite the MR-TOF described above not being avail-
+several orders of magnitude.                                   able at the time, the beam delivered for this experi-
+   The resulting ion bunches were collected in a cryogenic     ment consisted primarily of mass-selected 106 Nb ions.
+linear RFQ trap, where they were cooled and re-bunched         Small contributions from neighbouring isobars, 106 Zr and
+                                                               106
+for injection into the Penning trap. The mass mea-                 Mo, may be expected due to the small mass differences
+                                                                                                                                                     3
+
+and the maximum achievable mass resolution of the iso-                      10
+bar separator at the time of this experiment. However,                             (a)
+                                                                                    (a)
+                                                                                                                                                18
+                                                                                                                                                18
+
+the presence of 106 Zr is effectively suppressed due to the                 8                                                                   16
+                                                                                                                                                16
+relative proportion of its spontaneous fission branch and
+the low intensity of the radioactive-ion beam. There are
+                                                                            6                                                                   14
+                                                                                                                                                14
+no known γ rays associated with 106 Zr → 106 Nb β de-
+cay for identification. Six 106 Nb γ-ray transitions with                                                        104
+                                                                                                                  104MoH22+MoH22+               12
+                                                                                                                                                12
+
+
+
+                                                                  Yy(mm)
+                                                                     (mm)
+relative intensities > 10% are known from prompt-fission                    4
+                                                                                                                                                10
+                                                                                                                                                10
+spectroscopy [16]; these were undetectable in both the
+γ-ray singles and coincidence data. Any beam contami-                       2                                                                   8
+                                                                                                                                                8
+
+nation leading directly to 106 Mo → 106 Tc decay would be                                                                                       6
+                                                                                                                                                6
+suppressed along with the other long-lived isobaric con-                    0
+tamination by the repeating beam cycle, described below,                                                                                        4
+                                                                                                                                                4
+                                                                                   106       2+
+that was applied throughout the experiment.                                 -2       106 Nb
+                                                                                        Nb2+
+                                                                                     106Nb   2+
+                                                                                                                                                2
+                                                                                                                                                2
+   Data were collected in two modes of repeating tape-
+                                                                                    8        6        4      2     0           2      4
+movement cycles: one lasted for 14.0 s; the other for                              -8       -6      -4      -2         0       2      4
+                                                                                                      X (mm)
+                                                                                                      y (mm)
+7.5 s. The growth-and-decay collection cycle of alter-
+nating ‘beam on’ and ‘beam off’ periods was achieved                                                                       106   2+
+by switching an electrostatic beam deflector with the
+                                                                           160
+                                                                           160
+                                                                               (b)
+                                                                                (b)
+                                                                                                                             Nb
+                                                                                                                            106Nb2+
+
+
+SATURN logic control system. The implantation tape                         120
+                                                                           120
+
+                                                                  Counts
+was moved at the end of each cycle to suppress accu-
+                                                                  Counts    80
+                                                                            80
+mulation of activity from long-lived decay products at
+                                                                                         104MoH22+
+the collection site. The longer cycle was used to mea-                      40
+                                                                            40
+                                                                                        104
+                                                                                            MoH2 2+
+sure the 106 Nb decay half-life; this technique was suc-
+cessfully demonstrated in the earlier work of Ref. [17].                     00
+                                                                               0           50         100        150          200         250
+                                                                               0           50        100       150      200
+                                                                                                     Phase projection ( )
+                                                                                                                                          250
+The shorter cycle was adopted to maximise the collec-                                            Phase projection (deg)
+tion rate for 106 Nb decay. While isobaric contamination
+of the γ-ray spectra was suppressed by the moving tape
+cycle, the relatively short half-lives involved meant that      FIG. 1.       Example CPT spectra acquired using the PI-
+some level of contamination was unavoidable. Over time,         ICR technique with tacc = 190 ms. (a) Ions acquire a
+activity build-up on the tape led to contribution of iso-       mass-dependent phase, forming characteristic ‘spots’, during
+baric β decay from 106 Mo → 106 Tc (T1/2 = 8.73(12) s)          the collection time in the trap; the 106 Nb2+ and molecular
+                                                                104
+                                                                    MoH2 2+ are identified. (b) Corresponding phase projec-
+and 106 Tc → 106 Ru (T1/2 = 35.6(6) s). Since the half-life     tion of 106 Nb2+ and the 104 MoH2 2+ contaminant.
+of 106 Ru is T1/2 = 371.8(18) days [16], this was effectively
+the end of the decay chain over the days-long timescale of
+this experiment. The photopeak of the most-intense γ-           measured energy resolution of the X-Array in this work
+ray transition observed in 106 Mo is five-to-six times larger   was 2.5 keV at 1000 keV, 3.7 keV at 2000 keV and 4.2 keV
+than the corresponding transitions in 106 Tc and 106 Ru.        at 3000 keV.
+In many cases, it was possible to confirm assignments of           Data were collected using a digital acquisition system
+new γ rays to the appropriate isobar by measuring the           (DAQ) that applied a free-running trigger. Signals from
+associated β-decay half-life.                                   the individual clover crystals and tape-cycle reset trigger
+   Standard γ-ray sources of 243 Am, 56 Co, 152 Eu, and         were input directly in the DAQ. The outputs of three
+182
+    Ta were used to calibrate the detection efficiency of the   Hammamatsu PMTs associated with the BC-408 plastic-
+X-Array up to ≈3.5 MeV. Well-known, room-background             scintillator detector in SATURN were coupled together
+γ rays were also used to obtain an energy calibration ex-       and amplified before being delivered to the DAQ. Data
+ceeding the range of interest for this experiment (which        were sorted offline into a combination of singles spectra
+was Eγ ≈3 MeV). In particular, high-energy γ rays pro-          and coincidence matrices that were used in the subse-
+duced from (n,γ) reactions, a consequence of the high           quent analyses discussed below.
+neutron flux emitted from the CARIBU 252 Cf source,
+were used to confirm the appropriate use of a linear cal-
+ibration. Photopeaks of these γ rays appear in the γ-
+                                                                 III.        GROUND-STATE PROPERTIES OF 106 NB
+ray singles data, but are removed by applying a β- or
+γ-coincidence condition in offline data sorting. System-
+atic uncertainty of the energy calibration was found to be                           A.     GROUND-STATE MASS
+< 0.1 keV. The uncertainties of measured γ-ray energies
+∼
+quoted in this work include the systematic uncertainty,            The CPT system was calibrated by measuring the cy-
+as well as the statistical uncertainty associated with the      clotron frequency of 52 Cr+ , which is readily available at
+fitting routines of the gf 3 software package [18]. The         CARIBU and has a precisely known mass [8]. To re-
+                                                                                                                                                                                                              4
+
+                              x107                                                                     1600
+                                                                                                        1600
+                        3.5                                           3.2                                                   I                  II                               III              IV V
+                                 PI-ICR extrapolation                                                  1400
+                                                                                                        1400                                        172 keV
+                        3.0      TOF-ICR                              3.8                                                       (a)
+                                 PI-ICR data                                                           1200
+
+
+
+
+                                                                            Resolvable Δm (keV)
+                                                                                                        1200
+
+
+
+
+ Mass resolving power
+                        2.5                                           4.5
+                                                                                                       1000
+                                                                                                        1000
+
+                        2.0                                           5.7
+                                                                                                  Counts
+                                                                                                              800
+                                                                                                               800
+
+                        1.5                                           7.6
+                                                                                                              600
+                                                                                                               600
+                                                                                                                                                    351 keV
+                        1.0                                           11.4                                    400
+                                                                                                               400
+
+                        0.5                                           22.7                                    200
+                                                                                                               200                                  539 keV
+                        0.0                                           0.0                                             000                  2           4          6             8      10      12        14
+                           0     200   400 600 800 1000 1200 1400                                                       0                  2           4          6       8           10       12    14
+                                 Measurement accumulation time (ms)                                                                                              Time (s)
+                                                                                                               1.4
+FIG. 2. Mass resolving power and resolvable mass differences
+                                                                                                                                (b)                                                         This work
+with the PI-ICR technique (black line) as a function of accu-                                                                                                                               Singh 2015
+mulation time, tacc . For comparison, the achievable resolv-                                                   1.2
+                                                                                                                1.2
+                                                                                                                                                                                            Ha 2020
+
+                                                                                                   T1/2 (s)
+ing power with the Time-of-Flight Ion-Cyclotron-Resonance
+                                                                                                           T1/2 (s)
+(TOF-ICR) technique (red line) is also shown.
+
+
+                                                                                                                                 172 keV
+                                                                                                               1.0
+
+                                                                                                                                                       351 keV        539 keV
+                                                                                                                1.0
+
+
+
+
+duce systematic uncertainties, the calibration was per-                                                                                                                               T1/2 = 1.097(21)
+formed under the same experimental conditions as the                                                           0.8
+                                                                                                                0.8
+
+106
+    Nb mass measurement, using the same accumulation                                                                                                        Measurement
+times. A single contaminant species, 104 MoH2+     2 , was
+identified in the 106 Nb2+ beam with an intensity roughly
+20 times weaker than the collected 106 Nb ions. Accu-                                             FIG. 3. (a) Illustration of the 14-s beam cycle used in the ex-
+mulation times were chosen such that the contaminant                                              periment. The data are gated on the 172-keV (2+        +
+                                                                                                                                                   1 → 01 ), 351-
+                                                                                                         +     +                   +     +
+molecule and 106 Nb were completely resolved in the mea-                                          keV (41 → 21 ), and 539-keV (22 → 21 ) transitions in 106 Mo.
+                                                                                                  Different stages of the time cycle are indicated at the top
+sured spectra.
+                                                                                                  of the figure: (I) Room background; (II) Beam-on collection;
+   Measurement of the 106 Nb cyclotron frequency was                                              (III) Beam-off collection; (IV) Mylar tape movement; and (V)
+achieved from several phase-accumulation times near                                               Room background. Exponential functions fit to the ‘beam-
+190 ms. An example phase-measurement spectrum is                                                  off’ period are shown for each individual γ-ray transition. (b)
+provided in Fig. 1. With the PI-ICR technique, an in-                                             The measured half-lives are provided along with the updated
+crease in the accumulation time results in a correspond-                                          evaluation of Ref. (Singh 2015: [20]) and recent measurement
+ing increase in mass resolving power of the measurement;                                          of Ref. (Ha 2020: [5]). The weighted mean (solid line) ± 1σ
+this is presented in Fig. 2. As tacc increases, the spot                                          (dashed lines) of the three individual measurements from this
+size FWHM also increases, which results in the drop-off                                           work gives a value of T1/2 = 1.097(21) s, which is consistent
+                                                                                                  with the work of Ha et al. [5] (1.10(5) s) but is ≈8% larger
+from the extrapolation line. If a long-lived, excited state
+                                                                                                  than the adopted value (1.02(5) s).
+were to occur in 106 Nb within approximately 30 keV of
+the ground state, it could be partially obscured by the
+spot for tacc ≈ 190-ms accumulation. In this work, the
+                                                                                                  Ref. [19] which was adopted in the 2016 Atomic Mass
+accumulation time was scanned between approximately
+                                                                                                  Evaluation [8]. In the previous work, the masses of sev-
+15 ms ≤ tacc ≤ 1500 ms, with several intermediate steps,
+                                                                                                  eral Nb isotopes, including 106 Nb, were measured with
+to search for any unknown, long-lived (T1/2 ≥ 10 ms)
+                                                                                                  the JYFLTRAP double Penning trap [19]. In that exper-
+excited states in 106 Nb. As the corresponding mass re-
+                                                                                                  iment, the expected isomer in 104 Nb was not observed,
+solving power surpasses the physical mass difference be-
+                                                                                                  and there is no mention of a search for an isomer in 106 Nb.
+tween the ground state and any possible isomer, the two
+would separate into resolved spots. The evolution of the
+spot FWHM with accumulation time was within the tol-
+erance that is expected due to Penning trap voltage in-                                                                                    B.        β-DECAY HALF-LIFE
+stabilities, resulting in an exclusion limit of ≤ 5 keV on
+the excitation energy of any potential long-lived isomer.                                           The most-recent NNDC evaluation of 106 Nb [20] re-
+From the measured cyclotron frequency, the ground-state                                           ports a β-decay half-life of T1/2 ) = 1.02(5) s. This is
+mass of 106 Nb was found to be −66202.0(13) keV, which                                            the value reported in Ref. [21] from decay curves for the
+is in agreement with the value of −66203(4) keV from                                              172- and 351-keV transition; other values ranging from
+                                                                                                                                  5
+
+      100                                                              delayed neutron-emission branch of 4.5(3)% for 106 Nb
+     100        β-γ 95.5%                                              is reported in the literature (see Refs. [22, 23], for ex-
+                                                                       ample). Several 105 Mo γ rays [24] were identified in
+         80
+          80                                                           the coincidence data by setting gates at energies corre-
+                                               This work
+                                               Ha 2020
+                                                                       sponding to transitions in this nucleus. For example,
+                                               De Frenne 2008          the strongest transition that depopulates the first ex-
+         60
+          60
+                                                                       cited state at 95 keV is of mixed M 1+E2 character, with
+Iβ (%)
+    I` (%)
+                                                                       mixing ratio δ = -0.24(4) and total internal conversion
+         40
+          40                                                           coefficient α = 0.355(22) [24]. A coincidence gate on
+                                                                       this γ ray revealed the two strongest transitions (when
+                                                                       fed from 105 Nb β decay) at 138 keV and 254 keV. For
+         20
+          20
+                                                                       reference, Iγ105 (254) ≈ 1%[Iγ106 (172)]. No γ rays from
+                                                                       105
+                                                                           Mo → 105 Tc β decay were observed.
+          00                                                              The total apparent β feeding to excited states in 106 Mo
+                        1000       2000        3000             4000
+           0           1000       2000
+                                ELevel (keV)   3000         4000       was normalized to account for the adopted β-delayed neu-
+                               ELevel (keV)                            tron branch; accumulation as a function of level excita-
+                                                                       tion energy is presented in Fig. 4 for this work, along with
+FIG. 4. Accumulation of the apparent β-feeding strength of             that of Ref. [5] and Refs. [16, 21]. This highlights the all-
+106
+    Nb as a function of excitation energy of the decay progeny,        too-common deficiencies of limited historical data avail-
+106
+    Mo, from this work (red), Ha et al. (Ha 2020: [5]) (purple)        able in the literature, particularly concerning the decay
+and derived from γ-ray intensities given in the most-recent            properties of neutron-rich isotopes in this region. The
+data evaluation (De Frenne 2008: [16]) (black). A β-delayed            adopted levels [16, 21] suggest that the average energy
+neutron branch of 4.5(3)% for 106 Nb is assumed [16].                  released from relaxation of the decay product, weighted
+                                                                       by the quoted β-feeding intensities, is ≈950 keV. In the
+                                                                       proposed decay scheme of Ref. [5], this value increases by
+0.90(2) s to 1.240(21) s from the references stated therein            approximately 30% to ≈1300 keV, which is similar to the
+are excluded by the evaluator. Application of a repeat-                feeding distribution observed in this work.
+ing on and off data-collection cycle, in phase with beam                  Further still, the large β-decay Q value of
+delivery to the spectroscopy station, allowed the β-decay              9.931(10) MeV and lack of excited states observed
+half-life of 106 Nb to be measured in this work with greater           above 4 MeV implies that the Pandemonium effect [25]
+precision. Data were sorted into a two-dimensional ma-                 may be strong in this nucleus. Direct feeding of high-
+trix of HPGe γ-ray time relative to the beginning of the               energy states embedded in a region of high level density
+data-collection cycle versus the measured energy of that               would result in a cascade of low-energy, low-intensity
+γ ray. Exponential decay curves were obtained by ap-                   γ rays that are below the threshold of sensitivity for
+plying a cut on individual γ-ray energies and project-                 this measurement. As a result, the individual apparent
+ing the data onto the timing axis. The decay half-life                 β-feeding intensities are quoted as upper limits in
+was obtained by fitting an exponential function with a                 Table I. Using the measured decay half-life, β-feeding
+constant background to the beam-off portion of the cy-                 intensities and adopted Q value, log-f t values have been
+cle (indicated in Fig. 3). This process is presented for               calculated using the NNDC LOGFT program [26]. The
+three γ-ray transitions that depopulate low-lying excited              range of extracted log-f t values, ≈ 6.0 − 7.0, suggests
+states in 106 Mo, namely the 172-keV (2+              +
+                                               1 → 01 ), 351-          that the observed excited states in 106 Mo are most likely
+        +      +                    +     +
+keV (41 → 21 ), and 539-keV (22 → 21 ) transitions. A                  populated via a series of allowed or first-forbidden β
+weighted mean of these values suggests that the β-decay                decays.
+half-life of 106 Nb is T1/2 = 1.097(21) s. The larger un-
+                                                                          Since the adopted ground-state spin-parity assignment
+certainties of the data points for Eγ = 351, 539 keV are
+                                                                       of 106 Nb is J π = 1− [16], the β-feeding pattern should be
+reflective of lower statistics. This result is consistent with
+                                                                       dominated by allowed Gamow-Teller and Fermi decays
+recent measurement of Ha et al [5], which has a larger
+                                                                       to J π = 0,1,2− states in 106 Mo, which must lie above the
+uncertainty (T1/2 = 1.10(5) s). The improved precision
+                                                                       pairing gap in the even-even decay product. One would
+points to a discrepancy of ≈8% with the current adopted
+                                                                       expect these states to be connected to the lowest-lying
+value of 1.02(5) s [20].
+                                                                       levels via electric dipole decays; however, this is not the
+                                                                       case. Also, we do not report any excited 0+ states in
+                                                                       this work, while only a modest fraction of the observed
+               C.   APPARENT β-DECAY FEEDING                           β feeding proceeds to known 2+ levels. In fact, it was
+                                                                       surprising to find that at least half of the observed β
+  Apparent β-decay feeding intensities have been ob-                   feeding was to known states of spin J = 3 − 5. This
+tained through a balance of the measured γ-ray in-                     distribution of apparent β-feeding strength appears to
+tensities that feed and depopulate each level; the ex-                 rule out a J π = 1− assignment for the 106 Nb ground
+panded level scheme is discussed in detail below. A β-                 state, and is discussed in further detail below.
+                                                                                                                                                                                          6
+
+
+
+      3000
+       3000                                                                                                                                                                         300
+                                                                                                                                                                                   300
+                                              351                                                              896
+                                                                                                                                                                 1364
+                                                                                                                                   Gate: 172 keV
+
+                                                                                                714
+
+
+                                               357, 363, 386
+      2000
+       2000                                                        517
+                                                                      539             724                                    1009 978, 981               1415
+                                                                                                                                                                                    150
+                                                                                                             870, 879
+                                                                                                                                                                                   150
+                                                                                                                                 1014, 1023
+                                                                                         773, 778 784, 785
+                                                                 545, 550                                                           1052
+      1000
+       1000                                                                                                     }932                           1263
+                                                                                                                                                          1463, 1471, 1474, 1492
+                                                                                                                                                       1360
+                                                                 590, 614, 628, 652
+                                                                       }                                             913     1114 1107
+                                               }
+                                                          422   511    }                                                    1150                                                   0
+
+  Counts
+             00   00
+                                                                                                                                                                             0
+                                       250
+                                       250                      500
+                                                                500                       750
+                                                                                          750                               1000
+                                                                                                                            1000              1250
+                                                                                                                                               1250                      1500
+                                                                                                                                                                          1500
+           100
+            100
+                                           1677
+           80
+            80                        1711
+                                          1752
+            60                               1774, 1781
+           60
+            60                            1802, 1808
+
+                        }1599 1617
+                                                    1850
+
+
+                                                                                                               2380, 2389
+                                       1894 1914
+           40          1548
+            40
+                                          }}  1929, 1931                                        2272                                                  2832
+           20
+            20                       2013                                                                         }
+             00
+              1500                     1750                     2000                      2250                              2500              2750                         3000
+              1500                     1750                    2000                     2250                                2500              2750                     3000
+                                                                                      Eγ (keV)
+
+FIG. 5. Background-subtracted, β-gated, γ-γ-coincidence matrix, gated on the well-known 172-keV (2+         +
+                                                                                                     1 → 01 ) transition in
+106                                                                                                     106
+    Mo, from (top) 0 keV to 1500 keV, and (bottom) 1500 keV to 3000 keV. The γ rays from transitions in     Mo are labelled
+with their energies. Note the change of y-axis scale at 750 keV in the top panel.
+
+
+           IV.    OBSERVED γ DECAY OF 106 MO                                                     the γ ray under inspection is directly feeding. Photopeak
+                                                                                                 yields measured in the coincidence spectra were corrected
+                                                                                                 for their γ-ray detection efficiency, the gating transition
+   Observed γ rays were assigned to 106 Mo through in-
+                                                                                                 detection efficiency and branching-ratio fraction, and, in
+spection of γ − γ coincidence relationships and β-decay
+                                                                                                 the case of the 172-keV gate, internal conversion. A the-
+half-life measurements. Placement of γ rays in the 106 Mo
+                                                                                                 oretical conversion coefficient of 0.171(2) was calculated
+decay scheme was achieved through gating on known
+                                                                                                 for this transition using the BRICC code [27], assuming
+transitions that strongly depopulate low-lying excited
+                                                                                                 that it is a pure E2 transition. Internal conversion is
+states. Examples of background-subtracted projections
+                                                                                                 expected to have a small, or negligible contribution for
+of the γ-γ coincidence matrix used in this work, gated
+                                                                                                 almost all of the other transitions with higher energies;
+on transitions that depopulate the established 172-keV
+                                                                                                 for example, the total conversion coefficient is ≈1% for
+(J π = 2+                π    +                π    +
+          1 ), 351-keV (J = 41 ), 710-keV (J = 22 ), 885-
+        π       +                   π      +                                                     the 351-keV (4+      +
+                                                                                                                  1 →21 ) transition. Different approaches
+keV (J = 31 ), and 1435-keV (J = 42 ) levels are pre-
+                                                                                                 were taken for the three transitions that feed directly to
+sented in Figs. 5, 6, and 7, respectively. Where possible,
+                                                                                                 the ground state: Iγ (172) was determined from the β-
+the locations of excited states, and transitions that con-
+                                                                                                 gated γ-ray singles data; Iγ (710, 1150) were found by
+nect them, were confirmed by applying γ-ray coincidence
+                                                                                                 gating on transitions that feed into these excited states.
+gates to transitions lying higher in the level scheme. The
+                                                                                                 The measured branching ratios of these two γ-ray tran-
+same techniques were applied to confirm the identifica-
+                                                                                                 sitions were consistent with the corresponding Iγ values
+tion of isobaric contamination in the data.
+                                                                                                 measured from β-gated singles data. The Iγ (172) values
+   Most relative γ-ray intensities, Iγ , were determined by                                      from this work are reported in Table I, with the 172-keV
+gating on a transition that depopulates the level to which
+                                                                                                                                   7
+
+
+
+      3000
+       3000                                                                                                                  300
+                                                                                                                             300
+                           172                             545                                 Gate: 351 keV
+
+      2000                                                               784, 785                                            200
+       2000                                                                                                                  200
+
+                                                          511
+                                             363, 368
+                                                                                     870, 879
+      1000                                                                           913}
+       1000                                                                                                                  100
+                                                                                                                             100
+                                                                                                                  1360
+                                                                                    981
+                                                                }590
+                                                                 614
+                                                                 628                  1014
+                                                                                    1023
+                                                                 652
+                                                                                    1114                        1415
+
+  Counts
+            00                                                                                                               00
+                 00               250
+                                  250                    500
+                                                         500           750
+                                                                        750            1000
+                                                                                        1000           1250
+                                                                                                        1250             1500
+                                                                                                                          1500
+           50
+            50
+
+           40
+            40             1617
+
+           30
+            30          1677          1774
+                                   1781
+           20
+                                                  1894
+            20
+                      }
+           10
+            10
+
+
+            00
+             1500                 1750                   2000        2250               2500           2750             3000
+             1500                 1750                   2000        2250              2500           2750             3000
+                                                                   Eγ (keV)
+
+FIG. 6. Background-subtracted, β-gated, γ-γ-coincidence matrix, gated on the well-known 351-keV (4+         +
+                                                                                                     1 → 21 ) transition in
+106                                                                                                     106
+    Mo, from (top) 0 keV to 1500 keV, and (bottom) 1500 keV to 3000 keV. The γ rays from transitions in     Mo are labelled
+with their energies. Note the change of y-axis scale at 250 keV in the top panel.
+
+
+transition normalised to 100 units.                                      els, while the work of Ha et al [5] extended the level
+                                                                         scheme up to ≈3 MeV. Here, we confirm the locations of
+                                                                         26 previously known excited states and 41 γ-ray transi-
+            A.        EXCITED STATES OF 106 Mo
+                                                                         tions [5, 21], and further expand the level scheme up to
+                                                                         ≈4 MeV with an additional 16 excited states and 26 γ-ray
+                                                                         transitions. In this manuscript, transitions and levels re-
+   The work of Shizuma et al. in 1983 [21] was the first                 ferred to as “new” are in relation to both Ref. [16] and the
+to exploit β decay of 106 Nb as a means to investigate the               recent observations reported in Ref. [5]. The proposed
+level structure of 106 Mo. For almost 40 years, this re-                 expansion of the level scheme is provided in Fig. 9. Four-
+mained the only β-delayed γ-ray spectroscopy of 106 Mo                   teen of these excited states are associated with rotational-
+reported in the literature. Structurally, much of what is                band structures identified in prompt spectroscopy of ac-
+known on 106 Mo has come through high-fold, γ-ray spec-                  tinide fission fragments [16]. A summary of the excited
+troscopy of prompt fission fragments with preferential                   states observed in this work is provided in Table I, in-
+population of high-spin states and extended rotational                   cluding level energies and spin-parity assignments, en-
+bands [28–30]. At the time of writing, Ha et al. [5] exam-               ergies and branching ratios of depopulating transitions,
+ined the role of triaxiality in 106−110 Mo via the β-decay               and apparent β-feeding intensities. Where possible, γ-
+of 106−110 Nb, extending the known level schemes of each                 decay branching ratios for transitions depopulating each
+isotope.                                                                 level have also been obtained by gating on a strong tran-
+   Shizuma et al [21] reported the location of the yrast                 sition that feeds the level under inspection. Transition
+J π = 2+     π     +         π     +
+        1 , J = 41 and J = 61 states, and identified                     intensities reported in Ref. [5] are provided for reference
+candidates for the J = 22 , J = 3+
+                     π      +    π             π     +
+                                       1 and J = 02 lev-
+                                                                                                                                                                  8
+
+          200
+           200
+                                                                                                           200
+                                                                                                            200
+
+          150
+           150      171              724                      Gate: 539 keV (a)                                         172 keV               Gate: 351 keV (a)
+                                                                                                           150
+                                                                                                            150
+
+                                             1007
+          100
+           100
+                        357                             1363                                                                        188 keV
+                                                                                                           100
+           50                                   1106
+                       517                                                                                  100
+            50
+                      613                              1471
+            00                                                                                              50
+                                                                                                             50
+
+                                     724
+                    *
+          150
+           150                                                Gate: 710 keV (b)
+                                                                                                             00
+          100
+           100           357             878
+                                                                                                                        172 keV               Gate: 539 keV (b)
+                          517   *
+                                         1007           1363
+           50                                                                                              150
+                                                                                                            150
+            50
+                      613  *             *   1106      1471
+ Counts                                                                                           Counts
+                                             * *                         **      *
+            00                                                                                             100
+                                                                                                            100
+                               550                                                                                                175 keV
+          150
+           150      171                                       Gate: 714 keV (c)
+                                                                                                            50
+                                                                                                             50
+          100
+           100            421   613
+                                     *
+                                773
+                                                       1363
+                                878 932                              1914                                    00
+                                                                                2272
+           50
+            50              *    1050
+                                                 *                  2013                                                172 keV               Gate: 517 keV (c)
+            00                                                *
+                                538                                                                        100
+                                                                                                            100
+          200
+           200
+                    171         710                           Gate: 724 keV (d)
+          150
+
+                                                                                   2380, 2389
+           150
+                           517                                                                                                               223 keV
+          100
+           100
+                                                        1363                                                50
+                                                                                                             50
+
+           50
+            50        *                        1080    1471       1802
+             00 0          500               1000         1500           2000            2500                00
+                0         500                1000                        2000           2500
+                                                                                                                  100                 200                  300
+                                                       1500                                                       100                 200                 300
+                                              Eγ (keV)                                                                            Eγ (keV)
+
+FIG. 7.    Background-subtracted, β-gated, γ-γ-coincidence                                      FIG. 8. Background-subtracted projection of the β-gated, γ-
+matrix, gated on the established (a) 539-keV (2+       +
+                                                 2 → 21 ), (b)                                  γ-coincidence matrix, gated on the (a) 351-keV (4+ → 2+ ), (b)
+           +     +                   +    +
+710-keV (22 → 01 ), (c) 714-keV (31 → 21 ), and (d) 724-keV                                     539-keV (2+ → 2+ ), and (c) 517-keV (Jπ → 5+  (1)
+                                                                                                                                                  ) transitions
+(4+     +
+  2 → 22 ) transitions in
+                          106
+                              Mo, from 0 keV to 2500 keV. The                                   in 106 Mo, from 100 keV to 300 keV. Expected locations of
+γ rays from transitions in 106 Mo are labelled with their en-                                   the unobserved γ rays from Ref. [5] are indicated by the red
+ergies. A * indicates contamination from the energy gates                                       arrows and discussed in the text.
+overlapping nearby γ rays.
+
+                                                                                                rise above fluctuations in the background at these ener-
+where they are available.                                                                       gies. The 175-keV transition, if present, may be obscured
+   While the decay scheme has been extended extensively                                         by the dominant 172-keV transition. Reference [5] lists a
+from Refs. [5, 21], the highest-lying level at ≈4 MeV                                           1930-keV (2815 → 885) transition; in this work, we only
+is still ≈3 MeV below the neutron separation energy of                                          observe that γ ray in coincidence with the 172-keV one
+6.869 MeV [16]. Therefore, it is likely that a ‘Pandemo-                                        and therefore, suggest a different placement in the level
+nium’ [25] of direct β feeding occurs to a high-density re-                                     scheme with a new level at 2102 keV.
+gion of weakly populated states within this energy range.                                          We note two discrepancies with the low-lying states
+Such states are known to be beyond the sensitivity of                                           observed by Shizuma et al [21]: namely, the 957-keV
+discrete-line spectroscopy, and so further measurement                                          (J π = (0+2 )) level and the 1280-keV one of unknown spin
+of this nucleus adopting a technique such as ‘total ab-                                         and parity. Tentative placement of the 957-keV level was
+sorption gamma-ray spectroscopy’ will be required. For                                          based on the observation of a 785-keV γ ray in coincidence
+this reason, limits are quoted for the apparent β-feeding                                       with the 172-keV transition. The non-observation of a
+intensities.                                                                                    957-keV γ ray connecting this level to the ground state
+   In this study, we confirm the locations of most ex-                                          was suggested as evidence for this being the J π = 0+      2
+cited states and transitions presented in Ref. [5]. Four γ                                      level. Two γ rays with similar energies (784 keV and
+rays were not observed: the 188-keV (2+        +
+                                         2 → 41 ), 175-keV                                      785 keV) depopulating the 2090-keV and 1307-keV lev-
+   +     +
+(31 → 22 ), 223-keV (J → 5 ), and 1624-keV (5− → 4+ )
+                        π    −
+                                                                                                els, respectively, were identified in prompt-fission studies.
+transitions. Examples of gated spectra in which the low-                                        Coincidence relationships observed in the current work
+energy transitions would be expected are presented in                                           are consistent with this decay pattern, and confirmed by
+Fig. 8. The 1624-keV γ ray would be observed in the 351-                                        Ref. [5].
+keV gate of Fig. 6. With the proposed 188-keV, 223-keV,
+and 1624-keV transitions, we do not observe a significant
+                                                                                                                                               9
+
+
+    (J π ≥ 3) 0.0
+                                                                                                                                ������
+       106
+        41 Nb65                   –
+                                                                                                              ������
+                                %β = 100%
+                                  –
+                                %β n = 4.5(3)%
+
+
+
+                                                                                                                       ������
+                                                                                                                       ������
+
+                                                                                                                       ������
+                                                                                                                       ������
+                                                                                                              ������
+                                                                                                                       ������
+                                                                                                              ������
+
+
+
+                                                                                                                       ������
+                                                                                                                       ������
+                                                                                                                       (�+)      ������
+                                                                                                              ������
+                                                                                                                     ������      2184.8
+                                                                                                                (�-)             ������
+                                                      -    ��� ����                                           ������            ������
+                                                    (� )          ������                                                             ������
+                                                                                                                                      2102.4
+                                                               ����                                           ������            ������
+                                                    (�-)       ��� ����                                         (�-)            ������������
+                                                                   ������
+                                                                                                              ������
+                                                    (�-)         ���                                                            ������
+                                                                   ������
+                                                                                                                                ������
+                                                    ����                        ���
+                                                                                                                                ������
+                                                                      �+         ������                             ������
+                                                                                      ���              ����
+                                                                                               (�+) ������
+                                                                                                                                 ������
+                                                                          ���� ���                            ���
+                                                                      �+              ������      1014
+                                                                               ���
+                        �+            ���
+                                        ������                                 ���
+                                            ���                                                     ���
+                                                                                                  ���
+                                                                                               (�+)           ������
+                                  ���
+                                  ���
+                            +
+                                                                                                ����
+                        �         ���       ������
+       �+   ������
+            ���                 ���
+                                ���
+                        �+                  �����
+
+                            ���
+                        �+  ���             �����
+
+
+       �+    �����
+            ���
+
+
+
+       �+    �����
+            ���
+       �+         ���
+         106
+          42Mo64
+
+
+FIG. 9. Proposed level scheme of 106 Mo following the β decay of 106 Nb. New excited states and γ-ray transitions are in red.
+Spins and parities, and the β-delayed neutron emission value are adopted from Ref. [16].
+                                                                                                                                    10
+
+TABLE I: The γ-ray transitions and excited states in 106 Mo observed in this work following the β decay of 106 Nb. Initial-level
+(Ei ), final-level (Ef ) and γ-ray (Eγ ) energies are given in keV; uncertainties are discussed in the text. Spins and parities
+are from Ref. [16] or proposed from the current work (a ). Transition intensities (Iγ ) are normalized to the 172-keV transition
+(100(2) units). Transition intensities (Ilit                              lit
+                                          γ ) and β-feeding intensities (Iβ − ) presented in Ref. [5] are included here for comparison.
+Limitations of the apparent β-feeding intensities (Iβ − ) from this work are discussed in the text. For absolute intensity per 100
+parent decays multiply Iγ by 0.71(8).
+
+Ei                   Jπi           Eγ                  Ef              Jπf           Iγ              Ilit
+                                                                                                      γ            Iβ −          Ilit
+                                                                                                                                  β−
+(keV)                             (keV)              (keV)                          (%)             (%)            (%)           (%)
+
+0                   0+               –                 –                –             –              –              0            <8.4
+
+171.49(9)           2+           171.5(1)              0               0+          100(2)        100.0(5)         10(3)         7.3(8)
+
+522.08(11)          4+           350.6(1)          171.49(9)           2+         38.6(7)         43.8(5)        12.1(8)        9.1(14)
+
+710.36(11)          2+           538.9(2)          171.49(9)           2+         13.6(4)         15.6(3)         6.8(8)        2.8(6)
+                                 710.3(2)              0               0+         15.7(4)         15.2(3)
+
+885.07(12)          3+           363.0(4)         522.08(11)           4+          1.0(1)         0.7(2)         12.0(7)        8.7(7)
+                                                                        +
+                                 713.6(1)          171.49(9)           2          29.2(6)         31.9(4)
+
+1033.08(23)         6+           511.0(2)         522.08(11)           4+          2.5(2)         8.2(15)         1.6(1)        5.5(11)
+
+1067.50(12)         4+           357.2(1)         710.36(11)           2+          1.7(2)         2.1(2)          6.1(4)        7.9(5)
+                                 545.4(2)         522.08(11)           4+          4.9(2)         7.6(2)
+                                 896.0(2)          171.49(9)           2+          5.8(2)         6.1(2)
+
+1149.80(9)         (2+ )         628.0(4)         522.08(11)           4+          0.7(1)                         2.4(3)        1.6(2)
+                                 978.2(2)          171.49(9)           2+          2.1(2)         2.3(2)
+                                1149.8(1)              0               0+          1.9(2)
+
+1306.60(19)         5+           421.5(2)         885.07(12)           3+          1.9(1)         3.5(2)          3.9(2)        5.4(8)
+                                                                        +
+                                 784.7(5)         522.08(11)           4           3.6(2)         5.5(7)
+
+1434.78(12)         4+           549.8(2)         885.07(12)           3+          4.2(2)         6.9(2)          5.7(6)        7.0(5)
+                                 724.4(1)         710.36(11)           2+         12.1(6)         14.0(3)
+                                 912.7(1)         522.08(11)           4+          0.6(1)
+                                1263.2(4)          171.49(9)           2+          1.5(1)         1.4(2)
+
+1536.1(3)          (4+ )         386.1(5)         1149.80(9)          (2+ )        1.4(4)                         2.0(3)        1.0(2)
+                                                                        +
+                                1014.1(3)         522.08(11)           4           1.4(1)         1.5(3)
+
+1634.70(22)                     1463.2(2)          171.49(9)           2+          0.4(1)                         0.3(1)
+
+1657.59(24)         5+           590.0(3)        1067.50(12)           4+          0.9(2)                         1.4(2)        1.0(1)
+                                 772.6(3)         885.07(12)           3+          1.1(1)         1.4(2)
+
+1663.10(22)                     1491.6(2)          171.49(9)           2+          0.4(1)                         0.3(1)
+
+1719.75(16)                      652.4(2)        1067.50(12)           4+          0.7(2)                         1.7(2)        0.9(1)
+                                                                        +
+                                1009.2(2)         710.36(11)           2           1.2(2)         1.3(2)
+                                1548.3(3)          171.49(9)           2+          0.5(1)
+
+1770.6(4)                       1599.1(4)          171.49(9)           2+          0.4(1)                         0.3(1)
+
+1817.26(23)        (3− )         932.2(3)         885.07(12)           3+          1.5(2)         2.0(2)          2.4(3)        4.9(4)
+                                1106.9(4)         710.36(11)           2+          3.8(4)         7.4(3)
+                                                                                             11
+
+                                        TABLE I – continued
+
+Ei             Jπi       Eγ            Ef           Jπf         Iγ       Ilit
+                                                                          γ      Iβ −      Ilit
+                                                                                            β−
+(keV)                   (keV)        (keV)                     (%)      (%)      (%)       (%)
+
+1882.15(21)            1359.7(5)   522.08(11)       4+        1.9(2)   2.9(2)   1.9(1)    2.0(2)
+                       1710.7(2)    171.49(9)       2+        0.8(1)
+
+1923.60(22)            1752.1(2)    171.49(9)       2+        1.0(1)   1.6(2)   0.7(1)    1.1(2)
+
+1936.79(18)   (4− )    869.5(3)    1067.50(12)      4+        1.5(3)   2.0(2)   2.0(3)    3.5(3)
+                                                     +
+                       1051.6(2)   885.07(12)       3         2.3(2)   3.1(2)
+                       1414.5(4)   522.08(11)       4+        0.5(1)
+
+1952.18(23)   (5− )    517.4(2)    1434.78(12)      4+        3.8(3)   4.6(2)   2.7(2)    2.3(2)
+
+1979.90(22)            1808.4(2)    171.49(9)       2+        0.7(1)            0.5(1)
+
+2021.1(3)     (3,4)a   1849.5(4)    171.49(9)       2+        3.2(2)   4.1(3)   1.9(2)    2.9(3)
+
+2090.11(20)   (5− )    783.5(2)    1306.60(19)      5+        0.2(1)   1.3(7)   0.6(1)    2.7(5)
+                                                     +
+                       1022.6(2)   1067.50(12)      4         0.6(2)   2.5(2)
+
+2100.1(4)              1928.6(4)    171.49(9)       2+        1.2(3)   2.7(2)   0.9(2)
+
+2102.4(4)              1930.9(4)    171.49(9)       2+        1.4(3)            1.0(2)
+
+2138.7(4)     (4,5)a   1616.6(3)   522.08(11)       4+        1.4(1)            1.0(1)
+
+2146.7(8)     (5− )    1113.6(7)   1033.08(23)      6+        0.3(1)   0.3(2)   0.18(5)   0.5(2)
+
+2184.78(20)   (3,4)a   1299.9(3)   885.07(12)       3+        0.4(1)            0.5(2)    0.9(1)
+                       1474.4(3)   710.36(11)       2+        0.9(3)   1.3(2)
+
+2198.9(4)     (4,5)a   1676.8(3)   522.08(11)       4+        1.3(1)   2.2(2)   0.9(1)    1.5(2)
+
+2296.4(6)     (4,5)a   1774.3(5)   522.08(11)       4+        0.9(1)            0.6(1)
+
+2303.3(4)     (5+ )    1781.2(3)   522.08(11)       4+        0.7(1)   1.4(2)   0.5(1)    1.0(1)
+
+2416.2(4)     (4,5)a   1894.1(3)   522.08(11)       4+        0.5(1)            0.4(1)
+
+2513.9(4)     (4,5)a   1079.1(3)   1434.78(12)      4+        0.5(1)            0.4(1)
+
+2798.70(19)   (4− )a   614.0(2)    2184.78(20)    (3,4) a     0.6(1)            4.1(3)    5.2(3)
+                       777.5(4)     2021.1(3)     (3,4) a     0.6(1)
+                       981.1(5)    1817.26(23)     (3− )      0.5(1)
+                       1363.9(3)   1434.78(12)      4+        3.1(3)   5.9(2)
+                       1913.6(3)   885.07(12)       3+        0.9(2)   1.5(1)
+
+2815.5(3)              878.6(3)    1936.79(18)     (4− )      1.4(2)            2.0(3)    3.5(2)
+                                                     −
+                       998.5(4)    1817.26(23)     (3 )       1.4(3)   2.3(1)
+
+2898.3(5)              2013.2(4)   885.07(12)       3+        0.5(1)            0.4(1)
+
+2906.0(6)     (4,5)a   1471.2(5)   1434.78(12)      4+        1.4(2)   1.7(2)   1.0(1)    1.2(2)
+
+3004.2(4)              2832.7(4)    171.49(9)       2+        1.2(2)            0.8(1)
+
+3157.4(5)              2272.3(4)   885.07(12)       3+        0.5(1)            0.4(1)
+
+3237.1(7)     (4,5)a   1802.3(7)   1434.78(12)      4+        0.4(1)            0.3(1)
+                                                                                                                             12
+
+                                                      TABLE I – continued
+
+Ei                  Jπi           Eγ                 Ef            Jπf           Iγ            Ilit
+                                                                                                γ           Iβ −          Ilit
+                                                                                                                           β−
+(keV)                            (keV)             (keV)                        (%)           (%)           (%)           (%)
+
+3814.8(6)          (4,5)a      2380.0(5)        1434.78(12)        4+         0.4(2)                       0.3(1)
+
+3823.9(5)          (4,5)a      2389.1(4)        1434.78(12)        4+         0.8(2)                       0.5(1)
+
+
+   While the location of the J π = 0+   2 state is certainly      transitions that may occur fall below the level of sensi-
+not at 957 keV, several candidates are described below.           tivity, Iγ ≥ 0.02×I172 , of the present measurement.
+However, further experiments are necessary to confirm
+the location and nature of these levels. Similarly, the
+1280-keV level was suggested on the basis of an 1108-keV                      2.   Identification of new states
+γ-ray transition also found to be in coincidence with the
+172-keV one. Our analysis instead supports the place-
+ment of the 1108-keV transition as connecting the (3− )              Seventeen previously unobserved excited states have
+state at 1817 keV to the 2+ state at 710 keV. The repo-           been added in this work: ten decay directly by single
+sitioning of this γ-ray transition is also noted in Ref. [5],     transitions to levels within the yrast band, three are con-
+so there is no excited state at 1280 keV.                         nected to the γ band, and four are connected to the
+                                                                  proposed harmonic, two-phonon γ-vibrational state [31].
+                                                                  While it is not possible to assign firm spins and parities
+            1.   Confirmation of known states
+                                                                  to these new levels with the current data, it was possible
+                                                                  to place spin constraints on some from the observed de-
+                +        +
+                                                                  cay pattern. Where available, these are described in the
+   The 2+  g , 4g , and 6g members of the yrast rotational        text. Spin-parity assignments listed in Table I without
+band built on a prolate-deformed 0+ ground state (g)              parentheses are taken from the literature [16].
+have been identified. While the locations of the 8+      g and       Nine excited states are each observed to have a sin-
+10+g   members    are known  [16], they are not fed by β-decay.   gle γ-decay branch that connects it to one of the lev-
+The band built on the K π = 2+ (γ band), 710-keV level            els with a firm 4+ assignment. The weak apparent β-
+is observed up to the 5+   γ member at 1307 keV.                  feeding intensities and lack of γ-decay branches to 2+ or
+   Intra-band, ∆J = 2 transitions (4+          +       +    +
+                                         γ → 2γ and 5γ → 3γ )
+                                                                  3+ states suggest these are of moderate spin, and so a
+were identified, however there was no evidence for ∆J = 1         J = (4) or (5) assignment is suggested for these lev-
+transitions between the band levels. Known inter-                 els. The excited state at 2799 keV is unusual in that the
+band transitions between the γ and ground-state bands             apparent β-feeding intensity is larger than that of any
+were observed, with the exception of the spin-increasing          other state observed above 2-MeV excitation energy, and
+         +
+5+γ → 6g one. Branching ratios measured in the current
+                                                                  multiple γ-decay pathways from the state were identified.
+work indicate that the 2+            +
+                              γ → 0g decay path is slightly
+                                                                  Strong feeding to the 1435-keV, 4+ level and two J = 3
+enhanced with respect to the 2γ → 2+ +                            levels and relatively low log-f t value of 6.07(1) suggest
+                                           g transition.
+                                                                  a tentative J π = (4− ) assignment is appropriate for this
+   The strongest γ ray observed to feed the K π = 2+
+                                                                  level.
+bandhead is the 724-keV transition from the K = 4, 1435-
+keV level. Guessous et al identified this as a candidate
+double-phonon γ-vibrational state [31]. The known 5+
+member of this band is also identified in the current work,              V.   DISCUSSION AND CONCLUSIONS
+although the 223-keV transition between these two lev-
+els was not observed. Three levels corresponding to a                The neutron-rich nuclei at A ≈ 100 have proven to be
+K π = 3− , negative-parity band, suggested to arise from          technically challenging from both experimental and the-
+a ν 23 [411]⊗ν 23 [532] configuration [16], have been identi-     oretical points of view. Ground-state charge-radii mea-
+fied in this work. The γ rays connecting each of the              surements point to a rapid spherical-to-prolate-deformed
+levels in this sequence to the γ-vibrational band were ob-        shape transition between N = 58 and N = 60 [32] sim-
+served. Two levels associated with a proposed K π = (2+ )         ilar to the well-established phenomenon observed be-
+band were also identified at 1150 keV and 1536 keV.               tween stable N = 88 and N = 90 rare-earth nuclei
+Bandheads of the three other two-quasiparticle structures         [33]. This phenomenon appears to be strongest in zir-
+listed in the adopted levels have been observed: the (5− ),       conium (Z = 40) [34], persists in neighbouring strontium
+1952-keV level (ν 52 [413]⊗ν 52 [532]); the (5− ), 2147-keV       (Z = 38) [35] and weakens in molybdenum (Z = 42) [36],
+state (π 72 [413]⊗π 32 [301]); and the (5+ ), 2302-keV level      an effect attributed to the triaxial nature of the latter iso-
+(π 21 [420]⊗π 92 [404]). A single γ ray was observed to de-       topes. This is supported by local trends in E(2+      1 ) and
+populate each of these states; any other depopulating             B(E2; 0+ 2 →  2 +
+                                                                                  1 ) values [37].
+                                                                                                                       13
+
+   Coulomb-excitation measurements with radioactive-          this assignment would violate the Gallagher-Moszkowski
+ion beams [38, 39] indicate that shape coexistence is         rule [53]. The requirement of such highly forbidden β
+prevalent in the region [40], whereby deformed J π = 0+ 2     decays to explain the observed feeding from a supposed
+states at N < 60 migrate to become the ground states          1− ground state cannot be ignored. In light of our decay
+at N ≥ 60. Quantum phase transitions have been at-            study, non-observation of a β-decaying isomer from our
+tributed as the driving force behind this rapid evolution     mass measurement, and the recent work of Ha et al [5],
+of the nuclear shape [41, 42]. Beyond N = 60, there           it is clear that the assumption of a J π = 1− ground state
+is increasing evidence that the deformation softens to-       is incorrect and the spin assignments of all excited states
+wards the neutron drip-line and that the triaxial degree      in 106 Nb are in need of a full reappraisal.
+of freedom plays in an important role in the behaviour of        If the 106 Nb ground-state spin and parity were J = 3+ ,
+neutron-rich molybdenum isotopes [43–49].                     any β decay to the 106 Mo ground state is ∆J = 3,
+   The picture becomes more complex in the adjacent,          ∆π = 0. This would be a unique, second-forbidden de-
+odd-Z niobium (Z = 41) isotopes. In the case of 106 Nb        cay. In nature, 12 such cases are documented [54], with
+(N = 65), only a single investigation into the level          the minimum log-f t being 13.9. With our new mass and
+scheme exists in the literature from prompt-fission spec-     decay half-life measurements, this would correspond to a
+troscopy [50]; direct observation of the β-decay prop-        branch of <10−6 % – far below the experimental sensi-
+erties of this nuclide are similarly rare. Initial obser-     tivity and sufficiently close to zero to not influence the
+vation of strong β-decay feeding to J = 4, 5 excited          calculated distribution of strength or normalization. If
+states in 106 Mo prompted further investigation. Lighter-     the spin and parity of 106 Nb is J = 4− , the ground-state
+mass, odd-odd Nb isotopes exhibit an alternating pattern      β decay is unique, third forbidden. The only documented
+of low-spin/high-spin β-decaying ground states and iso-       example of such a decay in the periodic table has a log-f t
+mers. At 106 Nb, the traditional N = 64 neutron sub-shell     value of 21, implying that the branch is <10−11 %.
+closure is crossed, exposing a new valence space. While          While the interpretation of 106 Nb is uncertain, the pic-
+it is unlikely that the pattern of β-decaying isomers (see    ture is much clearer for 106 Mo. Several theoretical studies
+above) continues into 106 Nb, it could explain the observed   [55–59] point to an emergence of triaxial softness in the
+pattern in the γ-decay measurement.                           neutron-rich molybdenum isotopes beyond N = 60. In
+   As discussed above, the new results indicate that          each case, triaxiality is essential to reproduce experimen-
+the ground-state spin-parity assignment to 106 Nb should      tal observations. This undoubtedly contributes to the
+be revised. The adopted assignment, J π = (1− ), of           evolution of collectivity across the isotopic chain.
+Ref. [16] is based upon potential-energy surface (PES)           The distribution of excited states in 106 Mo directly
+and projected shell-model (PSM) calculations presented        fed by the β decay of 106 Nb has been mapped up to
+                                          −     N +
+in Ref. [50]. They predict a triaxial π 23 [301] ν 52 [413]   ≈ 4 MeV. A gradual, somewhat linear, increase in cumu-
+ground state with (β,γ) = (0.35,15◦ ) deformation pa-         lated β-feeding strength is observed between 1 MeV and
+rameters. At (Z, N ) = (41,65), 106 Nb lies a long way        2 MeV. An appreciable difference exists from the pattern
+from the single stable isotope, 93 Nb. Naively, one might     of feeding to low-lying states reported in Ref. [16]. Ref-
+predict the ground-state configuration to be dominated        erence [5] reports an upper limit of 8.4 % direct feeding
+by a two-quasiparticle coupling of the odd proton and         to the ground state; a 4− →0+ β transition most cer-
+neutron outside the Z = 40 and N = 64 sub-shell clo-          tainly would not be observed with such a large intensity,
+sures, respectively. The works of Kurpeta et al. [51]         or short decay half-life. While the possibility of a unique
+and Urban et al. [52] provide the most-recent consider-       first-forbidden decay (4− →2+ ) cannot be excluded by the
+ations of the neighbouring isotope, 107 Nb, and its iso-      log-f t values, the large intensity (< 12.7%) is unusual for
+bar, 107 Mo. They suggest (5/2+ ) and 1/2+ ground             such a decay mode. Large feeding intensities that result
+states, respectively, for these nuclides from a combina-      from suggested unique first-forbidden β decay have also
+tion of β-decay feeding and assessment of systematic          been reported in neighbouring 108,110 Mo [5]. However,
+                         +      N +                           the apparent feeding intensities are also susceptible to
+trends. A prolate π 52 [422] ν 12 [411] configuration
+                                                              strong Pandemonium effects, discussed above.
+with (β,γ) = (0.32,0) was predicted for 106 Nb in the
+                                                                 Several of the new excited states observed in this work
+PES calculations of Ref. [50], however the excitation en-
+                                                              may be considered candidates for the elusive first-excited
+ergy is 597 keV. With maximal spin coupling, as per the
+                                                              J π = 0+ state. If the 106 Nb ground state has a J ≥ 3
+Gallagher-Moszkowski coupling rule [53], a favoured 3+
+                                                              assignment, as expected, the candidate J π = 0+ state
+assignment would be expected. A 3+ ground state could
+                                                              would not be fed directly from β-decay. Shape co-
+explain most of the β-decay feeding pattern observed in
+                                                              existence appears to be well established in the region
+this work; the feeding to 3± , and 4± states would then
+                                                              and, therefore, one would expect to observe a low-lying
+be accessible from allowed and first-forbidden β decays.
+                                                              J π = 0+ excited state in 106 Mo; excited J π = 0+  2 states
+    The observed feeding to 5± states would favour a          in 108,110 Mo are reported at 893.4 keV and 1042.2 keV,
+J = (4± ) assignment. Maximal spin coupling of the
+ π
+                                                              respectively, in Ref. [5]. Of the 17 new levels in 106 Mo,
+    −     N +
+π 32 [301] ν 52 [413] configuration from Ref. [50] dis-       seven are observed to decay via a single transition to the
+cussed above would result in a J π = 4− ground state;         J π = 2+ 1 state. The present data are sensitive to γ rays
+                                                                                                                          14
+
+with intensities of ≈0.2% relative to the 172-keV tran-         sity to J = 3-5 states in 106 Mo, and non-observation
+sition. While the possibility of weak ground-state feed-        of a β-decaying isomer, leads to the conclusion that the
+ing or branches to other states below this level of sensi-      ground-state spin-parity assignment for 106 Nb, and those
+tivity cannot be ruled out, determining the true nature         of excited states in this nuclide, should be reassessed.
+and location of any J π = 0+ levels will require dedicated         In future measurements with the X-Array, the addition
+experimental searches. A search for mono-energetic E0           of the MR-TOF separator to the CARIBU low-energy
+electrons from the direct decay of the J π = 0+  2 level to     beam line and development of a new low-background,
+the ground state might be productive; this would be the         low-energy experimental hall will greatly improve the
+preferred decay mode if the co-existence is strong and the      beam purity and sensitivity of decay-spectroscopy
+J π = 0+                                            π
+        2 state lies only tens of keV above the J = 21
+                                                          +
+                                                                experiments. This work highlights the pressing need
+level.                                                          for considerable theoretical effort to enable accurate
+   In the A ≈ 100 neutron-rich nuclei, despite very large       interpretation of spectroscopic data obtained for very-
+deformation, K-isomers have not been found, possibly            neutron-rich exotic niobium isotopes.
+due to the fragility of the shell-stabilised shapes. In this
+specific case, the combination of a high Q-value for 106 Nb
+β decay and soft shapes in the decay product leads to
+unusually large fragmentation, both in β-decay strength                    VI.   ACKNOWLEDGEMENTS
+and the subsequent γ-decay cascade. This, then, appears
+to be a situation where ‘Pandemonium’ must occur, and              The authors wish to acknowledge the excellent work
+so inferring the population of individual states from the       of the Physics Support group of the ATLAS Facility
+observed γ intensity balance becomes problematic. Infer-        at Argonne National Laboratory.       This material is
+ring log-f t values, and thus spin assignments and struc-       based upon work supported by the Australian Re-
+ture information, from these β-decay branches, as sug-          search Council Discovery Project 120104176 (ANU),
+gested by Ha et al [5], may be optimistic.                      the U.S. Department of Energy, Office of Science,
+   In summary, ground-state and β-decay properties of           Office of Nuclear Physics under Grants No. DE-FG02-
+the very-neutron-rich nuclide 106 Nb have been studied          94ER40848 (UML), No. DEFG02-97ER41041 (UNC),
+at the CARIBU facility at Argonne National Labora-              and No. DE-FG02-97ER41033 (TUNL), and Con-
+tory. The ground-state mass of 106 Nb was measured to           tract No. DE-AC02-06CH11357 (ANL), the National
+be −66202.0(13) keV with the Canadian Penning Trap,             Nuclear Security Administration, Office of Defense
+which is consistent with the 2016 Atomic Mass Evalua-           Nuclear Nonproliferation R&D (NA-22) and NSERC
+tion. This work ruled out the existence of a long-lived,        (Canada) under Contract No.         SAPPJ-2015-00034.
+high-spin, β-decaying isomer above ≈5 keV excitation            This research used resources of ANL’s ATLAS facil-
+in 106 Nb. Detailed β-delayed γ-ray spectroscopy of the         ity, which is a DOE Office of Science User Facility.
+progeny, 106 Mo, was performed with the X-Array and             Fig. 9 in this article has been created using the Lev-
+SATURN low-energy decay-spectroscopy station. The β-            elScheme scientific figure preparation system [M. A.
+decay half-life was found to be T1/2 = 1.097(21) s. The         Caprio, Comput. Phys. Commun. 171, 107 (2005),
+decay scheme of 106 Mo has been extended up to ≈4 MeV.          http://scidraw.nd.edu/levelscheme].
+The combination of enhanced apparent β-feeding inten-
+
+
+
+
+ [1] E. M. Burbidge, G. R. Burbidge, W. A. Fowler, and               T. Isobe, D. Kameda, I. Kojouharov, N. Kurz, T. Kubo,
+     F. Hoyle, Reviews of Modern Physics 29, 547 (1957).             S. Lalkovski, Z. Li, R. Lozeva, H. Nishibata, A. Oda-
+ [2] “Assessment of Fission Product Decay Data for Decay             hara, Z. Podolyák, P. H. Regan, O. J. Roberts, H. Saku-
+     Heat Calculations, Nuclear Science, NEA/WPEC-25, In-            rai, H. Schaffner, G. S. Simpson, H. Suzuki, H. Takeda,
+     ternational Evaluation Co-operation,” A report by the           M. Tanaka, J. Taprogge, V. Werner, and O. Wieland,
+     Working Party on International Evaluation Co-operation          Phys. Rev. C 101, 044311 (2020).
+     of the NEA Nuclear Science Committee.                       [6] G. Savard, S. Baker, C. Davids, A. F. Levand, E. F.
+ [3] M. R. Mumpower, R. Surman, G. C. McLaughlin, and                Moore, R. C. Pardo, R. Vondrasek, B. J. Zabransky, and
+     A. Aprahamian, Progress in Particle and Nuclear Physics         G. Zinkann, Nuclear Instruments and Methods in Physics
+     86, 86 (2016).                                                  Research Section B: Beam Interactions with Materials
+ [4] K. Langanke and G. Martínez-Pinedo, Rev. Mod. Phys.             and Atoms 266, 4086 (2008).
+     75, 819 (2003).                                             [7] J. Van Schelt, D. Lascar, G. Savard, J. A. Clark, P. F.
+ [5] J. Ha, T. Sumikama, F. Browne, N. Hinohara, A. M.               Bertone, S. Caldwell, A. Chaudhuri, A. F. Levand, G. Li,
+     Bruce, S. Choi, I. Nishizuka, S. Nishimura, P. Door-            G. E. Morgan, R. Orford, R. E. Segel, K. S. Sharma, and
+     nenbal, G. Lorusso, P.-A. Söderström, H. Watanabe,              M. G. Sternberg, Phys. Rev. Lett. 111, 061102 (2013).
+     R. Daido, Z. Patel, S. Rice, L. Sinclair, J. Wu, Z. Y.      [8] M. Wang, G. Audi, F. G. Kondev, W. J. Huang, S. Naimi,
+     Xu, A. Yagi, H. Baba, N. Chiga, R. Carroll, F. Didier-          and X. Xu, Chinese Physics C 41, 030003 (2017).
+     jean, Y. Fang, N. Fukuda, G. Gey, E. Ideguchi, N. Inabe,
+                                                                                                                                 15
+
+ [9] T. Y. Hirsh, N. Paul, M. Burkey, A. Aprahamian,                    nen, A. García, M. Parlog, Z. Podolyak, C. Pretel, and
+     F. Buchinger, S. Caldwell, J. A. Clark, A. F. Levand,              E. Valencia, Hyperfine Interactions 223, 185 (2014).
+     L. L. Ying, S. T. Marley, G. E. Morgan, A. Nystrom,           [23] J. Pereira, S. Hennrich, A. Aprahamian, O. Arndt, A. Be-
+     R. Orford, A. P. Galván, J. Rohrer, G. Savard, K. S.               cerril, T. Elliot, A. Estrade, D. Galaviz, R. Kessler, K.-L.
+     Sharma, and K. Siegl, Nuclear Instruments and Meth-                Kratz, G. Lorusso, P. F. Mantica, M. Matos, P. Möller,
+     ods in Physics Research Section B: Beam Interactions               F. Montes, B. Pfeiffer, H. Schatz, F. Schertz, L. Schnor-
+     with Materials and Atoms 376, 229 (2016), proceedings              renberger, E. Smith, A. Stolz, M. Quinn, W. B. Walters,
+     of the XVIIth International Conference on Electromag-              and A. Wöhr, Phys. Rev. C 79, 035806 (2009).
+     netic Isotope Separators and Related Topics (EMIS2015),       [24] S. Lalkovski, J. Timar, and Z. Elekes, Nuclear Data
+     Grand Rapids, MI, U.S.A., 11-15 May 2015.                          Sheets 161-162, 1 (2019).
+[10] N. E. Bradbury and R. A. Nielsen, Phys. Rev. 49, 388          [25] J. C. Hardy, L. C. Carraz, B. Jonson, and P. G. Hansen,
+     (1936).                                                            Physics Letters B 71, 307 (1977).
+[11] S. Eliseev, K. Blaum, M. Block, C. Droese, M. Gon-            [26] “National Nuclear Data Centre LOG-FT program,”
+     charov, E. Minaya Ramirez, D. A. Nesterenko, Y. N.                 http://www.nndc.bnl.gov/logft, accessed: 2020-07-14.
+     Novikov, and L. Schweikhard, Phys. Rev. Lett. 110,            [27] T. Kibédi, T. W. Burrows, M. B. Trzhaskovskaya, P. M.
+     082501 (2013).                                                     Davidson, and C. W. Nestor Jr., Nuclear Instruments
+[12] R. Orford, N. Vassh, J. A. Clark, G. C. McLaughlin,                and Methods in Physics Research Section A: Acceler-
+     M. R. Mumpower, G. Savard, R. Surman, A. Apra-                     ators, Spectrometers, Detectors and Associated Equip-
+     hamian, F. Buchinger, M. T. Burkey, D. A. Gorelov,                 ment 589, 202 (2008).
+     T. Y. Hirsh, J. W. Klimes, G. E. Morgan, A. Nystrom,          [28] H. Hua, C. Y. Wu, D. Cline, A. B. Hayes, R. Teng, R. M.
+     and K. S. Sharma, Phys. Rev. Lett. 120, 262702 (2018).             Clark, P. Fallon, A. Goergen, A. O. Macchiavelli, and
+[13] R. Orford, J. A. Clark, G. Savard, A. Aprahamian,                  K. Vetter, Physical Review C 69, 014317 (2004).
+     F. Buchinger, M. T. Burkey, D. A. Gorelov, J. W.              [29] E. F. Jones, P. M. Gore, S. J. Zhu, J. H. Hamilton, A. V.
+     Klimes, G. E. Morgan, A. Nystrom, W. S. Porter, D. Ray,            Ramayya, J. K. Hwang, R. Q. Xu, L. M. Yang, K. Li,
+     and K. S. Sharma, Nuclear Instruments and Methods in               Z. Jiang, Z. Zhang, S. D. Xiao, X. Q. Zhang, W. C. Ma,
+     Physics Research Section B: Beam Interactions with Ma-             J. D. Cole, M. W. Drigert, I. Y. Lee, J. O. Rasmussen,
+     terials and Atoms 463, 491 (2020).                                 Y. X. Luo, and M. A. Stoyer, Physics of Atomic Nuclei
+[14] A. J. Mitchell, P. F. Bertone, B. DiGiovine, C. J.                 69, 1198 (2006).
+     Lister, M. P. Carpenter, P. Chowdhury, J. A. Clark,           [30] X. Rui-Qing, Z. Sheng-Jiang, J. H. Hamilton, A. V. Ra-
+     N. D’Olympia, A. Y. Deo, F. G. Kondev, E. A. Mc-                   mayya, J. K. Hwang, X. Q. Zhang, L. Ke, Y. Li-Ming,
+     Cutchan, J. Rohrer, G. Savard, D. Seweryniak, and                  Z. Ling-Yan, G. Cui-Yun, Z. Zheng, J. Zhuo, X. Shu-
+     S. Zhu, Nuclear Instruments and Methods in Physics Re-             Dong, W. C. Ma, J. Kormicki, E. F. Jones, J. D. Cole,
+     search Section A: Accelerators, Spectrometers, Detectors           R. Aryaeinejad, M. W. Drigert, I. Y. Lee, J. O. Ras-
+     and Associated Equipment 763, 232 (2014).                          mussen, M. A. Stoyer, G. M. Ter-Akopian, and A. V.
+[15] A. J. Mitchell, C. J. Lister, E. A. McCutchan, M. Al-              Daniel, Chinese Physics Letters 19, 180 (2002).
+     bers, A. D. Ayangeakaa, P. F. Bertone, M. P. Carpen-          [31] A. Guessous, N. Schulz, W. R. Phillips, I. Ahmad,
+     ter, C. J. Chiara, P. Chowdhury, J. A. Clark, P. Copp,             M. Bentaleb, J. L. Durell, M. A. Jones, M. Leddy,
+     H. M. David, A. Y. Deo, B. DiGiovine, N. D’Olympia,                E. Lubkiewicz, L. R. Morss, R. Piepenbring, A. G. Smith,
+     R. Dungan, R. D. Harding, J. Harker, S. S. Hota, R. V. F.          W. Urban, and B. J. Varley, Physical Review Letters 75,
+     Janssens, F. G. Kondev, S. H. Liu, A. V. Ramayya,                  2280 (1995).
+     J. Rissanen, G. Savard, D. Seweryniak, R. Shearman,           [32] R. Rodríguez-Guzmán, P. Sarriguren, L. M. Robledo,
+     A. A. Sonzogni, S. L. Tabor, W. B. Walters, E. Wang,               and S. Perez-Martin, Physics Letters B 691, 202 (2010).
+     and S. Zhu, Physical Review C 93, 014306 (2016).              [33] R. F. Casten, Nature Physics 2, 811 (2006).
+[16] D. De Frenne and A. Negret, Nuclear Data Sheets 109,          [34] P. Campbell, H. L. Thayer, J. Billowes, P. Dendooven,
+     943 (2008).                                                        K. T. Flanagan, D. H. Forest, J. A. R. Griffith,
+[17] K. Siegl, K. Kolos, N. D. Scielzo, A. Aprahamian,                  J. Huikari, A. Jokinen, R. Moore, A. Nieminen, G. Tun-
+     G. Savard, M. T. Burkey, M. P. Carpenter, P. Chowd-                gate, S. Zemlyanoi, and J. Äystö, Phys. Rev. Lett. 89,
+     hury, J. A. Clark, P. Copp, G. J. Lane, C. J. Lister, S. T.        082501 (2002).
+     Marley, E. A. McCutchan, A. J. Mitchell, J. Rohrer,           [35] F. Buchinger, E. B. Ramsay, E. Arnold, W. Neu, R. Neu-
+     M. L. Smith, and S. Zhu, Phys. Rev. C 98, 054307                   gart, K. Wendt, R. E. Silverans, P. Lievens, L. Ver-
+     (2018).                                                            meeren, D. Berdichevsky, R. Fleming, D. W. L. Sprung,
+[18] D. Radford, “gf3 program,” https://radware.phy.                    and G. Ulm, Phys. Rev. C 41, 2883 (1990).
+     ornl.gov/main.html, accessed: 2020-07-14.                     [36] F. C. Charlwood, K. Baczynska, J. Billowes, P. Camp-
+[19] U. Hager, A. Jokinen, V. V. Elomaa, T. Eronen,                     bell, B. Cheal, T. Eronen, D. H. Forest, A. Jokinen,
+     J. Hakala, A. Kankainen, S. Rahaman, J. Rissanen, I. D.            T. Kessler, I. D. Moore, H. Penttilä, R. Powis, M. Rüf-
+     Moore, S. Rinta-Antila, A. Saastamoinen, T. Sonoda,                fer, A. Saastamoinen, G. Tungate, and J. Äystö, Physics
+     and J. Äystö, Nuclear Physics A 793, 20 (2007).                    Letters B 674, 23 (2009).
+[20] B. Singh, Evaluated Nuclear Structure Data Files (2015).      [37] B. Pritychenko, M. Birch, B. Singh, and M. Horoi,
+[21] K. Shizuma, H. Lawin, and K. Sistemich, Zeitschrift für            Atomic Data and Nuclear Data Tables 107, 1 (2016).
+     Physik A Atoms and Nuclei 311, 71 (1983).                     [38] A. Görgen and W. Korten, Journal of Physics G: Nuclear
+[22] M. B. Gómez-Hornillos, J. Rissanen, J. L. Taín, A. Al-             and Particle Physics 43, 024002 (2016).
+     gora, K. L. Kratz, G. Lhersonneau, B. Pfeiffer, J. Agra-      [39] E. Clément, M. Zielińska, A. Görgen, W. Korten, S. Péru,
+     munt, D. Cano-Ott, V. Gorlychev, R. Caballero-Folch,               J. Libert, H. Goutte, S. Hilaire, B. Bastin, C. Bauer,
+     T. Martínez, L. Achouri, F. Calvino, G. Cortés, T. Ero-            A. Blazhev, N. Bree, B. Bruyneel, P. A. Butler, J. But-
+                                                                                                                            16
+
+     terworth, P. Delahaye, A. Dijon, D. T. Doherty, A. Ek-           R. Avigo, T. Bäck, D. Bazzacco, B. Birkenbach,
+     ström, C. Fitzpatrick, C. Fransen, G. Georgiev, R. Gern-         P. Boutachkov, B. Bruyneel, A. M. Bruce, F. Cam-
+     häuser, H. Hess, J. Iwanicki, D. G. Jenkins, A. C.               era, B. Cederwall, S. Ceruti, E. Clément, M. L.
+     Larsen, J. Ljungvall, R. Lutter, P. Marley, K. Moschner,         Cortés, D. Curien, G. De Angelis, P. Désesquelles,
+     P. J. Napiorkowski, J. Pakarinen, A. Petts, P. Reiter,           M. Dewald, F. Didierjean, C. Domingo-Pardo, M. Don-
+     T. Renstrøm, M. Seidlitz, B. Siebeck, S. Siem, C. Sotty,         cel, G. Duchêne, J. Eberth, A. Gadea, J. Gerl,
+     J. Srebrny, I. Stefanescu, G. M. Tveten, J. Van de               F. Ghazi Moradi, H. Geissel, T. Goigoux, N. Goel, P. Gol-
+     Walle, M. Vermeulen, D. Voulot, N. Warr, F. Wenan-               ubev, V. González, M. Górska, A. Gottardo, E. Gregor,
+     der, A. Wiens, H. De Witte, and K. Wrzosek-Lipska,               G. Guastalla, A. Givechev, T. Habermann, M. Hackstein,
+     Physical Review Letters 116, 022701 (2016).                      L. Harkness-Brennan, G. Henning, H. Hess, T. Hüyük,
+[40] K. Heyde and J. L. Wood, Rev. Mod. Phys. 83, 1467                J. Jolie, D. S. Judson, A. Jungclaus, R. Knoebel, I. Ko-
+     (2011).                                                          jouharov, A. Korichi, W. Korten, N. Kurz, M. Labiche,
+[41] T. Togashi, Y. Tsunoda, T. Otsuka, and N. Shimizu,               N. Lalović, C. Louchart-Henning, D. Mengoni, E. Mer-
+     Physical Review Letters 117, 172502 (2016).                      chán, B. Million, A. I. Morales, D. Napoli, F. Naqvi,
+[42] C. Kremer, S. Aslanidou, S. Bassauer, M. Hilcker,                J. Nyberg, N. Pietralla, Z. Podolyák, A. Pullia, A. Proc-
+     A. Krugmann, P. von Neumann-Cosel, T. Otsuka,                    hazka, B. Quintana, G. Rainovski, M. Reese, F. Rec-
+     N. Pietralla, V. Y. Ponomarev, N. Shimizu, M. Singer,            chia, P. Reiter, D. Rudolph, M. D. Salsac, E. Sanchis,
+     G. Steinhilber, T. Togashi, Y. Tsunoda, V. Werner, and           L. G. Sarmiento, H. Schaffner, C. Scheidenberger, L. Sen-
+     M. Zweidinger, Physical Review Letters 117, 172503               gele, B. S. N. Singh, P. P. Singh, C. Stahl, O. Ste-
+     (2016).                                                          zowski, P. Thoele, J. J. Valiente Dobon, H. Weick,
+[43] W. Urban, T. Rząca-Urban, J. L. Durell, W. R. Phillips,          A. Wendt, O. Wieland, J. S. Winfield, H. J. Woller-
+     A. G. Smith, B. J. Varley, I. Ahmad, and N. Schulz, The          sheim, and M. Zielinska (for the PreSPEC and PreSPEC
+     European Physical Journal A - Hadrons and Nuclei 20,             and AGATA Collaborations), Phys. Rev. C 95, 034320
+     381 (2004).                                                      (2017).
+[44] A. G. Smith, D. Patel, G. S. Simpson, R. M. Wall, J. F.     [50] Y. X. Luo, J. O. Rasmussen, J. H. Hamilton, A. V. Ra-
+     Smith, O. J. Onakanmi, I. Ahmad, J. P. Greene, M. P.             mayya, E. Wang, Y. X. Liu, C. F. Jiao, W. Y. Liang,
+     Carpenter, T. Lauritsen, C. J. Lister, R. V. F. Janssens,        F. R. Xu, Y. Sun, S. Frauendorf, J. K. Hwang, S. H. Liu,
+     F. G. Kondev, D. Seweryniak, B. J. P. Gall, O. Dorvaux,          S. J. Zhu, N. T. Brewer, I. Y. Lee, G. M. Ter-Akopian,
+     and B. Roux, Physics Letters B 591, 55 (2004).                   Y. Oganessian, R. Donangelo, and W. C. Ma, Phys. Rev.
+[45] D. Huai-Bo, Z. Sheng-Jiang, J. H. Hamilton, A. V. Ra-            C 89, 044326 (2014).
+     mayya, J. K. Hwang, Y. X. Luo, J. O. Rasmussen,             [51] J. Kurpeta, A. Płochocki, W. Urban, A. Abramuk,
+     I. Lee, C. Xing-Lai, W. Jian-Guo, and X. Qiang, Chinese          L. Canete, T. Eronen, A. Fijałkowska, S. Geldhof,
+     Physics Letters 24, 1517 (2007).                                 K. Gotowicka, A. Jokinen, A. Kankainen, I. D. Moore,
+[46] H. Watanabe, K. Yamaguchi, A. Odahara, T. Sumikama,              D. Nesterenko, H. Penttilä, I. Pohjalainen, M. Pomorski,
+     S. Nishimura, K. Yoshinaga, Z. Li, Y. Miyashita, K. Sato,        M. Reponen, S. Rinta-Antila, A. de Roubin, T. Rząca-
+     L. Prachniak, H. Baba, J. S. Berryman, N. Blasi,                 Urban, M. Vilén, and J. Wiśniewski, Phys. Rev. C 100,
+     A. Bracco, F. Camera, J. Chiba, P. Doornenbal, S. Go,            034316 (2019).
+     T. Hashimoto, S. Hayakawa, C. Hinke, N. Hinohara,           [52] W. Urban, T. Rząca-Urban, J. Wiśniewski, J. Kurpeta,
+     E. Ideguchi, T. Isobe, Y. Ito, D. G. Jenkins, Y. Kawada,         A. Płochocki, J. P. Greene, A. G. Smith, and G. S.
+     N. Kobayashi, Y. Kondo, R. Kracken, S. Kubono,                   Simpson, Phys. Rev. C 102, 024318 (2020).
+     G. Lorusso, T. Nakano, T. Nakatsukasa, M. Kurata-           [53] C. J. Gallagher and S. A. Moszkowski, Phys. Rev. 111,
+     Nishimura, H. J. Ong, S. Ota, Z. Podolyak, H. Saku-              1282 (1958).
+     rai, H. Scheit, K. Steiger, D. Steppenbeck, K. Sugi-        [54] B. Singh, J. Rodriguez, S. Wong, and J. Tuli, Nuclear
+     moto, K. Tajiri, S. Takano, A. Takashima, T. Teranishi,          Data Sheets 84, 487 (1998).
+     Y. Wakabayashi, P. M. Walker, O. Wieland, and H. Ya-        [55] J. Skalski, S. Mizutori, and W. Nazarewicz, Nuclear
+     maguchi, Physics Letters B 704, 270 (2011).                      Physics A 617, 282 (1997).
+[47] A. G. Smith, J. L. Durell, W. R. Phillips, W. Urban,        [56] C. L. Zhang, G. H. Bhat, W. Nazarewicz, J. A. Sheikh,
+     P. Sarriguren, and I. Ahmad, Phys. Rev. C 86, 014321             and Y. Shi, Phys. Rev. C 92, 034307 (2015).
+     (2012).                                                     [57] J. Xiang, J. M. Yao, Y. Fu, Z. H. Wang, Z. P. Li, and
+[48] J. B. Snyder, W. Reviol, D. G. Sarantites, A. V. Afanas-         W. H. Long, Phys. Rev. C 93, 054324 (2016).
+     jev, R. V. F. Janssens, H. Abusara, M. P. Carpenter,        [58] H. Abusara, S. Ahmad, and S. Othman, Phys. Rev. C
+     X. Chen, C. J. Chiara, J. P. Greene, T. Lauritsen, E. A.         95, 054302 (2017).
+     McCutchan, D. Seweryniak, and S. Zhu, Physics Letters       [59] K. Nomura, R. Rodríguez-Guzmán, and L. M. Robledo,
+     B 723, 61 (2013).                                                Phys. Rev. C 94, 044314 (2016).
+[49] D. Ralet, S. Pietri, T. Rodríguez, M. Alaqeel, T. Alexan-
+     der, N. Alkhomashi, F. Ameil, T. Arici, A. Ataç,
+

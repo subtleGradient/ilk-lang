@@ -1,0 +1,774 @@
+                                                                     Convergence on the Proton Drip-Line in Thulium
+
+                                              B. Kootte,1, 2, ∗ M.P. Reiter,2, 3, 4 C. Andreoiu,5 S. Beck,3, 6 J. Bergmann,3 T. Brunner,7 T. Dickel,3, 6 K.A.
+                                                Dietrich,8, 2 J. Dilling,9, 10 E. Dunling,2 J. Flowerdew,11 L. Graham,2 G. Gwinner,1 Z. Hockenbery,7, 2
+                                                  C. Izzo,2 A. Jacobs,12, 2 A. Javaji,12, 2 R. Klawitter,8, 2 Y. Lan,12, 2 E. Leistenschneider,12, 2 E.M.
+                                               Lykiardopoulou,12, 2 I. Miskun,3 I. Mukul,2 T. Murböck,2 S.F. Paul,8, 2 W.R. Plaß,3, 6 J. Ringuette,13, 2
+                                                   C. Scheidenberger,3, 6, 14 R. Silwal,2, 15 R. Simpson,2, 12 A. Teigelhöfer,2 R.I. Thompson,11 J.L.
+                                                  Tracy, Jr.,2 M. Vansteenkiste,2 R. Weil,2, 12 M.E. Wieser,11 C. Will,3 and A.A. Kwiatkowski2, 16
+                                                                         1
+                                                                               Department of Physics and Astronomy, University of Manitoba,
+                                                                                     30A Sifton Road, Winnipeg, MB, R3T 2N2, Canada
+                                                                           2
+                                                                             TRIUMF, 4004 Wesbrook Mall, Vancouver, BC, V6T 2A3, Canada
+                                                      3
+                                                        II. Physikalisches Institut, Justus-Liebig-Universität, Heinrich-Buff-Ring 16, 35392 Gießen, Germany
+                                                             4
+                                                               School of Physics and Astronomy, University of Edinburgh, James Clerk Maxwell Building,
+                                                                                Peter Guthrie Tait Road, Edinburgh EH9 3FD, Scotland, UK
+                                                                                     5
+                                                                                       Department of Chemistry, Simon Fraser University,
+
+
+
+
+arXiv:2412.10259v5 [nucl-ex] 9 Aug 2025
+                                                                                   8888 University Drive, Burnaby, BC, V5A 1S6, Canada
+                                                      6
+                                                        GSI Helmholtzzentrum für Schwerionenforschung GmbH, Planckstraße 1, 64291 Darmstadt, Germany
+                                                          7
+                                                            Physics Department, McGill University, 3600 rue University, Montréal, QC, H3A 2T8, Canada
+                                                                      8
+                                                                        Fakultät für Physik und Astronomie, Ruprecht-Karls-Universität Heidelberg,
+                                                                                    Im Neuenheimer Feld 226, 69120 Heidelberg, Germany
+                                                                 9
+                                                                   Oak Ridge National Laboratory 1 Bethel Valley Road, Oak Ridge, TN, 37830, USA
+                                                   10
+                                                      Physics Department, Duke University, 120 Science Drive, Campus Box 90305 Durham, NC, 27708, USA
+                                                                              11
+                                                                                 Department of Physics and Astronomy, University of Calgary,
+                                                                                2500 University Drive NW, Calgary, AB, T2N 1N4, Canada
+                                                                        12
+                                                                           Department of Physics and Astronomy, University of British Columbia,
+                                                                                 6224 Agricultural Road, Vancouver, BC, V6T 1Z1, Canada
+                                                          13
+                                                             Department of Physics, Colorado School of Mines, 1500 Illinois St., Golden, CO, 80401, USA
+                                                                                 14
+                                                                                    Helmholtz Forschungsakademie Hessen für FAIR (HFHF),
+                                                                                        GSI Helmholtzzentrum für Schwerionenforschung,
+                                                                             Campus Gießen, Heinrich-Buff-Ring 16, 35392 Gießen, Germany
+                                                                         15
+                                                                            Department of Physics and Astronomy, Appalachian State University,
+                                                                               231 Garwood Hall, 525 Rivers Street, Boone, NC, 28608, USA
+                                                                              16
+                                                                                 Department of Physics and Astronomy, University of Victoria,
+                                                                                    3800 Finnerty Road, Victoria, BC, V8P 5C2, Canada
+                                                                                                   (Dated: August 12, 2025)
+                                                           Direct observation of proton emission for very small Q·-values is often unfeasible due to the long
+                                                        partial half-lives of the proton emission channel associated with tunneling through the Coulomb
+                                                        barrier. Therefore, proton emitters with very small decay energies may require the masses of both
+                                                        parent and daughter nuclei in order to establish them as proton unbound. Nuclear mass models
+                                                        have been used to predict the proton drip-line of the thulium (Tm) isotopic chain (Z = 69), but
+                                                        until now the proton separation energy has not been experimentally tested. Mass measurements
+                                                        were performed using a Multiple Reflection Time-Of-Flight Mass Spectrometer (MR-TOF-MS) at
+                                                        TRIUMF’s TITAN facility to conclusively map the limit of proton-bound Tm. The masses of
+                                                        neutron-deficient, 149 Tm and 150 Tm, combined with measurements of 149m,g Er (which were found
+                                                        to deviate from literature by ≈150 keV), provide the first experimental confirmation that 149 Tm
+                                                        is the first proton-unbound nuclide in the Tm chain. Our measurements also enable the strength
+                                                        of the N = 82 neutron shell gap to be determined at the Tm proton drip-line, providing evidence
+                                                        supporting its continued existence.
+
+
+                                                            I.   INTRODUCTION                               tion is of fundamental interest. It can be experimentally
+                                                                                                            determined through measurements of the one-proton sep-
+                                             When isotopes become sufficiently neutron-deficient it         aration energy, Sp , and a nucleus is said to lie beyond the
+                                          eventually becomes energetically possible for one or more         proton drip-line when Sp ≤ 0 (i.e. it is proton-unbound )
+                                          protons to spontaneously escape the nucleus. This transi-         [1, 2]. Studying the location of the proton drip-line pro-
+                                          tion within an isotopic chain to one or more protons being        vides a valuable benchmark for the various nuclear mod-
+                                          unbound is known as the proton drip-line, and its loca-           els that predict the properties of unstable nuclei.
+                                                                                                               Near the proton drip-line, a proton must tunnel
+                                                                                                            through the Coulomb barrier in order to be emitted (i.e.
+                                                                                                            a single-nucleon analogue to α-decay). In contrast to α
+                                          ∗ Corresponding author (brian.a.kootte@jyu.fi)
+                                                                                                            decay, however, it is simpler to calculate the proton emis-
+                                                                                                                      2
+
+sion decay rate or spectroscopic factor, since the decay      unmeasured masses of 149 Tm and 150 Tm. In cases where
+does not require the formation of a cluster of nucleons       neither observation of the decay nor direct mass mea-
+[1]. Proton emission is significantly influenced by the       surements can be used to establish the drip-line, various
+centrifugal barrier, and the proton emission half-life at a   theoretical approaches are employed to predict its loca-
+given proton number Z depends strongly on underlying          tion, but these models are known to struggle to predict
+nuclear structure, including the angular momentum car-        Sp far from stability [24].
+ried away by the emitted proton [1][3][4] and the decay          Density functional theory and phenomenological de-
+energy Qp [4].                                                scriptions of the nuclear binding energy have been uti-
+   Furthermore, the nuclear shell structure can change        lized to predict the location of the proton drip-line. For
+towards the drip-line; effects such as the weakening or       instance, the Skyrme results of [25] can be used to inter-
+disappearance of shells (quenching) at the classical magic    polate the Sp of odd-Z nuclei. However, for 149 Tm, the
+numbers and the appearance of new magic numbers have          choice of energy density functional – such as UNEDF1
+been both predicted and observed [5, 6]. Nuclear masses       [26] or SV-min [27] – leads to competing predictions re-
+and binding energies provide indispensable information        garding its position relative to the drip-line. Further-
+when studying the limits of nuclear existence and shell       more, the newer BSkG3 model [28] predicts the drip-line
+structure. They allow calculations of the particle sep-       to be even closer to stability.
+aration energies and can be used to make predictions             Bayesian model averaging can be used to assign
+regarding the underlying nuclear structure and nuclear        weights to models in an attempt to improve estimates
+properties such as half-life, angular momentum, or spec-      of the binding energies of heavy nuclei [29]. A recent
+troscopic factors in the case of proton emission.             Bayesian statistical analysis was performed to weight the
+   The mass values of nuclides across the N = 82 shell        proton drip-line predictions provided by several different
+closure, formed between the h11/2 (or nearby s1/2 or          energy density functionals, as well as FRDM2012 and
+d3/2 ) and the f7/2 orbitals, have been intensively stud-     HFB-24 [30]. This work predicted the last proton-bound
+ied on the neutron-rich side of the nuclear chart; see,       isotope of Tm to occur at N = 81 (A = 150), but this
+e.g., [7–12]. Corresponding investigations at the neutron-    has never been experimentally verified.The precise loca-
+deficient N = 82 shell closure up to the elements of          tion of the thulium proton drip-line remains a significant
+holmium (Z = 67) and erbium (Z = 68) have been per-           gap in our experimental knowledge of the heavy, proton-
+formed at ISOLTRAP (ISOLDE/CERN) using Penning                deficient nuclei. The present measurement aims to de-
+trap [13], at the ESR storage ring (GSI) using Schot-         termine the exact position of the ground state proton
+tky mass spectrometry [14], and recently for ytterbium        drip-line for Tm (Z = 69).
+(Z = 70) at TITAN [15] using the multiple reflection
+time- of-flight mass spectrometer (MR-TOF-MS) tech-
+nique [16], which is well suited for measurements of short-         II.   EXPERIMENTAL DESCRIPTION
+lived isotopes. The proton drip-line around Z = 69
+is associated with an abrupt change in the deformation
+                                                                 The isotopes under study were produced throughout
+[1, 17, 18]. Although masses of neutron-deficient thulium
+                                                              two experimental campaigns at TRIUMF’s Isotope Sep-
+isotopes have been measured by SHIPTRAP [19], mea-
+                                                              arator and Accelerator (ISAC) facility [31] using the
+surements remain elusive across the N = 82 shell closure
+                                                              ISOL (isotope separation on-line) technique. A 480 MeV
+where the one-proton drip-line is predicted to lie. Us-
+                                                              proton beam was impinged on a Ta target to produce
+ing the MR-TOF-MS at TITAN, here we report the first
+                                                              rare isotopes via spallation reactions and the produced
+high-precision mass measurements of neutron-deficient
+                                                              Tm and Er isotopes were surface ionized. The continu-
+thulium isotopes at the proton drip-line, enabling S2N
+                                                              ous beam of neutron-deficient isotopes was purified us-
+to be determined across N = 82.
+                                                              ing the ISAC high-resolution mass separator [32] (re-
+                                                              solving power ≈2500) to select beams from A = 149
+                                                              to A = 157 before preparation in the TITAN radio-
+                    A.   Background                           frequency quadrupole (RFQ) cooler-buncher trap [33] for
+                                                              precision mass measurements. The resulting bunches of
+   Ground state proton emission can occur for any nu-         ions were extracted and their kinetic energy matched for
+cleus beyond the proton drip-line, and was first observed     injection into TITAN’s MR-TOF-MS [34][35][36] to ob-
+in 1982 in 151 Lu and 147 Tm [20, 21]. Since then, at least   tain a mass spectrum. Ions were again cooled and nar-
+27 heavy ground state proton emitters have been identi-       rowly bunched in the injection trap of the MR-TOF-MS,
+fied, along with a number of isomeric states [22][23].        before they underwent isochronous (energy independent)
+   While 147 Tm has long been known to be a proton emit-      reflections between two electrostatic ion mirrors before
+ter, and prior direct mass measurements of 147 Tm and         time-of-flight detection using a MagneTOFTM ion detec-
+148
+    Tm have been able to constrain the location of the        tor manufactured by ETP Ion Detect. All ions observed
+proton drip-line to lie somewhere between A = 148 and         in the spectrum were delivered and measured in a 1+
+A = 151 [19], the precise isotope at which Tm becomes         charge state and any possible non-isobars present due to
+proton-unbound remains uncertain due to the thus far          charge exchange were removed using a mass range selec-
+                                                                                                                           3
+
+tor [37]. An example spectrum of A = 149 is given in
+Fig. 1.
+   Measurements of the nuclei furthest from stability were
+made possible by employing so-called mass selective re-
+trapping [38, 39], during which the ion bunch is captured
+a second time in the injection trap after a first stage of
+mass separation in the MR-TOF-MS. Mass selective re-
+trapping can be used to selectively reduce the intensity
+of the dominant contaminant species by more than three
+orders of magnitude [15]. This improved the signal-to-
+background ratio of the 149,150 Tm measurements and al-
+lowed the MR-TOF-MS to accept a higher overall beam
+rate while keeping the total number of ions detected per
+mass measurement cycle within an acceptable range.
+   During the initial experiment (experiment 1), isotopes
+were produced using a high-power tantalum target which
+is equipped with greater heat dissipation, whereas the
+second experiment (experiment 2) utilized a low-power
+tantalum target, for which an improved and more ho-
+mogeneous thermal profile is believed to have enhanced
+the release of Tm and Er. In both experiments the pro-         FIG. 1. Top: The A = 149 spectrum with major peaks la-
+ton beam from TRIUMF’s main driver cyclotron was im-           beled. 149 Dy is used as both shape and mass calibrant here (m
+pinged on the Ta production targets with beam currents         indicates a long-lived isomer). Bottom: A fit of the 149g+m Er
+                                                               peak using the hyperEMG functional form and calibrated to
+ranging from approximately 25 to 50 µA.
+                                                               the shape of the higher statistics 149 Dy peak. The known peak
+   The mass of 150 Tm was measured along with the Yb           shape enabled the mass of the ground state to be directly de-
+masses [15] obtained in experiment 1, which additionally       termined alongside the isomer within the mixed peak.
+provided anchor masses for α decay chains [40]. The re-
+solving power of ≈270 000 in this experiment resulted in
+a proton separation energy of 150 Tm that was very close       peaks were chosen for each set of isobars measured to
+to zero, and no definitive conclusion could be drawn as to     minimize the influence of overlapping isobars and nuclear
+whether this nucleus is proton-bound. The Tm data-set          isomers. In the present analysis, the peaks correspond-
+was greatly improved during experiment 2 by performing         ing to 149 Dy, 150 Ho, 151 Ho, 152 Dy, 153 Dy, 154 Dy, 155 Yb,
+additional measurements that extended data to 149 Tm,          156
+                                                                   Yb, and 157 Yb were selected as shape calibrants in
+and improved on the initial experimental uncertainties.        their respective isobaric mass spectra. The chosen mass
+In particular, experiment 2 benefited from improvements        calibrant at each mass number was cross-checked for con-
+that were made to the MR-TOF-MS system to achieve              sistency with the masses of several different isobars listed
+≈400 000 resolving power and lower systematic uncer-           in the 2020 Atomic Mass Evaluation (AME2020) to con-
+tainty.                                                        firm its identity, and is listed in Table I.
+
+
+                A.   Analysis Procedure                                                B.   Results
+
+   The analysis procedure followed the description in [41].      In this work, mass measurements across 17 neutron-
+At all mass units, we utilized a high abundance peak           deficient Tm and Er isotopes were obtained, with 149 Tm
+to correct for time-dependent drifts in the time of flight     and 150 Tm representing first-time measurements. Mass
+(TOF) spectrum using in-house-developed data acquisi-          excess values are defined as the sum of the ionic mass
+tion software [35]. Subsequently, masses were determined       and the electron mass (since all ions were singly-charged)
+by fitting the peaks in each spectrum using a hyper-           minus the mass number A.
+exponentially-modified Gaussian (hyperEMG) lineshape             The final mass values were obtained by adding the
+[42] and the emgfit Python library available at [43]. This     experimental and known systematic uncertainties in
+procedure involves first fitting an isolated high-statistics   quadrature and making corrections for any known or
+peak with a multi-dimensional function to precisely de-        expected unresolved isomers. These are summarized in
+termine the shape (i.e., functional form) of a single peak     Table I. Additionally, Table II contains the uncorrected
+(the shape calibrant) and then using multiple copies of        measurement data – excluding any isomer corrections –
+this shape to fit all peaks in the spectrum. Next, the         and is provided as a reference should new information
+masses of all peaks in the spectrum were calibrated            about these isomers become available in the future. Mass
+against a single species with a well-established mass (the     excess (ME) uncertainties include the uncertainty of the
+mass calibrant). Appropriate shape and mass calibrant          calibrant mass, while the ion mass ratio uncertainties
+                                                                                                                            4
+
+                                                                was obtained from the experimental mass (mexp ) and the
+                                                                previously reported excitation energy (∆E) through the
+                                                                relation mgs = mexp − ∆E/2, and additional uncertain-
+                                                                ties of 0.290(∆E) and 21 σ1 were added in quadrature with
+                                                                the experimental error, where σ1 is the uncertainty in
+                                                                the reported excitation energy. The mass excesses and
+                                                                ion mass ratio were thus corrected for all species likely
+                                                                containing an unresolved isomer (e.g., 13 keV for 153g Tm
+                                                                and 12 keV for 155g Tm).
+                                                                   The mass spectra of 149,150 Tm strongly benefited from
+FIG. 2. Fit of the overlapping peaks in the A = 153 spectrum    using mass selective retrapping to improve the Tm-to-
+with a hyperEMG functional form.                                contaminant ratio by about three to four orders of mag-
+                                                                nitude depending on their separation, as shown in Fig. 1
+                                                                of Ref. [15]. Once applied, the peaks were observable
+do not. The systematic uncertainty was dominated by             above the background and could be fit.
+nonideal switching of voltages in the ion mirror on the            As seen in Figure 3, mass values show overall agree-
+extraction side, and was measured using stable ions as          ment with the literature values from AME2020, includ-
+described in [44] and [41]. The single measurement pre-         ing those for 157 Tm and 156 Tm, which are not known
+sented here from experiment 1, 150 Tm, includes a sys-          to have long-lived isomers or isobaric species that could
+tematic uncertainty of 3 × 10−7 , while the measurements        here impact them. The two new mass values of 149,150 Tm
+obtained during experiment 2 incorporate a systematic           now close a gap in the long chain of previously measured
+uncertainty of 1.5 × 10−7 (except A=153). This reduc-           neutron-deficient isotopes of Tm [19, 55, 56], with mass
+tion was the result of improvements made to the tuning          data now spanning from the proton emitter 147 Tm at
+of the MR-TOF-MS and the stability of the high-voltage          N = 78 to stable 169 Tm at N = 100. Alongside the
+electrodes.                                                     measured Tm isotopes, 149−154 Er were also identified in
+   The crowded A = 153 spectrum shown in Fig. 2                 the mass spectra. The masses of 150−154 Er all lie within
+was the most challenging from which to obtain a high-           1.5σ of the presently accepted values in the AME2020,
+statistics shape calibrant in the analysis.         An iso-     and any known isomers are > 2.5 MeV above the ground
+baric species lies in each of the two tails of the 153 Dy       state and thus do not impact the measurements. Af-
+shape/mass calibrant, and the functional form needed to         ter correcting for the isomer, our measurement of 157 Lu
+be manually selected in order to ignore excessive influ-        yields a mass 56±29 keV heavier than the AME value.
+                                                                   149g
+ence on the fitting algorithm from the isobar in the lower              Er and 149m Er (bottom Fig. 1) were fit using two
+mass tail. Furthermore, the mass 153 spectrum had a             hyperEMG functions calibrated to the shape of the 149 Dy
+total rate of ≈3.8 ions per trapping cycle, with ≈2.7 per       peak. The known 11/2− isomeric state was delivered to
+cycle in the 153 Dy calibrant peak. Therefore, an addi-         TITAN at greater intensity and the ground state peak
+tional systematic uncertainty of 8 × 10−8 per ion per cy-       shows up as an excess in the left shoulder. Our 149g Er
+cle (3 × 10−7 total) was required to account for ion-ion        and 149m Er masses were found to be heavier by 2.9σ and
+interactions (based on off-line tests).                         3.9σ respectively when compared to the literature value
+   According to ENSDF, 153 Tm has a long-lived iso-             obtained via a measurement of 149m Er at the GSI ESR
+mer at 43.2±0.2 keV [45] and 155 Tm one at 41±6 keV             [14]. This results in a shift of the Sp of 150 Tm (see below).
+[46].151 Tm, 152 Tm, and 154 Tm respectively contain iso-
+mers with half-lives 6.6 ± 2.0, a 5.2 ± 0.6, and 3.3 ± 0.07 s
+[47–49], for which the excitation energies were taken from                         III.   DISCUSSION
+NUBASE 2020 [50] to be 93±6, -100±250, and 70± 50
+keV. NUBASE 2020 also lists extrapolated excitation en-           As detailed below, our measurements of the Tm and Er
+ergies for the unmeasured isotopes 149 Tm (100±50 keV)          mass chains establish 149 Tm as the first proton-unbound
+[51] and 150 Tm (140±140 keV) [52] determined from              Tm isotope. Furthermore, they support recent evidence
+trends in neighbouring nuclei; the higher 671 keV, 5.2          for the persistence of the shell closure at Z = 70 [15]
+ms isomer of 150 Tm is not expected to be observable in         with a corresponding measurement of the trend in ∆2N
+this experiment due to its short half-life, and no indica-      at Z = 69.
+tion of it was observed. 157 Lu also contains an unknown
+contribution from a 20.9±2.0 keV isomer (4.8 s) [53].
+   Since these isomeric contributions may shift the deter-          Last Proton-Bound Isotope Determined from
+                                                                               149m,149g
+mined mass to appear heavier than for a peak containing                                  Er and 150g Tm
+only the ground state, the standard procedure outlined in
+Appendix B of AME2020 [54] was used to determine an               The Er isotopic chain was measured alongside Tm dur-
+appropriate correction to the mass and the correspond-          ing experiment 2 from 154 Er to 149 Er. During this sec-
+ing increase in uncertainty. The ground state mass (mgs )       ond measurement, a discrepancy in the mass of 149g Er
+                                                                                                                               5
+
+
+TABLE I. List of isotopes, their respective calibrants (AME2020 values), measured ion mass ratios, and the mass excesses
+when referenced to the AME2020 values of the calibrant (uncertainty added in quadrature). The 150 Tm mass from experiment
+1 [15] is included at the bottom. The # indicates an extrapolated mass in the AME2020. Nuclides with a * have a long-lived
+isomer for which the excitation energy is reported in NUBASE and relies on α decay data, and nuclides with a ** rely on
+extrapolations. Nuclides with a † contained an unresolved admixture of the ground state and an isomer in the peak for which
+the known excitation energy is listed in both ENSDF and NUBASE. The mass excess and the ion mass ratio of any peaks
+likely to contain an unresolved isomeric contribution were corrected by 0.5 × the listed excitation energy (listed in bold) and a
+corresponding additional uncertainty was incorporated (see Sec. III). The 155 Tm peak has an unresolved 41(6) keV isomer [46],
+153
+    Tm has a 43.2±0.2 keV isomer [45], and 157 Lu has a 20.9±2.0 keV isomer [53]. As described in the text, these values were
+corrected using the procedure outlined in the 2020 Atomic Mass Evaluation (AME2020) [54] to obtain a mass for the ground
+state and its uncertainty. The difference between the TITAN measurement and the AME2020 value is given with the AME
+and the measurement uncertainty added in quadrature.
+      Species            Calibrant      Ion Mass Ratio      MEMeasured (keV)       MEAME2020 (keV)        TITAN – AME (keV)
+     157g
+            Lu †          157
+                              Yb       1.00004813(16)             -46384 (26)          -46440 (12)               56(29)
+       157                157
+             Tm               Yb        0.99996379(18)             -58714 (28)         -58709 (28)                -4(40)
+         156              156
+             Tm               Yb        0.99997554(15)             -56818 (24)         -56834 (14)               17(28)
+      155g
+            Tm †          155
+                              Er       1.00003875(17)             -56617 (26)          -56626 (10)                9(28)
+         155              155
+             Yb               Er        1.00008157(15)             -50437 (23)         -50503 (17)                66(28)
+       154g               154
+            Tm *              Dy       1.00011154(29)             -54401 (42)          -54427 (14)               26(44)
+          154             154
+              Er              Dy        1.00005458(16)             -62569 (24)          -62605 (5)               36(24)
+      153g
+            Tm †          153
+                              Dy       1.00010661(37)             -53957 (54)          -53973 (12)               16(55)
+          153             153
+              Er              Dy        1.00006064(34)             -60505 (48)          -60467 (9)               -39(49)
+       152g               152
+            Tm *              Dy       1.00013131(94)            -51535 (133)          -51720 (50)              186(142)
+          152             152
+              Er              Dy        1.00006789(18)             -60510 (26)          -60500 (9)               -10(27)
+       151g               151
+            Tm *              Dy       1.00012788(26)             -50774 (36)          -50772 (19)                -3(41)
+          151             151
+              Er              Dy        1.00007472(15)             -58248 (22)         -58266 (16)                19(27)
+      150g                150
+           Tm **              Dy       1.00016335(62)             -46497 (87)        -46490 (200#)                 ##
+          150             150
+              Er              Dy        1.00008237(16)             -57807 (23)         -57831 (17)                24(29)
+      149g                149
+           Tm **              Dy       1.00017215(36)             -43812 (51)        -43940 (200#)                 ##
+         149g             149
+              Er              Dy        1.00010171(33)             -53584 (47)         -53742 (28)               158(55)
+        149m              149
+               Er             Dy        1.00010695(16)             -52857 (25)         -53000 (28)               143(37)
+150g                      150
+     Tm (Expt. 1)**           Dy       1.00016357(73)            -46467 (103)        -46490 (200#)                 ##
+
+
+                                                                    150
+                                                                        Tm mass and the AME2020 mass of 149g Er results in
+                                                                    a Sp that is well within 1σ of zero, but using both up-
+                                                                    dated masses yields a positive proton separation energy
+                                                                    consistent with proton-bound 150 Tm (2σ).
+                                                                       As with 151 Yb, for which the ISAC target was seen
+                                                                    to preferentially deliver the spin 11/2 isomer over the
+                                                                    ground state, 149 Er, having two fewer protons, similarly
+                                                                    appeared to favour the excited state. We therefore fit the
+                                                                    two-component 149 Er peak using two hyperEMG func-
+                                                                    tions having the same parameters as the 149 Dy peak;
+                                                                    this yields mass values for both the dominant isomeric
+                                                                    state (t1/2 = 8.9±0.2 s), as well as the ground state
+                                                                    (t1/2 = 4±2 s) which shows up as an excess within the
+                                                                    low-mass tail of the isomer peak.
+FIG. 3. Comparison of the measured Tm isotopes with the                The ground state mass of 149 Er can be determined by
+error bounds on the ground state given in the 2020 Atomic
+                                                                    two different methods using our data. One approach is
+Mass Evaluation. The masses and error bars of measurements
+marked with a purple “×” or a blue triangle were corrected for      to extract it from the measured isomer mass and the
+unresolved long-lived isomers listed in ENSDF and NUBASE            known excitation energy as was previously done in an
+respectively.                                                       experiment using Schottky mass spectrometry [14], which
+                                                                    reported an uncertainty of ±28 keV. The other method
+                                                                    is to obtain the mass directly from the fit of the ground
+                                                                    state within the tail of the isomer using the known peak
+relative to the literature value was found that signifi-            shape.
+cantly affects the one-proton separation energy (Sp ) of               The first approach obtains the mass of 149g Er using
+the 150 Tm ground state. Together, the newly measured               the known isomeric excitation energy, which was ini-
+                                                                                                                           6
+
+tially measured via a two γ-ray internal transition to the
+ground state proceeding through a 630.5 keV (M 4) →
+111.0 keV (M 1) cascade [57] This was later confirmed
+in subsequent experiments which yielded 630.3 keV →
+111.3 keV [51] and 630.5±2.6 keV → 111.3±1.1 keV by
+[58]. The 149m Er isomer is established to lie 741.8±0.2
+keV above the ground state according to the NUBASE
+2020 evaluation [50].
+   This excitation energy is consistent with our recent re-
+sult in which the newly measured masses of 151g+m Yb
+were used to support a theoretical explanation for the
+remarkably consistent first excitation energy (approxi-
+mately 750 keV) in the isotonic chain containing 149 Er
+[15]. This has been attributed to a clustering of single-
+proton energy levels for the mildly deformed nuclei at
+N = 81 [15] resulting from the single hole in the h11/2
+neutron orbital common to 149 Er and many of its isotones
+[57]. This provides increased confidence in the reliabil-
+ity of the established excitation energy of the long-lived    FIG. 4. The one-proton separation energy (Sp ) of Tm iso-
+741.69±0.23 keV isomer 149m Er (9.6±0.6 s). Using this        topes calculated from the present measurements of masses in
+value with our current mass measurement of 149m Er to in-     the Tm (Z = 69) and Er (Z = 68) isotopic chains is shown
+directly determine the ground state mass yields a 149g Er     in red and connected by solid lines (the 150 Tm data point
+mass excess of -53599±25 keV, a 143 keV increase from         from experiment 1 is offset horizontally for clarity). This in-
+AME2020.                                                      cludes our new mass of 149 Er at N = 81, but masses from the
+   However, the present dataset also enables a more di-       2020 AME [59] were used for 1 H, 148 Er (N = 80), and 155 Er
+rect measurement of the ground state mass by utiliz-          (N = 87) in calculating Sp for Tm. Theory calculations of Sp
+                                                              are shown for comparison. Corrections were made for mea-
+ing the lower abundance, overlapping TOF peak of the
+                                                              surements possibly containing unresolved, long-lived, isomeric
+ground state of 149 Er and employing a hyperEMG fitting       states (including the extrapolated isomers in 149,150 Tm) but
+procedure. Directly fitting the lower abundance 149g Er       do not impact the conclusion that 150 Tm is the last proton-
+(as in Fig. 1) with the hyperEMG function calibrated          bound Tm isotope.
+to the shape of the 149 Dy peak yields a mass excess of
+-53584±47 keV, an increase in mass of 158±55 keV from
+the AME2020 value. The excitation energy of 149m Er can       value of 149 Tm has been determined and can now be
+then be determined from the difference between our mea-       used as an input for decay rate calculations.
+surements of ground state and isomer to be 726±53 keV.
+   While the newly determined mass of 149g Er and the iso-
+                                                                       149
+mer 149m Er deviate from the mass value in the AME2020,                      Tm: The First p-Unbound Isotope
+they are consistent with observable trends in the bind-
+ing energy of nuclides in this region. The cause of our          The proton emission energy can be determined from
+discrepancy in our measurement of this single mass is         Q = −Sp = M (Z, N ) − M (Z − 1, N ) − M (1 H). Our
+unknown, but may warrant a third measurement of the           direct measurements of 149g Er and 150g Tm show 150g Tm
+149g,m
+       Er isotope for confirmation.                           to be proton-bound, having a Q-value of -202±99 keV.
+   These new masses of the 149 Er isomer and ground state     Meanwhile, our measurement of 149g Tm establishes it as
+lead us to adopt a revised one-proton separation energy       the first proton-unbound isotope in the thulium chain.
+of the ground state, which directly impacts the location      For it we obtain a proton emission Q-value of +378±52
+of the proton drip-line in Tm, since the proton separa-       keV when calculated using the measured mass of 149g Tm
+tion energy of a nucleus depends on both the mass of          and the masses of 148 Er and 1 H from the AME2020. This
+the candidate proton emitter as well as on the mass of        decay energy is on the high side of the AME extrapola-
+the daughter nucleus of the decay. Both the 149,150 Tm        tion of 250±201 keV and can be used in estimations of the
+masses as well as the revised 149 Er value were thus needed   proton emission half-life for a given angular momentum
+for an unambiguous identification of the Tm drip-line,        transfer (e.g. [3, 4]). The small Q-value of the 149g Tm
+since the new Tm masses alone did not exclude the pos-        decay allows for it to proceed to only one possible final
+sibility that 150 Tm could also be proton-unbound when        state, the 0+ ground state of 148 Er, so it is expected that
+using the 149 Er value from the AME2020. These mea-           Jπ = 11/2− . Both of the above decay Q-values and their
+surements confirm that 150 Tm is indeed proton-bound,         uncertainties take into account the expected unresolved
+agreeing qualitatively with the Bayesian model averaging      isomers listed in NUBASE inferred from trends in neigh-
+predictions of [30] that 149 Tm is the first proton-unbound   bouring nuclei.
+thulium isotope. Furthermore, the proton emission Q-             Aside from BSkG3 [28], the models in Fig. 4 system-
+                                                                                                                           7
+
+atically over predict Sp . Thus the present measurements
+demonstrate that 149 Tm is the first proton-unbound nu-
+cleus, rather than 148 Tm or 150 Tm.
+
+
+   Evolution of the N = 82 Neutron Shell Closure
+
+   In addition to determining the location of the drip-line,
+the new masses of 149/150 Tm allow for a comparison to
+predictions of the empirical shell gap of the N = 82 shell
+closure defined by ∆2N = M E(N, Z + 2) + M E(N, Z −
+2) − 2M E(N, Z) (see Fig. 5). The models shown include
+UNEDF0 [60], UNEDF1 [26], HFB21 [61], Duflo-Zuker
+[62], FRDM [63], SkP [64], SV-min [27], and ETFSI-Q
+[65]. In this region most models over predict the shell
+gap of the N = 82 isotone chain by 0.5–3 MeV with the
+exceptions of Duflo-Zuker under predicting by nearly 1
+MeV and HFB21 which lies within 500 keV of the isotones
+from Z = 67 to 70.
+   The present work measures the ∆2N of Tm at the
+N = 82 shell closure and shows that it is, in fact, the
+first isotone for which ∆2N depends on the binding en-
+ergy of a proton-unbound nucleus (149 Tm). These mea-
+surements indicate the persistence of the N = 82 shell
+closure, which is consistent with the recent correspond-
+ing measurement of Yb [15]. Furthermore, the empirical
+shell gap at Z = 69 continues the trend seen in the more
+stable N = 82 nuclei such as Z = 63 and 67 of having a
+local maximum in ∆2N at the odd-Z nuclei.
+
+
+       IV.   CONCLUSION AND OUTLOOK
+
+   The masses of neutron deficient Tm and Er isotopes
+obtained in this work identify the precise location of the
+proton drip-line in the Tm isotopic chain. The transi-         FIG. 5. Comparison of models and experimental data for the
+tion from positive to negative proton separation energy        empirical shell gap (∆2N ) split into two figures for clarity.
+is observed between 149g Tm and 150g Tm. Our updated           The mass data from [66] and [15] was added for Z = 49 and
+mass of 149 Er directly impacts the proton-bound nature        Z = 70 respectively. A selection of density functional theory
+of 150 Tm since it would be the daughter nucleus of the        and “liquid drop” models are shown.
+proton emission if this decay mode were possible. The
+masses of two previously unmeasured Tm isotopes were
+measured in this experiment. Additonally, an update to
+the previously measured mass of 149m Er and a first di-        drip-line prediction obtained from a recent Bayesian anal-
+rect measurement of the ground state 149g Er determined        ysis of various theoretical models [30].
+them to be ≈150 keV heavier than the current literature          Our update to the literature masses also highlights
+values, thereby establishing 150g Tm as proton-bound.          the importance of measuring and reporting not only the
+   The well-understood composition of the mass spectra         masses of previously unmeasured isotopes but also confir-
+provides confidence in our identification of isotopes using    mations of literature mass values which provide input for
+the MR-TOF-MS. The mass of 149g Er was determined di-          various models and predictions. Heavier exotic species
+rectly by performing hyperEMG fits on the time-of-flight       pose challenges that arise from the abundance of isomers
+spectrum obtained with TITAN’s MR-TOF-MS and indi-             and isobaric molecules that must be identified and, there-
+rectly through the 149m Er isomer. Together, our masses        fore, must be treated with caution. The mass values pre-
+of 149g Tm, 150g Tm, and 149g Er establish that 149g Tm,       sented here provide a new benchmark for the models used
+having 20 fewer neutrons than the only stable isotope          to predict the binding energies of unmeasured nuclei in
+of Tm (169 Tm, N = 100), is the first proton-unbound           the neutron-deficient region near N = 82 and establish
+ground state in this isotopic chain. This agrees with the      the Z = 69 proton drip-line.
+                                                                                                                              8
+
+            V.    ACKNOWLEDGEMENTS                                search Foundation (DFG), Grant No. 422761894; by
+                                                                  the German Federal Ministry for Education and Re-
+                                                                  search (BMBF), Grants No. 05P16RGFN1 and No.
+  TITAN is funded by the Natural Sciences and En-                 05P19RGFN1; by the Hessian Ministry for Science and
+gineering Research Council (NSERC) of Canada and                  Art through the LOEWE Center HIC for FAIR; and by
+through TRIUMF by the National Research Council                   the JLU and GSI Helmholtzzentrum für Schwerionen-
+(NRC) of Canada.                                                  forschung under the JLU-GSI strategic Helmholtz part-
+  This work was further supported by the German Re-               nership agreement.
+
+
+
+
+ [1] P. J. Woods, C. N. Davids, Nuclei Beyond The Proton               Stored Neutron-rich 129,130,131 Cd Isotopes with FRS-
+     Drip-Line, Annual Review of Nuclear and Particle Sci-             ESR, Physics Letters B 754 (2016) 288–293.
+     ence 47 (1) (1997) 541–590.                                  [11] C. Babcock, R. Klawitter, E. Leistenschneider, D. Las-
+ [2] M. Pfützner, M. Karny, L. V. Grigorenko, K. Riisager,            car, B. R. Barquest, A. Finlay, M. Foster, A. T. Gallant,
+     Radioactive decays at limits of nuclear stability, Rev.           P. Hunt, B. Kootte, Y. Lan, S. F. Paul, M. L. Phan, M. P.
+     Mod. Phys. 84 (2) (2012) 567–619.                                 Reiter, B. Schultz, D. Short, C. Andreoiu, M. Brodeur,
+ [3] D. S. Delion, R. J. Liotta, R. Wyss, Systematics of               I. Dillmann, G. Gwinner, A. A. Kwiatkowski, K. G.
+     Proton Emission, Phys. Rev. Lett. 96 (2006) 072501.               Leach, J. Dilling, Mass Measurements of Neutron-Rich
+     doi:10.1103/PhysRevLett.96.072501.                                Indium Isotopes Toward the N = 82 Shell Closure, Phys.
+     URL               https://link.aps.org/doi/10.1103/               Rev. C 97 (2018) 024312. doi:10.1103/PhysRevC.97.
+     PhysRevLett.96.072501                                             024312.
+ [4] Z.-X. Zhang, J.-M. Dong, A Formula for Half-life of               URL https://link.aps.org/doi/10.1103/PhysRevC.
+     Proton Radioactivity, Chin. Phys. C 42 (1) (2018)                 97.024312
+     014104. doi:10.1088/1674-1137/42/1/014104.                   [12] V. Manea, J. Karthein, D. Atanasov, M. Bender,
+     URL        https://doi.org/10.1088/1674-1137/42/1/                K. Blaum, T. E. Cocolios, S. Eliseev, A. Herlert,
+     014104                                                            J. D. Holt, W. J. Huang, Y. A. Litvinov, D. Lunney,
+ [5] O. Sorlin, M.-G. Porquet, Nuclear magic numbers:                  J. Menéndez, M. Mougeot, D. Neidherr, L. Schweikhard,
+     New features far from stability, Progress in Par-                 A. Schwenk, J. Simonis, A. Welker, F. Wienholtz,
+     ticle and Nuclear Physics 61 (2) (2008) 602–673.                  K. Zuber, First glimpse of the n = 82 shell closure below
+     doi:https://doi.org/10.1016/j.ppnp.2008.05.001.                   z = 50 from masses of neutron-rich cadmium isotopes
+     URL          https://www.sciencedirect.com/science/               and isomers, Phys. Rev. Lett. 124 (2020) 092502.
+     article/pii/S0146641008000380                                     doi:10.1103/PhysRevLett.124.092502.
+ [6] R. Kanungo, A new view of nuclear shells, Physica                 URL                https://link.aps.org/doi/10.1103/
+     Scripta 2013 (T152) (2013) 014002.           doi:10.1088/         PhysRevLett.124.092502
+     0031-8949/2013/T152/014002.                                  [13] D. Beck, F. Ames, G. Audi, G. Bollen, F. Herfurth,
+     URL https://dx.doi.org/10.1088/0031-8949/2013/                    H. J. Kluge, A. Kohl, M. König, D. Lunney, I. Mar-
+     T152/014002                                                       tel, et al., Accurate Masses of Unstable Rare-earth Iso-
+ [7] M. Dworschak, G. Audi, K. Blaum, P. Delahaye,                     topes by ISOLTRAP, The European Physical Journal A
+     S. George, U. Hager, F. Herfurth, A. Herlert, A. Keller-          8 (2000) 307–329.
+     bauer, H.-J. Kluge, et al., Restoration of the N= 82 Shell   [14] Y. A. Litvinov, H. Geissel, T. Radon, F. Attallah,
+     Gap from Direct Mass Measurements of Sn 132, 134,                 G. Audi, K. Beckert, F. Bosch, M. Falch, B. Franzke,
+     Physical review letters 100 (7) (2008) 072501.                    M. Hausmann, et al., Mass Measurement of Cooled
+ [8] M. Breitenfeldt, C. Borgmann, G. Audi, S. Baruah,                 Neutron-Deficient Bismuth Projectile Fragments with
+     D. Beck, K. Blaum, C. Böhm, R. B. Cakirli, R. Casten,            Time-Resolved Schottky Mass Spectrometry at the FRS-
+     P. Delahaye, et al., Approaching the n= 82 shell closure          ESR Facility, Nuclear Physics A 756 (1-2) (2005) 3–38.
+     with mass measurements of ag and cd isotopes, Physical       [15] S. Beck, B. Kootte, I. Dedes, T. Dickel, A. A.
+     Review C—Nuclear Physics 81 (3) (2010) 034313.                    Kwiatkowski, E. M. Lykiardopoulou, W. R. Plaß,
+ [9] D. Atanasov, P. Ascher, K. Blaum, R. B. Cakirli, T. E.            M. P. Reiter, C. Andreoiu, J. Bergmann, T. Brunner,
+     Cocolios, S. George, S. Goriely, F. Herfurth, H.-T. Janka,        D. Curien, J. Dilling, J. Dudek, E. Dunling, J. Flow-
+     O. Just, M. Kowalska, S. Kreim, D. Kisler, Y. A. Litvi-           erdew, A. Gaamouci, L. Graham, G. Gwinner, A. Jacobs,
+     nov, D. Lunney, V. Manea, D. Neidherr, M. Rosenbusch,             R. Klawitter, Y. Lan, E. Leistenschneider, N. Minkov,
+     L. Schweikhard, A. Welker, F. Wienholtz, R. N. Wolf,              V. Monier, I. Mukul, S. F. Paul, C. Scheidenberger, R. I.
+     K. Zuber, Precision mass measurements of 129−−131 Cd              Thompson, J. L. Tracy, M. Vansteenkiste, H.-L. Wang,
+     and their impact on stellar nucleosynthesis via the rapid         M. E. Wieser, C. Will, J. Yang, Mass Measurements of
+     neutron capture process, Phys. Rev. Lett. 115 (2015)              Neutron-Deficient Yb Isotopes and Nuclear Structure at
+     232501. doi:10.1103/PhysRevLett.115.232501.                       the Extreme Proton-Rich Side of the N=82 Shell, Phys-
+     URL               https://link.aps.org/doi/10.1103/               ical review letters 127 (11) (2021) 112501–112501.
+     PhysRevLett.115.232501                                       [16] H. Wollnik, M. Przewloka, Time-of-flight mass spec-
+[10] R. Knöbel, M. Diwisch, F. Bosch, D. Boutin, L. Chen,             trometers with multiply reflected ion trajectories,
+     C. Dimopoulou, A. Dolinskii, B. Franczak, B. Franzke,             International Journal of Mass Spectrometry and
+     H. Geissel, et al., First Direct Mass Measurements of             Ion Processes 96 (3) (1990) 267–274.          doi:https:
+                                                                                                                                 9
+
+
+TABLE II. Data from Table I without correction for unresolved isomers. Nuclides with a * are known or expected to have
+a long-lived isomer that could not be resolved in this experiment. No correction is made here and no additional uncertainty
+added to account for the admixture.
+     Species                Calibrant           Ion Mass Ratio           MEMeasured (keV)             MEAME2020 (keV)
+   157g+m                     157
+             Lu                   Yb            1.00004820(16)              -46373 (25)                   -46440 (12)
+     157                      157
+          Tm                      Yb            0.99996379(18)              -58714 (28)                   -58709 (28)
+      156                     156
+          Tm                      Yb            0.99997554(15)              -56818 (24)                   -56834 (14)
+  155g+m                      155
+           Tm *                   Er            1.00003889(15)              -56596 (23)                   -56626 (10)
+       155                    155
+           Yb                     Er            1.00008157(15)              -50437 (23)                   -50503 (17)
+  154g+m                      154
+           Tm *                   Dy            1.00011179(18)              -54366 (26)                   -54427 (14)
+       154                    154
+           Er                     Dy            1.00005458(16)              -62569 (24)                    -62605 (5)
+  153g+m                      153
+           Tm *                   Dy            1.00010676(36)              -53935 (52)                   -53973 (12)
+       153                    153
+           Er                     Dy            1.00006064(34)              -60505 (48)                    -60467 (9)
+  152g+m                      152
+           Tm *                   Dy            1.00013096(23)              -51585 (33)                   -51720 (50)
+       152                    152
+           Er                     Dy            1.00006789(18)              -60510 (26)                    -60500 (9)
+  151g+m                      151
+           Tm *                   Dy            1.00012821(17)              -50728 (24)                   -50772 (19)
+       151                    151
+           Er                     Dy            1.00007472(15)              -58248 (22)                   -58266 (16)
+     150                      150
+         Tm *                     Dy            1.00016386(23)              -46427 (33)                 -46490 (200#)
+       150                    150
+           Er                     Dy            1.00008237(16)              -57807 (23)                   -57831 (17)
+     149                      149
+         Tm *                     Dy            1.00017251(24)              -43762 (34)                 -43940 (200#)
+      149g                    149
+           Er                     Dy            1.00010171(33)              -53584 (47)                   -53742 (28)
+      149m                    149
+            Er                    Dy            1.00010695(17)              -52857 (25)                   -53000 (28)
+150                           150
+    Tm (Exp 1) *                  Dy            1.00016407(45)              -46397 (63)                 -46490 (200#)
+
+
+
+     //doi.org/10.1016/0168-1176(90)85127-N.                            in Particle and Nuclear Physics 60 (2) (2008) 403–483.
+     URL          https://www.sciencedirect.com/science/                doi:https://doi.org/10.1016/j.ppnp.2007.12.001.
+     article/pii/016811769085127N                                       URL         https://www.sciencedirect.com/science/
+[17] D. Delion, A. Dumitrescu, Universal Proton Emission                article/pii/S0146641007000956
+     Systematics, Physical Review C 103 (5) (2021) 054325.         [23] Evaluated Nuclear Structure Data Files of Brookhaven
+[18] L. Geng, H. Toki, J. Meng, Proton-rich nuclei at and               National Laboratory (2021).
+     beyond the proton drip line in the relativistic mean field         URL http://www.nndc.bnl.gov/ensdf/
+     theory, Progress of theoretical physics 112 (4) (2004) 603–   [24] W. Zhang, B. Cederwall, Ö. Aktas, X. Liu, A. Erto-
+     617.                                                               prak, A. Nyberg, K. Auranen, B. Alayed, H. Badran,
+[19] C. Rauth, D. Ackermann, K. Blaum, M. Block,                        H. Boston, et al., Observation of the proton emitter
+                                                                        116
+     A. Chaudhuri, Z. Di, S. Eliseev, R. Ferrer, D. Habs,               57 La59 , Communications Physics 5 (2022).
+     F. Herfurth, F. P. Heßberger, S. Hofmann, H.-J. Kluge,        [25] J. Erler, N. Birge, M. Kortelainen, W. Nazarewicz,
+     G. Maero, A. Martı́n, G. Marx, M. Mukherjee, J. B. Neu-            E. Olsen, A. M. Perhac, M. Stoitsov, The Limits of the
+     mayr, W. R. Plaß, S. Rahaman, D. Rodrı́guez, C. Schei-             Nuclear Landscape, Nature (London) 486 (7404) (2012)
+     denberger, L. Schweikhard, P. G. Thirolf, G. Vorobjev,             509–512.
+     C. Weber, First Penning Trap Mass Measurements                [26] M. Kortelainen, J. McDonnell, W. Nazarewicz, P.-G.
+     beyond the Proton Drip Line, Phys. Rev. Lett. 100                  Reinhard, J. Sarich, N. Schunck, M. V. Stoitsov, S. M.
+     (2008) 012501. doi:10.1103/PhysRevLett.100.012501.                 Wild, Nuclear Energy Density Optimization: Large De-
+     URL                 https://link.aps.org/doi/10.1103/              formations, Phys. Rev. C 85 (2012) 024304. doi:10.
+     PhysRevLett.100.012501                                             1103/PhysRevC.85.024304.
+[20] S. Hofmann, W. Reisdorf, G. Münzenberg, F. Heßberger,             URL https://link.aps.org/doi/10.1103/PhysRevC.
+     J. Schneider, P. Armbruster, Proton radioactivity of               85.024304
+     151
+         Lu, Zeitschrift für Physik A Atoms and Nuclei 305 (2)    [27] P. Klüpfel, P.-G. Reinhard, T. J. Bürvenich, J. A.
+     (1982) 111–123.                                                    Maruhn, Variations on a theme by Skyrme: A systematic
+[21] O. Klepper, T. Batsch, S. Hofmann, R. Kirchner,                    study of adjustments of model parameters, Phys. Rev. C
+     W. Kurcewicz, W. Reisdorf, E. Roeckl, D. Schardt,                  79 (2009) 034310. doi:10.1103/PhysRevC.79.034310.
+     G. Nyman, Direct and beta-delayed proton decay of very             URL https://link.aps.org/doi/10.1103/PhysRevC.
+     neutron-deficient rare-earth isotopes produced in the re-          79.034310
+     action 58 Ni + 92 Mo, Zeitschrift für Physik A Atoms and     [28] G. Grams, W. Ryssens, G. Scamps, S. Goriely,
+     Nuclei 305 (2) (1982) 125–130.                                     N. Chamel, Skyrme-hartree-fock-bogoliubov mass mod-
+[22] B. Blank, M. Borge, Nuclear structure at the proton                els on a 3d mesh: Iii. from atomic nuclei to neutron stars,
+     drip line: Advances with nuclear decay studies, Progress           The European Physical Journal A 59 (11) (2023) 270.
+                                                                                                                              10
+
+[29] V. Kejzlar, L. Neufcourt, W. Nazarewicz, P.-G. Rein-             URL          https://www.sciencedirect.com/science/
+     hard, Statistical aspects of nuclear mass models, Journal        article/pii/S0168900221008081
+     of Physics G: Nuclear and Particle Physics 47 (9) (2020)    [37] T. Dickel, W. Plaß, A. Becker, U. Czok, H. Geissel,
+     094001. doi:10.1088/1361-6471/ab907c.                            E. Haettner, C. Jesch, W. Kinsel, M. Petrick, C. Schei-
+     URL https://dx.doi.org/10.1088/1361-6471/ab907c                  denberger, A. Simon, M. Yavor, A high-performance
+[30] L. Neufcourt, Y. Cao, S. Giuliani, W. Nazarewicz,                multiple-reflection time-of-flight mass spectrometer
+     E. Olsen, O. B. Tarasov, Beyond the Proton Drip Line:            and isobar separator for the research with exotic
+     Bayesian Analysis of Proton-Emitting Nuclei, Phys. Rev.          nuclei, Nuclear Instruments and Methods in Physics
+     C 101 (2020) 014319.         doi:10.1103/PhysRevC.101.           Research Section A: Accelerators, Spectrometers, De-
+     014319.                                                          tectors and Associated Equipment 777 (2015) 172–188.
+     URL https://link.aps.org/doi/10.1103/PhysRevC.                   doi:https://doi.org/10.1016/j.nima.2014.12.094.
+     101.014319                                                       URL          https://www.sciencedirect.com/science/
+[31] G. C. Ball, G. Hackman, R. Krücken, The triumf-isac fa-         article/pii/S0168900214015629
+     cility: two decades of discovery with rare isotope beams,   [38] T. Dickel, M. I. Yavor, J. Lang, W. R. Plaß,
+     Physica Scripta 91 (9) (2016) 093002. doi:10.1088/               W. Lippert, H. Geissel, C. Scheidenberger, Dy-
+     0031-8949/91/9/093002.                                           namical time focus shift in multiple-reflection
+     URL https://dx.doi.org/10.1088/0031-8949/91/9/                   time-of-flight    mass    spectrometers,     International
+     093002                                                           Journal of Mass Spectrometry 412 (2017) 1–7.
+[32] P. Bricault, R. Baartman, M. Dombsky, A. Hurst,                  doi:https://doi.org/10.1016/j.ijms.2016.11.005.
+     C. Mark, G. Stanford, P. Schmor, TRIUMF-ISAC                     URL          https://www.sciencedirect.com/science/
+     Target Station and Mass Separator Commissioning, Nu-             article/pii/S1387380616302664
+     clear Physics A 701 (1) (2002) 49–53, 5th International     [39] T. Dickel, W. R. Plaß, W. Lippert, J. Lang, M. I. Ya-
+     Conference on Radioactive Nuclear Beams. doi:https:              vor, H. Geissel, C. Scheidenberger, Isobar Separation in
+     //doi.org/10.1016/S0375-9474(01)01546-9.                         a Multiple-Reflection Time-of-Flight Mass Spectrometer
+     URL          https://www.sciencedirect.com/science/              by Mass-Selective Re-Trapping, Journal of The American
+     article/pii/S0375947401015469                                    Society for Mass Spectrometry 28 (6) (2017) 1079–1090.
+[33] T. Brunner, M. Smith, M. Brodeur, S. Ettenauer,             [40] E. M. Lykiardopoulou, G. Audi, T. Dickel, W. J. Huang,
+     A. Gallant, V. Simon, A. Chaudhuri, A. Lapierre,                 D. Lunney, W. R. Plaß, M. P. Reiter, J. Dilling, A. A.
+     E. Mané, R. Ringle, M. Simon, J. Vaz, P. Delheij,               Kwiatkowski, Exploring the limits of existence of proton-
+     M. Good, M. Pearson, J. Dilling, TITAN’s digital RFQ             rich nuclei in the z = 70 − −82 region, Phys. Rev. C 107
+     ion beam cooler and buncher, operation and perfor-               (2023) 024311. doi:10.1103/PhysRevC.107.024311.
+     mance, Nuclear Instruments and Methods in Physics                URL https://link.aps.org/doi/10.1103/PhysRevC.
+     Research Section A: Accelerators, Spectrometers, De-             107.024311
+     tectors and Associated Equipment 676 (2012) 32–43.          [41] S. Ayet San Andrés, C. Hornung, J. Ebert, W. R. Plaß,
+     doi:https://doi.org/10.1016/j.nima.2012.02.004.                  T. Dickel, H. Geissel, C. Scheidenberger, J. Bergmann,
+     URL          https://www.sciencedirect.com/science/              F. Greiner, E. Haettner, C. Jesch, W. Lippert, I. Mar-
+     article/pii/S0168900212001398                                    dor, I. Miskun, Z. Patyk, S. Pietri, A. Pihktelev, S. Pu-
+[34] C. Jesch, T. Dickel, W. R. Plaß, D. Short, S. A. S. An-          rushothaman, M. P. Reiter, A.-K. Rink, H. Weick, M. I.
+     dres, J. Dilling, H. Geissel, F. Greiner, J. Lang, K. G.         Yavor, S. Bagchi, V. Charviakova, P. Constantin, M. Di-
+     Leach, W. Lippert, C. Scheidenberger, M. I. Yavor, The           wisch, A. Finlay, S. Kaur, R. Knöbel, J. Lang, B. Mei,
+     MR-TOF-MS isobar separator for the TITAN facility at             I. D. Moore, J.-H. Otto, I. Pohjalainen, A. Prochazka,
+     TRIUMF, in: M. Wada, P. Schury, Y. Ichikawa (Eds.),              C. Rappold, M. Takechi, Y. K. Tanaka, J. S. Win-
+     TCP 2014, Springer International Publishing, Cham,               field, X. Xu, High-resolution, accurate multiple-reflection
+     2017, pp. 175–184.                                               time-of-flight mass spectrometry for short-lived, exotic
+[35] T. Dickel, S. A. San Andrés, S. Beck, J. Bergmann,              nuclei of a few events in their ground and low-lying
+     J. Dilling, F. Greiner, C. Hornung, A. Jacobs, G. Kripko-        isomeric states, Phys. Rev. C 99 (2019) 064313. doi:
+     Koncz, A. Kwiatkowski, et al., Recent Upgrades of the            10.1103/PhysRevC.99.064313.
+     Multiple-Reflection Time-of-Flight Mass Spectrometer at          URL https://link.aps.org/doi/10.1103/PhysRevC.
+     TITAN, TRIUMF, Hyperfine Interactions 240 (1) (2019)             99.064313
+     1–9.                                                        [42] S. Purushothaman, S. Ayet San Andrés, J. Bergmann,
+     URL https://link.springer.com/article/10.1007%                   T. Dickel, J. Ebert, H. Geissel, C. Hornung, W. Plaß,
+     2Fs10751-019-1610-y                                              C. Rappold, C. Scheidenberger, Y. Tanaka, M. Ya-
+[36] M. Reiter, S. A. S. Andrés, J. Bergmann, T. Dickel,             vor, Hyper-EMG: A New Probability Distribu-
+     J. Dilling, A. Jacobs, A. Kwiatkowski, W. Plaß,                  tion Function Composed of Exponentially Mod-
+     C. Scheidenberger, D. Short, C. Will, C. Bab-                    ified Gaussian Distributions to Analyze Asym-
+     cock, E. Dunling, A. Finlay, C. Hornung, C. Jesch,               metric Peak Shapes in High-Resolution Time-of-
+     R. Klawitter, B. Kootte, D. Lascar, E. Leistenschnei-            Flight Mass Spectrometry,           International Jour-
+     der, T. Murböck, S. Paul, M. Yavor, Commissioning               nal of Mass Spectrometry 421 (2017) 245 – 254.
+     and Performance of TITAN’s Multiple-Reflection                   doi:https://doi.org/10.1016/j.ijms.2017.07.014.
+     Time-of-Flight Mass-Spectrometer and Isobar Sepa-                URL            http://www.sciencedirect.com/science/
+     rator, Nuclear Instruments and Methods in Physics                article/pii/S1387380616302913
+     Research Section A: Accelerators, Spectrometers, De-        [43] S. F. Paul, emgfit 0.5.0 (2025).
+     tectors and Associated Equipment 1018 (2021) 165823.             URL https://pypi.org/project/emgfit/
+     doi:https://doi.org/10.1016/j.nima.2021.165823.             [44] M. P. Reiter, S. Ayet San Andrés, E. Dunling, B. Kootte,
+                                                                                                                               11
+
+     E. Leistenschneider, C. Andreoiu, C. Babcock, B. R.                 A= 146 at SHIPTRAP, The European Physical Journal
+     Barquest, J. Bollig, T. Brunner, I. Dillmann, A. Fin-               Special Topics 150 (2007) 329–335.
+     lay, G. Gwinner, L. Graham, J. D. Holt, C. Hornung,            [56] M. Block, D. Ackermann, K. Blaum, A. Chaudhuri,
+     C. Jesch, R. Klawitter, Y. Lan, D. Lascar, J. E. McKay,             Z. Di, S. Eliseev, R. Ferrer, D. Habs, F. Herfurth,
+     S. F. Paul, R. Steinbrügge, R. Thompson, J. L. Tracy,              F. P. Heßberger, S. Hofmann, H. Kluge, G. Maero,
+     M. E. Wieser, C. Will, T. Dickel, W. R. Plaß, C. Schei-             A. Martı́n, G. Marx, M. Mazzocco, M. Mukherjee,
+     denberger, A. A. Kwiatkowski, J. Dilling, Quenching of              J. B. Neumayr, W. R. Plaß, W. Quint, S. Ra-
+     the N = 32 Neutron Shell Closure Studied via Precision              haman, C. Rauth, D. Rodrı́guez, C. Scheidenberger,
+     Mass Measurements of Neutron-Rich Vanadium Isotopes,                L. Schweikhard, P. G. Thirolf, G. Vorobjev, C. Weber,
+     Phys. Rev. C 98 (2018) 024310. doi:10.1103/PhysRevC.                Mass measurements of exotic nuclides at SHIPTRAP,
+     98.024310.                                                          AIP Conference Proceedings 912 (1) (2007) 423–430.
+     URL https://link.aps.org/doi/10.1103/PhysRevC.                      arXiv:https://pubs.aip.org/aip/acp/article-pdf/
+     98.024310                                                           912/1/423/11695800/423\_1\_online.pdf,              doi:
+[45] M. O. Kortelahti, K. S. Toth, K. S. Vierinen, J. M.                 10.1063/1.2746619.
+     Nitschke, P. A. Wilmarth, R. B. Firestone, R. M.                    URL https://doi.org/10.1063/1.2746619
+     Chasteler, A. A. Shihab-Eldin, Decay properties of 153 Yb      [57] K. S. Toth, Y. A. Ellis-Akovali, F. T. Avignone, R. S.
+     and 153 Tm; excitation energies of the s1/2 and h11/2 pro-          Moore, D. M. Moltz, J. M. Nitschke, P. A. Wilmarth,
+     ton states in 153 Tm, Phys. Rev. C 39 (1989) 636–644.               P. K. Lemmertz, D. C. Sousa, A. L. Goodman, Single-
+     doi:10.1103/PhysRevC.39.636.                                        Particle States in 149 Er and 149 Ho, and the Effect of
+     URL https://link.aps.org/doi/10.1103/PhysRevC.                      the Z=64 Closure, Phys. Rev. C 32 (1985) 342–345.
+     39.636                                                              doi:10.1103/PhysRevC.32.342.
+[46] A. Potempa, V. Afanas’ev, Y. Vavryshchuk, h11/2 and                 URL https://link.aps.org/doi/10.1103/PhysRevC.
+     s1/2 isomeric states in 155 tm., Izvestiya Akademii Nauk            32.342
+     SSSR, Seriya Fizicheskaya;(USSR) 54 (5) (1990).                [58] R. B. Firestone, J. M. Nitschke, P. A. Wilmarth, K. Vier-
+[47] B. Singh, Nuclear data sheets for a = 151,                          inen, J. Gilat, K. S. Toth, Y. A. Akovali, Decay of
+                                                                         149
+     Nuclear Data Sheets 110 (1) (2009) 1–264.                               Erg+m by Positron and Delayed Proton Emission and
+     doi:https://doi.org/10.1016/j.nds.2008.11.035.                      by Electron Capture, Phys. Rev. C 39 (1989) 219–232.
+     URL          https://www.sciencedirect.com/science/                 doi:10.1103/PhysRevC.39.219.
+     article/pii/S0090375208001300                                       URL https://link.aps.org/doi/10.1103/PhysRevC.
+[48] Martin, M.J., Adopted levels, gammas for 152Sm, Nucl.               39.219
+     Data Sheets 114 (2013) 1497.                                   [59] M. Wang, W. Huang, F. Kondev, G. Audi, S. Naimi, The
+[49] C. Reich, Nuclear data sheets for a = 154, Nu-                      AME 2020 Atomic Mass Evaluation (II). Tables, Graphs
+     clear Data Sheets 110 (10) (2009) 2257–2532.                        and References, Chinese Physics C 45 (3) (2021) 030003.
+     doi:https://doi.org/10.1016/j.nds.2009.09.001.                      doi:10.1088/1674-1137/abddaf.
+     URL          https://www.sciencedirect.com/science/                 URL https://doi.org/10.1088/1674-1137/abddaf
+     article/pii/S0090375209000805                                  [60] M. Kortelainen, T. Lesinski, J. Moré, W. Nazarewicz,
+[50] F. Kondev, M. Wang, W. Huang, S. Naimi, G. Audi, The                J. Sarich, N. Schunck, M. Stoitsov, S. Wild, Nuclear en-
+     NUBASE2020 evaluation of nuclear physics properties *,              ergy density optimization, Physical Review C—Nuclear
+     Chinese Physics C 45 (3) (2021) 030001. doi:10.1088/                Physics 82 (2) (2010) 024313.
+     1674-1137/abddae.                                              [61] S. Goriely, N. Chamel, J. Pearson, Further explorations
+     URL https://dx.doi.org/10.1088/1674-1137/abddae                     of skyrme-hartree-fock-bogoliubov mass formulas. xii.
+[51] R. Broda, P. Daly, J. McNeill, R. Janssens, D. Radford,             stiffness and stability of neutron-star matter, Physical
+     Level structure of 68 149 Er 81 and high-spin isomerism             Review C—Nuclear Physics 82 (3) (2010) 035804.
+     in proton-rich N= 81, 82, 83 nuclei, Zeitschrift für Physik   [62] J. Duflo, A. Zuker, Microscopic mass formulas, Physical
+     A Atomic Nuclei 327 (1987) 403–408.                                 Review C 52 (1) (1995) R23.
+[52] J. M. Nitschke, P. A. Wilmarth, J. Gilat, K. S. Toth,          [63] P. Möller, W. Myers, W. Swiatecki, J. Treiner, Nuclear
+     F. T. Avignone, Delayed proton emission of N=81 odd-                mass formula with a finite-range droplet model and a
+     odd precursors: 148 Ho, 150 Tm , and 152 Lu, Phys. Rev. C           folded-yukawa single-particle potential, Atomic data and
+     37 (1988) 2694–2703. doi:10.1103/PhysRevC.37.2694.                  nuclear data tables 39 (2) (1988) 225–233.
+     URL https://link.aps.org/doi/10.1103/PhysRevC.                 [64] J. Dobaczewski, H. Flocard, J. Treiner, Hartree-fock-
+     37.2694                                                             bogolyubov description of nuclei near the neutron-drip
+[53] A. Potempa, K. Y. Gromov, J. Wawryszczuk, V. Kalin-                 line, Nuclear Physics A 422 (1) (1984) 103–139.
+     nikov, Investigation of α-Decay of Spherical Nucleus Iso-      [65] J. Pearson, R. Nayak, S. Goriely, Nuclear mass formula
+     mers with Z > 64, Bulletin - Russian Academy of Sci-                with bogolyubov-enhanced shell-quenching: application
+     ences: Physics 56 (1992) 666–666.                                   to r-process, Physics Letters B 387 (3) (1996) 455–459.
+[54] W. Huang, M. Wang, F. G. Kondev, G. Audi, S. Naimi,            [66] C. Izzo, J. Bergmann, K. A. Dietrich, E. Dunling,
+     The AME 2020 Atomic Mass Evaluation (I). Evalua-                    D. Fusco, A. Jacobs, B. Kootte, G. Kripkó-Koncz,
+     tion of Input Data; and Adjustment Procedures, Chi-                 Y. Lan, E. Leistenschneider, E. M. Lykiardopoulou,
+     nese Physics C: High Energy Physics and Nuclear Physics             I. Mukul, S. F. Paul, M. P. Reiter, J. L. Tracy, C. An-
+     45 (3) (2021) – , 030002, 10.1088/1674-1137/abddb0.                 dreoiu, T. Brunner, T. Dickel, J. Dilling, I. Dillmann,
+[55] C. Rauth, D. Ackermann, G. Audi, M. Block, A. Chaud-                G. Gwinner, D. Lascar, K. G. Leach, W. R. Plaß,
+     huri, S. Eliseev, F. Herfurth, F. Hessberger, S. Hofmann,           C. Scheidenberger, M. E. Wieser, A. A. Kwiatkowski,
+     H.-J. Kluge, et al., Direct mass measurements around                Mass measurements of neutron-rich indium isotopes for
+                                                                         r-process studies, Phys. Rev. C 103 (2021) 025811. doi:
+                                                                          12
+
+10.1103/PhysRevC.103.025811.   URL https://link.aps.org/doi/10.1103/PhysRevC.
+                               103.025811
+

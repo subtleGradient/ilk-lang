@@ -1,0 +1,3115 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/hXTOGBEYI2DBHDH0A3jWu1w1fd8</id>
+  <title>arXiv Query: search_query=abs:TITAN AND abs:mass AND submittedDate:"202101010000 TO 202612312359"&amp;id_list=&amp;start=0&amp;max_results=200</title>
+  <updated>2026-12-07T04:03:12Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=abs:TITAN+AND+(abs:mass+AND+submittedDate:%22202101010000+TO+202612312359%22)&amp;start=0&amp;max_results=200&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>200</opensearch:itemsPerPage>
+  <opensearch:totalResults>60</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2612.07157v1</id>
+    <title>Probing the evolution of deformation beyond $N=90$ and the astrophysical $r$-process through high-precision mass measurements of neutron-rich $^{146-151}$Ba</title>
+    <updated>2026-12-04T09:39:47Z</updated>
+    <link href="https://arxiv.org/abs/2612.07157v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2612.07157v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The atomic masses of neutron-rich isotopes $^{146-151}$Ba ($Z=56$, $N=90$\, - \,$95$) have been measured with the JYFLTRAP double Penning trap mass spectrometer at the IGISOL facility, employing the phase-imaging ion-cyclotron-resonance (PI-ICR) technique. The mass excess of $^{151}$Ba was determined with a Penning trap for the first time. Its value of $-44\,954(16)$\,keV is $14$\,keV lower than the extrapolation of the Atomic Mass Evaluation 2020 (AME20), with a precision improved by a factor of 25, and agrees with a recent independent time-of-flight measurement by the TITAN collaboration. The masses of $^{146-150}$Ba were measured with uncertainties of $\leq 2.5$\,keV. While the results for $^{147}$Ba, $^{149}$Ba and $^{150}$Ba agree with the AME20 values within $2\,σ$, statistically significant deviations of $-20.1(22)$\,keV ($9\,σ$) for $^{146}$Ba and $+9.1(21)$\,keV ($4.4\,σ$) for $^{148}$Ba were found. The new mass values establish the two-neutron separation energies of the barium chain with keV precision up to $N=94$ and extend them to $N=95$, with their evolution being best described by the SV-min parametrization of the Skyrme energy-density functional. The $S_{2n}$ values decrease monotonically, with a slope that steepens from $N=93$ onwards, indicating that the pronounced shape evolution of this region is not reflected in the two-neutron separation energies. The new masses are used to evaluate the $^{150}$Ba$(n,γ)^{151}$Ba reaction rate, which is relevant for modeling the formation of the rare-earth abundance peak and the production of europium in the astrophysical rapid neutron capture process. Its mass-related uncertainty is reduced from a factor of 5 to about $\pm4\%$, well below the spread of the statistical-model predictions.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.HE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-12-04T09:39:47Z</published>
+    <arxiv:comment>13 pages, 5 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>S. Rausch</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator Laboratory, Jyväskylä, Finland</arxiv:affiliation>
+    </author>
+    <author>
+      <name>A. Kankainen</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator Laboratory, Jyväskylä, Finland</arxiv:affiliation>
+    </author>
+    <author>
+      <name>N. Ambrosio-Macias</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator Laboratory, Jyväskylä, Finland</arxiv:affiliation>
+    </author>
+    <author>
+      <name>L. Canete</name>
+      <arxiv:affiliation>Grand Accélérateur National d'Ions Lourds</arxiv:affiliation>
+      <arxiv:affiliation>Université de Caen Normandie, Caen, France</arxiv:affiliation>
+    </author>
+    <author>
+      <name>S. Chinthakayala</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator Laboratory, Jyväskylä, Finland</arxiv:affiliation>
+      <arxiv:affiliation>Grand Accélérateur National d'Ions Lourds</arxiv:affiliation>
+      <arxiv:affiliation>Université de Caen Normandie, Caen, France</arxiv:affiliation>
+    </author>
+    <author>
+      <name>T. Eronen</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator Laboratory, Jyväskylä, Finland</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Z. Ge</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator Laboratory, Jyväskylä, Finland</arxiv:affiliation>
+    </author>
+    <author>
+      <name>I. Moore</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator Laboratory, Jyväskylä, Finland</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. Reponen</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator Laboratory, Jyväskylä, Finland</arxiv:affiliation>
+    </author>
+    <author>
+      <name>A. Roger</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator Laboratory, Jyväskylä, Finland</arxiv:affiliation>
+    </author>
+    <author>
+      <name>P. Shaheen Parvez</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator Laboratory, Jyväskylä, Finland</arxiv:affiliation>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>V. A. Virtanen</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator Laboratory, Jyväskylä, Finland</arxiv:affiliation>
+      <arxiv:affiliation>Grand Accélérateur National d'Ions Lourds</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. Winter</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator Laboratory, Jyväskylä, Finland</arxiv:affiliation>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.13195v1</id>
+    <title>TITAN DR1: The Type Ia Supernova Trove from ATLAS in the Nearby Universe - Host Galaxies I: Associations, Redshifts and Derived Properties</title>
+    <updated>2026-11-09T20:18:29Z</updated>
+    <link href="https://arxiv.org/abs/2611.13195v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.13195v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present the host-galaxy catalogue for TITAN DR1, a sample of 8378 spectroscopically confirmed Type Ia supernovae (SNe~Ia) at $z \lesssim 0.15$ -- the largest homogeneous low-redshift SN Ia sample assembled to date. We describe the association of each SN with its host, the compilation of redshifts, measurements of uniform far-ultraviolet to mid-infrared (FUV--MIR) photometry, and the derivation of host properties through spectral energy distribution (SED) fitting. Combining four host-association methods with manual vetting, we securely identify hosts for 7856 SNe~Ia (93.8\%). We compile host-galaxy spectroscopic redshifts for 5522 objects and provide CMB-frame and peculiar-velocity-corrected redshifts. \rev{PSF-matched} photometry is measured for 7568 host galaxies, including both global fluxes and local optical-only fluxes within a fixed 1.5~kpc aperture centred on the SN; \texttt{Bagpipes} returns successful global fits for \rev{all} hosts and local fits for 7329. Stellar mass and rest-frame $g-z$ colour are robustly measured from optical data alone, whereas reliable estimates of star-formation rate, dust attenuation, and mass-weighted age require broader wavelength coverage to break age--dust degeneracies\rev{, and are reported for 5827 hosts}; in our redshift range, MIR data suffice and far-IR coverage is not required. The hosts span a representative low-redshift galaxy population, with a median stellar mass of $\log_{10}(M_*/M_\odot)=10.22$ (\rev{60\%} high-mass; $\log_{10}(M_*/M_\odot)&gt;10$), \rev{71\%} star-forming ($\log_{10}(\mathrm{sSFR}/\mathrm{yr}^{-1}) &gt; -10.5$), and an approximately exponential $A_V$ distribution. This catalogue provides the foundation for forthcoming analyses of the luminosity step and the broader role of galaxy environment in SN~Ia standardization and cosmology.</summary>
+    <category term="astro-ph.GA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-09T20:18:29Z</published>
+    <arxiv:comment>Accepted for publication in MNRAS. 33 pages, 22 figures, 5 tables</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.GA"/>
+    <author>
+      <name>Jack W. Tweddle</name>
+    </author>
+    <author>
+      <name>Yukei S. Murakami</name>
+    </author>
+    <author>
+      <name>Maria Vincenzi</name>
+    </author>
+    <author>
+      <name>Stephen J. Smartt</name>
+    </author>
+    <author>
+      <name>Bastien Carreres</name>
+    </author>
+    <author>
+      <name>Fiorenzo Stoppa</name>
+    </author>
+    <author>
+      <name>Erik R. Peterson</name>
+    </author>
+    <author>
+      <name>Brodie Popovic</name>
+    </author>
+    <author>
+      <name>Jasper Milstein</name>
+    </author>
+    <author>
+      <name>MaKenzie Elliott</name>
+    </author>
+    <author>
+      <name>Elijah G. Marlin</name>
+    </author>
+    <author>
+      <name>Dillon Brout</name>
+    </author>
+    <author>
+      <name>David O. Jones</name>
+    </author>
+    <author>
+      <name>Mitchell Dixon</name>
+    </author>
+    <author>
+      <name>Adam G. Riess</name>
+    </author>
+    <author>
+      <name>Daniel M. Scolnic</name>
+    </author>
+    <author>
+      <name>Alejandro Clocchiatti</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.34081v1</id>
+    <title>Planetesimal Delivery to Giant Planet Circumplanetary Disks: Bulk Ice Enrichment and an Ice-rich Iapetus</title>
+    <updated>2026-10-25T05:43:35Z</updated>
+    <link href="https://arxiv.org/abs/2610.34081v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.34081v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The regular satellites of Jupiter and Saturn are substantially enriched in ice relative to the rock-rich solids of the outer Solar System. In addition, the satellites interior to Titan and distant Iapetus are icier than Titan itself. Collisional processes and subsequent migration can readily alter compositions deep in the planetary potential well, but producing a distant, ice-rich satellite with Iapetus's radius of about 700 km is a challenge \citep{mosqueira2026a}. We show that differential ablation and capture of icy and rocky fragments from differentiated outer Solar System bodies can explain the bulk Jovian and Kronian satellite ice enrichment and supply the substantial ice-rich inventory needed for Iapetus. For 1\,m--1\,km fragments with the canonical size-distribution index \(p=3.5\) and a source containing 30\% ice by mass, the fixed radial distance Saturn calculation deposits material with ice fractions of 0.66 (delivery of vapor-only rock) or 0.50 (with retained rock melt) at 20 Saturn radii and nearly pure ice at 60 Saturn radii. Following three-dimensional trajectories over repeated passages through the pressure-supported gas gives ice fractions of about 0.4 near 20 Saturn radii and 0.9 near 60 Saturn radii. The matching Jupiter calculation yields a similar bulk ice enrichment, with a corresponding compositional gradient across the Galilean satellite region. These delivery profiles supply ice-enriched material for satellite formation. Yet satellitesimal inward migration subsequently modifies the material incorporated into satellites and thus alters their bulk compositions. We briefly discuss the implications for the PDS~70 planetary system.</summary>
+    <category term="astro-ph.EP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.SR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-25T05:43:35Z</published>
+    <arxiv:primary_category term="astro-ph.EP"/>
+    <author>
+      <name>Ignacio Mosqueira</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.27197v1</id>
+    <title>Analytical Chemistry at the Planetary Frontier</title>
+    <updated>2026-10-19T19:31:22Z</updated>
+    <link href="https://arxiv.org/abs/2610.27197v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.27197v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Planetary science depends on chemical measurements made under conditions very different from those in a terrestrial laboratory. This review treats the analytical methods of planetary science as one connected chain, from orbital remote sensing through in-situ measurements by landers and rovers and sample collection and curation, to the micro-analysis of returned material on Earth. Orbital methods, including visible and near-infrared reflectance, thermal emission and gamma-ray and neutron spectroscopy, are discussed first. In-situ techniques are then reviewed, including laser-induced breakdown spectroscopy (LIBS), micro-focus X-ray fluorescence (XRF), deep-ultraviolet Raman and fluorescence spectroscopy, evolved gas analysis with gas chromatography-mass spectrometry (GC-MS) and miniaturized mass spectrometry. Contamination control and curation practices are described, followed by laboratory techniques such as secondary ion mass spectrometry (SIMS and NanoSIMS), atom probe tomography (APT), thermal ionization mass spectrometry (TIMS), synchrotron micro-XRF and X-ray absorption near-edge structure (XANES) spectroscopy. Accuracy, calibration and reference materials are discussed as the link between in-situ and laboratory data, and the role of chemometrics and data fusion is examined. Flight and laboratory instruments are compared in terms of spatial resolution, detection limit, sample consumption and throughput. Active neutron-gamma spectroscopy planned for the Dragonfly mission to Titan is also discussed. This comparison shows that in-situ and laboratory techniques are complementary. In-situ instruments provide context and select samples, while laboratory techniques provide isotopic, molecular and speciation data that cannot yet be obtained in situ.</summary>
+    <category term="astro-ph.EP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.IM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.ins-det" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-19T19:31:22Z</published>
+    <arxiv:comment>12 Pages, 6 Figures, 1 Table</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.EP"/>
+    <author>
+      <name>Mavia Anjum</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.28948v1</id>
+    <title>A Collisional Origin for Ice-rich Iapetus and Titan's Anomalous Eccentricity</title>
+    <updated>2026-09-24T02:56:55Z</updated>
+    <link href="https://arxiv.org/abs/2609.28948v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.28948v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We test whether collisions involving Titan can eject enough water-rich material onto sufficiently distant Saturn-bound orbits to form Iapetus, while also accounting for Titan's orbital eccentricity. Three-dimensional impact calculations and post-impact trajectories examine initially Saturn-unbound and bound impactors. In the oblique unbound case with a differentiated impactor roughly a tenth the mass of Titan at a speed of 10 km s\(^{-1}\), outgoing predominantly icy material from a selected population totaling about 3.5 times Iapetus's mass remains Saturn-bound for days after impact. We track an icy sample whose orbital apoapsis extends beyond Iapetus's distance. After impact, Titan's eccentricity increases to near 0.13, while the impactor's rocky core escapes Saturn. In another case, a bound companion one quarter Titan's mass collides at \(45^\circ\) and about 3.7 km s\(^{-1}\), ejecting 0.60 Iapetus masses of ice. The rocky impactor core initially skips past Titan; an orbital continuation reaches return contact after 6.9 yr. This run also retains 0.48 Iapetus masses of ice. Titan's eccentricity evolves due to the initial impact and debris scattering. The merger results in a Titan with an eccentricity of about 0.10. These results establish the collisional production of an icy debris reservoir, with some material on orbits of large semimajor axis; raising Iapetus's periapse would require gas drag or dynamical friction.</summary>
+    <category term="astro-ph.EP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.SR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-24T02:56:55Z</published>
+    <arxiv:primary_category term="astro-ph.EP"/>
+    <author>
+      <name>Ignacio Mosqueira</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2608.05476v1</id>
+    <title>TITAN mass measurements of neutron-rich Cs, Ba and r-process lanthanide abundances</title>
+    <updated>2026-08-05T23:47:58Z</updated>
+    <link href="https://arxiv.org/abs/2608.05476v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2608.05476v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present measurements for the masses of five neutron-rich isotopes, $^{149-151}$Cs and $^{151, 152}$Ba, probed for the first time by TITAN at TRIUMF with time-of-flight measurement techniques. We propagate these masses to the nuclear reaction and decay data required for the simulation of the rapid neutron capture process (r-process) nucleosynthesis in neutron star mergers. We show that these neutron-rich masses affect the abundance predictions near mass number $A\sim148-152$ corresponding to lanthanide element abundances at $Z=60,\,62$ and $63$. We demonstrate that these new TITAN masses smooth out the odd-even effect in isotopic abundance predictions near $A\sim150$ in both fission cycling astrophysical conditions and conditions that do not reach actinides. We further show that these new masses adjust how fission fragments settle into place when forming the final abundances, and consider the effect on comparisons with stellar abundance ratios such as [Ag/Eu], [Sm/Eu], and [Nd/Eu].</summary>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-05T23:47:58Z</published>
+    <arxiv:comment>submitted</arxiv:comment>
+    <arxiv:primary_category term="nucl-th"/>
+    <author>
+      <name>T. -H. Yeh</name>
+    </author>
+    <author>
+      <name>J. D. Cardona</name>
+    </author>
+    <author>
+      <name>Y. Wang</name>
+    </author>
+    <author>
+      <name>J. Ash</name>
+    </author>
+    <author>
+      <name>B. Ashrafkhani</name>
+    </author>
+    <author>
+      <name>I. Belosovic</name>
+    </author>
+    <author>
+      <name>J. Bergmann</name>
+    </author>
+    <author>
+      <name>E. Dunling</name>
+    </author>
+    <author>
+      <name>L. Egoriti</name>
+    </author>
+    <author>
+      <name>G. Gelinas</name>
+    </author>
+    <author>
+      <name>G. Gwinner</name>
+    </author>
+    <author>
+      <name>Z. Hockenbery</name>
+    </author>
+    <author>
+      <name>C. Izzo</name>
+    </author>
+    <author>
+      <name>A. Jacobs</name>
+    </author>
+    <author>
+      <name>S. Kakkar</name>
+    </author>
+    <author>
+      <name>B. Kootte</name>
+    </author>
+    <author>
+      <name>E. M. Lykiardopoulou</name>
+    </author>
+    <author>
+      <name>T. Murbock</name>
+    </author>
+    <author>
+      <name>A. Mollaebrahimi</name>
+    </author>
+    <author>
+      <name>A. Ridley</name>
+    </author>
+    <author>
+      <name>S. F. Paul</name>
+    </author>
+    <author>
+      <name>W. S. Porter</name>
+    </author>
+    <author>
+      <name>M. P. Reiter</name>
+    </author>
+    <author>
+      <name>J. Ringuette</name>
+    </author>
+    <author>
+      <name>R. Simpson</name>
+    </author>
+    <author>
+      <name>C. Walls</name>
+    </author>
+    <author>
+      <name>M. R. Mumpower</name>
+    </author>
+    <author>
+      <name>N. Vassh</name>
+    </author>
+    <author>
+      <name>A. A. Kwiatkowski</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2607.05647v1</id>
+    <title>Interplay between Nuclear Shell Structure and Pairing around Doubly Magic $^{132}$Sn</title>
+    <updated>2026-07-06T21:18:54Z</updated>
+    <link href="https://arxiv.org/abs/2607.05647v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.05647v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Shell structure in finite quantum systems gives rise to sudden changes in observable properties, while pairing correlations often compete against such discontinuities. The region near the doubly magic nucleus $^{132}$Sn provides a fertile ground for testing the combined effect of shell structure and pairing. Here, we provide a novel phenomenological interpretation of existing mass data in the vicinity of the $Z=50$ and $N=82$ shell closures, which we further investigate by performing original Hartree-Fock-Bogolyubov (HFB) mean-field calculations for even-$Z$ nuclei: we find that the proton shell structure enhances an asymmetry of the neutron odd-even staggering in binding energies. We also report mass measurements of $^{137,138}$Sb, including the first experimental mass determination of $^{138}$Sb, performed using TRIUMF's Ion Trap for Atomic and Nuclear Science (TITAN). Together with existing experimental data, our results reveal an interplay between shell structure and pairing in odd-$Z$ nuclei which is more challenging to interpret phenomenologically or using HFB, thereby motivating future experimental and theoretical pairing studies in heavy neutron-rich nuclides.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-06T21:18:54Z</published>
+    <arxiv:comment>11 pages, 6 figures, final 3 pages are supplemental material</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>Rane Simpson</name>
+    </author>
+    <author>
+      <name>Georgios Palkanoglou</name>
+    </author>
+    <author>
+      <name>Ellen Brisley</name>
+    </author>
+    <author>
+      <name>Jaime Cardona</name>
+    </author>
+    <author>
+      <name>Annabelle Czihaly</name>
+    </author>
+    <author>
+      <name>Sakshi Kakkar</name>
+    </author>
+    <author>
+      <name>Makar Simonov</name>
+    </author>
+    <author>
+      <name>Ethan Taylor</name>
+    </author>
+    <author>
+      <name>Coulter Walls</name>
+    </author>
+    <author>
+      <name>Pavithra Weligampola</name>
+    </author>
+    <author>
+      <name>Chris Chambers</name>
+    </author>
+    <author>
+      <name>Fernando Maldonado Millan</name>
+    </author>
+    <author>
+      <name>Ali Mollaebrahimi</name>
+    </author>
+    <author>
+      <name>Dwaipayan Ray</name>
+    </author>
+    <author>
+      <name>Andrew Weaver</name>
+    </author>
+    <author>
+      <name>Jiajun Yu</name>
+    </author>
+    <author>
+      <name>Iris Dillman</name>
+    </author>
+    <author>
+      <name>Alexandros Gezerlis</name>
+    </author>
+    <author>
+      <name>Gerald Gwinner</name>
+    </author>
+    <author>
+      <name>Augusto Machiavelli</name>
+    </author>
+    <author>
+      <name>Stephan Malbrunot-Ettenauer</name>
+    </author>
+    <author>
+      <name>Moritz Pascal Reiter</name>
+    </author>
+    <author>
+      <name>Anna A. Kwiatkowski</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2606.03146v2</id>
+    <title>First direct measurement of $^{48}$Ca single $β$-decay Q value with the TITAN Penning trap</title>
+    <updated>2026-06-18T18:04:41Z</updated>
+    <link href="https://arxiv.org/abs/2606.03146v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2606.03146v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Neutrinoless double $β$-decay (0$νββ$), if observed, would provide unequivocal evidence of physics beyond the Standard Model. $^{48}$Ca is an interesting candidate system to study because it has the largest Q value among all 2$β$ transitions and is also unstable against single $β$-decay. The observation of both $β$ and 2$β$-decay in the same isotope would provide a unique opportunity to benchmark theoretical calculations of $β$ and 2$β$-decay matrix elements and could provide insight on the quenching of the axial vector coupling constant, g$_A$. We performed a precise measurement of the $^{48}$Ca $β$-decay Q value using the TITAN Penning trap mass spectrometer at the TRIUMF facility. This was achieved through cyclotron frequency ratio measurements of $^{48}$Ca$^{+}$/$^{48}$Sc$^{+}$ and $^{48}$Sc$^{+}$/$^{48}$Ti$^{+}$ using the Time-of-Flight Ion Cyclotron Resonance technique. The $^{48}$Ca $β$-decay Q value was determined to be 279.14(50) keV, a factor of 10 more precise than the previous value given in the 2020 Atomic Mass Evaluation [Chin. Phys. C 45, 030003 (2021)]. This Q value was used to determine the $^{48}$Ca $β$-decay partial half-life, with the result $T_{1/2}^β$ = 5.09(5) x 10$^{20}$ ($g_{A}^{-2}$) y. Our $^{48}$Ca $β$-decay half-life was determined to a precision of 1%, a factor of 30 improvement compared to calculations with the previous Q value. Our result is marginally closer to the experimental lower limit $T_{1/2}^β$ &gt; 1.1 x 10$^{20}$ y, but still a factor 5 longer. It is also a factor of 10 longer than the observed 2$νββ$ decay mode with $T_{1/2}^{2νββ} = 5.96^{+1.39}_{-1.08}$ x 10$^{19}$ y. Hence, it could be possible to observe $^{48}$Ca $β$-decay in future experiments, strengthening the potential importance of $^{48}$Ca to benchmark nuclear structure and 2$β$-decay studies.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-06-02T04:42:13Z</published>
+    <arxiv:comment>7 pages, 6 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>S. Kakkar</name>
+    </author>
+    <author>
+      <name>D. Perera</name>
+    </author>
+    <author>
+      <name>J. Ash</name>
+    </author>
+    <author>
+      <name>B. Ashrafkhani</name>
+    </author>
+    <author>
+      <name>J. D. Cardona</name>
+    </author>
+    <author>
+      <name>C. Chambers</name>
+    </author>
+    <author>
+      <name>A. Czihaly</name>
+    </author>
+    <author>
+      <name>G. Gwinner</name>
+    </author>
+    <author>
+      <name>Z. Hockenbery</name>
+    </author>
+    <author>
+      <name>M. Horoi</name>
+    </author>
+    <author>
+      <name>A. Kwiatkowski</name>
+    </author>
+    <author>
+      <name>E. Leistenschneider</name>
+    </author>
+    <author>
+      <name>E. M. Lykiardopoulou</name>
+    </author>
+    <author>
+      <name>F. Maldonado Millan</name>
+    </author>
+    <author>
+      <name>A. Mollaebrahimi</name>
+    </author>
+    <author>
+      <name>S. Paul</name>
+    </author>
+    <author>
+      <name>W. S. Porter</name>
+    </author>
+    <author>
+      <name>D. Ray</name>
+    </author>
+    <author>
+      <name>M. Redshaw</name>
+    </author>
+    <author>
+      <name>R. Ringle</name>
+    </author>
+    <author>
+      <name>C. Walls</name>
+    </author>
+    <author>
+      <name>A. Weaver</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.26109v1</id>
+    <title>Formation of gaseous, doubly charged cerium monofluoride CeF$^{2+}$ and its sensitivity to new physics</title>
+    <updated>2026-04-28T20:52:45Z</updated>
+    <link href="https://arxiv.org/abs/2604.26109v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.26109v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Tricationic protactinium monofluoride ($^{229}$PaF$^{3+}$) has been proposed as a candidate for probing physics beyond the Standard Model of particle physics. Since studies with $^{229}$PaF$^{3+}$ require significant experimental advances, we exploit the stable, valence-isoelectronic dicationic cerium monofluoride (CeF$^{2+}$) as a surrogate. Gas-phase fluorinated-cerium molecular ions are formed and identified using the Off-Line Ion Source and TITAN mass measurement facilities at TRIUMF. Quantum chemical calculations are performed on the electronic structure of CeF$^{2+}$, revealing a parallel to that of $^{229}$PaF$^{3+}$. Moreover, these calculations provide estimates on the sensitivity of CeF$^{2+}$ itself to various $\mathcal{P,T}$-odd properties. A brief discourse on the specifics of the quantum control of CeF$^{2+}$ is presented which anticipates future searches for symmetry violations.</summary>
+    <category term="physics.atom-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="quant-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-28T20:52:45Z</published>
+    <arxiv:comment>30 pages, 13 figures</arxiv:comment>
+    <arxiv:primary_category term="physics.atom-ph"/>
+    <author>
+      <name>R. Simpson</name>
+    </author>
+    <author>
+      <name>C. Zülch</name>
+    </author>
+    <author>
+      <name>K. B. Ng</name>
+    </author>
+    <author>
+      <name>I. Belosevic</name>
+    </author>
+    <author>
+      <name>C. Charles</name>
+    </author>
+    <author>
+      <name>P. Justus</name>
+    </author>
+    <author>
+      <name>R. Berger</name>
+    </author>
+    <author>
+      <name>S. Malbrunot-Ettenauer</name>
+    </author>
+    <author>
+      <name>A. A. Kwiatkowski</name>
+    </author>
+    <author>
+      <name>M. P. Reiter</name>
+    </author>
+    <author>
+      <name>J. Ash</name>
+    </author>
+    <author>
+      <name>C. Babcock</name>
+    </author>
+    <author>
+      <name>J. Bergmann</name>
+    </author>
+    <author>
+      <name>E. Brisley</name>
+    </author>
+    <author>
+      <name>J. D. Cardona</name>
+    </author>
+    <author>
+      <name>C. Chambers</name>
+    </author>
+    <author>
+      <name>A. Czihaly</name>
+    </author>
+    <author>
+      <name>A. Gottberg</name>
+    </author>
+    <author>
+      <name>S. Kakkar</name>
+    </author>
+    <author>
+      <name>J. Lassen</name>
+    </author>
+    <author>
+      <name>F. Maldonado Milán</name>
+    </author>
+    <author>
+      <name>A. Mollaebrahimi</name>
+    </author>
+    <author>
+      <name>V. Radchenko</name>
+    </author>
+    <author>
+      <name>E. Taylor</name>
+    </author>
+    <author>
+      <name>A. Teigelhöfer</name>
+    </author>
+    <author>
+      <name>C. Walls</name>
+    </author>
+    <author>
+      <name>A. Weaver</name>
+    </author>
+    <author>
+      <name>P. Weligampola</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.16597v1</id>
+    <title>Old Universe, Young SNe Ia: A Statistical Analysis of Type Ia Supernova Progenitor Age from 6,983 TITAN Host Galaxies, and Implications for Cosmology</title>
+    <updated>2026-04-17T18:00:01Z</updated>
+    <link href="https://arxiv.org/abs/2604.16597v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.16597v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Correlations between standardized Type Ia supernova (SN Ia) luminosities and host-galaxy properties are routinely modeled to avoid bias in cosmological parameter inference. A recent hypothesis attributes these correlations to progenitor-age variations and, combined with a strong ($\sim$5-6 Gyr) age evolution between low- and high-redshift samples, could alter cosmological conclusions. We test this scenario using the SN Ia host galaxies of TITAN DR1, the largest low-redshift sample of its kind to date (6,983 hosts; 0 $\lesssim$ z $\lesssim$ 0.15). Progenitor ages are estimated by combining host-galaxy star-formation histories (SFHs) with empirical delay-time distributions. The SFHs are constrained via spectral energy distribution (SED) fitting of photometry spanning ultraviolet (UV) to mid-infrared (MIR) wavelengths, enabling robust separation of dusty star-forming and quiescent systems. The resulting progenitor-age distribution has a mean of 3.5 Gyr, substantially younger than predicted by strong-evolution models. It is strongly peaked near 2.2 Gyr, predominantly from star-forming hosts (60% of the sample), with a smaller, broader component centered near 6.0 Gyr from quiescent systems. Restricting to high-mass galaxies (in order to isolate progenitor effects from the mass-step), the age difference between host types reduces to 3.3 Gyr which, under the age-dependence hypothesis, would imply a 0.10 mag luminosity offset, inconsistent with observed standardized magnitudes. We infer a modest 1.5 Gyr evolution in mean progenitor age over cosmic time which, combined with observed age-Hubble-residual (HR) relations, yields a maximum redshift-dependent bias of $Δ$HR = $-0.007^{+0.012}_{-0.014}$ mag, consistent with zero. We find no evidence for a large, unmodeled progenitor-age systematic beyond what is already captured, to good approximation, by standard host-mass corrections.</summary>
+    <category term="astro-ph.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.GA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-17T18:00:01Z</published>
+    <arxiv:comment>25 pages, 14 figures, 2 tables. Submitted to ApJ</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.CO"/>
+    <author>
+      <name>Yukei Murakami</name>
+    </author>
+    <author>
+      <name>Jack Tweddle</name>
+    </author>
+    <author>
+      <name>Phil Wiseman</name>
+    </author>
+    <author>
+      <name>Saurabh Jha</name>
+    </author>
+    <author>
+      <name>Adam Riess</name>
+    </author>
+    <author>
+      <name>Stephen Smartt</name>
+    </author>
+    <author>
+      <name>Maria Vincenzi</name>
+    </author>
+    <author>
+      <name>Gautham Adamane Pallathadka</name>
+    </author>
+    <author>
+      <name>Dillon Brout</name>
+    </author>
+    <author>
+      <name>David Jones</name>
+    </author>
+    <author>
+      <name>Daniel Scolnic</name>
+    </author>
+    <author>
+      <name>Elijah Marlin</name>
+    </author>
+    <author>
+      <name>Brodie Popovic</name>
+    </author>
+    <author>
+      <name>Lluís Galbany</name>
+    </author>
+    <author>
+      <name>Brian Schmidt</name>
+    </author>
+    <author>
+      <name>Keto Zhang</name>
+    </author>
+    <author>
+      <name>Mitchell Dixon</name>
+    </author>
+    <author>
+      <name>Conor Larison</name>
+    </author>
+    <author>
+      <name>Henry Ferguson</name>
+    </author>
+    <author>
+      <name>Alexei Filippenko</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2604.16249v1</id>
+    <title>Prebiotic Chemistry Insights for Dragonfly II: Thermodynamic Favorability of Nucleobases, Ribose, and Fatty Acids in Selk Crater on Titan</title>
+    <updated>2026-04-17T17:11:17Z</updated>
+    <link href="https://arxiv.org/abs/2604.16249v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.16249v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Saturn's moon Titan is a prime destination for investigating prebiotic chemistry beyond Earth, particularly at impact crater sites where transient liquid water may have enabled aqueous reactions between organic molecules. Selk crater represents one such environment and is a primary target of NASA's Dragonfly mission. Here, we present a thermodynamic assessment of nucleobases, ribose, and fatty acids formed from simple atmospheric precursors (HCN and C2H2) within a Selk-sized aqueous melt pool across varying ammonia (NH3) abundances. We find that ammonia acts as a chemical gatekeeper for molecular accessibility. In NH3-free systems, accessibility is restricted to adenine and butanoic acid. Once &gt;=1% NH3 is introduced, all investigated molecular classes become thermodynamically accessible. Distinct molecular classes have different NH3 sensitivities: nucleobases, ribose, and C2-C6 fatty acids yield peaks at 1% NH3, and C7-C12 fatty acids yield peaks at 2% NH3. The modeled preference for pyrimidines vs. purines and monotonic decline of fatty acid abundance with chain length qualitatively mirror patterns observed in carbonaceous meteorites and returned asteroid samples. We show how molecular distributions and cross-class correlations may provide indirect constraints on Selk's past aqueous environment, help constrain past ammonia availability, and distinguish abiotic production from potential anomalies. By coupling thermodynamic predictions with an assessment of Dragonfly's mass spectrometer (DraMS) capabilities, we posit concrete, testable predictions for evaluating Selk's prebiotic potential in situ.</summary>
+    <category term="astro-ph.EP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.chem-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-bio.BM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-17T17:11:17Z</published>
+    <arxiv:comment>Accepted in Planetary Science Journal, April 2026</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.EP"/>
+    <author>
+      <name>Ishaan Madan</name>
+    </author>
+    <author>
+      <name>Ben K. D. Pearce</name>
+    </author>
+    <arxiv:doi>10.3847/PSJ/ae5f91</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.3847/PSJ/ae5f91" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.27598v1</id>
+    <title>Quantifying Building Blocks of Life in Planetary Analog Materials: Implications for Prebiotic Chemistry and Biosignature Identification</title>
+    <updated>2026-03-29T09:40:00Z</updated>
+    <link href="https://arxiv.org/abs/2603.27598v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.27598v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Building blocks of life such as amino acids, nucleobases, and fatty acids are central to prebiotic chemistry and represent key targets in the search for planetary biosignatures. In planetary materials, biomolecules typically occur at trace levels within complex matrices, posing substantial analytical challenges, particularly for quantitative characterization. Here we develop a gas chromatography tandem mass spectrometry method that enables robust qualitative and quantitative analysis of 56 prebiotically relevant molecules. The method is applied to a Titan aerosol analog and, for the first time, to a Martian gypsum analog from the Qaidam Basin, revealing diverse inventories of amino acids, nucleobases, and fatty acids in both samples. In the Titan aerosol analog, the first detection of phenylalanine and an extensive inventory of fatty acids, together with elevated nucleobase abundances, offers new insights into atmospheric photochemical synthesis of prebiotic molecules. In the Martian analog sample, amino acids are detectable and exhibit pronounced biotic abiotic contrasts in abundance patterns relative to those observed in the Titan aerosol analog, whereas fatty acids show more overlapping abiotic and biotic signatures, highlighting the potential of amino acids as robust biosignatures. These results provide quantitative constraints on prebiotic chemical evolution and underscore the utility of GC-MS-MS for biosignature identification in planetary exploration.</summary>
+    <category term="astro-ph.EP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-29T09:40:00Z</published>
+    <arxiv:comment>Accepted in PSJ</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.EP"/>
+    <author>
+      <name>Xiaoou Luo</name>
+    </author>
+    <author>
+      <name>Chao He</name>
+    </author>
+    <author>
+      <name>Zhengbo Yang</name>
+    </author>
+    <author>
+      <name>Yingjian Wang</name>
+    </author>
+    <author>
+      <name>Ziyao Fang</name>
+    </author>
+    <author>
+      <name>Yu Liu</name>
+    </author>
+    <author>
+      <name>Sai Wang</name>
+    </author>
+    <author>
+      <name>Haixin Li</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2602.17996v1</id>
+    <title>Extended Mean-Field Theory for the 2D Hubbard Model in Degenerate Dilute Electron Gases: Fluctuations, Superconducting Dome, and Interaction Mechanisms in Strontium Titanate</title>
+    <updated>2026-02-20T05:09:22Z</updated>
+    <link href="https://arxiv.org/abs/2602.17996v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.17996v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Strontium titanate ($\mathrm{SrTiO_3, STO}$) dome-shaped superconducting transition temperature as a function of chemical potential, consistent with STO experiments, and shows that tunable s-wave and d-wave symmetries are modulated by doping. Superconducting fluctuations validate the mean-field approximation at low temperatures but destroy pairing at higher temperatures. The charge-density-wave order competes with superconductivity, enhances the effective electron mass inversely with the chemical potential, and increases with the interaction strength $U$ and the temperature $T$. SDW order is rare and fragile, while an additional magnetic term induces subtle band splitting. These findings suggest e-e contributions to STO's transport anomalies and provide criteria to distinguish e-e from e-ph origins, offering insights for engineering higher $T_c$ in dilute systems.</summary>
+    <category term="cond-mat.supr-con" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.mtrl-sci" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-20T05:09:22Z</published>
+    <arxiv:primary_category term="cond-mat.supr-con"/>
+    <author>
+      <name>Xing Yang</name>
+    </author>
+    <author>
+      <name>Xinyu Zhang</name>
+    </author>
+    <author>
+      <name>Xuchang Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2602.17762v2</id>
+    <title>Teen TITANS simulations - I. Inefficient intermediate-mass black hole seeding via stellar collisions in young massive clusters</title>
+    <updated>2026-12-04T14:02:52Z</updated>
+    <link href="https://arxiv.org/abs/2602.17762v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.17762v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Young massive clusters (YMCs) provide favorable environments for frequent stellar collisions, potentially leading to the formation of very massive stars (VMSs) and seeds of intermediate-mass black holes (IMBHs). We investigate repeated stellar collisions in YMCs using TITANS, a suite of 18 $N$-body simulations. Our models span cluster masses of $8\times10^{4}-9\times10^{5}\,\rm M_{\odot}$ and half-mass densities $ρ_{\rm h}=100-10^{5}\,\rm M_{\odot}\,\rm pc^{-3}$, corresponding to surface densities $Σ\sim10^{3}-2\times10^{5}\,\rm M_{\odot}\,\rm pc^{-2}$. They include high primordial binary fractions and represent YMCs in the low-redshift Universe. We find that repeated stellar collisions occur only in the densest clusters with short relaxation times, and are absent for $ρ_{\rm h}\lesssim500\,\rm M_{\odot}\,\rm pc^{-3}$ and $t_{\rm rh}\gtrsim1.3\,\rm Gyr$. Rapid mass segregation drives massive stars toward cluster centres, triggering collision chains even in systems with long core-collapse times. However, these chains are typically initiated by primordial binary mergers and involve only two collisions. Only three VMSs form through repeated collisions, reaching masses above $330\,\rm M_{\odot}$, while most collisionally formed VMSs remain below $300\,\rm M_{\odot}$ and originate from primordial binary mergers. None provide viable IMBH seeds, as most develop helium cores in the (pulsational) pair-instability regime. We form five IMBHs through stellar collisions involving stars at different evolutionary stages, while the dominant formation channel remains the merger of stellar-mass black holes, producing twelve IMBHs. Overall, our results show that stellar collision chains are inefficient at producing IMBHs above $140\,\rm M_{\odot}$ in local YMCs, as most collisionally formed VMSs enter the pair-instability regime.</summary>
+    <category term="astro-ph.GA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.HE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-19T19:00:05Z</published>
+    <arxiv:comment>13 pages, 12 figures, 2 tables. Comments welcome</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.GA"/>
+    <arxiv:journal_ref>A&amp;A 711, A57 (2026)</arxiv:journal_ref>
+    <author>
+      <name>Benedetta Mestichelli</name>
+    </author>
+    <author>
+      <name>Sara Rastello</name>
+    </author>
+    <author>
+      <name>Michela Mapelli</name>
+    </author>
+    <author>
+      <name>Manuel Arca Sedda</name>
+    </author>
+    <author>
+      <name>Marica Branchesi</name>
+    </author>
+    <arxiv:doi>10.1051/0004-6361/202659533</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1051/0004-6361/202659533" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2511.15835v2</id>
+    <title>Methane on the temperate exo-Saturn TOI-199b</title>
+    <updated>2026-07-16T00:05:16Z</updated>
+    <link href="https://arxiv.org/abs/2511.15835v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2511.15835v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Temperate ($T_{\rm eq}&lt;400$ K) gas giants represent an unexplored frontier in exoplanet atmospheric spectroscopy. Orbiting a G-type star every $\sim100$ days, the Saturn-mass exoplanet TOI-199 b ($T_{\rm eq}=350$ K) is one of the most favorable low-temperature gas giants for atmospheric study. Here, we present its transmission spectrum from a single transit observed with JWST's NIRSpec G395M mode. Despite lower-than-nominal precision due to a pointing misalignment, the spectrum reveals the presence of CH$_4$ (Bayes factor of $\sim$700 in a cloudy atmosphere), corresponding to a metallicity of $\rm{C/H}=13^{+78}_{-12}\times$ solar, although the absence of detectable CO and CO$_2$ at the current precision disfavors metallicities $\gtrsim50\times$ solar. We also tested several haze prescriptions (Titan-like tholin, soot, and water-rich tholin), but the preference for these models is weak (Bayes factors of $\sim 2$ relative to the clear case). The spectrum also shows an increase in transit depth near 3 $μ$m, which our self-consistent models attribute to either NH$_3$ or, less likely, HCN. Follow-up observations could distinguish between these species, helping determine the planet's vertical mixing regime. The TOI-199 system exhibits strong transit timing variations (TTVs) due to an outer non-transiting giant planet. For planet c, our TTV analysis reduces its mass uncertainty by 50% and prefers a slightly longer orbital period (but still within the conservative habitable zone) and higher eccentricity relative to previous studies. TOI-199 b serves as the first data point for studying clouds and hazes in temperate gas giants, with the detection of spectral features in its transmission spectrum indicating that temperate gas giants are promising targets for detailed atmospheric characterization.</summary>
+    <category term="astro-ph.EP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-11-19T19:44:30Z</published>
+    <arxiv:comment>22 pages, 13 figures, published in AJ</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.EP"/>
+    <arxiv:journal_ref>AJ, 171, 354 (2026)</arxiv:journal_ref>
+    <author>
+      <name>Aaron Bello-Arufe</name>
+    </author>
+    <author>
+      <name>Renyu Hu</name>
+    </author>
+    <author>
+      <name>Mantas Zilinskas</name>
+    </author>
+    <author>
+      <name>Jeehyun Yang</name>
+    </author>
+    <author>
+      <name>Armen Tokadjian</name>
+    </author>
+    <author>
+      <name>Luis Welbanks</name>
+    </author>
+    <author>
+      <name>Guangwei Fu</name>
+    </author>
+    <author>
+      <name>Michael Greklek-McKeon</name>
+    </author>
+    <author>
+      <name>Mario Damiano</name>
+    </author>
+    <author>
+      <name>Jonathan Gomez Barrientos</name>
+    </author>
+    <author>
+      <name>Heather A. Knutson</name>
+    </author>
+    <author>
+      <name>David K. Sing</name>
+    </author>
+    <author>
+      <name>Xi Zhang</name>
+    </author>
+    <arxiv:doi>10.3847/1538-3881/ae4fba</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.3847/1538-3881/ae4fba" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2511.09636v1</id>
+    <title>Prebiotic Chemistry Insights for Dragonfly: Thermodynamics of Amino Acid Synthesis in Selk Crater on Titan</title>
+    <updated>2025-11-12T19:00:04Z</updated>
+    <link href="https://arxiv.org/abs/2511.09636v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2511.09636v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Saturnian moon Titan presents a compelling testbed for probing prebiotic chemistry beyond early Earth. Impact-generated melt pools provide transient aqueous habitats in an otherwise cryogenic environment. We use Cantera equilibrium models to assess whether mixtures of hydrogen cyanide (HCN), acetylene (C2H2), and ammonia (NH3) can drive amino acid synthesis in Selk-sized craters. Across twenty-one amino acids (twenty proteinogenic plus beta-alanine), NH3-free systems yield only proline, alanine, and beta-alanine, whereas adding as little as 1% NH3 (relative to H2O) renders almost the full suite accessible, with yields peaking at 2% and tapering thereafter. The NH3-free alanine result implies alternative pathways beyond classical Strecker or aminonitrile hydrolysis, suggesting acetylene, abundant on Titan but scarce on early Earth, as a plausible feedstock. We identify acrylonitrile (detected on Titan) as a thermodynamically favorable intermediate that can convert to alanine under aqueous conditions in an NH3-free pathway. For glycine and alanine production from nitrile hydrolysis, comparison with laboratory kinetics shows that our equilibrium models predict near-complete conversion, while observed rates yield only partial products over weeks. Yet estimated chemical equilibration times (years-centuries) are far shorter than melt lifetimes, supporting plausibility of equilibrium in situ. These predictions are directly testable with Dragonfly mass spectrometer (DraMS), for which we recommend pre-flight standards to test proline, alanine, beta-alanine, cysteine, and methionine. The first three offer the best chances for amino acid detection regardless of ammonia availability; the latter two offer diagnostic tools for determining the presence of reactive sulfur in post-impact Titan ponds.</summary>
+    <category term="astro-ph.EP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.chem-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="q-bio.BM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-11-12T19:00:04Z</published>
+    <arxiv:comment>Note that there is an appendix after the references of the main manuscript</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.EP"/>
+    <author>
+      <name>Ishaan Madan</name>
+    </author>
+    <author>
+      <name>Ben K. D. Pearce</name>
+    </author>
+    <arxiv:doi>10.3847/PSJ/ae1c18</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.3847/PSJ/ae1c18" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2510.24575v1</id>
+    <title>A Deep Search for Exomoons Around WISE 0855 With JWST</title>
+    <updated>2025-10-28T16:10:15Z</updated>
+    <link href="https://arxiv.org/abs/2510.24575v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.24575v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>JWST is collecting time-series observations of many free-floating planets (FFPs) to study their weather, but these light curves are the ideal datasets to search for exomoons that transit the FFP during observations. In this paper, we present observations of the planetary-mass Y dwarf ($T=250-285K$, $M = 6.5\pm3.5 M_{Jup}$, d = 2.3$\,$pc) WISE J085510.83-071442.5 (WISE 0855), whose proximity and brightness make it ideal for a transiting exomoon search. We examine 11 hours of time-series spectra from the JWST Near-Infrared Spectrograph (NIRSpec) whose sensitivity, in combination with Gaussian process (GP) modeling, allows for the disentanglement of exomoon transits from WISE 0855's variability. We do not find statistically significant evidence of an exomoon transit in this dataset. Using injection and recovery tests of artificial transits for depths ranging between 0.1-1% (0.35-1.12 $R_{\oplus}$) we explore the exomoon parameter space where we could successfully detect transits. For transit depths $\geq 0.5\%$ (1.96$\,R_{\text{Titan}}$), our detection rate is 96%, which, for WISE 0855, corresponds to a moon with a companion-to-host mass ratio similar to that of Titan and Saturn. Given our sensitivity, transit probabilities, and our observational duration, we determine a $\sim$91% probability of detecting a Titan mass analog exomoon after 18 such observations if every observed system hosts a Titan mass analog exomoon in a Galilean-like system. This suggests that JWST observations of dozens of FFPs could yield meaningful constraints on the occurrence rate of exomoons. This paper is the first demonstration that JWST is sensitive to Galilean moon mass analogs around FFPs.</summary>
+    <category term="astro-ph.EP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.IM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.SR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-28T16:10:15Z</published>
+    <arxiv:comment>19 pages, 18 figures, accepted for publication in AJ</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.EP"/>
+    <author>
+      <name>Mikayla J. Wilson</name>
+    </author>
+    <author>
+      <name>Mary Anne Limbach</name>
+    </author>
+    <author>
+      <name>Andrew J. Skemer</name>
+    </author>
+    <author>
+      <name>Johanna M. Vos</name>
+    </author>
+    <author>
+      <name>Brittany E. Miles</name>
+    </author>
+    <author>
+      <name>Melanie J. Rowland</name>
+    </author>
+    <author>
+      <name>Andrew Vanderburg</name>
+    </author>
+    <author>
+      <name>Adam C. Schneider</name>
+    </author>
+    <author>
+      <name>Caroline Morley</name>
+    </author>
+    <author>
+      <name>Brooke Kotten</name>
+    </author>
+    <author>
+      <name>Andrew Householder</name>
+    </author>
+    <author>
+      <name>Roxana Lupu</name>
+    </author>
+    <author>
+      <name>James Mang</name>
+    </author>
+    <author>
+      <name>Richard Freedman</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2506.21648v1</id>
+    <title>Advanced System Engineering Approaches to Emerging Challenges in Planetary and Deep-Space Exploration</title>
+    <updated>2025-06-26T12:01:47Z</updated>
+    <link href="https://arxiv.org/abs/2506.21648v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.21648v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper presents innovative solutions to critical challenges in planetary and deep-space exploration electronics. We synthesize findings across diverse mission profiles, highlighting advances in: (1) MARTIAN positioning systems with dual-frequency transmission to achieve $\pm$1m horizontal accuracy; (2) artificial reef platforms for Titan's hydrocarbon seas utilizing specialized sensor arrays and multi-stage communication chains; (3) precision orbital rendezvous techniques demonstrating novel thermal protection solutions; (4) miniaturized CubeSat architectures for asteroid exploration with optimized power-to-mass ratios; and (5) next-generation power management systems for MARS rovers addressing dust accumulation challenges. These innovations represent promising directions for future space exploration technologies, particularly in environments where traditional Earth-based electronic solutions prove inadequate. The interdisciplinary nature of these developments highlights the critical intersection of aerospace engineering, electrical engineering, and planetary science in advancing human exploration capabilities beyond Earth orbit.</summary>
+    <category term="astro-ph.IM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.EP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.RO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="eess.SY" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-06-26T12:01:47Z</published>
+    <arxiv:primary_category term="astro-ph.IM"/>
+    <author>
+      <name>J. de Curtò</name>
+    </author>
+    <author>
+      <name>Cristina LiCalzi</name>
+    </author>
+    <author>
+      <name>Julien Tubiana Warin</name>
+    </author>
+    <author>
+      <name>Jack Gehlert</name>
+    </author>
+    <author>
+      <name>Brian Langbein</name>
+    </author>
+    <author>
+      <name>Alexandre Gamboa</name>
+    </author>
+    <author>
+      <name>Chris Sixbey</name>
+    </author>
+    <author>
+      <name>William Maguire</name>
+    </author>
+    <author>
+      <name>Santiago Fernández</name>
+    </author>
+    <author>
+      <name>Álvaro Maestroarena</name>
+    </author>
+    <author>
+      <name>Alex Brenchley</name>
+    </author>
+    <author>
+      <name>Logan Maroclo</name>
+    </author>
+    <author>
+      <name>Philemon Mercado</name>
+    </author>
+    <author>
+      <name>Joshua DeJohn</name>
+    </author>
+    <author>
+      <name>Cesar Velez</name>
+    </author>
+    <author>
+      <name>Ethan Dahmus</name>
+    </author>
+    <author>
+      <name>Taylor Steinys</name>
+    </author>
+    <author>
+      <name>David Fritz</name>
+    </author>
+    <author>
+      <name>I. de Zarzà</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2506.14841v1</id>
+    <title>How CO Affects the Composition of Titan's Tholins Generated with ECR Plasma</title>
+    <updated>2025-06-16T04:08:15Z</updated>
+    <link href="https://arxiv.org/abs/2506.14841v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2506.14841v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Titan's atmosphere possesses thick haze layers, but their formation mechanisms remain poorly understood, including the influence of oxygen-containing gas components on organic matter synthesis. As the most abundant oxygen-containing gas, the presence of CO has been found to exert a significant impact on the generation of oxygen-containing organic compounds. Therefore, investigating the influence of CO on the production and composition of Tholins through laboratory simulations, holds profound scientific significance in the context of Titan. The work presented here is an experimental simulation designed to evaluate the impact of CO on the atmospheric chemistry of Titan. To this end, CO was introduced into the standard N2/CH4 mixture at varying mixing ratios from 0.2% to 9%, and exposed to Electron Cyclotron Resonance (ECR) plasma to initiate photochemical reactions. Optical emission spectroscopy was employed for gas-phase in situ characterization, while infrared spectroscopy and high-resolution mass spectrometry were used to analyze the resulting solid products (tholins). Our results demonstrate that the addition of CO enriches the complexity of the chemical system. CO not only supplies oxygen to the system, but also enhances nitrogen's reactivity and incorporation, enhancing the number and quantity of the organic products.</summary>
+    <category term="physics.chem-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.EP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.plasm-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-06-16T04:08:15Z</published>
+    <arxiv:comment>18 pages, 10 figures</arxiv:comment>
+    <arxiv:primary_category term="physics.chem-ph"/>
+    <arxiv:journal_ref>Planet. Sci. J. 6 47 (2025)</arxiv:journal_ref>
+    <author>
+      <name>Zhengbo Yang</name>
+    </author>
+    <author>
+      <name>Yu Liu</name>
+    </author>
+    <author>
+      <name>Chao He</name>
+    </author>
+    <author>
+      <name>Pengcheng Yu</name>
+    </author>
+    <author>
+      <name>Rong Jin</name>
+    </author>
+    <author>
+      <name>Xiangqun Liu</name>
+    </author>
+    <author>
+      <name>Jinpu Zhang</name>
+    </author>
+    <author>
+      <name>Jiuhou Lei</name>
+    </author>
+    <arxiv:doi>10.3847/PSJ/adaeb5</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.3847/PSJ/adaeb5" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2503.19118v1</id>
+    <title>Impacts into Titan's methane-clathrate crust as a source of atmospheric methane</title>
+    <updated>2025-03-24T20:14:33Z</updated>
+    <link href="https://arxiv.org/abs/2503.19118v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2503.19118v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Titan is the only icy satellite in the solar system with a dense atmosphere. This atmosphere is composed primarily of nitrogen with a few percent methane, which supports an active, methane-based hydrological cycle on Titan. The presence of methane, however, is intriguing, as its lifetime is likely much shorter than the age of the solar system due to its irreversible destruction by UV photolysis. To explain Titan's current atmospheric methane abundance, it is hypothesised that a replenishment mechanism is needed. One such mechanism may be crater forming impacts; a methane-clathrate layer potentially covering the surface of Titan may act as a reservoir that releases methane when disrupted by impacts. Here, we perform impact simulations into methane-clathrate layers to investigate the amount of methane released via impacts. Our simulations show that the amount of methane released into the atmosphere depends on both the impactor size and the methane-clathrate layer thickness. A single 20-km-diameter impactor releases up to 1% of Titan's current atmospheric methane mass; the effect of impact obliquity and surface porosity may further increase the released mass by a factor of 2-3. The release rate from impacts is lower than the net loss rate by photolysis, but the released methane mass via impacts can enhance the lifetime of methane in Titan's atmosphere by up to 3%. Menrva-sized (&gt; 400 km diameter) crater-forming impacts directly liberate of $\sim$15% Titan's current atmospheric methane. The direct heating of the atmosphere by the impactor might contribute to additional crustal heating and methane release.</summary>
+    <category term="astro-ph.EP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-03-24T20:14:33Z</published>
+    <arxiv:comment>24 pages, 8 figures, accepted for publication in JGR: Planets</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.EP"/>
+    <author>
+      <name>Shigeru Wakita</name>
+    </author>
+    <author>
+      <name>Brandon C. Johnson</name>
+    </author>
+    <author>
+      <name>Jason M. Soderblom</name>
+    </author>
+    <author>
+      <name>Jordan K. Steckloff</name>
+    </author>
+    <author>
+      <name>Alexandria V. Johnson</name>
+    </author>
+    <author>
+      <name>Catherine D. Neish</name>
+    </author>
+    <author>
+      <name>Jahnavi Shah</name>
+    </author>
+    <author>
+      <name>Paul Corlies</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2503.18049v1</id>
+    <title>Efficient and inefficient hydrodynamic escape of exo-satellite atmospheres driven by irradiation from their young giant planets</title>
+    <updated>2025-03-23T12:34:36Z</updated>
+    <link href="https://arxiv.org/abs/2503.18049v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2503.18049v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The bolometric radiation from a central body is potentially a powerful driver of atmospheric escape from planets or satellites. When heated above their equilibrium temperatures those satellites, due to their low surface gravity, are be prone to significant atmospheric erosion. Such high temperatures can be reached through a known mechanism: a large ratio of the irradiation to re-radiation opacities of the atmospheric species. We investigate this mechanism for irradiating black-bodies of sub-stellar temperatures and find that specific molecules exist, such as $\rm NH_3$ and $\rm CH_4$, which develop temperature inversions under the irradiation of young post-formation giant planets. These non-isothermal temperature profiles lead to escape rates that can significantly exceed isothermal Parker-model escape rates evaluated at the satellite's equilibrium temperature. Our results indicate that exo-satellites can lose most of their atmospheric mass through this mechanism if the cooling of the exo-satellite's interior is not too rapid. In all scenarios, we find a hierarchical ordering of escape rates of atmospheric species due to thermal decoupling in the upper atmosphere. This thermal decoupling leads to a natural depletion of $\rm CH_4$ and retention of $\rm NH_3$ in our models. We find that giant planets with masses above 2$m_{\rm Jup}$, for cold starts and above 1$m_{\rm Jup}$ in hot start scenarios are able to remove the majority of a Titan analogue's atmosphere. Hence, finding and characterizing exomoon atmospheres in hypothetical future surveys can constrain the post-formation cooling behaviour of giant planets.</summary>
+    <category term="astro-ph.EP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-03-23T12:34:36Z</published>
+    <arxiv:comment>22 pdf pages. Accepted for publication in MNRAS</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.EP"/>
+    <author>
+      <name>Matthäus Schulik</name>
+    </author>
+    <author>
+      <name>James E. Owen</name>
+    </author>
+    <author>
+      <name>Richard A. Booth</name>
+    </author>
+    <author>
+      <name>Shun Fai Ling</name>
+    </author>
+    <author>
+      <name>Shun Ping Wong</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2503.01351v1</id>
+    <title>Understanding the formation of Saturn's regular moons in the context of giant planet moons formation scenarios</title>
+    <updated>2025-03-03T09:43:06Z</updated>
+    <link href="https://arxiv.org/abs/2503.01351v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2503.01351v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This article explores the different formation scenarios of the Kronian moons system in the context of a highly dissipative Saturn, with the objective of identifying the most likely of these scenarios. First, we review the diversity of objects - moons and rings - orbiting solar system giant planets, and the diversity of their architectures, which formation scenarios must reproduce. We then identify in this broader context the specific features of the Saturn system, such as the particularly large spectrum of its moon masses, the uniqueness of Titan and the presence of both dense and tenuous rings, before discussing the applicability of the different giant planet moon formation scenarios to the Saturn case. We discuss each of the most relevant scenarios and their respective merits. Finally, we tentatively propose a "favorite" scenario and we identify the key observations to be made by future space missions and/or Earth-based telescopic observations to validate this scenario or possibly alternative ones.</summary>
+    <category term="astro-ph.EP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-03-03T09:43:06Z</published>
+    <arxiv:comment>44 pages, 13 figures, accepted for publication in Space Science Reviews, as a part of the collection "New Vision of the Saturnian System in the Context of a Highly Dissipative Saturn" presenting the results from the ISSI Workhop "New Vision of the Saturnian System in the Context of a Highly Dissipative Saturn"</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.EP"/>
+    <author>
+      <name>Michel Blanc</name>
+    </author>
+    <author>
+      <name>Aurélien Crida</name>
+    </author>
+    <author>
+      <name>Yuhito Shibaike</name>
+    </author>
+    <author>
+      <name>Sebastien Charnoz</name>
+    </author>
+    <author>
+      <name>Maryame El Moutamid</name>
+    </author>
+    <author>
+      <name>Paul Estrada</name>
+    </author>
+    <author>
+      <name>Olivier Mousis</name>
+    </author>
+    <author>
+      <name>Julien Salmon</name>
+    </author>
+    <author>
+      <name>Antoine Schneeberger</name>
+    </author>
+    <author>
+      <name>Pierre Vernazza</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2502.18610v1</id>
+    <title>Exploring the Onset of Collectivity Approaching N=40 through Manganese Masses</title>
+    <updated>2025-02-25T19:55:42Z</updated>
+    <link href="https://arxiv.org/abs/2502.18610v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2502.18610v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Isotopes in the region of the nuclear chart below $^{68}\mathrm{Ni}$ have been the subject of intense experimental and theoretical effort due to the potential onset of a new ``island of inversion'' when crossing the harmonic oscillator subshell closure at $N = 40$. We have measured the masses of $^{64-68}\textrm{Mn}$ using TITAN's multiple-reflection time-of-flight mass spectrometer, resulting in the first precision mass measurements of $^{67}\mathrm{Mn}$ and $^{68}\mathrm{Mn}$. These results are compared to \textit{ab initio} calculations and modern shell model calculations and show an increase in collectivity approaching $N=40$.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-02-25T19:55:42Z</published>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>C. Chambers</name>
+    </author>
+    <author>
+      <name>M. P. Reiter</name>
+    </author>
+    <author>
+      <name>A. T. Gallant</name>
+    </author>
+    <author>
+      <name>M. Yavor</name>
+    </author>
+    <author>
+      <name>C. Andreoiu</name>
+    </author>
+    <author>
+      <name>C. Babcock</name>
+    </author>
+    <author>
+      <name>J. Bergmann</name>
+    </author>
+    <author>
+      <name>T. Dickel</name>
+    </author>
+    <author>
+      <name>J. Dilling</name>
+    </author>
+    <author>
+      <name>E. Dunling</name>
+    </author>
+    <author>
+      <name>G. Gwinner</name>
+    </author>
+    <author>
+      <name>Z. Hockenbery</name>
+    </author>
+    <author>
+      <name>J. D. Holt</name>
+    </author>
+    <author>
+      <name>R. Klawitter</name>
+    </author>
+    <author>
+      <name>B. Kootte</name>
+    </author>
+    <author>
+      <name>Y. Lan</name>
+    </author>
+    <author>
+      <name>J. Lassen</name>
+    </author>
+    <author>
+      <name>E. Leistenschneider</name>
+    </author>
+    <author>
+      <name>R. Li</name>
+    </author>
+    <author>
+      <name>T. Miyagi</name>
+    </author>
+    <author>
+      <name>M. Mostamand</name>
+    </author>
+    <author>
+      <name>W. R. Plaß</name>
+    </author>
+    <author>
+      <name>C. Scheidenberger</name>
+    </author>
+    <author>
+      <name>R. Thompson</name>
+    </author>
+    <author>
+      <name>M. Vansteenkiste</name>
+    </author>
+    <author>
+      <name>M. E. Wieser</name>
+    </author>
+    <author>
+      <name>A. A. Kwiatkowski</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2502.06720v1</id>
+    <title>Refined topology of the N = 20 island of inversion with high precision mass measurements of $^{31-33}$Na and $^{31-35}$Mg</title>
+    <updated>2025-02-10T17:49:10Z</updated>
+    <link href="https://arxiv.org/abs/2502.06720v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2502.06720v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Mass measurements of $^{31-33}$Na and $^{31-35}$Mg using the TITAN MR-TOF-MS at TRIUMF's ISAC facility are presented, with the uncertainty of the $^{33}$Na mass reduced by over two orders of magnitude. The excellent performance of the MR-TOF-MS has also allowed the discovery of a millisecond isomer in $^{32}$Na. The precision obtained shows that the binding energy of the normally closed N = 20 neutron shell reaches a minimum for $^{32}$Mg but increases significantly for $^{31}$Na, hinting at the possibility of enhanced shell strength toward the unbound $^{28}$O. We compare the results with new ab initio predictions that raise intriguing questions of nuclear structure beyond the dripline.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-02-10T17:49:10Z</published>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Phys. Rev. Lett. 134, 052503, (2025)</arxiv:journal_ref>
+    <author>
+      <name>E. M. Lykiardopoulou</name>
+    </author>
+    <author>
+      <name>C. Walls</name>
+    </author>
+    <author>
+      <name>J. Bergmann</name>
+    </author>
+    <author>
+      <name>M. Brodeur</name>
+    </author>
+    <author>
+      <name>C. Brown</name>
+    </author>
+    <author>
+      <name>J. Cardona</name>
+    </author>
+    <author>
+      <name>A. Czihaly</name>
+    </author>
+    <author>
+      <name>T. Dickel</name>
+    </author>
+    <author>
+      <name>T. Duguet</name>
+    </author>
+    <author>
+      <name>J. -P. Ebran</name>
+    </author>
+    <author>
+      <name>M. Frosini</name>
+    </author>
+    <author>
+      <name>Z. Hockenbery</name>
+    </author>
+    <author>
+      <name>J. D. Holt</name>
+    </author>
+    <author>
+      <name>A. Jacobs</name>
+    </author>
+    <author>
+      <name>S. Kakkar</name>
+    </author>
+    <author>
+      <name>B. Kootte</name>
+    </author>
+    <author>
+      <name>T. Miyagi</name>
+    </author>
+    <author>
+      <name>A. Mollaebrahimi</name>
+    </author>
+    <author>
+      <name>T. Murboeck</name>
+    </author>
+    <author>
+      <name>P. Navratil</name>
+    </author>
+    <author>
+      <name>T. Otsuka</name>
+    </author>
+    <author>
+      <name>W. R. Plaß</name>
+    </author>
+    <author>
+      <name>S. Paul</name>
+    </author>
+    <author>
+      <name>W. S. Porter</name>
+    </author>
+    <author>
+      <name>M. P. Reiter</name>
+    </author>
+    <author>
+      <name>A. Scalesi</name>
+    </author>
+    <author>
+      <name>C. Scheidenberger</name>
+    </author>
+    <author>
+      <name>V. Somà</name>
+    </author>
+    <author>
+      <name>N. Shimizu</name>
+    </author>
+    <author>
+      <name>Y. Wang</name>
+    </author>
+    <author>
+      <name>D. Lunney</name>
+    </author>
+    <author>
+      <name>J. Dilling</name>
+    </author>
+    <author>
+      <name>A. A. Kwiatkowski</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevLett.134.052503</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevLett.134.052503" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2501.06723v1</id>
+    <title>Precision mass measurements of $^{74-76}$Sr using TITAN's Multiple-Reflection Time-of-Flight Mass Spectrometer</title>
+    <updated>2025-01-12T06:10:37Z</updated>
+    <link href="https://arxiv.org/abs/2501.06723v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2501.06723v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We report precision mass measurements of $^{74-76}$Sr performed with the TITAN Multiple-Reflection Time-of-Flight Mass Spectrometer. This marks a first time mass measurement of $^{74}$Sr and gives increased mass precision to both $^{75}$Sr and $^{76}$Sr which were previously measured using storage ring and Penning trap methods, respectively. This completes the A = 74, T = 1 isospin triplet and gives increased precision to the A = 75, T = 1/2 isospin doublet which are both the heaviest experimentally evaluated triplets and doublets to date. The new data allow us to evaluate coefficients of the isobaric multiplet mass equation for the first time at A = 74, and with increased precision at A = 75. With increased precision of 75Sr, we confirm the recent measurement reported by CSRe which was used to remove a staggering anomaly in the doublets. New ab initio valence-space in-medium similarity renormalization group calculations of the T = 1 triplet are presented at A = 74. We also investigate the impact of the new mass data on the reaction flow of the rapid proton capture process in type I x-ray bursts using a single-zone model.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-01-12T06:10:37Z</published>
+    <arxiv:comment>7 pages, 3 figures, 1 table</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>Z. Hockenbery</name>
+      <arxiv:affiliation>TRIUMF, Vancouver, British Columbia, Canada</arxiv:affiliation>
+      <arxiv:affiliation>Department of Physics and Astronomy, University of Manitoba, Winnipeg, Manitoba, Canada</arxiv:affiliation>
+    </author>
+    <author>
+      <name>T. Murböck</name>
+      <arxiv:affiliation>TRIUMF, Vancouver, British Columbia, Canada</arxiv:affiliation>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität Gießen, Gießen, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>B. Ashrafkhani</name>
+      <arxiv:affiliation>TRIUMF, Vancouver, British Columbia, Canada</arxiv:affiliation>
+      <arxiv:affiliation>Department of Physics and Astronomy, University of Calgary, Calgary, Alberta, Canada</arxiv:affiliation>
+    </author>
+    <author>
+      <name>J. Bergmann</name>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität Gießen, Gießen, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>C. Brown</name>
+      <arxiv:affiliation>TRIUMF, Vancouver, British Columbia, Canada</arxiv:affiliation>
+      <arxiv:affiliation>School of Physics and Astronomy, University of Edinburgh, Edinburgh, United Kingdom</arxiv:affiliation>
+    </author>
+    <author>
+      <name>T. Brunner</name>
+      <arxiv:affiliation>Department of Physics, McGill University, Montréal, QC, Canada</arxiv:affiliation>
+    </author>
+    <author>
+      <name>J. Cardona</name>
+      <arxiv:affiliation>TRIUMF, Vancouver, British Columbia, Canada</arxiv:affiliation>
+      <arxiv:affiliation>Department of Physics and Astronomy, University of Manitoba, Winnipeg, Manitoba, Canada</arxiv:affiliation>
+    </author>
+    <author>
+      <name>T. Dickel</name>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität Gießen, Gießen, Germany</arxiv:affiliation>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>E. Dunling</name>
+      <arxiv:affiliation>TRIUMF, Vancouver, British Columbia, Canada</arxiv:affiliation>
+    </author>
+    <author>
+      <name>J. D. Holt</name>
+      <arxiv:affiliation>TRIUMF, Vancouver, British Columbia, Canada</arxiv:affiliation>
+      <arxiv:affiliation>Department of Physics, McGill University, Montréal, QC, Canada</arxiv:affiliation>
+    </author>
+    <author>
+      <name>C. Hornung</name>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>B. S. Hu</name>
+      <arxiv:affiliation>National Center for Computational Sciences, Oak Ridge National Laboratory, Oak Ridge, Tennessee, USA</arxiv:affiliation>
+      <arxiv:affiliation>Physics Division, Oak Ridge National Laboratory, Oak Ridge, Tennessee, USA</arxiv:affiliation>
+    </author>
+    <author>
+      <name>C. Izzo</name>
+      <arxiv:affiliation>Facility for Rare Isotope Beams, East Lansing, Michigan, USA</arxiv:affiliation>
+    </author>
+    <author>
+      <name>A. Jacobs</name>
+      <arxiv:affiliation>Argonne National Laboratory, Lemont, Illinois, USA</arxiv:affiliation>
+    </author>
+    <author>
+      <name>A. Javaji</name>
+      <arxiv:affiliation>TRIUMF, Vancouver, British Columbia, Canada</arxiv:affiliation>
+      <arxiv:affiliation>Department of Physics and Astronomy, University of Manitoba, Winnipeg, Manitoba, Canada</arxiv:affiliation>
+    </author>
+    <author>
+      <name>S. Kakkar</name>
+      <arxiv:affiliation>TRIUMF, Vancouver, British Columbia, Canada</arxiv:affiliation>
+      <arxiv:affiliation>Department of Physics and Astronomy, University of Manitoba, Winnipeg, Manitoba, Canada</arxiv:affiliation>
+    </author>
+    <author>
+      <name>B. Kootte</name>
+      <arxiv:affiliation>TRIUMF, Vancouver, British Columbia, Canada</arxiv:affiliation>
+      <arxiv:affiliation>Department of Physics and Astronomy, University of Manitoba, Winnipeg, Manitoba, Canada</arxiv:affiliation>
+    </author>
+    <author>
+      <name>G. Kripko-Koncz</name>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität Gießen, Gießen, Germany</arxiv:affiliation>
+      <arxiv:affiliation>Helmholtz Research Academy Hesse for FAIR</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Ali Mollaebrahimi</name>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>D. Lascar</name>
+      <arxiv:affiliation>Center for Fundamental Physics, Northwestern University, Evanston, Illinois, USA</arxiv:affiliation>
+    </author>
+    <author>
+      <name>E. M. Lykiardopoulou</name>
+      <arxiv:affiliation>TRIUMF, Vancouver, British Columbia, Canada</arxiv:affiliation>
+      <arxiv:affiliation>Department of Physics and Astronomy, University of British Columbia, Vancouver, British Columbia, Canada</arxiv:affiliation>
+    </author>
+    <author>
+      <name>I. Mukul</name>
+      <arxiv:affiliation>TRIUMF, Vancouver, British Columbia, Canada</arxiv:affiliation>
+    </author>
+    <author>
+      <name>S. F. Paul</name>
+      <arxiv:affiliation>TRIUMF, Vancouver, British Columbia, Canada</arxiv:affiliation>
+    </author>
+    <author>
+      <name>W. R. Plaß</name>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität Gießen, Gießen, Germany</arxiv:affiliation>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>W. S. Porter</name>
+      <arxiv:affiliation>TRIUMF, Vancouver, British Columbia, Canada</arxiv:affiliation>
+      <arxiv:affiliation>Department of Physics and Astronomy, University of British Columbia, Vancouver, British Columbia, Canada</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. P. Reiter</name>
+      <arxiv:affiliation>School of Physics and Astronomy, University of Edinburgh, Edinburgh, United Kingdom</arxiv:affiliation>
+    </author>
+    <author>
+      <name>J. Ringuette</name>
+      <arxiv:affiliation>TRIUMF, Vancouver, British Columbia, Canada</arxiv:affiliation>
+      <arxiv:affiliation>Department of Physics, Colorado School of Mines, Golden, Colorado, USA</arxiv:affiliation>
+    </author>
+    <author>
+      <name>H. Schatz</name>
+      <arxiv:affiliation>Facility for Rare Isotope Beams, East Lansing, Michigan, USA</arxiv:affiliation>
+      <arxiv:affiliation>Department of Physics and Astronomy, Michigan State University, East Lansing, Michigan, USA</arxiv:affiliation>
+      <arxiv:affiliation>Joint Institute for Nuclear Astrophysics Center for the Evolution of the Elements</arxiv:affiliation>
+    </author>
+    <author>
+      <name>C. Scheidenberger</name>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität Gießen, Gießen, Germany</arxiv:affiliation>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+      <arxiv:affiliation>Helmholtz Forschungsakademie Hessen für FAIR</arxiv:affiliation>
+    </author>
+    <author>
+      <name>C. Walls</name>
+      <arxiv:affiliation>TRIUMF, Vancouver, British Columbia, Canada</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Y. Wang</name>
+      <arxiv:affiliation>TRIUMF, Vancouver, British Columbia, Canada</arxiv:affiliation>
+      <arxiv:affiliation>Department of Physics and Astronomy, University of British Columbia, Vancouver, British Columbia, Canada</arxiv:affiliation>
+    </author>
+    <author>
+      <name>A. A. Kwiatkowski</name>
+      <arxiv:affiliation>TRIUMF, Vancouver, British Columbia, Canada</arxiv:affiliation>
+      <arxiv:affiliation>Department of Physics and Astronomy, University of Victoria, Victoria, British Columbia, Canada</arxiv:affiliation>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2412.10259v5</id>
+    <title>Convergence on the Proton Drip-Line in Thulium</title>
+    <updated>2025-08-09T19:30:55Z</updated>
+    <link href="https://arxiv.org/abs/2412.10259v5" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2412.10259v5" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Direct observation of proton emission for very small Q-values is often unfeasible due to the long partial half-lives of the proton emission channel associated with tunneling through the Coulomb barrier. Therefore, proton emitters with very small decay energies may require the masses of both parent and daughter nuclei in order to establish them as proton unbound. Nuclear mass models have been used to predict the proton drip-line of the thulium (Tm) isotopic chain ($Z=69$), but until now the proton separation energy has not been experimentally tested. Mass measurements were performed using a Multiple Reflection Time-Of-Flight Mass Spectrometer (MR-TOF-MS) at TRIUMF's TITAN facility to conclusively map the limit of proton-bound Tm. The masses of neutron-deficient, $^{149}$Tm and $^{150}$Tm, combined with measurements of $^{149m,g}$Er (which were found to deviate from literature by $\approx$150 keV), provide the first experimental confirmation that $^{149}$Tm is the first proton-unbound nuclide in the Tm chain. Our measurements also enable the strength of the $N=82$ neutron shell gap to be determined at the Tm proton drip-line, providing evidence supporting its continued existence.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-12-13T16:29:45Z</published>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>B. Kootte</name>
+    </author>
+    <author>
+      <name>M. P. Reiter</name>
+    </author>
+    <author>
+      <name>C. Andreoiu</name>
+    </author>
+    <author>
+      <name>S. Beck</name>
+    </author>
+    <author>
+      <name>J. Bergmann</name>
+    </author>
+    <author>
+      <name>T. Brunner</name>
+    </author>
+    <author>
+      <name>T. Dickel</name>
+    </author>
+    <author>
+      <name>K. A. Dietrich</name>
+    </author>
+    <author>
+      <name>J. Dilling</name>
+    </author>
+    <author>
+      <name>E. Dunling</name>
+    </author>
+    <author>
+      <name>J. Flowerdew</name>
+    </author>
+    <author>
+      <name>L. Graham</name>
+    </author>
+    <author>
+      <name>G. Gwinner</name>
+    </author>
+    <author>
+      <name>Z. Hockenbery</name>
+    </author>
+    <author>
+      <name>C. Izzo</name>
+    </author>
+    <author>
+      <name>A. Jacobs</name>
+    </author>
+    <author>
+      <name>A. Javaji</name>
+    </author>
+    <author>
+      <name>R. Klawitter</name>
+    </author>
+    <author>
+      <name>Y. Lan</name>
+    </author>
+    <author>
+      <name>E. Leistenschneider</name>
+    </author>
+    <author>
+      <name>E. M. Lykiardopoulou</name>
+    </author>
+    <author>
+      <name>I. Miskun</name>
+    </author>
+    <author>
+      <name>I. Mukul</name>
+    </author>
+    <author>
+      <name>T. Murböck</name>
+    </author>
+    <author>
+      <name>S. F. Paul</name>
+    </author>
+    <author>
+      <name>W. R. Plaß</name>
+    </author>
+    <author>
+      <name>J. Ringuette</name>
+    </author>
+    <author>
+      <name>C. Scheidenberger</name>
+    </author>
+    <author>
+      <name>R. Silwal</name>
+    </author>
+    <author>
+      <name>R. Simpson</name>
+    </author>
+    <author>
+      <name>A. Teigelhöfer</name>
+    </author>
+    <author>
+      <name>R. I. Thompson</name>
+    </author>
+    <author>
+      <name>J. L. Tracy,</name>
+    </author>
+    <author>
+      <name>M. Vansteenkiste</name>
+    </author>
+    <author>
+      <name>R. Weil</name>
+    </author>
+    <author>
+      <name>M. E. Wieser</name>
+    </author>
+    <author>
+      <name>C. Will</name>
+    </author>
+    <author>
+      <name>A. A. Kwiatkowski</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2411.04665v4</id>
+    <title>PZT Optical Memristors</title>
+    <updated>2024-11-20T15:13:58Z</updated>
+    <link href="https://arxiv.org/abs/2411.04665v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2411.04665v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Optical memristors represent a monumental leap in the fusion of photonics and electronics, heralding a new era of applications from neuromorphic computing to artificial intelligence. However, current technologies are hindered by complex fabrication, limited endurance, high optical loss or low modulation depth. For the first time, we reveal optical non-volatility in thin-film Lead Zirconate Titanate (PZT) by electrically manipulating the ferroelectric domains to control the refractive index, providing a brand-new routine for optical memristors. The developed PZT optical memristors offer unprecedented advantages more than exceptional performance metrics like low loss of &lt;2 dB/cm, high precision exceeding 6-bits, large modulation depth with an index change as large as 4.6x10-3. Additionally, these devices offer impressive stability, maintaining minimal wavelength variation for over three weeks and enduring more than 10,000 cycles, and require a mere 0.8 pJ of energy for non-volatile operation. The wafer-scale sol-gel fabrication process also ensures compatible with standardized mass fabrication processes and high scalability for photonic integration. Specially, these devices also demonstrate unique functional duality: setting above a threshold voltage enables non-volatile behaviors, below this threshold allows volatile high-speed optical modulation. This marks the first-ever optical memristor capable of performing high-speed (48 Gbps) and energy-efficient (450 fJ/bit) signal processing and non-volatile retention on a single platform, and is also the inaugural demonstration of scalable functional systems. The PZT optical memristors developed here facilitate the realization of novel paradigms for high-speed and energy-efficient optical interconnects, programmable PICs, quantum computing, neural networks, in-memory computing and brain-like architecture.</summary>
+    <category term="physics.optics" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.app-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-11-07T12:50:28Z</published>
+    <arxiv:primary_category term="physics.optics"/>
+    <author>
+      <name>Chenlei Li</name>
+    </author>
+    <author>
+      <name>Hongyan Yu</name>
+    </author>
+    <author>
+      <name>Tao Shu</name>
+    </author>
+    <author>
+      <name>Yueyang Zhang</name>
+    </author>
+    <author>
+      <name>Chengfeng Wen</name>
+    </author>
+    <author>
+      <name>Hengzhen Cao</name>
+    </author>
+    <author>
+      <name>Jin Xie</name>
+    </author>
+    <author>
+      <name>Hanwen Li</name>
+    </author>
+    <author>
+      <name>Zixu Xu</name>
+    </author>
+    <author>
+      <name>Gong Zhang</name>
+    </author>
+    <author>
+      <name>Zejie Yu</name>
+    </author>
+    <author>
+      <name>Huan Li</name>
+    </author>
+    <author>
+      <name>Liu Liu</name>
+    </author>
+    <author>
+      <name>Yaocheng Shi</name>
+    </author>
+    <author>
+      <name>Feng Qiu</name>
+    </author>
+    <author>
+      <name>Daoxin Dai</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2406.17558v1</id>
+    <title>Electronic spin susceptibility in metallic strontium titanate</title>
+    <updated>2024-06-25T13:51:37Z</updated>
+    <link href="https://arxiv.org/abs/2406.17558v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2406.17558v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Metallic strontium titanate (SrTiO$_3$) is known to have both normal-state and superconducting properties that vary strongly over a wide range of charge carrier densities. This indicates the importance of nonlinear dynamics, and has hindered the development of a clear qualitative description of the observed behaviour. A major challenge is to understand how the charge carriers themselves evolve with doping and temperature, with possible polaronic effects and evidence of an effective mass that strongly increases with temperature. Here we use $^{47,49}$Ti nuclear magnetic resonance (NMR) to perform a comprehensive study of the electronic spin susceptibility in the dilute metallic state of strontium titanate across the doping-temperature phase diagram. We find a temperature-dependent Knight shift that can be quantitatively understood within a non-degenerate Fermi gas model that fully takes into account the complex band structure of SrTiO$_3$. Our data are consistent with a temperature-independent effective mass, and we show that the behavior of the spin susceptibility is universal in a wide range of temperatures and carrier concentrations. These results provide a microscopic foundation for the understanding of the properties of the unconventional low-density metallic state in strontium titanate and related materials.</summary>
+    <category term="cond-mat.str-el" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cond-mat.supr-con" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-06-25T13:51:37Z</published>
+    <arxiv:comment>8 pages, 4 figures</arxiv:comment>
+    <arxiv:primary_category term="cond-mat.str-el"/>
+    <arxiv:journal_ref>npj Quant. Mater. 10, 4 (2025)</arxiv:journal_ref>
+    <author>
+      <name>A. Najev</name>
+    </author>
+    <author>
+      <name>N. Somun</name>
+    </author>
+    <author>
+      <name>M. Spaić</name>
+    </author>
+    <author>
+      <name>I. Khayr</name>
+    </author>
+    <author>
+      <name>M. Greven</name>
+    </author>
+    <author>
+      <name>A. Klein</name>
+    </author>
+    <author>
+      <name>M. N. Gastiasoro</name>
+    </author>
+    <author>
+      <name>D. Pelc</name>
+    </author>
+    <arxiv:doi>10.1038/s41535-024-00722-7</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1038/s41535-024-00722-7" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2406.14378v3</id>
+    <title>X-ray view of dissipative warm corona in active galactic nuclei</title>
+    <updated>2024-09-17T02:48:13Z</updated>
+    <link href="https://arxiv.org/abs/2406.14378v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2406.14378v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In the X-ray spectra of AGNs, a noticeable excess of soft X-rays is typically detected beyond the extrapolation of the power-law trend observed between 2-10 keV. In the scenario of warm Comptonization, observations propose a warm corona temperature ranging from 0.1-1 keV and an optical depth of approximately 10-20. Furthermore, according to radiative constraints derived from spectral analyses employing Comptonization models, it is suggested that the majority of the accretion power is released within the warm corona, while the disk beneath it is largely non-dissipative, emitting mainly the reprocessed radiation from the corona. We test the dissipative warm corona model using the radiative transfer code-TITAN/NOAR on a sample of 82 XMM-Newton observations of AGNs. Through spectral modeling of the X-ray data, we aim to estimate the total amount of internal heating inside the warm corona situated on top of the accretion disk. By modeling the 0.3-10 keV EPIC-pn spectra, we estimate the internal heating and optical depth of the warm corona and check their correlations with global parameters blackhole parameters. From model normalization, we compute the radial extent of warm corona on top of cold accretion disk. Our model infers the presence of dissipative warm corona, with optical depths distributed in the range 6-30 and total internal heating in the range 1-29 x 1e-23 erg/s-cm3. The extent of warm corona is spread across a large range from 7-408 gravitational radii, and we find that warm corona is more extended for larger accretion rates. Soft excess emission is ubiquitous in AGNs across wide mass range and accretion rate. We confirm that warm corona responsible for producing the soft-excess is highly dissipative in nature with larger optical depths being associated with lower internal heating and vice versa. The cold standard accretion disk regulates the extent of warm corona.</summary>
+    <category term="astro-ph.HE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-06-20T14:46:09Z</published>
+    <arxiv:comment>24 pages, 13 figures; Accepted for publication in A&amp;A</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.HE"/>
+    <author>
+      <name>B. Palit</name>
+    </author>
+    <author>
+      <name>A. Rozanska</name>
+    </author>
+    <author>
+      <name>P. O. Petrucci</name>
+    </author>
+    <author>
+      <name>D. Gronkiewicz</name>
+    </author>
+    <author>
+      <name>S. Barnier</name>
+    </author>
+    <author>
+      <name>S. Bianchi</name>
+    </author>
+    <author>
+      <name>D. R. Ballantyne</name>
+    </author>
+    <author>
+      <name>V. E. Gianolli</name>
+    </author>
+    <author>
+      <name>R. Middei</name>
+    </author>
+    <author>
+      <name>R. Belmont</name>
+    </author>
+    <author>
+      <name>F. Ursini</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2311.11240v1</id>
+    <title>Cosmic-Enu: An emulator for the non-linear neutrino power spectrum</title>
+    <updated>2023-11-19T06:00:28Z</updated>
+    <link href="https://arxiv.org/abs/2311.11240v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2311.11240v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Cosmology is poised to measure the neutrino mass sum $M_ν$ and has identified several smaller-scale observables sensitive to neutrinos, necessitating accurate predictions of neutrino clustering over a wide range of length scales. The FlowsForTheMasses non-linear perturbation theory for the massive neutrino power spectrum, $Δ^2_ν(k)$, agrees with its companion N-body simulation at the $10\%-15\%$ level for $k \leq 1~h/$Mpc. Building upon the Mira-Titan IV emulator for the cold matter, we use FlowsForTheMasses to construct an emulator for $Δ^2_ν(k)$ covering a large range of cosmological parameters and neutrino fractions $Ω_{ν,0} h^2 \leq 0.01$, which corresponds to $M_ν\leq 0.93$~eV. Consistent with FlowsForTheMasses at the $3.5\%$ level, it returns a power spectrum in milliseconds. Ranking the neutrinos by initial momenta, we also emulate the power spectra of momentum deciles, providing information about their perturbed distribution function. Comparing a $M_ν=0.15$~eV model to a wide range of N-body simulation methods, we find agreement to $3\%$ for $k \leq 3 k_\mathrm{FS} = 0.17~h/$Mpc and to $19\%$ for $k \leq 0.4~h/$Mpc. We find that the enhancement factor, the ratio of $Δ^2_ν(k)$ to its linear-response equivalent, is most strongly correlated with $Ω_{ν,0} h^2$, and also with the clustering amplitude $σ_8$. Furthermore, non-linearities enhance the free-streaming-limit scaling $\partial \log(Δ^2_ν/ Δ^2_{\rm m}) / \partial \log(M_ν)$ beyond its linear value of 4, increasing the $M_ν$-sensitivity of the small-scale neutrino density.</summary>
+    <category term="astro-ph.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-11-19T06:00:28Z</published>
+    <arxiv:comment>17 pages, 14 figures, 3 tables. Emulator code available at: https://github.com/upadhye/Cosmic-Enu</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.CO"/>
+    <author>
+      <name>Amol Upadhye</name>
+    </author>
+    <author>
+      <name>Juliana Kwan</name>
+    </author>
+    <author>
+      <name>Ian G. McCarthy</name>
+    </author>
+    <author>
+      <name>Jaime Salcido</name>
+    </author>
+    <author>
+      <name>Kelly R. Moran</name>
+    </author>
+    <author>
+      <name>Earl Lawrence</name>
+    </author>
+    <author>
+      <name>Yvonne Y. Y. Wong</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2309.11716v2</id>
+    <title>Direct mass measurements of neutron-rich zinc and gallium isotopes: an investigation of the formation of the first r-process peak</title>
+    <updated>2025-01-16T23:20:39Z</updated>
+    <link href="https://arxiv.org/abs/2309.11716v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2309.11716v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The prediction of isotopic abundances resulting from the rapid neutron capture process (r-process) requires high-precision mass measurements. Using TITAN's on-line time-of-flight spectrometer, first time mass measurements are performed for $^{83}$Zn and $^{86}$Ga. These measurements reduced uncertainties, and are used to calculate isotopic abundances near the first r-process abundance peak using astrophysical conditions present during a binary neutron star (BNS) merger. Good agreement in abundance across a range of trajectories is found when comparing to several metal-poor stars while also strongly deviating from the solar r-process pattern. These findings point to a high degree of sensitivity to the electron fraction of a BNS merger on the final elemental abundance pattern for certain elements near the first r-process peak while others display universality. We find that small changes in electron fraction can produce distinct abundance patterns that match those of metal-poor stars with different classifications.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-09-21T01:36:00Z</published>
+    <arxiv:comment>5 pages, 4 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>Andrew Jacobs</name>
+    </author>
+    <author>
+      <name>Stylianos Nikas</name>
+    </author>
+    <author>
+      <name>John Ash</name>
+    </author>
+    <author>
+      <name>Behnam Ashrafkhani</name>
+    </author>
+    <author>
+      <name>Ivana Belosovic</name>
+    </author>
+    <author>
+      <name>Julian Bergmann</name>
+    </author>
+    <author>
+      <name>Callum Brown</name>
+    </author>
+    <author>
+      <name>Jaime Cardona</name>
+    </author>
+    <author>
+      <name>Eleanor Dunling</name>
+    </author>
+    <author>
+      <name>Timo Dickel</name>
+    </author>
+    <author>
+      <name>Luca Egoriti</name>
+    </author>
+    <author>
+      <name>Gabriella Gelinas</name>
+    </author>
+    <author>
+      <name>Zach Hockenbery</name>
+    </author>
+    <author>
+      <name>Sakshi Kakkar</name>
+    </author>
+    <author>
+      <name>Brian Kootte</name>
+    </author>
+    <author>
+      <name>Ali Molaebrahimi</name>
+    </author>
+    <author>
+      <name>Eleni Marina Lykiardopoulou</name>
+    </author>
+    <author>
+      <name>Tobias Murboeck</name>
+    </author>
+    <author>
+      <name>Stefan Paul</name>
+    </author>
+    <author>
+      <name>Wolfgang R. Plass</name>
+    </author>
+    <author>
+      <name>William S. Porter</name>
+    </author>
+    <author>
+      <name>Rane Simpson</name>
+    </author>
+    <author>
+      <name>Coulter Walls</name>
+    </author>
+    <author>
+      <name>Yilin Wang</name>
+    </author>
+    <author>
+      <name>Jens Dilling</name>
+    </author>
+    <author>
+      <name>Ania Kwiatkowski</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2309.09438v1</id>
+    <title>Performance Benefit of Aerocapture for the Design Reference Mission Set</title>
+    <updated>2023-09-18T02:41:49Z</updated>
+    <link href="https://arxiv.org/abs/2309.09438v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2309.09438v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Aerocapture is a maneuver which uses aerodynamic drag to slow down a spacecraft in a single pass through the atmosphere. All planetary orbiters to date have used propulsive orbit insertion. Aerocapture is a promising alternative, especially for small satellite missions and missions to the ice giants. The large ΔV requirement makes it practically impossible for small satellites to enter low circular orbits. Aerocapture can enable insertion of low-cost satellites into circular orbits around Mars and Venus. For ice giant missions, aerocapture can enable orbit insertion from fast arrival trajectories which are impractical with propulsive insertion. By utilizing the atmospheric drag to impart the ΔV, aerocapture can offer significant propellant mass and cost savings for a wide range of planetary missions. The present study analyzes the performance benefit offered by aerocapture for a set of design reference missions and their applications to future Solar System exploration from Venus to Neptune. The estimated performance benefit for aerocapture in terms of delivered mass increase are: Venus (92%), Earth (108%), Mars (17%), and Titan (614%), Uranus (35%), and Neptune (43%). At Uranus and Neptune, aerocapture is a mission enabling technology for orbit insertion from fast arrival interplanetary trajectories.</summary>
+    <category term="astro-ph.EP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.IM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.app-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-09-18T02:41:49Z</published>
+    <arxiv:comment>11 pages, 8 figures</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.EP"/>
+    <author>
+      <name>Athul Pradeepkumar Girija</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2309.07042v2</id>
+    <title>The impact of lake shape and size on lake breezes and air-lake exchanges on Titan</title>
+    <updated>2024-03-18T09:00:18Z</updated>
+    <link href="https://arxiv.org/abs/2309.07042v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2309.07042v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Titan, the largest moon of Saturn, has many lakes on its surface, formed mainly of liquid methane. Like water lakes on Earth, these methane lakes on Titan likely profoundly affect the local climate. Previous studies (Rafkin and Soto 2020, Chatain et al 2022) showed that Titan's lakes create lake breeze circulations with characteristic dimensions similar to the ones observed on Earth. However, such studies used a model in two dimensions; this work investigates the consequences of the addition of a third dimension to the model. Our results show that 2D simulations tend to overestimate the extension of the lake breeze over the land, and underestimate the strength of the subsidence over the lake, due to divergence/convergence geometrical effects in the mass conservation equations. In addition, 3D simulations including a large scale background wind show the formation of a pocket of accelerated wind behind the lake, which did not form in 2D simulations. An investigation of the effect of shoreline concavity on the resulting air circulation shows the formation of wind currents over peninsulas. Simulations with several lakes can either result in the formation of several individual lake breeze cells (during the day), or the emergence of a large merged cell with internal wind currents between lakes (during the night). Simulations of several real-shaped lakes located at a latitude of 74°N on Titan at the autumn equinox show that larger lakes trigger stronger winds, and that some sections of lakes might accumulate enough methane vapor to form a thin fog. The addition of a third dimension, along with adjustments in the parametrizations of turbulence and subsurface land temperature, results in a reduction in the magnitude of the average lake evaporate rate, namely to ~6 cm/Earth year.</summary>
+    <category term="astro-ph.EP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.ao-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-09-13T15:53:48Z</published>
+    <arxiv:comment>Published online in Icarus on 2023-12-17. Dataset available at the DOI: 10.5281/zenodo.8172271</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.EP"/>
+    <arxiv:journal_ref>Icarus 411 (2024) 115925</arxiv:journal_ref>
+    <author>
+      <name>Audrey Chatain</name>
+    </author>
+    <author>
+      <name>Scot C. R. Rafkin</name>
+    </author>
+    <author>
+      <name>Alejandro Soto</name>
+    </author>
+    <author>
+      <name>Enora Moisan</name>
+    </author>
+    <author>
+      <name>Juan M. Lora</name>
+    </author>
+    <author>
+      <name>Alice Le Gall</name>
+    </author>
+    <author>
+      <name>Ricardo Hueso</name>
+    </author>
+    <author>
+      <name>Aymeric Spiga</name>
+    </author>
+    <arxiv:doi>10.1016/j.icarus.2023.115925</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.icarus.2023.115925" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2309.01938v1</id>
+    <title>Thermal Protection System Requirements for Future Planetary Entry and Aerocapture Missions</title>
+    <updated>2023-09-05T04:02:33Z</updated>
+    <link href="https://arxiv.org/abs/2309.01938v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2309.01938v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Thermal protection systems are a critical component of planetary exploration, enabling probes to enter the atmosphere and perform in-situ measurements. The aero-thermal conditions encountered during entry are destination and vehicle dependent, ranging from relatively benign conditions at Mars and Titan, to extreme conditions at Venus and Jupiter. The thermal protection system is a single-point-of-failure for both entry probe and aerocapture missions, and hence must be qualified using ground tests to ensure mission success. The high density Carbon-Phenolic which was used in the Galileo and the Pioneer Venus missions is no longer available due to the lack of the manufacturing base for its raw materials. To address the need for Venus and outer planet missions, NASA has developed the Heatshield for Extreme Environment Entry Technology (HEEET). The present study uses the Aerocapture Mission Analysis Tool (AMAT) to perform a comparative study of the thermal protection system requirements for various planetary destinations and the applicability of HEEET for future entry and aerocapture missions. The heat rate and stagnation pressure for aerocapture is significantly less compared to probe entry. The large heat loads during aerocapture present a challenge, but HEEET is capable of sustaining large heat loads within a reasonable TPS mass fraction.</summary>
+    <category term="astro-ph.EP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.IM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.app-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-09-05T04:02:33Z</published>
+    <arxiv:comment>14 pages, 12 figures</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.EP"/>
+    <author>
+      <name>Athul Pradeepkumar Girija</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2308.14927v1</id>
+    <title>Cluster Cosmology Redux: A Compact Model of the Halo Mass Function</title>
+    <updated>2023-08-28T22:58:33Z</updated>
+    <link href="https://arxiv.org/abs/2308.14927v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2308.14927v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Massive halos hosting groups and clusters of galaxies imprint coherent, arcminute-scale features across the spectrophotometric sky, especially optical-IR clusters of galaxies, distortions in the sub-mm CMB, and extended sources of X-ray emission. Statistical modeling of such features often rely upon the evolving space-time density of dark matter halos -- the halo mass function (HMF) -- as a common theoretical ground for cosmological, astrophysical and fundamental physics studies. We propose a compact (eight parameter) representation of the HMF with readily interpretable parameters that stem from polynomial expansions, first in terms of log-mass, then expanding those coefficients similarly in redshift. We demonstrate good ($\sim \! 5\%$) agreement of this form, referred to as the dual-quadratic (DQ-HMF), with Mira-Titan N-body emulator estimates for halo masses above $10^{13.7} h^{-1} {\rm M}_\odot$ over the redshift range $0.1 &lt; z &lt; 1.5$, present best-fit parameters for a Planck 2018 cosmology, and present parameter variation in the $σ_8 - Ω_{\rm m}$ plane. Convolving with a minimal mass-observable relation (MOR) yields closed-form expressions for counts, mean mass, and mass variance of cluster samples characterized by some observable property. Performing information-matrix forecasts of potential parameter constraints from existing and future surveys under different levels of systematic uncertainties, we demonstrate the potential for percent-level constraints on model parameters by an LSST-like optical cluster survey of 300,000 clusters and a richness-mass variance of $0.3^2$. Even better constraints could potentially be achieved by a survey with one-tenth the sample size but with a reduced selection property variance of $0.1^2$. Potential benefits and extensions to the basic MOR parameterization are discussed.</summary>
+    <category term="astro-ph.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-08-28T22:58:33Z</published>
+    <arxiv:comment>18 pages, 9 figures</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.CO"/>
+    <author>
+      <name>Cameron E. Norton</name>
+    </author>
+    <author>
+      <name>Fred C. Adams</name>
+    </author>
+    <author>
+      <name>August E. Evrard</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2308.07005v1</id>
+    <title>Planetary Entry Probe Dataset: Analysis and Rules of Thumb for Future Missions</title>
+    <updated>2023-08-14T08:48:34Z</updated>
+    <link href="https://arxiv.org/abs/2308.07005v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2308.07005v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Since the beginning of robotic interplanetary exploration nearly six decades ago, successful atmospheric entry has been accomplished at Venus, Earth, Mars, Jupiter, and Titan. More entry probe missions are planned to Venus, Titan, and Uranus in the next decade. Atmospheric entry subjects the vehicle to rapid deceleration and aerothermal loads which the vehicle must be designed for, to deliver the robotic instruments inside the atmosphere. The design of planetary probes and their mission architecture is complex, and involves various engineering constraints such as peak deceleration, heating rate, heating load, and communications which must be satisfied within the budget and schedule of cost constrained mission opportunities. Engineering design data from previous entry probe missions serve as a valuable reference for designing future missions. The present study compiles an augmented version of the blue book entry probe dataset, performs a comparative analysis of the entry conditions, and provides engineering rules of thumb for design of future missions. Using the dataset, the present study proposes a new empirical correlation which aims to more accurately predict the thermal protection system mass fraction for high heat load conditions during entry and aerocapture at Uranus and Neptune.</summary>
+    <category term="astro-ph.EP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.IM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.app-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-08-14T08:48:34Z</published>
+    <arxiv:comment>15 pages, 15 figures</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.EP"/>
+    <author>
+      <name>Athul Pradeepkumar Girija</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2303.00062v2</id>
+    <title>Interaction dust-plasma in Titan's ionosphere: feedbacks on the gas phase composition</title>
+    <updated>2023-09-05T09:54:48Z</updated>
+    <link href="https://arxiv.org/abs/2303.00062v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2303.00062v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Titan's organic aerosols are formed in the ionosphere, a layer ionized by solar VUV photons and energetic particles from the magnetosphere of Saturn, forming a natural N2-CH4-H2 plasma. Previous works showed some chemical evolution processes: VUV photons slightly alter the aerosols nitrile bands, hydrogen atoms tend to hydrogenate their surface and carbon-containing species participate to the growth of the aerosols. This work investigates the effect of the other plasma species, namely the N2-H2 derived ions, radicals and excited states. Industrial plasmas often use N2-H2 discharges to form ammonia-based fertilizers, for metal nitriding, and to erode organic surfaces. Consequently, these are likely to affect Titan's organic aerosols. We therefore developed the THETIS experiment to study the interactions between analogues of Titan's aerosols (tholins) and the erosive N2-H2 plasma species found in Titan's ionosphere. Following a first paper on the evolution of the solid phase by Scanning Electron Microscopy and IR transmission spectroscopy (Chatain et al., Icarus, 2020), this paper focuses on evolution of the gas phase composition, by neutral and ion mass spectrometry. Newly formed HCN, NH3-CN and C2N2 are extracted from the tholins as well as some other carbon-containing species and their derived ions. On the other hand, the production of ammonia strongly decreases, probably because the H, NH and N radicals are rather used for the production of HCN at the surface of tholins. Heterogeneous processes are suggested: chemical processes induced by radicals at the surface would modify and weaken the tholin structure, while ion sputtering would desorb small molecules and highly unsaturated ions. The effect of plasma erosion on aerosols in Titan's ionosphere could therefore lead to the formation of CN bonds in the aerosol structure and the production of HCN or R-CN species in the gas phase.</summary>
+    <category term="astro-ph.EP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.plasm-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.space-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-02-28T20:05:58Z</published>
+    <arxiv:comment>This paper has been published in Icarus (2023). The current version in arXiv is the accepted version</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.EP"/>
+    <arxiv:journal_ref>Icarus 396 (2023) 115502</arxiv:journal_ref>
+    <author>
+      <name>Audrey Chatain</name>
+    </author>
+    <author>
+      <name>Nathalie Carrasco</name>
+    </author>
+    <author>
+      <name>Ludovic Vettier</name>
+    </author>
+    <author>
+      <name>Olivier Guaitella</name>
+    </author>
+    <arxiv:doi>10.1016/j.icarus.2023.115502</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.icarus.2023.115502" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2302.12379v2</id>
+    <title>Galaxy Clustering in the Mira-Titan Universe I: Emulators for the redshift space galaxy correlation function and galaxy-galaxy lensing</title>
+    <updated>2023-06-06T18:14:12Z</updated>
+    <link href="https://arxiv.org/abs/2302.12379v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2302.12379v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We construct accurate emulators for the projected and redshift space galaxy correlation functions and excess surface density as measured by galaxy-galaxy lensing, based on Halo Occupation Distribution (HOD) modeling. Using the complete Mira-Titan suite of 111 $N$-body simulations, our emulators vary over eight cosmological parameters and include the effects of neutrino mass and dynamical dark energy. We demonstrate that our emulators are sufficiently accurate for the analysis of the BOSS DR12 CMASS galaxy sample over the range 0.5 &lt; r &lt; 50 Mpc/h. Furthermore, we show that our emulators are capable of recovering unbiased cosmological constraints from realistic mock catalogs over the same range. Our mock catalog tests show the efficacy of combining small scale galaxy-galaxy lensing with redshift space clustering and that we can constrain the growth rate and σ_8 to 7% and 4.5% respectively for a CMASS-like sample using only the measurements covered by our emulator. With the inclusion of a CMB prior on H_0, this reduces to a 2% measurement on the growth rate.</summary>
+    <category term="astro-ph.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-02-24T00:50:52Z</published>
+    <arxiv:comment>31 pages, 13 figures, revised to match published version</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.CO"/>
+    <author>
+      <name>Juliana Kwan</name>
+    </author>
+    <author>
+      <name>Shun Saito</name>
+    </author>
+    <author>
+      <name>Alexie Leauthaud</name>
+    </author>
+    <author>
+      <name>Katrin Heitmann</name>
+    </author>
+    <author>
+      <name>Salman Habib</name>
+    </author>
+    <author>
+      <name>Nicholas Frontiere</name>
+    </author>
+    <author>
+      <name>Hong Guo</name>
+    </author>
+    <author>
+      <name>Song Huang</name>
+    </author>
+    <author>
+      <name>Adrian Pope</name>
+    </author>
+    <author>
+      <name>Sergio Rodríguez-Torres</name>
+    </author>
+    <arxiv:doi>10.3847/1538-4357/acd92f</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.3847/1538-4357/acd92f" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2302.09134v2</id>
+    <title>Improving initialization and evolution accuracy of cosmological neutrino simulations</title>
+    <updated>2024-06-10T16:18:14Z</updated>
+    <link href="https://arxiv.org/abs/2302.09134v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2302.09134v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Neutrino mass constraints are a primary focus of current and future large-scale structure (LSS) surveys. Non-linear LSS models rely heavily on cosmological simulations -- the impact of massive neutrinos should therefore be included in these simulations in a realistic, computationally tractable, and controlled manner. A recent proposal to reduce the related computational cost employs a symmetric neutrino momentum sampling strategy in the initial conditions. We implement a modified version of this strategy into the Hardware/Hybrid Accelerated Cosmology Code (HACC) and perform convergence tests on its internal parameters. We illustrate that this method can impart $\mathcal{O}(1\%)$ numerical artifacts on the total matter field on small scales, similar to previous findings, and present a method to remove these artifacts using Fourier-space filtering of the neutrino density field. Moreover, we show that the converged neutrino power spectrum does not follow linear theory predictions on relatively large scales at early times at the $15\%$ level, prompting a more careful study of systematics in particle-based neutrino simulations. We also present an improved method for backscaling linear transfer functions for initial conditions in massive neutrino cosmologies that is based on achieving the same relative neutrino growth as computed with Boltzmann solvers. Our self-consistent backscaling method yields sub-percent accuracy in the total matter growth function. Comparisons for the non-linear power spectrum with the Mira-Titan emulator at a neutrino mass of $m_ν=0.15~\mathrm{eV}$ are in very good agreement with the expected level of errors in the emulator and in the direct N-body simulation.</summary>
+    <category term="astro-ph.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-02-17T20:55:54Z</published>
+    <arxiv:comment>33 pages, 8 figures, 1 table. Published version</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.CO"/>
+    <arxiv:journal_ref>JCAP Volume 2023, Issue 06, id.003, 34 pp</arxiv:journal_ref>
+    <author>
+      <name>James M. Sullivan</name>
+    </author>
+    <author>
+      <name>J. D. Emberson</name>
+    </author>
+    <author>
+      <name>Salman Habib</name>
+    </author>
+    <author>
+      <name>Nicholas Frontiere</name>
+    </author>
+    <arxiv:doi>10.1088/1475-7516/2023/06/003</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1088/1475-7516/2023/06/003" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2301.03669v1</id>
+    <title>Moist convection is most vigorous at intermediate atmospheric humidity</title>
+    <updated>2023-01-09T20:43:41Z</updated>
+    <link href="https://arxiv.org/abs/2301.03669v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2301.03669v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In Earth's current climate, moist convective updraft speeds increase with surface warming. This trend suggests that very vigorous convection might be the norm in extremely hot and humid atmospheres, such as those undergoing a runaway greenhouse transition. However, theoretical and numerical evidence suggests that convection is actually gentle in water vapor-dominated atmospheres, implying that convective vigor may peak at some intermediate humidity level. Here, we perform small-domain convection-resolving simulations of an Earth-like atmosphere over a wide range of surface temperatures and confirm that there is indeed a peak in convective vigor, which we show occurs near T_s ~ 330 K. We show that a similar peak in convective vigor exists when the relative abundance of water vapor is changed by varying the amount of background (non-condensing) gas at fixed T_s, which may have implications for Earth's climate and atmospheric chemistry during the Hadean and Archean. We also show that Titan-like thermodynamics (i.e., a thick nitrogen atmosphere with condensing methane and low gravity) produce a peak in convective vigor at T_s ~ 95 K, which is curiously close to the current surface temperature of Titan. Plotted as functions of the saturation specific humidity at cloud base, metrics of convective vigor from both Earth-like and Titan-like experiments all peak when cloud-base air contains roughly 10% of the condensible gas by mass. Our results point to a potentially common phenomenon in terrestrial atmospheres: that moist convection is most vigorous when the condensible component is between dilute and non-dilute abundance.</summary>
+    <category term="astro-ph.EP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.ao-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-01-09T20:43:41Z</published>
+    <arxiv:primary_category term="astro-ph.EP"/>
+    <author>
+      <name>Jacob T. Seeley</name>
+    </author>
+    <author>
+      <name>Robin D. Wordsworth</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2210.09889v1</id>
+    <title>Collision-Induced Dissociation at TRIUMF's Ion Trap for Atomic and Nuclear science</title>
+    <updated>2022-10-18T14:27:41Z</updated>
+    <link href="https://arxiv.org/abs/2210.09889v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2210.09889v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The performance of high-precision mass spectrometry of radioactive isotopes can often be hindered by large amounts of contamination, including molecular species, stemming from the production of the radioactive beam. In this paper, we report on the development of Collision-Induced Dissociation (CID) as a means of background reduction for experiments at TRIUMF's Ion Trap for Atomic and Nuclear science (TITAN). This study was conducted to characterize the quality and purity of radioactive ion beams and the reduction of molecular contaminants to allow for mass measurements of radioactive isotopes to be done further from nuclear stability. This is the first demonstration of CID at an ISOL-type radioactive ion beam facility, and it is shown that molecular contamination can be reduced up to an order of magnitude.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.ins-det" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-10-18T14:27:41Z</published>
+    <arxiv:comment>7 pages 7 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>International Journal of Mass Spectrometry 482 (2022) 116931</arxiv:journal_ref>
+    <author>
+      <name>A. Jacobs</name>
+    </author>
+    <author>
+      <name>C. Andreoiu</name>
+    </author>
+    <author>
+      <name>J. Bergmann</name>
+    </author>
+    <author>
+      <name>T. Brunner</name>
+    </author>
+    <author>
+      <name>T. Dickel</name>
+    </author>
+    <author>
+      <name>I. Dillmann</name>
+    </author>
+    <author>
+      <name>E. Dunling</name>
+    </author>
+    <author>
+      <name>J. Flowerdew</name>
+    </author>
+    <author>
+      <name>L. Graham</name>
+    </author>
+    <author>
+      <name>G. Gwinner</name>
+    </author>
+    <author>
+      <name>Z. Hockenbery</name>
+    </author>
+    <author>
+      <name>B. Kootte</name>
+    </author>
+    <author>
+      <name>Y. Lan</name>
+    </author>
+    <author>
+      <name>K. G. Leach</name>
+    </author>
+    <author>
+      <name>E. Leistenschneider</name>
+    </author>
+    <author>
+      <name>E. M. Lykiardopoulou</name>
+    </author>
+    <author>
+      <name>V. Monier</name>
+    </author>
+    <author>
+      <name>I. Mukul</name>
+    </author>
+    <author>
+      <name>S. F. Paul</name>
+    </author>
+    <author>
+      <name>W. R. Plaß</name>
+    </author>
+    <author>
+      <name>M. P. Reiter</name>
+    </author>
+    <author>
+      <name>C. Scheidenberger</name>
+    </author>
+    <author>
+      <name>R. Thompson</name>
+    </author>
+    <author>
+      <name>J. L Tracy</name>
+    </author>
+    <author>
+      <name>C. Will</name>
+    </author>
+    <author>
+      <name>M. E. Wieser</name>
+    </author>
+    <author>
+      <name>M. Yavor</name>
+    </author>
+    <author>
+      <name>J. Dilling</name>
+    </author>
+    <author>
+      <name>A. A. Kwiatkowski</name>
+    </author>
+    <arxiv:doi>10.1016/j.ijms.2022.116931</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.ijms.2022.116931" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2209.12916v1</id>
+    <title>The TEMPO Survey I: Predicting Yields of the Transiting Exosatellites, Moons, and Planets from a 30-day Survey of Orion with the Nancy Grace Roman Space Telescope</title>
+    <updated>2022-09-26T18:00:16Z</updated>
+    <link href="https://arxiv.org/abs/2209.12916v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2209.12916v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present design considerations for the Transiting Exosatellites, Moons, and Planets in Orion (TEMPO) Survey with the Nancy Grace Roman Space Telescope. This proposed 30-day survey is designed to detect a population of transiting extrasolar satellites, moons, and planets in the Orion Nebula Cluster (ONC). The young (1-3 Myr), densely-populated ONC harbors about a thousand bright brown dwarfs (BDs) and free-floating planetary-mass objects (FFPs). TEMPO offers sufficient photometric precision to monitor FFPs with ${\rm M}\geq1{\rm M}_{\rm J}$ for transiting satellites. The survey is also capable of detecting FFPs down to sub-Saturn masses via direct imaging, although follow-up confirmation will be challenging. TEMPO yield estimates include 14 (3-22) exomoons/satellites transiting FFPs and 54 (8-100) satellites transiting BDs. Of this population, approximately $50\%$ of companions would be "super-Titans" (Titan to Earth mass). Yield estimates also include approximately $150$ exoplanets transiting young Orion stars, of which $&gt;50\%$ will orbit mid-to-late M dwarfs and approximately ten will be proto-habitable zone, terrestrial ($0.1{\rm M}_{\oplus} - 5{\rm M}_{\oplus}$) exoplanets. TEMPO would provide the first census demographics of small exosatellites orbiting FFPs and BDs, while simultaneously offering insights into exoplanet evolution at the earliest stages. This detected exosatellite population is likely to be markedly different from the current census of exoplanets with similar masses (e.g., Earth-mass exosatellites that still possess H/He envelopes). Although our yield estimates are highly uncertain, as there are no known exoplanets or exomoons analogous to these satellites, the TEMPO survey would test the prevailing theories of exosatellite formation and evolution, which limit the certainty surrounding detection yields.</summary>
+    <category term="astro-ph.EP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.GA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.IM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.SR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-09-26T18:00:16Z</published>
+    <arxiv:comment>Submitted to PASP</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.EP"/>
+    <author>
+      <name>Mary Anne Limbach</name>
+    </author>
+    <author>
+      <name>Melinda Soares-Furtado</name>
+    </author>
+    <author>
+      <name>Andrew Vanderburg</name>
+    </author>
+    <author>
+      <name>William M. J. Best</name>
+    </author>
+    <author>
+      <name>Ann Marie Cody</name>
+    </author>
+    <author>
+      <name>Elena D'Onghia</name>
+    </author>
+    <author>
+      <name>René Heller</name>
+    </author>
+    <author>
+      <name>Brandon S. Hensley</name>
+    </author>
+    <author>
+      <name>Marina Kounkel</name>
+    </author>
+    <author>
+      <name>Adam Kraus</name>
+    </author>
+    <author>
+      <name>Andrew W. Mann</name>
+    </author>
+    <author>
+      <name>Massimo Robberto</name>
+    </author>
+    <author>
+      <name>Anna L. Rosen</name>
+    </author>
+    <author>
+      <name>Richard Townsend</name>
+    </author>
+    <author>
+      <name>Johanna M. Vos</name>
+    </author>
+    <arxiv:doi>10.1088/1538-3873/acafa4</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1088/1538-3873/acafa4" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2207.12358v1</id>
+    <title>TRAPPIST-1h as an Exo-Titan. I. The Role of Assumptions about Atmospheric Parameters in Understanding an Exoplanet Atmosphere</title>
+    <updated>2022-07-25T17:17:49Z</updated>
+    <link href="https://arxiv.org/abs/2207.12358v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2207.12358v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The TRAPPIST-1 system is home to at least seven terrestrial planets and is a target of interest for future James Webb Space Telescope (JWST) observations. Additionally, these planets will be of interest to future missions making observations in the ultraviolet (UV). Although several of these planets are located in the traditional habitable zone, where liquid water could exist on the surface, TRAPPIST-1h is interesting to explore as a potentially habitable ocean world analog. In this study, we evaluate the observability of a Titan-like atmosphere on TRAPPIST-1h. The ability of the JWST or a future UV mission to detect specific species in the atmosphere at TRAPPIST-1h will depend on how far each species extends from the surface. In order to understand the conditions required for detection, we evaluate the input parameters used in one-dimensional models to simulate the structure of Titan-like atmospheres. These parameters include surface temperature and pressure, temperature profile as a function of distance from the surface, composition of the minor species relative to N 2, and the eddy diffusion coefficient. We find that JWST simulated spectra for cloud- and haze-free atmospheres are most sensitive to surface temperature, temperature gradients with altitude, and surface pressure. The importance of temperature gradients in JWST observations shows that a simple isothermal scale height is not ideal for determining temperature or atmospheric mean molecular mass in transit spectra from exoplanet atmospheres. We demonstrate that UV transmission spectra are sensitive to the upper atmosphere, where the exobase can be used to approximate the vertical extent of the atmosphere.</summary>
+    <category term="astro-ph.EP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.IM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-07-25T17:17:49Z</published>
+    <arxiv:primary_category term="astro-ph.EP"/>
+    <arxiv:journal_ref>The Astrophysical Journal, 930(1), 73 (2022)</arxiv:journal_ref>
+    <author>
+      <name>Kathleen Mandt</name>
+    </author>
+    <author>
+      <name>Adrienn Luspay-Kuti</name>
+    </author>
+    <author>
+      <name>Jacob Lustig-Yaeger</name>
+    </author>
+    <author>
+      <name>Ryan Felton</name>
+    </author>
+    <author>
+      <name>Shawn Domagal-Goldman</name>
+    </author>
+    <arxiv:doi>10.3847/1538-4357/ac59bb</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.3847/1538-4357/ac59bb" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2207.06974v1</id>
+    <title>Atmospheric gravitational tides of Earth-like planets orbiting low-mass stars</title>
+    <updated>2022-07-14T14:55:29Z</updated>
+    <link href="https://arxiv.org/abs/2207.06974v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2207.06974v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Temperate terrestrial planets orbiting low-mass stars are subject to strong tidal forces. The effects of gravitational tides on the solid planet and that of atmospheric thermal tides have been studied, but the direct impact of gravitational tides on the atmosphere itself has so far been ignored. We first develop a simplified analytic theory of tides acting on the atmosphere of a planet. We then implement gravitational tides into a general circulation model of a static-ocean planet in a short-period orbit around a low-mass star -- the results agree with our analytic theory. Because atmospheric tides and solid-body tides share a scaling with the semi-major axis, we show that there is a maximum amplitude of the atmospheric tide that a terrestrial planet can experience while still having a solid surface; Proxima Centauri b is the poster child for a planet that could be geophysically Earth-like but with atmospheric tides more than 500$\times$ stronger than Earth's. In this most extreme scenario, we show that atmospheric tides significantly impact the planet's meteorology -- but not its climate. Two possible modest climate impacts are enhanced longitudinal heat transport and cooling of the lowest atmospheric layers. The strong radiative forcing of such planets dominates over gravitational tides, unlike moons of cold giant planets, such as Titan. We speculate that atmospheric tides could be climatologically important on planets where the altitude of maximal tidal forcing coincides with the altitude of cloud formation and that the effect could be detectable for non-Earth-like planets subject to even greater tides.</summary>
+    <category term="astro-ph.EP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-07-14T14:55:29Z</published>
+    <arxiv:primary_category term="astro-ph.EP"/>
+    <arxiv:journal_ref>Planet. Sci. J. 3 162 (2022)</arxiv:journal_ref>
+    <author>
+      <name>Thomas Navarro</name>
+    </author>
+    <author>
+      <name>Timothy M. Merlis</name>
+    </author>
+    <author>
+      <name>Nicolas B. Cowan</name>
+    </author>
+    <author>
+      <name>Natalya Gomez</name>
+    </author>
+    <arxiv:doi>10.3847/PSJ/ac76cd</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.3847/PSJ/ac76cd" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2206.15329v2</id>
+    <title>Investigating nuclear structure near $N = 32$ and $N = 34$: Precision mass measurements of neutron-rich Ca, Ti and V isotopes</title>
+    <updated>2022-08-11T19:03:40Z</updated>
+    <link href="https://arxiv.org/abs/2206.15329v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2206.15329v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Nuclear mass measurements of isotopes are key to improving our understanding of nuclear structure across the chart of nuclides, in particular for the determination of the appearance or disappearance of nuclear shell closures. We present high-precision mass measurements of neutron-rich Ca, Ti and V isotopes performed at the TITAN and LEBIT facilities. These measurements were made using the TITAN multiple-reflection time-of-flight mass spectrometer (MR-ToF-MS) and the LEBIT 9.4T Penning trap mass spectrometer. In total, 13 masses were measured, eight of which represent increases in precision over previous measurements. These measurements refine trends in the mass surface around $N = 32$ and $N = 34$, and support the disappearance of the $N = 32$ shell closure with increasing proton number. Additionally, our data does not support the presence of a shell closure at $N = 34$.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-06-30T14:59:16Z</published>
+    <arxiv:comment>8 pages, 6 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Phys. Rev. C 106, 024312 (2022)</arxiv:journal_ref>
+    <author>
+      <name>W. S. Porter</name>
+    </author>
+    <author>
+      <name>E. Dunling</name>
+    </author>
+    <author>
+      <name>E. Leistenschneider</name>
+    </author>
+    <author>
+      <name>J. Bergmann</name>
+    </author>
+    <author>
+      <name>G. Bollen</name>
+    </author>
+    <author>
+      <name>T. Dickel</name>
+    </author>
+    <author>
+      <name>K. A. Dietrich</name>
+    </author>
+    <author>
+      <name>A. Hamaker</name>
+    </author>
+    <author>
+      <name>Z. Hockenbery</name>
+    </author>
+    <author>
+      <name>C. Izzo</name>
+    </author>
+    <author>
+      <name>A. Jacobs</name>
+    </author>
+    <author>
+      <name>A. Javaji</name>
+    </author>
+    <author>
+      <name>B. Kootte</name>
+    </author>
+    <author>
+      <name>Y. Lan</name>
+    </author>
+    <author>
+      <name>I. Miskun</name>
+    </author>
+    <author>
+      <name>I. Mukul</name>
+    </author>
+    <author>
+      <name>T. Murböck</name>
+    </author>
+    <author>
+      <name>S. F. Paul</name>
+    </author>
+    <author>
+      <name>W. R. Plaß</name>
+    </author>
+    <author>
+      <name>D. Puentes</name>
+    </author>
+    <author>
+      <name>M. Redshaw</name>
+    </author>
+    <author>
+      <name>M. P. Reiter</name>
+    </author>
+    <author>
+      <name>R. Ringle</name>
+    </author>
+    <author>
+      <name>J. Ringuette</name>
+    </author>
+    <author>
+      <name>R. Sandler</name>
+    </author>
+    <author>
+      <name>C. Scheidenberger</name>
+    </author>
+    <author>
+      <name>R. Silwal</name>
+    </author>
+    <author>
+      <name>R. Simpson</name>
+    </author>
+    <author>
+      <name>C. S. Sumithrarachchi</name>
+    </author>
+    <author>
+      <name>A. Teigelhöfer</name>
+    </author>
+    <author>
+      <name>A. A. Valverde</name>
+    </author>
+    <author>
+      <name>R. Weil</name>
+    </author>
+    <author>
+      <name>I. T. Yandow</name>
+    </author>
+    <author>
+      <name>J. Dilling</name>
+    </author>
+    <author>
+      <name>A. A. Kwiatkowski</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevC.106.024312</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevC.106.024312" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2204.09566v1</id>
+    <title>Summit of the N=40 Island of Inversion: precision mass measurements and ab initio calculations of neutron-rich chromium isotopes</title>
+    <updated>2022-04-20T16:07:05Z</updated>
+    <link href="https://arxiv.org/abs/2204.09566v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2204.09566v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Mass measurements continue to provide invaluable information for elucidating nuclear structure and scenarios of astrophysical interest. The transition region between the $Z = 20$ and $28$ proton shell closures is particularly interesting due to the onset and evolution of nuclear deformation as nuclei become more neutron rich. This provides a critical testing ground for emerging ab-initio nuclear structure models. Here, we present high-precision mass measurements of neutron-rich chromium isotopes using the sensitive electrostatic Multiple-Reflection Time-Of-Flight Mass Spectrometer (MR-TOF-MS) at TRIUMF's Ion Trap for Atomic and Nuclear Science (TITAN) facility. Our high-precision mass measurements of $^{59, 61-63}$Cr confirm previous results, and the improved precision in measurements of $^{64-65}$Cr refine the mass surface beyond N=40. With the ab initio in-medium similarity renormalization group, we examine the trends in collectivity in chromium isotopes and give a complete picture of the N=40 island of inversion from calcium to nickel.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-04-20T16:07:05Z</published>
+    <arxiv:comment>12 pages, 7 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Phys. Lett. B 833, 137288 (2022)</arxiv:journal_ref>
+    <author>
+      <name>R. Silwal</name>
+    </author>
+    <author>
+      <name>C. Andreoiu</name>
+    </author>
+    <author>
+      <name>B. Ashrafkhani</name>
+    </author>
+    <author>
+      <name>J. Bergmann</name>
+    </author>
+    <author>
+      <name>T. Brunner</name>
+    </author>
+    <author>
+      <name>J. Cardona</name>
+    </author>
+    <author>
+      <name>K. Dietrich</name>
+    </author>
+    <author>
+      <name>E. Dunling</name>
+    </author>
+    <author>
+      <name>G. Gwinner</name>
+    </author>
+    <author>
+      <name>Z. Hockenbery</name>
+    </author>
+    <author>
+      <name>J. D. Holt</name>
+    </author>
+    <author>
+      <name>C. Izzo</name>
+    </author>
+    <author>
+      <name>A. Jacobs</name>
+    </author>
+    <author>
+      <name>A. Javaji</name>
+    </author>
+    <author>
+      <name>B. Kootte</name>
+    </author>
+    <author>
+      <name>Y. Lan</name>
+    </author>
+    <author>
+      <name>D. Lunney</name>
+    </author>
+    <author>
+      <name>E. M. Lykiardopoulou</name>
+    </author>
+    <author>
+      <name>T. Miyagi</name>
+    </author>
+    <author>
+      <name>M. Mougeot</name>
+    </author>
+    <author>
+      <name>I. Mukul</name>
+    </author>
+    <author>
+      <name>T. Murbock</name>
+    </author>
+    <author>
+      <name>W. S. Porter</name>
+    </author>
+    <author>
+      <name>M. Reiter</name>
+    </author>
+    <author>
+      <name>J. Ringuette</name>
+    </author>
+    <author>
+      <name>J. Dilling</name>
+    </author>
+    <author>
+      <name>A. A. Kwiatkowski</name>
+    </author>
+    <arxiv:doi>10.1016/j.physletb.2022.137288</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.physletb.2022.137288" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2203.16379v2</id>
+    <title>Why are we still using 3D masses for cluster cosmology?</title>
+    <updated>2022-06-14T17:12:03Z</updated>
+    <link href="https://arxiv.org/abs/2203.16379v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2203.16379v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The abundance of clusters of galaxies is highly sensitive to the late-time evolution of the matter distribution, since clusters form at the highest density peaks. However, the 3D cluster mass cannot be inferred without deprojecting the observations, introducing model-dependent biases and uncertainties due to the mismatch between the assumed and the true cluster density profile and the neglected matter along the sightline. Since projected aperture masses can be measured directly in simulations and observationally through weak lensing, we argue that they are better suited for cluster cosmology. Using the Mira-Titan suite of gravity-only simulations, we show that aperture masses correlate strongly with 3D halo masses, albeit with large intrinsic scatter due to the varying matter distribution along the sightline. Nonetheless, aperture masses can be measured $\approx 2-3$ times more precisely from observations, since they do not require assumptions about the density profile and are only affected by the shape noise in the weak lensing measurements. We emulate the cosmology dependence of the aperture mass function directly with a Gaussian process. Comparing the cosmology sensitivity of the aperture mass function and the 3D halo mass function for a fixed survey solid angle and redshift interval, we find the aperture mass sensitivity is higher for $Ω_\mathrm{m}$ and $w_a$, similar for $σ_8$, $n_\mathrm{s}$, and $w_0$, and slightly lower for $h$. With a carefully calibrated aperture mass function emulator, cluster cosmology analyses can use cluster aperture masses directly, reducing the sensitivity to model-dependent mass calibration biases and uncertainties.</summary>
+    <category term="astro-ph.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-03-30T14:59:54Z</published>
+    <arxiv:comment>16 pages, 14 figures, main figures are Figure 7 and Figure 14, updated to accepted version from MNRAS</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.CO"/>
+    <author>
+      <name>Stijn N. B. Debackere</name>
+    </author>
+    <author>
+      <name>Henk Hoekstra</name>
+    </author>
+    <author>
+      <name>Joop Schaye</name>
+    </author>
+    <author>
+      <name>Katrin Heitmann</name>
+    </author>
+    <author>
+      <name>Salman Habib</name>
+    </author>
+    <arxiv:doi>10.1093/mnras/stac1687</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1093/mnras/stac1687" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2203.10141v1</id>
+    <title>Mapping the $N = 40$ Island of Inversion: Precision Mass Measurements of Neutron-rich Fe Isotopes</title>
+    <updated>2022-03-18T19:44:30Z</updated>
+    <link href="https://arxiv.org/abs/2203.10141v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2203.10141v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Nuclear properties across the chart of nuclides are key to improving and validating our understanding of the strong interaction in nuclear physics. We present high-precision mass measurements of neutron-rich Fe isotopes performed at the TITAN facility. The multiple-reflection time-of-flight mass spectrometer (MR-ToF-MS), achieving a resolving power greater than $600\,000$ for the first time, enabled the measurement of $^{63-70}$Fe, including first-time high-precision direct measurements ($δm/m \sim 10^{-7}$) of $^{68-70}$Fe, as well as the discovery of a long-lived isomeric state in $^{69}$Fe. These measurements are accompanied by both mean-field and ab initio calculations using the most recent realizations which enable theoretical assignment of the spin-parities of the $^{69}$Fe ground and isomeric states. Together with mean-field calculations of quadrupole deformation parameters for the Fe isotope chain, these results benchmark a maximum of deformation in the $N = 40$ island of inversion in Fe, and shed light on trends in level densities indicated in the newly-refined mass surface.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-03-18T19:44:30Z</published>
+    <arxiv:comment>9 pages, 6 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Phys. Rev. C 105, L041301 (2022)</arxiv:journal_ref>
+    <author>
+      <name>W. S. Porter</name>
+    </author>
+    <author>
+      <name>B. Ashrafkhani</name>
+    </author>
+    <author>
+      <name>J. Bergmann</name>
+    </author>
+    <author>
+      <name>C. Brown</name>
+    </author>
+    <author>
+      <name>T. Brunner</name>
+    </author>
+    <author>
+      <name>J. D. Cardona</name>
+    </author>
+    <author>
+      <name>D. Curien</name>
+    </author>
+    <author>
+      <name>I. Dedes</name>
+    </author>
+    <author>
+      <name>T. Dickel</name>
+    </author>
+    <author>
+      <name>J. Dudek</name>
+    </author>
+    <author>
+      <name>E. Dunling</name>
+    </author>
+    <author>
+      <name>G. Gwinner</name>
+    </author>
+    <author>
+      <name>Z. Hockenbery</name>
+    </author>
+    <author>
+      <name>J. D. Holt</name>
+    </author>
+    <author>
+      <name>C. Hornung</name>
+    </author>
+    <author>
+      <name>C. Izzo</name>
+    </author>
+    <author>
+      <name>A. Jacobs</name>
+    </author>
+    <author>
+      <name>A. Javaji</name>
+    </author>
+    <author>
+      <name>B. Kootte</name>
+    </author>
+    <author>
+      <name>G. Kripkó-Koncz</name>
+    </author>
+    <author>
+      <name>E. M. Lykiardopoulou</name>
+    </author>
+    <author>
+      <name>T. Miyagi</name>
+    </author>
+    <author>
+      <name>I. Mukul</name>
+    </author>
+    <author>
+      <name>T. Murböck</name>
+    </author>
+    <author>
+      <name>W. R. Plaß</name>
+    </author>
+    <author>
+      <name>M. P. Reiter</name>
+    </author>
+    <author>
+      <name>J. Ringuette</name>
+    </author>
+    <author>
+      <name>C. Scheidenberger</name>
+    </author>
+    <author>
+      <name>R. Silwal</name>
+    </author>
+    <author>
+      <name>C. Walls</name>
+    </author>
+    <author>
+      <name>H. L. Wang</name>
+    </author>
+    <author>
+      <name>Y. Wang</name>
+    </author>
+    <author>
+      <name>J. Yang</name>
+    </author>
+    <author>
+      <name>J. Dilling</name>
+    </author>
+    <author>
+      <name>A. A. Kwiatkowski</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevC.105.L041301</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevC.105.L041301" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2112.11627v1</id>
+    <title>Triton Haze Analogues: the Role of Carbon Monoxide in Haze Formation</title>
+    <updated>2021-12-22T02:15:37Z</updated>
+    <link href="https://arxiv.org/abs/2112.11627v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2112.11627v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Triton is the largest moon of the Neptune system and possesses a thin nitrogen atmosphere with trace amounts of carbon monoxide and methane, making it of similar composition to that of the dwarf planet Pluto. Like Pluto and Saturn's moon Titan, Triton has a haze layer thought to be composed of organics formed through photochemistry. Here, we perform atmospheric chamber experiments of 0.5% carbon monoxide and 0.2% methane in molecular nitrogen at 90 K and 1 mbar to generate Triton haze analogues. We then characterize the physical and chemical properties of these particles. We measure their production rate, their bulk composition with combustion analysis, their molecular composition with very high resolution mass spectrometry, and their transmission and reflectance from the optical to the near-infrared (0.4 to 5 microns) with Fourier Transform Infrared (FTIR) spectroscopy. We compare these properties to existing measurements of Triton's tenuous atmosphere and its surface, as well as contextualize these results in view of all the small, hazy nitrogen-rich worlds of our solar system. We find that carbon monoxide present at greater mixing ratios than methane in the atmosphere can lead to significantly oxygen- and nitrogen-rich haze materials. These Triton haze analogues have clear observable signatures in their near-infrared spectra, which may help us differentiate the mechanisms behind haze formation processes across diverse solar system bodies.</summary>
+    <category term="astro-ph.EP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.IM" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-12-22T02:15:37Z</published>
+    <arxiv:comment>48 pages (but only 26 actual article pages!), 11 figures, 4 tables; accepted for publication in JGR: Planets</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.EP"/>
+    <author>
+      <name>Sarah E. Moran</name>
+    </author>
+    <author>
+      <name>Sarah M. Hörst</name>
+    </author>
+    <author>
+      <name>Chao He</name>
+    </author>
+    <author>
+      <name>Michael J. Radke</name>
+    </author>
+    <author>
+      <name>Joshua A. Sebree</name>
+    </author>
+    <author>
+      <name>Noam R. Izenberg</name>
+    </author>
+    <author>
+      <name>Véronique Vuitton</name>
+    </author>
+    <author>
+      <name>Laurène Flandinet</name>
+    </author>
+    <author>
+      <name>François-Régis Orthous-Daunay</name>
+    </author>
+    <author>
+      <name>Cédric Wolters</name>
+    </author>
+    <arxiv:doi>10.1029/2021JE006984</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1029/2021JE006984" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2112.07988v3</id>
+    <title>Light modulation in Silicon photonics by PZT actuated acoustic waves</title>
+    <updated>2022-05-22T22:36:31Z</updated>
+    <link href="https://arxiv.org/abs/2112.07988v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2112.07988v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Tailoring the interaction between light and sound has opened new possibilities in photonic integrated circuits (PICs) that ranges from achieving quantum control of light to high-speed information processing. However, the actuation of sound waves in Si PICs usually requires integration of a piezoelectric thin film. Lead Zirconate Titanate (PZT) is a promising material due to its strong piezoelectric and electromechanical coupling coefficient. Unfortunately, the traditional methods to grow PZT on Silicon are detrimental for photonic applications due to the presence of an optical lossy intermediate layer. In this work, we report integration of a high quality PZT thin film on a Silicon-on-insulator (SOI) photonic chip using an optically transparent buffer layer. We demonstrate acousto-optic modulation in Silicon waveguides with the PZT actuated acoustic waves. We fabricate inter digital transducers (IDTs) on the PZT film with a contact photo-lithography and electron-beam lithography to generate the acoustic waves in MHz and GHz range respectively. We obtain a V$_π$L $\sim$ 3.35 V$\cdot$cm at 576 MHz from a 350 nm thick gold (Au) IDT with 20 finger-pairs. After taking the effect of mass-loading and grating reflection into account, we measured a V$_π$L $\sim$ 3.60 V$\cdot$cm at 2 GHz from a 100 nm thick Aluminum (Al) IDT consisting of only 4 finger-pairs. Thus, without patterning the PZT film nor suspending the device, we obtained figures-of-merit comparable to state-of-the-art modulators based on SOI, making it a promising candidate for broadband and efficient acousto-optic modulator for future integration.</summary>
+    <category term="physics.optics" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.app-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-12-15T09:27:39Z</published>
+    <arxiv:primary_category term="physics.optics"/>
+    <author>
+      <name>Irfan Ansari</name>
+    </author>
+    <author>
+      <name>John P. George</name>
+    </author>
+    <author>
+      <name>Gilles F. Feutmba</name>
+    </author>
+    <author>
+      <name>Tessa Van de Veire</name>
+    </author>
+    <author>
+      <name>Awanish Pandey</name>
+    </author>
+    <author>
+      <name>Jeroen Beeckman</name>
+    </author>
+    <author>
+      <name>Dries Van Thourhout</name>
+    </author>
+    <arxiv:doi>10.1021/acsphotonics.1c01857</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1021/acsphotonics.1c01857" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2111.12788v2</id>
+    <title>Mass measurements of $^{60-63}$Ga reduce x-ray burst model uncertainties and extend the evaluated $T=1$ isobaric multiplet mass equation</title>
+    <updated>2021-12-13T21:52:32Z</updated>
+    <link href="https://arxiv.org/abs/2111.12788v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2111.12788v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We report precision mass measurements of neutron-deficient gallium isotopes approaching the proton drip line. The measurements of $^{60-63}$Ga performed with the TITAN multiple-reflection time-of-flight mass spectrometer provide a more than threefold improvement over the current literature mass uncertainty of $^{61}$Ga and mark the first direct mass measurement of $^{60}$Ga. The improved precision of the $^{61}$Ga mass has important implications for the astrophysical rp process, as it constrains essential reaction Q-values near the $^{60}$Zn waiting point. Based on calculations with a one-zone model, we demonstrate the impact of the improved mass data on prediction uncertainties of X-ray burst models. The first-time measurement of the $^{60}$Ga ground-state mass establishes the proton-bound nature of this nuclide; thus, constraining the location of the proton drip line along this isotopic chain. Including the measured mass of $^{60}$Ga further enables us to extend the evaluated $T=1$ isobaric multiplet mass equation up to $A=60$.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.HE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-11-24T20:38:04Z</published>
+    <arxiv:comment>16 pages, 6 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Phys. Rev. C 104, 065803 (2021)</arxiv:journal_ref>
+    <author>
+      <name>S. F. Paul</name>
+    </author>
+    <author>
+      <name>J. Bergmann</name>
+    </author>
+    <author>
+      <name>J. D. Cardona</name>
+    </author>
+    <author>
+      <name>K. A. Dietrich</name>
+    </author>
+    <author>
+      <name>E. Dunling</name>
+    </author>
+    <author>
+      <name>Z. Hockenbery</name>
+    </author>
+    <author>
+      <name>C. Hornung</name>
+    </author>
+    <author>
+      <name>C. Izzo</name>
+    </author>
+    <author>
+      <name>A. Jacobs</name>
+    </author>
+    <author>
+      <name>A. Javaji</name>
+    </author>
+    <author>
+      <name>B. Kootte</name>
+    </author>
+    <author>
+      <name>Y. Lan</name>
+    </author>
+    <author>
+      <name>E. Leistenschneider</name>
+    </author>
+    <author>
+      <name>E. M. Lykiardopoulou</name>
+    </author>
+    <author>
+      <name>I. Mukul</name>
+    </author>
+    <author>
+      <name>T. Murböck</name>
+    </author>
+    <author>
+      <name>W. S. Porter</name>
+    </author>
+    <author>
+      <name>R. Silwal</name>
+    </author>
+    <author>
+      <name>M. B. Smith</name>
+    </author>
+    <author>
+      <name>J. Ringuette</name>
+    </author>
+    <author>
+      <name>T. Brunner</name>
+    </author>
+    <author>
+      <name>T. Dickel</name>
+    </author>
+    <author>
+      <name>I. Dillmann</name>
+    </author>
+    <author>
+      <name>G. Gwinner</name>
+    </author>
+    <author>
+      <name>M. MacCormick</name>
+    </author>
+    <author>
+      <name>M. P. Reiter</name>
+    </author>
+    <author>
+      <name>H. Schatz</name>
+    </author>
+    <author>
+      <name>N. A. Smirnova</name>
+    </author>
+    <author>
+      <name>J. Dilling</name>
+    </author>
+    <author>
+      <name>A. A. Kwiatkowski</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevC.104.065803</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevC.104.065803" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2111.06092v1</id>
+    <title>Environmental variation compensated damage classification and localization in ultrasonic guided wave SHM using self-learnt features and Gaussian mixture models</title>
+    <updated>2021-11-11T07:56:32Z</updated>
+    <link href="https://arxiv.org/abs/2111.06092v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2111.06092v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Conventional damage localization algorithms used in ultrasonic guided wave-based structural health monitoring (GW-SHM) rely on physics-defined features of GW signals. In addition to requiring domain knowledge of the interaction of various GW modes with various types of damages, they also suffer from errors due to variations in environmental and operating conditions (EOCs) in practical use cases. While several machine learning tools have been reported for EOC compensation, they need to be custom-designed for each combination of damage and structure due to their dependence on physics-defined feature extraction. In this work, we propose a CNN-based automated feature extraction framework coupled with Gaussian mixture model (GMM) based EOC compensation and damage classification and localization method. Features learnt by the CNNs are used for damage classification and localization of damage by modeling the probability distribution of the features using GMMs. The Kullback-Leibler (KL) divergence of these GMMs with respect to corresponding baseline GMMs are used as signal difference coefficients (SDCs) to compute damage indices (DIs) along various GW sensor paths, and thus for damage localization. The efficacy of the proposed method is demonstrated using FE generated GW-data for an aluminum plate with a network of six lead zirconate titanate (PZT) sensors, for three different types of damages (rivet hole, added mass, notch) at various temperatures, with added white noise and pink noise to incorporate errors due to EOCs. We also present experimental validation of the method through characterization of notch damage in an aluminum panel under varying and non-uniform temperature profiles, using a portable custom-designed field programmable gate array (FPGA) based signal transduction and data acquisition system.</summary>
+    <category term="eess.SP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.app-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-11-11T07:56:32Z</published>
+    <arxiv:primary_category term="eess.SP"/>
+    <author>
+      <name>Shruti Sawant</name>
+    </author>
+    <author>
+      <name>Sheetal Patil</name>
+    </author>
+    <author>
+      <name>Jeslin Thalapil</name>
+    </author>
+    <author>
+      <name>Sauvik Banerjee</name>
+    </author>
+    <author>
+      <name>Siddharth Tallur</name>
+    </author>
+    <arxiv:doi>10.1088/1361-665X/ac5ce3</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1088/1361-665X/ac5ce3" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2111.04795v1</id>
+    <title>Investigating the Baryon Cycle in Interacting Dwarfs with the Very Large Array and Pan-STARRS</title>
+    <updated>2021-11-08T20:06:40Z</updated>
+    <link href="https://arxiv.org/abs/2111.04795v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2111.04795v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present resolved HI synthesis maps from the Very Large Array (VLA) of three interacting dwarf systems: the NGC 3664 dwarf pair, the NGC 3264 dwarf pair, and the UGC 4638 dwarf triplet. All three dwarf systems are captured at various stages of interaction and span a range of environments. We detect clear hallmarks of tidal interactions through the presence of HI bridges, and diffuse HI extensions that surround the dwarfs. We overlay the HI data on Pan-STARRS r-band images and find further evidence of tidal interactions through coincident distorted HI and tidal stellar features in NGC 3264 and UGC 4638, and an unwound spiral arm pointing towards its smaller companion in NGC 3264. In UGC 4638, both the gas and diffuse stars are extended to similar radii east of the primary, which could indicate that the smaller dwarf in the system has already completed one pass through the primary. We additionally find that our three systems, and those from the Local Volume TiNy Titans survey, are not HI deficient and thus the interaction has not resulted in a loss of gas from the systems. A comparison with non-interacting dwarf galaxies shows that the interactions have a significant impact on the kinematics of the systems. Our new resolved HI kinematics, combined with detailed stellar and HI morphologies, provide crucial constraints for future dynamical modelling of hierarchical mergers and the baryon cycle at the low-mass scale.</summary>
+    <category term="astro-ph.GA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-11-08T20:06:40Z</published>
+    <arxiv:comment>17 pages, 6 figures, accepted to AJ</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.GA"/>
+    <author>
+      <name>Nicholas Luber</name>
+    </author>
+    <author>
+      <name>Sarah Pearson</name>
+    </author>
+    <author>
+      <name>Mary Putman</name>
+    </author>
+    <author>
+      <name>Gurtina Besla</name>
+    </author>
+    <author>
+      <name>Sabrina Stierwalt</name>
+    </author>
+    <author>
+      <name>Joel P. Meyers</name>
+    </author>
+    <arxiv:doi>10.3847/1538-3881/ac3750</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.3847/1538-3881/ac3750" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2108.08323v1</id>
+    <title>On the Detection of Exomoons Transiting Isolated Planetary-Mass Objects</title>
+    <updated>2021-08-18T18:02:24Z</updated>
+    <link href="https://arxiv.org/abs/2108.08323v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2108.08323v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>All-sky imaging surveys have identified several dozen isolated planetary-mass objects (IPMOs), far away from any star. Here, we examine the prospects for detecting transiting moons around these objects. We expect transiting moons to be common, occurring around 10-15% of IPMOs, given that close-orbiting moons have a high geometric transit probability and are expected to be a common outcome of giant planet formation. IPMOs offer an advantage over other directly imaged planets in that high-contrast imaging is not necessary to detect the photometric transit signal. For at least 30 (&gt;50%) of the currently known IPMOs, observations of a single transit with the James Webb Space Telescope would have low enough forecasted noise levels to allow for the detection of an Io-like or Titan-like moon. Intrinsic variability of the IPMOs will be an obstacle. Using archival time-series photometry of IPMOs with the Spitzer Space Telescope as a proof-of-concept, we found evidence for a fading event of 2MASS J1119-1137 AB that might have been caused by intrinsic variability, but is also consistent with a single transit of a habitable-zone 1.7$R_\oplus$ exomoon. Although the interpretation of this particular event is inconclusive, the characteristics of the data and the candidate signal suggest that Earth-sized habitable-zone exomoons around IPMOs are detectable with existing instrumentation.</summary>
+    <category term="astro-ph.EP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.GA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-08-18T18:02:24Z</published>
+    <arxiv:comment>Accepted to ApJ Letters</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.EP"/>
+    <author>
+      <name>Mary Anne Limbach</name>
+    </author>
+    <author>
+      <name>Johanna M. Vos</name>
+    </author>
+    <author>
+      <name>Joshua N. Winn</name>
+    </author>
+    <author>
+      <name>Rene Heller</name>
+    </author>
+    <author>
+      <name>Jeffrey C. Mason</name>
+    </author>
+    <author>
+      <name>Adam C. Schneider</name>
+    </author>
+    <author>
+      <name>Fei Dai</name>
+    </author>
+    <arxiv:doi>10.3847/2041-8213/ac1e2d</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.3847/2041-8213/ac1e2d" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2108.01689v1</id>
+    <title>Exploration of the solar system and beyond using a thermonuclear fusion drive</title>
+    <updated>2021-08-04T02:39:55Z</updated>
+    <link href="https://arxiv.org/abs/2108.01689v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2108.01689v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>It is demonstrated that the development of a nuclear fusion rocket engine based on a D $-$ $^{3}$He (Deterium-Helium 3) technology will allow to travel in the solar system and beyond. The Direct Fusion Drive (DFD) is the D $-$ $^{3}$He-fueled, aneutronic, thermonuclear fusion propulsion system that is under development at Princeton University Plasma Physics Laboratory [1]. It is considered and analyzed the Earth-Mars mission using the DFD. It is shown that one-way trips to Mars in slightly more than 100 days become possible and also journeys to the asteroid belt will take about 250 days [2]. It is presented an analysis of realistic new trajectories for a robotic mission to Saturn's largest moon, Titan, to demonstrate the great advantages related to the thermonuclear DFD. The trajectories calculations and analysis for Saturn's largest moon Titan different profile missions are given based on the characteristics of a 2 MW class DFD engine. This capability results in a total trip duration of 2.6 years for the thrust-coast-thrust profile and less than 2 years for the continuous thrust profile [3]. Using the same 2 MW class DFD engine one can reach some trans-Neptunian object, such as the dwarf planets Makemake, Eris, and Haumea in less than 10 years with a payload mass of at least 1500 kg, so that it would enable all kind of missions, from scientific observation to in-situ operations [4]. We consider for each mission a Thrust-Coast-Thrust profile. For this reason, each mission is divided into 3 phases: i. the trajectory to escape Earth gravity influence; ii. the interplanetary travel, from the exit of Earth sphere of influence to the end of the coasting phase; iii. maneuvers to rendezvous with a target object. We present calculations to reach a vicinity at 125 AU.</summary>
+    <category term="physics.pop-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-08-04T02:39:55Z</published>
+    <arxiv:comment>10 pages. 8 figures, 5 tables. arXiv admin note: substantial text overlap with arXiv:2009.12621</arxiv:comment>
+    <arxiv:primary_category term="physics.pop-ph"/>
+    <arxiv:journal_ref>Conference proceedings, Paper # GLEX-2021,6,1,5,x62072. The Global Space Exploration Conference 2021, GLEX 2021, St. Petersburg, Russian Federation, 14 - 18 June 2021</arxiv:journal_ref>
+    <author>
+      <name>Roman Ya. Kezerashvili</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2107.10336v1</id>
+    <title>Energy Delivery via Meteors into Titan's Atmosphere</title>
+    <updated>2021-07-21T20:06:12Z</updated>
+    <link href="https://arxiv.org/abs/2107.10336v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2107.10336v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The Cassini-Huygens mission measured the chemical abundances of the major components of Titan's atmosphere, and analyses of the data revealed several as-yet unexplained anomalies in the methane and hydrogen profiles. We model the deceleration and ablation of meteors in Titan's atmosphere to examine whether meteor energy deposition could explain, in part, two of these anomalies. Our simulations vary meteor entry mass, trajectory angle, and velocity, and follow changes in all three as our meteors descend into a realistic Titan atmosphere. For the smallest particles, which deliver the most mass and therefore energy to Titan, we find that the altitudes where energy deposition peaks correspond to those of the observed chemical anomalies. In the region directly above the anomalies, energy deposition by meteors is greater than energy deposition from ultraviolet photons, which are typically responsible for methane dissociation. Finally, we calculate the total amount of energy available for chemical reactions in question. Total meteor energy deposited is swamped by daytime ultraviolet light, but of course is the dominant source of energy for atmospheric chemistry at the relevant altitudes during the night.</summary>
+    <category term="astro-ph.EP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-07-21T20:06:12Z</published>
+    <arxiv:comment>9 pages, 7 figures</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.EP"/>
+    <author>
+      <name>Erin E. Flowers</name>
+    </author>
+    <author>
+      <name>Christopher F. Chyba</name>
+    </author>
+    <author>
+      <name>Paul J. Thomas</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2107.06348v1</id>
+    <title>Vertical compositional variations of liquid hydrocarbons in Titan's alkanofers</title>
+    <updated>2021-07-13T19:16:49Z</updated>
+    <link href="https://arxiv.org/abs/2107.06348v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2107.06348v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>According to clues left by the Cassini mission, Titan, one of the two Solar System bodies with a hydrologic cycle, may harbor liquid hydrocarbon-based analogs of our terrestrial aquifers, referred to as "alkanofers". On the Earth, petroleum and natural gas reservoirs show a vertical gradient in chemical composition, established over geological timescales. In this work, we aim to investigate the conditions under which Titan's processes could lead to similar situations. We built numerical models including barodiffusion and thermodiffusion (Soret's effect) in N_2+CH_4+C_2H_6 liquid mixtures, which are relevant for Titan's possible alkanofers. Our main assumption is the existence of reservoirs of liquids trapped in a porous matrix with low permeability. Due to the small size of the molecule, nitrogen seems to be more sensitive to gravity than ethane, even if the latter has a slightly larger mass. This behavior, noticed for an isothermal crust, is reinforced by the presence of a geothermal gradient. Vertical composition gradients, formed over timescales of between a fraction of a mega-year to several tens of mega-years, are not influenced by molecular diffusion coefficients. We find that ethane does not accumulate at the bottom of the alkanofers under diffusion, leaving the question of why ethane is not observed on Titan's surface unresolved. If the alkanofer liquid was in contact with water-ice, we checked that N_2 did not, in general, impede the clathration of C_2H_6, except in some layers. Interestingly, we found that noble gases could easily accumulate at the bottom of an alkanofer.</summary>
+    <category term="astro-ph.EP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-07-13T19:16:49Z</published>
+    <arxiv:comment>Molecular dynamics simulations data available at: https://zenodo.org/record/4975047 (DOI: 10.5281/zenodo.4975047), PC-SAFT Fortran 2008 implementation can be downloaded from: https://github.com/dcordiercnrs/pcsaft-titan and also https://zenodo.org/record/5085305 (DOI: 10.5281/zenodo.5085305), paper in press in A&amp;A</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.EP"/>
+    <arxiv:journal_ref>A&amp;A 653, A80 (2021)</arxiv:journal_ref>
+    <author>
+      <name>Daniel Cordier</name>
+    </author>
+    <author>
+      <name>David A. Bonhommeau</name>
+    </author>
+    <author>
+      <name>Tuan H. Vu</name>
+    </author>
+    <author>
+      <name>Mathieu Choukroun</name>
+    </author>
+    <author>
+      <name>Fernando Garcia-Sanchez</name>
+    </author>
+    <arxiv:doi>10.1051/0004-6361/202140789</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1051/0004-6361/202140789" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2103.15720v1</id>
+    <title>A transmission spectrum of the planet candidate WD 1856+534 b and a lower limit to its mass</title>
+    <updated>2021-03-29T16:07:18Z</updated>
+    <link href="https://arxiv.org/abs/2103.15720v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2103.15720v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The cool white dwarf WD 1856+534 was found to be transited by a Jupiter-sized object with a mass at or below 14 M$_{\rm{Jup}}$. We used the GTC telescope to obtain and analyse photometry and low resolution spectroscopy of six transits of WD 1856+534 b, with the intention to derive the slope of the transmission spectrum, towards an eventual detection of Rayleigh scattering of the particles in its atmosphere. Such a slope, assuming a cloud-free atmosphere dominated by Rayleigh scattering, could be translated into an estimation of the mass of WD 1856+534 b. However, the resultant transmission spectrum is essentially flat, and therefore permits only the determination of lower mass limits of 2.4 M$_{\rm{Jup}}$ at the 2-$σ$ level, or 1.6 M$_{\rm{Jup}}$ at 3-$σ$. These limits have implications for some of the proposed formation scenarios for the object. We elaborate on the potential effects of clouds and hazes in our estimations, based on previous studies of Jupiter and Titan. In addition, we detected an H$α$ absorption feature in the combined spectrum of the host white dwarf, that leads to the assignation of a DA classification and allows derivation of an independent set of atmospheric parameters. Furthermore, the epochs of five transits were measured with sub-second precision, which demonstrates that additional objects more massive than $\approx$5 M$_{\rm{Jup}}$ and with periods longer than $O(100)$ days could be detected through the light travel time effect</summary>
+    <category term="astro-ph.EP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.SR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-03-29T16:07:18Z</published>
+    <arxiv:comment>14 pages, 11 figures, accepted for publication in Astronomy and Astrophysics</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.EP"/>
+    <arxiv:journal_ref>A&amp;A 649, A131 (2021)</arxiv:journal_ref>
+    <author>
+      <name>R. Alonso</name>
+    </author>
+    <author>
+      <name>P. Rodríguez-Gil</name>
+    </author>
+    <author>
+      <name>P. Izquierdo</name>
+    </author>
+    <author>
+      <name>H. J. Deeg</name>
+    </author>
+    <author>
+      <name>N. Lodieu</name>
+    </author>
+    <author>
+      <name>A. Cabrera-Lavers</name>
+    </author>
+    <author>
+      <name>M. A. Hollands</name>
+    </author>
+    <author>
+      <name>F. M. Pérez-Toledo</name>
+    </author>
+    <author>
+      <name>N. Castro-Rodríguez</name>
+    </author>
+    <author>
+      <name>D. Reverte-Payá</name>
+    </author>
+    <arxiv:doi>10.1051/0004-6361/202140359</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1051/0004-6361/202140359" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2102.01384v1</id>
+    <title>Improving B1 homogeneity in abdominal imaging at 3 T with light and compact metasurface</title>
+    <updated>2021-02-02T08:24:03Z</updated>
+    <link href="https://arxiv.org/abs/2102.01384v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2102.01384v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Radiofrequency field inhomogeneity is a significant issue in imaging large fields of view in high- and ultrahigh-field MRI. Passive shimming with coupled coils or dielectric pads is the most common approach at 3 T. We introduce and test light and compact metasurface, providing the same homogeneity improvement in clinical abdominal imaging at 3 T as a conventional dielectric pad. The metasurface comprising a periodic structure of copper strips and parallel-plate capacitive elements printed on a flexible polyimide substrate supports propagation of slow electromagnetic waves similar to a high-permittivity slab. We compare the metasurface operating inside a transmit body birdcage coil to the state-of-the-art pad by numerical simulations and in vivo study on healthy volunteers. Numerical simulations with different body models show that the local minimum of B1+ causing a dark void in the abdominal domain is removed by the metasurface with comparable resulting homogeneity as for the pad without noticeable SAR change. In vivo results confirm similar homogeneity improvement and demonstrate the stability to body mass index. The light, flexible, and cheap metasurface can replace a relatively heavy and expensive pad based on the aqueous suspension of barium titanate in abdominal imaging at 3 T.</summary>
+    <category term="physics.med-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="eess.IV" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-02-02T08:24:03Z</published>
+    <arxiv:comment>18 pages, 6 figures, 4 supplementary figures</arxiv:comment>
+    <arxiv:primary_category term="physics.med-ph"/>
+    <author>
+      <name>Vsevolod Vorobyev</name>
+    </author>
+    <author>
+      <name>Alena Shchelokova</name>
+    </author>
+    <author>
+      <name>Alexander Efimtcev</name>
+    </author>
+    <author>
+      <name>Juan D. Baena</name>
+    </author>
+    <author>
+      <name>Redha Abdeddaim</name>
+    </author>
+    <author>
+      <name>Pavel Belov</name>
+    </author>
+    <author>
+      <name>Irina Melchakova</name>
+    </author>
+    <author>
+      <name>Stanislav Glybovski</name>
+    </author>
+    <arxiv:doi>10.1002/mrm.28946</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1002/mrm.28946" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2101.11784v1</id>
+    <title>Oceanic Superrotation on Tidally Locked Planets</title>
+    <updated>2021-01-28T02:39:47Z</updated>
+    <link href="https://arxiv.org/abs/2101.11784v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2101.11784v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Is there oceanic superrotation on exoplanets? Atmospheric superrotation, characterized by west-to-east winds over the equator, is a common phenomenon in the atmospheres of Venus, Titan, Saturn, Jupiter, and tidally locked exoplanets. The stratospheric atmosphere of Earth is also superrotating during the westerly phase of the quasi-biennial oscillation (QBO). However, whether the same phenomenon can occur in ocean is poorly known. Through numerical simulations, here we show that oceanic superrotation does occur on tidally locked terrestrial planets around low-mass stars. Its formation (spun-up from rest) is associated with surface winds, the equatorward momentum convergence by Rossby waves, and the eastward propagation of Kelvin waves in the ocean. Its maintenance is driven by equatorward momentum transports of coupled Rossby-Kelvin waves in the ocean excited from the uneven stellar radiation distribution. The width of the superrotation is mainly constrained by the Rossby deformation radius in the ocean, while its strength is more complex. Many factors can influence the strength, including planetary rotation rate, stellar flux, greenhouse gas concentration, seawater salinity, bottom drag, and a scaling theory is lack. This work confirms that superrotation can occur on tidally locked terrestrial planets with seawater oceans and suggests that it may also occur on tidally locked hot planets with magma oceans that will possibly be observed in the near future.</summary>
+    <category term="astro-ph.EP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-01-28T02:39:47Z</published>
+    <arxiv:primary_category term="astro-ph.EP"/>
+    <author>
+      <name>Yaoxuan Zeng</name>
+    </author>
+    <author>
+      <name>Jun Yang</name>
+    </author>
+    <arxiv:doi>10.3847/1538-4357/abe12f</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.3847/1538-4357/abe12f" title="doi"/>
+  </entry>
+</feed>

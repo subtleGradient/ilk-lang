@@ -1,0 +1,486 @@
+                                           Investigating nuclear structure near N = 32 and N = 34: Precision mass measurements
+                                                                    of neutron-rich Ca, Ti and V isotopes
+                                                       W. S. Porter,1, 2, ∗ E. Dunling,1, 3, † E. Leistenschneider,4, 5, ‡ J. Bergmann,6 G. Bollen,4, 5, 7 T.
+                                                        Dickel,6, 8 K. A. Dietrich,1, 9 A. Hamaker,4, 5, 7 Z. Hockenbery,1, 10 C. Izzo,1 A. Jacobs,1, 2 A.
+                                                       Javaji,1, 2 B. Kootte,1, 11 Y. Lan,1, 2 I. Miskun,6 I. Mukul,1 T. Murböck,1 S. F. Paul,1, 9 W. R.
+                                                      Plaß,6, 8 D. Puentes,4, 5, 7 M. Redshaw,5, 12 M. P. Reiter,1, 6, 13 R. Ringle,4, 5 J. Ringuette,1, 14 R.
+                                                        Sandler,12 C. Scheidenberger,6, 8, 15 R. Silwal,1, § R. Simpson,1, 2 C. S. Sumithrarachchi,4, 5 A.
+                                                    Teigelhöfer,1 A. A. Valverde,11 R. Weil,2 I. T. Yandow,4, 5, 7 J. Dilling,1, 2 and A. A. Kwiatkowski1, 16
+                                                                       1
+                                                                         TRIUMF, 4004 Wesbrook Mall, Vancouver, British Columbia V6T 2A3, Canada
+                                             2
+                                                 Department of Physics & Astronomy, University of British Columbia, Vancouver, British Columbia V6T 1Z1, Canada
+                                                                        3
+                                                                          Department of Physics, University of York, York, YO10 5DD, United Kingdom
+                                                             4
+                                                               Facility for Rare Isotope Beams, Michigan State University, East Lansing, Michigan 48824, USA
+
+
+
+
+arXiv:2206.15329v2 [nucl-ex] 11 Aug 2022
+                                                  5
+                                                    National Superconducting Cyclotron Laboratory, Michigan State University, East Lansing, Michigan 48824, USA
+                                                                          6
+                                                                            II. Physikalisches Institut, Justus-Liebig-Universität, 35392 Gießen, Germany
+                                                        7
+                                                          Department of Physics and Astronomy, Michigan State University, East Lansing, Michigan 48824, USA
+                                                          8
+                                                            GSI Helmholtzzentrum für Schwerionenforschung GmbH, Planckstraße 1, 64291 Darmstadt, Germany
+                                                                                9
+                                                                                  Ruprecht-Karls-Universität Heidelberg, D-69117 Heidelberg, Germany
+                                                            10
+                                                               Department of Physics, McGill University, 3600 Rue University, Montréal, QC H3A 2T8, Canada
+                                                         11
+                                                            Department of Physics & Astronomy, University of Manitoba, Winnipeg, Manitoba R3T 2N2, Canada
+                                                               12
+                                                                  Department of Physics, Central Michigan University, Mount Pleasant, Michigan 48859, USA
+                                                           13
+                                                              School of Physics and Astronomy, University of Edinburgh, Edinburgh, EH9 3FD, United Kingdom
+                                                                      14
+                                                                         Department of Physics, Colorado School of Mines, Golden, Colorado 80401, USA
+                                                                                     15
+                                                                                        Helmholtz Forschungsakademie Hessen für FAIR (HFHF),
+                                                                 GSI Helmholtzzentrum für Schwerionenforschung, Campus Gießen, 35392 Gießen, Germany
+                                                    16
+                                                       Department of Physics and Astronomy, University of Victoria, Victoria, British Columbia V8P 5C2, Canada
+                                                                                                        (Dated: August 15, 2022)
+                                                           Nuclear mass measurements of isotopes are key to improving our understanding of nuclear struc-
+                                                         ture across the chart of nuclides, in particular for the determination of the appearance or disap-
+                                                         pearance of nuclear shell closures. We present high-precision mass measurements of neutron-rich
+                                                         Ca, Ti and V isotopes performed at TRIUMF’s Ion Trap for Atomic and Nuclear science (TITAN)
+                                                         and the Low Energy Beam and Ion Trap (LEBIT) facilities. These measurements were made us-
+                                                         ing the TITAN multiple-reflection time-of-flight mass spectrometer (MR-ToF-MS) and the LEBIT
+                                                         9.4T Penning trap mass spectrometer. In total, 13 masses were measured, eight of which represent
+                                                         increases in precision over previous measurements. These measurements refine trends in the mass
+                                                         surface around N = 32 and N = 34, and support the disappearance of the N = 32 shell closure with
+                                                         increasing proton number. Additionally, our data does not support the presence of a shell closure
+                                                         at N = 34.
+
+
+                                                             I.   INTRODUCTION                               shell closures across the chart of nuclides is critical in
+                                                                                                             part for the benchmarking of nuclear theories [3, 4].
+                                              The structure of nuclei far from stability is of primary          Previous experimental and theoretical studies have
+                                           interest within low-energy nuclear physics. The Nuclear           confirmed the presence of a closed shell at N = 32 near
+                                           Shell Model has long been established as the backbone             the proton Z = 20 shell. In particular, large 2+ exci-
+                                           of isotopic structure, correctly reproducing the canoni-          tation energies [5, 6], small B(E2; 0+ → 2+ ) [7, 8] and
+                                           cal magic numbers (N, Z = 2, 8, 20, 28, 50, 82) for pro-          nuclear mass trends [9–11] have all indicated the presence
+                                           tons and neutrons for spherical-like nuclei. Outside of           of a subshell at N = 32. Nuclear theories have corrob-
+                                           these established points of strongest binding, magic be-          orated experimental findings of such a subshell as well
+                                           havior has appeared and disappeared at many asymmet-              [12–14].
+                                           ric proton-to-neutron ratios [1, 2]. The establishment of            The existence of a similar subshell at N = 34 remains
+                                                                                                             an open question. Experimental evidence from excitation
+                                                                                                             energies [15] support the presence of a subshell. How-
+                                                                                                             ever, trends in two-neutron separation energies from mass
+                                           ∗ Corresponding author: wporter@triumf.ca; Current address: De-
+                                                                                                             measurements, most recently of Sc isotopes in [11], gener-
+                                             partment of Physics and Astronomy, University of Notre Dame,
+                                             Notre Dame, Indiana 46656, USA
+                                                                                                             ally do not support the existence of such a subshell. Data
+                                           † Part of doctoral thesis, University of York, published 2021     from [16] suggests the presence of the N = 34 subshell in
+                                           ‡ Current address: CERN, 1121, Geneva 23, Switzerland             the Ca isotopes, whereas current Ti and V data do not
+                                           § Current address: Department of Physics and Astronomy, Ap-
+                                                                                                             suggest such a closure in their isotope chains. More pre-
+                                             palachian State University, Boone, North Carolina 28608, USA    cise experimental data is required in the region to estab-
+                                                                                                                        2
+
+lish the existence or non-existence of an N = 34 subshell     process is highly mass-selective, and allows for the sepa-
+closure.                                                      ration of isobaric contaminants from ions of interest dur-
+   In this article, we present high-precision nuclear mass    ing the mass measurement process [24, 27–29].
+measurements of neutron-rich Ca, Ti and V isotopes com-          Delivered beams contained many atomic and molecular
+pleted in collaboration at TRIUMF’s Ion Trap for Atomic       contaminant species alongside the Ca, Ti and V species
+and Nuclear science (TITAN) and the Low Energy Beam           of interest. An example of a mass spectrum taken during
+and Ion Trap (LEBIT) facility at the National Supercon-       the campaign is shown in Fig. 1. An initial beam assess-
+ducting Cyclotron Laboratory.                                 ment was done during the on-line experiment to identify
+                                                              and assign species to all peaks present in the spectrum.
+                                                              Species identity was confirmed by the occurrence of a
+                 II.   EXPERIMENT                             species across multiple mass units. The identity of Ti in
+                                                              a spectrum was determined via subsequent measurements
+   At TRIUMF, mass measurements were performed at             with TRILIS lasers off and on. In a lasers off measure-
+TITAN [17] using the Multiple-Reflection Time-of-Flight       ment, one of the TRILIS lasers was blocked, removing
+Mass Spectrometer (MR-ToF-MS) [18]. Isotopes of inter-        one of the resonant excitation steps and preventing ion-
+est were produced at TRIUMF’s Isotope Separator and           ization of Ti. This resulted in a decrease in the overall
+Accelerator (ISAC) [19], where a 480 MeV, 50 µA pro-          Ti yield, and subsequently a decrease in time-of-flight
+ton beam was impinged on a 22.7 g/cm2 thick Ta target.        counts of Ti in a spectrum. A large count increase (∼
+Stopped spallation and fragmentation products diffused        a factor 4) during a lasers on measurement unambigu-
+out of the target towards a hot Re ion source, where          ously confirmed the identification of Ti. More details on
+they were surface ionized. Further ionization for Ti iso-     the experimental campaign of Ca, Ti and V masses at
+topes was achieved via TRIUMF’s resonant ionization           TITAN can be found in [30].
+laser ion source (TRILIS), via a two-step resonant laser         At the NSCL, isotopes of interest were produced via
+excitation scheme [20]. All ionized beams were sent to        the in flight method [31], where a 130 MeV/u 76 Ge pri-
+a mass separator which removed non-isobaric products.         mary ion beam was impinged on a natural Be target
+The isobaric beam was then transported to the TITAN           ∼ 0.4 g/cm2 thick. Desired fragments were separated
+facility, where it was cooled and bunched via the TITAN       from contaminants via the A1900 fragment separator
+radio-frequency quadrupole (RFQ) cooler and buncher,          [32], and progressed towards a gas catcher [33], where
+a linear RFQ filled with inert He gas at 10−2 mbar [21].      they were stopped as ions in a high-purity He gas. Ions
+Cooled ion bunches were sent to the TITAN MR-ToF-MS           were extracted from the gas catcher as a low-energy, con-
+for mass measurement.                                         tinuous beam and transported to a dipole magnet mass
+   The TITAN MR-ToF-MS determines the masses of               separator for separation of non-isobaric products. Ions
+ions via their time-of-flight over a given path and ki-       of interest, which were primarily singly-charged oxides
+netic energy [22, 23]. Since the mass resolution is pro-      formed from interactions inside the gas catcher, were sent
+portional to the time-of-flight (R = t/2∆t), a long flight    to the LEBIT facility [34].
+path is desired and achieved via two electrostatic mir-          Continuous beams entering the LEBIT facility were
+rors. Isochronous reflection of ions by these mirrors for a   sent to a cooler and buncher for cooling, accumulation,
+sufficient number of turns achieves the desired resolution    and bunching, and released as ion bunches [35]. Bunches
+[24].                                                         were delivered to the LEBIT Penning trap mass spec-
+   The TITAN MR-ToF-MS consists of two primary sec-           trometer, where isobaric contaminants were cleaned away
+tions; a preparation section and an analyzer section.         via application of a dipolar RF field [36] before the mass
+Cooled ion bunches were injected into the preparation         measurement.
+section, which consists of a series of RFQs which further        Mass measurements of ions within the LEBIT Penning
+cool ion bunches for 3 ms before delivery to the ana-         trap were completed via determination of the cyclotron
+lyzer section. Once inside the mass analyzer, bunches         frequency (ωc ) of the ion around a 9.4 T magnetic field us-
+underwent between 350 and 520 isochronous turns be-           ing the time-of-flight ion-cyclotron-resonance (ToF-ICR)
+tween mirrors for a total time-of-flight of ∼ 10 ms before    technique [37]. In ToF-ICR, an ion’s slow magnetron
+ejection onto MagneToF detector [25] for time-of-flight       drift is converted into a fast modified cyclotron motion
+detection. To minimize contaminant species in our spec-       through the application of a quadrupole radio-frequency
+tra, a mass range selector consisting of two electrodes       (RF) pulse at ωrf near the cyclotron frequency. At
+inside the mass analyzer deflected away any remaining         ωrf = ωc , and with a well-chosen duration of the RF
+non-isobaric beam products [26]. To measure and de-           pulse, full conversion to the fast modified cyclotron mo-
+tect masses of very low signal-to-background ratios (< 1      tion can be achieved, resulting in a maximum in radial
+to 104 ), mass-selective re-trapping was employed, where      kinetic energy and a minimum in time-of-flight to a down-
+ions of interest are dynamically recaptured in the injec-     stream detector. Scanning ωrf over a series of frequencies
+tion trap after a defined flight time in the mass analyzer    around ωc , results in a time-of-flight spectra with a min-
+[27]. Recaptured ions are subsequently re-injected into       imum at ωc , as seen in Figure 2. Standard excitation
+the mass analyzer for a time-of-flight measurement. This      schemes with RF pulse durations between 50 ms and 500
+                                                                                                                            3
+
+
+
+
+FIG. 1. A sample mass spectrum taken at A = 58 with the
+TITAN MR-ToF-MS. The identified ion species are labeled.
+
+                                                                  FIG. 3. A plot comparing mass values from [43] to exper-
+                                                                  imental mass results from this work. Grey bands represent
+                                                                  error bars given on values in [43].
+
+
+
+                                                                  total to a value of ∼ 2.0 × 10−7 . This uncertainty is dom-
+                                                                  inated by the uncertainties due to ion-ion interactions
+                                                                  (3.3 × 10−8 per detected ion), the non-ideal switching of
+                                                                  mirrors (7.0 × 10−8 ), and a further unknown systematic
+                                                                  error (∼ 1.9 × 10−7 ).
+                                                                     ToF-ICR spectra taken with the LEBIT Penning trap,
+                                                                  e.g. Fig. 2, were fit with the analytical function described
+                                                                  in [38] to extract the cyclotron frequency. The atomic
+                                                                  mass is determined via the ratio:
+FIG. 2. A ToF-ICR spectrum taken for 55 Ti16 O+ with the
+LEBIT Penning trap mass spectrometer. The fit result of an                              ωc,ref    m − me
+analytical function described in [38], shown in red, is used to                    R=          =                          (2)
+extract the minimum in time-of-flight that occurs at ωrf = ωc .                          ωc      mref − me
+                                                                     where me is the mass of the electron, ωc and m the
+                                                                  cyclotron frequency and mass of the ion of interest, and
+                                                                  ωc,ref and mref the cyclotron frequency and mass of a
+ms, described in more detail in [38], were used.                  reference ion. Reference ions were required to have well-
+                                                                  known literature masses (with values taken from [43])
+                                                                  and the same A/q as the ion of interest, and were mea-
+                     III.   ANALYSIS
+                                                                  sured either before or after ion-of-interest measurements
+                                                                  to account for potential fluctuations of the magnetic field.
+ Time-of-flight spectra taken with the TITAN MR-ToF-              Ionization potentials and molecular binding energies are
+MS are converted to mass spectra via the relationship:            not considered in any of our mass determinations, as they
+                                                                  are smaller than 20 eV and do not contribute at the level
+                    mion                                          of precision we attain. Systematic uncertainties, for ex-
+                         = C(tion − t0 )2                  (1)    ample, arising from a small misalignment of the trapping
+                     q
+                                                                  axis and the magnetic field, or small deviations from a
+   where t0 is 0.18 µs as determined offline and C is a           perfect quadrupole electric potential were determined to
+calibration factor determined from a high-statistics, well-       contribute at the ∼ 10−10 level, and thus were negligible
+known reference ion in each spectrum as listed in Table I.        [44].
+To account for time-dependent drifts of times-of-flight, a
+time-resolved calibration (TRC) was performed [39] us-
+ing the mass data acquisition software package [40]. Peak                              IV.   RESULTS
+centroids were determined by fitting hyper-EMG func-
+tions [41] using the emgfit Python library [42]. Sta-               Table I reports the masses of all isotopes measured in
+tistical uncertainties are generated based on techniques          this work, as well their mass excesses as found in liter-
+described in [39, 42]. Systematic uncertainties of the MR-        ature. Figure 3 compares our mass results to data pre-
+ToF-MS system are described in detail in [24, 39], and            sented in [43]. All masses had been previously measured
+                                                                                                                                    4
+
+
+TABLE I. Results of the mass measurements performed, compared to the values recommended by AME2020 [43]. Included is the
+mass ratio (mionic,IOI /mionic,ref ) between the ionic masses of the ion of interest (IOI) and the reference ion for all measurements.
+Differences are mnew − mlit . All mass values are in keV. All TITAN and LEBIT measurements were measured as singly-charged
+ions.
+               Facility Nuclide Mass Excess Literature Difference               Reference Ion       Mass Ratio
+               TITAN 54 Ca -25119 (12) -25160 (50)      41(51)                       54
+                                                                                        Cr +    1.000 633 250 (239)
+               LEBIT 52 Ti -49478.6(2.2) -49477.7(2.7) -0.9(3.5)                  48
+                                                                                     Ti 16 O +  0.999 979 3643 (887)
+               TITAN 54 Ti -45738 (27) -45744 (16)       6(31)                       54
+                                                                                        Cr +    1.000 222 872 (546)
+               LEBIT 55 Ti -41827.0(5.7) -41832 (29)     5(30)                    46
+                                                                                     Ti 19 F +  0.999 922 402 (133)
+               TITAN 55 Ti -41815 (22) -41832 (29)      17(36)                       55
+                                                                                        Cr +    1.000 259 788 (428)
+               TITAN 56 Ti -39390 (21) -39420 (100) 30(102)                          56
+                                                                                        Cr +    1.000 305 043 (401)
+               TITAN 54 V -49899 (10) -49898 (11)       -1(15)                       54
+                                                                                        Cr +    1.000 140 049 (195)
+               TITAN 55 V -49138.2(6.6) -49125 (27) -13(28)                          55
+                                                                                        Cr +    1.000 116 697 (129)
+               TITAN 56 V -46268 (14) -46180 (180) -88(181)                          56
+                                                                                        Cr +    1.000 173 049 (274)
+               LEBIT 56 V -46198 (36) -46180 (180) -18(184)                       34 19
+                                                                                     S F2 +     0.999 731 060 (540)
+               TITAN 57 V -44382.4(8.3) -44440 (80)     58(80)                       57
+                                                                                        Cr +    1.000 153 511 (161)
+               LEBIT 57 V -44371 (15) -44440 (80)       69(81)                 12
+                                                                                  C3 H5 16 O2 + 0.998 881 613 (220)
+                                                                                      1
+
+               TITAN 58 V -40361 (44) -40430 (100) 69(109)                           58
+                                                                                        Fe +    1.000 403 867 (820)
+
+
+
+
+FIG. 4. A graph of the S2n in the Z = 19 − 24 isotope chains
+based on mass values from [43] (black symbols), and Ca, Ti
+and V mass measurements from this work (red symbols). For
+the cases of 55 Ti, 56 V and 57 V where both TITAN and LEBIT
+measured a mass value, the more precise mass value was used
+in the determination of the plotted S2n value.
+
+
+                                                                     FIG. 5. A graph of the δ2n for the Z = 19 − 24 isotope
+                                                                     chains. Values are offset by amounts as presented in the leg-
+in some capacity to varying precisions; our measurements             end. Unfilled symbols represent values from this work. The
+are in agreement with the earlier results within 0.9σ. Our           disappearance of a peak at N = 32, signifying the disappear-
+measurements of 54 Ca, 52 Ti, 55 Ti, 56 Ti, 55 V, 56 V, 57 V         ance of a shell closure at N = 32, can be seen as proton
+and 58 V represent an increase in precision over previous            number increases.
+values, with all but two of these representing a precision
+increase of a factor two or more.
+   Mass measurements of 55 Ti, 56 V and 57 V were com-
+pleted at both facilities, with results from both cam-                  with m(N, Z) the mass excess and mn the mass of the
+paigns reported in Table I. The reported measurements                neutron. Figure 4 shows S2n values for the Z = 19 − 24
+for 55 Ti, 56 V and 57 V agree to 0.5σ, 1.8σ and 0.7σ, re-           isotopes. Our results show that the steep drop-off at N =
+spectively.                                                          32 seen in the Ca and Sc isotopes chains is not present
+   In order to probe the shell structure in the region en-           in the Ti and V chains. This confirms the disappearance
+compassed by our measurements, we consider the two-                  of the N = 32 shell closure at and above Z = 22 as
+neutron separation energies (S2n ), defined as:                      presented in [13]. No drop-off is seen at N = 34 for any
+                                                                     of the presented isotope chains.
+                                                                        To further probe the structures seen in separation en-
+      S2n (N, Z) = m(N − 2, Z) + 2mn − m(N, Z)               (3)     ergy trends, we consider the empirical shell gap parame-
+                                                                                                                                 5
+
+                                                                    shell closure at higher proton numbers. Additionally, no
+                                                                    evidence for a N = 34 shell closure is seen in the cal-
+                                                                    culations. More refinement of ab-initio calculations is
+                                                                    ultimately needed for a complete picture of the N = 32
+                                                                    and N = 34 region.
+
+
+                                                                                         V.   SUMMARY
+
+                                                                       Measurements of neutron-rich Ca, Ti and V isotopes
+                                                                    were performed at the TITAN facility in Canada using
+                                                                    its MR-ToF-MS and the LEBIT facility in the U.S. us-
+                                                                    ing its Penning trap mass spectrometer. These results,
+                                                                    totaling 13 mass measurements, include eight masses
+                                                                    which increase precisions with respect to previous mea-
+                                                                    surements. These measurements refine the nuclear mass
+                                                                    surface around N = 32 and N = 34, and confirm the
+FIG. 6. A graph comparing δ2n experimental values (solid
+                                                                    waning of the N = 32 shell closure as Z = 20 is ex-
+lines) to theoretical calculations (dashed lines) from [45]. Val-
+ues are offset by amounts as presented in the legend. Unfilled      ceeded. The refined mass surface also does not support
+symbols represent values from this work.                            the presence of an N = 34 shell closure. Mass data on
+                                                                    more neutron-rich nuclides is ultimately needed to fur-
+                                                                    ther understand the nuclear structure of the region.
+
+ter (δ2n ), given as:
+                                                                                    ACKNOWLEDGMENTS
+
+             δ2n = S2n (N, Z) − S2n (N + 2, Z)               (4)       We would like to thank J. Lassen and the laser ion
+                                                                    source group at TRIUMF for their development of the
+   Figure 5 shows δ2n for the Z = 19 − 24 isotopes. As              relevant laser scheme as well as the NSCL staff, the
+a pseudo-derivative of S2n , low δ2n values decreasing to-          ISAC Beam Delivery group, and M. Good for their tech-
+wards zero indicate a flattening in S2n , whereas a sharp           nical support. This work was supported by the Natu-
+peak indicates a steep drop-off in S2n at N . Such sharp            ral Sciences and Engineering Research Council (NSERC)
+peaks, when at even neutron numbers, are typically in-              of Canada under Grants No. SAPIN-2018-00027, No.
+dicative of shell closures [13]. A decrease in δ2n from             RGPAS-2018-522453, and No. SAPPJ-2018-00028, the
+Ca towards V is seen at N = 32, strongly signaling the              National Research Council (NRC) of Canada through
+disappearance of the N = 32 shell closure. Addition-                TRIUMF, the U.S. National Science Foundation through
+ally, our data does not show any peak-like behavior at              Grants No. PHY-1565546, No. PHY-2111185, and No.
+N = 34, and thus does not support the presence of a                 PHY-1811855, the U.S. Department of Energy, Office
+shell closure at N = 34. However, mass measurements                 of Science under Grants No. DE-FG02-93ER40789 and
+of more neutron-rich isotopes are needed to extend the              No. DE-SC0015927, the German Research Foundation
+mass surface and fully characterize the region surround-            (DFG), Grant No. SCHE 1969/2-1, the German Federal
+ing N = 34.                                                         Ministry for Education and Research (BMBF), Grants
+   A comparison of our results to recent calculations using         No. 05P19RGFN1 and No. 05P21RGFN1, and the Hes-
+the valence-space in-medium similarity renormalization              sian Ministry for Science and Art through the LOEWE
+group (VS-IMSRG) [45] is presented in Figure 6. The                 Center HICforFAIR, by the JLU and GSI under the JLU-
+VS-IMSRG calculations generally overshoot the experi-               GSI strategic Helmholtz partnership agreement. E.D.
+mental results, but follow the overall trends seen in the           acknowledges financial support from the U.K.-Canada
+mass surface, including the disappearance of the N = 32             Foundation.
+
+
+
+
+ [1] I. Tanihata, H. Hamagaki, O. Hashimoto, Y. Shida,               [2] R. Kanungo, A new view of nuclear shells, Physica
+     N. Yoshikawa,       K. Sugimoto,       O. Yamakawa,                 Scripta T152, 014002 (2013).
+     T. Kobayashi, and N. Takahashi, Measurements of                 [3] A. I. Georgieva, A. Aprahamian, I. Bentley, A. Teymu-
+     Interaction Cross Sections and Nuclear Radii in the                 razyan, and A. Nystrom, Systematic evaluation of the
+     Light p-Shell Region, Phys. Rev. Lett. 55, 2676 (1985).             nuclear binding energies as functions of f-spin, Bulgarian
+                                                                         Journal of Physics (Print) 42, 544 (2015).
+                                                                                                                                6
+
+[4] J. Simonis, K. Hebeler, J. D. Holt, J. Menéndez, and              furth, J. D. Holt, M. Kowalska, S. Kreim, D. Lunney,
+    A. Schwenk, Exploring sd-shell nuclei from two- and                V. Manea, J. Menéndez, D. Neidherr, M. Rosenbusch,
+    three-nucleon interactions with realistic saturation prop-         L. Schweikhard, A. Schwenk, J. Simonis, J. Stanja, R. N.
+    erties, Phys. Rev. C 93, 11302 (2016).                             Wolf, and K. Zuber, Masses of exotic calcium isotopes
+[5] A. Huck, G. Klotz, A. Knipper, C. Miehé, C. Richard-              pin down nuclear forces, Nature 498, 346 (2013).
+    Serre, G. Walter, A. Poves, H. L. Ravn, and G. Marguier,      [10] M. P. Reiter, S. Ayet San Andrés, E. Dunling, B. Kootte,
+    Beta decay of the new isotopes 52 K, 52 Ca, and 52 Sc; a           E. Leistenschneider, C. Andreoiu, C. Babcock, B. R.
+    test of the shell model far from stability, Physical Review        Barquest, J. Bollig, T. Brunner, I. Dillmann, A. Fin-
+    C 31, 2226 (1985).                                                 lay, G. Gwinner, L. Graham, J. D. Holt, C. Hornung,
+[6] M. L. Cortés, W. Rodriguez, P. Doornenbal, A. Obertelli,          C. Jesch, R. Klawitter, Y. Lan, D. Lascar, J. E. McKay,
+    J. D. Holt, J. Menéndez, K. Ogata, A. Schwenk,                    S. F. Paul, R. Steinbrügge, R. Thompson, J. L. Tracy,
+    N. Shimizu, J. Simonis, Y. Utsuno, K. Yoshida,                     M. E. Wieser, C. Will, T. Dickel, W. R. Plaß, C. Schei-
+    L. Achouri, H. Baba, F. Browne, D. Calvet, F. Château,            denberger, A. A. Kwiatkowski, and J. Dilling, Quenching
+    S. Chen, N. Chiga, A. Corsi, A. Delbart, J.-M.                     of the N = 32 neutron shell closure studied via precision
+    Gheller, A. Giganon, A. Gillibert, C. Hilaire, T. Isobe,           mass measurements of neutron-rich vanadium isotopes,
+    T. Kobayashi, Y. Kubota, V. Lapoux, H. N. Liu, T. Mo-              Phys. Rev. C 98, 24310 (2018).
+    tobayashi, I. Murray, H. Otsu, V. Panin, N. Paul,             [11] E. Leistenschneider, E. Dunling, G. Bollen, B. A. Brown,
+    H. Sakurai, M. Sasano, D. Steppenbeck, L. Stuhl, Y. L.             J. Dilling, A. Hamaker, J. D. Holt, A. Jacobs, A. A.
+    Sun, Y. Togano, T. Uesaka, K. Wimmer, K. Yoneda,                   Kwiatkowski, T. Miyagi, W. S. Porter, D. Puentes,
+    O. Aktas, T. Aumann, L. X. Chung, F. Flavigny, S. Fran-            M. Redshaw, M. P. Reiter, R. Ringle, R. Sandler, C. S.
+    choo, I. Gašparić, R.-B. Gerst, J. Gibelin, K. I. Hahn,          Sumithrarachchi, A. A. Valverde, and I. T. Yandow, Pre-
+    D. Kim, T. Koiwai, Y. Kondo, P. Koseoglou, J. Lee,                 cision Mass Measurements of Neutron-Rich Scandium
+    C. Lehr, B. D. Linh, T. Lokotko, M. MacCormick,                    Isotopes Refine the Evolution of N=32 and N=34 Shell
+    K. Moschner, T. Nakamura, S. Y. Park, D. Rossi,                    Closures, Physical Review Letters 126, 42501 (2021),
+    E. Sahin, P.-A. Söderström, D. Sohler, S. Takeuchi,              arXiv:2006.01302.
+    H. Toernqvist, V. Vaquero, V. Wagner, S. Wang,                [12] T. Otsuka, Y. Utsuno, M. Honma, and T. Mizusaki,
+    V. Werner, X. Xu, H. Yamada, D. Yan, Z. Yang, M. Ya-               Structure of unstable nuclei, Progress in Particle and Nu-
+    suda, and L. Zanetti, N = 32 shell closure below cal-              clear Physics 46, 155 (2001).
+    cium: Low-lying structure of 50 Ar, Physical Review C         [13] E. Leistenschneider, M. P. Reiter, S. Ayet San Andrés,
+    102, 64320 (2020).                                                 B. Kootte, J. D. Holt, P. Navrátil, C. Babcock, C. Barbi-
+[7] M. Seidlitz, P. Reiter, A. Dewald, O. Möller, B. Bruyneel,        eri, B. R. Barquest, J. Bergmann, J. Bollig, T. Brunner,
+    S. Christen, F. Finke, C. Fransen, M. Górska, H. Grawe,           E. Dunling, A. Finlay, H. Geissel, L. Graham, F. Greiner,
+    A. Holler, G. Ilie, T. Kotthaus, P. Kudejová, S. M. Lenzi,        H. Hergert, C. Hornung, C. Jesch, R. Klawitter, Y. Lan,
+    S. Mandal, B. Melon, D. Mücher, J.-M. Regis, B. Saha,             D. Lascar, K. G. Leach, W. Lippert, J. E. McKay,
+    P. von Brentano, A. Wiens, and K. O. Zell, Precision               S. F. Paul, A. Schwenk, D. Short, J. Simonis, V. Somà,
+    lifetime measurements of the first 2+ and 4+ states in             R. Steinbrügge, S. R. Stroberg, R. Thompson, M. E.
+    56
+       Cr at the N = 32 subshell closure, Physical Review C            Wieser, C. Will, M. Yavor, C. Andreoiu, T. Dickel, I. Dill-
+    84, 34318 (2011).                                                  mann, G. Gwinner, W. R. Plaß, C. Scheidenberger, A. A.
+[8] A. Collaboration, A. Goldkuhle, C. Fransen, A. Blazhev,            Kwiatkowski, and J. Dilling, Dawning of the N=32 Shell
+    M. Beckers, B. Birkenbach, T. Braunroth, E. Clément,              Closure Seen through Precision Mass Measurements of
+    A. Dewald, J. Dudouet, J. Eberth, H. Hess, B. Jacquot,             Neutron-Rich Titanium Isotopes, Physical Review Let-
+    J. Jolie, Y.-H. Kim, A. Lemasson, S. M. Lenzi, H. J.               ters 120, 62503 (2018), arXiv:1710.08537.
+    Li, J. Litzinger, C. Michelagnoli, C. Müller-Gatermann,      [14] J. G. Li, B. S. Hu, Q. Wu, Y. Gao, S. J. Dai, and
+    B. S. Nara Singh, R. M. Pérez-Vidal, D. Ralet, P. Re-             F. R. Xu, Neutron-rich calcium isotopes within realis-
+    iter, A. Vogt, N. Warr, K. O. Zell, A. Ataç, D. Bar-              tic Gamow shell model calculations with continuum cou-
+    rientos, C. Barthe-Dejean, G. Benzoni, A. J. Boston,               pling, Physical Review C 102, 34302 (2020).
+    H. C. Boston, P. Bourgault, I. Burrows, J. Cacitti,           [15] D. Steppenbeck, S. Takeuchi, N. Aoi, P. Doornenbal,
+    B. Cederwall, M. Ciemala, D. M. Cullen, G. De France,              M. Matsushita, H. Wang, H. Baba, N. Fukuda, S. Go,
+    C. Domingo-Pardo, J.-L. Foucher, G. Fremont, A. Gadea,             M. Honma, J. Lee, K. Matsui, S. Michimasa, T. Moto-
+    P. Gangnant, V. González, J. Goupil, C. Henrich,                  bayashi, D. Nishimura, T. Otsuka, H. Sakurai, Y. Shiga,
+    C. Houarner, M. Jean, D. S. Judson, A. Korichi, W. Ko-             P.-A. Söderström, T. Sumikama, H. Suzuki, R. Taniuchi,
+    rten, M. Labiche, A. Lefevre, L. Legeard, F. Legruel,              Y. Utsuno, J. J. Valiente-Dobón, and K. Yoneda, Evi-
+    S. Leoni, J. Ljungvall, A. Maj, C. Maugeais, L. Ménager,          dence for a new nuclear ‘magic number’ from the level
+    N. Ménard, R. Menegazzo, D. Mengoni, B. Million,                  structure of 54Ca, Nature 502, 207 (2013).
+    H. Munoz, D. R. Napoli, A. Navin, J. Nyberg, M. Ozille,       [16] S. Michimasa, M. Kobayashi, Y. Kiyokawa, S. Ota, D. S.
+    Z. Podolyak, A. Pullia, B. Raine, F. Recchia, J. Ropert,           Ahn, H. Baba, G. P. A. Berg, M. Dozono, N. Fukuda,
+    F. Saillant, M. D. Salsac, E. Sanchis, C. Schmitt, J. Simp-        T. Furuno, E. Ideguchi, N. Inabe, T. Kawabata,
+    son, C. Spitaels, O. Stezowski, C. Theisen, M. Toule-              S. Kawase, K. Kisamori, K. Kobayashi, T. Kubo, Y. Kub-
+    monde, M. Tripon, J.-J. Valiente Dobón, G. Voltolini,             ota, C. S. Lee, M. Matsushita, H. Miya, A. Mizukami,
+    and M. Zielińska, Lifetime measurements in 52,54 Ti to            H. Nagakura, D. Nishimura, H. Oikawa, H. Sakai,
+    study shell evolution toward N = 32, Physical Review C             Y. Shimizu, A. Stolz, H. Suzuki, M. Takaki, H. Takeda,
+    100, 54317 (2019).                                                 S. Takeuchi, H. Tokieda, T. Uesaka, K. Yako, Y. Yam-
+[9] F. Wienholtz, D. Beck, K. Blaum, C. Borgmann,                      aguchi, Y. Yanagisawa, R. Yokoyama, K. Yoshida, and
+    M. Breitenfeldt, R. B. Cakirli, S. George, F. Her-                 S. Shimoura, Magic nature of neutrons in 54 Ca: First
+                                                                                                                               7
+
+     mass measurements of 55−−57 Ca, Phys. Rev. Lett. 121,        [27] T. Dickel, W. R. Plaß, W. Lippert, J. Lang, M. I. Yavor,
+     022506 (2018).                                                    H. Geissel, and C. Scheidenberger, Isobar Separation in
+[17] J. Dilling, R. Baartman, P. Bricault, M. Brodeur,                 a Multiple-Reflection Time-of-Flight Mass Spectrometer
+     L. Blomeley, F. Buchinger, J. Crawford, J. R. Crespo              by Mass-Selective Re-Trapping, Journal of The American
+     López-Urrutia, P. Delheij, M. Froese, G. P. Gwinner,             Society for Mass Spectrometry 28, 1079 (2017).
+     Z. Ke, J. K. Lee, R. B. Moore, V. Ryjkov, G. Sikler,         [28] S. Beck, B. Kootte, I. Dedes, T. Dickel, A. Kwiatkowski,
+     M. Smith, J. Ullrich, and J. Vaz, Mass measurements on            E. M. Lykiardopoulou, W. R. Plaß, M. P. Reiter, C. An-
+     highly charged radioactive ions, a new approach to high           dreoiu, J. Bergmann, T. Brunner, D. Curien, J. Dilling,
+     precision with TITAN, International Journal of Mass               J. Dudek, E. Dunling, J. Flowerdew, A. Gaamouci,
+     Spectrometry 251, 198 (2006).                                     L. Graham, G. Gwinner, A. Jacobs, R. Klawitter, Y. Lan,
+[18] C. Jesch, T. Dickel, W. R. Plaß, D. Short, S. Ayet San            E. Leistenschneider, N. Minkov, V. Monier, I. Mukul,
+     Andres, J. Dilling, H. Geissel, F. Greiner, J. Lang, K. G.        S. F. Paul, C. Scheidenberger, R. I. Thompson, J. L.
+     Leach, W. Lippert, C. Scheidenberger, and M. I. Yavor,            Tracy, M. Vansteenkiste, H.-L. Wang, M. E. Wieser,
+     The MR-TOF-MS isobar separator for the TITAN facil-               C. Will, and J. Yang, Mass Measurements of Neutron-
+     ity at TRIUMF, Hyperfine Interactions 235, 97 (2015).             Deficient Yb Isotopes and Nuclear Structure at the Ex-
+[19] G. C. Ball, G. Hackman, and R. Krücken, The TRIUMF-              treme Proton-Rich Side of the N = 82 Shell, Physical
+     ISAC facility: two decades of discovery with rare isotope         Review Letters 127, 112501 (2021).
+     beams, Physica Scripta 91, 93002 (2016).                     [29] C. Izzo, J. Bergmann, K. A. Dietrich, E. Dunling,
+[20] J. Lassen, R. Li, S. Raeder, X. Zhao, T. Dekker,                  D. Fusco, A. Jacobs, B. Kootte, G. Kripkó-Koncz,
+     H. Heggen, P. Kunz, C. D. P. Levy, M. Mostanmand,                 Y. Lan, E. Leistenschneider, E. M. Lykiardopoulou,
+     A. Teigelhöfer, and F. Ames, Current developments with           I. Mukul, S. F. Paul, M. P. Reiter, J. L. Tracy, C. An-
+     TRIUMF’s titanium-sapphire laser based resonance ion-             dreoiu, T. Brunner, T. Dickel, J. Dilling, I. Dillmann,
+     ization laser ion source, Hyperfine Interactions 238, 33          G. Gwinner, D. Lascar, K. G. Leach, W. R. Plaß,
+     (2017).                                                           C. Scheidenberger, M. E. Wieser, and A. A. Kwiatkowski,
+[21] T. Brunner, M. J. Smith, M. Brodeur, S. Ettenauer,                Mass measurements of neutron-rich indium isotopes for
+     A. T. Gallant, V. V. Simon, A. Chaudhuri, A. Lapierre,            r-process studies, Phys. Rev. C 103, 25811 (2021).
+     E. Mané, R. Ringle, M. C. Simon, J. A. Vaz, P. Del-         [30] E. Dunling, Exploring magicity around N = 32 and 34
+     heij, M. Good, M. R. Pearson, and J. Dilling, TI-                 in Z ≥ 20 isotopes via precision mass measurements and
+     TAN’s digital RFQ ion beam cooler and buncher, oper-              developments with the TITAN MR-TOF mass spectrom-
+     ation and performance, Nuclear Instruments and Meth-              eter, Ph.D. thesis (2021).
+     ods in Physics Research, Section A: Accelerators, Spec-      [31] J. Äystö, Development and applications of the IGISOL
+     trometers, Detectors and Associated Equipment 676, 32             technique, Nuclear Physics A 693, 477 (2001).
+     (2012), arXiv:1107.2187.                                     [32] D. J. Morrissey, B. M. Sherrill, M. Steiner, A. Stolz, and
+[22] H. Wollnik and M. Przewloka, Time-of-flight mass spec-            I. Wiedenhoever, Commissioning the A1900 projectile
+     trometers with multiply reflected ion trajectories, Inter-        fragment separator, Nuclear Instruments and Methods
+     national Journal of Mass Spectrometry and Ion Processes           in Physics Research Section B: Beam Interactions with
+     96, 267 (1990).                                                   Materials and Atoms 204, 90 (2003).
+[23] W. R. Plaß, T. Dickel, and C. Scheidenberger, Multiple-      [33] C. S. Sumithrarachchi, D. J. Morrissey, S. Schwarz,
+     reflection time-of-flight mass spectrometry, International        K. Lund, G. Bollen, R. Ringle, G. Savard, and A. C. Vil-
+     Journal of Mass Spectrometry 349-350, 134 (2013).                 lari, Beam thermalization in a large gas catcher, Nuclear
+[24] M. P. Reiter, S. A. S. Andrés, J. Bergmann, T. Dickel,           Instruments and Methods in Physics Research Section B:
+     J. Dilling, A. Jacobs, A. A. Kwiatkowski, W. R.                   Beam Interactions with Materials and Atoms 463, 305
+     Plaß, C. Scheidenberger, D. Short, C. Will, C. Bab-               (2020).
+     cock, E. Dunling, A. Finlay, C. Hornung, C. Jesch,           [34] R. Ringle, S. Schwarz, and G. Bollen, Penning trap mass
+     R. Klawitter, B. Kootte, D. Lascar, E. Leistenschnei-             spectrometry of rare isotopes produced via projectile
+     der, T. Murböck, S. F. Paul, and M. Yavor, Commis-               fragmentation at the lebit facility, International Journal
+     sioning and performance of TITAN’s Multiple-Reflection            of Mass Spectrometry 349-350, 87 (2013), 100 years of
+     Time-of-Flight Mass-Spectrometer and isobar separator,            Mass Spectrometry.
+     Nuclear Instruments and Methods in Physics Research          [35] S. Schwarz, G. Bollen, R. Ringle, J. Savory, and
+     Section A: Accelerators, Spectrometers, Detectors and             P. Schury, The LEBIT ion cooler and buncher, Nuclear
+     Associated Equipment 1018, 165823 (2021).                         Instruments and Methods in Physics Research Section A:
+[25] D. Stresau, K. Hunter, W. Shiels, P. Raffin, and Y. Be-           Accelerators, Spectrometers, Detectors and Associated
+     nari, A New Class of Robust Sub-nanosecond TOF De-                Equipment 816, 131 (2016).
+     tectors with High Dynamic Range, 54th ASMS Confer-           [36] A. A. Kwiatkowski, G. Bollen, M. Redshaw, R. Ringle,
+     ence on Mass Spectroscopy (2006).                                 and S. Schwarz, Isobaric beam purification for high pre-
+[26] T. Dickel, W. R. Plaß, A. Becker, U. Czok, H. Geis-               cision Penning trap mass spectrometry of radioactive iso-
+     sel, E. Haettner, C. Jesch, W. Kinsel, M. Petrick,                tope beams with SWIFT, International Journal of Mass
+     C. Scheidenberger, A. Simon, and M. I. Yavor, A high-             Spectrometry 379, 9 (2015).
+     performance multiple-reflection time-of-flight mass spec-    [37] J. Dilling, K. Blaum, M. Brodeur, and S. Eliseev,
+     trometer and isobar separator for the research with ex-           Penning-Trap Mass Measurements in Atomic and Nu-
+     otic nuclei, Nuclear Instruments and Methods in Physics           clear Physics, Annual Review of Nuclear and Particle
+     Research, Section A: Accelerators, Spectrometers, Detec-          Science 68, 45 (2018).
+     tors and Associated Equipment 777, 172 (2015).
+                                                                                                                               8
+
+[38] M. König, G. Bollen, H. J. Kluge, T. Otto, and J. Sz-           62 (2019).
+     erypo, Quadrupole excitation of stored ion motion at the    [41] S. Purushothaman, S. Ayet San Andrés, J. Bergmann,
+     true cyclotron frequency, International Journal of Mass          T. Dickel, J. Ebert, H. Geissel, C. Hornung, W. R. Plaß,
+     Spectrometry and Ion Processes 142, 95 (1995).                   C. Rappold, C. Scheidenberger, Y. K. Tanaka, and M. I.
+[39] S. Ayet San Andrés, C. Hornung, J. Ebert, W. R. Plaß,           Yavor, Hyper-EMG: A new probability distribution func-
+     T. Dickel, H. Geissel, C. Scheidenberger, J. Bergmann,           tion composed of Exponentially Modified Gaussian dis-
+     F. Greiner, E. Haettner, C. Jesch, W. Lippert, I. Mar-           tributions to analyze asymmetric peak shapes in high-
+     dor, I. Miskun, Z. Patyk, S. Pietri, A. Pihktelev, S. Pu-        resolution time-of-flight mass spectrometry, International
+     rushothaman, M. P. Reiter, A.-K. Rink, H. Weick, M. I.           Journal of Mass Spectrometry 421, 245 (2017).
+     Yavor, S. Bagchi, V. Charviakova, P. Constantin, M. Di-     [42] S. F. Paul, emgfit - Fitting of time-of-flight mass spectra
+     wisch, A. Finlay, S. Kaur, R. Knöbel, J. Lang, B. Mei,          with hyper-EMG models (2021).
+     I. D. Moore, J.-H. Otto, I. Pohjalainen, A. Prochazka,      [43] M. Wang, W. Huang, F. Kondev, G. Audi, and S. Naimi,
+     C. Rappold, M. Takechi, Y. K. Tanaka, J. S. Winfield,            The AME 2020 atomic mass evaluation (II). Tables,
+     and X. Xu, High-resolution, accurate multiple-reflection         graphs and references*, Chinese Physics C 45, 030003
+     time-of-flight mass spectrometry for short-lived, exotic         (2021).
+     nuclei of a few events in their ground and low-lying iso-   [44] K. Gulyuz, J. Ariche, G. Bollen, S. Bustabad, M. Eibach,
+     meric states, Phys. Rev. C 99, 64313 (2019).                     C. Izzo, S. J. Novario, M. Redshaw, R. Ringle, R. San-
+[40] T. Dickel, S. A. San Andrés, S. Beck, J. Bergmann,              dler, S. Schwarz, and A. A. Valverde, Determination of
+     J. Dilling, F. Greiner, C. Hornung, A. Jacobs, G. Kripko-        the direct double-β-decay q value of 96 Zr and atomic
+     Koncz, A. Kwiatkowski, E. Leistenschneider, A. Pik-              masses of 90−92,94,96 Zr and 92,94−98,100 Mo, Phys. Rev. C
+     thtelev, W. R. Plaß, M. P. Reiter, C. Scheidenberger,            91, 055501 (2015).
+     C. Will, and f. t. T. Collaboration, Recent upgrades        [45] S. R. Stroberg, J. D. Holt, A. Schwenk, and J. Simonis,
+     of the multiple-reflection time-of-flight mass spectrom-         Ab Initio Limits of Atomic Nuclei, Phys. Rev. Lett. 126,
+     eter at TITAN, TRIUMF, Hyperfine Interactions 240,               22501 (2021).
+

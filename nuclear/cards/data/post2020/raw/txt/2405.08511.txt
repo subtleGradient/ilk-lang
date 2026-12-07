@@ -1,0 +1,760 @@
+                                          Probing the N=104 midshell region for the r process via precision mass spectrometry
+                                             of neutron-rich rare-earth isotopes with the JYFLTRAP double Penning trap
+                                                                 A. Jaries,1, 2, ∗ S. Nikas,1, † A. Kankainen,1, ‡ T. Eronen,1 O. Beliuskina,1
+                                                             T. Dickel,3, 4 M. Flayol,5 Z. Ge,1, 3 M. Hukkanen,1, 5 M. Mougeot,1 I. Pohjalainen,1
+                                                               A. Raggio,1 M. Reponen,1 J. Ruotsalainen,1 M. Stryjczyk,1 and V. Virtanen1
+                                                                       1
+                                                                        University of Jyvaskyla, Department of Physics, Accelerator laboratory,
+                                                                            P.O. Box 35(YFL) FI-40014 University of Jyvaskyla, Finland
+                                                                               2
+                                                                                 Helsinki Institute of Physics, FI-00014, Helsinki, Finland
+                                                               3
+                                                                 GSI Helmholtzzentrum für Schwerionenforschung GmbH, 64291 Darmstadt, Germany
+                                                               4
+                                                                 II. Physikalisches Institut, Justus Liebig Universität Gießen, 35392 Gießen, Germany
+                                                         5
+                                                           Université de Bordeaux, CNRS/IN2P3, LP2I Bordeaux, UMR 5797, F-33170 Gradignan, France
+                                                            We have performed high-precision mass measurements of neutron-rich rare-earth Tb, Dy and Ho
+                                                         isotopes using the Phase-Imaging Ion-Cyclotron-Resonance technique at the JYFLTRAP double
+
+
+
+
+arXiv:2405.08511v2 [nucl-ex] 1 Oct 2024
+                                                         Penning trap. We report on the first experimentally determined mass values for 169 Tb, 170 Dy and
+                                                         171
+                                                             Dy, as well as the first high-precision mass measurements of 169 Dy and 169-171 Ho. For 170 Ho,
+                                                         the two long-lived ground and isomeric states were resolved and their mass measured, yielding an
+                                                         isomer excitation energy of Eexc = 150.8(54) keV. In addition, we have performed independent
+                                                         crosschecks of previous Penning-trap values obtained for 167,168 Tb and 167,168 Dy. We have extended
+                                                         the systematics of two-neutron separation energies to the neutron midshell at N = 104 in all of
+                                                         the studied isotopic chains. Our updated and new mass measurements provide better mass-related
+                                                         constraints for the neutron-capture reaction rates relevant to the astrophysical rapid neutron capture
+                                                         (r) process. The r-process abundances calculated with the new mass values seem to produce a steeper
+                                                         minimum at A=170 and differ by around 15-30% from the abundances computed with the Atomic
+                                                         Mass Evaluation 2020 values.
+
+
+                                                             I.      INTRODUCTION                             volved in the rare-earth abundance peak formation are
+                                                                                                              still not fully understood. It has been proposed to be
+                                             The properties of neutron-rich rare-earth isotopes are           related to a nearby subshell closure or strong nuclear de-
+                                          important both for studying how the nuclear structure               formation in the region [7, 11], double asymmetric fission
+                                          evolves further from stability, and for better understand-          fragment distribution in the fission recycling from heavier
+                                          ing of the astrophysical rapid neutron capture process              nuclei [12], or a combination of these scenarios. Never-
+                                          (the r process) [1]. These isotopes are located between             theless, the rare-earth abundance peak is very sensitive to
+                                          the major closed proton and neutron shells at Z = 50                the properties of neutron-rich nuclei in the N = 104 neu-
+                                          and 82, and N = 82 and 126. A strong onset of deforma-              tron midshell region [11, 13–15], in particular to nuclear
+                                          tion has been observed to take place at N ≈ 88 − 90 [2, 3]          masses. Reducing mass-related uncertainties gives bet-
+                                          and been verified to continue toward larger neutron num-            ter constraints on the calculated astrophysical reaction
+                                          bers via γ-ray spectroscopy (see e.g. Refs. [4, 5]). An             rates and hence, on the calculated r-process abundance
+                                          interesting question is related to what happens at the              pattern.
+                                          midshell at N=104. Strong structural changes at that                   Previously, isotopic chains from neodymium (Z = 60)
+                                          neutron number have been experimentally observed in                 to dysprosium (Z = 66) have been explored via mass
+                                          neutron-deficient isotopes in the lead region, see Ref. [6]         measurements at JYFLTRAP and at Canadian Penning
+                                          and references therein. As suggested in Ref. [7], a pres-           Trap (CPT) [16–19]. However, the measurements did
+                                          ence of such effects could affect neutron separation ener-          not yet reach the N=104 midshell and up to now the
+                                          gies and calculated r-process abundances. In the N ≈ 66             determined S2n followed a smooth linear trend. Thus,
+                                          midshell region, recent Penning-trap measurements have              no strong evidence of structural changes or subshell clo-
+                                          indicated somewhat lower two-neutron separation ener-               sures was discovered. To confidently extend the available
+                                          gies S2n than expected from a linearly decreasing trend             experimental data towards measurements of more exotic
+                                          for the Zr (Z = 40) [8] and Sr (Z = 38) [9] isotopic chains         isotopes in these isotopic chains, consistency checks with
+                                          at the neutron midshell N = 66. No such data exist yet              existing Penning trap measurements are needed to bench-
+                                          for the Z ≈ 64, N = 104 midshell region.                            mark our experimental setup.
+                                             The r process produces around half of the elemental                 No high-precision mass measurements of radioactive
+                                          abundances heavier than iron [10]. The mechanisms in-               neutron-rich holmium (Z = 67) isotopes, the next heavier
+                                                                                                              isotopic chain, have been performed despite their astro-
+                                                                                                              physical interest. 170 Hom is an astromer candidate [20], a
+                                          ∗ arthur.a.jaries@jyu.fi                                            nuclear isomer that is predicted to have a significant im-
+                                          † stylianos.s.nikas@jyu.fi
+                                                                                                              pact on the astrophysical neutron-capture reaction rates,
+                                          ‡ anu.kankainen@jyu.fi
+                                                                                                              and 171 Ho, the most exotic holmium with a known mass,
+                                                                                                                         2
+
+is reported with a large uncertainty on its mass excess        where ϕc is the phase difference between the respective
+(MElit. = −54 518(600) keV [21]). Thus, there is a need        phases of the two coupled radial eigenmotions of the
+to improve the 171 Ho mass value via high-precision Pen-       trapped ions, namely magnetron (ϕ- ) and reduced cy-
+ning trap mass spectrometry [22, 23].                          clotron (ϕ+ ). The angles were detected on a position
+   In this work, we report on the first high-precision         sensitive detector (a 2D-MCP) upon extraction after a
+mass measurements extending to the N = 104 neu-                given accumulation time tacc . An example of a PI-ICR
+tron midshell in the rare-earth region, namely 167-169 Tb,     figure obtained in this work is presented in Fig. 1. By
+167-171
+        Dy, and 169-171 Ho determined with the Phase-          choosing an accumulation time to be a multiple integer
+Imaging Ion-Cyclotron-Resonance (PI-ICR) method [24–           of νc , ϕc is kept small in order to minimize the image
+27] at the JYFLTRAP double Penning trap [28, 29]. We           distortion shift [27]. In order to avoid the ϕ+ motion
+discuss the impact of these measurements on the astro-         projections of possible isobaric, isomeric, and molecular
+physical neutron capture reaction rates, r-process abun-       contaminants overlapping with the ion of interest, tacc is
+dances and nuclear structure in the N = 104 region.            also chosen so all the ion species in presence are clearly
+                                                               separated on the position sensitive detector. Different
+                                                               accumulation times are used prior to the mass measure-
+         II.   EXPERIMENTAL METHODS                            ment for an unambiguous identification of the species,
+                                                               especially in cases where the uncertainties from the lit-
+    The mass measurements of neutron-rich rare-earth iso-      erature are large. The integers n- and n+ correspond to
+topes around N = 104 were performed at the Ion Guide           the number of turns the ions perform in each in-trap ra-
+Isotope Separator On-Line (IGISOL) facility [30, 31].          dial eigenmotion during tacc . To reliably determine the
+The ions of interest were produced via proton-induced          phase difference, the center position of the precision trap
+fission on a thin natural uranium target (15 mg/cm2            was regularly determined over the mass measurement by
+thickness) using a 25-MeV proton beam provided by the          extracting the trapped ions without excitation of their
+K-130 cyclotron with an intensity ranging from 1 to 22         eigenmotions.
+µA. The fission products were first thermalized in a gas          To obtain a precise measurement of the magnetic field
+cell filled with 300 mbar of helium buffer gas, from which     B over time, a similar measurement using a reference
+they were then guided out by the gas flow and extracted        ion with a precisely known mass was performed alter-
+through a Sextupole Ion Guide (SPIG) [32], mostly as           nately. The reference ions were 133 Cs+ , 170 Ho+ or sta-
+singly-charged ions.                                           bles 170,171 Yb+ . They were either, produced from the
+    The ions were accelerated to 30q keV and separated         IGISOL off-line surface ion source [35], directly coming
+based on their mass-over-charge ratio m/q using a dipole       from the proton-induced fission reaction, or impurities
+magnet. The selected ions were continuously injected           ionized in the surroundings of the ion guide, respectively.
+into the Radiofrequency Quadrupole Cooler Buncher              The mass value for the singly-charged ion of interest mion ,
+(RFQCB) [33], where they were cooled and then ex-              was finally calculated from the ratio of the determined
+tracted out as ion bunches. After the RFQCB, the ions          cyclotron frequencies r = νc,ref /νc,ion according to
+were finally sent towards the JYFLTRAP double Penning
+                                                                              mion = (mref − me )r + me ,              (3)
+trap mass spectrometer [28, 29].
+    In the JYFLTRAP, the captured ions were electro-           where mref is the atomic mass of the chosen reference and
+magnetically confined, radially by a strong homogeneous        me the mass of a free electron. The excitation energy
+magnetic field B in the beam axis direction using a 7 T        Eexc of an isomeric state measured with respect to its
+superconducting magnet, and axially by a 100 V deep            ground state as a reference was extracted as follows:
+quadrupole potential. In the first trap (purification trap),
+filled with helium gas, the ions are cooled, centered, and       Eexc = (misomer − mgs )c2 = (mref − me )(r − 1)c2 , (4)
+the ion of interest selected by using the buffer gas cooling
+                                                               where c is the speed of light in vacuum. The analy-
+technique [34]. The latter allows cleaning the ion bunch
+                                                               sis accounted for the error related to the ion motion
+from most of the isobaric contamination with a resolv-
+                                                               projection distortion, and for the magnetron phase ad-
+ing power of typically R > 5 × 104 . The purified ion
+                                                               vancement correction in case multiple ion species were
+bunch is then transferred to the second trap (precision
+                                                               still present in the precision trap [27]. The contribu-
+trap) where the free space cyclotron frequency νc of the
+                                                               tion from electron binding energies was neglected as of
+species of interest, defined as,
+                                                               the order of a few eV. Due to the low statistics gath-
+                                1 q                            ered on the measured cases, no count-rate class anal-
+                        νc =        B                   (1)    ysis [27, 36] was performed. A gate at one detected
+                               2π m
+                                                               ion per bunch was set instead to limit the influence
+was determined using the Phase-Imaging Ion Cyclotron
+                                                               of possible ion-ion interactions. Systematic uncertain-
+Resonance (PI-ICR) technique [24–27].
+                                                               ties related to the magnetic field fluctuations over the
+  The cyclotron frequency νc was derived as follows,
+                                                               time of acquisition were taken into account following
+                        ϕc + 2π(n- + n+ )                      δB/B = 2.01(25) × 10−12 min−1 . A mass-dependent un-
+                 νc =                                   (2)    certainty of δm r/r = −2.35(81)×10−10 /u×(mref −mion )
+                             2πtacc
+                                                                                                                                                                3
+
+and a residual of δres r/r = 9×10−9 [27] were added when                               mass excess of 75 keV higher than reported in the AME
+the reference used for the measurement was not isobaric                                [21, 42]. Considering this new mass-excess value, the
+with respect to the ion of interest.                                                   25-750-25 ms (On-Off-On) Ramsey excitation pattern
+                                                                                       presents an overlap of the side minimums of the two
+                                                             5                         species, which prevents the contamination from being
+                                                                                       clearly observed in the data analysis. As the PI-ICR tech-
+         20                                                                            nique used in this work offers a greater resolving power,
+
+
+
+
+                                                             Number of ions detected
+                               171Ho +
+                                                                                       168
+                                                                                           Tb was unambiguously separated from 168 Dy and its
+                                                             4                         mass excess measured to be ME = −58746.8(46) keV.
+         10                                                                               The first direct mass measurement of 169 Tb was per-
+                                                             3                         formed in this work. The measured mass-excess value
+
+y (mm)
+                                                                                       is ME = −50368.5(96) keV and the measurement, per-
+          0                                                                            formed with a 432 ms accumulation time, see Fig. 2.
+                                             171Yb +         2
+         10                                                                                                                                      2
+                                    171Dy +
+                                                             1                                  20
+                                                                                                                                    169
+                                                                                                                                          Tb +
+
+
+
+
+                                                                                                                                                 Number of detected ions
+         20 Cyclotron
+            Motion
+                                                             0                                  10
+                  20    10      0   10              20
+                             x (mm)
+                                              171    + 171   +
+                                                                                       y (mm)    0                                               1
+Figure 1. Cyclotron motion projection of     Dy ,     Ho and
+171
+    Yb+ ions on the 2D position-sensitive detector with the PI-
+ICR technique. The three cyclotron phase spots are separated                                    10
+using a 258 ms phase accumulation time. The center position
+is marked with the + symbol. The approximated motion orbit
+is indicated with the dashed circle.                                                            20 Cyclotron
+                                                                                                   Motion
+                                                                                                     20        10      0   10             20     0
+                                                                                                                    x (mm)
+           III.    RESULTS AND DISCUSSION
+                                                                                       Figure 2. Cyclotron motion projection of 169 Tb+ ions on
+  A summary of the experimental values reported in this                                the 2D position-sensitive detector with the PI-ICR technique.
+work can be found in Table I. Detailed discussion is pre-                              The ion motion has been accumulated for 432 ms. The center
+sented in the following subsections.                                                   position is marked with the + symbol. The approximated
+                                                                                       motion orbit is indicated with the dashed circle.
+
+                              167-169
+                        A.              Tb
+
+                                                                                                                     167-171
+   The neutron-rich terbium (Z = 65) isotopes were all                                                         B.              Dy
+measured against 133 Cs+ ions. While the mass excess of
+167
+    Tb we report in this work, ME = −55885.2(47) keV,                                     In this work we explored the neutron-rich dyspro-
+agrees with the Atomic Mass Evaluation 2020 (AME20)                                    sium isotopic chain, extending the experimentally deter-
+[21], the mass measurement of 168 Tb shows a 34 keV shift                              mined masses up to 171 Dy (N = 105). The extracted
+(∼ 6σ). A reason for this discrepancy can be explained                                 mass-excess value of 167 Dy, ME = −59918.4(44) keV, lies
+by the presence of 168 Dy contamination in the TOF-ICR                                 7(6) keV lower (1.2σ) than reported from the previous
+resonances of Ref. [16].                                                               Penning-trap measurement performed at CPT [19] and
+   The 168 Tb mass measurement was performed using the                                 included in the AME20 [21] evaluation.
+                                                                                                   168
+TOF-ICR technique [38, 39] enhanced with the Ram-                                         For          Dy,       the      literature     value,
+sey method of time-separated oscillatory fields [40, 41].                              MElit. = −58560(140) keV [21], is based on a heavy-ion
+A 25-750-25 ms (On-Off-On) Ramsey excitation pattern                                   transfer-reaction experiment [43]. However, a more
+was chosen to separate the converted 168 Tb ions from                                  recent and precise CPT measurement [19] reports a
+the neighbouring isobar 168 Dy, assuming the mass ex-                                  mass-excess value of MECPT = −58486.0(40) keV [19]
+cess of the latter to be MElit = −58560(140) keV from                                  with which our value, ME = −58485.0(40) keV, is in
+the AME2016 [42]. In this work, we performed another                                   perfect agreement.
+Penning-trap mass measurement of 168 Dy indicating a                                      Our mass value of 169 Dy, ME = −55523.1(57) keV,
+                                                                                                                                    4
+
+
+Table I. List of the nuclides studied in this work with their respective half-lives T1/2 and spin parities J π taken from NUBASE20
+[37]. The used reference nuclide (Ref.) and accumulation time tacc used to perform the PI-ICR measurement, as well as the
+obtained frequency ratios r = νc,ref /νc,ion are tabulated. The mass excesses from this work, MEJYFLTRAP , are reported together
+with the literature values MElit. , taken from the AME20 [21], and their difference MEJYFLTRAP − MElit. (Diff.) is calculated.
+The # symbol refers to extrapolated values from systematics.
+Nuclide    T1/2             Jπ      Ref.     tacc (ms)      r = νc,ref /νc,ion   MEJYFLTRAP (keV)     MElit. (keV)    Diff. (keV)
+ 167
+     Tb    18.9(16) s       (3/2+ ) 133 Cs   448            1.256 081 995(38)    −55 885.2(47)        −55 883.1(19)   −2(5)
+ 168
+     Tb    9.4(4) s         (4− )   133
+                                        Cs   520            1.263 631 522(37)    −52 746.8(46)        −52 781(4)      34(6)
+ 169
+     Tb    5.13(32) s       3/2+ # 133 Cs    432            1.271 174 910(77)    −50 368.5(96)        −50 480(300)#   112(300)#
+ 167
+     Dy    6.20(8) min      (1/2− ) 133 Cs   448            1.256 049 417(35)    −59 918.4(44)        −59 911(4)      −7(6)
+ 168
+     Dy    8.7(3) min       0+      133
+                                        Cs   520            1.263 585 172(32)    −58 485.0(40)        −58 560(140)a   75(140)
+ 169                              − 133
+     Dy    39(8) s          (5/2)       Cs   432            1.271 133 274(46)    −55 523.1(57)        −55 600(300)    77(300)
+ 170
+     Dy    54.9(80) s       0+      170
+                                        Yb   368            1.000 044 533(41)    −53 714.6(63)        −53 710(300)#   −5(300)#
+ 171                           −    171
+     Dy    4.1(4) s         7/2 #       Yb   258            1.000 057 356(73)    −50 174(12)          −50 010(200)#   −164(200)#
+ 169
+     Ho    4.72(10) min     7/2−    133
+                                        Cs   642            1.271 106 638(38)    −58 820.7(47)        −58 796(20)     −25(21)
+ 170
+     Ho    2.76(5) min      (6+ )   170
+                                        Yb   368            1.000 028 429(49)    −56 263.8(78)        −56 240(50)     −24(51)
+ 170
+     Hom   43(2) s          (1+ )   170
+                                        Ho   368            1.000 000 953(34)b   −56 113.0(95)        −56 140(60)     27(61)
+ 171                           −    171
+     Ho    53(2) s          7/2 #       Yb   258            1.000 029 506(46)    −54 608.8(74)        −54 520(600)    −89(600)
+a Also −58 486.0(40) keV in Ref. [19]
+b This gives an excitation energy of E
+                                      exc = 150.8(54) keV
+
+
+
+
+agrees        with       the       literature     value                a 368 ms accumulation time and is presented in Fig. 3.
+                                                                         171
+MElit. = −55600(300) keV [21] evaluated from a                               Ho constitutes the heaviest nat U(p, f ) fission frag-
+multinucleon transfer reaction study [44]. The precision               ment measured to date with the JYFLTRAP Pen-
+of the mass-excess value was improved by a factor of 53                ning trap at IGISOL [30, 31].          Its mass excess,
+in this work.                                                          ME = −54608.8(74) keV, was measured against the sta-
+   This work reports the first direct mass measure-                    ble isobar 171 Yb. The new mass-excess value is 89 keV
+ments of the doubly midshell nucleus 170 Dy, and 171 Dy                lower and 81 times more precise than the literature value
+(ME = −53714.6(63) keV and ME = −50174(12) keV, re-                    [21], MElit. = −54520(600) keV, which is based on the
+spectively). Both isotopes were measured with a 258 ms                 previously mentioned multinucleon transfer experiment
+and 368 ms phase accumulation times, and with respect                  [44].
+to stable isobars 170 Yb (MElit. = −60763.929(10) keV)
+and 171 Yb (MElit. = −59396.818(12) keV), respectively.
+The obtained PI-ICR measurement of 171 Dy is shown in                            D.   Two-neutron separation energies
+Fig. 1.
+                                                                          Two-neutron separation energies S2n , defined as,
+                             169-171
+                       C.              Ho                                S2n (Z, N ) = ME(Z, N − 2) − ME(Z, N ) + 2MEn , (5)
+
+                                                                       with ME(Z, N ) being the mass excess of a nuclide with
+   The measured mass of 169 Ho, ME = −58820.7(47) keV,
+                                                                       proton and neutron numbers (Z, N ), and MEn the mass
+is 25(21) keV lower (∼ 1.2σ) and four times more precise
+                                                                       excess of a neutron, provide a way to probe changes in
+than the literature value MElit. = −58796(20) keV [21].
+                                                                       the nuclear structure. The isotopic chains ranging from
+The AME20 value is based on the multinucleon transfer-
+                                                                       praseodymium (Z = 59) to dysprosium (Z = 66) display
+reaction study performed at the OASIS facility [44].
+                                                                       a kink in the two-neutron separation energies at around
+   In this work, the 170 Ho ground state mass-excess value
+                                                                       N = 90 − 92 explained by the onset of strong prolate de-
+was determined using 170 Yb as a reference while the long-
+                                                                       formation [2, 3]. The deformation is predicted to reach a
+lived isomeric state, 170 Hom , was measured with respect
+                                                                       maximum around the midshell at N ≈ 104 [46, 47], there-
+to the ground state. Using Eq. 4, the excitation energy of
+                                                                       fore it is interesting to explore the behavior of the S2n
+the isomer was determined to be Eexc = 150.8(54) keV.
+                                                                       values in this region. Figure 4a shows the two-neutron
+This is 51(80) keV above the literature value (Eexc, lit. =
+                                                                       separation energies S2n based on the mass-excess values
+100(80) keV [37]) and 15 times more precise. Both the
+                                                                       from this work and the experimental values from AME20
+ground and isomeric state mass-excess values of 170 Ho
+                                                                       [21]. In addition, the slope of the S2n values for the stud-
+agree with the literature values [37], which are based on
+                                                                       ied isotopic chains, defined as
+a β-decay experiment [45]. The precision of the mass-
+excess values for 170 Ho and 170 Hom were improved in                            δ2n (Z, N ) = S2n (Z, N ) − S2n (Z, N + 2),   (6)
+this work by a factor of six and eight, respectively. The
+mass measurements of both states were performed with                   is also presented, see Figure 4b.
+                                                                                                                                              5
+
+
+                                                            7                         sity functionals with a rms deviation of 0.631 MeV. Both
+                                                                                      models predict the studied nuclei to be strongly deformed
+         20                  170
+                                   Dy+                      6                         with β2 ≈ 0.30 [47] and β2 ≈ 0.35 [46], reaching the max-
+
+
+
+
+                                                            Number of detected ions
+                                                                                      imum in the N = 104 region. While FRDM2012 follows
+                                                                                      a rather linear trend, the BSkG3 values have changes
+         10                                                 5                         in the slope at certain neutron numbers. Interestingly,
+                                                                                      BSkG3 predicts a stronger decrease in the S2n values af-
+                                                170
+                                                      Ho+   4
+y (mm)
+                                                                                      ter N = 104, followed by a rather flat trend from N = 105
+          0                                                                           onwards for the studied isotopic chains.
+                                                            3                            Despite the variations in the predicted values, the
+                                                                                      models agree with the experimental S2n values well,
+         10                                                 2                         as can be seen from Fig. 4.              A local average
+                                                                                      (MEtheory −MEexperiment ) and rms deviation have also
+         20 Cyclotron
+                                   170m
+                                          Ho+               1                         been calculated, considering 22 neutron-rich nuclei with
+            Motion                                                                    N ≥ 98 in the studied isotopic chains. The local average
+              20        10      0   10                 20   0                         for both FRDM and BSkG3 are positive, 0.048 MeV and
+                             x (mm)                                                   0.423 MeV, respectively, indicating on average the pro-
+                                                                                      duction of larger mass excesses compared to experimental
+                                                                                      values. On the other hand, the calculated rms deviations,
+Figure 3. Cyclotron motion projection of 170 Dy+ , 170 Ho+ and                        0.131 MeV and 0.487 MeV, respectively, are smaller than
+170m
+     Ho+ ions on the 2D position-sensitive detector with the                          their overall rms deviations, showing the good perfor-
+PI-ICR technique. The three cyclotron phase spots are sep-                            mance of both models in the region. FRDM thus appears
+arated using a 368 ms phase accumulation time. The center                             to agree better than BSkG3 with the selected data. Ex-
+position is marked with the + symbol. The approximated                                tending the mass measurements to N = 105 also for the
+motion orbit is indicated with the dashed circle.                                     Tb and Ho isotopic chains would be important to test
+                                                                                      the theoretical predictions to further validate the mod-
+                                                                                      els, and to probe if the observed slight slope change in
+   With the high-precision mass values from this work we                              the S2n dysprosium chain is a more general feature when
+can pin down the trend more precisely than in the lit-                                crossing the neutron midshell at N = 104.
+erature. For the studied isotopic chains, the S2n trends
+are rather smooth within their respective error bars and
+the mass values are compatible with a constant linear                                    E.   Impact on the astrophysical rapid neutron
+slope for N = 102 − 104, see δ2n (N = 100 − 102) on                                                     capture process
+Fig. 4b, for both the AME20 values [21] and the new
+mass measurements from this work. However, the S2n                                       The rare-earth abundance peak at A ≈ 165 is of spe-
+trend in the dysprosium isotopic chain gets steeper again                             cial interest for the r-process studies. The solar-system
+crossing the midshell at N = 104, see δ2n (N = 103),                                  r-process abundances in the rare-earth region are well
+similarly to the Zr (Z = 40) isotopic chain at the neu-                               known [50, 51] and the region is produced via the main
+tron midshell N = 66 [8]. Moreover, the δ2n values reach                              r process, which constrains the variety of astrophysical
+a maximum at N = 98, which coincides with the mini-                                   conditions that can produce these elements.
+mum in the 2+ 1 excitation energies (see Fig. 5 from [48]).                              Nuclear masses are one of the key inputs for the r pro-
+The latter has been interpreted as due to a deformed                                  cess and the r-process abundances have been shown to
+subshell closure and maximum deformation reached at                                   sensitively depend on masses [52, 53]. The impact of the
+N = 98 [48]. Another minimum in the 2+       1 energies is                            masses can be most directly seen in the neutron-capture
+observed at N = 104, indicating maximum deformation                                   reaction rates that serve as inputs for the r-process cal-
+at the midshell that was also been predicted theoretically                            culations. We have studied the impact of the mass val-
+[49]. Our new δ2n values (Fig. 4b) reach a minimum at                                 ues determined in this work on the astrophysical (n, γ)
+N ≈ 100 − 102 but increase steeply for N > 102, sug-                                  neutron-capture reaction rates calculated with TALYS
+gesting that a similar local maximum as for N = 98 can                                1.96 [54]. The impact of the more precise mass values
+be reached at N = 104.                                                                was further probed by varying the Q value of the (n, γ)
+   We have compared the experimental two-neutron sep-                                 using the min-max principle.
+aration energies S2n to two mass models in Fig. 4a.                                      Figure 5 shows the relative change between the reac-
+The Finite-Range Driplet Model 2012 (FRDM2012) [47]                                   tion rates Rrel. using the mass values from this work
+is commonly used in nuclear astrophysics calculations                                 and the AME20 values [21]. They are calculated at a
+(see Sect. III E) and has a rather good root-mean-square                              typical r-process temperature T = 1 GK and defined
+(rms) deviation of 0.3549 MeV for nuclei with N ≥                                     as (RJYFL − RAME20 )/RAME20 . The relative change
+65. The Brussels-Skyrme-on-a-Grid atomic mass model                                   on the reaction rates is most significant in the reac-
+(BSkG3) [46] is a very recent model based on energy den-                              tions involving masses measured for the first time in this
+                                                                                                                                                      6
+
+
+              16                                                  ble considering the other nuclear physics uncertainties at
+                                                  BSkG3           play in the reaction rates.
+                                                  FRDM2012           The effect of the improved precision is shown in Fig. 6,
+              15                                  AME20           where the reduction on the mass-related uncertainties
+                                                  JYFLTRAP        in the calculated (n,γ) reaction rates δm R, defined as
+                                                                  δm RJYFL /δm RAME20 , has been plotted. The biggest re-
+              14                                                  duction of mass-related errors is seen in less exotic neu-
+                                                                  tron captures, where both nuclear masses A and A + 1 of
+
+
+  S2n (MeV)
+              13                                                  interest are experimentally known from mass spectrom-
+                                                                  etry but with a limited precision. This leads, for in-
+                                                       Er         stance, to the 168 Dy(n, γ)169 Dy, 169 Dy(n, γ)170 Dy, and
+              12                                       Ho         170
+                                                                      Ho(n, γ)171 Ho reaction rates having their respective
+                                                                  mass-related uncertainty decreased by a factor 43, 41,
+                                                                  and 33, with our new measurements.
+              11                                            Dy
+
+
+
+
+                                                                                                                                       Relative change to AME20
+                                                                                                                         0.15
+              10     a)                        Gd Tb                  68
+                                                                                                                         0.10
+                                                                      67                                                 0.05
+              1.3                                           Ho    Z   66                                                 0.00
+                                                            Tb                                                             0.05
+              1.1                                           Dy        65
+                                                                                                                           0.10
+
+  2n (MeV)
+                                                                      64                                                   0.15
+              0.9                                                            98       100      102     104      106
+              0.7                                                                            N
+              0.5                                       b)        Figure 5.      The relative change of the astrophysical
+                    96    98   100       102     104        106   A         A
+                                                                  N X(n, γ)N +1 X reaction rate Rrel. at T = 1 GK, defined
+                                     N                            as (RJYFL − RAME20 )/RAME20 , where the rates were calcu-
+                                                                  lated using TALYS 1.96 with the mass values from this work
+                                                                  (RJYFL ) and with the AME20 [21] values (RAME20 ). The
+Figure 4. a) Two-neutron separation energies S2n determined       relative change magnitude of R is color-coded in the tiles
+from the AME20 experimental mass values (in black), added         where reaction rates where calculated. The stable nuclides
+together with the JYFLTRAP mass measurements from this            are shown as black tiles.
+work (in red) and the predictions from the BSkG3 mass model
+[46] (in dashed blue) and FRDM2012 [47] (in dashed green).
+
+
+
+
+                                                                                                                               Mass-related error reduction
+b) Differential δ2n of the two-neutron separation energies for
+the isotopic chains studied in this work, identified with their       68                                                   40
+own marker. AME20 experimental mass values are shown in
+black and the new and updated δ2n values, determined from             67                                                   30
+this work, are shown in red.                                      Z   66                                                   20
+                                                                      65
+                                                                                                                           10
+work, as bigger discrepancies can be observed with re-                64
+spect to the estimations based on systematics. Hence, at                      98      100        102     104      106      0
+T = 1 GK, the new 169 Tb(n, γ)170 Tb, 170 Dy(n, γ)171 Dy,                                     N
+and 171 Dy(n, γ)172 Dy, reaction rates are 9% higher, 16%
+higher, and 18% lower, respectively.
+                                                                  Figure 6. The mass-related error reduction on the calculated
+   The reaction rates obtained with the masses from this          astrophysical A         A
+                                                                                N X(n, γ)N +1 X reaction rates at T = 1 GK,
+work and the AME20 experimental values all agree with             defined as δm RJYFL /δm RAME20 , where the rates were calcu-
+each other, except for the 167 Tb(n, γ)168 Tb reaction.           lated using TALYS 1.96 with the mass values from this work
+While the discrepancy between the 168 Tb mass from this           (RJYFL ) and with the AME20 [21] values (RAME20 ). The re-
+work and the previous measurement [16] is relatively              duction factor on δm is color-coded in the tiles where reaction
+small, 34 keV, it is almost 6σ away in terms of stan-             rates where calculated. The stable nuclides are shown as black
+dard deviation considering the high precision given by            tiles.
+Penning trap mass spectrometry. As a result, the new
+167
+    Tb(n, γ)168 Tb reaction rate at T = 1 GK, only 2%               The newly determined reaction rates were imple-
+lower, is yet about 3σ away from the previous value. It           mented in the r-process nucleosynthesis calculations to
+should be noted however that this effect remains negligi-         study their impact on the r-process abundances. The
+                                                                                                                                           7
+
+r-process calculations performed started at a tempera-
+ture of T = 10 GK, where the medium is first character-                                                                       JYFLTRAP
+ized by a nuclear statistical equilibrium. The impact of
+                                                                                                  Ye=0.18                     AME20
+                                                                                         0.10                                 Solar
+
+
+
+
+                                                                 YA normalized to YAsolar
+the masses measured in this work on the final solar sys-
+tem r-process abundances in the rare-earth region were
+studied considering the same low-entropy r-process tra-
+
+
+
+
+                                                                                     = 160
+jectory with S = 15 kB /baryon. The electron fraction
+was varied between Ye = 0.12 − 0.2 giving moderately
+neutron-rich ejecta, and the dynamic timescale was pa-                                   0.05
+rameterized to τ = 0.7 ms, after which a homologous
+expansion was assumed. These astrophysical conditions
+are proposed to be met in neutron-star merger scenarios,
+see e.g. Refs. [10, 55, 56].
+                                                                                         0.01 a)
+
+   Figure 7 shows the final r-process abundance pattern                                      40 b)
+
+
+                                                                     Change (%)
+obtained from the calculations using the results from                                        20
+this work, in comparison with a baseline calculation per-
+formed using the AME20 [21] mass values. For nuclei                                           0
+for which no AME20 experimental data existed, the ex-                                        20
+trapolated mass values based on systematics were used.
+                                                                                               150   155    160   165   170   175    180
+The calculations were normalized to the closest r-only                                                      Mass number A
+nuclide to the studied mass region, 160 Gd, and compared
+with the solar system r-process abundances from Goriely
+et al. [51].                                                   Figure 7. a) r-process abundances YA as a function of
+                                                               mass number A calculated using the mass values from this
+                                                               work (red) and from AME20 [21] (black), compared to the
+   In these astrophysical conditions, both sets of calcu-      solar-system r-process abundances from Goriely et al. [51]
+lations reproduce the main part of the rare-earth abun-        (green). The calculations were normalized with respect to
+                                                               the solar system abundance at A=160. b) Relative change
+dance peak in the A = 160 − 165 mass region rather well
+                                                               in the calculated normalized abundances in %, defined as
+and the best fit is obtained with an initial Ye = 0.18.        (Ynorm,JYFL − Ynorm,AME20 )/Ynorm,AME20 . The used trajec-
+On the right side of the peak at higher mass numbers,          tory considered an initial electron fraction Ye = 0.18 and an
+however, discrepancies can be observed. Most signifi-          entropy per baryon of S = 15kB .
+cantly, our new values indicate a stronger minimum at
+A = 170 and maximum at A = 171 than the ones ob-
+tained with the baseline calculations using the AME20                                 IV.         SUMMARY AND CONCLUSIONS
+values and extrapolations. The abundances are around
+20% lower at A = 169, 170 and 30% higher at A=171
+with new mass values from this work, reflecting the in-           We have measured atomic masses of 11 neutron-rich
+creased (n, γ) rates at A = 169, 170 and decreased rates       rare-earth isotopes with the JYFLTRAP double Pen-
+at A = 171 (see Fig. 5). These are mainly due to the           ning trap at the IGISOL facility in the JYFL Accelerator
+changes in the mass-excess values of 171 Dy (−164 keV)         Laboratory. Of these, 169 Tb and 170,171 Dy mass values
+and 171 Ho (−90 keV) with respect to the AME20 values.         were experimentally determined for the first time. The
+Similarly, with the (n, γ) reaction rates at A = 167 being     neutron-rich 169-171 Ho, as well as 169 Dy, were explored
+decreased with our updated calculations, a higher abun-        for the first time via Penning-trap mass spectrometry.
+dance at A = 167 is observed, with a change of around          The precision of these mass values was greatly improved
+8%.                                                            as compared to the literature values. The 167,168 Tb and
+                                                               167,168
+                                                                       Dy mass values were in good agreement with ex-
+                                                               isting Penning-trap data. For 168 Tb, a significant dis-
+   The r-process abundances around A ≈ 170 region cal-         crepancy, attributed to the presence of an isobaric con-
+culated with the mass values from this work deviate more       taminant in the previously reported measurement, was
+from the solar-system r-process residuals than the base-       identified.
+line calculations, see Fig. 7. As variations in nuclear           The impact of our new mass measurements in the
+masses affect all the relevant nuclear properties of neigh-    N = 104 region on nuclear structure was studied via
+boring nuclei, these variations might indicate a lack of       the two-neutron separation energy S2n and δ2n parame-
+reliable nuclear data in this region from the literature, or   ters. The neutron midshell at N = 104 was reached with
+                                                               169
+an overestimation of the observed solar system s-process           Tb, 170 Dy, 171 Ho and crossed with 171 Dy. Although a
+abundances in the region that would affect the residual        rather smooth behavior can be observed for the S2n val-
+r-process abundances determination.                            ues extended by our measurements, a subtle change in
+                                                                                                                            8
+
+the S2n slope crossing the midshell at N = 104 is noticed        the observed solar abundances at around mass A = 170.
+in the dysprosium chain. Further measurements would              These deviations suggest that the region needs to be
+be needed to confirm if such a decrease after N = 104            further investigated by high-precision mass spectrometry
+is a more general feature in the two-neutron separation          but also by additional experimental methods able to ac-
+energies. The experimental S2n values were in agreement          cess other uncertainties in neutron capture rates such as
+with the predictions of the FRDM2012 [47] and BSkG3              neutron-capture cross sections, and nuclear physics quan-
+[46] mass models.                                                tities like level structures, β-decay half-lives, β-delayed
+                                                                 neutron-emission probabilities, relevant for the r-process.
+  The astrophysical implications of our results were also
+                                                                 Such future studies will consolidate the input of nuclear
+investigated, looking at the (n, γ) reaction rates and the
+                                                                 data for theoretical mass models.
+modelling of the rare-earth r-process peak in the solar
+abundance pattern. Our work shows the importance of
+using high precision mass spectrometry to improve the                           ACKNOWLEDGMENTS
+mass-related constraints given to the calculations. More-
+over, pushing the mass measurements towards more ex-
+                                                                    We acknowledge the funding from the European
+otic nuclei induced significant changes in the reaction
+                                                                 Union’s Horizon 2020 research and innovation pro-
+rates that were previously partially based on theory and
+                                                                 gramme under Grant Agreement No. 771036 (ERC CoG
+extrapolated values in the literature.
+                                                                 MAIDEN) and No. 861198–LISA–H2020-MSCA-ITN-
+   Calculations of r-process scenarios were performed to         2019, from the European Union’s Horizon Europe Re-
+study the implications of our mass measurements on the           search and Innovation Programme under Grant Agree-
+r-process abundance pattern in the rare-earth region. Al-        ment No. 101057511 (EURO-LABS) and from the Re-
+though the considered astrophysical trajectories give a          search Council of Finland projects No. 354589, No.
+relatively accurate modelling of the central region of the       295207, No. 306980, No. 327629 and No. 354968. The
+rare-earth peak, our new nuclear data display discrepan-         financial support provided by the Vilho, Yrjö and Kalle
+cies with both the calculations based on the literature and      Väisälä Foundation is acknowledged by J. Ruotsalainen.
+
+
+
+
+ [1] J. J. Cowan, C. Sneden, J. E. Lawler, A. Aprahamian,             Z. Li, Z. Patel, V. Phong, S. Rice, H. Sakurai, L. Sin-
+     M. Wiescher, K. Langanke, G. Martínez-Pinedo, and F.-            clair, T. Sumikama, M. Tanaka, A. Yagi, Y. L. Ye,
+     K. Thielemann, Origin of the heaviest elements: The              R. Yokoyama, G. X. Zhang, D. S. Ahn, T. Alharbi,
+     rapid neutron-capture process, Rev. Mod. Phys. 93,               N. Aoi, F. L. Bello Garrote, G. Benzoni, A. M. Bruce,
+     015002 (2021).                                                   R. J. Carroll, K. Y. Chae, Z. Dombradi, A. Estrade,
+ [2] P. Brix, Nuclear Moments Eu151, 153, Yb174, 176,                 A. Gottardo, C. J. Griffin, N. Inabe, D. Kameda,
+     Gd156, 158,160: Measured Isotope Shifts, HFS, Z.                 H. Kanaoka, I. Kojouharov, F. G. Kondev, T. Kubo,
+     Physik. 132, 579 (1952).                                         S. Kubono, N. Kurz, I. Kuti, S. Lalkovski, G. J. Lane,
+ [3] B. R. Mottelson and S. G. Nilsson, Classification of the         E. J. Lee, T. Lokotko, G. Lotay, C.-B. Moon, D. Mu-
+     Nucleonic States in Deformed Nuclei, Phys. Rev. 99,              rai, H. Nishibata, I. Nishizuka, C. R. Nita, A. Odahara,
+     1615 (1955).                                                     Z. Podolyák, O. J. Roberts, H. Schaffner, C. Shand,
+ [4] Z. Patel, P.-A. Söderström, Z. Podolyák, P. H. Re-               Y. Shimizu, H. Suzuki, H. Takeda, J. Taprogge,
+     gan, P. M. Walker, H. Watanabe, E. Ideguchi, G. S.               S. Terashima, Z. Vajta, and S. Yoshida, 94 β-Decay Half-
+     Simpson, H. L. Liu, S. Nishimura, Q. Wu, F. R. Xu,               Lives of Neutron-Rich 55 Cs to 67 Ho: Experimental Feed-
+     F. Browne, P. Doornenbal, G. Lorusso, S. Rice, L. Sin-           back and Evaluation of the r-Process Rare-Earth Peak
+     clair, T. Sumikama, J. Wu, Z. Y. Xu, N. Aoi, H. Baba,            Formation, Phys. Rev. Lett. 118, 072701 (2017).
+     F. L. Bello Garrote, G. Benzoni, R. Daido, Y. Fang,          [6] P. E. Garrett, M. Zielińska, and E. Clément, An exper-
+     N. Fukuda, G. Gey, S. Go, A. Gottardo, N. Inabe,                 imental view on shape coexistence in nuclei, Progress in
+     T. Isobe, D. Kameda, K. Kobayashi, M. Kobayashi,                 Particle and Nuclear Physics 124, 103931 (2022).
+     T. Komatsubara, I. Kojouharov, T. Kubo, N. Kurz,             [7] R. Surman, J. Engel, J. R. Bennett, and B. S. Meyer,
+     I. Kuti, Z. Li, M. Matsushita, S. Michimasa, C.-                 Source of the Rare-Earth Element Peak in r -Process Nu-
+     B. Moon, H. Nishibata, I. Nishizuka, A. Odahara,                 cleosynthesis, Phys. Rev. Lett. 79, 1809 (1997).
+     E. Şahin, H. Sakurai, H. Schaffner, H. Suzuki, H. Takeda,    [8] M. Hukkanen, W. Ryssens, P. Ascher, M. Bender, T. Ero-
+     M. Tanaka, J. Taprogge, Z. Vajta, A. Yagi, and                   nen, S. Grévy, A. Kankainen, M. Stryjczyk, O. Be-
+     R. Yokoyama, Isomer Decay Spectroscopy of 164 Sm and             liuskina, Z. Ge, S. Geldhof, M. Gerbaux, W. Gins,
+     166
+         Gd: Midshell Collectivity Around N = 100, Phys.              A. Husson, D. Nesterenko, A. Raggio, M. Reponen,
+     Rev. Lett. 113, 262502 (2014).                                   S. Rinta-Antila, J. Romero, A. de Roubin, V. Virta-
+ [5] J. Wu, S. Nishimura, G. Lorusso, P. Möller, E. Ideguchi,         nen, and A. Zadvornaya, Precision mass measurements
+     P.-H. Regan, G. S. Simpson, P.-A. Söderström, P. M.              in the zirconium region pin down the mass surface across
+     Walker, H. Watanabe, Z. Y. Xu, H. Baba, F. Browne,               the neutron midshell at N = 66, Physics Letters B 856,
+     R. Daido, P. Doornenbal, Y. F. Fang, N. Fukuda,                  138916 (2024).
+     G. Gey, T. Isobe, Z. Korkulu, P. S. Lee, J. J. Liu,          [9] I. Mukul, C. Andreoiu, J. Bergmann, M. Brodeur,
+                                                                                                                                  9
+
+     T. Brunner, K. A. Dietrich, T. Dickel, I. Dillmann,            [21] M. Wang, W. Huang, F. Kondev, G. Audi, and S. Naimi,
+     E. Dunling, D. Fusco, G. Gwinner, C. Izzo, A. Jacobs,               The AME 2020 atomic mass evaluation (II). Tables,
+     B. Kootte, Y. Lan, E. Leistenschneider, E. M. Lykiar-               graphs and references, Chinese Physics C 45, 030003
+     dopoulou, S. F. Paul, M. P. Reiter, J. L. Tracy, J. Dilling,        (2021).
+     and A. A. Kwiatkowski, Examining the nuclear mass sur-         [22] T. Eronen, A. Kankainen, and J. Äystö, Ion traps in nu-
+     face of Rb and Sr isotopes in the A ≈ 104 region via                clear physics - Recent results and achievements, Progress
+     precision mass measurements, Phys. Rev. C 103, 044320               in Particle and Nuclear Physics 91, 259 (2016).
+     (2021).                                                        [23] J. Dilling, K. Blaum, M. Brodeur, and S. Eliseev,
+[10] E. M. Burbidge, G. R. Burbidge, W. A. Fowler, and                   Penning-Trap Mass Measurements in Atomic and Nu-
+     F. Hoyle, Synthesis of the Elements in Stars, Rev. Mod.             clear Physics, Annual Review of Nuclear and Particle
+     Phys. 29, 547 (1957).                                               Science 68, 45 (2018).
+[11] M. R. Mumpower, G. C. McLaughlin, and R. Surman,               [24] S. Eliseev, K. Blaum, M. Block, C. Droese, M. Gon-
+     Formation of the rare-earth peak: Gaining insight into              charov, E. Minaya Ramirez, D. A. Nesterenko, Y. N.
+     late-time r-process dynamics, Phys. Rev. C 85, 045801               Novikov, and L. Schweikhard, Phase-Imaging Ion-
+     (2012).                                                             Cyclotron-Resonance Measurements for Short-Lived Nu-
+[12] S. Goriely, J.-L. Sida, J.-F. Lemaître, S. Panebianco,              clides, Phys. Rev. Lett. 110, 082501 (2013).
+     N. Dubray, S. Hilaire, A. Bauswein, and H.-T. Janka,           [25] S. Eliseev, K. Blaum, M. Block, A. Dörr, C. Droese,
+     New Fission Fragment Distributions and r-Process Ori-               T. Eronen, M. Goncharov, M. Höcker, J. Ketter,
+     gin of the Rare-Earth Elements, Phys. Rev. Lett. 111,               E. M. Ramirez, D. A. Nesterenko, Y. N. Novikov,
+     242502 (2013).                                                      and L. Schweikhard, A phase-imaging technique for
+[13] M. R. Mumpower, G. C. McLaughlin, and R. Surman,                    cyclotron-frequency measurements, Applied Physics B
+     Influence of neutron capture rates in the rare earth region         114, 107 (2014).
+     on the r-process abundance pattern, Phys. Rev. C 86,           [26] D. A. Nesterenko, T. Eronen, A. Kankainen, L. Canete,
+     035803 (2012).                                                      A. Jokinen, I. D. Moore, H. Penttilä, S. Rinta-Antila,
+[14] M. R. Mumpower, R. Surman, D.-L. Fang, M. Beard,                    A. de Roubin, and M. Vilen, Phase-Imaging Ion-
+     P. Möller, T. Kawano, and A. Aprahamian, Impact of                  Cyclotron-Resonance technique at the JYFLTRAP dou-
+     individual nuclear masses on r-process abundances, Phys.            ble Penning trap mass spectrometer, The European
+     Rev. C 92, 035807 (2015).                                           Physical Journal A 54, 154 (2018).
+[15] Y. Hao, Y. Niu, and Z. Niu, Sensitivity of the r-process       [27] D. A. Nesterenko, T. Eronen, Z. Ge, A. Kankainen, and
+     rare-earth peak abundances to nuclear masses, Physics               M. Vilen, Study of radial motion phase advance during
+     Letters B 844, 138092 (2023).                                       motion excitations in a Penning trap and accuracy of
+[16] M. Vilen, J. M. Kelly, A. Kankainen, M. Brodeur,                    JYFLTRAP mass spectrometer, The European Physical
+     A. Aprahamian, L. Canete, R. P. de Groote,                          Journal A 57, 302 (2021).
+     A. de Roubin, T. Eronen, A. Jokinen, I. D. Moore, M. R.        [28] V. Kolhinen, S. Kopecky, T. Eronen, U. Hager, J. Hakala,
+     Mumpower, D. A. Nesterenko, J. O’Brien, A. P. Per-                  J. Huikari, A. Jokinen, A. Nieminen, S. Rinta-Antila,
+     domo, H. Penttilä, M. Reponen, S. Rinta-Antila, and                 J. Szerypo, and J. Äystö, JYFLTRAP: a cylindrical Pen-
+     R. Surman, Exploring the mass surface near the rare-                ning trap for isobaric beam purification at IGISOL, Nu-
+     earth abundance peak via precision mass measurements                clear Instruments and Methods in Physics Research Sec-
+     at JYFLTRAP, Phys. Rev. C 101, 034312 (2020).                       tion A: Accelerators, Spectrometers, Detectors and As-
+[17] M. Vilen, J. M. Kelly, A. Kankainen, M. Brodeur,                    sociated Equipment 528, 776 (2004).
+     A. Aprahamian, L. Canete, T. Eronen, A. Jokinen,               [29] T. Eronen, V. S. Kolhinen, V. V. Elomaa, D. Gorelov,
+     T. Kuta, I. D. Moore, M. R. Mumpower, D. A.                         U. Hager, J. Hakala, A. Jokinen, A. Kankainen, P. Kar-
+     Nesterenko, H. Penttilä, I. Pohjalainen, W. S. Porter,              vonen, S. Kopecky, I. D. Moore, H. Penttilä, S. Rahaman,
+     S. Rinta-Antila, R. Surman, A. Voss, and J. Äystö, Pre-             S. Rinta-Antila, J. Rissanen, A. Saastamoinen, J. Sz-
+     cision Mass Measurements on Neutron-Rich Rare-Earth                 erypo, C. Weber, and J. Äystö, JYFLTRAP: a Penning
+     Isotopes at JYFLTRAP: Reduced Neutron Pairing and                   trap for precision mass spectroscopy and isobaric purifi-
+     Implications for r-Process Calculations, Phys. Rev. Lett.           cation, The European Physical Journal A 48, 46 (2012).
+     120, 262701 (2018).                                            [30] I. Moore, T. Eronen, D. Gorelov, J. Hakala, A. Joki-
+[18] R. Orford, N. Vassh, J. A. Clark, G. C. McLaughlin,                 nen, A. Kankainen, V. Kolhinen, J. Koponen, H. Pent-
+     M. R. Mumpower, G. Savard, R. Surman, A. Apra-                      tilä, I. Pohjalainen, M. Reponen, J. Rissanen, A. Saasta-
+     hamian, F. Buchinger, M. T. Burkey, D. A. Gorelov,                  moinen, S. Rinta-Antila, V. Sonnenschein, and J. Äystö,
+     T. Y. Hirsh, J. W. Klimes, G. E. Morgan, A. Nys-                    Towards commissioning the new IGISOL-4 facility, Nu-
+     trom, and K. S. Sharma, Precision Mass Measurements of              clear Instruments and Methods in Physics Research Sec-
+     Neutron-Rich Neodymium and Samarium Isotopes and                    tion B: Beam Interactions with Materials and Atoms
+     Their Role in Understanding Rare-Earth Peak Forma-                  317, 208 (2013).
+     tion, Phys. Rev. Lett. 120, 262702 (2018).                     [31] Z. Gao, A. Solders, A. Al-Adili, L. Canete, T. Eronen,
+[19] R. Orford, A phase-imaging technique for precision mass             D. Gorelov, A. Jokinen, A. Kankainen, M. Lantz, A. Mat-
+     measurements of neutron-rich nuclei with the Canadian               tera, I. Moore, D. Nesterenko, H. Penttilä, I. Pohjalainen,
+     Penning Trap mass spectrometer, Ph.D. thesis, McGill                V. Rakopoulos, S. Rinta-Antila, M. Vilén, and S. Pomp,
+     University (2018).                                                  Fission studies at IGISOL/JYFLTRAP: Simulations of
+[20] G. W. Misch, S. K. Ghorui, P. Banerjee, Y. Sun, and                 the ion guide for neutron-induced fission and compari-
+     M. R. Mumpower, Astromers: Nuclear Isomers in As-                   son with experimental data, EPJ Web Conf. 239, 17019
+     trophysics, The Astrophysical Journal Supplement Series             (2020).
+     252, 2 (2020).                                                 [32] P. Karvonen, I. Moore, T. Sonoda, T. Kessler, H. Pent-
+                                                                                                                               10
+
+     tilä, K. Peräjärvi, P. Ronkanen, and J. Äystö, A sex-              C 42, R1171 (1990).
+     tupole ion beam guide to improve the efficiency and beam      [45] T. Tuurnala, R. Katajanheimo, and O. Heinonen, Ener-
+     quality at IGISOL, Nuclear Instruments and Methods in              gies and Intrinsic Structures of the 43 s and 2.76 min
+     Physics Research Section B: Beam Interactions with Ma-             States of 170 Ho, Physica Scripta 18, 31 (1978).
+     terials and Atoms 266, 4794 (2008).                           [46] G. Grams, W. Ryssens, G. Scamps, S. Goriely, and
+[33] A. Nieminen, J. Huikari, A. Jokinen, J. Äystö, P. Camp-            N. Chamel, Skyrme-Hartree-Fock-Bogoliubov mass mod-
+     bell, and E. Cochrane, Beam cooler for low-energy ra-              els on a 3D mesh: III. From atomic nuclei to neutron
+     dioactive ions, Nuclear Instruments and Methods in                 stars, The European Physical Journal A 59, 270 (2023).
+     Physics Research Section A: Accelerators, Spectrometers,      [47] P. Möller, A. Sierk, T. Ichikawa, and H. Sagawa, Nuclear
+     Detectors and Associated Equipment 469, 244 (2001).                ground-state masses and deformations: FRDM(2012),
+[34] G. Savard, S. Becker, G. Bollen, H.-J. Kluge, R. Moore,            Atomic Data and Nuclear Data Tables 109-110, 1
+     T. Otto, L. Schweikhard, H. Stolzenberg, and U. Wiess,             (2016).
+     A new cooling technique for heavy ions in a Penning trap,     [48] D. J. Hartley, F. G. Kondev, R. Orford, J. A. Clark,
+     Physics Letters A 158, 247 (1991).                                 G. Savard, A. D. Ayangeakaa, S. Bottoni, F. Buchinger,
+[35] M. Vilén, L. Canete, B. Cheal, A. Giatzoglou, R. de                M. T. Burkey, M. P. Carpenter, P. Copp, D. A. Gorelov,
+     Groote, A. de Roubin, T. Eronen, S. Geldhof, A. Joki-              K. Hicks, C. R. Hoffman, C. Hu, R. V. F. Janssens,
+     nen, A. Kankainen, I. Moore, D. Nesterenko, H. Pent-               J. W. Klimes, T. Lauritsen, J. Sethi, D. Seweryniak, K. S.
+     tilä, I. Pohjalainen, M. Reponen, and S. Rinta-Antila, A           Sharma, H. Zhang, S. Zhu, and Y. Zhu, Masses and β-
+     new off-line ion source facility at IGISOL, Nuclear In-            Decay Spectroscopy of Neutron-Rich Odd-Odd 160,162 Eu
+     struments and Methods in Physics Research Section B:               Nuclei: Evidence for a Subshell Gap with Large Defor-
+     Beam Interactions with Materials and Atoms 463, 382                mation at N = 98, Phys. Rev. Lett. 120, 182502 (2018).
+     (2020).                                                       [49] P. H. Regan, F. R. Xu, P. M. Walker, M. Oi, A. K. Rath,
+[36] A. Kellerbauer, K. Blaum, G. Bollen, F. Herfurth, H.-J.            and P. D. Stevenson, Structure of the doubly midshell
+     Kluge, M. Kuckein, E. Sauvan, C. Scheidenberger, and               nucleus 170
+                                                                                66 Dy104 , Phys. Rev. C 65, 037302 (2002).
+     L. Schweikhard, From direct to absolute mass measure-         [50] J. J. Cowan, C. Sneden, J. E. Lawler, A. Aprahamian,
+     ments: A study of the accuracy of ISOLTRAP, The Eu-                M. Wiescher, K. Langanke, G. Martínez-Pinedo, and F.-
+     ropean Physical Journal D - Atomic, Molecular, Optical             K. Thielemann, Origin of the heaviest elements: The
+     and Plasma Physics 22, 53 (2003).                                  rapid neutron-capture process, Rev. Mod. Phys. 93,
+[37] F. Kondev, M. Wang, W. Huang, S. Naimi, and G. Audi,               015002 (2021).
+     The NUBASE2020 evaluation of nuclear physics proper-          [51] S. Goriely, Uncertainties in the solar system r-abundance
+     ties, Chinese Physics C 45, 030001 (2021).                         distribution, Astronomy and Astrophysics 342, 881
+[38] G. Gräff, H. Kalinowsky, and J. Traut, A direct determi-           (1999).
+     nation of the proton electron mass ratio, Zeitschrift für     [52] M. Mumpower, R. Surman, G. McLaughlin, and A. Apra-
+     Physik A Atoms and Nuclei 297, 35 (1980).                          hamian, The impact of individual nuclear properties on
+[39] M. König, G. Bollen, H.-J. Kluge, T. Otto, and J. Sz-              r-process nucleosynthesis, Progress in Particle and Nu-
+     erypo, Quadrupole excitation of stored ion motion at the           clear Physics 86, 86 (2016).
+     true cyclotron frequency, International Journal of Mass       [53] S. Nikas, A. Kankainen, O. Beliuskina, and
+     Spectrometry and Ion Processes 142, 95 (1995).                     D. Nesterenko, Impact of nuclear mass measurements in
+[40] M. Kretzschmar, The Ramsey method in high-precision                the vicinity of 132 Sn on the r-process nucleosynthesis,
+     mass spectrometry with Penning traps: Theoretical foun-            HNPS Advances in Nuclear Physics 28, 86–92 (2022).
+     dations, International Journal of Mass Spectrometry           [54] A. Koning, S. Hilaire, and S. Goriely, TALYS: modeling
+     264, 122 (2007).                                                   of nuclear reactions, Eur. Phys. J. A 59, 131 (2023).
+[41] S. George, K. Blaum, F. Herfurth, A. Herlert, M. Kret-        [55] J. Lippuner and L. F. Roberts, r-Process lanthanide pro-
+     zschmar, S. Nagy, S. Schwarz, L. Schweikhard, and                  duction and heating rates in kilonovae, The Astrophysical
+     C. Yazidjian, The Ramsey method in high-precision mass             Journal 815, 82 (2015).
+     spectrometry with Penning traps: Experimental results,        [56] M. R. Drout, A. L. Piro, B. J. Shappee, C. D. Kilpatrick,
+     International Journal of Mass Spectrometry 264, 110                J. D. Simon, C. Contreras, D. A. Coulter, R. J. Fo-
+     (2007).                                                            ley, M. R. Siebert, N. Morrell, K. Boutsia, F. D. Mille,
+[42] M. Wang, G. Audi, F. Kondev, W. Huang, S. Naimi, and               T. W.-S. Holoien, D. Kasen, J. A. Kollmeier, B. F.
+     X. Xu, The AME2016 atomic mass evaluation (II). Ta-                Madore, A. J. Monson, A. Murguia-Berthier, Y.-C. Pan,
+     bles, graphs and references, Chinese Physics C 41, 030003          J. X. Prochaska, E. Ramirez-Ruiz, A. Rest, C. Adams,
+     (2017).                                                            K. Alatalo, E. Bañados, J. Baughman, T. C. Beers, R. A.
+[43] X. Lu, J. Guo, K. Zhao, Y. Cheng, Y. Ma, Z. Li, S. Li,             Bernstein, T. Bitsakis, A. Campillay, T. T. Hansen, C. R.
+     and M. Ruan, Study of 168 Dy mass by heavy ion transfer            Higgs, A. P. Ji, G. Maravelias, J. L. Marshall, C. M.
+     reactions, The European Physical Journal A - Hadrons               Bidin, J. L. Prieto, K. C. Rasmussen, C. Rojas-Bravo,
+     and Nuclei 2, 149 (1998).                                          A. L. Strom, N. Ulloa, J. Vargas-González, Z. Wan,
+[44] R. M. Chasteler, J. M. Nitschke, R. B. Firestone, K. S.            and D. D. Whitten, Light curves of the neutron star
+     Vierinen, and P. A. Wilmarth, Decay of the neutron-rich            merger GW170817/SSS17a: Implications for r-process
+     isotope 171 Ho and the identification of 169 Dy, Phys. Rev.        nucleosynthesis, Science 358, 1570 (2017).
+

@@ -1,0 +1,580 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/oIZnrgwHtlqb/UKKYhMniF/G3Oc</id>
+  <title>arXiv Query: search_query=abs:LEBIT AND submittedDate:"202101010000 TO 202612312359"&amp;id_list=&amp;start=0&amp;max_results=200</title>
+  <updated>2026-12-07T04:03:05Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=abs:LEBIT+AND+submittedDate:%22202101010000+TO+202612312359%22&amp;start=0&amp;max_results=200&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>200</opensearch:itemsPerPage>
+  <opensearch:totalResults>9</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2607.09986v2</id>
+    <title>High-Precision Mass Measurements of 52Ni and 51Co Reveal Breakdown of the Isobaric Multiplet Mass Equation in the f p Shell</title>
+    <updated>2026-10-20T15:26:53Z</updated>
+    <link href="https://arxiv.org/abs/2607.09986v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2607.09986v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We performed high-precision mass measurements of the proton-rich nuclei $^{52}$Ni and $^{51}$Co with the LEBIT Penning trap at the Facility for Rare Isotope Beams (FRIB). For $^{52}$Ni, a mass excess of $-22474.8(2.2)$~keV was determined, which is consistent with a recent storage-ring measurement at the Cooler-Storage Ring (CSRe) but has a factor 37 improved precision. For $^{51}$Co, we obtained a mass excess of $-27375.1(5.7)$~keV, agreeing with a recent CSRe result, while reducing the uncertainty by a factor~2. Combining our mass value for $^{52}$Ni with the known two-proton decay energy of $^{54}$Zn, we determined the mass excess of $^{54}$Zn to be $-6463(42)$~keV. These new mass values reveal a substantial breakdown of the isobaric mass multiplet equation for $A=52$ and $A=54$, and provide stringent benchmarks for isospin-symmetry-breaking effects in the proton-rich $fp$-shell, favoring theoretical descriptions that omit the Coulomb-exchange term.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-07-10T21:24:28Z</published>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>F. M. Maier</name>
+    </author>
+    <author>
+      <name>G. Bollen</name>
+    </author>
+    <author>
+      <name>B. A. Brown</name>
+    </author>
+    <author>
+      <name>S. E. Campbell</name>
+    </author>
+    <author>
+      <name>X. Chen</name>
+    </author>
+    <author>
+      <name>H. Erington</name>
+    </author>
+    <author>
+      <name>N. D. Gamage</name>
+    </author>
+    <author>
+      <name>K. Godbey</name>
+    </author>
+    <author>
+      <name>C. M. Ireland</name>
+    </author>
+    <author>
+      <name>C. Izzo</name>
+    </author>
+    <author>
+      <name>R. Ringle</name>
+    </author>
+    <author>
+      <name>C. S. Sumithrarachchi</name>
+    </author>
+    <author>
+      <name>A. C. C. Villari</name>
+    </author>
+    <arxiv:doi>10.1103/xrbm-m61q</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/xrbm-m61q" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2505.18354v3</id>
+    <title>High-precision Penning trap mass measurements of neutron-rich chlorine isotopes at the N=28 shell closure</title>
+    <updated>2025-09-08T20:13:52Z</updated>
+    <link href="https://arxiv.org/abs/2505.18354v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2505.18354v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Although it is known that the $N=28$ spherical shell closure erodes, the strength of the closure with decreasing proton number $Z&lt;20$ is an open question in nuclear structure. In this region of interest, direct high-precision mass measurements of neutron-rich $^{43-45}$Cl isotopes were performed at the Low Energy Beam and Ion Trap (LEBIT) when coupled to the National Superconducting Cyclotron Lab. The resulting mass excesses (MEs) are ME($^{43}$Cl) = -24114.4(1.7) keV, ME($^{44}$Cl) = -20450.8(10.6) keV, and ME($^{45}$Cl) = -18240.1(3.7) keV, and improve the uncertainty of these masses by up to a factor of ~40 compared to the previous values reported in the 2020 Atomic Mass Evaluation. Comparison to $\textit{ab initio}$ calculations using the Valence-Space In-Medium Similarity Renormalization Group (VS-IMSRG) shows good agreement up to and including the closure.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-05-23T20:24:00Z</published>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>H. Erington</name>
+    </author>
+    <author>
+      <name>G. Bollen</name>
+    </author>
+    <author>
+      <name>G. Dykstra</name>
+    </author>
+    <author>
+      <name>A. Hamaker</name>
+    </author>
+    <author>
+      <name>C. M. Ireland</name>
+    </author>
+    <author>
+      <name>C. R. Nicoloff</name>
+    </author>
+    <author>
+      <name>D. Puentes</name>
+    </author>
+    <author>
+      <name>R. Ringle</name>
+    </author>
+    <author>
+      <name>S. Schwarz</name>
+    </author>
+    <author>
+      <name>C. S. Sumithrarachchi</name>
+    </author>
+    <author>
+      <name>A. A. Valverde</name>
+    </author>
+    <author>
+      <name>I. T. Yandow</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2503.03034v3</id>
+    <title>Exploring Isospin Symmetry Breaking in Exotic Nuclei: High-Precision Mass Measurement of 23Si and Shell-Model Calculations of T = 5/2 Nuclei</title>
+    <updated>2025-06-26T17:25:25Z</updated>
+    <link href="https://arxiv.org/abs/2503.03034v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2503.03034v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present a high-precision mass measurement of the proton-rich nucleus 23Si, performed with the LEBIT Penning trap at the Facility for Rare Isotope Beams (FRIB) utilizing the time-of-flight ion cyclotron resonance (TOF-ICR) technique. We determined a mass excess of 23362.9(5.8) keV, which agrees with a recent storage-ring measurement from CSRe but has a factor 20 improved precision. 23Si is hence the nucleus with the most precisely known mass of all nuclei with an isospin projection of Tz =-5/2. We performed shell-model calculations with the USDC and USDCm Hamiltonians to study binding energy differences and Thomas-Ehrmann shifts in mirror systems with an isospin up to T = 5/2. Our experimental result and other recently reported masses of neutron-deficient sd-shell nuclei agree well with the theoretical predictions, demonstrating that isospin symmetry breaking in sd-shell nuclei, even at high isospin values, is well described by modern shell-model calculations.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-03-04T22:24:17Z</published>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Phys. Rev. C 112, 014329 (2025)</arxiv:journal_ref>
+    <author>
+      <name>F. M. Maier</name>
+    </author>
+    <author>
+      <name>G. Bollen</name>
+    </author>
+    <author>
+      <name>B. A. Brown</name>
+    </author>
+    <author>
+      <name>S. E. Campbell</name>
+    </author>
+    <author>
+      <name>X. Chen</name>
+    </author>
+    <author>
+      <name>H. Erington</name>
+    </author>
+    <author>
+      <name>N. D. Gamage</name>
+    </author>
+    <author>
+      <name>C. M. Ireland</name>
+    </author>
+    <author>
+      <name>R. Ringle</name>
+    </author>
+    <author>
+      <name>S. Schwarz</name>
+    </author>
+    <author>
+      <name>C. S. Sumithrarachchi</name>
+    </author>
+    <author>
+      <name>A. C. C. Villari</name>
+    </author>
+    <arxiv:doi>10.1103/14s5-17gj</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/14s5-17gj" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2410.04650v1</id>
+    <title>High-precision mass measurement of $^{103}$Sn restores smoothness of the mass surface</title>
+    <updated>2024-10-06T23:16:08Z</updated>
+    <link href="https://arxiv.org/abs/2410.04650v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2410.04650v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>As a step towards the ultimate goal of a high-precision mass measurement of doubly-magic $^{100}$Sn, the mass of $^{103}$Sn was measured at the Low Energy Beam and Ion Trap (LEBIT) located at the Facility for Rare Isotope Beams (FRIB). Utilizing the time-of-flight ion cyclotron resonance (ToF-ICR) technique, a mass uncertainty of 3.7~keV was achieved, an improvement by more than an order of magnitude compared to a recent measurement performed in 2023 at the Cooler Storage Ring (CSRe) in Lanzhou. Although the LEBIT and CSRe mass measurements of $^{103}$Sn are in agreement, they diverge from the experimental mass value reported in the 2016 version of the Atomic Mass Evaluation (AME2016), which was derived from the measured $Q_{β^+}$ value and the mass of $^{103}$In. In AME2020, this indirectly measured $^{103}$Sn mass was classified as a `seriously irregular mass' and replaced with an extrapolated value, which aligns with the most recent measured values from CSRe and LEBIT. As such, the smoothness of the mass surface is confidently reestablished for $^{103}$Sn. Furthermore, LEBIT's mass measurement of $^{103}$Sn enabled a significant reduction in the mass uncertainties of five parent isotopes which are now dominated by uncertainties in their respective $Q$-values.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-10-06T23:16:08Z</published>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Phys. Rev. C 111, 014314 (2025)</arxiv:journal_ref>
+    <author>
+      <name>C. M. Ireland</name>
+    </author>
+    <author>
+      <name>F. M. Maier</name>
+    </author>
+    <author>
+      <name>G. Bollen</name>
+    </author>
+    <author>
+      <name>S. E. Campbell</name>
+    </author>
+    <author>
+      <name>X. Chen</name>
+    </author>
+    <author>
+      <name>H. Erington</name>
+    </author>
+    <author>
+      <name>N. D. Gamage</name>
+    </author>
+    <author>
+      <name>M. J. Gutiérrez</name>
+    </author>
+    <author>
+      <name>C. Izzo</name>
+    </author>
+    <author>
+      <name>E. Leistenschneider</name>
+    </author>
+    <author>
+      <name>E. M. Lykiardopoulou</name>
+    </author>
+    <author>
+      <name>R. Orford</name>
+    </author>
+    <author>
+      <name>W. S. Porter</name>
+    </author>
+    <author>
+      <name>D. Puentes</name>
+    </author>
+    <author>
+      <name>M. Redshaw</name>
+    </author>
+    <author>
+      <name>R. Ringle</name>
+    </author>
+    <author>
+      <name>S. Rogers</name>
+    </author>
+    <author>
+      <name>S. Schwarz</name>
+    </author>
+    <author>
+      <name>L. Stackable</name>
+    </author>
+    <author>
+      <name>C. S. Sumithrarachchi</name>
+    </author>
+    <author>
+      <name>A. A. Valverde</name>
+    </author>
+    <author>
+      <name>A. C. C. Villari</name>
+    </author>
+    <author>
+      <name>I. T. Yandow</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevC.111.014314</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevC.111.014314" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2312.11366v1</id>
+    <title>Precision Mass Measurement of Proton-Dripline Halo Candidate $^{22}$Al</title>
+    <updated>2023-12-18T17:26:40Z</updated>
+    <link href="https://arxiv.org/abs/2312.11366v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2312.11366v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We report the first mass measurement of the proton-halo candidate $^{22}$Al performed with the LEBIT facility's 9.4~T Penning trap mass spectrometer at FRIB. This measurement completes the mass information for the lightest remaining proton-dripline nucleus achievable with Penning traps. $^{22}$Al has been the subject of recent interest regarding a possible halo structure from the observation of an exceptionally large isospin asymmetry [Phys. Rev. Lett. \textbf{125} 192503 (2020)]. The measured mass excess value of $\text{ME}=18\;093.6(7)$~keV, corresponding to an exceptionally small proton separation energy of $S_p = 99.2(1.0)$~keV, is compatible with the suggested halo structure. Our result agrees well with predictions from \textit{sd}-shell USD Hamiltonians. While USD Hamiltonians predict deformation in $^{22}$Al ground-state with minimal $1s_{1/2}$ occupation in the proton shell, a particle-plus-rotor model in the continuum suggests that a proton halo could form at large quadrupole deformation. These results emphasize the need for a charge radius measurement to conclusively determine the halo nature.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-12-18T17:26:40Z</published>
+    <arxiv:comment>9 pages, 4 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>S. E. Campbell</name>
+    </author>
+    <author>
+      <name>G. Bollen</name>
+    </author>
+    <author>
+      <name>B. A. Brown</name>
+    </author>
+    <author>
+      <name>A. Dockery</name>
+    </author>
+    <author>
+      <name>K. Fossez</name>
+    </author>
+    <author>
+      <name>C. M. Ireland</name>
+    </author>
+    <author>
+      <name>K. Minamisono</name>
+    </author>
+    <author>
+      <name>D. Puentes</name>
+    </author>
+    <author>
+      <name>A. Ortiz-Cortez</name>
+    </author>
+    <author>
+      <name>B. J. Rickey</name>
+    </author>
+    <author>
+      <name>R. Ringle</name>
+    </author>
+    <author>
+      <name>S. Schwarz</name>
+    </author>
+    <author>
+      <name>C. S. Sumithrarachchi</name>
+    </author>
+    <author>
+      <name>A. C. C. Villari</name>
+    </author>
+    <author>
+      <name>I. T. Yandow</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2308.13379v2</id>
+    <title>First direct $^{7}$Be electron capture $Q$-value measurement towards high-precision BSM neutrino physics searches</title>
+    <updated>2024-01-18T14:26:24Z</updated>
+    <link href="https://arxiv.org/abs/2308.13379v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2308.13379v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We report the first direct measurement of the nuclear electron capture (EC) decay $Q$-value of $^{7}$Be $\rightarrow$ $^{7}$Li via high-precision Penning trap mass spectrometry (PTMS). This was performed using the LEBIT Penning trap located at the National Superconducting Cyclotron Laboratory/Facility for Rare Isotope Beams (NSCL/FRIB) using the newly commissioned Batch-Mode Ion-Source (BMIS) to deliver the unstable $^{7}$Be$^{+}$ samples. With a measured value of $Q_{EC}$ = 861.963(23) keV this result is also three times more precise than any previous determination of this quantity. This improved precision, and accuracy of the $^7$Be EC decay $Q$-value is critical for ongoing experiments that measure the recoiling nucleus in this system as a signature to search for beyond Standard Model (BSM) neutrino physics using $^7$Be-doped superconducting sensors.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-08-25T13:47:33Z</published>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>R. Bhandari</name>
+    </author>
+    <author>
+      <name>G. Bollen</name>
+    </author>
+    <author>
+      <name>T. Brunner</name>
+    </author>
+    <author>
+      <name>N. D. Gamage</name>
+    </author>
+    <author>
+      <name>A. Hamaker</name>
+    </author>
+    <author>
+      <name>Z. Hockenbery</name>
+    </author>
+    <author>
+      <name>M. Horana Gamage</name>
+    </author>
+    <author>
+      <name>D. K. Keblbeck</name>
+    </author>
+    <author>
+      <name>K. G. Leach</name>
+    </author>
+    <author>
+      <name>D. Puentes</name>
+    </author>
+    <author>
+      <name>M. Redshaw</name>
+    </author>
+    <author>
+      <name>R. Ringle</name>
+    </author>
+    <author>
+      <name>S. Schwarz</name>
+    </author>
+    <author>
+      <name>C. S. Sumithrarachchi</name>
+    </author>
+    <author>
+      <name>I. Yandow</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2208.11182v1</id>
+    <title>Identification of a potential ultra-low Q value electron capture decay branch in $^{75}$Se via a precise Penning trap measurement of the mass of $^{75}$As</title>
+    <updated>2022-08-23T20:23:50Z</updated>
+    <link href="https://arxiv.org/abs/2208.11182v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2208.11182v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Background: Low energy $β$ and electron capture (EC) decays are important systems in neutrino mass determination experiments. An isotope with an ultra-low Q value $β$-decay to an excited state in the daughter with Qes &lt; 1 keV could provide a promising alternative candidate for future experiments. $^{75}$Se EC and $^{75}$Ge $β$-decay represent such candidates, but a more precise determination of the mass of the common daughter, $^{75}$As, is required to evaluate whether their potential decay branches are energetically allowed and ultra-low. Purpose: Perform a precise atomic mass measurement of $^{75}$As and combine the result with the precisely known atomic masses of $^{75}$Se and $^{75}$Ge, along with nuclear energy level data for $^{75}$As to evaluate potential ultra-low Q value decay branches in the EC decay of $^{75}$Se and the $β$-decay of $^{75}$Ge. Method: The LEBIT Penning trap mass spectrometer at the Facility for Rare Isotope Beams was used to perform a high-precision measurement of the atomic mass of $^{75}$As via cyclotron frequency ratio measurements of $^{75}$As$^{+}$ to a $^{12}$C$_{6}^{+}$ reference ion. Results: The $^{75}$As mass excess was determined to be ME($^{75}$As)= -73 035.98(43) keV, from which the ground-state to ground-state Q values for $^{75}$Se EC and $^{75}$Ge $β$-decay were determined to be 866.50(44) keV and 1179.01(44) keV, respectively. These results were compared to energies of excited states in $^{75}$As at 865.4(5) keV and 1172.0(6) keV to determine Q values of 1.1(7) keV and 7.0(7) keV for the potential ultra-low EC and $β$-decay branches of $^{75}$Se and $^{75}$Ge, respectively. Conclusion: The $^{75}$Se EC decay to the 865.4 keV excited state in $^{75}$As is potentially ultra-low with Qes $\approx$ 1 keV. However, a more precise determination of the 865.4(5) keV level in $^{75}$As is required.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-08-23T20:23:50Z</published>
+    <arxiv:comment>7 pages,3 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>M. Horana Gamage</name>
+    </author>
+    <author>
+      <name>R. Bhandari</name>
+    </author>
+    <author>
+      <name>G. Bollen</name>
+    </author>
+    <author>
+      <name>N. D. Gamage</name>
+    </author>
+    <author>
+      <name>A. Hamaker</name>
+    </author>
+    <author>
+      <name>D. Puentes</name>
+    </author>
+    <author>
+      <name>M. Redshaw</name>
+    </author>
+    <author>
+      <name>R. Ringle</name>
+    </author>
+    <author>
+      <name>S. Schwarz</name>
+    </author>
+    <author>
+      <name>C. S. Sumithrarachchi</name>
+    </author>
+    <author>
+      <name>I. Yandow</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevC.106.065503</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevC.106.065503" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2207.05818v1</id>
+    <title>High-precision mass measurement of $^{24}$Si and a refined determination of the $rp$ process at the $A=22$ waiting point</title>
+    <updated>2022-07-12T20:23:49Z</updated>
+    <link href="https://arxiv.org/abs/2207.05818v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2207.05818v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We report a high precision mass measurement of $^{24}{\rm Si}$, performed with the LEBIT facility at the National Superconducting Cyclotron Laboratory. The atomic mass excess, $10\;753.8$(37) keV, is a factor of 5 more precise than previous results. This substantially reduces the uncertainty of the $^{23}{\rm Al}(p,γ)^{24}{\rm Si}$ reaction rate, which is a key part of the rapid proton capture ($rp$) process powering Type I X-ray bursts. The updated rate constrains the onset temperature of the $(α,p)$ process at the $^{22}{\rm Mg}$ waiting-point to a precision of 9%.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-07-12T20:23:49Z</published>
+    <arxiv:comment>6 pages, 3 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Phys. Rev. C 106, L012801 (2022)</arxiv:journal_ref>
+    <author>
+      <name>D. Puentes</name>
+    </author>
+    <author>
+      <name>Z. Meisel</name>
+    </author>
+    <author>
+      <name>G. Bollen</name>
+    </author>
+    <author>
+      <name>A. Hamaker</name>
+    </author>
+    <author>
+      <name>C. Langer</name>
+    </author>
+    <author>
+      <name>E. Leistenschneider</name>
+    </author>
+    <author>
+      <name>C. Nicoloff</name>
+    </author>
+    <author>
+      <name>W. -J. Ong</name>
+    </author>
+    <author>
+      <name>M. Redshaw</name>
+    </author>
+    <author>
+      <name>R. Ringle</name>
+    </author>
+    <author>
+      <name>C. S. Sumithrarachchi</name>
+    </author>
+    <author>
+      <name>J. Surbrook</name>
+    </author>
+    <author>
+      <name>A. A. Valverde</name>
+    </author>
+    <author>
+      <name>I. T. Yandow</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevC.106.L012801</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevC.106.L012801" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2206.15329v2</id>
+    <title>Investigating nuclear structure near $N = 32$ and $N = 34$: Precision mass measurements of neutron-rich Ca, Ti and V isotopes</title>
+    <updated>2022-08-11T19:03:40Z</updated>
+    <link href="https://arxiv.org/abs/2206.15329v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2206.15329v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Nuclear mass measurements of isotopes are key to improving our understanding of nuclear structure across the chart of nuclides, in particular for the determination of the appearance or disappearance of nuclear shell closures. We present high-precision mass measurements of neutron-rich Ca, Ti and V isotopes performed at the TITAN and LEBIT facilities. These measurements were made using the TITAN multiple-reflection time-of-flight mass spectrometer (MR-ToF-MS) and the LEBIT 9.4T Penning trap mass spectrometer. In total, 13 masses were measured, eight of which represent increases in precision over previous measurements. These measurements refine trends in the mass surface around $N = 32$ and $N = 34$, and support the disappearance of the $N = 32$ shell closure with increasing proton number. Additionally, our data does not support the presence of a shell closure at $N = 34$.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-06-30T14:59:16Z</published>
+    <arxiv:comment>8 pages, 6 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Phys. Rev. C 106, 024312 (2022)</arxiv:journal_ref>
+    <author>
+      <name>W. S. Porter</name>
+    </author>
+    <author>
+      <name>E. Dunling</name>
+    </author>
+    <author>
+      <name>E. Leistenschneider</name>
+    </author>
+    <author>
+      <name>J. Bergmann</name>
+    </author>
+    <author>
+      <name>G. Bollen</name>
+    </author>
+    <author>
+      <name>T. Dickel</name>
+    </author>
+    <author>
+      <name>K. A. Dietrich</name>
+    </author>
+    <author>
+      <name>A. Hamaker</name>
+    </author>
+    <author>
+      <name>Z. Hockenbery</name>
+    </author>
+    <author>
+      <name>C. Izzo</name>
+    </author>
+    <author>
+      <name>A. Jacobs</name>
+    </author>
+    <author>
+      <name>A. Javaji</name>
+    </author>
+    <author>
+      <name>B. Kootte</name>
+    </author>
+    <author>
+      <name>Y. Lan</name>
+    </author>
+    <author>
+      <name>I. Miskun</name>
+    </author>
+    <author>
+      <name>I. Mukul</name>
+    </author>
+    <author>
+      <name>T. Murböck</name>
+    </author>
+    <author>
+      <name>S. F. Paul</name>
+    </author>
+    <author>
+      <name>W. R. Plaß</name>
+    </author>
+    <author>
+      <name>D. Puentes</name>
+    </author>
+    <author>
+      <name>M. Redshaw</name>
+    </author>
+    <author>
+      <name>M. P. Reiter</name>
+    </author>
+    <author>
+      <name>R. Ringle</name>
+    </author>
+    <author>
+      <name>J. Ringuette</name>
+    </author>
+    <author>
+      <name>R. Sandler</name>
+    </author>
+    <author>
+      <name>C. Scheidenberger</name>
+    </author>
+    <author>
+      <name>R. Silwal</name>
+    </author>
+    <author>
+      <name>R. Simpson</name>
+    </author>
+    <author>
+      <name>C. S. Sumithrarachchi</name>
+    </author>
+    <author>
+      <name>A. Teigelhöfer</name>
+    </author>
+    <author>
+      <name>A. A. Valverde</name>
+    </author>
+    <author>
+      <name>R. Weil</name>
+    </author>
+    <author>
+      <name>I. T. Yandow</name>
+    </author>
+    <author>
+      <name>J. Dilling</name>
+    </author>
+    <author>
+      <name>A. A. Kwiatkowski</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevC.106.024312</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevC.106.024312" title="doi"/>
+  </entry>
+</feed>

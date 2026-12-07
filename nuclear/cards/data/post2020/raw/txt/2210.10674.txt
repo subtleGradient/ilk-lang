@@ -1,0 +1,1209 @@
+                                                                    Odd-odd neutron-rich rhodium isotopes studied with
+                                                                          the double Penning trap JYFLTRAP
+                                             M. Hukkanen,1, 2 W. Ryssens,3 P. Ascher,2 M. Bender,4 T. Eronen,1 S. Grévy,2 A. Kankainen,1 M. Stryjczyk,1
+                                             L. Al Ayoubi,1, 5 S. Ayet,6 O. Beliuskina,1 C. Delafosse,1, ∗ W. Gins,1 M. Gerbaux,2 A. Husson,2 A. Jokinen,1
+                                               D.A. Nesterenko,1 I. Pohjalainen,1 M. Reponen,1 S. Rinta-Antila,1 A. de Roubin,1, † and A.P. Weaver7, ‡
+                                                                      1
+                                                                        University of Jyvaskyla, Department of Physics, Accelerator laboratory,
+                                                                             P.O. Box 35(YFL) FI-40014 University of Jyvaskyla, Finland
+                                                        2
+                                                          Université de Bordeaux, CNRS/IN2P3, LP2I Bordeaux, UMR 5797, F-33170 Gradignan, France
+                                                                      3
+                                                                        Institut d’Astronomie et d’Astrophysique, Université Libre de Bruxelles,
+                                                                                 Campus de la Plaine CP 226, 1050 Brussels, Belgium
+                                                                               4
+                                                                                 Université de Lyon, Université Claude Bernard Lyon 1,
+                                                                         CNRS/IN2P3, IP2I Lyon, UMR 5822, F-69622 Villeurbanne, France
+                                                                       5
+                                                                         Université Paris Saclay, CNRS/IN2P3, IJCLab, 91405 Orsay, France
+
+
+
+
+arXiv:2210.10674v2 [nucl-ex] 29 Nov 2022
+                                                              6
+                                                                II. Physikalisches Institut, Justus Liebig Universitat Gießen, 35392 Gießen, Germany
+                                                                                 7
+                                                                                   School of Computing, Engineering and Mathematics,
+                                                                             University of Brighton, Brighton BN2 4GJ, United Kingdom
+                                                                                                (Dated: November 30, 2022)
+                                                            Precision mass measurements of neutron-rich rhodium isotopes have been performed at the
+                                                         JYFLTRAP Penning trap mass spectrometer at the Ion Guide Isotope Separator On-Line (IGISOL)
+                                                         facility. We report results on ground- and isomeric-state masses in 110,112,114,116,118 Rh and the very
+                                                         first mass measurement of 120 Rh. The isomeric states were separated and measured for the first time
+                                                         using the Phase-Imaging Ion-Cyclotron-Resonance (PI-ICR) technique. For 112 Rh, we also report
+                                                         new half-lives for both the ground state and the isomer. The results are compared to theoretical
+                                                         predictions using the BSkG1 mass model and discussed in terms of triaxial deformation.
+
+
+                                                            I.     INTRODUCTION                               of fission fragments [15, 16]. Comparison of the stud-
+                                                                                                              ied band structures with Triaxial Projected Shell Model
+                                              Neutron-rich rhodium isotopes (proton number Z =                (TPSM) calculations indicate a need for large, nearly
+                                           45) are located in a region known for rapid and drastic            constant, triaxial deformation in 116−119 Rh [16]. Several
+                                           changes in nuclear structure and coexisting strongly de-           theoretical models [5, 17–19] predict an additional contri-
+                                           formed and spherical shapes [1]. At Z ≈ 40 and neutron             bution to the binding energy of triaxial nuclei compared
+                                           number N ≈ 60, the strongly deformed configuration be-             to axially symmetric configurations. Most theoretical ap-
+                                           comes the ground state. The atomic mass can be used                proaches predict the largest energy gains due to triaxial
+                                           to probe the evolution of nuclear structure along isotopic         deformation in the vicinity of 106 Ru [17, 20–22].
+                                           chains: the sudden onset of prolate ground-state defor-               The masses of neutron-rich odd-odd Rh isotopes have
+                                           mation has been observed as a kink in two-neutron sep-             not been accurately known prior to this work due to the
+                                           aration energies in the isotopic chains from Rb (Z = 37)           presence of low-lying long-living isomeric states [23]. The
+                                           to Mo (Z = 42) [2–5]. The same shape change has been               previous mass measurements [24, 25] on these isotopes
+                                           observed as a steep increase in the mean-square charge             at the JYFLTRAP double Penning trap [26] could not
+                                           radii [6–11]. This is one of the most dramatic shape               resolve the isomeric states, with an exception of 108 Rh,
+                                           changes on the nuclear chart.                                      because of the techniques used at the time.
+                                              Above Z ≈ 42, the shape transition becomes smoother                The existence of two long-living states in neutron-rich
+                                           but the situation remains complex. Coulomb excitation              odd-odd Rh isotopes has been well established via β-
+                                           experiments of Ru and Pd isotopes with neutron numbers             decay studies. The low-spin (1+ ) states are strongly fed
+                                           between N = 60 and 66 [12–14] indicate that these nu-              in the β-decay of even-even 110,112,114 Ru nuclei [27, 28]
+                                           clei exhibit triaxial deformation. Their nuclear density in        and have strong decay branches to the 0+ states in the
+                                           the intrinsic frame no longer has any rotational symmetry          Pd isotopes [29–31], whereas the high-spin Rh isomers β-
+                                           axis. In addition, the structure of neutron-rich Rh iso-           decay dominantly to high-spin states in even 110−118 Pd
+                                           topes has been explored via prompt γ-ray spectroscopy              isotopes [29–34]. Because of the large spin difference,
+                                                                                                              the internal transition is not favored and the excitation
+                                                                                                              energies of these isomeric states have remained largely
+                                           ∗ Present address: Université Paris Saclay, CNRS/IN2P3, IJCLab,
+                                                                                                              unknown [23]. Only in 104 Rh, the excitation energy of
+                                             91405 Orsay, France
+                                                                                                              the isomeric 5+ state (129 keV) has been precisely estab-
+                                           † Present address: KU Leuven, Instituut voor Kern- en Stralings-   lished through γ-ray spectroscopy. In 106 Rh, a 6+ state
+                                             fysica, B-3001 Leuven, Belgium                                   is proposed at 137(13) keV based on β-decay endpoint
+                                           ‡ Present  address: TRIUMF, 4004 Wesbrook Mall, Vancouver,         measurements [23, 35] whereas a 5+ state is proposed
+                                             British Columbia V6T 2A3, Canada                                 at 113.0(75) keV in 108 Rh based on a Time-Of-Flight
+                                                                                                                       2
+
+Ion-Cyclotron-Resonance (TOF-ICR) mass measurement            the dipole magnet was connected to a fast switch to serve
+performed at JYFLTRAP [25]. For heavier Rh isotopes,          as a beamgate.
+the energies of the long-lived isomeric states have not          The cooled ion bunches from the RFQ were directed
+been measured. Finally, it should be noted that the or-       to the JYFLTRAP double Penning trap mass spectrom-
+der of the two long-living states is established only in      eter [26], which consists of two cylindrical Penning traps
+104
+    Rh and 106 Rh, via γ-ray spectroscopy (104 Rh) or β-      housed inside a 7 T superconducting magnet. First, the
+decay endpoint energies (106 Rh). For all the other Rh        ion bunch was injected into the purification trap where
+isotopes discussed in this work, the ordering of the two      the ion sample was cooled, centered and cleaned utilizing
+long-lived states is not firmly confirmed.                    the mass-selective buffer gas cooling technique [46]. Typ-
+   In this work, we studied odd-odd 110−120 Rh iso-           ically, a mass resolving power of m/∆m ≈ 105 is reached,
+topes via high-precision Penning-trap mass spectrom-          which in most cases allowed removal of the isobaric con-
+etry. With the novel Phase-Imaging Ion-Cyclotron-             tamination. The cleaned ion sample was transferred to
+Resonance (PI-ICR) technique at JYFLTRAP [36–38],             the precision trap, where the mass determination of an
+we have resolved the ground and isomeric states in            ion was performed through the measurement of its cy-
+110,112,114,116,118                                           clotron frequency νc :
+                    Rh isotopes for the first time. The re-
+ported measurements yield more accurate ground-state
+mass values as well as first direct determinations of the                                   1 q
+                                                                                    νc =        B,                   (1)
+isomeric-state excitation energies. In 120 Rh we report on                                 2π m
+the first ground-state mass measurement.
+   The measured masses provide essential data to im-             where q/m is the charge-to-mass ratio of the ion and
+prove future models of nuclear structure, particularly        B is the magnetic field strength. To determine the mag-
+those that aim to describe nuclear masses. To benchmark       netic field strength with enough precision, the cyclotron
+existing models, we compare our experimental results to       frequency of a reference ion with a well-known mass is
+the recent global model BSkG1 [22]. This model is based       measured. These references are measured alternatively
+on self-consistent Hartree-Fock-Bogoliubov (HFB) calcu-       with the ion of interest, in order to reduce the effect of
+lations using a Skyrme energy density functional (EDF)        the drift of the magnetic field. Utilizing the cyclotron
+and aims at a global yet microscopic description of nu-       frequency ratio R = νc,ref /νc , determined with singly-
+clear structure. Following the protocol developed for the     charged ions, the atomic mass of the nuclide of interest
+earlier BSk-models (see Ref. [39] and references therein),    m is then deduced as
+the model parameters have been adjusted to essentially
+                                                                              m = R(mref − me ) + me ,               (2)
+all binding energies tabulated in Atomic Mass Evalua-
+tion 2016 (AME16) [40], all known charge radii [41] and
+                                                                 where me is the mass of an electron and mref is the
+realistic infinite nuclear matter properties. The resulting
+                                                              atomic mass of the reference nuclide. In our experi-
+model achieves a root-mean-square deviation of 741 keV
+                                                              ment, 133 Cs+ ions from the IGISOL offline ion source
+for the 2457 known masses of nuclei with Z ≥ 8 included
+                                                              station [47] were used for most of the measurements. For
+in Atomic Mass Evaluation 2020 (AME20) [42].                  112
+                                                                  Rh2+ ions, 85 Rb+ ions from the offline ion source sta-
+                                                              tion were used as a reference.
+                                                                 When one of the states, ground or isomeric state, had
+        II.    EXPERIMENTAL METHODS                           been measured against a well-known reference, it was
+                                                              later used as a reference for the other state, i.e. the
+   Precision mass measurements of neutron-rich rhodium        ground state was measured against the isomeric state or
+nuclei were performed at the Ion Guide Isotope Separator      vice versa. The reference for each measurement has been
+On-Line (IGISOL) facility [43] utilizing the JYFLTRAP         tabulated in Table I. The energy difference between the
+double Penning trap [26]. The measured isotopes were          ground and the low-lying isomeric states, i.e. the exci-
+produced in proton-induced fission, with 25-MeV pro-          tation energy of the isomer Ex , was calculated utilizing
+tons from the K130 cyclotron impinging on a thin (15          the frequency ratio R determined when these two states
+mg/cm2 ) natural uranium target. The proton beam in-          were measured against each other:
+tensity was varied between 1−10 µA depending on the
+studied case. The fission fragments were stopped in
+helium gas at about 300 mbar and extracted using a                           Ex = (R − 1)[mref − me ]c2 .            (3)
+sextupole ion guide (SPIG) [44]. The secondary beam
+was accelerated to 30q kV and mass-separated based on            In the precision trap, the measurement of the
+the mass-to-charge m/q ratio with a 55◦ dipole mag-           ion cyclotron frequency was performed utilizing either
+net, which has a mass resolving power of m/∆m ≈               the Time-of-Flight Ion-Cyclotron-Resonance technique
+500. The mass-separated beam was then transported to          (TOF-ICR) [48, 49] or the Phase-Imaging Ion-Cyclotron-
+the buffer-gas filled radio-frequency quadrupole (RFQ)        Resonance technique (PI-ICR) [36–38]. In the TOF-ICR
+cooler-buncher [45]. To control the number of ions in-        technique ion’s radial energy is increased by a quadrupo-
+jected into the RFQ cooler-buncher, an electrode after        lar excitation and converted to axial energy when the
+                                                                                                                                      3
+
+                                                                                                                             8
+           90                                                           20
+                                                                        15
+                                                                                             g.s.                            7
+           85
+ToF [ s]                                                                10                                                   6
+           80                                                            5                                                   5
+
+                                                               y [mm]
+                                                120Rh +                  0                            +
+                                                                                                                             4
+           75
+                60   40   20     0       20    40         60            5
+                           rf - 895976 [Hz]                                                                                  3
+                                                                        10
+                                                                                                               m.
+    FIG. 1: TOF-ICR resonance using a 10-30-10 ms
+                                                                                                                             2
+  (on-off-on) Ramsey excitation pattern for 120 Rh+ . The               15
+                                                                                                                             1
+    mean data points are shown in black, the fit of the                       118Rh +                      Cyclotron
+               theoretical curve [50] in red.                           20                                 motion
+                                                                             20         10      0         10        20 Number0 of
+                                                                                             x [mm]                   detected ions
+ions travel through the magnetic field gradient after ex-       FIG. 2: Ion projection of the cyclotron phase spot of
+traction from the precision trap. For the resonant ions          118
+                                                                     Rh+ on the 2D MCP detector. The 118 Rh ground
+this results in a shorter time-of-flight measured with a       state (g.s.) versus the isomeric state (m.) are separated
+microchannel plate (MCP) detector. From the time-of-           with a 170 ms accumulation time. The phase difference
+flight resonance the cyclotron frequency of the ion is then    ∆φ+ corresponds to an excitation energy of 189(6) keV.
+determined [49]. To increase the precision, a technique
+called Ramsey method of time-separated oscillatory fields
+[50, 51] can be applied: a measurement scheme where the
+quadrupolar excitation is performed by two short pulses
+separated by a waiting time. The Ramsey technique with                                                φc + 2πn
+                                                                                   νc = ν− + ν+ =              ,                 (4)
+a pattern of 10-30-10 ms (on-off-on) was used for the most                                             2πtacc
+exotic isotope measured in this work, namely 120 Rh (see
+Fig. 1). The PI-ICR technique was utilized for all the            where n is the number of the full ion revolutions in the
+other cases.                                                   precision trap. The accumulation time tacc is selected to
+                                                               be a compromise where the half-life of the ion of inter-
+   In the PI-ICR technique, the determination of the ion’s     est, phase spot separation of different ion species, vac-
+cyclotron frequency is based on a measurement of the           uum conditions and the stability of the electric field of
+propagation of the ion’s radial motions, magnetron mo-         the precision trap are considered. The phase accumula-
+tion ν− and modified cyclotron motion ν+ , projected onto      tion times were 700 ms for the 110 Rh+ measurements, 1 s
+a position sensitive MCP detector (2D MCP). For this           for 112 Rh+ , 300 ms for 112 Rh2+ , 450 ms for 114 Rh+ and
+purpose, first a dipole pulse at the ion’s modified cy-        116
+                                                                   Rh+ , and 170 ms for 118 Rh+ . For 116 Rh+ , 100 Y16 O+
+clotron frequency is applied. The excitation scheme de-        ions were observed in the precision trap. Therefore
+pends on which ion motion propagation is being mea-            an additional cleaning step using the Ramsey cleaning
+sured. In the cyclotron phase φ+ measurement, the ion          method [52] was applied before the phase accumulation.
+is let to accumulate phase for a time tacc on the mod-         To unambiguously determine n in Eq. (4), the cyclotron
+ified cyclotron motion which is then converted with a          frequency was determined with the TOF-ICR technique
+π-pulse to magnetron motion. In the magnetron phase            and at least two phase accumulation times were applied
+φ− measurement, the modified cyclotron motion is first         before the actual mass measurements.
+converted with a π-pulse to magnetron motion, which               A count-rate class analysis [38, 53] to account for
+is then accumulated for a time tacc before extraction.         the ion-ion interactions was performed when statisti-
+The measurement pattern utilized at JYLFTRAP is de-            cally feasible. Temporal magnetic field fluctuations of
+scribed in more detail in Refs. [37, 38] and the PI-ICR        δB/B = 2.01(25) × 10−12 min−1 ×δt [38], where δt is
+measurement technique in general in Ref. [36]. As an ex-       the time between the measurements, were taken into ac-
+ample the measurement of the cyclotron phase spot for          count in the analysis. For measurements, where 133 Cs+
+118
+    Rh+ is shown in Fig. 2, where the separation of the        or 85 Rb+ ions were used as a reference, a mass-dependent
+ground state from the isomeric state is seen with a phase      shift of δm r/r = −2.35(81)×10−10 /u×(mref −m) [38] and
+accumulation time of 170 ms.                                   a residual systematic uncertainty of δres r/r = 9 × 10−9
+   The measured phase difference of the ion’s propagated       [38] were added quadratically to the final frequency ratio
+radial motions φc = φ+ − φ− is related to the ion cy-          uncertainty. For the mass doublets (i.e. ground state vs
+clotron frequency:                                             isomer), the mass-dependent and the residual systematic
+                                                                                                                                                               4
+
+uncertainties are negligible. Systematic uncertainties of                                                       Mass number A
+the magnetron phase advancement and systematic angle                                           104 106 108 110 112 114 116 118
+error [38] were also taken into account.                                                 400                                                       JYFLTRAP
+   In addition to mass measurements, the mass-selective                                                                                            NUBASE20
+buffer gas cooling technique [46] was used to select
+112
+    Rh+ and 112 Rhm,+ ions for post-trap spectroscopy                                                                             (6 + )
+in order to identify the states and determine their half-                                300
+
+
+
+
+                                                               Excitation energy [keV]
+lives. After injection to the purification trap, the ions
+at A = 112 were let to cool for roughly 60 ms, fol-
+lowed by a 10 ms dipolar excitation at the magnetron
+frequency. During this time, a fraction of the 112 Ru+ ions                              200
+(J π = 0+ , T1/2 = 1.75(7) s) beta decay to 112 Rh2+ , feed-                                                                                             6 #
+ing only the low-spin (1+ ) state in 112 Rh, whereas fission
+dominantly produces 112 Rh in the high-spin state. The                                         5+   (6) +
+                                                                                         100                                                      (6 )
+ions of interest were selected using a 120 ms quadrupolar
+                                                                                                             (5 + )                        (7 )
+excitation either at the 112 Rh+ (from fission) or 112 Rh2+
+(from in-trap decay) cyclotron frequency, extracted out                                                           (6 + )           (6 + )
+of the trap, and implanted every 194 ms on a thin alu-
+minum foil in front of a silicon detector after the Penning                                0
+trap. The signals were read and time-stamped with the                                          1+    1+         1 + (1 + )       1+         1+    1+     1+#
+Nutaq data acquisition system with a 105 MHz clock.                                            59   61       63        65        67         69    71     73
+                                                                                                             Neutron number N
+                    III.     RESULTS                               FIG. 3: Systematics of the ground and isomeric states
+                                                                      in 104−118 Rh isotopes. The literature values from
+                                                                   NUBASE20 [23] are shown in black, while the energies
+   In total, we report six ground-state and five isomeric-
+                                                                   measured in this work at JYFLTRAP are shown in red.
+state masses, which are summarized in Table I. The mass
+                                                                    The spin/parities are adopted from NUBASE20 [23].
+of 120 Rh and the isomeric states in 110,114,116,118 Rh were
+                                                                   For 112 Rh, we confirm the order of the states and show
+measured for the first time. We have also determined
+                                                                   that it has been previously significantly overestimated.
+the excitation energies of the isomers for the first time
+and show that the previously determined excitation
+energy of 112 Rh isomer deviates significantly from our
+result (see Table I and Fig. 3). Comparison to the                in the first trap, −82640(70) keV [24], and with the TOF-
+previous JYFLTRAP mass measurement by Hager et                    ICR technique in the second trap, −82674(8) keV [25].
+al. [25] and to the AME20 [54] values is given in Fig. 4.         Here we provide the first direct mass measurements of
+Taking into account the ground- and isomeric-state                the ground and isomeric state of 110 Rh.
+yields, our results show a reasonable agreement with the
+values reported by Hager et al. [25], where the measured                                                              112
+masses were unresolved mixtures of the ground and iso-                                                       B.             Rh
+meric states. Below, we report the results and compare
+to the literature for each of the isotopes separately.                                              1.      Mass measurements
+
+                                                                     The fission yield of 112 Rh (N = 67) is largely domi-
+                                                                  nated by the high-spin state, and as explained in Sect. II,
+                              110
+                        A.          Rh                            the low-spin state of 112 Rh can be exclusively produced
+                                                                  by the in-trap decay of the even-even 112 Ru. The latter
+   For 110 Rh (N = 65), the measured mass excess of the           method was therefore used to determine the mass excess
+ground state is −82702.4(23) keV and −82664.3(18) keV             of the low-spin state of 112 Rh in this work. The resulting
+for the isomer. The excitation energy of the isomer, Ex =         mass-excess of −79603.7(17) keV, is 27(9) keV lower than
+38.0(15) keV, was directly extracted from the measured            reported for a mixture of the isomeric and ground states
+ground-state-to-isomer frequency ratio. The ground-               in Ref. [25]. We note that our result is 127(44) keV higher
+state mass value determined in this work is 126(18) keV           than the AME20 value, −79730(40) keV [54], in which
+larger than the AME20 value, which is based on β-decay            the previous JYFLTRAP measurements contributed by
+endpoint energies from Jokinen et al. [27] and a private          16 % [24] and 19 % [25], whereas a β-decay study based
+communication [55] (see Fig. 4). However, our ground-             on private communication had a 66 % contribution [55].
+and isomeric-state results are consistent with the earlier           For the high-spin state produced directly by fission,
+JYFLTRAP measurements done for a mixture of ground                the final value for the mass excess, −79565.2(17) keV,
+and isomeric states using the buffer-gas cooling technique        was taken as the weighted mean of the PI-ICR measure-
+                                                                                                                                                                    5
+
+     TABLE I: Frequency ratios (R), mass excess values (M E = (m − Au)c2 ) and isomer excitation energies (Ex )
+   measured in this work. The masses of 133 Cs and 85 Rb reference ions were taken from the AME20 [54], whereas the
+   masses determined in this work were used for the Rh reference ions (Ref.). The spin-parities I π and half-lives T1/2
+       have been taken from NUBASE20 [23], except for 112 Rh, for which the half-lives are from this work. For
+  comparison, the mass-excess values MElit. from AME20 [54] and excitation energies Ex,lit. from NUBASE20 [23] are
+                                 also provided, where # marks an extrapolated value.
+
+    Nuclide                Iπ      T1/2            Ref.                  R = νc,ref /νc           ME [keV]        MElit. [keV]          Ex [keV]    Ex,lit. [keV]
+    110                      +                     110        m
+                Rh         (1 )    3.35(12) s            Rh              0.999999629(15)          -82702.4(23)    -82829(18)
+    110
+                Rhm        (6+ )   28.5(13) s      133
+                                                         Cs              0.826987604(15)          -82664.3(18)    -82610(150)#          38.0(15)    220(150)#
+    112                      +                 a   85                                      b
+                Rh         (1 )    2.22(13) s        Rb                  0.659002526(11)          -79603.7(17)    -79730(40)
+    112
+                Rhm        (6+ )   6.96(8) sa      133
+                                                       Cs                0.842060991(16)          -79565.2(19)                          38.5(26)
+                                                   112
+                                                       Rh                1.000000368(27)          -79565.4(33)                          38.3(28)
+                                                                         Weighted mean            -79565.2(17)    -79390(60)            38.4(19)    340(70)
+    114
+        Rh                 1+      1.85(5) s       133
+                                                       Cs                0.857140868(21)          -75662.7(26)    -75710(70)
+    114
+        Rhm                (7− )   1.85(5) s       114
+                                                       Rh                1.000001045(30)          -75551.8(41)    -75510(170)#          110.9(32)   200(150)#
+    116                     +                      133
+                Rh         1       685(39) ms            Cs              0.872229073(17)          -70729(2)       -70740(70)
+    116
+                Rhm        (6− )   570(50) ms      116
+                                                         Rh              1.000001119(18)          -70608.3(28)    -70540(170)#          120.8(19)   200(150)#
+    118                     +                      133
+                Rh         1 #     282(9) ms             Cs              0.887323752(40)          -64994(5)       -64887(24)
+    118
+                Rhm        6− #    310(30) ms      118
+                                                         Rh              1.000001720(55)          -64804.9(78)    -64690(150)#          189(6)      200(150)#
+    120
+                Rh         8− #    129.6(42) ms    133
+                                                         Cs              0.902423642(470)         -58614(58)      -58620(200)#
+    a Half-life determined in this work, see Sect. III B 2.
+   b Measured with doubly charged 112 Rh2+ ions.
+
+
+
+
+                                                                                                      AME20               Hager et al.              JYFLTRAP
+                       400
+
+
+
+
+ME - ME(AME20) [keV]
+                       300                      m.
+                       200       m.                                                   m.                     m.                    m.
+                                        m.                               m.                    m.
+                       100          g.s.                          g.s.                                               m.
+                                                                                                                                             m.
+                         0                                                                 g.s.
+                            g.s.                                                                      g.s.        g.s.      g.s.
+                                            g.s.                                                                                                         g.s.
+                       100                                                     g.s.
+                                                                                                                                         g.s.
+                           110Rh           112Rh                              114Rh                  116Rh                 118Rh                        120Rh
+                       200
+     FIG. 4: The mass-excess values (ME) for the Rh isotopes measured in this work at JYFLTRAP (red circles)
+  compared to AME20 [54] and NUBASE20 [23] (black squares) and the earlier JYFLTRAP results obtained with the
+  TOF-ICR technique in Hager et al. (blue diamonds) [25]. Prior to this work, only the mass of the 112 Rh isomer had
+   been experimentally determined, whereas the rest of the isomeric states were based on extrapolations (shown with
+                                              open black squares) [23].
+
+
+  ments performed with a 1 s accumulation time against                                         of the isomer and the ground-state, Ex = 38.5(26) keV,
+  (i) the 112 Rh ground state (−79565.4(33) keV) and (ii)                                      as well as directly from the isomer against the ground
+  133
+      Cs (−79565.2(19) keV). In the measurement (i) the                                        state measurement, Ex = 38.3(28) keV. The weighted
+  reference (ground state) statistics were rather low, thus                                    mean, Ex = 38.4(19) keV, was adopted as the final value.
+  the measurement was repeated with 133 Cs as a reference.                                     The excitation energy is significantly (more than 4σ)
+  Thus, the 112 Rh mass measurements now allow us to                                           lower than the NUBASE20 [23] value, Ex = 340(70) keV,
+  determine unambiguously that the low-spin state is the                                       which is based on an unpublished β-decay study [55].
+  ground state of 112 Rh whereas the high-spin state is the
+  isomer. The excitation energy of the isomer was deter-
+  mined from the difference between the mass-excess values
+                                                                                                                                             6
+
+                                                                                 of implantation and 25 s of decay.
+                             (a)                         T1/2
+                                                          iso = 6.96 ± 0.08 s
+                  1500                                                              The data were fitted using the Markov chain Monte
+                                                                                 Carlo (MCMC) method. Depending on the dataset, the
+
+
+
+
+Counts / 100 ms
+                                                                                 fitting models consisted of exponential functions, two for
+                  1000                                                           the isomerically-mixed 112 Rh+ and one for 112 Rh2+ , as
+                                                                                 well as a constant background. The choice of this model
+                                                                                 is justified as the half-life of the daughter isotope 112 Pd
+                      500                                                        (T1/2 ≈ 21 h [56]) is much longer than the 112 Rh half-
+                                                                                 lives. Both datasets were fitted simultaneously with the
+                                                                                 112
+                                                                                     Rh ground-state half-life being a parameter shared by
+                        0                                                        both models.
+
+
+Residual ( )
+                      2.5                                                           The extracted half-lives are 2.22(13) s for the ground
+                      0.0                                                        state and 6.96(8) s for the isomer. The latter is in a good
+                      2.5                                                        agreement with 6.73(15) s from Ref. [30] and 6.8(2) s
+                         0         20        40      60    80         100        from Ref. [29]. The ground-state half-life is more than
+                                                  Time (s)                       10σ away from the value reported in the ENSDF evalu-
+                                                                                 ation (T1/2 = 3.6(3) s [56]), however, it agrees with the
+                            (b)                           gs = 2.22 ± 0.13 s
+                                                         T1/2                    result reported in Ref. [27] (T1/2 = 2.1(3) s). It should be
+                      800                                                        noted that the ENSDF value relies on Refs. [29, 30]. In all
+                                                                                 three publications, the beam had a significant 112 Ru con-
+
+
+
+    Counts / 100 ms
+                      600                                                        tamination which decays to the low-spin ground state of
+                                                                                 112
+                                                                                     Rh. However, only in the work by Jokinen et al. [27],
+                      400                                                        this effect was taken into account.
+                                                                                    Around 14(2)% of the 112 Rh nuclei were in their
+                      200                                                        ground state based on the PI-ICR measurement. This
+                                                                                 value was measured with 1 s accumulation time and only
+                        0                                                        statistical uncertainty has been accounted for. The same
+
+
+Residual ( )
+                      2.5                                                        ratio extracted from the half-life fits, 1 s after the implan-
+                      0.0                                                        tation has been stopped, is equal to 16(2)%. Both results
+                      2.5                                                        are in an excellent agreement. The combination of inde-
+                         0              10          20           30         40   pendent mass measurements of the two states, together
+                                                  Time (s)                       with the half-life measurements, allow us to unambigu-
+                                                                                 ously assign the 1+ state as the ground state of 112 Rh,
+                                                                                 and the high-spin (6+ ) state as the isomer.
+   FIG. 5: Decay curves of 112 Rh for the Penning-trap
+   purified samples of (a) 112 Rh+ directly produced in
+  fission and (b) 112 Rh2+ produced via in-trap decay of
+112
+     Ru+ . The green and blue dash-dotted lines indicate                                                       114
+the contribution of the ground state (T1/2 = 2.22(13) s)                                                  C.         Rh
+ and the isomer (T1/2 = 6.96(8) s) decays, respectively.
+       The lower panels show the residuals of the fit.                              The measured ground-state mass excess of 114 Rh (N =
+                                                                                 69), −75662.7(26) keV, is in agreement with the AME20
+                                                                                 [54] value based on Hager et al. (59 %) [25] and Kolhinen
+                                                                                 et al. (41%) [24]. The mass excess of the isomer 114 Rhm ,
+                                   2.   Half-life measurements
+                                                                                 −75551.8(41) keV, was measured for the first time. The
+                                                                                 excitation energy of 114 Rhm , Ex = 110.9(31) keV, was di-
+   In order to further confirm the order of the low- and                         rectly obtained from the measurement against the ground
+high-spin states, β-decay half-lives of the ground and iso-                      state and determined for the first time. Contrary to the
+meric states of 112 Rh have been determined using a sili-                        other Rh isotopes studied in this work, the fission yield
+con detector located after the JYFLTRAP Penning trap.                            was dominated by the ground state. The ground state
+The first measurement, performed with an isomerically-                           is presumably 1+ and the isomer (7− ) [23, 57], however,
+mixed beam of 112 Rh+ produced directly in fission (see                          the order of the low- and high-spin states has not yet
+Fig. 5(a)), was performed with a cycle of 2 s of wait-                           been confirmed experimentally. Such an inversion in the
+ing period, followed by 38.8 s of implantation and 80 s                          observed isomeric fission yield ratio could be an indica-
+of decay. The second measurement was performed with                              tion of an inversion between the low-and high-spin states.
+the pure beam of the low-spin 112 Rh2+ ground-state ions                         Another explanation could be if the half-life for the high-
+produced by in-trap decay of 112 Ru+ (see Fig. 5(b)). In                         spin state was much shorter than reported in literature,
+this case, the cycle consisted of 2 s of waiting time, 14.6 s                    where the states have identical half-lives [23].
+                                                                                                                       7
+
+                            116
+                       D.         Rh                         Sect. IV B, whereas two-neutron separation energies, as
+                                                             well as other mass differences are discussed in Sect. IV C.
+  The measured mass-excess value for the ground state        The quadrupole deformation, its evolution and their role
+of 116 Rh (N = 71), −70729(2) keV, agrees well with          in the region are further discussed in Sect. IV D and the
+the AME20 [54] value, −70740(70) keV, but is 35 times        case of 112 Rh in Sect. IV E.
+more precise. The AME20 value is based 63 % on
+the JYFLTRAP measurement by Hager et al. [25] and
+37 % on an average between the earlier JYFLTRAP mea-
+surement [24] and the storage-ring experiment using the
+Isochronous Mass Spectrometry (IMS) at GSI [58].                  A.   Mean-field modeling of nuclear masses
+  The mass of 116 Rhm , −70608.3(28) keV, has been de-
+termined for the first time in this work. Its excitation
+energy, Ex = 120.8(19) keV, was directly obtained from          The BSkG1 model is based on self-consistent HFB cal-
+the measurement against the ground state. The isomer         culations using a Skyrme EDF [22]. In such approaches
+has been assumed to have spin-parity (6− ) based on the      one searches for the nuclear configuration that minimizes
+β-decay feeding to a (6+ ) state in the daughter nucleus     the total energy in a large variational space, which gen-
+and no feeding to levels with J ≤ 4 [23, 59].                erally includes symmetry-broken Bogoliubov states that
+                                                             correspond to nuclei that are not spherically symmetric.
+                                                             In this way, the shape of the nucleus in its ground state
+                            118
+                       E.         Rh                         arises naturally as a prediction of the model. It is usually
+                                                             characterized in terms of the multipole moments Q`m of
+   The measured mass-excess value for the ground state       the nuclear density, which we define in Sec. IV D, and
+of 118 Rh (N = 73), −64994(5) keV, is 107(25) keV lower      whose relative importance generally quickly decreases
+than the AME20 value [54] based mainly on the previ-         with increasing ` [22]. Not all possible multipole mo-
+ous study at JYFLTRAP [25], where a mass-excess of           ments are explored by all nuclei, since many of them
+−64894(24) keV was determined for a mixture of the           take shapes that are symmetric in some way. This fact
+ground and isomeric states. In addition, 118 Rh has been     is often exploited by practical implementations that en-
+measured via IMS at GSI, −64830(270) keV [60].               force commonly found symmetries to reduce the compu-
+   The isomeric state 118 Rhm was resolved from the          tational cost. For example, the triaxial shapes we study
+ground state and measured for the first time (see Fig. 2).   here combine non-zero values for both quadrupole mo-
+Its mass excess is −64804.9(78) keV and the excita-          ments Q20 and Q22 but are only encountered in specific
+tion energy, directly determined from the measurement        regions of the nuclear chart [22]. By assuming axial sym-
+against the ground state, is Ex = 189(6) keV. There is       metry, i.e. by considering only shapes with one rotational
+no experimental information on the spin-parities of the      symmetry axis, a significant amount of computational ef-
+ground and isomeric states but they are assumed to be        fort can be saved at the cost of possibly missing some
+1+ and 6− based on systematics [23].                         physics.
+                                                                An EDF-based model is characterized by a sizeable
+                            120
+                                                             number of parameters, which need to be fitted to exper-
+                       F.         Rh                         imental data using one of many different possible strate-
+                                                             gies. The standard procedure constructs the objective
+  The mass of 120 Rh (N = 75) was measured experi-           function for this parameter adjustment from the masses
+mentally for the first time (see Fig. 1). The mass-excess    and charge radii of a few, usually spherically symmetric,
+value, −58614(58) keV, is very close to the extrapolated     even-even nuclei, nuclear matter properties, and some
+value in AME20, −58620(200)# keV [54]. Whereas the           spectroscopic information. With only a few exceptions,
+ground state has a half-life of around 130 ms [23, 61–63],   the parameterisations constructed this way are neverthe-
+the known isomeric state in 120 Rh is too short-lived        less applicable to the modelling of all nuclei, independent
+(T1/2 = 295(16) ns [64]) for a Penning-trap measure-         of their shape. Some of these parameterisations have
+ment. The spin-parities of the ground and isomeric           been widely used for local studies of nuclear structure in
+states of 120 Rh are unknown.                                small regions all over the nuclear chart; examples that
+                                                             studied the appearance of triaxial shapes in the mass re-
+                                                             gion of interest here are Refs. [5, 17–19]. There also exist
+                                                             more global mass-table calculations with such parame-
+                 IV.    DISCUSSION                           terisations, but in the majority of cases these are limited
+                                                             to even-even nuclei with axial shapes [65, 66], with some
+   We start by introducing mean-field modeling of nu-        of them also including non-axial shapes [67, 68]. Large-
+clear masses and the BSkG1 model in Sect. IV A. The          scale calculations of this kind including odd- and odd-odd
+experimental mass values obtained in this work are com-      nuclei are even more sparse, an exception being Ref. [69],
+pared to the predictions from the BSkG1 model in             however, these calculations are restricted to axial shapes
+                                                                                                                             8
+
+                                                          Mass excess (keV)
+                                   Nucleus N JYFLTRAP BSkG1 Diff. BSkG1ax Diff.ax
+                                   110
+                                       Rh 65 −82702.4 (23) −83408 −706 −81545 +1157
+                                   112
+                                       Rh 67 −79603.7(17) −80263 −660 −78386 +1218
+                                   114
+                                       Rh 69 −75662.7(26) −76401 −739 −74538 +1125
+                                   116
+                                       Rh 71 −70729 (2)    −71538 −809 −70168 +561
+                                   118
+                                       Rh 73 −64994(5)     −65776 −783 −65090 −96
+                                   120
+                                       Rh 75 −58613.8(58) −59412 −799 −59373 −763
+
+TABLE II: Mass excesses of the odd-odd Rh isotopes measured in this work (JYFLTRAP) and those obtained with
+   the BSkG1 model [22] and differences (Diff.) between both, all expressed in keV. To illustrate the impact of
+    non-axial shapes, results from calculations restricted to axial symmetry BSkG1ax and their difference from
+ experiment (Diff.ax ) are also given. We remind the reader that BSkG1 describes essentially all known masses in
+                                       AME20 with an rms error of 741 keV.
+
+
+only.1                                                             of the self-consistent Skyrme-HFB equations [73].
+   Despite their usefulness for the study of differential             The calculations we report on here were performed us-
+quantities in small regions of the nuclear chart, such             ing the same tool, in identical numerical conditions as
+’standard’ models usually do not describe absolute bind-           in Ref. [22]. We repeat here only the main features of
+ing energies well: their objective function includes but a         our treatment of nuclei with an odd neutron number, an
+handful of nuclei, resulting in root-mean-square (rms) de-         odd proton number or both: for each nucleus we per-
+viations with respect to the entirety of known masses that         formed multiple self-consistent blocking calculations us-
+can reach 10 MeV [22] and are generally not smaller than           ing the equal-filling approximation [74]. Among such a
+1 MeV. This former strategy has to be contrasted with              set of calculations, we selected the ground state as the
+that adopted by what we refer as global models: their ad-          one with lowest energy after convergence.
+justment includes, among other things, the binding ener-
+gies and charge radii of almost all nuclei for which data
+are available, be they even-even, odd or odd-odd. Includ-          B.   Comparison of mass values to the BSkG1 model
+ing this large amount of data in the fit typically results
+in rms deviation on all masses that lie between 600-800
+keV [39]. The lowest rms deviations, for microscopic and              The measured mass excesses, the BSkG1 values [22]
+microscopic-macroscopic models alike, are generally not            and the differences between both are shown for the Rh
+lower than 500 keV [21, 70].                                       isotopes in Table II. The model overbinds all isotopes
+   However, including more than a handful of nuclei re-            with a remarkably constant energy difference on the or-
+quires allowing for nuclear deformation during the pa-             der of 700 keV. This value is close to the overall rms
+rameter adjustment, which is computationally costly.               deviation BSkG1 achieves on all nuclear masses, indicat-
+Most global models, EDF-based or not, were adjusted                ing that the Rh isotopes are, on average, neither better
+for this reason with the assumption of axial symmetry.             nor worse described than other isotopic chains. The dif-
+The first global model to overcome this limitation is the          ference between theory and experiment is nevertheless
+2012 version of the semi-microscopic finite-range droplet          several orders of magnitude larger than the experimental
+model [21]. The authors of Ref. [20] achieved a first global       uncertainty, but this reflects the current state-of-the-art
+EDF fit that allowed for triaxial shapes, although some of         of global mass models such as BSkG1.
+the model ingredients for odd- and odd-odd nuclei were                To illustrate the additional energy gain due to triaxi-
+interpolated from adjacent even-even nuclei.                       ality, Table II also lists the mass excesses obtained when
+   Profiting from recent numerical and algorithmic de-             restricting the calculations to axial shapes (BSkG1ax ),
+velopments, BSkG1 is the first global model based on               as well as its difference (Diff.ax ) from experiment. The
+a Skyrme EDF that allowed for all nuclei to take non-              full calculation leads to binding energies that are larger
+axial shapes during the parameter adjustment. This                 than those obtained from an axial calculation, as ex-
+was achieved with the MOCCa code [71], a tool that                 pected from the variational principle. With the excep-
+represents the single-particle wave functions on a three-          tion of 120 Rh, the energy gain due to triaxiality is large,
+dimensional coordinate-space mesh. It offers both an               up to 1.9 MeV for 112 Rh, and depends on N . Subtract-
+easily-controlled numerical accuracy [72] and also ad-             ing this energy gain results in calculated mass excesses
+vanced algorithms to achieve a rapid and stable solution           that increase faster with neutron number than the mea-
+                                                                   sured ones, as is reflected also in the mass differences we
+                                                                   discuss below.
+                                                                      Calculations spanning the nuclear chart that account
+1 The update of the database also considers non-axial shapes for
+                                                                   for triaxiality are scarce, but all of them predict triaxial
+  even-even nuclei.                                                deformations in the vicinity of 106 Ru [20–22, 67, 68, 75].
+                                                                                                                                                   9
+
+The strength of the effect, as evaluated by the theoret-                                                 Mass number A
+ical energy gain due to triaxial deformation, is strongly                                108 110 112 114 116 118 120 122
+model-dependent. The microscopic-macroscopic model                                 16                          BSkG1                 JYFLTRAP
+of Ref. [75] 2 predicts the largest energy effect for 108 Ru                                                   BSkG1 (axial)         AME20
+at about 500 keV. They obtain triaxial deformations for                            15
+several isotopes in the Rh chain, but the energy gain
+is often smaller than 300 keV. These values are much                                                              10.8
+smaller than the ones found for BSkG1, which in this                               14
+mass region are often significantly larger than one MeV,                                                          10.3
+see Table II, and can even reach 2.3 MeV for 112 Tc. The                           13
+
+                                                                       S2n [MeV]
+larger BSkG1 values are in qualitative agreement with                                                              9.8
+the results of Ref. [20] obtained with the D1M Gogny-
+type EDF. This model predicts an energy gain of up to                              12                                    72    74        76
+1.6 MeV for 110 Pd, but the region of triaxial nuclei is
+limited to nuclei with N ≤ 70. The authors of Ref. [68]                            11
+do not report on calculations for odd-mass or odd-odd
+nuclei, but find a modest effect on the order of a few hun-
+dred keV [67] for 102,104,106,108 Ru; they find the smallest                       10
+amount of nuclei with ground state triaxial deformation
+among the models considered here.                                                   9 (a) Rh (Z = 45)
+
+          C.    Comparison of mass differences                                   1.0
+                  to the BSkG1 model
+                                                                                 0.8
+
+                                                                      2n [MeV]
+   The mass differences are not affected by the global off-                      0.6
+set of about 700 keV between the experimental and the                            0.4
+BSkG1 model values. The two-neutron separation en-
+ergy is a sensitive probe for structural changes, such as
+                                                                                 0.2
+shell closures or the onset of deformation as a function                         0.0 (b) Rh (Z = 45)
+of neutron number [76]. It is defined as
+                                                                                          63   65       67   69      71       73    75        77
+                                                                                                        Neutron number N
+        S2n (Z, N ) = BE(Z, N ) − BE(Z, N − 2) ,               (5)
+                                                                          FIG. 6: (a) Comparison of two-neutron-separation
+where BE is the nuclear binding energy of a nucleus.                     energies S2n of the Rh isotopes affected by our new
+In terms of mass values, it can be written as S2n =                      measurements (red circles), AME20 values (full and
+[m(Z, N − 2) + 2mn − m(Z, N )]c2 , where m denotes the                  open black square) and BSkG1 results, as tabulated in
+masses for the nuclides (Z, N ), (Z, N − 2) and the neu-                   Ref. [22] (blue diamonds) or restricted to axially
+tron, and c is the speed of light in vacuum.                             symmetric shapes (purple triangles), see text. Open
+   Figure 6(a) shows the experimental and calculated                     markers represent values at least partially based on
+two-neutron separation energies. As before, we com-                        extrapolated mass values from AME20 [54]. (b)
+pare complete BSkG1 calculations allowing for non-axial                           Two-neutron shell-gap energies δ2n .
+shapes and results from calculations restricted to axial
+shapes. The BSkG1 model reproduces the experimen-
+tal data remarkably well when triaxial deformation is al-
+                                                                       heaviest Rh isotopes the S2n values from the full and ax-
+lowed for, as could be expected from the near constant
+                                                                       ial calculations become very similar again as the energy
+offset between the calculated and experimental mass-
+                                                                       gain due to triaxiality is small. We note that older global
+excess values (seen Table II). The S2n values from axial
+                                                                       Skyrme EDF-based models that do not allow for triaxial
+calculations deviate significantly from the experimental
+                                                                       deformation, such as those of Ref. [39], do not match the
+ones. Their slope does not follow that of the experimen-
+                                                                       smooth trend of the experimental S2n as well as BSkG1.
+tal data, which is a consequence of the gradual evolution
+                                                                       They typically predict one or more sudden transitions
+of the energy gain from triaxial shapes with N . For the
+                                                                       between prolate and oblate shapes between N = 70 and
+                                                                       N = 75 with associated non-smooth features of the cal-
+                                                                       culated two-neutron separation energies.
+2 We note that the latest model in this series includes the effect        In order to highlight the changes in the evolution of
+  of triaxiality, but Ref. [21] provides no information on triaxial    the two-neutron separation energies as a function of N ,
+  deformation or its associated energy gain.                           Fig. 6(b) shows a quantity often called the two-neutron
+                                                                                                                                              10
+
+
+                                     BSkG1       AME20            BSkG1                 JYFLTRAP                        BSkG1         AME20
+            1.6                                                   BSkG1 (shifted)       AME20
+
+            1.4
+
+(3) [MeV]
+            1.2
+n           1.0
+            0.8
+            0.6
+                   (a) Z = 44                             (b) Z = 45                               (c) Z = 46
+                   63 65 67 69 71 73 75 77                63 65 67 69 71 73 75 77                   63 65 67 69 71 73 75 77
+                           Neutron number                         Neutron number                             Neutron number
+                                                   (3)
+  FIG. 7: Three-point neutron gaps ∆n for (a) Ru (Z = 44), (b) Rh (Z = 45) and (c) Pd (Z = 46) isotopes. We
+compare values obtained from BSkG1 (blue triangles with solid line), AME20 (black squares) and from this work at
+ JYFLTRAP (red circles). As illustration, we also show the BSkG1 values with an additional shift of −250 keV for
+                            Rh isotopes (Z = 45) (blue diamonds with dotted line).
+
+
+shell gap:
+
+                  δ2n (Z, N ) = S2n (Z, N ) − S2n (Z, N + 2) ,    (6)                          (−1)N +1 
+                                                                               ∆(3)
+                                                                                n (Z, N ) =              BE(Z, N + 1)
+                                                                                                  2                                        (7)
+   which quantifies the changes in slope of the S2n and
+                                                                                                                          
+                                                                                               − 2BE(Z, N ) + BE(Z, N − 1) .
+filters out discontinuities. It is also often used to anal-
+yse the evolution of magicity in spherical nuclei [77], but                The gap is usually associated with the size of the neu-
+can also indicate a change of shape. The experimental                      tron pairing gap, but is also affected by discontinuities
+δ2n values stay rather constant until N = 71, implying a                   such as shell closures and shape transitions [79, 80]. We
+near-constant slope of the S2n caused by near-parabolic                                     (3)
+                                                                           compare the ∆n values for the Rh chain obtained from
+behaviour of the masses of odd and odd-odd Rh isotopes,                    our measurements to those derived from AME20 and to
+respectively. From N = 71 with added neutron numbers                       calculated values in Fig. 7(b). 3 We have drastically re-
+the δ2n values have a decreasing trend signalling a change                                                                 (3)
+                                                                           duced the uncertainties of the experimental ∆n values
+in the slope of the S2n values, or, equivalently, a disconti-
+                                                                           of neutron-rich Rh isotopes in this work. Interestingly,
+nuity in the N -dependence of the masses. At N = 73, the                               (3)
+slope decreases less with newly measured 120 Rh (N = 75)                   the new ∆n values do not agree with AME20 for many
+mass than compared to the AME20 based on an extrap-                        of the studied Rh isotopes. This is a consequence of the
+olated mass value of 120 Rh. The δ2n from the full BSkG1                   differences between the mass-excess values determined in
+model follow the experimental values up to N = 73, as                      this work and AME20 (see Table I and Fig. 4). For in-
+                                                                                                        (3)
+expected from the good reproduction of the experimental                    stance N = 65 and 67, the ∆n value increases by slightly
+S2n values. Beyond, the BSkG1 values fall to even lower                    more than 100 keV, whereas for N = 73 it decreases by
+values of δ2n , reflecting the nearly flat trend of the S2n                a similar amount.
+                                                                                                                                  (3)
+and signalling a structural change in the isotopic chain as-                  The amplitude of the odd-even staggering of the ∆n
+sociated with the disappearance of triaxial deformation,                   is well reproduced by the BSkG1 model, while the abso-
+                                                                                               (3)
+see Sect. IV D. The experimental data for N = 74 and                       lute size of the ∆n is not. It turns out that the model’s
+N = 75 indicate a less dramatic change, but their preci-                   systematic overestimation of the neutron pairing gaps in
+sion is degraded by the large uncertainty on the masses of
+121,122
+        Rh. Of these, 121 Rh is based on a storage-ring mea-
+surement [78], and only an extrapolated value for 122 Rh is
+given in AME20 [54]. To better constrain the trend with                    3 Note that the ∆(3)
+                                                                                            n     values in Fig. 7 exhibit an odd-even stag-
+neutron number, masses of more exotic rhodium nuclides                       gering, but this does not indicate a difference in neutron pairing
+have to be measured to high precision.                                       correlations between isotopes with odd and even neutron num-
+                                                                             ber. Compared to finite difference formulas of higher order, a
+   The masses of odd-even and odd-odd Rh isotopes fall
+                                                                             three-point formula does not perfectly eliminate mean-field, i.e.
+on two distinct curves that smoothly evolve with N in                        non-pairing, contributions to the evolution of the nuclear binding
+a similar way, but that are separated by an energy gap.                      energy with N [79, 80]. We stick to Eq. (7) however, as it allows
+The distance, or the gap, between the two curves can be                      us to extend the experimental curves Rh (Z = 45) on Fig. 7 to
+estimated by a three-point formula                                           N = 75.
+                                                                                                                              11
+
+the Rh chain that is visible in Fig. 7(b) is a deficiency              0.4
+particular to isotopic chains of elements with odd proton                                           Ru         Rh        Pd
+number Z. For isotopic chains with even Z, the ∆n
+                                                          (3)          0.3
+values are in general reasonably well described in this
+region of the nuclear chart; we illustrate this for the ad-
+                                                                   2   0.2
+jacent Ru (Z = 44) isotopes in the Fig. 7(a) but have also
+checked this for other isotopic chains. The experimental               0.1
+  (3)
+∆n values of the Rh isotopes are systematically smaller                        (a)
+than the values in the adjacent Pd and Ru isotopes with                0.0
+same N , while the calculated ones are of same size.                    40                          Ru         Rh        Pd
+   The differences in the size of calculated and experi-
+mental gaps appear systematically all across the chart                    30
+of nuclei, which points to missing physics in the BSkG1           (deg)   20
+model. The effect in question is usually interpreted as
+an interaction between the unpaired proton and neutron
+                                                                          10
+in odd-odd nuclei that produces additional binding en-
+ergy [21, 81]. Roughly speaking, the offset between ex-                        (b)
+               (3)
+                                                                          0     63   65   67   69        71   73    75   77
+perimental ∆n values of the Rh isotopes and those in                                      Neutron number N
+the adjacent Pd and Ru chains is about 250 keV. If we
+subtract this estimate from the BSkG1 masses of the odd-
+                         (3)                                       FIG. 8: (a) Deformation parameter β2 and (b) the
+odd Rh isotopes, the ∆n values shift down along the en-
+                                                                triaxiality angle γ for neutron-rich ruthenium (Z = 44),
+tire chain. As an illustration we show the BSkG1 values
+                                                                 rhodium (Z = 45) and palladium (Z = 46) isotopes as
+for the Rh isotopes shifted this way for the Rh isotopes
+                                                                            calculated from the BSkG1 model.
+on Fig. 7(b): the shifted BSkG1 three-point gaps agree
+quite well with the experimental values.
+   To further clarify the systematic difference between
+odd-Z and even-Z chains, we also show values for the            where R = 1.2A1/3 fm. The quadrupole moments Q20
+three-point gaps for Ru isotopes in Fig. 7(a) and for Pd        and Q22 are defined in terms of integrals of the nu-
+isotopes in Fig. 7(c). In any event, this discussion implies    clear density
+                                                                           R distribution and spherical harmonics Y2m
+                                       (3)                      as Q2m ≡ d3 r r2 ρ(r) <{Y2m (r)} , where ρ(r) is the nu-
+that for nuclides with odd Z, the ∆n values systemat-           clear matter density and <{Y2m (r)} is the real part of the
+ically contain a sizable contribution that has nothing to       relevant spherical harmonic, for m = 0 and 2 [22]. The
+do with neutron pairing correlations. The same applies of       quantity β2 characterizes the total size of the quadrupole
+                                                      (3)
+course also to three-point formula for protons, ∆p (Z),         deformation and is always positive such that its sign can-
+for nuclides with odd N . The pattern of the calculated         not be used to distinguish between prolate and oblate
+  (3)
+∆n (N ) becomes irregular for Rh and Pd beyond N = 73           shapes. The triaxiality angle γ can make the distinction:
+while for the Ru beyond N = 74. This can be attributed          values of 0◦ and 60◦ correspond to an axially symmetric
+to the same structural change that is at the origin of the      prolate or oblate shape, respectively. Values in between
+decrease of the δ2n in panel (b) of Fig. 6. We discuss the      these extremes indicate triaxial shapes that no longer
+change in the shape of the nuclides with N in the next          posses a rotational symmetry axis.
+section.                                                           Figure 8(a) shows the calculated β2 and Fig. 8(b) γ
+                                                                values for the neutron-rich odd-Z Rh isotopes, as well
+                                                                as for the neighbouring Ru (Z = 44) and Pd (Z = 46)
+      D.   Evolution of quadrupole deformation                  isotopic chains. From N = 63 up to N = 74, Rh nuclei
+                                                                exhibit a fairly large deformation (β2 ≃ 0.25 − 0.3) which
+  To better understand the experimental results and the         evolves smoothly. For these neutron numbers, BSkG1
+role of deformation and triaxiality for the structure of        predicts γ-values close to 30◦ , i.e. the nuclear shapes are
+neutron-rich Rh isotopes, in what follows we will analyze       close to being maximally triaxial. For the heaviest Rh
+the evolution of the ground-state shape as predicted by         isotopes, the model predicts a return to axial shapes:
+BSkG1 for this region. To this end, we will discuss the         beyond N = 74, the calculated values for γ drop signifi-
+quadrupole deformation of a nucleus of mass A in terms          cantly as does the total quadrupole deformation β. This
+of the dimensionless deformation β2 and the triaxiality         change in deformation coincides with the reduction of the
+angle γ as                                                      additional binding from triaxial shapes in Table II that is
+                                                                responsible for different changes in Figs. 6 and 7 around
+                       4π
+                           q                                    N = 75. More precisely, it leads to (i) the flattening of
+                β2 =          Q220 + 2Q222 ,             (8)    the S2n in panel (a) of Fig. 6, (ii) the drop in δ2n in panel
+                     3R2 A
+                            √                                  (b) of Fig. 6, and (iii) the irregularities in the odd-even
+                 γ = atan     2Q22 /Q20 .                (9)                         (3)
+                                                                staggering of the ∆n in Fig. 7.
+                                                                                                                          12
+
+   The trends in even-Z Ru and Pd chains follow the same                                       60°
+                                                                  5
+general lines: strong deformation that evolves smoothly
+for the lighter isotopes, and smaller deformation and
+values of γ for neutron-rich isotopes. The details dif-           4
+fer between chains: the transition between both regimes                                                  40°
+happens one neutron later (N = 75) in the Ru chain,
+while the calculated β-values in the Pd chain vary more           3                                             γ (deg)
+
+                                                                   E (MeV)
+smoothly than those in the other two chains.
+   Direct experimental information on triaxial deforma-
+tion in nuclear ground states is scarce, especially for odd-      2                                              20°
+mass and odd-odd nuclei. For even-even nuclei, informa-
+tion on quadrupole deformation can be extracted from
+experimental data in a model-independent way through              1
+the use of rotational invariants [82, 83]. The authors of
+Ref. [12], the only such study in this region of the nu-                                                             0°
+clear chart that we are aware of, report γ-values for the         0          0.0   0.1   0.2    0.3   0.4      0.5
+stable 106,108,110 Pd isotopes (Z = 46, N = 60, 62, 64)                                        β2
+as 20+2      +4        +1
+      −2 , 19−5 and 16−1 degrees, respectively. These val-
+ues are somewhat smaller than the calculated triaxiality       FIG. 9: Potential energy surface in the (β,γ)-plane for
+angles for these nuclei [22], but we consider this a satis-      false-vacuum calculations (see text) of 112 Rh. The
+factory level of description for a global model. Coulomb        shape-trajectory followed by the Nilsson diagram in
+excitation data for 104 Ru (Z = 44, N = 60) [13] and                     Fig. 10 is indicated by black arrows.
+110
+    Ru (N = 66) [14] also point towards triaxiality of
+these two nuclides.
+   Also, as already mentioned in the introduction, the in-     isotopes, the topography of the surface is representative
+terpretation of the available information about rotational     for 108−119 Rh. A peculiar aspect of the PES in this re-
+bands of neutron-rich Rh isotopes and nuclides in adja-        gion is that the triaxial minimum is at a slightly larger
+cent isotopic chains [15–17, 84–88] consistently requires      total deformation β2 than either of the prolate and oblate
+the assumption of triaxial shapes within the various ap-       saddle-points.
+proaches used to model them.                                      The appearance of triaxial deformation in this region
+                                                               can be understood qualitatively by inspecting the single-
+                                                               particle spectra as a function of deformation. Figure 10
+           E.   More detailed look at 112 Rh                   shows the eigenvalues of the single-particle Hamiltonian
+                                                               of neutrons (top row) and protons (bottom row) for 112 Rh
+   As illustrated in Table II and Fig. 6, the effect of tri-   (Z = 45, N = 67) along the path indicated by black ar-
+axiality on the BSkG1 mass values for the Rh isotopes is       rows in Fig. 9. The left column explores the variation of
+large, and the largest effect is seen for 112 Rh. The trend    the single-particle spectrum as a function of quadrupole
+in the isomeric-state excitation energies (see Fig. 3) has     deformation β at γ = 0◦ , i.e. for axially symmetric pro-
+a minimum around the midshell at N = 66, i.e. at 110 Rh        late shapes. The right-most column shows the same for
+(N = 65) and 112 Rh (N = 67). Thus, 112 Rh is a special        oblate shapes with γ = 60◦ , while the center column is
+case among the studied Rh isotopes. In the following, we       drawn for fixed quadrupole deformation β2 = 0.3 while
+will discuss its structure in detail.                          varying γ. For axially symmetric shapes it is possible to
+   To obtain a correct description of an odd-odd nucleus       assign the single-particle states the quantum number K
+in a mean-field calculations, one has to construct a quasi-    according to the projection of their angular momentum
+particle excitation for each nucleon species on top of a       on the symmetry axis. This quantum number is indi-
+reference state that describes an even-even nucleus [89].      cated by colors in the left and right columns of Fig. 10,
+Among a multitude of possible choices for such blocked         but cannot be used in the center column where configu-
+states, the combination leading to the lowest total energy     rations are not axially symmetric.
+varies with deformation in a discontinous way rendering           The origin of the drive towards triaxial shapes can be
+it impossible to draw consistent potential energy surfaces     found in the proton single-particle spectrum. Accord-
+(PES) for such nuclei. Instead, one can forego the con-        ing to Strutinsky’s theorem [92, 93], local minima (max-
+struction of quasiparticle excitations and perform a false-    ima) in deformation energy surfaces correspond to re-
+vacuum calculation, which fixes the average number of          gions where the bunching of single-particle levels around
+protons and neutrons to be odd but otherwise treats the        the Fermi energy is very low (high). At spherical shape,
+nucleus as even-even [90, 91]. We show the PES for such        the proton Fermi energy is in the middle of the highly
+a calculation for 112 Rh in Fig. 9. While we obtain for this   degenerate 1g9/2+ shell, leading to large level density.
+nucleus the largest difference between the triaxial min-       Through prolate deformation, the substates of the spher-
+imum and the axially symmetric saddle among all Rh             ical proton 1g9/2+ spread out strongly and produce a
+                                                                                                                              13
+
+                  82                                                                           82
+            −5                                                                                      1h11/2−        K (h̄)
+            −6 70
+
+n (MeV)
+                                                   68                                          70
+                                                                                                    2d3/2+              1/2
+            −7                                                                                      3s1/2+              3/2
+            −8 56                                                                                   1g7/2+              5/2
+                                                                                               56
+            −9                                                                                      2d5/2+              7/2
+                                                                                                                        9/2
+            −10   50                                                                           50
+                                                                                                                        11/2
+
+
+ p (MeV)
+            −11
+                                                   44                                               1g9/2+
+                                                                                                                    π
+            −12
+                  40                                                                           40                       +1
+            −13                                                                                                         −1
+                                                                                                   2p1/2−
+              0.0      0.1        0.2   0   10 20 30 40 50 60               0.2        0.1      0.0
+                             β2                  γ (deg)                          β2
+
+FIG. 10: (Color online) Nilsson diagram of the eigenvalues of the single-particle Hamiltonian for neutrons (top row)
+    and protons (bottom row) along the path in the β-γ plane indicated by arrows in Fig. 9 for 112 Rh (see text for
+ details). The Fermi energy is drawn as a dash-dotted line, while full (dashed) lines indicate single-particle levels of
+  positive (negative) parity. The three indicated regions correspond to axially symmetric prolate shape with γ = 0◦
+ (left column), fixed quadrupole deformation β2 = 0.3 with varying γ (center column) and axially oblate shape with
+ γ = 60◦ (right column). The vertical gray band in the center panels is centered at γ = 27◦ , the value obtained in a
+complete calculation of 112 Rh. The quantum numbers of the shells at sphericity are indicated on the right-hand-side.
+
+
+very sparse spectrum with large gaps among the positive-        at N = 77 remains sufficiently soft with respect to γ such
+parity states. The upsloping negative-parity states spoil       that the creation of a neutron quasiparticle excitation is
+these gaps though, particularly the K π = 1/2− level com-       sufficient to break the symmetry for 121 Ru and 123 Pd.
+ing from the spherical 2p1/2− shell. However, this state        As the level density of neutrons is much larger than that
+curves up strongly for increasing values of γ, such that        of protons, the polarising effect of a blocked neutron is
+triaxial deformation allows the nucleus to decrease the         larger than that of a blocked protons; the latter cannot
+level density near the Fermi energy significantly, opening      generate triaxial deformation in 121 Rh.
+up a gap at Z = 44. Similarly large gaps open up as                Without symmetry restoration techniques, the
+well for Z = 42 and Z = 46, explaining the preference           symmetry-broken mean-field calculations we report on
+for non-axial deformation in this region. If a given nu-        here cannot produce definite spin assignments for ground
+cleus takes a triaxial shape, however, depends also on the      or excited states. For even-N Rh isotopes however, we
+neutron spectrum at these deformations.                         can make tentative assignments due to the sparsity of
+   For the mid-shell nucleus 112 Rh, the overall density of     the single-particle proton spectrum. The picture that
+neutron levels around the Fermi energy is much larger           emerges is consistent with experimental spectroscopic
+than the one of protons. The former is also not visibly         information: a positive parity proton state, linked to the
+decreased when going from spherical to prolate or oblate        K π = 7/2+ state on the prolate side, is located close to
+shapes with β2 ≃ 0.3. Still, for N = 68 and some other          the Fermi energy in the center of Fig. 10. This matches
+adjacent neutron numbers, modest single-particle gaps           well the J π = 7/2+ ground-states of the 105,107,109 Rh
+open up for finite values of γ. When increasing the neu-        isotopes 4 . Without triaxial deformation, theory would
+tron number however, the neutron Fermi energy rises and         not reproduce the spin-parities: on the prolate side the
+encounters larger shell gaps at smaller prolate deforma-        K π = 1/2− state suggests a negative-parity ground
+tions. Sufficiently close to N = 82, this effect trumps the     state, whereas an oblate shape would result in a state
+preference of the protons for triaxial deformation.             with a lower spin. These considerations seem to be
+   The staggering of the triaxiality angle at N = 77 in         independent of the type of EDF that is employed:
+Fig. 8 can be understood in a similar way. The mean-
+field minimum for N ≥ 76 is axially symmetric for all
+three isotopic chains, as neutrons close to the shell closure   4 The ground states of the neutron-rich even-N Rh isotopes with
+
+strongly prefer axially symmetric shapes. Nevertheless,           111 ≤ A ≤ 125 have also been tentatively assigned J π =
+the potential energy surface of a false-vacuum calculation        7/2+ [23].
+                                                                                                                        14
+
+calculations with the Gogny D1S parameterization lead          in which either is blocked might also be mixed. This
+to a similar single-particle spectrum for the protons [19].    could lead to a situation where the spins of the odd nu-
+   For odd-N Rh isotopes however, extracting spin-parity       cleons are almost perpendicular (sn · sp ≈ 0), resulting in
+assignments for the ground and isomeric states is partic-      a very small Gallagher-Moszkowski splitting and hence a
+ularly difficult due to the large number of states near the    very low excitation energy of the isomers in 110 Rh and
+                                                               112
+Fermi energy that are all K-mixed. Based on the (of-               Rh. This interpretation also naturally explains why
+ten tentative) experimental information on spin-parities       such low-lying isomers are only observed only for a small
+in this mass region, we can however offer some observa-        number (two) of the Rh isotopes; as N increases (de-
+tions. For both 110 Rh and 112 Rh, the ground and iso-         creases), the neutron Fermi energy moves up (down) in
+meric states have been assigned (1)+ and (6)+ , i.e. states    Fig. 10, further away from the K π = 7/2+ neutron state
+of identical parity that differ by a large amount of angular   with highest (lowest) energy and removing the possibil-
+momentum. In the strong-coupling limit, these assign-          ity of this mixing. Although we cannot provide definite
+ments can be naturally explained by combining the angu-        predictions, it is natural to expect a larger, i.e. normal,
+lar momentum of a K π = 7/2+ proton and a K π = 5/2+           Gallagher-Moszkowski splitting for neutron numbers suf-
+neutron in two different ways: a parallel (anti-parallel)      ficiently far from N = 65, 67.
+coupling results in a high (low) spin. Such spin assign-          We emphasize this discussion is no substitute for more
+ment for the odd nucleons would make the ground and            advanced many-body calculations capable of construct-
+isomeric state a so-called Gallagher-Moszkowski pair [94].     ing spectra with the associated quantum numbers for
+The appearance of triaxial deformation stops us from re-       these nuclei. Performing such calculations with predic-
+lying on the K-quantum number, but we observe that the         tive power based on nuclear EDFs might however not
+central panel of the top row of Fig. 10 shows two neu-         be possible in the near future. On top of the technical
+tron single-particle states near the Fermi energy that link    challenges inherent in employing symmetry-restoration
+to K π = 7/2+ states on the prolate side. Although the         techniques for odd-odd nuclei, it has been argued that
+negative parity neutron state linked to the K π = 7/2−         virtually all existing EDF-based models are not suited to
+state on the prolate side could lead to a negative par-        describe the attraction between the odd nucleons in such
+ity ground state in a symmetry-restored calculation, the       nuclei [95].
+BSkG1 Nilsson scheme in Fig. 10 is thus not incompati-
+ble with this scenario for the ground and isomeric states
+in 110,112 Rh.                                                                  V.    CONCLUSIONS
+   Assuming that the isomeric states in 110,112 Rh are
+the Gallagher-Moszkowski partners of their respective             We have determined the ground- and isomeric-state
+ground states also offers a possible, albeit tentative, in-    masses of 110,112,114,116,118 Rh and determined the iso-
+terpretation for the extremely low excitation energy of        meric state excitation energies accurately for the first
+their isomers of 110,112 Rh. For other nuclei in this mass     time. Also the mass of 120 Rh was measured for the first
+region, the excitation energy of spin-isomers is often of      time. The new ground-state mass values revealed de-
+the order of 100 keV, see for example Fig. 3. This split-      viations up to around 100 keV from the adopted mass
+ting is generally interpreted as being the result of the       values of 110,112,118 Rh in AME20 [54]. We have unam-
+relative orientation of the intrinsic spins of the odd neu-    biguously determined the masses and half-lives of the
+tron (sn ) and odd proton (sp ): depending on the relative     ground and isomeric states in 112 Rh and confirm that the
+orientation of spin, the proton-neutron spin-spin interac-     low-spin 1+ state is the ground state. The new ground-
+tion is either attractive or repulsive, leading to a small     state half-life was found to be more than 10σ shorter
+difference in total binding energy. The state with low-        than the value reported in the ENSDF evaluation [56],
+est energy has spins that are parallel (sn · sp > 0) while     but to agree with the result reported in Ref. [27] which
+the excited partner has anti-parallel spins (sn · sp < 0).     had taken into account 112 Ru contamination. The ex-
+The situation of 110 Rh and 112 Rh is somewhat peculiar        perimental results have been compared to the results of
+due to the presence of two positive parity neutron levels      the global BSkG1 mass model [22] that was adjusted al-
+with similar angular momenta near the Fermi energy that        lowing nuclei to take triaxial shapes. The trends of mass
+are candidates for the observed states. These two single-      excesses and two-neutron separation energies of the Rh
+particle states differ, at least for axial prolate shapes,     isotopes are very well reproduced with the full BSkG1
+in their relative orientation between their orbital (`n )      model, whereas limiting the variational space to axial
+and spin angular momentum (sn ), although they have            shapes leads to substantial deviations from the experi-
+roughly similar total angular momentum (jn = `n + sn ).        mental values. This result underlines the important role
+The neutron level originating from the spherical 1g7/2+        of triaxiality in the region of studied Rh isotopes. The
+has both mostly anti-parallel (`n · sn ≤ 0), while the         predictions of BSkG1 for the potential energy surface as
+one connected to the 2d5/2+ shell has both mostly par-         well as the deformation-dependence of the single-particle
+allel (`n · sn ≥ 0). For triaxial shapes these two single-     energies have been studied in detail for 112 Rh, the nucleus
+particle states mix, and in the many-body wave functions       for which the effect of triaxiality is largest in the BSkG1
+of the two partner states the quasiparticle configurations     model. The results indicate that the proton shell effects
+                                                                                                                                15
+
+drive the Rh nuclides to triaxial shapes, and that neutron          frastructure funded by the Walloon Region under the
+shell effects moderate for which isotopes this happens. A           grant agreement No 1117545. W.R. acknowledges fi-
+drastic change in the deformation is predicted to take              nancial support from the FNRS (Belgium). Work by
+place at N = 75 (120 Rh), which is imprinted on several             M.B. has been supported by the Agence Nationale de la
+mass differences. In the future, mass measurements of               Recherche, France, Grant No. 19-CE31-0015-01 (NEW-
+the more exotic Rh isotopes are needed to explore if this           FUN). Funding from the European Union’s Horizon 2020
+effect can be seen as a change in the slope of the two-             research and innovation programme under grant agree-
+neutron separation energies beyond N = 75.                          ment No 771036 (ERC CoG MAIDEN) is gratefully ac-
+                                                                    knowledged. M.H. acknowledges financial support from
+                                                                    the Ellen & Artturi Nyyssönen foundation. We are grate-
+                ACKNOWLEDGMENTS                                     ful for the mobility support from Projet International de
+                                                                    Coopération Scientifique Manipulation of Ions in Traps
+   The authors would like to thank L. Bonneau for the               and Ion sourCes for Atomic and Nuclear Spectroscopy
+fruitful discussions. The present research benefited from           (MITICANS) of CNRS. T.E. and A.R. acknowledge sup-
+computational resources made available on the Tier-1 su-            port from the Academy of Finland project No. 295207,
+percomputer of the Fédération Wallonie-Bruxelles, in-             306980 and 327629.
+
+
+
+
+ [1] K. Heyde and J. L. Wood, Rev. Mod. Phys. 83, 1467                   1103/PhysRevLett.89.082501.
+     (2011), URL https://doi.org/10.1103/RevModPhys.                [10] B. Cheal, K. Baczynska, J. Billowes, P. Campbell,
+     83.1467.                                                            F. C. Charlwood, T. Eronen, D. H. Forest, A. Joki-
+ [2] Rahaman, S., Hager, U., Elomaa, V. -V., Eronen, T.,                 nen, T. Kessler, I. D. Moore, et al., Phys. Rev. Lett.
+     Hakala, J., Jokinen, A., Kankainen, A., Karvonen, P.,               102, 222501 (2009), URL https://link.aps.org/doi/
+     Moore, I. D., Penttilä, H., et al., Eur. Phys. J. A                10.1103/PhysRevLett.102.222501.
+     32, 87 (2007), URL https://doi.org/10.1140/epja/               [11] F. Charlwood, K. Baczynska, J. Billowes, P. Campbell,
+     i2006-10297-y.                                                      B. Cheal, T. Eronen, D. Forest, A. Jokinen, T. Kessler,
+ [3] U. Hager, T. Eronen, J. Hakala, A. Jokinen, V. Kolhi-               I. Moore, et al., Phys. Lett. B 674, 23 (2009), ISSN 0370-
+     nen, S. Kopecky, I. Moore, A. Nieminen, M. Oinonen,                 2693, URL https://www.sciencedirect.com/science/
+     S. Rinta-Antila, et al., Phys. Rev. Lett. 96, 042504                article/pii/S0370269309002470.
+     (2006), URL https://doi.org/10.1103/PhysRevLett.               [12] L. E. Svensson, C. Fahlander, L. Hasselgren, A. B,
+     96.042504.                                                          L. Westerberg, D. Cline, T. Czosnyka, C. Y. Wu, R. M.
+ [4] U. Hager, A. Jokinen, V.-V. Elomaa, T. Eronen,                      Diamond, and H. Kluge, Nucl. Phys. A 584, 547 (1995).
+     J. Hakala, A. Kankainen, S. Rahaman, J. Ris-                   [13] J. Srebrny, T. Czosnyka, C. Droste, S. Rohoziński,
+     sanen, I. Moore, S. Rinta-Antila, et al., Nucl.                     L. Próchniak, K. Zajac, K. Pomorski, D. Cline, C. Y.
+     Phys. A 793, 20 (2007), ISSN 0375-9474, URL                         Wu, A. Bäcklin, et al., Nuclear Physics A 766, 25 (2006),
+     https://www.sciencedirect.com/science/article/                      ISSN 0375-9474, URL https://www.sciencedirect.
+     pii/S0375947407006070.                                              com/science/article/pii/S0375947405012029.
+ [5] J. Hakala, R. Rodriguez-Guzman, V. V. Elomaa, T. Ero-          [14] D. Doherty, J. Allmond, R. Janssens, W. Korten, S. Zhu,
+     nen, A. Jokinen, V. S. Kolhinen, I. D. Moore, H. Pent-              M. Zielińska, D. Radford, A. Ayangeakaa, B. Bucher,
+     tilä, M. Reponen, J. Rissanen, et al., Eur. Phys. J. A             J. Batchelder, et al., Phys. Lett. B 766, 334 (2017),
+     47, 129 (2011), URL https://doi.org/10.1140/epja/                   ISSN 03702693, URL https://linkinghub.elsevier.
+     i2011-11129-9.                                                      com/retrieve/pii/S0370269317300497.
+ [6] C. Thibault, F. Touchard, S. Büttgenbach, R. Klapisch,        [15] S. H. Liu, J. H. Hamilton, A. V. Ramayya, Y. S.
+     M. de Saint Simon, H. T. Duong, P. Jacquinot, P. Jun-               Chen, Z. C. Gao, S. J. Zhu, L. Gu, E. Y. Yeoh,
+     car, S. Liberman, P. Pillet, et al., Phys. Rev. C 23, 2720          N. T. Brewer, J. K. Hwang, et al., Phys. Rev. C
+     (1981), URL https://doi.org/10.1103/PhysRevC.23.                    83, 064310 (2011), URL https://link.aps.org/doi/
+     2720.                                                               10.1103/PhysRevC.83.064310.
+ [7] P. Lievens, E. Arnold, W. Borchers, U. Georg, M. Keim,         [16] A. Navin, M. Rejmund, S. Bhattacharyya, R. Palit,
+     A. Klein, R. Neugart, L. Vermeeren, and R. E. Silverans,            G. Bhat, J. A. Sheikh, A. Lemasson, M. Caamaño,
+     Europhysics Letters (EPL) 33, 11 (1996), URL https:                 E. Clément, O. Delaune, et al., Phys. Lett. B 767, 480
+     //doi.org/10.1209/epl/i1996-00296-0.                                (2017), URL https://doi.org/10.1016/j.physletb.
+ [8] B. Cheal, M. Gardner, M. Avgoulea, J. Billowes, M. Bis-             2016.11.020.
+     sell, P. Campbell, T. Eronen, K. Flanagan, D. Forest,          [17] C. L. Zhang, G. H. Bhat, W. Nazarewicz, J. A. Sheikh,
+     J. Huikari, et al., Physics Letters B 645, 133 (2007),              and Y. Shi, Phys. Rev. C 92, 034307 (2015), ISSN 0556-
+     ISSN 0370-2693, URL https://www.sciencedirect.                      2813.
+     com/science/article/pii/S037026930601608X.                     [18] H. Abusara, S. Ahmad, and S. Othman, Physi-
+ [9] P. Campbell, H. L. Thayer, J. Billowes, P. Dendooven,               cal Review C 95, 054302 (2017), ISSN 2469-9985,
+     K. T. Flanagan, D. H. Forest, J. A. R. Griffith, J. Huikari,        2469-9993, URL http://link.aps.org/doi/10.1103/
+     A. Jokinen, R. Moore, et al., Phys. Rev. Lett. 89,                  PhysRevC.95.054302.
+     082501 (2002), URL https://link.aps.org/doi/10.
+                                                                                                                                   16
+
+[19] B. Bucher, H. MacH, A. Aprahamian, L. M. Robledo,                  https://www.sciencedirect.com/science/article/
+     G. S. Simpson, J. Rissanen, D. G. Ghiţǎ, B. Olaizola,            pii/S0090375212000415.
+     W. Kurcewicz, J. Äystö, et al., Phys. Rev. C 98, 064320     [36] S. Eliseev, K. Blaum, M. Block, A. Dörr, C. Droese,
+     (2018), ISSN 24699993.                                             T. Eronen, M. Goncharov, M. Höcker, J. Ketter, E. Mi-
+[20] S. Goriely, S. Hilaire, M. Girod, and S. Péru, Phys. Rev.         naya Ramirez, et al., Appl. Phys. B 114, 107 (2014),
+     Lett. 102, 242501 (2009), ISSN 0031-9007.                          URL https://doi.org/10.1007/s00340-013-5621-0.
+[21] P. Möller, A. Sierk, T. Ichikawa, and H. Sagawa, At. Data    [37] D. A. Nesterenko, T. Eronen, A. Kankainen, L. Canete,
+     Nucl. Data Tables 109-110 (2016), ISSN 0092640X.                   A. Jokinen, I. D. Moore, H. Penttilä, S. Rinta-
+[22] G. Scamps, S. Goriely, E. Olsen, M. Bender, and                    Antila, A. de Roubin, and M. Vilen, Eur. Phys. J. A.
+     W. Ryssens, Eur. Phys. J. A 57, 333 (2021), URL                    54, 154 (2018), URL https://doi.org/10.1140/epja/
+     https://doi.org/10.1140/epja/s10050-021-00642-1.                   i2018-12589-y.
+[23] F. Kondev, M. Wang, W. Huang, S. Naimi, and G. Audi,          [38] D. Nesterenko, T. Eronen, Z. Ge, A. Kankainen, and
+     Chin. Phys. C 45, 030001 (2021), URL https://doi.                  M. Vilén, Eur. Phys. Jour. A 57, 302 (2021), URL https:
+     org/10.1088/1674-1137/abddae.                                      //doi.org/10.1140/epja/s10050-021-00608-3.
+[24] V.     Kolhinen,       Ph.D.    thesis,    University    of   [39] S. Goriely, N. Chamel, and J. M. Pearson, Phys. Rev. C
+     Jyväskylä (2003), URL http://urn.fi/URN:ISBN:                    93, 034337 (2016), ISSN 2469-9985.
+     978-951-39-3141-4.                                            [40] W. J. Huang, G. Audi, M. Wang, F. G. Kondev, S. Naimi,
+[25] U. Hager, V.-V. Elomaa, T. Eronen, J. Hakala, A. Joki-             and X. Xu, Chinese Phys. C 41 (2017), ISSN 16741137.
+     nen, A. Kankainen, S. Rahaman, S. Rinta-Antila,               [41] I. Angeli and K. P. Marinova, At. Data Nucl. Data Tables
+     A. Saastamoinen, T. Sonoda, et al., Phys. Rev. C                   99, 69 (2013), ISSN 0092640X.
+     75, 064302 (2007), URL https://link.aps.org/doi/              [42] W. Huang, M. Wang, F. Kondev, G. Audi, and S. Naimi,
+     10.1103/PhysRevC.75.064302.                                        Chinese Phys. C 45, 030002 (2021), ISSN 1674-1137,
+[26] T. Eronen, V. Kolhinen, V.-V. Elomaa, D. Gorelov,                  URL https://iopscience.iop.org/article/10.1088/
+     U. Hager, J. Hakala, A. Jokinen, A. Kankainen, P. Kar-             1674-1137/abddb0.
+     vonen, S. Kopecky, et al., Eur. Phys. J. A 48, 46 (2012),     [43] I. D. Moore, T. Eronen, D. Gorelov, J. Hakala, A. Joki-
+     URL https://doi.org/10.1140/epja/i2012-12046-1.                    nen, A. Kankainen, V. Kolhinen, J. Koponen, H. Pent-
+[27] A. Jokinen, J. Äystö, P. Dendooven, K. Eskola, Z. Janas,         tilä, I. Pohjalainen, et al., Nuc. Inst. and Meth. in Physics
+     P. P. Jauho, M. E. Leino, J. M. Parmonen, H. Penttilä,            Research Section B: Beam Interactions with Materials
+     K. Rykaczewski, et al., Z. Phys. A 340, 21 (1991), URL             and Atoms 317, 208 (2013), URL https://doi.org/10.
+     https://doi.org/10.1007/BF01284476.                                1016/j.nimb.2013.06.036.
+[28] A. Jokinen, J. Äystö, P. Jauho, M. Leino, J. Par-           [44] P. Karvonen, I. D. Moore, T. Sonoda, T. Kessler,
+     monen, H. Penttilä, K. Eskola, and Z. Janas,                      H. Penttilä, K. Peräjärvi, P. Ronkanen, and J. Äystö,
+     Nuclear Physics A 549, 420 (1992), ISSN 0375-                      Nucl. Instrum. Meth. Phys. Res. B 266, 4794 (2008),
+     9474, URL https://www.sciencedirect.com/science/                   URL https://doi.org/10.1016/j.nimb.2008.07.022.
+     article/pii/0375947492900882.                                 [45] A. Nieminen, J. Huikari, A. Jokinen, J. Äystö, P. Camp-
+[29] J. Äystö, C. Davids, J. Hattula, J. Honkanen, K. Honka-          bell, and E. C. A. Cochrane, Nucl. Instrum. Meth. Phys.
+     nen, P. Jauho, R. Julin, S. Juutinen, J. Kumpulainen,              Res. A 469, 244 (2001), URL https://doi.org/10.
+     T. Lönnroth, et al., Nucl. Phys. A 480, 104 (1988), URL           1016/S0168-9002(00)00750-6.
+     https://doi.org/10.1016/0375-9474(88)90387-9.                 [46] G. Savard, S. Becker, G. Bollen, H.-J. Kluge, R. B.
+[30] G. Lhersonneau, J. C. Wang, S. Hankonen, P. Den-                   Moore, T. Otto, L. Schweikhard, H. Stolzenberg, and
+     dooven, P. Jones, R. Julin, and J. Äystö, Phys. Rev.             U. Wiess, Phys. Lett. A 158, 247 (1991), URL https:
+     C 60, 014315 (1999), URL https://link.aps.org/doi/                 //doi.org/10.1016/0375-9601(91)91008-2.
+     10.1103/PhysRevC.60.014315.                                   [47] M. Vilén, L. Canete, B. Cheal, A. Giatzoglou, R. de
+[31] G. Lhersonneau, Y. Wang, R. Capote, J. Suhonen,                    Groote, A. de Roubin, T. Eronen, S. Geldhof, A. Jokinen,
+     P. Dendooven, J. Huikari, K. Peräjärvi, and J. C. Wang,          A. Kankainen, et al., Nuclear Instruments and Meth-
+     Phys. Rev. C 67, 024303 (2003), URL https://link.                  ods in Physics Research Section B: Beam Interactions
+     aps.org/doi/10.1103/PhysRevC.67.024303.                            with Materials and Atoms 463, 382 (2020), ISSN 0168-
+[32] Y. Wang, P. Dendooven, J. Huikari, A. Jokinen, V. S.               583X, URL https://www.sciencedirect.com/science/
+     Kolhinen, G. Lhersonneau, A. Nieminen, S. Nummela,                 article/pii/S0168583X19302344.
+     H. Penttilä, K. Peräjärvi, et al., Phys. Rev. C 63,        [48] G. Gräff, H. Kalinowsky, and J. Traut, Z Physik A 297,
+     024309 (2001), URL https://link.aps.org/doi/10.                    35 (1980), URL https://doi.org/10.1007/BF01414243.
+     1103/PhysRevC.63.024309.                                      [49] M. König, G. Bollen, H.-J. Kluge, T. Otto, and J. Sz-
+[33] A. Jokinen, J. Wang, J. Äystö, P. Dendooven, S. Num-             erypo, Int. J. Mass Spectrom. Ion Process 142, 95
+     mela, J. Huikari, V. Kolhinen, A. Nieminen, K. Peräjärvi,        (1995), URL https://doi.org/10.1016/0168-1176(95)
+     and S. Rinta-Antila, Eur. Phys. J. A 9, 9 (2000), URL              04146-C.
+     https://doi.org/10.1007/s100500070049.                        [50] M. Kretzschmar, Int. J. Mass Spectrom. 264, 122 (2007),
+[34] J. C. W. Wang You-Bao, P. Dendooven, J. Huikari, A.                URL https://doi.org/10.1016/j.ijms.2007.04.002.
+     Jokinen, V. S. Kolhinen, G. Lhersonneau, A. Nieminen,         [51] S. George, K. Blaum, F. Herfurth, A. Herlert, M. Kret-
+     S. Nummela, H. Penttilä, K. Peräjärvi, S. Rinta-Antila,         zschmar, S. Nagy, S. Schwarz, L. Schweikhard, and
+     J. Szerypo and J. Äystö, Chinese Phys. Lett. 23, 808             C. Yazidjian, Int. J. Mass Spectrom. 264, 110 (2007),
+     (2006).                                                            URL https://doi.org/10.1016/j.ijms.2007.04.003.
+[35] G. Gürdal and F. Kondev,                  Nuclear Data       [52] T. Eronen, V.-V. Elomaa, U. Hager, J. Hakala, A. Joki-
+     Sheets 113, 1315 (2012), ISSN 0090-3752, URL                       nen, A. Kankainen, S. Rahaman, J. Rissanen, C. Weber,
+                                                                                                                             17
+
+     and J. Äystö, Nucl. Inst. Meth. Phys. Sec. B 266, 4527   [72] W. Ryssens, P.-H. Heenen, and M. Bender, Phys. Rev.
+     (2008), URL https://doi.org/10.1016/j.nimb.2008.                C 92, 064318 (2015), ISSN 0556-2813, 1509.00252, URL
+     05.076.                                                         http://link.aps.org/doi/10.1103/PhysRevC.92.
+[53] A. Kellerbauer, K. Blaum, G. Bollen, F. Herfurth, H.-J.         064318https://link.aps.org/doi/10.1103/PhysRevC.
+     Kluge, M. Kuckein, E. Sauvan, C. Scheidenberger, and            92.064318.
+     L. Schweikhard, Eur. Phys. J. D 22, 53 (2003), URL         [73] W. Ryssens, M. Bender, and P. H. Heenen, Eur.
+     https://doi.org/10.1140/epjd/e2002-00222-0.                     Phys. J. A 55, 93 (2019), ISSN 1434-6001, 1812.08262,
+[54] M. Wang, W. Huang, F. Kondev, G. Audi, and S. Naimi,            URL http://arxiv.org/abs/1812.08262http://link.
+     Chinese Physics C 45, 030003 (2021), URL https://               springer.com/10.1140/epja/i2019-12766-6.
+     doi.org/10.1088/1674-1137/abddaf.                          [74] S. Perez-Martin and L. M. Robledo, Phys. Rev. C 78,
+[55] K.-L. Kratz and B. Pfeiffer, private communication,             014304 (2008), ISSN 0556-2813, URL https://link.
+     2000.                                                           aps.org/doi/10.1103/PhysRevC.78.014304.
+[56] S. Lalkovski and F. Kondev,              Nuclear Data      [75] P. Möller, R. Bengtsson, B. Gillis Carlsson, P. Olivius,
+     Sheets 124, 157 (2015), ISSN 0090-3752, URL                     and T. Ichikawa, Phys. Rev. Lett. 97, 162502
+     https://www.sciencedirect.com/science/article/                  (2006), URL https://doi.org/10.1103/PhysRevLett.
+     pii/S0090375214007467.                                          97.162502.
+[57] J. Blachot, Nuclear Data Sheets 113, 515 (2012),           [76] D. Lunney, J. M. Pearson, and C. Thibault, Rev. Mod.
+     ISSN 0090-3752, URL https://www.sciencedirect.                  Phys. 75, 1021 (2003), URL https://link.aps.org/
+     com/science/article/pii/S0090375212000129.                      doi/10.1103/RevModPhys.75.1021.
+[58] Knöbel, phD thesis, GSI, 2008.                            [77] M. Bender, G. F. Bertsch, and P.-H. Heenen, Phys. Rev.
+[59] J. Blachot, Nuclear Data Sheets 111, 717 (2010),                C 78, 054312 (2008), URL https://link.aps.org/doi/
+     ISSN 0090-3752, URL https://www.sciencedirect.                  10.1103/PhysRevC.78.054312.
+     com/science/article/pii/S0090375210000281.                 [78] Knöbel, R., Diwisch, M., Geissel, H., Litvinov, Yu. A.,
+[60] M. Matos, Ph.D. thesis, Justus-Liebig-Universität              Patyk, Z., Plaß, W. R., Scheidenberger, C., Sun, B., We-
+     Giessen (2004).                                                 ick, H., Bosch, F., et al., Eur. Phys. J. A 52, 138 (2016),
+[61] F. Montes, A. Estrade, P. T. Hosmer, S. N. Liddick,             URL https://doi.org/10.1140/epja/i2016-16138-6.
+     P. F. Mantica, A. C. Morton, W. F. Mueller, M. Ouel-       [79] M. Bender, K. Rutz, P.-G. Reinhard, and . M. J. A., Eur.
+     lette, E. Pellegrini, P. Santi, et al., Phys. Rev. C            Phys. J A 8, 59–75 (2000), URL https://doi.org/10.
+     73, 035801 (2006), URL https://link.aps.org/doi/                1007/s10050-000-4504-z.
+     10.1103/PhysRevC.73.035801.                                [80] T. Duguet, P. Bonche, P.-H. Heenen, and J. Meyer, Phys.
+[62] G. Lorusso, S. Nishimura, Z. Y. Xu, A. Jungclaus,               Rev. C 65, 014311 (2001), URL https://link.aps.org/
+     Y. Shimizu, G. S. Simpson, P.-A. Söderström, H. Watan-        doi/10.1103/PhysRevC.65.014311.
+     abe, F. Browne, P. Doornenbal, et al., Phys. Rev. Lett.    [81] Z. Wu, S. A. Changizi, and C. Qi, Phys. Rev. C
+     114, 192501 (2015), URL https://link.aps.org/doi/               93, 034334 (2016), URL https://link.aps.org/doi/
+     10.1103/PhysRevLett.114.192501.                                 10.1103/PhysRevC.93.034334.
+[63] O. Hall, T. Davinson, A. Estrade, J. Liu, G. Lorusso,      [82] K. Kumar, Phys. Rev. Lett. 28, 249 (1972), ISSN 0031-
+     F. Montes, S. Nishimura, V. Phong, P. Woods, J. Agra-           9007.
+     munt, et al., Phys. Lett. B 816, 136266 (2021),            [83] D. Cline, Annu. Rev. Nucl. Part. Sci. 36, 683 (1986),
+     ISSN 0370-2693, URL https://www.sciencedirect.                  ISSN 00664243, URL http://nucl.annualreviews.
+     com/science/article/pii/S0370269321002069.                      org/cgi/doi/10.1146/annurev.nucl.36.1.683.
+[64] D. Kameda, T. Kubo, T. Ohnishi, K. Kusaka,                 [84] S. H. Liu, J. H. Hamilton, A. V. Ramayya, S. J. Zhu,
+     A. Yoshida, K. Yoshida, M. Ohtake, N. Fukuda,                   Y. Shi, F. R. Xu, J. C. Batchelder, N. T. Brewer,
+     H. Takeda, K. Tanaka, et al., Phys. Rev. C 86,                  J. K. Hwang, Y. X. Luo, et al., Phys. Rev. C 87,
+     054319 (2012), URL https://link.aps.org/doi/10.                 057302 (2013), URL https://link.aps.org/doi/10.
+     1103/PhysRevC.86.054319.                                        1103/PhysRevC.87.057302.
+[65] J. Erler, N. Birge, M. Kortelainen, W. Nazarewicz,         [85] N. Fotiades, J. A. Cizewski, R. Krücken, D. P. McN-
+     E. Olsen, A. M. Perhac, and M. Stoitsov, Nature 486,            abb, J. A. Becker, L. A. Bernstein, W. Younes, R. M.
+     509 (2012).                                                     Clark, P. Fallon, I. Y. Lee, et al., Phys. Rev. C 67,
+[66] S. E. Agbemava, A. V. Afanasjev, D. Ray, and P. Ring,           064304 (2003), URL https://link.aps.org/doi/10.
+     Phys. Rev. C 89, 054320 (2014), URL https://link.               1103/PhysRevC.67.064304.
+     aps.org/doi/10.1103/PhysRevC.89.054320.                    [86] P.-A. Söderström,       G. Lorusso,      H. Watanabe,
+[67] K. Q. Lu, Z. X. Li, Z. P. Li, J. M. Yao, and J. Meng,           S. Nishimura, P. Doornenbal, G. Thiamova, F. Browne,
+     Phys. Rev. C 91, 027304 (2015), URL https://link.               G. Gey, H. S. Jung, T. Sumikama, et al., Phys. Rev.
+     aps.org/doi/10.1103/PhysRevC.91.027304.                         C 88, 024301 (2013), ISSN 0556-2813, URL https:
+[68] Y. L. Yang, Y. K. Wang, P. W. Zhao, and Z. P. Li, Phys.         //link.aps.org/doi/10.1103/PhysRevC.88.024301.
+     Rev. C 104, 054312 (2021), URL https://link.aps.           [87] Y. X. Luo, S. C. Wu, J. Gilat, J. O. Rasmussen,
+     org/doi/10.1103/PhysRevC.104.054312.                            J. H. Hamilton, A. V. Ramayya, J. K. Hwang, C. J.
+[69] S. Hilaire and M. Girod, Eur. Phys. J. A 33, 237–241            Beyer, S. J. Zhu, J. Kormicki, et al., Phys. Rev. C
+     (2007).                                                         69, 024315 (2004), URL https://link.aps.org/doi/
+[70] S. Goriely, N. Chamel, and J. M. Pearson, Phys. Rev. C          10.1103/PhysRevC.69.024315.
+     88, 061302 (2013), ISSN 0556-2813.                         [88] T. W. Hagen, A. Görgen, W. Korten, L. Grente, M. D.
+[71] W. Ryssens, Ph.D. thesis, Université Libre de Bruxelles        Salsac, F. Farget, T. Braunroth, B. Bruyneel, I. Ce-
+     (2016).                                                         likovic, E. Clément, et al., Eur. Phys. J. A 54 (2018),
+                                                                     ISSN 1434601X.
+                                                                                                                      18
+
+[89] P.         Ring          and      P.          Schuck,        com/science/article/pii/0375947467905106.
+     The Nuclear Many-Body problem        (Springer-Verlag   [93] M. Brack, J. Damgaard, A. S. Jensen, H. C. Pauli, V. M.
+     Berlin Heidelberg, 1980).                                    Strutinsky, and C. Y. Wong, Reviews of Modern Physics
+[90] T. Duguet, P. Bonche, P.-H. Heenen, and J. Meyer,            44, 320 (1972), ISSN 0034-6861.
+     Physical Review C 65, 014310 (2001), ISSN 0556-2813,    [94] C. Gallagher and S. A. Moszkowski, Phys. Rev. 111,
+     1089-490X, URL https://link.aps.org/doi/10.1103/             1282 (1958), URL https://doi.org/10.1103/PhysRev.
+     PhysRevC.65.014310.                                          111.1282.
+[91] T. Duguet, P. Bonche, P.-H. Heenen, and J. Meyer,       [95] L. M. Robledo, R. N. Bernard, and G. F. Bertsch, Phys-
+     Physical Review C 65, 014311 (2001), ISSN 0556-2813,         ical Review C 89, 021303 (2014), ISSN 0556-2813, 1089-
+     1089-490X, URL https://link.aps.org/doi/10.1103/             490X.
+     PhysRevC.65.014311.
+[92] V. M. Strutinsky, Nucl. Phys. A 95, 420 (1967),
+     ISSN 0375-9474, URL https://www.sciencedirect.
+

@@ -1,0 +1,520 @@
+                                                                      Nuclear charge radii of germanium isotopes around N = 40
+
+                                          S. J. Wanga , A. Kanellakopoulosb,1 , X.F. Yanga,b,∗, S. W. Baia , J. Billowesc , M. L. Bissellc , K. Blaumd , B. Cheale , C. S. Devline ,
+                                           R. F. Garcia Ruizf,g , J. Z. Hanh , H. Heyleng , S. Kaufmanni,j , K. Königi , Á. Koszorúsb , S. Lechnerg,k , S. Malbrunot-Ettenauerg,2 ,
+                                            W. Nazarewiczl , R. Neugartd,j , G. Neyensb,g , W. Nörtershäuseri , T. Ratajczyki , P.-G. Reinhardm , L. V. Rodrı́guezd,g , S. Selsb,g ,
+                                                                                     L. Xiec , Z. Y. Xub,3 , D. T. Yordanovn , Y. M. Yuo,p
+                                                             a School of Physics and State Key Laboratory of Nuclear Physics and Technology, Peking University, Beijing 100871, China
+                                                                                    b KU Leuven, Instituut voor Kern- en Stralingsfysica, B-3001 Leuven, Belgium
+                                                                      c School of Physics and Astronomy, The University of Manchester, Manchester M13 9PL, United Kingdom
+                                                                                        d Max-Planck-Institut für Kernphysik, D-69117 Heidelberg, Germany
+                                                                       e Oliver Lodge Laboratory, Oxford Street, University of Liverpool, Liverpool, L69 7ZE, United Kingdom
+                                                                                            f Massachusetts Institute of Technology, Cambridge, MA, USA
+                                                                                    g Experimental Physics Department, CERN, CH-1211 Geneva 23, Switzerland
+                                            h State Key Laboratory of Precision Measurement Technology and Instruments, Key Laboratory of Photon Measurement and Control Technology of Ministry of
+
+                                                                               Education, Department of Precision Instrument, Tsinghua University, Beijing 100084, China
+
+
+
+
+arXiv:2404.06046v1 [nucl-ex] 9 Apr 2024
+                                                                                          i Institut für Kernphysik, TU Darmstadt, D-64289 Darmstadt, Germany
+                                                                                          j Institut für Kernchemie, Universität Mainz, D-55128 Mainz, Germany
+                                                                                             k Technische Universität Wien, Karlsplatz 13, AT-1040 Wien, Austria
+                                                            l Department of Physics and Astronomy and FRIB Laboratory, Michigan State University, East Lansing, Michigan 48824, USA
+                                                                                       m Institut für Theoretische Physik, Universität Erlangen, Erlangen, Germany
+                                                                  n Institute de Physique Nucléaire, CNRS-IN2P3, Université Paris-Sud,Université Paris-Saclay, 91406 Orsay, France
+                                                       o Beijing National Laboratory for Condensed Matter Physics, Institute of Physics, Chinese Academy of Sciences, Beijing 100190, China
+                                                                                             p University of Chinese Academy of Sciences, Beijing 100049, China
+
+
+
+
+                                          Abstract
+                                          Collinear laser spectroscopy measurements were performed on 68−74 Ge isotopes (Z = 32) at ISOLDE-CERN, by probing the
+                                          4s2 4p2 3P1 → 4s2 4p5s 3Po1 atomic transition (269 nm) of germanium. Nuclear charge radii are determined via the measured isotope
+                                          shifts, revealing a larger local variation than the neighboring isotopic chains. Nuclear density functional theory with the Fayans
+                                          functionals Fy(∆r,HFB) and Fy(IVP), and the SV-min Skyrme describes the experimental data for the differential charge radii δ⟨r2 ⟩
+                                          and charge radii Rc within the theoretical uncertainties. The observed large variation in the charge radii of germanium isotopes is
+                                          better accounted for by theoretical models incorporating ground state quadrupole correlations. This suggests that the polarization
+                                          effects due to pairing and deformation contribute to the observed large odd-even staggering in the charge radii of the Ge isotopic
+                                          chain.
+                                          Keywords: Collinear laser spectroscopy, Nuclear charge radii, Nuclear density functional theory, Ground state correlation
+
+
+                                          1. Introduction                                                                   structures [2, 3, 4], nuclear magicity and nucleonic
+                                                                                                                            pairing [5, 6, 7, 8, 9], nuclear correlations [10, 11, 12], and
+                                            The charge radius is one of the basic properties of atomic                      static       shape         deformations        and        shape
+                                          nuclei. Based on general considerations, the nuclear charge                       coexistence [13, 14, 15, 16]. The nuclear charge radius has
+                                          radii are expected to globally scale with the nuclear mass                        thus become one of the key observables to explore the
+                                          number A as A1/3 . It is known, however, that the local                           structure of atomic nuclei in different regions of the chart of
+                                          deviations from this bulk behavior are large; they are due to                     nuclides [2, 6, 9, 17, 18] and to provide benchmarks for the
+                                          various effects, including shell structure variations, shape                      tests     of      nuclear     many-body        methods      and
+                                          deformations, nuclear superconductivity, and continuum                            interactions [19, 20, 21].
+                                          coupling [1]. This sensitivity makes nuclear charge radii
+                                          excellent laboratories of structural phenomena such as halo                          The region of nuclei around the semi-magic 68 Ni and doubly
+                                                                                                                            magic 78 Ni has been a topic of intensive experimental and
+                                             ∗ Corresponding author                                                         theoretical studies [22, 23, 24, 25, 26, 27, 28, 29, 30]. In the
+                                              Email address: xiaofei.yang@pku.edu.cn (X.F. Yang)                            last decade, a series of experiments has been conducted in
+                                             1 Present address: HEPIA, HES-SO University of Applied Scienes and Arts        order to gain a deeper understanding of the nuclear structure in
+                                          Western Switzerland, Geneva, Switzerland                                          this region.      These experimental investigations include
+                                             2 Present address: TRIUMF, 4004 Wesbrook Mall, Vancouver, BC V6T
+
+                                          2A3, Canada
+                                                                                                                            high-precision laser spectroscopy and mass measurements,
+                                             3 Present address: Department of Physics and Astronomy, University of          resulting in rich data on the nuclear properties, such as nuclear
+                                          Tennessee, 37996 Knoxville, TN, USA                                               masses [29, 31, 32], spins [13, 33], electromagnetic
+                                          Preprint submitted to Physics Letters B                                                                                                         April 10, 2024
+moments [34, 35, 36], and charge radii [8, 11, 12]. Insightful
+information on shell evolution [33, 34, 35], emergence of
+collectivity around N = 40 [11, 32, 35, 37], and shape
+coexistence [13, 31] near 78 Ni has been obtained from these
+measurements.
+
+   More specifically, based on earlier experimental
+measurements of the nuclear charge radii in this mass region
+including nickel (Z = 28) [17], copper (Z = 29) [10, 12], zinc
+(Z = 30) [11], and gallium (Z = 31) [38, 39], a change of
+nuclear structure has been observed around N = 40 with
+protons being added above the Z = 28 shell closure [1]. The
+ground states of germanium and selenium isotopes around
+N = 40 are expected to have a fairly complex structure due to
+large quadrupole correlations and shape coexistence
+effects [24] resulting in configuration mixing. According to the
+multiple Coulomb excitation analysis [40], the ground state
+configurations of 70,72,74,76 Ge are associated with modest
+deformations. The excited 0+2 state is well deformed in 70 Ge
+and it is nearly spherical in 74,76 Ge. In the nucleus 72 Ge, the
+two lowest 0+ states are strongly mixed [40, 41], as evidenced
+by their similar quadrupole invariants ⟨Q2 ⟩ [42, 43] (For the
+shape mixing analysis of 70,72,74,76 Ge, see Fig. 37 of Ref. [24]
+and Ref. [44].).
+
+  Theoretical potential energy surfaces for the Ge isotopic               Figure 1: Hyperfine structure spectra of 68−74 Ge isotopes measured at COL-
+                                                                          LAPS for the atomic germanium transition of 4s2 4p2 3P1 − 4s2 4p5s 3Po1 . The
+chain [45, 46, 47, 48, 49, 50] are predicted to be fairly soft,           red solid lines and vertical dashed lines show the fits to the data and the center
+with shallow coexisting spherical, prolate, and oblate minima.            of gravity of each spectrum, respectively. Stable isotope 72 Ge was used as the
+In some cases, γ-soft or triaxial shapes are expected (For a              reference for the isotope shifts measurements to 68−74 Ge.
+comprehensive analysis of quadrupole invariants in the Ge
+chain, see Ref. [41].). Due to the transitional character of the
+nuclei considered, there is a considerable spread between                 2. Experimental method
+predictions of different theoretical models. The question that
+will be addressed in this paper is: “In which way does the                   The experiment was performed at the COLLAPS setup [53]
+complex pattern of quadrupole collectivity of the Ge isotopes             at ISOLDE-CERN. Details of the general setup and
+impact their charge radii?”                                               experiment can be found in Ref. [36]. In brief, the germanium
+                                                                          isotopes were produced by impinging 1.4-GeV protons on a
+   Prior to the present measurements, laser spectroscopic                 ZrO2 target and the released atoms were ionized by a plasma
+information on the charge radii of germanium isotopes, even               ion source. The extracted germanium ions were accelerated to
+for the stable ones 70,72−74,76 Ge, is scarce [51, 52]. This is due       50 keV and then mass separated. Prior to being delivered to
+to the numerous experimental challenges, such as the difficulty           the COLLAPS beamline, the ions were first cooled in a
+to produce radioactive germanium in ionic form at ISOL                    gas-filled linear Paul trap (ISCOOL) [54] for 5 ms and
+facilities, and the optical transition which is not easily                released as bunches with a temporal width of 5 µs. At
+accessible by commonly used laser devices, as detailed in                 COLLAPS, the germanium ions were neutralized in-flight by
+Ref. [36]. Here, we report the first nuclear charge radii                 passing through a charge-exchange cell (CEC) filled with
+measurement of radioactive germanium isotopes using                       sodium vapor and the ground state 4s2 4p2 3P1 of Ge I was
+high-resolution collinear laser spectroscopy, benefiting from             populated [55]. The atomic germanium beam was then
+the combination of laser frequency-mixing and second                      collinearly overlapped with a frequency-mixed and
+harmonic generation to produce 269-nm light [36]. The                     frequency-doubled continuous-wave (cw) laser beam at a
+measured root mean squared (rms) charge radii of 68−74 Ge                 wavelength of 268.9 nm to match the Doppler shifted atomic
+isotopes are compared with the adjacent isotopic chains                   transition 4s2 4p2 3P1 − 4s2 4p5s 3Po1 . The laser frequency was
+revealing an enhanced odd-even staggering (OES) effect                    stabilized by a wavelength meter, which was regularly
+around N = 40. Our results are interpreted on the basis of                calibrated with a stabilized diode laser locked to one of the
+nuclear density functional theory (DFT) using three energy                hyperfine components of 87 Rb atom. The kinetic energy of the
+density functionals, highlighting the impact of pairing,                  germanium beam was tuned by applying a varying voltage to
+deformation, and zero-point ground-state quadrupole                       the CEC, in order to resonantly excite the germanium atoms
+correlations (GSC) on nuclear charge radii.                               into its 4s2 4p5s 3Po1 state through Doppler tuning [1]. Four
+                                                                      2
+Table 1: Isotope shifts δν72,A , changes in mean-square charge radii δ⟨r2 ⟩72,A                                                     (a )
+                                                                                                                          0 .8
+and absolute charge radii Rch of 68−74 Ge isotopes. Statistical errors are shown in
+curved brackets. Systematic errors in square brackets arise from the uncertainty
+on the atomic mass-shift and field-shift factors. The experimentally calibrated                                           0 .4
+atomic factors of F = +317(58) MHz/fm2 and KMS = −9(22) GHz u are used
+for the calculation of the charge radii. See text for more details.                             2
+                                                                                                   )
+                                                                                                                                0
+         Iπ                     δν72,A       δ⟨r2 ⟩72,A
+                                                                                             d ár2ñ (fm
+  A                  T 1/2                                           Rch
+                                (MHz)        (fm2 )                  (fm)                                                -0 .4
+           +
+ 68      0           270.9 d    -51(4)       -0.184(13)[67]          4.036(3)[8]
+ 69      5/2−        39.05 h    -72(2)       -0.244(6)[62]           4.029(2)[8]                                         -0 .8                                     N i
+                                                                                                                                                                    Z n
+                                                                                                                                                                                 C u
+                                                                                                                                                                                 G a
+ 70      0+          Stable     -35(2)       -0.121(6)[36]           4.044(2)[4]                                                                                     E x p .      E x p .( c a l. F a n d M )
+                                                                                                                         -1 .2
+ 71      1/2−        11.43 d    -69(3)       -0.223(9)[43]           4.032(2)[5]
+ 72      0−          Stable     0            0                       4.059(2)[0]a                                                   (b )                                                                          N i
+ 73      9/2+        Stable     8(4)         0.031(13)[15]           4.063(3)[2]                                         0 .6
+                                                                                                                                                                                                                   C u
+                                                                                                                                                                                                                    Z n
+ 74      0−          Stable     52(2)        0.174(6)[41]            4.080(2)[5]                                                                                                                                  G a
+                                                                                                                                                                                                                  G e
+               1/2
+      a:  ⟨r2 ⟩µecalculated from the electron scattering and                                2
+                                                                                                )                        0 .4
+      muonic atom spectroscopy data [51].
+
+                                                                                          á r 2 ñ g s- á r 2 ñ 0 ( f m
+                                                                                                                         0 .2
+photomultiplier tubes were used to detect the subsequently
+emitted fluorescence photons as a function of the tuning
+                                                                                                                            0
+voltage [36]. In this manner, hyperfine structure (hfs) spectra
+of germanium isotopes were recorded. To compensate for any
+possible long-term drifts in the ion velocity or in the laser                                                        -0 .2
+frequency, hfs spectra of all studied germanium isotopes were
+                                                                                                                                           3 0   3 4    3 8                4 2            4 6                   5 0
+measured alternating with the stable reference isotope 72 Ge.                                                                                          N e u tro n N u m b e r
+
+                                                                                          Figure 2: (a) Changes in mean-square charge radii of the 68−74 Ge isotopes
+3. Experimental results                                                                   compared with the neighbouring isotopic chains of nickel, copper, zinc and
+                                                                                          gallium. Note that the data are arbitrarily offset for better visualization. The
+   Typical hfs spectra of 68−74 Ge isotopes shown in Fig. 1 were                          brown empty stars present the radii extracted using the F and M factors from
+analyzed using a χ2 -minimization approach implemented in                                 CI+MBPT calculations. (b) ⟨r2 ⟩gs − ⟨r2 ⟩0 of ground state of the nickel, copper,
+the SATLAS package [56]. The extracted magnetic and                                       zinc, gallium and germanium isotopes obtained by subtracting the spherical
+                                                                                          droplet model reference ⟨r2 ⟩0 [59]. See text for more details.
+quadrupole hfs parameters A and B of the odd-A isotopes have
+already been reported in Ref. [36]. Based on the extracted
+center of gravity (COG) of each spectrum, νA , isotope shifts
+δν72,A = νA − ν72 of 68−74 Ge isotopes were calculated with                               analysis [51] has been performed using the measured δν72,A ,
+respect to the COG (ν72 ) of the reference isotope 72 Ge, as                              leading to the atomic factors of F = +317(58) MHz/fm2 and
+presented in Table 1. The differential mean-square charge radii                           KMS = −9(22) GHz u. To further validate these calibrated
+δ⟨r2 ⟩72,A ≡ ⟨r2 ⟩A − ⟨r2 ⟩72 can then be calculated from the                             atomic factors, we performed atomic calculations using the
+isotopes shifts (δν72,A ) according to:                                                   configuration interaction approach with many-body
+                                                                                          perturbation theory (CI+MBPT) implemented in the AMBiT
+                                   mA − m72                                               software [58], resulting in F = 453(100) MHz/fm2 and
+                 δν72,A = KMS               + Fδ⟨r2 ⟩72,A                      (1)
+                                    mA m72                                                KMS = −14(5) GHz u, where theoretical uncertainties are
+where KMS and F are the atomic mass-shift and field-shift                                 estimated by considering the possible impact due to the
+factors, respectively, of the probed atomic transition, and mA                            higher-order electronic correlations. Within the uncertainty,
+are the atomic masses taken from Ref. [57].                                               these calculated atomic factors are in agreement with those
+   In general, the atomic mass-shift and field-shift factors can                          obtained from the King-plot analysis.
+be calibrated from the experimentally known charge radii of at                               Table 1 and Fig. 2(a) (solid black stars) show the differential
+least three stable isotopes using a King-plot analysis [51] or                            charge radii δ⟨r2 ⟩72,A of 68−74 Ge calculated by using the
+calculated by using advanced atomic theory [1].               For                         calibrated atomic factors. The systematic uncertainties for
+germanium isotopes, nuclear radius parameters Λµe   72,70
+                                                          , Λ74,72
+                                                             µe ,                         δ⟨r2 ⟩72,A in Table 1 are dominated by the uncertainties of the
+which in a first approximation is equal to differences in the                             atomic factors. For comparison, the values of δ⟨r2 ⟩72,A based
+mean square charge radii δ⟨r2 ⟩, are known experimentally                                 on the theoretically calculated atomic factors are also
+from a combined analysis of electron scattering and muonic                                presented in Fig. 2(a) (open orange stars); they are within the
+atom spectroscopy data [51].         Therefore, a King plot                               systematic uncertainties of those obtained with calibrated
+                                                                                      3
+atomic factors. The absolute charge radii of 68−74 Ge listed in
+Table 1 are calculated using the charge radius of 72 Ge from the
+                                                                                         3
+                                                                                                            Ge, SV-min
+electron scattering and muonic atom spectroscopy data [51].
+                                                                                                                                             73
+
+
+
+                                                                          Energy (MeV)
+                                                                                         2
+4. Discussion
+                                                                                         1          74                                        72
+   Figure 2(a) presents a systematic comparison of the
+differential charge radii δ⟨r2 ⟩ of several isotopic chains in this                                 70
+mass region. To better show nuclear structure effects we have                            0
+subtracted the spherical droplet model reference ⟨r2 ⟩0 [59].                                    68                                         69
+Such obtained charge radii ⟨r2 ⟩ − ⟨r2 ⟩0 of nickel [17],                            -1                    71
+copper [12], zinc [11], gallium [39] and germanium are shown
+in Fig. 2(b) where odd and even-N isotopes are represented by                                -0.2        -0.1           0          0.1           0.2
+open and filled symbols, respectively. Although the charge                                                             β2
+radii of these five isotopic chains show a similar trend,
+                                                                            Figure 3: Potential energy computed with SV-min as function of quadrupole
+appreciably larger variations in the charge radii and a                     deformation β2 for 68,70,72,74 Ge (full lines) and 69,71,73 Ge (dashed lines). The
+significantly enhanced OES effect are seen for the germanium                energy is normalized to zero at the spherical shape.
+isotopes.
+   As discussed above, the light germanium isotopes around                  deformations are better defined due to a strong quadrupole
+N = 40 are soft systems in which shape coexistence                          polarization exerted by an odd neutron occupying a deformed
+phenomena are present. Deformation effects, whether related                 single-particle level. In our calculations, we assumed that the
+to static deformations or dynamic fluctuations, are expected to             quantum numbers K π of the blocked one-quasiparticle state
+impact charge radii. To have a better understanding of the                  correspond to the observed ground-state quantum numbers I π
+charge radii of 68−74 Ge, we performed DFT calculations using               given in Table 1. As seen in Fig. 3, the quadrupole polarization
+three energy density functionals, namely two Fayans                         effects are substantial, and they strongly depend on the
+functional parametrizations Fy(∆r, HFB) [6, 19] and                         geometric character of the blocked orbital [63, 64].
+Fy(IVP) [60], as well as the Skyrme parametrization SV-min                     It is thus not straightforward to unambiguously determine
+[17, 61]. All three functionals were optimized to the same                  the ground state configuration from the calculated mean-field
+large set of experimental data as described in Ref. [61]. The               minima alone. In fact, the situation shown in Fig. 3 calls for a
+functional Fy(∆r, HFB) has been calibrated using the data on                multi-reference theory such as the Generator Coordinate
+differential charge radii of calcium isotopes [19]; this                    Method (GCM). Here, we handle GCM at the level of the
+additional information substantially impacts the pairing                    Gaussian overlap approximation [65]. The actual procedure is
+functional and is crucial for reproducing the observed OES of               explained in Refs. [66, 67]. We compute the collective
+charge radii. The trend of charge radii along the Cd isotopic               deformation path along axially symmetric shapes by
+chain was well reproduced [62] with this functional. But in the             quadrupole constrained DFT calculations on a cylindrical grid
+mid-shell region of the semi-magic Sn and Ni isotopes, the                  in coordinate space [68]. This yields the collective potential
+slope of differential radii turned out to be overestimated [9, 17]          energy curve as shown in Fig. 3 together with the
+whereas the behavior at the shell closures was in good                      corresponding collective mass and moment of inertia. The
+agreement with the experimental data [9, 8]. This was                       potential landscape is soft in triaxial γ direction which allows
+attributed to missing isovector pairing correlations. In order to           to interpolate potential energy, collective mass and inertia into
+capture the underlying physics, the new functional Fy(IVP)                  the full triaxial β-γ-plane. The ground-state wave function of
+was developed in Ref. [60] by using the additional data on                  the resulting collective Bohr Hamiltonian determines the GSC
+charge radii of calcium and lead isotopes.                                  corrected radii.      As a rule of thumb, the ground-state
+   As a representative example of DFT calculations for the                  fluctuation of shapes cover typically a range of ∆β2 ≈ 0.2. The
+germanium isotopes, Fig. 3 shows the potential-energy curves                final DFT results for the charge radii of germanium isotopes
+for 68−74 Ge calculated with SV-min along the dimensionless                 are presented in Fig. 4.          Results labeled “Spherical”,
+quadrupole deformation β2 deduced from the calculated                       “Deformed” and “GSC”, represent calculations at spherical
+intrinsic proton quadrupole moments:                                        shape, minimum-energy configuration, and with GSC added,
+                                                                            respectively. The statistical errors are computed based on the
+                         ⟨r2 Y20 ⟩
+               β2 = 4π             , R = 1.2A1/3 fm .          (2)          calibration uncertainties of the energy density functionals
+                          3ZR2                                              [69, 70]. As a rough estimate of systematic errors one can
+The energy curves for even-even isotopes are extremely soft.                consider the difference between “Spherical” and “GSC”
+As a consequence, their ground-state deformations are not well              variants.
+defined; the corresponding collective wave functions are in                    As seen in Fig. 4 (a-f), considering the theoretical and
+fact coherent superpositions of nearly-degenerate states having             experimental uncertainties, all three functionals provide a fair
+different quadrupole deformations. For the odd-A isotopes,                  agreement with experimental data for δ⟨r2 ⟩ and Rc . It is to be
+                                                                      4
+                           0 .3
+                                                 a              F y ( ∆r , H F B )                                         b              F y ( ΙV P )                                               c                 S V -m in
+  ) 2                              0
+
+  δá r 2 ñ (f m          -0 .3
+
+                         -0 .6                                                                  E x p .         S p h e ric a l                          G S C             D e fo rm e d                              S ta t.U n c e r t.
+                                             d                                                                         e                                                                         f
+                         4 .0 8
+
+
+  R c (f m )
+                         4 .0 4
+
+                               4
+
+
+  ) 2
+                                                 g                                                                     h                                                                         i
+                           0 .2
+
+
+
+  ∆3 (á r 2 ñ ; ) (f m
+             N
+
+
+                                   0
+
+                         -0 .2
+                                                     6 8                7 0               7 2             7 4                  6 8                 7 0             7 2           7 4                     6 8                    7 0          7 2             7 4
+                                                                                                                                             M a ss N u m b e r
+Figure 4: (a-c) Differential charge radii δ⟨r2 ⟩, (d-e) charge radii Rc and (g-i) ∆3 (⟨r2 ⟩, N) of germanium isotopes compared to DFT results using Fy(∆r, HFB),
+Fy(IVP), and SV-min energy density functionals. The statistical errors on the theoretical values come from the calibration uncertainties of the parametrizations. One
+can also consider the difference between Spherical and GSC variants as a rough estimate of systematic errors. See text for more details.
+
+
+                  0 .0 6                a                    F y ( ∆r , H F B )                                   b                    F y ( ΙV P )                                         c                        S V -m in                     ∆R    s + d
+                                                                                                                                                                                                                                                         c
+                                                                                                                                                                                                                                                   ∆R    s
+                                                                                                                                                                                                                                                         c
+
+                  0 .0 4
+
+∆R (f m )         0 .0 2
+
+                           0
+
+
+                                       6 8             6 9        7 0         7 1   7 2           7 3     7 4    6 8             6 9         7 0          7 1    7 2     7 3     7 4       6 8                 6 9        7 0         7 1   7 2    7 3           7 4
+Figure 5: (a-c) Contribution of the static and dynamic deformation to the nuclear charge radii of 68 − 74Ge isotopes calculated by Fy(∆r, HFB), Fy(IVP), and
+SV-min functionals. See text for more details.
+
+                                                                        Spherical                                                                                                                          Spherical
+noted that, in general, Rc           < RDeformed
+                                            c       < RGSC
+                                                         c    . Indeed,                                                                                    between the three radii, Rc      , RDeformed
+                                                                                                                                                                                                c       , and RGSC
+                                                                                                                                                                                                               c   reflects
+since the rms charge radius depends on quadrupole                                                                                                          the character of underlying potential energies. For Fy(IVP)
+correlations       as        ⟨Q2 ⟩ ∝ ⟨β22 ⟩,       the       difference                                                                                    and SV-min ∆Rsc is smaller and ∆Rcs+d is larger as 68−74 Ge
+                      Spherical
+∆Rc ≡ Rc
+    s    Deformed
+                  − Rc          measures the contribution from the                                                                                         isotopes are predicted to be very soft in these models. On the
+static deformation, while the ∆Rs+d           ≡ RGSC  − Rc
+                                                           Spherical
+                                                                     also                                                                                  other hand, for Fy(∆r, HFB), ∆Rsc and ∆Rcs+d is similar as this
+                                         c       c
+measures the impact of dynamic fluctuations. As shown in                                                                                                   model predicts smaller dynamic deformations.
+Fig. 5, it is interesting to see that ∆Rs+d      c     changes rather                                                                                        While the performance of the three functionals for the
+gradually for even-even isotopes, which is consistent with the                                                                                             general trend of δ⟨r2 ⟩ and Rc is rather similar, the local
+data on quadrupole invariants ⟨Q2 ⟩ [40, 41]. The relation                                                                                                 variation of the nuclear charge radii, namely the OES defined
+                                                                                                                                                   5
+as ∆3 (⟨r2 ⟩, N) = ⟨r2 ⟩N − 12 (⟨r2 ⟩N−1 + ⟨r2 ⟩N+1 ), shows more                    [2] W. Nörtershäuser, D. Tiedemann, M. Žáková, et al., Nuclear charge radii
+model dependence (Fig. 4(g-i)). Specifically, the relatively                             of 7,9,10 Be and the one-neutron halo nucleus 11 Be, Phys. Rev. Lett. 102
+                                                                                         (2009) 062503. doi:10.1103/PhysRevLett.102.062503.
+large OES observed in the germanium chain is captured by the                         [3] R. Sánchez, W. Nörtershäuser, G. Ewald, et al., Nuclear charge radii of
+Fy(∆r, HFB) functional in all three calculation variants, and is                         9,11 Li: The influence of halo neutrons, Phys. Rev. Lett. 96 (2006) 033002.
+
+very well described by the “GSC” variant of the SV-min                                   doi:10.1103/PhysRevLett.96.033002.
+model. Overall, the calculations that consider zero-point                            [4] P. Mueller, I. A. Sulai, A. C. C. Villari, et al., Nuclear charge radius of
+                                                                                         8 He, Phys. Rev. Lett. 99 (2007) 252501. doi:10.1103/PhysRevLett.
+correlations describe the OES of the germanium radii fairly                              99.252501.
+well. This indicates that the observed large OES in 68−74 Ge can                     [5] R. F. Garcia Ruiz, M. L. Bissell, K. Blaum, et al., Unexpectedly large
+be attributed to both pairing and shape polarization effects,                            charge radii of neutron-rich calcium isotopes, Nat. Phys. 12 (6) (2016)
+which – as shown in Fig. 3 – are appreciable in the transitional                         594–598. doi:10.1038/nphys3645.
+                                                                                     [6] A. Koszorús, X. F. Yang, W. G. Jiang, et al., Charge radii of exotic
+germanium isotopes.                                                                      potassium isotopes challenge nuclear theory and the magic character of N
+                                                                                         = 32, Nat. Phys. 17 (2021) 439. doi:10.1038/s41567-020-01136-5.
+                                                                                     [7] K. König, S. Fritzsche, G. Hagen, et al., Surprising charge-radius kink in
+5. Summary and conclusion                                                                the Sc isotopes at N = 20, Phys. Rev. Lett. 131 (2023) 102501. doi:
+                                                                                         10.1103/PhysRevLett.131.102501.
+   The charge radii of 68−74 Ge isotopes were measured                               [8] F. Sommer, K. König, D. M. Rossi, et al., Charge radii of 55,56 Ni reveal a
+                                                                                         surprisingly similar behavior at N = 28 in ca and ni isotopes, Phys. Rev.
+employing the collinear laser spectroscopy technique. By                                 Lett. 129 (2022) 132501. doi:10.1103/PhysRevLett.129.132501.
+comparing with the neighbouring isotopic chains, we found                            [9] C. Gorges, L. V. Rodrı́guez, D. L. Balabanski, et al., Laser spectroscopy
+that charge radii of germanium isotopes around N = 40 exhibit                            of neutron-rich tin isotopes: A discontinuity in charge radii across the
+                                                                                         N = 82 shell closure, Phys. Rev. Lett. 122 (2019) 192502. doi:10.
+large OES. Quantified DFT calculations using three different
+                                                                                         1103/PhysRevLett.122.192502.
+energy density functionals were augmented by considering                            [10] M. L. Bissell, T. Carette, K. T. Flanagan, et al., Cu charge radii reveal a
+ground-state quadrupole correlations. Within the uncertainties,                          weak sub-shell effect at N = 40, Phys. Rev. C 93 (2016) 064318. doi:
+all calculations are consistent with the experimental data on                            10.1103/PhysRevC.93.064318.
+                                                                                    [11] L. Xie, X. Yang, C. Wraith, et al., Nuclear charge radii of 62−80 Zn and
+differential and absolute charge radii of 68−74 Ge. The OES of                           their dependence on cross-shell proton excitations, Phys. Lett. B 797
+the charge radii of germanium isotopes is better described by                            (2019) 134805. doi:10.1016/j.physletb.2019.134805.
+the calculation including the GSC. One can thus conclude that                       [12] R. P. de Groote, J. Billowes, C. L. Binnersley, et al., Measurement
+the behavior of charge radii along the Ge isotopic chain is                              and microscopic description of odd–even staggering of charge radii of
+                                                                                         exotic copper isotopes, Nat. Phys. 16 (2020) 620–624. doi:10.1038/
+strongly influenced by the polarization effects due to both                              s41567-020-0868-y.
+pairing and shape deformation. This work also highlights the                        [13] X. F. Yang, C. Wraith, L. Xie, et al., Isomer shift and magnetic
+recent progress in the quantified DFT calculations for the                               moment of the long-lived 1/2+ isomer in 79       30 Zn49 : Signature of shape
+deformed open shell nuclei.                                                              coexistence near 78 Ni, Phys. Rev. Lett. 116 (2016) 182502. doi:10.
+                                                                                         1103/PhysRevLett.116.182502.
+                                                                                    [14] B. A. Marsh, T. D. Goodacre, S. Sels, et al., Characterization of the shape-
+                                                                                         staggering effect in mercury nuclei, Nat. Phys. 14 (2018) 1163–1167.
+Acknowledgments                                                                          doi:10.1038/s41567-018-0292-8.
+                                                                                    [15] A. Barzakh, A. N. Andreyev, C. Raison, et al., Large shape staggering in
+   We acknowledge the support of the ISOLDE collaboration                                neutron-deficient Bi isotopes, Phys. Rev. Lett. 127 (2021) 192501. doi:
+and technical teams. This work was supported by the National                             10.1103/PhysRevLett.127.192501.
+                                                                                    [16] J. G. Cubiss, A. N. Andreyev, A. E. Barzakh, et al., Deformation versus
+Key R&D Program of China (Contract No. 2022YFA1604800,
+                                                                                         sphericity in the ground states of the lightest gold isotopes, Phys. Rev.
+2023YFA1606403), the National Natural Science Foundation                                 Lett. 131 (2023) 202501. doi:10.1103/PhysRevLett.131.202501.
+of China (Nos:12027809,12350007); the BriX Research                                 [17] S. Malbrunot-Ettenauer, S. Kaufmann, S. Bacca, et al., Nuclear charge
+Program No. P7/12, FWO-Vlaanderen (Belgium), GOA                                         radii of the nickel isotopes 58−68,70 Ni, Phys. Rev. Lett. 128 (2022) 022502.
+                                                                                         doi:10.1103/PhysRevLett.128.022502.
+15/010 from KU Leuven; the UK Science and Technology                                [18] S. Raeder, D. Ackermann, H. Backe, et al., Probing sizes and shapes
+Facilities Council grants ST/L005794/1 and ST/P004598/1;                                 of nobelium isotopes by laser spectroscopy, Phys. Rev. Lett. 120 (2018)
+the BMBF Contracts No 05P18RDCIA, 05P21RDCI1, the                                        232503. doi:10.1103/PhysRevLett.120.232503.
+Max-Planck Society, the Helmholtz International Center for                          [19] P.-G. Reinhard, W. Nazarewicz, Toward a global description of nuclear
+                                                                                         charge radii: Exploring the Fayans energy density functional, Phys. Rev.
+FAIR (HIC for FAIR); the EU Horizon2020 research and                                     C 95 (2017) 064328. doi:10.1103/PhysRevC.95.064328.
+innovation programme through ENSAR2 (No. 654002); the                               [20] W. G. Jiang, A. Ekström, C. Forssén, G. Hagen, G. R. Jansen, T. Pa-
+computing center RRZE of the Friedich-Alexander university                               penbrock, Accurate bulk properties of nuclei from A = 2 to ∞ from
+Erlangen; and by the U.S. Department of Energy under Award                               potentials with ∆ isobars, Phys. Rev. C 102 (2020) 054301. doi:
+                                                                                         10.1103/PhysRevC.102.054301.
+Number DE-SC0013365 (Office of Science) and                                         [21] M. Kortelainen, Z. Sun, G. Hagen, W. Nazarewicz, T. Papenbrock, P.-
+DE-SC0023175 (Office of Science, NUCLEI SciDAC-5                                         G. Reinhard, Universal trend of charge radii of even-even Ca–Zn nuclei,
+collaboration).                                                                          Phys. Rev. C 105 (2022) L021303. doi:10.1103/PhysRevC.105.
+                                                                                         L021303.
+                                                                                    [22] O. Sorlin, S. Leenhardt, C. Donzaud, et al., 68      28 Ni40 : Magicity versus
+                                                                                         superfluidity, Phys. Rev. Lett. 88 (9) (2002) 092501. doi:10.1103/
+References
+                                                                                         PhysRevLett.88.092501.
+                                                                                    [23] K. Langanke, J. Terasaki, F. Nowacki, D. J. Dean, W. Nazarewicz, How
+ [1] X. Yang, S. Wang, S. Wilkins, R. Garcia Ruiz, Laser spectroscopy for                magic is the magic 68 Ni nucleus?, Phys. Rev. C 67 (2003) 044314. doi:
+     the study of exotic nuclei, Progress in Particle and Nuclear Physics 129            10.1103/PhysRevC.67.044314.
+     (2023) 104005. doi:10.1016/j.ppnp.2022.104005.
+
+                                                                                6
+[24] K. Heyde, J. L. Wood, Shape coexistence in atomic nuclei, Rev. Mod.                 [45] L. Guo, J. A. Maruhn, P.-G. Reinhard, Triaxiality and shape coexistence
+     Phys. 83 (2011) 1467–1521. doi:10.1103/RevModPhys.83.1467.                               in germanium isotopes, Phys. Rev. C 76 (2007) 034317. doi:10.1103/
+[25] Z. Y. Xu, S. Nishimura, G. Lorusso, et al., β-decay half-lives of 76,77 Co,              PhysRevC.76.034317.
+     79,80 Ni, and 81 Cu: Experimental indication of a doubly magic 78 Ni,               [46] S. F. Shen, S. J. Zheng, F. R. Xu, R. Wyss, Stability of triaxial shapes in
+     Phys. Rev. Lett. 113 (2014) 032505. doi:10.1103/PhysRevLett.                             ground and excited states of even-even nuclei in the A ∼ 70 region, Phys.
+     113.032505.                                                                              Rev. C 84 (2011) 044315. doi:10.1103/PhysRevC.84.044315.
+[26] R. Taniuchi, C. Santamaria, P. Doornenbal, et al., 78 Ni revealed as a              [47] A. Corsi, J.-P. Delaroche, A. Obertelli, et al., Collectivity of light Ge and
+     doubly magic stronghold against nuclear deformation, Nature 569 (2019)                   As isotopes, Phys. Rev. C 88 (2013) 044311. doi:10.1103/PhysRevC.
+     53–58. doi:10.1038/s41586-019-1155-x.                                                    88.044311.
+[27] M. Rocchini, P. E. Garrett, M. Zielińska, et al., First evidence of axial          [48] T. Nikšić, P. Marević, D. Vretenar, Microscopic analysis of shape
+     shape asymmetry and configuration coexistence in 74 Zn: Suggestion for                   evolution and triaxiality in germanium isotopes, Phys. Rev. C 89 (2014)
+     a northern extension of the N = 40 island of inversion, Phys. Rev. Lett.                 044325. doi:10.1103/PhysRevC.89.044325.
+     130 (2023) 122502. doi:10.1103/PhysRevLett.130.122502.                              [49] K. Nomura, R. Rodrı́guez-Guzmán, L. M. Robledo, Structural evolution
+[28] F. Nowacki, A. Poves, E. Caurier, B. Bounthong, Shape coexistence in                     in germanium and selenium nuclei within the mapped interacting boson
+     78 Ni as the portal to the fifth island of inversion, Phys. Rev. Lett. 117               model based on the gogny energy density functional, Phys. Rev. C 95
+     (2016) 272501. doi:10.1103/PhysRevLett.117.272501.                                       (2017) 064310. doi:10.1103/PhysRevC.95.064310.
+[29] A. Welker, N. A. S. Althubiti, D. Atanasov, et al., Binding energy of               [50] K. Nomura, β decay and evolution of low-lying structure in Ge and As
+     79 Cu: Probing the structure of the doubly magic 78 Ni from only one                     nuclei, Phys. Rev. C 105 (2022) 044306. doi:10.1103/PhysRevC.
+     proton away, Phys. Rev. Lett. 119 (2017) 192502. doi:10.1103/                            105.044306.
+     PhysRevLett.119.192502.                                                             [51] G. Fricke, K. Heilig, Nuclear Charge Radii, 1st Edition, Springer-Verlag
+[30] L. Olivier, S. Franchoo, M. Niikura, et al., Persistence of the Z = 28 shell             Berlin Heidelberg, 2004.
+     gap around 78 Ni: First spectroscopy of 79 Cu, Phys. Rev. Lett. 119 (2017)          [52] I. Angeli, K. Marinova, Table of experimental nuclear ground state charge
+     192501. doi:10.1103/PhysRevLett.119.192501.                                              radii: An update, Atomic Data and Nuclear Data Tables 99 (1) (2013) 69–
+[31] L. Nies, L. Canete, D. D. Dao, et al., Further evidence for shape                        95. doi:10.1016/j.adt.2011.12.006.
+                            m
+     coexistence in 79 Zn near doubly magic 78 Ni, Phys. Rev. Lett. 131 (2023)           [53] R. Neugart, J. Billowes, M. L. Bissell, et al., Collinear laser spectroscopy
+     222503. doi:10.1103/PhysRevLett.131.222503.                                              at ISOLDE: new methods and highlights, Journal of Physics G: Nuclear
+[32] C. Guénaut, G. Audi, D. Beck, et al., High-precision mass measurements                  and Particle Physics 44 (6) (2017) 064002. doi:10.1088/1361-6471/
+     of nickel, copper, and gallium isotopes and the purported shell closure at               aa6642.
+     N = 40, Phys. Rev. C 75 (2007) 044303. doi:10.1103/PhysRevC.75.                     [54] E. Mané, J. Billowes, K. Blaum, et al., An ion cooler-buncher for high-
+     044303.                                                                                  sensitivity collinear laser spectroscopy at isolde, Eur. Phys. J. A 42 (3)
+[33] K. T. Flanagan, P. Vingerhoets, M. Avgoulea, et al., Nuclear spins and                   (2009) 503–507. doi:10.1140/epja/i2009-10828-0.
+     magnetic moments of 71,73,75 Cu: Inversion of π2p3/2 and π1 f5/2 levels             [55] A. Vernon, J. Billowes, C. Binnersley, et al., Simulation of the relative
+     in 75 Cu, Phys. Rev. Lett. 103 (14) (2009) 142501. doi:10.1103/                          atomic populations of elements 1 ≤ Z ≤ 89 following charge ex-
+     PhysRevLett.103.142501.                                                                  change tested with collinear resonance ionization spectroscopy of indium,
+[34] C. Wraith, X. Yang, L. Xie, et al., Evolution of nuclear structure in                    Spectrochimica Acta Part B: Atomic Spectroscopy 153 (2019) 61–83.
+     neutron-rich odd-Zn isotopes and isomers, Physics Letters B 771 (2017)                   doi:10.1016/j.sab.2019.02.001.
+     385–391. doi:10.1016/j.physletb.2017.05.085.                                        [56] W. Gins, R. de Groote, M. Bissell, et al., Analysis of counting data:
+[35] B. Cheal, E. Mané, J. Billowes, et al., Nuclear spins and moments of ga                 Development of the satlas python package, Computer Physics Commu-
+     isotopes reveal sudden structural changes between N = 40 and N = 50,                     nications 222 (2018) 286–294. doi:10.1016/j.cpc.2017.09.012.
+     Phys. Rev. Lett. 104 (25) (2010) 252502. doi:10.1103/PhysRevLett.                   [57] M. Wang, W. Huang, F. Kondev, G. Audi, S. Naimi, The ame 2020 atomic
+     104.252502.                                                                              mass evaluation (ii). tables, graphs and references*, Chinese Physics C
+[36] A. Kanellakopoulos, X. F. Yang, M. L. Bissell, et al., Nuclear moments                   45 (3) (2021) 030003. doi:10.1088/1674-1137/abddaf.
+     of germanium isotopes near N = 40, Phys. Rev. C 102 (2020) 054331.                  [58] E. Kahl, J. Berengut, ambit: A programme for high-precision relativistic
+     doi:10.1103/PhysRevC.102.054331.                                                         atomic structure calculations, Computer Physics Communications 238
+[37] X. F. Yang, Y. Tsunoda, C. Babcock, et al., Investigating the large defor-               (2019) 232–243. doi:10.1016/j.cpc.2018.12.014.
+     mation of the 5/2+ isomeric state in 73 Zn: An indicator for triaxiality,           [59] D. Berdichevsky, F. Tondeur, Nuclear core densities, isotope shifts, and
+     Phys. Rev. C 97 (4) (2018) 044324. doi:10.1103/PhysRevC.97.                              the parametrization of the droplet model, Z. Phys. A 322 (1985) 141.
+     044324.                                                                                  doi:10.1007/BF01412027.
+[38] T. J. Procter, J. Billowes, M. L. Bissell, et al., Nuclear mean-square charge       [60] J. Karthein, C. M. Ricketts, R. F. Garcia Ruiz, et al., Electromagnetic
+     radii of 63,64,66,68−82 Ga nuclei: No anomalous behavior at N = 32, Phys.                properties of indium isotopes elucidate the doubly magic character of
+     Rev. C 86 (2012) 034329. doi:10.1103/PhysRevC.86.034329.                                 100 Sn, arXiv:2310.15093doi:10.48550/arXiv.2310.15093.
+
+[39] G. J. Farooq-Smith, A. R. Vernon, J. Billowes, et al., Probing the 31 Ga            [61] P. Klüpfel, P.-G. Reinhard, T. J. Bürvenich, J. A. Maruhn, Variations
+     ground-state properties in the region near Z = 28 with high-resolution                   on a theme by skyrme: A systematic study of adjustments of model
+     laser spectroscopy, Phys. Rev. C 96 (2017) 044324. doi:10.1103/                          parameters, Phys. Rev. C 79 (2009) 034310. doi:10.1103/PhysRevC.
+     PhysRevC.96.044324.                                                                      79.034310.
+[40] M. Sugawara, Y. Toh, T. Czosnyka, et al., Multiple Coulomb excitation               [62] M. Hammen, W. Nörtershäuser, D. L. Balabanski, et al., From calcium
+     of a 70 Ge beam and the interpretation of the 0+2 state as a deformed                    to cadmium: Testing the pairing functional through charge radii mea-
+     intruder, Eur. Phys. J. A 16 (3) (2003) 409–414. doi:10.1140/epja/                       surements of 100−130 Cd, Phys. Rev. Lett. 121 (2018) 102501. doi:
+     i2002-10110-1.                                                                           10.1103/PhysRevLett.121.102501.
+[41] A. Ayangeakaa, R. Janssens, C. Wu, et al., Shape coexistence and the role           [63] W. Nazarewicz, M. Riley, J. Garrett, Equilibrium deformations and
+     of axial asymmetry in 72 Ge, Phys. Lett. B 754 (2016) 254–259. doi:                      excitation energies of single-quasiproton band heads of rare-earth nuclei,
+     10.1016/j.physletb.2016.01.036.                                                          Nucl. Phys. A 512 (1) (1990) 61–96. doi:10.1016/0375-9474(90)
+[42] K. Kumar, Intrinsic quadrupole moments and shapes of nuclear ground                      90004-6.
+     states and excited states, Phys. Rev. Lett. 28 (1972) 249–253. doi:10.              [64] N. Schunck, J. Dobaczewski, J. McDonnell, J. Moré, W. Nazarewicz,
+     1103/PhysRevLett.28.249.                                                                 J. Sarich, M. V. Stoitsov, One-quasiparticle states in the nuclear energy
+[43] D. Cline, Nuclear shapes studied by Coulomb excitation, Annu. Rev.                       density functional theory, Phys. Rev. C 81 (2010) 024316. doi:10.
+     Nucl. Part. Sci. 36 (1) (1986) 683–716. doi:10.1146/annurev.ns.                          1103/PhysRevC.81.024316.
+     36.120186.003343.                                                                   [65] P.-G. Reinhard, K. Goeke, The generator coordinate method and quan-
+[44] J. Gupta, J. Hamilton, Empirical study of the shape evolution and shape                  tised collective motion in nuclear systems, Rep. Prog. Phys. 50 (1987) 1.
+     coexistence in Zn, Ge and Se isotopes, Nucl. Phys. A 983 (2019) 20–37.                   doi:10.1088/0034-4885/50/1/001.
+     doi:10.1016/j.nuclphysa.2018.12.009.                                                [66] K. Schmid, P.-G. Reinhard, Center-of-mass projection of Skyrme-
+
+
+                                                                                     7
+     Hartree-Fock densities, Nucl. Phys. A 530 (2) (1991) 283–302. doi:
+     10.1016/0375-9474(91)90804-F.
+[67] P. Klüpfel, J. Erler, P.-G. Reinhard, J. A. Maruhn, Systematics of collec-
+     tive correlation energies from self-consistent mean-field calculations, Eur.
+     Phys. J A 37 (2008) 343. doi:10.1140/epja/i2008-10633-3.
+[68] P.-G. Reinhard, B. Schuetrumpf, J. Maruhn, The axial Hartree–Fock +
+     BCS Code SkyAx, Comp. Phys. Commun. 258 (2021) 107603. doi:
+     10.1016/j.cpc.2020.107603.
+[69] J. Dobaczewski, W. Nazarewicz, P.-G. Reinhard, Error estimates of
+     theoretical models: a guide, J. Phys. G 41 (2014) 074001. doi:10.1088/
+     0954-3899/41/7/074001.
+[70] J. Erler, P.-G. Reinhard, Error estimates for the Skyrme-Hartree-Fock
+     model, J. Phys. G 42 (2015) 034026. doi:10.1088/0954-3899/42/
+     3/034026.
+
+
+
+
+                                                                                    8
+

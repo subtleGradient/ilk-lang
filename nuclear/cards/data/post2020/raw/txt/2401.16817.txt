@@ -1,0 +1,439 @@
+                                                                      Mass, spectroscopy and two-neutron decay of 16 Be
+
+                                                   B. Monteagudo,1, 2, 3 F.M. Marqués,1 J. Gibelin,1 N.A. Orr,1 A. Corsi,4 Y. Kubota,5, 6, 7 J. Casal,8, 9
+                                              J. Gómez-Camacho,9 G. Authelet,10 H. Baba,5 C. Caesar,7 D. Calvet,11 A. Delbart,11 M. Dozono,6 J. Feng,12
+                                           F. Flavigny,13 J.-M. Gheller,10 A. Giganon,11 A. Gillibert,4 K. Hasegawa,14 T. Isobe,5 Y. Kanaya,15 S. Kawakami,15
+                                           D. Kim,16 Y. Kiyokawa,6 M. Kobayashi,6 N. Kobayashi,17 T. Kobayashi,14 Y. Kondo,17 Z. Korkulu,5 S. Koyama,18
+                                                 V. Lapoux,4 Y. Maeda,15 T. Motobayashi,5 T. Miyazaki,18 T. Nakamura,17 N. Nakatsuka,19 Y. Nishio,20
+                                                 A. Obertelli,4, 7 A. Ohkura,20 S. Ota,6 H. Otsu,5 T. Ozaki,17 V. Panin,5, 4 S. Paschalis,7 E.C. Pollacco,4
+                                                   S. Reichert,21 J.-Y. Rousse,22 A.T. Saito,17 S. Sakaguchi,20 M. Sako,5 C. Santamaria,4 M. Sasano,5
+                                                 H. Sato,5 M. Shikata,17 Y. Shimizu,5 Y. Shindo,20 L. Stuhl,5 T. Sumikama,5 Y.L. Sun,4, 7 M. Tabata,20
+                                                     Y. Togano,17 J. Tsubota,17 T. Uesaka,5 Z.H. Yang,5 J. Yasuda,20 K. Yoneda,5 and J. Zenihiro5
+
+
+
+
+arXiv:2401.16817v1 [nucl-ex] 30 Jan 2024
+                                                     1
+                                                         LPC Caen, ENSICAEN, CNRS/IN2P3, Université de Caen, Normandie Université, 14050 Caen, France
+                                                                           2
+                                                                             FRIB, Michigan State University, East Lansing, Michigan 48824, USA
+                                                                             3
+                                                                               Physics Department, Hope College, Holland, Michigan 49423, USA∗
+                                                        4
+                                                          Département de Physique Nucléaire, IRFU, CEA, Université Paris-Saclay, 91191 Gif-sur-Yvette, France
+                                                                          5
+                                                                            RIKEN Nishina Center, Hirosawa 2-1, Wako, Saitama 351-0198, Japan
+                                                              6
+                                                                Center for Nuclear Study, University of Tokyo, Hongo 7-3-1, Bunkyo, Tokyo 113-0033, Japan
+                                                 7
+                                                   Department of Physics, Institut für Kernphysik, Technische Universität Darmstadt, D-64289 Darmstadt, Germany
+                                              8
+                                                Dipartimento di Fisica e Astronomia “G. Galilei” and INFN - Sezione di Padova, Via Marzolo 8, 35131 Padova, Italy
+                                                                              9
+                                                                                Departamento de Fı́sica Atómica, Molecular y Nuclear, Facultad de
+                                                                             Fı́sica, Universidad de Sevilla, Apartado 1065, E-41080 Sevilla, Spain
+                                                                                10
+                                                                                   Département des Accélérateurs, de Cryogénie et de Magnétisme,
+                                                                               IRFU, CEA, Université Paris-Saclay, 91191 Gif-sur-Yvette, France
+                                                                             11
+                                                                                Département d’électronique des Détecteurs et d’Informatique pour la
+                                                                       Physique, IRFU, CEA, Université Paris-Saclay, 91191 Gif-sur-Yvette, France
+                                                                                  12
+                                                                                     School of Physics, Peking University, Beijing 100871, China
+                                            13
+                                               Institut de Physique Nucléaire, IN2P3-CNRS, Université Paris-Sud, Université Paris-Saclay, 91406 Orsay Cedex, France
+                                                                             14
+                                                                                Department of Physics, Tohoku University, Miyagi 980-8578, Japan
+                                                  15
+                                                     Department of Applied Physics, University of Miyazaki, Gakuen-Kibanadai-Nishi 1-1, Miyazaki 889-2192, Japan
+                                                                                        16
+                                                                                           Department of Physics, Ehwa Womans University
+                                                     17
+                                                        Department of Physics, Tokyo Institute of Technology, 2-12-1 O-Okayama, Meguro, Tokyo 152-8551, Japan
+                                                               18
+                                                                  Department of Physics, University of Tokyo, Hongo 7-3-1, Bunkyo, Tokyo 113-0033, Japan
+                                                                               19
+                                                                                  Department of Physics, Kyoto University, Kyoto 606-8502, Japan
+                                                                       20
+                                                                          Department of Physics, Kyushu University, Nishi, Fukuoka 819-0367, Japan
+                                                                              21
+                                                                                 Department of Physics, Technische Universität Munchen, Germany
+                                                     22
+                                                        Département d’Ingénierie des Systèmes, IRFU, CEA, Université Paris-Saclay, 91191 Gif-sur-Yvette, France
+                                                                                                      (Dated: January 31, 2024)
+                                                             The structure and decay of the most neutron-rich beryllium isotope, 16 Be, has been investigated
+                                                          following proton knockout from a high-energy 17 B beam. Two relatively narrow resonances were
+                                                          observed for the first time, with energies of 0.84(3) and 2.15(5) MeV above the two-neutron decay
+                                                          threshold and widths of 0.32(8) and 0.95(15) MeV respectively. These were assigned to be the ground
+                                                          (J π = 0+ ) and first excited (2+ ) state, with Ex = 1.31(6) MeV. The mass excess of 16 Be was thus
+                                                          deduced to be 56.93(13) MeV, some 0.5 MeV more bound than the only previous measurement.
+                                                          Both states were observed to decay by direct two-neutron emission. Calculations incorporating the
+                                                          evolution of the wavefunction during the decay as a genuine three-body process reproduced the
+                                                          principal characteristics of the neutron-neutron energy spectra for both levels, indicating that the
+                                                          ground state exhibits a strong spatially compact dineutron component, while the 2+ level presents
+                                                          a far more diffuse neutron-neutron distribution.
+
+                                                          PACS numbers: 21.10.Dr, 25.40.-h, 29.30.Hs, 27.20.+n
+
+
+                                              The structure of nuclei lying far from beta stability              The light neutron-rich nuclei are of particular interest in
+                                           represents a rich testing ground for our understanding                this context as the dripline and beyond is experimentally
+                                           of nuclear structure and other quantum phenomena ow-                  accessible and they are amenable to being described by a
+                                           ing to the large imbalance in the neutron-to-proton ratio.            wide range of theoretical approaches [1], ranging from the
+                                                                                                                 phenomenological shell-model [2] to more ab initio ap-
+                                                                                                                 proaches [3] as well as those incorporating explicitly the
+                                                                                                                 continuum [4]. Few-body effects, including correlations,
+                                           ∗ Present address
+                                                                                                                 play a central role in the structure of the most neutron-
+                                                                                                                                2
+
+rich systems, as is most apparent in two-neutron halo                            10
+
+
+
+                                                                Efficiency [%]
+nuclei whereby the halo neutron correlations are critical
+to the binding of the system. In more general terms,
+                                                                                   5
+such systems have the potential to offer insight into the
+physics of open quantum systems [5].
+   In the case of systems that lie two neutrons beyond the                             0   2        4        6         8        10
+
+
+dripline, such as the subject of the present work 16 Be [6],
+                                                                                 200
+two-neutron correlations play a crucial role and can, in
+
+
+
+
+                                                               Counts/100 keV
+principle, be probed through the system’s decay into a                                                  17
+core (14 Be) and two neutrons. Experimentally, the inves-                        150                     B(p,2p)14Be+n+n
+tigation of two-neutron decay is challenging and histori-
+cally much effort has been given over to the exploration                         100
+of two-proton decay [7]. In that case, however, the initial-
+state correlations are strongly perturbed by the effects of                      50
+the Coulomb barrier and the Coulomb component of the
+proton-proton final-state interaction (FSI).
+                                                                                   0
+   In the last decade, advances in neutron detection tech-                          0      2        4        6         8       10
+niques and the ability to produce sufficiently intense                                         Efnn (14Be+n+n) [MeV]
+near-dripline beams have enabled a series of investiga-
+tions to be made on two-neutron unbound systems [8–14]          FIG. 1: (Color online) Relative-energy spectrum of 14 Be+n+
+and excited two-neutron continuum states [15–21]. The           n events (Ef nn ) following the 17 B(p, 2p) reaction. The red line
+decay of excited states of 8 He, 14 Be and 20,24 O, as well     represents the best fit, incorporating all experimental effects,
+as the ground-state decay of 10 He, exhibit signatures of       up to 4 MeV (χ2 /ndf = 1.3) including 16 Be resonances at
+                                                                0.84 and 2.15 MeV (dotted lines). The upper panel displays
+sequential decay through resonances in the A−1 systems.
+                                                                the overall detection efficiency, including the effects of the
+In all cases where the n-n observables were explored, an        neutron cross-talk rejection filter.
+enhancement of the cross-section at low relative n-n en-
+ergies and/or angles was observed. Importantly, the in-
+terpretation of all of the measurements have employed
+rather simplified approaches, ignoring, for example, the        tope Beam Factory of the RIKEN Nishina Center. The
+initial state correlations or the effects of the FSI as the     secondary beam of 17 B (with E ∼ 277 MeV/nucleon and
+system decays.                                                  I ∼ 1.4 × 104 pps) was produced by fragmentation of a
+   In the case of 16 Be, which has been the subject of a        48
+                                                                   Ca primary beam on a thick Be target and prepared us-
+single previous study [11], the relatively strong enhance-      ing the BigRIPS fragment separator [23]. The beam par-
+ment observed for low n-n relative energies and corre-          ticles were tracked event-by-event using two drift cham-
+spondingly small opening angles was interpreted as a            bers onto the 15 cm thick liquid hydrogen target of MI-
+signature of “dineutron decay”. Specifically, comparison        NOS [24]. The trajectories of the two protons from the
+was made with two-body decay into 14 Be and a quasi-            (p, 2p) reaction were determined using the Time Projec-
+bound dineutron, followed by the decay of the latter as         tion Chamber of MINOS, which permitted the recon-
+described by the n-n s-wave scattering length, and with         struction of the reaction vertex with a resolution (fwhm)
+three-body phase-space decay (no FSI between any of the         of ∼ 5 mm [25]. The use of a thick target combined with
+decay products). The overly simplified character of this        the determination of the vertex allowed for a significant
+comparison was noted by Ref. [22], including importantly        enhancement in the luminosity whilst maintaining a good
+the lack of consideration of the n-n FSI in the three-body      invariant-mass resolution.
+decay.                                                             The forward going beam-velocity charged fragments
+   In this Letter we report on a new investigation of 16 Be     and neutrons were detected using the SAMURAI spec-
+with greatly enhanced statistics, better resolution and         trometer [26, 27] and the neutron array NEBULA [28,
+superior acceptances. As a result, the ground and first         29]. Significant care was taken to eliminate cross-talk
+excited states of 16 Be have been clearly identified for        events (neutrons detected more than once in the array)
+the first time, allowing for an unambiguous and rela-           offline, with the percentage of such events being reduced
+tively precise determination of the mass of 16 Be. Fur-         to less than ∼ 4% [25]. The energy of the unbound
+thermore, both states are clearly seen to decay by direct       16
+                                                                   Be was reconstructed from the relative energy of the
+two-neutron emission. Comparison is made with results           14
+                                                                   Be + n + n decay products (Ef nn ) as the invariant
+of three-body modeling of 16 Be and its decay where, im-        mass of the system minus the masses of its constituents
+portantly, the time evolution of the initial-state wave-        (Fig. 1). As 14 Be has no bound excited states, the en-
+function is taken into account.                                 ergy so determined reflects directly the energy above the
+   The experiment was performed at the Radioactive Iso-         2n emission threshold. The resolution in relative energy
+                                                                                                                                            3
+
+                   3                                                              [11], which also employed proton removal from 17 B but
+                                                                 2+               only identified a single broader (Γ = 0.8+0.1
+                                                                                                                            −0.2 MeV) struc-
+                                                                                  ture at 1.35(10) MeV, arise from the much enhanced lu-
+                                                                                  minosity of the present experiment coupled, importantly,
+                                                                                  with a superior detection efficiency at relative energies
+
+
+
+
+    Energy [MeV]
+                   2                                                              away from threshold and a better resolution. The present
+                                         5/2+
+                                                                                  result, when combined with others [35–38] not available
+                            2+                                                    at the time of the compilation of Ref. [34], should allow
+                                                                                  for more reliable mass-surface extrapolations to be made
+                                                                                  for neighboring nuclei, including 17,18 Be, and may thus
+                   1                                             0+               provide a guide to their possible existence as identifiable
+                                                                                  resonances in the 3n and 4n continua.
+                                                                                     As an even-even nucleus, the low-lying level structure
+                                                                                  of 16 Be will comprise a J π = 0+ ground state and very
+                            0+                                                    probably a 2+ first excited state, which we associate with
+                   0
+                                 Ref. [43]      Present    WBP        Ref. [11]   the two resonances observed here. As such the excita-
+                       14        15                       16                      tion energy of the 2+ level is 1.31(6) MeV, making it
+                        Be          Be                     Be                     the lowest lying 2+ state in the beryllium isotopic chain
+                                                                                  [39, 40]. Shell-model calculations performed in the s-
+FIG. 2: (Color online) Low-lying level schemes of the most
+neutron-rich beryllium isotopes. The shaded bands represent
+                                                                                  p-sd-pf model space with the WBP Hamiltonian [11]
+the error bars of the measured energies. The three columns                        predict the ground state to be unbound to 2n emission
+on the right correspond to 16 Be present results, shell-model                     by 0.9 MeV and the first excited state to be a 2+ level
+calculations (WBP) [11], and the result of Ref. [11].                             at 2.7 MeV (Ex = 1.9 MeV), in good agreement with
+                                                                                  the present observations (Fig. 2). No results are yet
+                                                                                  available from ab initio approaches or the Gamow Shell
+                p                                                                 Model. However, the three-body model employed here
+varied as ∼ 0.5 Ef nn MeV [25] whilst the efficiency var-                         and detailed below is crafted explicitly to explore contin-
+ied smoothly with relative energy and was around 5%                               uum states and predicts, using the present energy for the
+in the range of interest (Fig. 1). Further details of the                         ground state as an input, the 2+ level at Ex = 1.3 MeV.
+setup, simulations and analysis techniques, including the                            Turning to the two-neutron decay of 16 Be, Fig. 2 dis-
+neutron cross-talk rejection filter and associated verifica-                      plays the level schemes of 14−16 Be[57]. Levels in 15 Be are
+tions, may be found in Refs. [14, 25, 28–31].                                     of importance in terms of whether energetically the states
+   The energy spectrum of 14 Be + n + n events shown in                           in 16 Be can decay sequentially via 15 Be and also in defin-
+Fig. 1 is dominated by two strongly populated resonance-                          ing the 14 Be-n interaction for the three-body modeling
+like structures in the region below 4 MeV. The spectrum                           of 16 Be. Although the shell model [41] and systematics
+was fit in this range employing two Breit-Wigner line-                            of the N = 11 isotones [42] predict the lowest-lying lev-
+shapes with energy-dependent widths [32] as inputs for a                          els in 15 Be to be J π = 5/2+, 1/2+ , 3/2+ , only one level,
+complete simulation of the setup, secondary beam char-                            believed to be the 5/2+ and lying 1.8(1) MeV above the
+acteristics and reaction process [25]. As a result, 16 Be                         1n threshold with a width of 0.58(20) MeV, has been ob-
+resonance energies of E = 0.84(3) and 2.15(5) MeV, and                            served in a neutron transfer study with a 14 Be beam [43].
+widths of respectively Γ = 0.32(8) and 0.95(15) MeV,                              A series of studies using nucleon removal and fragmenta-
+were obtained. Whilst the slight excess of counts, with                           tion type reactions [25, 44, 45], including a search for the
+respect to the best fit, for energies above ∼ 4 MeV                               3n decay of levels via the unbound 2+ state of 14 Be [46],
+might suggest a very small contribution from the non-                             have not identified any other state. As such, energetically
+resonant continuum and/or very broad, weakly popu-                                the 16 Be ground state must decay by direct two-neutron
+lated higher-lying structures, their inclusion makes no                           emission to the 14 Be ground state, whereas the 2+ level
+discernible changes to the results for the resonances [25].                       may decay sequentially via the known 15 Be resonance. It
+   Combining the energy of the lowest lying resonance                             should be noted that decay via any levels in 15 Be which
+(or S2n ) with the mass of 14 Be [33] allows the mass                             in turn decay via two-neutron unbound 14 Be(2+ ) to 12 Be
+excess of 16 Be to be determined as 56.93(13) MeV,                                will not be observed in the present channel.
+where the uncertainty is dominated by that of 14 Be.                                 Experimentally, the characteristics of the decay have
+This is 0.52 MeV more bound than the mass excess of                               been investigated, as shown in Fig. 3, using Dalitz plots of
+57.45(17) MeV derived from the result of Ref. [11], and                           the normalized relative energies εij = Eij /Ef nn (equiv-
+0.77 MeV more bound than the mass-surface extrapola-                              alent to the normalized invariant masses employed in
+tion of 57.68(50) MeV [34][56]. The differences in the                            Refs. [15, 20, 21]). In the absence of any interaction,
+present results with respect to the study of Spyrou et al.                        three-body phase-space decay leads to a uniform distri-
+                                                                                                                                                                                      4
+
+
+                                          16                                                      16
+                                                                                                                           lowed the lowest 0+ and 2+ states in the 14 Be + n + n
+                                               Be(0+)                                                  Be(2+)              continuum to be identified. Calculations were carried out
+
+Counts
+     100                                                       100                                                         using the Gogny-Pires-Torreil n-n potential and a core-n
+         50                                                     50                                                         potential fixed by the energy of the d-wave resonance of
+                                                                                                                           15
+                                                                                                                              Be, supplemented by a two-parameter Gaussian three-
+            0                                                  1 0                                                     1   body force in order to fix the energy of the 16 Be 0+ state
+                         0.5                         0.5                          0.5                      0.5             at 0.85 MeV above the 2n threshold (in Ref. [48] the
+                    εn                                ε fn                   εn                             ε fn           energy from Spyrou et al. [11] was employed). The two-
+                      n             1 0                                          n          1 0                            neutron probability densities determined for both states
+            6                                                            6                                                 are shown in Fig. 3 as a function of the distances 14 Be-nn
+                                                     +
+                                                                                                           2+
+                                                                                                                           (ry ) and n-n (rx ). In the case of the 0+ state, the den-
+                                                 0
+                                                                                                                           sity distribution, which is characterized by the three-lobe
+            4                                                            4
+                                                                                                                           structure of an essentially pure d-wave configuration, ex-
+  ry (fm)                                                      ry (fm)                                                     hibits a strong spatially compact dineutron admixture.
+            2                                                            2
+                                                                                                                           In contrast, the 2+ level presents a quite diffuse neutron-
+                                                                                                                           neutron spatial distribution. In the case of the only other
+                                                                                                                           three-body calculation of the structure of 16 Be [41], the
+            0
+                0              2    4        6             8
+                                                                         0
+                                                                             0          2    4         6           8
+                                                                                                                           ground state was also found to be dominated by a com-
+                                   rx (fm)                                                  rx (fm)                        pact dineutron configuration, but no predictions were
+                                                                                                                           made for the energy or configuration of the 2+ level.
+  FIG. 3: (Color online) Top: experimental Dalitz plots of the
+                                                                                                                              As indicated above, the energy of the 2+ resonance
+  normalized energies 14 Be-n (εf n ) vs n-n (εnn ) for the decay
+  of the two observed states in 16 Be, selected by gates in Ef nn                                                          was computed to be 2.15 MeV (Ex = 1.30 MeV), in very
+  between 0–1.2 and 1.7–3.0 MeV (see Fig. 1). Bottom: theoret-                                                             good agreement with the excited state observed here.
+  ical spatial probability distributions P (rx , ry ) for each state                                                       The resonance widths were also evaluated and values
+  in terms of the distances 14 Be-nn (ry ) vs n-n (rx ), with the                                                          of Γ(0+ ) = 0.10 and Γ(2+ ) = 0.42 MeV were found,
+  color scale ranging from 0 to 0.12 fm−2 .                                                                                both smaller than experiment. The model at present,
+                                                                                                                           however, treats the 14 Be core as spherical and inert [47]
+                                                                                                                           and the inclusion of deformed core excited states may in-
+                                                                                                                           crease the predicted widths [48]. It may be noted that
+  bution within the kinematical boundary of the plot. A                                                                    in Ref. [41] a width of 0.17 MeV was calculated for the
+  clear enhancement, however, is visible at low εnn for both                                                               ground state[58], while a value of 0.42 MeV was estimated
+  16
+     Be states. No evidence is seen for sequential decay via                                                               in a simplified picture of 2n cluster decay [50]. In both
+  states in 15 Be, which would manifest itself as bands in                                                                 cases, however, the input in terms of the energy of the
+  εf n corresponding to 14 Be-n FSI [15, 20]. It is clear,                                                                 ground state was the higher value of the earlier study of
+  therefore, that both the ground and 2+ levels of 16 Be                                                                   Ref. [11] (Fig. 2).
+  decay via direct two-neutron emission.                                                                                      In order to investigate the relationship between the
+     In order to explore what may be deduced regarding                                                                     measurements and the predicted structure of the 16 Be
+  the structure of 16 Be from the observed two-neutron de-                                                                 states (Fig. 3), the wavefunctions, which are not station-
+  cay, the natural avenue is comparison with three-body                                                                    ary states, were used to find the solution of an inhomoge-
+  (14 Be+n+n) modeling, incorporating a realistic descrip-                                                                 neous equation where the source term takes into account
+  tion of the decay. The approach used here to construct                                                                   all interactions (n-n, core-n and three-body) [51]. This
+  the 16 Be wavefunction in the continuum is described in                                                                  provides the correlations between the three bodies pro-
+  detail in Refs. [47, 48] and is based on the standard Ja-                                                                duced asymptotically, in the spirit of the calculations of
+  cobi coordinates for three-body systems using the hyper-                                                                 Ref. [52]. Fig. 4 displays the results for the n-n energy
+  spherical formulation [49]. As such, the configurations                                                                  distributions (εnn )[59], after filtering through the simu-
+  compatible with the total J π of the system are labeled                                                                  lations which account for the experimental effects. The
+  {K, ℓx , ℓy , ℓ, Sx } where: ℓx , ℓy denote the relative orbital                                                         experimental εnn spectra were obtained by fitting the
+  angular momentum between the neutrons and between                                                                        Ef nn spectra with the two resonances (Fig. 1) for each
+  the neutron pair and the core, respectively; ℓ is the total                                                              bin in εnn .
+  orbital angular momentum; Sx is the total spin; and K is                                                                    The comparison shows that the calculations capture
+  the so-called hypermomentum that defines the effective                                                                   the overall trend of the measurements, which exhibit en-
+  barriers in the hyperradial coupled-channels system.                                                                     hancements for both states at small n-n relative energy.
+     The principal feature of the method is the definition of                                                              In particular, the calculations for the decay of the 2+ level
+  a resonance operator, the eigenvalues of which describe                                                                  exhibit a more pronounced enhancement at small εnn ,
+  localized continuum structures as a combination of dis-                                                                  although the initial state presents a rather diffuse n-n
+  cretized continuum states of different energy. This al-                                                                  spatial distribution as compared to the 0+ level (Fig. 3).
+                                                                                                                                               5
+
+                                                                                   n-n spatial configuration for the 2+ state and a signifi-
+                                 16       +                      16       +        cantly more diffuse one for the 0+ ground state [25], in
+           300
+                                      Be(0 )                          Be(2 )
+                                                                                   contrast with the microscopic predictions.
+                                                                                      In summary, the structure and decay of the heaviest
+
+  Counts
+           200                                                                     known beryllium isotope, 16 Be, has been investigated fol-
+                                                                                   lowing proton knockout from a high-energy 17 B beam.
+                                                                                   The study benefited from the enhanced luminosity of-
+           100
+                                                                                   fered by an intense secondary 17 B beam coupled with a
+                                                                                   thick liquid hydrogen target, incorporating vertex detec-
+            0                                                                      tion, and a large acceptance setup. The ground (0+ ) and
+                 0   0.2   0.4    0.6   0.8     0    0.2   0.4    0.6   0.8    1
+                                                                                   first excited (2+ ) states were observed for the first time as
+                                               εnn                                 relatively narrow resonances, at 0.84(3) and 2.15(5) MeV
+                                                                                   above the 2n decay threshold with widths of 0.32(8) and
+FIG. 4: (Color online) Normalized n-n energy distributions                         0.95(15) MeV respectively. A ground-state mass excess
+for the 0+ and 2+ levels compared to the predictions of the                        of 56.93(13) MeV was thus determined, some 0.5 MeV
+three-body model incorporating a realistic description of the                      more bound than the only previous measurement [11].
+decay (red lines, see text).
+                                                                                   The excitation energy of the 2+ level, 1.31(6) MeV, is in
+                                                                                   good accord with WBP interaction shell-model calcula-
+                                                                                   tions [11] as well as the three-body modeling of 16 Be pre-
+                                                                                   sented here. Both states were found to decay via direct
+This reflects, in part, the influence of the corresponding                         two-neutron emission to the 14 Be ground state, despite
+initial state n-n momentum distributions which, in sim-                            sequential decay via 15 Be being energetically allowed in
+ple terms, will favor small relative momenta for the 2+                            the case of the 2+ level.
+level and the contrary for the more compact dineutron-                                Realistic three-body modeling incorporating, impor-
+like configuration that dominates the 0+ state.                                    tantly, the asymptotic properties after the time evolu-
+   Within the calculations, the more detailed form of the                          tion of the initial resonance wavefunction, was employed
+relative-energy distributions is governed by the interfer-                         to explore the two-neutron decay. The calculations were
+ence between the lowest-K configurations, with weights                             seen to reproduce the principal features of the neutron-
+that shift from the dominant K = 4 terms in the initial                            neutron energy as a result of a genuine three-body decay
+state to mostly K = 0, 2 asymptotically. This leads to                             for both the ground and excited states of 16 Be. In the
+an increase of the relative s-wave components since they                           case of the former, the wavefunction exhibited a strong
+are subject to smaller centrifugal barriers, as discussed in                       compact dineutron admixture, while the latter presented
+a more general context in the time-dependent method of                             a much more diffuse neutron-neutron spatial distribu-
+Ref. [53]. The calculations for the decay of the 2+ state                          tion. In more general terms, the approach presented
+deviate from experiment above εnn ∼ 0.7, with theory                               here demonstrates the importance of realistic modeling
+exhibiting a minimum followed by a rise at high εnn .                              including the decay process itself in order to investigate
+This behavior is attributed to interference between the                            two-neutron decay.
+K = 2 and 4 components of the wavefunction. It remains                                Acknowledgments.— The authors wish to extend their
+to be determined whether more complete calculations,                               thanks to the accelerator staff of the RIKEN Nishina
+including 14 Be core excited states and the inclusion in                           Center for their efforts in delivering the intense 48 Ca
+the core-n potential of angular momentum channels be-                              beam. J.G., F.M.M. and N.A.O. acknowledge partial
+yond that defined by the 15 Be 5/2+ resonance (namely                              support from the Franco-Japanese LIA-International As-
+the 1/2+ and 3/2+ states when experimentally located)                              sociated Laboratory for Nuclear Structure Problems as
+could change the K and ℓ admixtures and further im-                                well as the French ANR-14-CE33-0022-02 EXPAND.
+prove the agreement with experiment.                                               J.C. acknowledges financial support by the European
+   In more general terms the present work underlines the                           Union’s Horizon 2020 research and innovation program
+need to go beyond naive descriptions of two-neutron de-                            under the Marie Sklodowska-Curie grant agreement No.
+cay, such as that invoked in earlier studies [10, 19], in-                         101023609, by MCIN/AEI/10.13039/501100011033 un-
+cluding that of 16 Be [11], and employ realistic wavefunc-                         der I+D+i project No. PID2020-114687GB-I00, and
+tions that are properly time evolved to describe the three-                        by the Consejerı́a de Economı́a, Conocimiento, Em-
+body decay. In a similar vein, techniques that employ                              presas y Universidad, Junta de Andalucı́a (Spain)
+only the effects of the s-wave n-n FSI [54] to derive aver-                        and “ERDF-A Way of Making Europe” under PAIDI
+age n-n separations in the initial states of these systems                         2020 project No. P20 01247.           J.G.C. is supported
+[15, 20, 21, 55] also suffer from major deficiencies. Indeed,                      by MCIN/AEI/10.13039/501100011033 under I+D+i
+in such an approach our measured n-n energy distribu-                              project No. PID2021-123879OB-C21. This work was
+tions would be interpreted in terms of a rather compact                            also supported in part by JSPS KAKENHI Grant
+                                                                                                                                 6
+
+No. 24740154 and 16H02179, MEXT KAKENHI Grant                      [25] B. Monteagudo, Ph.D. thesis, LPC-Caen, Nor-
+No. 24105005 and 18H05404, the WCU (R32-2008-000-                       mandie Université (2019), https://theses.hal.science/tel-
+10155-0), the GPF (NRF-2011-0006492) programs of the                    02518505.
+                                                                   [26] T. Kobayashi et al., Nucl. Instrum. Methods Phys. Res.,
+NRF Korea, the HIC for FAIR, the CUSTIPEN (China-
+                                                                        Sect. B 317, 294 (2013).
+US Theory Institute for Physics with Exotic Nuclei)                [27] Y. Shimizu et al., Nucl. Instrum. Methods Phys. Res.,
+funded by the US Department of Energy, Office of Science                Sect. B 317, 739 (2013).
+under grant number DE-SC0009971, the Office of Nu-                 [28] T. Nakamura, Y. Kondo et al., Nucl. Instrum. Methods
+clear Physics under Awards No. DE-SC0013365 (MSU)                       Phys. Res., Sect. B 376, 156 (2016).
+and No. DE-SC0018083 (NUCLEI SciDAC-4 Collabora-                   [29] Y. Kondo et al., Nucl. Instrum. Methods Phys. Res.,
+tion), and the European Research Council through the                    Sect. B 463, 173 (2020).
+ERC Starting Grant No. MINOS-258567.                               [30] A. Corsi et al., Phys. Lett. B 797, 134843 (2019).
+                                                                   [31] Y. Kubota et al., Phys. Rev. Lett. 125, 252501 (2021).
+                                                                   [32] J. Gibelin, Few-Body Syst. 64, 14 (2023).
+                                                                   [33] M. Wang et al., Chinese Phys. C 45, 030003 (2021).
+                                                                   [34] G. Audi et al., Nucl. Phys. A 729, 337 (2003).
+                                                                   [35] J.L. Lecouey et al., Phys. Lett. B 672, 6 (2009).
+ [1] C. Forssén et al., Phys. Scr. T152, 014022 (2013).           [36] Z.H. Yang et al., Phys. Rev. Lett. 126, 082501 (2021).
+ [2] See, for example, C. Yuan et al., Phys. Rev. C 85, 064324
+                                                                   [37] A. Spyrou et al., Phys. Lett. B 683, 129 (2010).
+     (2012).
+                                                                   [38] L. Gaudefroy et al., Phys. Rev. Lett. 109, 202503 (2012).
+ [3] See, for example, H. Hegert, Front. Phys. 8:379 (2020).       [39] NNDC-ENSDF, https://www.nndc.bnl.gov.
+ [4] See, for example, N. Michel, M. Ploszjcsak, Gamow Shell       [40] T. Sugimoto et al., Phys. Lett. B 654, 160 (2007).
+     Model: The Unified Theory of Nuclear Structure and Re-        [41] A.E. Lovell et al., Phys. Rev. C 95, 034605 (2017).
+     actions, Lecture Notes in Physics 983 (Springer, 2021).       [42] X. Pereira-López et al., Phys. Lett. B 811, 135939 (2020).
+ [5] N. Michel, et al., J. Phys. G: Nucl. Part. Phys. 37, 064042
+                                                                   [43] J. Snyder et al., Phys. Rev. C 88, 031303(R) (2013).
+     (2010).
+                                                                   [44] A. Spyrou et al., Phys. Rev. C 84, 044309 (2011).
+ [6] T. Baumann et al., Phys. Rev. C 67, 061303(R) (2003).         [45] B. Monteagudo et al., in preparation.
+ [7] M. Pfutzner et al., Rev. Mod. Phys. 84, 567 (2012) and        [46] A.N. Kuchera et al., Phys. Rev. C 91, 017304 (2015).
+     references therein.                                           [47] J. Casal, Phys. Rev. C 97, 034613 (2018).
+ [8] Yu. Aksyutina et al., Phys. Lett. B 666, 430 (2008).          [48] J. Casal, J. Gómez-Camacho, Phys. Rev. C 99, 014604
+ [9] H.T. Johansson et al., Nucl. Phys. 847, 66 (2010).
+                                                                        (2019).
+[10] Z. Kohley et al., Phys. Rev. C 87, 011304 (2013).
+                                                                   [49] M.V. Zhukov et al., Phys. Rep. 231, 151 (1993).
+[11] A. Spyrou et al., Phys. Rev. Lett. 108, 102501 (2012).        [50] H. T. Fortune, Phys. Rev. C 99, 044318 (2019).
+[12] E. Lunderberg et al., Phys. Rev. Lett. 108, 142503            [51] J. Casal, J. Gómez-Camacho, in preparation (2023).
+     (2012).                                                       [52] L.V. Grigorenko et al., Phys. Rev. C 80, 034602 (2009).
+[13] C. Caesar et al., Phys. Rev. C 88, 034313 (2013).             [53] S.M. Wang, W. Nazarewicz, Phys. Rev. Lett. 126,
+[14] Y. Kondo et al., Phys. Rev. Lett. 116, 102503 (2016).
+                                                                        142501 (2021).
+[15] F.M. Marqués et al., Phys. Rev. C 64, 061301(R) (2001).
+                                                                   [54] R. Lednicky, L. Lyuboshits, Sov. J. Nucl. Phys. 35, 770
+[16] Y. Aksyutina et al., Phys. Rev. Lett. 111, 242501 (2013).          (1982).
+[17] C.R. Hoffman et al., Phys. Rev. C 83, 031303(R) (2011).       [55] F.M. Marqués et al., Phys. Lett. B 476, 219 (2000).
+[18] M.D. Jones et al., Phys. Rev. C 92, 051306(R) (2015).         [56] More recent mass evaluations list the experimental result
+[19] J.K. Smith et al., Nucl. Phys. A 955 27 (2016).
+                                                                        of Ref. [11] and no mass-surface extrapolations are made.
+[20] A. Revel et al., Phys. Rev. Lett. 120, 152504 (2018).
+                                                                   [57] Two other excited states in 14 Be lie above 3 MeV [16].
+[21] B. Laurent et al., J. Phys. G: Nucl. Part. Phys. 46 (2019)    [58] An almost identical width of 0.16 MeV was predicted by
+     03LT02.                                                            the present model [47] when employing the ground state
+[22] F.M. Marqués et al., Phys. Rev. Lett. 109, 239201                 energy of Ref. [11].
+     (2012).                                                       [59] The n-n relative energy distribution (combining the rel-
+[23] T. Kubo, Nucl. Instrum. Methods Phys. Res., Sect. B
+                                                                        ative momentum and angle information) provides for the
+     204, 97 (2003).
+                                                                        most complete probe of the corresponding correlations.
+[24] A. Obertelli et al., Eur. Phys. J. A 50, 8 (2014).
+

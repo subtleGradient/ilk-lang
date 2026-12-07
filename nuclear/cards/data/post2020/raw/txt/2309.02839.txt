@@ -1,0 +1,503 @@
+                                                                Surprising charge-radius kink in the Sc isotopes at N =20
+
+                                             Kristian König ,1, 2, ∗ Stephan Fritzsche ,3, 4 Gaute Hagen ,5, 6 Jason D. Holt ,7, 8 Andrew Klose,9 Jeremy
+                                                 Lantis ,1, 10 Yuan Liu,1 Kei Minamisono ,1, 11, † Takayuki Miyagi ,2, 12, 13 Witold Nazarewicz ,1, 11
+                                                 Thomas Papenbrock ,6, 14 Skyy V. Pineda ,1, 10 Robert Powel,1, 11 and Paul-Gerhard Reinhard 15
+                                                            1
+                                                               Facility for Rare Isotope Beams, Michigan State University, East Lansing 48824, USA
+                                                        2
+                                                          Department of Nuclear Physics, Technische Universität Darmstadt, 64289 Darmstadt, Germany
+                                                                                    3
+                                                                                      Helmholtz Institute Jena, 07743 Jena, Germany
+                                                          4
+                                                            Theoretisch-Physikalisches Institut, Friedrich-Schiller-Universität Jena, 07743 Jena, Germany
+                                                                            5
+                                                                              Oak Ridge National Laboratory, Oak Ridge, TN 37830, USA
+                                                      6
+                                                        Department of Physics and Astronomy, University of Tennessee, Knoxville, Tennessee 37996, USA
+                                                                              7
+                                                                                TRIUMF, Vancouver, British Colombia, V6T 2A3 Canada
+                                                                    8
+                                                                      Department of Physics, McGill University, Montréal, QC H3A 2T8, Canada
+
+
+
+
+arXiv:2309.02839v1 [nucl-ex] 6 Sep 2023
+                                                           9
+                                                             Department of Chemistry and Biochemistry, Augustana University, Sioux Falls 57197, USA
+                                                                 10
+                                                                    Department of Chemistry, Michigan State University, East Lansing 48824, USA
+                                                         11
+                                                            Department of Physics and Astronomy, Michigan State University, East Lansing 48824, USA
+                                            12
+                                               ExtreMe Matter Institute EMMI, GSI Helmholtzzentrum für Schwerionenforschung GmbH, 64291 Darmstadt, Germany
+                                                               13
+                                                                  Max-Planck-Institut für Kernphysik, Saupfercheckweg 1, 69117 Heidelberg, Germany
+                                                              14
+                                                                 Physics Division, Oak Ridge National Laboratory, Oak Ridge, Tennessee 37831, USA
+                                                                             15
+                                                                                Friedrich-Alexander Universität, Erlangen 91058, Germany
+                                                                                                (Dated: September 7, 2023)
+                                                         Charge radii of neutron deﬁcient 40 Sc and 41 Sc nuclei were determined using collinear laser spec-
+                                                       troscopy. With the new data, the chain of Sc charge radii extends below the neutron magic number
+                                                       N = 20 and shows a pronounced kink, generally taken as a signature of a shell closure, but one
+                                                       notably absent in the neighboring Ca, K and Ar isotopic chains. Theoretical models that explain
+                                                       the trend at N = 20 for the Ca isotopes cannot reproduce this puzzling behavior.
+
+
+                                             Introduction: The introduction of the nuclear shell           magnitude is comparable with that of the doubly-magic
+                                                                                                           56
+                                          model [1, 2] enabled the understanding of diverse observ-           Ni [15], which is known to be a soft doubly-magic nu-
+                                          ables, such as nuclear global properties and excitation          cleus [16] prone to polarization effects.
+                                          energies. The numbers of nucleons that completely fill a            There is one exception at the magic number N = 20 for
+                                          shell are known as magic numbers, which are 2, 8, 20, 28,        the Ca isotopic chain [7, 8], where only a smooth variation
+                                          50, 82, and 126 in stable nuclei. The simple structure of        of charge radii has been observed. The absence of a kink
+                                          magic nuclei facilitate comparison with theories. With           extends to the neighboring Ar [17] and K [18–20] chains.
+                                          the advent of radioactive beam facilities, short-lived nu-       The origin of the apparent disappearance of kinks in the
+                                          clei far from stability can be investigated, in which new        Ar, K and Ca chains is still an open question. To shed
+                                          magic numbers are found and the traditional shell clo-           light on this unusual behavior, we carried out a measure-
+                                          sures vanish [3]. Particularly, the Ca isotopic chain at         ment of the charge radii across the N = 20 shell closure
+                                          the proton-shell closure Z = 20 has been of great in-            for the neutron-deficient Sc isotopes with Z = 21. At
+                                          terest for nuclear structure studies since it features two       low energies, the Sc nuclei have an additional proton in
+                                          stable doubly-magic isotopes 40,48 Ca. The intricate pat-        the 0f7/2 shell outside the magic Ca core. The presence
+                                          tern of charge radii along the Ca chain [4–8] has been           of the odd proton strongly impacts the core polarization
+                                          a long-standing challenge for many-body nuclear theory,          as evidenced by strong shape coexistence effects in the
+                                          see discussion in, e.g., Refs. [6, 8, 9].                        stable 45 Sc isotope [21]. The single proton in the 0f7/2
+                                             One interesting feature around magic gaps is a discon-        shell in 45 Sc may couple to the spherical 44 Ca core. On
+                                          tinuity, or a kink, in charge radii along isotopic or isotonic   the other hand, a proton hole in the 0d3/2 shell weakly
+                                          chains [10, 11]. A number of theoretical models have been        couples to the deformed 46 Ti core and leads to a col-
+                                          proposed to explain the kink, including pairing correla-         lective behavior. Since 40 Sc lies at the proton dripline
+                                          tions, particle-vibrational coupling and ground-state vi-        [22], continuum effects may impact the charge radius [8],
+                                          brational correlations, and spin-orbit effects [12–14]. The      though due to the blocking effect of the unpaired neutron
+                                          relation between the robustness of the magic number and          and proton in the 0d3/2 and 0f7/2 shell, respectively, the
+                                          the magnitude of the kink, however, is not obvious. In           pairing effects are expected to be suppressed.
+                                          the Ca chain at N = 28, there is a prominent kink, whose            Experiment: The 40,41 Sc isotopes were produced at
+                                                                                                           the National Superconducting Cyclotron Laboratory
+                                                                                                           by nucleon pick-up of a 40 Ca primary beam at 140
+                                          ∗ kkoenig@ikp.tu-darmstadt.de
+                                                                                                           MeV/nucleon in a Be target. The ions were separated us-
+                                          † minamiso@frib.msu.edu
+                                                                                                           ing the A1900 fragment separator [23] and transported to
+                                                                                                                               2
+
+a gas stopper [24], where the fast beam was thermalized.
+At a beam energy of 30 keV, the singly-charged bare ions
+were transported to the BECOLA facility [25, 26] with
+rates of approximately 15 000 and 20 000 ions/s for 40 Sc+
+and 41 Sc+ , respectively. There, the ions were guided
+into a helium-gas filled radio-frequency quadrupole trap
+(RFQ) [27], where they were cooled, accumulated and
+extracted as ion bunches to reduce the laser background
+[28]. The ion beam was overlapped with a collinear laser
+beam using a 30◦ electrostatic deflector. Between two 3-
+mm apertures placed 2.1 m apart, photons were counted
+with photo-multiplier tubes that were installed on top
+of a mirror-based detection system [25, 29]. This detec-
+tion region was floated on a scanning potential to perform
+Doppler tuning, which allowed us to operate the laser at a
+constant frequency while varying this potential by 250 V.
+To reference the isotope shift and to monitor potential
+long-term drifts, stable 45 Sc+ was introduced into the
+BECOLA RFQ from an offline Penning-ionization-gauge
+source [30] and probed every 4-6 h. When switching be-
+tween the isotopes, the beam energy was kept constant
+and the laser frequency was adapted to match the differ-        FIG. 1. Resonance spectra of the 3p6 3d4s 3 D2 → 3p6 3d4p 3 F3
+                                                                transition in 40,41,45 Sc. The frequency is relative to the tran-
+ent Doppler shift.                                              sition center of gravity of 45 Sc.
+   The 3p6 3d4s 3 D2 → 3p6 3d4p 3 F3 at 363.2 nm tran-
+sition was investigated in 40,41,45 Sc+ . The employed
+continuous-wave Ti-sapphire laser (Matisse TS, Sirah
+Lasertechnik) was stabilized to a wavemeter (WSU30,             tions from stable beam measurements at BECOLA [35].
+HighFinesse) and operated at 726 nm. The light was fre-         The laser frequency measurement was realized with a
+quency doubled (Wavetrain, Spectra Physics) to 363 nm,          wavemeter. According to a detailed study on devices
+transported via optical fiber to the beamline and irradi-       from the same manufacturer [36, 37] that we confirmed
+ated in collinear geometry. Spectroscopy was performed          for our device [35], a 2.8-MHz contribution was consid-
+with a laser power of 300 µW and a laser-beam diameter          ered. Due to the poor signal-to-noise ratio, the 40 Sc+
+of 1 mm.                                                        spectrum could not be fitted without constraints and the
+   Results: The obtained spectra are shown in Fig. 1.           ratios of the A and B parameters between the upper
+The lower signal quality of the 40 Sc+ resonance spec-          and lower level were fixed to those of 45 Sc+ . Neverthe-
+trum is caused by a significant contamination with 40 Ar+       less, the uncertainty of the B parameter was large and
+from the gas stopping cell. Its rate exceeded the 40 Sc+        differed by 1.2σ from the theoretically expected value
+rate by three orders of magnitude. To avoid overfill-           (Blower (exp.) = 58(64) MHz, Blower (theo.) = −19 MHz),
+ing the BECOLA RFQ, a short accumulation time of                see Ref. [38] for a detailed study of the hyperfine split-
+tacc (40 Sc+ ) = 20 ms had to be chosen, leading to a less      ting. Fixing the B parameter to the theoretical value
+efficient background suppression compared to 41 Sc+ with        leads to a shift of the center frequency by 2.3 MHz, which
+tacc (41 Sc+ ) = 1 s.                                           we consider as additional uncertainty. Adding the de-
+   The deduced isotope shifts δν A,45 = ν A − ν 45 are listed   scribed contributions in quadrature, leads to a total un-
+in Table I together with literature values of other Sc iso-     certainty of 8.1 and 4.0 MHz for 40 Sc and 41 Sc, respec-
+topes. The statistical uncertainty was 1.7 and 6.8 MHz          tively.
+for 41 Sc+ and 40 Sc+ , respectively, and approximately            Atomic Computations: To describe the electronic re-
+1.1 MHz for the 45 Sc+ reference spectra. The kinetic           sponse of the charge radii, detailed computations need
+beam energy was determined with 10−5 relative accu-             to be performed not only for the level structure but
+racy by evaluating the 45 Sc+ resonance frequencies to-         also the isotope (and hyperfine) parameters. Here, we
+gether with its rest-frame frequency, which was measured        have applied the multi-configuration Dirac-Hartree-Fock
+via collinear and anticollinear spectroscopy beforehand as      (MCDHF) method [39], based on different advanced
+described in Ref. [34], leading to a 0.2-MHz uncertainty        models, to generate the state functions and the elec-
+contribution.                                                   tronic mass-shift K (MS) and field-shift parameter F (el)
+   To consider a varying filling rate of the buncher due        for the standard parametrization of atomic isotope shifts.
+to different purity of the ion beam, a general 2 MHz            For light elements, such as Sc, the mass shift K (MS) =
+uncertainty is included, which corresponds to observa-          K (NMS) + K (SMS), with K (NMS) being the so-called
+                                                                                                                             3
+
+                              ′                                                  ′
+TABLE I. Isotope shifts δν A,A , diﬀerential mean square charge radii δhr 2 iA,A and rms charge radii Rch . The isotope shifts
+of 42−46 Sc are from [31, 32] but the nuclear charge radius was updated with the improved calculations of the atomic factors.
+The statistical and systematic uncertainty is given in parentheses. In the systematic uncertainty of R the uncertainty of the
+reference isotope 45 Sc of 0.0025 fm [33] is included.
+                                             ′                                                   ′
+ A, A′              I P (A)             δν A,A              Reference                     δhr 2 iA,A              Rch (A Sc)
+                                        (MHz)                                               (fm2 )                   (fm)
+ 40, 45               4−              -1594 (8)             This work                -0.226 (22) (175)         3.514 (3) (25)
+ 41, 45              7/2−             -1199 (4)             This work                -0.305 (10) (137)         3.503 (1) (20)
+ 42, 45               0+              -985 (11)                [31]                  0.076 (31) (100)          3.557 (4) (14)
+42m, 42               7+               +74 (5)                 [32]                    -0.210 (14) (7)          3.527 (5) (14)
+ 43, 45              7/2−              -631 (5)                [31]                    0.019(14)(65)           3.549 (2) (10)
+ 44, 45               2+               -287 (4)                [31]                   -0.051 (11) (32)           3.539 (2) (5)
+44m, 44               6+               +25 (4)                 [31]                    -0.071 (11) (2)          3.529 (2) (5)
+ 45, 45              7/2−                  0                   [33]                            0               3.5459 (0) (25)
+45m, 45              3/2+               -66 (2)                [31]                     0.187 (6) (6)           3.572 (1) (3)
+ 46, 45               4+               336 (3)                 [31]                    -0.124 (9) (31)          3.528 (1) (5)
+
+
+
+normal and K (SMS) the specific mass-shift coefficient, is
+known as most critical. Since these mass-shift parame-           TABLE II. Comparison of the total mass-shift K (MS) and
+                                                                 ﬁeld-shift F (el) parameters as obtained from three indepen-
+ters are very sensitive to electron-electron correlations,
+                                                                 dent implementations and series of computations.
+the active space method with sizable expansions and vir-
+tual – single, double, and partly triple – excitations into             Series                   K (MS)              F (el)
+additional layers of correlation orbitals need generally to                                     (GHz u)           (MHz/fm2 )
+be applied for their computations. Despite the advances            Ref. [31]                   + 583 ± 30         − 355 ± 50
+                                                                   Ref. [32]                   + 625 ± 60         − 349 ± 15
+in atomic theory during recent years, the nearly degen-
+                                                                   This work                   + 633 ± 40         − 358 ± 20
+erate 3d, 4s and 4p shells require to open also the 3s           Weighted mean                 + 604 ± 22         − 352 ± 12
+and 3p shells for their core-core contributions. This has
+made accurate isotope-shift parameters for open 3d-shell
+elements a great challenge until today.
+                                                                 which led to consistent charge radii, but smaller uncer-
+   Three series of computations have been performed dur-         tainties.
+ing the past decade for the 3p6 3d4s 3 D2 → 3p6 3d4p 3 F3           Discussion: The measured rms charge radii of Sc iso-
+transition, based on the MCDHF method. These se-                 topes are plotted in Fig. 2 as stars (this work) and circles
+ries are based on the independent implementations of             (results from Refs. [31, 32]). The error bars correspond to
+this method with the RATIP [40], GRASP [41, 42], and             the experimental uncertainty, while the grey area shows
+JAC [43] codes and give rise to the isotope shift parame-        the full uncertainty, which is dominated by the uncer-
+ters in Table II. The (numerical) uncertainties reflect the      tainty of the calculated mass- and field-shift parameters.
+overall stability of the computations by using a separate        In 42,44,45 Sc, there are isomeric states [31, 32], whose
+optimization of the upper and lower levels. To ensure            charge radii are also shown in Fig. 2. For N ≥ 22, the
+their balance in the calculations, all series were started       ground state charge radii exhibit a similar trend to what
+from a frozen set of occupied (spectroscopic) orbitals.          has been observed for the Ca and Ti chains. Significant
+The shear size of the computations require to apply the          differences, however, are seen in the neutron-deficient iso-
+weighted-mean value and the standard deviation to ex-            topes. In particular, the rms charge radius of 41 Sc is
+tract the (total) mass-shift parameter. Although these           significantly below that of 42 Sc, and the charge radius
+practical arguments cannot exclude a systematic shift,           of 40 Sc rises with respect to that for 41 Sc resulting in a
+for instance due to the omission of relevant interaction         pronounced kink structure at N = 20. The relatively
+and correlation contributions, the independent set-up of         large systematic uncertainty due to the atomic calcula-
+the codes and computations reduce this risk considerably.        tions cannot inhibit the kink since the variation of atomic
+In the analysis below, we use K (MS) = 604 ± 22 GHz u            factors can only tilt the entire trend around the 45 Sc pivot
+and F (el) = −352 ± 12 MHz/fm2 .                                 point.
+  The resulting differential mean square charge radii               The charge radii for the Sc isotopes were com-
+δhr2 iA,45 relative to the stable 45 Sc as well as the root-     puted with the nuclear density functional (DFT), the
+mean-square (rms) charge radii Rch are listed in Table I.        coupled-cluster, and the valence-space in-medium sim-
+Note that the updated mass- and field-shift parameters           ilarity renormalization group (VS-IMRG) theory. In
+were also applied to the previous measurements [31, 32],         DFT, we employed the functional Fy(∆r, HFB) [8] that
+                                                                                                                                                                       4
+
+                                                                                                                                               0.06
+                                               3.62    (a)                                                                                            (b)
+                                               3.60          Sc exp., this work                                                                0.05         Fy
+
+
+
+
+                    rms charge radius R (fm)                                                                         R(45mSc) - R(45Sc) (fm)
+                                                             Sc exp.                                                                                        VS-IMSRG
+                                               3.58          Sc exp., isomer                                                                                CCSD
+                                                             Ca exp.
+                                                                                                                                               0.04
+                                               3.56
+                                                             Ti exp.
+                                               3.54                                                                                            0.03
+                                               3.52
+                                                                                                                                               0.02
+                                               3.50
+                                               3.48                                                                                            0.01
+                                               3.46
+                                                                                                                                               0.00
+                                                      19        20          21          22       23     24      25
+                                                                                  neutron number
+
+FIG. 2. (a): Experimental and theoretical rms charge radii of Sc. The error bars indicate the experimental uncertainty while
+the gray shaded area is the uncertainty that originates in the calculated mass and ﬁeld shift factors. The atomic factors can
+cause a diﬀerent tilt along the isotopic chain but do not aﬀect the overall trend, i.e., the appearance of a kink at N = 20. The
+experimental radii of isomeric Sc states [31, 32] are plotted with open circles and, as a reference, the radii of the Ca [8] and Ti
+[44] isotopic chains are depicted. (b): Measured and calculated charge radius diﬀerence between the 3/2+ isomeric state and
+the 7/2− ground state of 45 Sc. When calculating the uncertainty of the Fy result, it was assumed that the calculated radii are
+not correlated; hence the corresponding error bar should be viewed as an upper limit [45].
+
+
+contains novel gradient terms in pairing and surface en-                                              calibration. Calculations with broken spherical symme-
+ergies. Its parameters have been calibrated to the large                                              try and broken time reversal symmetry result in changes
+dataset of ground state properties in semi-magic nuclei                                               of charge radii amounting to up to 0.01 fm.
+[46]. This model has been particularly successful in de-
+scribing the neighboring Ca, K and Ti isotopic chains                                                    The coupled-cluster and VS-IMSRG calculations em-
+[8, 9, 47]. The DFT calculations were done with the ax-                                               ploy the ∆NNLOGO (394) chiral nucleon-nucleon and
+ial HFB solver which allows for deformation and spin                                                  three-nucleon interaction with explicit Delta isobars [50].
+polarization. In order to compute the low-lying one-                                                  The coupled-cluster calculations [51–53] start from an ax-
+and two-quasi-particle excitations, we blocked all quasi-                                             ially symmetric Hartree-Fock reference state built from
+particle HFB states in the energy window of ±6 MeV                                                    13 spherical major oscillator shells with the oscillator fre-
+around the Fermi level. For even-N systems, we only                                                   quency ~ω = 16 MeV. The three-nucleon force had an ad-
+blocked the proton quasi-particles while for odd-N sys-                                               ditional energy cut of E3max = 16~ω. We consider two
+tems we blocked both protons and neutrons. The re-                                                    different types of Hartree-Fock reference states. The neu-
+sulting total energies were sorted energetically. All com-                                            tron(s) at the Fermi surface are in the 0f7/2 shell and fill
+puted low-energy configurations turned out nearly spher-                                              pairs with ±jz , starting with |jz | = 1/2; an odd neutron
+ical (within quadrupole deformation |β2 | < 0.06) and                                                 is then in the minimum positive jz state. The proton in
+energies bunching approximately according to underly-                                                 the 0f7/2 shell either has angular momentum projection
+ing spherical shells. As expected, the 0f7/2 shell cor-                                               jz = 1/2 or jz = 7/2. The difference between both occu-
+responds to the lowest excitations for protons and for                                                pations is marked as an uncertainty. The former filling
+neutrons with N > 20. For N = 19, the 0d3/2 neu-                                                      yields prolate deformations and the tentative spin-parity
+tron shell yields the lowest energies. For even-N sys-                                                assignments are I π = 1/2− , 1+ , 1/2− , 2+ , 1/2−, 3+ for
+                                                                                                      41,42,43,44,45
+tems, the lowest configuration has I π = 7/2− and we                                                                 Sc, respectively, while the latter tentatively
+predict I π = 3/2+ isomers based on the 0d3/2 → 0f7/2                                                 yields high spins and is more consistent with experiment.
+proton excitation. These isomers are prolate-deformed                                                 For 40 Sc we have the odd neutron in the 0d3/2 shell with
+with β2 ≈ 0.25, which agrees with the mean-field pre-                                                 jz = 3/2 and the spin-parity assignment is I π = 2− .
+dictions of Ref. [21]. For odd-N isotopes, the situation                                              Here, we assumed that I = |Iz | as we did not perform
+is somehow ambiguous because we do not carry out the                                                  the angular-momentum projection. For the 3/2+ isomer
+angular momentum and isospin projection, which is es-                                                 in 45 Sc we had a proton hole on the jz = 3/2 orbital of the
+sential when approaching N ≈ Z nuclei [48, 49]. Thus,                                                 0d3/2 shell and two protons with jz = ±1/2 in the 0f7/2
+for given angular momentum I, we averaged over all com-                                               shell. The coupled-cluster computations are performed
+binations with I = Ip +In . This average value is taken as                                            in the singles- and doubles approximation (CCSD). The
+an estimate of the angular momentum and the resulting                                                 point-proton radii are computed as an expectation value
+variance serves as an estimate of the systematic error of                                             using the left and right ground state of the similarity
+the approximate projection. The second source of un-                                                  transformed coupled-cluster Hamiltonian [54]. To obtain
+certainty is the statistical resulting from the parameter                                             the charge radii we include relativistic corrections and
+                                                                                                      nucleon finite size effects [55].
+                                                                                                                            5
+
+   The valence-space in-medium similarity renormaliza-            the presence of an appreciable kink structure at the N =
+tion group (VS-IMSRG) [56, 57] is used to construct an            20 neutron shell closure, which is absent in the neighbor-
+approximate unitary transformation to decouple a multi-           ing Ca, K, and Ar isotopic chains.
+shell valence-space Hamiltonian [58] for proton-neutron              The experimental data on charge radii were interpreted
+{1s1/2 , 0d3/2 , 0f7/2 , 1p3/2 } orbits above a 28 Si core, al-   using ab-initio and DFT models employing realistic in-
+lowing for excitation across the Z = N = 20 shell gap.            teractions. All models are consistent with the data for
+The VS-IMSRG decoupling is done within the 13 spheri-             N ≥ 22 but fail in reproducing the experimental pattern
+cal major oscillator space with the frequency of 16 MeV.          in charge radii for neutron-deficient isotopes, including
+The 3N interaction matrix elements are included up to             the kink structure at N = 20. At the same time, the
+the sufficiently large truncation E3max = 24~ω [59]. The          employed models have been successful in explaining the
+exact diagonalizations within the valence-space are per-          absence of the kink in the Ca isotopic chain. We thus
+formed with the KSHELL code [60].                                 conclude that the charge radius anomaly at 41 Sc poses
+   As illustrated in Fig. 2, the evolution of charge radii        a significant puzzle for nuclear theory. Additional mea-
+for N ≥ 22 is well described by the Fy functional, which          surements of charge radii in the Ti isotopic chain across
+predicts a similar trend as in the Ca isotopes. The VS-           N = 20 are called for as well as further theoretical studies
+IMSRG and CCSD calculations systematically underesti-             of core polarization effects in this mass region.
+mate the charge radii along the Sc chain. At the neutron-            Acknowledgements We thank S. R. Stroberg for the
+deficient side, all employed models are unable to explain         imsrg++ code [62] used to perform VS-IMSRG calcula-
+the experimental trend below N = 22. In particular,               tions. This work was supported in part by the National
+they fail in reproducing the drastic decrease of charge           Science Foundation, Grants No. PHY-15-65546 and No.
+radii between N = 21 and N = 20.                                  PHY-21-11185; by the U.S. Department of Energy under
+   In the heavier odd-even system of 45 Sc, the charge ra-        Award Numbers DE-SC0013365 (Office of Science), DE-
+dius difference ∆R ≡ R(3/2+)−R(7/2− ) between the de-             SC0023175 (Office of Science, NUCLEI SciDAC-5 col-
+formed isomer and ground state, shown in Fig. 2b, is cor-         laboration), DE-FG02-96ER40963, DE-SC0018223, and
+rectly predicted by Fy, by taking into account quadrupole         under contract DE-AC05-00OR22725 with UT-Battelle,
+polarization effect of the proton 0d3/2 → 0f7/2 excita-           LLC (Oak Ridge National Laboratory), by NSERC un-
+tion [21]. Indeed, the weak coupling of the proton hole           der grants SAPIN-2018-00027 and RGPAS-2018-52245,
+in the 0d3/2 shell to the deformed 46 Ti core causes the          the Arthur B. McDonald Canadian Astroparticle Physics
+increase of the radius while the single proton in the 0f7/2       Research Institute, the Deutsche Forschungsgemein-
+shell in 45 Sc couples to the spherical 44 Ca core [21]. As       schaft (DFG, German Research Foundation) – Project-
+compared to experiment and Fy calculations, the VS-               ID 279384907 – SFB 1245, and the European Research
+IMSRG approach significantly underestimates ∆R(45 Sc),            Council (ERC) under the European Union’s Horizon
+which is most likely due to its restricted configuration          2020 research and innovation programme (Grant Agree-
+space resulting in the under-predicted quadrupole collec-         ment No. 101020842). TRIUMF receives funding via
+tivity [61]. In contrast, the CCSD approach employing             a contribution through the National Research Council
+the axially deformed Hartree-Fock reference state is ca-          of Canada.This project has received funding from the
+pable of exploring larger collective spaces; this results in      European Union’s Horizon 2020 research and innovation
+a fairly large value of ∆R and systematically larger val-         program under grant agreement No 861198-LISA-H2020-
+ues of charge radii along the Sc chain are predicted by           MSCA-ITN-2019. Computer time was provided by the
+this approach as compared to VS-IMSRG, see Fig. 2a.               Innovative and Novel Computational Impact on Theory
+   The positive parities and smaller radii of isomeric            and Experiment (INCITE) program. This research used
+states in 42m Sc and 44m Sc suggest that these excitations        resources of the Oak Ridge Leadership Computing Facil-
+involve 0f7/2 neutrons and 0f7/2 protons that do not              ity at the Oak Ridge National Laboratory, which is sup-
+lead to strong polarization effects. The low values of            ported by the Office of Science of the U.S. Department of
+charge radii in 42m Sc and 44m Sc have not yet been ex-           Energy under Contract No. DE-AC05-00OR22725. VS-
+plained [31, 32]. It has to be stressed that the T = 0,           IMSRG omputations were performed with an allocation
+I = 0 ground state of 42 Sc cannot be represented by a            of computing resources on Cedar at WestGrid and Com-
+single mean-field configuration [48]. This suggests [49]          pute Canada.
+that when it comes to the DFT description of charge
+radii differences between the isovector and isoscalar con-
+figurations of 42 Sc and 44 Sc, a multi-reference approach
+involving angular-momentum and isospin projection is
+                                                                   [1] M. Goeppert-Mayer, “On Closed Shells in Nuclei. II,”
+required.
+                                                                       Phys. Rev. 75, 1969–1970 (1949).
+   Summary Charge radii of the neutron deficient scan-             [2] O. Haxel, J. H. D. Jensen, and H. E. Suess, “On the
+dium isotopes 40 Sc and 41 Sc were determined using                    ”magic numbers” in nuclear structure,” Phys. Rev. 75,
+collinear laser spectroscopy. The new data demonstrate                 1766–1766 (1949).
+                                                                                                                                  6
+
+ [3] O. Sorlin and M.-G. Porquet, “Nuclear magic numbers:                A. Incorvati, C. Kalman, A. Klose, J. Lantis, Y. Liu,
+     New features far from stability,” Prog. Part. Nucl. Phys.           A. J. Miller, K. Minamisono, T. Miyagi, W. Nazarewicz,
+     61, 602–673 (2008).                                                 W. Nörtershäuser, S. V. Pineda, R. Powel, P.-G.
+ [4] A.-M. Mårtensson-Pendrill, A. Ynnerman, H. Warston,                Reinhard, L. Renth, E. Romero-Romero, R. Roth,
+     L. Vermeeren, R. E. Silverans, A. Klein, R. Neugart,                A. Schwenk, C. Sumithrarachchi, and A. Teigelhöfer,
+     C. Schulz, P. Lievens, and T. I. Collaboration, “Isotope            “Charge radii of 55,56 Ni reveal surprisingly similar be-
+     shifts and nuclear-charge radii in singly ionized 40−48 Ca,”        havior at N = 28 in Ca and Ni isotopes,” Phys. Rev.
+     Phys. Rev. A 45, 4675–4681 (1992).                                  Lett. 129, 132501 (2022).
+ [5] L. Vermeeren, R. E. Silverans, P. Lievens, A. Klein,           [16] T. Otsuka, M. Honma, and T. Mizusaki, “Structure of
+     R. Neugart, C. Schulz, and F. Buchinger, “Ultrasensitive            the N = Z = 28 closed shell studied by monte carlo shell
+     radioactive detection of collinear-laser optical pumping:           model calculation,” Phys. Rev. Lett. 81, 1588 (1998).
+     Measurement of the nuclear charge radius of 50 Ca,” Phys.      [17] A. Klein, B. Brown, U. Georg, M. Keim, P. Lievens,
+     Rev. Lett. 68, 1679–1682 (1992).                                    R. Neugart, M. Neuroth, R. Silverans, L. Vermeeren,
+ [6] R. Garcia Ruiz, M. Bissell, K. Blaum, A. Ek-                        and ISOLDE Collaboration, “Moments and mean square
+     ström, N. Frömmgen, G. Hagen, M. Hammen,                          charge radii of short-lived argon isotopes,” Nucl. Phys. A
+     K. Hebeler, J. Holt, G. Jansen, M. Kowalska,                        607, 1–22 (1996).
+     K. Kreim, W. Nazarewicz, R. Neugart, G. Neyens,                [18] F. Touchard, P. Guimbal, S. Büttgenbach, R. Klapisch,
+     W. Nörtershäuser, T. Papenbrock, J. Papuga,                       M. De Saint Simon, J. Serre, C. Thibault, H. Duong,
+     A. Schwenk, and D. Yordanov, “Unexpectedly large                    P. Juncar, S. Liberman, J. Pinard, and J. Vialle, “Iso-
+     charge radii of neutron-rich calcium isotopes,” Nat.                tope shifts and hyperﬁne structure of 38–47 K by laser
+     Phys. 12, 594 (2016).                                               spectroscopy,” Phys. Lett. B 108, 169–171 (1982).
+ [7] L. Vermeeren, P. Lievens, R. E. Silverans, U. Georg,           [19] J. A. Behr, A. Gorelov, T. Swanson, O. Häusser,
+     M. Keim, A. Klein, R. Neugart, M. Neuroth,                          K. P. Jackson, M. Trinczek, U. Giesen, J. M. D’Auria,
+     F. Buchinger, and the ISOLDE Collaboration, “The                    R. Hardy, T. Wilson, P. Choboter, F. Leblond, L. Buch-
+     mean square nuclear charge radius of Ca-39,” J. Phys.               mann, M. Dombsky, C. D. P. Levy, G. Roy, B. A. Brown,
+     G 22, 1517–1520 (1996).                                             and J. Dilling, “Magneto-optic Trapping of β-Decaying
+                                                                         38 m 37
+ [8] A. Miller, K. Minamisono, A. Klose, D. Garand,                         K , K from an on-line Isotope Separator,” Phys.
+     C. Kujawa, J. Lantis, Y. Liu, B. Maaß, P. Man-                      Rev. Lett. 79, 375–378 (1997).
+     tica, W. Nazarewicz, W. Nörtershäuser, S. Pineda,            [20] D. M. Rossi, K. Minamisono, H. B. Asberry, G. Bollen,
+     P. Reinhard, D. Rossi, F. Sommer, C. Sumithrarachchi,               B. A. Brown, K. Cooper, B. Isherwood, P. F. Man-
+     A. Teigelhöfer, and J. Watkins, “Proton superﬂuidity               tica, A. Miller, D. J. Morrissey, R. Ringle, J. A. Ro-
+     and charge radii in proton-rich calcium isotopes,” Nat.             driguez, C. A. Ryder, A. Smith, R. Strum, and C. Sum-
+     Phys. 15, 1 (2019).                                                 ithrarachchi, “Charge radii of neutron-deﬁcient 36 K and
+                                                                         37
+ [9] M. Kortelainen, Z. Sun, G. Hagen, W. Nazarewicz,                       K,” Phys. Rev. C 92, 014305 (2015).
+     T. Papenbrock, and P.-G. Reinhard, “Universal trend            [21] P. Bednarczyk, J. Styczeń, R. Broda, M. Lach,
+     of charge radii of even-even Ca–Zn nuclei,” Phys. Rev. C            W. Meczyński, W. Nazarewicz, W. Ormand, W. Satula,
+     105, L021303 (2022).                                                D. Bazzacco, F. Brandolini, G. de Angelis, S. Lunardi,
+[10] E. W. Otten, Nuclear Radii and Moments of unstable                  L. Müller, N. Medina, C. Petrache, C. Alvarez, F. Scar-
+     Isotopes, Treatise on heavy ion science vol. 8: Nuclei far          lassara, G. Segato, C. Signorini, and F. Soramel, “High
+     from stability (Plenum Publishing Corp. (Springer), New             spin states in 45 Sc and coexistence of collective and non-
+     York, 1989).                                                        collective structures in the odd-A f7/2 nuclei,” Phys.
+[11] P. Campbell, I. Moore, and M. Pearson, “Laser spec-                 Lett. B 393, 285–289 (1997).
+     troscopy for nuclear structure physics,” Prog. Part. Nucl.     [22] C. Woods, W. Catford, L. Fiﬁeld, and N. Orr, “A
+     Phys. 86, 127 – 180 (2016).                                         measurement of the mass of 39 Sc,” Nucl. Phys. A 484,
+[12] C. Gorges, L. V. Rodrı́guez, D. L. Balabanski, M. L. Bis-           145–154 (1988).
+     sell, K. Blaum, B. Cheal, R. F. Garcia Ruiz, G. Georgiev,      [23] D. Morrissey, B. Sherrill, M. Steiner, A. Stolz, and
+     W. Gins, H. Heylen, A. Kanellakopoulos, S. Kauf-                    I. Wiedenhoever, “Commissioning the A1900 projectile
+     mann, M. Kowalska, V. Lagaki, S. Lechner, B. Maaß,                  fragment separator,” Nucl. Instrum. Methods Phys. Res.,
+     S. Malbrunot-Ettenauer, W. Nazarewicz, R. Neugart,                  B 204, 90–96 (2003).
+     G. Neyens, W. Nörtershäuser, P.-G. Reinhard, S. Sailer,      [24] K. Cooper, C. Sumithrarachchi, D. Morrissey, A. Levand,
+     R. Sánchez, S. Schmidt, L. Wehner, C. Wraith, L. Xie,              J. Rodriguez, G. Savard, S. Schwarz, and B. Zabransky,
+     Z. Y. Xu, X. F. Yang, and D. T. Yordanov, “Laser spec-              “Extraction of thermalized projectile fragments from a
+     troscopy of neutron-rich tin isotopes: A discontinuity in           large volume gas cell,” Nucl. Instrum. Methods Phys.
+     charge radii across the N = 82 shell closure,” Phys. Rev.           Res., A 763, 543–546 (2014).
+     Lett. 122, 192502 (2019).                                      [25] K. Minamisono, P. Mantica, A. Klose, S. Vinnikova,
+[13] P.-G. Reinhard and W. Nazarewicz, “Nuclear charge den-              A. Schneider, B. Johnson, and B. Barquest, “Commis-
+     sities in spherical and deformed nuclei: Toward precise             sioning of the collinear laser spectroscopy system in the
+     calculations of charge radii,” Phys. Rev. C 103, 054310             BECOLA facility at NSCL,” Nucl. Instrum. Methods
+     (2021).                                                             Phys. Res., A 709, 85 – 94 (2013).
+[14] U. C. Perera, A. V. Afanasjev, and P. Ring, “Charge            [26] D. M. Rossi, K. Minamisono, B. R. Barquest, G. Bollen,
+     radii in covariant density functional theory: A global              K. Cooper, M. Davis, K. Hammerton, M. Hughes, P. F.
+     view,” Phys. Rev. C 104, 064313 (2021).                             Mantica, D. J. Morrissey, R. Ringle, J. A. Rodriguez,
+[15] F. Sommer, K. König, D. M. Rossi, N. Everett,                      C. A. Ryder, S. Schwarz, R. Strum, C. Sumithrarachchi,
+     D. Garand, R. P. de Groote, J. D. Holt, P. Imgram,                  D. Tarazona, and S. Zhao, “A ﬁeld programmable gate
+                                                                                                                                 7
+
+     array-based time-resolved scaler for collinear laser spec-     [39] I. P. Grant, Relativistic Quantum Theory of Atoms and
+     troscopy with bunched radioactive potassium beams,”                 Molecules: Theory and Computation (Springer, Berlin,
+     Rev. Sci. Instrum. 85, 093503 (2014).                               Heidelberg, Germany, 2007).
+[27] B. Barquest, G. Bollen, P. Mantica, K. Minamisono,             [40] S. Fritzsche, “The RATIP program for relativistic calcu-
+     R. Ringle, S. Schwarz, and C. Sumithrarachchi, “RFQ                 lations of atomic transition, ionization and recombination
+     beam cooler and buncher for collinear laser spectroscopy            properties,” Comput. Phys. Commun. 183, 1525–1559
+     of rare isotopes,” Nucl. Instrum. Methods Phys. Res., A             (2012).
+     866, 18 – 28 (2017).                                           [41] P. Jönsson, G. Gaigalas, J. Bieroń, C. F. Fischer,
+[28] A. Nieminen, P. Campbell, J. Billowes, D. H. Forest,                and I. Grant, “New version: GRASP2K relativistic
+     J. A. R. Griﬃth, J. Huikari, A. Jokinen, I. D. Moore,               atomic structure package,” Comput. Phys. Commun.
+     R. Moore, G. Tungate, and J. Äystö, “On-line ion cool-            184, 2197–2203 (2013).
+     ing and bunching for collinear laser spectroscopy,” Phys.      [42] C. Nazé, E. Gaidamauskas, G. Gaigalas, M. Godefroid,
+     Rev. Lett. 88, 094801 (2002).                                       and P. Jönsson, “RIS3: A program for relativistic iso-
+[29] B. Maaß, K. König, J. Krämer, A. Miller, K. Mi-                   tope shift calculations,” Comput. Phys. Commun. 184,
+     namisono, W. Nörtershäuser, and F. Sommer, “A 4π                  2187–2196 (2013).
+     Fluorescence Detection Region for Collinear Laser Spec-        [43] S. Fritzsche, “A fresh computational approach to atomic
+     troscopy,” (2020), arXiv:2007.02658 [physics.ins-det].              structures, processes and cascades,” Comput. Phys.
+[30] C. Ryder, K. Minamisono, H. Asberry, B. Isherwood,                  Commun. 240, 1–14 (2019).
+     P. Mantica, A. Miller, D. Rossi, and R. Strum, “Pop-           [44] Y. P. Gangrsky, K. P. Marinova, S. G. Zemlyanoi, I. D.
+     ulation distribution subsequent to charge exchange of               Moore, J. Billowes, P. Campbell, K. T. Flanagan, D. H.
+     29.85 keV Ni+ on sodium vapor,” Spectrochim. Acta B                 Forest, J. A. R. Griﬃth, J. Huikari, R. Moore, A. Niem-
+     113, 16 – 21 (2015).                                                inen, H. Thayer, G. Tungate, and J. Äystö, “Nuclear
+[31] M. Avgoulea, Y. P. Gangrsky, K. P. Marinova, S. G.                  charge radii of neutron deﬁcient titanium isotopes 44 Ti
+     Zemlyanoi, S. Fritzsche, D. Iablonskyi, C. Barbieri, E. C.          and 45 Ti,” J. Phys. G: Nucl. Part. Phys. 30, 1089 (2004).
+     Simpson, P. D. Stevenson, J. Billowes, P. Campbell,            [45] P.-G. Reinhard and W. Nazarewicz, “Statistical corre-
+     B. Cheal, B. Tordoﬀ, M. L. Bissell, D. H. Forest, M. D.             lations of nuclear quadrupole deformations and charge
+     Gardner, G. Tungate, J. Huikari, A. Nieminen, H. Pent-              radii,” Phys. Rev. C 106, 014303 (2022).
+     tilä, and J. Äystö, “Nuclear charge radii and electromag-   [46] P. Klüpfel, P.-G. Reinhard, T. J. Bürvenich, and J. A.
+     netic moments of radioactive scandium isotopes and iso-             Maruhn, “Variations on a theme by Skyrme,” Phys.Rev.
+     mers,” J. Phys. G: Nucl. Part. Phys. 38, 025104 (2011).             C 79, 034310 (2009).
+[32] A. Koszorús, L. Vormawah, R. Beerwerth, M. Bis-               [47] A. Koszorús, X. Yang, W. Jiang, S. Novario, S. Bai,
+     sell, P. Campbell, B. Cheal, C. Devlin, T. Eronen,                  J. Billowes, C. Binnersley, M. Bissell, T. Cocolios,
+     S. Fritzsche, S. Geldhof, H. Heylen, J. Holt, A. Joki-              B. Cooper, R. de Groote, A. Ekström, K. Flanagan,
+     nen, S. Kelly, I. Moore, T. Miyagi, S. Rinta-Antila,                C. Forssén, S. Franchoo, R. Garcia Ruiz, F. Gustafsson,
+     A. Voss, and C. Wraith, “Proton-neutron pairing cor-                G. Hagen, G. Jansen, and S. Wilkins, “Charge radii of
+     relations in the self-conjugate nucleus 42 Sc,” Phys. Lett.         exotic potassium isotopes challenge nuclear theory and
+     B 819, 136439 (2021).                                               the magic character of N = 32,” Nat. Phys. , 1–5 (2021).
+[33] I. Angeli and K. Marinova, “Table of experimental nu-          [48] W. Satula, J. Dobaczewski, W. Nazarewicz,             and
+     clear ground state charge radii: An update,” Atomic                 T. R. Werner, “Isospin-breaking corrections to superal-
+     Data and Nuclear Data Tables 99, 69–95 (2013).                      lowed fermi β decay in isospin- and angular-momentum-
+[34] K. König, K. Minamisono, J. Lantis, S. Pineda, and                 projected nuclear density functional theory,” Phys. Rev.
+     R. Powel, “Beam energy determination via collinear laser            C 86, 054316 (2012).
+     spectroscopy,” Phys. Rev. A 103, 032806 (2021).                [49] W. Satula and W. Nazarewicz, “Isospin eﬀects in n ≈ z
+[35] K. König, F. Sommer, J. Lantis, K. Minamisono,                     nuclei in extended density functional theory,” Phys. Scr.
+     W. Nörtershäuser, S. Pineda, and R. Powel, “Isotope-              91, 023013 (2016).
+     shift measurements and king-ﬁt analysis in nickel iso-         [50] W. G. Jiang, A. Ekström, C. Forssén, G. Hagen, G. R.
+     topes,” Phys. Rev. C 103, 054305 (2021).                            Jansen, and T. Papenbrock, “Accurate bulk properties of
+[36] M. Verlinde, K. Dockx, S. Geldhof, K. König, D. Studer,            nuclei from a = 2 to ∞ from potentials with ∆ isobars,”
+     T. Cocolios, R. de Groote, R. Ferrer, Y. Kudryavt-                  Phys. Rev. C 102, 054301 (2020).
+     sev, T. Kieck, I. Moore, W. Nörtershäuser, S. Raeder,        [51] H. Kümmel, K. H. Lührmann, and J. G. Zabolitzky,
+     P. Bergh, P. Van Duppen, and K. Wendt, “On the per-                 “Many-fermion theory in expS- (or coupled cluster)
+     formance of wavelength meters: Part 1—consequences                  form,” Phys. Rep. 36, 1 – 63 (1978).
+     for medium-to-high-resolution laser spectroscopy,” Appl.       [52] R. J. Bartlett and M. Musial, “Coupled-cluster theory
+     Phys. B 126, 85 (2020).                                             in quantum chemistry,” Rev. Mod. Phys. 79, 291–352
+[37] K. König, P. Imgram, J. Krämer, B. Maaß, K. Mohr,                 (2007).
+     T. Ratajczyk, F. Sommer, and W. Nörtershäuser,               [53] G. Hagen, T. Papenbrock, M. Hjorth-Jensen, and D. J.
+     “On the performance of wavelength meters: Part                      Dean, “Coupled-cluster computations of atomic nuclei,”
+     2—frequency-comb based characterization for more ac-                Rep. Prog. Phys. 77, 096302 (2014).
+     curate absolute wavelength determinations,” Appl. Phys.        [54] S. J. Novario, G. Hagen, G. R. Jansen, and T. Papen-
+     B 126, 86 (2020).                                                   brock, “Charge radii of exotic neon and magnesium iso-
+[38] R. Powel, B. A. Brown, J. D. Holt, A. Klose, K. König,             topes,” Phys. Rev. C 102, 051303 (2020).
+     J. Lantis, K. Minamisono, T. Miyagi, and S. Pineda,            [55] G. Hagen, A. Ekström, C. Forssén, G. R. Jansen,
+     “Ground state magnetic dipole moment of 40 Sc,” Phys.               W. Nazarewicz, T. Papenbrock, K. A. Wendt, S. Bacca,
+     Rev. C 105, 034310 (2022).                                          N. Barnea, B. Carlsson, C. Drischler, K. Hebeler,
+                                                                 8
+
+     M. Hjorth-Jensen, M. Miorelli, G. Orlandini, A. Schwenk,
+     and J. Simonis, “Neutron and weak-charge distributions
+     of the 48 Ca nucleus,” Nat. Phys. 12, 186 (2016).
+[56] S. R. Stroberg, A. Calci, H. Hergert, J. D. Holt, S. K.
+     Bogner, R. Roth, and A. Schwenk, “Nucleus-dependent
+     valence-space approach to nuclear structure,” Phys. Rev.
+     Lett. 118, 032502 (2017).
+[57] S. R. Stroberg, H. Hergert, S. K. Bogner, and J. D. Holt,
+     “Nonempirical interactions for the nuclear shell model:
+     An update,” Annu. Rev. Nucl. Part. Sci. 69, 307–362
+     (2019).
+[58] T. Miyagi, S. R. Stroberg, J. D. Holt, and N. Shimizu,
+     “Ab initio multishell valence-space hamiltonians and the
+     island of inversion,” Phys. Rev. C 102, 034320 (2020).
+[59] T. Miyagi, S. R. Stroberg, P. Navrátil, K. Hebeler, and
+     J. D. Holt, “Converged ab initio calculations of heavy
+     nuclei,” Phys. Rev. C 105, 014302 (2022).
+[60] N. Shimizu, T. Mizusaki, Y. Utsuno, and Y. Tsun-
+     oda, “Thick-restart block Lanczos method for large-scale
+     shell-model calculations,” Comput. Phys. Commun. 244,
+     372–384 (2019).
+[61] S. R. Stroberg, J. Henderson, G. Hackman, P. Ruot-
+     salainen, G. Hagen, and J. D. Holt, “Systematics of
+     e2 strength in the sd shell with the valence-space in-
+     medium similarity renormalization group,” Phys. Rev.
+     C 105, 034333 (2022).
+[62] S. R. Stroberg, “In-Medium Similarity Renormaliza-
+     tion Group software for nuclear structure calculations,”
+     https://github.com/ragnarstroberg/imsrg.
+

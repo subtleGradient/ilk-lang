@@ -1,0 +1,1167 @@
+                                                Revised 45 V(p, γ)46 Cr reaction rate and its impact on the production of 44 Ti in
+                                                                             core-collapse supernovae
+                                                                        R. S. Sidhu,1, ∗ Y. Luo,2, † C. Sarma,1 M. Wiescher,3 and X. Xu4
+                                                        1
+                                                          School of Mathematics and Physics, University of Surrey, Guildford, GU2 7XH, United Kingdom
+                                                                           2
+                                                                             Center for Exotic Nuclear Studies, Institute for Basic Science,
+                                                                                   55, Expo-ro, Yuseong-gu, Daejeon, Korea, 34126
+                                                      3
+                                                        Department of Physics and Astronomy, University of Notre Dame, Notre Dame, Indiana 46556, USA
+                                                               4
+                                                                 Institute of Modern Physics, Chinese Academy of Sciences, Lanzhou 730000, China
+                                                                                               (Dated: August 19, 2026)
+                                                           The thermonuclear 45 V(p, γ)46 Cr reaction is the primary leakage pathway from the 44 Ti–45 V
+                                                        quasi-equilibrium cluster during α-rich freeze-out in core-collapse supernova (CCSN), and therefore
+                                                        plays a key role in determining the final abundance of the γ-ray-emitting isotope 44 Ti. A recent
+                                                        high-resolution γ-ray spectroscopy study [C. Cousins et al., Phys. Rev. Lett. 136, 252701 (2026)]
+
+
+
+
+arXiv:2608.17757v1 [nucl-ex] 18 Aug 2026
+                                                        identified ten previously unknown low-spin proton-unbound states in 46 Cr, enabling the first exper-
+                                                        imentally constrained 45 V(p, γ)46 Cr reaction rate. That study adopted the AME2020 mass excess
+                                                        of 46 Cr, ME(46 Cr) = −29472(11) keV. In the present work, we use the more precise mass excess
+                                                        ME(46 Cr) = −29477.2(2.6) keV measured using the CSRe storage ring [M. Wang et al., Phys. Rev.
+                                                        C 106, L051301 (2022)], which improves the mass precision by more than a factor of four. We recal-
+                                                        culate the 45 V(p, γ)46 Cr reaction rate using this improved mass value. In addition to proton capture
+                                                        on the ground state of 45 V, we also include proton capture on the first and second excited states
+                                                        of 45 V and perform new shell-model calculations of the corresponding proton spectroscopic factors.
+                                                        The precise 46 Cr mass reduces the mass-related contribution to the reaction-rate uncertainty to a
+                                                        subdominant level, with the remaining uncertainty dominated by the proton spectroscopic factors
+                                                        and γ-decay widths of the resonant states in 46 Cr. The revised reaction rate is up to 69% higher
+                                                        than that of Cousins et al. over the temperature range relevant to α-rich freeze-out T ≃ 1.5–2 GK.
+                                                        We further investigate the impact of the revised reaction rate on 44 Ti production using CCSN nu-
+                                                        cleosynthesis calculations. Relative to the rate of The et al. [ApJ 504, 500 (1998)], the revised
+                                                        rate increases the ejected 44 Ti yield by ∼26% in a 20 M⊙ model, but produces a negligible change
+                                                        for the SN 1987A trajectory. We show that the sensitivity of 44 Ti production to the 45 V(p, γ)46 Cr
+                                                        reaction is governed by the electron fraction (Ye ) of the 44 Ti-producing ejecta: the reaction has a
+                                                        significant impact in proton-rich ejecta with Ye ≈ 0.50, but little effect in more neutron-rich ejecta
+                                                        with Ye ≈ 0.496, where the lower free-proton abundance suppresses the reaction flow. These results
+                                                        reconcile the apparently conflicting conclusions of previous sensitivity studies.
+
+
+                                                            I.    INTRODUCTION                                  The production of 44 Ti has long been predicted to oc-
+                                                                                                             cur in the innermost ejecta of CCSN during explosive sil-
+                                              Core-collapse supernovae (CCSNe) are among the                 icon burning and the subsequent α-rich freeze-out from
+                                           most energetic events in the Universe and play a central          nuclear statistical equilibrium (NSE) [9, 10]. During the
+                                           role in the synthesis and dispersal of heavy elements [1].        passage of the supernova shock through silicon-rich lay-
+                                           Among the radioactive nuclei produced in these explo-             ers, the rapidly expanding and cooling material departs
+                                           sions, 44 Ti (t1/2 = 59.1(3) y) is a key diagnostic of ex-        from NSE before α particles can fully reassemble into
+                                           plosive nucleosynthesis because its lifetime is long com-         iron-group nuclei, leaving an enhanced abundance of free
+                                           pared with the explosion timescale but sufficiently short         α particles that strongly influences the reaction flow [11].
+                                           to allow direct observation in young supernova remnants.          Since 44 Ti is synthesized close to the boundary between
+                                           The characteristic γ rays at 67.9, 78.4, and 1157.0 keV,          material that is ejected and material that falls back onto
+                                           emitted in the decay chain 44 Ti→44 Sc→44 Ca, have been           the compact remnant, its final abundance is particu-
+                                           detected in Cassiopeia A (Cas A) [2–4] and Supernova              larly sensitive to the explosion dynamics, including the
+                                           1987A (SN1987A) [5, 6] through γ-ray and X-ray obser-             peak temperature, entropy, expansion timescale, electron
+                                           vations, providing direct evidence for ongoing radioac-           fraction (Ye ), and the location of the mass cut [12–15].
+                                           tive decay in recently synthesized ejecta. Measurements           Consequently, observed 44 Ti yields provide valuable con-
+                                           of the ejected 44 Ti mass have therefore become an im-            straints on both the explosion mechanism and the nu-
+                                           portant observational benchmark for testing models of             clear physics governing nucleosynthesis in the mass re-
+                                           supernova explosions and nucleosynthesis [7, 8].                  gion A ≈ 40–50.
+                                                                                                               The astrophysical importance of 44 Ti extends beyond
+                                                                                                             direct observations of young supernova remnants. Ex-
+                                                                                                             cesses of its stable daughter nucleus, 44 Ca, found in
+                                           ∗ ragan.sidhu@surrey.ac.uk
+                                                                                                             presolar grains provide complementary evidence for su-
+                                           † ydongluo@ibs.re.kr
+                                                                                                             pernova nucleosynthesis and preserve a record of the iso-
+                                                                                                                            2
+
+topic composition of individual stellar ejecta [12, 16, 17].     monuclear reaction rate for 45 V(p, γ)46 Cr. However,
+Together, astronomical observations and laboratory mea-          their calculation adopted the AME2020 mass excess of
+                                                                 46
+surements establish 44 Ti as one of the most powerful               Cr, ME = −29472(11) keV [19], and identified the un-
+probes of explosive nucleosynthesis in CCSN.                     certainty in the corresponding proton separation energy
+   Although the thermodynamic conditions of the explo-           as one of the dominant sources of uncertainty in the cal-
+sion largely determine where 44 Ti is synthesized, the fi-       culated reaction rate.
+nal abundance also depends on the underlying nuclear                Since the AME2020 evaluation, the mass of 46 Cr has
+reaction rates. Early reaction-network sensitivity studies       been measured with substantially improved precision us-
+identified several key reactions influencing 44 Ti produc-       ing the Bρ-defined isochronous mass spectrometry (Bρ-
+tion, with the 45 V(p, γ)46 Cr reaction identified as one        IMS) technique at the Cooler Storage Ring (CSRe) in
+of the most important reactions under nearly symmetric           Lanzhou, yielding a mass excess of ME = −29477.2(2.6)
+matter conditions (Ye ≈ 0.50) [12]. More comprehen-              keV [20]. This measurement represents more than a
+sive investigations subsequently demonstrated that 44 Ti         fourfold improvement in precision over the previously
+synthesis is governed not only by classical α-rich freeze-       adopted value and corresponds to a proton separation
+out, but also by complex transitions between equilibrium         energy of Sp = 4879.8(2.8) keV.
+states, reorganizations of the reaction flow, and mul-              In the present work, we combine this improved mass
+tidimensional expansion trajectories [13]. These stud-           measurement with the recently reported resonance in-
+ies introduced the concept of the 44 Ti “chasm”, a re-           formation from Cousins et al. [18] to derive an updated
+gion in temperature-density space where the final 44 Ti          thermonuclear 45 V(p, γ)46 Cr reaction rate. In addition,
+abundance decreases dramatically, and confirmed that             we include proton capture on the first and second ex-
+the 45 V(p, γ)46 Cr reaction remains one of the dominant         cited states of 45 V at 56.7(5) and 56.8(6) keV [21–25],
+nuclear-physics uncertainties governing the final 44 Ti          which are in thermal equilibrium under α-rich freeze-out
+abundance over a broad range of astrophysical condi-             conditions, and perform new shell-model calculations of
+tions [13].                                                      the corresponding proton spectroscopic factors. To as-
+                                                                 sess the astrophysical impact of the revised rate, we per-
+   During α-rich freeze-out, reactions linking the silicon-
+                                                                 form parameterized α-rich freeze-out calculations over a
+calcium and iron-group quasi-statistical equilibrium
+                                                                 range of peak temperatures, densities, and electron frac-
+(QSE) clusters determine the redistribution of nuclear
+                                                                 tions to identify the conditions under which 44 Ti pro-
+flow. Production of 44 Ti proceeds primarily through the
+                                                                 duction is sensitive to this reaction. We also carry out
+reactions 40 Ca(α, γ)44 Ti and 40 Ca(α, p)43 Sc(p, γ)44 Ti,
+                                                                 post-processing nucleosynthesis calculations using ejecta
+while destruction occurs mainly through 44 Ti(α, p)47 V,
+44                                                               trajectories from a 20 M⊙ CCSN model [26] and an
+   Ti(α, γ)48 Cr, and 44 Ti(p, γ)45 V. Owing to its relatively
+                                                                 SN 1987A progenitor model [27, 28]. These calculations
+small Q-value (Q = 1.627 MeV), the 44 Ti(p, γ)45 V reac-
+                                                                 demonstrate that the sensitivity of 44 Ti production to the
+tion remains in equilibrium with its inverse photodisin-         45
+                                                                    V(p, γ)46 Cr reaction is governed primarily by the elec-
+tegration reaction over much of the relevant temperature
+                                                                 tron fraction, or equivalently the free-proton abundance,
+range, leading to an equilibrium abundance ratio [12]
+                                                                 of the supernova ejecta.
+
+             Y (45 V)
+                                                
+                                      11.605 Q
+                       ∝ Yp exp                      ,    (1)         II.   THERMONUCLEAR REACTION RATE
+             Y (44 Ti)                   T9
+
+where Q is given in MeV, T9 is the temperature in units             The total thermonuclear reaction rate of the
+                                                                 45
+of 109 K, and Yp is the proton abundance. In contrast,             V(p, γ)46 Cr reaction is obtained as the incoherent sum
+the subsequent reaction 45 V(p, γ)46 Cr has a considerably       of resonant and non-resonant direct-capture (DC) con-
+larger Q-value (Q = 4.874 MeV), preventing equilibrium           tributions from the ground state and thermally excited
+with the reverse photodisintegration channel. Instead, it        states of the 45 V target nucleus, weighted by individual
+acts as an efficient leakage pathway that transfers ma-          population factors [29]
+terial from the 44 Ti QSE cluster toward heavier nuclei.
+The strength of this leakage therefore has a direct impact                             X
+on the final abundance of 44 Ti.                                      NA ⟨σv⟩total =       (NA ⟨σv⟩R,i + NA ⟨σv⟩NR,i )
+                                                                                       i
+   Despite its astrophysical importance, the 45 V(p, γ)46 Cr
+reaction rate remains poorly constrained owing to the                                             (2Ji + 1)e−Ei /kT
+                                                                                                ×P                     ,   (2)
+limited experimental information available on the reso-                                           n (2Jn + 1)e
+                                                                                                               −En /kT
+nant states in 46 Cr. Recently, Cousins et al. [18] identi-
+fied, for the first time, ten previously unknown proton-         where i represents the initial state of the 45 V target nu-
+unbound states in 46 Cr using in-beam γ-ray spectroscopy         cleus. In the present case, the included states are the
+at Argonne National Laboratory. By combining these               ground state (E = 0 keV, J π = 7/2− [25]), the first ex-
+measurements with mirror-state information from 46 Ti,           cited state (E = 56.7(5) keV, J π = 5/2− [25]), and the
+they derived the first experimentally constrained ther-          second excited state (E = 56.8(6) keV, J π = 3/2− [25])
+                                                                                                                                   3
+
+
+TABLE I. Properties of resonant states in 46 Cr. Listed are excitation energy Ex , spin and parity J π , centre-of-mass resonance
+energy ER , spectroscopic factors C 2 S, proton decay width Γp , γ-decay width Γγ , and the resonance strength ωγ. The upper
+part is for ground-state capture; the middle part is for capture on the first excited state in 45 V; the lower part is for capture
+on the second excited state in 45 V. The Ex , J π , and Γγ are taken from Cousins et al. [18]. Only the central values of C 2 S, Γp ,
+Γγ , and ωγ are listed; the corresponding uncertainties are given in Tables I–III in [30].
+
+Ex (keV)                Jπ            ER (keV)                C 2S              Γp (eV)             Γγ (eV)                 ωγ (eV)
+ 4971(6)               (6+ )          91.2(6.6)              0.0184            1.87E-26             9.51E-02               1.52E-26
+ 5194(1)                2+            314.2(2.9)             0.1617            8.35E-08             3.49E-01               2.61E-08
+ 5305(5)               (4+ )         425.2(5.7)              0.0222            3.12E-06             4.81E-02               1.75E-06
+ 5411(1)               (4+ )         531.2(2.9)              0.2481            1.28E-03             4.98E-01               7.18E-04
+ 5588(2)                2+            708.2(3.4)             0.1077            3.30E-02             7.22E-01               9.55E-03
+ 5730(6)               (5+ )         850.2(6.6)              0.1802            5.46E-01             9.21E-02               5.41E-02
+ 5792(2)                2+            912.2(3.4)             0.0840            5.81E-01             8.75E-01               7.39E-02
+ 5829(6)               (3− )          949.2(6.6)             0.0010            2.43E-02             3.16E-01               9.40E-03
+ 6665(5)               (2− )         1785.2(5.7)             0.0001            5.66E-02             3.69E-01               6.08E-03
+ 7120(7)               (4+ )         2240.2(7.5)             0.0517            1.15E+03             8.12E-01               3.98E-01
+ 4971(6)               (6+ )          34.5(6.6)              0.0328            1.75E-46             9.51E-02               1.89E-46
+ 5194(1)                2+            257.5(3.0)             0.1286            1.01E-09             3.49E-01               4.21E-10
+ 5305(5)               (4+ )         368.5(5.7)              0.0433            4.77E-07             4.81E-02               3.58E-07
+ 5411(1)               (4+ )         474.5(3.0)              0.0925            8.08E-05             4.98E-01               6.04E-05
+ 5588(2)                2+            651.5(3.4)             0.0788            7.85E-03             7.22E-01               3.03E-03
+ 5730(6)               (5+ )         793.5(6.6)              0.0565            5.06E-04             9.21E-02               6.69E-05
+ 5792(2)                2+            855.5(3.4)             0.0606            1.98E-01             8.75E-01               3.36E-02
+ 5829(6)               (3− )          892.5(6.6)             0.0013            1.57E-02             3.16E-01               8.09E-03
+ 6665(5)               (2− )         1728.5(5.7)             0.0000            0.00E+00             3.69E-01               0.00E+00
+ 7120(7)               (4+ )         2183.5(7.5)             0.0090            1.69E+02             8.12E-01               7.77E-02
+ 4971(6)               (6+ )          34.4(6.6)              0.0000            0.00E+00             9.51E-02               0.00E+00
+ 5194(1)                2+            257.4(3.0)             0.0581            4.53E-10             3.49E-01               2.83E-10
+ 5305(5)               (4+ )         368.4(5.7)              0.0250            1.27E-09             4.81E-02               1.43E-09
+ 5411(1)               (4+ )         474.4(3.0)              0.0034            1.52E-08             4.98E-01               1.71E-08
+ 5588(2)                2+            651.4(3.5)             0.1609            1.60E-02             7.22E-01               9.27E-03
+ 5730(6)               (5+ )         793.4(6.6)              0.0010            8.94E-06             9.21E-02               1.77E-06
+ 5792(2)                2+            855.4(3.5)             0.1519            4.95E-01             8.75E-01               1.26E-01
+ 5829(6)               (3− )          892.4(6.6)             0.0023            1.19E-03             3.16E-01               9.23E-04
+ 6665(5)               (2− )         1728.4(5.7)             0.0001            6.48E-01             3.69E-01               1.39E-01
+ 7120(7)               (4+ )         2183.4(7.5)             0.0050            1.83E+00             8.12E-01               1.26E-03
+
+
+in 45 V. n corresponds to these three thermally populated             Sp (46 Cr) −Ei , with Ej the excitation energy of the reso-
+states.                                                               nant state in 46 Cr and Ei is the initial state energy of the
+                                                                      45
+   For isolated narrow resonances, the resonant contribu-                V. In the present work, we use a proton separation en-
+tion for proton capture from an initial state i of 45 V is            ergy of Sp (46 Cr) = 4879.8(2.8) keV, calculated using the
+obtained by summing over all ten proton unbound res-                  the mass excesses ME(45 V) = −31886.4 ± 0.9 keV [19]
+onance states j in the compound nucleus 46 Cr, and is                 (AME2020) and ME(46 Cr) = −29477.2 ± 2.6 keV [20].
+given by [29, 31]                                                     This value is 5.8 keV higher than the proton separation
+                                                                      energy of 4874(11) keV adopted by Cousins et al. [18]
+                                                                      and has an uncertainty that is smaller by a factor of 3.9.
+                    cm3         1.5394 × 1011 X
+                          
+                                                                       The resonance strength is calculated using the Breit–
+  NA ⟨σv⟩R,i                 =                × (ωγij ×10−6 )         Wigner formalism for isolated resonances [32]
+                   s · mol         (µT9 )3/2     j
+                                                                                               2Jj + 1      Γp,ij Γγ,j
+                                                      
+                                      −11.6045 × ER,ij
+                             × exp                       , (3)                   ωγij =                                ,         (4)
+                                          1000 × T9                                       (2Jp + 1)(2Ji + 1) Γtotal,j
+
+where NA is Avogadro’s number, µ is the reduced mass                  where Ji is the target spin and Jp = 1/2 is the proton
+in atomic mass units, T9 is the temperature in GK, ωγij               spin. Jj , Γp,ij , Γγ,j , and Γtotal,j are spin, proton decay
+is the resonance strength in eV, and ER,ij is the centre-             width, γ-decay width, and totalPwidth of the compound
+of-mass resonance energy (keV), defined as ER,ij = Ej −               nucleus state j, with Γtotal,j = i Γp,ij + Γγ,j .
+                                                                                                                                                                         4
+
+
+                                                                                                             102
+                   102
+
+
+
+
+(cm3 mol 1 s 1)
+                                                                                                             101
+
+
+
+                                                                                   (cm3 mol 1 s 1)
+                   101
+                                                                                                             100
+                   100
+                                                                                                            10 1
+                  10 1
+                                                                                                            10 2
+                  10 2
+                                                                                                            10 3                                    This work
+                  10 3                      Total Rate (This work)                 NA                                                               Cousins et. al.
+                                            Ground State Contribution                                       10 4                                    The et. al.
+NA                10 4                      1st Excited State Contribution                                                                          REACLIB ths8
+                                            2nd Excited State Contribution                                  10 5
+                  10 5                                                                                       102
+                           0.5        1.0     1.5      2.0       2.5         3.0
+
+
+                                                                                   Ratio to "The et. al."
+                                                                                                                                       This work / The et. al.
+                                  Temperature T9 (GK)                                                        101                       Cousins et. al. / The et. al.
+                                                                                                                                       REACLIB ths8/ The et. al.
+                                                                                                             100
+  FIG. 1. The revised 45 V(p, γ)46 Cr reaction rate obtained in
+  the present work, together with the individual contributions                                              10 1
+  from proton capture on the ground state (E = 0 keV, J π =
+  7/2− ), first excited state, (E = 56.7(5) keV, J π = 5/2− ) and
+                                                                                                            10 2
+  second excited state (E = 56.8(6) keV, J π = 3/2− ) of 45 V.                                                                          This work / Cousins et. al.
+                                                                                                             2.0
+
+                                                                                   Ratio (This work /        1.5
+
+                                                                                    Cousins et. al.)
+     For the calculation of the proton partial widths, the
+  single-particle formalism [33, 34] is used, where the pro-                                                 1.0
+  ton partial width for capture from the initial state i
+  through resonance state j is given by                                                                      0.5   0.5   1.0     1.5      2.0          2.5             3.0
+
+                                       2                      ℏ2 2                                                         Temperature T9 (GK)
+                  Γp,ij = 2Pl (ER,ij )γp,ij = 2Pl (ER,ij )       θ ,         (5)
+                                                             µR2 p,ij
+                                                                                    FIG. 2. Top: Comparison of the revised 45 V(p, γ)46 Cr re-
+         2                     2                                                    action rate from the present work with those of Cousins et
+  where γp,ij             and θp,ij
+                          are the reduced proton width and
+  dimensionless reduced proton width, respectively. The                             al. [18], The et al. [12], and REACLIB ths8 [35]. Middle: Ra-
+                                             1/3     1/3                            tios of the present work, Cousins et al. [18], and REACLIB
+  channel radius is defined as R = r0 (Ap + At ), with                              ths8 [35] reaction rates relative to those of The et al. [12].
+  r0 = 1.25 fm, and Pl (ER,ij ) is the Coulomb penetrabil-                          Bottom: Ratio (without uncertainty bands) of the revised re-
+  ity for a given orbital angular momentum l at the res-                            action rate from the present work to that of Cousins et al. [18].
+  onance energy ER,ij . For a single-particle state, the di-                        The deviation from unity remains within the combined uncer-
+                                                          2
+  mensionless reduced proton width is expressed as θp,ij      =                     tainties of the two reaction rates over the entire temperature
+     2     2                                                                        range.
+  C Sij θsp , where C is the isospin Clebsch–Gordan coeffi-
+  cient, Sij is the nucleon spectroscopic factor for the tran-
+  sition from the initial state i to the resonance state j, and
+    2
+  θsp  is the dimensionless single-particle reduced width. In                       and 46 Cr with suitable particle-hole (p − h) excitations.
+                            2
+  the present work, the θsp    values are taken from Cousins                        The first three low-lying states of 45 V, the ground state
+  et al. [18], where they were determined using the formal-                         (7/2− ), first excited state (5/2− ), and second excited
+  ism of Iliadis [34].                                                              state (3/2− ), were calculated using both interactions.
+      To calculate the proton spectroscopic factors C 2 S,                          The calculated excitation energy of the first excited state
+  shell-model calculations were performed using the KShell                          (5/2− ) is 11 and 23 keV for GXPF1A and SDPF-MU,
+  code [36] with the GXPF1A [37] and SDPF-MU [38] ef-                               respectively, compared with the experimental value of
+  fective interactions. The GXPF1A interaction involves                             56.7(5) keV [25]. For the second excited state (3/2− ),
+  the pf model space above the 40 Ca core, whereas the                              the calculated excitation energies are 350 and 321 keV
+  SDPF-MU interaction involves the sd–pf model space                                using GXPF1A and SDPF-MU, respectively, which are
+  above the 16 O core and allows cross-shell excitations. As                        higher than the experimental value of 56.8(6) keV [25].
+  GXPF1A includes only the pf -shell orbitals, it is limited                        In the GXPF1A calculations, the full pf shell was in-
+  to describing negative-parity states in 45 V and positive-                        cluded, while the SDPF-MU calculations allowed 2p − 2h
+  parity states in 46 Cr. On the other hand, SDPF-MU can                            excitations from the sd shell. For 46 Cr, positive-parity
+  describe both positive- and negative-parity states in 45 V                        states were calculated using both interactions within the
+                                                                                                                                     5
+
+pf model space, and an average of the two results was                     state, first excited state, and second excited state of
+                                                                          45
+taken. Negative-parity states were only calculated using                     V, respectively. Using Eqs. 7 and 8, the direct cap-
+the SDPF-MU interaction. The resulting C 2 S values are                   ture contribution is calculated and found to be negligible
+listed in Table I 1 . Following the approach of Cousins et                (contributing less than 1% of the total reaction rate at
+al., a 40% uncertainty was assigned to the C 2 S values.                  T9 = 2). Therefore, the DC contribution is neglected in
+   The Coulomb penetrability is calculated using                          the final reaction rate calculations in the present work.
+                                                                             The total thermonuclear reaction rate was calculated
+                                                                          using Eqs. 3 and 4, and the resulting rate is shown in
+                                        kR
+            Pl (ER,ij ) =                               ,          (6)    Fig. 1. The red solid line represents the total revised
+                            Fl2 (ER,ij ) + G2l (ER,ij )                   45
+                                                                             V(p, γ)46 Cr reaction rate obtained in the present work.
+                                                                          The individual contributions from proton capture on the
+where k is the wavenumber, R is the channel radius, and
+                                                                          ground, first excited, and second excited states of 45 V are
+Fl and Gl are the standard Coulomb functions, which
+                                                                          shown as black (dashed), blue (dotted), and green (dash-
+can be calculated numerically.
+                                                                          dotted) lines, respectively. The total reaction-rate values
+   The γ-ray widths Γγ are adopted unchanged
+                                                                          are provided in Table V in [30]. Over the temperature
+from Cousins et al. [18]. Following the treatment of
+                                                                          range relevant to α-rich freeze-out (T9 ≃ 1.5–2), proton
+Cousins et al., a factor of 1.7 [39] uncertainty was as-
+                                                                          capture on the ground state of 45 V provides the domi-
+signed to the proton partial widths Γp , and a factor of 1.5
+                                                                          nant contribution to the total reaction rate. However,
+uncertainty was assigned to the γ-ray widths Γγ . Using
+                                                                          captures from the excited states are also significant, par-
+Eqs. 4–6, the resonance strengths were calculated using
+                                                                          ticularly from the second excited state. For example, at
+all ten proton-unbound states. The results are listed in
+                                                                          T9 = 2, the contributions from the ground state, first ex-
+Table I, while the complete calculations, including un-
+                                                                          cited state, and second excited state account for 62.7%,
+certainties, are provided in Section I and summarised in
+                                                                          12.1%, and 25.2% of the total reaction rate, respectively.
+Tables I–III in [30].
+                                                                             The revised reaction rate from the present work is com-
+   The non-resonant direct proton capture contribution
+                                                                          pared with those of Cousins et al. [18], The et al. [12],
+for the target nucleus in its initial state i is parameterised
+                                                                          and REACLIBv2.2 ths8 (hereafter referred to as REA-
+in terms of the astrophysical S factor and is calculated
+                                                                          CLIB) [35]. The comparison is shown in Fig. 2. The
+using [29]
+                                                                          present rate, together with the rates of Cousins et al. and
+                                                                          REACLIB, is lower than the rate of The et al. Compared
+                                                 1/3                     with the rate of Cousins et al., the revised reaction rate is
+                  cm3
+                                        
+                                        9    Z                            higher by up to 69% at 2 GK. This increase results from
+  NA ⟨σv⟩NR,i             = 7.8327 × 10
+                s · mol                     µT92                          the combined effects of the improved 46 Cr mass, the in-
+                                                                          clusion of proton capture on the first and second excited
+                             "          2 1/3 #
+                                          Z µ
+         × Seff,i (E0 ) × exp −4.2487                 ,            (7)    states of 45 V, and the newly calculated shell-model C 2 S
+                                           T9
+                                                                          values, with the latter providing the dominant contribu-
+                                                                          tion to the enhanced reaction rate.
+where Z = 23 is the charge number of the target nucleus
+                                                                             The use of the improved 46 Cr mass in the present work
+and Seff,i (E0 ) is the effective astrophysical S factor at
+                                                                          also addresses one of the dominant uncertainties identi-
+the Gamow peak energy E0 . The effective S factor can
+                                                                          fied by Cousins et al. [18], namely the uncertainty in the
+be parameterised as
+                                                                          proton separation energy, Sp , and consequently in the
+                       "                        1/3 #                   resonance energies, for which a more precise mass mea-
+                                          T9                              surement of 46 Cr was suggested to be important. The
+   Seff,i (E0 ) ≈ S(0)i 1 + 0.09807                     , (8)
+                                       Zp2 ZT2 µ                          present reaction-rate evaluation, which includes a four-
+                                                                          fold improvement in the precision of the 46 Cr mass [20],
+where Si (0) is the astrophysical S factor at zero energy                 demonstrates that the current mass precision is sufficient
+for proton capture on the target nucleus in its initial state             for reliable astrophysical rate calculations. Further im-
+i, expressed in units of MeV b. The astrophysical S fac-                  provements in the 46 Cr mass precision would therefore
+tors for direct capture to the ground state of 46 Cr have                 have only a negligible impact on the total reaction rate.
+been calculated using the RADCAP code [40]. The spec-                     Future reductions in the reaction-rate uncertainty will
+troscopic factors adopted in the direct capture calcula-                  instead require improved constraints on the remaining
+tions are taken from the shell-model calculations. The                    nuclear-structure inputs: C 2 S and Γγ , which dominate
+resulting Si (0) values are 1.415 × 101 , 5.788 × 10−1 , and              the overall uncertainty.
+4.109 × 101 keV b for proton capture from the ground
+
+                                                                             III.   NUCLEOSYNTHESIS CALCULATIONS
+1 It is to be noted that the C 2 S values for 45g V(p, γ)46 Cr obtained
+
+  in the present shell-model calculations differ from those used by         The nucleosynthesis of 44 Ti during CCSN is strongly
+  Cousins et al. [18]; the details are discussed in [30].                 dependent on the proton capture channel 44 Ti(p, γ)45 V.
+                                                                                                                                                                 6
+
+Once 45 V is produced, the flow can either return to 44 Ti
+                                                                                                                             This work              The et al.
+through photodisintegration, 45 V(γ, p)44 Ti, or move fur-                     10
+                                                                                     −6
+                                                                                             44
+                                                                                                  Ti                         Cousins et al.         REACLIB
+ther up the proton-rich side via 45 V(p, γ)46 Cr. In this
+work, we first use power-law parameterized trajectories                              −8
+                                                                               10         46
+to investigate the effect of the 45 V(p, γ)46 Cr reaction                                      Cr
+
+
+                                                               Abundance Yi
+starting from NSE conditions. The thermodynamic evo-
+                                                                                                                                    46
+lution follows the homologous-expansion form as used in                             −10                                                  Ti
+                                                                               10
+previous sensitivity studies [13, 14]                                                          45
+                                                                                                    V
+
+                        ρ0                    T0                               10
+                                                                                    −12
+           ρ(t) =             ,   T (t) =          ,    (9)                                       45
+                    (2t + 1)3               2t + 1                                                     Ti
+
+                                                                                    −14
+where t is the time after the onset of the expansion, and                      10
+                                                                                      8                     This work
+T0 and ρ0 are the initial peak temperature and density,
+
+                                                               Y(44 Ti)/YThe
+respectively.                                                                         6                     Cousins et al.
+                                                                                                            The et al.
+   Figure 3 illustrates the evolution of key abundances                               4
+                                                                                                            REACLIB
+(Yi ) along a representative α-rich freeze-out trajectory                             2
+(T0 = 8.8 GK, ρ0 = 1.58 × 108 g cm−3 , Ye = 0.50), us-                                0
+ing the revised rate from present work, the Cousins et                                 2.5                       2.0         1.5              1.0            0.5
+al. rate [18], the The et al. rate [12], and the REACLIB                                                                     T9
+rate [41]. At high temperatures (T9 ≳ 5), the composi-
+tion is controlled by NSE, and the influence of individual
+                                                               FIG. 3. The upper panel shows abundance evolution of key
+proton-capture rates is negligible. As the temperature
+                                                               nuclei near 44 Ti as a function of T9 for a representative power-
+decreases through the α-rich freeze-out window (T9 ≃           law trajectory. The present revised, Cousins et al. [18], The
+2.0–1.5, shown by the yellow shaded region), the sequence      et al. [12], and REACLIB rates [41] are distinguished by
+44
+   Ti(p, γ)45 V(p, γ)46 Cr becomes active, allowing material   solid, dashed, dash-dotted, and dotted lines, respectively. The
+to leak from the 44 Ti–45 V quasi-equilibrium cluster. The     lower panel shows the Y (44 Ti)/YThe ratio for different rates.
+comparatively large rate of The et al. drives the strongest    Shaded bands show the rate uncertainties for the present and
+leakage to 46 Cr and consequently produces the lowest fi-      Cousins et al. rates.
+nal 44 Ti abundance. The revised reaction rate is higher
+than the central value reported by Cousins et al. over
+this temperature range, resulting in greater leakage and       Ye = 0.496 (neutron-rich matter). The initial composi-
+a correspondingly lower final 44 Ti abundance. At the          tion consists of X(28 Si) = 1 − |2Ye − 1| and a free neutron
+same time, the smaller uncertainty of the revised rate         mass fraction X(n) = |2Ye − 1| for the neutron-rich case.
+leads to a narrower range of predicted final 44 Ti abun-          Under neutral conditions (Ye = 0.50), Fig. 5 shows the
+dances. Nevertheless, both experimentally constrained          relative change ∆Y /Yref = (Ypresent − Yref )/Yref in the
+rates predict substantially higher 44 Ti abundances than       final 44 Ti abundance obtained with the present rate with
+the rate of The et al., while the REACLIB rate yields the      respect to the The et al. rate. Corresponding sensitivity
+highest final 44 Ti abundance. Once the temperature falls      maps relative to the rates of Cousins et al. and REA-
+below T9 ≈ 1.5, proton captures are strongly suppressed        CLIB are shown in Fig. 10 of the Appendix. The largest
+by the Coulomb barrier and the 44 Ti abundance freezes         sensitivity occurs for peak temperatures high enough to
+out.                                                           establish the QSE flow and for intermediate densities that
+   Figure 4 shows the time-integrated net reaction flows       maintain non-negligible proton abundance during freeze-
+among the neighboring Sc–Cr isotopes. The overall              out. In this region, the revised reaction rate reduces the
+flow pattern remains similar for the four adopted rates,       final 44 Ti yield by up to a factor of 1.7 relative to the rate
+while the most pronounced difference appears in the            of The et al. At lower peak densities, proton captures are
+45
+   V(p, γ)46 Cr link. The rate of The et al. produces the      too slow to compete effectively before freeze-out. For the
+strongest integrated flow through this channel, enhancing      neutron-rich case (Ye = 0.496), however, the free-proton
+the net flow in 44 Ti–45 V region, leading to the additional   abundance during α-rich freeze-out is too low to sustain
+flow from 46 Cr to 46 V and yielding the lowest final 44 Ti    significant flow through the 44 Ti(p, γ)45 V(p, γ)46 Cr se-
+abundance. The corresponding flow is weaker with the           quence, thereby suppressing leakage from the 44 Ti re-
+revised and Cousins et al. rates, allowing more material       gion. Consequently, variations in the 45 V(p, γ)46 Cr reac-
+to remain in the 44 Ti region during freeze-out.               tion rate have only a negligible effect on the final 44 Ti
+   To study the impact of the revised 45 V(p, γ)46 Cr rate,    abundance, which only gives a 0.09% change over the
+we perform a 51 × 51 grid of nucleosynthesis calculations      same grid (see Fig. 9 of Appendix).
+spanning peak temperatures T0 ∈ [4.0, 10.0] GK and peak           We further perform post-processing nucleosynthesis
+densities log10 (ρ0 [g cm−3 ]) ∈ [4.0, 10.0] for two initial   calculations using thermodynamic trajectories extracted
+electron fractions: Ye = 0.50 (symmetric matter) and           from a 20 M⊙ CCSN model calculated by Modules for
+                                                                                                                                                                                      7
+
+
+                                                                             This work                                        Cousins et al.
+                                                         (a)                                                  (b)
+                                                     24 Cr       46                  47        48            Cr         46          47          48
+
+
+
+
+                                   Proton number Z
+                                                     23   V      45                  46        47              V        45          46          47
+
+
+                                                     22 Ti       44                  45        46             Ti        44          45          46
+
+
+                                                     21 Sc       43                  44        45            Sc         43          44          45
+
+                                                                                                                                                     Integrated flux F
+                                                                                                                                                     (mol g−1 )
+                                                                             The et al.                                         REACLIB                       F ≥ 100
+                                                         (c)                                                  (d)
+                                                     24 Cr       46                  47        48            Cr         46          47          48            10−2 ≤ F < 100
+
+                                                                                                                                                              10−4 ≤ F < 10−2
+
+
+
+                                   Proton number Z
+                                                     23   V      45                  46        47              V        45          46          47            10−6 ≤ F < 10−4
+
+
+                                                     22 Ti       44                  45        46             Ti        44          45          46
+
+
+                                                     21 Sc       43                  44        45            Sc         43          44          45
+
+                                                                 22                  23        24                       22          23          24
+                                                                          Neutron number N                                   Neutron number N
+
+
+
+
+FIG. 4. The time-integrated net reaction flows among the neighboring Sc–Cr isotopes. Panel (a) to (d) represent the flow using
+the revised 45 V(p, γ)46 Cr rate from this work, the Cousins et al. rate, the The et al. rate, and the REACLIB rate, respectively.
+
+
+                                                              Ye = 0.50                                                      Experiments in Stellar Astrophysics (MESA) [26] using a
+                        10
+                                 Ye = 0.50                                                                                   thermal bomb prescription. We inject energy into a thin
+                                                                                                    175                      shell of 0.05 M⊙ for 20 ms with total energy 1051 erg. The
+                         9                                                                                                   mass cut is chosen at an entropy of S = 4kB baryon−1
+                                                                                                    150                      [42]. The post-processing nucleosynthesis calculations
+
+
+
+
+  log10 (ρ0 [g cm−3])
+                         8                                    150%
+                                                                                                                             are then performed for the ejecta outside the mass cut.
+                                                                          125%                      125
+                                                                                 100%75%                                     Figure 6 shows the final 44 Ti abundance profile as a
+
+
+                                                                                                          ΔY/YThe (%)
+                                                                                         50%
+                                                                                     25%            100                      function of mass coordinate Mr . Both the present and
+                         7                                                                                                   Cousins et al. rates produce higher 44 Ti abundances than
+                                                                                                    75                       the The et al. rate throughout most of the inner ejecta.
+                         6                                                                                                   The largest rate dependence occurs near Mr ≃ 1.86 M⊙ ,
+                                                                                                    50
+                                                                                                                             where the local 44 Ti abundance obtained with the present
+                                                                                                    25                       and Cousins et al. rates is enhanced by factors of approx-
+                         5
+                                                                                                                             imately 1.59 and 1.91, respectively, relative to the The et
+                                                               max ΔY/YThe = +174.27%               0                        al. rate. The lower abundance obtained with the present
+                         4                                                                                                   rate compared with Cousins et al. is due to its larger
+                             4               5            6           7          8        9    10                            45
+                                                                                                                                V(p, γ)46 Cr rate in the relevant freeze-out temperature
+                                                Peak temperature T0 (GK)                                                     range, which leads to stronger leakage from the 44 Ti–45 V
+                                                                                                                             quasi-equilibrium cluster. The lower panel shows that the
+FIG. 5. Relative change of the final 44 Ti yield produced by
+                                                                                                                             sensitive layers retain a free-proton abundance of several
+replacing the The et al. 45 V(p, γ)46 Cr rate with the revised                                                               10−4 during the T9 = 1.5–2.0 freeze-out phase. The sen-
+rate from present work in power-law trajectories. The main                                                                   sitivity reaches its maximum near the peak of the freeze-
+panel shows the Ye = 0.50 grid.                                                                                              out density and then gradually decreases toward larger
+                                                                                                                             mass coordinate. Beyond Mr ≃ 2.06 M⊙ , Yp drops by
+                                                                                                                             more than two orders of magnitude and the three abun-
+                                                                                                                                                                                                                                                                          8
+
+
+                                                                                                                                                                         (a)
+                         10−5                                                                                                                                 10−5
+                                 (a)
+
+
+
+
+ Final 44 Ti abundance                                                                                                              Final 44 Ti abundance
+                         10−6                                                                                                                                 10−6
+
+                                                                                                                                                              10−7
+                         10−7
+                                                                                                                                                              10−8
+                         10−8
+                                                                                                                                                                                 This work
+                                         This work
+                                                                                                                                                              10−9               Cousins et al.
+                         10−9            Cousins et al.
+                                                                                                                                                                                 The et al.
+                                         The et al.
+                                                                                                                                                              10−10
+                         10−10
+                                                                                                                                                                         (b)                                              This work
+                                 (b)                                            This work                                                                   1.00002
+
+
+                                                                                                                                    Y(44 Ti)/YThe
+                                                                                                                                                                                                                          Cousins et al.
+
+
+ Y(44 Ti)/YThe
+                                                                                Cousins et al.
+                             2                                                                                                                              1.00001
+
+                                                                                                                                                            1.00000
+                             1
+                                                                                                                                                              10−5                                                                         2
+
+
+
+
+                                                                                                                                                                                                                                               ρ1.5 − 2.0 (106 g cm−3 )
+                         10−3
+                                                                                                                                                                         (c)
+
+
+
+                                                                                                            ρ1.5 − 2.0 (g cm−3 )
+                                 (c)                                                               6×105
+                                                                                                                                                                                                                                           1.5
+                         10−4                                                                                                                                 10−7
+                                                                                                   3×105
+ Yp                                                                                                                                 Yp                                                                                                     1
+                         10−5                                                         Yp                                                                      10−9              Yp
+                                                                                                        5
+                                                                                      ρ1.5 − 2.0
+                                                                                                   10                                                                                                                                      0.5
+                                                                                                                                                                                ρ1.5 − 2.0
+                         10−6                                                                                                                                 10   −11
+                                  1.75    1.80      1.85   1.90   1.95   2.00      2.05        2.10                                                                      1.45   1.50         1.55   1.60   1.65   1.70   1.75   1.80
+                                                 Mass coordinate Mr (M ⊙ )                                                                                                                   Mass coordinate Mr (M ⊙ )
+
+
+FIG. 6. Post-processing nucleosynthesis results for the 20 M⊙                                                                      FIG. 7.     Post-processing nucleosynthesis results for the
+CCSN trajectories as a function of mass coordinate Mr . Panel                                                                      SN 1987A progenitor trajectories as a function of mass co-
+(a) compares the final 44 Ti abundances obtained using the                                                                         ordinate Mr . Panel (a) compares the final layer-by-layer 44 Ti
+present, Cousins et al. [18], and The et al. [12] rates. The                                                                       abundance obtained with the present, Cousins et al. [18],
+shaded bands represent the propagated rate uncertainties for                                                                       and The et al. [12] rates; shaded bands show the propa-
+the present and Cousins et al. rates. Panel (b) shows the                                                                          gated rate uncertainties for the present and Cousins et al.
+corresponding abundance ratios relative to the The et al. re-                                                                      rates. Panel (b) shows the corresponding 44 Ti abundance ra-
+sult. Panel (c) shows the maximum free-proton abundance                                                                            tios normalized to the The et al. result. Panel (c) shows
+Yp and density reached within the T9 = 1.5–2.0 freeze-out                                                                          the maximum free-proton abundance Yp and maximum den-
+window. The vertical dotted line marks the outer boundary                                                                          sity reached while each trajectory passes through the rate-
+of the rate-sensitive region near Mr ≃ 2.06 M⊙ .                                                                                   sensitive T9 = 1.5–2.0 range.
+
+
+
+dance profiles converge, indicating that proton-capture                                                                            effectively insensitive to the adopted rate.
+leakage through 45 V(p, γ)46 Cr is no longer effective. In-                                                                           This contrasting behaviour explains the different con-
+tegrating the abundance profiles over the ejecta gives                                                                             clusions reached by previous sensitivity studies. While
+M (44 Ti) = 8.93 × 10−5 M⊙ for the The et al. rate,                                                                                The et al. [12] identified 45 V(p, γ)46 Cr as an important re-
+1.25+0.19
+     −0.29 × 10
+                −4
+                   M⊙ for the Cousins et al. rate, and                                                                             action affecting 44 Ti production, Subedi et al. [14] found
+     +0.21     −4
+1.13−0.23 × 10 M⊙ for the present rate.                                                                                            little sensitivity of the integrated 44 Ti yield. Our re-
+   We also applied the same rate comparison to the                                                                                 sults indicate that the astrophysical impact of this reac-
+SN 1987A model [27, 28], with the mass cut defined by                                                                              tion depends strongly on the Ye distribution of the 44 Ti-
+the ejection of 0.07 M⊙ of 56 Ni. In this case, all three                                                                          producing ejecta. In proton-richer ejecta, such as the
+reaction rates produce essentially identical ejected 44 Ti                                                                         sensitive regions of the 20 M⊙ model, sufficient free pro-
+masses of M (44 Ti) ≃ 1.31×10−4 M⊙ . As shown in Fig. 7,                                                                           tons remain during freeze-out for the reaction to modify
+relative to the The et al. rate, the present and Cousins et                                                                        the final 44 Ti abundance. In contrast, the slightly more
+al. rates change the integrated yield by only 3.9 × 10−5 %                                                                         neutron-rich SN 1987A ejecta have a lower proton abun-
+and 1.8 × 10−5 %, respectively. Even in the most sen-                                                                              dance, suppressing this leakage pathway and making the
+sitive layer, near Mr = 1.637 M⊙ , the local abundance                                                                             final 44 Ti yield insensitive to the reaction rate.
+changes are only 2.0 × 10−3 % and 1.3 × 10−3 %. These                                                                                 To investigate this systematically, we perform a 21×21
+small differences remain stable when the integration tol-                                                                          grid sweep of initial electron fraction Ye ∈ [0.490, 0.510]
+erance is reduced to 10−8 and 10−9 . In this model, the                                                                            and peak freeze-out density ρ2.0 ∈ [103 , 106 ] g cm−3 at
+maximum free-proton abundance during the T9 = 1.5–2.0                                                                              T9 = 2.0. Figure 8 shows the relative change in the final
+                                                                                                                                   44
+interval is only Yp ≃ 1.6 × 10−6 , more than two orders                                                                               Ti yield when the revised 45 V(p, γ)46 Cr rate is used
+of magnitude below that in the sensitive layers of the                                                                             instead of the The et al. [12] rate.
+20 M⊙ model. Proton capture through 45 V(p, γ)46 Cr is                                                                                The strongest reduction occurs in a narrow region
+therefore strongly suppressed, making the final 44 Ti yield                                                                        near Ye ≃ 0.50–0.505 and ρ2.0 ∼ 104 –105 g cm−3 ,
+                                                                                                                                                                                                                                                        9
+
+                                                                                                                                                                                                   Ye = 0.496
+                                 0.510                                                                                                                                       10
+                                                                                                                                                                                      Ye = 0.496
+                                         10%                                                                                                                                                                                    0
+                                                                                                   80
+
+
+
+
+                                                                                                        Relative change in 44Ti yield, ΔY/YThe (%)
+                                 0.508                                                                                                                                        9
+                                                                                                                                                                                                                                −5
+                                               20%
+
+
+
+
+  Initial electron fraction Ye                                                                                                                         log10 (ρ0 [g cm−3])
+                                                                                                                                                                                                                                      ΔY/YREACLIB (%)
+                                                                                                   60
+                                                                                                                                                                                                                                −10
+                                 0.506                                                                                                                                        8
+                                                      30%
+                                                                                                                                                                                                                                −15
+                                 0.504                                                                                                                                        7
+                                                                                                   40                                                                                                                           −20
+
+                                 0.502                          40%                                                                                                           6                                                 −25
+
+                                                                                                   20                                                                                                                           −30
+                                 0.500                                                                                                                                        5
+                                                     20 M ⊙ ejecta                                                                                                                                                              −35
+                                                                                                                                                                                                       |ΔY/YREACLIB| < 0.09%
+                                                     SN 1987A ejecta
+                                 0.498 3                            4             5            6
+                                                                                                                                                                              4
+                                     10                        10            10           10                                                                                      4       5        6    7      8     9     10
+                                                       Freeze-out density ρ2.0 (g cm−3)                                                                                                    Peak temperature T0 (GK)
+
+
+FIG. 8. Contours of the relative yield change of 44 Ti in the                                                                                        FIG. 9. Relative change of the final 44 Ti yield produced by
+initial Ye and peak freeze-out density ρ2.0 at T9 = 2.0 plane.                                                                                       replacing the REACLIB rate with the revised rate in power-
+                                                                                                                                                     law trajectories. This panel show the Ye = 0.496 grid.
+
+where enough free protons remain during freeze-out for
+45
+   V(p, γ)46 Cr to provide an efficient leakage path out                                                                                             associated with the 46 Cr mass is no longer the dominant
+of the 44 Ti–45 V region. The 20 M⊙ ejecta remain very                                                                                               contribution to the reaction-rate uncertainty.
+close to Ye = 0.50 and extend across ρ2.0 ≃ 7.5 × 104 –                                                                                                 Further improvements in the reaction rate require bet-
+4.8 × 105 g cm−3 , placing part of the trajectory near the                                                                                           ter experimental constraints on the C 2 S values and
+rate-sensitive region. By contrast, the ejected SN 1987A                                                                                             Γγ widths, for example through high-resolution spec-
+layers locate around the slightly lower value Ye ≃ 0.499                                                                                             troscopy of 46 Cr and its mirror nucleus 46 Ti or, ulti-
+and therefore lie below the region of strongest sensitivity.                                                                                         mately, through direct 45 V(p, γ)46 Cr measurements in
+                                                                                                                                                     inverse kinematics at next-generation radioactive-beam
+                                                                                                                                                     facilities. In addition, high-resolution γ-ray spectroscopy
+                                                               IV.      SUMMARY                                                                      studies of 45 V are encouraged to better resolve the first
+                                                                                                                                                     and second excited states.
+   In summary, we have adopted the precise Bρ-IMS mass                                                                                                  We further performed detailed nucleosynthesis calcu-
+measurement of 46 Cr reported by Wang et al. [20], which                                                                                             lations using both parametrised thermodynamic trajec-
+provides a fourfold improvement in precision over the                                                                                                tories and a 20 M⊙ CCSN model generated with MESA, as
+AME2020 value, to refine the astrophysical 45 V(p, γ)46 Cr                                                                                           well as an SN 1987A model. During the α-rich freeze-out
+reaction rate. In addition to proton capture on the                                                                                                  phase, the present 45 V(p, γ)46 Cr reaction rate is higher
+ground state of 45 V, we include contributions from proton                                                                                           than the central rate reported by Cousins et al., lead-
+capture on the first and second excited states. We also                                                                                              ing to an increased reaction flow through 45 V(p, γ)46 Cr
+performed new shell-model calculations using the K-Shell                                                                                             and consequently a lower final 44 Ti abundance. For the
+code with GXPF1A and SDPF-MU interactions to deter-                                                                                                  20 M⊙ CCSN model, the present rate results in a final
+mine the spectroscopic factors for proton capture on the
+                                                                                                                                                     44
+                                                                                                                                                        Ti yield of M (44 Ti) = 1.13+0.21
+                                                                                                                                                                                     −0.23 × 10
+                                                                                                                                                                                                −4
+                                                                                                                                                                                                   M⊙ , compared
+                                                                                                                                                                +0.19      −4
+ground, first excited, and second excited states of 45 V.                                                                                            with 1.25−0.29 × 10 M⊙ obtained using the Cousins et
+The revised reaction rate is up to 69% higher than that                                                                                              al. rate and 8.93 × 10−5 M⊙ using the The et al. rate.
+reported by Cousins et al. over the temperature range                                                                                                In contrast, all three rate prescriptions give nearly iden-
+relevant to α-rich freeze-out. This increase results from                                                                                            tical 44 Ti yields of approximately 1.31 × 10−4 M⊙ for the
+the combined effects of the improved 46 Cr mass, the in-                                                                                             SN 1987A model. This comparison demonstrates that
+clusion of proton capture on the first and second excited                                                                                            the sensitivity of the 45 V(p, γ)46 Cr reaction rate to the
+states of 45 V, and the newly calculated shell-model C 2 S                                                                                           44
+                                                                                                                                                        Ti yield depends strongly on the electron fraction (Ye )
+values, with the latter providing the dominant contribu-                                                                                             of the ejecta. The reaction rate has a significant impact
+tion to the enhanced reaction rate.                                                                                                                  only in proton-rich ejecta with Ye close to 0.5, where the
+   Since the proton spectroscopic factors remain model                                                                                               abundance of free protons is sufficiently high. At lower
+dependent, with uncertainties of a factor of ∼1.7, and                                                                                               Ye , the reduced proton abundance suppresses the reac-
+the γ-decay widths are adopted unchanged from [18],                                                                                                  tion flow and therefore decreases the sensitivity of the
+                                                                                                                                                     44
+with uncertainties of a factor of ∼1.5, the uncertainty                                                                                                 Ti yield to the 45 V(p, γ)46 Cr reaction rate. These re-
+                                                                                                                                                                                                                10
+
+                                               Ye = 0.50                                                                                           Ye = 0.50
+                        10                                                                                                       10
+                                                                                   0                                                                                                    0
+                         9                                                                                                        9
+                                                                                   −5                                                                                                   −10
+
+
+
+
+  log10 (ρ0 [g cm−3])                                                                                      log10 (ρ0 [g cm−3])
+                                                                                                                                                                                              ΔY/YREACLIB (%)
+                                                                                                                                                                                        −20
+
+
+
+
+                                                                                         ΔY/YCousins (%)
+                         8                                                                                                        8                                      -60%
+                                                                           -20%
+                                                                                   −10                                                                                          -50%
+
+                                     -25
+                                           %                                                                                                                  -40%                      −30
+                                                          -15%                                                                                                                  -20%
+                                                                                   −15                                                                 -30%
+                         7                         -10%              -5%                                                          7
+                                                                                                                                                                                        −40
+                                                                                                                                                -10%
+                                                                                   −20
+                         6                                                                                                        6                                                     −50
+
+                                                                                   −25                                                                                                  −60
+                         5                                                                                                        5
+                                                                                   −30                                                                                                  −70
+                                               min ΔY/YCousins = −26.45%                                                                       min ΔY/YREACLIB = −68.88%
+
+                         4                                                                                                        4
+                             4   5         6        7            8   9        10                                                      4   5    6        7            8    9        10
+                                 Peak temperature T0 (GK)                                                                                 Peak temperature T0 (GK)
+
+FIG. 10. Relative change of the final 44 Ti yield produced by replacing the REACLIB 45 V(p, γ)46 Cr rate and Cousin et al. rate
+with the revised rate in power-law trajectories. Both panel show the Ye = 0.50 grid.
+
+
+sults help reconcile the different conclusions of previous                                                           ence from the REACLIB rate is larger, reaching 68.88%
+sensitivity studies [12–14] and demonstrate the impor-                                                               near T0 = 5.7 GK and ρ0 = 5.25 × 107 g cm−3 . At lower
+tance of the progenitor-dependent Ye distribution when                                                               densities, the proton-capture leakage becomes inefficient,
+assessing the astrophysical impact of this reaction.                                                                 and the calculated 44 Ti abundance is nearly insensitive
+                                                                                                                     to the adopted rate.
+
+ Appendix A: Impact of different reaction rates on
+             the production of 44 Ti                                                                                                          ACKNOWLEDGMENTS
+
+   Under neutron-rich conditions (Ye = 0.496), the rela-                                                                The authors express their thanks to R. J. deBoer, C.
+tive sensitivity to the reaction rate drops to zero as shown                                                         Cousins, C. Iliadis, C. O’Shea, and C. Yuan for dis-
+in Fig. 9.                                                                                                           cussions. This research was supported by the Science
+   Under neutral conditions (Ye = 0.50), Fig. 10 demon-                                                              and Technologies Facilities Council (STFC), the National
+strates the sensitivity of the results to the choice of                                                              Science Foundation through Grant No. PHY-2011890
+the 45 V(p, γ)46 Cr reaction rates. In both comparisons,                                                             (University of Notre Dame Nuclear Science Laboratory),
+the sensitivity is concentrated in the high-density α-rich                                                           Grant No. PHY-1430152 (the Joint Institute for Nuclear
+freeze-out region, where proton captures efficiently divert                                                          Astrophysics - Center for the Evolution of the Elements),
+material through 45 V(p, γ)46 Cr. Relative to the Cousins                                                            Grant No. OISE-1927130 (IReNA), the Youth Innova-
+et al. [18] rate, the maximum reduction is 26.45%, oc-                                                               tion Promotion Association of the Chinese Academy of
+curring near T0 = 5.6 GK and ρ0 = 3.98 × 107 g cm−3                                                                  Sciences (Grant No. 2022423), and the National Natural
+as shown in the left panel. In the right panel, the differ-                                                          Science Foundation of China (Grant No 12322507).
+
+
+
+
+ [1] H. A. Bethe, Reviews of Modern Physics 62, 801 (1990).                                                           [6] S. Boggs, F. Harrison, H. Miyasaka, B. Grefenstette,
+ [2] A. Iyudin, R. Diehl, G. Lichti, V. Schönfelder, H. Steinle,                                                         A. Zoglauer, C. Fryer, S. Reynolds, D. Alexander, H. An,
+     et al., AIP Conference Proceedings 304, 156 (1994).                                                                  D. Barret, et al., Science 348, 670 (2015).
+ [3] J. Vink, J. M. Laming, J. S. Kaastra, J. A. M. Bleeker,                                                          [7] T. Wang and A. Burrows, The Astrophysical Journal
+     H. Bloemen, and U. Oberlack, The Astrophysical Journal                                                               974, 39 (2024).
+     560, L79 (2001).                                                                                                 [8] A. Sieverding, D. Kresse, and H.-T. Janka, The Astro-
+ [4] B. W. Grefenstette, F. A. Harrison, S. E. Boggs, S. P.                                                               physical Journal Letters 957, L25 (2023).
+     Reynolds, C. L. Fryer, et al., Nature 506, 339 (2014).                                                           [9] S. E. Woosley, W. D. Arnett, and D. D. Clayton, The
+ [5] S. Grebenev, A. Lutovinov, S. Tsygankov, and C. Win-                                                                 Astrophysical Journal Supplement Series 26, 231 (1973).
+     kler, Nature 490, 373 (2012).                                                                                   [10] F.-K. Thielemann, K. Nomoto, and M.-A. Hashimoto,
+                                                                                                                            11
+
+     The Astrophysical Journal 460, 408 (1996).                  [26] B. Paxton, R. Smolec, J. Schwab, A. Gautschy, L. Bild-
+[11] S. E. Woosley, A. Heger, and T. A. Weaver, Reviews of            sten, et al., The Astrophysical Journal Supplement Series
+     Modern Physics 74, 1015 (2002).                                  243, 10 (2019).
+[12] L.-S. The, D. D. Clayton, L. Jin, and B. S. Meyer, The      [27] F.-K. Thielemann, K. Nomoto, and M.-A. Hashimoto,
+     Astrophysical Journal 504, 500 (1998).                           The Astrophysical Journal 460, 408 (1996).
+[13] G. Magkotsios, F. X. Timmes, A. L. Hungerford, C. L.        [28] Y. Kikuchi, M. Hashimoto, M. Ono, and R. Fukuda,
+     Fryer, P. A. Young, M. Wiescher, et al., The Astrophys-          Progress of Theoretical and Experimental Physics 2015,
+     ical Journal Supplement Series 191, 66 (2010).                   063E01 (2015).
+[14] S. K. Subedi, Z. Meisel, and G. Merz, The Astrophysical     [29] W. A. Fowler, G. R. Caughlan, and B. A. Zimmerman,
+     Journal 898, 5 (2020).                                           Annual Review of Astronomy and Astrophysics 5, 525
+[15] K. Hermansen, S. M. Couch, L. F. Roberts, H. Schatz,             (1967).
+     and M. L. Warren, The Astrophysical Journal 901, 77         [30] R. S. Sidhu, Y. Luo, C. Sarma, M. Wiescher, and X. Xu,
+     (2020).                                                          (2026), Supplemental Material for more details.
+[16] S. Amari, P. Hoppe, E. Zinner, and R. S. Lewis, The         [31] C. Rolfs and C. A. Barnes, Annual Review of Nuclear
+     Astrophysical Journal 394, L43 (1992).                           and Particle Science 40, 45 (1990).
+[17] L. R. Nittler, S. Amari, E. Zinner, S. E. Woosley, and      [32] G. Breit and E. Wigner, Physical Review 49, 519 (1936).
+     R. S. Lewis, The Astrophysical Journal 462, L31 (1996).     [33] A. M. Lane, Reviews of Modern Physics 32, 519 (1960).
+[18] C. Cousins, G. Lotay, D. T. Doherty, D. Seweryniak,         [34] C. Iliadis, Nuclear Physics A 618, 166 (1997).
+     C. Sarma, et al., Physical Review Letters (2026).           [35] R. H. Cyburt, A. M. Amthor, R. Ferguson, Z. Meisel,
+[19] M. Wang, W. J. Huang, F. G. Kondev, G. Audi, and                 K. Smith, S. Warren, A. Heger, R. Hoffman, T. Rauscher,
+     S. Naimi, Chinese Physics C 45, 030003 (2021).                   A. Sakharuk, et al., The Astrophysical Journal Supple-
+[20] M. Wang, M. Zhang, X. Zhou, Y. Zhang, Y. A. Litvinov,            ment Series 189, 240 (2010).
+     H. Xu, R. Chen, H. Deng, C. Fu, W. Ge, et al., Physical     [36] N. Shimizu, T. Mizusaki, Y. Utsuno, and Y. Tsunoda,
+     Review C 106, L051301 (2022).                                    Computer Physics Communications 244, 372 (2019).
+[21] S. Gronemeyer, L. Meyer-Schützmeister, A. Elwyn, and       [37] M. Honma, T. Otsuka, B. A. Brown, and T. Mizusaki,
+     G. Hardie, Physical Review C 21, 1290 (1980).                    The European Physical Journal A 25, 499 (2005).
+[22] M. Bentley, C. Chandler, P. Bednarczyk, F. Brandolini,      [38] Y. Utsuno, T. Otsuka, B. A. Brown, M. Honma,
+     A. Bruce, D. Curien, O. Dorvaux, J. Ekman, E. Farnea,            T. Mizusaki, and N. Shimizu, Physical Review C 86,
+     W. Gelletly, et al., Physical Review C 73, 024304 (2006).        051301(R) (2012).
+[23] C. Dossat, N. Adimi, F. Aksouh, F. Becker, A. Bey,          [39] C. Iliadis, P. M. Endt, N. Prantzos, and W. J. Thompson,
+     B. Blank, C. Borcea, R. Borcea, A. Boston, M. Caamano,           The Astrophysical Journal 524, 434 (1999).
+     et al., Nuclear Physics A 792, 18 (2007).                   [40] C. A. Bertulani, Computer Physics Communications
+[24] V. Borrel, R. Anne, D. Bazin, C. Borcea, G. Chubarian,           156, 123 (2003).
+     R. Del Moral, C. Détraz, S. Dogny, J. Dufour, L. Faux,     [41] T. Rauscher, A. Heger, R. D. Hoffman, and S. E.
+     et al., Zeitschrift für Physik A Hadrons and Nuclei 344,        Woosley, The Astrophysical Journal 576, 323 (2002).
+     135 (1992).                                                 [42] A. Heger and S. E. Woosley, The Astrophysical Journal
+[25] T. Burrows, Nuclear Data Sheets 109, 171 (2008).                 724, 341 (2010).
+ Supplemental Material for: Revised 45 V(p, γ)46 Cr reaction rate and its impact on the
+                  production of 44 Ti in core-collapse supernovae
+                             R. S. Sidhu,1, ∗ Y. Luo,2, † C. Sarma,1 M. Wiescher,3 and X. Xu4
+              1
+               School of Mathematics and Physics, University of Surrey, Guildford, GU2 7XH, United Kingdom
+                            2
+                              School of Physics, and Kavli Institute for Astronomy and Astrophysics,
+                       Peking University, Beijing 100871, P. R. China, Beijing, Beijing, 100871, China
+           3
+             Department of Physics and Astronomy, University of Notre Dame, Notre Dame, Indiana 46556, USA
+                    4
+                      Institute of Modern Physics, Chinese Academy of Sciences, Lanzhou 730000, China
+                                                    (Dated: August 19, 2026)
+
+
+
+I.   RESONANCE STRENGTH CALCULATIONS                                   a 0p–0h truncation for the 45 V ground state, using the
+                                                                       SDPF-MU interaction. On the other hand, for the nega-
+   The resonance strengths of the ten proton-unbound                   tive parity states of 46 Cr, the 45 V ground state was calcu-
+resonances were calculated using Eqs. (4)–(6) of the main              lated using a 2p–2h truncation. In the present work, all
+paper. The input parameters used in the calculations,                  C 2 S values are calculated using a 2p–2h truncation with
+together with the resulting resonance strengths for pro-               the SDPF-MU interaction for the three low-lying states
+ton capture on the ground state, first excited state, and              of 45 V. For example, the calculated 6+    4 state in
+                                                                                                                               46
+                                                                                                                                  Cr,
+second excited state of 45 V, are listed in Tables I–III,              with excitation energies of 4999 and 4785 keV from the
+respectively.                                                          GXPF1A and SDPF-MU interactions, respectively, is as-
+   The resonance energies, ER , were determined using                  signed to the experimentally observed 6+ state at 4971(6)
+ER = Ex − Sp (46 Cr) −Ei , where Ex is the excitation                  keV. The other shell-model states in 46 Cr considered in
+energy of the resonant state in 46 Cr, taken from Cousins              the present calculation are listed in Table IV. For each in-
+et al. [1], and Ei is the excitation energy of the initial             teraction, states in 46 Cr with experimentally assigned J π
+state in 45 V. The proton separation energy, Sp (46 Cr) =              values and excitation energies close to the measured lev-
+4879.8(2.8) keV, was calculated using the mass excesses                els are selected. For the three 4+ states considered in the
+ME(45 V) = −31886.4 ± 0.9 keV [2] and ME(46 Cr) =                      reaction-rate calculation, we adopt the calculated 4+       +
+                                                                                                                              6 , 47 ,
+                                                                              +
+−29477.2 ± 2.6 keV [3].                                                and 415 states, with excitation energies of 4972 (4724),
+   The Coulomb penetrability, Pl , was calculated using                5722 (5601), and 7284 (7014) keV from the GXPF1A
+Eq. (6) of the main paper. To propagate the uncertainty                (SDPF-MU) interactions, respectively. In cases where
+arising from the resonance energy, penetrabilities were                multiple shell-model states with the same J π values and
+calculated at the central resonance energy (ER ), as well              similar excitation energies are available, the correspond-
+as at ER + ∆ER and ER − ∆ER , and are reported in                      ing Ji → Jf transitions and Eγ values reported in Table
+Tables I–III as Pl (median), Pl (high), and Pl (low), re-              II of Cousins et al. [1] are also considered to identify the
+spectively1 .                                                          most appropriate state assignments in 46 Cr, with partic-
+   The single-particle reduced widths, θsp  2
+                                               are taken from          ular emphasis on the associated E2 and M 1 transitions.
+Cousins et al. [1], where they were determined using                   The good agreement between the calculated and exper-
+the formalism of Iliadis [4]. The spectroscopic factors,               imental excitation energies, together with the matching
+C 2 S, for proton capture on the ground state, first ex-               spin-parity assignments, provides confidence in the cor-
+cited state, and second excited state of 45 V are calcu-               respondence between the shell-model and experimental
+lated in the present work using the KShell code [5] with               states used to determine the C 2 S values in the present
+GXPF1A [6] and SDPF-MU [7] effective shell-model in-                   work.
+teractions2 . Following their treatment, a 40% uncer-                     The proton partial widths, Γp , were then calculated us-
+tainty was assigned to the C 2 S values.                               ing Eq. (5) of the main paper with the revised resonance
+   It is to be noted that the C 2 S values for 45g V(p, γ)46 Cr        energies and corresponding penetrabilities. In addition
+obtained from the present shell-model calculations differ              to the uncertainties arising from Pl and C 2 S, an overall
+from those used by Cousins et al.. In that work, the C 2 S             uncertainty of a factor of 1.7 [8] was applied to Γp , as
+for the positive-parity states of 46 Cr were calculated with           done in the work of Cousins et al. [1]. The γ-ray par-
+                                                                       tial widths, Γγ , were adopted directly from Cousins et
+                                                                       al., together with their quoted uncertainty of a factor of
+                                                                       1.5. Finally, the resonance strengths, ωγ, were calculated
+∗ ragan.sidhu@surrey.ac.uk
+† yudong.luo@pku.edu.cn
+                                                                       using Eq. (4) of the main paper, and the corresponding
+1 It is to be noted that in the study of Cousins et                    uncertainties were obtained by propagating the uncer-
+                                                        al. [1], the
+  penetrabilities were calculated at the ER , and no uncertainty       tainties in the proton and γ-ray partial widths. The res-
+  associated with the resonance energies was propagated to Pl .        onance strengths, their associated uncertainties, and the
+2 The C 2 S values calculated using the shell model are given up to
+                                                                       parameters used in the resonance-strength calculations
+  four decimal places.                                                 [Eqs. (4)–(6) of the main text] are listed in Tables I–III
+                                                                                                                         2
+
+for proton capture on the ground state, first excited state,   in the main paper, is provided in Table V.
+and second excited state of 45 V, respectively.
+
+
+   II.   THERMONUCLEAR REACTION RATE
+
+  The total thermonuclear reaction rate NA ⟨σv⟩ in the
+temperature range 0.1 < T9 < 3 calculated using Eq. (3)
+
+
+
+
+[1] C. Cousins, G. Lotay, D. T. Doherty, D. Seweryniak,        [6] M. Honma, T. Otsuka, B. A. Brown, and T. Mizusaki,
+    C. Sarma, et al., Physical Review Letters (2026).              The European Physical Journal A 25, 499 (2005).
+[2] M. Wang, W. J. Huang, F. G. Kondev, G. Audi, and           [7] Y. Utsuno, T. Otsuka, B. A. Brown, M. Honma,
+    S. Naimi, Chinese Physics C 45, 030003 (2021).                 T. Mizusaki, and N. Shimizu, Physical Review C 86,
+[3] M. Wang, M. Zhang, X. Zhou, Y. Zhang, Y. A. Litvinov,          051301(R) (2012).
+    H. Xu, R. Chen, H. Deng, C. Fu, W. Ge, et al., Physical    [8] C. Iliadis, P. M. Endt, N. Prantzos, and W. J. Thompson,
+    Review C 106, L051301 (2022).                                  The Astrophysical Journal 524, 434 (1999).
+[4] C. Iliadis, Nuclear Physics A 618, 166 (1997).
+[5] N. Shimizu, T. Mizusaki, Y. Utsuno, and Y. Tsunoda,
+    Computer Physics Communications 244, 372 (2019).
+                                                                                                                          3
+
+TABLE I. Properties of the proton-unbound states in 46 Cr for proton capture on the ground state of 45 V. The values of
+Ex , J π , θsp
+            2
+               , and Γγ are taken from Cousins et al. [1].
+
+    Ex            ER           Jπ      lp       ω         Pl            Pl            Pl         2
+                                                                                                θsp         C2S
+   (keV)         (keV)                                 (median)       (high)        (low)
+  4971(6)       91.2(6.6)     (6+ )     3      0.81    1.62E-30      2.11E-29     9.30E-32      0.24      0.0184(74)
+  5194(1)      314.2(2.9)      2+       1      0.31    3.73E-13      4.50E-13     3.09E-13      0.53     0.1617(647)
+  5305(5)      425.2(5.7)     (4+ )     1      0.56    1.01E-10      1.27E-10     8.03E-11      0.53      0.0222(89)
+  5411(1)      531.2(2.9)     (4+ )     1      0.56    3.72E-09      4.06E-09     3.42E-09      0.53     0.2481(992)
+  5588(2)      708.2(3.4)      2+       1      0.31    2.21E-07      2.35E-07     2.07E-07      0.53     0.1077(431)
+  5730(6)      850.2(6.6)     (5+ )     1      0.69    2.19E-06      2.40E-06     1.99E-06      0.53     0.1802(721)
+  5792(2)      912.2(3.4)      2+       1      0.31    4.99E-06      5.21E-06     4.78E-06      0.53     0.0840(336)
+  5829(6)      949.2(6.6)     (3− )     0      0.44    2.32E-05      2.51E-05     2.14E-05      0.40       0.0010(4)
+  6665(5)     1785.2(5.7)     (2− )     2      0.31    5.41E-04      5.55E-04     5.27E-04      0.40       0.0001(0)
+  7120(7)     2240.2(7.5)     (4+ )     1      0.56    1.61E-02      1.65E-02     1.57E-02      0.53     0.0517(207)
+
+
+
+
+   Γp (eV)      Γp (eV)      Γp (eV)         Γγ (eV)    Γγ (eV)      Γγ (eV)      ωγ (eV)     ωγ (eV)     ωγ (eV)
+  (median)       (high)       (low)         (median)     (high)       (low)      (median)      (high)      (low)
+ 1.87E-26      5.79E-25     3.79E-28        9.51E-02   1.43E-01     6.34E-02     1.52E-26     4.71E-25    3.08E-28
+ 8.35E-08      2.40E-07     2.45E-08        3.49E-01   5.24E-01     2.33E-01     2.61E-08     7.51E-08    7.65E-09
+ 3.12E-06      9.31E-06     8.72E-07        4.81E-02   7.22E-02     3.21E-02     1.75E-06     5.24E-06    4.90E-07
+ 1.28E-03      3.32E-03     4.15E-04        4.98E-01   7.47E-01     3.32E-01     7.18E-04     1.86E-03    2.33E-04
+ 3.30E-02      8.36E-02     1.09E-02        7.22E-01   1.08E+00     4.81E-01     9.55E-03     2.30E-02    3.29E-03
+ 5.46E-01      1.43E+00     1.76E-01        9.21E-02   1.38E-01     6.14E-02     5.41E-02     8.65E-02    3.13E-02
+ 5.81E-01      1.44E+00     1.96E-01        8.75E-01   1.31E+00     5.83E-01     7.39E-02     1.32E-01    3.53E-02
+ 2.43E-02      6.24E-02     7.90E-03        3.16E-01   4.74E-01     2.11E-01     9.40E-03     2.23E-02    3.25E-03
+ 5.66E-02      1.38E-01     1.94E-02        3.69E-01   5.54E-01     2.46E-01     6.08E-03     1.05E-02    3.06E-03
+ 1.15E+03      2.81E+03     3.98E+02        8.12E-01   1.22E+00     5.41E-01     3.98E-01     5.96E-01    2.65E-01
+                                                                                                                        4
+
+TABLE II. Properties of the proton-unbound states in 46 Cr for proton capture on the first excited state of 45 V. The
+values of Ex , J π , θsp
+                      2
+                         , and Γγ are taken from Cousins et al. [1].
+
+    Ex           ER           Jπ       lp       ω         Pl           Pl           Pl         2
+                                                                                              θsp          C2S
+   (keV)        (keV)                                  (median)      (high)       (low)
+  4971(6)       34.5(66)     (6+ )     3       1.08    8.49E-51    2.20E-46      1.07E-56     0.24      0.0328(131)
+  5194(1)      257.5(30)      2+       1       0.42    5.67E-15    7.32E-15      4.37E-15     0.53      0.1286(514)
+  5305(5)      368.5(57)     (4+ )     1       0.75    7.95E-12    1.05E-11      5.96E-12     0.53      0.0433(173)
+  5411(1)      474.5(30)     (4+ )     1       0.75    6.30E-10    6.98E-10      5.68E-10     0.53      0.0925(370)
+  5588(2)      651.5(34)      2+       1       0.42    7.19E-08    7.72E-08      6.69E-08     0.53      0.0788(315)
+  5730(6)      793.5(66)     (5+ )     3       0.92    6.46E-09    7.19E-09      5.79E-09     0.53      0.0565(226)
+  5792(2)      855.5(34)      2+       1       0.42    2.35E-06    2.47E-06      2.25E-06     0.53      0.0606(242)
+  5829(6)      892.5(66)     (3− )     0       0.58    1.15E-05    1.25E-05      1.06E-05     0.40        0.0013(5)
+  6665(5)     1728.5(57)     (2− )     0       0.42    6.19E-03    6.35E-03      6.04E-03     0.40        0.0000(0)
+  7120(7)     2183.5(75)     (4+ )     1       0.75    1.36E-02    1.39E-02      1.32E-02     0.53       0.0090(36)
+
+
+
+
+   Γp (eV)      Γp (eV)      Γp (eV)         Γγ (eV)    Γγ (eV)     Γγ (eV)      ωγ (eV)      ωγ (eV)       ωγ (eV)
+  (median)       (high)       (low)         (median)     (high)      (low)      (median)       (high)        (low)
+ 1.75E-46      1.08E-41     7.81E-53        9.51E-02   1.43E-01    6.34E-02     1.89E-46     1.17E-41      8.46E-53
+ 1.01E-09      3.11E-09     2.75E-10        3.49E-01   5.24E-01    2.33E-01     4.21E-10     1.29E-09      1.15E-10
+ 4.77E-07      1.51E-06     1.26E-07        4.81E-02   7.22E-02    3.21E-02     3.58E-07     1.13E-06      9.47E-08
+ 8.08E-05      2.13E-04     2.57E-05        4.98E-01   7.47E-01    3.32E-01     6.04E-05     1.59E-04      1.93E-05
+ 7.85E-03      2.01E-02     2.58E-03        7.22E-01   1.08E+00    4.81E-01     3.03E-03     7.38E-03      1.03E-03
+ 5.06E-04      1.34E-03     1.60E-04        9.21E-02   1.38E-01    6.14E-02     6.69E-05     1.09E-04      3.80E-05
+ 1.98E-01      4.93E-01     6.66E-02        8.75E-01   1.31E+00    5.83E-01     3.36E-02     6.02E-02      1.60E-02
+ 1.57E-02      4.06E-02     5.08E-03        3.16E-01   4.74E-01    2.11E-01     8.09E-03     1.94E-02      2.79E-03
+ 0.00E+00      0.00E+00     0.00E+00        3.69E-01   5.54E-01    2.46E-01     0.00E+00     0.00E+00      0.00E+00
+ 1.69E+02      4.12E+02     5.83E+01        8.12E-01   1.22E+00    5.41E-01     7.77E-02     1.17E-01      5.17E-02
+                                                                                                                              5
+
+TABLE III. Properties of the proton-unbound states in 46 Cr for proton capture on the second excited state of 45 V. The
+values of Ex , J π , θsp
+                      2
+                         , and Γγ are taken from Cousins et al. [1].
+
+    Ex            ER          Jπ           lp       ω           Pl         Pl               Pl       2
+                                                                                                    θsp          C2S
+   (keV)         (keV)                                       (median)    (high)           (low)
+  4971(6)       34.4(66)      (6+ )        5       1.63      7.39E-55   2.03E-50        8.58E-61   0.24         0.0000(0)
+  5194(1)      257.4(30)       2+          1       0.63      5.62E-15   7.26E-15        4.33E-15   0.53       0.0581(232)
+  5305(5)      368.4(57)      (4+ )        3       1.13      3.67E-14   4.90E-14        2.74E-14   0.53       0.0250(100)
+  5411(1)      474.4(30)      (4+ )        3       1.13      3.23E-12   3.58E-12        2.90E-12   0.53        0.0034(13)
+  5588(2)      651.4(35)       2+          1       0.63      7.17E-08   7.72E-08        6.66E-08   0.53       0.1609(643)
+  5730(6)      793.4(66)      (5+ )        3       1.38      6.45E-09   7.18E-09        5.78E-09   0.53         0.0010(4)
+  5792(2)      855.4(35)       2+          1       0.63      2.35E-06   2.47E-06        2.24E-06   0.53       0.1519(608)
+  5829(6)      892.4(66)      (3− )        2       0.88      4.95E-07   5.41E-07        4.53E-07   0.40         0.0023(9)
+  6665(5)     1728.4(57)      (2− )        0       0.63      6.19E-03   6.35E-03        6.04E-03   0.40         0.0001(0)
+  7120(7)     2183.4(75)      (4+ )        3       1.13      2.65E-04   2.72E-04        2.57E-04   0.53        0.0050(20)
+
+
+
+
+   Γp (eV)      Γp (eV)       Γp (eV)            Γγ (eV)      Γγ (eV)   Γγ (eV)          ωγ (eV)   ωγ (eV)        ωγ (eV)
+  (median)       (high)        (low)            (median)       (high)    (low)          (median)    (high)         (low)
+ 0.00E+00      0.00E+00      0.00E+00           9.51E-02     1.43E-01   6.34E-02        0.00E+00   0.00E+00      0.00E+00
+ 4.53E-10      1.39E-09      1.23E-10           3.49E-01     5.24E-01   2.33E-01        2.83E-10   8.69E-10      7.70E-11
+ 1.27E-09      4.04E-09      3.35E-10           4.81E-02     7.22E-02   3.21E-02        1.43E-09   4.54E-09      3.77E-10
+ 1.52E-08      4.02E-08      4.83E-09           4.98E-01     7.47E-01   3.32E-01        1.71E-08   4.50E-08      5.43E-09
+ 1.60E-02      4.10E-02      5.24E-03           7.22E-01     1.08E+00   4.81E-01        9.27E-03   2.26E-02      3.15E-03
+ 8.94E-06      2.37E-05      2.83E-06           9.21E-02     1.38E-01   6.14E-02        1.77E-06   2.88E-06      1.01E-06
+ 4.95E-01      1.24E+00      1.66E-01           8.75E-01     1.31E+00   5.83E-01        1.26E-01   2.26E-01      5.99E-02
+ 1.19E-03      3.10E-03      3.85E-04           3.16E-01     4.74E-01   2.11E-01        9.23E-04   2.21E-03      3.17E-04
+ 6.48E-01      1.58E+00      2.23E-01           3.69E-01     5.54E-01   2.46E-01        1.39E-01   2.41E-01      7.02E-02
+ 1.83E+00      4.49E+00      6.29E-01           8.12E-01     1.22E+00   5.41E-01        1.26E-03   1.91E-03      8.37E-04
+
+
+
+
+TABLE IV. Experimental excitation energies (Ex ) and spin-parity assignments of the proton-unbound states in 46 Cr adopted
+from Cousins et al. [1] are listed in Columns I and II. Columns III–VI give the corresponding shell-model excitation energies
+and spin-parity assignments obtained with the GXPF1A and SDPF-MU interactions. The shell-model states shown are those
+matched to the experimental states and used to determine the C 2 S values in the present work.
+
+Counsins et al. [1]                                        GXPF1A                                  SDPF-MU
+   Ex (keV)                           Jπ                   Ex (keV)               Jπ                Ex (keV)                Jπ
+    4971(6)                           6+                     4999                 6+
+                                                                                   4                  4785                  6+
+                                                                                                                             4
+    5194(1)                           2+                     5009                 2+
+                                                                                   5                  5214                  2+
+                                                                                                                             6
+    5305(5)                           4+                     4972                 4+
+                                                                                   6                  4724                  4+
+                                                                                                                             6
+    5411(1)                           4+                     5722                 4+
+                                                                                   7                  5601                  4+
+                                                                                                                             7
+    5588(2)                           2+                     5535                 2+
+                                                                                   7                  5614                  2+
+                                                                                                                             8
+    5730(6)                           5+                     5736                 5+
+                                                                                   5                  5519                  5+
+                                                                                                                             5
+    5892(2)                           2+                     5815                 2+
+                                                                                   8                  5837                  2+
+                                                                                                                             9
+    5929(6)                           3−                      —                   —                   6062                  3−
+                                                                                                                             11
+    6665(5)                           2−                      —                   —                   5704                  2−
+                                                                                                                             7
+    7120(7)                           4+                     7284                 4+
+                                                                                   15                 7014                  4+
+                                                                                                                             15
+                                                                                                                         6
+
+
+TABLE V. Total thermonuclear reaction rate NA ⟨σv⟩ for the 45 Vp, γ)46 Cr reaction obtained from the 10 resonances in units
+cm3 s−1 mol−1 , as a function of temperature T9 .
+
+
+T9                             Median Rate                               High Rate                              Low Rate
+0.1                            1.93E-17                                  7.80E-17                               4.03E-18
+0.2                            6.58E-10                                  2.28E-09                               1.61E-10
+0.3                            1.02E-06                                  3.10E-06                               2.85E-07
+0.4                            9.42E-05                                  2.67E-04                               2.80E-05
+0.5                            1.65E-03                                  4.46E-03                               5.18E-04
+0.6                            1.27E-02                                  3.26E-02                               4.25E-03
+0.7                            6.04E-02                                  1.47E-01                               2.17E-02
+0.8                            2.08E-01                                  4.83E-01                               7.90E-02
+0.9                            5.62E-01                                  1.26E+00                               2.23E-01
+1.0                            1.26E+00                                  2.74E+00                               5.20E-01
+1.1                            2.47E+00                                  5.23E+00                               1.04E+00
+1.2                            4.32E+00                                  8.97E+00                               1.86E+00
+1.3                            6.91E+00                                  1.41E+01                               3.02E+00
+1.4                            1.03E+01                                  2.09E+01                               4.55E+00
+1.5                            1.46E+01                                  2.91E+01                               6.48E+00
+1.6                            1.96E+01                                  3.88E+01                               8.79E+00
+1.7                            2.54E+01                                  4.99E+01                               1.15E+01
+1.8                            3.18E+01                                  6.22E+01                               1.44E+01
+1.9                            3.88E+01                                  7.56E+01                               1.77E+01
+2.0                            4.63E+01                                  8.97E+01                               2.12E+01
+2.1                            5.41E+01                                  1.05E+02                               2.49E+01
+2.2                            6.22E+01                                  1.20E+02                               2.87E+01
+2.3                            7.05E+01                                  1.35E+02                               3.26E+01
+2.4                            7.89E+01                                  1.51E+02                               3.66E+01
+2.5                            8.74E+01                                  1.67E+02                               4.06E+01
+2.6                            9.58E+01                                  1.82E+02                               4.47E+01
+2.7                            1.04E+02                                  1.98E+02                               4.87E+01
+2.8                            1.12E+02                                  2.13E+02                               5.26E+01
+2.9                            1.21E+02                                  2.28E+02                               5.65E+01
+3.0                            1.28E+02                                  2.43E+02                               6.04E+01
+

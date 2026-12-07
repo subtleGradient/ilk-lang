@@ -1,0 +1,560 @@
+                                                       Exploration for Astromers near 132 Sn with the Canadian Penning Trap
+
+                                             A.A. Valverde,1, ∗ S. Cupp,2, 3 A. Gross,2, 3 B. Liu,1, 4 M.R. Mumpower,5, 4, 6, 7 G.W. Misch,8 W.S. Porter,4 D.
+                                            Ray,1, 9, † M. Brodeur,4 D.P. Burdette,1 N. Callahan,1 A. Cannon,4, ‡ J.A. Clark,1 A.T. Gallant,10 D.E.M. Hoff,10
+                                            A.M. Houff,1, 4 K. Kolos,10 F.G. Kondev,1 O.S. Kubiniec,1 A. LaLiberte,1, 11 G.E. Morgan,1, 12, § R. Orford,13 C.
+                                            Quick,4, ¶ F. Rivero,4 D. Santiago-Gonzalez,1 G. Savard,1, 11 N.D. Scielzo,10 K.S. Sharma,9 and L. Varriano1, 11, ∗∗
+                                                                       1
+                                                                         Physics Division, Argonne National Laboratory, Lemont, IL 60439, USA
+                                                                  2
+                                                                   Theoretical Division, Los Alamos National Laboratory, Los Alamos, NM 87545, USA
+                                                       3
+                                                         Center for Theoretical Astrophysics, Los Alamos National Laboratory, Los Alamos, NM 87545, USA
+                                                          4
+                                                            Department of Physics and Astronomy, University of Notre Dame, Notre Dame, IN 46556, USA
+                                                                                    5
+                                                                                      Obsidian Research, Fort Wayne, IN 46835, USA
+                                                               6
+                                                                 Computational Division, Los Alamos National Laboratory, Los Alamos, NM 87545, USA
+                                                       7
+                                                         Center for Theoretical Astrophysics, Los Alamos National Laboratory, Los Alamos, NM, 87545, USA
+                                                                 8
+                                                                   X Theoretical Design, Los Alamos National Laboratory, Los Alamos, NM 87545, USA
+                                                         9
+                                                           Department of Physics and Astronomy, University of Manitoba, Winnipeg, MB R3T 2N2, Canada
+
+
+
+
+arXiv:2511.19673v4 [nucl-ex] 14 Apr 2026
+                                                 10
+                                                    Nuclear and Chemical Sciences Division, Lawrence Livermore National Laboratory, Livermore, CA 94550, USA
+                                                                       11
+                                                                          Department of Physics, University of Chicago, Chicago, IL 60637, USA
+                                                        12
+                                                           Department of Physics and Astronomy, Louisiana State University, Baton Rouge, LA 70803, USA
+                                                            13
+                                                               Nuclear Science Division, Lawrence Berkeley National Laboratory, Berkeley, CA 94720, USA
+                                                                                                  (Dated: April 16, 2026)
+                                                             Nuclear isomers can have significant impacts on astrophysical nucleosynthesis processes, with re-
+                                                          cent efforts demonstrating that the population of isomeric states with different half-lives may require
+                                                          separate treatment in reaction networks to accurately capture the differences in heating or in identi-
+                                                          fiable electromagnetic signals. Several potential so-called “astromers” in tin and antimony isotopes
+                                                          near doubly-magic 132 Sn were identified and direct mass measurements of their ground and isomeric
+                                                          states were performed with the Canadian Penning Trap at Argonne National Laboratory’s CARIBU
+                                                          facility, and their impact on astrophysical reaction rates and in reaction networks calculated. It was
+                                                          found that 129g,m Sn, with measured mass excesses of −80593.2(25) keV and −80557.4(25) keV, re-
+                                                          spectively, and an excitation energy of 35.8(35) keV, behaves as an astromer during neutron capture
+                                                          in the i-process and in the r-process.
+
+
+                                                                 I.   INTRODUCTION                             reach thermal equilibrium, and so both ground and iso-
+                                                                                                               meric states must be treated as separate nuclear species
+                                              The synthesis of the vast majority of isotopes heav-             in a network, such as in the notable case of 26 Al [1–4].
+                                           ier than iron occurs in the hot, neutron-rich environ-                 Recently, there has been renewed interest in the im-
+                                           ments where the rapid (r), intermediate (i), and slow               pacts of isomeric states on nucleosynthesis in astrophys-
+                                           (s) neutron capture processes occur. Our understanding              ical environments. Isomeric states can have significantly
+                                           of these astrophysical processes relies in part on models           different decay lifetimes, among other properties, from
+                                           employing nuclear reaction networks. These reaction net-            their ground state counterparts, and can affect nucle-
+                                           works incorporate various pieces of nuclear data, includ-           osynthesis processes through deferring or accelerating
+                                           ing masses, half-lives, and capture rates. Excited nuclear          heating by impacting β-decay lifetimes or produce iden-
+                                           states are traditionally treated either by only considering         tifiable electromagnetic signals [5]. Recent studies have
+                                           the ground state or by considering a Boltzmann distri-              explored the impact of isomers on r-process simulations
+                                           bution of all excited nuclear states. It has long been rec-         that are populated either directly in decays or thermally
+                                           ognized that a species with an isomeric state can fail to           in the astrophysical environment [5–7]. In the s process,
+                                                                                                               studies have also considered isomers populated during
+                                                                                                               neutron capture [8].
+
+                                           ∗ Corresponding author: avalverde@anl.gov
+                                                                                                                  Such astrophysically relevant isomers are called “As-
+                                            † Present address: TRIUMF, Vancouver, BC V6T 2A3, Canada           tromers” [5]. Recent experimental efforts have shown
+                                            ‡ Present address:  TRIUMF, Vancouver, BC V6T 2A3, Canada;
+                                                                                                               the impact that new, high precision mass measurements
+                                              Department of Physics and Astronomy, University of Victoria,     can have on our understanding of these states [9, 10],
+                                              Victoria, BC V8W 3P6, Canada                                     and studies of the impact of potential astromers has
+                                            § Present address: Cyclotron Institute, Texas A&M University,
+                                                                                                               shown the presence of several candidates in the vicinity
+                                              College Station, TX 77843, USA                                   of doubly-magic 132 Sn [5]. We thus embarked on a cam-
+                                            ¶ Present address: Department of Physics and Astronomy, Univer-
+
+                                              sity of Tennessee, Knoxville, TN 37996, USA
+                                                                                                               paign of Penning trap mass measurements of potential
+                                           ∗∗ Present address: Center for Experimental Nuclear Physics and     astromers in antimony and tin isotopes in this vicinity to
+                                              Astrophysics, University of Washington, Seattle, WA 98195,       determine isomeric excitation energies and mass excess
+                                              USA                                                              of these nuclei.
+                                                                                                                          2
+
+ II.   EXPERIMENTAL SETUP AND ANALYSIS
+
+   Here we report new mass values for neutron-rich                                                              8
+tin and antimony isotopes near 132 Sn produced at Ar-
+gonne National Laboratory’s CAlifornium Rare Isotope                  6                                         7
+Breeder Upgrade (CARIBU) facility [11, 12] and mea-
+                                                                      4
+sured with the Canadian Penning Trap mass spectrom-                                                             6
+eter (CPT) [13]. CARIBU beam production begins by
+slowing fission fragments from a ∼ 0.5 Ci 252 Cf source               2   129gSb +              129gSn +
+                                                                                                                5
+                                                             Y [mm]                                              Counts
+with a thin gold foil and then stopping them in a large-
+volume, helium-filled gas catcher. After the beam is                  0
+extracted through a radiofrequency quadrupole (RFQ),                                                            4
+it passes through a high-resolution magnetic mass sep-                2
+arator [14] which provides preliminary mass separation                                                          3
+based on mass number over charge (A/q). This contin-                  4 129mSb +              129mSn +
+uous beam is then injected into an RFQ cooler-buncher,
+reducing the emittance of the beam via collisions with                6                                         2
+moderate-pressure helium gas, and accumulating and re-                     5            0             5
+leasing the beam in bunches every 50 ms. The bunched                                 X [mm]                     1
+ions then enter the multi-reflection time-of-flight mass
+separator (MR-TOF) [15] where they remain for approx-
+imately 15 ms, allowing for the separation of the ions
+of interest from isobaric contaminants with a resolving        FIG. 1. A histogram of detected ion locations for a sample
+            m
+power of ∆m    > 105 . The ions of interest are then se-       129g
+                                                                    Sn+ final phase measurement with phase accumulation
+lected with a Bradbury-Nielsen gate [16] at the exit of        time tacc = 450.894 ms. The locations of the four species
+the MR-TOF before delivery to the CPT experimental             captured in the trap, which separate due to differing mass-
+setup. On entering the CPT experimental setup, ions            based phase accumulations, are labeled.
+are captured and further cooled in a linear RFQ trap be-
+fore injection into the CPT. The calibrant species used
+for these measurements, 133 Cs+ , is instead produced us-      Several shorter tacc measurements, from single to hun-
+ing the CPT’s Stable Ion Source, a thermal alkali source       dreds of ms, are used to identify all of the beam compo-
+located just upstream of the linear RFQ trap.                  nents, including isomeric states. A series of longer tacc
+   Once ions are captured in the Penning trap, the             measurements is then done to produce a final measure-
+Phase-Imaging Ion-Cyclotron-Resonance (PI-ICR) tech-           ment, following the techniques described by Ref. [18]
+nique [17] is used to measure the cyclotron frequency.         to minimize potential systematic uncertainties. A sam-
+As detailed in Ref. [18], in the implementation used           ple final phase measurement with tacc = 450.894 ms of
+at the CPT, the cyclotron frequency (νc ) of an ion is         129g
+                                                                    Sn+ with all the visible beam components identified
+determined through the simultaneous measurement of             can be seen in Fig. 1; spots were then clustered and an-
+the reduced cyclotron frequency and the magnetron fre-         alyzed using a Gaussian mixture model code [19].
+quency. For measurements, ions are kept in the trap for           As described in Ref. [18], there are two significant
+a fixed amount of time T . They are first placed into          sources of potential systematic uncertainty to be cor-
+their reduced cyclotron eigenmotion, where they are al-        rected for in these PI-ICR measurements. The first can
+lowed to accumulate phase for some time tacc , and then        be seen as a clear tacc -dependent oscillation in measured
+a quadrupole RF pulse at approximately νc is applied on        νc , which is well-described as a sinusoidal oscillation at
+the Penning trap’s segmented ring electrode to convert         the magnetron frequency around the true cyclotron fre-
+this to the magnetron eigenmotion, where they accumu-          quency ν̄c . Thus, a series of νc measurements are taken at
+late phase for time T − tacc . Two classes of measure-         various tacc across roughly one and a half magnetron pe-
+ments are taken, reference phase measurements where            riods and then fit using the model described in Ref. [18]
+tacc = 0 and only magnetron phase is accumulated, and          to find ν̄c . A sample plot of eight final phase measure-
+final phase measurements where tacc > 0 and both mag-          ments taken for tacc values between 450.019 and 451.022
+netron and reduced cyclotron phase are accumulated.            ms and the fit to determine ν̄c for 129m Sn can be seen in
+The cyclotron frequency can then be determined from            Fig. 2.
+the difference between these two phases ϕc by:                    The other significant correction occurs in the reference
+                       ϕtot    ϕc + 2πN                        phase measurement due to the small but significant ac-
+               νc =          =          ,             (1)      cumulation of mass-dependent phase during the excita-
+                      2πtacc     2πtacc
+                                                               tion periods. Following the procedure in Ref. [18], this
+where ϕtot is the total phase accumulated and N is the         is corrected using an iterative process where the refer-
+number of complete revolutions the ion undergoes in tacc .     ence phase correction is recalculated using the newly-
+                                                                                                                                     3
+
+determined cyclotron frequency until the change in the
+correction is more than an order of magnitude smaller                   0.02
+than the statistical uncertainty. For these data, this cor-
+rection was smaller than a part in 109 .                                0.01
+   The experimental result in Penning trap mass spec-
+trometry is the frequency ratio between the νc of the          c [Hz]   0.00
+isotope of interest and that of a well-known calibrant
+                                                                c
+mass used to determine the magnetic field strength. For                 0.01
+all these measurements, 133 Cs was used as the calibrant
+mass, and so for a given isotope A X,                                                              c data
+                                                                        0.02                      Best fit
+                                                                                                   c and 1- band
+                R = ν̄c (133 Cs+ )/ν̄c (A X+ ).         (2)
+                                                                               0.4500   0.4502    0.4504 0.4506    0.4508   0.4510
+                                                                                                        tacc (s)
+The effect of the non-circular projection from the trap to
+the position sensitive MCP has been corrected using the
+method described in [20], and the effect of ion-ion inter-     FIG. 2. Measured νc values for 129m Sn+ at eight distinct tacc
+actions has been reduced by limiting analysis to events        values between 450.019 ms and 451.022 ms. The dashed line
+with 5 or fewer ions detected. Most remaining systematic       represents a fit of the model described in Ref. [18] to the data,
+                                                               and the solid line and bar the true ν̄c .
+uncertainties, arising from sources like magnetic field in-
+homogeneities, misalignment of the trap electrodes, and
+non-harmonic terms in the trap potential should scale                                               131g,m
+                                                                                             B.              Sn
+linearly with the difference in mass over charge between
+the ion of interest and the calibrant. These have been
+studied using well-known stable isotopes and found in            Our new results for 131g,m Sn are a factor of 2 more
+this mass region to have an effect of 4.1 ×10−10 /∆(A/q)       precise than the AME2020 values [23]. Our values are
+[20, 21], which was applied and added in quadrature to         approximately 3σ lighter than the AME value, which
+the statistical uncertainty on R. Remaining systematic         comes primarily from two previous TOF-ICR Penning
+uncertainties associated with temporal instabilities in the    trap measurements. Dworschak et al. [29] could not re-
+magnetic field, the electric field in the Penning trap, ion-   solve the ground and isomeric states, while Van Schelt
+ion interactions, and the non-circular final projection of     et al. [30, 31] did. Our results agree with Van Schelt
+the phase have been studied [22] and determined to have        et al. for the isomeric state very well, and our mea-
+a cumulative effect smaller than 4 parts in 109 ; this was     sured excitation energy is in good agreement with the
+added in quadrature. The mass can then be determined           value from NUBASE2020 [24] as well as the excitation
+via,                                                           energy directly measured using the PI-ICR technique
+                                                               at JYFLTRAP [25]. We note that in production from
+           M (A X) = [M (133 Cs) − me ]R + me ,         (3)    spontaneously-fissioning 252 Cf, the isomeric state is more
+                                                               populated than the ground state.
+where me is the electron mass. A summary of masses
+measured in this work and a comparison with previously
+                                                                                                    132g,m
+measured values is presented in Table I.                                                     C.              Sb
+
+                                                                  Our new result for 132g Sb is better than a factor of two
+                     III.   RESULTS                            more precise than the AME2020 value [23], and our value
+                                                               for 132m Sb is in good agreement with the estimate from
+                             129g,m
+                                                               NUBASE2020 [24]. The previous ground state mass ex-
+                       A.             Sn                       cess for this nucleus comes from other Penning trap mass
+                                                               measurements, with 83% coming from a TOF-ICR mea-
+   Our new results for 129g,m Sn agree with the values         surement by Hakala et al., [32] and 17% from a TOF-ICR
+from AME2020 [23], but are over 6 times more pre-              measurement by Van Schelt et al. [30], both of which
+cise. The previous value comes from a Time-of-Flight           our measurement is in good agreement with. Our iso-
+Ion-Cyclotron-Resonance (TOF-ICR) Penning trap mea-            meric state is in good agreement with the value from Van
+surement that could not resolve the isomeric and ground        Schelt et al. as well [31], as is our measured excitation
+states by Sikler et al. [27] (36% contribution to the          energy, but both are a factor of 15 more precise. While
+AME Value), and from β-endpoint measurements of                Kankainen et al.[33] did not produce a definite value for
+129
+    In(β − )129 Sn (44%) and 129m In(β − )129 Sn (20%) [28].   this excitation energy, we are in agreement with their
+Our direct measurement of the isomeric state gives an ex-      preliminary value of 153(14) keV. Jaries et al. have also
+citation energy that is in good agreement with the value       recently measured this isotope [26]; while our measured
+quoted in NUBASE2020 [24].                                     isomeric states are in good agreement, their ground state
+                                                                                                                                4
+
+
+TABLE I. Spins and parities (Iπ ), half-lives (T1/2 ), cyclotron frequency ratios (R = ν̄c (133 Cs+ )/ν̄c (A X+ )), mass excesses
+(ME ), and excitation energies Ex for the ground and isomeric states of nuclides (X) measured in the present work, compared
+to literature values, with # indicating an estimated value from the AME or NUBASE based on trends in the mass surface.
+
+                                                       Present work                             Literature values [keV]
+                 π                                                                        a)
+Nuclide (X) I     T1/2 [m]         R            M E [keV] Ex [keV]        ME         Ex a)       ME             Ex
+  129g          +
+       Sn   3/2   2.23(4) 0.969 963 694(20) -80 593.2 (25)             -80 591(17)
+  129m
+       Sn  11/2− 6.9(1) 0.969 963 983(20) -80 557.4 (25) 35.8(35) -80 556(17) 35.15(5)
+  131g
+       Sn   3/2+ 0.933(8) 0.985 038 825(16) -77 278.2 (19)              -77 265(4)
+  131m
+       Sn  11/2− 0.973(8) 0.985 039 356(15) -77 212.4 (18) 65.8(26) -77 200(4)      65.1(3)                   64(2)b)
+  132g         +                                                                                          c)
+       Sb   (4)   2.79(7) 0.992 543 964 0(82) -79 635.1 (10)          -79 635.3(25)         -79 629.6(27)
+  132m        −
+       Sb   (8 ) 4.10(5) 0.992 545 137 8(88) -79 489.8 (11) 145.3(15) -79 490(50)# 150(50)# -79 490.3(33)c) 139.3(20)c)
+                     a)
+                          AME2020 and NUBASE2020 [23, 24].; b) PI-ICR in Benito et al. [25]. c) Jaries et al. [26].
+
+
+mass excess disagrees with previous work by a little over              isomer (λgs↔m ) first exceeds the total (summed) nuclear
+2σ, and thus their excitation energy is also in disagree-              destruction rate (predominantly β-decay in the environ-
+ment with ours.                                                        ments considered here); recall the above equations.
+                                                                          At temperatures below the thermalization tempera-
+                                                                       ture, the barriers to internal transitions are too high for
+                      IV.      DISCUSSION
+                                                                       the thermal photon bath to overcome on the timescale
+                                                                       of the nuclear transmutations. In this regime, the pop-
+   We now explore the impact of the new experimental                   ulation of the isomer and ground state must be treated
+measurements in the context of the astrophysical nucle-                as separate evolutionary species. Above the thermaliza-
+osynthesis processes. The new mass measurements enter                  tion temperature, the internal transitions are sufficiently
+into the calculation of astrophysical reaction rates, via              rapid to maintain a Boltzmann distribution between the
+the thermal population of the excited states, as well as               levels. It is important to note that the thermalization is
+in their respective decay [34]. These nuclei may be pro-               not simply a function of the isomer’s excitation energy.
+duced in both the i-process and the r-process. Since the               Rather, it depends on the existence of intermediate states
+astrophysical conditions associated with the i process and             that connect the ground state and isomer. If low-lying in-
+r process differ, they offer complementary avenues for ex-             termediate states with strong transition strengths exist,
+ploring the astromeric character of these nuclei [7].                  thermalization can occur at temperatures significantly
+   An isomer is classified as an astromer when the                     lower than the isomer’s excitation energy. Conversely,
+timescale of internal transitions is greater than the                  if such pathways are absent or involve very high-energy
+timescales of its nuclear destruction channels. Quanti-                states, the thermalization temperature may be substan-
+tatively, this results in the following inequalities for the           tially higher.
+rates:
+                                                                          We simulate neutron capture nucleosynthesis with the
+                                 X                                     Portable Routines for Integrated nucleoSynthesis Model-
+                λgs→m <              λdestruction,gs             (4)   ing (PRISM) astrophysical reaction network [35], which
+                                 X                                     has recently been updated to include support for nu-
+                λm→gs <              λdestruction,m              (5)   clear excited states. Internal transition rates between the
+   If either inequality is satisfied, the isomer cannot main-          ground and isomeric states are computed using the work
+tain thermal distribution and will behave as a metastable              of [5]; nuclear β-decay transitions between states are also
+species in the astrophysical environment.                              calculated with this machinery. We calculate the popu-
+   An astromer is influential if it impacts the nucleosyn-             lation of excited states from neutron capture using the
+thesis or an observable quantity. Quantitatively, one                  TALYS statistical Hauser-Feshbach code [36]. Both of
+measure of this influence is the Astromer Importance                   these tools use information on nuclear levels provided by
+Rating (AIR) metric developed by Misch and colleagues                  the Evaluated Nuclear Structure Data Format (ENSDF).
+in Ref. [5]. When this number is relatively large the iso-             We use the trajectories from recent work to simulate the
+mer may be influential and should be examined. When                    conditions of both nucleosynthesis processes. A weak r
+the value is small the isomer has little to no influence.              process that makes it out to the second peak and an i
+   The transition between an isomer behaving as a dis-                 process is considered; further details about the trajecto-
+tinct species and being in thermal equilibrium with the                ries can be found in Ref. [37].
+ground state is characterized by the thermalization tem-                  The relevant transitions associated with the 129 Sn nu-
+perature. We define the temperature at which the inter-                cleus are shown in Fig. 3. This ‘astromer diagram’ in-
+nal equilibration rate between the ground state and the                dicates the effective transitions from ground to isomer
+                                                                                                                                     5
+
+                              Temperature (GK)
+               0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 1.1
+                                                                                                  Temperature (GK)
+                                                                                   0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 1.1
+             101         g, m       m, g       g          m                      101                    g, m      g
+                                                                                                        m, g      m
+
+             100                                                                 100
+         10 1                                                                10 1
+
+Rate (1/s)
+         10 2                                                       Rate (1/s)
+                                                                             10 2
+
+         10 3                                                                10 3
+
+         10 4                                                                10 4
+
+         10 50     10 20 30 40 50 60 70 80 90 100                            10 50     10 20 30 40 50 60 70 80 90 100
+                              Temperature (keV)                                                   Temperature (keV)
+  FIG. 3. Astromer diagram for 129 Sn. The solid line indicates       FIG. 4. Astromer diagram for 132 Sb. Lines are the same as in
+  transition from the ground state to isomeric state and the          Fig. 3, with green shaded band indicating uncertainty from 50
+  dotted line indicates the reverse. Rates of β-decay for the two     keV uncertainty in the AME. With present data the β-decay
+  states are shown with dashed lines. With present data the β         thermalization temperature is estimated to be 15 keV, below
+  decay thermalization temperature, indicated by the vertical         which the nucleus may need to be treated as two separate
+  grey dashed line, is estimated to be 30 keV, below which the        species in astrophysical reaction networks.
+  nucleus may need to be treated as two separate species in
+  astrophysical reaction networks.
+                                                                                                  Temperature (GK)
+                                                                                   0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 1.1
+  (solid red), from isomer to ground (dotted green), and
+                                                                                 101         g, m       m, g       g          m
+
+  the rates of β decay for the two states (dashed lines).
+  The last overlap of the transition rate with the β-decay                       100
+  rate of the respective rate defines the thermalization tem-
+                                                                             10 1
+
+                                                                    Rate (1/s)
+  perature, shown with a vertical grey dashed line. Above
+  the thermalization temperature (here with respect to β-
+  decay), the nucleus may be treated as one species. Once                    10 2
+  the temperature falls below this value, the two states
+  must be treated as separate species in astrophysical re-                   10 3
+  action networks as the transition rate between nuclear
+  states competes with the β-decay rate of a given state.                    10 4
+  Below this critical threshold, the excited state may now
+  act as an astromer [5]. In the case of 129 Sn, the thermal-                10 50     10 20 30 40 50 60 70 80 90 100
+  ization temperature is predicted to be around 30 keV, set                                       Temperature (keV)
+  by the measurements discussed above.
+     Our measurements yield an estimate of 15 keV for                 FIG. 5. Astromer diagram for 131 Sn. Lines are the same
+  the thermalization temperature of 132 Sb, as seen in the            as in previous two figures. With present data the β-decay
+  astromer diagram in Fig. 4. The new mass measure-                   thermalization temperature is estimated to be 77 keV, below
+  ments take the previous uncertainties, as indicated by              which the nucleus may need to be treated as two separate
+  the shaded regions, down to the precise lines now shown.            species in astrophysical reaction networks.
+  In the case of 131 Sn, the thermalization temperature
+  is higher, around 77 keV (See astromer diagram, Fig.
+  5). The high thermalization temperature estimate could              of neutron capture. Treating this nucleus and others in
+  come down with further measurement of additional nu-                the network as distinct isomers and ground states reveals
+  clear levels. Nonetheless, since the β-decay rates of the           the more complex behavior that is otherwise hidden when
+  two states are nearly identical, the impact of populating           they are combined into a single species. This behavior is
+  the excited state is moderated.                                     shown in Fig. 6. In several astrophysical conditions con-
+     We now discuss the behavior of 129 Sn, 131 Sn, and 132 Sb        ducive to r-process nucleosynthesis [37], 129 Sn is found
+  in network calculations of i-process and r-process nucle-           to be an astromer at all times; the isomeric state always
+  osynthesis. In the i-process, 129 Sn is found to be an as-          more populated than the ground state. Fig. 7 shows the
+  tromer at both early and late times during the duration             behavior of 129 Sn in the r-process. In both the i-process
+                                                                                                                                                                                                  6
+
+
+             10 5                                                                              10 9                 10 5                                                                  10 10
+                                                                                                                                                                                          10 11
+             10 7                                                                              10 11                10 7
+                                                                                                                                                                                          10 12
+
+
+
+Abundance                                                                                               Abundance
+             10 9                                                                                                   10 9                                                                  10 13
+                                                                                               10 13
+                                                                                                  AIR                                                                                        AIR
+                                                                                                                                                                                          10 14
+            10 11                                                                              10 15                10 11                                                                 10 15
+                                                                                                                                                                                          10 16
+            10 13                                                                              10 17                10 13
+                                                                                                                                                                                          10 17
+                             129Sn, gs-only      129gSn           129mSn         AIR                                            131Sn, gs-only          131gSn          131mSn    AIR
+            10 15101                                                                                                10 15                                                                 10 18
+                                  102                       103                        104                             10 1   100                101              102            103    104
+                                                Time (s)                                                                                               Time (s)
+
+ FIG. 6. A network calculation showing the behavior of 129 Sn                                            FIG. 8. A network calculation showing the behavior of 131 Sn
+ in the astrophysical i-process. When treated as a single nu-                                            in the astrophysical r-process. The solid line indicates 131 Sn
+ cleus (solid line) 129 Sn has a larger population. When the                                             treated as a single nucleus. When the ground state is treated
+ ground state is treated separately from the isomeric state,                                             separately from the isomeric state, 131m Sn is found to be an
+ 129m
+      Sn is found to be an astromer at early and late times                                              astromer, as indicated by the AIR metric (dash dotted line
+ (when the green curve is above orange). This can be verified                                            read from right Y-axis).
+ by the AIR metric (dash dotted line read from the right Y
+ axis).
+                                                                                                         tates rapid depopulation of the isomer, even at modest
+             10 5
+                                                                                                         temperatures. Consequently, the isomeric state does not
+                                                                                               10 9      play a significant role in the nucleosynthesis of 132 Sb.
+             10 7
+                                                                                                         For the conditions studied in this work the reaction flow
+                                                                                               10 11     proceeds predominantly through the ground state.
+
+
+Abundance
+             10 9                                                                                           The case of 131 Sn exhibits behavior intermediate to
+                                                                                                  AIR
+                                                                                               10 13     that of 129 Sn and 132 Sb. Figure 8 shows the population
+            10 11                                                                                        of the states in 131 Sn. The maximum relative popula-
+                                                                                               10 15     tion ratio of the isomer to the ground state peaks at
+            10 13
+                                                                                                         approximately 15% in this r-process simulation, com-
+                                                                                               10 17     pared to roughly 12% in the i-process. Feeding into the
+                             129Sn, gs-only      129gSn           129mSn         AIR
+            10 15
+                                                                                                         isomeric state occurs primarily through thermal transi-
+               10 1    100                101             102              103           104
+                                                Time (s)                                                 tions and β-decay. The nucleus 131 Sn can be populated
+                                                                                                         through two potential radiative neutron capture path-
+ FIG. 7. A network calculation showing the behavior of 129 Sn                                            ways: one proceeding from the ground state of 130 Sn, and
+ in the astrophysical r-process. The solid line indicates 129 Sn                                         the other from its excited state at 1946 keV [39]. How-
+ treated as a single nucleus. When the ground state is treated                                           ever, the relatively high excitation energy of the latter
+ separately from the isomeric state, 129m Sn is found to be an                                           state suppresses its contribution, meaning the production
+ astromer at all times, as indicated by the AIR metric (dash                                             of 131 Sn occurs predominantly through capture on the
+ dotted line read from right Y axis)                                                                     130
+                                                                                                             Sn ground state. Furthermore, due to the large spin
+                                                                                                         difference involved, neutron capture preferentially popu-
+                                                                                                         lates the ground state of 131 Sn. Nevertheless, the con-
+ and r-process simulations, the abundance evolution for                                                  tinual population of the excited state in 131 Sn—despite
+ 129
+     Sn is altered compared to the ground state only case.                                               remaining consistently lower than that of the ground
+ Such deviations have the potential to alter observable                                                  state—exhibits astromeric behavior. This is evident in
+ signals, e.g. in the context of kilonova [6], by changing                                               the trend of the AIR. At early times, the nucleus is rela-
+ the timing of energy release in the decay back to stability                                             tively thermalized and the AIR is small but non-zero. As
+ and thus altering the light curves. We defer a detailed                                                 thermal equilibrium breaks down, the balance between
+ analysis of these cumulative effects to future work.                                                    the thermal populations of the isomer and the ground
+    In the case of 132 Sb, the population of the isomeric                                                state shifts, causing a cusp in the AIR at approximately
+ state is negligible under both astrophysical scenarios con-                                             0.8 seconds. Once β-decay becomes the primary popula-
+ sidered here. Radiative capture on the ground state of                                                  tion channel, depopulation of this state via transitions to
+ 131
+     Sb favors the direct population of the 132 Sb ground                                                the ground state cannot keep pace, and the state becomes
+ state, while production of the isomeric state is consis-                                                an astromer. Despite the existence of this astromer, the
+ tently suppressed at all temperatures. Moreover, the                                                    final evolution of the total abundance flowing through
+                                                                                                         131
+ presence of nearby short-lived states at excitation ener-                                                   Sn remains identical to the ground-state-only scenario.
+ gies of Ex = 85.55 keV and Ex = 254.5 keV [38] facili-                                                  Consequently, the impact on observable signals is likely
+                                                                                                                            7
+
+minimal.                                                        from detailed spectroscopic studies of the spins and par-
+                                                                ities of the known states, a search for potential missing
+                                                                states, and on the determination of their feeding via β
+                  V.   CONCLUSIONS                              decays.
+
+   In conclusion, we have conducted new, high-precision
+mass measurements of 129g,m Sn, 131g,m Sn, and 132g,m Sb                       ACKNOWLEDGMENTS
+using the Canadian Penning Trap at Argonne National
+Laboratory’s ATLAS user facility’s CARIBU facility.                This work was performed with the support of U.S.
+Our results for these ground and isomeric states are in         Department of Energy, Office of Science, Office of Nu-
+good agreement with most of the preceding literature val-       clear Physics under Contracts No. DE-AC02-06CH11357
+ues, and provide the highest-precision determination of         (ANL), DE-AC52-07NA27344 (LLNL), and DE-AC02-
+the excitation energies of these long-lived isomeric states     05CH11231 (LBNL); the Natural Sciences and Engi-
+directly from their masses. We then used these new exci-        neering Research Council of Canada under Grant No.
+tation energies to determine the effective thermal transi-      SAPPJ-2018-00028; and the US National Science Foun-
+tions between the ground and isomeric states, their rela-       dation under Grant No. PHY-2310059. LANL is oper-
+tive β decay rates, and the associated cross sections into      ated by Triad National Security, LLC, for the National
+and out of these states. The excitation energies were also      Nuclear Security Administration of U.S. Department of
+used to estimate the thermalization temperature with re-        Energy (Contract No. 89233218CNA000001). This re-
+spect to β-decay, above which these nuclei may be cor-          search used resources of ANL’s ATLAS facility, which is
+rectly treated in reaction networks as one species. Re-         a DOE Office of Science User Facility.
+action network calculations were used to establish that            AAV, WSP, RO and DEMH would like to acknowledge
+129m
+     Sn must be treated as an astromer in the i-process         the contributions of SKB and MBC. Research reported in
+and r-process. The excited state in 131 Sn may need to          this publication was supported by the U.S. Department
+be treated as an astromer depending on the astrophys-           of Energy LDRD program at Los Alamos National Labo-
+ical conditions. The state in 132 Sb was determined not         ratory (Project Nos. ER20230052ER and 20240004DR).
+to behave as astromers under the conditions studied in          At LLNL, this work was supported in part by the U.S.
+this work. As the thermalization of these nuclei is de-         DOE NNSA through the Office of Nonproliferation Re-
+pendent on the excited states above the isomers, a full         search and Development (NA-22) under the Funding Op-
+understanding of their astromeric nature would benefit          portunity Announcement LAB 17-1763.
+
+
+
+
+ [1] R. A. Ward and W. A. Fowler, Astrophys. J. 238, 266             R. Orford, C. Quick, K. S. Sharma, and L. Varriano,
+     (1980).                                                         Phys. Rev. C 112, L032802 (2025).
+ [2] N. Prantzos and R. Diehl, Phys. Rep. 267, 1 (1996).        [11] G. Savard, S. Baker, C. Davids, A. Levand, E. Moore,
+ [3] R. C. Runkle, A. E. Champagne, and J. Engel, Astro-             R. Pardo, R. Vondrasek, B. Zabransky, and G. Zinkann,
+     phys. J. 556, 970 (2001).                                       Nucl. Instrum. Methods. Phys. Res. B 266, 4086 (2008).
+ [4] C. Iliadis, A. Champagne, A. Chieffi, and M. Limongi,      [12] G. Savard, R. Pardo, S. Baker, C. Davids, A. Levand,
+     Astrophys. J. Suppl. Ser. 193, 16 (2011).                       D. Peterson, D. Phillips, T. Sun, R. Vondrasek,
+ [5] G. W. Misch, T. M. Sprouse, and M. R. Mumpower,                 B. Zabransky, and G. Zinkann, Hyperfine Interact. 199,
+     Astrophys. J. Lett. 913, L2 (2021).                             301 (2011).
+ [6] S.-i. Fujimoto and M.-a. Hashimoto, Mon. Not. R. As-       [13] G. Savard, R. C. Barber, C. Boudreau, F. Buchinger,
+     tron. Soc. Lett. 493, L103 (2020).                              J. Caggiano, J. Clark, J. E. Crawford, H. Fukutani,
+ [7] G. W. Misch and M. R. Mumpower, Eur. Phys. J. Spec.             S. Gulick, J. C. Hardy, A. Heinz, J. K. P. Lee, R. B.
+     Top. 233, 1075 (2024).                                          Moore, K. S. Sharma, J. Schwartz, D. Seweryniak, G. D.
+ [8] J. A. Tannous, G. W. Misch, M. R. Mumpower, B. S.               Sprouse, and J. Vaz, Hyperfine Interact. 132, 221 (2001).
+     Meyer, F. X. Timmes, A. Couture, and C. L. Fryer, As-      [14] C. N. Davids and D. Peterson, Nucl. Instrum. Meth. B
+     trophys. J. 986, 107 (2025).                                    266, 4449 (2008).
+ [9] D. E. M. Hoff, K. Kolos, G. W. Misch, D. Ray, B. Liu,      [15] T. Y. Hirsh, N. Paul, M. Burkey, A. Aprahamian,
+     A. A. Valverde, M. Brodeur, D. P. Burdette, N. Callahan,        F. Buchinger, S. Caldwell, J. A. Clark, A. F. Levand,
+     J. A. Clark, A. T. Gallant, F. G. Kondev, G. E. Morgan,         L. L. Ying, S. T. Marley, G. E. Morgan, A. Nystrom,
+     M. R. Mumpower, R. Orford, W. S. Porter, F. Rivero,             R. Orford, A. P. Galván, J. Rohrer, G. Savard, K. S.
+     G. Savard, N. D. Scielzo, K. S. Sharma, K. Sieja, T. M.         Sharma, and K. Siegl, Nucl. Instrum. Meth. B 376, 229
+     Sprouse, and L. Varriano, Phys. Rev. Lett. 131, 262701          (2016).
+     (2023).                                                    [16] N. E. Bradbury and R. A. Nielsen, Phys. Rev. 49, 388
+[10] F. Rivero, M. Brodeur, J. A. Clark, B. Liu, G. W. Misch,        (1936).
+     M. R. Mumpower, W. S. Porter, D. Ray, G. Savard, T. M.     [17] S. Eliseev, K. Blaum, M. Block, C. Droese, M. Gon-
+     Sprouse, A. A. Valverde, D. P. Burdette, A. Cannon,             charov, E. Minaya Ramirez, D. A. Nesterenko, Y. N.
+     A. T. Gallant, A. M. Houff, K. Kolos, F. G. Kondev,             Novikov, and L. Schweikhard, Phys. Rev. Lett. 110,
+                                                                                                                                8
+
+     082501 (2013).                                                    N. Warr (IDS and IGISOL Collaboration), Phys. Rev. C
+[18] R. Orford, J. Clark, G. Savard, A. Aprahamian,                    110, 014328 (2024).
+     F. Buchinger, M. Burkey, D. Gorelov, J. Klimes, G. Mor-      [26] A. Jaries, M. Stryjczyk, A. Kankainen, L. Al Ayoubi,
+     gan, A. Nystrom, W. Porter, D. Ray, and K. Sharma,                O. Beliuskina, L. Canete, R. P. de Groote, C. Delafosse,
+     Nucl. Instrum. Methods. Phys. Res. B 463, 491 (2020).             P. Delahaye, T. Eronen, M. Flayol, Z. Ge, S. Geldhof,
+[19] C. M. Weber, D. Ray, A. A. Valverde, J. A. Clark, and             W. Gins, M. Hukkanen, P. Imgram, D. Kahl, J. Kosten-
+     K. S. Sharma, Nucl. Instrum. Methods. Phys. Res. A                salo, S. Kujanpää, D. Kumar, I. D. Moore, M. Mougeot,
+     1027, 166299 (2022).                                              D. A. Nesterenko, S. Nikas, D. Patel, H. Penttilä,
+[20] B. Liu, M. Brodeur, J. A. Clark, I. Dedes, J. Dudek, F. G.        D. Pitman-Weymouth, I. Pohjalainen, A. Raggio, M. Ra-
+     Kondev, D. Ray, G. Savard, A. A. Valverde, A. Baran,              malho, M. Reponen, S. Rinta-Antila, A. de Roubin,
+     D. P. Burdette, A. M. Houff, R. Orford, W. S. Porter,             J. Ruotsalainen, P. C. Srivastava, J. Suhonen, M. Vilen,
+     F. Rivero, K. S. Sharma, and L. Varriano, Phys. Rev. C            V. Virtanen, and A. Zadvornaya, Phys. Rev. C 110,
+     111, 034308 (2025).                                               034326 (2024).
+[21] D. Ray, N. Vassh, B. Liu, A. A. Valverde, M. Brodeur,        [27] G. Sikler, G. Audi, D. Beck, K. Blaum, G. Bollen,
+     J. A. Clark, G. C. McLaughlin, M. R. Mumpower, R. Or-             F. Herfurth, A. Kellerbauer, H.-J. Kluge, D. Lunney,
+     ford, W. S. Porter, G. Savard, K. S. Sharma, R. Sur-              M. Oinonen, C. Scheidenberger, S. Schwarz, J. Szerypo,
+     man, F. Buchinger, D. P. Burdette, N. Callahan, A. T.             and C. Weber, Nucl. Phys. A 763, 45 (2005).
+     Gallant, D. E. M. Hoff, K. Kolos, F. G. Kondev, G. E.        [28] H. Gausemel, B. Fogelberg, T. Engeland, M. Hjorth-
+     Morgan, F. Rivero, D. Santiago-Gonzalez, N. D. Scielzo,           Jensen, P. Hoff, H. Mach, K. A. Mezilev, and J. P.
+     L. Varriano, C. M. Weber, G. E. Wilson, and X. L. Yan,            Omtvedt, Phys. Rev. C 69, 054307 (2004).
+     arXiv:2411.06310 (2024).                                     [29] M. Dworschak, G. Audi, K. Blaum, P. Delahaye,
+[22] D. Ray, A. Valverde, M. Brodeur, F. Buchinger, J. Clark,          S. George, U. Hager, F. Herfurth, A. Herlert, A. Keller-
+     B. Liu, G. Morgan, R. Orford, W. Porter, G. Savard,               bauer, H.-J. Kluge, D. Lunney, L. Schweikhard, and
+     K. Sharma, and X. Yan, Nucl. Instrum. Methods. Phys.              C. Yazidjian, Phys. Rev. Lett. 100, 072501 (2008).
+     Res. A 1076, 170433 (2025).                                  [30] J. Van Schelt, D. Lascar, G. Savard, J. A. Clark, P. F.
+[23] M. Wang, W. Huang, F. Kondev, G. Audi, and S. Naimi,              Bertone, S. Caldwell, A. Chaudhuri, A. F. Levand, G. Li,
+     Chin. Phys. C 45, 030003 (2021).                                  G. E. Morgan, R. Orford, R. E. Segel, K. S. Sharma, and
+[24] F. G. Kondev, M. Wang, W. Huang, S. Naimi, and                    M. G. Sternberg, Phys. Rev. Lett. 111, 061102 (2013).
+     G. Audi, Chin. Phys. C 45, 030001 (2021).                    [31] J. V. Schelt, Precision Mass Measurements of Neutron-
+[25] J. Benito, L. M. Fraile, A. Korgul, M. Piersa-Silkowska,          Rich Nuclei and Limitations on the r-process Environ-
+     A. Jaries, M. Stryjczyk, E. Adamska, R. Álvarez-                 ment, Ph.D. thesis, The University of Chicago (2012).
+     Rodrı́guez, A. N. Andreyev, A. E. Barzakh, G. Ben-           [32] J. Hakala, J. Dobaczewski, D. Gorelov, T. Eronen,
+     zoni, T. Berry, M. J. G. Borge, M. Carmona, K. Chrysa-            A. Jokinen, A. Kankainen, V. S. Kolhinen, M. Korte-
+     lidis, C. Costache, J. G. Cubiss, T. Day Goodacre,                lainen, I. D. Moore, H. Penttilä, S. Rinta-Antila, J. Ris-
+     H. De Witte, T. Eronen, D. V. Fedorov, V. N. Fe-                  sanen, A. Saastamoinen, V. Sonnenschein, and J. Äystö,
+     dosseev, G. Fernández-Martı́nez, A. Fijalkowska, M. Fila,        Phys. Rev. Lett. 109, 032501 (2012).
+     H. Fynbo, D. Galaviz, P. Galve, M. Garcı́a-Dı́ez, Z. Ge,     [33] A. Kankainen, J. Hakala, T. Eronen, D. Gorelov, A. Joki-
+     P. T. Greenlees, R. Grzywacz, C. Henrich, M. Huyse,               nen, V. S. Kolhinen, I. D. Moore, H. Penttilä, S. Rinta-
+     P. Ibáñez, A. Illana, Z. Janas, J. Jolie, D. S. Judson,         Antila, J. Rissanen, A. Saastamoinen, V. Sonnenschein,
+     A. Kankainen, V. Karayonchev, M. Kici ńska Habior,               and J. Äystö, Phys. Rev. C 87, 024307 (2013).
+     J. Konki, J. Kurcewicz, I. Lazarus, R. Lică, A. López-     [34] J. Clark, G. Savard, M. Mumpower, and A. Kankainen,
+     Montes, M. Lund, H. Mach, M. Madurga, N. Mărginean,              Eur. Phys. J. A 59, 204 (2023).
+     R. Mărginean, I. Marroquı́n, B. A. Marsh, M. C.             [35] T. M. Sprouse, M. R. Mumpower, and R. Surman, Phys.
+     Martı́nez, C. Mazzocchi, K. Miernik, C. Mihai, R. E. Mi-          Rev. C 104, 015803 (2021).
+     hai, M. Mougeot, J. R. Murias, E. Nácher, A. Negret,        [36] A. Koning, S. Hilaire, and S. Goriely, European Physical
+     B. Olaizola, R. D. Page, S. V. Paulauskas, S. Pascu,              Journal A 59, 131 (2023).
+     A. Perea, V. Pucknell, A. Raggio, P. Rahkila, C. Rai-        [37] M. R. Mumpower, T.-S. H. Lee, N. Lloyd-Ronning, B. L.
+     son, E. Rapisarda, J.-M. Régis, K. Rezynkina, F. Ro-             Barker, A. Gross, S. Cupp, and J. M. Miller, Astrophys.
+     taru, S. Rothe, J. Ruotsalainen, D. Sánchez-Parcerisa,           J. 982, 81 (2025).
+     V. Sánchez-Tembleque, K. Schomacker, G. S. Simpson,         [38] ENSDF          database,     http://www.nndc.bnl.gov/
+     C. Sotty, L. Stan, M. Stănoiu, O. Tengblad, A. Tur-              ensarchivals/ (2018), [Accessed 2025-10-31].
+     turica, J. M. Udı́as, P. Van Duppen, V. Vedia, A. Villa-     [39] B. Singh, Nucl. Data Sheets 93, 33 (2001).
+     Abaunza, S. Viñals, R. Wadsworth, W. B. Walters, and
+

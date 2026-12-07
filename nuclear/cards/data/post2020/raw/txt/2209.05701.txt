@@ -1,0 +1,1313 @@
+                                                  Bρ-defined Isochronous Mass Spectrometry and Mass Measurements of 58 Ni
+                                                                                Fragments
+                                                     M. Zhang,1, 2 X. Zhou,1, 2 M. Wang,1, 2, ∗ Y. H. Zhang,1, 2, † Yu. A. Litvinov,1, 3, ‡ H. S. Xu,1, 2
+                                                    R. J. Chen,1, 3 H. Y. Deng,1, 2 C. Y. Fu,1 W. W. Ge,1 H. F. Li,1, 2 T. Liao,1, 2 S. A. Litvinov,3, 1
+                                                 P. Shuai,1 J. Y. Shi,1, 2 R. S. Sidhu,3 Y. N. Song,1, 2 M. Z. Sun,1 S. Suzuki,1 Q. Wang,1, 2 Y. M. Xing,1
+                                                    X. Xu,1 T. Yamaguchi,4 X. L. Yan,1 J. C. Yang,1, 2 Y. J. Yuan,1, 2 Q. Zeng,5 and X. H. Zhou1, 2
+                                                                           1
+                                                                             CAS Key Laboratory of High Precision Nuclear Spectroscopy,
+                                                                 Institute of Modern Physics, Chinese Academy of Sciences, Lanzhou 730000, China
+                                                  2
+                                                    School of Nuclear Science and Technology, University of Chinese Academy of Sciences, Beijing 100049, China
+                                                           3
+                                                             GSI Helmholtzzentrum für Schwerionenforschung, Planckstraße 1, 64291 Darmstadt, Germany
+                                                                        4
+                                                                          Department of Physics, Saitama University, Saitama 338-8570, Japan
+                                                    5
+                                                      School of Nuclear Science and Engineering, East China University of Technology, Nanchang 330013, China
+                                                                                             (Dated: September 14, 2022)
+
+
+
+
+arXiv:2209.05701v1 [nucl-ex] 13 Sep 2022
+                                                            A novel isochronous mass spectrometry, termed as Bρ-defined IMS, is established at the experi-
+                                                         mental cooler-storage ring CSRe in Lanzhou. Its potential has been studied through high precision
+                                                         mass measurements of 58 Ni projectile fragments. Two time-of-flight detectors were installed in one
+                                                         of the straight sections of CSRe, thus enabling simultaneous measurements of the velocity and the
+                                                         revolution time of each stored short-lived ion. This allows for calculating the magnetic rigidity Bρ
+                                                         and the orbit length C of each ion. The accurate Bρ(C) function has been constructed, which is
+                                                         a universal calibration curve used to deduce the masses of the stored nuclides. The sensitivity to
+                                                         single stored ions, quickness, and background-free characteristics of the method are ideally suited to
+                                                         address nuclides with very short lifetimes and tiniest production yields. In the limiting case of just
+                                                         a single particle, the attained mass resolving power allows one us to determine its mass-over-charge
+                                                         ratio m/q with a remarkable precision of merely ∼ 5 keV. Masses of Tz = −3/2 f p-shell nuclides are
+                                                         re-determined with high accuracy, and the validity of the isospin multiplet mass equation is tested
+                                                         up to the heaviest isospin quartet with A = 55. The new masses are also used to investigate the
+                                                         mirror symmetry of empirical residual proton-neutron interactions.
+
+
+                                                                 I.   INTRODUCTION                            been established at the experimental cooler storage ring
+                                                                                                              (CSRe) in IMP, Lanzhou, and at the Rare RI Ring (R3)
+                                              Masses of atomic nuclei are needed in the study of a            in RIKEN, Saitama [11, 12].
+                                           plethora of phenomena in nuclear structure and nuclear                 To conduct the isochronous mass measurements, the
+                                           astrophysics, as well as for testing fundamental interac-          beam energy has to be specially tuned in order to ful-
+                                           tions and symmetries [1–4]. Masses of about 2550 nu-               fill the isochronous condition. Thereby, the high mass
+                                           clides are known experimentally today [5] while about              resolving power can be achieved for the nuclides of inter-
+                                           7000 nuclides are expected to exist [6]. Of present in-            est [9]. Usually, the isochronous condition is fulfilled only
+                                           terest are the masses of nuclides lying far away from              for the ion species in a limited range of mass-to-charge
+                                           the valley of β-stability line [7]. Especially masses of           (m/q) ratios, while the resolving powers are inevitably
+                                           very neutron-rich nuclides are needed for modelling the r-         deteriorated for the majority of ion species not fulfilling
+                                           process nucleosynthesis [8]. Such nuclides are inevitably          the isochronous condition. In addition, the momentum
+                                           short-lived and have tiny production yields, making their          distributions of different ion species injected into the ring
+                                           mass measurements extremely challenging. Hence, mea-               have different shapes, often asymmetric due to produc-
+                                           surement techniques capable of determining precisely the           tion nuclear reaction mechanisms and limited acceptance
+                                           mass from a single, short-lived particle are especially de-        of the transfer line and storage ring. This leads not only
+                                           manded.                                                            to large statistical uncertainties, but may also cause sys-
+                                              The isochronous mass spectrometry (IMS) at heavy-               tematic deviations in the mass determination.
+                                           ion storage rings is an efficient and fast experimental                In order to improve the mass resolving power as well
+                                           technique [9, 10] well suited for mass measurements of             as to reduce the systematic deviation in a broad m/q
+                                           exotic nuclei with short lifetimes down to several tens            range, the magnetic-rigidity tagging (Bρ-tagging) IMS
+                                           of microseconds. Since the pioneering experiments con-             was realized at the FRS-ESR facility at GSI [13–15] by
+                                           ducted at the ESR in GSI, Darmstadt [9, 10], IMS has               inserting metal slits at the second dispersive focal plane
+                                                                                                              of FRS [16]. In CSRe, an in-ring slit was used to re-
+                                                                                                              strict the magnetic-rigidity (Bρ) acceptance of stored
+                                                                                                              fragments [17]. By using these two techniques, the mass
+                                           ∗ wangm@impcas.ac.cn                                               resolving powers have been improved significantly and
+                                           † yhzhang@impcas.ac.cn
+                                                                                                              the systematic deviations have been largely reduced [13–
+                                           ‡ y.litvinov@gsi.de
+                                                                                                              15, 18–21]. However, both approaches have a dramatic
+                                                                                                                       2
+
+drawback of losing transmission efficiency, which is not
+tolerable for the mass measurements of exotic nuclei with
+very low production yields. Therefore, a novel idea was
+conceived to measure the velocity of each stored ion [13–
+15, 22]. Recently we have installed two identical TOF
+detectors 18 m apart in one of the straight sections of
+CSRe [23]. This enabled simultaneous precision measure-
+ments of revolution time T as well as velocity v of each
+stored ion. Using these two parameters, a novel mass
+measurement technique, Bρ-defined IMS, has been es-
+tablished, which–in a limiting case of just a single event–
+is capable of determining the mass-to-charge ratio, m/q,
+with an unprecedented precision of about 5 keV/q.
+   In this paper, the new scheme of IMS using the two
+measured quantities, T ’s and v’s, is described. Ex-
+periment and data processing are briefly introduced in
+section II. We describe the details of the Bρ-defined
+IMS in section III, focussing on the construction of the       FIG. 1. Schematic view of the CSRe with the arrangement of
+Bρ = Bρ(C) function and the mass determination. In             the TOF detectors.
+Section IV, the re-determined masses for some f p-shell
+nuclides are reported and used to investigate the mirror
+symmetry of empirical residual proton-neutron (pn) in-
+teractions and to test the validity of the isospin multiplet   olutions of the TOF detectors were determined off-line
+mass equation. The conclusion and outlook are given in         to be σ = 20 - 40 ps by using 241 Am α source. Details on
+Section V.                                                     the detector performance can be found in Refs. [27, 28].
+
+                                                                  For each particle circulating in the ring, two time se-
+                                                               quences, i.e. the time stamps when passing the two TOF
+ II.   EXPERIMENT AND REVOLUTION TIME
+                SPECTRUM                                       detectors, tTOF1 (N ) and tTOF2 (N ), as a function of the
+                                                               revolution number, N , were extracted from the recorded
+                                                               signals. Particles stored for more than 230 µs in the ring
+   The nuclides of interest were produced by fragment-         were used in the data analysis. The revolution times,
+ing 440 MeV/u 58 Ni19+ primary projectiles on 15 mm            TTOF1 and TTOF2 , of each stored ion were deduced inde-
+thick 9 Be target. They were selected with the in-flight       pendently following the procedures described in Ref. [29].
+fragment separator RIBLL2 [24, 25]. Every 25 seconds,          We define (TTOF1 + TTOF2 )/2 at the middle revolution
+a cocktail beam including the nuclides of interest was in-     number to be the revolution time. All individual revo-
+jected into and stored in CSRe. The duration of each           lution times were put into a histogram forming an inte-
+measurement was merely 400 µs. Figure 1 presents the           grated time spectrum as shown in Fig. 2. Particle identi-
+schematic view of the storage ring CSRe having a circum-       fication was made following the procedures described in
+ference of 128.8 m on the central orbit. CSRe was tuned        Ref. [29]. Three series of nuclides with Tz = −1/2, −1,
+into the isochronous mode with expected γt = 1.365. The        and −3/2 can be seen in Fig. 2.
+whole Bρ-acceptance was about ±0.2%. The RIBLL2-
+CSRe system was set to a fixed central magnetic rigidity          Nuclear masses can be deduced from the revolution
+of Bρ = 5.471 Tm. At the employed relativisitc energies,       time spectrum, see e.g. our previous work [19]. Using
+the produced fragments were fully stripped of bound elec-      the Tz = −1/2 nuclides to calibrate the spectrum, the re-
+trons. The primary beam energy was selected according          determined masses of the Tz = −1 nuclides are compared
+to the LISE++ simulations [26] such that the 55 Cu29+          with the well-known literature values in Fig. 3. One ob-
+ions had the most probable velocity corresponding to           serves systematic deviations for the Tz = −1 nuclides.
+γ ∼ γt .                                                       Such systematic deviations are caused mainly by differ-
+   Two identically designed TOF detectors were in-             ent momentum distributions and energy losses of the two
+stalled 18 m apart in the straight section of CSRe (see        series of nuclides with Tz = −1/2 and −1. This phe-
+Fig. 1). Each detector consists of a thin carbon foil          nomenon was also observed in our previous experiments,
+(φ40 mm, 18 µg/cm2 ) and a set of micro-channel plates         and could be reduced by limiting the Bρ acceptance of
+(MCP) [27]. When an ion passed through the carbon              the ring at a cost of a dramatic loss of the transmission
+foil, secondary electrons were released from the foil sur-     efficiency. In the following, we will show that, by us-
+face and isochronously guided to MCP by perpendicu-            ing the velocity information of stored ions, not only can
+larly arranged electric and magnetic fields. Fast timing       the systematic deviations be removed, but also the mass
+signals from the two MCPs were recorded by a digital           resolving powers are improved significantly over a wide
+oscilloscope at a sampling rate of 50 GHz. The time res-       range of revolution times.
+                                                                                                                                                                                                                                                                   3
+
+
+                                                  T z = −1/2                                                                                                                 Fe        Ni
+                                                                                                                                                                         50        54
+                                104               T z = −1
+                                                                                                                                         Ne                        Mg                       Si
+                                                  T z = −3/2                                                                             19                                       Al        27
+                                                                                          O
+                                                                                          15
+                                                                                                                                                        Na         23
+                                                                                                                                                                              25                             S
+                                                                                                                     F                                  21                                                 31
+                                                                                                                                                                                                      P               Ar
+
+
+
+
+          Counts (per 10 ps)
+                                                                                                                     17                                                                               29
+                                                                                                                                                                                       Co                             35   K
+                                103                     Si                                                                                                     V        Mn         52                            Cl        39
+                                                                                                      Cl            Ar                                        46
+                                                                                                                                                                 Cr     48                                       33           Ca          43
+                                                                                                                                                                                                                                            Ti
+                                       Al               26                               S                      34                  Ca             Ti
+                                                                                                                                                             44                                  Cu                        37
+                                                                                                                             Ni               Sc                                                                                      45
+                                                                                                                                                                                                                                                  Cr
+                                                             N            P                          32
+                                                                                                                                                                                                                                      47 V
+                                                                                     30
+                                      24
+                                                             13
+                                                                         28                                               36
+                                                                                                                          53K
+                                                                                                                                    38
+                                                                                                                                              40   42
+                                                                                                                                                                                                 56                                Sc
+                                                                                                          Fe                                                                                                                     41           49
+
+                                                                                                                                                                                                                                            51 Mn
+                                                                                                          49
+                                102                                                 Cr                         Co                                                                                                                                 Fe
+                                                                                    45                         51
+                                                                                                                                                                                                                                                   53
+                                                                    Ti                           Mn                                                                                                                                                    Ni
+                                                                                                                                                                                                                                                      Co
+                                                                    41
+                                                                                                47                             Cu                                                                                                                  55
+                                                                              V                                                55
+                                10          Ca                                43
+                                            37
+
+                                                                                                                                                                                                                                                       Cu
+                                                                                                                                                                                                                                                       57
+                                  1
+                                 622               624                   626                   628                  630             632                      634              636                      638             640              642                 644
+                                                                                                                                               T (ns)
+
+FIG. 2. Revolution-time spectrum extracted from the raw data acquired by the two time-of-flight detectors. Unambiguous
+particle identification has been made as described in Ref. [29]. Different colours indicate the series of nuclides with a constant
+isospin projection Tz = (N − Z)/2, see legend.
+
+                                                                                                                                                                                     p
+                                200                                                                                                                where the Lorentz factor γ = 1/ 1 − β 2 with β being
+                                             χn = 0.98                                                                                             the velocity in units of the speed of light in vacuum vc .
+                                150
+                                                                                                                                                   Stored ions with identical Bρ values move on the same
+
+
+
+
+  MEexp − MEAME’20 (keV)
+                                100                                                                                                                mean orbits in the storage ring. By combining Eqs. (1)
+                                 50
+                                                                                                                                                   and (2), one obtains
+                                                                                                                                                                              v
+                                  0
+                                                                                                                                                                              u T 2
+                                                                                                                                                                              u     !           !2
+                                                                                                                                                              m     Bρ                       1
+                               −50                                                                                                                               =      = Bρ  t        −           .     (3)
+                                                                                                                                                               q    γv            C          vc
+                               −100
+                                                                                          T z = − 1/2
+                               −150
+                                                                                                                                                   Equation (3) is the basic formula for any kind of Bρ-
+                                                                                          Tz = − 1                                                 Time-of-Flight mass spectrometry [31]. According to this
+                               −200                                                                                                                equation, m/q values can be determined if the quantities
+                                           625                    630                635                       640
+                                                                                                                                                   (Bρ, v) or equivalently (Bρ, T, C) are measured with high
+                                                                              T (ns)                                                               precision. However, it is difficult to precisely measure
+                                                                                                                                                   the absolute Bρ values. In the following, a method is
+FIG. 3. Comparison of re-determined mass excesses of Tz =                                                                                          decribed to obtain the relation of Bρ versus C using the
+−1 nuclides (open red squares) with literature values [30] us-
+                                                                                                                                                   directly measured quantities in the experiment.
+ing the Tz = −1/2 nuclides (filled black circles) as calibrants.
+Masses are determined from the revolution time spectrum fol-
+lowing the procedures described in [19].
+                                                                                                                                                                   B.         Functional form of the Bρ(C) curve
+
+                                                 III.         Bρ-DEFINED IMS                                                                         If the transition point of the storage ring, γt , defined
+                                                                                                                                                   as [9]
+                                                             A.          Principle
+                                                                                                                                                                                                       1     ∆C/C
+                                                                                                                                                                                                          =        ,                                              (4)
+  The revolution time, T , of an ion circulating in a stor-                                                                                                                                           γt2   ∆Bρ/Bρ
+age ring is given by                                                                                                                               is constant within the entire Bρ-acceptance of the ring,
+                                                                              C                                                                    the Bρ(C) function should have a simple form
+                                                                    T =         ,                                                   (1)
+                                                                              v                                                                                                                                                γt2
+                                                                                                                                                                                                                           C
+with C and v being the orbit length and velocity of the                                                                                                                                 Bρ(C) = Bρ0                                     ,                         (5)
+ion, respectively. Magnetic rigidity, Bρ, is defined as                                                                                                                                                                    C0
+
+                                                                              m                                                                    with Bρ0 and C0 being the reference parameters. In re-
+                                                                  Bρ =          γv,                                                 (2)            ality, the experimental Bρexp vs Cexp relation cannot be
+                                                                              q
+                                                                                                                                                                                      4
+
+well described by Eq. (5) because γt is not constant for                                          5.50                                                     (a)
+all orbit lengths [32–34]. Thus Eq. (5) was extended by                                                  5.4769
+
+
+adding arbitrarily an extra term                                                                  5.49   5.4768
+
+
+
+
+                                                                     Bρexp (Tm)
+                                K
+                            C                                                                            5.4767
+
+
+                                      + a1 e−a2 (C−C0 ) .
+                                                                                                                  128.872      128.873     128.874
+         Bρ(C) = Bρ0                                        (6)                                   5.48
+                            C0
+                                                                                                  5.47
+The free parameters Bρ0 , C0 , a1 , a2 , and K can be deter-
+mined via fitting the experimental data. We emphasize
+that Eq. (6) characterizes the ion’s motion in the ring,                                           128.7                    128.8               128.9    129.0
+i.e., all experimental Bρexp and Cexp data should fall                                                                                   Cexp (m)
+onto an identical curve in the Bρ - C plane which can                                                                                                       (b) σ = 2.19 × 10-5 Tm
+
+
+
+
+                                                                    Bρexp − Bρ(Cexp) (×10-5 Tm)
+be described by the Bρ(C) function. The second term of
+Eq. (6) is optionally chosen to describe the effect of the                                         10                                                            10
+
+
+
+
+variable γt , and its expression depends on the specific
+beam-optical setting of the ring.                                                                   0                                                            0
+
+
+
+
+                                                                                                  −10                                                            10
+
+      C.   Determination of the Bρ(C) function
+
+   Bρ(C) function can be determined using the measured                                             128.7                    128.8                128.9   129.0        1000   2000
+                                                                                                                                         Cexp (m)                     Counts
+quantities of the known-mass nuclides. In the present
+experiment, on average ∼15 ions were stored in one in-
+jection in CSRe. Each of them is easily identified in the         FIG. 4. (a) Plot of Bρexp versus Cexp with the fit results
+recorded time stamp sequences. The velocity of each ion           (solid line) according to Eq. (6). (b) Scatter plot of the fit
+was determined according to                                       residuals, RBρ = Bρexp − Bρ(Cexp ), as a function of Cexp and
+                                                                  its projected spectrum. Only a part of the injections were
+                      L          L                                used.
+               v=         =             ,                   (7)
+                    ∆tTOF   ∆texp − ∆td
+                                                                  Once the Bρ(C) function is established, the mass-to-
+where L is the distance between the two TOF detectors,            charge ratio of any stored ion can be directly obtained
+∆tTOF = ∆texp − ∆td is the flight time of the particle            according to Eq. (3).
+from TOF1 to TOF2 at the middle revolution number,
+and ∆td is the time delay difference of the timing signals
+from the two detectors.                                                                             D.            Uncertainty of the Bρ(C) function
+   The ∆texp values were determined from the time se-
+quences measured by the two TOF detectors [35] with                  The measured velocities inevitably have uncertainties.
+the mean uncertainties of 2.0 - 6.4 ps for different ion          The Bρ(C) curve is shown schematically in Fig. 5.
+species corresponding to the relative uncertainties of (2.2          Let the measured velocity for a given ion deviate from
+- 7.2)×10−5 . L and ∆td were measured offline by us-              the true value v by δv. Then the corresponding deviation
+ing a dedicated laser setup [36]. In this experiment, L           δBρ from the true Bρ value, δBρ/Bρ = γ 2 δv/v, and
+and ∆td were determined from experimental data to be              analogously δC/C = δv/v. The δBρ/Bρ can also be
+L = 18.046 m and ∆td = −146.83 ps, see Appendix A.                determined through δC/C and the slope of the Bρ(C)
+   The ion species with well-known masses (mass uncer-            curve, see Fig. 5, giving δBρ/Bρ = γt2 δv/v. The two
+tainties less than 5 keV) and having more than 100 events         determined δBρ/Bρ values differ by (γ 2 − γt2 )δv/v. This
+were used to establish the Bρ(C) function. Using the re-          indicates a strong correlation between Bρ and C values.
+determined values of L and ∆td , the velocities for all           Therefore, although the relative velocity uncertainty is in
+stored ions were obtained. The orbit length of the ith ion        the order of ∼ 10−5 , the error band of the Bρ(C) curve
+                      i      i     i
+was deduced via Cexp      = vexp Texp . The corresponding         is much smaller.
+magnetic rigidity was calculated with Eq. (2). A part                The scatter plot of fit residuals, RBρ = Bρexp −
+of the obtained dataset (Bρiexp , Cexpi
+                                        ), where the mag-         Bρ(Cexp ), as a function of the deviation from the
+netic fields of CSRe were relatively stable, is plotted in        isochronicity window, γ 2 − γt2 , is presented in Fig. 6(a).
+Fig. 4(a).                                                        Determined standard deviations, denoted as σBρ (γ, γt ) =
+   The fit according to Eq. (6) is shown with red solid line      σ(RBρ ), are shown in Fig. 6(b). The variation of
+in Fig. 4(a). The fit residuals, RBρ = Bρexp − Bρ(Cexp ),         σBρ (γ, γt ) versus γ 2 − γt2 is fitted by using a parabolic
+exhibit a Gaussian-like distribution with a mean RBρ              function
+value at zero (see Fig. 4(b)), indicating that Eq. (6) is
+a good approximation of the expected Bρ(C) function.                                   σBρ (γ, γt ) = b0 + b1 (γ 2 − γt2 ) + b2 (γ 2 − γt2 )2 ,                                      (8)
+                                                                                                                                                                     5
+
+              5.49
+                                                                                                                          (a)
+
+
+
+
+                                                                                      Bρexp − Bρ(Cexp) (×10-5 Tm)
+                                                                                                                     10
+
+              5.48                                                                                                    5
+
+
+    BU (Tm)
+                        G (BU )    Gv
+                                                                                                                      0
+                                J2                G (BU )      Gv
+                          BU        v                     J t2
+                                                    BU          v
+              5.47                                                                                                   −5
+
+                                        GC   Gv
+                                                                                                                    −10
+                                         C    v
+
+              5.46                                                                                                         −0.05   0.00                0.05   0.10
+                128.6          128.7     128.8       128.9          129.0
+                                                                                                                                          γ 2 − γ 2t
+                                         C (m)
+
+FIG. 5. Schematic plot of the Bρ(C) relation. The parame-                                                                 (b)
+ters for an example ion with a true velocity v are indicated by
+the filled red circle. Due to the limited measurement accuracy,                                                      4
+
+
+
+
+                                                                                       σBρ (×10-5 Tm)
+the velocity of this ion was determined as v + δv. The cor-
+responding deviations of the magnetic rigidity δBρ/Bρ and
+orbit length δC/C values are shown.                                                                                  3
+
+
+where γt is deduced from the Bρ(C) function according                                                                2
+to
+                              dBρ/Bρ    C dBρ(C)
+                      γt2 =          =           .                           (9)                                     1
+                                                                                                                           −0.05   0.00                0.05   0.10
+                               dC/C    Bρ(C) dC
+                                                                                                                                          γ 2 − γ 2t
+   The fit result is shown with the solid line in Fig. 6(b).
+The obtained uncertainty σBρ (γ, γt ) can be applied to
+                                                                                   FIG. 6. (a) Scatter plot of fit residuals, RBρ = Bρexp −
+all stored ions. Consequently, the relative uncertainty                            Bρ(Cexp ) versus γ 2 − γt2 . Only nuclides with mass uncertain-
+of each (m/q)iexp value, including the ion species with                            ties below 5 keV and with more than 100 detected ions are
+unknown masses, can be calculated in the event-by-event                            considered. (b) Variation of standard deviations σBρ (γ, γt ) as
+analysis via the following expression                                              a function of γ 2 − γt2 . The solid line is the fit result according
+                                                                                   to Eq. (8). Only a part of the injections were used.
+   σ[(m/q)iexp ]         i
+                   σBρ (γexp , γt )
+         i
+                 =         i
+                                    , i = 1, 2, 3, ....                     (10)
+    (m/q)exp        Bρ(Cexp )
+                                                                                      The changes of the dipole magnetic fields lead to an
+  In principle, the resulting Bρ(C) function can be di-                            up-down shifts of the Bρ(C) curve. This is clearly
+rectly employed to calculate the m/q values according to                           seen in Fig. 7(a) which shows the fit residuals, RBρ =
+Eq. (3). However, in the present experiment, the mag-                              Bρexp − Bρ(Cexp ), as a function of injection number. To
+netic fields of CSRe varied in time which led to large fluc-                       achieve the high mass resolving power, the effects due to
+tuations of measured quantities. Therefore, the values                             magnetic field drifts are corrected as follows.
+such as Bρ and v derived directly from the experiment                                 Let there be Ns ions stored in an individual injection
+should be corrected in order to achieve high accuracy in                           which is characterized by the magnetic field B. The
+the mass determination.                                                            determined quantities {Cexp i      i
+                                                                                                                   , Texp     i
+                                                                                                                           , vexp , i = 1, 2, ..., Ns }
+                                                                                                                 i       i      i
+                                                                                   need to be corrected to {Ccor , Tcor , vcor     , i = 1, 2, ..., Ns }
+                                                                                   corresponding to a reference setting with B0 . To obtain
+      E.             Correction for the magnetic field drifts                                          i       i
+                                                                                   the latter ones, Cexp   = Ccor  should be confined (equiva-
+                                                                                   lent to a common radius ρiexp = ρicor ). Then the ratio of
+   In a constant magnetic field B0 , the magnetic rigidities                       the magnetic fields, M , can be deduced from the experi-
+and orbit lengths of all ions must fall onto an identical                          mental data according to
+Bρ(C) curve. However, the magnetic fields of CSRe vary
+in time which lead to strong deviations. There were sev-                                    
+                                                                                                             Bρiexp
+                                                                                                                     !
+                                                                                              B
+eral methods developed for correction of the magnetic                                M=                  =                   , i = 1, 2, ..., Ns .
+field drifts in the CSRe experiments [29, 37, 38]. In the                                    B0 CSRe         Bρicor
+                                                                                                                        ion
+present work, we adopt a much more precise correction                                                                                               (11)
+method by using the data from the two TOF detectors.                                  For a specific injection, the ratio M is constant for all
+                                                                                                                                                                                          6
+
+                                              15    (a)                                                  5.4718           (b)
+
+
+
+
+              Bρexp − Bρ(Cexp) (× 10-5 Tm)
+                                              10
+                                                                                                         5.4716
+                                               5
+
+
+                                                                                               Bρ (Tm)
+                                               0                                                         5.4714
+
+                                              −5
+                                                                                                         5.4712
+                                             −10
+
+                                             −15                                                         5.4710
+                                                0     2000   4000    6000       8000   10000                       128.800         128.802      128.804            128.806    128.808
+                                                             Injection number                                                                       C (m)
+                                              15    (c)                                                                      (d)
+
+
+
+
+              Bρcor − Bρ(Cexp) (× 10-5 Tm)
+                                                                                                                     5
+                                              10
+
+
+
+
+                                                                                                  σBρ (×10-5 Tm)
+                                               5                                                                     4
+
+
+                                               0                                                                     3
+
+                                              −5                                                                     2
+
+                                             −10                                                                     1
+
+                                             −15
+                                                                                                                     0
+                                                0     2000   4000    6000       8000   10000                                 −0.05           0.00                0.05        0.10
+                                                             Injection number                                                                       γ 2 − γ 2t
+
+                                            i
+FIG. 7. (a) Scatter plot of fit residuals, RBρ  = Bρicor − Bρ(Cexpi
+                                                                      ), as a function of injection number illustrating slow variations
+of the magnetic fields of the CSRe. (b) Bρ(C) plot for two magnetic field values. The points shown in red and blue colors
+correspond to the regions marked with the same color in the left panel. (c) Same as (a) but with the corrected Bρcor . (d)
+Standard deviations, σBρ (γ, γt ), as a function of γ 2 − γt2 before (black squares) and after (red circles) the correction procedure.
+The solid curves are the fits according to Eq. (8).
+
+
+Ns stored ions. Hence,                                                                                   where
+                    1
+           Bρicor =   Bρiexp , i = 1, 2, ..., Ns ,                                     (12)                              1           i
+                                                                                                                              [σBρ (γexp , γti )]2
+                    M                                                                                                       =                      , i = 1, 2, ..., Np .                (15)
+                                                                                                                         wi            i )]2
+                                                                                                                                [Bρ(Cexp
+                    1
+         (γv)icor =    (γv)iexp , i = 1, 2, ..., Ns .   (13)
+                    M                                                                                    The obtained M value provides the corrected Bρicor and
+By using the measured velocities, Bρ values can be pre-                                                  (γv)icor via Eqs. (12) and (13). The corrected data
+cisely determined for nuclides with well-known masses.                                                   {Bρicor , Cexp
+                                                                                                                     i
+                                                                                                                         } for the ions from all injections were used
+For this purpose, nuclides with tabulated mass uncer-                                                    to establish a new Bρ0 (C) function and a new σBρ      0
+                                                                                                                                                                    esti-
+tainties less than 5 keV and recorded for more than 100                                                  mation, which were used in the next iteration. The iter-
+counts have been utilized.                                                                               ations were repeated until the convergence was reached.
+   The procedure was done iteratively. First, the data                                                      Figure 7(c) shows the fit residuals after the correction
+{Bρexp , Cexp } were fitted with Eq. (6) giving the initial                                              procedure, RBρ   i
+                                                                                                                              = Bρicor − Bρ(Cexp  i
+                                                                                                                                                    ), as a function of
+Bρ(C) function. By analyzing the distribution of the fit                                                 the injection number. The slow variations of the mag-
+residuals Bρexp − Bρ(Cexp ), the estimated uncertainty                                                   netic field drifts have been nearly completely removed.
+σBρ was obtained for each ion as a function of γ 2 − γt2 .                                               Figure 7(d) illustrates the reduced standard deviations
+Then, the expected M value for an individual injection                                                   σBρ (γ, γt ) as a function of γ 2 − γt2 obtained by analyzing
+with Np known-mass nuclides (note Np ≤ Ns ) can be                                                       all injections.
+deduced from experimental data according to                                                                 After the field-drift correction, the obtained values
+                 Np
+                        "            #                                                                   {Bρicor , vcor
+                                                                                                                    i
+                                                                                                                        } were available for all ion species. Their m/q
+            1    X         Bρiexp
+  M = PNp            wi               , i = 1, 2, ..., Np ,                                              values and the corresponding uncertainties were then cal-
+                          Bρ(Cexpi )
+           i wi i                                                                                        culated through Eqs. (3) and (10) using the final Bρ(C)
+                                                        (14)                                             function.
+                                                                                                                                                                                         7
+
+
+            622.42                                               = 9.71 ps           622.42                                                                               = 1.26 ps
+                                24m                                                                                                       24m
+            622.41
+                                      Al                                                 622.41
+                                                                                                                                                Al
+
+
+Texp (ns)                                                                    Tfix (ns)
+            622.40                                                                   622.40
+
+                                           24g
+            622.39                               Al                                  622.39
+                                                                                                                                          24g
+                                                                                                                                                Al
+
+            622.38                                                                   622.38
+
+
+            622.37                                                                   622.37
+                     128.75 128.80 128.85 128.90 128.95 129.00   50   100                                               128.75 128.80 128.85 128.90 128.95 129.00             50   100
+                                      Cexp (m)                   Counts                                                                Cexp (m)                               Counts
+
+FIG. 8. Scatter plots of Texp and Tfix versus Cexp for 24 Al ions. The excitation energy of the isomeric state 24m Al is
+425.8(1) keV [5].
+
+
+                                                                                                                   40
+     F.         Improvements in respect to the conventional
+                                IMS                                                                                          χn = 0.78
+                                                                                                                   30
+
+
+
+
+                                                                                         MEexp − MEAME’20 (keV)
+                                                                                                                   20
+   In the conventional IMS, the masses of interest are
+determined directly from the measured revolution time                                                              10
+spectrum. Using the Bρ-defined IMS, the m/q values of
+nuclides can be determined in the event-by-event analysis                                                           0
+according to Eq. (3). To compare with the revolution                                                              −10
+time spectrum shown in Fig. 2, the individual m/q values
+were transformed into a new revolution time spectrum,                                                             −20
+                                                                                                                                                          T z = − 1/2
+Tfix , at a fixed magnetic rigidity, Bρfix = 5.4758 Tm,                                                           −30                                     Tz = − 1
+according to
+              s         2  2                                                                                  −40
+                                                                                                                           625          630              635            640
+     i            1      m          1
+  Tfix = Cfix                  +         , i = 1, 2, 3, ...                                                                                          T (ns)
+                 Bρ2fix q i         vc
+                                                         (16)                  FIG. 9. Comparison of re-determined mass excesses of Tz =
+The scatter plots of Texp and Tfix versus Cexp for 24 Al13+                    −1 nuclides (open red squares) with literature values [30] us-
+ions are shown in Fig. 8. Note that the revolution time                        ing the Tz = −1/2 nuclides (filled black circles) as calibrants.
+peak of 24 Al13+ ions lies at the edge of the revolution time                  Masses are determined with the Bρ-defined IMS.
+spectrum at about 622.5 ns, see Fig. 2. It is obvious that
+the two states of 24 Al, separated by the mass difference of
+425.8(1) keV [5], cannot be resolved in the Texp spectrum,
+while the two peaks can be clearly separated in the Tfix
+spectrum.                                                                      of nuclides (isochronicity window). In the re-constructed
+   Figure 9 shows a comparison of the re-determined                            Tfix spectrum without the field drift correction, σT ≈ 2 ps
+masses of the Tz = −1 nuclides with the well-known lit-                        has been achieved for basically all nuclides in the entire
+erature values. Note that the Tz = −1/2 nuclides were                          m/q-range.
+used as calibrants in the analysis, and the masses of the
+Tz = −1 nuclides were assumed to be unknown. One sees                             We emphasize that this was done without reducing the
+that not only the statistic uncertainties significantly de-                    Bρ-acceptance of neither the ring nor the transfer line.
+creased, but also the systematic deviations demonstrated                       Here the resolving power is limited by the magnetic field
+in Fig. 3 have been nearly completely removed over a                           drifts. After the field drift correction, σT = 0.5 ps is
+wide range of revolution times.                                                achieved in the isochronicity window, corresponding to
+   To demonstrate the power of the Bρ-defined IMS in                           the mass resolving power of 3.3 × 105 (FWHM). The
+comparison with the conventional IMS, the standard de-                         mass resolving power at the edges of the spectrum has
+viations of the TOF peaks derived from the Texp and Tfix                       been improved by a factor of about 8. The right scale in
+spectra are shown in Fig. 10. The standard deviations of                       Fig. 10 shows the corresponding absolute mass precisions
+the TOF peaks in the original TOF spectrum, σT , have                          for m/q values. It is emphasized that the mass precision
+a parabolic dependence versus m/q. σT approaches min-                          of merely 5 · q keV can be achieved for just a single stored
+imum at approximately 2 ps only for a limited number                           ion.
+                                                                                                                                                                                   8
+
+
+
+
+                                                                                   Counts (per 3.3×10-6 u)
+           10                                                                                                60      24
+                                                                                                                      Al                                    χ n = 1.05
+                                                             50
+
+                                                                                                             40
+            8
+                                                             40
+                                                                                                             20
+
+
+ σT (ps)                                                          σm/q (keV)
+           6                                                 30
+                                                                                                             0
+                                                                                                                  1.84558       1.84560     1.84562       1.84564    1.84566
+           4                                                                                                                               m/q (u)
+                                                             20                                              50
+
+
+
+
+                                                                                   Counts (per 1.4×10-6 u)
+                                                                                                                          44
+                                                                                                                            V                               χ n = 1.08
+                                                                                                             40
+           2                                                 10
+                                       5 keV                                                                 30
+
+                                                                                                             20
+           0                                                 0
+                 1.86    1.88   1.90    1.92   1.94   1.96
+                                                                                                             10
+                                  m/q (u)
+                                                                                                             0
+                                                                                                                          1.91138               1.91140                  1.91142
+                                                                                                                                           m/q (u)
+FIG. 10. Standard deviations of the time peaks (left scale)
+                                                                                                             80
+extracted from original revolution time spectrum (filled black
+
+
+
+
+                                                                                   Counts (per 1.4×10-6 u)
+                                                                                                                      52
+                                                                                                                           Co                                χ n = 1.09
+squares), and from newly-constructed Tfix spectrum with                                                      60
+(blue circles) and without (red triangles) magnetic field drift
+correction. The absolute accuracies of mass-to-charge ratios                                                 40
+are given on the right scale.
+                                                                                                             20
+
+                                                                                                             0
+           IV.     MASS RESULTS AND DISCUSSIONS                                                                   1.92400                 1.92402              1.92404
+                                                                                                                                           m/q (u)
+
+                        A.   Re-determined masses
+                                                                               FIG. 11. m/q spectra of 24,24m Al, 44,44m V, and 52,52m Co
+                                                                               obtained from the Bρ-defined IMS. Solid lines are fit results
+   Each individual m/q value and the uncertainty were                          using two Gaussian functions of identical standard deviation.
+obtained in the event-by-event analysis. The m/q values
+were put into a histogram forming the m/q spectrum. For
+the ion species with well-separated peaks in the m/q spec-
+trum, the weighted-average m/q was directly derived and                        ous CSRe result, with the mass being 19 keV larger than
+converted [19] into atomic mass excess. For the nuclides                       the AME2016 value. The latter was determined from two
+with a low-lying isomer, two peaks are overlapped such as                      energy measurements in transfer reactions [49, 50]. Our
+the cases of 24,24m Al, 44,44m V, and 52,52m Co. Therefore,                    IMS measurement is the first direct mass measurements
+the mean m/q values were deduced by fitting the m/q                            for this nuclide.
+spectrum using two Gaussian functions with an identical
+                                                                                  A comparison of newly-determined masses with liter-
+standard deviation. The fit results are given in Fig. 11.
+                                                                               ature values is shown in Fig. 12. The filled black cir-
+The normalized χn values are all close to unity, indicat-
+                                                                               cles represent the nuclides that were used in constructing
+ing that the peak shapes can be well described by the
+                                                                               the Bρ(C) function and in the field drift correction. Al-
+proposed fitting functions.
+                                                                               though they are the references in the mass determination,
+   Table I presents the newly determined MEs for the
+                                                                               their values can be re-determined. For this purpose, each
+nuclides that were not used in the precedures of Bρ(C)
+                                                                               of them, one by one, is assumed to be unknown and is
+construction and field drift correction. Therefore, these
+                                                                               calculated from the remaining reference masses. The nor-
+MEs should be considered to be from independent mea-
+                                                                               malized χn = 0.74 for the re-determined reference masses
+surements. The re-determined masses for the Tz = −1
+                                                                               indicates that the quoted errors are conservative and no
+nuclides have been reported in Ref. [47] emphasizing that
+                                                                               additional systematic errors need to be considered.
+the Bρ-defined IMS can provide masses of neutron defi-
+cient nuclides with the precisions comparable to those                            The re-determined masses for the Tz = −3/2 nuclides
+from the conventional Penning-trap mass spectrometer.                          are compared with literature ones in Fig. 12. Except for
+   The mass excess of 43 Ti obtained in a previous CSRe                        49
+                                                                                  Fe, the present mass excesses are in good agreement
+experiment utilizing a single TOF detector [19] was                            with the previously-measured values by using the conven-
+15 keV larger than the AME2016 value [46]. This small                          tional IMS [39–41]. The mass accuracies are significantly
+deviation was attributed to a possible mixture with a low-                     increased allowing us to investigate the mirror symmetry
+lying isomer at Ex = 313 keV. However, this isomer has                         of empirical residual proton-neutron interactions (p-n in-
+a half-life of only 11.9 µs [48], which can hardly affect our                  teraction), as well as to test the famous isobaric multiplet
+mass measurements. Our new results confirm the previ-                          mass equation (IMME).
+                                                                                                                                                                                    9
+
+
+TABLE I. Experimental mass excesses, MEs, obtained in this work, from an earlier CSRe measurement [19, 39–41] and from
+the literature. Also the recent Penning-trap measurements for 44g,44m V [42], 52g,52m Co [43], 56 Cu [44], 51 Fe [45] and AME2016
+for 43 Ti [46] are included.
+                                                ME (keV)                                                ME (keV)                                  ME (keV)
+Atom                    N                                                                                                   ∆ME (keV)                                 ∆ME (keV)
+                                                This work                                              Earlier CSRe                               Literature
+ 44g
+      V                 601                   −23800.4(7.1)                                             −23827(20)            −26(21)          −23804.9(8.0) [42]       −4.5(11)
+ 44m
+      V                                       −23534.3(7.3)                                             −23541(19)            −6(20)           −23537(5.5) [42]         −2.7(9.1)
+ 46
+     Cr                 745                   −29477.2(2.6)                                             −29471(11)             6(11)
+ 48
+    Mn                  685                   −29290.4(2.9)                                             −29299(7)              −9(8)
+  50
+     Fe                 782                   −34475.8(2.9)                                             −34477(6)              −1(7)
+52g
+     Co                 845                   −34352.6(5.5)                                             −34361(8)             −8(10)           −34331.6(6.6) [43]        21(9)
+52m
+     Co                                        −33973(10.6)                                             −33974(10)            −2(15)            −33958(11) [43]          15(15)
+  54
+     Ni                1254                   −39285.4(2.7)                                            −39278.3(4)              7(5)
+ 56
+    Cu                 294                    −38622.6(6.0)                                             −38643(15)            −21(16)          −38626.7(7.1) [44]       −3.9(9.3)
+  41
+     Ti                 25                    −15724.3(18.7)                                          −15697.5(27.9)         26.8(33.6)
+  43
+     V                    9                   −17899.3(31.6)                                          −17916.4(42.8)        −17.0(53.2)
+ 45
+     Cr                  57                   −19474.6(11.0)                                          −19514.8(35.4)        −40.2(37.1)
+ 47
+    Mn                  18                    −22560.8(19.2)                                          −22566.4(31.7)         −5.6(37.0)
+  49
+     Fe                 86                    −24671.6(8.4)                                           −24750.7(24.2)        −79.1(25.6)
+ 51
+    Co                   48                   −27386.0(11.5)                                          −27342.1(48.4)         43.8(49.8)
+  53
+     Ni                 168                   −29613.7(5.8)                                           −29630.8(25.2)        −17.1(25.8)
+ 55
+    Cu                  11                    −31807.0(24.8)                                          −31635.4(155.6)       171.6(157.5)
+  43
+     Ti                757                    −29302.2(4.2)                                             −29306(9)             −4(10)            −29321(7) [46]           19(8)
+  51
+     Fe                108                    −40201.9(15.9)                                            −40198(14)             4(21)           −40189.2(1.4) [45]        13(16)
+
+
+
+                                                                                                                        one-nucleon separation energies with changing N and Z,
+                               P
+                                                                                                     c = 0.74
+                                                                                                      n                 and the shell closures can be revealed by kinks in smooth
+                              27
+
+                                                                                                                        trends of two-nucleon separation energies. Apart from
+  (keV)
+                                                     K                             Fe
+
+                   Al
+                                               Ar
+                                                    35                         49                                       the one- and two-nucleon separation energies, a double
+                                              33                          Cr
+                  23
+                                                                                                                        difference of masses or binding energies, denoted as δVpn ,
+     AME'20
+                                                                     V
+                                                                         45
+                                                                 43                       Ni
+                                                                                         53
+                                                                                                                        has been used to isolate the average interaction strength
+                                                                                                                        between the last proton and the last neutron. Conven-
+  - ME                                                                        Mn                                        tionally, δVpn values are derived according to [51]
+                                                                          47
+                                                                 Ti
+     exp
+                                    S
+                         Si                               Ca
+                                   29
+                                                                41                   Co
+                                         Cl
+                        25
+                                                         37
+                                                                                                                                        1
+  ME
+                                                                                    51
+                                        31                                                                                  ee
+                                                                                                                         δVpn  (Z, N ) = [B(Z, N ) − B(Z, N − 2)
+                                                                                                                                        4                                  (17)
+                                                                                                Cu
+                                                                                                                                        − B(Z − 2, N ) + B(Z − 2, N − 2)],
+                                                                                               55
+
+
+
+
+                                                                                                                            oe          1
+                                                               T (ns)                                                    δVpn  (Z, N ) = [B(Z, N ) − B(Z, N − 2)
+                                                                                                                                        2                                  (18)
+                                                                                                                                        − B(Z − 1, N ) + B(Z − 1, N − 2)],
+FIG. 12. Comparison of the re-determined masses with lit-
+erature values. The grey shadow represents the mass uncer-
+tainties in the latest atomic mass evaluation [30]. The blue                                                                            1
+                                                                                                                            eo
+diamonds indicate the nuclides not used in the correction pro-                                                           δVpn  (Z, N ) = [B(Z, N ) − B(Z, N − 1)
+cedure of the magnetic field drifts.
+                                                                                                                                        2                                  (19)
+                                                                                                                                        − B(Z − 2, N ) + B(Z − 2, N − 1)],
+
+ B.           Mirror symmetry of residual p-n interactions                                                                   oo
+                                                                                                                          δVpn  (Z, N ) =[B(Z, N ) − B(Z, N − 1)−
+                                                                                                                                                                              (20)
+                                                                                                                                           B(Z − 1, N ) + B(Z − 1, N − 1)],
+   The binding energy of a nucleus B(Z, N ), derived di-
+rectly from atomic masses, embodies the sum of over-                                                                    and termed as the empirical residual proton-neutron in-
+all interactions inside the nucleus. Differences of masses                                                              teractions. Eqs. (17) through (20) are suited for nuclei
+or binding energies isolate specific nucleonic interactions                                                             with (Z, N ) = even-even, odd-even, even-odd, and odd-
+and provide signatures and different features of the nu-                                                                odd, respectively.
+clear structures. For example, the nucleon pairing cor-                                                                    It has been recognized that the p-n interactions are
+relations are clearly exhibited by the zig-zag pattern of                                                               closely related to many nuclear structure phenomena
+                                                                                                                                                     10
+
+such as the onset of collectivity and deformation [52, 53],                                  attributed to a binding energy effect [59].
+changes of underlying shell structure [54], and phase tran-                                     It is noted that the calculations of δVpn require four
+sitions in nuclei [54–56]. From systematic investigations                                    binding energy values, and one of the four nuclei is par-
+of δVpn throughout the mass surface, strong orbital de-                                      ticle-unbound in the cases of mirror-symmetry breaking.
+pendence of δVpn has been revealed for the self-conjugate                                    The negative ∆(δVpn ) values shown in Fig. 13 could be
+nuclei and in the regions of doubly shell closures [57, 58].                                 understood, at least qualitatively, by considering a pro-
+   Inspecting the available δVpn data of the nuclides on                                     ton halo-like structures of these very neutron-deficient
+both sides of the Z = N line, one observed a mirror                                          nuclei.
+symmetry of the residual p-n interactions [19]. Indeed,                                         Taking 13 N as an example, its empirical p-n interaction
+such a mirror symmetry was pointed out many years                                            is calculated by
+ago by Jänecke [59], and recently was used by Zong et
+al. [60] to make high-precision mass predictions for the                                                     1
+                                                                                              δVpn (13 N) =    [B(13 N) − B(11 N) − B(12 C) + B(10 C)].
+very neutron-deficient nuclei.                                                                               2
+                                                                                                                                                    (21)
+                                                                                             Among the four nuclei, only 11 N is proton unbound with
+                      200                                                                    Sp = −1378 keV [61]. The valance proton in 11 N occupies
+                             11
+                                 C                                                           the unbound p1/2 or s1/2 single particle orbit, and the
+                        0                                                                    wave function or density distribution would be spatially
+
+
+
+  ∆(δ V pn ) (keV)
+                                               20
+                                                 Na                                          expanded, showing most probably a halo-like structure
+                                          18
+                     −200                      Ne                                            and leading to a reduction of the Coulomb energy [62].
+                                 14
+                                      O             17
+
+                                          13
+                                                         Ne                                  Since the Coulomb interaction is repulsive, the reduction
+                     −400                      O
+                                                                        |T z | = 1/2         of Coulomb energy due to the halo-like structure will lead
+                             13
+                                  N
+                                                    17
+                                                         F              |T z | = 1           to an increase of total binding energy with respect to the
+                     −600                                               |T z | = 3/2         normal structure. The final consequence of the halo-like
+                                                                        Previous work        structure of 11 N would be the decreasing of δVpn (13 N),
+                     −800
+                            12
+                                 N
+                                                                        This work            see Eq. (21), giving a negative value of ∆(δVpn ) as shown
+                                                                                             in Fig. 13.
+                        0    10                      20       30   40         50        60
+                                                              A
+
+                                                                                                C.   Validity of isospin multiplet mass equation
+FIG. 13. Differences of δVpn of mirror nuclei. The grey
+shadow indicates an error band of 50 keV. The neutron-
+deficient partners are indicated for the mirror pairs with                                     The masses of a set of isobaric analog states (IASs) can
+A ≤ 20.                                                                                      be described by the famous quadratic isospin multiplet
+                                                                                             mass equation (IMME) [63],
+   We present in Fig. 13 the energy differences, defined
+as ∆(δVpn ) = δVpn (Tz< , A) − δVpn (Tz> , A). Here Tz< /Tz>                                  ME(A, T, Tz ) = a(A, T ) + b(A, T )Tz + c(A, T )Tz2 , (22)
+represents the negative/positive value of Tz of the mir-
+ror nuclei. The δVpn values are calculated according to                                      where MEs are mass excesses of IASs of a multiplet with
+Eqs. (17) through (20) using the mass data in Ref. [30]                                      fixed mass number A and total isospin T . T is equal to
+and the new masses in Table I. It is seen that ∆(δVpn ) val-                                 or is larger than the projection of T , Tz = (N − Z)/2,
+ues scatter around zero within an error band of ±50 keV                                      for a specific nucleus. The coefficients a, b, and c depend
+for the A > 20 mirror pairs, indicating that the mir-                                        on A, T , and other quantum numbers such as the spin-
+ror symmetry of δVpn holds well in this mass region.                                         and-parity J π , but are independent of Tz . The quadratic
+It is worthwhile to note that the mass of 55 Cu is re-                                       form of the IMME, i.e., Eq. (22), is commonly consid-
+determined with significantly-improved precision, and its                                    ered to be accurate within uncertainties of a few tens of
+value is 172 keV more bound than the previous one [40].                                      keV. In this context, precision mass measurements can be
+Using this new mass, the calculated δVpn of 56 Cu is                                         used for testing its validity (see Ref. [39] and references
+approximately equal to that of 56 Co. Consequently,                                          therein). Typically one adds to Eq. (22) extra terms
+∆(δVpn ) = δVpn (56 Cu)−δVpn (56 Co) fits well into the gen-                                 such as dTz3 or/and eTz4 , which provide a measure of the
+eral systematics at a high level of accuracy (see Fig. 13).                                  breakdown of the quadratic form of the IMME. Numer-
+In turn this result provides a further confirmation of the                                   ous measurements have been performed investigating the
+reliability of the new mass value of 55 Cu.                                                  validity of the IMME. Reviews and compilations of ex-
+   In the lighter mass region with A ≤ 20, the so-called                                     isting data can be found in Refs. [64, 65] and references
+mirror symmetry of δVpn is apparently broken in a few                                        cited therein.
+mirror pairs (see Fig. 13), i.e., the δVpn values of the                                        The re-determined ME of 55 Cu is 172 keV smaller than
+neutron-deficient nuclei are systematically smaller than                                     the previous value [40]. Using this new mass, four exper-
+those of the corresponding neutron-rich partners. Such a                                     imental masses of the T = 3/2 IASs are complete, and
+mirror-symmetry breaking was pointed out and is simply                                       thus the validity of the quadratic form of the IMME can
+                                                                                                                           11
+
+
+TABLE II. ME values of T = 3/2, A = 55 isobaric quartet. The data with symbol “#” are from AME2020 [30], and the ME
+value of 55 Cu is from this work. The excitation energies of the IASs in 55 Ni and 55 Co are shifted by −5.5 keV and 10.3 keV,
+respectively. See text for details.
+Atom                                    Tz            ME(g.s.) (keV)             Ex (keV)                   ME(IAS) (keV)
+55
+   Fe                                  3/2             −57481.4(3)#              0                          −57481.4(3)
+55
+   Co                                  1/2             −54030.0(4)#              4731.8(40)                 −49298.2(40)
+55
+   Ni                                  −1/2            −45336.0(7)#              4593.5(14)                 −40742.5(16)
+55
+   Cu                                  −3/2             −31807(25)               0                          −31807(25)
+Quadratic fit: χn = 0.26                           a = −45067.2(28) keV          b = −8556.2(38) keV        c = 186.7(36) keV
+Cubic fit: d = −1.2(47) keV                        a = −45067.4(29) keV          b = −8555.4(50) keV        c = 188.1(63) keV
+
+
+
+be tested reaching to the heaviest A = 55 isospin quar-            T = 3/2 isospin quartet.
+tet. Table II collects the relevant data for the A = 55,              Similar procedure has been applied to the T = 3/2,
+T = 3/2 isospin quartet.                                           A = 41, 45, 49, and 53 isospin quartets using the new
+   It is noted that the T = 3/2 IASs in 55 Ni (Tz = −1/2)          mass data in Table I. The obtained d coefficients are
+and in 55 Co (Tz = +1/2) have strong isospin mixing                shown in Fig. 14. Comparing with the previous results
+with the close-lying T = 1/2 states [66, 67], leading to           of Fig. 2 in Ref. [39], one concludes that the trend of a
+energy shifts for the pure IASs. Their isospin mixing              gradual increase of d with A in the f p shell [39] is not
+matrix elements were inferred from experiments to be               confirmed, at least at the present level of accuracy. Given
+9(1) keV and 13(4) keV [66], respectively. Consequently,           the fact that all extracted d coefficients are compatible
+the energy splitting between the two unperturbed T =               with zero, the quadratic form of the IMME is valid for
+3/2 and T = 1/2 levels have been extracted according to            the cases investigated here. Figure 14 also shows the d
+Ref. [66], and the excitation energies of the corresponding        values from theoretical calculations [68]. The predicted
+IASs in NUBASE2020 [48] have been shifted by −5.5 keV              non-zero d coefficients for these T = 3/2 isospin quar-
+and 10.3 keV, respectively. The modified values are listed         tets can not be yet ruled out due to large experimental
+in Table II for further analysis.                                  uncertainties. More precise mass measurements for the
+                                                                   associated IASs are still needed to draw a definite con-
+                                                                   clusion.
+           25        Theory
+
+                     Literature
+
+           20        This work
+
+
+
+
+           15
+                                                                            V.    SUMMARY AND OUTLOOK
+
+
+
+ d (keV)
+           10
+                                                                      An improved isochronous mass spectrometry, the Bρ-
+            5
+                                                                   defined IMS, has been developed at the experimental
+            0
+                                                                   cooler-storage ring CSRe. The measurements of both the
+                                                                   revolution time and the velocity of every stored ion enable
+           -5
+                                                                   us to construct the Bρ(C) function, which is a universal
+       -10                                                         mass calibration curve for all simultaneously stored ions.
+                                                                   The method for constructing the Bρ(C) function is de-
+       -15
+                40            45        50            55           scribed in detail by using the experimental data in the
+                                   A                               mass measurements of 58 Ni projectile fragments. The
+                                                                   high mass resolving power over the whole Bρ-acceptance
+FIG. 14. d coefficients of the cubic form of IMME for the          of the storage ring is realized. The uncertainty band as
+T = 3/2, A = 41, 45, 49, 53, and 55 isospin quartets. The          small as ≈ 5 · q keV is achieved, indicating that a single
+solid line connects the predicted d values from theoretical cal-   short-lived (T1/2 >
+                                                                                     ∼ 100 µs) ion is now sufficient for its
+culations [68].                                                    mass determination with ≈ 5 · q keV precision.
+                                                                      Masses of several Tz = −3/2 f p-shell nuclides were re-
+   The mass data were fitted using Eq. (22) with the nor-          determined with high accuracy. The precision mass value
+malized χn = 0.26. The obtained a, b, and c coefficients           of 55 Cu complete the four masses of the A = 55, T = 3/2
+are given in Table II which are consistent with system-            isospin quartet, and thus the isospin multiplet mass equa-
+atics in Refs. [64, 65]. In addition, the mass data were           tion have been validated up to the heaviest quartet with
+also fitted by the cubic form of IMME by adding the dTz3           A = 55. The new masses are also used to investigate
+term to Eq. (22). The obtained d coefficient is −1.2(47)           the mirror symmetry of the empirical residual p-n inter-
+keV and is compatible with zero. These results indicate            actions, which could be employed, in turn, to test the
+that Eq. (22) can well describe the mass data, i.e., the           reliability of newly-measured masses, or to predict the
+quadratic form of the IMME holds well for the A = 55,              masses of very neutron-deficient nuclei. It is also pointed
+                                                                                                                            12
+
+out that the mirror-symmetry breaking of δVpn in the             Bρ(C) function well defined with a simple expression.
+A ≤ 20 region may be due to the halo-like structure of
+a proton-unbound nucleus involved in the extraction of
+δVpn . Further experimental as well as theoretical studies
+are needed to address this issue.                                               ACKNOWLEDGMENTS
+   The merits of the novel IMS are demonstrated by
+the dramatically increased sensitivity and accuracy of              The authors thank the staff of the accelerator division
+the measurements. Next-generation storage rings [69]             of IMP for providing stable beam. This work is supported
+are under construction, including the Spectrometer Ring          in part by the National Key R&D Program of China
+(SRing) [70] at the high-intensity Heavy-Ion Accelera-           (Grant No. 2018YFA0404401), the Strategic Priority Re-
+tor Facility (HIAF) [71, 72] in China, and the Collector         search Program of Chinese Academy of Sciences (Grant
+Ring (CR) [73, 74] at the Facility for Antiproton and Ion        No. XDB34000000), CAS Project for Young Scientists in
+Research (FAIR) [22, 75–77] in Germany. Mass measure-            Basic Research (Grant No. YSBR-002), and the NSFC
+ments of exotic nuclei are among the research programs           (Grants No 12135017, No. 12121005, No. 11961141004,
+of these storage rings [31]. Owing to the high resolving         No. 11905259, No. 11905261, No. 11975280). Y.M.X.
+power, high accuracy, ultimate sensitivity, short measure-       and C.Y.F. acknowledge the support from CAS “Light of
+ment time, broadband, and background-free characteris-           West China” Program. Y.A.L. and R.S.S. are supported
+tics, the Bρ-defined IMS is the technique of choice for          by the European Research Council (ERC) under the EU
+the future storage-ring based mass spectrometers. A fur-         Horizon 2020 research and innovation programme (ERC-
+ther improvement of the Bρ-defined IMS is to work on             CG 682841 “ASTRUm”). T.Y. and S.S. were supported
+the ion-optical setting of the ring to achieve a constant γt     in part by JSPS and NSFC under the “Japan-China Sci-
+over the full momentum acceptance, which will make the           entific Cooperation Program”.
+
+
+
+
+ [1] D. Lunney, J. M. Pearson, and C. Thibault, Rev. Mod.             Letters B 586, 27 (2004).
+     Phys. 75, 1021 (2003).                                      [11] Y. H. Zhang, Y. A. Litvinov, T. Uesaka, and H. S. Xu,
+ [2] K. Blaum, Physics Reports 425, 1 (2006).                         Physica Scripta 91, 073002 (2016).
+ [3] T. Eronen, A. Kankainen, and J. Äystö, Progress in Par-   [12] H. F. Li, S. Naimi, T. M. Sprouse, M. R. Mumpower,
+     ticle and Nuclear Physics 91, 259 (2016).                        Y. Abe, Y. Yamaguchi, D. Nagae, F. Suzaki, M. Waka-
+ [4] J. Dilling, K. Blaum, M. Brodeur, and S. Eliseev, Annual         sugi, H. Arakawa, W. B. Dou, D. Hamakawa, S. Hosoi,
+     Review of Nuclear and Particle Science 68, 45 (2018),            Y. Inada, D. Kajiki, T. Kobayashi, M. Sakaue,
+     https://doi.org/10.1146/annurev-nucl-102711-094939.              Y. Yokoda, T. Yamaguchi, R. Kagesawa, D. Kamioka,
+ [5] W. Huang, M. Wang, F. Kondev, G. Audi, and S. Naimi,             T. Moriguchi, M. Mukai, A. Ozawa, S. Ota, N. Kita-
+     Chinese Physics C 45, 030002 (2021).                             mura, S. Masuoka, S. Michimasa, H. Baba, N. Fukuda,
+ [6] J. Erler, N. Birge, M. Kortelainen, W. Nazarewicz,               Y. Shimizu, H. Suzuki, H. Takeda, D. S. Ahn, M. Wang,
+     E. Olsen, A. M. Perhac, and M. Stoitsov, Nature 486,             C. Y. Fu, Q. Wang, S. Suzuki, Z. Ge, Y. A. Litvinov,
+     509 (2012).                                                      G. Lorusso, P. M. Walker, Z. Podolyak, and T. Uesaka,
+ [7] T. Yamaguchi, H. Koura, Y. Litvinov, and M. Wang,                Phys. Rev. Lett. 128, 152701 (2022).
+     Progress in Particle and Nuclear Physics 120, 103882        [13] H. Geissel and Y. A. Litvinov, Journal of Physics G: Nu-
+     (2021).                                                          clear and Particle Physics 31, S1779 (2005).
+ [8] J. J. Cowan, C. Sneden, J. E. Lawler, A. Aprahamian,        [14] H. Geissel, R. Knöbel, Y. A. Litvinov, B. Sun, K. Beck-
+     M. Wiescher, K. Langanke, G. Martı́nez-Pinedo, and F.-           ert, P. Beller, F. Bosch, D. Boutin, C. Brandau, L. Chen,
+     K. Thielemann, Rev. Mod. Phys. 93, 015002 (2021).                B. Fabian, M. Hausmann, C. Kozhuharov, J. Kurcewicz,
+ [9] M. Hausmann, F. Attallah, K. Beckert, F. Bosch,                  S. A. Litvinov, M. Mazzocco, F. Montes, G. Münzenberg,
+     A. Dolinskiy, H. Eickhoff, M. Falch, B. Franczak,                A. Musumarra, C. Nociforo, F. Nolden, W. R. Plaß,
+     B. Franzke, H. Geissel, T. Kerscher, O. Klepper, H.-             C. Scheidenberger, M. Steck, H. Weick, and M. Winkler,
+     J. Kluge, C. Kozhuharov, K. Löbner, G. Münzenberg,             Hyperfine Interactions 173, 49 (2006).
+     F. Nolden, Y. Novikov, T. Radon, H. Schatz, C. Schei-       [15] B. Sun, R. Knöbel, Y. Litvinov, H. Geissel, J. Meng,
+     denberger, J. Stadlmann, M. Steck, T. Winkler, and               K. Beckert, F. Bosch, D. Boutin, C. Brandau, L. Chen,
+     H. Wollnik, Nuclear Instruments and Methods in Physics           I. Cullen, C. Dimopoulou, B. Fabian, M. Hausmann,
+     Research Section A: Accelerators, Spectrometers, Detec-          C. Kozhuharov, S. Litvinov, M. Mazzocco, F. Montes,
+     tors and Associated Equipment 446, 569 (2000).                   G. Münzenberg, A. Musumarra, S. Nakajima, C. No-
+[10] J. Stadlmann, M. Hausmann, F. Attallah, K. Beckert,              ciforo, F. Nolden, T. Ohtsubo, A. Ozawa, Z. Patyk,
+     P. Beller, F. Bosch, H. Eickhoff, M. Falch, B. Franczak,         W. Plaß, C. Scheidenberger, M. Steck, T. Suzuki,
+     B. Franzke, H. Geissel, T. Kerscher, O. Klepper, H.-             P. Walker, H. Weick, N. Winckler, M. Winkler, and
+     J. Kluge, C. Kozhuharov, Y. Litvinov, K. Löbner,                T. Yamaguchi, Nuclear Physics A 812, 1 (2008).
+     M. Matoš, G. Münzenberg, N. Nankov, F. Nolden,            [16] H. Geissel, P. Armbruster, K. Behr, A. Brünle,
+     Y. Novikov, T. Ohtsubo, T. Radon, H. Schatz, C. Schei-           K. Burkard, M. Chen, H. Folger, B. Franczak,
+     denberger, M. Steck, H. Weick, and H. Wollnik, Physics           H. Keller, O. Klepper, B. Langenbeck, F. Nickel,
+                                                                                                                             13
+
+     E. Pfeng, M. Pfützner, E. Roeckl, K. Rykaczewski,                R. S. Mao, G. Q. Xiao, J. C. Yang, Y. J. Yuan, Q. Zeng,
+     I. Schall, D. Schardt, C. Scheidenberger, K.-H. Schmidt,          and X. H. Zhou, Physica Scripta T166, 014010 (2015).
+     A. Schröter, T. Schwab, K. Sümmerer, M. Weber,             [24] J. W. Xia, W. L. Zhan, B. W. Wei, Y. J. Yuan, M. T.
+     G. Münzenberg, T. Brohm, H.-G. Clerc, M. Fauer-                  Song, W. Z. Zhang, X. D. Yang, P. Yuan, D. Q. Gao,
+     bach, J.-J. Gaimard, A. Grewe, E. Hanelt, B. Knödler,            H. W. Zhao, X. T. Yang, G. Q. Xiao, K. T. Man, J. R.
+     M. Steiner, B. Voss, J. Weckenmann, C. Ziegler,                   Dang, X. H. Cai, Y. F. Wang, J. Y. Tang, W. M. Qiao,
+     A. Magel, H. Wollnik, J. Dufour, Y. Fujita, D. Vieira, and        Y. N. Rao, Y. He, L. Z. Mao, and Z. Z. Zhou, Nuclear
+     B. Sherrill, Nuclear Instruments and Methods in Physics           Instruments and Methods in Physics Research Section A:
+     Research Section B: Beam Interactions with Materials              Accelerators, Spectrometers, Detectors and Associated
+     and Atoms 70, 286 (1992).                                         Equipment 488, 11 (2002).
+[17] J. H. Liu, X. Xu, P. Zhang, P. Shuai, X. L. Yan, Y. H.       [25] W. Zhan, H. Xu, G. Xiao, J. Xia, H. Zhao, and
+     Zhang, M. Wang, Y. A. Litvinov, H. S. Xu, K. Blaum,               Y. Yuan, Nuclear Physics A 834, 694c (2010), the 10th
+     T. Bao, H. Chen, X. C. Chen, R. J. Chen, C. Y. Fu,                International Conference on Nucleus-Nucleus Collisions
+     D. W. Liu, W. W. Ge, R. S. Mao, X. W. Ma, M. Z. Sun,              (NN2009).
+     X. L. Tu, Y. M. Xing, J. C. Yang, Y. J. Yuan, Q. Zeng,       [26] O. Tarasov and D. Bazin, Nuclear Instruments and Meth-
+     X. Zhou, X. H. Zhou, W. L. Zhan, S. Litvinov, T. Uesaka,          ods in Physics Research Section B: Beam Interactions
+     Y. Yamaguchi, T. Yamaguchi, A. Ozawa, and B. H. Sun,              with Materials and Atoms 266, 4657 (2008), proceedings
+     Nuclear Instruments and Methods in Physics Research               of the XVth International Conference on Electromagnetic
+     Section B: Beam Interactions with Materials and Atoms             Isotope Separators and Techniques Related to their Ap-
+     463, 138 (2020).                                                  plications.
+[18] X. Xu, P. Zhang, P. Shuai, R. J. Chen, X. L. Yan, Y. H.      [27] W. Zhang, X. L. Tu, M. Wang, Y. H. Zhang, H. S. Xu,
+     Zhang, M. Wang, Y. A. Litvinov, H. S. Xu, T. Bao, X. C.           Y. A. Litvinov, K. Blaum, R. J. Chen, X. C. Chen, C. Y.
+     Chen, H. Chen, C. Y. Fu, S. Kubono, Y. H. Lam, D. W.              Fu, Z. Ge, B. S. Gao, Z. G. Hu, W. J. Huang, S. A.
+     Liu, R. S. Mao, X. W. Ma, M. Z. Sun, X. L. Tu, Y. M.              Litvinov, D. W. Liu, X. W. Ma, R. S. Mao, B. Mei,
+     Xing, J. C. Yang, Y. J. Yuan, Q. Zeng, X. Zhou, X. H.             P. Shuai, B. H. Sun, J. W. Xia, G. Q. Xiao, Y. M. Xing,
+     Zhou, W. L. Zhan, S. Litvinov, K. Blaum, G. Audi,                 X. Xu, T. Yamaguchi, X. L. Yan, J. C. Yang, Y. J. Yuan,
+     T. Uesaka, Y. Yamaguchi, T. Yamaguchi, A. Ozawa,                  Q. Zeng, X. Y. Zhang, H. W. Zhao, T. C. Zhao, and X. H.
+     B. H. Sun, Y. Sun, A. C. Dai, and F. R. Xu, Phys. Rev.            Zhou, Nuclear Instruments and Methods in Physics Re-
+     Lett. 117, 182503 (2016).                                         search Section A: Accelerators, Spectrometers, Detectors
+[19] Y. H. Zhang, P. Zhang, X. H. Zhou, M. Wang, Y. A.                 and Associated Equipment 756, 1 (2014).
+     Litvinov, H. S. Xu, X. Xu, P. Shuai, Y. H. Lam, R. J.        [28] W. Zhang, X. L. Tu, M. Wang, Y. H. Zhang, H. S. Xu,
+     Chen, X. L. Yan, T. Bao, X. C. Chen, H. Chen, C. Y. Fu,           Y. A. Litvinov, K. Blaum, X. C. Chen, Z. G. Hu, W. J.
+     J. J. He, S. Kubono, D. W. Liu, R. S. Mao, X. W. Ma,              Huang, X. W. Ma, R. S. Mao, B. Mei, P. Shuai, B. H.
+     M. Z. Sun, X. L. Tu, Y. M. Xing, Q. Zeng, X. Zhou, W. L.          Sun, T. Yamaguchi, J. W. Xia, G. Q. Xiao, X. Xu, X. L.
+     Zhan, S. Litvinov, K. Blaum, G. Audi, T. Uesaka, Y. Ya-           Yan, J. C. Yang, Y. J. Yuan, X. H. Zhou, H. W. Zhao,
+     maguchi, T. Yamaguchi, A. Ozawa, B. H. Sun, Y. Sun,               and T. C. Zhao, Nuclear Instruments and Methods in
+     and F. R. Xu, Phys. Rev. C 98, 014319 (2018).                     Physics Research Section A: Accelerators, Spectrometers,
+[20] Y. Xing, K. Li, Y. Zhang, X. Zhou, M. Wang, Y. Litvi-             Detectors and Associated Equipment 755, 38 (2014).
+     nov, K. Blaum, S. Wanajo, S. Kubono, G. Martinez-            [29] Y. M. Xing, Y. H. Zhang, M. Wang, Y. A. Litvinov,
+     Pinedo, A. Sieverding, R. Chen, P. Shuai, C. Fu, X. Yan,          R. J. Chen, X. C. Chen, C. Y. Fu, H. F. Li, P. Shuai,
+     W. Huang, X. Xu, X. Tang, H. Xu, T. Bao, X. Chen,                 M. Si, M. Z. Sun, X. L. Tu, Q. Wang, H. S. Xu, X. Xu,
+     B. Gao, J. He, Y. Lam, H. Li, J. Liu, X. Ma, R. Mao,              X. L. Yan, J. C. Yang, Y. J. Yuan, Q. Zeng, P. Zhang,
+     M. Si, M. Sun, X. Tu, Q. Wang, J. Yang, Y. Yuan,                  M. Zhang, X. Zhou, and X. H. Zhou, Nuclear Instruments
+     Q. Zeng, P. Zhang, X. Zhou, W. Zhan, S. Litvinov,                 and Methods in Physics Research Section A: Acceler-
+     G. Audi, T. Uesaka, Y. Yamaguchi, T. Yamaguchi,                   ators, Spectrometers, Detectors and Associated Equip-
+     A. Ozawa, C. Fröhlich, T. Rauscher, F.-K. Thielemann,            ment 941, 162331 (2019).
+     B. Sun, Y. Sun, A. Dai, and F. Xu, Physics Letters B         [30] M. Wang, W. Huang, F. Kondev, G. Audi, and S. Naimi,
+     781, 358 (2018).                                                  Chinese Physics C 45, 030003 (2021).
+[21] X. Xu, J. H. Liu, C. X. Yuan, Y. M. Xing, M. Wang,           [31] T. Yamaguchi, H. Koura, Y. Litvinov, and M. Wang,
+     Y. H. Zhang, X. H. Zhou, Y. A. Litvinov, K. Blaum,                Progress in Particle and Nuclear Physics 120, 103882
+     R. J. Chen, X. C. Chen, C. Y. Fu, B. S. Gao, J. J. He,            (2021).
+     S. Kubono, Y. H. Lam, H. F. Li, M. L. Liu, X. W. Ma,         [32] R. J. Chen, X. L. Yan, W. W. Ge, Y. J. Yuan, M. Wang,
+     P. Shuai, M. Si, M. Z. Sun, X. L. Tu, Q. Wang, H. S. Xu,          M. Z. Sun, Y. M. Xing, P. Zhang, C. Y. Fu, P. Shuai,
+     X. L. Yan, J. C. Yang, Y. J. Yuan, Q. Zeng, P. Zhang,             X. Xu, Y. H. Zhang, T. Bao, X. C. Chen, X. J. Hu, W. J.
+     X. Zhou, W. L. Zhan, S. Litvinov, G. Audi, S. Naimi,              Huang, H. F. Li, J. H. Liu, Y. A. Livinov, S. A. Livinov,
+     T. Uesaka, Y. Yamaguchi, T. Yamaguchi, A. Ozawa,                  L. J. Mao, B. Wu, H. S. Xu, J. C. Yang, D. Y. Yin,
+     B. H. Sun, K. Kaneko, Y. Sun, and F. R. Xu, Phys.                 Q. Zeng, X. H. Zhang, W. H. Zheng, X. H. Zhou, and
+     Rev. C 100, 051303 (2019).                                        X. Zhou, Nuclear Instruments and Methods in Physics
+[22] P. Walker, Y. A. Litvinov, and H. Geissel, International          Research Section A: Accelerators, Spectrometers, Detec-
+     Journal of Mass Spectrometry 349-350, 247 (2013).                 tors and Associated Equipment 898, 111 (2018).
+[23] Y. M. Xing, M. Wang, Y. H. Zhang, P. Shuai, X. Xu, R. J.     [33] W. W. Ge, Y. J. Yuan, J. C. Yang, R. J. Chen, X. L.
+     Chen, X. L. Yan, X. L. Tu, W. Zhang, C. Y. Fu, H. S.              Yan, H. Du, Z. S. Li, J. Yang, D. Y. Yin, L. J. Mao,
+     Xu, Y. A. Litvinov, K. Blaum, X. C. Chen, Z. Ge, B. S.            X. N. Li, W. H. Zheng, G. D. Shen, B. Wu, S. Ruan,
+     Gao, W. J. Huang, S. A. Litvinov, D. W. Liu, X. W. Ma,            G. Wang, H. Zhao, M. Wang, M. Z. Sun, Y. M. Xing,
+                                                                                                                            14
+
+     P. Zhang, C. Y. Fu, P. Shuai, X. Xu, Y. H. Zhang, T. Bao,        H. W. Zhao, T. C. Zhao, W. Zhang, and W. L. Zhan,
+     X. C. Chen, W. J. Huang, H. F. Li, J. H. Liu, Y. A.              The Astrophysical Journal 766, L8 (2013).
+     Litvinov, S. Litvinov, Q. Zeng, and X. Zhou, Nuclear        [41] P. Shuai, H. S. Xu, X. L. Tu, Y. H. Zhang, B. H. Sun,
+     Instruments and Methods in Physics Research Section A:           M. Wang, Y. A. Litvinov, K. Blaum, X. H. Zhou, J. J.
+     Accelerators, Spectrometers, Detectors and Associated            He, Y. Sun, K. Kaneko, Y. J. Yuan, J. W. Xia, J. C.
+     Equipment 908, 388 (2018).                                       Yang, G. Audi, X. L. Yan, X. C. Chen, G. B. Jia, Z. G.
+[34] M. Zhang, Y. Zhang, M. Wang, X. Zhou, Y. Yuan,                   Hu, X. W. Ma, R. S. Mao, B. Mei, Z. Y. Sun, S. T. Wang,
+     X. Yan, Y. Xing, C. Fu, R. Chen, X. Xu, P. Shuai,                G. Q. Xiao, X. Xu, T. Yamaguchi, Y. Yamaguchi, Y. D.
+     Q. Zeng, M. Sun, H. Li, M. Si, Q. Wang, T. Bao, H. Deng,         Zang, H. W. Zhao, T. C. Zhao, W. Zhang, and W. L.
+     M. Liu, T. Liao, J. Shi, Y. Song, H. Jiao, X. Zhou,              Zhan, Physics Letters B 735, 327 (2014).
+     H. Xu, J. Yang, W. Ge, Y. Litvinov, S. Litvinov, T. Yam-    [42] D. Puentes, G. Bollen, M. Brodeur, M. Eibach, K. Gu-
+     aguchi, and S. Suzuki, Nuclear Instruments and Methods           lyuz, A. Hamaker, C. Izzo, S. M. Lenzi, M. Mac-
+     in Physics Research Section A: Accelerators, Spectrome-          Cormick, M. Redshaw, R. Ringle, R. Sandler, S. Schwarz,
+     ters, Detectors and Associated Equipment 1027, 166329            P. Schury, N. A. Smirnova, J. Surbrook, A. A. Valverde,
+     (2022).                                                          A. C. C. Villari, and I. T. Yandow, Phys. Rev. C 101,
+[35] X. Zhou, M. Zhang, M. Wang, Y. H. Zhang, Y. J.                   064309 (2020).
+     Yuan, X. L. Yan, X. H. Zhou, H. S. Xu, X. C. Chen,          [43] D. A. Nesterenko, A. Kankainen, L. Canete, M. Block,
+     Y. M. Xing, R. J. Chen, X. Xu, P. Shuai, C. Y. Fu,               D. Cox, T. Eronen, C. Fahlander, U. Forsberg, J. Gerl,
+     Q. Zeng, M. Z. Sun, H. F. Li, Q. Wang, T. Bao, M. Si,            P. Golubev, J. Hakala, A. Jokinen, V. S. Kolhinen, J. Ko-
+     H. Y. Deng, M. Z. Liu, T. Liao, J. Y. Shi, Y. N. Song,           ponen, N. Lalović, C. Lorenz, I. D. Moore, P. Papadakis,
+     J. C. Yang, W. W. Ge, Y. A. Litvinov, S. A. Litvinov,            J. Reinikainen, S. Rinta-Antila, D. Rudolph, L. G.
+     R. S. Sidhu, T. Yamaguchi, S. Omika, K. Wakayama,                Sarmiento, A. Voss, and J. Äystö, Journal of Physics G:
+     S. Suzuki, and T. Moriguchi, Phys. Rev. Accel. Beams             Nuclear and Particle Physics 44, 065103 (2017).
+     24, 042802 (2021).                                          [44] A. A. Valverde, M. Brodeur, G. Bollen, M. Eibach,
+[36] X.-L. Yan, R.-J. Chen, M. Wang, Y.-J. Yuan, J.-D. Yuan,          K. Gulyuz, A. Hamaker, C. Izzo, W.-J. Ong, D. Puentes,
+     S.-M. Wang, G.-Z. Cai, M. Zhang, Z.-W. Lu, C.-Y. Fu,             M. Redshaw, R. Ringle, R. Sandler, S. Schwarz, C. S.
+     X. Zhou, D.-M. Zhao, Y. A. Litvinov, and Y.-H. Zhang,            Sumithrarachchi, J. Surbrook, A. C. C. Villari, and I. T.
+     Nuclear Instruments and Methods in Physics Research              Yandow, Phys. Rev. Lett. 120, 032701 (2018).
+     Section A: Accelerators, Spectrometers, Detectors and       [45] W.-J. Ong, A. A. Valverde, M. Brodeur, G. Bollen,
+     Associated Equipment 931, 52 (2019).                             M. Eibach, K. Gulyuz, A. Hamaker, C. Izzo, D. Puentes,
+[37] X. L. Tu, M. Wang, Y. A. Litvinov, Y. H. Zhang, H. S.            M. Redshaw, R. Ringle, R. Sandler, S. Schwarz, C. S.
+     Xu, Z. Y. Sun, G. Audi, K. Blaum, C. M. Du, W. X.                Sumithrarachchi, J. Surbrook, A. C. C. Villari, and I. T.
+     Huang, Z. G. Hu, P. Geng, S. L. Jin, L. X. Liu, Y. Liu,          Yandow, Phys. Rev. C 98, 065803 (2018).
+     B. Mei, R. S. Mao, X. W. Ma, H. Suzuki, P. Shuai,           [46] W. J. Huang, G. Audi, M. Wang, F. G. Kondev, S. Naimi,
+     Y. Sun, S. W. Tang, J. S. Wang, S. T. Wang, G. Q. Xiao,          and X. Xu, Chinese Physics C 41, 030002 (2017).
+     X. Xu, J. W. Xia, J. C. Yang, R. P. Ye, T. Yamaguchi,       [47] M. Wang, M. Zhang, X. Zhou, Y. H. Zhang, Y. A. Litvi-
+     X. L. Yan, Y. J. Yuan, Y. Yamaguchi, Y. Zang, H. W.              nov, H. S. Xu, and et al., Submitted to Physical Review
+     Zhao, T. C. Zhao, X. Y. Zhang, X. H. Zhou, and W. L.             (2022).
+     Zhan, Nuclear Instruments and Methods in Physics Re-        [48] F. G. Kondev, M. Wang, W. J. Huang, S. Naimi, and
+     search Section A: Accelerators, Spectrometers, Detectors         G. Audi, Chinese Physics C 45, 030001 (2021).
+     and Associated Equipment 654, 213 (2011).                   [49] A. Aldridge, H. Plendl, and J. Aldridge, Nuclear Physics
+[38] X. L. Tu, H. S. Xu, M. Wang, Y. H. Zhang, Y. A. Litvi-           A 98, 323 (1967).
+     nov, Y. Sun, H. Schatz, X. H. Zhou, Y. J. Yuan, J. W.       [50] D. Mueller, E. Kashy, and W. Benenson, Phys. Rev. C
+     Xia, G. Audi, K. Blaum, C. M. Du, P. Geng, Z. G. Hu,             15, 1282 (1977).
+     W. X. Huang, S. L. Jin, L. X. Liu, Y. Liu, X. Ma, R. S.     [51] P. Van Isacker, D. D. Warner, and D. S. Brenner, Phys.
+     Mao, B. Mei, P. Shuai, Z. Y. Sun, H. Suzuki, S. W. Tang,         Rev. Lett. 74, 4607 (1995).
+     J. S. Wang, S. T. Wang, G. Q. Xiao, X. Xu, T. Yam-          [52] I. Talmi, Rev. Mod. Phys. 34, 704 (1962).
+     aguchi, Y. Yamaguchi, X. L. Yan, J. C. Yang, R. P. Ye,      [53] R. B. Cakirli, R. F. Casten, R. Winkler, K. Blaum, and
+     Y. D. Zang, H. W. Zhao, T. C. Zhao, X. Y. Zhang, and             M. Kowalska, Phys. Rev. Lett. 102, 082501 (2009).
+     W. L. Zhan, Phys. Rev. Lett. 106, 112501 (2011).            [54] K. Heyde, P. Van Isacker, R. Casten, and J. Wood,
+[39] Y. H. Zhang, H. S. Xu, Y. A. Litvinov, X. L. Tu, X. L.           Physics Letters B 155, 303 (1985).
+     Yan, S. Typel, K. Blaum, M. Wang, X. H. Zhou, Y. Sun,       [55] P. Federman and S. Pittel, Physics Letters B 69, 385
+     B. A. Brown, Y. J. Yuan, J. W. Xia, J. C. Yang, G. Audi,         (1977).
+     X. C. Chen, G. B. Jia, Z. G. Hu, X. W. Ma, R. S. Mao,       [56] P. Federman and S. Pittel, Physics Letters B 77, 29
+     B. Mei, P. Shuai, Z. Y. Sun, S. T. Wang, G. Q. Xiao,             (1978).
+     X. Xu, T. Yamaguchi, Y. Yamaguchi, Y. D. Zang, H. W.        [57] R. B. Cakirli, D. S. Brenner, R. F. Casten, and E. A.
+     Zhao, T. C. Zhao, W. Zhang, and W. L. Zhan, Phys.                Millman, Phys. Rev. Lett. 94, 092501 (2005).
+     Rev. Lett. 109, 102501 (2012).                              [58] D. S. Brenner, R. B. Cakirli, and R. F. Casten, Phys.
+[40] X. L. Yan, H. S. Xu, Y. A. Litvinov, Y. H. Zhang,                Rev. C 73, 034315 (2006).
+     H. Schatz, X. L. Tu, K. Blaum, X. H. Zhou, B. H. Sun,       [59] J. Jänecke, Phys. Rev. C 6, 467 (1972).
+     J. J. He, Y. Sun, M. Wang, Y. J. Yuan, J. W. Xia, J. C.     [60] Y. Y. Zong, C. Ma, Y. M. Zhao, and A. Arima, Phys.
+     Yang, G. Audi, G. B. Jia, Z. G. Hu, X. W. Ma, R. S.              Rev. C 102, 024302 (2020).
+     Mao, B. Mei, P. Shuai, Z. Y. Sun, S. T. Wang, G. Q.         [61] T. B. Webb, R. J. Charity, J. M. Elson, D. E. M. Hoff,
+     Xiao, X. XU, T. Yamaguchi, Y. Yamaguchi, Y. D. Zang,             C. D. Pruitt, L. G. Sobotka, K. W. Brown, J. Barney,
+                                                                                                                                                  15
+
+     G. Cerizza, J. Estee, G. Jhang, W. G. Lynch, J. Manfredi,                                     Appendix A
+     P. Morfouace, C. Santamaria, S. Sweany, M. B. Tsang,
+     T. Tsang, S. M. Wang, Y. Zhang, K. Zhu, S. A. Kuvin,
+                                                                      In the present Bρ-defined IMS, Eq. (3) is used for the
+     D. McNeel, J. Smith, A. H. Wuosmaa, and Z. Chajecki,
+     Phys. Rev. C 100, 024306 (2019).
+                                                                   mass determination which needs precise and accurate Bρ
+[62] N. Michel, J. G. Li, F. R. Xu, and W. Zuo, Phys. Rev.         and v values of the ions of interest. Since Bρ values are
+     C 100, 064303 (2019).                                         obtained from the Bρ(C) functions, and the establish-
+[63] W. Benenson and E. Kashy, Rev. Mod. Phys. 51, 527             ment of Bρ(C) needs also the v values of known-mass
+     (1979).                                                       nuclides, it is of most importance to accurately deter-
+[64] M. MacCormick and G. Audi, Nuclear Physics A 925,             mine the velocities according to Eq. (7). The ∆tiexp values
+     61 (2014).                                                    were determined using the method described in details in
+[65] Y. H. Lam, B. Blank, N. A. Smirnova, J. B. Bueb, and          Ref. [35].
+     M. S. Antony, Atomic Data and Nuclear Data Tables 99,            Using the initial L and ∆td values reported in
+     680 (2013).
+[66] V. Tripathi, S. L. Tabor, A. Volya, S. N. Liddick, P. C.       [36]
+                                                                   Ref.      for velocity determinations, and the data points
+     Bender, N. Larson, C. Prokop, S. Suchyta, P.-L. Tai, and
+                                                                     (Bρ)iexp , Cexp
+                                                                                 i
+                                                                                       of 23 Mg for constructing the Bρ(C)
+     J. M. VonMoss, Phys. Rev. Lett. 111, 262501 (2013).           function (see Section III B), the m/q values of all ions
+[67] J. P. Schapira, J. M. Maison, M. N. Rao, S. Fortier,          species have been obtained. The extracted mass excesses,
+     S. Galès, and H. Laurent, Phys. Rev. C 17, 1588 (1978).      MEexp , were compared to available data from the Atomic
+[68] J. M. Dong, J. Z. Gu, Y. H. Zhang, W. Zuo, L. J. Wang,        Mass Evaluation 2020 (AME2020) [30], see Fig. 15. It is
+     Y. A. Litvinov, and Y. Sun, Phys. Rev. C 99, 014319           clearly seen that the re-determined masses deviate sys-
+     (2019).                                                       tematically from the literature ones. This is due to the
+[69] M. Steck and Y. A. Litvinov, Progress in Particle and         biased L and ∆td values used in the velocity determina-
+     Nuclear Physics 115, 103811 (2020).                           tion via Eq. (7) that can lead to different Bρ(C) curves
+[70] B. Wu, J. C. Yang, J. W. Xia, X. L. Yan, X. J. Hu, L. J.      for different ion species and the systematic deviations will
+     Mao, L. N. Sheng, J. X. Wu, D. Y. Yin, W. P. Chai,
+                                                                   emerge in the mass determination.
+     G. D. Shen, W. W. Ge, G. Wang, H. Zhao, S. Ruan,
+     X. W. Ma, M. Wang, S. Litvinov, W. Q. Wen, X. C.
+     Chen, R. J. Chen, M. T. Tang, W. Wu, C. Luo, T. C.
+     Zhao, C. F. Shi, X. Fu, J. Liu, and L. Liang, Nuclear                       200
+                                                                                                                                      Tz = -1/2
+     Instruments and Methods in Physics Research Section A:                                                                           Tz = -1
+                                                                      (keV)
+     Accelerators, Spectrometers, Detectors and Associated                       100
+     Equipment 881, 27 (2018).
+                                                                         AME20
+[71] J. C. Yang, J. W. Xia, G. Q. Xiao, H. S. Xu, H. W.
+                                                                                   0
+     Zhao, X. H. Zhou, X. W. Ma, Y. He, L. Z. Ma, D. Q.
+                                                                     - ME
+     Gao, J. Meng, Z. Xu, R. S. Mao, W. Zhang, Y. Y. Wang,                                                            23
+                                                                                                                           Mg
+     L. T. Sun, Y. J. Yuan, P. Yuan, W. L. Zhan, J. Shi, W. P.                   -100
+
+     Chai, D. Y. Yin, P. Li, J. Li, L. J. Mao, J. Q. Zhang,              exp
+
+
+     and L. N. Sheng, Nuclear Instruments and Methods in              ME         -200
+     Physics Research Section B: Beam Interactions with Ma-
+     terials and Atoms 317, 263 (2013), xVIth International
+                                                                                 -300
+     Conference on ElectroMagnetic Isotope Separators and
+     Techniques Related to their Applications, December 2–7,                             615     620   625       630            635      640
+
+     2012 at Matsue, Japan.                                                                                  T (ns)
+
+[72] J. Liu, J. C. Yang, J. W. Xia, D. Y. Yin, G. D. Shen,
+     P. Li, B. Wu, S. Ruan, H. Zhao, G. Wang, Z. Q. Dong,
+     K. D. Wang, and L. P. Yao, Phys. Rev. Accel. Beams 21,        FIG. 15. Comparison of the re-determined mass excess values
+     064403 (2018).                                                MEexp to the available values from the Atomic Mass Evalu-
+[73] A. Dolinskii, H. Geissel, S. Litvinov, F. Nolden, M. Steck,   ation 2020 (AME2020) [30]. 23 Mg12+ ions were used as a
+     and H. Weick, Nuclear Instruments and Methods in              reference to establish the Bρ = Bρ(C) function. The diver-
+     Physics Research Section B: Beam Interactions with Ma-        gence of the two Tz series is due to different electric charges
+     terials and Atoms 266, 4579 (2008).                           of the ions.
+[74] A. Dolinskii, S. Litvinov, M. Steck, and H. Weick, Nu-
+     clear Instruments and Methods in Physics Research Sec-          To obtain the accurate L and ∆td values for velocity
+     tion A: Accelerators, Spectrometers, Detectors and As-        determinations, the χ2 defined as
+     sociated Equipment 574, 207 (2007).
+                                                                                                        i        i
+[75] Y. A. Litvinov and F. Bosch, Reports on Progress in                                       1 X (M Eexp  − M EAME )2
+     Physics 74, 016301 (2010).                                                         χ2 =             2     2                               (A1)
+                                                                                               Nc i    σexp + σAME
+[76] F. Bosch, Y. A. Litvinov, and T. Stöhlker, Progress in
+     Particle and Nuclear Physics 73, 84 (2013).
+[77] M. Durante, P. Indelicato, B. Jonson, V. Koch, K. Lan-        was minimized by varying L and ∆td for Nc reference
+     ganke, U.-G. Meißner, E. Nappi, T. Nilsson, T. Stöhlker,     nuclides. Ion species with tabulated mass uncertainties
+     E. Widmann, and M. Wiescher, Physica Scripta 94,              smaller than 5 keV [30] and with more than 100 counts
+     033001 (2019).                                                recorded in the experiment were considered. Here the
+                                                                                                                                 16
+
+
+
+                      15000
+                                                                               1.6
+
+                      10000                                                    1.4
+                    χ2                                                    χ2
+                         5000                                                  1.2
+
+                                                                               1.0
+                            0
+                         18.040                                                −120
+                                                                   −120                                           18.050
+                                18.045
+                                  L(                      −140                    ∆−t140                 18.045
+                                                                                     d (p−160
+                                       m) 18.050   −160          ps)                    s)      18.040            )
+                                                          ∆t d (                                          L (m
+
+
+  FIG. 16. The χ2 obtained by varying L and ∆td values, (a) in the full parameter space and (b) around the minimum χ2 .
+
+
+     i            i
+M Eexp   and M EAME     indicate mass excesses of the nu-                  in Fig. 16. It can be seen that these two parameters
+clides re-determined in this work and from the litera-                     are highly correlated. The optimal values are ∆td =
+ture [30], respectively. The σexp and σAME are the cor-                    −146.83 ps and L = 18.046 m. These two parameters
+responding mass uncertainties.                                             are assumed to be constant for all ion species in a given
+   The χ2 obtained for various L and ∆td values is shown                   experiment.
+

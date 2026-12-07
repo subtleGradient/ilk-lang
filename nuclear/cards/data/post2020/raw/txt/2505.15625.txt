@@ -1,0 +1,519 @@
+                                               Probing the quantum phase transition around N ≈ 60 via mass measurements of
+                                                                           technetium isotopes
+                                                   J. Ruotsalainen,1, ∗ A. Jaries,1, † M. Stryjczyk,1, 2, ‡ A. Kankainen,1, § B. Andel,3 M. Araszkiewicz,4, 5
+                                                       O. Beliuskina,1 A.M. Bruce,6 S. Cannarozzo,7 S. Chinthakayala,1, 8 S. Doshi,6 T. Eronen,1 A.
+                                                      Fijałkowska,4 L.M. Fraile,9 P. Garczyński,4 Z. Ge,1 D. Grigorova,10 G. Jaworski,11 A. Korgul,4
+                                                      T. Krakowski,5 J. Kurpeta,4 S. Lalkovski,10 M. Llanos-Expósito,9 I.D. Moore,1 L.M. Motilla,1, 8
+                                                         M. Mougeot,1 H. Penttilä,1 A. Raggio,1 W. Rattanasakuldilok,1 J. Saren,1 and K. Solak4
+                                                                      1
+                                                                       University of Jyväskylä, Department of Physics, Accelerator Laboratory,
+                                                                           P.O. Box 35(YFL) FI-40014 University of Jyväskylä, Finland
+                                                                   2
+                                                                     Institut Laue-Langevin, 71 Avenue des Martyrs, F-38042 Grenoble, France
+                                                                                   3
+                                                                                     Department of Nuclear Physics and Biophysics,
+                                                                           Comenius University in Bratislava, 84248 Bratislava, Slovakia
+                                                                      4
+                                                                        Faculty of Physics, University of Warsaw, PL 02-093 Warsaw, Poland
+
+
+
+
+arXiv:2505.15625v2 [nucl-ex] 12 Sep 2025
+                                                      5
+                                                        National Centre for Nuclear Research (NCBJ), Andrzeja Sołtana 7, Otwock-Świerk, 05-400, Poland
+                                                                                6
+                                                                                  School of Architecture, Technology and Engineering,
+                                                                            University of Brighton, Brighton BN2 4GJ, United Kingdom
+                                                              7
+                                                                Department of Physics and Astronomy, Uppsala University, Uppsala 75120, Sweden
+                                                              8
+                                                                GANIL, CEA/DSM-CNRS/IN2P3, Boulevard Henri Becquerel, 14000 Caen, France
+                                                9
+                                                  Grupo de Física Nuclear & IPARCOS, Universidad Complutense de Madrid, CEI Moncloa, 28040 Madrid, Spain
+                                                              10
+                                                                 Faculty of Physics, Sofia University "St. Kliment Ohridski", 1164 Sofia, Bulgaria
+                                                                   11
+                                                                      Heavy Ion Laboratory, University of Warsaw, PL-02-093 Warsaw, Poland
+                                                           The masses of neutron-rich 104−106 Tc isotopes were measured using the JYFLTRAP double Pen-
+                                                         ning trap and found to deviate from the Atomic Mass Evaluation 2020 by −79(25), 40(12) and
+                                                         94(41) keV, respectively. In the case of 105,106 Tc, the updated Qβ values are in agreement with
+                                                         a previous JYFLTRAP measurement, disagreeing with the values from the mass evaluation. The
+                                                         new mass values result in a more linear trend in two-neutron separation energies indicating that
+                                                         technetium (Z = 43) isotopes around N ≈ 60 are not a part of the island of shape coexistence
+                                                         around 100 Zr60 .
+
+
+                                                             I.     INTRODUCTION                                   The neutron-rich isotopes of technetium around
+                                                                                                                N ≈ 60 are interesting from the nuclear structure point
+                                              Technetium (Z = 43) is the lightest element which has             of view. In the region around 100 Zr60 sudden changes
+                                           no stable isotopes. Due to its refractory properties,                of multiple observables, such as two-neutron separation
+                                           the technetium beams are not easily available at iso-                energies S2n , differences in mean-square charge radii,
+                                           tope separator on-line (ISOL) facilities. Consequently,              or the 2+1 excitation energies, have been observed, see
+                                           only a limited number of studies on technetium isotopes              Refs. [23, 24] and references therein. These changes,
+                                           have been conducted so far. The magnetic moments                     called the quantum phase transition [25], seem to reach
+                                           are known for 93−99 Tc [1–5] while quadrupole moments                up to the molybdenum isotopic chain at Z = 42. How-
+                                           and isotope shifts, which are directly proportional to               ever, since the masses of technetium isotopes in this re-
+                                           differences in mean-square charge radii, are measured                gion are known with a relatively low precision, more pre-
+                                           only for the three longest-lived 97−99 Tc isotopes [3, 5, 6].        cise measurements are needed to accurately pinpoint the
+                                           The masses of the very neutron-rich 106−114 Tc and very              S2n trend.
+                                           neutron-deficient 87−93,95 Tc isotopes have been measured               In addition to the fundamental understanding of nu-
+                                           with Penning traps [7–14]. However, for the less exotic              clear structure, the 104−106 Tc isotopes have been indi-
+                                           94,96−105
+                                                     Tc species, the masses are extracted from the              cated to be some of the most impactful isotopes on the
+                                           transfer-reaction and decay studies [15] which are prone             emission of the decay heat from fission of 239 Pu [26, 27].
+                                           to inaccuracies [16–22]. Additionally, in the case of 106 Tc         Decays of these species have been shown to have an ef-
+                                           the Penning-trap result was rejected from the Atomic                 fect on the so-called reactor anomaly, which is a discrep-
+                                           Mass Evaluation 2020 (AME20) due to the presence of                  ancy between the nuclear reactor antineutrino spectra ob-
+                                           unidentified contaminants [15].                                      served experimentally and simulated based on the known
+                                                                                                                decay data [28, 29]. Currently, to better understand the
+                                                                                                                decay heat and the reactor anomaly, the main focus is
+                                                                                                                on Total Absorption Spectroscopy (TAS) studies which
+                                           ∗ These authors contributed equally; jouni.k.a.ruotsalainen@jyu.fi   allow for extraction of mean β and γ energies released in
+                                           † These authors contributed equally; arthur.a.jaries@jyu.fi          one decay event. At the same time, the decay energies
+                                           ‡ These authors contributed equally; stryjczyk@ill.fr
+                                                                                                                (Qβ ), which are deemed to be “key nuclear parameters in
+                                           § anu.kankainen@jyu.fi
+                                                                                                                quantifying irradiated fuel inventories to determine total
+                                                                                                                                                            2
+
+decay heat”, are not expected to change [30]. However,            singly charged, the atomic mass of the nuclide of interest
+since the Qβ values are directly proportional to atomic           m was obtained as
+masses, any changes in the latter will result in changes in
+the former, influencing our understanding of the energy                                     m = r(mref − me ) + me ,                                 (2)
+release in time.
+   In this work we report on the precise mass mea-                where mref is the atomic mass of the reference and me
+surements of 104−106 Tc isotopes measured with the                the mass of the electron. A surface ion source [43] was
+JYFLTRAP double Penning trap [31]. The implications               utilized to produce the reference ions, 133 Cs+ in the case
+of the results are discussed in the context of nuclear struc-     of 104,106 Tc and 85 Rb+ for 105 Tc.
+ture as well as data consistency.
+                                                                            20
+                                                                                 Magnetron                Cyclotron
+          II.   EXPERIMENTAL METHOD                                              phase                    phase 104Mo+            8
+
+
+
+
+                                                                                                                                  Number of detected ions
+                                                                            10
+   Two experiments were performed at the Ion Guide                                                                                6
+                                                                                                                     +
+
+                                                                   y (mm)
+Isotope Separator On-Line facility (IGISOL) [32] using
+                                                                             0
+the JYFLTRAP double Penning trap mass spectrom-                                                                                   4
+eter [31, 33] at the University of Jyväskylä, Finland.
+The masses of the 104,106 Tc isotopes were measured dur-                    10                                                    2
+ing the first experimental run while 105 Tc in the second
+                                                                                                                    104Tc+
+one. In both campaigns, the technetium ions were pro-                            a)                       b)
+duced in proton-induced fission of nat U by irradiating a                   20        10       0    10         10       0    10   0
+15 mg/cm2 target with 25-MeV protons from the K-130                                        x (mm)                   x (mm)
+cyclotron. The fission products were stopped and ther-
+                                                                  Figure 1. Magnetron a) and cyclotron b) motion phase pro-
+malized in a helium-filled gas cell, from which they were
+                                                                  jections of 104 Tc+ ions on a 2D-MCP using the PI-ICR tech-
+extracted by the helium flow and the electric field cre-          nique with tacc = 482 ms, together with trap center spot. The
+ated by a radiofrequency sextupole ion guide [34]. Then,          isobaric contaminant 104 Mo+ is also identified. A dashed cir-
+the singly-charged Tc+ ions were accelerated to 30 keV            cle on b) indicates the average cyclotron excitation radius.
+and transported to the IGISOL dipole magnet with a                The polar angles between the reference phase, the center of
+mass resolving power sufficient for further transferring          the trap, and the magnetron (α− on a)) and cyclotron (α+
+isobarically pure beams. The mass-separated continuous            on b)) phase spots are marked with an arc.
+ion beam was sent to the radiofrequency cooler-buncher
+[35, 36], where the ions were thermalized and delivered as           In the first campaign, the PI-ICR technique was used
+ion bunches to the JYFLTRAP Penning trap for further              to determine the 104,106 Tc masses. The images of the
+purification and mass measurements.                               ion’s radial eigenmotions are detected using a position-
+   The JYFLTRAP consists of two cylindrical Penning               sensitive microchannel plate detector (2D MCP). A phase
+traps inside a 7-T superconducting solenoid. The ion              accumulation time of 482 ms was applied for 104 Tc, suf-
+bunch is first injected into the helium-filled purification       ficient to resolve it from the isobaric contaminant 104 Mo
+trap, where the buffer-gas cooling technique [37] was used        (see Fig. 1). For 106 Tc, a longer phase accumulation time
+to select the desired isotope with a mass resolving power         of 715 ms was utilized (see Fig. 2). The frequency of the
+of ≈ 105 . The cooled and centered ions of interest were          133
+                                                                      Cs reference was measured for 5 minutes before and
+finally sent to the measurement trap for the mass mea-            after a measurement of the ion-of-interest to linearly in-
+surements.                                                        terpolate the magnetic field strength to the time of its
+   With a Penning trap, determining the mass of an ion            measurement. 104 Tc was measured for 14 minutes and
+is based on measuring its free space cyclotron frequency          106
+                                                                      Tc for 20 minutes before switching back to the refer-
+                                1 q                               ence. Two frequency ratios were measured for 104Tc and
+                        νc =        B,                     (1)    for 106 Tc, with around ≈100 104 Tc and ≈200 106 Tc ions
+                               2π m
+                                                                  collected per ratio.
+where q and m are respectively the charge and mass of the            In the second campaign, the mass of 105 Tc was de-
+ion while B is the magnetic field strength in the trap. In        termined using the ToF-ICR method to measure its cy-
+this work, the cyclotron frequencies of the 104,106 Tc were       clotron frequency νc (see Fig. 3) with 85 Rb used as a
+determined using the Phase-Imaging Ion Cyclotron Res-             reference. Similarly as with the PI-ICR method, the cy-
+onance (PI-ICR) method [38–41]. For 105 Tc, the Time-             clotron frequency measurements of the reference and ion-
+of-Flight Ion Cyclotron Resonance (ToF-ICR) [42] tech-            of-interest were interleaved to determine B, changing the
+nique was used.                                                   species after 4 minutes of reference and 7 minutes of the
+   In both methods, by measuring the ratio of the cy-             ion of interest. Altogether three frequency ratios with
+clotron frequencies r = νc,ref /νc of the ion-of-interest (νc )   ≈600 ions of 105 Tc+ each were obtained using a conver-
+and a reference with a well-known mass (νc,ref ), both            sion time of 500 ms.
+                                                                                                                                                                                  3
+
+  Ion bunches with up to three detected ions per bunch
+were taken into account in the analysis of 104,106 Tc and
+up to five for the 105 Tc measurement, as the performed
+count-rate class analysis [44] did not show an effect on the
+measured frequency based on the number of ions. The
+                                                                                                                         84
+
+
+
+
+                                                                                              Mean time of flight ( s)
+uncertainty due to magnetic field fluctuation, measured
+to be δB/(Bδt) = 2.01 × 10−12 /min [41], was negligible                                                                  82
+compared to the statistical and other systematic uncer-
+tainties, as each measurement lasted for at most tens of                                                                 80
+minutes. Due to the mass difference between the ion
+of interest and the reference, a mass-dependent uncer-
+tainty of δm r/r = −2.35(81) × 10−10 /u × (mref − mion )                                                                 78                                          105Tc+
+[41] was quadratically added to the uncertainty of the
+ratios obtained for 104−106 Tc and the ratios were also                                                                  76
+shifted by the same amount. After accounting for the                                                                          6   4   2       0        2         4       6    8
+mass-dependent shift, additional systematic effect has                                                                                    RF - 1024277.06 (Hz)
+been seen to remain [41]. Thus a residual uncertainty
+of δres r/r = 9 × 10−9 was quadratically added to the                                        Figure 3. Time-of-flight resonance for 105 Tc+ ions with a 500-
+uncertainty of the ratios. For 104 Tc, where isobaric con-                                   ms excitation. The black data points indicate the mean time
+tamination of 104 Mo was identified, a correction for the                                    of flight of the ions for each scanned frequency νRF . The solid
+magnetron phase advancement was applied [41]. As sev-                                        red line is a fit of the theoretical lineshape [46] to the data.
+eral frequency ratios were obtained, the weighted average
+and the larger of the internal and external error [45] were
+taken as the final ratio and its error.                                                      measurements indicate that dedicated ion trap experi-
+                                                                                             ments are required to achieve highly precise and accurate
+                                                                                             masses. We also note that the new mass excess of 106 Tc,
+          20                                                   12                            −79 736.1(18) keV, obtained with the PI-ICR technique,
+                Magnetron              Cyclotron                                             differs by 8.9(48) keV from the previous JYFLTRAP
+                phase                  phase                   10                            value, −79 745.0(44) keV1 , which was based on a ToF-
+
+
+
+
+                                                                   Number of detected ions
+          10                                                                                 ICR measurement reported in Ref. [7]. The Penning-
+                                                               8                             trap value from Ref. [7] was not fully utilized in the
+                                                   +
+
+ y (mm)    0                                                   6                             AME20 evaluation due to unidentified impurities in the
+                                                                                             trap. Here, with the PI-ICR technique, we are confident
+                                                               4                             that there are no impurities in the measurement as shown
+          10                                                                                 in Fig. 2.
+                                                               2                                A comparison of the re-evaluated Qβ values for
+                                                 106Tc+
+               a)                      b)                                                    104−106
+                                                                                                      Mo and 104−106 Tc based on the technetium masses
+          20        10       0    10        10       0    10   0
+                                                                                             measured in this work and a previous JYFLTRAP mea-
+                         x (mm)                  x (mm)
+                                                                                             surement of 105 Mo [50], previously measured Qβ of
+                                                                                             104,105
+Figure 2. Magnetron a) and cyclotron b) motion phase pro-                                            Tc [49], and the Qβ values given in AME20 is
+jections of 106 Tc+ ions on a 2D-MCP using the PI-ICR tech-                                  presented in Table II. While the differences in masses
+nique with tacc = 715 ms, together with trap center spot. A                                  between this work and AME20 result in discrepancies
+dashed circle on b) indicates the average cyclotron excitation                               in the Qβ values, the decay energies of 104,105 Tc mea-
+radius. The polar angles between the reference phase, the                                    sured previously at JYFLTRAP, which are not included
+center of the trap, and the magnetron (α− on a)) and cy-                                     in the AME20 evaluation [15], agree perfectly with our
+clotron (α+ on b)) phase spots are marked with an arc.                                       current work. We note that the discrepancy between the
+                                                                                             Qβ (105 Tc) value from AME2016 [51], which is identical to
+                                                                                             AME20, and the previous measurement led the ENSDF
+                                                                                             evaluators to reject the two highest pseudolevels at 3660
+                                                                                             and 3700 keV in 105 Ru [52] although those were reported
+               III.      RESULTS AND DISCUSSION
+                                                                                             in Ref. [49]. Our new Qβ (105 Tc) = 3738(9) keV shows
+                                                                                             that beta decay can feed these pseudolevels and solves
+  The measured frequency ratios, the corresponding                                           this issue.
+mass-excess values and the comparison to the Atomic
+Mass Evaluation 2020 (AME20) [47] are presented in
+Table I. All the reported cases differ from the litera-
+ture by up to 3.3 standard deviations. Since the lit-                                        1 This is a reevaluated mass-excess value based on the frequency
+
+erature (AME20) values are based on old beta-decay                                               ratio reported in Ref. [7] and the mass of the reference 102 Ru
+studies of 104−106 Mo and 104−106 Tc, our direct mass                                            from AME20 [47].
+                                                                                                                                           4
+
+
+Table I. The frequency ratios r = νc,ref /νc and corresponding mass-excess values ∆ determined in this work. Reference
+ions (Ref.), the excitation time in the ToF-ICR measurement of 105 Tc and the phase accumulation time for the PI-ICR
+measurements of 104,106 Tc are indicated with ttrap . The AME20 [47] values (∆lit. ) and differences between this work and the
+evaluation (Diff. = ∆ − ∆lit. ) are also added. Half-lives (T1/2 ) and spin-parity assignments (J π ) are taken from NUBASE20
+[48], with # indicating a non-experimental estimate.
+Nuclide     T1/2           Jπ              Ref.     ttrap (ms)      r                         ∆ (keV)          ∆lit. (keV)     Diff. (keV)
+104
+    Tc      18.3(3) min    (3− )           133
+                                               Cs   482             0.781 843 237(18)         −82 578.3(22)    −82 499(25)     −79(25)
+105
+    Tc      7.64(6) min    (3/2− )         85
+                                              Rb    500             1.235 539 71(11)          −82 196.1(86)    −82 290(40)     94(41)
+106
+    Tc      35.6(6) s      (1, 2)(+#)      133
+                                               Cs   715             0.796 914 549(15)         −79 736.1(18)    −79 776(12)     40(12)
+
+
+
+
+Table II. Qβ values of molybdenum and technetium isotopes                                                                    Zr AME20
+re-evaluated using the 104−106 Tc masses measured in this work                    18                                         Nb AME20
+compared with the AME20 values [47] and the JYFLTRAP                                                                         Mo AME20
+results from Ref. [49]. In case of the Qβ (105 Mo) the mass
+                                                                                  17                                         Ru AME20
+of 105 Mo from the recent JYFLTRAP measurement [50] was                                                                      Rh AME20
+taken.                                                                                                                       Tc AME20
+A
+          Qβ (Mo) (keV)                 Qβ (Tc) (keV)                             16                                         Tc JYFLTRAP
+    This work      AME20      This work     AME20       Ref. [49]
+104 2234(9)        2155(24)   5517.5(33)    5597(25)    5516(6)                   15
+
+                                                                      S2n (MeV)
+105 4863(9)        4960(40)   3738(9)       3650(40)    3746(6)
+106 3608(9)        3648(15)   6578(5)       6547(11)    -
+                                                                                  14
+
+   To check whether the sudden changes in the ground-                             13
+state structure around N ≈ 60 are present in the tech-
+netium isotopic chain, the two-neutron separation ener-                           12
+gies S2n :
+
+      S2n (Z, N ) = ∆(Z, N − 2) − ∆(Z, N ) + 2∆n ,            (3)
+                                                                                  11
+                                                                                        (a)
+were calculated. ∆(Z, N ) corresponds to the mass excess                          10
+of a nucleus with a given number of protons (Z) and
+neutrons (N ) while ∆n is the free neutron mass-excess                            2.0
+value. Additionally, the two-neutron shell-gap energies
+δ2n defined as:                                                                   1.5
+
+                                                                      2n (MeV)
+          δ2n (Z, N ) = S2n (Z, N ) − S2n (Z, N + 2),         (4)                 1.0
+were computed. The results from this work are compared                            0.5
+with the values from AME20 for neighboring isotopic
+chains, from zirconium (Z = 40) to rhodium (Z = 45),                              0.0 (b)
+and presented in Fig. 4.
+   The updated S2n curve for the technetium isotope is                                  55    57     59       61    63        65     67
+flatter compared to the one calculated with the AME20                                              Neutron number N
+values. It is similar to the isotopic chains of ruthenium
+(Z = 44) and rhodium (Z = 45) rather than molyb-                       Figure 4. Mass trends, (a) two-neutron separation energy
+denum (Z = 42), niobium (Z = 41) and zirconium                         S2n and (b) two-neutron shell-gap energy δ2n , in the N ≈ 60
+(Z = 40). This behavior is better visible when analyz-                 region plotted for isotopic chains from Zr (Z = 40) to Rh
+ing the δ2n parameters. For the three latter elements a                (Z = 45) based on the literature values from AME20 [47] and
+strong negative peak at N = 59 is present, while for the               this work.
+two former and technetium the curves are rather smooth.
+Therefore, our measurements firmly confirm that the de-
+viations of the S2n values from a linear trend observed
+around N ≈ 60 for the elements around zirconium are
+not present in the technetium isotopic chain.
+                                                                                                                                5
+
+          IV.   SUMMARY AND OUTLOOK                                the trustworthiness of the evaluated results.
+
+   The high-precision mass measurements of the neutron-
+rich 104−106 Tc isotopes were performed at the IGISOL
+                                                                                   ACKNOWLEDGMENTS
+facility using the JYFLTRAP double Penning trap. The
+new mass values were found to differ by up to 94 keV from
+the literature [47]. The two-neutron separation energies             This project has received funding from the Euro-
+updated with the new values follow a rather linear trend,          pean Union’s Horizon 2020 Research and Innovation Pro-
+similar to the heavier isotopic chains of ruthenium and            gramme under Grant Agreements No. 771036 (ERC CoG
+rhodium. This observation suggests that as Z increases,            MAIDEN) and No. 861198–LISA–H2020-MSCA-ITN-
+the range of the island of shape coexistence around 100 Zr         2019, from the European Union’s Horizon Europe Re-
+extends to the molybdenum isotopes only. Our results               search and Innovation Programme under Grant Agree-
+also influenced the decay energies in the region and re-           ment No. 101057511 (EURO-LABS), the Next Gener-
+solve a discrepancy between AME20 and a previous mea-              ation EU, the National Recovery and Resilience Plan
+surement [49] for the Qβ values of 104,105 Tc.                     of the Republic of Bulgaria, project No. BG-RRP-
+   Our work clearly shows that masses of species which             2.004-0008-C01, from the Research Council of Finland
+are close to the valley of stability should be reinvestigated      projects No. 295207, No. 306980, No. 327629, No.
+with accurate experimental techniques, such as Penning             354589 and No. 354968, from the Polish National Sci-
+traps. They have a significant influence on our under-             ence Center, Grant No. 2024/53/N/ST2/03168, No.
+standing of the nuclear structure as well as for nuclear           2020/39/B/ST2/02346, No. 2023/51/D/ST2/02816 and
+applications, such as the decay heat of nuclear reactors.          No. 2020/39/D/ST2/00466, from the Bulgarian National
+Based on the TAS measurement priorities in Table 2 from            Science Fund contract number KP-06-N68/8, from the
+Ref. [30], we propose that the isotopes 98,99 Nb and 142 La        Slovak Research and Development Agency, Contract No.
+should be measured with the highest priority. 92−94 Y,             APVV-22-0282, the Slovak grant agency VEGA, Con-
+101−103
+        Tc, 129,130 Sb, 132 I, 139 Cs, 141 La and 145−147 Pr are   tract No. 1/0019/25 and from the UK Science and Tech-
+also of importance, as their masses have not been mea-             nology Facilities Council, Grant No. ST/V001078. J.R.
+sured with a Penning trap. Our measurement of 106 Tc, as           acknowledges financial support from the Vilho, Yrjö and
+well as the previous studies on 91 Sr, 95 Y and 138 I [53, 54],    Kalle Väisälä Foundation. J.K. acknowledges the sup-
+also indicate that the masses of reactor-relevant nuclei           port from the JYU Visiting Fellow Programme Grants
+should be measured in multiple experiments to increase             2022 and 2024.
+
+
+
+
+ [1] H. Walchli, R. Livingston, and W. J. Martin, The Nuclear           isotopes, Phys. Rev. C 75, 064302 (2007).
+     Magnetic Moment of Tc99 , Phys. Rev. 85, 479 (1952).           [8] C. Weber, V.-V. Elomaa, R. Ferrer, C. Fröhlich, D. Ack-
+ [2] B. Hinfurtner, E. Hagn, E. Zech, W. Tröger, and T. Butz,           ermann, J. Äystö, G. Audi, L. Batist, K. Blaum,
+     Measurements of magnetic moments of Tc isotopes and                M. Block, A. Chaudhuri, M. Dworschak, S. Eliseev,
+     the hyperfine field of Tc in Fe and Ni, Zeitschrift für            T. Eronen, U. Hager, J. Hakala, F. Herfurth, F. P.
+     Physik A Hadrons and Nuclei 350, 311 (1995).                       Heßberger, S. Hofmann, A. Jokinen, A. Kankainen, H.-
+ [3] S. Raeder, T. Kron, R. Heinke, J. L. Henares, N. Lecesne,          J. Kluge, K. Langanke, A. Martín, G. Martínez-Pinedo,
+     P. Schönberg, M. Trümper, and K. Wendt, High resolu-               M. Mazzocco, I. D. Moore, J. B. Neumayr, Y. N. Novikov,
+     tion spectroscopy of the hyperfine structure splitting in          H. Penttilä, W. R. Plaß, A. V. Popov, S. Rahaman,
+     97,99
+           Tc, Hyperfine Interactions 238, 15 (2017).                   T. Rauscher, C. Rauth, J. Rissanen, D. Rodríguez,
+ [4] N.J. Stone, Table of Recommended Nuclear Magnetic                  A. Saastamoinen, C. Scheidenberger, L. Schweikhard,
+     Dipole Moments: Part I, Long-lived States, Tech. Rep.              D. M. Seliverstov, T. Sonoda, F.-K. Thielemann, P. G.
+     INDC(NDS)-0794 (International Atomic Energy Agency,                Thirolf, and G. K. Vorobjev, Mass measurements in the
+     2019).                                                             vicinity of the rp-process and the νp-process paths with
+ [5] T. Kron, R. Beerwerth, S. Raeder, S. Fritzsche,                    the Penning trap facilities JYFLTRAP and SHIPTRAP,
+     R. Heinke, P. Schönberg, M. Trümper, and K. Wendt,                 Phys. Rev. C 78, 054310 (2008).
+     Hyperfine structure study of 97,98,99 Tc in a new laser ion    [9] J. Hakala, R. Rodríguez-Guzmán, V. V. Elomaa, T. Ero-
+     source for high-resolution laser spectroscopy, Phys. Rev.          nen, A. Jokinen, V. S. Kolhinen, I. D. Moore, H. Penttilä,
+     C 102, 034307 (2020).                                              M. Reponen, J. Rissanen, A. Saastamoinen, and J. Äystö,
+ [6] S. Büttgenbach, Hyperfine Structure in 4d- and 5d-Shell            Precision mass measurements of neutron-rich Y, Nb, Mo,
+     Atoms, Springer Tracts in Modern Physics (Springer                 Tc, Ru, Rh, and Pd isotopes, The European Physical
+     Berlin, Heidelberg, 1982).                                         Journal A 47, 129 (2011).
+ [7] U. Hager, V.-V. Elomaa, T. Eronen, J. Hakala, A. Joki-        [10] J. Fallis, J. A. Clark, K. S. Sharma, G. Savard,
+     nen, A. Kankainen, S. Rahaman, S. Rinta-Antila,                    F. Buchinger, S. Caldwell, A. Chaudhuri, J. E. Craw-
+     A. Saastamoinen, T. Sonoda, and J. Äystö, Precision                ford, C. M. Deibel, S. Gulick, A. A. Hecht, D. Lascar,
+     mass measurements of neutron-rich Tc, Ru, Rh, and Pd               J. K. P. Lee, A. F. Levand, G. Li, B. F. Lundgren,
+                                                                                                                                6
+
+     A. Parikh, S. Russell, M. Scholte-van de Vorst, N. D.              D. Ray, R. Orford, W. S. Porter, M. Redshaw, G. Savard,
+     Scielzo, R. E. Segel, H. Sharma, S. Sinha, M. G. Stern-            K. S. Sharma, and A. A. Valverde, Precise Q-value mea-
+     berg, T. Sun, I. Tanihata, J. Van Schelt, J. C. Wang,              surements of 112,113 Ag and 115 Cd with the Canadian Pen-
+     Y. Wang, C. Wrede, and Z. Zhou, Mass measurements of               ning trap for evaluation of potential ultralow Q-value β
+     isotopes of Nb, Mo, Tc, Ru, and Rh along the νp- and               decays, Phys. Rev. C 106, 045503 (2022).
+     rp-process paths using the Canadian Penning trap mass         [20] M. Hukkanen, W. Ryssens, P. Ascher, M. Bender, T. Ero-
+     spectrometer, Phys. Rev. C 84, 045807 (2011).                      nen, S. Grévy, A. Kankainen, M. Stryjczyk, L. Al Ayoubi,
+[11] E. Haettner, D. Ackermann, G. Audi, K. Blaum,                      S. Ayet, O. Beliuskina, C. Delafosse, W. Gins, M. Ger-
+     M. Block, S. Eliseev, T. Fleckenstein, F. Herfurth, F. P.          baux, A. Husson, A. Jokinen, D. A. Nesterenko, I. Po-
+     Heßberger, S. Hofmann, J. Ketelaer, J. Ketter, H.-J.               hjalainen, M. Reponen, S. Rinta-Antila, A. de Roubin,
+     Kluge, G. Marx, M. Mazzocco, Y. N. Novikov, W. R.                  and A. P. Weaver, Odd-odd neutron-rich rhodium iso-
+     Plaß, S. Rahaman, T. Rauscher, D. Rodríguez, H. Schatz,            topes studied with the double Penning trap JYFLTRAP,
+     C. Scheidenberger, L. Schweikhard, B. Sun, P. G. Thi-              Phys. Rev. C 107, 014306 (2023).
+     rolf, G. Vorobjev, M. Wang, and C. Weber, Mass Mea-           [21] Z. Ge, T. Eronen, A. de Roubin, M. Ramalho,
+     surements of Very Neutron-Deficient Mo and Tc Isotopes             J. Kostensalo, J. Kotila, J. Suhonen, D. A. Nesterenko,
+     and Their Impact on rp Process Nucleosynthesis, Phys.              A. Kankainen, P. Ascher, O. Beliuskina, M. Flayol,
+     Rev. Lett. 106, 122501 (2011).                                     M. Gerbaux, S. Grévy, M. Hukkanen, A. Husson,
+[12] A. Kankainen, Y. N. Novikov, M. Oinonen, L. Batist,                A. Jaries, A. Jokinen, I. D. Moore, P. Pirinen, J. Romero,
+     V. V. Elomaa, T. Eronen, J. Hakala, A. Jokinen, P. Kar-            M. Stryjczyk, V. Virtanen, and A. Zadvornaya, β − de-
+     vonen, M. Reponen, J. Rissanen, A. Saastamoinen,                   cay Q-value measurement of 136 Cs and its implications
+     G. Vorobjev, C. Weber, and J. Äystö, Isomer and de-                for neutrino studies, Phys. Rev. C 108, 045502 (2023).
+     cay studies for the rp process at IGISOL, The European        [22] A. Jaries, M. Stryjczyk, A. Kankainen, L. Al Ayoubi,
+     Physical Journal A 48, 49 (2012).                                  O. Beliuskina, P. Delahaye, T. Eronen, M. Flayol,
+[13] M. Vilén, A. Kankainen, P. Bączyk, L. Canete,                      Z. Ge, W. Gins, M. Hukkanen, D. Kahl, S. Kujan-
+     J. Dobaczewski, T. Eronen, S. Geldhof, A. Jokinen,                 pää, D. Kumar, I. D. Moore, M. Mougeot, D. A.
+     M. Konieczka, J. Kostensalo, I. D. Moore, D. A.                    Nesterenko, S. Nikas, H. Penttilä, D. Pitman-Weymouth,
+     Nesterenko, H. Penttilä, I. Pohjalainen, M. Reponen,               I. Pohjalainen, A. Raggio, W. Rattanasakuldilok,
+     S. Rinta-Antila, A. de Roubin, W. Satuła, and J. Suho-             A. de Roubin, J. Ruotsalainen, and V. Virtanen, High-
+     nen, High-precision mass measurements and production               precision Penning-trap mass measurements of Cd and
+     of neutron-deficient isotopes using heavy-ion beams at             In isotopes at JYFLTRAP remove the fluctuations in
+     IGISOL, Phys. Rev. C 100, 054333 (2019).                           the two-neutron separation energies, Phys. Rev. C 108,
+[14] Z. Ge, T. Eronen, V. A. Sevestrean, O. Niţescu, S. Stoica,         064302 (2023).
+     M. Ramalho, J. Suhonen, A. de Roubin, D. Nesterenko,          [23] K. Heyde and J. L. Wood, Shape coexistence in atomic
+     A. Kankainen, P. Ascher, S. Ayet San Andres, O. Be-                nuclei, Rev. Mod. Phys. 83, 1467 (2011).
+     liuskina, P. Delahaye, M. Flayol, M. Gerbaux, S. Grévy,       [24] P. E. Garrett, M. Zielińska, and E. Clément, An exper-
+     M. Hukkanen, A. Jaries, A. Jokinen, A. Husson, D. Kahl,            imental view on shape coexistence in nuclei, Progress in
+     J. Kostensalo, J. Kotila, I. Moore, S. Nikas, M. Stryjczyk,        Particle and Nuclear Physics 124, 103931 (2022).
+     and V. Virtanen, High-precision measurements of the           [25] T. Togashi, Y. Tsunoda, T. Otsuka, and N. Shimizu,
+     atomic mass and electron-capture decay Q value of 95 Tc,           Quantum Phase Transition in the Shape of Zr isotopes,
+     Physics Letters B 859, 139094 (2024).                              Phys. Rev. Lett. 117, 172502 (2016).
+[15] W.J. Huang, Meng Wang, F.G. Kondev, G. Audi, and              [26] A. Algora, B. Rubio, J. L. Tain, and W. Gelletly, Total
+     S. Naimi, The AME 2020 atomic mass evaluation (I).                 Absorption Technique for Nuclear Structure and Appli-
+     Evaluation of input data, and adjustment procedures,               cations (Springer Cham, 2024).
+     Chinese Physics C 45, 030002 (2021).                          [27] A. Algora, D. Jordan, J. L. Taín, B. Rubio, J. Agra-
+[16] M. Goncharov, K. Blaum, M. Block, C. Droese,                       munt, A. B. Perez-Cerdan, F. Molina, L. Caballero,
+     S. Eliseev, F. Herfurth, E. Minaya Ramirez, Y. N.                  E. Nácher, A. Krasznahorkay, M. D. Hunyadi, J. Gu-
+     Novikov, L. Schweikhard, and K. Zuber, Probing the nu-             lyás, A. Vitéz, M. Csatlós, L. Csige, J. Äysto, H. Pent-
+     clides 102 Pd, 106 Cd, and 144 Sm for resonant neutrinoless        tilä, I. D. Moore, T. Eronen, A. Jokinen, A. Nieminen,
+     double-electron capture, Phys. Rev. C 84, 028501 (2011).           J. Hakala, P. Karvonen, A. Kankainen, A. Saastamoinen,
+[17] D.A. Nesterenko, L. Canete, T. Eronen, A. Jokinen,                 J. Rissanen, T. Kessler, C. Weber, J. Ronkainen, S. Ra-
+     A. Kankainen, Yu.N. Novikov, S. Rinta-Antila, A. de                haman, V. Elomaa, S. Rinta-Antila, U. Hager, T. Son-
+     Roubin, and M. Vilen, High-precision measurement of                oda, K. Burkard, W. Hüller, L. Batist, W. Gelletly, A. L.
+     the mass difference between 102 Pd and 102 Ru, Interna-            Nichols, T. Yoshida, A. A. Sonzogni, and K. Peräjärvi,
+     tional Journal of Mass Spectrometry 435, 204 (2019).               Reactor Decay Heat in 239 Pu: Solving the γ Discrepancy
+[18] Z. Ge, T. Eronen, A. de Roubin, D. A. Nesterenko,                  in the 4–3000-s Cooling Period, Phys. Rev. Lett. 105,
+     M. Hukkanen, O. Beliuskina, R. de Groote, S. Geld-                 202501 (2010).
+     hof, W. Gins, A. Kankainen, A. Koszorús, J. Kotila,           [28] M. Fallot, S. Cormon, M. Estienne, A. Algora, V. M. Bui,
+     J. Kostensalo, I. D. Moore, A. Raggio, S. Rinta-Antila,            A. Cucoanes, M. Elnimr, L. Giot, D. Jordan, J. Martino,
+     J. Suhonen, V. Virtanen, A. P. Weaver, A. Zadvornaya,              A. Onillon, A. Porta, G. Pronost, A. Remoto, J. L. Taín,
+     and A. Jokinen, Direct measurement of the mass differ-             F. Yermia, and A.-A. Zakari-Issoufou, New Antineutrino
+     ence of 72 As−72 Ge rules out 72 As as a promising β-decay         Energy Spectra Predictions from the Summation of Beta
+     candidate to determine the neutrino mass, Phys. Rev. C             Decay Branches of the Fission Products, Phys. Rev. Lett.
+     103, 065502 (2021).                                                109, 202504 (2012).
+[19] N. D. Gamage, R. Sandler, F. Buchinger, J. A. Clark,          [29] M. Estienne, M. Fallot, S. Cormon, A. Algora, V.M. Bui,
+                                                                                                                                 7
+
+     A. Cucoanes, M. Elnimr, L. Giot, D. Jordan, J. Martino,            cyclotron-frequency measurements, Appl. Phys. B 114,
+     A. Onillon, A. Porta, G. Pronost, A. Remoto, J.L. Taín,            107 (2014).
+     F. Yermia, and A.-A. Zakari-Issoufou, Contribution of         [40] D. A. Nesterenko, T. Eronen, A. Kankainen, L. Canete,
+     Recently Measured Nuclear Data to Reactor Antineu-                 A. Jokinen, I. D. Moore, H. Penttilä, S. Rinta-Antila,
+     trino Energy Spectra Predictions, Nuclear Data Sheets              A. de Roubin, and M. Vilen, Phase-Imaging Ion-
+     120, 149 (2014).                                                   Cyclotron-Resonance technique at the JYFLTRAP dou-
+[30] A. L. Nichols, P. Dimitriou, A. Algora, M. Fallot, L. Giot,        ble Penning trap mass spectrometer, Eur. Phys. J. A. 54,
+     F. G. Kondev, T. Yoshida, M. Karny, G. Mukherjee,                  154 (2018).
+     B. C. Rasco, K. P. Rykaczewski, A. A. Sonzogni, and           [41] D. Nesterenko, T. Eronen, Z. Ge, A. Kankainen, and
+     J. L. Tain, Improving fission-product decay data for re-           M. Vilen, Study of radial motion phase advance during
+     actor applications: part I—decay heat, The European                motion excitations in a Penning trap and accuracy of
+     Physical Journal A 59, 78 (2023).                                  JYFLTRAP mass spectrometer, Eur. Phys. Jour. A 57,
+[31] T. Eronen, V. S. Kolhinen, V. V. Elomaa, D. Gorelov,               302 (2021).
+     U. Hager, J. Hakala, A. Jokinen, A. Kankainen, P. Kar-        [42] M. König, G. Bollen, H.-J. Kluge, T. Otto, and J. Sz-
+     vonen, S. Kopecky, I. D. Moore, H. Penttilä, S. Rahaman,           erypo, Quadrupole excitation of stored ion motion at the
+     S. Rinta-Antila, J. Rissanen, A. Saastamoinen, J. Sz-              true cyclotron frequency, International Journal of Mass
+     erypo, C. Weber, and J. Äystö, JYFLTRAP: a Penning                 Spectrometry and Ion Processes 142, 95 (1995).
+     trap for precision mass spectroscopy and isobaric purifi-     [43] M. Vilén, L. Canete, B. Cheal, A. Giatzoglou, R. de
+     cation, The European Physical Journal A 48, 46 (2012).             Groote, A. de Roubin, T. Eronen, S. Geldhof, A. Jokinen,
+[32] I. D. Moore, T. Eronen, D. Gorelov, J. Hakala, A. Joki-            A. Kankainen, I.D. Moore, D.A. Nesterenko, H. Pent-
+     nen, A. Kankainen, V. Kolhinen, J. Koponen, H. Pent-               tilä, I. Pohjalainen, M. Reponen, and S. Rinta-Antila, A
+     tilä, I. Pohjalainen, M. Reponen, J. Rissanen, A. Saasta-          new off-line ion source facility at IGISOL, Nuclear In-
+     moinen, S. Rinta-Antila, V. Sonnenschein, and J. Äystö,            struments and Methods in Physics Research Section B:
+     Towards commissioning the new IGISOL-4 facility, Nuc.              Beam Interactions with Materials and Atoms 463, 382
+     Inst. and Meth. in Physics Research Section B: Beam                (2020).
+     Interactions with Materials and Atoms 317, 208 (2013).        [44] A. Kellerbauer, K. Blaum, G. Bollen, F. Herfurth, H.-J.
+[33] V. Kolhinen, S. Kopecky, T. Eronen, U. Hager, J. Hakala,           Kluge, M. Kuckein, E. Sauvan, C. Scheidenberger, and
+     J. Huikari, A. Jokinen, A. Nieminen, S. Rinta-Antila,              L. Schweikhard, From direct to absolute mass measure-
+     J. Szerypo, and J. Äystö, JYFLTRAP: a cylindrical Pen-             ments: A study of the accuracy of isoltrap, Eur. Phys. J.
+     ning trap for isobaric beam purification at IGISOL, Nu-            D 22, 53 (2003).
+     clear Instruments and Methods in Physics Research Sec-        [45] R. T. Birge, The Calculation of Errors by the Method of
+     tion A: Accelerators, Spectrometers, Detectors and As-             Least Squares, Phys. Rev. 40, 207 (1932).
+     sociated Equipment 528, 776 (2004).                           [46] M. Kretzschmar, The Ramsey method in high-precision
+[34] P. Karvonen, I. D. Moore, T. Sonoda, T. Kessler,                   mass spectrometry with Penning traps: Theoretical foun-
+     H. Penttilä, K. Peräjärvi, P. Ronkanen, and J. Äystö,              dations, International Journal of Mass Spectrometry
+     A sextupole ion beam guide to improve the efficiency               264, 122 (2007).
+     and beam quality at IGISOL, Nucl. Instrum. Meth. Phys.        [47] Meng Wang, W.J. Huang, F.G. Kondev, G. Audi, and
+     Res. B 266, 4794 (2008).                                           S. Naimi, The AME 2020 atomic mass evaluation (II).
+[35] A. Nieminen, J. Huikari, A. Jokinen, J. Äystö, P. Camp-            Tables, graphs and references, Chinese Physics C 45,
+     bell, and E. C. A. Cochrane, Beam cooler for low-energy            030003 (2021).
+     radioactive ions, Nucl. Instrum. Meth. Phys. Res. A 469,      [48] F.G. Kondev, M. Wang, W.J. Huang, S. Naimi, and
+     244 (2001).                                                        G. Audi, The NUBASE2020 evaluation of nuclear physics
+[36] V. Virtanen, T. Eronen, A. Kankainen, O. Beliuskina,               properties, Chinese Physics C 45, 030001 (2021).
+     P. Campbell, R. Delaplanche, Z. Ge, R. de Groote,             [49] D. Jordan, A. Algora, J. L. Taín, B. Rubio, J. Agra-
+     M. Hukkanen, A. Jaries, R. Kronholm, I. Moore, A. Rag-             munt, A. B. Perez-Cerdan, F. Molina, L. Caballero,
+     gio, A. de Roubin, J. Ruotsalainen, and M. Schuh, Minia-           E. Nácher, A. Krasznahorkay, M. D. Hunyadi, J. Gu-
+     turised cooler-buncher for reduction of longitudinal emit-         lyás, A. Vitéz, M. Csatlós, L. Csige, J. Äysto, H. Pent-
+     tance at IGISOL, Nuclear Instruments and Methods in                tilä, I. D. Moore, T. Eronen, A. Jokinen, A. Nieminen,
+     Physics Research Section A: Accelerators, Spectrome-               J. Hakala, P. Karvonen, A. Kankainen, A. Saastamoinen,
+     ters, Detectors and Associated Equipment 1072, 170186              J. Rissanen, T. Kessler, C. Weber, J. Ronkainen, S. Ra-
+     (2025).                                                            haman, V. Elomaa, U. Hager, S. Rinta-Antila, T. Son-
+[37] G. Savard, S. Becker, G. Bollen, H.-J. Kluge, R. B.                oda, K. Burkard, W. Hüller, L. Batist, W. Gelletly,
+     Moore, T. Otto, L. Schweikhard, H. Stolzenberg, and                A. L. Nichols, T. Yoshida, A. A. Sonzogni, K. Peräjärvi,
+     U. Wiess, A new cooling technique for heavy ions in a              A. Petrovici, K. W. Schmid, and A. Faessler, Total ab-
+     Penning trap, Phys. Lett. A 158, 247 (1991).                       sorption study of the β decay of 102,104,105 Tc, Phys. Rev.
+[38] S. Eliseev, K. Blaum, M. Block, C. Droese, M. Gon-                 C 87, 044318 (2013).
+     charov, E. Minaya Ramirez, D. A. Nesterenko, Y. N.            [50] A. Jaries, M. Stryjczyk, A. Kankainen, L. Al Ayoubi,
+     Novikov, and L. Schweikhard, Phase-Imaging Ion-                    O. Beliuskina, L. Canete, R. P. de Groote, C. Delafosse,
+     Cyclotron-Resonance Measurements for Short-Lived Nu-               P. Delahaye, T. Eronen, M. Flayol, Z. Ge, S. Geldhof,
+     clides, Phys. Rev. Lett. 110, 082501 (2013).                       W. Gins, M. Hukkanen, P. Imgram, D. Kahl, J. Kosten-
+[39] S. Eliseev, K. Blaum, M. Block, A. Dörr, C. Droese,                salo, S. Kujanpää, D. Kumar, I. D. Moore, M. Mougeot,
+     T. Eronen, M. Goncharov, M. Höcker, J. Ketter,                     D. A. Nesterenko, S. Nikas, D. Patel, H. Penttilä,
+     E. Minaya Ramirez, D. Nesterenko, Y. N. Novikov,                   D. Pitman-Weymouth, I. Pohjalainen, A. Raggio, M. Ra-
+     and L. Schweikhard, A phase-imaging technique for                  malho, M. Reponen, S. Rinta-Antila, A. de Roubin,
+                                                                                                                              8
+
+     J. Ruotsalainen, P. C. Srivastava, J. Suhonen, M. Vilen,          M. Mougeot, A. Raggio, and J. Ruotsalainen, Rein-
+     V. Virtanen, and A. Zadvornaya, Isomeric states of fission        vestigation of 91 Sr and 95 Y atomic masses using the
+     fragments explored via Penning trap mass spectrometry             JYFLTRAP Penning trap, The European Physical Jour-
+     at IGISOL, Phys. Rev. C 110, 034326 (2024).                       nal A 60, 37 (2024).
+[51] Wang Meng, Audi G., F. G. Kondev, Huang W.J., S.             [54] O. Beliuskina, D. A. Nesterenko, A. Jaries, M. Stryjczyk,
+     Naimi, and Xu Xing, The AME2016 atomic mass evalu-                A. Kankainen, L. Canete, R. P. de Groote, C. Delafosse,
+     ation (II). Tables, graphs and references, Chinese Physics        T. Eronen, Z. Ge, S. Geldhof, W. Gins, M. Hukkanen,
+     C 41, 030003 (2017).                                              A. Jokinen, I. D. Moore, M. Mougeot, S. Nikas, H. Pent-
+[52] S. Lalkovski, J. Timar, and Z. Elekes, Nuclear Data               tilä, I. Pohjalainen, A. Raggio, M. Reponen, S. Rinta-
+     Sheets for A=105, Nuclear Data Sheets 161-162, 1                  Antila, A. de Roubin, J. Ruotsalainen, M. Vilen, V. Vir-
+     (2019).                                                           tanen, and A. Zadvornaya, Mass measurements in the
+                                                                       132
+[53] A. Jaries, M. Stryjczyk, A. Kankainen, T. Eronen, Z. Ge,              Sn region with the JYFLTRAP double Penning trap
+                                                                       mass spectrometer, Phys. Rev. C 110, 034325 (2024).
+

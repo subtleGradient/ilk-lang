@@ -1,0 +1,1055 @@
+                                          High-precision measurements of the atomic mass and electron-capture
+                                          decay 𝑄 value of 95Tc
+                                          Zhuang Gea,∗ , Tommi Eronena , Vasile Alin Sevestreanb,c,d,∗ , Ovidiu Niţescub,d , Sabin Stoicab ,
+                                          Marlom Ramalhoa , Jouni Suhonena,b,∗ , Antoine de Roubine,f , Dmitrii Nesterenkoa ,
+                                          Anu Kankainena , Pauline Ascherf , Samuel Ayet San Andresg , Olga Beliuskinaa , Pierre Delahayeh ,
+                                          Mathieu Flayolf , Mathias Gerbauxf , Stéphane Grévyf , Marjut Hukkanena,i , Arthur Jariesa ,
+                                          Ari Jokinena , Audric Hussonf , Daid Kahlj,2 , Joel Kostensalok , Jenni Kotilab,l,m , Iain Moorea ,
+                                          Stylianos Nikasa , Marek Stryjczyka and Ville Virtanena
+                                          a Department of Physics, University of Jyväskylä, P.O. Box 35, FI-40014, Jyväskylä, Finland
+                                          b International Centre for Advanced Training and Research in Physics (CIFRA), POB MG-12, RO-077125, Bucharest-Măgurele, Romania
+
+
+
+
+arXiv:2406.05273v1 [nucl-ex] 7 Jun 2024
+                                          c Faculty of Physics, University of Bucharest, 405 Atomistilor, POB MG-11, RO-077125, Bucharest-Măgurele, Romania
+                                                                                                 ,
+                                          d "Horia Hulubei" National Institute of Physics and Nuclear Engineering, 30 Reactorului, POB MG-6, RO-077125, Bucharest-Măgurele, Romania
+                                          e KU Leuven, Instituut voor Kern- en Stralingsfysica, B-3001, Leuven, Belgium
+                                          f Université de Bordeaux, CNRS/IN2P3, UMR 5797, F-33170, Gradignan, France
+                                          g Instituto de Fisica Corpuscular, CSIC-UV, 46980, Gradignan, Spain
+                                          h GANIL, CEA/DSM-CNRS/IN2P3, Bd Henri Becquerel, 14000, Caen, France
+                                          i Université de Bordeaux, CNRS/IN2P3, LP2I Bordeaux, UMR 5797, F-33170, Gradignan, France
+                                          j Extreme Light Infrastructure - Nuclear Physics, Horia Hulubei National Institute for R&D in Physics and Nuclear Engineering
+
+                                          (IFIN-HH), 077125, Bucharest-Magurele, Romania
+                                          k Natural Resources Institute Finland, Yliopistokatu 6B, FI-80100, Joensuu, Finland
+                                          l Finnish Institute for Educational Research, University of Jyväskylä, P.O. Box 35, FI-40014, Jyväskylä, Finland
+                                          m Center for Theoretical Physics, Sloane Physics Laboratory, Yale University, New Haven, Connecticut 06520-8120, Connecticut, USA
+
+
+
+                                          ARTICLE INFO                                         ABSTRACT
+                                          Keywords:                                            A direct measurement of the ground-state-to-ground-state electron-capture decay 𝑄 value of 95 Tc has
+                                          Penning trap                                         been performed utilizing the double Penning trap mass spectrometer JYFLTRAP. The 𝑄 value was
+                                          mass measurements                                    determined to be 1695.92(13) keV by taking advantage of the high resolving power of the phase-
+                                          ultra-low 𝑄 value                                    imaging ion-cyclotron-resonance technique to resolve the low-lying isomeric state of 95 Tc (excitation
+                                          electron capture                                     energy of 38.910(40) keV) from the ground state. The mass excess of 95 Tc was measured to be
+                                          neutrino mass                                        −86015.95(18) keV/c2 , exhibiting a precision of about 28 times higher and in agreement with the
+                                                                                               value from the newest Atomic Mass Evaluation (AME2020). Combined with the nuclear energy-
+                                                                                               level data for the decay-daughter 95 Mo, two potential ultra-low 𝑄-value transitions are identified for
+                                                                                               future long-term neutrino-mass determination experiments. The atomic self-consistent many-electron
+                                                                                               Dirac–Hartree–Fock–Slater method and the nuclear shell model have been used to predict the partial
+                                                                                               half-lives and energy-release distributions for the two transitions. The dominant correction terms
+                                                                                               related to those processes are considered, including the exchange and overlap corrections, and the
+                                                                                               shake-up and shake-off effects. The normalized distribution of the released energy in the electron-
+                                                                                               capture decay of 95 Tc to excited states of 95 Mo is compared to that of 163 Ho currently being used for
+                                                                                               electron-neutrino-mass determination.
+
+
+                                              ∗ Principal corresponding authors                                                Neutrino oscillations in atmospheric, solar, and reactor
+                                                  zhuang.z.ge@jyu.fi ( Zhuang Ge);                                        neutrinos have confirmed that at least two neutrino mass
+                                          sevestrean.alin@theory.nipne.ro ( Vasile Alin Sevestrean);                      eigenstates have non-zero rest mass. However, these os-
+                                          jouni.t.suhonen@jyu.fi ( Jouni Suhonen)                                         cillations cannot assess the absolute mass scale, but only
+                                                ORCID (s): 0000-0001-8586-6134 ( Zhuang Ge); 0000-0003-0003-6022 (
+                                          Tommi Eronen); 0009-0009-9658-2386 ( Vasile Alin Sevestrean);
+                                                                                                                          the squared differences of the mass eigenstates [1, 2, 3].
+                                          0000-0002-9598-8415 ( Ovidiu Niţescu); 0000-0003-4632-7327 (                    Neutrinos are the second most abundant particles in the uni-
+                                          Sabin Stoica); 0000-0003-3514-6678 ( Marlom Ramalho);                           verse, and play an important role on cosmological scales [4].
+                                          0000-0002-9898-660X ( Jouni Suhonen); 0000-0002-6103-2845 (                     Accurate measurements of the total neutrino mass involve
+                                          Dmitrii Nesterenko); 0000-0003-1082-7602 ( Anu Kankainen);
+                                          0000-0002-1990-0848 ( Pauline Ascher); 0000-0002-0053-1691 (
+                                                                                                                          their imprint on the cosmic microwave background (CMB)
+                                          Samuel Ayet San Andres); 0000-0003-4448-7650 ( Olga Beliuskina);                as well as on structure formation in the early universe.
+                                          0000-0002-8851-7826 ( Pierre Delahaye); 0000-0002-1215-2269 (                        The most direct method to measure the absolute mass
+                                          Mathieu Flayol); 0000-0002-4317-3628 ( Marjut Hukkanen);                        scale of antineutrinos involves studying the electron en-
+                                          0000-0002-5279-0820 ( Arthur Jaries); 0000-0002-0451-125X ( Ari Jokinen);
+                                          0000-0001-9798-0655 ( Audric Husson); 0000-0003-3368-7307 ( Daid Kahl);
+                                                                                                                          ergy spectrum of 𝛽 − decay. Though the neutrinoless double
+                                          0000-0001-9883-1256 ( Joel Kostensalo); 0000-0001-9207-5824 (                   𝛽 − -decay experiments can be used to infer the effective
+                                          Jenni Kotila); 0000-0003-0934-8727 ( Iain Moore); 0000-0001-6515-2409 (         Majorana-neutrino mass from the measured lifetime, the
+                                          Marek Stryjczyk); 0000-0003-0276-6483 ( Ville Virtanen)
+                                              1 Present address: Facility for Rare Isotope Beams, Michigan State          exact relation depends on the mediator model and relies
+                                          University, 640 South Shaw Lane East Lansing, MI 48824, USA
+                                          Z. Ge, T. Eronen, V. A. Sevestrean et al.: Preprint submitted to Elsevier                                                                   Page 1 of 13
+                     High-precision measurements of the atomic mass and electron-capture decay 𝑄 value of 95 Tc
+
+on the calculation of the involved transition matrix ele-               double Penning trap mass spectrometer [35] at the University
+ments [5, 6, 7, 8]. The ongoing leading experiment for the              of Jyväskylä, Finland [36, 37].
+absolute neutrino mass scale determination is the Karlsruhe                 To generate 95 Tc ions, a natural Mo target foil was irradi-
+Tritium Neutrino (KATRIN) 𝛽 − -decay experiment which is                ated with a few 𝜇A proton beam at 45 MeV from the K-130
+designed to measure the electron-antineutrino mass, 𝑚𝜈 𝑒 ,              cyclotron at the Accelerator Laboratory of the University of
+with a sensitivity of 0.2 eV/c2 at 90% C.L. Most recently,              Jyväskylä. A helium-filled small volume gas cell was used
+KATRIN has set a limit of 𝑚𝜈 𝑒 < 0.8 eV/c2 (90% C.L.) [9,               to stop the recoils produced from the proton-induced fusion-
+10, 11]. Another experiment, Project 8, takes advantage                 evaporation reaction, and the ions were extracted using gas
+of the cyclotron radiation emission spectroscopy (CRES)                 flow and guided through a sextupole ion guide [38] with a
+technique via measurements of the tritium end-point spec-               combination of DC and RF fields. Subsequently, the ions
+trum. The new technique CRES will allow for an eventual                 were accelerated with a 30 kV electric potential, followed
+sensitivity to m𝜈 𝑒 down to 0.04 eV/c2 . The first frequency-           by mass separation using a 55◦ dipole magnet with a typical
+based neutrino mass limit of electron-weighted neutrino                 mass resolving power of 𝑀∕Δ𝑀 ≈ 500. After isobaric sepa-
+mass < 155 eV/c2 is extracted from the background-free                  ration for ions of 𝐴∕𝑞 = 95, including the reaction products
+                                                                        95 Nb+ , 95𝑚 Tc+ , 95 Tc+ and 95 Mo+ , they were directed to a
+measurement of the continuous tritium 𝛽 spectrum in a
+Bayesian (frequentist) analysis [12]. An alternative method             radiofrequency-quadrupole cooler-buncher (RFQ-CB) [39],
+in the ECHo [13, 14, 15, 16] and HOLMES [17, 18] ex-                    where they underwent accumulation, cooling, and bunching.
+periments, uses electron capture (EC) on 163 Ho, and has                    Decay-daughter ions of 95 Mo+ were prepared using the
+reached a current limit of 150 eV/c2 for the electron-neutrino          upstairs offline glow-discharge ion source. A 90◦ electro-
+mass [15].                                                              static bender selected ions either from the online target
+    A 𝑄 value as small as possible is desired in these                  station or the offline ion source for downstream transmission.
+single decay experiments for electron (anti)neutrino mass                   JYFLTRAP comprises two cylindrical Penning traps in
+determination. The effective fraction of decays in a given              a 7-T superconducting solenoid. The first trap, functioning
+energy interval Δ𝐸 at the endpoint area will be larger with             as a purification trap, is filled with helium buffer gas and is
+a lower 𝑄 value [19, 20]. Currently, only ground-state-to-              used for isobaric purification through the sideband buffer gas
+ground-state (gs-to-gs) decay cases 3 H (𝛽 decay) and 163 Ho            cooling technique [40]. This method achieves purification
+(electron capture), are being used for direct neutrino-mass-            with a mass resolving power of ≈ 105 . In the purification
+determination experiments. Ongoing intensive searches for               trap, all cooled and centered ions (95 Nb+ , 95𝑚 Tc+ , 95 Tc+ ,
+isotopes undergoing 𝛽/EC decays from the ground state to                and 95 Mo+ ) are initially excited to a large magnetron motion
+an excited state with a low 𝑄 value are actively conducted              orbit. This is accomplished by applying a dipole excitation
+at JYFLTRAP, LEBIT, CPT, ISOTRAP and SHIPTRAP                           at the magnetron motion frequency 𝜈− for approximately
+Penning traps [21, 22, 23, 24, 25, 26, 27, 28, 29, 28, 30, 31,          11 ms. Subsequently, a quadrupole excitation is executed
+32, 33, 34]. Penning trap mass spectrometry (PTMS) is the               for approximately 100 ms to center the ions of interest
+leading technique for accurate and precise mass and 𝑄 value             through collisions with the buffer gas. The buffer gas cooling
+determination, and it is hitherto the only direct method to             technique eliminated 95 Mo+ but did not have enough mass
+measure the decay 𝑄 value to a sub-keV precision or better              resolving power to remove the other aforementioned ions.
+to verify whether a potential candidate is an ultra-low (< 1            To prepare mono-isotopic samples of 95 Tc+ , the coupling
+keV) 𝑄-value transition or not.                                         of the dipolar excitation with Ramsey’s method of time-
+    In this article, we report on the first direct measurement          separated oscillatory fields [41] and the phase-imaging ion-
+of the gs-to-gs EC 𝑄 value of 95 Tc with the JYFLTRAP                   cyclotron-resonance (PI-ICR) technique [42, 43] was uti-
+PTMS. The precise 𝑄 value obtained in this study, in con-               lized, as described in details in [34]. A plot of the Ramsey-
+junction with nuclear energy level data for excited states of           type dipole excitation frequency scan with a 5 ms (On) -
+95 Mo, is utilized to ascertain their ground-state-to-excited-          17 ms (Off) - 5 ms (On) excitation pattern in the second
+state (gs-to-es) 𝑄 values. In the case of 95 Tc, there are two          (precision) trap, filtered by the positional gates using the PI-
+potential low 𝑄-value gs-to-es EC transitions, that could               ICR identification with a 755 ms phase accumulation time,
+be used for neutrino-mass detection. To explore this po-                is shown in Fig. 1.
+tential, we have utilized two computational approaches, the                 For 𝑄-value measurements, the PI-ICR method is used
+atomic self-consistent many-electron Dirac–Hartree–Fock–                to measure the cyclotron frequency, 𝜈𝑐 = 𝑞𝐵∕(2𝜋𝑚), where
+Slater method and the nuclear shell model, to predict the               𝐵 is the magnetic field strength, 𝑞 is the charge and 𝑚
+partial half-lives and energy-release distributions for the EC-         the mass of the stored ion. The PI-ICR technique [43]
+decay transitions in question.                                          provides around 40 times better resolving power than the
+                                                                        conventional time-of-flight ion-cyclotron-resonance (TOF-
+                                                                        ICR) method [43, 44, 45]. Two timing patterns are needed
+1. Experimental method                                                  for the determination of 𝜈𝑐 . The patterns differ only in
+   The experiment was performed at the Ion Guide Isotope                their quadrupolar conversion pulse, separated in time by the
+Separator On-Line facility (IGISOL) using the JYFLTRAP                  defined phase-accumulation time, 𝑡𝑎𝑐𝑐 . The phase images
+                                                                        of these two are projected onto a position-sensitive MCP
+
+
+Z. Ge, T. Eronen, V. A. Sevestrean et al.: Preprint submitted to Elsevier                                                  Page 2 of 13
+                     High-precision measurements of the atomic mass and electron-capture decay 𝑄 value of 95 Tc
+
+detector after the trap. Additionally a center point, measured                    Ramsey cleaning frequency scan                       PI-ICR identification
+without any excitations, is needed for angle determination.                     10      95Tc               (a)                   (b)                           95Tc
+                                                                                          95mTc                                                                95mTc
+     The angle between two phase images of the projected                         8        95Nb                              10                                 95Nb
+
+radial motions with respect to the center spot is denoted as                     6                                                                   Center
+𝛼𝑐 = 𝛼+ − 𝛼− , where 𝛼+ and 𝛼− represent the polar angles of           Counts
+                                                                                 4                                 Y (mm)    0
+the cyclotron and magnetron motion phases. The cyclotron
+frequency 𝜈𝑐 is derived from: 𝜈𝑐 = (𝛼𝑐 + 2𝜋𝑛𝑐 )∕2𝜋𝑡𝑎𝑐𝑐 ,                         2                                          10
+where 𝑛𝑐 represents the full number of revolutions made                          0
+by the measured ions during the phase accumulation time                              20 10 0           10 20                           10       0         10
+                                                                                     Frequency - 1130612.40 (Hz)                             X (mm)
+𝑡𝑎𝑐𝑐 . Different accumulation times for 95 Tc+ were utilized
+to unambiguously assign 𝑛𝑐 . An accumulation time of 574                Figure 1: (Color online). (a) Ramsey-type dipole excitation fre-
+ms was employed for the actual measurements to determine                quency scan with a 5 ms (On) - 17 ms (Off) - 5 ms (On) excitation
+the final 𝜈𝑐 for both 95 Tc+ and 95 Mo+ ions; the choice                pattern in the second trap filtered by the positional gates shown
+                                                                        in (b) using the PI-ICR identification (755 ms phase accumulation
+also ensures that any leaked isobaric contaminant would not
+                                                                        time) plot. The used angular gates are highlighted. The vertical
+overlap with the ions of interest. The positions of the phase
+                                                                        dashed blue line shows the chosen optimal frequency to transmit
+spots for magnetron and cyclotron motion were carefully                 95
+                                                                           Tc ions while suppressing the others.
+selected to maintain an angle 𝛼𝑐 within a few degrees. This
+choice aimed to minimize the shift in the 𝜈𝑐 ratio of the
+95 Tc+ -95 Mo+ pair due to the conversion of the cyclotron
+                                                                        cycles were summed to have reasonable statistics for fitting.
+motion to magnetron motion and the possible distortion
+                                                                        The phase angles were calculated accordingly to deduce the
+of the ion-motion projection onto the detector to a level
+                                                                        cyclotron frequencies of each ion species. The cyclotron fre-
+well below 10−10 [44]. The excitation of the 𝜈+ delay was
+                                                                        quency 𝜈𝑐 of the daughter 95 Mo+ as a reference was linearly
+systematically scanned over one magnetron period, while
+                                                                        interpolated to the time of the measurement of the parent
+the extraction delay varied over one cyclotron period. This             95 Tc+ (ion of interest) to deduce the cyclotron frequency
+accounted for any residual magnetron and cyclotron motion
+                                                                        ratio 𝑅. Only the bunches with less than five detected ions
+that might have shifted the different spots. The total data
+                                                                        were considered in the data analysis in order to reduce a
+accumulation time of interleaved measurements of 𝜈𝑐 for
+95 Tc+ -95 Mo+ ions was ≈ 4.9 hours, respectively.                      possible cyclotron frequency shift due to ion-ion interac-
+                                                                        tions [52, 53]. The count-rate related frequency shifts were
+     The gs-to-gs electron-capture 𝑄 value, 𝑄EC , can be
+                                                                        not observed in the analysis. The temporal fluctuation of the
+derived from the mass difference of the decay pair:
+                                                                        magnetic field 𝛿𝐵 (𝜈𝑐 )∕𝜈𝑐 = Δ𝑡 × 2.01(25) × 10−12 /min [42],
+ 𝑄EC = (𝑀𝑝 −𝑀𝑑 )𝑐 2 = (𝑅−1)(𝑀𝑑 −𝑞𝑚𝑒 )𝑐 2 +(𝑅⋅𝐵𝑑 −𝐵𝑝 ),                  where Δ𝑡 is the time interval between two consecutive
+                                                                        reference measurements, is considered in the final results.
+                                                               (1)      Contribution of temporal fluctuations of the magnetic field
+where 𝑀𝑝 and 𝑀𝑑 represent the masses of the parent and                  to the final frequency ratio uncertainty was less than 10−10
+daughter atoms, respectively, and 𝑅 (=𝜈𝑐,𝑑 ∕𝜈𝑐,𝑝 ) denotes              since the parent-daughter measurements were interleaved
+their cyclotron frequency ratio for singly charged ions (𝑞 =            with Δ𝑡 < 10 minutes. The frequency shifts in the PI-ICR
+1), with 𝑚𝑒 being the mass of an electron. The electron                 measurement due to ion image distortions were well below
+binding energies of the parent and daughter atoms, denoted              the statistical uncertainty and thus ignored in the calculation
+as 𝐵𝑝 and 𝐵𝑑 , are neglected due to their small values (on              of the final uncertainty. Furthermore, decay pair ions 95 Tc+ -
+                                                                        95 Mo+ , being mass doublets, cancel many of the systematic
+the order of a few eVs [46]), and 𝑅 is close to 1. Since
+both the parent and daughter ions have the same 𝐴∕𝑞 and                 uncertainties in the cyclotron frequency ratio.
+their relative mass difference Δ𝑀∕𝑀 < 10−4 , the mass-                      The weighted mean ratio 𝑅 of all single ratios was
+dependent error becomes negligible compared to the statis-              calculated along with the inner and outer errors to deduce the
+tical uncertainty achieved in the measurements. Also, the               Birge ratio [54]. The maximum of the inner and outer errors
+contribution of uncertainty to the 𝑄 value from the mass                was taken as the weight to calculate 𝑅. In Fig. 2, results of
+uncertainty of the reference (daughter), which is 0.12 keV/c2           the analysis including all data with comparison to literature
+for 95 Mo [47], can be neglected.                                       values are demonstrated. The final parent-to-daughter fre-
+                                                                        quency ratio 𝑅 with their uncertainty is determined to be
+                                                                        1.000 019 183 9(15). The corresponding gs-to-gs 𝑄 values
+2. Results and discussion
+                                                                        is 1695.92(13) keV.
+    The determination of 𝑄EC depends on the measured                        The gs-to-gs 𝑄EC value of 1695.92(13) keV from this
+cyclotron frequency ratio 𝑅 via Eq. 1. Two data sets for                work is ≈ 37 times more precise than that deduced from
+95 Tc+ -95 Mo+ were collected. A full scanning measurement
+                                                                        the evaluated masses in AME2020 [55, 47]. The mea-
+of the magnetron phase, cyclotron phase and center spot in              sured 𝑄EC value has a deviation of 4.9(50) keV from the
+sequence (one cycle) was completed in less than 5 minutes               AME2020 value and is ≈1𝜎 larger. The 𝑄EC value in
+for each ion species. In the analysis, the position of each
+spot was fit with the maximum likelihood method. A few
+
+Z. Ge, T. Eronen, V. A. Sevestrean et al.: Preprint submitted to Elsevier                                                                          Page 3 of 13
+                                                High-precision measurements of the atomic mass and electron-capture decay 𝑄 value of 95 Tc
+
+Table 1
+Potential candidate transitions of initial state (ground state) of parent nuclei 95 Tc (9/2+ ) to the final states (excited states) of daughter
+95
+   Mo with ultra-low 𝑄 values. The first column lists the excited final state of 95 Mo for the low 𝑄 value transition. The decay type is provided
+in the second column. The third and fourth columns present the derived decay 𝑄EC values in keV, sourced from literature (Lit.) [47] and
+this work (T. W.), respectively. The fifth column displays the experimental excitation energy 𝐸 ∗ with its experimental error [48, 49, 50] in
+keV. The sixth column shows the confidence (𝜎 ) of the 𝑄∗EC being positive/negative. Columns seven to nine, denoted as Δ𝑥, represent
+the distance of 𝑄EC values to the computed atomic relaxation energy following the electron capture 𝜀𝑥 in the daughter atoms [51].
+FNU means forbidden non-unique. Spin-parity assignments and energy values enclosed in braces {} signify uncertain assignments or
+uncertainties in excitation energy, resulting in uncertainties in the decay type or decay energy. All the energies are in unit of keV.
+
+                                                                   𝑄∗EC            𝑄∗EC                         𝑄∕𝛿𝑄        ΔK         ΔL1          ΔL2
+                  Final state                   Decay type                                              E∗
+                                                                   (Lit.)         (T. W.)                       (T. W.)   (T. W.)     (T. W.)      (T. W.)
+              95 Mo (9/2+ )                       allowed         15.6(50)       20.52(61)       1675.40(60)      33      0.47(61)   17.64(61)    17.89(61)
+95 Mo ({7/2+ , 9/2+ })                           {allowed}         8.0(51)        12.9(10)        1683.0(10)      13                  10.0(10)     10.3(10)
+              95 Mo (1/2+ )                      4th FNU         -1.0({51})      3.92({13})        1692({})      {29}                1.04({13})   1.29({13})
+
+
+
+                                    8
+                                             1σ conf. area (AME2020)
+                                                                                                               of 95 Tc to the three excited states of interest are energetically
+                                                             AME2020
+                                              1σ conf. area (this work)
+                                                                                                               allowed.
+
+
+                        -
+                                                              this work              1700                          In case of EC, the closer the 𝑄 value of the decay to
+                                                                PI-ICR
+                                    3                                                                          one of the ionization energies of the captured electrons, the
+
+
+
+
+  νc(95Mo+)/νc(95Tc+) - R (10-8)
+                                                                                                               larger the resonance enhancement of the rate near the end-
+
+                                                                                              Q (keV)
+                                                                                     1695                      point, where the effects of a non-vanishing neutrino mass
+                                    -2
+                                                                                                               are relevant. The event-rate dependence on the 𝑄 value near
+                                                                                                               the end-point for EC is steeper than that for 𝛽 − decay. As
+                                    -7                                               1690                      tabulated in Table 1, Δ𝑥 gives the distance of the 𝑄∗EC value
+                                                                                                               to the computed atomic relaxation energy 𝜀𝑥 following the
+                                                                                                               capture of electrons in the allowed daughter atomic shells
+                                   -12                                                                         (𝑥 = K, L1, L2, and other electrons from s-levels and p1∕2 -
+                                         0             5                    10                                 levels from the third and higher shells). For the state with
+                                             Number of measurement                                             the excitation energy of 1675.40(60) keV, the captures of
+Figure 2: (Color online). The measured experimental results from                                               electrons occupying the K and higher shells for the transition
+this work compared to the literature values [55, 47]. The devia-                                               95 Tc (9/2+ ) → 95 Mo∗ are energetically allowed, while for
+tions of the individually measured cyclotron frequency ratios 𝑅                                                states with the excitation energy of 1683.0(10) keV and 1692
+(𝜈𝑐 (95 Mo+ )/𝜈𝑐 (95 Tc+ )) from the measured value 𝑅 (left axis) and 𝑄                                        keV, only electrons from s-levels and p1∕2 -levels from the
+value (right axis) in this work are compared to values adopted from                                            second (L) and higher shells can possibly be captured due
+AME2020. The red points with uncertainties represent individual
+                                                                                                               to angular momentum conservation and the finite overlap
+measurements using the PI-ICR method. Vertical brown dashed
+                                                                                                               of their wave function with the nucleus. The transition 95 Tc
+lines separate measurements conducted at different time slots.
+The weighted average value 𝑅 is depicted by the solid red line,
+                                                                                                               (9/2− ) → 95 Mo∗ (1692 keV), giving the values of 1.04({13})
+and its 1𝜎 uncertainty band is shaded in red. The dashed blue                                                  keV and 1.29({13}) keV for the distance of 𝑄∗EC to the
+line illustrates the difference between our new value and the one                                              computed atomic relaxation energy following the electron
+referenced in AME2020, with its 1𝜎 uncertainty area shaded in                                                  capture 𝜀𝐿1 = 2.878 keV and 𝜀𝐿2 = 2.632 keV, is of the
+blue.                                                                                                          decay type of 4th FNU (forbidden non-unique). It has a
+                                                                                                               long half-life which will result in an extremely low fraction
+                                                                                                               of events landing near the endpoint. This transition is not
+AME2020 is derived primarily from two 𝛽 + -decay exper-                                                        of interest for future neutrino mass determination due to
+iments 95 Tc(𝛽 + )95 Mo [56, 57]. Combined with the atomic                                                     the low branching ratio. To confirm whether the emitted
+mass of 95 Mo (mass excess: −87711.87(12) keV/c2 ) from                                                        neutrino energy 1.04({13}) keV is ultra-low, further high-
+AME2020 [47, 55], we deduce the mass excess of its                                                             precision measurements of the excitation energy of the state
+parent nucleus 95 Tc (9/2+ ) to be −86015.95(18) keV/c2 . The                                                  are required. The parity of the 1683.0(10) keV state needs to
+mass of 95 Tc in AME2020 is primarily evaluated from 𝛽 + -                                                     be determined to verify the decay type of the transition to this
+decay experiments 95 Tc(𝛽 + )95 Mo and 95 Ru(𝛽 + )95 Tc with                                                   state. The gs-to-gs 𝑄 value of 95 Tc is now well refined to sub-
+influence of 97.4% and 2.6%, respectively [56, 58, 59].                                                        keV uncertainty, combined with the energy level of 1675.40-
+    The high-precision electron-capture energy from this                                                       keV state, an ultra-low distance (0.47 keV) of 𝑄∗EC to the
+work, together with the nuclear energy level data from                                                         computed atomic relaxation energy following the electron
+Ref. [48, 49, 50] of the excited states of 95 Mo as tabulated in                                               capture 𝜀𝑘 = 20.054 keV [51] is observed.
+Table 1, was used to determine the gs-to-es 𝑄 value (𝑄∗EC )
+of three candidate states as shown in Table 1. The newly
+determined 𝑄∗EC confirm that the decay of the ground state
+
+Z. Ge, T. Eronen, V. A. Sevestrean et al.: Preprint submitted to Elsevier                                                                                           Page 4 of 13
+                      High-precision measurements of the atomic mass and electron-capture decay 𝑄 value of 95 Tc
+
+3. Theoretical predictions                                              the formalism used in [27] by adding the shake-up and
+                                                                        shake-off corrections into the energy distribution 𝜌(𝐸). Here
+    In the following we employed two calculation methods in
+                                                                        𝐸 is related to the energy of the neutrino 𝐸𝜈 and the Q
+order to predict the transition half-life and the distribution of       value as 𝐸 = 𝑄∗EC − 𝐸𝜈 . The momentum of the neutrino
+energy released in the decay, namely atomic many-electron                                    √
+Dirac–Hartree–Fock–Slater (DHFS) self-consistent method                 is denoted as 𝑝𝜈 = 𝐸𝜈2 − 𝑚2𝜈 . The Coulomb amplitude is
+and the nuclear shell model many-nucleon framework. The                 represented as 𝛽𝑥 , while 𝑛𝑥 is the relative occupancy of the
+DHFS framework has been proven adequate for this type of                shell. The intrinsic line-widths of Breit–Wigner resonances
+calculations in our previous work [60].                                 centered at 𝜀𝑥 are denoted as Γ𝑥 and are taken from [63]. The
+    Using the DHFS method we obtained the wave-functions                Fermi constant 𝐺F and the Cabibbo angle 𝜃C are combined
+and the energy levels of the atomic electrons. The calcula-             in 𝐺𝛽 = 𝐺F cos 𝜃C . The nuclear structure information is
+tions were performed for both the initial atom and the final            contained in the shape factor 𝐶 in terms of the nuclear form
+atom. The initial atom was in its ground state. For the final                     (0)
+                                                                        factor 𝐴 𝐹101 [64]:
+atom, we considered all possible states with the electron
+configuration of the initial atom having a hole in each shell                                          [                     ]2
+from which the electron could be captured. We assumed a                              [           ]2             𝑔A
+                                                                                         𝐴 (0)
+central field 𝑉 (𝑟) for the atomic system. The potential has                  𝐶=          𝐹101        = −√             𝑀GT        ,           (5)
+                                                                                                             2𝐽𝑖 + 1
+three components as given in [61]:
+                                                                        where 𝑀GT is the Gamow–Teller nuclear matrix element
+                                                                        [65]. The angular momentum of the initial nucleus is denoted
+       𝑉DHFS (𝑟) = 𝑉nuc (𝑟) + 𝑉el (𝑟) + 𝑉ex (𝑟),               (2)      as 𝐽𝑖 , while the strength of the weak axial coupling is
+                                                                        represented as 𝑔A . For this calculation, we took values for 𝑔A
+where 𝑉nuc (𝑟), 𝑉el (𝑟), 𝑉ex (𝑟) are the nuclear, electronic and
+                                                                        in the conservative interval 0.7 to 1 [66, 67, 68] and present
+exchange potential. The nuclear potential takes into account
+                                                                        the partial half-life corresponding to the mean decay rate in
+a realistic Fermi charge distribution in the nucleus [62].
+                                                                        Table 3. The mean rate corresponds to a 𝑔A value equal to
+The electronic potential is generated based on the charge
+                                                                        0.857. The half-life values for all 𝑔A are between −33.3%
+distribution of the entire electron cloud. The procedure is
+                                                                        and +36.1% of each mean value.
+iterative: after solving for the wave functions of the elec-
+                                                                            We define 𝜆(𝐸) as the total decay probability in the
+trons, the charge distribution is recalculated and thus the
+                                                                        interval (0, 𝐸):
+potential as well. Then the computation is restarted until
+convergence. The exchange potential assures the correct                                        𝐸    ( )
+asymptotic behaviour of the potential at 𝑟 → ∞. For the                       𝜆(𝐸) =               𝜌 𝐸 ′ 𝑑𝐸 ′                                 (6)
+                                                                                          ∫0
+atomic structure calculations we made use of the RADIAL
+                                                                                                                           (          )
+subroutine package [61], which also contains the DHFS.F                 and the total decay constant is calculated as 𝜆 ≡ 𝜆 𝑄∗EC − 𝑚𝜈 .
+code.                                                                   After integration, using the narrow-width approximation, the
+    We denote the electron states as |(𝑛, 𝜅)⟩, where 𝑛 is the           decay rate can be written as
+principal quantum number and 𝜅 is the relativistic quantum                         ∑
+number. The atomic relaxation energy following the capture                     𝜆=       𝜆𝑥 ,                                      (7)
+of an electron from the 𝑥 = (𝑛, 𝜅) shell is denoted as 𝜀𝑥 . The                      𝑥
+
+values for 𝜀𝑥 are calculated according to the refined energy            with the partial decay constant defined as
+conservation in [60]:
+                                                                                         𝐺𝛽2                    (         )
+       𝜀𝑥 = |𝑇g.s. | − |𝑇𝑥 |,                                  (3)            𝜆𝑥 =             𝐶𝑛𝑥 𝛽𝑥2 𝐵𝑥 𝑆𝑥 𝑝𝜈𝑥 𝑄∗EC − 𝜀𝑥 ,       (8)
+                                                                                     (2𝜋)2
+where 𝑇g.s. and 𝑇𝑥 are the total binding energy of the final                          √(           )2
+atom in the ground state and in the excited state with a hole           where 𝑝𝜈𝑥 =      𝑄∗EC − 𝜀𝑥 − 𝑚2𝜈 .
+in the 𝑥 shell.                                                             While an electron is captured by the nucleus, the other
+    For allowed transitions the energy distribution of an EC            electrons (the spectator electrons) can undergo some pro-
+event is calculated as a sum over all atomic shells with                cesses which affect the decay rate. In the following subsec-
+𝜅 = ±1 as                                                               tions we will present a couple of corrections related to those
+                                                                        processes.
+               𝐺𝛽2        ∑                        Γ𝑥 ∕(2𝜋)
+    𝜌(𝐸) =            𝐶     𝑛𝑥 𝛽𝑥2 𝐵𝑥 𝑆𝑥 𝑝𝜈 𝐸𝜈 (      )2        ,       3.1. Exchange and overlap corrections
+              (2𝜋)2       𝑥                     𝐸 − 𝜀𝑥 + Γ2𝑥 ∕4             In the lowest-order approximation of the EC-decay pro-
+                                                             (4)        cess an electron is captured from an atomic shell 𝑥 by the
+                                                                        nucleus and a hole in this atomic shell is observed. However,
+where 𝐵𝑥 and 𝑆𝑥 are the exchange and overlap corrections,               the electrons are identical particles and one cannot distin-
+and the shake-up and shake-off corrections, respectively, as            guish between them leading to the possibility of a higher-
+discussed in the following subsections. Here we go beyond               order process where first an electron is captured from shell 𝑦,
+
+Z. Ge, T. Eronen, V. A. Sevestrean et al.: Preprint submitted to Elsevier                                                             Page 5 of 13
+                                               High-precision measurements of the atomic mass and electron-capture decay 𝑄 value of 95 Tc
+                                                                                                                                                 11 +
+                                                                                                                                                 2
+                                                              11 +                                                                                9+
+                                                    95                              11 +                                         95
+                          1.25   1− 3−                   Tc    2               9+   29−
+                                                                                                      7+
+                                                                                                      2
+                                                                                                                                      Mo          2
+                                                                                                                                                  5+
+                                                                                                                                                                  3+
+                                                                                                                                                                  2
+                                 2, 2                7+        3−              2      2               5+                                          2
+                                                     2                         9−
+                                                     5 +
+                                                               2
+                                                              11 +             2
+                                                                                     11 +
+                                                                                     2
+                                                                                                      2
+                                                                                                              7+                ( 23 + 5+
+                                                                                                                                     , 2
+                                                                                                                                          )
+                                                    (2)        2               7+                             2                     5+                                                7+
+                                 ( 12 + )            3+ 5+     5+              2                              1−
+                                                                                                                                    2                                  1+
+                            1                                  2                                              2                                                   7+
+                                                                                                                                                                                      2
+
+
+
+
+Excitation Energy (MeV)
+                                 11 +                2, 2                                                     9+                                                       2              9+
+                                 2                   3−                        3+                                                                 9+              2    5+             2
+                                                                               2                              2                                   2               1+
+                                 13 +                2        13 +                  13 +              3+                                                               2
+                                 2                                                                    2                                                           2
+                                                              2                     2                          3+                                 5+
+                                                                                                               2                  1−              2
+                                                                                                               7+
+                          0.75     5−
+                                                                                     3−
+                                                                                     2                5−       2
+                                                                                                                                  2
+                                                                                                                                                                                      1+
+                                                              5+                                      2                                           1+                   3+             2
+                                   2                3−        2                5−    5+                                                           2
+                                   5+                         3−               2     2                                                                                 2
+                                                    2
+                                   2                          2                                                                                   3+
+                                                                                                                                                  2
+                                                                                                             ( 72 + )
+                           0.5                                                                                                                                         7+
+                                                                                                                                                                       2
+                                                                                                                                                  7+
+                                   7+                                                                                                             2
+                                   2
+                          0.25                                 7+
+                                                               2
+                                                                                     7+
+                                                                                     2                         3+
+                                                                                                               2                                  3+                   3+
+                                                                                                                                                  2                    2
+
+                                                    1−
+                                                                               9+
+                                                                                                      1−                        ( 52 + )
+                                   9+                         1−                     9+               2        5+                                 5+                   5+
+                            0      2
+                                                    2
+                                                              2                2     2                         2                                  2                    2
+
+
+                                            Eval.                    jj45pna                jj45pnb                     Eval.                           jj45pna             jj45pnb
+
+Figure 3: Computed level schemes of 95 Tc and its daughter 95 Mo using the Hamiltonians jj45pna and jj45pnb. A comparison with the
+available data is performed with the parentheses denoting uncertainty in parity and spin-parity assignments. The evaluated experimental
+energies are gathered from [50].
+
+
+
+different from 𝑥, and simultaneously an electron from shell
+𝑥 is promoted to shell 𝑦 and, again, the hole is observed                                                                                  ∑
+in shell 𝑥. In both situations the hole appears in the same                                                         𝑆𝑛𝜅 = 1 +                    𝑃𝑚𝜇 .                                     (11)
+atomic shell, thus making those two paths for the EC decay                                                                                 𝑚,𝜇
+
+indistinguishable from one another. The related higher-order                                               Here 𝑃𝑚𝜇 represents the probability that a spectator electron
+correction is called the exchange correction.                                                              from |(𝑚𝜇)⟩ undergoes the shake-up or shake-off process.
+    After the EC decay the atomic number of the nucleus                                                    A spectator electron can remain in the initial shell, can
+decreases by one unit and a hole is left in the daughter                                                   swap shells with another spectator electron or be promoted
+nucleus. Those changes affect the spectator electrons and                                                  or ejected. Thus 𝑃𝑚𝜇 can be computed as unity minus the
+thus their initial |(𝑚, 𝜅)⟩ and final ||(𝑚, 𝜅)′ ⟩ wave functions                                           probability for the electron to remain in the initial shell and
+do not perfectly overlap anymore, i.e., ⟨(𝑚, 𝜅)′ ||(𝑚, 𝜅)⟩ ≠ 1.                                            the probability to swap shells, as
+We use here the generalized formula from [69]:                                                                                     ⟨                 ⟩
+                                                                                                                 𝑃𝑚𝜇 =        1 − | (𝑚, 𝜇)′ ||(𝑚, 𝜇) |2𝑛𝑚𝜇
+                                                                                                                                ∑             ⟨                ⟩
+                                  | 𝑏 |2                                                                                      −     𝑛′𝑙𝜇 𝑛𝑚𝜇 | (𝑙, 𝜇)′ ||(𝑚, 𝜇) |2 ,  (12)
+                           𝐵𝑛𝜅 = || 𝑛𝜅 || ,                                                      (9)                                          𝑙≠𝑚
+                                  | 𝛽𝑛𝜅 |
+                                                                                                           where 𝑛𝑥 represents the occupancy of the shell 𝑥.
+where 𝛽𝑛𝜅 is the previously mentioned Coulomb amplitude,
+                                                                                                               We also computed the impact of the two corrections on
+and
+            [                         ]                                                                    our theoretical calculations. Both the exchange and overlap
+              ∏⟨                  ⟩𝑛𝑚𝜇 ⟨                    ⟩− 1                                           corrections and the shake-up and shake-off effects increase
+                         ′|
+ 𝑏𝑛𝜅 =             (𝑚, 𝜇) |(𝑚, 𝜇)           (𝑛, 𝜅)′ ||(𝑛, 𝜅) 2|𝜅|                                          the total decay rate by 8.1% and 8.6%, respectively. The
+              𝑚,𝜇                                                                                          impact of exchange and overlap corrections is 7.5% and
+              [                                   ]
+                      ∑        ⟨(𝑚, 𝜅)′ ||(𝑛, 𝜅)⟩                                                          7.8%. In comparison, the shake-up and shake-off effects
+            × 𝛽𝑛𝜅 −       𝛽𝑚𝜅                         .       (10)                                         account for 0.61% and 0.64%. The first value in each pair of
+                               ⟨(𝑚, 𝜅)′ |(𝑚, 𝜅)⟩
+                      𝑚≠𝑛                                                                                  numbers refers to the decay corresponding to 𝑄∗EC = 20.52
+This higher-order correction is called the overlap correction.                                             keV while the second one refers to 𝑄∗EC = 12.9 keV. This
+                                                                                                           increase in the decay rate is the result of the fact that both
+3.2. Shake-up and shake-off effects                                                                        corrections open new channels for the decay process.
+    During the EC decay, a spectator electron can be pro-
+moted to upper unoccupied shells, and this process is called                                               3.3. Nuclear Matrix Elements
+the shake-up effect. The spectator electron can also be                                                        For the nuclear-structure calculation we employed the
+ejected to the continuum, and this process is called the shake-                                            NuShellX@MSU [74] code using the shell-model formalism.
+off effect. We consider a maximum of one spectator electron                                                We used interactions jj45pna [75], a two-nucleon poten-
+undergoing this transition, such that in the final state we                                                tial with a perturbative G-matrix approach with the sin-
+would have at most two holes in the atomic shell. We use the                                               gle particle energies adjusted in the Coulomb part to re-
+formalism developed in [69] to end up with the following                                                   produce the recent results in [76] and jj45pnb [77], both
+expression for the 𝑆𝑥 factor of Eq. (4)
+
+Z. Ge, T. Eronen, V. A. Sevestrean et al.: Preprint submitted to Elsevier                                                                                                        Page 6 of 13
+                          High-precision measurements of the atomic mass and electron-capture decay 𝑄 value of 95 Tc
+
+Table 2
+Comparison of the experimental excitation energies 𝐸exc (measured in keV), electric quadrupole moments 𝑄 (measured in 𝑒barns),
+and magnetic dipole moments 𝜇 (measured in nuclear magnetons, 𝜇𝑁 ), with those computed by the NSM using the jj45pna, jj45pnb,
+and glekpn Hamiltonians. The experimental evaluated energies are sourced from [50] and the nuclear moments from [70, 71, 72, 73].
+                                                   𝑝
+The calculations employed effective charges of 𝑒ef f = 1.5𝑒 for protons and 𝑒𝑛ef f = 0.5𝑒 for neutrons, and the bare g-factors 𝑔𝑙 (𝑝) = 1,
+𝑔𝑙 (𝑛) = 0, 𝑔𝑠 (𝑝) = 5.585, and 𝑔𝑠 (𝑛) = −3.826 were used for determining the nuclear moments.
+                 Experimental Evaluation                         jj45pna                                               jj45pnb                                       glekpn
+ Isotope           𝐸exc        𝑄                𝜇       𝐸exc      𝑄           𝜇                       𝐸exc               𝑄                  𝜇               𝐸exc      𝑄              𝜇
+   (𝐽 𝜋 )         (keV)     (𝑒barn)           (𝜇𝑁 )     (keV)   (𝑒barn)     (𝜇𝑁 )                     (keV)           (𝑒barn)             (𝜇𝑁 )             (keV)   (𝑒barn)        (𝜇𝑁 )
+            +
+95 Tc   ( 92 )      0      -                  5.94(6)    11     -0.1392    6.3286                          0          -0.1508           6.3342                 0    0.0784        6.3127
+95 Mo ( 5 + )       0      -0.022(1)       -0.9132(3)    0      -0.0379    -0.9418                         0          -0.0238           -0.9768              574    -0.3359      -0.8376
+        2
+95 Mo ( 3 + )      204     -               -0.404(12)   151     0.0672     -0.0734                    165             0.0656            -0.1335              816    -0.0782       0.6095
+        2
+
+
+
+
+sharing the same jj45pn model space consisting of the pro-                    momentum and parity uncertain {7/2+ , 9/2+ }, the closest
+ton 0𝑓5∕2 -1𝑝3∕2 -1𝑝1∕2 -1𝑔9∕2 orbitals and the neutron 0𝑔7∕2 -                                                         ∗ = 1584 keV,
+                                                                              correspondence is for jj45pna the energy 𝐸th
+1𝑑5∕2 -1𝑑3∕2 -2𝑠1∕2 -0ℎ11∕2 orbitals with no truncations. Ad-                                          ∗
+                                                                              for jj45pnb the energy 𝐸th = 1642 keV, and for glekpn the
+ditionally, we employed the glekpn [78] interaction with the                  energy 𝐸th∗ = 1707 keV. The mentioned three theoretical
+
+model space consisting of 0𝑓7∕2 -0𝑓5∕2 -1𝑝3∕2 -1𝑝1∕2 -1𝑔9∕2                   states have the angular momentum and parity 7∕2+ .
+proton orbitals and 0𝑔9∕2 -0𝑔7∕2 -1𝑑5∕2 -1𝑑3∕2 -2𝑠1∕2 neutron
+                                                                                                 1
+orbitals. For this model space, we applied truncations by                                                        L1
+                                                                                                                                           M1
+                                                                                                                                                       L1
+                                                                                                      M1
+                                                                                                                                         N1
+fixing the occupation of the 0𝑓7∕2 proton orbital to 8 protons                                                 L2                                     L2
+                                                                                                                                                                                           K
+                                                                                              0.001
+and the 0𝑔9∕2 neutron orbital to 10 neutrons, resulting in
+a shell-model closed core up to the magic numbers 28 for                                       10-6
+protons and 50 for neutrons. Lastly, for this interaction three
+
+                                                                              dλ/dE/λ[1/eV]
+sets of single-particle energies are available, we utilized the                                10-9
+                                                                                                       10-12
+                                                                                                       10-13
+one suitable for the mass region 𝐴 = 94 − 98. To assess the                                            10-14
+validity of the applied interactions, we have computed the                                    10-12    10-15
+
+energy-level schemes for both jj45pn model-space interac-                                              10-16
+                                                                                                       10-17
+tions as can be seen in Figure 3. The glekpn interaction did                                  10-15
+                                                                                                                                                                    95Tc Q * EC=20.52keV
+                                                                                                       10-18
+                                                                                                          -2.5        -2.0    -1.5     -1.0   -0.5     0.0          95Tc Q * EC=12.92keV
+not reproduce the level schemes correctly so that the related
+energy spectrum is not shown here. The results indicate that                                     -20 000                     -15 000                 -10 000          -5000                    0
+                                                                                                                                                  E-Q * EC[eV]
+the jj45pnb interaction provides better agreement with the
+evaluated data.                                                               Figure 4: Normalized distributions of released energy in the EC
+     Further, we have compared the nuclear moments ob-                        decay of 95 Tc in the transitions to the excited states of 95 Mo, as
+                                                                              functions of 𝐸 − 𝑄∗EC . The experimental excitation energies are
+tained using the three interactions with available evaluated
+                                                                              𝐸 ∗ = 1675.40 keV and 𝐸 ∗ = 1683.0 keV, while the corresponding
+experimental data, as presented in Table 2. Both the jj45pna                  𝑄 values are 𝑄∗EC = 20.52 keV (green) and 𝑄∗EC = 12.9 keV
+and jj45pnb interaction showed a higher level of agreement                    (orange). The K, L1, L2, M1 and N1 notations indicate sub-shells
+with the observed values, showcasing their applicability and                  from which the electron was captured. The M2, N1 N2 and O1
+efficiency for the current study, whereas the Hamiltonian                     sub-shells are harder to distinguish and are not labeled. The
+glekpn performs quite poorly. Nevertheless, engaging the                      inset indicates an enlarged endpoint region showing the effect of
+glekpn interaction demonstrates the importance of exploring                   neutrino masses of 0.8 eV and 0 eV. The dotted lines depict the
+different interactions to fully understand their performance                  spectra for a massless neutrino, while the solid lines correspond
+and limitations in this nuclear mass region.                                  to a neutrino mass of 0.8 eV.
+
+
+3.4. Results of the calculations                                                  In Table 3, we present the predicted half-lives for the
+    We computed the energy levels of the daughter nucleus                     decay of 95 Tc to the two excited states of 95 Mo with the
+to identify the theoretical states corresponding to the ex-                   experimental energies 𝐸 ∗ = 1675.4 keV and 𝐸 ∗ = 1683
+perimental states of interest (1675.4 keV, 1683 keV). We                      keV for all relevant atomic shells and in Fig. 4, the nor-
+compared the theoretical energies with the experimental                       malized distribution of the released energy in the EC decay
+ones and concluded that the following are the theoretical                     of 95 Tc to excited states of 95 Mo is demonstrated. The
+states closest to the experimental ones: for the experimental                 transition spectrum of 95 Tc (9/2+ ) → 95 Mo∗ (1675.4 keV) is
+state with 𝐽𝑓 = 9∕2 and 𝐸 ∗ = 1675.4 keV the best matches                     indicated in green, with 𝑄∗EC of 20.52 keV, situated 0.47 keV
+were 𝐸th ∗ = 1748 keV for jj45pna, 𝐸 ∗ = 1897 keV for
+                                         th                                   relative to the computed atomic relaxation energy following
+jj45pnb, and 𝐸th ∗ = 1703 keV for glekpn. All the mentioned
+                                                                              the electron capture in the allowed K shell. In contrast, the
+theoretical states have 𝐽𝑓 = 9∕2. For the experimental state                  transition 95 Tc (9/2+ ) → 95 Mo∗ (1683.0 keV), shown in
+having the energy 𝐸 ∗ = 1683 keV and with the angular                         orange, with a 𝑄∗EC value of 12.9 keV, is relatively farther
+
+Z. Ge, T. Eronen, V. A. Sevestrean et al.: Preprint submitted to Elsevier                                                                                                     Page 7 of 13
+                                         High-precision measurements of the atomic mass and electron-capture decay 𝑄 value of 95 Tc
+
+Table 3
+Computed mean half-lives using 𝑔A = 0.857 (see the main text) for the EC decay of 95 Tc to the two excited states in 95 Mo (with
+experimental energies 𝐸 ∗ = 1675.4 keV and 1683 keV), using three shell-model interactions for the Gamow-Teller matrix element,
+with their experimental 𝑄 values shown in column 1. The second column indicates the used interactions and the third column the
+Gamow–Teller nuclear matrix element [65]. The computed total half-life and partial half-lives are demonstrated in columns 4-12. The
+atomic subshells are denoted using the X-ray notation.
+
+𝑄∗EC                    interaction               𝑀GT                 Total half-life           K                L1           L2         M1         M2         N1         N2          O1
+(keV)                                                                    (103 yr)           (107 yr)        (104 yr)        (105 yr)   (104 yr)   (106 yr)   (105 yr)   (107 yr)    (106 yr)
+20.52                        jj45pna            −0.00696                    877                20.0              117         708        640        267        223        146          491
+                             jj45pnb        -0.016533                       155                3.55              20.8        125       81.6        47.4       39.4       25.8         87.1
+                              glekpn        0.0070667                       850                19.4              114         587        446        259        216        141          477
+12.9                         jj45pna            −0.02412                    173                 -                24.1        143       79.7        46.0       37.5       24.5         82.6
+                             jj45pnb        -0.0198667                      255                 -                35.6        210        117        67.9       55.3       36.1         122
+                              glekpn          0.2296                        1.9                 -               0.266        1.57      0.880      0.508      0.414      0.271        0.911
+
+
+                  1
+                                 L1
+                                                                                                                        1 𝜎 range of experimental error and is shifted by -0.46 keV
+                                         10-8                                                   N1
+                      M1
+                                                                                                                        relative to the central value, the resonance at the endpoint
+                                         10-9                                                          M1
+                0.01 N1         L2
+                                        10-10
+                                                                                                                        provides the highest EC event rate in the neutrino-mass
+                                                                                                      M2
+                                        10-11
+                                                                                                                        sensitive region. Figure 5 shows the normalized EC energy
+                                                                                                                        spectrum as a function of the energy, 𝐸 − 𝑄∗EC , deposited in
+
+dλ/dE/λ[1/eV]
+                10-4                    10-12
+
+                                        10-13                                                                           a calorimeter through the de-excitation of atomic shells for
+                                        10-14
+                                           -2.5     -2.0       -1.5       -1.0    -0.5   0.0
+                                                                                                                        𝑄∗EC = 20.06 keV, in comparison to the EC energy spectra in
+                10-6
+                                                                                                                        163 Ho atom. The 𝑠1 level, K, has a significant EC counting-
+                                                                                                            K
+                                                                                                                        rate enhancement for the transition 95 Tc (9/2+ ) → 95 Mo∗
+                10-8     95Tc Q * EC=20.06keV                                                                           (1675.40 keV) in the neutrino-mass sensitive region, as
+                         163Ho QEC=2.8632keV
+                                                                                                                        shown on an enlarged scale in the inset of Fig. 5. Assuming
+                   -20 000             -15 000               -10 000                -5000                   0
+                                                                                                                        a 𝑄 value of 𝑄∗EC = 20.06 keV, technetium is about three
+                                                           E-Q * EC[eV]
+                                                                                                                        orders of magnitude more effective than holmium. Based on
+Figure 5: Normalized distribution of released energy in the EC                                                          these findings, it can be conjectured that we have found a
+decay of 95 Tc in the transition to the excited state 𝐸 ∗ = 1675.40
+                                                                                                                        potentially strong transition for direct electron-neutrino mass
+keV of 95 Mo, with 𝑄∗EC = 20.06 keV, as function of 𝐸 − 𝑄∗EC in
+                                                                                                                        determination. However, the short half-life of about 1 day for
+comparison to that of 163 Ho with gs-to-gs 𝑄EC = 2.8632 keV [79].
+The red line corresponds to the on-resonance EC decay using
+                                                                                                                        the 95 Tc can prove to be a challenge experimentally.
+the experimental 𝑄∗𝐸𝐶 of 20.06 keV within 1𝜎 range of the central
+value 20.52 keV, while the blue line corresponds to the 𝑄∗EC of
+                                                                                                                        4. Conclusion and outlook
+2.8632 keV. For the sub-shell notation and the inset the reader is
+referred to the caption of Fig. 4                                                                                           A direct high-precision gs-to-gs EC-decay 𝑄-value mea-
+                                                                                                                        surement of 95 Tc (9/2+ ) → 95 Mo (5/2+ ) was performed using
+                                                                                                                        the PI-ICR technique at the JYFLTRAP Penning trap mass
+from the computed atomic relaxation energy following the                                                                spectrometer. A 𝑄 value of 1695.92(13) keV was obtained
+electron capture of the allowed L1 shell (giving a value of                                                             and the precision was improved by a factor of around 37
+10 keV for the distance). As illustrated in the inset of Fig.                                                           compared to literature. The measurement also improved the
+4, a more pronounced resonance enhancement in the last                                                                  mass excess of 95 Tc by a factor of 28 compared to previ-
+0.8 eV region near the endpoint for the former transition is                                                            ous experiments. Three candidate transitions of 95 Tc (9/2+ )
+observed, suggesting a preference for choosing this transi-                                                             → 95 Mo∗ were validated to be energetically allowed. The
+tion as a candidate for determining a non-vanishing neutrino                                                            refined sub-keV precision of the gs-to-gs 𝑄 value of 95 Tc
+mass. This phenomenon guides us to search for cases that                                                                allows us to find an ultra-low energy difference (0.47 keV)
+have the smallest distance of 𝑄∗EC to the highest ionization                                                            between 𝑄∗EC and the atomic relaxation energy 𝜀𝑘 = 20.054
+energy of the captured electron of all allowed shells for                                                               keV in the K capture for the allowed gs-to-es transition to the
+neutrino-mass determination experiments.                                                                                1675.40-keV state. The spin of the 1683.0-keV state needs
+    The decay rate close to the endpoint is highly sensitive                                                            to be determined along with its energy with higher precision
+to small variations of the 𝑄 value as demonstrated by the                                                               in order to see if the related transition is allowed and of low
+1𝑠 level, K, manifesting as a resonance itself, and thus can                                                            𝑄 value.
+radically increase the number of recorded events near the                                                                   The atomic self-consistent many-electron Dirac–Hartree–
+endpoint. The current accuracy of measurement of the 𝑄∗EC                                                               Fock–Slater method and three nuclear shell-model interac-
+value does not allow to make an unambiguous conclusion                                                                  tions were utilized to predict the partial decay half-lives and
+about the position of the 1𝑠 level, relative to the endpoint.                                                           energy distributions of gs-to-es EC transitions in 95 Tc with
+Assuming 𝑄EC∗ = 20.06 keV, which is consistent with the                                                                 low 𝑄 values. We computed the energy levels of the parent
+
+Z. Ge, T. Eronen, V. A. Sevestrean et al.: Preprint submitted to Elsevier                                                                                                       Page 8 of 13
+                       High-precision measurements of the atomic mass and electron-capture decay 𝑄 value of 95 Tc
+
+and daughter nuclei and a few electromagnetic moments                           Reports 2019;797:1–102. URL: https://doi.org/10.1016/j.physrep.
+to assess the validity of the three shell-model interactions                    2018.12.001https://dx.doi.org/10.1016/j.physrep.2018.12.001.
+
+(jj45pna, jj45pnb, glekpn). Multiple corrections, such as                       doi:10.1016/j.physrep.2018.12.001.
+                                                                             8. Agostini, M., Benato, G., Detwiler, J.A., Menéndez, J., Vissani, F..
+exchange, overlap, shake-up, and shake-off effects, were                        Toward the discovery of matter creation with neutrinoless 𝛽𝛽 decay.
+accounted for in these predictions. From the calculations,                      Rev Mod Phys 2023;95:025002. URL: https://link.aps.org/doi/10.
+the ultra-low distance to the atomic line K, level 1s, for                      1103/RevModPhys.95.025002. doi:10.1103/RevModPhys.95.025002.
+95 Tc (9/2+ ) → 95 Mo∗ (1675.40 keV) results in a significant                9. Drexlin, G., Hannen, V., Mertens, S., Weinheimer, C.. Current
+increase in the number of EC events in the energy region                        direct neutrino mass experiments. Advances in High Energy Physics
+                                                                                2013;2013(i):1–39. URL: http://www.hindawi.com/journals/ahep/
+sensitive to the electron neutrino mass. These findings                         2013/293986/. doi:10.1155/2013/293986. arXiv:1307.0101.
+confirm a potentially powerful transition for direct electron-              10. Aker, M., Altenmüller, K., Arenz, M., Babutzka, M., Barrett, J.,
+neutrino mass determination.                                                    Bauer, S., Beck, M., Beglarian, A., Behrens, J., Bergmann, T.,
+                                                                                Besserer, U., Blaum, K., Block, F., Bobien, S., Bokeloh, K.,
+                                                                                Bonn, J., Bornschein, B., Bornschein, L., Bouquet, H., Brunst, T.,
+References                                                                      Caldwell, T.S., La Cascio, L., Chilingaryan, S., Choi, W., Corona,
+  1. Fukuda, Y., Hayakawa, T., Ichihara, E., Inoue, K., Ishihara, K.,           T.J., Debowski, K., Deffert, M., Descher, M., Doe, P.J., Dragoun,
+     Ishino, H., Itow, Y., Kajita, T., Kameda, J., Kasuga, S., Kobayashi,       O., Drexlin, G., Dunmore, J.A., Dyba, S., Edzards, F., Eisenblätter,
+     K., Kobayashi, Y., Koshio, Y., Miura, M., Nakahata, M., Nakayama,          L., Eitel, K., Ellinger, E., Engel, R., Enomoto, S., Erhard, M.,
+     S., Okada, A., Okumura, K., Sakurai, N., Shiozawa, M., Suzuki,             Eversheim, D., Fedkevych, M., Felden, A., Fischer, S., Flatt, B.,
+     Y., Takeuchi, Y., Totsuka, Y., Yamada, S., Earl, M., Habig, A.,            Formaggio, J.A., Fränkle, F.M., Franklin, G.B., Frankrone, H.,
+     Kearns, E., Messier, M.D., Scholberg, K., Stone, J.L., Sulak, L.R.,        Friedel, F., Fuchs, D., Fulst, A., Furse, D., Gauda, K., Gemmeke,
+     Walter, C.W., Goldhaber, M., Barszczxak, T., Casper, D., Gajewski,         H., Gil, W., Glück, F., Görhardt, S., Groh, S., Grohmann, S.,
+     W., Halverson, P.G., Hsu, J., Kropp, W.R., Price, L.R., Reines,            Grössle, R., Gumbsheimer, R., Ha Minh, M., Hackenjos, M.,
+     F., Smy, M., Sobel, H.W., Vagins, M.R., Ganezer, K.S., Keig,               Hannen, V., Harms, F., Hartmann, J., Haußmann, N., Heizmann,
+     W.E., Ellsworth, R.W., Tasaka, S., Flanagan, J.W., Kibayashi, A.,          F., Helbing, K., Hickford, S., Hilk, D., Hillen, B., Hillesheimer,
+     Learned, J.G., Matsuno, S., Stenger, V.J., Takemori, D., Ishii, T.,        D., Hinz, D., Höhn, T., Holzapfel, B., Holzmann, S., Houdy, T.,
+     Kanzaki, J., Kobayashi, T., Mine, S., Nakamura, K., Nishikawa,             Howe, M.A., Huber, A., James, T.M., Jansen, A., Kaboth, A., Karl,
+     K., Oyama, Y., Sakai, A., Sakuda, M., Sasaki, O., Echigo, S.,              C., Kazachenko, O., Kellerer, J., Kernert, N., Kippenbrock, L.,
+     Kohama, M., Suzuki, A.T., Haines, T.J., Blaufuss, E., Kim, B.K.,           Kleesiek, M., Klein, M., Köhler, C., Köllenberger, L., Kopmann,
+     Sanford, R., Svoboda, R., Chen, M.L., Conner, Z., Goodman,                 A., Korzeczek, M., Kosmider, A., Kovalík, A., Krasch, B., Kraus,
+     J.A., Sullivan, G.W., Hill, J., Jung, C.K., Martens, K., Mauger,           M., Krause, H., Kuckert, L., Kuffner, B., Kunka, N., Lasserre, T.,
+     C., Mc Grew, C., Sharkey, E., Viren, B., Yanagisawa, C., Doki,             Le, T.L., Lebeda, O., Leber, M., Lehnert, B., Letnev, J., Leven,
+     W., Miyano, K., Okazawa, H., Saji, C., Takahata, M., Nagashima,            F., Lichter, S., Lobashev, V.M., Lokhov, A., MacHatschek, M.,
+     Y., Takita, M., Yamaguchi, T., Yoshida, M., Kim, S.B., Etoh,               Malcherek, E., Müller, K., Mark, M., Marsteller, A., Martin, E.L.,
+     M., Fujita, K., Hasegawa, A., Hasegawa, T., Hatakeyama, S.,                Melzer, C., Menshikov, A., Mertens, S., Minter, L.I., Mirz, S.,
+     Iwamoto, T., Koga, M., Maruyama, T., Ogawa, H., Shirai, J.,                Monreal, B., Morales Guzmán, P.I., Müller, K., Naumann, U.,
+     Suzuki, A., Tsushima, F., Koshiba, M., Nemoto, M., Nishijima,              Ndeke, W., Neumann, H., Niemes, S., Noe, M., Oblath, N.S.,
+     K., Futagami, T., Hayato, Y., Kanaya, Y., Kaneyuki, K., Watanabe,          Ortjohann, H.W., Osipowicz, A., Ostrick, B., Otten, E., Parno, D.S.,
+     Y., Kielczewska, D., Doyle, R.A., George, J.S., Stachyra, A.L.,            Phillips, D.G., Plischke, P., Pollithy, A., Poon, A.W., Pouryamout,
+     Wai, L.L., Wilkes, R.J., Young, K.K.. Evidence for oscillation of          J., Prall, M., Priester, F., Röllig, M., Röttele, C., Ranitzsch, P.C.,
+     atmospheric neutrinos. Physical Review Letters 1998;81(8):1562–            Rest, O., Rinderspacher, R., Robertson, R.G., Rodenbeck, C.,
+     1567. URL: http://link.aps.org/doi/10.1103/PhysRevLett.81.1562.            Rohr, P., Roll, C., Rupp, S., Ryšavý, M., Sack, R., Saenz, A.,
+     doi:10.1103/PhysRevLett.81.1562. arXiv:9807003.                            Schäfer, P., Schimpf, L., Schlösser, K., Schlösser, M., Schlüter,
+  2. SNO Collaboration, . Direct Evidence for Neutrino Flavor Trans-            L., Schön, H., Schönung, K., Schrank, M., Schulz, B., Schwarz,
+     formation from Neutral-Current Interactions in the Sudbury Neutrino        J., Seitz-Moskaliuk, H., Seller, W., Sibille, V., Siegmann, D.,
+     Observatory. Physical Review Letters 2002;89(1):1–6. URL: http://          Skasyrskaya, A., Slezák, M., Špalek, A., Spanier, F., Steidl, M.,
+     dx.doi.org/10.1103/PhysRevLett.89.011301. doi:10.1103/PhysRevLett.         Steinbrink, N., Sturm, M., Suesser, M., Sun, M., Tcherniakhovski,
+     89.011301. arXiv:0204008.                                                  D., Telle, H.H., Thümmler, T., Thorne, L.A., Titov, N., Tkachev,
+  3. Gerbino, M., Lattanzi, M.. Status of neutrino properties and future        I., Trost, N., Urban, K., Vénos, D., Valerius, K., Vandevender,
+     prospects—cosmological and astrophysical constraints. Frontiers in         B.A., Vianden, R., Vizcaya Hernández, A.P., Wall, B.L., Wüstling,
+     Physics 2018;5. doi:10.3389/fphy.2017.00070.                               S., Weber, M., Weinheimer, C., Weiss, C., Welte, S., Wendel,
+  4. Giusarma, E., Reyes, M., Villaescusa-Navarro, F., He, S.,                  J., Wierman, K.J., Wilkerson, J.F., Wolf, J., Xu, W., Yen, Y.R.,
+     Ho, S., Hahn, C..            Learning neutrino effects in cosmol-          Zacher, M., Zadorozhny, S., Zbořil, M., Zeller, G.. Improved Upper
+     ogy with convolutional neural network. The Astrophysical Jour-             Limit on the Neutrino Mass from a Direct Kinematic Method by
+     nal 2023;950(1):70. URL: https://dx.doi.org/10.3847/1538-4357/             KATRIN. Physical Review Letters 2019;123(22):1–11. URL: https:
+     accd61. doi:10.3847/1538-4357/accd61.                                      //doi.org/10.1103/PhysRevLett.123.221802. doi:10.1103/PhysRevLett.
+  5. Suhonen, J., Civitarese, O..         Weak-interaction and nuclear-         123.221802. arXiv:1909.06048.
+     structure aspects of nuclear double beta decay.         Physics Re-    11. Aker, M., Beglarian, A., Behrens, J., Berlev, A., Besserer, U.,
+     ports 1998;300(3-4):123–214. URL: http://dx.doi.org/10.1016/               Bieringer, B., Block, F., Bornschein, B., Bornschein, L., Böttcher,
+     S0370-1573(97)00087-2. doi:10.1016/S0370-1573(97)00087-2.                  M., Brunst, T., Caldwell, T.S., Carney, R.M.D., Cascio, L.L.,
+  6. Avignone, F.T., Elliott, S.R., Engel, J..              Double beta         Chilingaryan, S., Choi, W., Debowski, K., Deffert, M., Descher,
+     decay, Majorana neutrinos, and neutrino mass.            Reviews of        M., Barrero, D.D., Doe, P.J., Dragoun, O., Drexlin, G., Eitel, K.,
+     Modern Physics 2008;80(2):481–516.           URL: http://link.aps.         Ellinger, E., Engel, R., Enomoto, S., Felden, A., Formaggio, J.A.,
+     org/doi/10.1103/RevModPhys.80.481. doi:10.1103/RevModPhys.80.481.          Fränkle, F.M., Franklin, G.B., Friedel, F., Fulst, A., Gauda, K., Gil,
+     arXiv:0708.1033.                                                           W., Glück, F., Grössle, R., Gumbsheimer, R., Gupta, V., Höhn, T.,
+  7. Ejiri, H., Suhonen, J., Zuber, K.. Neutrino–nuclear responses for          Hannen, V., Haußmann, N., Helbing, K., Hickford, S., Hiller, R.,
+     astro-neutrinos, single beta decays and double beta decays. Physics        Hillesheimer, D., Hinz, D., Houdy, T., Huber, A., Jansen, A., Karl,
+
+
+
+Z. Ge, T. Eronen, V. A. Sevestrean et al.: Preprint submitted to Elsevier                                                              Page 9 of 13
+                      High-precision measurements of the atomic mass and electron-capture decay 𝑄 value of 95 Tc
+
+    C., Kellerer, F., Kellerer, J., Klein, M., Köhler, C., Köllenberger,         s10052-019-7513-x. doi:10.1140/epjc/s10052-019-7513-x.
+    L., Kopmann, A., Korzeczek, M., Kovalík, A., Krasch, B., Krause,         16. Mantegazzini, F., Kovac, N., Enss, C., Fleischmann, A., Griedel,
+    H., Kunka, N., Lasserre, T., Le, T.L., Lebeda, O., Lehnert, B.,              M., Gastaldo, L.. Development and characterisation of high-
+    Lokhov, A., Machatschek, M., Malcherek, E., Mark, M., Marsteller,            resolution microcalorimeter detectors for the echo-100k experiment.
+    A., Martin, E.L., Melzer, C., Menshikov, A., Mertens, S., Mostafa,           Nuclear Instruments and Methods in Physics Research Section A:
+    J., Müller, K., Niemes, S., Oelpmann, P., Parno, D.S., Poon, A.W.P.,         Accelerators, Spectrometers, Detectors and Associated Equipment
+    Poyato, J.M.L., Priester, F., Röllig, M., Röttele, C., Robertson,            2023;1055:168564. URL: https://www.sciencedirect.com/science/
+    R.G.H., Rodejohann, W., Rodenbeck, C., Ryšavý, M., Sack, R.,                 article/pii/S0168900223005545. doi:https://doi.org/10.1016/j.nima.
+    Saenz, A., Schäfer, P., Schaller, A., Schimpf, L., Schlösser, K.,            2023.168564.
+    Schlösser, M., Schlüter, L., Schneidewind, S., Schrank, M., Schulz,      17. Nucciotti, A., Alpert, B., Balata, M., Becker, D., Bennett, D.,
+    B., Schwemmer, A., Šefĉík, M., Sibille, V., Siegmann, D., Slezák,           Bevilacqua, A., Biasotti, M., Ceriale, V., Ceruti, G., Corsini, D.,
+    M., Steidl, M., Sturm, M., Sun, M., Tcherniakhovski, D., Telle,              De Gerone, M., Dressler, R., Faverzani, M., Ferri, E., Fowler, J.,
+    H.H., Thorne, L.A., Thümmler, T., Titov, N., Tkachev, I., Urban,             Gallucci, G., Gard, J., Gatti, F., Giachero, A., Hays-Wehle, J.,
+    K., Valerius, K., Vénos, D., Hernández, A.P.V., Weinheimer, C.,              Heinitz, S., Hilton, G., Köster, U., Lusignoli, M., Mates, J., Nisi,
+    Welte, S., Wendel, J., Wilkerson, J.F., Wolf, J., Wüstling, S.,              S., Orlando, A., Parodi, L., Pessina, G., Puiu, A., Ragazzi, S.,
+    Xu, W., Yen, Y.R., Zadoroghny, S., Zeller, G.. Direct neutrino-              Reintsema, C., Ribeiro-Gomez, M., Schmidt, D., Schuman, D.,
+    mass measurement with sub-electronvolt sensitivity. Nature Physics           Siccardi, F., Swetz, D., Ullom, J., Vale, L.. Status of the HOLMES
+    2022;18:160. URL: https://doi.org/10.1038/s41567-021-01463-1.                Experiment to Directly Measure the Neutrino Mass. Journal of
+    doi:https://10.1038/s41567-021-01463-1.                                      Low Temperature Physics 2018;193(5-6):1137–1145. doi:10.1007/
+12. Ashtari Esfahani, A., Böser, S., Buzinsky, N., Carmona-Benitez,              s10909-018-2025-x. arXiv:1807.09269.
+    M.C., Claessens, C., de Viveiros, L., Doe, P.J., Fertl, M., Formaggio,   18. Borghesi, M., Alpert, B., Balata, M., Becker, D., Bennet, D.,
+    J.A., Gaison, J.K., Gladstone, L., Grando, M., Guigue, M.,                   Celasco, E., Cerboni, N., De Gerone, M., Dressler, R., Faverzani,
+    Hartse, J., Heeger, K.M., Huyan, X., Johnston, J., Jones, A.M.,              M., Fedkevych, M., Ferri, E., Fowler, J., Gallucci, G., Gard, J.,
+    Kazkaz, K., LaRoque, B.H., Li, M., Lindman, A., Machado,                     Gatti, F., Giachero, A., Hilton, G., Koster, U., Labranca, D.,
+    E., Marsteller, A., Matthé, C., Mohiuddin, R., Monreal, B.,                  Lusignoli, M., Mates, J., Maugeri, E., Nisi, S., Nucciotti, A., Origo,
+    Mueller, R., Nikkel, J.A., Novitski, E., Oblath, N.S., Peña, J.I.,           L., Pessina, G., Ragazzi, S., Reintsema, C., Schmidt, D., Schumann,
+    Pettus, W., Reimann, R., Robertson, R.G.H., Rosa De Jesús, D.,               D., Swetz, D., Ullom, J., Vale, L.. An updated overview of the
+    Rybka, G., Saldaña, L., Schram, M., Slocum, P.L., Stachurska, J.,            holmes status. Nuclear Instruments and Methods in Physics Research
+    Sun, Y.H., Surukuchi, P.T., Tedeschi, J.R., Telles, A.B., Thomas,            Section A: Accelerators, Spectrometers, Detectors and Associated
+    F., Thomas, M., Thorne, L.A., Thümmler, T., Tvrznikova, L.,                  Equipment 2023;1051:168205. URL: https://www.sciencedirect.
+    Van De Pontseele, W., VanDevender, B.A., Weintroub, J., Weiss,               com/science/article/pii/S016890022300195X. doi:https://doi.org/10.
+    T.E., Wendler, T., Young, A., Zayas, E., Ziegler, A. (Project 8              1016/j.nima.2023.168205.
+    Collaboration). Tritium beta spectrum measurement and neutrino           19. McDonald, A.B., Drexlin, G., Hannen, V., Mertens, S., Weinheimer,
+    mass limit from cyclotron radiation emission spectroscopy. Phys              C.. Current direct neutrino mass experiments. Advances in High
+    Rev Lett 2023;131:102502. URL: https://link.aps.org/doi/10.1103/             Energy Physics 2013;2013:293986. URL: https://doi.org/10.1155/
+    PhysRevLett.131.102502. doi:10.1103/PhysRevLett.131.102502.                  2013/293986. doi:10.1155/2013/293986.
+13. Gastaldo, L., Blaum, K., Doerr, A., Düllmann, C.E., Eberhardt,           20. Ferri, E., Bagliani, D., Biasotti, M., Ceruti, G., Corsini, D.,
+    K., Eliseev, S., Enss, C., Faessler, A., Fleischmann, A., Kempf,             Faverzani, M., Gatti, F., Giachero, A., Gotti, C., Kilbourne, C.,
+    S., Krivoruchenko, M., Lahiri, S., Maiti, M., Novikov, Y.N.,                 Kling, A., Maino, M., Manfrinetti, P., Nucciotti, A., Pessina,
+    Ranitzsch, P.C., Simkovic, F., Szusc, Z., Wegner, M.. The electron           G., Pizzigoni, G., Ribeiro Gomes, M., Sisti, M.. The Status of
+    capture 163Ho experiment ECHo. Journal of Low Temperature                    the MARE Experiment with 187Re and 163Ho Isotopes. Physics
+    Physics 2014;176(5-6):876–884. URL: http://dx.doi.org/10.1007/               Procedia 2015;61(August):227–231. URL: http://dx.doi.org/10.
+    s10909-014-1187-4. doi:10.1007/s10909-014-1187-4. arXiv:1306.2655.           1016/j.phpro.2014.12.037. doi:10.1016/j.phpro.2014.12.037.
+14. Gastaldo, L., Blaum, K., Chrysalidis, K., Day Goodacre, T.,              21. Haaranen, M., Suhonen, J.. Beta decay of 115Cd and its pos-
+    Domula, A., Door, M., Dorrer, H., Düllmann, C.E., Eberhardt,                 sible ultra-low Q-value branch. The European Physical Jour-
+    K., Eliseev, S., Enss, C., Faessler, A., Filianin, P., Fleischmann,          nal A 2013;49(7):1–9.         URL: http://dx.doi.org/10.1140/epja/
+    A., Fonnesu, D., Gamer, L., Haas, R., Hassel, C., Hengstler, D.,             i2013-13093-8. doi:10.1140/epja/i2013-13093-8.
+    Jochum, J., Johnston, K., Kebschull, U., Kempf, S., Kieck, T.,           22. Suhonen, J.. Theoretical studies of rare weak processes in nuclei.
+    Köster, U., Lahiri, S., Maiti, M., Mantegazzini, F., Marsh, B.,              Physica Scripta 2014;89(5):54032. URL: http://stacks.iop.org/
+    Neroutsos, P., Novikov, Y.N., Ranitzsch, P.C., Rothe, S., Rischka,           1402-4896/89/i=5/a=054032. doi:10.1088/0031-8949/89/5/054032.
+    A., Saenz, A., Sander, O., Schneider, F., Scholl, S., Schüssler,         23. Sandler, R., Bollen, G., Gamage, N.D., Hamaker, A., Izzo, C.,
+    R.X., Schweiger, C., Simkovic, F., Stora, T., Szücs, Z., Türler, A.,         Puentes, D., Redshaw, M., Ringle, R., Yandow, I.. Investigation
+    Veinhard, M., Weber, M., Wegner, M., Wendt, K., Zuber, K.. The               of the potential ultralow Q-value 𝛽-decay candidates Sr 89 and Ba
+    electron capture in 163Ho experiment – ECHo. European Physical               139 using Penning trap mass spectrometry. Physical Review C
+    Journal: Special Topics 2017;226(8):1623–1694. URL: http://                  2019;100(2):1–5. URL: https://link.aps.org/doi/10.1103/PhysRevC.
+    link.springer.com/10.1140/epjst/e2017-70071-y. doi:10.1140/epjst/            100.024309. doi:10.1103/PhysRevC.100.024309. arXiv:1906.03335.
+    e2017-70071-y.                                                           24. Karthein, J., Atanasov, D., Blaum, K., Eliseev, S., Fil-
+15. Velte, C., Ahrens, F., Barth, A., Blaum, K., Braß, M., Door,                 ianin, P., Lunney, D., Manea, V., Mougeot, M., Neidherr,
+    M., Dorrer, H., Düllmann, C.E., Eliseev, S., Enss, C., Filianin,             D., Novikov, Y., Schweikhard, L., Welker, A., Wienholtz,
+    P., Fleischmann, A., Gastaldo, L., Goeggelmann, A., Goodacre,                F., Zuber, K..       Direct decay-energy measurement as a route
+    T.D., Haverkort, M.W., Hengstler, D., Jochum, J., Johnston, K.,              to the neutrino mass. Hyperfine Interactions 2019;240(1):1–9.
+    Keller, M., Kempf, S., Kieck, T., König, C.M., Köster, U., Kromer,           URL: http://link.springer.com/10.1007/s10751-019-1601-z. doi:10.
+    K., Mantegazzini, F., Marsh, B., Novikov, Y.N., Piquemal, F.,                1007/s10751-019-1601-z. arXiv:1905.05510.
+    Riccio, C., Richter, D., Rischka, A., Rothe, S., Schüssler, R.X.,        25. De Roubin, A., Kostensalo, J., Eronen, T., Canete, L., De Groote,
+    Schweiger, C., Stora, T., Wegner, M., Wendt, K., Zampaolo, M.,               R.P., Jokinen, A., Kankainen, A., Nesterenko, D.A., Moore, I.D.,
+    Zuber, K.. High-resolution and low-background 163 Ho spectrum:               Rinta-Antila, S., Suhonen, J., Vilén, M.. High-Precision Q -
+    interpretation of the resonance tails. The European Physical Jour-           Value Measurement Confirms the Potential of Cs 135 for Absolute
+    nal C 2019;79(12). URL: http://link.springer.com/10.1140/epjc/               Antineutrino Mass Scale Determination. Physical Review Letters
+
+
+
+Z. Ge, T. Eronen, V. A. Sevestrean et al.: Preprint submitted to Elsevier                                                             Page 10 of 13
+                      High-precision measurements of the atomic mass and electron-capture decay 𝑄 value of 95 Tc
+
+    2020;124(22):1–5. URL: https://doi.org/10.1103/PhysRevLett.124.              P., Beliuskina, O., Flayol, M., Gerbaux, M., Grévy, S., Hukkanen,
+    222503. doi:10.1103/PhysRevLett.124.222503. arXiv:2002.08282.                M., Husson, A., Jaries, A., Jokinen, A., Moore, I.D., Pirinen, P.,
+26. Ge, Z., Eronen, T., de Roubin, A., Nesterenko, D.A., Hukkanen, M.,           Romero, J., Stryjczyk, M., Virtanen, V., Zadvornaya, A.. 𝛽 −
+    Beliuskina, O., de Groote, R., Geldhof, S., Gins, W., Kankainen,             decay 𝑞-value measurement of 136 Cs and its implications for neutrino
+    A., Koszorús, A., Kotila, J., Kostensalo, J., Moore, I.D., Raggio, A.,       studies. Phys Rev C 2023;108:045502. URL: https://link.aps.org/
+    Rinta-Antila, S., Suhonen, J., Virtanen, V., Weaver, A.P., Zadvor-           doi/10.1103/PhysRevC.108.045502. doi:10.1103/PhysRevC.108.045502.
+    naya, A., Jokinen, A.. Direct measurement of the mass difference of      35. Eronen, T., Hardy, J.C.. High-precision 𝑄𝐸𝐶 -value measurements
+    72 As−72 Ge rules out 72 As as a promising 𝛽-decay candidate to deter-       for superallowed decays. European Physical Journal A 2012;48(4):1–
+    mine the neutrino mass. Physical Review C 2021;103:065502. URL:              8. URL: http://dx.doi.org/10.1140/epja/i2012-12048-y. doi:10.
+    https://link.aps.org/doi/10.1103/PhysRevC.103.065502. doi:10.1103/           1140/epja/i2012-12048-y.
+    PhysRevC.103.065502.                                                     36. Moore, I.D., Eronen, T., Gorelov, D., Hakala, J., Jokinen,
+27. Ge, Z., Eronen, T., Tyrin, K.S., Kotila, J., Kostensalo, J.,                 A., Kankainen, A., Kolhinen, V.S., Koponen, J., Penttilä, H.,
+    Nesterenko, D.A., Beliuskina, O., de Groote, R., de Roubin,                  Pohjalainen, I., Reponen, M., Rissanen, J., Saastamoinen,
+    A., Geldhof, S., Gins, W., Hukkanen, M., Jokinen, A.,                        A., Rinta-Antila, S., Sonnenschein, V., Äystö, J.. Towards
+    Kankainen, A., Koszorús, A., Krivoruchenko, M.I., Kujanpää,                  commissioning the new IGISOL-4 facility. Nuclear Instruments and
+    S., Moore, I.D., Raggio, A., Rinta-Antila, S., Suhonen, J.,                  Methods in Physics Research, Section B: Beam Interactions
+    Virtanen, V., Weaver, A.P., Zadvornaya, A.. 159 Dy electron-                 with Materials and Atoms 2013;317(PART B):208–213.
+    capture: A new candidate for neutrino mass determination. Phys               URL:             http://www.sciencedirect.com/science/article/pii/
+    Rev Lett 2021;127:272301. URL: https://link.aps.org/doi/10.1103/             S0168583X13007143http://dx.doi.org/10.1016/j.nimb.2013.06.036.
+    PhysRevLett.127.272301. doi:10.1103/PhysRevLett.127.272301.                  doi:10.1016/j.nimb.2013.06.036.
+28. Ge, Z., Eronen, T., de Roubin, A., Tyrin, K., Canete, L.,                37. Kolhinen, V.S., Eronen, T., Gorelov, D., Hakala, J., Jokinen,
+    Geldhof, S., Jokinen, A., Kankainen, A., Kostensalo, J., Kotila,             A., Jokiranta, K., Kankainen, A., Koikkalainen, M., Koponen,
+    J., Krivoruchenko, M., Moore, I., Nesterenko, D., Suhonen,                   J., Kulmala, H., Lantz, M., Mattera, A., Moore, I.D., Pent-
+    J., Vilén, M.. High-precision electron-capture q value measure-              tilä, H., Pikkarainen, T., Pohjlainen, I., Reponen, M., Rinta-
+    ment of 111in for electron-neutrino mass determination. Physics              Antila, S., Rissanen, J., Rodríguez Triguero, C., Rytkönen,
+    Letters B 2022;832:137226.          URL: https://www.sciencedirect.          K., Saastamoinen, A., Solders, A., Sonnenschein, V., Äystö,
+    com/science/article/pii/S0370269322003604. doi:https://doi.org/10.           J.. Recommissioning of JYFLTRAP at the new IGISOL-4 facil-
+    1016/j.physletb.2022.137226.                                                 ity. Nuclear Instruments and Methods in Physics Research, Section
+29. Eronen, T., Ge, Z., de Roubin, A., Ramalho, M., Kosten-                      B: Beam Interactions with Materials and Atoms 2013;317(PART
+    salo, J., Kotila, J., Beliushkina, O., Delafosse, C., Geld-                  B):506–509. URL: http://www.sciencedirect.com/science/article/
+    hof, S., Gins, W., Hukkanen, M., Jokinen, A., Kankainen,                     pii/S0168583X13008641. doi:10.1016/j.nimb.2013.07.050.
+    A., Moore, I., Nesterenko, D., Stryjczyk, M., Suhonen, J..               38. Karvonen,      P., Moore,     I.D., Sonoda,      T., Kessler,      T.,
+    High-precision measurement of a low q value for allowed beta-                Penttilä, H., Peräjärvi, K., Ronkanen, P., Äystö, J..               A
+    decay of 131i related to neutrino mass determination. Physics                sextupole ion beam guide to improve the efficiency and
+    Letters B 2022;830:137135.          URL: https://www.sciencedirect.          beam quality at IGISOL.         Nuclear Instruments and Methods
+    com/science/article/pii/S0370269322002696. doi:https://doi.org/10.           in Physics Research, Section B: Beam Interactions with
+    1016/j.physletb.2022.137135.                                                 Materials and Atoms 2008;266(21):4794–4807.                    URL:
+30. Ge, Z., Eronen, T., de Roubin, A., Kostensalo, J., Suho-                     http://www.sciencedirect.com/science/article/B6TJN-4T2S8KR-1/2/
+    nen, J., Nesterenko, D.A., Beliuskina, O., de Groote, R., De-                1d7624cd369335096dcb1fd81a410fea. doi:10.1016/j.nimb.2008.07.022.
+    lafosse, C., Geldhof, S., Gins, W., Hukkanen, M., Jokinen, A.,           39. Nieminen, A., Huikari, J., Jokinen, A., Äystö, J., Campbell, P.,
+    Kankainen, A., Kotila, J., Koszorús, A., Moore, I.D., Raggio,                Cochrane, E.C.. Beam cooler for low-energy radioactive ions.
+    A., Rinta-Antila, S., Virtanen, V., Weaver, A.P., Zadvornaya,                Nuclear Instruments and Methods in Physics Research, Section A:
+    A.. Direct determination of the atomic mass difference of the pairs          Accelerators, Spectrometers, Detectors and Associated Equipment
+    76 As−76 Se and 155 Tb−155 Gd rules out 76 As and 155 Tb as possible         2001;469(2):244–253. URL: http://www.sciencedirect.com/science/
+    candidates for electron (anti)neutrino mass measurements. Phys               article/B6TJM-43PGJKX-C/1/93d5587efba5cfe8571b63228952dab8.
+    Rev C 2022;106:015502. URL: https://link.aps.org/doi/10.1103/                doi:10.1016/S0168-9002(00)00750-6.
+    PhysRevC.106.015502. doi:10.1103/PhysRevC.106.015502.                    40. Savard, G., Becker, S., Bollen, G., Kluge, H.J., Moore, R.B.,
+31. Ramalho, M., Ge, Z., Eronen, T., Nesterenko, D.A., Jaati-                    Otto, T., Schweikhard, L., Stolzenberg, H., Wiess, U.. A new
+    nen, J., Jokinen, A., Kankainen, A., Kostensalo, J., Kotila,                 cooling technique for heavy ions in a Penning trap. Physics Letters A
+    J., Krivoruchenko, M.I., Suhonen, J., Tyrin, K.S., Virtanen,                 1991;158(5):247–252. URL: https://doi.org/10.1016/0375-9601(91)
+    V.. Observation of an ultralow-𝑞-value electron-capture channel              91008-2. doi:10.1016/0375-9601(91)91008-2.
+    decaying to 75 As via a high-precision mass measurement. Phys            41. Eronen, T., Elomaa, V.V., Hager, U., Hakala, J., Jokinen, A.,
+    Rev C 2022;106:015501. URL: https://link.aps.org/doi/10.1103/                Kankainen, A., Rahaman, S., Rissanen, J., Weber, C., Äystö,
+    PhysRevC.106.015501. doi:10.1103/PhysRevC.106.015501.                        J.. JYFLTRAP: Mass spectrometry and isomerically clean beams.
+32. Gamage, N.D., Sandler, R., Buchinger, F., Clark, J.A., Ray, D.,              Acta Physica Polonica B 2008;39(2):445–455. URL: https://www.
+    Orford, R., Porter, W.S., Redshaw, M., Savard, G., Sharma, K.S.,             actaphys.uj.edu.pl/R/39/2/445/pdf.
+    Valverde, A.A.. Precise 𝑞-value measurements of 112,113 Ag and           42. Nesterenko, D.A., Eronen, T., Ge, Z., Kankainen, A., Vilen,
+    115 Cd with the canadian penning trap for evaluation of potential            M.. Study of radial motion phase advance during motion excita-
+    ultralow 𝑞-value 𝛽 decays. Phys Rev C 2022;106:045503. URL:                  tions in a penning trap and accuracy of jyfltrap mass spectrometer.
+    https://link.aps.org/doi/10.1103/PhysRevC.106.045503. doi:10.1103/           Eur Phys J A 2021;57:302. URL: https://doi.org/10.1140/epja/
+    PhysRevC.106.045503.                                                         s10050-021-00608-3.
+33. Keblbeck, D.K., Bhandari, R., Gamage, N.D., Horana Gam-                  43. Nesterenko, D.A., Eronen, T., Kankainen, A., Canete, L., Jokinen,
+    age, M., Leach, K.G., Mougeot, X., Redshaw, M.. Updated                      A., Moore, I.D., Penttilä, H., Rinta-Antila, S., de Roubin, A.,
+    evaluation of potential ultralow 𝑞-value 𝛽-decay candidates. Phys            Vilen, M.. Phase-Imaging Ion-Cyclotron-Resonance technique at
+    Rev C 2023;107:015504. URL: https://link.aps.org/doi/10.1103/                the JYFLTRAP double Penning trap mass spectrometer. European
+    PhysRevC.107.015504. doi:10.1103/PhysRevC.107.015504.                        Physical Journal A 2018;54(9):0–13. URL: https://dx.doi.org/10.
+34. Ge, Z., Eronen, T., de Roubin, A., Ramalho, M., Kostensalo, J.,              1140/epja/i2018-12589-y. doi:10.1140/epja/i2018-12589-y.
+    Kotila, J., Suhonen, J., Nesterenko, D.A., Kankainen, A., Ascher,
+
+
+
+Z. Ge, T. Eronen, V. A. Sevestrean et al.: Preprint submitted to Elsevier                                                             Page 11 of 13
+                      High-precision measurements of the atomic mass and electron-capture decay 𝑄 value of 95 Tc
+
+44. Eliseev, S., Blaum, K., Block, M., Dörr, A., Droese, C., Eronen, T.,         95 *tc. IzvAkadNauk 1974;SSSR:Ser.Fiz. 38, 48.
+
+    Goncharov, M., Höcker, M., Ketter, J., Ramirez, E.M., Nesterenko,        59. J.A.Pinston, , E.Monnand, , A.Moussa, . Desintegration de 95 ru.
+    D.A., Novikov, Y.N., Schweikhard, L.. A phase-imaging technique              JPhys(Paris) 1968;29:257.
+    for cyclotron-frequency measurements. Applied Physics B: Lasers          60. Sevestrean, V.A., Niţescu, O., Ghinescu, S., Stoica, S.. Self-
+    and Optics 2014;114(1-2):107–128. URL: http://dx.doi.org/10.                 consistent calculations for atomic electron capture.          Phys Rev
+    1007/s00340-013-5621-0. doi:10.1007/s00340-013-5621-0.                       A 2023;108:012810.           URL: https://link.aps.org/doi/10.1103/
+45. Eliseev, S., Blaum, K., Block, M., Droese, C., Gon-                          PhysRevA.108.012810. doi:10.1103/PhysRevA.108.012810.
+    charov, M., Minaya Ramirez, E., Nesterenko, D.A., Novikov,               61. Salvat, F., Fernández-Varea, J.M.. radial: A fortran subrou-
+    Y.N., Schweikhard, L.. Phase-imaging ion-cyclotron-resonance                 tine package for the solution of the radial schrödinger and dirac
+    measurements for short-lived nuclides.         Physical Review Let-          wave equations. Computer Physics Communications 2019;240:165–
+    ters 2013;110(8):82501. URL: http://link.aps.org/doi/10.1103/                177.      URL: https://www.sciencedirect.com/science/article/pii/
+    PhysRevLett.110.082501. doi:10.1103/PhysRevLett.110.082501.                  S0010465519300633. doi:https://doi.org/10.1016/j.cpc.2019.02.011.
+46. Kramida, A., Yu. Ralchenko, , Reader, J., and NIST ASD Team,             62. Hahn, B., Ravenhall, D.G., Hofstadter, R.. High-energy electron
+    . NIST Atomic Spectra Database (ver. 5.8), [Online]. Available:              scattering and the charge distributions of selected nuclei. Phys
+    https://physics.nist.gov/asd [2021, January 19]. National Institute          Rev 1956;101:1131–1142. URL: https://link.aps.org/doi/10.1103/
+    of Standards and Technology, Gaithersburg, MD.; 2020.                        PhysRev.101.1131. doi:10.1103/PhysRev.101.1131.
+47. Wang, M., Huang, W., Kondev, F., Audi, G., Naimi, S.. The AME            63. CAMPBELL, J., PAPP, T..                  Widths of the atomic k–n7
+    2020 atomic mass evaluation (II). tables, graphs and references∗ .           levels.     Atomic Data and Nuclear Data Tables 2001;77(1):1–
+    Chinese Physics C 2021;45(3):030003. URL: https://doi.org/10.                56.       URL: https://www.sciencedirect.com/science/article/pii/
+    1088/1674-1137/abddaf. doi:10.1088/1674-1137/abddaf.                         S0092640X00908489. doi:https://doi.org/10.1006/adnd.2000.0848.
+48. National nuclear data center. Available at https://www.nndc.bnl.gov/     64. Behrens, H., Bühring, W.. Electron Radial Wave Functions and
+    (2020/4/7); 2021. URL: https://www.nndc.bnl.gov/.                            Nuclear Beta-decay (International Series of Monographs on Physics).
+49. Wiedeking, M., Krtička, M., Bernstein, L.A., Allmond, J.M.,                  Oxford: Clarendon press; 1982.
+    Basunia, M.S., Bleuel, D.L., Harke, J.T., Daub, B.H., Fallon, P.,        65. Suhonen, J.. From Nucleons to Nucleus. Springer, Gaithers-
+    Firestone, R.B., Goldblum, B.L., Hatarik, R., Lake, P.T., Larsen,            burg MD, 20899: Springer–Verlag Berlin Heidelberg; 2007. URL:
+    A.C., Lee, I.Y., Lesher, S.R., Paschalis, S., Petri, M., Phair, L.,          https://www.springer.com/gp/book/9783540488590#aboutBook. doi:10.
+    Scielzo, N.D., Volya, A.. 𝛾-ray decay from neutron-bound and                 1007/978-3-540-48861-3.
+    unbound states in 95 Mo and a novel technique for spin determination.    66. Honma, M., Otsuka, T., Mizusaki, T., Hjorth-Jensen, M.. Ef-
+    Phys Rev C 2016;93:024303. URL: https://link.aps.org/doi/10.                 fective interaction for f5pg9-shell nuclei and two-neutrino double
+    1103/PhysRevC.93.024303. doi:10.1103/PhysRevC.93.024303.                     beta-decay matrix elements. Journal of Physics: Conference Series
+50. Basu, S.K., Mukherjee, G., Sonzogni, A.A.. Nuclear data sheets               2006;49(1):45. URL: https://dx.doi.org/10.1088/1742-6596/49/1/
+    for A = 95. Nuclear Data Sheets 2010;111(10-11):2555–2737.                   011. doi:10.1088/1742-6596/49/1/011.
+    doi:10.1016/j.nds.2010.10.001.                                           67. Barea, J., Kotila, J., Iachello, F.. Nuclear matrix elements for double-
+51. Thompson, A., Lindau, I., Attwood, D., Liu, Y., Gullikson, E.,               𝛽 decay. Phys Rev C 2013;87:014315. URL: https://link.aps.org/
+    Pianetta, P., Howells, M., Robinson, A., Kim, K., Scofield, J.,              doi/10.1103/PhysRevC.87.014315. doi:10.1103/PhysRevC.87.014315.
+    Kirz, J., Underwood, J., Kortright, J., Wiliams, G., Winick, H..         68. Suhonen, J.T.. Value of the axial-vector coupling strength in 𝛽 and
+    X-RAY DATA BOOKLET. Berkeley, California: Lawrence Berkeley                  𝛽𝛽 decays: A review. Frontiers in Physics 2017;5. URL: https://
+    National Laboratory; 2009.                                                   www.frontiersin.org/articles/10.3389/fphy.2017.00055. doi:10.3389/
+52. Kellerbauer, A., Blaum, K., Bollen, G., Herfurth, F., Kluge, H.J.,           fphy.2017.00055.
+    Kuckein, M., Sauvan, E., Scheidenberger, C., Schweikhard, L..            69. Mougeot, X.. Improved calculations of electron capture transi-
+    From direct to absolute mass measurements: A study of the accu-              tions for decay data and radionuclide metrology. Applied Radiation
+    racy of ISOLTRAP. European Physical Journal D 2003;22(1):53–                 and Isotopes 2018;134:225–232. URL: https://www.sciencedirect.
+    64. URL: http://dx.doi.org/10.1140/epjd/e2002-00222-0. doi:10.               com/science/article/pii/S0969804317304372. doi:https://doi.org/10.
+    1140/epjd/e2002-00222-0.                                                     1016/j.apradiso.2017.07.027.
+53. Roux, C., Blaum, K., Block, M., Droese, C., Eliseev, S., Goncharov,      70. Hinfurtner, B., Hagn, E., Zech, E., Tröger, W., Butz, T.. Mea-
+    M., Herfurth, F., Ramirez, E.M., Nesterenko, D.A., Novikov,                  surements of magnetic moments of tc isotopes and the hyperfine field
+    Y.N., Schweikhard, L.. Data analysis of Q-value measurements for             of tc in fe and ni. Zeitschrift für Physik A Hadrons and Nuclei
+    double-electron capture with SHIPTRAP. The European Physical                 1995;350(4):311–318. doi:10.1007/bf01291188.
+    Journal D 2013;67(7):1–9. URL: http://dx.doi.org/10.1140/epjd/           71. Proctor, W.G., Yu, F.C.. On the nuclear magnetic moments of several
+    e2013-40110-x. doi:10.1140/epjd/e2013-40110-x.                               stable isotopes. Physical Review 1951;81(1):20–30. doi:10.1103/
+54. Birge, R.T.. The calculation of errors by the method of least squares.       physrev.81.20.
+    Physical Review 1932;40(2):207–227. URL: http://link.aps.org/            72. Alzner, A., Bodenstedt, E., Gemünden, G., Herrmann, C., Münning,
+    abstract/PR/v40/p207. doi:10.1103/PhysRev.40.207.                            H., Reif, H., Rudolph, H.J., Vianden, R., Wrede, U.. Gyromagnetic
+55. Huang, W., Wang, M., Kondev, F., Audi, G., Naimi,                            ratios of the 3/2+ core vibration states of101ru and95mo. Zeitschrift
+    S..    The AME 2020 atomic mass evaluation (I). evaluation                   für Physik A Atoms and Nuclei 1984;317(1):107–115. doi:10.1007/
+    of input data, and adjustment procedures∗ .         Chinese Physics          bf01420454.
+    C 2021;45(3):030002. URL: https://doi.org/10.1088/1674-1137/             73. Stone, N.. Table of Nuclear Electric Quadrupole Moments. 2021.
+    abddb0. doi:10.1088/1674-1137/abddb0.                                        doi:10.61092/iaea.a6te-dg7q.
+56. Langer, L.M., Wortman, D.E.. Radioactive decay of nb95 . Phys            74. Brown, B., Rae, W.. The shell-model code NuShellX@MSU.
+    Rev 1963;132:324–328. URL: https://link.aps.org/doi/10.1103/                 Nuclear Data Sheets 2014;120:115–118. URL: https://doi.org/10.
+    PhysRev.132.324. doi:10.1103/PhysRev.132.324.                                1016/j.nds.2014.07.022. doi:10.1016/j.nds.2014.07.022.
+57. Cretzu, T., Hohmuth, K., Schintlmeister, J.. Der zerfall von             75. Machleidt, R.. High-precision, charge-dependent bonn nucleon-
+    tc95m. Nuclear Physics 1965;70(1):129–140. URL: https://www.                 nucleon potential. Physical Review C 2001;63(2):024001. doi:10.
+    sciencedirect.com/science/article/pii/0029558265902294. doi:https:           1103/physrevc.63.024001.
+    //doi.org/10.1016/0029-5582(65)90229-4.                                  76. Vaquero, V., Jungclaus, A., Aumann, T., Tscheuschner, J., Litvi-
+58. N.M.Antoneva, , A.V.Barkov, , A.V.Zolotavin, , P.P.Dmitriev, ,               nova, E.V., Tostevin, J.A., Baba, H., Ahn, D.S., Avigo, R., Boretzky,
+    S.V.Kamynov, , G.S.Katykhin, , E.T.Kondrat, , N.I.Krasnov, ,                 K., Bracco, A., Caesar, C., Camera, F., Chen, S., Derya, V.,
+    Y.N.Podkopaev, , V.A.Sergienko, , V.I.Fominykh, . The decay of               Doornenbal, P., Endres, J., Fukuda, N., Garg, U., Giaz, A., Harakeh,
+
+
+
+Z. Ge, T. Eronen, V. A. Sevestrean et al.: Preprint submitted to Elsevier                                                               Page 12 of 13
+                        High-precision measurements of the atomic mass and electron-capture decay 𝑄 value of 95 Tc
+
+    M.N., Heil, M., Horvat, A., Ieki, K., Imai, N., Inabe, N., Kalantar-
+    Nayestanaki, N., Kobayashi, N., Kondo, Y., Koyama, S., Kubo, T.,
+    Martel, I., Matsushita, M., Million, B., Motobayashi, T., Nakamura,
+    T., Nakatsuka, N., Nishimura, M., Nishimura, S., Ota, S., Otsu, H.,
+    Ozaki, T., Petri, M., Reifarth, R., Rodríguez-Sánchez, J.L., Rossi,
+    D., Saito, A.T., Sakurai, H., Savran, D., Scheit, H., Schindler, F.,
+    Schrock, P., Semmler, D., Shiga, Y., Shikata, M., Shimizu, Y.,
+    Simon, H., Steppenbeck, D., Suzuki, H., Sumikama, T., Symochko,
+    D., Syndikus, I., Takeda, H., Takeuchi, S., Taniuchi, R., Togano, Y.,
+    Tsubota, J., Wang, H., Wieland, O., Yoneda, K., Zenihiro, J., Zilges,
+    A.. Fragmentation of single-particle strength around the doubly magic
+    nucleus 132 Sn and the position of the 0𝑓5∕2 proton-hole state in 131 In.
+    Phys Rev Lett 2020;124:022501. URL: https://link.aps.org/doi/10.
+    1103/PhysRevLett.124.022501. doi:10.1103/PhysRevLett.124.022501.
+77. Lisetskiy, A.F., Brown, B.A., Horoi, M., Grawe, H.. New 𝑡 = 1
+    effective interactions for the 𝑓5∕2 𝑝3∕2 𝑝1∕2 𝑔9∕2 model space: Impli-
+    cations for valence-mirror symmetry and seniority isomers. Phys
+    Rev C 2004;70:044314. URL: https://link.aps.org/doi/10.1103/
+    PhysRevC.70.044314. doi:10.1103/PhysRevC.70.044314.
+78. Mach, H., Warburton, E.K., Gill, R.L., Casten, R.F., Becker, J.A.,
+    Brown, B.A., Winger, J.A.. Meson-exchange enhancement of the
+    first-forbidden 96 Yg (0− )→96 zr 𝑔 (0+ ) 𝛽 transition: 𝛽 decay of the low-
+    spin isomer of 96 Y. Phys Rev C 1990;41:226–242. URL: https://
+    link.aps.org/doi/10.1103/PhysRevC.41.226. doi:10.1103/PhysRevC.41.
+    226.
+79. Schweiger, C., Braß, M., Debierre, V., Door, M., Dorrer, H.,
+    Düllmann, C.E., Enss, C., Filianin, P., Gastaldo, L., Harman,
+    Z., Haverkort, M.W., Herkenhoff, J., Indelicato, P., Keitel, C.H.,
+    Kromer, K., Lange, D., Novikov, Y.N., Renisch, D., Rischka, A.,
+    Schüssler, R.X., Eliseev, S., Blaum, K.. Penning-trap measurement
+    of the q value of electron capture in 163ho for the determination
+    of the electron neutrino mass. Nature Physics 2024;doi:10.1038/
+    s41567-024-02461-9.
+    Declaration of competing interest
+    The authors declare that there are no known competing
+financial interests or personal relationships that could have
+appeared to influence the work reported in this paper.
+    Acknowledgements
+    We acknowledge the staff of the Accelerator Laboratory
+of University of Jyväskylä (JYFL-ACCLAB) for providing
+stable online beam. We thank the support by the Academy of
+Finland under the Finnish Centre of Excellence Programme
+2012–2017 (Nuclear and Accelerator Based Physics Re-
+search at JYFL) and projects No. 306980, 312544, 275389,
+284516, 295207, 314733, 315179, 327629, 320062, 354589,
+345869 and 354968. The support by the EU Horizon 2020
+research and innovation program under grant No. 771036
+(ERC CoG MAIDEN) is acknowledged. This project has
+received funding from the European Union’s Horizon 2020
+research and innovation programme under grant agreement
+No. 861198–LISA–H2020-MSCA-ITN-2019. V.A.S., O.N.,
+S.S., J.S., and J.K. acknowledge support from project PNRR-
+I8/C9-CF264, Contract No. 760100/23.05.2023 of the Ro-
+manian Ministry of Research, Innovation and Digitization.
+The work leading to this publication was supported by the
+Deutsche Forschungsgemeinschaft (DFG, German Research
+Foundation) - AY 155/2-1. The paper was supported by the
+DAAD Grant No. 57610603.
+
+
+
+
+Z. Ge, T. Eronen, V. A. Sevestrean et al.: Preprint submitted to Elsevier                                            Page 13 of 13
+

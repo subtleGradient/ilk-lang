@@ -1,0 +1,900 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/XL/DqIfOJhPTg6zmZQs5xvmTKvI</id>
+  <title>arXiv Query: search_query=abs:"Canadian Penning Trap" AND submittedDate:"202101010000 TO 202612312359"&amp;id_list=&amp;start=0&amp;max_results=200</title>
+  <updated>2026-12-07T04:02:58Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=abs:%22Canadian+Penning+Trap%22+AND+submittedDate:%22202101010000+TO+202612312359%22&amp;start=0&amp;max_results=200&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>200</opensearch:itemsPerPage>
+  <opensearch:totalResults>13</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2603.05628v2</id>
+    <title>Precision Mass Measurements of \textsuperscript{130}Te, \textsuperscript{130}Sn, and Their Impact on Models for R-Process Nucleosynthesis</title>
+    <updated>2026-11-10T16:38:43Z</updated>
+    <link href="https://arxiv.org/abs/2603.05628v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.05628v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The astrophysical rapid neutron capture nucleosynthesis process (r-process) remains an active area of research due to the fact that it occurs in extreme conditions and involves reactions with exotic nuclei that are difficult to study experimentally. For the first time using the Phase-Imaging Ion Cyclotron Resonance (PI-ICR) technique, we measured the mass excesses of \textsuperscript{130}Te, \textsuperscript{130}Sn, and \textsuperscript{130}Sn\textsuperscript{m} with the Canadian Penning Trap (CPT). Our results show good agreement with previous Penning trap values obtained using the Time-of-Flight Ion Cyclotron Resonance (TOF-ICR) and the Fourier Transform Ion Cyclotron Resonance (FT-ICR) techniques, while being twice as precise for \textsuperscript{130}Sn. These new mass excesses were added to a SkyNet network calculation to determine their impact on r-process abundances and to find the best astrophysical conditions to reproduce the Solar System r-process abundance pattern. Finally, by treating lighter and heavier elements separately, we assess the relative frequency of events producing elements in a cold versus a hot r-process scenario.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-05T19:36:17Z</published>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>A. Cannon</name>
+    </author>
+    <author>
+      <name>W. S. Porter</name>
+    </author>
+    <author>
+      <name>A. A. Valverde</name>
+    </author>
+    <author>
+      <name>D. P. Burdette</name>
+    </author>
+    <author>
+      <name>A. M. Houff</name>
+    </author>
+    <author>
+      <name>B. Liu</name>
+    </author>
+    <author>
+      <name>A. Mitra</name>
+    </author>
+    <author>
+      <name>G. E. Morgan</name>
+    </author>
+    <author>
+      <name>C. Quick</name>
+    </author>
+    <author>
+      <name>D. Ray</name>
+    </author>
+    <author>
+      <name>L. Varriano</name>
+    </author>
+    <author>
+      <name>M. Brodeur</name>
+    </author>
+    <author>
+      <name>J. A. Clark</name>
+    </author>
+    <author>
+      <name>G. Savard</name>
+    </author>
+    <author>
+      <name>G. J. Mathews</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2601.09959v1</id>
+    <title>Precise Mass Measurement of the $^{149}$La-$^{149}$Ce-$^{149}$Pr isobaric chain</title>
+    <updated>2026-01-15T00:48:05Z</updated>
+    <link href="https://arxiv.org/abs/2601.09959v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2601.09959v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Penning trap mass measurements of $^{149}$La, $^{149}$Ce, and $^{149}$Pr were performed with the Canadian Penning Trap (CPT) at the CARIBU facility of Argonne National Laboratory using the phase-imaging ion-cyclotron-resonance technique. The resulting mass excess of $^{149}$La differs by 221 keV from a recent JYFLTRAP measurement, resulting in a significant change in the profile of the two-neutron separation energy for that isotopic chain. The mass excesses of $^{149}$Ce and $^{149}$Pr are determined with an eight-fold improvement in precision compared to previous time-of-flight ion-cyclotron-resonance measurements; the $^{149}$Ce value is consistent with AME2020, while the $^{149}$Pr mass excess is lower by 17.5 keV. The mass excesses of $^{149}$La and $^{149}$Pr reported in this work have been confirmed recently by a measurement with a multi-reflection time-of-flight mass spectrometer coupled to a $β$-time of flight detector at RIKEN, providing further validation of the present results.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-01-15T00:48:05Z</published>
+    <arxiv:comment>6 pages, 4 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>B. Liu</name>
+    </author>
+    <author>
+      <name>M. Brodeur</name>
+    </author>
+    <author>
+      <name>J. A. Clark</name>
+    </author>
+    <author>
+      <name>D. Ray</name>
+    </author>
+    <author>
+      <name>G. Savard</name>
+    </author>
+    <author>
+      <name>A. A. Valverde</name>
+    </author>
+    <author>
+      <name>D. P. Burdette</name>
+    </author>
+    <author>
+      <name>A. M. Houff</name>
+    </author>
+    <author>
+      <name>A. Mitra</name>
+    </author>
+    <author>
+      <name>G. E. Morgan</name>
+    </author>
+    <author>
+      <name>R. Orford</name>
+    </author>
+    <author>
+      <name>W. S. Porter</name>
+    </author>
+    <author>
+      <name>C. Quick</name>
+    </author>
+    <author>
+      <name>F. Rivero</name>
+    </author>
+    <author>
+      <name>K. S. Sharma</name>
+    </author>
+    <author>
+      <name>L. Varriano</name>
+    </author>
+    <arxiv:doi>10.1103/vx4j-hdzg</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/vx4j-hdzg" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2511.19673v4</id>
+    <title>Exploration for Astromers near $^{132}$Sn with the Canadian Penning Trap</title>
+    <updated>2026-04-14T21:14:23Z</updated>
+    <link href="https://arxiv.org/abs/2511.19673v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2511.19673v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Nuclear isomers can have significant impacts on astrophysical nucleosynthesis processes, with recent efforts demonstrating that the population of isomeric states with different half-lives may require separate treatment in reaction networks to accurately capture the differences in heating or in identifiable electromagnetic signals. Several potential so-called ``astromers'' in tin and antimony isotopes near doubly-magic $^{132}$Sn were identified and direct mass measurements of their ground and isomeric states were performed with the Canadian Penning Trap at Argonne National Laboratory's CARIBU facility, and their impact on astrophysical reaction rates and in reaction networks calculated. It was found that $^{129g,m}$Sn, with measured mass excesses of $-80 593.2(25)$ keV and $-80 557.4(25)$ keV, respectively, and an excitation energy of $35.8(35)$ keV, behaves as an astromer during neutron capture in the $i$-process and in the $r$-process.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-11-24T20:15:26Z</published>
+    <arxiv:comment>7 pages, 8 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Phys. Rev. C 113, 065803 (2026)</arxiv:journal_ref>
+    <author>
+      <name>A. A. Valverde</name>
+    </author>
+    <author>
+      <name>S. Cupp</name>
+    </author>
+    <author>
+      <name>A. Gross</name>
+    </author>
+    <author>
+      <name>B. Liu</name>
+    </author>
+    <author>
+      <name>M. R. Mumpower</name>
+    </author>
+    <author>
+      <name>G. W. Misch</name>
+    </author>
+    <author>
+      <name>W. S. Porter</name>
+    </author>
+    <author>
+      <name>D. Ray</name>
+    </author>
+    <author>
+      <name>M. Brodeur</name>
+    </author>
+    <author>
+      <name>D. P. Burdette</name>
+    </author>
+    <author>
+      <name>N. Callahan</name>
+    </author>
+    <author>
+      <name>A. Cannon</name>
+    </author>
+    <author>
+      <name>J. A. Clark</name>
+    </author>
+    <author>
+      <name>A. T. Gallant</name>
+    </author>
+    <author>
+      <name>D. E. M. Hoff</name>
+    </author>
+    <author>
+      <name>A. M. Houff</name>
+    </author>
+    <author>
+      <name>K. Kolos</name>
+    </author>
+    <author>
+      <name>F. G. Kondev</name>
+    </author>
+    <author>
+      <name>O. S. Kubiniec</name>
+    </author>
+    <author>
+      <name>A. LaLiberte</name>
+    </author>
+    <author>
+      <name>G. E. Morgan</name>
+    </author>
+    <author>
+      <name>R. Orford</name>
+    </author>
+    <author>
+      <name>C. Quick</name>
+    </author>
+    <author>
+      <name>F. Rivero</name>
+    </author>
+    <author>
+      <name>D. Santiago-Gonzalez</name>
+    </author>
+    <author>
+      <name>G. Savard</name>
+    </author>
+    <author>
+      <name>N. D. Scielzo</name>
+    </author>
+    <author>
+      <name>K. S. Sharma</name>
+    </author>
+    <author>
+      <name>L. Varriano</name>
+    </author>
+    <arxiv:doi>10.1103/p2lt-gchf</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/p2lt-gchf" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2504.03944v3</id>
+    <title>Astrophysical significance of the isomer $^{119m}$Ag demonstrated through direct mass measurement</title>
+    <updated>2025-11-13T15:47:38Z</updated>
+    <link href="https://arxiv.org/abs/2504.03944v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2504.03944v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The abundance of elements heavier than iron produced via the astrophysical rapid-neutron capture process depends sensitively on the atomic mass of the involved nuclei as well as the behavior of a few special types of nuclear isomers called astromers. High-precision mass measurements of $^{119}$Cd, $^{119}$Ag and their respective isomeric states have been performed with the Phase Imaging-Ion Cyclotron Resonance (PI-ICR) method with a precision of $δm/m \approx 10^{-8}$ using the Canadian Penning Trap (CPT). The ground state mass excess, as well as the excitation energy, agrees with recent Penning Trap measurements from JYFLTRAP. Network calculations using these new measurements revealed that, contrary to previous expectations, $^{119m}$Ag behaves as an astromer which significantly affects the population of $^{119}$Ag.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-04-04T21:21:49Z</published>
+    <arxiv:comment>7 pages, 6 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>F. Rivero</name>
+    </author>
+    <author>
+      <name>M. Brodeur</name>
+    </author>
+    <author>
+      <name>J. A. Clark</name>
+    </author>
+    <author>
+      <name>B. Liu</name>
+    </author>
+    <author>
+      <name>G. W. Misch</name>
+    </author>
+    <author>
+      <name>M. R. Mumpower</name>
+    </author>
+    <author>
+      <name>W. S. Porter</name>
+    </author>
+    <author>
+      <name>D. Ray</name>
+    </author>
+    <author>
+      <name>G. Savard</name>
+    </author>
+    <author>
+      <name>T. M. Sprouse</name>
+    </author>
+    <author>
+      <name>A. A. Valverde</name>
+    </author>
+    <author>
+      <name>D. P. Burdette</name>
+    </author>
+    <author>
+      <name>A. Cannon</name>
+    </author>
+    <author>
+      <name>A. T. Gallant</name>
+    </author>
+    <author>
+      <name>A. M. Houff</name>
+    </author>
+    <author>
+      <name>K. Kolos</name>
+    </author>
+    <author>
+      <name>F. G. Kondev</name>
+    </author>
+    <author>
+      <name>R. Orford</name>
+    </author>
+    <author>
+      <name>C. Quick</name>
+    </author>
+    <author>
+      <name>K. S. Sharma</name>
+    </author>
+    <author>
+      <name>L. Varriano</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2411.06310v2</id>
+    <title>Mass measurements of neutron-rich nuclides using the Canadian Penning Trap to inform predictions in the $r$-process rare-earth peak region</title>
+    <updated>2024-11-12T21:03:24Z</updated>
+    <link href="https://arxiv.org/abs/2411.06310v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2411.06310v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Studies aiming to determine the astrophysical origins of nuclei produced by the rapid neutron capture process ($r$ process) rely on nuclear properties as inputs for simulations. The solar abundances can be used as a benchmark for such calculations, with the $r$-process rare-earth peak (REP) around mass number ($A$) 164 being of special interest due to its presently unknown origin. With the advancement of rare isotope beam production over the last decade and improvement in experimental sensitivities, many of these REP nuclides have become accessible for measurement. Masses are one of the most critical inputs as they impact multiple nuclear properties, namely the neutron-separation energies, neutron capture rates, $β$-decay rates, and $β$-delayed neutron emission probabilities. In this work, we report masses of 20 neutron-rich nuclides (along the Ba, La, Ce, Pr, Nd, Pm, Gd, Dy and Ho isotopic chains) produced at the CAlifornium Rare Isotope Breeder Upgrade (CARIBU) facility at Argonne National Laboratory. The masses were measured with the Canadian Penning trap (CPT) mass spectrometer using the Phase-Imaging Ion-Cyclotron-Resonance (PI-ICR) technique. We then use these new masses along with previously published CPT masses to inform predictions for a Markov Chain Monte Carlo (MCMC) procedure aiming to identify the astrophysical conditions consistent with both solar data and mass measurements. We show that the MCMC responds to this updated mass information, producing refined results for both mass predictions and REP abundances.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-11-09T23:35:48Z</published>
+    <arxiv:comment>11 pages, 8 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>D. Ray</name>
+    </author>
+    <author>
+      <name>N. Vassh</name>
+    </author>
+    <author>
+      <name>B. Liu</name>
+    </author>
+    <author>
+      <name>A. A. Valverde</name>
+    </author>
+    <author>
+      <name>M. Brodeur</name>
+    </author>
+    <author>
+      <name>J. A. Clark</name>
+    </author>
+    <author>
+      <name>G. C. McLaughlin</name>
+    </author>
+    <author>
+      <name>M. R. Mumpower</name>
+    </author>
+    <author>
+      <name>R. Orford</name>
+    </author>
+    <author>
+      <name>W. S. Porter</name>
+    </author>
+    <author>
+      <name>G. Savard</name>
+    </author>
+    <author>
+      <name>K. S. Sharma</name>
+    </author>
+    <author>
+      <name>R. Surman</name>
+    </author>
+    <author>
+      <name>F. Buchinger</name>
+    </author>
+    <author>
+      <name>D. P. Burdette</name>
+    </author>
+    <author>
+      <name>N. Callahan</name>
+    </author>
+    <author>
+      <name>A. T. Gallant</name>
+    </author>
+    <author>
+      <name>D. E. M. Hoff</name>
+    </author>
+    <author>
+      <name>K. Kolos</name>
+    </author>
+    <author>
+      <name>F. G. Kondev</name>
+    </author>
+    <author>
+      <name>G. E. Morgan</name>
+    </author>
+    <author>
+      <name>F. Rivero</name>
+    </author>
+    <author>
+      <name>D. Santiago-Gonzalez</name>
+    </author>
+    <author>
+      <name>N. D. Scielzo</name>
+    </author>
+    <author>
+      <name>L. Varriano</name>
+    </author>
+    <author>
+      <name>C. M. Weber</name>
+    </author>
+    <author>
+      <name>G. E. Wilson</name>
+    </author>
+    <author>
+      <name>X. L. Yan</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2410.00389v4</id>
+    <title>Precise Mass Measurement of the Longest Odd-Odd Chain of \boldmath $1^+$ Ground States</title>
+    <updated>2025-02-05T03:06:00Z</updated>
+    <link href="https://arxiv.org/abs/2410.00389v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2410.00389v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Precise mass measurements of the ground and isomeric states of the odd-odd $^{108, 110, 112, 114, 116}$Rh were performed using the Canadian Penning Trap at Argonne National Laboratory, showing good agreement with recent JYFLTRAP measurements. A new possible isomeric state of $^{114}$Rh was also observed. These isotopes are part of the longest odd-odd chain of identical ground-state spin-parity assignment of 1$^+$, spanning $^{104-118}$Rh, despite being in a region of deformation. Realistic phenomenological mean-field calculations using ``universal'' Wood-Saxon Hamiltonian were performed, which explained this phenomenon for the first time. In addition, multi-quasiparticle blocking calculations were performed to study the configuration of low-lying states in the odd-odd Rh nuclei, elucidating anomalous isomeric yield ratio observed for $^{114}$Rh.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-10-01T04:21:37Z</published>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>B. Liu</name>
+    </author>
+    <author>
+      <name>M. Brodeur</name>
+    </author>
+    <author>
+      <name>J. A. Clark</name>
+    </author>
+    <author>
+      <name>I. Dedes</name>
+    </author>
+    <author>
+      <name>J. Dudek</name>
+    </author>
+    <author>
+      <name>F. G. Kondev</name>
+    </author>
+    <author>
+      <name>D. Ray</name>
+    </author>
+    <author>
+      <name>G. Savard</name>
+    </author>
+    <author>
+      <name>A. A. Valverde</name>
+    </author>
+    <author>
+      <name>A. Baran</name>
+    </author>
+    <author>
+      <name>D. P. Burdette</name>
+    </author>
+    <author>
+      <name>A. M. Houff</name>
+    </author>
+    <author>
+      <name>R. Orford</name>
+    </author>
+    <author>
+      <name>W. S. Porter</name>
+    </author>
+    <author>
+      <name>F. Rivero</name>
+    </author>
+    <author>
+      <name>K. S. Sharma</name>
+    </author>
+    <author>
+      <name>L. Varriano</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2409.12141v1</id>
+    <title>Investigating the effects of precise mass measurements of Ru and Pd isotopes on machine learning mass modeling</title>
+    <updated>2024-09-18T17:03:41Z</updated>
+    <link href="https://arxiv.org/abs/2409.12141v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2409.12141v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Atomic masses are a foundational quantity in our understanding of nuclear structure, astrophysics and fundamental symmetries. The long-standing goal of creating a predictive global model for the binding energy of a nucleus remains a significant challenge, however, and prompts the need for precise measurements of atomic masses to serve as anchor points for model developments. We present precise mass measurements of neutron-rich Ru and Pd isotopes performed at the Californium Rare Isotope Breeder Upgrade facility at Argonne National Laboratory using the Canadian Penning Trap mass spectrometer. The masses of $^{108}$Ru, $^{110}$Ru and $^{116}$Pd were measured to a relative mass precision $δm/m \approx 10^{-8}$ via the phase-imaging ion-cyclotron-resonance technique, and represent an improvement of approximately an order of magnitude over previous measurements. These mass data were used in conjunction with the physically interpretable machine learning (PIML) model, which uses a mixture density neural network to model mass excesses via a mixture of Gaussian distributions. The effects of our new mass data on a Bayesian-updating of a PIML model are presented.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-09-18T17:03:41Z</published>
+    <arxiv:comment>6 pages, 4 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Phys. Rev. C 110, 034321 (2024)</arxiv:journal_ref>
+    <author>
+      <name>W. S. Porter</name>
+    </author>
+    <author>
+      <name>B. Liu</name>
+    </author>
+    <author>
+      <name>D. Ray</name>
+    </author>
+    <author>
+      <name>A. A. Valverde</name>
+    </author>
+    <author>
+      <name>M. Li</name>
+    </author>
+    <author>
+      <name>M. R. Mumpower</name>
+    </author>
+    <author>
+      <name>M. Brodeur</name>
+    </author>
+    <author>
+      <name>D. P. Burdette</name>
+    </author>
+    <author>
+      <name>N. Callahan</name>
+    </author>
+    <author>
+      <name>A. Cannon</name>
+    </author>
+    <author>
+      <name>J. A. Clark</name>
+    </author>
+    <author>
+      <name>D. E. M. Hoff</name>
+    </author>
+    <author>
+      <name>A. M. Houff</name>
+    </author>
+    <author>
+      <name>F. G. Kondev</name>
+    </author>
+    <author>
+      <name>A. E. Lovell</name>
+    </author>
+    <author>
+      <name>A. T. Mohan</name>
+    </author>
+    <author>
+      <name>G. E. Morgan</name>
+    </author>
+    <author>
+      <name>C. Quick</name>
+    </author>
+    <author>
+      <name>G. Savard</name>
+    </author>
+    <author>
+      <name>K. S. Sharma</name>
+    </author>
+    <author>
+      <name>T. M. Sprouse</name>
+    </author>
+    <author>
+      <name>L. Varriano</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevC.110.034321</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevC.110.034321" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2407.13802v5</id>
+    <title>Phase-Imaging Ion-Cyclotron-Resonance Mass Spectrometry with the Canadian Penning Trap at CARIBU</title>
+    <updated>2025-04-28T03:14:52Z</updated>
+    <link href="https://arxiv.org/abs/2407.13802v5" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2407.13802v5" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The Canadian Penning Trap mass spectrometer (CPT) has conducted precision mass measurements of neutron-rich nuclides from the CAlifornium Rare Isotope Breeder Upgrade (CARIBU) of the Argonne Tandem Linac Accelerator System (ATLAS) facility at Argonne National Laboratory using the Phase-Imaging Ion-Cyclotron-Resonance (PIICR) technique for over half a decade. Here we discuss the CPT system, and methods to improve accuracy and precision in mass measurement using PI-ICR including some optimization techniques and recently studied systematic effects.</summary>
+    <category term="physics.ins-det" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-07-17T18:33:47Z</published>
+    <arxiv:comment>20 pages, 9 figures</arxiv:comment>
+    <arxiv:primary_category term="physics.ins-det"/>
+    <arxiv:journal_ref>Nucl. Instrum. Methods Phys. Res., Sect. A, Volume 1076, (2025) 170433</arxiv:journal_ref>
+    <author>
+      <name>D. Ray</name>
+    </author>
+    <author>
+      <name>A. A. Valverde</name>
+    </author>
+    <author>
+      <name>M. Brodeur</name>
+    </author>
+    <author>
+      <name>F. Buchinger</name>
+    </author>
+    <author>
+      <name>J. A. Clark</name>
+    </author>
+    <author>
+      <name>B. Liu</name>
+    </author>
+    <author>
+      <name>G. E. Morgan</name>
+    </author>
+    <author>
+      <name>R. Orford</name>
+    </author>
+    <author>
+      <name>W. S. Porter</name>
+    </author>
+    <author>
+      <name>G. Savard</name>
+    </author>
+    <author>
+      <name>K. S. Sharma</name>
+    </author>
+    <author>
+      <name>X. L. Yan</name>
+    </author>
+    <arxiv:doi>10.1016/j.nima.2025.170433</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.nima.2025.170433" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2401.12807v3</id>
+    <title>Mass measurements in the $^{132}$Sn region with the JYFLTRAP double Penning trap mass spectrometer</title>
+    <updated>2024-05-29T11:41:54Z</updated>
+    <link href="https://arxiv.org/abs/2401.12807v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2401.12807v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We report on new precision mass measurements of neutron-rich $^{137}$Sb and $^{136-142}$I isotopes from the JYFLTRAP double Penning trap mass spectrometer. We confirm the value from the previous Penning-trap measurement of $^{137}$Sb at the Canadian Penning Trap and therefore rule out the conflicting result from the Experimental Storage Ring. The ground state and isomer in $^{136}$I were resolved and measured directly for the first time. The isomer excitation energy, $E_x = 215.1(43)$ keV, agrees with the literature but is three times more precise. The measurements have improved the precision of the mass values and confirmed previous results in the majority of cases. However, for $^{138,140}$I the results differ by 17(6) keV and 23(12) keV, respectively. This could be explained by an unresolved contamination or different ratio of unresolved isomeric states in the case of $^{140}$I.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-01-23T14:44:19Z</published>
+    <arxiv:comment>8 pages, 6 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Phys. Rev. C 110, 034325 (2024)</arxiv:journal_ref>
+    <author>
+      <name>O. Beliuskina</name>
+    </author>
+    <author>
+      <name>D. A. Nesterenko</name>
+    </author>
+    <author>
+      <name>A. Jaries</name>
+    </author>
+    <author>
+      <name>M. Stryjczyk</name>
+    </author>
+    <author>
+      <name>A. Kankainen</name>
+    </author>
+    <author>
+      <name>L. Canete</name>
+    </author>
+    <author>
+      <name>R. P. de Groote</name>
+    </author>
+    <author>
+      <name>C. Delafosse</name>
+    </author>
+    <author>
+      <name>T. Eronen</name>
+    </author>
+    <author>
+      <name>Z. Ge</name>
+    </author>
+    <author>
+      <name>S. Geldhof</name>
+    </author>
+    <author>
+      <name>W. Gins</name>
+    </author>
+    <author>
+      <name>M. Hukkanen</name>
+    </author>
+    <author>
+      <name>A. Jokinen</name>
+    </author>
+    <author>
+      <name>I. D. Moore</name>
+    </author>
+    <author>
+      <name>M. Mougeot</name>
+    </author>
+    <author>
+      <name>S. Nikas</name>
+    </author>
+    <author>
+      <name>H. Penttilä</name>
+    </author>
+    <author>
+      <name>I. Pohjalainen</name>
+    </author>
+    <author>
+      <name>A. Raggio</name>
+    </author>
+    <author>
+      <name>M. Reponen</name>
+    </author>
+    <author>
+      <name>S. Rinta-Antila</name>
+    </author>
+    <author>
+      <name>A. de Roubin</name>
+    </author>
+    <author>
+      <name>J. Ruotsalainen</name>
+    </author>
+    <author>
+      <name>M. Vilen</name>
+    </author>
+    <author>
+      <name>V. Virtanen</name>
+    </author>
+    <author>
+      <name>A. Zadvornaya</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevC.110.034325</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevC.110.034325" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2312.06903v4</id>
+    <title>Precise Mass Measurements of $A=133$ Isobars with the Canadian Penning Trap: Resolving the $Q_{β^-}$ anomaly at $^{133}$Te</title>
+    <updated>2024-08-15T03:05:35Z</updated>
+    <link href="https://arxiv.org/abs/2312.06903v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2312.06903v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We report precision mass measurements of $^{133}$Sb, $^{133g,m}$Te, and $^{133g,m}$I, produced at CARIBU at Argonne National Laboratory's ATLAS facility and measured using the Canadian Penning Trap mass spectrometer. These masses clarify an anomaly in the $^{133}$Te $β$-decay. The masses reported in the 2020 Atomic Mass Evaluation (M. Wang et al., 2021) produce $Q_{β^-}(^{133}$Te)=2920(6) keV; however, the highest-lying $^{133}$I level populated in this decay is observed at $E_i=2935.83(15)$ keV, resulting in an anomalous $Q_{β^{-}}^{i}=-16(6)$~keV. Our new measurements give $Q_{β^-}(^{133}\text{Te})=2934.8(11)$ keV, a factor of five more precise, yielding $Q{_β^i}=-1.0(12)$~keV, a 3$σ$ shift from the previous results. This resolves this anomaly, but indicates further anomalies in our understanding of the structure of this isotope.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-12-12T00:23:15Z</published>
+    <arxiv:comment>5 pages, 3 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>A. A. Valverde</name>
+    </author>
+    <author>
+      <name>F. G. Kondev</name>
+    </author>
+    <author>
+      <name>B. Liu</name>
+    </author>
+    <author>
+      <name>D. Ray</name>
+    </author>
+    <author>
+      <name>M. Brodeur</name>
+    </author>
+    <author>
+      <name>D. P. Burdette</name>
+    </author>
+    <author>
+      <name>N. Callahan</name>
+    </author>
+    <author>
+      <name>A. Cannon</name>
+    </author>
+    <author>
+      <name>J. A. Clark</name>
+    </author>
+    <author>
+      <name>D. E. M. Hoff</name>
+    </author>
+    <author>
+      <name>R. Orford</name>
+    </author>
+    <author>
+      <name>W. S. Porter</name>
+    </author>
+    <author>
+      <name>K. S. Sharma</name>
+    </author>
+    <author>
+      <name>L. Varriano</name>
+    </author>
+    <arxiv:doi>10.1016/j.physletb.2024.139037</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.physletb.2024.139037" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2202.12874v1</id>
+    <title>Precise Q value measurements of $^{112,113}$Ag and $^{115}$Cd with the Canadian Penning trap for evaluation of potential ultra-low Q value $β$-decays</title>
+    <updated>2022-02-25T18:30:24Z</updated>
+    <link href="https://arxiv.org/abs/2202.12874v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2202.12874v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>An ultra-low Q value $β$-decay can occur from a parent nuclide to an excited state in the daughter with $Q_{UL}$ &lt;1 keV. These decays are of interest for nuclear $β$-decay theory and as potential candidates in neutrino mass determination experiments. To date, only one ultra-low Q value $β$-decay has been observed -- that of $^{115}$In with $Q_β$ = 147(10) eV. A number of other potential candidates exist, but improved mass measurements are necessary to determine if the decays are energetically allowed and, in fact, ultra-low. We performed precise $β$-decay Q value measurements of $^{112,113}$Ag and $^{115}$Cd and combined them with nuclear energy level data for the daughter isotopes to determine if the potential UL Q value $β$-decay branches of $^{112,113}$Ag and $^{115}$Cd are energetically allowed and &lt;1 keV. The Canadian Penning Trap at ANL was used to measure the cyclotron frequency ratios of singly-charged $^{112,113}$Ag and $^{115}$Cd ions with respect to their daughters. From these measurements, the ground-state $β$-decay Q values were obtained. The $^{112}$Ag, $^{113}$Ag, and $^{115}$Cd $β$-decay Q values were measured to be 3990.16(22) keV, 2085.7(4.6) keV, and 1451.36(34) keV, respectively. These results were compared to energies of excited states in $^{112}$Cd at 3997.75(14) keV, $^{113}$Cd at 2015.6(2.5) and 2080(10) keV, and $^{115}$In at 1448.787(9) keV, resulting in $Q_{\textrm{UL}}$ values of --7.59(26) keV, 6(11) keV, and 2.57(34) keV, respectively. The potential UL Q value decays of $^{112}$Ag and $^{115}$Cd have been ruled out. $^{113}$Ag is still a possible candidate until a more precise measurement of the 2080(10) keV, 1/2$^{+}$ state of $^{113}$Cd is available. In the course of this work we have found the ground state mass of $^{113}$Ag reported in the 2020AME to be lower than our measurement by 69(17) keV (a 4$σ$ discrepancy).</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-02-25T18:30:24Z</published>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>Nadeesha D. Gamage</name>
+    </author>
+    <author>
+      <name>Rachel Sandler</name>
+    </author>
+    <author>
+      <name>Fritz Buchinger</name>
+    </author>
+    <author>
+      <name>Jason A. Clark</name>
+    </author>
+    <author>
+      <name>Dwaipayan Ray</name>
+    </author>
+    <author>
+      <name>Rodney Orford</name>
+    </author>
+    <author>
+      <name>William S. Porter</name>
+    </author>
+    <author>
+      <name>Matthew Redshaw</name>
+    </author>
+    <author>
+      <name>Guy Savard</name>
+    </author>
+    <author>
+      <name>Kumar S. Sharma</name>
+    </author>
+    <author>
+      <name>Adrian A. Valverde</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevC.106.045503</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevC.106.045503" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2108.08377v2</id>
+    <title>Gaussian mixture model clustering algorithms for the analysis of high-precision mass measurements</title>
+    <updated>2021-12-11T21:52:30Z</updated>
+    <link href="https://arxiv.org/abs/2108.08377v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2108.08377v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The development of the phase-imaging ion-cyclotron resonance (PI-ICR) technique for use in Penning trap mass spectrometry (PTMS) increased the speed and precision with which PTMS experiments can be carried out. In PI-ICR, data sets of the locations of individual ion hits on a detector are created showing how ions cluster together into spots according to their cyclotron frequency. Ideal data sets would consist of a single, 2D-spherical spot with no other noise, but in practice data sets typically contain multiple spots, non-spherical spots, or significant noise, all of which can make determining the locations of spot centers non-trivial. A method for assigning groups of ions to their respective spots and determining the spot centers is therefore essential for further improving precision and confidence in PI-ICR experiments. We present the class of Gaussian mixture model (GMM) clustering algorithms as an optimal solution. We show that on simulated PI-ICR data, several types of GMM clustering algorithms perform better than other clustering algorithms over a variety of typical scenarios encountered in PI-ICR. The mass spectra of $^{163}\text{Gd}$, $^{163m}\text{Gd}$, $^{162}\text{Tb}$, and $^{162m}\text{Tb}$ measured using PI-ICR at the Canadian Penning trap mass spectrometer were checked using GMMs, producing results that were in close agreement with the previously published values.</summary>
+    <category term="physics.comp-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-08-18T20:24:26Z</published>
+    <arxiv:comment>9 pages, 6 figures</arxiv:comment>
+    <arxiv:primary_category term="physics.comp-ph"/>
+    <arxiv:journal_ref>Nucl Instrum Methods Phys Res A 1027 (2022) 166299</arxiv:journal_ref>
+    <author>
+      <name>Colin M. Weber</name>
+    </author>
+    <author>
+      <name>Dwaipayan Ray</name>
+    </author>
+    <author>
+      <name>Adrian A. Valverde</name>
+    </author>
+    <author>
+      <name>Jason A. Clark</name>
+    </author>
+    <author>
+      <name>Kumar S. Sharma</name>
+    </author>
+    <arxiv:doi>10.1016/j.nima.2021.166299</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.nima.2021.166299" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2102.03996v1</id>
+    <title>Ground-state and decay properties of neutron-rich 106Nb</title>
+    <updated>2021-02-08T04:38:07Z</updated>
+    <link href="https://arxiv.org/abs/2102.03996v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2102.03996v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The ground-state properties of neutron-rich 106Nb and its beta decay into 106Mo have been studied using the CARIBU radioactive-ion-beam facility at Argonne National Laboratory. Niobium-106 ions were extracted from a 252Cf fission source and mass separated before being delivered as low-energy beams to the Canadian Penning Trap, as well as the X-Array and SATURN beta-decay-spectroscopy station. The measured 106Nb ground-state mass excess of -66202.0(13) keV is consistent with a recent measurement but has three times better precision; this work also rules out the existence of a second long-lived, beta-decaying state in 106Nb above 5 keV in excitation energy. The decay half-life of 106Nb was measured to be 1.097(21) s, which is 8% longer than the adopted value. The level scheme of the decay progeny, 106Mo, has been expanded up to approximately 4 MeV. The distribution of decay strength and considerable population of excited states in 106Mo of J &gt;= 3 emphasises the need to revise the adopted Jpi = 1- ground-state spin-parity assignment of 106Nb; it is more likely to be J =&gt; 3.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-02-08T04:38:07Z</published>
+    <arxiv:comment>16 pages, 9 figures, accepted in Physical Review C (02/02/2021)</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>A. J. Mitchell</name>
+    </author>
+    <author>
+      <name>R. Orford</name>
+    </author>
+    <author>
+      <name>G. J. Lane</name>
+    </author>
+    <author>
+      <name>C. J. Lister</name>
+    </author>
+    <author>
+      <name>P. Copp</name>
+    </author>
+    <author>
+      <name>J. A. Clark</name>
+    </author>
+    <author>
+      <name>G. Savard</name>
+    </author>
+    <author>
+      <name>J. M. Allmond</name>
+    </author>
+    <author>
+      <name>A. D. Ayangeakaa</name>
+    </author>
+    <author>
+      <name>S. Bottoni</name>
+    </author>
+    <author>
+      <name>M. P. Carpenter</name>
+    </author>
+    <author>
+      <name>P. Chowdhury</name>
+    </author>
+    <author>
+      <name>D. A. Gorelov</name>
+    </author>
+    <author>
+      <name>R. V. F. Janssens</name>
+    </author>
+    <author>
+      <name>F. G. Kondev</name>
+    </author>
+    <author>
+      <name>U. Patel</name>
+    </author>
+    <author>
+      <name>D. Seweryniak</name>
+    </author>
+    <author>
+      <name>M. L. Smith</name>
+    </author>
+    <author>
+      <name>Y. Y. Zhong</name>
+    </author>
+    <author>
+      <name>S. Zhu</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevC.103.024323</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevC.103.024323" title="doi"/>
+  </entry>
+</feed>

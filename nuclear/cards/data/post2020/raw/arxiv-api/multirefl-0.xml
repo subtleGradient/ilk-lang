@@ -1,0 +1,1544 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/Em3Uun5UuAa3yepZquM4TY4JzQ0</id>
+  <title>arXiv Query: search_query=abs:"multi-reflection" AND abs:mass AND cat:nucl-ex AND submittedDate:"202101010000 TO 202612312359"&amp;id_list=&amp;start=0&amp;max_results=200</title>
+  <updated>2026-12-07T04:03:47Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=abs:%22multi-reflection%22+AND+(abs:mass+AND+(cat:nucl-ex+AND+submittedDate:%22202101010000+TO+202612312359%22))&amp;start=0&amp;max_results=200&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>200</opensearch:itemsPerPage>
+  <opensearch:totalResults>19</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2611.34355v2</id>
+    <title>Direct mass measurements of the high-spin isomers in self-conjugate $^{94}$Ag</title>
+    <updated>2026-11-26T13:16:29Z</updated>
+    <link href="https://arxiv.org/abs/2611.34355v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.34355v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Two decades ago, two-proton emission from a $(21^+)$ isomeric state in $^{94}$Ag was reported. This report has remained the sole example of possible two-proton radioactivity in a nucleus with an odd number of protons on the chart of nuclei. A debate regarding the viability of the decay mode has been ongoing due to the unknown mass of the isomer. Here, using state-selective laser ionization in a hot cavity catcher, we present multi-reflection time-of-flight mass spectrometry of the long-lived isomeric states of $^{94}$Ag and its one-proton decay daughter $^{93}$Pd. For the first time, direct mass measurements of the $(7^+)$ and $(21^+)$ isomeric states set the stage for an independent discussion of the energetics of these decays. We rule out the two-proton emission from the $(21^+)$ state as previously reported and reveal the one-proton decay energy to be significantly lower. State-of-the-art shell-model calculations reproduce the energy gap of the $(7^+)$ and the $(21^+)$ states as well as the half-life of the $(21^+)$ state, implying the $(21^+)$ state is likely near-spherical, contradicting the reported explanation for the two-proton radioactivity. Importantly, the techniques employed are a stepping stone towards the first laser spectroscopic investigation of a proton-emitting state</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-25T13:23:50Z</published>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>Ville Virtanen</name>
+    </author>
+    <author>
+      <name>Mikael Reponen</name>
+    </author>
+    <author>
+      <name>Duy Duc Dao</name>
+    </author>
+    <author>
+      <name>Frédéric Nowacki</name>
+    </author>
+    <author>
+      <name>Tommi Eronen</name>
+    </author>
+    <author>
+      <name>Anu Kankainen</name>
+    </author>
+    <author>
+      <name>Olga Beliuskina</name>
+    </author>
+    <author>
+      <name>Lucia Caceres</name>
+    </author>
+    <author>
+      <name>Saikumar Chinthakayala</name>
+    </author>
+    <author>
+      <name>Ruben P. de Groote</name>
+    </author>
+    <author>
+      <name>Zhuang Ge</name>
+    </author>
+    <author>
+      <name>Jason D. Holt</name>
+    </author>
+    <author>
+      <name>Baishan Hu</name>
+    </author>
+    <author>
+      <name>Arthur Jaries</name>
+    </author>
+    <author>
+      <name>Brian Kootte</name>
+    </author>
+    <author>
+      <name>Gabriella Kripkó-Koncz</name>
+    </author>
+    <author>
+      <name>Sonja Kujanpää</name>
+    </author>
+    <author>
+      <name>Gwendal Loaëc</name>
+    </author>
+    <author>
+      <name>Iain D. Moore</name>
+    </author>
+    <author>
+      <name>Luis Miguel Motilla</name>
+    </author>
+    <author>
+      <name>Maxime Mougeot</name>
+    </author>
+    <author>
+      <name>Stylianos Nikas</name>
+    </author>
+    <author>
+      <name>Ilkka Pohjalainen</name>
+    </author>
+    <author>
+      <name>Andrea Raggio</name>
+    </author>
+    <author>
+      <name>Wirunchana Rattanasakuldilok</name>
+    </author>
+    <author>
+      <name>Nicolas Richterich</name>
+    </author>
+    <author>
+      <name>Jouni Ruotsalainen</name>
+    </author>
+    <author>
+      <name>Marek Stryjczyk</name>
+    </author>
+    <author>
+      <name>Juha Äystö</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.17362v1</id>
+    <title>MR-ToF-assisted In-Source Resonance Ionization Spectroscopy at IGISOL</title>
+    <updated>2026-11-04T11:35:08Z</updated>
+    <link href="https://arxiv.org/abs/2611.17362v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.17362v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Multi-Reflection Time-of-Flight Mass Spectrometer (MR-ToF-MS) assisted in-source laser resonance ionization spectroscopy (RIS) has been implemented at the Ion Guide Isotope Separator On-Line (IGISOL) facility, University of Jyväskylä. Exotic nuclei, produced via fusion-evaporation reactions, are stopped and neutralized in a hot-cavity catcher, and selectively laser-ionized through a multi-step resonance ionization scheme before being transported to the MR-ToF-MS device. This combination of techniques is aimed at optically probing the very exotic N=Z nuclei in the immediate vicinity of $^{100}$Sn. The laser system, hot-cavity ion source, isobaric purification and detection stages are described. A representative hyperfine-structure spectrum of the proton-rich silver isotope $^{101}$Ag is presented as a case example.</summary>
+    <category term="physics.ins-det" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-04T11:35:08Z</published>
+    <arxiv:comment>ARIS2026 proceedings (from the 5th Conference on Advances in Radioactive Isotope Science, which took place in June 2026 in Fukushima, Japan)</arxiv:comment>
+    <arxiv:primary_category term="physics.ins-det"/>
+    <author>
+      <name>Natalia Ambrosio-Macias</name>
+    </author>
+    <author>
+      <name>Daniel Bettaney</name>
+    </author>
+    <author>
+      <name>Saikumar Chinthakayala</name>
+    </author>
+    <author>
+      <name>Tobias Christen</name>
+    </author>
+    <author>
+      <name>Marie Deseyn</name>
+    </author>
+    <author>
+      <name>Tommi Eronen</name>
+    </author>
+    <author>
+      <name>Zhuang Ge</name>
+    </author>
+    <author>
+      <name>Phillip Imgram</name>
+    </author>
+    <author>
+      <name>Arthur Jaries</name>
+    </author>
+    <author>
+      <name>Anu Kankainen</name>
+    </author>
+    <author>
+      <name>Brian Kootte</name>
+    </author>
+    <author>
+      <name>Markus Kortelainen</name>
+    </author>
+    <author>
+      <name>Sonja Kujanpää</name>
+    </author>
+    <author>
+      <name>Kara Lynch</name>
+    </author>
+    <author>
+      <name>Iain Moore</name>
+    </author>
+    <author>
+      <name>Luis Miguel Motilla</name>
+    </author>
+    <author>
+      <name>Andrea Raggio</name>
+    </author>
+    <author>
+      <name>Mikael Reponen</name>
+    </author>
+    <author>
+      <name>Ville Virtanen</name>
+    </author>
+    <author>
+      <name>Miikka Winter</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.12359v2</id>
+    <title>The N=126 Factory: A New Multi-Nucleon Transfer Reaction Facility</title>
+    <updated>2026-12-03T08:17:36Z</updated>
+    <link href="https://arxiv.org/abs/2603.12359v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.12359v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Multi-nucleon transfer (MNT) reactions between two heavy ions offer an effective method of producing heavy, neutron-rich nuclei that cannot currently be accessed efficiently using traditional production techniques. These nuclei are important for understanding many astrophysical phenomena, such as the formation of the r-process $A\sim 195$ abundance peak. The N=126 Factory currently commissioning at Argonne National Laboratory's ATLAS facility will make use of these reactions to allow for the study of these nuclei. To convert MNT reaction products, which have a wide angular distribution, into a collimated, bunched beam suitable for experiments, a series of apparatus will be used. These start with a large-volume gas catcher for stopping the reaction products, which are then extracted through a radiofrequency quadrupole ion guide, undergo preliminary dipole magnetic separation, cooling and bunching in a Cooler-Buncher, and final separation using a multi-reflection time-of-flight mass separator, before final delivery to experimental systems.</summary>
+    <category term="physics.acc-ph" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.ins-det" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-12T18:25:45Z</published>
+    <arxiv:comment>5 pages, 3 figures; Proceedings of EMIS-2025</arxiv:comment>
+    <arxiv:primary_category term="physics.acc-ph"/>
+    <author>
+      <name>A. A. Valverde</name>
+    </author>
+    <author>
+      <name>M. S. Martin</name>
+    </author>
+    <author>
+      <name>W. S. Porter</name>
+    </author>
+    <author>
+      <name>A. M. Houff</name>
+    </author>
+    <author>
+      <name>C. M. Baruch</name>
+    </author>
+    <author>
+      <name>M. Brodeur</name>
+    </author>
+    <author>
+      <name>J. A. Clark</name>
+    </author>
+    <author>
+      <name>Y. Cho</name>
+    </author>
+    <author>
+      <name>A. Jacobs</name>
+    </author>
+    <author>
+      <name>R. A. Knaack</name>
+    </author>
+    <author>
+      <name>F. Köhler</name>
+    </author>
+    <author>
+      <name>K. König</name>
+    </author>
+    <author>
+      <name>O. S. Kubiniec</name>
+    </author>
+    <author>
+      <name>A. LaLiberte</name>
+    </author>
+    <author>
+      <name>B. Liu</name>
+    </author>
+    <author>
+      <name>B. Maass</name>
+    </author>
+    <author>
+      <name>A. Mitra</name>
+    </author>
+    <author>
+      <name>P. Mueller</name>
+    </author>
+    <author>
+      <name>C. Müller-Gatermann</name>
+    </author>
+    <author>
+      <name>W. Nörtershäuser</name>
+    </author>
+    <author>
+      <name>M. B. Oberling</name>
+    </author>
+    <author>
+      <name>J. Palmes</name>
+    </author>
+    <author>
+      <name>C. Quick</name>
+    </author>
+    <author>
+      <name>E. S. C. Ribeiro</name>
+    </author>
+    <author>
+      <name>J. Rohrer</name>
+    </author>
+    <author>
+      <name>G. Savard</name>
+    </author>
+    <author>
+      <name>J. Spahn</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2602.23776v1</id>
+    <title>High-Precision Mass Measurements of Proton-Rich Rh, Pd, Cd isotopes in the vicinity of 100Sn and Impact on X-Ray Burst and Supernova Nucleosynthesis</title>
+    <updated>2026-02-27T08:09:49Z</updated>
+    <link href="https://arxiv.org/abs/2602.23776v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.23776v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Using the ZeroDegree multi-reflection time-of-flight mass spectrograph of the CRISMASS project at RIKEN Radioactive Isotope Beam Factory, we performed high-precision mass measurements of proton-rich nuclei near the doubly magic nucleus 100Sn, achieving uncertainties on the order of 10 keV. The masses of 91Rh, 92Pd, and 96Cd were determined for the first time with high precision, and the accuracy of several additional masses was substantially improved. Incorporating the new data into X-ray burst simulations significantly reduces the abundance uncertainties in the $A$ = 90-100 region, shifting the reaction flow toward $A$ = 90 production and suppressing the synthesis of heavier nuclei. Further investigation of the $νp$-process indicates that 99Rh plays a significant role in the reaction flow within the mass region studied. These high-precision mass measurements refine the mass surface near 100Sn and provide critical constraints on models of proton-rich nucleosynthesis.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.GA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-27T08:09:49Z</published>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>D. S. Hou</name>
+    </author>
+    <author>
+      <name>W. D. Xian</name>
+    </author>
+    <author>
+      <name>M. Rosenbusch</name>
+    </author>
+    <author>
+      <name>M. Wada</name>
+    </author>
+    <author>
+      <name>P. Schury</name>
+    </author>
+    <author>
+      <name>A. Takamine</name>
+    </author>
+    <author>
+      <name>Y. Luo</name>
+    </author>
+    <author>
+      <name>J. Lee</name>
+    </author>
+    <author>
+      <name>H. Ishiyama</name>
+    </author>
+    <author>
+      <name>S. Nishimura</name>
+    </author>
+    <author>
+      <name>C. Y. Fu</name>
+    </author>
+    <author>
+      <name>A. Dohi</name>
+    </author>
+    <author>
+      <name>H. Feng</name>
+    </author>
+    <author>
+      <name>Z. He</name>
+    </author>
+    <author>
+      <name>S. Kimura</name>
+    </author>
+    <author>
+      <name>T. Niwase</name>
+    </author>
+    <author>
+      <name>V. H. Phong</name>
+    </author>
+    <author>
+      <name>T. T. Yeung</name>
+    </author>
+    <author>
+      <name>Q. B. Zeng</name>
+    </author>
+    <author>
+      <name>S. X. Zha</name>
+    </author>
+    <author>
+      <name>Y. Hirayama</name>
+    </author>
+    <author>
+      <name>Y. Ito</name>
+    </author>
+    <author>
+      <name>S. Iimura</name>
+    </author>
+    <author>
+      <name>T. Gao</name>
+    </author>
+    <author>
+      <name>J. M. Yap</name>
+    </author>
+    <author>
+      <name>M. Zhang</name>
+    </author>
+    <author>
+      <name>T. Kajino</name>
+    </author>
+    <author>
+      <name>Y. X. Watanabe</name>
+    </author>
+    <author>
+      <name>F. Browne</name>
+    </author>
+    <author>
+      <name>S. D. Chen</name>
+    </author>
+    <author>
+      <name>M. L. Cortes</name>
+    </author>
+    <author>
+      <name>P. Doornenbal</name>
+    </author>
+    <author>
+      <name>N. Fukuda</name>
+    </author>
+    <author>
+      <name>H. Haba</name>
+    </author>
+    <author>
+      <name>K. Kusaka</name>
+    </author>
+    <author>
+      <name>T. M. Kojima</name>
+    </author>
+    <author>
+      <name>S. Kubono</name>
+    </author>
+    <author>
+      <name>X. Y. Liu</name>
+    </author>
+    <author>
+      <name>Z. Liu</name>
+    </author>
+    <author>
+      <name>W. Marshall</name>
+    </author>
+    <author>
+      <name>S. Michimasa</name>
+    </author>
+    <author>
+      <name>J. Y. Moon</name>
+    </author>
+    <author>
+      <name>H. Miyatake</name>
+    </author>
+    <author>
+      <name>M. Mukai</name>
+    </author>
+    <author>
+      <name>M. Ohtake</name>
+    </author>
+    <author>
+      <name>S. Paschalis</name>
+    </author>
+    <author>
+      <name>M. Petri</name>
+    </author>
+    <author>
+      <name>Y. Shimizu</name>
+    </author>
+    <author>
+      <name>T. Sonoda</name>
+    </author>
+    <author>
+      <name>H. Suzuki</name>
+    </author>
+    <author>
+      <name>H. Takeda</name>
+    </author>
+    <author>
+      <name>R. Taniuchi</name>
+    </author>
+    <author>
+      <name>Y. Togano</name>
+    </author>
+    <author>
+      <name>L. Tetly</name>
+    </author>
+    <author>
+      <name>H. Ueno</name>
+    </author>
+    <author>
+      <name>H. Wollnik</name>
+    </author>
+    <author>
+      <name>Y. Yanagisawa</name>
+    </author>
+    <author>
+      <name>M. Yoshimoto</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2601.09959v1</id>
+    <title>Precise Mass Measurement of the $^{149}$La-$^{149}$Ce-$^{149}$Pr isobaric chain</title>
+    <updated>2026-01-15T00:48:05Z</updated>
+    <link href="https://arxiv.org/abs/2601.09959v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2601.09959v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Penning trap mass measurements of $^{149}$La, $^{149}$Ce, and $^{149}$Pr were performed with the Canadian Penning Trap (CPT) at the CARIBU facility of Argonne National Laboratory using the phase-imaging ion-cyclotron-resonance technique. The resulting mass excess of $^{149}$La differs by 221 keV from a recent JYFLTRAP measurement, resulting in a significant change in the profile of the two-neutron separation energy for that isotopic chain. The mass excesses of $^{149}$Ce and $^{149}$Pr are determined with an eight-fold improvement in precision compared to previous time-of-flight ion-cyclotron-resonance measurements; the $^{149}$Ce value is consistent with AME2020, while the $^{149}$Pr mass excess is lower by 17.5 keV. The mass excesses of $^{149}$La and $^{149}$Pr reported in this work have been confirmed recently by a measurement with a multi-reflection time-of-flight mass spectrometer coupled to a $β$-time of flight detector at RIKEN, providing further validation of the present results.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-01-15T00:48:05Z</published>
+    <arxiv:comment>6 pages, 4 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>B. Liu</name>
+    </author>
+    <author>
+      <name>M. Brodeur</name>
+    </author>
+    <author>
+      <name>J. A. Clark</name>
+    </author>
+    <author>
+      <name>D. Ray</name>
+    </author>
+    <author>
+      <name>G. Savard</name>
+    </author>
+    <author>
+      <name>A. A. Valverde</name>
+    </author>
+    <author>
+      <name>D. P. Burdette</name>
+    </author>
+    <author>
+      <name>A. M. Houff</name>
+    </author>
+    <author>
+      <name>A. Mitra</name>
+    </author>
+    <author>
+      <name>G. E. Morgan</name>
+    </author>
+    <author>
+      <name>R. Orford</name>
+    </author>
+    <author>
+      <name>W. S. Porter</name>
+    </author>
+    <author>
+      <name>C. Quick</name>
+    </author>
+    <author>
+      <name>F. Rivero</name>
+    </author>
+    <author>
+      <name>K. S. Sharma</name>
+    </author>
+    <author>
+      <name>L. Varriano</name>
+    </author>
+    <arxiv:doi>10.1103/vx4j-hdzg</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/vx4j-hdzg" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2511.11033v3</id>
+    <title>New Ground State in ${}^{149}$La Removes Two-Neutron-Separation-Energy Anomaly in Lanthanum Isotopes</title>
+    <updated>2026-04-06T07:57:59Z</updated>
+    <link href="https://arxiv.org/abs/2511.11033v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2511.11033v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Nuclear mass is a key indicator of how the nuclear shell structure evolves. The recent mass measurement study of neutron-rich lanthanum isotopes [A. Jaries, $et~al$., Phys. Rev. Lett. {\bf 134}, 042501(2025)] reveals the presence of a distinct prominence in their two-neutron separation energies. However, its presence has been called into question based on the results of another mass determination [B. Liu, Ph.D. thesis, University of Notre Dame (2025)]. In this letter, we report an effort to clarify these contradictory results through the use of the simultaneous mass-lifetime measurement of the neutron-rich lanthanum isotope ${}^{149}$La using a multi-reflection time-of-flight mass spectrograph combined with a $β$-TOF detector. The peak corresponding to a $β$-decaying state was observed in the time-of-flight spectra at a position of $221(6)~{\rm keV/c^2}$ lighter than the reported ${}^{149}$La mass in A. Jaries, $et~al$., but our measured result is in excellent agreement with the mass value reported in B. Liu. We have concluded that this peak is the ground state of ${}^{149}$La. With this, the previously reported distinct prominence in the two-neutron separation energies disappears, while a new kink structure, similar to that in the cerium isotopes, appears. Comparison with theoretical models suggests that a nuclear shape transition from octupole deformation to another type of deformation occurs around $N=91$ and is likely the cause of this kink structure.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-11-14T07:37:49Z</published>
+    <arxiv:comment>8 pages, including supplemental materials. 3 figures and 2 tables</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>S. Kimura</name>
+    </author>
+    <author>
+      <name>M. Wada</name>
+    </author>
+    <author>
+      <name>H. Haba</name>
+    </author>
+    <author>
+      <name>Y. Hirayama</name>
+    </author>
+    <author>
+      <name>H. Ishiyama</name>
+    </author>
+    <author>
+      <name>Y. Ito</name>
+    </author>
+    <author>
+      <name>T. Niwase</name>
+    </author>
+    <author>
+      <name>M. Rosenbusch</name>
+    </author>
+    <author>
+      <name>P. Schury</name>
+    </author>
+    <author>
+      <name>H. Ueno</name>
+    </author>
+    <author>
+      <name>Y. X. Watanabe</name>
+    </author>
+    <author>
+      <name>Y. Yamanouchi</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2510.11741v1</id>
+    <title>Enhancing the mass resolving power of FRIB's proposed high-voltage MR-ToF mass separator and spectrometer: addressing non-ideal conditions</title>
+    <updated>2025-10-10T21:03:16Z</updated>
+    <link href="https://arxiv.org/abs/2510.11741v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2510.11741v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Multi-reflection time-of-flight mass separators and spectrometers (MR-ToF MSs) are indispensable tools at radioactive ion beam (RIB) facilities. These electrostatic ion beam traps act as highly selective mass separators and high-precision mass spectrometers for rare and exotic nuclei. When well-tuned and designed to minimize higher-order flight-time aberrations, state-of-the-art MR-ToF MSs approach, and slightly exceed, mass resolving powers of \( m / Δm = 10^6 \). Achieving \( m / Δm &gt; 3 \cdot 10^6 \) would provide the ability to resolve \( &gt;90\% \) of all known isomeric states with half-lives above 10~\text{ms}. However, the ability to mass separate in all practical setups is limited by non-ideal conditions which place such resolving powers out of reach. To this end, we present a simulated analysis of these conditions in the newly proposed high-voltage MR-ToF MS for the Facility for Rare Isotope Beams (FRIB). It is expected to store ions at 30~\text{keV} beam energy and increase ion throughput by two orders of magnitude compared to current devices. Existing efforts to mitigate the effects of non-ideal conditions employed for current MR-ToF devices storing ions at \( &lt;3~\text{keV} \) beam energy will already enable mass resolving powers approaching \( 10^6 \) for FRIB's high-voltage MR-ToF device. Simulations of newly proposed mitigation strategies show that even mass resolving powers approaching \( 10^7 \) might become feasible.</summary>
+    <category term="physics.ins-det" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-10-10T21:03:16Z</published>
+    <arxiv:primary_category term="physics.ins-det"/>
+    <author>
+      <name>Christian Michael Ireland</name>
+    </author>
+    <author>
+      <name>Franziska Maria Maier</name>
+    </author>
+    <author>
+      <name>Einstein Dhayal</name>
+    </author>
+    <author>
+      <name>Erich Leistenschneider</name>
+    </author>
+    <author>
+      <name>Ryan Ringle</name>
+    </author>
+    <author>
+      <name>Austin Sjaarda</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2509.16428v1</id>
+    <title>A high-voltage MR-ToF mass spectrometer and separator for the study of exotic isotopes at FRIB</title>
+    <updated>2025-09-19T21:10:00Z</updated>
+    <link href="https://arxiv.org/abs/2509.16428v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2509.16428v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The Facility for Rare Isotope Beams (FRIB) delivers a wide variety of rare isotopes as fast, stopped, or reaccelerated beams to enable forefront research in nuclear structure, astrophysics, and fundamental interactions. To expand the scientific potential of FRIB's stopped and reaccelerated beam programs, we are designing a Multi-Reflection Time-of-Flight mass spectrometer and separator (MR-ToF MS). It will enable high-precision mass measurements of short-lived isotopes, improve beam diagnostics, and deliver isobarically and isomerically purified beams to downstream experimental stations. It is designed to store ions at a kinetic energy of 30 keV, significantly enhancing ion throughput while maintaining high mass resolving power. We present the scientific motivation, technical design, and simulations demonstrating the expected performance of the system, which has the potential to significantly enhance FRIB's mass measurement, diagnostic, and mass separation capabilities.</summary>
+    <category term="physics.ins-det" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-09-19T21:10:00Z</published>
+    <arxiv:primary_category term="physics.ins-det"/>
+    <author>
+      <name>F. M. Maier</name>
+    </author>
+    <author>
+      <name>C. M. Ireland</name>
+    </author>
+    <author>
+      <name>G. Bollen</name>
+    </author>
+    <author>
+      <name>E. Dhayal</name>
+    </author>
+    <author>
+      <name>T. Fowler-Davis</name>
+    </author>
+    <author>
+      <name>E. Leistenschneider</name>
+    </author>
+    <author>
+      <name>M. P. Reiter</name>
+    </author>
+    <author>
+      <name>R. Ringle</name>
+    </author>
+    <author>
+      <name>S. Schwarz</name>
+    </author>
+    <author>
+      <name>A. Sjaarda</name>
+    </author>
+    <arxiv:doi>10.1016/j.nima.2025.171220</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.nima.2025.171220" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2508.10048v1</id>
+    <title>High-resolution multi-reflection time-of-flight mass spectrometer for exotic nuclei at IGISOL</title>
+    <updated>2025-08-12T09:20:39Z</updated>
+    <link href="https://arxiv.org/abs/2508.10048v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2508.10048v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A Multi-Reflection Time-of-Flight Mass Spectrometer (MR-ToF-MS) has been commissioned at the Ion-Guide Isotope Separator On-Line (IGISOL) facility. It consists of six electrode pairs that form a nearly energy-isochronous potential and a pulsed drift-tube to trap the ions between the electrodes. Time-of-flight peak widths down to 22 ns full-width at half-maximum and mass-resolving powers of $\approx 1.5 \times 10^5$ within 20 ms have been demonstrated. The obtained time-focus and mass-resolving power depend sensitively on the trapping energy, energy spread and the number of revolutions of the ions. The mass-resolving power is affected by the temporal and energy spread of the ions entering the MR-ToF-MS, and fluctuations in the electrode voltages due to temperature variations. The longitudinal emittance corresponding to the temporal and energy spread of $^{39}$K is estimated to be 175 eVns based on the data, close to the expected 186(10) eVns. The time-of-flight temperature sensitivity is found to be -5.55(30) ppm/K. In addition to atomic mass measurements of short-lived exotic nuclides, the MR-ToF-MS can be used as a fast mass separator for various other experiments at IGISOL and as an ion counter for laser spectroscopy and yield measurements.</summary>
+    <category term="physics.ins-det" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-08-12T09:20:39Z</published>
+    <arxiv:primary_category term="physics.ins-det"/>
+    <author>
+      <name>V. A. Virtanen</name>
+    </author>
+    <author>
+      <name>T. Eronen</name>
+    </author>
+    <author>
+      <name>A. Kankainen</name>
+    </author>
+    <author>
+      <name>O. Beliuskina</name>
+    </author>
+    <author>
+      <name>Z. Ge</name>
+    </author>
+    <author>
+      <name>R. P. de Groote</name>
+    </author>
+    <author>
+      <name>A. Jokinen</name>
+    </author>
+    <author>
+      <name>M. Mougeot</name>
+    </author>
+    <author>
+      <name>A. de Roubin</name>
+    </author>
+    <author>
+      <name>J. Ruotsalainen</name>
+    </author>
+    <author>
+      <name>J. Sarén</name>
+    </author>
+    <author>
+      <name>A. Takkinen</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2504.12639v2</id>
+    <title>Precision mass measurements around ${}^{84}$Mo rule out ZrNb cycle formation in the rapid proton-capture process at type I X-ray bursts</title>
+    <updated>2025-06-19T09:25:14Z</updated>
+    <link href="https://arxiv.org/abs/2504.12639v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2504.12639v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The rapid proton-capture ($rp$-) process is one of the primary, explosive thermonuclear burning processes that drive type I X-ray bursts. A possible termination of the $rp$-process at around ${}^{84}$Mo was previously suggested by the formation of a ZrNb cycle. We report here precision mass measurements at around ${}^{84}$Mo, which have concluded the possibility of the cycle. The experiment was conducted using the multi-reflection time-of-flight spectrograph at RIKEN RI Beam Factory, and the masses of ${}^{79}$Y, ${}^{83}$Nb, ${}^{84}$Mo, ${}^{88}$Ru, and an isomer in ${}^{78}$Y were measured. For ${}^{84}$Mo, and ${}^{88}$Ru, and the isomeric state of ${}^{78}$Y, their masses are experimentally determined for the first time with uncertainties of $δm \approx 20~{\rm keV/c^2}$. The mass precision of ${}^{79}$Y and ${}^{83}$Nb is improved to $13~{\rm keV/c^2}$ and $9.6~{\rm keV/c^2}$, respectively. The new $α$-separation energy of ${}^{84}$Mo, 1.434(83) MeV, unambiguously rules out the possibility of forming the ZrNb cycle. The X-ray burst simulation with the new masses shows that our measurements effectively remove the large final abundance uncertainties in the $A=80-90$ mass region. The new mass values improve the prediction power for the composition of the nuclear ashes in X-ray bursts.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.HE" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-04-17T04:50:30Z</published>
+    <arxiv:comment>7 pages, 4 figures, 1 table</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>S. Kimura</name>
+    </author>
+    <author>
+      <name>M. Wada</name>
+    </author>
+    <author>
+      <name>C. Y. Fu</name>
+    </author>
+    <author>
+      <name>N. Fukuda</name>
+    </author>
+    <author>
+      <name>Y. Hirayama</name>
+    </author>
+    <author>
+      <name>D. S. Hou</name>
+    </author>
+    <author>
+      <name>S. Iimura</name>
+    </author>
+    <author>
+      <name>H. Ishiyama</name>
+    </author>
+    <author>
+      <name>Y. Ito</name>
+    </author>
+    <author>
+      <name>S. Kubono</name>
+    </author>
+    <author>
+      <name>K. Kusaka</name>
+    </author>
+    <author>
+      <name>S. Michimasa</name>
+    </author>
+    <author>
+      <name>H. Miyatake</name>
+    </author>
+    <author>
+      <name>S. Nishimura</name>
+    </author>
+    <author>
+      <name>T. Niwase</name>
+    </author>
+    <author>
+      <name>V. Phong</name>
+    </author>
+    <author>
+      <name>M. Rosenbusch</name>
+    </author>
+    <author>
+      <name>H. Schatz</name>
+    </author>
+    <author>
+      <name>P. Schury</name>
+    </author>
+    <author>
+      <name>Y. Shimizu</name>
+    </author>
+    <author>
+      <name>H. Suzuki</name>
+    </author>
+    <author>
+      <name>A. Takamine</name>
+    </author>
+    <author>
+      <name>H. Takeda</name>
+    </author>
+    <author>
+      <name>Y. Togano</name>
+    </author>
+    <author>
+      <name>Y. X. Watanabe</name>
+    </author>
+    <author>
+      <name>W. D. Xian</name>
+    </author>
+    <author>
+      <name>Y. Yanagisawa</name>
+    </author>
+    <author>
+      <name>T. T. Yeung</name>
+    </author>
+    <author>
+      <name>M. Yoshimoto</name>
+    </author>
+    <author>
+      <name>S. Zha</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2501.04053v7</id>
+    <title>Decay spectroscopy of heavy and superheavy nuclei</title>
+    <updated>2025-11-17T19:14:39Z</updated>
+    <link href="https://arxiv.org/abs/2501.04053v7" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2501.04053v7" rel="related" type="application/pdf" title="pdf"/>
+    <summary>After more than half a century since the first predictions of the so-called "island of stability of superheavy nuclei", exploring the limits of nuclear stability at highest atomic numbers is still one of the most prominent challenges in low-energy nuclear physics. These exotic nuclear species reveal their character and details of some of their properties through their induced or spontaneous disintegration. The achievements in the field of superheavy nuclei (SHN) research, which involves studying the production and decay of the heaviest nuclear species, have been reported in a number of review papers. In the introduction of this paper, references are provided to review papers, summarizing the many aspects of SHN research in other disciplines, like chemistry, atomic physics, and earlier work on nuclear structure, including in-beam spectroscopy, and superheavy element (SHE) synthesis. This review is an attempt to summarize the experimental progress that has been made in recent years by employing the versatile tool park of Decay Spectroscopy After Separation (DSAS) for the heaviest isotopes from Z=99 (einsteinium) to Z=118 (oganesson). DSAS, with its major instrumentation components heavy-ion accelerator, separator and decay detection, is the only way to access the heaviest nuclei up to oganesson. While in-beam γ-spectroscopy has reached 256Rf in terms of the highest atomic number Z and mass number A, SHE chemistry succeeded to sort flerovium (Z = 114) as the heaviest element into the periodic table. Laser spectroscopy and precise mass measurements are limited basically to the nobelium/fermium region, with high-precision Penning-trap mass-measurements being performed for 256Lr and 257Rf, and with the 257Db mass obtained, using a multi-reflection time-of-flight mass spectrometer (MRToF MS).</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-01-07T02:51:50Z</published>
+    <arxiv:comment>Review article, 143 pages, 38 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>Dieter Ackermann</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2402.03873v2</id>
+    <title>Comprehensive mass measurement study of ${}^{252}$Cf fission fragments with MRTOF-MS and detailed study of masses of neutron-rich Ce isotopes</title>
+    <updated>2024-08-13T08:11:37Z</updated>
+    <link href="https://arxiv.org/abs/2402.03873v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2402.03873v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We report the mass measurements of neutron-rich isotopes produced via spontaneous fission of ${}^{252}$Cf using a multi-reflection time-of-flight mass spectrograph. The mass of ${}^{155}$Ce is determined experimentally for the first time. A discrepancy between the experimental and literature values was found for the mass of ${}^{127}$Sb, which was previously deduced through indirect measurements. In comparison with several theoretical predictions, both the values and the trend of the mass excesses of ${}^{152-155}$Ce cannot be consistently explained. The wide-range and simultaneous mass measurements of the multi-reflection time-of-flight mass spectrograph enable us to cross-check the existing mass data, and the conflict between the measured time-of-flight ratio and the extracted mass would imply the necessity of reexamining them.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-02-06T10:33:23Z</published>
+    <arxiv:comment>11 pages, 7 figures, 3 tables</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>Sota Kimura</name>
+    </author>
+    <author>
+      <name>Michiharu Wada</name>
+    </author>
+    <author>
+      <name>Hiromitsu Haba</name>
+    </author>
+    <author>
+      <name>Hironobu Ishiyama</name>
+    </author>
+    <author>
+      <name>Satoshi Ishizawa</name>
+    </author>
+    <author>
+      <name>Yuta Ito</name>
+    </author>
+    <author>
+      <name>Toshitaka Niwase</name>
+    </author>
+    <author>
+      <name>Marco Rosenbusch</name>
+    </author>
+    <author>
+      <name>Peter Schury</name>
+    </author>
+    <author>
+      <name>Aiko Takamine</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2311.16150v1</id>
+    <title>A multi-reflection time-of-flight mass spectrometer for the offline ion source of the PUMA experiment</title>
+    <updated>2023-11-07T15:28:09Z</updated>
+    <link href="https://arxiv.org/abs/2311.16150v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2311.16150v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The antiProton Unstable Matter Annihilation experiment (PUMA) at CERN aims at investigating the nucleon composition in the matter density tail of radioactive as well as stable isotopes by use of low-energy antiproton-nucleon annihilation processes. For this purpose, antiprotons provided by the Extra Low ENergy Antiproton (ELENA) facility will be trapped together with the ions of interest. While exotic ions will be obtained by the Isotope mass Separator On-Line DEvice (ISOLDE), stable ions will be delivered from an offline ion source setup designed for this purpose. This allows the proposed technique to be applied to a variety of stable nuclei and for reference measurements. For beam purification, the ion source setup includes a multi-reflection time-of-flight mass spectrometer (MR-ToF MS). Supported by SIMION simulations, an earlier MR-ToF MS design has been modified to meet the requirements of PUMA. During commissioning of the new MR-ToF device with Ar$^+$ ions, mass resolving powers in excess of 50,000 have been obtained after 150 revolutions, limited by the chopping of the continuous beam from an electron impact ionisation source.</summary>
+    <category term="physics.ins-det" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-11-07T15:28:09Z</published>
+    <arxiv:primary_category term="physics.ins-det"/>
+    <author>
+      <name>M. Schlaich</name>
+    </author>
+    <author>
+      <name>J. Fischer</name>
+    </author>
+    <author>
+      <name>P. Fischer</name>
+    </author>
+    <author>
+      <name>C. Klink</name>
+    </author>
+    <author>
+      <name>A. Obertelli</name>
+    </author>
+    <author>
+      <name>A. Schmidt</name>
+    </author>
+    <author>
+      <name>L. Schweikhard</name>
+    </author>
+    <author>
+      <name>F. Wienholtz</name>
+    </author>
+    <arxiv:doi>10.1016/j.ijms.2023.117166</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.ijms.2023.117166" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2310.16915v1</id>
+    <title>Further evidence for shape coexistence in $^{79}$Zn$^{m}$ near doubly-magic $^{78}$Ni</title>
+    <updated>2023-10-25T18:29:22Z</updated>
+    <link href="https://arxiv.org/abs/2310.16915v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2310.16915v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Isomers close to doubly-magic $^{78}_{28}$Ni$_{50}$ provide essential information on the shell evolution and shape coexistence near the ${Z=28}$ and ${N=50}$ double shell closure. We report the excitation energy measurement of the $1/2^{+}$ isomer in $^{79}_{30}$Zn$_{49}$ through independent high-precision mass measurements with the JYFLTRAP double Penning trap and with the ISOLTRAP Multi-Reflection Time-of-Flight Mass Spectrometer. We unambiguously place the $1/2^{+}$ isomer at 942(10) keV, slightly below the $5/2^+$ state at 983(3) keV. With the use of state-of-the-art shell-model diagonalizations, complemented with Discrete Non Orthogonal shell-model calculations which are used here the first time to interpret shape coexistence, we find low-lying deformed intruder states, similar to other ${N=49}$ isotones. The $1/2^{+}$ isomer is interpreted as the band-head of a low-lying deformed structure akin to a predicted low-lying deformed band in $^{80}$Zn, and points to shape coexistence in $^{79,80}$Zn similar to the one observed in $^{78}$Ni. The results make a strong case for confirming the claim of shape coexistence in this key region of the nuclear chart.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-10-25T18:29:22Z</published>
+    <arxiv:comment>10 pages, three figures, two tables. Accepted to Phys. Rev. Lett</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Phys. Rev. Lett. 131, 222503 (2023)</arxiv:journal_ref>
+    <author>
+      <name>L. Nies</name>
+      <arxiv:affiliation>European Organization for Nuclear Research</arxiv:affiliation>
+      <arxiv:affiliation>Institut für Physik, Universität Greifswald, 17487 Greifswald, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>L. Canete</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator laboratory, P.O. Box 35</arxiv:affiliation>
+      <arxiv:affiliation>Department of Physics, University of Surrey, Guildford, GU2 7X5, United Kingdom</arxiv:affiliation>
+    </author>
+    <author>
+      <name>D. D. Dao</name>
+      <arxiv:affiliation>Université de Strasbourg, CNRS, IPHC UMR 7178, F-67000 Strasbourg, France</arxiv:affiliation>
+    </author>
+    <author>
+      <name>S. Giraud</name>
+      <arxiv:affiliation>GANIL, Bd Henri Becquerel, BP 55027, F-14076 Caen Cedex 5, France</arxiv:affiliation>
+    </author>
+    <author>
+      <name>A. Kankainen</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator laboratory, P.O. Box 35</arxiv:affiliation>
+    </author>
+    <author>
+      <name>D. Lunney</name>
+      <arxiv:affiliation>Université Paris-Saclay, CNRS/IN2P3, IJCLab, 91405 Orsay, France</arxiv:affiliation>
+    </author>
+    <author>
+      <name>F. Nowacki</name>
+      <arxiv:affiliation>Université de Strasbourg, CNRS, IPHC UMR 7178, F-67000 Strasbourg, France</arxiv:affiliation>
+    </author>
+    <author>
+      <name>B. Bastin</name>
+      <arxiv:affiliation>GANIL, Bd Henri Becquerel, BP 55027, F-14076 Caen Cedex 5, France</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. Stryjczyk</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator laboratory, P.O. Box 35</arxiv:affiliation>
+    </author>
+    <author>
+      <name>P. Ascher</name>
+      <arxiv:affiliation>LP2i Bordeaux, UMR5797, Université de Bordeaux, CNRS, France</arxiv:affiliation>
+    </author>
+    <author>
+      <name>K. Blaum</name>
+      <arxiv:affiliation>Max-Planck-Institut für Kernphysik, 69117 Heidelberg, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>R. B. Cakirli</name>
+      <arxiv:affiliation>Department of Physics, Istanbul University, Istanbul 34134, Turkey</arxiv:affiliation>
+    </author>
+    <author>
+      <name>T. Eronen</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator laboratory, P.O. Box 35</arxiv:affiliation>
+    </author>
+    <author>
+      <name>P. Fischer</name>
+      <arxiv:affiliation>Institut für Physik, Universität Greifswald, 17487 Greifswald, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. Flayol</name>
+      <arxiv:affiliation>LP2i Bordeaux, UMR5797, Université de Bordeaux, CNRS, France</arxiv:affiliation>
+    </author>
+    <author>
+      <name>V. Girard Alcindor</name>
+      <arxiv:affiliation>GANIL, Bd Henri Becquerel, BP 55027, F-14076 Caen Cedex 5, France</arxiv:affiliation>
+    </author>
+    <author>
+      <name>A. Herlert</name>
+      <arxiv:affiliation>FAIR GmbH, Planckstraße 1, 64291 Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>A. Jokinen</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator laboratory, P.O. Box 35</arxiv:affiliation>
+    </author>
+    <author>
+      <name>A. Khanam</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator laboratory, P.O. Box 35</arxiv:affiliation>
+      <arxiv:affiliation>Department of Applied Physics, Aalto University, P.O. Box 15100, FI-00076 Aalto, Finland</arxiv:affiliation>
+      <arxiv:affiliation>Department of Physics, University of Helsinki, P.O. Box 43, FI-00014 Helsinki, Finland</arxiv:affiliation>
+    </author>
+    <author>
+      <name>U. Köster</name>
+      <arxiv:affiliation>European Organization for Nuclear Research</arxiv:affiliation>
+      <arxiv:affiliation>Institut Laue-Langevin, 38000 Grenoble, France</arxiv:affiliation>
+    </author>
+    <author>
+      <name>D. Lange</name>
+      <arxiv:affiliation>Max-Planck-Institut für Kernphysik, 69117 Heidelberg, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>I. D. Moore</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator laboratory, P.O. Box 35</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. Müller</name>
+      <arxiv:affiliation>Max-Planck-Institut für Kernphysik, 69117 Heidelberg, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. Mougeot</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator laboratory, P.O. Box 35</arxiv:affiliation>
+    </author>
+    <author>
+      <name>D. A. Nesterenko</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator laboratory, P.O. Box 35</arxiv:affiliation>
+    </author>
+    <author>
+      <name>H. Penttilä</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator laboratory, P.O. Box 35</arxiv:affiliation>
+    </author>
+    <author>
+      <name>C. Petrone</name>
+      <arxiv:affiliation>IFIN-HH, P.O. Box MG-6, 077125 Bucharest-Magurele, Romania</arxiv:affiliation>
+    </author>
+    <author>
+      <name>I. Pohjalainen</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator laboratory, P.O. Box 35</arxiv:affiliation>
+    </author>
+    <author>
+      <name>A. de Roubin</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator laboratory, P.O. Box 35</arxiv:affiliation>
+    </author>
+    <author>
+      <name>V. Rubchenya</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator laboratory, P.O. Box 35</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Ch. Schweiger</name>
+      <arxiv:affiliation>Max-Planck-Institut für Kernphysik, 69117 Heidelberg, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>L. Schweikhard</name>
+      <arxiv:affiliation>Institut für Physik, Universität Greifswald, 17487 Greifswald, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. Vilen</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator laboratory, P.O. Box 35</arxiv:affiliation>
+    </author>
+    <author>
+      <name>J. Äystö</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator laboratory, P.O. Box 35</arxiv:affiliation>
+    </author>
+    <arxiv:doi>10.1103/PhysRevLett.131.222503</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevLett.131.222503" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2306.02033v1</id>
+    <title>Isomeric excitation energy for $^{99}$In$^{m}$ from mass spectrometry reveals constant trend next to doubly magic $^{100}$Sn</title>
+    <updated>2023-06-03T07:25:35Z</updated>
+    <link href="https://arxiv.org/abs/2306.02033v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2306.02033v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The excitation energy of the 1/2$^-$ isomer in $^{99}$In at ${N=50}$ is measured to be 671(37) keV and the mass uncertainty of the 9/2$^+$ ground state is significantly reduced using the ISOLTRAP mass spectrometer at ISOLDE/CERN. The measurements exploit a major improvement in the resolution of the multi-reflection time-of-flight mass spectrometer. The results reveal an intriguing constancy of the $1/2^-$ isomer excitation energies in neutron-deficient indium that persists down to the $N = 50$ shell closure, even when all neutrons are removed from the valence shell. This trend is used to test large-scale shell model, \textit{ab initio}, and density functional theory calculations. The models have difficulties describing both the isomer excitation energies and ground-state electromagnetic moments along the indium chain.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-06-03T07:25:35Z</published>
+    <arxiv:comment>13 pages, 4 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>L. Nies</name>
+      <arxiv:affiliation>European Organization for Nuclear Research</arxiv:affiliation>
+      <arxiv:affiliation>Institut für Physik, Universität Greifswald, 17487 Greifswald, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>D. Atanasov</name>
+      <arxiv:affiliation>European Organization for Nuclear Research</arxiv:affiliation>
+      <arxiv:affiliation>Present address: LP2i Bordeaux, UMR5797, Université de Bordeaux, CNRS, France</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. Athanasakis-Kaklamanakis</name>
+      <arxiv:affiliation>European Organization for Nuclear Research</arxiv:affiliation>
+      <arxiv:affiliation>KU Leuven, Instituut voor Kern- en Stralingsfysica, B-3001 Leuven, Belgium</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. Au</name>
+      <arxiv:affiliation>European Organization for Nuclear Research</arxiv:affiliation>
+      <arxiv:affiliation>Johannes Gutenberg-Universität Mainz, 55128 Mainz, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>K. Blaum</name>
+      <arxiv:affiliation>Max-Planck-Institut für Kernphysik, 69117 Heidelberg, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>J. Dobaczewski</name>
+      <arxiv:affiliation>School of Physics, Engineering and Technology, University of York, Heslington, York, UK</arxiv:affiliation>
+      <arxiv:affiliation>Institute of Theoretical Physics, Faculty of Physics, University of Warsaw, Warsaw, Poland</arxiv:affiliation>
+    </author>
+    <author>
+      <name>B. S. Hu</name>
+      <arxiv:affiliation>TRIUMF, Vancouver, British Columbia, Canada</arxiv:affiliation>
+    </author>
+    <author>
+      <name>J. D. Holt</name>
+      <arxiv:affiliation>TRIUMF, Vancouver, British Columbia, Canada</arxiv:affiliation>
+      <arxiv:affiliation>Department of Physics, McGill University, Montreal, Quebec, Canada</arxiv:affiliation>
+    </author>
+    <author>
+      <name>J. Karthein</name>
+      <arxiv:affiliation>Massachusetts Institute of Technology, Cambridge, MA-02139, USA</arxiv:affiliation>
+    </author>
+    <author>
+      <name>I. Kulikov</name>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Yu. A. Litvinov</name>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+      <arxiv:affiliation>ExtreMe Matter Institute EMMI, GSI Helmholtzzentrum für Schwerionenforschung GmbH, 64291 Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>D. Lunney</name>
+      <arxiv:affiliation>Université Paris-Saclay, CNRS/IN2P3, IJCLab, 91405 Orsay, France</arxiv:affiliation>
+    </author>
+    <author>
+      <name>V. Manea</name>
+      <arxiv:affiliation>Université Paris-Saclay, CNRS/IN2P3, IJCLab, 91405 Orsay, France</arxiv:affiliation>
+    </author>
+    <author>
+      <name>T. Miyagi</name>
+      <arxiv:affiliation>Institut für Kernphysik, Technische Universität Darmstadt, 64289 Darmstadt, Germany</arxiv:affiliation>
+      <arxiv:affiliation>ExtreMe Matter Institute EMMI, GSI Helmholtzzentrum für Schwerionenforschung GmbH, 64291 Darmstadt, Germany</arxiv:affiliation>
+      <arxiv:affiliation>Max-Planck-Institut für Kernphysik, 69117 Heidelberg, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. Mougeot</name>
+      <arxiv:affiliation>European Organization for Nuclear Research</arxiv:affiliation>
+      <arxiv:affiliation>Max-Planck-Institut für Kernphysik, 69117 Heidelberg, Germany</arxiv:affiliation>
+      <arxiv:affiliation>Present address: University of Jyväskylä, Department of Physics, Accelerator laboratory, P.O. Box 35</arxiv:affiliation>
+    </author>
+    <author>
+      <name>L. Schweikhard</name>
+      <arxiv:affiliation>Institut für Physik, Universität Greifswald, 17487 Greifswald, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>A. Schwenk</name>
+      <arxiv:affiliation>Institut für Kernphysik, Technische Universität Darmstadt, 64289 Darmstadt, Germany</arxiv:affiliation>
+      <arxiv:affiliation>ExtreMe Matter Institute EMMI, GSI Helmholtzzentrum für Schwerionenforschung GmbH, 64291 Darmstadt, Germany</arxiv:affiliation>
+      <arxiv:affiliation>Max-Planck-Institut für Kernphysik, 69117 Heidelberg, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>K. Sieja</name>
+      <arxiv:affiliation>IPHC, CNRS/IN2P3 et Université de Strasbourg, F-67037 Strasbourg, France</arxiv:affiliation>
+    </author>
+    <author>
+      <name>F. Wienholtz</name>
+      <arxiv:affiliation>Institut für Kernphysik, Technische Universität Darmstadt, 64289 Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <arxiv:doi>10.1103/PhysRevLett.131.022502</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevLett.131.022502" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2303.12226v1</id>
+    <title>Production of neptunium and plutonium nuclides from uranium carbide using 1.4-GeV protons</title>
+    <updated>2023-03-21T23:01:59Z</updated>
+    <link href="https://arxiv.org/abs/2303.12226v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2303.12226v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Accelerator-based techniques are one of the leading ways to produce radioactive nuclei. In this work, the Isotope Separation On-Line method was employed at the CERN-ISOLDE facility to produce neptunium and plutonium from a uranium carbide target material using 1.4-GeV protons. Neptunium and plutonium were laser-ionized and extracted as 30-keV ion beams. A Multi-Reflection Time-of-Flight mass spectrometer was used for ion identification by means of time-of-flight measurements as well as for isobaric separation. Isotope shifts were investigated for the 395.6-nm ground state transition in $^{236,237,239}$Np and the 413.4-nm ground state transition in $^{236,239,240}$Pu. Rates of $^{235-241}$Np and $^{234-241}$Pu ions were measured and compared with predictions of in-target production mechanisms simulated with GEANT4 and FLUKA to elucidate the processes by which these nuclei, which contain more protons than the target nucleus, are formed. $^{241}$Pu is the heaviest nuclide produced and identified at a proton-accelerator-driven facility to date. We report the availability of neptunium and plutonium as two additional elements at CERN-ISOLDE and discuss the limit of accelerator-based isotope production at high-energy proton accelerator facilities for nuclides in the actinide region.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-03-21T23:01:59Z</published>
+    <arxiv:comment>12 pages, 12 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>M. Au</name>
+      <arxiv:affiliation>European Organization for Nuclear Research</arxiv:affiliation>
+      <arxiv:affiliation>Johannes Gutenberg-Universität Mainz, Mainz, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. Athanasakis-Kaklamanakis</name>
+      <arxiv:affiliation>European Organization for Nuclear Research</arxiv:affiliation>
+      <arxiv:affiliation>KU Leuven, Leuven, Belgium</arxiv:affiliation>
+    </author>
+    <author>
+      <name>L. Nies</name>
+      <arxiv:affiliation>European Organization for Nuclear Research</arxiv:affiliation>
+      <arxiv:affiliation>University of Greifswald, Greifswald, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>R. Heinke</name>
+      <arxiv:affiliation>European Organization for Nuclear Research</arxiv:affiliation>
+    </author>
+    <author>
+      <name>K. Chrysalidis</name>
+      <arxiv:affiliation>European Organization for Nuclear Research</arxiv:affiliation>
+    </author>
+    <author>
+      <name>U. Köster</name>
+      <arxiv:affiliation>European Organization for Nuclear Research</arxiv:affiliation>
+      <arxiv:affiliation>Institut Laue-Langevin, Grenoble, France</arxiv:affiliation>
+    </author>
+    <author>
+      <name>P. Kunz</name>
+      <arxiv:affiliation>TRIUMF, Vancouver, Canada</arxiv:affiliation>
+    </author>
+    <author>
+      <name>B. Marsh</name>
+      <arxiv:affiliation>European Organization for Nuclear Research</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. Mougeot</name>
+      <arxiv:affiliation>European Organization for Nuclear Research</arxiv:affiliation>
+      <arxiv:affiliation>Max Planck Institut für Kernphysik, Heidelberg, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>L. Schweikhard</name>
+      <arxiv:affiliation>University of Greifswald, Greifswald, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>S. Stegemann</name>
+      <arxiv:affiliation>European Organization for Nuclear Research</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Y. Vila Gracia</name>
+      <arxiv:affiliation>European Organization for Nuclear Research</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Ch. E. Düllmann</name>
+      <arxiv:affiliation>Johannes Gutenberg-Universität Mainz, Mainz, Germany</arxiv:affiliation>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung, Darmstadt, Germany</arxiv:affiliation>
+      <arxiv:affiliation>Helmholtz Institute Mainz, Mainz, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>S. Rothe</name>
+      <arxiv:affiliation>European Organization for Nuclear Research</arxiv:affiliation>
+    </author>
+    <arxiv:doi>10.1103/PhysRevC.107.064604</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevC.107.064604" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2208.06621v3</id>
+    <title>A new study of the $N=32$ and $N=34$ shell gap for Ti and V by the first high-precision MRTOF mass measurements at BigRIPS-SLOWRI</title>
+    <updated>2022-11-08T12:24:35Z</updated>
+    <link href="https://arxiv.org/abs/2208.06621v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2208.06621v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The atomic masses of $^{55}$Sc, $^{56,58}$Ti, and $^{56-59}$V have been determined using the high-precision multi-reflection time-of-flight technique. The radioisotopes have been produced at RIKEN's RIBF facility and delivered to the novel designed gas cell and multi-reflection system (ZD MRTOF), which has been recently commissioned downstream of the ZeroDegree spectrometer following the BigRIPS separator. For $^{56,58}$Ti and $^{56-59}$V the mass uncertainties have been reduced down to the order of $10\,\mathrm{keV}$, shedding new light on the $N=34$ shell effect in Ti and V isotopes by the first high-precision mass measurements of the critical species $^{58}$Ti and $^{59}$V. With the new precision achieved, we reveal the non-existence of the $N=34$ empirical two-neutron shell gaps for Ti and V, and the enhanced energy gap above the occupied $νp_{3/2}$ orbit is identified as a feature unique to Ca. We perform new Monte Carlo shell model calculations including the $νd_{5/2}$ and $νg_{9/2}$ orbits and compare the results with conventional shell model calculations, which exclude the $νg_{9/2}$ and the $νd_{5/2}$ orbits. The comparison indicates that the shell gap reduction in Ti is related to a partial occupation of the higher orbitals for the outer two valence neutrons at $N=34$.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-08-13T10:39:54Z</published>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>S. Iimura</name>
+    </author>
+    <author>
+      <name>M. Rosenbusch</name>
+    </author>
+    <author>
+      <name>A. Takamine</name>
+    </author>
+    <author>
+      <name>Y. Tsunoda</name>
+    </author>
+    <author>
+      <name>M. Wada</name>
+    </author>
+    <author>
+      <name>S. Chen</name>
+    </author>
+    <author>
+      <name>D. S. Hou</name>
+    </author>
+    <author>
+      <name>W. Xian</name>
+    </author>
+    <author>
+      <name>H. Ishiyama</name>
+    </author>
+    <author>
+      <name>S. Yan</name>
+    </author>
+    <author>
+      <name>P. Schury</name>
+    </author>
+    <author>
+      <name>H. Crawford</name>
+    </author>
+    <author>
+      <name>P. Doornenbal</name>
+    </author>
+    <author>
+      <name>Y. Hirayama</name>
+    </author>
+    <author>
+      <name>Y. Ito</name>
+    </author>
+    <author>
+      <name>S. Kimura</name>
+    </author>
+    <author>
+      <name>T. Koiwai</name>
+    </author>
+    <author>
+      <name>T. M. Kojima</name>
+    </author>
+    <author>
+      <name>H. Koura</name>
+    </author>
+    <author>
+      <name>J. Lee</name>
+    </author>
+    <author>
+      <name>J. Liu</name>
+    </author>
+    <author>
+      <name>S. Michimasa</name>
+    </author>
+    <author>
+      <name>H. Miyatake</name>
+    </author>
+    <author>
+      <name>J. Y. Moon</name>
+    </author>
+    <author>
+      <name>S. Nishimura</name>
+    </author>
+    <author>
+      <name>S. Naimi</name>
+    </author>
+    <author>
+      <name>T. Niwase</name>
+    </author>
+    <author>
+      <name>A. Odahara</name>
+    </author>
+    <author>
+      <name>T. Otsuka</name>
+    </author>
+    <author>
+      <name>S. Paschalis</name>
+    </author>
+    <author>
+      <name>M. Petri</name>
+    </author>
+    <author>
+      <name>N. Shimizu</name>
+    </author>
+    <author>
+      <name>T. Sonoda</name>
+    </author>
+    <author>
+      <name>D. Suzuki</name>
+    </author>
+    <author>
+      <name>Y. X. Watanabe</name>
+    </author>
+    <author>
+      <name>K. Wimmer</name>
+    </author>
+    <author>
+      <name>H. Wollnik</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevLett.130.012501</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevLett.130.012501" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2110.11507v6</id>
+    <title>The new MRTOF mass spectrograph following the ZeroDegree spectrometer at RIKEN's RIBF facility</title>
+    <updated>2022-11-02T12:09:28Z</updated>
+    <link href="https://arxiv.org/abs/2110.11507v6" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2110.11507v6" rel="related" type="application/pdf" title="pdf"/>
+    <summary>A newly assembled multi-reflection time-of-flight mass spectrograph (MRTOF-MS) at RIKEN's RIBF facility became operational for the first time in spring 2020; further modifications and performance tests using stable ions were completed in early 2021. By using a pulsed-drift-tube technique to modify the ions' kinetic energy in a wide range, we directly characterize the dispersion function of the system for use in a new procedure for optimizing the voltages applied to the electrostatic mirrors. Thus far, a mass resolving power of $R_m &gt; 1\,000\,000$ is reached within a total time-of-flight of only $12.5\,\mathrm{ms}$, making the spectrometer capable of studying short-lived nuclei possessing low-lying isomers. Detailed information about the setup and measurement procedure is reported, and an alternative in-MRTOF ion selection scheme to remove molecular contaminants in the absence of a dedicated deflection device is introduced. The setup underwent an initial on-line commissioning at the BigRIPS facility at the end of 2020, where more than 70 nuclear masses have been measured. A summary of the commissioning experiments and results from a test of mass accuracy will be presented.</summary>
+    <category term="physics.ins-det" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-10-22T14:04:42Z</published>
+    <arxiv:comment>13 pages, 11 figures</arxiv:comment>
+    <arxiv:primary_category term="physics.ins-det"/>
+    <author>
+      <name>M. Rosenbusch</name>
+    </author>
+    <author>
+      <name>M. Wada</name>
+    </author>
+    <author>
+      <name>S. Chen</name>
+    </author>
+    <author>
+      <name>A. Takamine</name>
+    </author>
+    <author>
+      <name>S. Iimura</name>
+    </author>
+    <author>
+      <name>D. Hou</name>
+    </author>
+    <author>
+      <name>W. Xian</name>
+    </author>
+    <author>
+      <name>S. Yan</name>
+    </author>
+    <author>
+      <name>P. Schury</name>
+    </author>
+    <author>
+      <name>Y. Hirayama</name>
+    </author>
+    <author>
+      <name>Y. Ito</name>
+    </author>
+    <author>
+      <name>H. Ishiyama</name>
+    </author>
+    <author>
+      <name>S. Kimura</name>
+    </author>
+    <author>
+      <name>T. Kojima</name>
+    </author>
+    <author>
+      <name>J. Lee</name>
+    </author>
+    <author>
+      <name>J. Liu</name>
+    </author>
+    <author>
+      <name>S. Michimasa</name>
+    </author>
+    <author>
+      <name>H. Miyatake</name>
+    </author>
+    <author>
+      <name>M. Mukai</name>
+    </author>
+    <author>
+      <name>J. Y. Moon</name>
+    </author>
+    <author>
+      <name>S. Nishimura</name>
+    </author>
+    <author>
+      <name>S. Naimi</name>
+    </author>
+    <author>
+      <name>T. Niwase</name>
+    </author>
+    <author>
+      <name>T. Sonoda</name>
+    </author>
+    <author>
+      <name>Y. X. Watanabe</name>
+    </author>
+    <author>
+      <name>H. Wollnik</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2108.06245v2</id>
+    <title>Alpha-decay-correlated mass measurement of 206,207Ra using an $α$-TOF detector equipped MRTOF-MS system</title>
+    <updated>2021-10-19T14:15:51Z</updated>
+    <link href="https://arxiv.org/abs/2108.06245v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2108.06245v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The atomic masses of the isotopes $^{206,207}$Ra have been measured via decay-correlated mass spectroscopy using a multi-reflection time-of-flight mass spectrograph equipped with an $α$-TOF detector. The Ra isotopes were produced as fusion-evaporation products in the $^{51}$V+$^{159}$Tb reaction system and delivered by the gas-filled recoil ion separator GARIS-II at RIKEN. The $α$-TOF detector provides for high-accuracy mass measurements by correlating time-of-flight signals with subsequent $α$-decay events. The masses of $^{206}$Ra and $^{207g,m}$Ra were directly measured using a multi-reflection time-of-flight mass spectrograph equipped with an $α$-TOF detector. A mass excess of ME = 3538(15) keV/c$^2$ and an excitation energy of E$_{\rm ex}$ = 552(42) keV were determined. The $α$-decay branching ratio of $^{207m}$Ra, b$α$ = 0.26(20), was directly determined from decay-correlated time-of-flight signals, and the reduced alpha width of $^{207m}$Ra was calculated to be $δ^2$ = 50+62-41 keV from the branching ratio. The spin-parity of $^{207m}$Ra was confirmed to be $J^π$ = 13/2$^-$ from decay correlated mass measurement results.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-08-13T13:55:03Z</published>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>T. Niwase</name>
+    </author>
+    <author>
+      <name>M. Wada</name>
+    </author>
+    <author>
+      <name>P Schury</name>
+    </author>
+    <author>
+      <name>P. Brionnet</name>
+    </author>
+    <author>
+      <name>S. D. Chen</name>
+    </author>
+    <author>
+      <name>T. Hashimoto</name>
+    </author>
+    <author>
+      <name>H. Haba</name>
+    </author>
+    <author>
+      <name>Y. Hirayama</name>
+    </author>
+    <author>
+      <name>D. S. Hou</name>
+    </author>
+    <author>
+      <name>S. Iimura</name>
+    </author>
+    <author>
+      <name>H. Ishiyama</name>
+    </author>
+    <author>
+      <name>S. Ishizawa</name>
+    </author>
+    <author>
+      <name>Y. Ito</name>
+    </author>
+    <author>
+      <name>D. Kaji</name>
+    </author>
+    <author>
+      <name>S. Kimura</name>
+    </author>
+    <author>
+      <name>J. Liu</name>
+    </author>
+    <author>
+      <name>H. Miyatake</name>
+    </author>
+    <author>
+      <name>J. Y. Moon</name>
+    </author>
+    <author>
+      <name>K. Morimoto</name>
+    </author>
+    <author>
+      <name>K. Morita</name>
+    </author>
+    <author>
+      <name>D. Nagae</name>
+    </author>
+    <author>
+      <name>M. Rosenbusch</name>
+    </author>
+    <author>
+      <name>A. Takamine</name>
+    </author>
+    <author>
+      <name>T. Tanaka</name>
+    </author>
+    <author>
+      <name>Y. X. Watanabe</name>
+    </author>
+    <author>
+      <name>H. Wollnik</name>
+    </author>
+    <author>
+      <name>W. Xian</name>
+    </author>
+    <author>
+      <name>S. X. Ya</name>
+    </author>
+  </entry>
+</feed>

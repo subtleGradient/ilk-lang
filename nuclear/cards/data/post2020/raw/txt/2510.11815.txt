@@ -1,0 +1,773 @@
+                                                       The mass of 101 Sn and Bayesian extrapolations to the proton drip line
+
+                                                 C. M. Ireland ,1, 2 G. Bollen ,1, 2 S. E. Campbell ,1, 2 X. Chen ,1 H. Erington ,1, 2 N. D. Gamage ,1
+                                           K. Godbey ,1 A. M. Houff,3 C. Izzo ,1 B. Knight ,1, 2 S. Lalit ,1 E. Leistenschneider ,4 E. M. Lykiardopoulou,4
+                                              F. M. Maier ,1 W. Nazarewicz ,1, 2 R. Orford,4 W. S. Porter ,3 C. Quick,3 A. Ravlić ,1, 5 M. Redshaw ,1, 6
+                                           P.-G. Reinhard ,7 R. Ringle ,1, 2 S. Schwarz ,1 C. S. Sumithrarachchi ,1 A. A. Valverde ,8 and A. C. C. Villari 1
+                                                       1
+                                                           Facility for Rare Isotope Beams, Michigan State University, East Lansing, Michigan 48824, USA
+                                                   2
+                                                     Department of Physics and Astronomy, Michigan State University, East Lansing, Michigan 48824, USA∗
+                                                      3
+                                                        Department of Physics and Astronomy, University of Notre Dame, Notre Dame, Indiana, 46556, USA
+                                                        4
+                                                          Nuclear Science Division, Lawrence Berkeley National Laboratory, Berkeley, California 94720, USA
+                                                    5
+                                                      Department of Physics, Faculty of Science, University of Zagreb, Bijenička c. 32, 10000 Zagreb, Croatia
+                                                            6
+                                                              Department of Physics, Central Michigan University, Mount Pleasant, Michigan 48859, USA
+                                                                 7
+                                                                   Institut für Theoretische Physik, Universität Erlangen, Erlangen D-91054, Germany
+                                                                     8
+                                                                       Physics Division, Argonne National Laboratory, Lemont, Illinois, 60439, USA
+                                                                                                 (Dated: January 27, 2026)
+
+
+
+
+arXiv:2510.11815v2 [nucl-ex] 23 Jan 2026
+                                                           The favorable energy configurations of nuclei at magic numbers of N neutrons and Z protons
+                                                        are fundamental for understanding the evolution of nuclear structure. The Z = 50 (tin) isotopic
+                                                        chain is a frontier for such studies, with particular interest at and around the doubly-magic 100 Sn
+                                                        isotope, for which the mass is a topic of debate. Precise mass values for neutron-deficient isotopes
+                                                        provide necessary anchor points for mass models to test extrapolations near the proton drip line,
+                                                        where experimental studies remain out of reach. In this work, we report the first Penning trap mass
+                                                        measurement of 101 Sn. The determined mass excess of −59 889.89(96) keV for 101 Sn represents a
+                                                        factor of 300 improvement over the current precision and indicates that 101 Sn is less bound than
+                                                        previously thought. Mass predictions from a recently developed Bayesian model combination (BMC)
+                                                        framework employing statistical machine learning and nuclear masses computed within seven global
+                                                        models based on nuclear Density Functional Theory (DFT) agree within 1σ with experimental
+                                                        masses from the 48 ≤ Z ≤ 52 isotopic chains. The framework’s resilience to new mass data gave
+                                                        confidence in the extrapolation of tin masses down to N = 46. Our calculations suggest that 96 Sn
+                                                        is a two-proton drip line nucleus and predict a mass excess of −58 090(800) keV for 100 Sn, showing
+                                                        a preference within 1σ for the mass of 100 Sn derived from the β-delayed Q-value measured at GSI.
+
+
+                                               Introduction.–Studying nuclei at magic numbers has           and further illuminate the 2σ tension in the mass of 100 Sn
+                                           been key to the development of the nuclear shell model [1,       pointed out in Ref. [13].
+                                           2]. As such, the properties of the tin isotopic chain near           One can also leverage new measurements to extrapo-
+                                           the doubly magic shell closure at 100 Sn continue to gen-        late to unknown masses. The AME2020 relies on model-
+                                           erate interest [3–8]. The studies of shell closures near         independent systematic trends and empirical relation-
+                                           the drip lines, isospin symmetry breaking, and proton-           ships to make extrapolations encompassing only a few nu-
+                                           neutron pairing make the binding energy of 100 Sn a cru-         clei in the vicinity of the measured data [12]. To reliably
+                                           cial observable. Unfortunately, the low production rates         extend further, predictive model-based approaches are
+                                           in this region hinder experimental studies. The initial          required. Nuclei around 100 Sn have been studied via the
+                                           mass measurement of 100 Sn was prone to large system-            shell model [3, 24–26], nuclear density functional theory
+                                           atic and statistical errors (> 1 MeV) [9], and a near 2σ         (DFT) [27, 28], and ab-initio models [13, 29–31]. Con-
+                                           discrepancy exists between the two reported β-decay Q-           sidering that all nuclear mass models are imperfect, one
+                                           values for 100 Sn from RIKEN [10] and GSI [11]. The              cannot rely on a single model when extrapolating into
+                                           dominant mass value reported in the 2020 Atomic Mass             an unknown domain of (Z, N ). Instead, one can adopt
+                                           Evaluation (AME2020) [12] is indirectly calculated from          a principled Bayesian model mixing framework informed
+                                           Ref. [11].                                                       by current experimental data. Such a multi-model infer-
+                                               Nuclei surrounding 100 Sn are also of interest for           ence has been used to generate quantified mass extrap-
+                                           both nuclear structure and astrophysics studies [13–19].         olations [32–39] that placed the Z = 50 two-proton drip
+                                           Recently, mass measurements of 103 Sn indirectly con-            line at 97 Sn [34]. Crucial to these approaches is that
+                                           strained the binding energies of several nuclei in this re-      ‘prediction’ is defined by a probability that can be up-
+                                           gion [20–22] and suggested a 300 keV shift to the reported       dated with new experimental data, without being overly
+                                           mass excess of 101 Sn in AME2020 [12]. This would make           sensitive and prone to overfitting. In this regard, the
+                                           101
+                                               Sn less bound than previously determined by the avail-       recently developed Bayesian Model Combination (BMC)
+                                           able β-delayed proton data [23]. A precision mass mea-           framework [38] has emerged as a powerful data science
+                                           surement of 101 Sn would test this suggestion, constrain         technique for continuous integration of precision mea-
+                                           the masses of the 109 Xe→105 Te→101 Sn α-decay chain,            surements. Given that for any extrapolation with a trust-
+                                                                                                                                    2
+
+worthy credible interval, comparing a single prediction or
+the mean result of a quantified model masks the under-
+                                                                                     Background
+                                                                                       5    15
+                                                                                                Counts
+                                                                                                 25   35
+lying variability arising from errors in the data/model,
+the predictive power can be ascertained only by verify-
+ing the resilience of extrapolations to new data. There-                         8                                         7
+
+fore, a study around 101 Sn represents the first application
+                                                                                 4
+
+                                                               Y-position (mm)                                              Filtered Counts
+of the BMC framework to real-world mass data of rare-
+isotopes. Additionally, there is interest pertaining to the                                                                5
+ground state assignment of 101 Sn [14, 26, 40, 41]. While a
+precise mass measurement of 101 Sn will not fully resolve
+this, state-of-the-art theoretical predictions aided by this
+                                                                                 0
+measurement could provide insight into this discussion                                                                     3
+and suggestions of the level ordering.
+     Experimental procedure and analysis.–Neutron-
+                                                                                 4
+deficient 101 Sn was produced at the Facility for Rare
+Isotope Beams (FRIB) via projectile fragmentation. A
+124
+    Xe primary beam was accelerated to an energy of 228
+                                                                                 8                                         1
+MeV/u using the superconducting linear accelerator [42]
+                                                                                     8     4 0 4 8
+and impinged upon a ≈2 mm thick 12 C target. The
+resulting isotope cocktail was sent through the Advanced                                 X-position (mm)
+Rare Isotope Separator (ARIS) [43] which partially pu-
+rified and identified the beam components. The purified          FIG. 1. A filtered visual of ≈150 detected 101 Sn2+ ions
+beam then passed through a momentum compression                  combined from three separate frequency measurements after
+beamline to achieve efficient stopping in the Advanced           ions accumulated phase while undergoing 163 ms of reduced-
+                                                                 cyclotron motion is highlighted alongside unidentified back-
+Cryogenic Gas Stopper (ACGS) [44] where ions were
+                                                                 ground counts. The direction of motion along the gray ellipti-
+stopped via helium buffer gas collisions, extracted,             cal path is shown with a black arrow and the fitted center for
+and reaccelerated. Following mass filtering through a            filtered counts is shown with a large black x. The filtered ions
+dipole magnet with a resolving power of ≈1500, ions              are fit to a two-dimensional Gaussian distribution in polar co-
+with a mass-to-charge ratio A/q=50.5, including the              ordinates, where the center of the fit and 1σ error boundary
+doubly-charged 101 Sn2+ , were selected and sent to              are indicated by a small black x and a dashed black ellipse
+LEBIT with an energy of 30 keV·q. The continuous ion             respectively.
+beam was then injected into the buffer-gas-filled cooler-
+buncher [45], where the ions were cooled, bunched, and
+extracted. Ion bunches were then processed by a coarse           longer accumulation times result in higher precision fre-
+time-of-flight filter before being transferred to LEBIT’s        quency measurements. Assuming an initial frequency un-
+9.4 T Penning trap mass spectrometer [46].                       certainty of δν± < 1/tacc± for a prior reported frequency
+     The mass m of an ion with charge q stored in                ν±,initial , the number of complete revolutions undergone
+a Penning trap with a magnetic field B can be                    in the trap n± is known exactly by ⌊ν±,initial tacc± ⌋, with
+determined by measuring its cyclotron frequency                  the remaining partial revolution determining the precise
+νc = qB/(2πm) = ν+ + ν− [47]. Radial frequency mea-              frequency.
+surements of the reduced cyclotron (ν+ ) and magnetron               Identifying the trapped ions requires calibration of
+(ν− ) frequencies were performed using the phase-imaging         the magnetic field. To do so, measurements of 101 Sn2+
+ion-cyclotron-resonance (PI-ICR) technique [48, 49],             were interwoven with cyclotron frequency measurements
+following the approach outlined in Ref. [49], which              of 50 Ti+ and 51 V+ produced by LEBIT’s offline laser
+independently measures the radial frequencies via phase          ion source [50]. The well-known mass ratio of 51 V to
+advances on a downstream position-sensitive detector             50
+                                                                    Ti provides the desired relationship between the cy-
+after excited ions evolve for an accumulation time tacc          clotron frequency and the mass of trapped ions. The
+in the trap and are extracted. The relevant radial               large prior mass uncertainty for 101 Sn2+ required that ini-
+frequency is given by                                            tial measurements of ν+ used lower accumulation times
+                                   
+                       ϕacc± − ϕref + 2πn±                       of tacc+ = 5.5 and 13.8 ms to differentiate the expected
+               ν± =                          ,           (1)     angular location of 101 Sn2+ from that of any radioac-
+                             2πtacc±
+                                                                 tive/stable isobars that could have been present. The
+where tacc± and ϕacc± refer to the accumulation time             obtained frequencies were cross-checked against masses
+and phase advance relative to a reference location ϕref          in the AME2020 database, including any molecular ions.
+for either ν+ or ν− motion, depending on the excitation          No candidates except for 101 Sn2+ were plausible, pro-
+scheme described above. From Eq. 1, it is apparent that          viding a positive identification. The resulting frequency
+                                                                                                                        3
+
+uncertainty of δν+ ≈ 1Hz instilled confidence in n+ for        grees confirmed the presence of 101 Sn2+ , certainty in n+
+higher accumulation times, allowing measurements with          allowed for precise positioning near +45 degrees. Stud-
+tacc+ = 50, 150, and 163 ms to reduce the measured mass        ies of 50 Ti+ post-measurement showed no impact on the
+uncertainty. An example of detected counts of 101 Sn2+         reported mass values from the measurements performed
+alongside unidentified contaminants is shown in Figure 1.      at 320 degrees.
+Due to the weak mass dependence of the magnetron                   Results.–Eight PI-ICR measurements of 101 Sn were
+frequency [47], the ν− of 101 Sn2+ was linearly interpo-       taken over the course of 60 hours of experimental beam
+lated from that of 50 Ti+ and 51 V+ . Individual recorded      time. The well-known frequency ratio between 50 Ti+ and
+clusters of 101 Sn2+ accumulated 30-50 counts while cal-       51 +
+                                                                 V was periodically checked to confirm the system’s
+ibrant species clusters accumulated ≈200 counts. Cal-          stability. The weighted average ratio of these measure-
+ibrant measurements utilized phase accumulation times          ments R̄ = 0.989635524(10) corresponds to a mass ex-
+of tacc− = 181 ms and tacc+ = 197 ms. The mass was             cess M E = −59 889.89(96) keV for 101 Sn, representing
+then extracted from the cyclotron frequency ratio R of         a factor of 300 improvement on the value reported in
+101
+    Sn2+ relative to 50 Ti+ ,                                  AME2020 of −60 310(300) keV [12]. Individually mea-
+                         νc       qmcalib                      sured frequency ratios are compared to R̄ in Fig. S1 of
+                 R=             =          ,            (2)    the Supplementary Material [59]. This result is in agree-
+                       νc,calib   qcalib m
+                                                               ment with the suggested adjustment from mass measure-
+where the charges q and qcalib and the masses m and            ments of 103 Sn [20–22] and removes the remaining kink
+mcalib refer to 101 Sn2+ and 50 Ti+ , respectively. 50 Ti+     at N = 53 in the two-neutron separation energy for the
+was chosen due to its better-known mass precision [12].        tin isotopic chain. Our achieved mass precision for 101 Sn
+Repeated, interwoven measurements of 101 Sn2+ and both         greatly reduces the mass uncertainties of the remaining
+calibrants yielded a weighted average ratio R̄.                nuclei in the 109 Xe→105 Te→101 Sn α-decay chain, derived
+    Systematic effects associated with Penning trap mass       from their Qα values reported in Ref. [12] and our mea-
+spectrometry add shifts δR to R̄. As the detected rate         sured mass for 101 Sn. Table I displays these results in
+of 101 Sn2+ was ≈1 ion every 5 minutes, a complete mass        comparison to those reported in AME2020.
+measurement comprising both calibrant and ion of inter-
+est measurements lasted 7-8 hours. Non-linear magnetic         TABLE I. Mass excess (in keV) for 51 V and 101 Sn (using
+field instabilities on these time scales [51] were negligi-    50
+                                                                  Ti as the calibrant), and 105 Te and 109 Xe from the α-
+ble compared to the statistical uncertainty of δR >      −8
+                                                    ∼ 10 .     decay of 101 Sn from this work compared to values listed in
+Shifts from isobaric contaminants [52] and ion-ion inter-      AME2020 [12].
+actions [53] for calibrant measurements were mitigated
+by short trapping times and keeping the number of de-               Nucleus        M ELEBIT            M EAME2020
+tected ions per shot to <5. Linear mass-dependent shifts              51
+                                                                         V       −52 203.10(24)      −52 203.11(10)
+were treated with regular calibrant measurements. The                101
+                                                                         Sn      −59 889.89(96)       −60 310(300)
+systematic shift from the half-mass difference of 101 Sn2+           105
+                                                                         Te       −52 396(3.2)       −52 810(300)
+and 50 Ti+ was determined to be δR = −2(2)×10−9 post-                109
+experiment, in line with the study in Ref. [46]. This was                Xe       −45 754(8)         −46 170(300)
+added in quadrature to the statistical uncertainty. No
+shift in the mass of 101 Sn was found when 51 V+ was used          Taking the mass excess for 101 Sn and the average
+as the calibrant in Eq. 2.                                     ground state mass of 101 In reported in Ref. [13], the
+    Systematic effects related to PI-ICR have been stud-       electron-capture decay energy QEC can be calculated us-
+ied in detail [54–57]. Specifically, residual magnetron mo-    ing QEC = M (101 Sn) − M (101 In) − Be , where M is the
+tion due to improper ion injection onto the central axis       atomic mass of the given nucleus and Be is the atomic
+of the trap was mitigated using a Lorentz steerer [58] and     binding energy of the K-shell electron in 101 In [60]. The
+averaging over the expected magnetron period of the ions       newly determined decay energy of QEC = 8626.1(13) keV
+prior to excitation. Trapping field misalignments addi-        and the one-proton separation energy S1p of 101 In from
+tionally yield distorted projections of ion motion. Thus,      Ref. [13] allow us to deduce the available energy for β-
+the detected center of motion relative to the trap cen-        delayed proton emission through 101 In into 100 Cd (QEC −
+ter was determined by periodically fitting an ellipse to       S1p ) to be 6987(13) keV, compared to 6600(300) keV
+the projected magnetron path of the ions on the detector       from Ref. [23], using the energy spectrum of β-delayed
+(see Fig. 1). No drift in the fitted center or the reference   protons.
+location of excited ions was observed. The optimal angle           The mass of 101 Sn impacts the three-point estima-
+for placing ions onto the detector was determined to be        tor for the neutron odd-even staggering ∆3n (Z, N ) =
++45 degrees by offline measurements that minimized the         0.5(−1)N [M E(Z, N − 1) − 2M E(Z, N ) + M E(Z, N + 1)]
+angular standard deviation of detected ions. After initial     for Z = 50, as shown in Fig. 2. The tension in ∆3n , dis-
+ν+ measurements with clusters located around 320 de-           cussed in Ref. [13], has been further substantiated by the
+                                                                                                                             4
+
+                                                                    stituent models are detailed in Ref. [38]. The framework
+           2.0                                                      is used to obtain best-effort near-term extrapolations by
+                                                                    combining theoretical predictions with the latest experi-
+                                                                    mental data. The individual model predictions are first
+           1.5                                                      preprocessed in a model orthogonalization step that mit-
+
+
+3n (MeV)
+                                                                    igates the impact of model similarity before being mixed.
+           1.0                                                      This results in the only tunable hyperparameter of the
+                            LEBIT(101, 103Sn)+RIKEN(100Sn)          method: the number of principal components used in the
+                            LEBIT(101, 103Sn)+AME2020(100Sn)        mixing stage. The performance of the BMC multi-model
+           0.5              LEBIT(103Sn)+RIKEN(100Sn)               on the holdout validation set is then used to determine
+                            LEBIT(103Sn)+AME2020(100Sn)             the number of components to avoid overfitting. For the
+                            BMC                                     present study, the number of principal components was
+           0.0 51         52               53                  54   determined to be four. Performance of the BMC multi-
+                                  N                                 model prediction compared to individual models’ predic-
+                                                                    tions is shown in Fig. S3 of Supplementary Material [59].
+                                                                        For the training data, we used experimental binding
+ FIG. 2. ∆3n for the tin isotopic chain, displaying the discrep-
+ ancy in the mass of 100 Sn both before (dashed gray and green      energies reported in AME2020 for nuclei with 48 ≤ Z ≤
+ line) and after (solid black and red line) the mass measure-       52 and 50 ≤ N ≤ 58. The exceptions are the mass
+ ment of 101 Sn reported in this work via the odd-even stagger-     of 100 Sn, which was excluded due to the ongoing dis-
+ ing of the tin isotopic chain. For N = 51, the mass of 100 Sn      crepency in the reported β-delayed Q-values [10, 11], and
+ is extracted using the mass of 100 In from Ref. [13] and either    the masses of 101,103 Sn, which were taken from LEBIT
+ the β-decay Q-value from Ref. [11], or Ref. [10] (RIKEN).          mass measurements. The masses of the validation nuclei,
+ The 100 Sn mass reported in AME2020[12] is based on the de-        97
+                                                                       Cd, 100 In, 105 Sb and 104 Te, are taken from AME2020.
+ cay measurement from Ref. [11]. All masses unspecified in
+ the legend are taken from AME2020. The BMC predictions             The BMC validation set was chosen as the lightest ex-
+ (solid blue) along with 1σ uncertainty are also shown.             perimentally measured nuclei in each respective isotopic
+                                                                    chain and was not utilized either during training pro-
+                                                                    cess or to refine the model predictions. Figure 3 shows
+ improved mass precision for 101 Sn. Indeed, the values of          the BMC mass extrapolations for Z = 50 down to the
+ ∆3n for 101 Sn based the β-delayed Q-values for 100 Sn of          proton drip line. The predictions are well-constrained
+ Refs. [10, 11] are now inconsistent (the corresponding 1σ          outside the region 50 ≤ N ≤ 60. Toward the Z = 50
+ errors do not overlap).                                            proton drip line, BMC predictions for the binding energy
+     Bayesian mass extrapolations.–With the new mass of             of 99 Sn lie within 1.3 MeV (0.16%) of the AME2020 sys-
+ 101
+     Sn, we conduct a local Bayesian analysis around 100 Sn         tematic trends. We predict that the 96−99 Sn isotopes are
+ using the BMC framework of Ref. [38] based on seven                bound with respect to the emission of one proton, given
+ global energy density functionals (EDFs). In particular,           that S1p > 0 is within the 1σ credible interval. Our
+ the dataset includes three covariant EDFs: DD-PC1 [61],            calculations suggest that 96 Sn is a two-proton drip line
+ DD-PCX [62] and DD-ME2 [63], two Skyrme EDFs: UN-                  nucleus, likely with a fairly long lifetime (cf. discussion
+ EDF1 [64] and UNEDF2 [65], as well as two Fayans                   in Ref. [34]). Although the mean value S2p is slightly
+ EDFs: Fy(∆r,HFB) [66] and Fy(IVP) [17]. These mod-                 positive, the BMC prediction cannot exclude S2p < 0
+ els meet the “reasonable model” condition of Ref. [38].            within the 1σ credible interval. With this in mind, we
+ All calculations assume an axially-deformed, reflection-           predict that the main decay mechanism for 96−99 Sn is
+ invariant nuclear shape. Calculations of odd-A nuclei              likely β + -decay and electron capture, which is consistent
+ are performed through self-consistent blocking of the op-          with the previous multi-model study [34] employing the
+ timal quasiparticle configurations, on top of the reference        Bayesian Model Averaging method, which predicted the
+ vacuum of the even-even nucleus [67]. Starting from the            two-proton drip line for the Z = 50 chain to be at 96 Sn.
+ even-even vacuum, a set of one-quasiparticle candidate             However, the BMA method’s implicit assumption that
+ states in the vicinity of the Fermi level is identified for        “truth” is contained within the model set is not typically
+ which the optimal shape of the nucleus was determined.             valid in a nuclear physics context. Instead, combining
+ Considering that the calculations are performed in the             models via BMC such as in this work outperforms BMA
+ neighborhood of 100 Sn, the Wigner energy term, using              in both prediction accuracy and uncertainty quantifica-
+ the prescription of Refs. [68, 69], is employed to pro-            tion (see discussions in Refs. [36, 38]). Table II summa-
+ vide additional binding. One- and two-nucleon separa-              rizes the BMC energy extrapolations.
+ tion energies for Z = 50 calculated using the individual               To attempt to shed light on the 100 Sn mass discrep-
+ EDFs are provided in Fig. S2 of the Supplementary Ma-              ancy reported in Ref. [13], the BMC predictions for ∆3n
+ terial [59].                                                       are plotted in Fig. 2. BMC training and validation data
+     The BMC framework and its benefits over its con-               are the same as in Fig. 3. Individual BMC frameworks
+                                                                                                                                                                                                               5
+
+
+                                  35                                             S1n(1p) Combined Estimate
+                                       a                                                                                                             TABLE II. Predictions for 96−99 Sn binding energies BE (in
+
+
+
+
+Neutron Separation Energy (MeV)
+                                                                                 S2n(2p) Combined Estimate
+                                                                                 AME2020 + LEBIT(103Sn)                                              MeV), mass excess M E (in keV), and separation energies (in
+                                                                                 This Measurement                                                    MeV) using BMC. The recent LEBIT values for 101,103 Sn were
+                                                                                 S1n(1p) AME2020 Extrapolation                                       included in the training data.
+                                  30                                             S2n(2p) AME2020 Extrapolation                                                  96           97           98           99
+                                                                                                                                                     Obs.          Sn           Sn           Sn           Sn
+                                                                                                                                                     BE    761.11(77)   777.02(78)   794.16(78)   809.26(78)
+                                                                                           103
+                                                                                                  Sn                                                 M E −25 380(770) −33 220(780) −42 280(780) −49 320(780)
+                                  25                                                                                                                 S1n            -    15.94(56)    17.40(58)    15.09(58)
+                                                      N = 50
+                                                                                                                                                     S2n            -            -    33.22(65)    32.62(64)
+                                                                                                                                                     S1p     0.74(58)     1.35(59)     1.98(57)     2.16(59)
+                                                                                                                                                     S2p     0.17(60)     0.81(56)     2.34(57)     2.68(58)
+                                  20                                             S1n RIKEN(100Sn)
+                                                                                 S2n(2p) RIKEN(100Sn)
+
+                                                                                                                                                     were utilized for different observables given that they can
+                                  15                                  101                                                                            have their own domains and measurement uncertainties
+                                                                            Sn             103
+                                                                                                 Sn                                                  depending on how they were determined. These BMC
+                                                                                                                                                     calculations predict a mass excess of −58 090(800) keV
+                                  10                                                                                                                 for 100 Sn. This result agrees within the 1σ credible inter-
+                                                                                                                                                     val with the mass excess of −57 150(240) keV reported
+                                  8                                                                                                                  in the AME2020, derived from the β-decay Q-value of
+                                       b                                                                                                             100
+                                                                                                                                                         Sn reported at GSI [11]. On the other hand, the
+
+
+
+
+Proton Separation Energy (MeV)
+                                                                                                                                                     mass excess value for 100 Sn of −56 490(160) keV derived
+                                  6                                                                                                                  from the more recent β-decay Q-value measurement at
+                                                                                                                                                     RIKEN [10] lies outside of the 1σ BMC credible interval,
+                                                                                                                                                     albeit with a Bayes factor of K ≈ 2, hinting at only a
+                                  4                                                                                                                  minor preference for the measurement at GSI [70]. To
+                                                                                                                                                     test further, Fig. 3 also shows S1n and S2n(2p) separa-
+                                                                                                                                                     tion energies with the 100 Sn mass taken from the RIKEN
+                                  2                                             AME2020 (BMC training)
+                                                                                AME2020 (BMC validation)
+                                                                                                                                                     study [10]. Again, our results show a preference for the
+                                                                                LEBIT observation(BMC training)                                      GSI value [11] for 100 Sn but can not conclusively exclude
+                                                                 52 104 Te 105 Te 106 Te                        108
+                                                                                                                      Te 109 Te 110 Te               the results of Ref. [10] from RIKEN. Our findings are in
+                                  0                                                                                                                  line with the recent ab-initio calculations from Ref. [13].
+                                                                                  51 105Sb 106Sb 107Sb 108Sb 109Sb
+                                                                                                                                                         The stability of the BMC extrapolations can be
+                                            Z        50 101Sn 102Sn 103Sn 104Sn 105Sn 106Sn 107Sn 108Sn                                              probed by introducing or removing mass data in the
+                         −2                          49        100
+                                                                     In 101In   102
+                                                                                      In    103
+                                                                                                  In   104
+                                                                                                             In 105In     106
+                                                                                                                                In   107
+                                                                                                                                           In        training and calculating the changes to Table II and the
+                                           48 97Cd 98Cd    99
+                                                                Cd 100Cd 101Cd 102Cd 103Cd 104Cd 105Cd 106Cd
+                                                                                                                                                     predicted mass of 100 Sn. The predictions for 96−100 Sn
+                                                49   50         51       52      53          54         55       56        57         58
+                                                                                                                                                     were thus repeated by exchanging the LEBIT mass
+                         −4                                                                 N                                                        data for 101,103 Sn with the mass data reported in the
+                                                                                                                                                     AME2020. The individual changes to Table II and the
+                           46              48             50                    52                     54                  56                   58   predicted mass value for 100 Sn are < 0.1 MeV, demon-
+                                                                                N                                                                    strating that the framework does not rely solely on sys-
+                                                                                                                                                     tematic trends from neighboring nuclei.
+FIG. 3. BMC predictions of separation energies when includ-
+                                                                                                                                                         An ambiguity still exists regarding the ground state
+ing recent experimental (training) data from LEBIT. Panels
+a and b display one (solid gray) and two (dashed blue) neu-                                                                                          spin and parity of 101 Sn [14, 26, 40, 41, 71] that cannot
+tron and proton separation energies, respectively. Red dots                                                                                          be resolved with a precise mass value for 101 Sn. Dif-
+correspond to the experimental values obtained in this work,                                                                                         ferent theoretical models predict varying configurations
+while black dots represent AME2020 data [12], with the ex-                                                                                           in 101 Sn. Shell-model calculations based on realistic in-
+ception of 103 Sn which is derived from Ref. [20]. Diamonds                                                                                          teractions favor 7/2+ as the ground state of 101 Sn and
+represent AME2020 extrapolations for S1n(1p) (magenta) and                                                                                           5/2+ as the ground state of 103 Sn [26]. Ab-initio meth-
+S2n(2p) (green). Squares label S1n (brown) and S2n(2p) values
+                                                                                                                                                     ods [29] predict near degeneracy of both 2d5/2 and 1g7/2
+obtained using 100 Sn mass from Ref. [10]. The bands mark the
+                                                                                                                                                     states. With regards to our DFT predictions, both 2d5/2
+1σ uncertainty from the statistical mean of the BMC predic-
+tion. The insert shows the set of nuclei used in BMC for train-                                                                                      and 1g7/2 one-quasineutron states are close in energy. It
+ing (white) and validation (blue), together with the training                                                                                        should be noted, however, that many-body correlations,
+data points for 101,103 Sn from this work and Ref. [20] (red                                                                                         such as pairing, are expected to significantly contribute
+outline). The vertical dashed green line indicates the N = 50                                                                                        to the ground state energy of 101 Sn[26]. To fully address
+shell closure.                                                                                                                                       this important question, a measurement of the magnetic
+                                                                                                                         6
+
+moment of 101 Sn is called for.                                 port from the DOE NNSA SSGF under DE-NA0003960.
+     Conclusions–In this work, the first high precision         W.S.P., A.M.H. and C.Q. acknowledge support from
+mass measurement of 101 Sn is reported.            This re-     the U.S. National Science Foundation under grant num-
+sult represents an improvement over the prior preci-            ber PHY-2310059. C.M.I. acknowledges support from
+sion by a factor of 300 and makes all nuclei in the             the ASET Traineeship under the DOE award no. DE-
+109
+    Xe→105 Te→101 Sn α-decay chain less bound than pre-         SC0018362.
+viously determined. The obtained lower mass uncer-
+tainty in 101 Sn allows the discrepancy in the mass of
+100                                                                        SUPPLEMENTAL MATERIAL
+    Sn highlighted in Ref. [13] to be clearly visible in
+the three-point estimator for the neutron odd-even stag-
+gering at Z = 50. The theoretical analysis performed               –This text contains details relevant to the reported
+around 101 Sn represents the first application of the           average mass ratio of 101 Sn2+ relative to 50 Ti, the per-
+recently-developed BMC framework to real-world mass             formance of individual energy density functionals on vari-
+data of rare-isotopes. Our findings maintain support for        ous mass filters, as well as the comparison of these models
+96
+   Sn being a two-proton drip line nucleus, and show a          with that of the BMC multi-model.
+slight preference for the mass value for 100 Sn reported in
+the 2020 Atomic Mass Evaluation. This value was de-
+rived from the β-decay Q-value from GSI [11] and is also                Individual mass measurement results
+supported by the theoretical study conducted in Ref. [13].
+The results in this work demonstrate the importance of              The experimental systematic studies detailed in the
+medium- and long range extrapolations of nuclear prop-          main text determined the required shifts to the individ-
+erties and the role that precise measurements, paired           ually measured cyclotron frequency ratios R of 101 Sn2+
+with statistical machine learning, can play in our con-         relative to 50 Ti+ . Fig. 4 compares these measurement
+fidence in those extrapolations. As experimental cam-           results to the weighted average ratio R̄ reported in the
+paigns at rare-isotope facilities push closer to the particle   main text (data available upon reasonable request).
+drip lines, precise mass measurements will provide cru-
+cial observables for benchmarking the stability of state-
+of-the-art theoretical models. Among these, the magnetic
+moment of 101 Sn and the precise mass of 100 Sn are long-             2 10 7
+awaited and will play a particularly pivotal role.
+                                                                      1 10 7
+                                                                R R
+     Acknowledgments–We thank Pablo Giuliani for use-
+ful discussions on the interpretation of errors in the
+BMC framework. We wish to also thank the FRIB                               0
+operations team and acknowledge the specialized op-
+erational support provided by Sierra Rogers and Lily
+                                                                      1 10 7
+Stackable to make this measurement possible. This ma-                               1    2   3   4     5   6   7   8
+terial is based upon work supported by the U.S. De-                                      measurement number
+partment of Energy, Office of Science, Office of Nuclear
+Physics and used resources of the Facility for Rare Iso-        FIG. 4. The difference of frequency ratios R and their
+tope Beams (FRIB) Operations, which is a DOE Of-                weighted average R̄ for the 8 measurements of 101 Sn using
+fice of Science User Facility under Award Number DE-            PI-ICR. From left to right, two initial measurements of ν+
+SC0023633. This work was conducted with the support             with tacc+ =5.5 and 13.8 ms, two measurements with 50 ms,
+of Michigan State University, the US National Science           one with 150 ms, and three measurements with 163 ms of
+Foundation under contracts no. PHY-2111185, the DOE,            ν+ accumulation time were performed. The ±1σ error in the
+                                                                weighted average R̄ is displayed by the gray band.
+Office of Nuclear Physics under contract no. DE-AC02-
+06CH11357, DE-AC02-05CH11231, and DE-SC0022538.
+It was also supported by the U.S. Department of En-
+ergy, Office of Science and Office of Nuclear Physics under
+                                                                                        Mass filters
+Awards Nos. DE-SC0023688 and DOE-DE-SC0013365,
+and DE-SC0023175 (Office of Advanced Scientific Com-
+puting Research and Office of Nuclear Physics, Scien-               During the theoretical analysis, various mass indica-
+tific Discovery through Advanced Computing), DOE-               tors were employed. The one-nucleon separation energies
+DE-NA0004074 (NNSA, the Stewardship Science Aca-                in terms of mass excess ME are given by:
+demic Alliances program), and by the National Science
+Foundation under award number 2004601 (CSSI pro-                  S1p (N, Z) = M E(N, Z − 1) − M E(N, Z) + mH ,
+                                                                                                                       (3)
+gram, BAND collaboration). S.E.C. acknowledges sup-               S1n (N, Z) = M E(N − 1, Z) − M E(N, Z) + mn ,
+                                                                                                                                  7
+
+            18                                8        Fy(∆r,HFB)    Based on the calculations for even-even tin isotopes with
+                           Exp.                        FyIVP         the Fy(∆r,HFB) we estimate that GSC have a notice-
+                           BMC                         DD-PC1
+            16                                6        DD-PCX        able impact for A > 106 tin isotopes, being at most a
+                                                       DD-ME2        3 MeV correction to the total binding energy. Overall,
+
+
+S1n (MeV)                         S1p (MeV)
+                                                                     the predictions between different models for proton and
+            14                                4
+                                                                     neutron separation energies of tin isotopes are fairly sim-
+                                                                     ilar and in a good agreement with the main trends in the
+            12                                2                      experimental data. In particular, for neutron separation
+                                                                     energies, agreement between the Bayesian Model Combi-
+            10                                0             UNEDF1   nation (BMC) average and individual model predictions
+                 a                                b         UNEDF2
+                                                                     is excellent. On the other hand, somewhat larger dis-
+                                              8
+            35 48
+                c     52
+                                                  d 48         52    crepancy is obtained for one- and two-proton separation
+                                                                     energies, especially for Fy(IVP).
+                                              6
+
+
+
+
+S2n (MeV)                         S2p (MeV)
+            30                                4
+                                                                            Bayesian model combination framework
+                                              2
+                                                                          The superiority of a principled BMC framework rel-
+            25                                0                      ative to its constituent computational models has been
+                                                                     discussed in detail in Ref. [38]. A comparison of root-
+                                        −2                           mean-square (RMS) deviations for the seven models uti-
+                 48   52                              48       52    lized in this work as well as the BMC multi-model in the
+                                                                     studied regions 52 ≤ N ≤ 58 for the tin isotopic chain are
+                                  N                                  shown in Figure 6. If the entire BMC training set used in
+                                                                     this work and discussed in the main text were considered,
+FIG. 5. Tin separation energies of (a) one neutron, (b) one          then the resulting deviation would be lower for the BMC
+proton, (c) two neutrons, and (d) two protons calculated us-         framework, as described in Ref. [38]. Even for a subset
+ing the seven different EDFs utilized in this work, together
+                                                                     of the training set, however, BMC consistently performs
+with the BMC prediction and its 1σ uncertainty, compared to
+the experimental data taken from AME2020, this work, and             better than the individual models, apart from S1p where
+Ref. [20].                                                           it is similar to the best performing model.
+                                                                          Additionally, as mentioned in the main text, the
+                                                                     BMC validation set was chosen to contain the lightest
+                                                                     experimentally measured nuclei in each respective iso-
+where mH and mn are the hydrogen atom and neutron
+                                                                     topic chain. Although the mass of 100 Sn is reported in
+mass excess, respectively. The two-nucleon separation
+                                                                     the AME2020 [12] as derived from the β-decay value of
+energies S2p and S2n are defined analogously. Addition-
+                                                                     Ref. [11], 100 Sn is not included in the BMC validation set
+ally, we utilize the three-point estimator, ∆3n (N, Z) =
+                                                                     due to the ongoing discrepancy in its mass value. How-
+0.5(−1)N [M E(N − 1, Z) − 2M E(N, Z) + M E(N + 1, Z)],
+                                                                     ever, it should be noted that the validation nuclei are only
+for the neutron odd-even staggering, selected due to its
+                                                                     used to tune the number of principal components kept in
+sensitivity to shell properties [68].
+                                                                     the model orthogonalization stage to avoid overfitting.
+    The theoretical analysis was carried out using nuclear
+                                                                     Thus, the conclusions of this work are not influenced by
+density functional theory (DFT) with state-of-the-art en-
+                                                                     either the inclusion or exclusion of any derived mass for
+ergy density functionals (EDFs). Figure 5 shows one-                 100
+                                                                         Sn in the validation set.
+and two-nucleon separation energies in the tin isotopic
+chain calculated using the seven different EDFs . Con-
+sidering the calculations are performed in the neighbor-
+hood of a self-conjugated N = Z nucleus, 100 Sn, addi-
+tional binding is provided by the Wigner energy term,                  ∗
+                                                                          ireland@frib.msu.edu
+added to the theoretical binding energies using the pre-              [1] T. Otsuka, A. Gade, O. Sorlin, T. Suzuki, and Y. Utsuno,
+scription of Refs. [68, 69]. The calculations predict small               Evolution of shell structure in exotic nuclei, Rev. Mod.
+quadrupole deformations and soft potential energy sur-                    Phys. 92, 015002 (2020).
+                                                                      [2] J. Dobaczewski,       N. Michel,       W. Nazarewicz,
+faces for odd-A tin isotopes. For instance, 101 Sn has
+                                                                          M. Ploszajczak, and J. Rotureau, Shell structure of
+quadrupole deformation β2 ∼ 0.03 consistently predicted                   exotic nuclei, Prog. Part. Nucl. Phys. 59, 432 (2007).
+with all models. In general, neutron-deficient tin iso-               [3] T. Faestermann, M. Górska, and H. Grawe, The structure
+topes exhibit fluctuations around the minimum energy                      of 100 Sn and neighbouring nuclei, Prog. Part. Nucl. Phys.
+due to collective ground-state correlations (GSC) [72, 73].               69, 85 (2013).
+                                                                                                                                                                                                               8
+
+                                                                                       RMSE Comparison for Each Observable
+
+
+                                                                                                                           1.0
+
+                        0.8
+                                                                                                                           0.8
+
+
+
+            S1n (MeV)                                                                                          S1p (MeV)
+                        0.6                                                                                                0.6
+
+                        0.4                                                                                                0.4
+
+                        0.2                                                                                                0.2
+
+                        0.0                                                                                                0.0
+                                  FB    IV
+                                            P        C1          CX        E2        F1         F2    BM                             FB    IV
+                                                                                                                                               P        C1          CX        E2        F1         F2    BM
+                              rH       Fy           -P          -P        -M    NED        NED          C                        rH       Fy           -P          -P        -M    NED        NED          C
+                         Fy                     D           D         D                                                     Fy                     D           D         D
+                           D                    D            D        D         U          U                                  D                    D            D        D         U          U
+
+
+                        1.0                                                                                             1.25
+
+                        0.8                                                                                             1.00
+
+
+            S2n (MeV)                                                                                       S2p (MeV)
+                        0.6                                                                                             0.75
+
+                        0.4                                                                                             0.50
+
+                        0.2                                                                                             0.25
+
+                        0.0                                                                                             0.00
+                                  FB        P       -P           CX        E2       ED         ED      C                             FB        P       -P           CX        E2       ED         ED      C
+                              rH        IV             C1                 -M          F1         F2   BM                         rH        IV             C1                 -M          F1         F2   BM
+                                       Fy       D           D-P                                                                           Fy       D           D-P
+                              D                 D                     D         N          N                                     D                 D                     D         N          N
+                         Fy                                 D         D         U          U                                Fy                                 D         D         U          U
+
+
+
+                                       FIG. 6. RMSE values for individual models as well as the BMC for the tin chain.
+
+
+[4] M. Górska, Trends in the structure of nuclei near 100 Sn,                                                               Phys. Rev. Lett. 77, 2400 (1996).
+    Physics 4, 364 (2022).                                                                                              [10] D. Lubos, J. Park, T. Faestermann, R. Gernhäuser,
+[5] A. R. Vernon et al. (CRIS-ISOLDE Collaboration), Vari-                                                                   R. Krücken, M. Lewitowicz, S. Nishimura, H. Saku-
+    ations in the charge radii of indium isotopes between                                                                    rai, D. S. Ahn, H. Baba, B. Blank, A. Blazhev,
+    N = 52 and 82, Phys. Rev. C 111, 064325 (2025).                                                                          P. Boutachkov, F. Browne, I. Čeliković, G. de France,
+[6] F. Gustafsson et al., Charge radii measurements of exotic                                                                P. Doornenbal, Y. Fang, N. Fukuda, J. Giovinazzo,
+    tin isotopes in the proximity of N =50 and N =82, Phys.                                                                  N. Goel, M. Górska, S. Ilieva, N. Inabe, T. Isobe,
+    Rev. Lett. , (2025).                                                                                                     A. Jungclaus, D. Kameda, Y. K. Kim, I. Kojouharov,
+[7] T. Togashi, Y. Tsunoda, T. Otsuka, N. Shimizu, and                                                                       T. Kubo, N. Kurz, Y. K. Kwon, G. Lorusso, K. Moschner,
+    M. Honma, Novel Shape Evolution in Sn Isotopes from                                                                      D. Murai, I. Nishizuka, Z. Patel, M. M. Rajabali, S. Rice,
+    Magic Numbers 50 to 82, Phys. Rev. Lett. 121, 062501                                                                     H. Schaffner, Y. Shimizu, L. Sinclair, P.-A. Söderström,
+    (2018).                                                                                                                  K. Steiger, T. Sumikama, H. Suzuki, H. Takeda, Z. Wang,
+[8] F. P. Gustafsson, L. V. Rodrı́guez, R. F. Garcia Ruiz,                                                                   N. Warr, H. Watanabe, J. Wu, and Z. Xu, Improved value
+    T. Miyagi, S. W. Bai, D. L. Balabanski, C. L. Binner-                                                                    for the Gamow-Teller strength of the 100 Sn beta decay,
+    sley, M. L. Bissell, K. Blaum, B. Cheal, T. E. Cocol-                                                                    Phys. Rev. Lett. 122, 222502 (2019).
+    ios, G. J. Farooq-Smith, K. T. Flanagan, S. Franchoo,                                                               [11] C. Hinke, M. Böhmer, P. Boutachkov, T. Faestermann,
+    A. Galindo-Uribarri, G. Georgiev, W. Gins, C. Gorges,                                                                    H. Geissel, J. Gerl, R. Gernhäuser, M. Górska, A. Got-
+    R. P. de Groote, H. Heylen, J. D. Holt, A. Kanel-                                                                        tardo, H. Grawe, et al., Superallowed Gamow–Teller de-
+    lakopoulos, J. Karthein, S. Kaufmann, A. Koszorús,                                                                      cay of the doubly magic nucleus 100 Sn, Nat. 486, 341
+    K. König, V. Lagaki, S. Lechner, B. Maass, S. Malbrunot-                                                                (2012).
+    Ettenauer, W. Nazarewicz, R. Neugart, G. Neyens,                                                                    [12] M. Wang, W. Huang, F. Kondev, G. Audi, and S. Naimi,
+    W. Nörtershäuser, T. Otsuka, P.-G. Reinhard, N. Ron-                                                                   The AME2020 atomic mass evaluation (II). Tables,
+    delez, E. Romero-Romero, C. M. Ricketts, S. Sailer,                                                                      graphs and references, Chin. Phys. C 45, 030003 (2021).
+    R. Sánchez, S. Schmidt, A. Schwenk, S. R. Stroberg,                                                                [13] M. Mougeot, D. Atanasov, J. Karthein, R. N. Wolf,
+    N. Shimizu, Y. Tsunoda, A. R. Vernon, L. Wehner, S. G.                                                                   P. Ascher, K. Blaum, K. Chrysalidis, G. Hagen, J. D.
+    Wilkins, C. Wraith, L. Xie, Z. Y. Xu, X. F. Yang, and                                                                    Holt, W. J. Huang, G. R. Jansen, I. Kulikov, Y. A.
+    D. T. Yordanov, Charge Radii Measurements of Exotic                                                                      Litvinov, D. Lunney, V. Manea, T. Miyagi, T. Papen-
+    Tin Isotopes in the Proximity of N = 50 and N = 82,                                                                      brock, L. Schweikhard, A. Schwenk, T. Steinsberger,
+    Phys. Rev. Lett. 135, 222501 (2025).                                                                                     S. R. Stroberg, Z. H. Sun, A. Welker, F. Wienholtz, S. G.
+[9] M. Chartier, G. Auger, W. Mittig, A. Lépine-Szily,                                                                      Wilkins, and K. Zuber, Mass measurements of 99−101 In
+    L. K. Fifield, J. M. Casandjian, M. Chabert, J. Fermé,                                                                  challenge ab initio nuclear theory of the nuclide 100 Sn,
+    A. Gillibert, M. Lewitowicz, M. Mac Cormick, M. H.                                                                       Nat. Phys. 17, 1099 (2021).
+    Moscatello, O. H. Odland, N. A. Orr, G. Politi, C. Spi-                                                             [14] J. Park, R. Krücken, A. Blazhev, D. Lubos,
+    taels, and A. C. C. Villari, Mass Measurement of 100 Sn,                                                                 R. Gernhäuser, M. Lewitowicz, S. Nishimura, D. S.
+                                                                                                                                 9
+
+     Ahn, H. Baba, B. Blank, P. Boutachkov, F. Browne,                  B. A. Marsh, M. Müller, M. Mougeot, S. Naimi,
+     I. Čeliković, G. de France, P. Doornenbal, T. Faester-           C. Schweiger, L. Schweikhard, and F. Wienholtz, Refin-
+     mann, Y. Fang, N. Fukuda, J. Giovinazzo, N. Goel,                  ing the nuclear mass surface with the mass of 103 Sn, Phys.
+     M. Górska, H. Grawe, S. Ilieva, N. Inabe, T. Isobe,               Rev. C 111, 014315 (2025).
+     A. Jungclaus, D. Kameda, G. D. Kim, Y.-K. Kim, I. Ko-         [22] Y. M. Xing, C. X. Yuan, M. Wang, Y. H. Zhang, X. H.
+     jouharov, T. Kubo, N. Kurz, Y. K. Kwon, G. Lorusso,                Zhou, Y. A. Litvinov, K. Blaum, H. S. Xu, T. Bao, R. J.
+     K. Moschner, D. Murai, I. Nishizuka, Z. Patel, M. M.               Chen, C. Y. Fu, B. S. Gao, W. W. Ge, J. J. He, W. J.
+     Rajabali, S. Rice, H. Sakurai, H. Schaffner, Y. Shimizu,           Huang, T. Liao, J. G. Li, H. F. Li, S. Litvinov, S. Naimi,
+     L. Sinclair, P.-A. Söderström, K. Steiger, T. Sumikama,          P. Shuai, M. Z. Sun, Q. Wang, X. Xu, F. R. Xu, T. Ya-
+     H. Suzuki, H. Takeda, Z. Wang, H. Watanabe, J. Wu, and             maguchi, X. L. Yan, J. C. Yang, Y. J. Yuan, Q. Zeng,
+     Z. Y. Xu, Spectroscopy of 99 Cd and 101 In from β decays           M. Zhang, and X. Zhou, Isochronous mass measurements
+     of 99 In and 101 Sn, Phys. Rev. C 102, 014304 (2020).              of neutron-deficient nuclei from 112 Sn projectile fragmen-
+[15] M. Reponen, R. P. de Groote, L. Al Ayoubi, O. Be-                  tation, Phys. Rev. C 107, 014304 (2023).
+     liuskina, M. L. Bissell, P. Campbell, L. Cañete, B. Cheal,   [23] K. Straub, N. Al-Dahan, N. Alkhomashi, A. Atac,
+     K. Chrysalidis, C. Delafosse, A. de Roubin, C. S. De-              A. Blazhev, M. Böhmer, P. Boutachkov, P. Doornenbal,
+     vlin, T. Eronen, R. F. Garcia Ruiz, S. Geldhof, W. Gins,           T. Faestermann, G. Farell, et al., Decay of drip-line nu-
+     M. Hukkanen, P. Imgram, A. Kankainen, M. Korte-                    clei near 100 Sn, GSI Scientific Report (2010).
+     lainen, Á. Koszorús, S. Kujanpää, R. Mathieson, D. A.     [24] H. Grawe, R. Schubart, K. H. Maier, D. Seweryniak,
+     Nesterenko, I. Pohjalainen, M. Vilén, A. Zadvornaya,              T. O. Collaboration, and T. N. Collaboration, The shell
+     and I. D. Moore, Evidence of a sudden increase in the              model at 100 Sn—An experimental status report, Phys.
+     nuclear size of proton-rich silver-96, Nat. Commun. 12,            Scr. 1995, 71 (1995).
+     4596 (2021).                                                  [25] H. Grawe, M. Górska, C. Fahlander, M. Palacz,
+[16] C. Hornung, D. Amanbayev, I. Dedes, G. Kripko-Koncz,               F. Nowacki, E. Caurier, J. Daugas, M. Lewitowicz,
+     I. Miskun, N. Shimizu, S. Ayet San Andrés, J. Bergmann,           M. Sawicka, R. Grzywacz, K. Rykaczewski, O. Sorlin,
+     T. Dickel, J. Dudek, J. Ebert, H. Geissel, M. Górska,             S. Leenhardt, and F. Azaiez, Experimental approach to-
+     H. Grawe, F. Greiner, E. Haettner, T. Otsuka, W. R.                wards shell structure at 100 Sn and 78 Ni, Nucl. Phys. A
+     Plaß, S. Purushothaman, A.-K. Rink, C. Scheiden-                   704, 211 (2002).
+     berger, H. Weick, S. Bagchi, A. Blazhev, O. Charviakova,      [26] I. G. Darby, R. K. Grzywacz, J. C. Batchelder, C. R.
+     D. Curien, A. Finlay, S. Kaur, W. Lippert, J.-H. Otto,             Bingham, L. Cartegni, C. J. Gross, M. Hjorth-Jensen,
+     Z. Patyk, S. Pietri, Y. K. Tanaka, Y. Tsunoda, and J. S.           D. T. Joss, S. N. Liddick, W. Nazarewicz, et al., Or-
+     Winfield, Isomer studies in the vicinity of the doubly-            bital dependent nucleonic pairing in the lightest known
+     magic nucleus 100 Sn: Observation of a new low-lying iso-          isotopes of tin, Phys. Rev. Lett. 105, 162502 (2010).
+     meric state in 97 Ag, Phys. Lett. B 802, 135200 (2020).       [27] N. Redon, J. Meyer, M. Meyer, P. Quentin, P. Bonche,
+[17] J. Karthein, C. M. Ricketts, R. F. G. Ruiz, et al., Elec-          H. Flocard, and P.-H. Heenen, Proton-rich exotic heavy
+     tromagnetic properties of indium isotopes elucidate the            nuclei: Self-consistent calculations, Phys. Rev. C 38, 550
+     doubly magic character of 100 Sn, Nat. Phys. 20, 1719              (1988).
+     (2024).                                                       [28] J. Dobaczewski and W. Nazarewicz, Limits of proton sta-
+[18] K. Auranen, D. Seweryniak, M. Albers, A. Ayangeakaa,               bility near 100 Sn, Phys. Rev. C 51, R1070 (1995).
+     S. Bottoni, M. Carpenter, C. Chiara, P. Copp, H. David,       [29] T. D. Morris, J. Simonis, S. R. Stroberg, C. Stumpf,
+     D. Doherty, J. Harker, C. Hoffman, R. Janssens, T. Khoo,           G. Hagen, J. D. Holt, G. R. Jansen, T. Papenbrock,
+     S. Kuvin, T. Lauritsen, G. Lotay, A. Rogers, C. Scholey,           R. Roth, and A. Schwenk, Structure of the lightest tin
+     J. Sethi, R. Talwar, W. Walters, P. Woods, and S. Zhu,             isotopes, Phys. Rev. Lett. 120, 152503 (2018).
+     Proton decay of 108 I and its significance for the termina-   [30] Z. H. Sun, G. Hagen, G. R. Jansen, and T. Papenbrock,
+     tion of the astrophysical rp-process, Phys. Lett. B 792,           Effective shell-model interaction for nuclei “southeast” of
+                                                                        100
+     187 (2019).                                                            Sn, Phys. Rev. C 104, 064310 (2021).
+[19] V.-V. Elomaa, G. K. Vorobjev, A. Kankainen, L. Batist,        [31] F. Hildenbrand, S. Elhatisari, U.-G. Meißner, H. Meyer,
+     S. Eliseev, T. Eronen, J. Hakala, A. Jokinen, I. D. Moore,         Z. Ren, A. Herten, and M. Bode, Lattice calculation of
+     Y. N. Novikov, H. Penttilä, A. Popov, S. Rahaman,                 the sn isotopes near the proton dripline, arXiv preprint
+     J. Rissanen, A. Saastamoinen, H. Schatz, D. M. Seliver-            arXiv:2509.08579 (2025).
+     stov, C. Weber, and J. Äystö, Quenching of the SnSbTe       [32] L. Neufcourt, Y. Cao, W. Nazarewicz, and F. Viens,
+     Cycle in the rp Process, Phys. Rev. Lett. 102, 252501              Bayesian approach to model-based extrapolation of nu-
+     (2009).                                                            clear observables, Phys. Rev. C 98, 034318 (2018).
+[20] C. M. Ireland, F. M. Maier, G. Bollen, S. E. Camp-            [33] L. Neufcourt, Y. Cao, W. Nazarewicz, E. Olsen, and
+     bell, X. Chen, H. Erington, N. D. Gamage, M. J.                    F. Viens, Neutron drip line in the Ca region from
+     Gutiérrez, C. Izzo, E. Leistenschneider, E. M. Lykiar-            Bayesian model averaging, Phys. Rev. Letters 122,
+     dopoulou, R. Orford, W. S. Porter, D. Puentes, M. Red-             062502 (2019).
+     shaw, R. Ringle, S. Rogers, S. Schwarz, L. Stackable,         [34] L. Neufcourt, Y. Cao, S. Giuliani, W. Nazarewicz,
+     C. S. Sumithrarachchi, A. A. Valverde, A. C. C. Villari,           E. Olsen, and O. B. Tarasov, Beyond the proton drip
+     and I. T. Yandow, High-precision mass measurement of               line: Bayesian analysis of proton-emitting nuclei, Phys.
+     103
+         Sn restores smoothness of the mass surface, Phys. Rev.         Rev. C 101, 014319 (2020).
+     C 111, 014314 (2025).                                         [35] L. Neufcourt, Y. Cao, S. A. Giuliani, W. Nazarewicz,
+[21] L. Nies, D. Atanasov, M. Athanasakis-Kaklamanakis,                 E. Olsen, and O. B. Tarasov, Quantified limits of the
+     M. Au, C. Bernerd, K. Blaum, K. Chrysalidis, P. Fischer,           nuclear landscape, Phys. Rev. C 101, 044307 (2020).
+     R. Heinke, C. Klink, D. Lange, D. Lunney, V. Manea,           [36] V. Kejzlar, L. Neufcourt, and W. Nazarewicz, Local
+                                                                                                                                   10
+
+     Bayesian Dirichlet mixing of imperfect models, Sci. Rep.        [51] R. Ringle, T. Sun, G. Bollen, D. Davies, M. Facina,
+     13, 19600 (2023).                                                    J. Huikari, E. Kwan, D. J. Morrissey, A. Prinke,
+[37] Y. Saito, I. Dillmann, R. Krücken, M. R. Mumpower, and              J. Savory, P. Schury, S. Schwarz, and C. S. Sum-
+     R. Surman, Uncertainty quantification of mass models                 ithrarachchi, High-precision Penning trap mass measure-
+     using ensemble Bayesian model averaging, Phys. Rev. C                ments of 37,38 Ca and their contributions to conserved vec-
+     109, 054301 (2024).                                                  tor current and isobaric mass multiplet equation, Phys.
+[38] P. Giuliani, K. Godbey, V. Kejzlar, and W. Nazarewicz,               Rev. C 75, 055503 (2007).
+     Model orthogonalization and Bayesian forecast mixing            [52] G. Bollen, H.-J. Kluge, M. König, T. Otto, G. Savard,
+     via principal component analysis, Phys. Rev. Res. 6,                 H. Stolzenberg, R. Moore, G. Rouleau, G. Audi, I. Col-
+     033266 (2024).                                                       laboration, et al., Resolution of nuclear ground and iso-
+[39] X.-H. Wu and P. Zhao, Principal components of nuclear                meric states by a Penning trap mass spectrometer, Phys.
+     mass models, Sci. China Phys. Mech. Astron. 67, 272011               Rev. C 46, R2140 (1992).
+     (2024).                                                         [53] G. Bollen, R. B. Moore, G. Savard, and H. Stolzenberg,
+[40] D. Seweryniak, M. Carpenter, S. Gros, A. Hecht,                      The accuracy of heavy-ion mass measurements using time
+     N. Hoteling, R. Janssens, T. Khoo, T. Lauritsen, C. Lis-             of flight-ion cyclotron resonance in a Penning trap, J.
+     ter, G. Lotay, et al., Single-Neutron States in 101 Sn, Phys.        Appl. Phys. 68, 4355 (1990).
+     Rev. Lett. 99, 022504 (2007).                                   [54] R. Orford, J. Clark, G. Savard, A. Aprahamian,
+[41] A. Yakhelef and S. Akkoyun, Neutron Single-particle                  F. Buchinger, M. Burkey, D. Gorelov, J. Klimes, G. Mor-
+     States in 101 Sn by Polynomial Fits and Shell Model Cal-             gan, A. Nystrom, et al., Improving the measurement sen-
+     culations for Light Sn Isotopes, Braz. J. Phys. 54, 21               sitivity of the Canadian Penning Trap mass spectrometer
+     (2024).                                                              through PI-ICR, Nucl. Instrum. Methods Phys. Res. B:
+[42] R. York, G. Bollen, C. Compton, A. Crawford,                         Beam Interact. Mater. At. 463, 491 (2020).
+     M. Doleans, T. Glasmacher, W. Hartung, F. Marti,                [55] J. Karthein, D. Atanasov, K. Blaum, D. Lunney,
+     J. Popielarski, J. Vincent, et al., FRIB: A new accel-               V. Manea, and M. Mougeot, Analysis methods and code
+     erator facility for the production of rare isotope beams,            for very high-precision mass measurements of unstable
+     SRF2009, Berlin, September (2009).                                   isotopes, Comput. Phys. Commun. 267, 108070 (2021).
+[43] M. Portillo, B. Sherrill, Y. Choi, M. Cortesi,                  [56] D. Nesterenko, T. Eronen, Z. Ge, A. Kankainen, and
+     K. Fukushima, M. Hausmann, E. Kwan, S. Lidia, P. Os-                 M. Vilen, Study of radial motion phase advance during
+     troumov, R. Ringle, M. Smith, M. Steiner, O. Tarasov,                motion excitations in a Penning trap and accuracy of
+     A. Villari, and T. Zhang, Commissioning of the Advanced              JYFLTRAP mass spectrometer, Eur. Phys. J. A 57, 302
+     Rare Isotope Separator ARIS at FRIB, Nuclear Instru-                 (2021).
+     ments and Methods in Physics Research Section B: Beam           [57] S. Chenmarev, S. Nagy, J. van de Laar, K. Blaum,
+     Interactions with Materials and Atoms 540, 151 (2023).               M. Block, and C. E. Düllmann, First application of
+[44] K. Lund, G. Bollen, D. Lawton, D. Morrissey, J. Ottar-               the phase-imaging ion-cyclotron resonance technique at
+     son, R. Ringle, S. Schwarz, C. Sumithrarachchi, A. Vil-              TRIGA-Trap, Eur. Phys. J. A 59, 29 (2023).
+     lari, and J. Yurkon, Online tests of the advanced cryo-         [58] R. Ringle, G. Bollen, A. Prinke, J. Savory, P. Schury,
+     genic gas stopper at NSCL, Nucl. Instrum. Methods                    S. Schwarz, and T. Sun, A “Lorentz” steerer for ion in-
+     Phys. Res. B: Beam Interact. Mater. At. 463, 378 (2020).             jection into a Penning trap, Int. J. Mass Spectrom. 263,
+[45] S. Schwarz, G. Bollen, R. Ringle, J. Savory, and                     38 (2007).
+     P. Schury, The LEBIT ion cooler and buncher, Nucl. In-          [59] See Supplemental Material at [URL inserted by pub-
+     strum. Methods Phys. Res. A: Accel. Spectrom. Detect.                lisher] for more details on the reported average mass ratio
+     Assoc. Equip. 816, 131 (2016).                                       of 101 Sn2+ relative to 50 Ti, the performance of individual
+[46] R. Ringle, G. Bollen, A. Prinke, J. Savory, P. Schury,               energy density functionals on various mass filters, as well
+     S. Schwarz, and T. Sun, The LEBIT 9.4T Penning trap                  as the comparison of these models with that of the BMC
+     mass spectrometer, Nucl. Instrum. Methods Phys. Res.                 supermodel. It includes Refs. [11, 12, 20, 38, 68, 69, 72,
+     A: Accel. Spectrom. Detect. Assoc. Equip. 604, 536                   73].
+     (2009).                                                         [60] J. A. Bearden and A. F. Burr, Reevaluation of x-ray
+[47] G. Gabrielse, Why is sideband mass spectrometry possi-               atomic energy levels, Rev. Mod. Phys. 39, 125 (1967).
+     ble with ions in a Penning trap?, Phys. Rev. Lett. 102,         [61] T. Nikšić, D. Vretenar, and P. Ring, Relativistic nu-
+     172501 (2009).                                                       clear energy density functionals: Adjusting parameters
+[48] S. Eliseev, K. Blaum, M. Block, C. Droese, M. Gon-                   to binding energies, Phys. Rev. C 78, 034318 (2008).
+     charov, E. M. Ramirez, D. Nesterenko, Y. N. Novikov,            [62] E. Yüksel, T. Marketin, and N. Paar, Optimizing the
+     and L. Schweikhard, Phase-imaging ion-cyclotron-                     relativistic energy density functional with nuclear ground
+     resonance measurements for short-lived nuclides, Phys.               state and collective excitation properties, Phys. Rev. C
+     Rev. Lett. 110, 082501 (2013).                                       99, 034318 (2019).
+[49] S. Eliseev, K. Blaum, M. Block, A. Dörr, C. Droese,            [63] G. A. Lalazissis, T. Nikšić, D. Vretenar, and P. Ring,
+     T. Eronen, M. Goncharov, M. Höcker, J. Ketter, E. M.                New relativistic mean-field interaction with density-
+     Ramirez, et al., A phase-imaging technique for cyclotron-            dependent meson-nucleon couplings, Phys. Rev. C 71,
+     frequency measurements, Appl. Phys. B 114, 107 (2014).               024312 (2005).
+[50] C. Izzo, G. Bollen, S. Bustabad, M. Eibach, K. Gu-              [64] M. Kortelainen, J. McDonnell, W. Nazarewicz, P.-G.
+     lyuz, D. Morrissey, M. Redshaw, R. Ringle, R. Sandler,               Reinhard, J. Sarich, N. Schunck, M. V. Stoitsov, and
+     S. Schwarz, et al., A laser ablation source for offline              S. M. Wild, Nuclear energy density optimization: Large
+     ion production at LEBIT, Nucl. Instrum. Methods Phys.                deformations, Phys. Rev. C 85, 024304 (2012).
+     Res. B: Beam Interact. Mater. At. 376, 60 (2016).               [65] M. Kortelainen, J. McDonnell, W. Nazarewicz, E. Olsen,
+                                                                                                                              11
+
+     P.-G. Reinhard, J. Sarich, N. Schunck, S. M. Wild,           [71] C. J. Appleton, P. J. Woods, A. Algora, J. A. Victoria,
+     D. Davesne, J. Erler, and A. Pastore, Nuclear energy              B. Rubio, D. S. Ahn, J. Agramunt, H. Baba, S. Bae, C. G.
+     density optimization: Shell structure, Phys. Rev. C 89,           Bruno, M. L. Cortes, T. Davinson, P. Doornenbal, Y. Fu-
+     054314 (2014).                                                    jita, N. Fukuda, E. Ganioglu, C. J. Griffin, V. Guadilla,
+[66] P.-G. Reinhard and W. Nazarewicz, Toward a global de-             J. Ha, O. Hall, T. Isobe, D. Kahl, M. Kanenko, G. Kiss,
+     scription of nuclear charge radii: Exploring the Fayans           S. Kubono, I. Kuti, M. Labiche, J. Lee, Y. Litvinov,
+     energy density functional, Phys. Rev. C 95, 064328                J. Liu, F. Molina, E. Nacher, D. Nishimura, S. Nishimura,
+     (2017).                                                           S. E. A. Orrigo, Z. Podolyak, K. P. Rykaczewski,
+[67] S. Perez-Martin and L. M. Robledo, Microscopic justifi-           H. Sakurai, H. Shimizu, Y. Shimizu, H. Suzuki, D. Sohler,
+     cation of the equal filling approximation, Phys. Rev. C           T. Sumikama, J. L. Tain, H. Takeda, A. Tolosa-Delagado,
+     78, 014304 (2008).                                                and M. Wolinska-Cichocka, Measurements of β-delayed
+[68] L. Buskirk, K. Godbey, W. Nazarewicz, and W. Satula,              proton emitters in the region of 100 Sn, Phys. Rev. C 112,
+     Nucleonic shells and nuclear masses, Phys. Rev. C 109,            034310 (2025).
+     044311 (2024).                                               [72] P.-G. Reinhard and K. Goeke, The generator coordinate
+[69] A. Hamaker, E. Leistenschneider, R. Jain, G. Bollen,              method and quantised collective motion in nuclear sys-
+     S. A. Giuliani, K. Lund, W. Nazarewicz, L. Neufcourt,             tems, Rep. Prog. Phys. 50, 1 (1987).
+     C. R. Nicoloff, D. Puentes, R. Ringle, C. S. Sum-            [73] P.-G. Reinhard, D. J. Dean, W. Nazarewicz,
+     ithrarachchi, and I. T. Yandow, Precision mass mea-               J. Dobaczewski, J. A. Maruhn, and M. R. Strayer,
+     surement of lightweight self-conjugate nucleus 80 Zr, Nat.        Shape coexistence and the effective nucleon-nucleon
+     Phys. 17, 1408 (2021).                                            interaction, Phys. Rev. C 60, 014316 (1999).
+[70] R. E. Kass and A. E. Raftery, Bayes factors, Journal of
+     the american statistical association 90, 773 (1995).
+

@@ -1,0 +1,429 @@
+                                                 First application of mass measurement with the Rare-RI Ring reveals the solar
+                                                                 r-process abundance trend at A = 122 and A = 123
+                                                  H. F. Li,1, 2, 3, 4 S. Naimi,3, ∗ T. M. Sprouse,5 M. R. Mumpower,5 Y. Abe,3 Y. Yamaguchi,3 D. Nagae,3, †
+                                                      F. Suzaki,3, ‡ M. Wakasugi,3 H. Arakawa,6 W.B. Dou,6 D. Hamakawa,6 S. Hosoi,6 Y. Inada,6 D.
+                                                     Kajiki,6 T. Kobayashi,6 M. Sakaue,6 Y. Yokoda,6 T. Yamaguchi,6 R. Kagesawa,7 D. Kamioka,7 T.
+                                                  Moriguchi,7 M. Mukai,7, § A. Ozawa,7 S. Ota,8, ¶ N. Kitamura,8 S. Masuoka,8 S. Michimasa,8 H. Baba,3
+                                                    N. Fukuda,3 Y. Shimizu,3 H. Suzuki,3 H. Takeda,3 D.S. Ahn,3, 9 M. Wang,1 C.Y. Fu,1 Q. Wang,1 S.
+                                                  Suzuki,1 Z. Ge,1, ∗∗ Yu. A. Litvinov,10 G. Lorusso,11, 12 P. M. Walker,12 Zs. Podolyak,12 and T. Uesaka3
+                                                      1
+                                                        Institute of Modern Physics, Chinese Academy of Sciences, Lanzhou 730000, People’s Republic of China
+                                                                               2
+                                                                                 Lanzhou University, Lanzhou 730000, People’s Republic of China
+                                                                                  3
+                                                                                    RIKEN Nishina Center, RIKEN, Saitama 351-0198, Japan
+                                                                4
+                                                                  University of Chinese Academy of Sciences, Beijing 100049, People’s Republic of China
+                                                            5
+
+
+
+
+arXiv:2112.05312v2 [nucl-ex] 16 Feb 2022
+                                                              Theoretical Division, Los Alamos National Laboratory, Los Alamos, New Mexico, 87545, USA
+                                                                           6
+                                                                             Department of Physics, Saitama University, Saitama 338-8570, Japan
+                                                                            7
+                                                                              Institute of Physics, University of Tsukuba, Ibaraki 305-8571, Japan
+                                                                     8
+                                                                       Center for Nuclear Study, University of Tokyo, Wako, Saitama 351-0198, Japan
+                                                       9
+                                                         Center for Exotic Nuclear Studies, Institute for Basic Science (IBS), Daejeon 34126, Republic of Korea
+                                                           10
+                                                              GSI Helmholtzzentrum für Schwerionenforschung, Planckstraße 1, 64291 Darmstadt, Germany
+                                                                         11
+                                                                            National Physical Laboratory, Teddington, TW11 0LW, United Kingdom
+                                                                  12
+                                                                     Department of Physics, University of Surrey, Guildford GU2 7XH, United Kingdom
+                                                                                                   (Dated: February 17, 2022)
+                                                              The Rare-RI Ring (R3) is a recently commissioned cyclotron-like storage ring mass spectrometer
+                                                           dedicated to mass measurements of exotic nuclei far from stability at Radioactive Isotope Beam
+                                                           Factory (RIBF) in RIKEN. The first application of mass measurement using the R3 mass spec-
+                                                           trometer at RIBF is reported. Rare isotopes produced at RIBF, 127 Sn, 126 In, 125 Cd, 124 Ag, 123 Pd,
+                                                           were injected in R3. Masses of 126 In, 125 Cd, and 123 Pd were measured whereby the mass uncer-
+                                                           tainty of 123 Pd was improved. This is the first reported measurement with a new storage ring mass
+                                                           spectrometery technique realized at a heavy-ion cyclotron and employing individual injection of the
+                                                           pre-identified rare nuclei. The latter is essential for the future mass measurements of the rarest
+                                                           isotopes produced at RIBF. The impact of the new 123 Pd result on the solar r-process abundances
+                                                           in a neutron star merger event is investigated by performing reaction network calculations of 20
+                                                           trajectories with varying electron fraction Ye . It is found that the neutron capture cross section on
+                                                           123
+                                                               Pd increases by a factor of 2.2 and β-delayed neutron emission probability, P1n , of 123 Rh increases
+                                                           by 14%. The neutron capture cross section on 122 Pd decreases by a factor of 2.6 leading to pileup
+                                                           of material at A = 122, thus reproducing the trend of the solar r-process abundances. The trend of
+                                                           the two-neutron separation energies (S2n ) was investigated for the Pd isotopic chain. The new mass
+                                                           measurement with improved uncertainty excludes large changes of the S2n value at N = 77. Such
+                                                           large increase of the S2n values before N = 82 was proposed as an alternative to the quenching of
+                                                           the N = 82 shell gap to reproduce r-process abundances in the mass region of A = 112 − 124.
+
+
+                                             The discovery of the historical GW170817 event of                   kilonova radiation gave a strong evidence of the produc-
+                                           binary neutron stars merger and the subsequent kilo-                  tion of r-process elements [4]. However, modeling of the
+                                           nova AT2017go [1] for the GW170817 [2] was a major                    accretion disk formed in supernova-triggered collapse of
+                                           milestone toward revealing the secret of the synthesis of             rapidly rotating massive stars or collapsars, showed that
+                                           heavy elements via the rapid neutron capture process (r-              r-process elements could be also produced in considerable
+                                           process)[3]. The recent identification of strontium in the            amounts [5]. The presence of r-process heavy elements
+                                                                                                                 was also observed in the dwarf galaxy Reticulum II [6],
+                                                                                                                 where the accretion disk of collapsars might be the main
+                                            ∗ Corresponding author: snaimi(at)ribf.riken.jp
+                                                                                                                 source of production. Heavy elements might be therefore
+                                            † Current affiliation: Research Center for SuperHeavy Elements,
+                                                                                                                 synthesized in various astrophysical sites such as neutron
+                                              Kyushu University, Fukuoka, Fukuoka 819-0395, Japan                star mergers and magneto-rotational supernovae [7, 8].
+                                            ‡ Current affiliation: Advanced Science Research Center, Japan       To model the formation of heavy chemical elements un-
+                                              Atomic Energy Agency, Ibaraki 319-1195, Japan                      der different astrophysical conditions, a large and diverse
+                                            § Current affiliation: RIKEN Nishina Center, RIKEN, Saitama
+                                                                                                                 amount of nuclear data is needed, especially for neutron-
+                                              351-0198, Japan
+                                            ¶ Current affiliation: Research Center for Nuclear Physics, Osaka    rich nuclei that live for a fraction of a second. Nuclear
+                                              University, Osaka, 567-0047, Japan                                 masses are important ingredients since they reflect the
+                                           ∗∗ Current affiliation: GSI Helmholtzzentrum für Schwerionen-        neutron separation energies, which are required for the
+                                              forschung, Planckstraße 1, 64291 Darmstadt, Germany                determination of neutron capture and photodissociation
+                                                                                                                                                                                           2
+
+
+                            (a)
+                                       F1                                        BigRIPS
+                                       Wedge degrader (27Al)
+
+
+
+
+       F0                                                                  F5
+        Production target (9Be)                                            Bρ (DL-PPAC × 2)
+                                                                                                                                                           ELC
+
+
+
+                                                                                                                         MCPC
+                                              F3                                                                                                           Timing (plastic scintillator)
+                                              Trigger and timing                                                                                           Energy loss (IC)
+
+
+
+
+                                                                                                        OEDO beam line
+                                              (plastic scintillator)                                                                                       TKE and beam dump
+                                              Beam Size (DL-PPAC × 2)                                                                                      (NaI scintillator)
+                                              Energy loss (IC)
+                                              Energy loss for particle selection
+                                              (2mm thick plastic scintillator)
+
+
+
+                                                                                                                         Average revolution time (E-MCP)
+                                                         124Ag
+                                                                                   S0
+                      102
+                            (b)       126In                                        Timing (E-MCP)
+                                                                   123Pd                                                                                   Rare RI Ring
+          Count /ps
+                                                125Cd
+                              127Sn
+
+
+                      10
+
+
+                       1
+                        390            395         400       405           410
+                                         Revolution Time [ns]
+
+FIG. 1. (a) Configuration of the detectors installed in the beam line and Rare RI Ring (R3). (b) The revolution time spectrum
+for the nuclei measured in this work. The background free spectrum reflects the efficiency of event-by-event tracking.
+
+
+rates [3, 9, 10]. A vast number of neutron-rich nuclei                                        impinged on the 6 mm thick beryllium target which was
+involved in the r-process can now be produced in the                                          placed upstream of the BigRIPS separator at F0 focal
+laboratory at rare isotope facilities and their properties                                    plane (see Fig. 1). The secondary fragments of interest
+measured with high precision. However, all nuclei needed                                      were separated by the first stage of the BigRIPS as de-
+for modelling the r-process will not be accessible even at                                    scribed in [14]. For this purpose, a 5 mm wedge-shaped
+the new-generation radioactive-ion beam facilities. A ro-                                     degrader was introduced at the F1 focal plane of the Bi-
+bust model based on accurate properties of neutron-rich                                       gRIPS. The magnetic rigidity Bρ and the transmission
+nuclei is thus essential to reveal the astrophysical condi-                                   efficiency were optimized for the reference particle 124 Ag.
+tions in which heavy elements could be produced. Such                                         The momentum selection was done by setting the slits at
+a model will help quantify the production rates in vari-                                      F1 to ±2 mm, corresponding to the R3 momentum ac-
+ous sites, which will result in more accurate nucleosyn-                                      ceptance of ±0.3%. The injection kicker magnets system
+thesis calculations capable of reproducing the r-process                                      placed inside the R3 is limited to a repetition rate of
+elements’ chemical abundances [11, 12].                                                       100 Hz. Therefore, to accept the quasi-continuous beam
+   This Letter reports precision mass measurements of                                         from the SRC, the individual self-injected trigger tech-
+neutron-rich nuclei produced at the Radioactive Isotope                                       nique was developed for injecting pre-identified particles
+Beam Factory (RIBF) and their implication in the pro-                                         of interest [15]. The particle identification (PID) was
+duction of r-process elements with atomic mass number                                         achieved by the ∆E-TOF method in the beam line, where
+A = 122 and A = 123. Mass measurements of nuclei                                              ∆E is the energy loss measured by the ionization chamber
+with neutron number N = 77 were performed for the                                             (IC) placed at F3 and TOF is the time-of-flight measured
+first time with a new type of mass spectrometer, namely                                       by the plastic scintillator at F3 and the E-MCP detector
+the Rare-RI Ring (R3), recently commissioned at the                                           [16] at S0 of the SHARAQ spectrometer. Also a 2-mm
+RIBF/RIKEN facility [13]. We examine the implication                                          thick plastic scintillator was placed after the IC at F3
+of the 123 Pd mass on the abundance calculation for con-                                      to get a rough ∆E information needed for removing con-
+ditions representing a neutron star merger event. These                                       taminants [17]. Two position monitors PPACs (Parallel
+first mass measurements at RIBF of neutron-rich isotopes                                      Plate Avalanche Counter) were installed at F3 to moni-
+in a remote region of the nuclear chart open a door to                                        tor the beam size and two double PPACs were installed
+reaching r-process nuclei at N = 82 and beyond.                                               at F5 which is a dispersive focal plane to measure Bρ of
+   In the experiment, the secondary beam was produced                                         every individual particle prior to its injection into the R3.
+by in-flight-fission of the 345 MeV/nucleon 238 U beam                                        The particle circulated in the R3 for about 1800 revolu-
+provided by the Superconducting Ring Cyclotron (SRC)                                          tions before it was ejected from the ring. The total TOF
+                                                                                                                                                                      3
+
+in the R3 was measured by the E-MCP detector at S0
+                                                                TABLE I. Mass excess values from literature and measured
+and a plastic scintillator detector placed at ELC after the
+                                                                in this work are shown in the second and third column, re-
+ejection from the R3. Another IC was installed at ELC,          spectively. Total uncertainties are shown as well as the con-
+where an additional PID was performed. Finally, parti-          tribution from the reference mass uncertainty σm0 and the
+cles were stopped in the NaI scintillator detector placed       statistical uncertainty σstat . The systematic uncertainty σsys
+behind the IC at ELC.                                           is estimated from the uncertainty of T0 and the fit parameters
+   The mass-to-charge ratio (m/q) of the particle of in-        Length3S0 and T OFof f set in Eq.(2).
+terest with a revolution time T is determined relative             Nucleus MEAM E20                                         MER3 σtotal σm0 σstat σsys
+to a reference particle with m0 /q0 and T0 by using the                     [keV]                                           [keV] [keV] [keV] [keV] [keV]
+following formula [13, 18]:                                        126
+                                                                       In                            -77809(4) -77707 269                  254        65         62
+                                                                   125
+                                                                       Cd                          -73348.1(29) -73237 320                 252       192         40
+                             v
+                m      m0 T uu 1 − β 2                           123
+                                                                       Pd                          -60430(790) -60282 265                  248        86         40
+                   =                        ,           (1)
+                q      q0 T0 1 − T β 2
+                             t
+                                     T0
+                                                                                            1000
+where β is the velocity of the particle of interest rela-                                                     AME20 uncertainty
+
+
+
+
+                                                                     ∆ ME(R3 - AME20) keV
+tive to the speed of light in vacuum. Revolution time                                                         R3
+                                                                                             500
+spectrum of all injected nuclei is shown in Fig. 1 (b) (de-
+tails of determination of the revolution time in R3 can be
+found in [19]). Since the isochronous condition of the ring                                    0
+is optimized for the reference particle, T0 is independent
+of the momentum. To determine the mass, the velocity
+                                                                                            −500
+β needs to be determined event-by-event from the time-
+of-flight along the beamline from F3 to S0 (T OF3S0 ) by
+using the following equation,                                                      −1000            127           126           125       124         123
+                                                                                                      Sn                In        Cd            Ag          Pd
+                       Length3S0
+              β=                           .             (2)
+                 (T OF3S0 + T OFof f set )                      FIG. 2. Mass excess values of nuclei measured at R3 com-
+                                                                pared to literature values from AME2020 [20]
+The average path length from F3 to S0 (Length3S0 )
+and the TOFof f set caused by the electronics and the                                                     1             2             3     4              5
+energy loss in the detectors on the beamline, are de-           shell quenching at N = 82 [23]. However, it has been re-
+termined via Eq.(2) by using known masses of 124 Ag             cently demonstrated through mass measurement of 132 Cd
+and 127 Sn. The parameters that could reproduce the             that this shell gap, although reduced, is not quenched
+known m/q values are Length3S0 = 84.859(2) m and                for Z < 50 [24]. Another suggested solution to this issue
+T OFof f set = 325.47(1) ns. The mass is then determined        was the increase of the two-neutron separation energies
+for each event via Eq.(1). Additional systematic uncer-         (S2n ) that might be associated with a sudden transition
+tainties, σsys , due to the determination of parameters         from deformed shape to spherical shape for nuclei with
+such as Length3S0 , T OFof f set and T0 were estimated          Z < 50 and N = 75 − 82 [21]. In Fig. 3, the S2n val-
+and reported in Table I. Details of data analysis method        ues for Cd and Pd isotopic chains are shown with the
+can be found in references [13, 19]. The full data analysis     updated value for the most neutron-rich Pd isotope at
+method as well as the details of estimating the system-         N = 77. Global mass models (FRDM [25], KTUY05
+atic uncertainties will be reported in a subsequent pub-        [26], EFTSI-Q [27] and WS4+RBF [28]) are also plot-
+lication. The determined mass excess values are listed          ted in addition to the microscopic mass model HFB24
+in Table I. Comparison with literature values from the          [29] and its more recent version HFB31 [30]. Changes in
+latest Atomic Mass Evaluation, AME2020 [20], are plot-          the S2n values of the most recent mass models are sig-
+ted in Fig. 2. As shown in Table I, the uncertainties are       nificantly less pronounced for Pd isotopes as compared
+dominated by the mass uncertainty of the reference par-         to earlier mass models such as ETFSI-Q, KTUY05 and
+ticle 124 Ag. The choice of this reference instead of 125 Cd,   HFB24. The new S2n value of 123 Pd shows a smooth
+which has lower uncertainty, is mainly due to the pres-         decrease following the trend of the mass surface. Fur-
+ence of a long-lived isomeric state at 186 keV in the latter    thermore, the improvement of the uncertainty excludes
+that is difficult to separate with R3. The mass precision       significant large change in the S2n value at N = 77 as
+was therefore scarified for higher accuracy. However, if        compared to the uncertainty of the 123 Pd mass reported
+the mass of 124 Ag is remeasured with higher precision,         in the AME2020.
+the uncertainties of all other masses will be reduced.             We simulate the impact of the mass measurement of
+                                                                123
+   Subtle nuclear structure effects of neutron-rich nuclei          Pd in the r-process by employing the Portable Rou-
+are believed to have strong impact on the r-process abun-       tines for Integrated nucleoSynthesis Modeling (PRISM)
+dances [21, 22]. Failure to produce enough material for         reaction network [31, 32]. The baseline nuclear physics
+masses at A= 112 − 124 was thought to be due to the             properties are simulated with FRDM2012 [25, 33–36].
+                                                                                                                                                                          4
+
+                                                                                           mass. The neutron capture cross section for 122 Pd de-
+  MeV
+                                    15
+                                          Cd                             AME2020           creases by a factor of 2.6 and for 123 Pd increases by a
+                                                                         this work
+                            2n
+                                    14
+                                                                         FRDM2012          factor of 2.2, while the P1n value, probability for the β-
+
+
+
+
+  Two-Neutron Separation Energy S
+                                                                                           delayed neutron emission, of 123 Rh increases by 14% with
+                                                                         WS4+RBF
+                                                                         HFB24
+                                                                         HFB31
+                                    13    Pd                             KTUY05            the updated mass. This results in an effective pileup of
+                                                                         ETFSI-Q
+                                                                                           material along the A = 122 isobar relative to the base-
+                                    12                                                     line. We note that sizeable statistical model uncertain-
+                                                                                           ties exist in the γ-strength function and level density of
+                                    11                                                     neutron-rich nuclei; here we consider the impact of the
+                                                                                           current measurement in isolation to other uncertainties.
+                                    10
+
+                                     9
+                                     68    70   72     74     76    78    80         82
+                                                     Neutron Number N                                             2.5
+                                                                                                                                Baseline        Solar         This work
+FIG. 3.    The two neutron separation energy values (S2n )                                                        2.0
+
+
+
+
+                                                                                          Y(A = 122)/Y(A = 123)
+for Cd and Pd isotopic chains. Experimental data are taken
+from AME2020 [20]. The S2n value derived from our new
+mass value of 123 Pd is shown in red, while the theoretical                                                       1.5
+predictions are shown by the colored dash lines [25–30]
+                                                                                                                  1.0
+
+The mass of 123 Pd in the baseline model is also taken                                                            0.5
+from the FRDM2012. Changes to the mass propagate to
+cross sections and branching ratios in neighboring nuclei                                                          0.15 0.17 0.19 0.21 0.23 0.25 0.27 0.29 0.31 0.33 0.35
+as in reference [10]. We find that the changes in the cap-                                                                            Electron fraction, Ye
+ture cross sections, and β-delayed neutron probabilities
+(discussed below) have a significant effect as compared                                    FIG. 4. Ratio of the A = 122 to A = 123 isotopic abun-
+with propagation to separation energies alone. Past stud-                                  dances as a function of electron fraction for the baseline model
+ies have indicated that the mass of 123 Pd is most influen-                                (gray line) and if our new mass measurement (red line) and
+tial for abundances of nearby isobars [37], in particular                                  its uncertainty (red band) are included. The horizontal black
+the abundances of A = 122 and A = 123, so we analyze                                       line indicates the value of the same ratio in the solar r-process
+the impact of the measured mass from this perspective.                                     residuals of Ref. [39].
+   Since there are uncertainties in the astrophysical con-
+ditions that could produce nuclei in the mass A ∼ 120
+range, we simulate nucleosynthesis for a set of 20 pa-
+rameterized r-process trajectories [38] with specific en-                                     In summary, the first implementation of mass mea-
+tropy 40 kB /baryon, timescale τ = 20 ms, and electron                                     surements performed by the Rare-RI Ring at the RIBF
+fraction running from Ye = 0.15 to Ye = 0.35 in inter-                                     facility is reported. The most neutron-rich nuclei below
+vals of 0.01. Figure 4 shows the change in the A = 122                                     the doubly magic nucleus 132 Sn were studied, opening a
+to A = 123 abundance ratio for each trajectory due to                                      new avenue to perform mass measurements of r-process
+the 123 Pd mass measurement when compared against the                                      nuclei near N = 82. To reproduce the r-process abun-
+baseline model. For all trajectories considered here, the                                  dances with masses A = 112−124, an increase of S2n val-
+overall effect is the increase of the ratio with respect to                                ues just before the N = 82 for neutron-rich nuclei with
+the baseline, with the largest effects noted for the low-                                  Z < 50 was proposed as an alternative to N = 82 shell
+est electron fractions considered, Ye < 0.22. In all of                                    gap quenching. The new mass measurement of 123 Pd and
+these trajectories, the baseline model fails to achieve the                                its uncertainty exclude large change of the S2n value at
+solar ratio, such that no combination of these trajecto-                                   N = 77 for the Pd isotopic chain. We performed calcu-
+ries would be able to reproduce this observed feature.                                     lations to estimate the impact of the 123 Pd mass mea-
+However, when we update the nuclear data to include                                        sured in the r-process. We found if our new mass value
+the measured 123 Pd mass, the ratio is sufficiently varied                                 is used instead of the FRDM value, that the r-process
+across the range of trajectories, such that suitable linear                                abundances at A = 122 and A = 123 are modified to-
+combinations of these make reproduction of this ratio a                                    wards being more consistent with solar values. This in-
+viable possibility. This can be achieved, for example, by                                  dicates that the r-process calculations are very sensitive
+mixing contributions from trajectories that overproduce                                    to masses in this region since a change of 123 Pd mass by
+or underproduce A = 122 nuclei relative to A = 123                                         just 478 keV causes a sizeable effect. This finding high-
+nuclei. The effect arises due to changes in calculated nu-                                 light the need for high precision mass measurements to
+clear properties introduced by the newly measured 123 Pd                                   address the r-process in this mass region.
+                                                                                                                              5
+
+               ACKNOWLEDGMENTS                                   rity, LLC, for the National Nuclear Security Admin-
+                                                                 istration of U.S. Department of Energy (Contract No.
+   We are grateful to the RIKEN RIBF accelerator crew            89233218CNA000001). T.M.S. was partly supported by
+and CNS, University of Tokyo for their efforts and sup-          the Fission In R-process Elements (FIRE) Topical Col-
+ports to operate the RI beam factory. H.F. L. expresses          laboration in Nuclear Theory, funded by the U.S. Depart-
+gratitude to the RIKEN International Program Asso-               ment of Energy. Yu.A. L. acknowledges support by the
+ciate. This work was supported by the RIKEN Pio-                 European Research Council (ERC) under the European
+neering Project Funding (“Extreme precisions to Explore          Union’s Horizon 2020 research and innovation program
+fundamental physics with Exotic particles”) and JSPS             (grant agreement No 682841 “ASTRUm”). This work
+KAKENHI Grant Nos. 19K03901, 26287036, 25105506,                 is supported by the UK Science and Technology Facili-
+15H00830, 17H01123, 18H03695, 17K14311. T.M.S.                   ties Council under grant no. ST/P005314/1 and the Na-
+and M.R.M. were supported by the US Department of                tional Natural Science Foundation of China (Grant No.
+Energy through the Los Alamos National Laboratory                11975280).
+(LANL). LANL is operated by Triad National Secu-
+
+
+
+
+ [1] B. Abbott, Multi-messenger observations of a binary neu-         P. Möller, T. Kawano, and A. Aprahamian, Impact of in-
+     tron star merger, Astrophys. J. 848, L12 (2017).                 dividual nuclear masses on r -process abundances, Phys.
+ [2] B. P. Abbott, R. Abbott, T. Abbott, F. Acernese,                 Rev. C 92, 035807 (2015), arXiv:1505.07789 [nucl-th].
+     K. Ackley, C. Adams, T. Adams, P. Addesso, R. Ad-           [11] B. Côté, K. Belczynski, C. L. Fryer, C. Ritter, A. Paul,
+     hikari, V. Adya, et al., Gw170817: observation of gravi-         B. Wehmeyer, and B. W. O’Shea, Advanced ligo con-
+     tational waves from a binary neutron star inspiral, Phys.        straints on neutron star mergers and r-process sites, As-
+     Rev. Lett. 119, 161101 (2017).                                   trophys. J. 836, 230 (2017).
+ [3] E. M. Burbidge, G. R. Burbidge, W. A. Fowler, and           [12] K. Hotokezaka, P. Beniamini, and T. Piran, Neutron
+     F. Hoyle, Synthesis of the elements in stars, Rev. Mod.          star mergers as sites of r-process nucleosynthesis and
+     Phys. 29, 547 (1957).                                            short gamma-ray bursts, International Journal of Mod-
+ [4] D. Watson, C. J. Hansen, J. Selsing, A. Koch, D. B.              ern Physics D 27, 1842005 (2018).
+     Malesani, A. C. Andersen, J. P. Fynbo, A. Arcones,          [13] D. Nagae, S. Omika, Y. Abe, Y. Yamaguchi, F. Suzaki,
+     A. Bauswein, S. Covino, et al., Identification of stron-         K. Wakayama, N. Tadano, R. Igosawa, K. Inomata,
+     tium in the merger of two neutron stars, Nature 574,             H. Arakawa, et al., First demonstration of mass measure-
+     497 (2019).                                                      ments for exotic nuclei using rare-ri ring, in Proceedings
+ [5] D. M. Siegel, J. Barnes, and B. D. Metzger, Collapsars           of 10th International Conference on Nuclear Physics at
+     as a major source of r-process elements, Nature 569, 241         Storage Rings (STORI’17) (2021) p. 011014.
+     (2019).                                                     [14] N. Fukuda, T. Kubo, T. Ohnishi, N. Inabe, H. Takeda,
+ [6] A. P. Ji, A. Frebel, A. Chiti, and J. D. Simon, R-               D. Kameda, and H. Suzuki, Identification and separation
+     process enrichment from a single event in an ancient             of radioactive isotope beams by the bigrips separator at
+     dwarf galaxy, Nature 531, 610 (2016).                            the riken ri beam factory, Nucl. Instrum. Methods Phys.
+ [7] J. J. Cowan, C. Sneden, J. E. Lawler, A. Aprahamian,             Res. Sect. B 317, 323 (2013), xVIth International Con-
+     M. Wiescher, K. Langanke, G. Martı́nez-Pinedo, and F.-           ference on ElectroMagnetic Isotope Separators and Tech-
+     K. Thielemann, Origin of the heaviest elements: The              niques Related to their Applications, December 2–7, 2012
+     rapid neutron-capture process, Rev. Mod. Phys. 93,               at Matsue, Japan.
+     015002 (2021).                                              [15] Y. Yamaguchi et al., Isochronous mass spectrometry with
+ [8] C. J. Horowitz, A. Arcones, B. Côté, I. Dillmann,              pre-identified single event (2021).
+     W. Nazarewicz, I. U. Roederer, H. Schatz, A. Apra-          [16] D. Nagae, Y. Abe, S. Okada, and et. al, Development
+     hamian, D. Atanasov, A. Bauswein, T. C. Beers, J. Bliss,         and operation of an electrostatic time-of-flight detector
+     M. Brodeur, J. A. Clark, A. Frebel, F. Foucart, C. J.            for the rare ri storage ring, Nucl. Instrum. Methods Phys.
+     Hansen, O. Just, A. Kankainen, G. C. McLaughlin, J. M.           Res., Sect. A 986, 164713 (2021).
+     Kelly, S. N. Liddick, D. M. Lee, J. Lippuner, D. Martin,    [17] A. Abe, Y. Yamaguchi, M. Wakasugi, D. Nagae,
+     J. Mendoza-Temis, B. D. Metzger, M. R. Mumpower,                 F. Suzuki, and for the Rare RI Ring collaboration, Up-
+     G. Perdikakis, J. Pereira, B. W. O’Shea, R. Reifarth,            date of the particle selection system for the rare ri ring
+     A. M. Rogers, D. M. Siegel, A. Spyrou, R. Surman,                experiments, RIKEN Accel. Prog. Rep. 52, 15 (2019).
+     X. Tang, T. Uesaka, and M. Wang, r-process nucle-           [18] A. Ozawa, T. Uesaka, M. Wakasugi, and the Rare-RI
+     osynthesis: connecting rare-isotope beam facilities with         Ring Collaboration, The rare-RI ring, Prog. Theor. Exp.
+     the cosmos, Journal of Physics G: Nuclear and Particle           Phys. 2012 (2012), 03C009.
+     Physics 46, 083001 (2019).                                  [19] S. Naimi, H. Li, Y. Abe, and et. al, Experimental chal-
+ [9] R. Surman, J. Beun, G. C. McLaughlin, and W. R. Hix,             lenges of the first mass measurement campaign at the
+     Neutron capture rates near a = 130 that effect a global          rare-ri ring, Journal of Physics: Conference Series 1643,
+     change to the r-process abundance distribution, Phys.            012058 (2020).
+     Rev. C 79, 045809 (2009).                                   [20] M. Wang, W. Huang, F. Kondev, G. Audi, and S. Naimi,
+[10] M. R. Mumpower, R. Surman, D. L. Fang, M. Beard,                 The ame 2020 atomic mass evaluation (ii). tables, graphs
+                                                                                                                                 6
+
+     and references, Chin. Phys. C 45, 030003 (2021).                  las. xvi. inclusion of self-energy effects in pairing, Phys.
+[21] H. Grawe, K. Langanke, and G. Martı́nez-Pinedo, Nu-               Rev. C 93, 034337 (2016).
+     clear structure and astrophysics, Reports on Progress in     [31] T. M. Sprouse, R. Navarro Perez, R. Surman, M. R.
+     Physics 70, 1525 (2007).                                          Mumpower, G. C. McLaughlin, and N. Schunck, Propa-
+[22] A. Arcones and G. Martı́nez-Pinedo, Dynamical r-                  gation of statistical uncertainties of Skyrme mass models
+     process studies within the neutrino-driven wind scenario          to simulations of r -process nucleosynthesis, Phys. Rev.
+     and its sensitivity to the nuclear physics input, Phys.           C 101, 055803 (2020), arXiv:1901.10337 [nucl-th].
+     Rev. C 83, 045809 (2011).                                    [32] T. M. Sprouse, M. R. Mumpower, and R. Surman,
+[23] J. Pearson, R. Nayak, and S. Goriely, Nuclear mass for-           Following nuclei through nucleosynthesis: A novel
+     mula with bogolyubov-enhanced shell-quenching: appli-             tracing technique, Phys. Rev. C 104, 015803 (2021),
+     cation to r-process, Phys. Lett. B 387, 455 (1996).               arXiv:2008.06075 [nucl-th].
+[24] V. Manea, J. Karthein, D. Atanasov, M. Bender,               [33] P. Möller, A. J. Sierk, T. Ichikawa, A. Iwamoto, and
+     K. Blaum, T. E. Cocolios, S. Eliseev, A. Herlert,                 M. Mumpower, Fission barriers at the end of the chart
+     J. D. Holt, W. J. Huang, Y. A. Litvinov, D. Lunney,               of the nuclides, Phys. Rev. C 91, 024310 (2015).
+     J. Menéndez, M. Mougeot, D. Neidherr, L. Schweikhard,       [34] M. R. Mumpower, T. Kawano, and P. Möller, Neutron-γ
+     A. Schwenk, J. Simonis, A. Welker, F. Wienholtz, and              competition for β -delayed neutron emission, Phys. Rev.
+     K. Zuber, First glimpse of the n = 82 shell closure below         C 94, 064317 (2016), arXiv:1608.01956 [nucl-th].
+     z = 50 from masses of neutron-rich cadmium isotopes          [35] M. R. Mumpower, T. Kawano, T. M. Sprouse, N. Vassh,
+     and isomers, Phys. Rev. Lett. 124, 092502 (2020).                 E. M. Holmbeck, R. Surman, and P. Möller, β-delayed
+[25] P. Möller, A. J. Sierk, T. Ichikawa, and H. Sagawa,              Fission in r-process Nucleosynthesis, Astrophys. J. 869,
+     Nuclear ground-state masses and deformations:                     14 (2018), arXiv:1802.04398 [nucl-th].
+     FRDM(2012), Atomic Data and Nuclear Data Ta-                 [36] P. Möller, M. R. Mumpower, T. Kawano, and W. D. My-
+     bles 109, 1 (2016), arXiv:1508.06294 [nucl-th].                   ers, Nuclear properties for astrophysical and radioactive-
+[26] H. Koura, T. Tachibana, M. Uno, and M. Yamada, Nu-                ion-beam applications (II), Atomic Data and Nuclear
+     clidic mass formula on a spherical basis with an improved         Data Tables 125, 1 (2019).
+     even-odd term, Progress of theoretical physics 113, 305      [37] M. R. Mumpower, R. Surman, G. C. McLaughlin, and
+     (2005).                                                           A. Aprahamian, The impact of individual nuclear proper-
+[27] J. Pearson, R. Nayak, and S. Goriely, Nuclear mass for-           ties on r-process nucleosynthesis, Prog. Part. Nucl. Phys.
+     mula with bogolyubov-enhanced shell-quenching: appli-             86, 86 (2016), arXiv:1508.07352 [nucl-th].
+     cation to r-process, Phys. Lett. B 387, 455 (1996).          [38] Y. Zhu, R. T. Wollaeger, N. Vassh, R. Surman, T. M.
+[28] N. Wang, M. Liu, X. Wu, and J. Meng, Surface diffuse-             Sprouse, M. R. Mumpower, P. Möller, G. C. McLaughlin,
+     ness correction in global mass formula, Phys. Lett. B 734,        O. Korobkin, T. Kawano, P. J. Jaffke, E. M. Holmbeck,
+     215 (2014).                                                       C. L. Fryer, W. P. Even, A. J. Couture, and J. Barnes,
+[29] S. Goriely, N. Chamel, and J. Pearson, Further explo-             Californium-254 and kilonova light curves, The Astro-
+     rations of skyrme-hartree-fock-bogoliubov mass formu-             physical Journal 863, L23 (2018).
+     las. xiii. the 2012 atomic mass evaluation and the sym-      [39] M. Arnould, S. Goriely, and K. Takahashi, The r-
+     metry coefficient, Phys. Rev. C 88, 024308 (2013).                process of stellar nucleosynthesis: Astrophysics and nu-
+[30] S. Goriely, N. Chamel, and J. M. Pearson, Further explo-          clear physics achievements and mysteries, Phys. Rep.
+     rations of skyrme-hartree-fock-bogoliubov mass formu-             450, 97 (2007), arXiv:0705.4512 [astro-ph].
+

@@ -1,0 +1,1653 @@
+                                              Precise Mass Measurement of the Longest Odd-Odd Chain of 1+ Ground States
+
+                                                              B. Liu,1, 2 M. Brodeur,1 J.A. Clark,2 I. Dedes,3 J. Dudek,4, 3, 5 F.G. Kondev,2
+                                                           D. Ray,6, 2 G. Savard,2, 7 A.A. Valverde,6, 2 A. Baran,8 D.P. Burdette,2 A.M. Houff,1
+                                                               R. Orford,9 W.S. Porter,1 F. Rivero,1 K.S. Sharma,6 and L. Varriano7, 2, ∗
+                                                       1
+                                                         Department of Physics and Astronomy, University of Notre Dame, Notre Dame, IN 46556, USA
+                                                                      2
+                                                                        Physics Division, Argonne National Laboratory, Lemont, IL 60439, USA
+                                                              3
+                                                                Institute of Nuclear Physics Polish Academy of Sciences, PL-31 342 Kraków, Poland
+                                                                  4
+                                                                    Université de Strasbourg, CNRS, IPHC UMR 7178, F-67 000 Strasbourg, France
+                                                               5
+                                                                 Institute of Physics, Marie Curie-Sklodowska University, PL-20 031 Lublin, Poland
+                                                       6
+                                                         Department of Physics and Astronomy, University of Manitoba, Winnipeg, MB R3T 2N2, Canada
+                                                                       7
+                                                                         Department of Physics, University of Chicago, Chicago, IL 60637, USA
+                                                                8
+                                                                  Institute of Physics, Marie Curie-Sklodowska University, PL-20 031 Lublin, Poland
+                                                      9
+                                                        Nuclear Science Division, Lawrence Berkeley National Laboratory, Berkeley, California 94720, USA
+                                                                                                (Dated: February 6, 2025)
+
+
+
+
+arXiv:2410.00389v4 [nucl-ex] 5 Feb 2025
+                                                          Precise mass measurements of the ground and isomeric states of the odd-odd 108,110,112,114,116 Rh
+                                                        were performed using the Canadian Penning Trap at Argonne National Laboratory, showing good
+                                                        agreement with recent JYFLTRAP measurements. A new possible isomeric state of 114 Rh was also
+                                                        observed. These isotopes are part of the longest odd-odd chain of identical ground-state spin-parity
+                                                        assignment of 1+ , spanning 104−118 Rh, despite being in a region of deformation. Realistic phe-
+                                                        nomenological mean-field calculations using “universal” Wood-Saxon Hamiltonian were performed,
+                                                        which explained this phenomenon for the first time. In addition, multi-quasiparticle blocking cal-
+                                                        culations were performed to study the configuration of low-lying states in the odd-odd Rh nuclei,
+                                                        elucidating anomalous isomeric yield ratio observed for 114 Rh.
+
+
+                                                               I.   INTRODUCTION                            in a region of deformation, but also for a few other unique
+                                                                                                            features. Firstly, the spin and parity assignment of the
+                                             The nuclear shape is a fundamental property that can
+                                                                                                                                                   π
+                                                                                                            ground state of all these isotopes is Igs = 1+ [4]. Assum-
+                                          provide information on the underlying structure of the            ing that all assignments are correct, this is the longest
+                                          nucleus. Although doubly magic nuclei are spherical, the          chain of odd-odd isotopes with the same spin and par-
+                                          shape of nuclei with partially filled shells varies widely        ity in the entirety of the chart of the nuclides. To make
+                                          across the nuclear chart. The nuclear shape can change            it even more unusual, it is in a region of rapid change
+                                          not only rapidly from one nucleus to its neighbor but also        in nuclear shape (from prolate to oblate), which affects
+                                          between the ground state and excited states of the same           single particle orbitals and deformed-shell gaps and usu-
+                                          nucleus where shape co-existence could also happen at             ally results in a change in the nuclear spin. Secondly, all
+                                          similar energies [1].                                             of these isotopes have low-lying excited states with very
+                                             Certain excited states, called spin trap isomers, often        similar excitation energies, where it is slightly lower for
+                                                                                                            110,112
+                                          have a large spin difference compared to their ground                     Rh.
+                                          state, resulting in suppressed γ transitions to the ground
+                                          state [2]. These isomers, usually strengthened by the
+                                          complexity of the particle-hole excited structures, are
+                                          useful in understanding single-particle excitation ener-
+                                          gies and spin-dependent residual interactions between
+                                          unpaired nucleons, which are essential inputs to study the           In this article, these peculiar aspects of neutron-rich
+                                          structure of odd-odd nuclei with deformation. However,            odd-odd Rh isotopes are investigated using a multi-prong
+                                          the long lifetime of these isomers makes their γ spec-            approach. Firstly, precision mass measurements of the
+                                          troscopic study challenging. On the other hand, such              108,110,112,114,116
+                                                                                                                                Rh ground states and first isomeric states
+                                          long lifetimes are ideal for performing an identification         were performed, confirming recent Penning trap measure-
+                                          and mass measurement of these states using the phase-             ments [5] while discovering one more isomeric state. Sec-
+                                          imaging ion-cyclotron-resonance (PI-ICR) Penning trap             ondly, detailed deformed Woods-Saxon Hamiltonian cal-
+                                          mass spectrometry technique [2, 3].                               culations [6] in its universal parametrization (similar to
+                                             The odd-odd Rh isotopes from 104 Rh to 118 Rh are par-         [7]) of the single particle energy levels of these isotopes
+                                          ticularly interesting not only because they are mid-shell,        were performed resulting in an explanation of the pecu-
+                                                                                                            liar spin and parity assignment of their ground states.
+                                                                                                            Finally, multi-quasiparticle blocking calculations (simi-
+                                                                                                            lar to [2]) were performed to predict the configuration of
+                                          ∗ Present address: Center for Experimental Nuclear Physics and    low-lying states in the odd-odd Rh nuclei and investigate
+                                            Astrophysics, University of Washington, Seattle, WA 98195       the anomalous yield of 114 Rh.
+                                                                                                                       2
+
+                   II.    EXPERIMENT                          the frequencies of these motions equals the cyclotron fre-
+                                                              quency and can be measured directly using the scheme
+  The precise mass measurement of neutron-rich Rh iso-        presented in [14]. The ions are first excited by a dipole
+topes was conducted using the Canadian Penning Trap           excitation to a certain radius and rotate with the re-
+mass spectrometer (CPT) at the Californium Rare Iso-          duced cyclotron frequency for a given amount of time,
+tope Breeder Upgrade (CARIBU) facility [8] at Argonne         called accumulation time tacc . Ions with different mass-
+National Laboratory (ANL). The CPT has performed              to-charge ratios have different reduced cyclotron frequen-
+several high-precision mass measurements over the past        cies and thus acquire different phases during this time pe-
+including ones where new isomers were discovered [9].         riod. Then the ions are converted into magnetron motion
+                                                              by the quadrupole excitation before the ions are ejected.
+                                                              For a measurement, a reference spot is first recorded with
+                A.       Experiment Setup                     zero accumulation time and a final spot is measured at
+                                                              a given non-zero tacc . The total phase difference ϕtot is
+   The CARIBU facility uses a 252 Cf fission source lo-       determined by the phase difference ϕdiff between the two
+cated at one end of a gas catcher to provides a wide range    spots and the additional number of turns N which the
+of fission products. The helium filled gas catcher collects   final spot acquired. Finally, the cyclotron frequency νc
+these fission products and guides them out with the DC        can be calculated from the total phase accumulated ϕtot
+and RF fields applied. After the gas catcher, an isobar       during tacc using
+separator with a resolving power of R = m/∆m ∼10,000
+selects the beam based on A/q to remove non-isobaric                                 ϕtot    ϕdiff + 2πN
+contaminants [10]. This continuous beam is then cooled                       νc =          =             .           (2)
+                                                                                    2πtacc      2πtacc
+and bunched by a radio-frequency quadrupole (RFQ)
+cooler-buncher. After that, the bunched beam is sent            With longer tacc , better precision can be achieved. By
+to a multi-reflection time-of-flight mass spectrometer        measuring the cyclotron frequency of two isotopes, the
+(MR-TOF) to gain further time-of-flight separation be-        mass ratio of the two isotopes is obtained. Thus the
+tween the ion of interest and other isobaric isotope and      mass of interest can be determined by this ratio together
+molecules, with a resolving power of R ∼ 100, 000 [11].       with the mass of the calibrant.
+By controlling the gate time of a Bradbury-Nielsen gate
+(BNG), the ions of interest are selected and sent to the
+CPT tower. The CPT tower has a linear trap serving                           C.     Experimental details
+as the preparation trap to cool the ions to minimize en-
+ergy dispersion before the CPT. A position-sensitive mi-         To guarantee the accuracy of the measurement and
+crochannel plate detector (PS-MCP) is located after the       avoid systematic effects from having overlapping spots of
+CPT to record the ions ejected from the CPT and mea-          different species, prior to any measurement, great care
+sure their phase.                                             was taken to identify the isotope of interest from all the
+                                                              neighboring isotopes or molecular contaminants. To ac-
+                                                              complish this, the gate time of the BNG was scanned to
+              B.     Measurement method                       inject the various neighboring isotopes in the trap. Then
+                                                              the cyclotron frequencies were determined over a range
+   In Penning trap mass spectrometry, the mass of an          of accumulation times ranging from a few ms to hun-
+ion is determined from a measurement of its cyclotron         dreds of ms. These isotopes were identified by their mea-
+frequency                                                     sured cyclotron frequencies and comparing them to the
+                                                              expected values based on the AME2020 [15] mass excess.
+                                  qB                          The abundance of each isotope was also checked against
+                          νc =                         (1)    the predicted 252 Cf fission yield. Observed contaminants
+                                 2πm
+                                                              not only included fission products but also molecular ions
+where B is the magnetic field and q and m are the charge      produced in the gas catcher.
+and mass of the ion. This frequency can be measured              To measure isomeric states, the tacc was increased
+using various techniques including the time-of-flight ion-    slowly to unambiguously observe the separation of these
+cyclotron-resonance (TOF-ICR) method [12, 13] and the         different states for positive identification. Most of the
+PI-ICR [3] techniques. The latter technique yields higher     measurements were conducted with a tacc ∼ 430-450 ms,
+resolving power and better precision on short-lived iso-      except for 114 Rh, which was measured up to 700 ms to
+topes produced at low rate by measuring the phase of the      separate all three states present. Figure 1 is a typical
+ion spots to determine the cyclotron frequency. The PI-       measurement histogram plot with all the isotopes and
+ICR technique was used for the presented measurements.        isomeric states for A = 110 identified.
+  The ion motion perpendicular to the axis of a Pen-             The software SCM [16] developed by the LEBIT group
+ning trap is a composition of a reduced cyclotron and a       was used to search for the potential candidate molecules
+magnetron motion of different frequencies. The sum of         responsible for the observed contaminants. The software
+                                                                                                                                            3
+
+                                                                                 quencies in this work are corrected using the empirical
+                                                                    25
+                                                                                 equation ν0 = ν/(1 + b · cos(θ + ϕ)). The changes in the
+         10                                                                      frequency of rhodiums due to this angle correction are
+                                                                                 less than 0.02 Hz.
+         8                          110
+                                          Rh-m                      20              As seen in Table I, for all measurements except 114 Rh,
+                 110
+                       Rh-g                                                      we used calibrant species with the same atomic mass
+         6
+                                                 82
+                                                       Se12 C O
+                                                               16                numbers, which effectively quench most systematic un-
+         4                                                                       certainties including the ones due to trap misalignment,
+                                                                    15           non-homogeneity of the magnetic field and electric po-
+Y [mm]   2                                                              counts   tential imperfections. For 114 Rh, the calibrant 112 Sn dif-
+                                                                                 fers by only two atomic mass units, thereby minimizing
+         0                                                                       mass-dependent systematic effects.
+                                                                    10
+          2          110
+                         Pd
+                                                       110
+                                                             Ru
+          4
+                                                                                         III.   MEASUREMENT RESULTS AND
+                                                                    5                                DISCUSSION
+          6
+              10.0     7.5    5.0    2.5 0.0     2.5         5.0
+                                    X [mm]
+                                                                                    The masses of the ground state and isomeric state(s)
+                                                                                 of 108,110,112,114,116 Rh were measured in the 1+ charge
+FIG. 1. A typical count histogram of the PS-MCP detector                         state using beams from CARIBU with the CPT during
+plane during the measurement of 110 Rh with 450.614 ms ac-                       two separate campaigns in 2022. The results of these
+cumulation time.                                                                 measurements are presented in Table I and shown by the
+                                                                                 black markers in Fig. 2.
+                                                                                    The experimental mass values for 108,110,112,114,116 Rh
+explores all possible combinations of elements, aiming                           adopted by the AME2020 mainly originates from two
+to match the observed contaminant frequencies within a                           JYFLTRAP measurements [17, 18] and two β decay end-
+defined uncertainty range. The number of total element                           point measurements of Ru β decay to Rh [19] or Rh
+species and the number of atoms included in the search                           β decay to Pd [20] together with a storage-ring mea-
+can be specified. Then the list of potential candidate                           surement [21]. All experimental values adopted by the
+molecules are examined manually to check the chemi-                              AME2020 are listed in Table II and represented by color-
+cal feasibility of formation to identify the most likely                         coded markers in Fig. 2.
+molecule responsible for the observed contaminants.                                 AME2020 includes only the ground state and one
+   Following the discussion in [14], additional care was                         isomeric state for 108,110,112,114,116 Rh and there are
+taken during measurements to minimize potential sys-                             no experimental mass values of the isomeric states of
+                                                                                 110,112,114,116
+tematic effects such as ion-ion interaction, and imper-                                          Rh. In this experiment, two states were
+fections in the electric potential. One systematic effect                        found in 108 Rh, 110 Rh and 116 Rh as the AME2020 pre-
+associated with the PI-ICR technique is the non-circular                         dicted. However, only one state of 112 Rh was observed,
+beam spot path as seen on the PS-MCP. This effect is                             while three states of 114 Rh were present.
+either due to a misalignment of the extraction drift tube                           JYFLTRAP also conducted mass measurements of
+following CPT with the magnetic field or due to the                              110,112,114,116
+                                                                                                 Rh recently [5] and those results are plotted
+asymmetry of the magnetic field itself. Hence, for all the                       for comparison in Fig. 2 by the coral-colored markers.
+measurements, the reference spot and the final spot were
+within 10 degrees to minimize the effect of this imperfec-
+tion and to minimize our dependence on the accuracy of a
+                                                                                                               108
+precise trap center measurement. Furthermore, cyclotron                                                  A.          Rh
+frequency measurements were repeated with varying but
+closely spaced accumulation times to account for depen-                            108
+                                                                                      Rh is the only rhodium isotope we measured that
+dence on accumulation time.                                                      has experimental values for both the ground state and
+   In addition, the cyclotron frequency has been observed                        the isomeric state in AME2020. Both states are based
+to vary with the angular position of the spots. The mea-                         on a 2007 JYFLTRAP measurement [17] shown in blue
+sured cyclotron frequency ν of 133 Cs+ and 85 Rb+ from                           in Fig. 2. Our ground state mass is 58(14) keV higher
+the stable ion source both present a dependency with the                         than the AME value while our isomeric state, with an
+angle θ of the spot and can both be expressed using the                          excitation of 65.7(23) keV, agrees with the AME2020 iso-
+empirical equation of the angle θ: ν = ν0 +ν0 ·b·cos(θ+ϕ)                        meric state mass excess. Our measurement improves the
+with the constants b = 3.89(32) × 10−8 , ϕ = −45.7(36)◦ ,                        precision by an order of magnitude. The discrepancy in
+where ν0 is the true cyclotron frequency. To account                             the ground state mass may warrant another independent
+for this angular dependence, the measured cyclotron fre-                         measurement.
+                                                                                                                                                                      4
+
+
+TABLE I. Cyclotron frequency ratio and mass excess (ME) of the 108,110,112,114,116 Rh states measured by the CPT and the
+excitation energy (Ex) calculated based on the measured mass value. The mass excess (MEAME ) and excitation energy (ExAME )
+from the AME2020 [15] are also listed. All the isotopes of interest and the calibrants were in the 1+ charge state.
+
+Nuclide                                   Calibration                   νccal /νc         ME(keV)           MEAME (keV)          Ex(keV)           ExAME (keV)
+108
+    Rhg                                     108
+                                                Pd               1.000045281(11)       -84972.9(16)           -85031(14)
+108
+    Rhm                                     108
+                                                Pd               1.000045935(13)       -84907.2(17)           -84917(12)         65.7(23)             115(18)
+110
+    Rhg                                     110
+                                                Pd              1.0000549494(49)      -82705.43(79)           -82829(18)
+110
+    Rhm                                     110
+                                                Pd              1.0000553395(39)      -82665.49(73)         -82610(150)#         39.9(11)           220(150)#
+112
+    Rhm                                     112
+                                                Sn              1.0000872272(64)      -79562.64(73)           -79390(60)                             340(70)
+114
+    Rhg                                     112
+                                                Sn              1.0179970780(66)      -75660.72(74)           -75710(70)
+114
+    Rhm                                     112
+                                                Sn              1.0179979702(71)      -75567.72(80)          -75510(70)#         93.0(11)           200(150)#
+114
+    Rhn                                     112
+                                                Sn              1.0179981737(71)      -75546.51(80)                              114.2(11)
+116
+    Rhg                                     116
+                                                Cd               1.000166532(47)       -70733.0(51)           -70740(70)
+116
+    Rhm                                     116
+                                                Cd               1.000167655(38)       -70611.8(41)         -70540(170)#         121.2(65)          200(150)#
+
+
+
+
+                                   400
+
+
+
+
+ ME-AME ground ME (keV)
+                                   300                                                                                                           CPT2022
+                                                                                                                                                 JYFLTRAP2023
+                                   200
+                                                                                                                                             g   JYFLTRAP2007
+
+                                   100                                                                                                       m   JYFLTRAP2003
+                                                                                                                                             n   β-endpoint(Pd)2000
+                                     0                                                                                                           β-endpoint(Ru)1991
+                                                                                                                                                 GSI2008
+                          - 100
+                                          108                     110               112               114                  116
+
+
+                                    10
+
+
+
+
+              CPT-JYFLTRAP (keV)
+                                     5
+
+
+                                                                                                                                             g
+                                     0
+                                                                                                                                             m
+                                                                                                                                             n
+                                    -5
+
+
+
+                                   - 10
+                                          108                     110               112               114                  116
+
+
+
+
+FIG. 2. Top panel: Mass excess difference between this work and the AME ground state. The red solid line and red shaded
+region show the AME value and uncertainty range for the ground state. The orange solid line and orange shaded region show
+the AME value and uncertainty range for the isomeric state. All the experiment values adopted by the AME2020 [15] listed in
+Table II are shown by different colors: JYFLTRAP2007 [17], JYFLTRAP2003 [18], β-endpoint(Pd) [20], β-endpoint(Ru) [19],
+GSI2008 [21]. In addition, two JYFLTRAP measurements [17, 18] of 110 Rh are also plotted for comparison. Different states
+are represented by different symbols. The recent publication from JYFLTRAP [5] is plotted in pink. Bottom panel: The mass
+difference between this work and values from the recent JYFLTRAP measurement [5] when a comparable state is present in
+both measurements.
+
+
+                                                          110
+                                                     B.         Rh                            The experimental values adopted for the AME2020
+                                                                                              ground state are from two beta decay endpoint measure-
+                                                                                              ments: one from [19] shown in red and a private commu-
+  Two states of 110 Rh were observed and measured                                             nication [20] shown in green in Fig. 2. Besides the beta-
+in this experiment. The measured ground state is                                              endpoint measurements, there are two Penning trap mea-
+124(18) keV higher than the current AME2020 value.                                            surements by JYFLTRAP [17, 18] which are not adopted
+                                                                                                                           5
+
+                                                                                              114
+by the AME2020 and both could be a result of a mixture                                   D.         Rh
+of the ground state and isomeric state(s) as indicated in
+the publication. These are also plotted in Fig. 2 for com-
+parison. The JYFLTRAP2007 measurement [17] shown                    The measured ground state agrees with the current
+in blue lands between our ground state and isomeric state        AME2020 value and the two isomeric states are also
+and leans closer to the latter. The JYFLTRAP2007 value           within the range of the theoretical value as reported in
+would be more influenced by the isomeric state if the iso-       NUBASE2020. The literature value of the 114 Rh ground
+meric state was produced in greater abundance than the           state in AME2020 come from the two prior JYFLTRAP
+ground state, as was observed in this experiment. The            measurements [17, 18]. Our ground state mass departs
+large uncertainty in the JYFLTRAP2003 measurement                from JYFLTRAP2003 but is only 11(8) keV higher than
+[18], shown in yellow, encompasses both our ground state         the JYFLTRAP2007. Both our ground state and the iso-
+and isomeric state. Our ground and isomeric values agree         meric state with an excitation energy of 114.2(11) keV
+well with the most recent JYFLTRAP measurements [5].             are consistent with the most recent JYFLTRAP mea-
+   During the measurement, we also observed another              surement [5]. We also observed a possible additional
+candidate isomeric state with an excitation energy of            isomeric state with a slightly lower excitation energy of
+377.4(13) keV, which is not reported in the AME2020              93.0(11) keV, which was not predicted in the AME2020
+nor in [5]. However, after a complete molecule search, a         or reported in [5]. Note that this new state has also been
+stable molecule 82 Se12 C16 O+ , which is only 0.02Hz away       observed recently by JYFLTRAP [22].
+from this candidate new state in frequency was found.               It is worth noting that unlike all the other Rh isotopes
+Although this difference is greater than the measured un-        in this measurement, where the production yield is pre-
+certainty of the candidate new state (0.007Hz), it corre-        dominantly from the isomeric state or the two states ex-
+sponds to just 3 degrees on the PS-MCP detector, much            hibit similar abundances, the production yield of 114 Rh
+smaller than the typical spot spread and below our reso-         was observed to be clearly dominated by the 1+ ground
+lution limit. Furthermore, 80 Se12 C16 O+ was also present       state instead of the (7− ) isomeric state. This contra-
+in the measurement of 108 Rh, validating the formation of        dicts the expectation that the isomeric state, with its
+this type molecule in the system. Therefore, this “new           higher spin state, should be more favorably produced
+candidate state” is highly likely the stable 82 Se12 C16 O+      by fission. This inversion in production yield ratio is
+molecule instead.                                                also reported in [5]. The inversion in fission yield could
+                                                                 be explained by decay loss if the half-life of the ground
+                                                                 state is greater than the isomeric state. However only
+                              112
+                         C.         Rh                           one half-life of 1.85(5) s has been observed [23]. In [24],
+                                                                 the half-life of the high spin state has been measured
+   Only one state of 112 Rh was observed in this mea-            to be 1.86(6) s, matching the previous value [23]. Fur-
+surement. This observed state is 167(40) keV higher              thermore [24] pointed out that the half-life of lower spin
+than the current AME2020 ground state value but                  state 1+ could be shorter than 1.86 s. Thus the current
+173(60) keV lower than the theoretical isomeric state            information of the half-life is not enough to explain the
+value in AME2020. The current AME value for the 112 Rh           anomalous inversion of the yield. The other possibility is
+ground state is dominated at 66% by the beta endpoint            the inversion of the spin assignment of the ground state
+measurements from a private communication [20] and the           and isomeric state. This is discussed in more detail in
+remaining contribution comes from the two JYFLTRAP               Section V.
+measurements [17, 18] shown by blue and yellow in Fig. 2.
+The most recent JYFLTRAP measurement [5] reported
+both the ground state and the isomeric state. Both states
+were observed in their fission data. However the ground
+state production rate was too small to perform a precise                                 E.   116
+                                                                                                    Rh
+measurement. As such, the ground state has also been
+produced by the in-trap decay of the even-even 112 Ru
+for the mass measurement of that state [5]. The single             Both our ground state and isomeric state agree with
+state observed in this work has a consistent mass excess         the AME2020 and NUBASE2020. The 116 Rh ground
+value with the isomeric state observed by JYFLTRAP.              state AME2020 value is derived by the two JYFLTRAP
+Following a further examination, the clustering algorithm        measurements [17, 18] and a GSI storage-ring experiment
+identifies a hint of a possible spot in the “tail” of the pre-   [21]. All three measurements fall between our ground
+vailing isomeric state at a similar ground state mass to         state and isomeric state, which suggests that they may
+[5]. Because the existence of that spot was found in the         be the result of a mixture of two states as the publications
+analysis, the standard cyclotron frequency measurement           suggested. Both our ground state and isomeric state
+procedure was not followed for it and as such no accu-           are in close agreement with the most recent JYFLTRAP
+rate frequency ratio corresponding to that state can be          measurement in [5] as the bottom panel in Fig. 2 indi-
+reported.                                                        cates.
+                                                                                                                                     6
+
+                                                                 Woods-Saxon potential1 . The corresponding calculations
+TABLE II. References of the experimental values adopted by
+                                                                 usually involve a few typical steps, which will be shortly
+the AME2020.
+                                                                 discussed and illustrated with the help of specifically
+Nuclide                    Method                  Reference     adapted diagrams usually employed in this context.
+108
+                                                                 • First, we construct single-nucleon diagrams as functions
+    Rhg          Penning Trap, TOF-ICR                [17]       of quadrupole deformation to find the leading shell-gap
+108
+   Rhm           Penning Trap, TOF-ICR                [17]
+110                                                              sizes and their impacts especially on the prolate/oblate
+    Rhg             β-endpoint (Pd)                   [20]
+                                                                 shape coexistence in axially symmetric nuclei which are
+                    β-endpoint (Ru)                   [19]
+110
+      Rhm                   -                           -
+                                                                 abundant in the discussed zone (see Sec. IV A);
+112
+      Rhg           β-endpoint (Pd)                   [20]       • Second, we present the typical potential energy sur-
+                 Penning Trap, TOF-ICR                [17]       faces as functions of quadrupole deformations (α20 , α22 ),
+                 Penning Trap, TOF-ICR                [18]       which allows to address the expected shape coexistence
+114
+      Rhg        Penning Trap, TOF-ICR                [17]       and evolution with varying nucleon numbers and angular
+                 Penning Trap, TOF-ICR                [18]       momentum. Here we pay particular attention for possi-
+114
+   Rhm                      -                           -        ble domination of the axially symmetric configurations
+114
+    Rhn                     -                           -        (see Sec. IV B);
+116
+    Rhg          Penning Trap, TOF-ICR                [17]       • Third, we proceed to a detailed particle-hole analy-
+                 Penning Trap, TOF-ICR                [18]       sis employing the Lagrange multiplier method, usually
+                      Storage Ring                    [21]       called “tilted Fermi Surface algorithm” (see Sec. IV C
+116
+      Rhm                   -                           -        and Appendices).
+                                                                 • Since, as it will be shown, the universal Woods-
+                                                                 Saxon mean field approach reproduces majority of exper-
+                                                                 imental observations at hand, we formulate some rather
+                      F.    Summary                              general comments about possible Hamiltonian and/or
+                                                                 parametrization selections, (see Sec. IV D).
+   This section reported new Penning trap mass mea-
+surements of the ground and isomeric states of
+108,110,112,114,116                                              A.   Single-Nucleon Spectra Underlying Microscopic
+                    Rh that yielded consistent values with re-
+cent JYFLTRAP [5] measurements, improving the con-                        Structure of the Nuclei of Interest
+fidence on the accuracy of the mass excess of different
+states in these isotopes. Both groups had the same dif-            As a starting point, we look at the deformation depen-
+ficulty observing two states of 112 Rh directly from the         dence of the orbitals in the region of 104−118 Rh, between
+fission beam. Additionally, both groups observed the in-         spherical magic numbers N = 50 and 82, i.e., essentially
+version in yield of the ground state and isomeric state          the main-shell Nmain = 4 and the intruder orbital 1h11/2 .
+of 114 Rh, in addition to the successful measurement of          Concerning the mean field Hamiltonian parameters, they
+the ground state and one isomeric state as the AME2020           were optimized by applying a state-of-the-art variant of
+predicts. Similarly as in [22], we also report a possible        the Inverse Problem Theory paying particular attention
+additional isomeric state for 114 Rh.                            to the removal of the parametric correlations, known to
+                                                                 destroy the parametrization stability and what is referred
+                                                                 to as predictive power (for details see [27, 28]). The pa-
+        IV. NUCLEAR MEAN-FIELD                                   rameter optimization method was used in conjunction
+    INTERPRETATION OF THE LONGEST                                with Monte Carlo simulations which allows to obtain
+   ODD-ODD CHAIN OF 1+ GROUND STATES                             probabilities of uncertainties of parameters and conse-
+                                                                 quently to estimate uncertainties of the final predictions
+   Odd-odd nuclei 104−118 Rh happen to form the longest          (this will be the subject of a forthcoming publication).
+consecutive chain of odd-odd isotopes with identical spin-         The same optimized Hamiltonian has been used for
+                                                  π
+parity assignments for all the ground states: Igs    = 1+        the total energy calculations and potential energy maps
+for N ∈ [63, 71] [4]. From the nuclear mean-field de-            presented below. Because the 9 independent parameters
+scription view point, this implies that the single particle      on which the Hamiltonian depends were optimized to the
+orbitals occupation of 6 consecutive odd neutrons leads          newest experimental data, we consider the presented ap-
+to the same spin-parity values for the ground states. To         proach “state of the art”, and since they are used with-
+discover the possible underling factors for this striking        out further modifications for all ∼3 000 nuclei of the
+feature, we employed standard mean field techniques of
+analyzing multi-particle and particle-hole configurations
+for axially-symmetric nuclei known in the literature un-
+der the nickname ‘tilted Fermi surface algorithm”.               1 The universal Woods-Saxon Hamiltonian and associated univer-
+
+   The mean-field modeling used is based on a phe-                 sal parametrization have been developed in a series of articles [25]
+nomenological approach with deformed “universal”                   and continue to be used widely [26].
+                                                                                                                                                                                                                    7
+
+Atomic Mass Evaluation, we consider the parametriza-                                                                            -10                                                                     p1/2; 1/2
+tion in question to be “universal” [27–29]. Specific com-                                                                                                  48                          48               g9/2; 7/2
+ments about experimental verifications of predictions ob-                                                                                g9/2; 1/2                                                      g7/2; 1/2
+tained with this approach can be found in Sect. IV D.                                                                           -11      g9/2; 3/2
+
+
+
+
+                                                                                                              Proton Levels [MeV]
+                                                                                                                                                                                                        p3/2; 3/2
+                                                                                                                                                     44                                     44          f5/2; 5/2
+                                                                                                                                -12      g9/2; 5/2
+                                                                                                                                         f5/2; 1/2         42                                      40
+                        -3                                                                                                               f5/2; 3/2
+                                                                                                                                                                           40
+                                           76               80                                 p3/2; 1/2                                                                                                g9/2; 5/2
+                                                                                                                                -13                               40
+                              h11/2; 1/2                                                                                                 g9/2; 7/2
+                        -4                                                                     d5/2; 5/2
+                                                                                                                                                                                              38
+                              h11/2; 3/2
+                                                                                    72                                                                                    38
+
+
+
+
+ Neutron Levels [MeV]
+                              h11/2; 5/2                                                   70 h                                 -14                   36
+                        -5     d3/2; 1/2        70                                                11/2; 7/2
+                                                                                                                                                                                   34
+                                                                                               g7/2; 1/2
+                               g7/2; 5/2                                                                                                                        34                                      g9/2; 3/2
+                                                            68                                 g7/2; 5/2
+                              h11/2; 7/2
+                        -6     d5/2; 3/2                                                  64                                    -15
+
+                                                                                               g7/2; 3/2                                        -0.3       -0.2      -0.1  0.0   0.1    0.2        0.3
+                              h11/2; 9/2                          56                           h11/2; 5/2                                                            Deformation α20
+                        -7                       60
+                                                                           56             60
+                               d3/2; 3/2
+                               s1/2; 1/2                                                       h11/2; 3/2
+                        -8                             52                                                     FIG. 4. Illustration similar to Fig. 3, but for the protons.
+                                                                                               g7/2; 3/2
+                               g7/2; 7/2                                       52              g7/2; 1/2      Please note that the last proton in discussed isotopes occupies
+                             h11/2; 11/2                                                       h11/2; 1/2
+                        -9                                                                                    the level (Z = 45) which passes through the low level-density
+                                                                                                              zones on both prolate and oblate sides, expected to stimulate
+                                      -0.3           -0.2    -0.1  0.0   0.1        0.2    0.3
+                                                             Deformation α20                                  the prolate/oblate shape competition discussed in the text.
+                                                                                                              Both this diagram and Fig. 3 correspond to a selected central
+                                                                                                              nucleus representative for the whole series of nuclei discussed
+                                                                                                              in this article.
+FIG. 3. Single particle neutron levels calculated employing
+realistic phenomenological mean field Hamiltonian with the
+“universal” parameter set [28]. Observe that for the moder-                                                                         B.   Prolate-Oblate-Triaxial Shape Competition
+ate both prolate (α20 > 0) and oblate (α20 < 0) deformations                                                                                 Within Mean-Field Approach
+the odd neutrons with N ∈ [63, 71] occupy levels with strongly
+varying quantum characteristics as can be seen from compar-
+ing the spectroscopic labels.                                                                                    We begin by presenting the potential energy maps for
+                                                                                                              selected even-even nuclei, 108 Ru and 116 Ru, neighbors of
+                                                                                                              the ones of direct interest; they can be considered repre-
+                                                                                                              sentative for those other ones. The corresponding poten-
+   One can read from the single particle diagram in Fig. 3                                                    tial energy surfaces are presented in Fig. 5. In this par-
+that the odd-neutron in the compared isotopes can be                                                          ticular case we limited the minimization of the energy at
+placed in one of the orbitals with the following spec-                                                        each (α20 , α22 )-point to hexadecapole deformation α40 ,
+troscopic characteristics: 1h11/2,5/2 , 1g7/2,3/2 , 1g7/2,5/2 ,                                               known to influence rather strongly the final results for
+1g7/2,1/2 , 1h11/2,7/2 and 2d5/2,5/2 . This sequence intro-                                                   those nuclei.
+duces considerable variation in the microscopic structure                                                        Regarding the (β, γ)-plots, when only the quadrupole
+of the wave functions occupied by the odd neutron which                                                       deformations {α20 , α22 } ↔ {β, γ} are used and all other
+challenges our understanding of why the ground-state                                                          deformations set to zero, αλ̸=2,µ = 0, one can follow
+spin-parity remains constant in 104−116 Rh. Furthermore,                                                      the symmetry of the shapes. This implies that for
+one notices the comparably large shell gaps on the prolate                                                    γ → γ ′ = γ ± k × 60◦ (for k = 1, 2, 3) the shapes are
+and oblate sides of the quadrupole axis especially close                                                      the same and the only difference is the relative orienta-
+to the neutron numbers N ∼ 70 suggesting that oblate                                                          tion of the body with respect to the references frame.
+equilibrium deformations may be winning in the odd-N                                                          It follows that the corresponding energies are equal, and
+isotopes 116,118 Rh.                                                                                          one can limit the deformation space to the “triangle”
+                                                                                                              0◦ ≤ γ ≤ 60◦ , as often seen in the literature. We are
+   The proton single particle energies are illustrated in                                                     performing the large scale calculations employing gen-
+Fig. 4 showing, among others, that the last occupied pro-                                                     erally multidimensional deformation spaces minimizing
+ton level at Z = 45 is close, on the oblate shape side, to                                                    over the selected deformations with λ > 2. Under these
+the low level-density zone around Z = 40 − 42 − 44 that                                                       circumstances we should take into account various ori-
+has about 3 MeV in size. Such low level-density zones                                                         entations of the quadrupole shapes and other multipole
+are known to generate strong negative shell-corrections                                                       shapes and consider 0◦ ≤ γ ≤ 360◦ as seen in Fig. 5.
+of Strutinsky resulting in a local minima of the potential                                                       The shapes corresponding to γ = ±60◦ and γ = 180◦
+energy surfaces whose properties are discussed next.                                                          are oblate differing only in terms of the orientation of
+                                                                                                                                                                                                                 8
+
+                                                                        MeV
+                                                                           11.5
+                                                                                                                    technique is also referred to as “tilted Fermi surface al-
+                      0.4                                                  11.0
+                                                                                                                    gorithm”; it allows to minimize the energy of the nucleus
+                                                                           10.5
+                                                                           10.0
+                      0.3                                                   9.5                                     at a given angular momentum by varying the nucleonic
+
+
+
+   Deformation α22
+                                                                            9.0
+                      0.2                                                   8.5
+                                                                            8.0
+                                                                            7.5
+                                                                                                                    occupation scheme. This approach has been successful
+                      0.1                                                   7.0
+                                                                            6.5
+                                                                            6.0
+                                                                                                                    in the past in describing the yrast isomers and the so-
+                      0.0                                                   5.5
+                                                                            5.0                                     called yrast traps in axially symmetric nuclei, but also
+                     −0.1                                                   4.5
+                                                                            4.0                                     the low-lying excited states especially at increasing angu-
+
+                                                                                  Strasbourg-Krakow Collaboration
+                                                                            3.5
+                     −0.2                                                   3.0
+
+                     −0.3
+                                                                            2.5
+                                                                            2.0
+                                                                                                                    lar momenta. We implement it employing realistic phe-
+                                                                            1.5
+                     −0.4
+                                                                            1.0
+                                                                            0.5
+                                                                                                                    nomenological mean-field approach with the “universal”
+                        −0.6 −0.4 −0.2   0.0   0.2   0.4   0.6    0.8
+                                                                            0.0
+                                                                                                                    Woods-Saxon Hamiltonian (for details see Ref. [28] and
+   108                                                                                                              references therein). A detailed description of the method
+    44Ru64                           Deformation α20
+                                                                                                                    can be found in the Appendix 1.
+                                                                        MeV
+                      0.4
+                                                                           11.5
+                                                                           11.0
+                                                                                                                       The calculations of the nuclei of interest were per-
+                      0.3
+                                                                           10.5
+                                                                           10.0                                     formed numerically for each odd-odd isotope along the
+                                                                            9.5
+                                                                                                                    104−118
+
+
+
+
+   Deformation α22
+                      0.2
+                                                                            9.0
+                                                                            8.5                                             Rh chain, which all have ground-states with spin-
+                                                                            8.0                                                                               π
+                      0.1
+                                                                            7.5
+                                                                            7.0
+                                                                                                                    parity values found experimentally as Igs    = 1+ . As done
+                                                                            6.5
+                      0.0                                                   6.0
+                                                                            5.5
+                                                                                                                    in Sec. IV B, we will discuss in detail in this Section only
+                     −0.1
+                                                                            5.0
+                                                                            4.5
+                                                                            4.0
+                                                                                                                    the cases of two isotopes, 110 Rh and 118 Rh, which are
+
+                                                                                  Strasbourg-Krakow Collaboration
+                     −0.2                                                   3.5
+                                                                            3.0                                     representatives of prolate and oblate deformed nuclei, re-
+                                                                            2.5
+                     −0.3                                                   2.0
+                                                                            1.5
+                                                                                                                    spectively.
+                                                                            1.0
+                     −0.4                                                   0.5
+                                                                            0.0
+                        −0.6 −0.4 −0.2   0.0   0.2   0.4   0.6    0.8
+   116
+    44Ru72                           Deformation α20
+                                                                                                                                             0
+                                                                                                                                                                                         1g7/2
+                                                                                                                                                                                         1h11/2
+FIG. 5.     Potential energy surfaces projected onto the
+
+
+
+
+                                                                                                                     Proton Energy [MeV]
+                                                                                                                                             -4
+quadrupole deformation plane (α20 , α22 ) after minimization
+over hexadecapole deformation α40 , for 108 Ru and 116 Ru with                                                                               -8
+                                                                                                                                                                                                1g9/2
+                                                                                                                                                                                                             +
+the absolute energy minima indicated by the red crosses. The                                                                                                                                    I πp = 7/2
+intermediate nuclei 102 Ru, 104 Ru, 106 Ru, 110 Ru and 112 Ru, ex-                                                                          -12
+hibit potential energy surface structures akin to 108 Ru. More-
+over, 114 Ru is similar to 116 Ru. Thus these two drawings                                                                                  -16   Deformation:
+can be seen as representative for groups of nuclei just listed.                                                                                   β2 = +0.28
+The long-dashed straight lines are placed at γ = ±60o and                                                                                   -20
+                                                                                                                                                  β4 = +0.02
+γ = ±120o .
+
+                                                                                                                                             0                                                      1h11/2
+                                                                                                                                                                                        1g7/2
+the symmetry axis, whereas the shapes corresponding to
+
+
+
+
+                                                                                                                     Neutron Energy [MeV]
+γ = 0◦ and to γ = ±120◦ are prolate. Various local min-                                                                                      -4
+ima visible in Fig. 5 correspond to various combinations
+and/or variations in terms of stronger or weaker shape                                                                                       -8                                           Inπ = −5/ +
+                                                                                                                                                                                                   2
+deformations combined with evolving shape orientations.                                                                                                                                         1g9/2
+                                                                                                                                            -12
+   The positions of absolute minima which are marked by
+the red crosses indicate the most likely nuclear deforma-
+                                                                                                                                            -16   Deformation:
+tion for each given isotope. Based on our calculations                                                                                            β2 = +0.28
+with the sample results presented in Fig. 5, we may con-                                                                                    -20
+                                                                                                                                                  β4 = +0.02
+
+clude that the lightest nuclei from 104 Rh to 114 Rh, are ex-
+pected to be prolate deformed, whereas 116 Rh and 118 Rh                                                                                           - 13
+                                                                                                                                                     2
+                                                                                                                                                            - 29   - 52   - 21 12   5
+                                                                                                                                                                                    2
+                                                                                                                                                                                            9
+                                                                                                                                                                                            2
+                                                                                                                                                                                                        13
+                                                                                                                                                                                                        2
+                                                                                                                       110
+– oblate. Taking into account clearly distinct shapes,                                                                  45Rh65                                                mν
+it is even more counter-intuitive trying to understand
+identical ground-state spin-parity identification I π = 1+
+within the whole series of considered isotopes.
+                                                                                                                    FIG. 6. Single particle energies, eν vs. angular momen-
+                                                                 104−116
+                                                                                                                    tum projection mν for protons, top, and neutrons, bottom.
+  C. Ground-State Configurations in         Ru                                                                      Notice that the resulting proton projection is M = 7/2
+Interpreted With the Tilted Fermi Surface Method                                                                    originating from the unpaired g7/2,m=+7/2 orbital whereas
+                                                                                                                    the 65th neutron occupying g7/2,m=−5/2 orbital resulting in
+   Next we employed the multi-particle multi-hole analy-                                                            M = −5/2. Both configurations being of positive parity re-
+sis based on the Lagrange multiplier method applicable                                                              sult in the positive parity of the final product wave function
+to axially symmetric nuclei. The implied minimization                                                               φ = φprot. · φneut. .
+                                                                                                                                                             9
+
+   Calculations for 110 Rh, according to the tilted Fermi
+surface diagrams in Figs. 6, lead to the expected charac-                                0
+teristics of the ground-state with the spin-parity config-
+
+
+
+
+                                                                 Proton Energy [MeV]
+uration obtained through permitted minimizations with                                    -4                                                        1h11/2
+
+no parameter adjustments. According to our mean-field
+                                                                                         -8                                                             2+
+calculations, the 65th neutron occupies the g7/2,m=−5/2                                                                                         Iπp = 3/
+orbital, whereas in the present case the couple of the
+                                                                                        -12
+61st and 62nd neutrons occupy the pair of h11/2,m=±5/2                                                                                          1g9/2
+orbitals, and the next one, the 63rd and 64th neutrons
+                                                                                        -16   Deformation:                          1f5/2
+occupy the pair of g7/2,m=±3/2 thus, all 4 mentioned va-                                      β2 = −0.26
+lence neutrons bring null contribution to the final pro-                                -20
+                                                                                              β4 = −0.14
+
+jection value. In agreement with the direct tilted Fermi
+surface picture the 45th proton occupies the g7/2,m=+7/2
+orbital whereas its negative projection partner remains                                  0
+                                                                                              Deformation:
+empty. Finally, as the result of the occupation of the                                        β2 = −0.26
+
+
+
+
+                                                                 Neutron Energy [MeV]
+                                                                                         -4   β4 = −0.14                                    Inπ = −1/2+
+single particle orbitals with opposite sign projections we
+                                             π
+find: M = |7/2 − 5/2| = 1 ↔ I = 1 and Ig.s.     = 1+ .                                                                                              1h11/2
+                                                                                         -8
+   Fig. 6 shows the upward concave umbrella plot char-                                                                                  1g7/2
+                                                                                                                                    1d5/2
+acteristic of a prolate-deformed nuclei. Our calculations
+                                                                                        -12
+indicate that this type of deformation is present from
+104−114
+        Rh.                                                                             -16                                         1f5/2
+                                                                                                                                                1g9/2
+
+   The calculation results of 110 Rh represent an ideal case.
+When examining theoretical ground-state properties of                                   -20
+an odd-even, even-odd or odd-odd nucleus we are par-
+ticularly interested in obtaining the expected spin-parity                                     - 13
+                                                                                                 2
+                                                                                                        - 29   - 52   - 21 12   5
+                                                                                                                                2
+                                                                                                                                            9
+                                                                                                                                            2
+                                                                                                                                                        13
+                                                                                                                                                        2
+                                                                   118
+combination at the lowest energy in the calculated energy           45Rh73                                                mν
+vs. spin sequence so that we can directly interpret such a
+state as the ground-state. Consequently, we wish to find
+out whether according to our calculations a deformation
+exists for which the experimental spin-parity combina-          FIG. 7. This is an oblate shape case in the present series with
+tion is reproduced at the lowest energy. Note that this         β2 = −0.26 compared with the one to come, β2 = −0.22 in
+method contains no adjustable parameters – so that pre-         Fig. 15 for 116 Rh. In the case of protons, with the slightly
+dictions of this kind must follow from the minimization         less dense collection of single particle energies we obtain the
+                                                                exact title Fermi surface solution as illustrated in the top
+algorithms (i.e. minimization over the configuration and
+                                                                part. In contrast, the solution for the neutrons contains extra
+the deformation) as the only liberty. A successful repro-       excitations over the Fermi surface which is not plotted in this
+duction could be considered as a strong argument in favor       case.
+of the quality of the mean-field employed. It should be
+noted that this “best expected” result appeared not only
+in 110 Rh, but also in 104,108,112,118 Rh.
+   The last case in this series is the second in the oblate
+shape category. The calculation result for 118 Rh gives
+a configuration and ground state energy (E = 0 solu-
+tion) obtained via minimization, which shows that an
+ideal result happens not only in the prolate nuclei but
+also in oblate ones. The projections obtained here are             Let us notice that the results of the configuration min-
+M = +3/2 for protons and M = −1/2 for neutrons. The             imization with tilted Fermi surface algorithm depend on
+corresponding tilted Fermi surface diagrams are shown in        small differences between energies of the single-particle
+Fig. 7 and thus we find as sought: M = |3/2−1/2| = 1 ↔          levels. Since no model is perfect, single-nucleon energy
+I = 1. It should be mentioned that the oblate shape so-         imperfections, even small, may induce final total energy
+lution for 118 Rh is similar to the prolate one for 106 Rh in   resulting in energy at the correct experimental ground-
+Fig. 11 except the roles of the contributions are inverted:     state spin-parity configuration that is not the lowest. We
+M = +3/2 for neutrons and M = −1/2 for protons.                 would nevertheless like to examine under which condi-
+   Needless to say, the apparent huge selection of various      tions such a result can still be considered acceptable in
+distributions of the bullets in the graphical illustrations     the present mean-field context. Should such a result be
+– and yet, resulting in the right total spin at the ground-     obtained, we may still hope to deal just with imperfec-
+state configurations for the nuclei selected following the      tions (rather than totally incorrect schemes) – but this
+experimental data stimulates our curiosity and further          requires that the obtained energy E can be considered
+research results are forthcoming.                               small (close to obtained lowest energy).
+                                                                                                                        10
+
+    D. Specific Issues Related to Hamiltonian                  six for the central potential
+   Parametrization and Its Expected Universality
+                                                                              Vπc , Rπc , acπ and Vνc , Rνc , acν ,    (4)
+   Let us begin by noticing that reproducing the struc-        and six for the spin-orbit one
+tures underlying just the two ground-states with the
+I π = 1+ spin-parity combinations was a matter of co-                       Vπso , Rπso , aso      so  so so
+                                                                                           π and Vν , Rν , aν          (5)
+herence/concordance among many single-point energy-
+                                                               can be considered as universal constants, independent of
+positions in the umbrella-type (eν − vs. − mν ) diagrams.
+                                                               neither shape nor particle numbers and applicable with-
+Recall that the corresponding energies are eigenvalues of
+                                                               out modifications to all nuclei in the Atomic Mass Eval-
+the mean-field Hamiltonian and even small misplacement
+                                                               uation.
+of the points in the diagrams will likely impact such an
+                                                                  This property can be considered as a mathematical
+agreement negatively.
+                                                               precondition contributing to a regular behavior of the
+   Moreover, each of the points is a function of the nuclear   single particle energies when proceeding with the calcu-
+deformation entering the Hamiltonian and thus varying          lations from one nucleus to its neighbor. In this context it
+the nuclear shape leads to changing the relative positions     will be natural to address the analogous question related
+of all the points simultaneously impacting in turn the         to the remaining 8 parameters, which will be done next.
+agreement with the interpreted experimental results.           Indeed, as it turns out, the nuclear effective radius and
+   The commonly used concept of single-nucleon levels          potential depth parameters, are very regular functions of
+and wave-functions is a direct consequence of the inde-        both Z and N and independent of nuclear shapes:
+pendent particle approximation, and a consequence of the
+nuclear mean-field theory. It follows that parameters of        Rc = r0c × (Z + N )1/3 and Rso = r0so × (Z + N )1/3 (6)
+the employed Woods-Saxon mean-field potentials (both
+central and spin-orbit ones) must successfully control the     with constants r0c and r0so for the central and spin-orbit
+evolution of relative positions of single nucleon energies     potentials, respectively,, typically of the order of 1.2 fm,
+both as functions of the proton and neutron numbers and        whereas for the central
+                                                                                                          
+the varying deformation – and this, as can be deduced                          c       c          cN − Z
+from reading the umbrella diagrams, all simultaneously.                      Vπ,ν = V0 × 1 + κ               ,          (7)
+                                                                                                    N +Z
+Needless to say, this introduces severe mathematical con-
+strains on the structure of tested Hamiltonians and it will    and the spin orbit potential strength,
+be instructive to add a few comments at this point, since                                
+                                                                                                  N −Z
+                                                                                                       
+                                                                             so
+as it seems, the Woods-Saxon potential parametrization                     Vπ,ν = V0so × 1 + κso         ,             (8)
+qualitatively differs from parametrization of many other                                          N +Z
+interactions found in the literature. This is because the      parametrization involves very regular dependence in
+Woods-Saxon potential parameters: Nuclear radius, R,           terms of Z and N with constant, deformation indepen-
+nuclear potential depth, V and nuclear diffusivity, a, have    dent parameters V0c and V0so as well as κc and κso , and
+unique features compared to parametrization of other           thus the Hamiltonian remain a very regular expression
+Hamiltonians.                                                  as function of its parameters. Recall that both nuclear
+   Indeed, recall that according to rich experimental in-      radius and potential depth can be seen as directly con-
+formation, the diffusivity of the nuclear surface zone can     trolled by their respective classes of experiments with the
+be seen as practically independent of neither nucleon          “one-to-one correspondence”, what encourages expecta-
+numbers nor deformations. Numerous verifications in-           tion that resulting potentials represent a “natural” real-
+dicate (see e.g. Ref. [25]) that the diffusivity parameters    istic mathematical image of the experimental reality: nu-
+both for proton and neutron Woods-Saxon central poten-         clear diffuseness, effective radius and potential well vary
+tials, a → acπ ↔ acν and spin-orbit potentials, asoπ ↔ aν
+                                                          so
+                                                               very slowly from nucleus to nucleus, for the latter case
+are found independent of nucleon numbers. This estab-          cf. specifically Ref. [30] and references therein.
+lishes encouraging parallels between the experimental in-         Let us emphasize that the discussed regularity in terms
+dication that measured nuclear diffusivities are to a good     of parametric dependence evokes expectations in favor of
+approximation the same for all nuclei and independent of       regular evolution of single nucleon orbitals from one nu-
+Z and N – and – the fact that the potential parameters         cleus to its neighbors since such a regular behavior is
+directly responsible for the discussed observable should       believed to help in reconstructing independence of the
+be kept constant in the applications and in particular         I π = 1+ on the ground-state single-nucleon structures.
+independent of nuclear shapes.                                 Indeed, similarities of this kind are present in experi-
+   We arrive at the observation that 4 diffusivity param-      mental data; supporting examples can be found e.g. in
+eters                                                          Ref. [31], Fig. 7, where analogous spectral sequences
+                                                               in neighboring isotones are compared, or in Ref. [32],
+                    acπ , acν , aso     so
+                                 π and aν               (3)    Fig. 33, illustrating similar regularity for a given excita-
+                                                               tion sequence repeated in various zones of the spectrum
+among 12 originally considered Woods Saxon parameters,         within a given nucleus.
+                                                                                                                       11
+
+   To recapitulate, since the typical particle-hole spectral   alternative modeling, see recent Ref. [7], Fig. 4, where
+EI −vs.−I sequences in neighboring axial nuclei observed       the results of other authors with other standard often
+experimentally manifest strong similarities/regularities,      used methods, such as Finite Range Droplet Model and
+we expect that the underlying single nucleon energies          Hartree-Fock-Bogolyubov Skyrme are compared with the
+generated by the mean-field Hamiltonian do not con-            result favorable for the Woods-Saxon universal. An-
+tain “irregular jumps” – and consequently smooth depen-        other encouraging argument can be found in the recent
+dence of the potentials on their parameters are welcome.       Ref. [30], where Fig. 6 illustrates favorably another com-
+However, these are only expectations, let us call them         parison with experiment in terms of particle-hole excita-
+working hypotheses; they are not mathematical proofs.          tions of particular interest for the present project.
+Consequently, to complete the argumentation, realistic            Finally, anticipating possible case(s) where the perfect
+numerical calculations have been performed and the cor-        description is not achieved, let us recall two general as-
+responding results are presented in Appendices 1 and 2.        pects of the nuclear modeling which are well known but
+   Let us mention in passing, that the arguments based         not sufficiently often reminded of. Firstly, the complete
+on parametric regularity can be seen as a bit one-sided,       final theory of the nuclear interactions is not known, the
+since calculations performed with various model Hamilto-       effective Hamiltonian forms and parametrizations must
+nians show that single nucleon energies react sometimes        be considered as “temporary” and the finally accepted
+in very different manners to the parameter variations,         and employed Hamiltonians depend on the parameters
+usually only very few reacting strongly, with a majority       adjusted to experimental data, and, secondly, all experi-
+of levels showing similar dependencies; interested reader      mental data are known within experimental uncertainties
+may consult Fig. 8 in Ref. [33] and surrounding discus-        (error bars) what contributes even stronger the final un-
+sion. This strengthens needs of effective and systematic       certainties of the description of interactions used by our
+realistic numerical calculations as just mentioned.            computer programs.
+   Another aspect of interest in the context of discussing        Combining these two facts brings us to the final obser-
+extensively one of the approaches, here, the universal         vation that in any case, all forms of our modeling must
+Woods-Saxon, will be to formulate analogous remarks            contain uncertainties — what implies that our Hamilto-
+when modeling the same data with alternative Hamilto-          nian (as much as any other in our domain) is “allowed to
+nians. In the mean-field theory comparisons the most           manifest limitations and imperfections”. It is then a part
+natural alternative to the phenomenological realization        of the everyday research to reveal the presence of such
+of the mean filed would be to employ microscopic self-         imperfections and formulate the next steps in searching
+consistent approaches of the Hartree-Fock or Hartree-          for reasons and possible improvements. This is also how
+Fock-Bogolyubov type. In the present context such an           the imperfections in one case found in the present article
+approach could be considered straightforward since in          can be interpreted; we are looking for further steps which
+parallel with the construction of the universal Woods-         will be left for a coming publication.
+Saxon numerical computer program (known to the users
+under the name WSODD), a series of microscopic Hartree
+Fock computer codes were constructed by the same col-                               E.   Summary
+laborating teams using nearly the same numerical solu-
+tions and algorithms. Interested reader may consult the           We have performed realistic phenomenological mean-
+early articles presenting both the physical formulations       field calculations using a “universal” Woods-Saxon
+and numerical realizations of the program in question,         Hamiltonian where only 9 independent parameters were
+called HFODD, in Refs. [34–36] as well as the series of        fixed using experimental information about single par-
+publications presenting 8 versions in total, see the last in   ticle levels in doubly magic spherical nuclei. This
+the series, Ref. [37] and references cited therein. While      parametrization is applicable for all ∼3 000 nuclei from
+entering into details would bypass the framework of this       the Atomic Mass Evaluation. Our calculations aim at
+article, it will be sufficient to mention that parametriza-    interpreting the structure of the ground-state configura-
+tion of the Hamiltonians treated by HFODD are numer-           tions of all the nuclei forming the longest known chain
+ous, significantly more complex compared with the one          of odd-odd isotopes with the identical spin-parity assign-
+schematized in Eqs. (3)-(8), and a priori not promising                π
+                                                               ment Ig.s. = 1+ ↔ 104−118 Rh.
+regularities discussed so far. Moreover, the microscopic          The Lagrange theorem plays a central role in the ap-
+approaches discussed are self-consistent, thus requiring       plied method of calculation by finding a minimum under
+the use of iterative algorithms, the latter both compli-       constraint. To do so, we minimized the nuclear energy
+cating the large scale calculations and introducing, even      over the nuclear deformation and the nucleonic configu-
+if small, extra irregularities in the final single nucleon     rations (occupation schemes of the proton and neutron
+solutions.                                                     levels, separately) under the constraint of a fixed angu-
+   For all these reasons the phenomenological realistic        lar momentum. The method proposed originally by the
+Woods-Saxon in its universal realization, Ref. [25], has       Copenhagen School (in particular Bohr and Mottelson)
+been selected for the present project. This choice was         leads to a very powerful and easily programmable algo-
+further supported by the favorable comparisons involving       rithm often called “tilted Fermi surface method”.
+                                                                                                                             12
+
+   The calculations explain the detailed occupation struc-           teractions, and therefore, it was not possible to predict
+tures under the spin-parity independence condition                   the excitation energies of the predicted states. Instead,
+ π
+Ig.s. = 1+ for all the considered ground-states. They em-            the so-called Gallagher-Moszkowski rule [40] was applied
+ploy a parameter free minimization over deformation and              to establish the ordering of the |Ωp − Ωn | and Ωp + Ωn
+configurations (Hamiltonian parameters are fixed once                states within a given Ωp ⊗ Ωn configuration, where Ω is
+for all wherefrom the term “universal”). The algorithm               the projection of the angular momentum on the symme-
+employed is more complex than presented since to de-                 try axis.
+termine the ground-state energy conditions for all iso-                 The predicted most-likely configurations for the
+topes concerned, we have performed the calculations of               ground and isomeric states in the odd-odd Rh nuclei
+the yrast lines of all of them such that we can claim that           are given in Table IV. Also in Table IV predictions
+the I π = 1+ candidate state in question corresponds to              based on the known experimental states in neighboring
+the lowest energy along the yrast line (and represents               odd-Z, even-N Rh and even-Z, odd-N Ru nuclei [4, 41]
+indeed the ground-state).                                            are given under the empirical column. The systematic
+   In 3 among 8 considered cases the calculated energies             of experimental values [4] show that all odd-Z, even-N
+                                                                     107−115
+of the I π = 1+ states were not the lowest, in two cases,                    Rh nuclei have the Iπ =7/2+ ground state, asso-
+106
+    Rh and 112 Rh the deviations remaining of the order              ciated with prolate shape and the π7/2[413] Nilsson or-
+of a couple of hundreds of keV what can be qualified as              bital. At the same time, the experimental ground state
+imperfections, whereas in the case of 116 Rh discrepancy             of the odd-N, even-Z 107,109,111 Ru (N=63-67) nuclei is
+being higher than 1 MeV. This can be interpreted as a                assigned to be 5/2+ , which correspond to a ν5/2[413]
+consequence of an approximate character of all Hamil-                Nilsson orbital. Thus, the lowest-energy configuration in
+tonians in nuclear physics, see Section IV D, very likely            the odd-odd 108,110,112 Rh (N=63-67) nuclei is expected
+resulting either from the imperfections of the spin-orbit            to be π7/2[413]⊗ν5/2[413] and in accordance with the
+potential parametrization but also possibly related to the           Gallagher-Moszkowski rule [40], Iπ =1+ for the ground
+fact that we limited deformation space to two parameters             states and Iπ =6+ for the isomers. Such assignments are
+only α20 ↔ β2 and α40 ↔ β4 .                                         in a relatively good agreement with the predictions from
+                                                                     the multi-quasiparticle blocking calculations for prolate
+                                                                     shapes. This is consistent with the calculation results
+      V.     MULTI-QUASIPARTICLE BLOCKING                            presented in the previous section.
+                   CALCULATIONS                                         The structure of the heavier 113,115 Ru (N=69,71) is
+                                                                     not well established and there are evidences for com-
+   In order to predict the structure of low-lying states in          peting prolate and oblate configurations, also as evi-
+the odd-odd Rh nuclei, multi-quasiparticle blocking cal-             denced by the calculation from the previous section.
+culations were carried out for both prolate and oblate de-           Recently, the ν1/2[411] Nilsson orbital was proposed
+formations by assuming axial symmetry. The energies of               for the ground state of these nuclei, while the iso-
+single-particle states were taken from the Woods-Saxon               mer was associated with the ν7/2[523] orbital [42, 43].
+potential with the “universal” parametrization [25] and              The expected configurations for the odd-odd 114,116 Rh
+the adopted deformation parameters β2 , β4 and β6 are                (N=69,71) nuclei are given in Table IV. Once again, fol-
+summarized in Table III.                                             lowing the Gallagher-Moszkowski rule [40] and assum-
+                                                                     ing a π7/2[413]⊗ν1/2[411] configuration for the ground
+                                                                     state, a Iπ =3+ is expected for both 114,116 Rh. This value
+TABLE III. Deformation parameters a) used in the multi-              differs from the observed Iπ =1+ [4]. The isomeric state
+quasiparticle blocking calculations.                                 on the other hand appears to be in a π7/2[413]⊗ν7/2[523]
+                      prolate                      oblate            configuration yielding a Iπ =7− . The isomeric state value
+Nuclide         β2       β4        β6      β2       β4        β6     of 7− do agree with the experimental value for 114 Rh
+                                                                     but not with the 6− value for 116 Rh. Furthermore, these
+ 108
+     Rh      +0.250    +0.011    -0.001   -0.248   -0.034   +0.002   empirical configurations do not yield an inversion in the
+ 110
+     Rh      +0.260    +0.005    -0.001   -0.248   -0.034   +0.002   spin-parity of the ground and isomeric states. However,
+ 112
+     Rh      +0.265    +0.005    -0.001   -0.248   -0.044   +0.014   the multi-quasiparticle blocking calculations predictions
+ 114
+     Rh      +0.265    +0.005    -0.001   -0.258   -0.053   +0.018   for both the oblate and prolate shapes yield a higher
+ 116
+     Rh      +0.260    +0.005    -0.001   -0.258   -0.064   +0.012   spin for the ground state of 114,116 Rh then their isomeric
+                                                                     states. This contradicts the empirical configuration while
+ a)
+      Values for 108 Rh and 110,112,114,116 Rh are from Ref. [38].   agreeing with the observed yield ratio for 114 Rh. Hence,
+                                                                     there is a strong impetus for a direct spin determina-
+                                                                     tion using laser spectroscopy on neutron-rich, odd-odd
+  The pairing correlations were treated using the Lipkin-            Rh isotopes, in particular 114 Rh.
+Nogami prescription [39] with fixed strengths of Gπ =
+24.0/A MeV (protons) and Gν = 17.8/A MeV (neutrons)
+and they included the effect of blocking. Calculations did
+not include the effect of the residual proton-neutron in-
+                                                                                                                               13
+
+
+       TABLE IV. Predicted configuration for the ground states and the isomers in the odd-odd 108,110,112,114,116 Rh nuclei.
+                                    prolate                                oblate                               empirical
+Nuclide               Iπ          Configuration            Iπ           Configuration            Iπ           Configuration
+ 108
+       Rh          2+          π1/2[301]⊗ν5/2[532]         1+        π3/2[411]⊗ν5/2[413]         1+        π7/2[413]⊗ν5/2[413]
+                   6−          π7/2[413]⊗ν5/2[532]
+108m
+       Rh          1+          π7/2[413]⊗ν5/2[413]         4+        π3/2[411]⊗ν5/2[413]         6+        π7/2[413]⊗ν5/2[413]
+                   1−          π7/2[413]⊗ν5/2[532]                                               6−        π7/2[413]⊗ν5/2[532]
+                   6+          π7/2[413]⊗ν5/2[413]
+ 110
+       Rh          1+          π7/2[413]⊗ν5/2[413]         6−        π3/2[411]⊗ν9/2[514]         1+        π7/2[413]⊗ν5/2[413]
+                   6−          π7/2[413]⊗ν5/2[532]
+110m
+       Rh          6+          π7/2[413]⊗ν5/2[413]         1+        π3/2[411]⊗ν1/2[411]         6+        π7/2[413]⊗ν5/2[413]
+                   1−          π7/2[413]⊗ν5/2[532]         3−        π3/2[411]⊗ν9/2[514]         6−        π7/2[413]⊗ν5/2[532]
+ 112
+       Rh          3+          π7/2[413]⊗ν1/2[411]         1+        π3/2[411]⊗ν1/2[411]         1+        π7/2[413]⊗ν5/2[413]
+                                                                                                 3+        π7/2[413]⊗ν1/2[411]
+112m
+       Rh          6−          π7/2[413]⊗ν5/2[532]         6−        π3/2[411]⊗ν9/2[514]         6+        π7/2[413]⊗ν5/2[413]
+ 114
+       Rh          6+          π7/2[413]⊗ν5/2[402]         5−        π3/2[411]⊗ν7/2[523]         3+        π7/2[413]⊗ν1/2[411]
+                   7−          π7/2[413]⊗ν7/2[523]
+114m
+       Rh          1+          π7/2[413]⊗ν5/2[402]         2−        π3/2[411]⊗ν7/2[523]         7−        π7/2[413]⊗ν7/2[523]
+                  0− ,1−       π7/2[413]⊗ν7/2[523]
+ 116
+       Rh          7−          π7/2[413]⊗ν7/2[523]         4−        π3/2[411]⊗ν5/2[512]         3+        π7/2[413]⊗ν1/2[411]
+                   6+          π7/2[413]⊗ν5/2[402]
+                   − −
+116m
+       Rh         0 ,1         π7/2[413]⊗ν7/2[523]         1−        π3/2[411]⊗ν5/2[512]         7−        π7/2[413]⊗ν7/2[523]
+                   1+          π7/2[413]⊗ν5/2[402]
+
+
+
+
+                      VI.   CONCLUSIONS                            that the majority of the considered cases were reproduced
+                                                                   or approximately reproduced with no parameter adjust-
+                                                                   ments we may consider the 116 Rh case as a singularity to
+  The      ground state and isomeric state(s) of
+108,110,112,114,116                                                be examined elsewhere.
+                  Rh were identified and their masses
+were measured with high precision using the Canadian
+Penning Trap at the CARIBU facility. The obtained                     In addition, multi-quasiparticle blocking calculations
+ground state mass excesses and isomeric state excitation           were conducted to explore alternative spin-parity assign-
+energies are consistent with recent measurements from              ments different from the literature value, as a potential
+the JYFLTRAP Penning trap. Furthermore, a possible                 explanation for the anomalous yield of 114 Rh. We found
+second isomeric state has also been found for 114 Rh as            a different empirical ground state of I + = 3+ that differs
+reported in [22].                                                  from the experimental evaluation [4] while the empirical
+   The measured isotopes also happen to be part of the             isomeric state yield a consistent value of I + = 7− . How-
+longest chain of odd-odd isotopes carrying identical spin-         ever multi-quasiparticle blocking calculations assuming
+parity (1+ ) across the whole nuclear chart amid known             either prolate or oblate shape results in a spin inversion
+changes in shape. Detailed nuclear structure calculations          with the ground state having a higher spin than the
+were performed to investigate this peculiarity. This was           isomeric state, which is consistent with what we have
+accomplished employing for the first time the realistic            observed experimentally. Hence, there is a strong need
+phenomenological mean-field approach that uses a uni-              for a direct measurement of the nuclear spin of 114 Rh
+versal Woods-Saxon Hamiltonian. For all but three iso-             using laser spectroscopy to shed light on the situation.
+topes, the lowest calculated energy correspond to the 1+           Such measurement on the other odd-odd isotopes in the
+                                                                   104−118
+state; in two cases the calculated energies lie a couple of                Rh chain is also warranted to confirm the I = 1
+hundreds of keV above the lowest ones what can be seen             spin assignment of their ground states. Finally, given
+as imperfections rather than big discrepancies. The sin-           only one half-life of the two isomeric states of 114 Rh has
+gle case of bigger discrepancy, the 116 Rh nucleus, can be a       been reported in literature, a new half-life measurement
+result of the limitations of the deformation space retained        would be helpful to clarify the inversion of the fission
+in the present calculations, composed of quadrupole and            yield and spin-parity assignment.
+hexadecapole ones, α20 = β2 and α40 = β4 only. Given
+                                                                                                                          14
+
+               ACKNOWLEDGMENTS                                  importantly, according to the “maximum alignment hy-
+                                                                pothesis”, the lowest energy states from Eq. (12) cor-
+  This work is supported in part by the National Sci-           respond possibly to the largest projections M , whereas
+ence Foundation under Grant No. PHY-2310059; by the             the slightly higher neighboring energies correspond to
+University of Notre Dame; and with resources of ANL’s           slightly smaller projections, and all of these relations are
+ATLAS facility, an Office of Science User Facility; by the      under direct numerical control. It follows that we obtain
+U.S. Department of Energy, Office of Nuclear Physics,           directly the yrast and the next to yrast lines, and the
+under Contract No. DE-AC02-06CH11357; by NSERC                  associated energy vs. spin fluctuations, in particular the
+(Canada), Application No. SAPPJ-2018-00028. Partial             yrast trap information. Even though our calculations
+support from the French-Polish collaboration COPIN,             were performed for the whole range of the spin values,
+No. 04-113 and No. 05-119, is acknowledged.                     here we limit our discussion to properties of the chain of
+                                                                                             π
+                                                                the ground-states with Ig.s.    = 1+ .
+                                                                   Let us notice that we are interested in finding the con-
+                      APPENDIX 1                                figurations, i.e., all the indices of the occupied proton and
+                                                                                                                            ∗
+                                                                neutron levels, with which we minimize the energy EM
+  Since we examine nuclear mean-field with axial symme-         at each requested M . For this reason we will rewrite the
+try, the corresponding Hamiltonian commutes with the            preceding relations using the terminology of the condi-
+operator of the third component of angular momentum             tional minimization according to the Lagrange theorem
+                                                                presented below.
+                        [Ĥ, ȷ̂z ] = 0,                  (9)       We would like to find the lowest energy excited configu-
+                                                                rations, say C, the letter denoting the ensemble of indices
+so that we can consider two simultaneous eigen-value            of occupied states for protons and neutrons separately:
+equations                                                                                       X
+                                                                                         E∗ =         eν ,               (15)
+                  Ĥφν,mν = eν,mν φν,mν ,               (10)                                  ν∈{C}
+
+and                                                             such that the number of particles N is N or Z
+                   ȷ̂z φν,mν = mν φν,mν .               (11)
+                                                                                     X
+                                                                                          1ν = N ,                      (16)
+                                                                                      ν∈{C}
+With these two equations solved we can construct the
+                                               ∗
+particle-hole excited configuration energies, EM , corre-       and the projected angular momentum M corresponds
+sponding to the angular momentum projection, M , as             either to proton or to the neutron contributions, MZ or
+follows:                                                        MN , respectively
+                     X           X
+                ∗
+              EM   =     ep,mp −    eh,mh ,          (12)                     X
+                                                                                   mν = M (MZ or MN ).             (17)
+                       p               h
+                                                                             ν∈{C}
+where the index p enumerates selected particle states and
+the index h, the related hole states; in analogy                According to the Lagrange theorem, the minimization of
+                                                                the expression in Eq. (15) under the conditions specified
+                 M=
+                       X
+                          mp −
+                                 X
+                                     mh .            (13)       by Eqs. (16) and (17) is equivalent to the minimization of
+                           p
+                                                                an auxiliary expression defined, for each kind of particles
+                                       h
+                                                                separately, by
+It has been argued in [32] that to an approximation, valid                         X
+                                                                              ∗
+in particular at increasing angular momenta I, one can                      ẼM =        (eν − λ · 1ν − ω · mν ),     (18)
+state the                                                                          ν∈{C}
+
+
+                           I ≈ |M |,                    (14)    where the so called Lagrange multipliers λ and ω are for
+                                                                the moment unknown.
+relation, sometimes referred to as “maximum alignment              One can easily show that finding the configuration C is
+hypothesis”. This relation facilitates significantly the cal-   geometrically equivalent to finding strictly all the points
+culations together with interpretation and comparison           lying below the tilted straight line, e(m) = λ+ω·m, called
+with experimental data.                                         “tilted Fermi surface” (with no empty one allowed). Sev-
+   There are certain advantages following from the above        eral illustrations of the discussed approach can be found
+simple relations. Firstly, after solving numerically the        in Refs. [7, 30, 32, 44], in which the Bohr and Mottelson
+Schrödinger equation with the Woods-Saxon Hamilto-             maximum alignment hypothesis was shown to reproduce
+nian, we can proceed with calculating the particle-hole         numerous experimental cases.
+excitation energies and the associated projected angu-             To facilitate the discussion, let us refer to figure 8,
+lar momenta in a simpler manner. Secondly, and more             which illustrates schematically a single nucleon spectrum
+                                                                                                                                          15
+
+                                       eν                                     changes sign
+    13
+    -2 -2
+         11   9
+              -2
+                   7
+                   -2
+                        5
+                        -2
+                             3
+                             -2
+                                  1
+                                  -2
+                                       1
+                                       2
+                                            3
+                                            2
+                                                 5
+                                                 2
+                                                     7
+                                                     2
+                                                           9
+                                                           2
+                                                               11
+                                                               2
+                                                                    13
+                                                                    2
+                                                                              Oblate → eν ∝ −m2ν ↔ eν ∝ +m2ν ← Prolate, (19)
+                                                                         mν   and the originally down-sloping branches become up-
+                                                                              sloping (“inverted” umbrellas); see illustrations in
+                                                                              Sec. IV C and the next appendix.
+                                                                                 Figure 9 illustrates the results of a slow tilting of the
+                                                                              Fermi surface by increasing the Lagrange multiplier ω
+                                                                              step by step so that at certain position the orbital with
+                                                                              mh = −7/2 becomes empty (hole state) whereas at the
+                                                               M =0           same time the orbital mp = 11/2 (particle state) becomes
+                                                                              occupied, so that all the occupied levels lie below the
+                                                                              (tilted) Fermi surface with the resulting projection M =
+                                                                              [11/2 − (−7/2)] = 9.
+                                                                                 Let us emphasize at this point that the simple smooth-
+FIG. 8. Schematic illustration of the applications of the La-
+                                                                              looking umbrella diagrams as in Figs. 8 and 9 represent
+grange theorem about conditional minimization involving fic-
+titious configuration composed of two orbitals, lower one, as-                an ideal situation of a single orbital. Indeed, in the case
+sumed fully occupied, of j = 7/2, and upper one, assumed                      of several j-orbitals in a deformed mean field potential,
+empty, of j = 11/2. Horizontal line represents “untilted”                     the orbitals of same symmetry (here: parity) interact
+Fermi surface, all levels below assumed occupied (ground-                     with each other, the resulting repulsion called “Landau-
+state).                                                                       Zener non-crossing rule”: the neighboring orbitals repel
+                                                                              each other, with the resulting relatively complex patterns
+                                                                              visible in Figs. 10 and onward.
+                                       eν
+     13 11     9    7    5    3    1   1    3    5   7     9   11   13
+    -2 -2     -2   -2   -2   -2   -2   2    2    2   2     2   2    2                               APPENDIX 2
+                                                                         mν
+                                                                                 This appendix discusses the ground state configura-
+                                                                              tions of the Rh isotopes not discussed in the main text,
+                                                                              namely 104 Rh, 106 Rh, 108 Rh, 112 Rh, 114 Rh, and 116 Rh.
+                                                                )   =9
+                                                             7/2
+                                                       −   (−
+                                                 1/2                                            π
+                                                                                                     = 1+ ground state in 104 Rh
+                                               =1                                         1.   Ig.s.
+                                           M
+
+                                                                                 Figure 10 shows the single-nucleon occupation schemes
+                                                                              for 104 Rh. The unpaired proton at M = −1/2 combined
+                                                                              with the unpaired neutron at M = 3/2 leads to an overall
+                                                                              spin-parity M ↔ I π = 1+ for the ground state. This cal-
+FIG. 9. Schematic illustration similar to the preceding one,
+                                                                              culation corresponds to the ideal case where the ground
+here all the particles with the energies below the tilted Fermi
+surface are assumed occupied. We have one hole state with
+                                                                              state and parity were reproduced at the lowest energy.
+(j, m) = (7/2, −7/2) and one particle state with (j, m) =                        Let us notice that in the series of the realistic (inverted)
+(11/2, +11/2) activated resulting with M = 11/2 − (−7/2) =                    umbrella diagrams which follows beginning with Fig. 10,
+9 (I ≈ M ).                                                                   the positions of the bullets do not manifest the regularity
+                                                                              of the schematic illustrations in the two preceding figures,
+                                                                              with the deviations from the parabolic-like dependence
+                                                                              caused by Landau-Zener mechanism mentioned earlier.
+composed of two orbitals only, j = 7/2, assumed fully
+occupied and j ′ = 11/2, assumed totally empty in the
+                                                                                                π
+ground-state configuration. Please note the character-                                    2.   Ig.s. = 1+ ground state in 106 Rh
+istic eν − vs. − mν dependence with the down-sloping
+branches. The diagrams like these are referred to as “um-                        The tilted Fermi surface diagrams in Fig. 11 show the
+brella plots”. Such a dependence is not accidental since                      occupation pattern of the single particle orbitals giving
+it can be shown that for a single j-shell model, for the                      again the spin estimate M ↔ I = 1 for 106 Rh.
+oblate quadrupole deformation, eν ∝ −m2ν , cf. Bohr and                          Unlike the previous case, the contribution M = −1/2
+Mottelson, Ref. [45].                                                         is caused by the occupation of the level g7/2,m=−1/2 by
+  Similar mathematical reasoning leads to the conclusion                      the 45th proton, whereas projection M = +3/2 is ob-
+that for the single-j orbitals corresponding to a prolate                     tained thanks to g7/2,m=3/2 orbital occupied by the 61st
+quadrupole deformation, the coefficient in front of m2ν                       neutron.
+                                                                                                                                                                                                 16
+
+
+                          0                                                       1h11/2                                     0
+                                                                                                                                                                            1h11/2
+                                                                          1g7/2                                                                                             1g7/2
+
+
+
+
+  Proton Energy [MeV]                                                                                Proton Energy [MeV]
+                          -4                                                                                                 -4
+
+                                                                                                                                                                                    1g9/2
+                          -8                                                      1g9/2                                      -8
+                                                                                                                                                                                Ipπ = −1/2+
+                         -12                                              Ipπ = −1/2−                                       -12
+
+                         -16   Deformation:                                                                                 -16   Deformation:
+                                                                          1f7/2
+                               β2 = +0.22                                                                                         β2 = +0.26
+                               β4 = +0.02                                                                                         β4 = +0.06
+                         -20                                                                                                -20
+
+
+
+                          0                                                                                                  0
+                                                                                      1h11/2                                                                                            1h11/2
+                                                                      1g7/2                                                                                             1g7/2
+
+
+
+
+  Neutron Energy [MeV]                                                                               Neutron Energy [MeV]
+                          -4                                                                                                 -4
+                                                                                                −                                                                                   Inπ = 3/2+
+                          -8                                                  Inπ = 3/2                                      -8
+                                                                                  1g9/2                                                                                             1g9/2
+                                                                  1f5/2
+                         -12                                                                                                -12
+
+                         -16   Deformation:                                                                                 -16   Deformation:
+                               β2 = +0.22                                                                                         β2 = +0.26
+                               β4 = +0.02                                                                                         β4 = +0.06
+                         -20                                                                                                -20
+
+                                 - 13
+                                   2
+                                          - 29   - 52   - 12 12   5
+                                                                  2
+                                                                              9
+                                                                              2
+                                                                                           13
+                                                                                           2
+                                                                                                                                   - 13
+                                                                                                                                     2
+                                                                                                                                            - 29   - 52   - 21 12   5
+                                                                                                                                                                    2
+                                                                                                                                                                                9
+                                                                                                                                                                                2
+                                                                                                                                                                                            13
+                                                                                                                                                                                            2
+    104                                                                                                106
+     45Rh59                                                 mν                                          45Rh61                                                mν
+
+
+
+
+FIG. 10. Single particle energies, eν vs. angular momentum                                          FIG. 11. The single particle diagrams for 106 Rh are similar
+projection mν for protons, top, and neutrons, bottom. Notice                                        to the ones for 104 Rh but at slightly different deformations
+that the resulting proton projection is M = −1/2 originat-                                          resulting from the minimizations, which are performed for
+ing from the unpaired p1/2,m=−1/2 orbital whereas the 59th                                          each nucleus separately. In this case the titled Fermi lines
+neutron occupying h11/2,m=3/2 orbital resulting in M = 3/2.                                         are missing, since both configurations correspond to the 1-
+Both configurations being of negative parity result in the posi-                                    particle 1-hole excitations above the tilted Fermi lines. Again
+tive parity of the final product wave function φ = φprot. ·φneut.                                   M = |3/2 − 1/2| = 1 ↔ I = 1.
+with M = |3/2 − 1/2| = 1 ↔ I = 1.
+
+                                                                                                    value. The 45th proton occupies the g7/2,m=−1/2 orbital
+   Unlike 104 Rh, in this case we do not obtain E = 0                                               and is the least bound proton in this nucleus.
+but a slight discrepancy of a couple of hundreds of keV,
+which can be qualified as imperfection in terms of the
+single-nucleon level positions.                                                                                                    4.      π
+                                                                                                                                          Ig.s. = 1+ ground state in 112 Rh
+   In this case the tilted Fermi surface lines are miss-
+ing since the configurations retained correspond, in both
+cases, to 1-particle 1-hole excitations above the tilted                                               The tilted Fermi surface diagrams, shown in Figs. 13,
+lines.                                                                                              indicate that also 112 Rh has the expected ground-state
+                                                                                                    with the spin-parity estimate.
+                                                                                                                                        π
+                                                                                                       The expected ground state spin Ig.s. = 1 is obtained in
+                                3.       π
+                                        Ig.s. = 1+ ground state in 108 Rh                           this case by summing the smallest positive contributions
+                                                                                                    from protons and from neutrons: M = (1/2 + 1/2) =
+                                                                                                    1 ↔ I = 1, whereas all the remaining neutrons occupy
+  Results from the tilted Fermi surface calculations in
+                                                                                                    their orbitals pairwise with opposite mν -projections.
+Fig. 12 for protons, top diagram and neutrons, bottom
+diagram, show that the single particle orbitals lead to the
+sought spin estimate M = |3/2 − 1/2| = 1 ↔ I = 1. A                                                                                        π
+projection 3/2+ is generated by the 63rd neutron occu-                                                                             5.     Ig.s. = 1+ ground state in 114 Rh
+pying again the g7/2,m=3/2 orbital. The couple formed
+by the 61st and the 62nd neutrons occupies a pair of                                                  Interestingly, the formal spin-projection contributions
+opposite mν -projection orbitals, h11/2,m=±5/2 , and thus                                           calculated for 114 Rh are the same as the ones for 110 Rh
+results in a null spin contribution to the final projection                                         but at a visibly smaller quadrupole deformation, here at
+                                                                                                                                                                                        17
+
+
+                         0                                                                                        0
+                                                                    1g7/2                                                                                        1g7/2
+                                                                    1h11/2                                                                                       1h11/2
+
+
+
+
+ Proton Energy [MeV]                                                                      Proton Energy [MeV]
+                         -4                                                                                       -4
+
+                                                                            1g9/2                                                                                      1g9/2
+                         -8                                                                                       -8
+                                                                                                                                                                                    +
+                                                                                                                                                                    Ipπ = 1/2
+                                                                      Ipπ = −1/2+
+                        -12                                                                                      -12
+
+                        -16   Deformation:                                                                       -16   Deformation:
+                              β2 = +0.28                                                                               β2 = +0.30
+                              β4 = +0.04                                                                               β4 = +0.02
+                        -20                                                                                      -20
+
+
+
+                         0                                                      1h11/2                            0                                                        1h11/2
+                                                                    1g7/2                                                                                    1g7/2
+
+
+
+
+ Neutron Energy [MeV]                                                                     Neutron Energy [MeV]
+                         -4                                                                                       -4
+                                                                                                                                                                    Inπ = 1/2+
+                         -8                                             Inπ = 3/2+                                -8
+                                                                                                                                                                       1g9/2
+                                                                            1g9/2                                                                        1f5/2
+                        -12                                                                                      -12
+
+                        -16   Deformation:                                                                       -16   Deformation:
+                              β2 = +0.28                                                                               β2 = +0.30
+                              β4 = +0.04                                                                               β4 = +0.02
+                        -20                                                                                      -20
+
+                               - 13
+                                 2
+                                        - 29   - 52   - 21 12   5
+                                                                2
+                                                                       9
+                                                                       2
+                                                                                    13
+                                                                                    2
+                                                                                                                        - 13
+                                                                                                                          2
+                                                                                                                                 - 29   - 52   - 21 12   5
+                                                                                                                                                         2
+                                                                                                                                                                   9
+                                                                                                                                                                   2
+                                                                                                                                                                               13
+                                                                                                                                                                               2
+   108                                                                                      112
+    45Rh63                                                mν                                 45Rh67                                                mν
+
+
+
+
+FIG. 12. Single particle energies, eν vs. angular momentum                               FIG. 13. These single particle diagrams correspond to
+projection mν for protons, top, and neutrons, bottom. Notice                             the largest quadrupole deformation in the series: α20 ↔
+that the resulting proton projection is M = −1/2 originating                             β2 = 0.30. Here we collect two smallest possible projec-
+from the unpaired g7/2,m=−1/2 orbital whereas the 63rd neu-                              tions of 1/2+ , once obtained by 67th neutron occupying the
+tron occupying g7/2,m=3/2 orbital resulting in M = 3/2. Both                             s1/2,m=+1/2 orbital and once with the 45th proton occupy-
+configurations being of negative parity result in the positive                           ing its g7/2,m=+1/2 orbital, all in the zones of several orbitals
+parity of the final product wave function φ = φprot. · φneut. .                          interacting via well known Landau-Zener non-crossing rule.
+                                                                                         All the remaining valence neutrons occupy their orbitals with
+                                                                                         both mν -projections pairwise occupied with the null contri-
+                                                                                         bution to the final M value.
+
+β2 = 0.24 compared to β2 = 0.28. Whereas the proton
+occupation configurations are the same, despite visible                                                                 6.      π
+                                                                                                                               Ig.s. = 1+ ground state in 116 Rh
+differences in the distributions of the “bullets” – in both
+cases we have the exact solutions of the tilted Fermi sur-                                  In the case of 116 Rh, we are entering particularly inter-
+face algorithm with all occupied levels lying totally be-                                esting results switching from the prolate shape to oblate
+low the corresponding straight lines in the single-particle                              shape configurations as indicated by the reversing in the
+diagrams – in the neutron case, with two extra particles                                 umbrella plot shape in Fig. 15. In geometrical terms the
+present, the tilted Fermi level algorithm is respected only                              occurring shape transition represents highly non-trivial
+in the 110 Rh case. This is because in the case of 114 Rh we                             transformation since we are passing from quadrupole de-
+have s1/2,m=±1/2 couple occupied, the latter disobeying                                  formations typically of the order of β2 ≈ +0.25 to the
+the tilting pattern.                                                                     strongly oblate ones of the order of β2 ≈ −0.25.
+  At the end, the numerical values of the projections are                                   Our tilted Fermi surface solution is illustrated in
+equal in both cases, M = 1; graphical illustration of the                                Fig. 15 with the diagrams which show that both protons
+discussed patterns is to be seen from Fig. 14.                                           and neutrons contribute with projection mν = +1/2.
+                                                                                         Consequently, as the result of the contributions with the
+   Similarly as for 106 Rh, we do not obtain E = 0 but a                                 smallest angular momentum projections of single particle
+slight discrepancy of a couple of hundreds of keV, that                                  orbitals we find: M = |1/2 + 1/2| = 1 ↔ I = 1.
+                                                                                            116
+can be qualified as imperfection in terms of the single-                                        Rh is the only case where the calculated energies
+nucleon level positions.                                                                 are far above the ground state, slightly over 1 MeV. Here
+                                                                                                                                                                                          18
+
+
+                         0                                                  1h11/2                                    0
+                                                                        1g7/2
+
+
+
+
+ Proton Energy [MeV]                                                                          Proton Energy [MeV]
+                         -4                                                                                           -4                                                         1h11/2
+
+                                                                                1g9/2                                 -8                                             1g7/2
+                         -8
+                                                                                       +                                                                                     Ipπ = 1/2+
+                                                                             I pπ = 7/2
+                        -12                                         1f5/2                                            -12
+                                                                                                                                                                             1g9/2
+
+                        -16   Deformation:                                                                           -16   Deformation:                          1f5/2
+                              β2 = +0.24                                                                                   β2 = −0.22
+                              β4 = +0.00                                                                                   β4 = −0.10
+                        -20                                                                                          -20
+
+
+
+                         0                                                                                            0
+                                                                                    1h11/2                                 Deformation:
+                                                                     1g7/2
+                                                                                                                           β2 = −0.22
+
+
+
+
+ Neutron Energy [MeV]                                                                         Neutron Energy [MeV]
+                         -4                                                                                           -4   β4 = −0.10                                    Inπ = 1/2+
+                                                                            Inπ = −5/2+
+                                                                                                                                                                                 1h11/2
+                         -8                                                                                           -8                                             1g7/2
+                                                                                                                                                                 1d5/2
+                                                                                1g9/2
+                                                                1f5/2
+                        -12                                                                                          -12
+
+                                                                                                                                                                             1g9/2
+                        -16   Deformation:                                                                           -16                                         1f5/2
+                              β2 = +0.24
+                              β4 = +0.00
+                        -20                                                                                          -20
+
+                               - 13
+                                 2
+                                        - 29   - 52   - 21 12   5
+                                                                2
+                                                                            9
+                                                                            2
+                                                                                        13
+                                                                                        2
+                                                                                                                            - 13
+                                                                                                                              2
+                                                                                                                                     - 29   - 52   - 21 12   5
+                                                                                                                                                             2
+                                                                                                                                                                         9
+                                                                                                                                                                         2
+                                                                                                                                                                                     13
+                                                                                                                                                                                     2
+   114                                                                                          116
+    45Rh69                                                mν                                     45Rh71                                                mν
+
+
+
+
+FIG. 14. Here the negative projection −5/2+ is obtained by                                   FIG. 15. This 116 Rh diagram correspond to the oblate shape
+the 69th neutron occupying the uncompensated d5/2,m=−5/2                                     of β2 = −0.22 as evidenced by the reversing of the umbrella
+orbital in the zone of several orbitals interacting via well                                 shape.
+known Landau-Zener repulsion rules, whereas the remaining
+valence neutrons occupy their orbital pairwise with the null
+contribution to the final projection value. In contrast, pro-
+ton occupation pattern follows clearly the tilted Fermi surface
+scenario with the unpaired occupation of g9/2,m=7/2 level.
+
+
+the energy expected to be the lowest in the yrast line,
+happens to be very high and cannot be qualified as the
+result of imperfections in the single-nucleon energies. It
+should be noted that for two more cases, 106,114 Rh, the
+calculated energy of the ground state is not the lowest,
+but only by a small margin of a few 100s of keV.
+                                                                                                                              19
+
+
+
+
+ [1] P. E. Garrett, M. Zielińska, and E. Clement, Progress in         Ion Processes 142, 95 (1995).
+     Particle and Nuclear Physics 124, 103931 (2022).             [13] G. Bollen, R. B. Moore, G. Savard, and H. Stolzenberg,
+ [2] R. Orford, F. G. Kondev, G. Savard, J. A. Clark, W. S.            J. Appl. Phys. 68, 4355 (1990).
+     Porter, D. Ray, F. Buchinger, M. T. Burkey, D. A.            [14] R. Orford, J. Clark, G. Savard, A. Aprahamian,
+     Gorelov, D. J. Hartley, J. W. Klimes, K. S. Sharma, A. A.         F. Buchinger, M. Burkey, D. Gorelov, J. Klimes, G. Mor-
+     Valverde, and X. L. Yan, Phys. Rev. C 102, 011303                 gan, A. Nystrom, W. Porter, D. Ray, and K. Sharma,
+     (2020).                                                           Nuclear Instruments and Methods in Physics Research
+ [3] S. Eliseev, K. Blaum, M. Block, C. Droese, M. Gon-                Section B: Beam Interactions with Materials and Atoms
+     charov, E. Minaya Ramirez, D. A. Nesterenko, Y. N.                463, 491 (2020).
+     Novikov, and L. Schweikhard, Phys. Rev. Lett. 110,           [15] M. Wang, W. Huang, F. Kondev, G. Audi, and S. Naimi,
+     082501 (2013).                                                    Chinese Physics C 45, 030003 (2021).
+ [4] F. Kondev, M. Wang, W. Huang, S. Naimi, and G. Audi,         [16] The software SMC can be downloaded here https://
+     Chinese Physics C 45, 030001 (2021).                              groups.frib.msu.edu/lebit/downloads/index.html.
+ [5] M. Hukkanen, W. Ryssens, P. Ascher, M. Bender, T. Ero-       [17] U. Hager, V.-V. Elomaa, T. Eronen, J. Hakala, A. Joki-
+     nen, S. Grévy, A. Kankainen, M. Stryjczyk, L. Al Ayoubi,         nen, A. Kankainen, S. Rahaman, S. Rinta-Antila,
+     S. Ayet, O. Beliuskina, C. Delafosse, W. Gins, M. Ger-            A. Saastamoinen, T. Sonoda, and J. Äystö, Phys. Rev.
+     baux, A. Husson, A. Jokinen, D. A. Nesterenko, I. Po-             C 75, 064302 (2007).
+     hjalainen, M. Reponen, S. Rinta-Antila, A. de Roubin,        [18] V. Kolhinen, Phd thesis, University of Jyväskylä (2003).
+     and A. P. Weaver, Phys. Rev. C 107, 014306 (2023).           [19] A. Jokinen, J. Äystö, P. Dendooven, K. Eskola, Z. Janas,
+ [6] R. D. Woods and D. S. Saxon, Phys. Rev. 95, 577 (1954).           P. P. Jauho, M. E. Leino, J. M. Parmonen, H. Penttilä,
+ [7] W. S. Porter, B. Ashrafkhani, J. Bergmann, C. Brown,              K. Rykaczewski, and P. Taskinen, Zeitschrift für Physik
+     T. Brunner, J. D. Cardona, D. Curien, I. Dedes,                   A Hadrons and Nuclei 340, 21 (1991).
+     T. Dickel, J. Dudek, E. Dunling, G. Gwinner, Z. Hock-        [20] K.-L. Kratz and B. Pfeiffer, “private communication,”
+     enbery, J. D. Holt, C. Hornung, C. Izzo, A. Jacobs,               (2000).
+     A. Javaji, B. Kootte, G. Kripkó-Koncz, E. M. Lykiar-        [21] R. Knöbel, Phd thesis, JLU Giessen (2008).
+     dopoulou, T. Miyagi, I. Mukul, T. Murböck, W. R. Plaß,      [22] M. Stryjczyk, A. Jaries, W. Ryssens, M. Bender,
+     M. P. Reiter, J. Ringuette, C. Scheidenberger, R. Silwal,         A. Kankainen, T. Eronen, Z. Ge, I. D. Moore,
+     C. Walls, H. L. Wang, Y. Wang, J. Yang, J. Dilling, and           M. Mougeot, A. Raggio, and J. Ruotsalainen, “Discov-
+     A. A. Kwiatkowski, Phys. Rev. C 105, L041301 (2022).              ery of a new long-lived isomer in 114 rh via penning-trap
+ [8] G. Savard, S. Baker, C. Davids, A. Levand, E. Moore,              mass spectrometry,” (2024), arXiv:2409.15016 [nucl-ex].
+     R. Pardo, R. Vondrasek, B. Zabransky, and G. Zinkann,        [23] J. Äystö, C. Davids, J. Hattula, J. Honkanen, K. Honka-
+     Nuclear Instruments and Methods in Physics Research               nen, P. Jauho, R. Julin, S. Juutinen, J. Kumpulainen,
+     Section B: Beam Interactions with Materials and Atoms             T. Lönnroth, A. Pakkanen, A. Passoja, H. Penttilä,
+     266, 4086 (2008), proceedings of the XVth International           P. Taskinen, E. Verho, A. Virtanen, and M. Yoshii, Nu-
+     Conference on Electromagnetic Isotope Separators and              clear Physics A 480, 104 (1988).
+     Techniques Related to their Applications.                    [24] G. Lhersonneau, Y. Wang, R. Capote, J. Suhonen,
+ [9] D. J. Hartley, F. G. Kondev, R. Orford, J. A. Clark,              P. Dendooven, J. Huikari, K. Peräjärvi, and J. C. Wang,
+     G. Savard, A. D. Ayangeakaa, S. Bottoni, F. Buchinger,            Phys. Rev. C 67, 024303 (2003).
+     M. T. Burkey, M. P. Carpenter, P. Copp, D. A. Gorelov,       [25] The Universal Woods-Saxon Hamiltonian and the asso-
+     K. Hicks, C. R. Hoffman, C. Hu, R. V. F. Janssens,                ciated ‘universal parametrization’ has been developed in
+     J. W. Klimes, T. Lauritsen, J. Sethi, D. Seweryniak, K. S.        a series of articles and continue on being used with-
+     Sharma, H. Zhang, S. Zhu, and Y. Zhu, Phys. Rev. Lett.            out modifications to this day. J. Dudek, T. Werner,
+     120, 182502 (2018).                                               Journal of Physics G: Nuclear Physics 4, 1543 (1978);
+[10] C. N. Davids and D. Peterson, Nuclear Instruments and             J. Dudek, A. Majhofer, J. Skalski, T. Werner, S. Cwiok,
+     Methods in Physics Research Section B: Beam Interac-              and W. Nazarewicz, Journal of Physics G: Nuclear
+     tions with Materials and Atoms 266, 4449 (2008), pro-             Physics 5, 1359 (1979); J. Dudek, W. Nazarewicz, and
+     ceedings of the XVth International Conference on Elec-            T. Werner, Nuclear Physics A 341, 253 (1980); J. Dudek,
+     tromagnetic Isotope Separators and Techniques Related             Z. Szymański, and T. Werner, Phys. Rev. C 23, 920
+     to their Applications.                                            (1981); S. Ćwiok, J. Dudek, W. Nazarewicz, J. Skalski,
+[11] T. Y. Hirsh, N. Paul, M. Burkey, A. Aprahamian,                   and T. Werner, Computer Physics Communications 46,
+     F. Buchinger, S. Caldwell, J. A. Clark, A. F. Levand,             379 (1987).
+     L. L. Ying, S. T. Marley, G. E. Morgan, A. Nystrom,          [26] To illustrate the frequent use of the ‘universal’ Woods-
+     R. Orford, A. P. Galvan, J. Rohrer, G. Savard, K. S.              Saxon phenomenological mean-field Hamiltonian we
+     Sharma, and K. Siegl, Nuclear Instruments and Methods             quote below the articles which appeared only in one year
+     in Physics Research Section B: Beam Interactions with             (2013) and only in one journal: D. S. Delion, and J.
+     Materials and Atoms 376, 229 (2016), proceedings of the           Suhonen, Phys. Rev. C 87, 024309 (2013); J. Rissanen,
+     XVIIth International Conference on Electromagnetic Iso-           R. M. Clark, K. E. Gregorich, J. M. Gates, C. M. Camp-
+     tope Separators and Related Topics (EMIS2015), Grand              bell, H. L. Crawford, M. Cromaz, N. E. Esker, P. Fal-
+     Rapids, MI, U.S.A., 11-15 May 2015.                               lon, U. Forsberg, O. Gothe, I.-Y. Lee, H. L. Liu, A. O.
+[12] M. König, G. Bollen, H.-J. Kluge, T. Otto, and J. Sz-            Machiavelli, P. Mudder, H. Nitsche, G. Pang, A. Rice,
+     erypo, International Journal of Mass Spectrometry and             D. Rudolph, M. A. Stoyer, A. Wiens, and F. R. Xu,
+                                                                                                                             20
+
+     Phys. Rev. C 88, 044313 (2013); W. Brodziński and               quet, B. Fornal,          and A. Gozdz, International
+     J. Skalski, Phys. Rev. C 88, 044307 (2013); S. Lalkovski,        Journal of Modern Physics E 21, 1250053 (2012),
+     A. M. Bruce, A. M. Denis Bacelar, M. Górska, S. Pietri,         https://doi.org/10.1142/S021830131250053X.
+     Z. Podolyák, P. Bednarczyk, L. Caceres, E. Casare-         [34] J. Dobaczewski and J. Dudek, Computer Physics Com-
+     jos, I. J. Cullen, P. Doornenbal, G. F. Farrelly, A. B.          munications 102, 166 (1997).
+     Garnsworthy, H. Geissel, W. Gelletly, J. Gerl, J. Gre-      [35] J. Dobaczewski and J. Dudek, Computer Physics Com-
+     bosz, C. Hinke, G. Ilie, D. Ivanova, G. Jaworski,                munications 102, 183 (1997).
+     S. Kisyov, I. Kojouharov, N. Kurz, N. Minkov, S. Myal-      [36] J. Dobaczewski and J. Dudek, Computer Physics Com-
+     ski, M. Palacz, P. Petkov, W. Prokopowicz, P. H. Re-             munications 131, 164 (2000).
+     gan, H. Schaffner, S. Steer, S. Tashenov, P. M. Walker,     [37] N. Schunck, J. Dobaczewski, W. Satula, P. Baczyk,
+     and H. J. Wollersheim, Phys. Rev. C 88, 024302 (2013);           J. Dudek, Y. Gao, M. Konieczka, K. Sato, Y. Shi,
+     H. L. Liu and F. R. Xu, Phys. Rev. C 87, 067304 (2013);          X. Wang, and T. Werner, Computer Physics Communi-
+     D. S. Delion and R. J. Liotta, Phys. Rev. C 87, 041302           cations 216, 145 (2017).
+     (2013); D. S. Delion, R. J. Liotta, and R. Wyss, Phys.      [38] P. Möller, A. Sierk, T. Ichikawa, and H. Sagawa, Atomic
+     Rev. C 87, 034328 (2013); D. Deleanu, D. L. Balaban-             Data and Nuclear Data Tables 109-110, 1 (2016).
+     ski, T. Venkova, D. Bucurescu, N. Marginean, E. Gan-        [39] W. Nazarewicz, J. Dudek, R. Bengtsson, T. Bengtsson,
+     ioglu, G. Cata-Danil, L. Atanasova, I. Cata-Danil, P. De-        and I. Ragnarsson, Nuclear Physics A 435, 397 (1985).
+     tistov, D. Filipescu, D. Ghita, T. Glodariu, M. Ivascu,     [40] C. J. Gallagher and S. A. Moszkowski, Phys. Rev. 111,
+     R. Marginean, C. Mihai, A. Negret, S. Pascu, T. Sava,            1282 (1958).
+     L. Stroe, G. Suliman, and N. V. Zamfir, Phys. Rev. C        [41] From ENSDF database as of April 9 2024, Version avail-
+     87, 014329 (2013).                                               able at http://www.nndc.bnl.gov.
+[27] I. Dedes and J. Dudek, Phys. Rev. C 99, 054310 (2019).      [42] J. Kurpeta, W. Urban, C. Droste, A. Plochocki, S. G.
+[28] A. Gaamouci, I. Dedes, J. Dudek, A. Baran, N. Ben-               Rohoziński, T. Rza̧ca-Urban, T. Morek, L. Próchniak,
+     hamouda, D. Curien, H. L. Wang, and J. Yang, Phys.               K. Starosta, J. Äystö, H. Penttilä, J. L. Durell, A. G.
+     Rev. C 103, 054311 (2021).                                       Smith, G. Lhersonneau, and I. Ahmad, The European
+[29] I. Dedes Nonell, Stochastic approach to the problem of           Physical Journal A 33, 307 (2007).
+     predictive power in the theoretical modeling of the mean-   [43] J. Kurpeta, J. Rissanen, A. Plochocki, W. Urban, V.-V.
+     field, Phd thesis, Université de Strasbourg (2017).             Elomaa, T. Eronen, J. Hakala, A. Jokinen, A. Kankainen,
+[30] C. Hornung, D. Amanbayev, I. Dedes, G. Kripko-Koncz,             P. Karvonen, T. Malkiewicz, I. D. Moore, H. Pent-
+     I. Miskun, N. Shimizu, S. Ayet San Andres, J. Bergmann,          tilä, A. Saastamoinen, G. S. Simpson, C. Weber, and
+     T. Dickel, J. Dudek, J. Ebert, H. Geissel, M. Gorska,            J. Äystö, Phys. Rev. C 82, 064318 (2010).
+     H. Grawe, F. Greiner, E. Haettner, T. Otsuka, W. R.         [44] S. Beck, B. Kootte, I. Dedes, T. Dickel, A. A.
+     Plass, S. Purushothaman, A.-K. Rink, C. Scheiden-                Kwiatkowski, E. M. Lykiardopoulou, W. R. Plaß,
+     berger, H. Weick, S. Bagchi, A. Blazhev, O. Charviakova,         M. P. Reiter, C. Andreoiu, J. Bergmann, T. Brunner,
+     D. Curien, A. Finlay, S. Kaur, W. Lippert, J.-H. Otto,           D. Curien, J. Dilling, J. Dudek, E. Dunling, J. Flow-
+     Z. Patyk, S. Pietri, Y. K. Tanaka, Y. Tsunoda, and J. S.         erdew, A. Gaamouci, L. Graham, G. Gwinner, A. Jacobs,
+     Winfield, Physics Letters B 802, 135200 (2020).                  R. Klawitter, Y. Lan, E. Leistenschneider, N. Minkov,
+[31] F. A. Beck, J. Dudek, B. Haas, J. C. Merdinger,                  V. Monier, I. Mukul, S. F. Paul, C. Scheidenberger, R. I.
+     A. Nourreddine, Y. Schutz, J. P. Vivien, P. Hubert,              Thompson, J. L. Tracy, M. Vansteenkiste, H.-L. Wang,
+     D. Dassié, G. Bastin, L. Nguyen, J. P. Thibaud, and             M. E. Wieser, C. Will, and J. Yang, Phys. Rev. Lett.
+     W. Nazarewicz, Zeitschrift für Physik A Atoms and Nu-           127, 112501 (2021).
+     clei 319, 119 (1984).                                       [45] A. Bohr and B. Mottelson, Nuclear Structure: Volume II
+[32] M. J. A. de Voigt, J. Dudek, and Z. Szymański, Rev.             (Nuclear Deformations), Nuclear Structure, Vol. 2 (Basic
+     Mod. Phys. 55, 949 (1983).                                       Books, 1969).
+[33] J. Dudek, B. Szpak, A. Dromard, M.-G. Por-
+

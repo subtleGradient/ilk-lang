@@ -1,0 +1,518 @@
+                                               Mass spectrometry of 75 Zn ground and isomeric states from in-trap decay of 75 Cu
+
+                                                          M. Müller,1, ∗ N. A. Althubiti,2, 3 D. Atanasov,1, † K. Blaum,1 R. B. Cakirli,1 T. E. Cocolios,4
+                                                            F. Herfurth,5 S. Kreim,1 D. Lunney,6, ‡ V. Manea,1, 7, § N. Minkov,1, 8 D. Neidherr,5 M.
+                                                            Rosenbusch,9, ¶ L. Schweikhard,9 A. Welker,7, 10 F. Wienholtz,7, 9, ∗∗ and R. N. Wolf1, ††
+                                                                             1
+                                                                               Max-Planck-Institut für Kernphysik, 69117 Heidelberg, Germany
+                                                     2
+                                                         School of Physics and Astronomy, The University of Manchester, Manchester M13 9PL, United Kingdom
+                                                              3
+                                                                Physics Department, College of Science, Jouf University, Sakaka, Kingdom of Saudi Arabia
+                                                                       4
+                                                                         KU Leuven, Instituut voor Kern- en Stralingsfysica, 3001 Leuven, Belgium
+                                                                  5
+                                                                    GSI Helmholtzzentrum für Schwerionenforschung GmbH, 64291 Darmstadt, Germany
+                                                                          6
+                                                                            Université Paris-Saclay, CNRS/IN2P3, IJCLab, 91405 Orsay, France
+                                                                                                7
+                                                                                                  CERN, 1211 Geneva, Switzerland
+                                                                                     8
+                                                                                       Institute for Nuclear Research and Nuclear Energy,
+                                                                                  Bulgarian Academy of Sciences, BG-1784 Sofia, Bulgaria
+                                                                         9
+                                                                           Universität Greifswald, Institut für Physik, 17487 Greifswald, Germany
+
+
+
+
+arXiv:2603.13868v1 [nucl-ex] 14 Mar 2026
+                                                                                10
+                                                                                   Technische Universität Dresden, 01069 Dresden, Germany
+                                                                                                     (Dated: March 17, 2026)
+                                                               We report on high-precision mass measurements of the ground and first isomeric state of 75 Zn,
+                                                            performed using the time-of-flight ion-cyclotron-resonance technique at the ISOLTRAP Penning-
+                                                            trap mass spectrometer at ISOLDE/CERN. The isomeric state was produced using in-trap decay
+                                                            of 75 Cu. This marks the first direct investigation of the isomeric state of 75 Zn via mass spectrom-
+                                                            etry. The isomer was observed at an excitation energy of 123.7(20) keV, in 2 σ agreement with the
+                                                            value previously determined through decay spectroscopy. In addition, our measurements correct a
+                                                            misassignment of the ground-state mass excess based on a previous measurement by Baruah et al.,
+                                                            revising the value to −62 681.0(21) keV. To further investigate the earlier discrepancy, we explored
+                                                            the spin-parity assignments of the ground and isomeric states in 75 Zn using Skyrme Hartree-Fock
+                                                            plus Bardeen-Cooper-Schrieffer theoretical calculations, given the absence of definitive experimental
+                                                            data. In light of the laser spectroscopy results from Wraith et al., our results add strong evidence
+                                                            for a spin-1/2 ground state, which would agree with large-scale shell-model predictions as well as
+                                                            explaining disagreements with the Monte Carlo Shell Model.
+
+
+                                                                 I.   INTRODUCTION                                 revealing evidence for a shape transition between N = 40
+                                                                                                                   and N = 42 close to Z = 28. These findings suggest that
+                                                                                                                   72,74
+                                              The zinc isotopic chain is of particular relevance, being                  Zn exhibit γ-softness, while [9] further proposes that
+                                                                                                                   72
+                                           the first even-Z chain above the closed Z = 28 shell,                      Zn has an average deformation close to maximal triax-
+                                           nickel. As a result, the odd-N zinc isotopes are sensitive              iality in the γ degree of freedom.
+                                           to the evolution of neutron orbitals, which can be studied                 Additionally, laser spectroscopy studies have confirmed
+                                           through the properties of their low-lying states.                       the existence of triaxial shapes in even-mass 72,74 Zn iso-
+                                              Both even-even and odd-A Zn isotopes have been                       topes and in the 5/2+ isomeric state of 73 Zn [4]. Such
+                                           explored by various techniques, including γ-ray spec-                   triaxial deformations are consistent with those observed
+                                           troscopy [1, 2], laser spectroscopy [3–5], and mass spec-               in the heavier even-even isotopes of Ge and Se within the
+                                           trometry [6, 7]. Notably, [8] provided the first direct                 same region [10–16].
+                                           lifetime measurements of the 2+ states in 72 Zn and 74 Zn,                 In the field of mass spectrometry, the first mea-
+                                                                                                                   surement of 81 Zn, along with the neutron-rich isotopes
+                                                                                                                   71m,72−80
+                                                                                                                              Zn, was performed at ISOLTRAP in 2005 [6].
+                                                                                                                   Following work extended the Zn mass measurements up
+                                            ∗ Contact author: marius.mueller@mpi-hd.mpg.de                         to 82 Zn [7]. In [6], only a single long-lived state of 75 Zn
+                                            † Present address:  Belgian Nuclear Research Centre, SCK CEN,          was observed, and its mass was assigned to the ground
+                                              Mol, Belgium                                                         state. Subsequently, in 2011, Ilyushkin et al. [1] investi-
+                                            ‡ Present address: CNRS-TRIUMF International Research Labo-
+                                                                                                                   gated the β-decay of 75 Cu into states of 75 Zn and, for the
+                                              ratory for Nuclear Physics, Nuclear Astrophysics and Accelerator
+                                              Technology, Vancouver, Canada                                        first time, identified an isomeric level at 127.01(9) keV
+                                            § Present address: Université Paris-Saclay, CNRS/IN2P3, IJCLab,       that had not been observed in the mass-spectrometry
+                                              91405 Orsay, France                                                  study of [6]. To clarify this situation, we present here new
+                                            ¶ Present address: RIKEN Nishina Center for Accelerator-Based
+                                                                                                                   experimental mass data for 75 Zn obtained at ISOLTRAP
+                                              science, 351-0198 Wako, Saitama, Japan                               [17, 18]. Because this state is not delivered in suffi-
+                                           ∗∗ Present address: Institut für Kernphysik, Technische Universität
+
+                                              Darmstadt, 64289 Darmstadt, Germany                                  cient quantities directly from the target, we have pro-
+                                           †† Present address: ARC Centre for Engineered Quantum Systems,          duced it through in-trap β-decay [19, 20] of 75 Cu in the
+                                              School of Physics, The University of Sydney, Sydney, NSW 2006,       ISOLTRAP preparation Penning trap. Alongside the
+                                              Australia                                                            experimental results, we also provide Skyrme Hartree-
+                                                                                                                            2
+
+Fock plus Bardeen-Cooper-Schrieffer (HF-BCS) calcula-           of the ions of interest (IoI) from isobaric contaminants.
+tions for 75 Zn. The details of the experimental setup,         This separation is then exploited to remove unwanted
+procedures, and data analysis are described in Sec. II,         species during ejection using a Bradbury-Nielsen gate.
+while Sec. III presents the experimental and theoretical        The remaining 75 Cu+ ions are subsequently transferred
+results in the context of earlier work. Finally, Sec. IV        to the preparation Penning trap, where they undergo he-
+summarizes and concludes the study.                             lium buffer-gas cooling.
+                                                                   Penning traps store charged particles via a superpo-
+                                                                sition of a homogeneous magnetic field and an electric
+   II.   EXPERIMENT AND DATA ANALYSIS                           quadrupole field. This field configuration generates an
+                                                                ion motion, which can be decomposed into three eigen-
+         A.   Ion production and in-trap decay                  modes: the axial mode, the cyclotron mode, and the
+                                                                magnetron mode. These eigenmodes have characteristic
+                                                                eigenfrequencies, the axial frequency νz , the modified cy-
+   At the ISOLDE facility radioactive-ion beams (RIB)
+                                                                clotron frequency ν+ , and the magnetron frequency ν− ,
+are produced via the isotope separation on-line (ISOL)
+                                                                which are described by the following equations in the ab-
+method [21, 22]. Unlike the experiment presented in [6],
+75                                                              sence of field imperfections:
+   Zn was not produced directly in target. Instead, the β-
+decay parent nucleus 75 Cu was produced and transported                                       1 q
+to ISOLTRAP. To generate neutron-rich, medium-mass                                    νc =        B,                       (1)
+                                                                                             2π m
+nuclei such as 75 Cu, neutron-induced fission reactions
+were utilized, effectively suppressing the production of                                     r
+neutron-deficient contaminants.                                                          1                q
+   Proton bunches accelerated to a kinetic energy of                               νz =          2C2 V0     ,              (2)
+                                                                                        2π                m
+1.4 GeV by CERN’s proton synchrotron booster were di-
+rected onto a tungsten spallation target, also referred                                     s                       
+to as a neutron converter [23]. The resulting spalla-                                                          2
+                                                                                   νc                     νz
+tion neutrons initiated fission reactions in a nearby thick                 ν± =       1±        1−2                  ,   (3)
+uranium carbide target. The fission products diffused                              2                       νc
+and effused from the target into a temperature-regulated
+transfer line, which transported the neutral atoms to an        with the cyclotron frequency νc , the electric charge q,
+ion source. In this experiment, copper atoms were se-           the mass m, the magnetic flux density B, the quadratic
+lectively ionized to the singly charged state using the         expansion coefficient C2 of the electric potential, and the
+resonance ionization laser ion source (RILIS) [24].             trapping voltage V0 .
+   In the following stage, the Cu+ ions were acceler-              An initial waiting time inside the preparation Penning
+ated using a 30 kV potential and directed to the high-          trap serves to cool the axial and cyclotron mode of the
+resolution separator (HRS) of ISOLDE. There, non-               stored ions, utilizing collisions with helium buffer gas.
+isobaric contaminants (A ̸= 75) were removed from the           Typically, a cooling time of a few 10 ms is sufficient to
+ion beam using two sector magnets. The purified 75 Cu+          thermalize the modes. However, for 75 Cu+ , an extended
+ions were subsequently delivered as a quasi-continuous          cooling time, which was varied between 1 and 9 s was
+beam to the ISOLTRAP setup (Fig. 1), where time-of-             used, which allowed the majority of the ions to undergo
+flight ion-cyclotron-resonance (ToF-ICR) [26] measure-          in-trap β-decay, producing both the ground and first iso-
+ments were carried out.                                         meric state of 75 Zn+ . To remove any residual 75 Cu+ ions,
+   The ISOLTRAP measurement cycle begins in the                 mass-selective buffer gas cooling was employed [29].
+helium-filled radio-frequency quadrupole cooler and                For this, an initial 25 ms quadrupole excitation at
+buncher (RFQ CB) [27], which is located on a 30 kV              the estimated cyclotron frequency of 75 Zn+ was ap-
+high-voltage platform, where incoming ions are decel-           plied, which selectively couples the magnetron and cy-
+erated, accumulated and cooled via collisions with he-          clotron mode of this species via the sideband relation
+lium buffer gas. After a cooling period of 10 ms, the ions      νc = ν− + ν+ . In combination with the collisional cooling
+are extracted as a bunch, decelerated to approximately          of the cyclotron mode, this coupling effectively cools the
+3.2 keV by a pulse-down drift-tube electrode, and then          magnetron mode, which is, in contrast to the other two
+injected into a multi-reflection time-of-flight mass spec-      modes, heated by the buffer gas collisions. Then a 10 ms
+trometer/separator (MR-ToF MS) [28] for further purifi-         dipole excitation at the magnetron frequency, which is
+cation. Inside the MR-ToF MS, another pulsed drift tube         to first-order mass independent, was applied to drive all
+is used to further reduce the ion energy and to confine the     ions onto large magnetron orbits. The IoI were then se-
+ion bunch between two sets of mirror electrodes, forming        lectively recentered by another 25 ms quadrupole excita-
+a trapping potential. The ions oscillate back and forth for     tion at νc , after which a cooling time of 25 ms served to
+a predetermined number of revolutions. Because ions of          rethermalize the cyclotron mode.
+different masses travel at slightly different velocities, the      During extraction from the preparation trap, an aper-
+mass-dependent flight times result in a spatial separation      ture blocked the contaminant ions, which remained on
+                                                                                                                                 3
+
+
+                                                                       MCP ToF-Detector
+
+
+
+                 75
+                   Cu                                                   Measurement
+                                                                        Penning Trap
+                1.224(3) s
+                                                                          B = 5.9 T
+                                               75m
+                                                        Zn   5# s
+                                                   75
+                                                        Zn 10.2(2) s
+
+
+
+
+                                              75
+                                                 Cu+                     Preparation
+                                              75
+                                                 Zn+, 75mZn+            Penning Trap
+                                              85
+                                                 Rb+, 133Cs+              B = 4.7 T
+
+                        Ofﬂine
+                      Ion Source     RFQ CB                         MR-ToF MS
+
+        ISOLDE RIB
+
+
+
+FIG. 1. Schematic of the ISOLTRAP setup. The black arrows illustrate the ion path for the ions of interest, originating from
+the ISOLDE RIB source, and for the reference ions, produced by an offline alkali ion source, as they pass through the four ion
+traps of the ISOLTRAP system. The inset displays the decay scheme of 75 Cu to the ground and isomeric states of 75 Zn with
+the associated half-lifes [25].
+
+
+large magnetron orbits, allowing only the recentered IoI               course of two days, with a cumulative ion count of 10653.
+to pass through. Finally, the IoI were transferred to the              These measurements were periodically interrupted to ac-
+measurement Penning trap, where their cyclotron fre-                   quire reference ToF spectra using 85 Rb+ ions from an
+quency νc was determined via the ToF-ICR technique                     offline alkali surface ion source. The reference mea-
+[26].                                                                  surements served to calibrate the magnetic field in the
+                                                                       measurement trap and to determine the dimensionless
+                                                                       mass ratio
+           B.    ToF-ICR mass measurement
+                                                                                                mioi   νc,ref
+                                                                                           r=        =        ,                (4)
+                                                                                                mref   νc,ioi
+   The ToF-ICR measurement begins with a 10 ms phase-
+locked dipolar magnetron excitation [30], which drives                 where the charge ratio cancels out, as only singly charged
+the ions onto large magnetron orbits. This is followed                 ions were used, and the magnetic field dependence is elim-
+by a 600 ms quadrupole radio-frequency excitation at                   inated through temporal interpolation.
+νrf ≈ νc . When on resonance, the excitation couples
+the magnetron and cyclotron mode, and increases the
+cyclotron radius in the process. Since ν+ ≫ ν− , this
+coupling substantially increases the magnetic moment.                                     C.    Data Analysis
+   After the excitation, the ions are ejected from the mea-
+surement trap towards a microchannel plate (MCP) de-                      The individual data sets were analyzed with the ToF-
+tector. As they pass through the magnetic field gradient               ICR software package EVA [31], which employs the line
+of the magnet’s fringe field, the ions experience an ac-               shape described in [26]. To correct for systematic shifts
+celeration proportional to their magnetic moment. By                   caused by ion-ion interactions, a so-called z-class analysis
+recording the ToF as a function of excitation frequency,               was performed [32]. In this procedure, the cycles of each
+ToF resonances are obtained. A minimum corresponds                     ToF spectrum were grouped according to their count rate
+to resonant coupling at the cyclotron frequency νc . An                to generate sub-spectra. These sub-spectra were then
+example of such a ToF resonance, obtained in the 75 Zn                 fitted, and the z-class-corrected cyclotron frequency was
+run, is shown in Fig. 2.                                               obtained by linear extrapolation to a count rate equal to
+   A total of nine ToF resonances were recorded over the               the detector efficiency (ϵ ≈ 0.3). This corresponds to a
+                                                                                                                                                  4
+
+
+                                                   400                                                                      14
+                                                   380              75mZn +           75Zn +                                12
+
+
+
+
+                        Mean time-of-flight ( s)
+                                                   360
+                                                                                                                            10
+                                                   340
+                                                                                                                            8
+                                                   320
+                                                                                                                            6
+                                                   300
+                                                   280                                                                      4
+
+                                                   260                                                                      2
+                                                   240     2        1     0       1      2           3       4              0
+                                                               (Excitation frequency - 1215337.6) (Hz)
+FIG. 2. One of the nine recorded ToF double-resonances with binned ion counts (blue), averaged ToF values (black), and a fit
+to the data using the model described in the text (red).
+
+
+single ion per cycle, and therefore, no shift due to ion-ion                                  III.       RESULTS AND DISCUSSIONS
+interaction.
+                                                                                         The results of the data analysis are summarized in
+  Additional consistency checks were carried out by com-                              Table I and displayed in the left panel of Fig. 3, to-
+paring the z-class analysis with fits to the unfiltered data                          gether with the AME2020 mass value, which is based
+as well as with fits restricted to cycles containing at most                          on the measurement reported in [6]. The compar-
+two ions. Except for one low-statistics spectrum, affected                            ison of the mass excesses reveals a clear correspon-
+by a technical stop and therefore excluded from the final                             dence between the AME2020 value and the isomeric-
+results, all analyses agreed within their uncertainties.                              state mass excess obtained in this work. The value
+                                                                                      from [6] (−62 558.9(20) keV) is in 1 σ agreement with
+  Systematic contributions were accounted for by adopt-                               the new isomer mass. Our result is also in agreement
+ing a relative mass-dependent shift of 1.6 × 10−10 u−1                                with a recent MR-ToF measurement from RIKEN [35]
+and a residual statistical uncertainty of 8 × 10−9 , as                               (−62 571(13) keV), who also assumed they had measured
+established in [32, 33] from studies of carbon clus-                                  the ground state, but our measurement is over six times
+ters at ISOLTRAP. Cross-check measurements of 85 Rb+                                  more precise.
+against 133 Cs+ , performed before and after the zinc mea-                               From the ToF-ICR double-resonance measurements of
+surements, yielded frequency ratios consistent with the                               the two 75 Zn states following in-trap decay of 75 Cu, we
+atomic mass evaluation (AME2020) [34]. Ultimately, the                                could determine the branching ratio between the two
+dominant contribution to the uncertainty in the mass                                  states. In the in-trap decay measurements, the isomeric
+determination remained statistical. For the final results                             ratio was Nm /(Ng + Nm ) = 0.60(7) for the shortest stor-
+presented below, only the z-class evaluation was adopted.                             age time of 1 s, neglecting shifts in the ratio due to de-
+                                                                                      cays to 75 Ga. For the longest storage time of 9 s, the
+                                                                                      ratio shifted to 0.74(3), indicating that the half-life of
+                                                                                      the isomeric state exceeds the 5 s, estimated from trends
+                                                                                      in neighboring nuclei [25], and is likely larger than the
+                                                                                      half-life of the ground state. However, limited statistics
+      TABLE I. Experimental results obtained in this work                             preclude a definitive determination of the isomeric half-
+  Ion       Reference                                Mass ratio r       Mass Excess   life.
+                                                                         ∆ (keV)         The mass of 75 Zn produced directly at ISOLDE was
+ 75
+      Zn+    85
+                  Rb+             0.882 476 331(26)stat (7)sys -62681.0(21)           first measured in 2005 by Baruah et al. [6], where a single
+75m
+      Zn+    85
+                  Rb+             0.882 477 908(24)stat (7)sys -62556.3(20)           ion species was observed and attributed to the ground
+                                                                                      state of 75 Zn. Later, Ilyushkin et al. [1] reported the level
+                                                                                                                                                                     5
+
+                                                                                                  22                                  13.5
+
+
+
+
+                                                        Two-neutron separation energy S2n (MeV)
+                      62560                                                                                                           13.0
+                                                                                                  20
+                      62580                                                                                                           12.5
+                                                                                                  18                                  12.0
+
+
+
+  Mass excess (keV)
+                      62600                                                                                                                    45        46   47
+                                                                                                  16
+                      62620   62556.3
+                      62640                                                                       14
+                              62558.9                                                                     Se
+                                                                                                  12      Ge
+                      62660                                                                               Zn
+                                                                                                          Zn (this work)
+                      62680                                                                       10      Ni
+                     )              )              ])                                                  40          42         44        46          48        50
+ 7 5 Zn ( t h
+             is wor5km Zn (this work 75 Zn ([6, 34                                                                          Neutron number N
+                  7
+
+
+FIG. 3. (Left): Comparison of the mass excess values obtained in this work with those adopted in AME2020. The measured
+isomeric mass agrees within one combined standard deviation with the AME2020 value, determined 100 % by [6], indicating a
+previous misassignment. (Right): Two-neutron separation energies for nuclei in the vicinity of 75 Zn. Incorporating the present
+experimental results yields a smoother S2n trend. The inset highlights the adjusted values at N = 45 and N = 47.
+
+
+scheme of 75 Zn based on the β-decay of 75 Cu. Their γ-                                                     the ground state is 1/2− . In such a case, the spin–parity
+ray spectroscopy results tentatively assigned the ground                                                    assignments of several excited states would need to be
+and isomeric state of 75 Zn spin-parities of 7/2+ and 1/2− ,                                                reconsidered due to the established γ-ray transitions con-
+respectively.                                                                                               necting them. For instance, the 475 keV level, previously
+   It is well established that laser spectroscopy provides                                                  assigned as 9/2+ [1], would need to be reinterpreted as
+information on nuclear spin, but it cannot unambigu-                                                        1/2+,− , 3/2+,− or 5/2+,− .
+ously determine on its own which state corresponds to                                                         The right panel of Fig. 3 shows the two-neutron sepa-
+the ground state and which to an isomeric state. Laser                                                      ration energy
+spectroscopy studies reported in [3, 5] identified levels                                                      S2n (Z, N ) =BE(Z, N ) − BE(Z, N − 2)
+with spins 7/2 and 1/2. The corresponding parity as-                                                                                                               (5)
+signments were obtained from nuclear magnetic moment                                                                       = [m(Z, N − 2) + 2mn − m(Z, N )] c2 ,
+measurements. The laser-spectroscopy results are consis-
+                                                                                                            with the binding energy BE, the neutron mass mn and
+tent with the spin values proposed by the β-decay results
+                                                                                                            the speed of light c, as a function of neutron number for
+discussed earlier [1], but cannot by themselves decide on
+                                                                                                            Ni, Zn, Ge, and Se isotopes. Since this work distinguishes
+the ordering between the two states.
+                                                                                                            between the ground- and isomeric-state masses of 75 Zn,
+   An additional piece of information with respect to                                                       new S2n values at N = 45 and N = 47 have been ob-
+spin assignment comes from the production ratio of the                                                      tained, as highlighted in the inset of the figure. These
+two states. In laser-spectroscopy studies performed at                                                      results make the downward linear trend in S2n with in-
+ISOLDE, it was established that the production ratio be-                                                    creasing neutron number smoother.
+tween the 7/2 and 1/2 state in 75 Zn is 6:1 [3]. The corre-                                                    According to theoretical studies on the even-Z, N = 45
+sponding experiment used a similar target-ion-source as-                                                    isotones [1], the 7/2+ state arises from Coriolis mixing
+sembly and production mechanism (neutron-induced fis-                                                       among three neutrons occupying the 1g9/2 orbital, while
+sion of uranium) as the ISOLTRAP experiment of [6].                                                         the 1/2− state is a consequence of the nearby 2p1/2 or-
+The determined ratio is consistent with the expected                                                        bital. Low-lying 7/2+ states in this mass region have long
+yield of approximately 85 %, assuming the Madland-                                                          been interpreted as dominated by a (g9/2 )3 configuration
+England model [36, 37]. This suggests that the mass                                                         [38].
+measured in the experiment of Baruah et al. [6] is the 7/2                                                     Theoretical predictions for the ground and low-lying
+state. Since this mass value corresponds to the larger of                                                   excited states of 75 Zn vary considerably across the liter-
+the two masses measured in this work, it appears that the                                                   ature [3, 5]. In [3], large-scale shell-model calculations
+7/2 state should be the excited state, while the ground                                                     were performed using different model spaces and effec-
+state in 75 Zn should have spin 1/2.                                                                        tive interactions. The simplest configuration employs a
+                                                                                                            56
+  If the 7/2+ level is not the ground state, it implies that                                                   Ni core with the JUN45 effective interaction [39]. Be-
+                                                                                                                             6
+
+yond this, an extended model space was explored that
+includes additional proton and neutron excitations. For         TABLE II. Theoretical ground state spin-parities of 75 Zn.
+this extended model, two interactions were applied: the        Nucleus             Interaction             Jπ    Reference
+modified A3DA interaction (A3DA-m) within the Monte              75
+                                                                      Zn   SIII, SLyIII.0.8, SkM*, SLy4     +
+                                                                                                          5/2    this study
+Carlo Shell Model (MCSM), and a modified LNPS in-                                    A3DA-m               5/2+       [3]
+teraction (LNPS-m), for the description of odd-A zinc                                LNPS-m               1/2−       [3]
+isotopes in the range 71−79 Zn [40–42].                                               JUN45               9/2+       [3]
+   The resulting predictions for 75 Zn differ significantly
+depending on the chosen interaction: the ground-state
+spin-parity is 5/2+ with A3DA-m, 1/2− with LNPS-m,
+and 9/2+ with JUN45. Notably, none of these theoretical        able, under certain conditions such as appropriate in-
+results agree with one another, nor do they match the          teraction choices or pairing strengths, to reproduce the
+experimentally proposed 7/2+ ground state reported in          experimentally established ground-state spin and parity.
+[1].                                                           However, for 75 Zn, none of the theoretical frameworks
+                                                               predicts the 7/2+ state as ground state.
+   In addition, we present our own calculations based
+                                                                  As our discussion focuses primarily on the spin–parity
+on the HF-BCS approach developed in [43]. Within
+                                                               assignments of the ground and isomeric states, the de-
+this framework, the spin and parity of the ground and
+                                                               tailed level scheme is not presented here. Given the in-
+excited states of an odd-mass nucleus are determined
+                                                               consistencies among the theoretical models, only the cal-
+through a self-consistent blocking of the single-particle
+                                                               culated ground-state spin–parity values are summarized
+(s.p.) orbitals located near the Fermi level in the s.p.
+                                                               in Table II.
+spectrum of the corresponding even-even core nucleus.
+The ground state is identified as the configuration with          We presented experimental evidence that the ground
+the lowest total energy obtained from the self-consistent      state of 75 Zn has spin 1/2. However, this relies on the
+solution, while the excited states correspond to quasi-        assumption that in both the previous mass spectrometry
+particle (q.p.) states with successively higher total en-      [6] and laser spectroscopy [3] experiments, the production
+ergies. The BCS pairing constants are initially adopted        conditions were identical. While both experiments used
+and subsequently adjusted to reproduce the energy of the       neutron-induced fission of uranium at the same primary-
+first excited 2+                                               beam energy, one cannot exclude differences in the po-
+               1 state of the even-even core nucleus, as de-
+termined from the microscopically calculated moment of         sition of proton impact on the neutron converter or the
+inertia (for further details, see [44]).                       fraction of protons scattered on the target, determining
+                                                               proton-induced fission. While it is unlikely that these
+   We applied this procedure to 75 Zn using the well-
+                                                               factors alone could lead to a complete reversal of the
+established SIII Skyrme interaction [45] as a starting         75
+                                                                  Zn state predominantly produced from the fission of
+point, followed by several additional interactions, includ-
+                                                               uranium, the evidence presented in this work for a 1/2−
+ing SLyIII.0.8, SkM*, and SLy4, among others. Across
+                                                               ground state in 75 Zn should be regarded as indirect. To
+all tested interactions, our calculations consistently pre-
+                                                               directly confirm the assignments for the ground and iso-
+dict the ground-state spin and parity of 75 Zn to be 5/2+ .
+                                                               meric states, further detailed spectroscopic investigations
+In addition, the calculations indicate the presence of low-
+                                                               are required.
+lying excited states with spin and parity 7/2+ , 1/2− , and
+9/2+ , corresponding to one-q.p. excitations whose order-
+ing depends on the adopted pairing strengths. Overall,
+these results are in agreement with the MCSM predic-                             IV.   CONCLUSIONS
+tions using the A3DA-m interaction reported in [3].
+   We further applied the same calculation procedure to           In this work, the masses of both the ground and
+the neighboring odd-mass isotopes 73,77 Zn. For 73 Zn,         isomeric state of the 75 Zn nucleus were measured at
+the results indicate that the ground-state spin depends        ISOLTRAP. The isomeric state was identified for the first
+on the adopted pairing strengths: either 1/2− , with 5/2+      time by mass spectrometry at an excitation energy of
+appearing as a one-q.p. excitation, consistent with the        123.7(20) keV. In the context of previous experimental
+MCSM calculations using the A3DA-m interaction and             observations [6], questions about the spin–parity assign-
+the experimental data [3, 4], or 5/2+ , as predicted by the    ments of the ground and isomeric states of 75 Zn arise.
+MCSM calculations with the LNPS-m interaction [3]. For         Numerous theoretical studies have addressed this nu-
+77
+   Zn, our calculations consistently predict a 7/2+ ground     cleus, yet their predictions are often inconsistent with
+state, in agreement with both A3DA-m and LNPS-m                one another. The theoretical model presented in this
+MCSM calculations as well as the reported experimental         work also yields results that differ from some of those
+data [3]. In this case, the 9/2+ and 5/2+ configurations       reported previously.
+appear as one-q.p. excited states. Summarizing the re-            Based on the results of earlier ISOLDE experiments
+sults of the theoretical investigations discussed above, it    [3, 6], our findings provide evidence supporting a 1/2−
+becomes evident that for the neighboring isotopes 73 Zn        ground state in 75 Zn. Nonetheless, additional experi-
+and 77 Zn, both the HF-BCS and MCSM approaches are             mental investigations are required to conclusively estab-
+                                                                                                                                 7
+
+lish this assignment. Such studies would provide valu-            group and the ISOLDE Collaboration for support. We
+able benchmarks for refining and improving theoretical            also acknowledge support by the BMBF (05P12HGCI1
+nuclear-structure models.                                         and 05P15ODCIA), the FWO-Vlaanderen (I002619N
+                                                                  and I001323N), the Max Planck Society, French IN2P3,
+                                                                  the Alliance Program of the Helmholtz Association Con-
+                                                                  tract No. HA216/EMMI, and the STFC under Grants
+                                                                  No. ST/L005743/1 and No. ST/L005816/1. N. M. ac-
+                ACKNOWLEDGMENTS
+                                                                  knowledges support by the Bulgarian National Science
+                                                                  Fund (BNSF) under Contract No. KP-06-N98/2. A. W.
+  We thank R.F. Casten, U. Köster and K. Chrysalidis             acknowledges support by a Wolfgang Gentner Scholar-
+for the discussions. We thank the ISOLDE technical                ship.
+
+
+
+
+ [1] S. V. Ilyushkin, J. A. Winger, K. P. Rykaczewski,            [16] M. Lettmann, V. Werner, N. Pietralla, P. Doornenbal,
+     C. J. Gross, J. C. Batchelder, L. Cartegni, I. G. Darby,          A. Obertelli, T. R. Rodrı́guez, K. Sieja, G. Authelet,
+     R. Grzywacz, J. H. Hamilton, A. Korgul et al., Phys.              H. Baba, D. Calvet et al., Phys. Rev. C 96, 011301(R)
+     Rev. C 83, 014322 (2011).                                         (2017).
+ [2] M. L. Cortés, P. Doornenbal, M. Dupuis, S. M. Lenzi, F.     [17] M. Mukherjee, D. Beck, K. Blaum, G. Bollen, J. Dilling,
+     Nowacki, A. Obertelli, S. Péru, N. Pietralla, V. Werner,         S. George, F. Herfurth, A. Herlert, A. Kellerbauer, H. -J.
+     K. Wimmer et al., Phys. Rev. C 97, 044315 (2018).                 Kluge et al., Eur. Phys. J. A 35, 1 (2008).
+ [3] C. Wraith, X. F. Yang, L. Xie, C. Babcock, J. Bieroń, J.    [18] D. Lunney (on behalf of the ISOLTRAP Collaboration),
+     Billowes, M. L. Bissell, K. Blaum, B. Cheal, L. Filippin          J. Phys. G: Nucl. Part. Phys. 44 064008 (2017).
+     et al., Phys. Lett. B 771, 385–391 (2017).                   [19] A. Herlert, D. Beck, K. Blaum, F. Carrel, P. Delahaye, S.
+ [4] X. F. Yang, Y. Tsunoda, C. Babcock, J. Billowes, M.               George, C. Guénaut, F. Herfurth, A. Kellerbauer, H.-J.
+     L. Bissell, K. Blaum, B. Cheal, K. T. Flanagan, R. F.             Kluge et al., New J. Phys. 7 44 (2005).
+     Garcia Ruiz, W. Gins et al., Phys. Rev. C 97, 044324         [20] P. Ascher, N. Althubiti, D. Atanasov, K. Blaum, R. B.
+     (2018).                                                           Cakirli, S. Grévy, F. Herfurth, S. Kreim, D. Lunney, V.
+ [5] L. Xie, X. F. Yang, C. Wraith, C. Babcock, J. Biero, J.           Manea et al., Phys. Rev. C 100, 014304 (2019).
+     Billowes, M. L. Bissell, K. Blaum, B. Cheal, L. Filippin     [21] U. Köster, Eur. Phys. J. A 15, 255 (2002).
+     et al., Phys. Lett. B 797, 134805 (2019).                    [22] R. Catherall, W. Andreazza, M. Breitenfeldt, A. Dorsi-
+ [6] S. Baruah, G. Audi, K. Blaum, M. Dworschak, S. George,            val, G. J. Focker, T. P. Gharsa, Giles T. J., J.-L. Grenard,
+     C. Guénaut, U. Hager, F. Herfurth, A. Herlert, A. Keller-        F. Locci, P. Martins et al., J. Phys. G: Nucl. Part. Phys.
+     bauer et al., Phys. Rev. Lett. 101, 262501 (2008).                44 094002 (2017).
+ [7] R. N. Wolf, D. Beck, K. Blaum, Ch. Böhm, Ch.                [23] R. Catherall, J. Lettry, S. Gilardoni, U. Köster, The
+     Borgmann, M. Breitenfeldt, N. Chamel, S. Goriely, F.              ISOLDE Collaboration, Nucl. Instr. and Meth. in Phys.
+     Herfurth, M. Kowalska et al., Phys. Rev. Lett. 110,               Res. B 204 235–239 (2003).
+     041101 (2013).                                               [24] V. N. Fedosseev, L.-E. Berg, D. V. Fedorov, D. Fink,
+ [8] M. Niikura, B. Mouginot, S. Franchoo, I. Matea, I. Ste-           O. J. Launila, R. Losito, B. A. Marsh, R. E. Rossel, S.
+     fan, D. Verney, F. Azaiez, M. Assie, P. Bednarczyk, C.            Rothe, M. D. Seliverstov et al., Rev. Sci. Instrum. 83,
+     Borcea et al., Phys. Rev. C 85, 054321 (2012).                    02A903 (2012).
+ [9] S. Hellgartner, D. Mücher, K. Wimmer, V. Bildstein, J.      [25] F. G. Kondev, M. Wang, W. J. Huang, S. Naimi, G.
+     L. Egido, R. Gernhäuser, R. Krücken, A. K. Nowak, M.            Audi, Chinese Phys. C 45 030001 (2021).
+     Zielińska, C. Bauer et al., Phys. Lett. B 841, 137933       [26] M. König, G. Bollen, H.-J. Kluge, T. Otto, J. Szerypo,
+     (2023).                                                           Int. J. Mass Spectr. Ion Process. 142 95 (1995).
+[10] T. D. Johnson, T. Glasmacher, J. W. Holcomb, P. C.           [27] F. Herfurth, J. Dilling, A. Kellerbauer, G. Bollen, S.
+     Womble, S. L. Tabor, W. Nazarewicz, Phys. Rev. C 46,              Henry, H.-J. Kluge, E. Lamour, D. Lunney, R.B. Moore,
+     516 (1992).                                                       C. Scheidenberger et al., Nucl. Instr. and Meth. in Phys.
+[11] Y. Toh, C. J. Chiara, E. A. McCutchan, W. B. Walters,             Res. A 469 254-275 (2001).
+     R. V. F. Janssens, M. P. Carpenter, S. Zhu, R. Broda,        [28] R.N. Wolf, F. Wienholtz, D. Atanasov, D. Beck, K.
+     B. Fornal, B. P. Kay et al., Phys. Rev. C 87, 041304(R)           Blaum, Ch. Borgmann, F. Herfurth, M. Kowalska, S.
+     (2013).                                                           Kreim, Yu. A. Litvinov et al., Int. J. Mass Spectrom.
+[12] J. J. Sun, Z. Shi, X. Q. Li, H. Hua, C. Xu, Q. B. Chen,           349-350, 123 (2013).
+     S. Q. Zhang, C. Y. Song, J. Meng, X. G. Wu et al., Phys.     [29] G. Savard, St. Becker, G. Bollen, H.-J. Kluge, R.B.
+     Lett. B 734, 308 (2014).                                          Moore, Th. Otto, L. Schweikhard, H. Stolzenberg, U.
+[13] L. Guo, J. A. Maruhn, P.-G. Reinhard, Phys. Rev. C 76,            Wiess, Phys. Lett. A 158, 247 (1991).
+     034317 (2007).                                               [30] K. Blaum, G. Bollen, F. Herfurth, A. Kellerbauer,
+[14] N. Yoshinaga, K. Higashiyama, J. Phys. Conf. Ser. 445,            H.-J. Kluge, M. Kuckein, S. Heinz, P. Schmidt, L.
+     012032 (2013).                                                    Schweikhard, J. Phys. B: At. Mol. Opt. Phys. 36 921
+[15] G. H. Bhat, W. A. Dar, J. A. Sheikh, Y. Sun, Phys. Rev.           (2003).
+     C 89, 014328 (2014).                                         [31] S. Schwarz and R. Ringle, EVA software and documen-
+                                                                                                                           8
+
+     tation (2016).                                                 972 (1951).
+[32] A. Kellerbauer, K. Blaum, G. Bollen, F. Herfurth, H.-     [39] M. Honma, T. Otsuka, T. Mizusaki, M. Hjorth-Jensen,
+     J. Kluge, M. Kuckein, E. Sauvan, C. Scheidenberger, L.         Phys. Rev. C 80, 064323 (2009).
+     Schweikhard, Eur. Phys. J. D 22, 53–64 (2003).            [40] Y. Tsunoda, T. Otsuka, N. Shimizu, M. Honma, Y. Ut-
+[33] A. Kellerbauer, Int. J. Mass Spectrom. 229, 107 (2003).        suno, Phys. Rev. C 89, 031301(R) (2014).
+[34] M. Wang, W. J. Huang, F. G. Kondev, G. Audi, S. Naimi,    [41] T. Otsuka, Nucl. Phys. A 693, 383 (2001).
+     Chinese Phys. C 45 030003 (2021).                         [42] S. M. Lenzi, F. Nowacki, A. Poves, K. Sieja, Phys. Rev.
+[35] W. Xian, M. Rosenbusch, V. H. Phong, M. Wada, P.               C 82, 054301 (2010).
+     Schury, D. Hou, A. Takamine, S. Chen, T. Niwase, Y.       [43] L. Bonneau, N. Minkov, D. D. Duc, P. Quentin, J. Bartel,
+     Hirayama et al., Front. Phys. 13, 1644477 (2025).              Phys. Rev. C 91, 054307 (2015).
+[36] D. G. Madland, T. R. England, Nucl. Sci. Eng. 64, 859     [44] N. Minkov, A. Pálffy, P. Quentin, L. Bonneau, Phys. Rev.
+     (1977).                                                        C 110, 034327 (2024).
+[37] C. J. Sears, A. Mattera, E. A. McCutchan, A. A. Son-      [45] M. Beiner, H. Flocard, N. V. Giai, P. Quentin, Nucl.
+     zogni, D. A. Brown, D. Potemkin, NDS 173, 118 (2021).          Phys. A 238, 29 (1975).
+[38] J. W. Mihelich, M. Goldhaber, E. Wilson, Phys. Rev. 82,
+

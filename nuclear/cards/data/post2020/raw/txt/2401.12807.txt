@@ -1,0 +1,577 @@
+                                              Mass measurements in the 132 Sn region with the JYFLTRAP double Penning trap
+                                                                             mass spectrometer
+                                                      O. Beliuskina,1, ∗ D.A. Nesterenko,1 A. Jaries,1 M. Stryjczyk,1, † A. Kankainen,1, ‡ L. Canete,1, §
+                                                   R.P. de Groote,1, ¶ C. Delafosse,1, ∗∗ T. Eronen,1 Z. Ge,1 S. Geldhof,1, †† W. Gins,1 M. Hukkanen,1, 2
+                                                A. Jokinen,1 I.D. Moore,1 M. Mougeot,1 S. Nikas,1 H. Penttilä,1 I. Pohjalainen,1 A. Raggio,1 M. Reponen,1
+                                                    S. Rinta-Antila,1 A. de Roubin,1, ‡‡ J. Ruotsalainen,1 M. Vilen,1 V. Virtanen,1 and A. Zadvornaya1
+                                                                         1
+                                                                       University of Jyvaskyla, Department of Physics, Accelerator Laboratory,
+                                                                           P.O. Box 35(YFL) FI-40014 University of Jyvaskyla, Finland
+                                                         2
+                                                           Université de Bordeaux, CNRS/IN2P3, LP2I Bordeaux, UMR 5797, F-33170 Gradignan, France
+                                                                                                (Dated: May 30, 2024)
+                                                            We report on new precision mass measurements of neutron-rich 137 Sb and 136−142 I isotopes from
+                                                         the JYFLTRAP double Penning trap mass spectrometer. We confirm the value from the previ-
+
+
+
+
+arXiv:2401.12807v3 [nucl-ex] 29 May 2024
+                                                         ous Penning-trap measurement of 137 Sb at the Canadian Penning Trap and therefore rule out the
+                                                         conflicting result from the Experimental Storage Ring. The ground state and isomer in 136 I were
+                                                         resolved and measured directly for the first time. The isomer excitation energy, Ex = 215.1(43) keV,
+                                                         agrees with the literature but is three times more precise. The measurements have improved the
+                                                         precision of the mass values and confirmed previous results in the majority of cases. However, for
+                                                         138,140
+                                                                 I the results differ by 17(6) keV and 23(12) keV, respectively. This could be explained by an
+                                                         unresolved contamination or different ratio of unresolved isomeric states in the case of 140 I.
+
+
+                                                              I.     INTRODUCTION
+
+                                              The rapid neutron capture process (r process) [1]
+                                           produces around half of the heavy-element abundances
+                                           above iron (see e.g. the recent review [2] and references
+                                           therein). One of the regions of interest and of high abun-
+                                           dance is located north-east from the doubly magic 132 Sn,
+                                           around A = 136 − 142, next to the second r-process peak
+                                           at A ≈ 130 (see Fig. 1). The astrophysical calculations,
+                                           which attempt to reproduce the observed r-process abun-
+                                           dances, depend on input parameters from nuclear physics
+                                           experiments on radioactive nuclei, such as atomic masses
+                                           [3]. In the discussed region, it has been shown that the
+                                           mass uncertainties as low as 20 keV can affect the cal-
+                                           culated neutron-capture reaction rates [4]. Yet, despite           Figure 1. Solar r-process abundances from Ref. [19]. The
+                                           their importance, many of the known masses of iodine               region of interest (highlighted in red) is located in the abun-
+                                           isotopes are based only on a single measurement [5] per-           dance peak region around A ≈ 130.
+                                           formed at the Canadian Penning Trap (CPT) [6–8].
+                                              While Penning trap mass spectrometry offers the
+                                           most precise method to determine masses of radioactive             unidentified beam contaminants, as in 140 Te [7, 11, 12],
+                                           isotopes, disagreements between different Penning-trap             or presence of unknown isomeric states, e.g. in 162 Eu
+                                           measurements have been found in the past due to unac-              [13–15] and 163 Gd [6, 8, 13, 15, 16]. On top of that,
+                                           counted systematic effects, for example in 91 Sr [9, 10],          discrepancies between results from different experimental
+                                                                                                              techniques have also been reported, a striking example of
+                                                                                                              which is 137 Sb. Its mass was measured using Isochronous
+                                           ∗ olga.o.beliuskina@jyu.fi
+                                                                                                              Mass Spectrometry at the Experimental Storage Ring
+                                            † marek.m.stryjczyk@jyu.fi
+                                                                                                              (ESR) at GSI [17]. However, the reported value devi-
+                                            ‡ anu.kankainen@jyu.fi
+                                            § Present address: Northeastern University London, Devon House,
+                                                                                                              ated by 549(181) keV with respect to the earlier CPT
+                                             58 St Katharine’s Way, E1W 1LP, London, United Kingdom
+                                                                                                              result [7]. Since 137 Sb has been highlighted as one of
+                                           ¶ Present address: KU Leuven, Instituut voor Kern- en Stralings-   the key r-process nuclei for which the neutron separation
+                                             fysica, B-3001 Leuven, Belgium                                   energy has to be accurately determined [18], a new high-
+                                           ∗∗ Present address: Université Paris Saclay, CNRS/IN2P3, IJCLab,
+                                                                                                              precision mass measurement is relevant. Thus, there is a
+                                             91405 Orsay, France
+                                           †† Present address: GANIL, CEA/DRF-CNRS/IN2P3, B.P. 55027,         clear need for cross-checking known values via indepen-
+                                             14076 Caen, France                                               dent studies at different facilities.
+                                           ‡‡ Presentaddress: LPC Caen, Normandie Univ., 14000 Caen,             Some of the iodine isotopes in the region of 132 Sn have
+                                             France                                                           isomeric states that can impact the mass measurements
+                                                                                                                         2
+
+if not properly resolved and identified. For example, 136 I   quency νc :
+has a long-living isomeric state at 206(15) keV [20] but
+its ground state is determined only from decay studies                                       1 q
+                                                                                     νc =        B,                    (1)
+[21, 22] that are known to be prone to systematic shifts                                    2π m
+[23–29]. In the case of 140 I, a recent β-decay study per-    where B is the magnetic field strength and q/m is the
+formed at RIKEN [30] revealed the presence of three           charge-to-mass ratio of the measured ion. In order to
+long-lived states. While the time-of-flight ion cyclotron     determine the magnetic field strength precisely, the cy-
+resonance (TOF-ICR) technique [31, 32] previously used        clotron frequency of a well-known reference ion was mea-
+at CPT did not provide high enough resolving power            sured. During Run I, two isotopes of xenon, 130 Xe (liter-
+in the measurement of iodine isotopes to resolve all iso-     ature mass-excess value ∆lit. = −89880.474(9) keV [22])
+meric states, the phase-imaging ion cyclotron resonance       and 136 Xe (∆lit. = −86429.170(7) keV [22]) were used
+(PI-ICR) technique [33, 34] has been proven to be able        as references while during Run II and III, stable 133 Cs
+to resolve low-lying states only a few tens of keV apart      (∆lit. = −88070.943(8) keV [22]) delivered from the
+[12, 28, 35–38].                                              IGISOL offline surface ion source [47] was utilized. The
+   In this work, we report on mass measurements of            measurements of the ion of interest and the reference
+neutron-rich 136−142 I and 137 Sb isotopes. These measure-    ions were alternated to account for the temporal mag-
+ments were performed at the JYFLTRAP double Pen-              netic field fluctuations.
+ning trap [39] using both the TOF-ICR and PI-ICR tech-           The atomic mass of the ion of interest M can
+nique in order to check the consistency with the previous     be extracted from the ratio of cyclotron frequencies
+measurements and to provide more accurate mass values.        r = νc,ref /νc as follows:
+
+                                                                              M = r(Mref − me ) + me ,                 (2)
+          II.   EXPERIMENTAL METHOD                           where me and Mref are the mass of an electron and the
+                                                              atomic mass of the reference ion, respectively. For species
+   The mass measurements were performed at the Ion            measured against the isobaric reference the energy differ-
+Guide Isotope Separator On-Line facility (IGISOL) at          ence Q between them was calculated as:
+the University of Jyväskylä [40] using the JYFLTRAP
+                                                                              Q = (r − 1)[Mref − me ]c2 ,              (3)
+double Penning trap mass spectrometer [39] during three
+different experiments. The isotopes of 136,138 I and 137 Sb   where c is the speed of light in vacuum.
+were studied during Run I, 136−142 I in Run II and 140 I in      In the TOF-ICR technique [31, 32], the ion’s initial
+Run III. In all three experiments radioactive species were    magnetron motion is converted into cyclotron motion by
+produced in proton-induced fission of a thin (15 mg/cm2 )     applying a quadrupole excitation pulse with a fixed du-
+nat
+    U target utilizing 30- (Run I) or 25-MeV (Run II and      ration and amplitude. This frequency is scanned around
+III) protons delivered by the K-130 cyclotron. The reac-      the expected cyclotron frequency of the ion while record-
+tion products were thermalized in helium buffer gas, typ-     ing the ions’ time-of-flight. It results in a variable degree
+ically at 250-300 mbar, extracted using a radio-frequency     of conversion of the slow magnetron motion into the fast
+sextupole ion guide [41] and, subsequently, accelerated to    reduced cyclotron motion depending on the excitation
+30 keV. The singly-charged ions of interest were first se-    frequency and, consequently, an increase in the associ-
+lected with respect to the mass-over-charge ratio using a     ated radial energy. This increase is observed as a shorter
+dipole magnet and then the continuous beam was cooled         time-of-flight of the ions from the precision trap onto
+and bunched by a gas-filled radio-frequency quadrupole        a microchannel plate (MCP) detector located after the
+cooler and buncher [42]. From there, the ion bunches          trap.
+were injected into the JYFLTRAP double Penning trap.             With the exception of 142 I, Ramsey’s method of time-
+   JYFLTRAP is comprised of two cylindrical Penning           separated oscillatory fields [48, 49] was applied for all
+traps housed in a 7-T superconducting magnet [39, 43,         cases measured with TOF-ICR. The excitation pattern
+44]. In the purification trap, ions were cooled, centered     comprised of two short pulses separated by a period with-
+and purified via a mass-selective buffer gas cooling tech-    out excitation. Three on-off-on patterns were used, 25-
+nique [45]. In case of 136 Im measured in Run I, the Ram-     750-25 ms for 136 Im and 137 I, 25-350-25 ms for 137−140 I
+sey cleaning method [46] with an excitation pattern (on-      and 25-150-25 ms for 137 Sb and 141 I, see Fig. 2. The
+off-on) 5-380-5 ms was additionally used to separate the      choice of employed excitation scheme depends on the
+isomer from the ground state. The centered ions were ex-      half-life, production rates and possible isomeric contam-
+tracted through the small aperture from the purification      inants. In the case of 142 I, a conventional quadrupolar
+trap to the precision trap, where the ion cyclotron fre-      one-excitation pulse of 100 ms was used, see Fig. 3.
+quencies are measured. For the measurements reported             In the PI-ICR method [33, 34], the cyclotron frequency
+in this work two methods were used, TOF-ICR [31, 32]          relies on detecting the projections of the ion’s radial
+and PI-ICR [33, 34].                                          motion phases after a certain phase accumulation time
+   The ion mass is related to the measured cyclotron fre-     tacc , projected onto a position-sensitive MCP detector
+                                                                                                                                                         3
+
+                                                                 137Sb +                                                        12
+                                                                                         Cyclotron                  136 +
+                                                                                                                          I
+
+
+Mean time of flight ( s)
+                                                                                    20   Motion
+                                                                                                              m                 10
+
+
+
+
+                                                                                                                                    Number of detected ions
+                           120
+                                                                                    10                                          8
+
+                                                                           y (mm)
+                           110                                                       0                    +
+                                                                                                                                6
+                                                                                    10                                          4
+                           100
+                                   10            0          10                                  gs                              2
+                                        RF - 784762.67 (Hz)                         20
+                                                                                          20         10      0 10     20        0
+   Figure 2. TOF-ICR spectrum for               137   +
+                                         Sb using a 25-150-25 ms
+   (on-off-on) Ramsey excitation pattern. The black squares
+                                                                                                          x (mm)
+   with error bars are the mean time-of-flight values for each
+   scanned frequency and the solid red line is a fit of the theo-
+                                                                           Figure 4. Projection of the cyclotron motion of 136 I ions
+   retical curve [48] to the data points.
+                                                                           onto the position-sensitive detector obtained with the PI-ICR
+                                                                           technique using a phase accumulation time tacc = 300 ms.
+                                                                           The average excitation radius is indicated with the dashed
+                                                                           circle while the position of the center spot (not shown
+                           98                                     142I +   here) and the cyclotron spots are marked with the • sym-
+
+
+
+
+Mean time of flight ( s)
+                                                                           bol. The angle difference ∆ϕ+ leads to an excitation energy
+                           96                                              Ex = 215.1(43) keV.
+
+
+                           94                                              equation:
+                           92                                                                  νc = (ϕc + 2πn)/2πtacc ,                        (4)
+                           90                                              where n is the number of the full revolutions of the ion
+                           88 20        10       0       10         20
+                                                                           in the precision trap. In this work, the PI-ICR technique
+                                                                           was used during Run II to measure 136 I (tacc = 300 ms)
+                                        RF - 757080.58 (Hz)                and during Run III for 140 I (tacc = 484 and 674 ms).
+                                                                           Care was taken to unambiguously determine n for each
+                                                                           ion. The resolved ground state and isomer in 136 I are
+   Figure 3. Example of a TOF-ICR spectrum for 142 I+ using a              presented in Fig. 4. More details about the technique
+   100 ms quadrupolar one-excitation pulse. The black squares
+                                                                           can be found in Refs. [34, 50].
+   with error bars are the mean time-of-flight values for each
+   scanned frequency and the solid red line is a fit of the theo-             For cases where it was statistically feasible, the
+   retical curve to the data points.                                       count-rate class analysis was performed [50–52] to ac-
+                                                                           count for ion-ion interactions in the precision trap.
+                                                                           In case of the TOF-ICR measurements, the system-
+                                                                           atic uncertainties due to magnetic field fluctuations
+   (2D MCP). Final phases of both magnetron (ϕ− ) and                      δB/B = 8.18(19) × 10−12 min−1 × δt [53], with δt being
+   cyclotron (ϕ+ ) are needed, requiring two separate mea-                 the time between measurements, and a mass-dependent
+   surement patterns. Both patterns start with an ion ex-                  uncertainty δr/r = 2.2(6) × 10−10 /u × (Mref − M ) [54]
+   citation with a short dipolar pulse to establish cyclotron              were taken into account. In case of the PI-ICR mea-
+   motion. During the measurement of the cyclotron phase,                  surements, the systematic uncertainties due to the phase
+   the ion is allowed to accumulate a phase on the modi-                   advancement of different mass ions in ϕ− measurement,
+   fied cyclotron motion for a given time tacc and then it                 the angle error, and the magnetic field fluctuations
+   is converted with a π pulse to a magnetron motion. In                   δB/B = 2.01(25) × 10−12 min−1 × δt [50] were included.
+   the measurement of the magnetron phase, the initial cy-                 In addition, for 136 Im and 140 I measured against the
+                                                                           133
+   clotron motion is immediately converted to a magnetron                      Cs+ reference ion, a mass-dependent uncertainty of
+   motion and allowed to accumulate the ϕ− phase for time                  δr/r = −2.35(81) × 10−10 /u × (Mref − M ) and a resid-
+   tacc . The ion cyclotron frequency is related to the mea-               ual systematic uncertainty of δr/r = 9 × 10−9 were also
+   sured phase difference ϕc = ϕ+ − ϕ− and it follows the                  added [50].
+                                                                                                                                                  4
+
+         III.   RESULTS AND DISCUSSION                                                                                      5
+                                                                        20   Cyclotron
+                                                                             Motion
+                                                                                                             140 +
+                                                                                                                  I
+   The summary of measured frequency ratios, deduced
+
+
+
+
+                                                                                                                            Number of detected ions
+mass excess values and a comparison with the Atomic                                                                         4
+Mass Evaluation 2020 (AME20) values [22] are presented                  10
+in Table I. With the exception of 138 I and 140 I, the re-
+                                                                                                                            3
+                                                               y (mm)
+sults from this work are in agreement with AME20 which
+is almost exclusively based on the results reported from                 0
+CPT [6–8]. The precision was improved for all the re-
+ported species except 142 I [8].
+                                                                                                                            2
+   In the case of 137 Sb, there are two contradic-                      10
+tory mass measurements in the literature.
+first one is reported by CPT, ∆lit. = −60061(52) keV
+                                                        The                                                                 1
+[7], while the second one is reported by ESR,                           20
+measured using the Isochronous Mass Spectrometry,
+                                                                              20         10      0 10           20          0
+∆lit. = −60610(173) keV [17]. The latter was rejected by
+the AME20 evaluators [5]. The mass-excess value from                                          x (mm)
+this work, ∆ = −60011.3(63) keV, agrees with the CPT
+result but it is eight times more precise. It also validates   Figure 5. Projection of the cyclotron motion of 140 I ions onto
+the decision of the AME20 evaluators to reject the ESR         the position-sensitive detector obtained with the PI-ICR tech-
+value.                                                         nique using a phase accumulation time tacc = 674 ms. The
+   The mass of one state in 136 I, assigned as an isomer in    average excitation radius is indicated with the dashed circle
+AME20 [5, 22], was measured at CPT [6]. In this work,          and the position of the center spot with the • symbol. Only
+136 m                                                          one spot is present indicating that the isomers, if present,
+    I was measured during Run I, with the TOF-ICR
+method, and Run II, with the PI-ICR method. The final          were not resolved.
+mass-excess value, ∆ = −79335.38(82) keV, agrees with
+the CPT result [6] while being five times more precise.        ence of three long-lived states in this nucleus, a ground
+   The mass of the ground state of 136 I is currently known    state [T1/2 = 0.38(2) s, J π = (2− , 3)], a low-spin iso-
+exclusively from β end-point studies [22]. In this work
+                                                               mer [0.91(5) s, (0− , 1)] and a high-spin isomer [0.47(4) s,
+it was measured during Run II against the isomer us-
+                                                               (4− , 5)] [30]. Since these states were not observed during
+ing the PI-ICR method with 300 ms accumulation time.
+                                                               the mass-measurement experiment, it might suggest that
+The extracted excitation energy, Ex = 215.1(43) keV
+                                                               they were too close in energy to be resolved.
+agrees with the NUBASE20 value (Ex,lit. = 206(15) keV
+                                                                  In this work the mass of 140 I was measured in Run II,
+[20]) but it is more than three times more precise.
+                                                               using the TOF-ICR technique, and in Run III, using
+It also leads to the ground-state mass-excess value of
+                                                               the PI-ICR technique, with 133 Cs+ ions used as a ref-
+∆ = −79550.5(43) keV which agrees with the AME20
+                                                               erence. In Run III, two different accumulation times
+evaluation (∆lit. = −79545(14) keV [22]) but is three
+                                                               were used, 484 and 674 ms. In both runs only one
+times more precise.
+                                                               state was observed, see Fig. 5. The weighted aver-
+   The mass excess of 138 I was measured against 130 Xe        age of the frequency ratio r leads to the mass-excess
+and 133 Cs during Runs I and II, respectively. Both            value of ∆ = −63582.90(69) keV which is 23(12) keV less
+measurements used the TOF-ICR method with an iden-             bound than the CPT result (∆lit. = −63606(12) keV [7]).
+tical 25-350-25 ms (on-off-on) pattern and the results         This discrepancy might be related to different production
+agree with each other. The final mass-excess value,            mechanisms and, consequently, a different isomeric ratio
+∆ = −71963.50(50) keV, is 17(6) keV (2.8 standard de-          in the beam. Considering the 674 ms accumulation time
+viations) off from the CPT value (∆lit. = −71980(6) keV        used for the PI-ICR measurement in this work, the ex-
+[6]) and it is 12 times more precise. The most likely expla-   citation energy of both isomers is estimated to be below
+nation for this discrepancy is a presence of an unidentified   30 keV.
+isobaric contamination in one of the Penning traps. A             We note that with the spin-parity assignments for the
+similar issue was observed for 140 Te: the old CPT value,      three long-lived states, there must be at least one po-
+reported in Ref. [7], was three standard deviations off        tential M 2 transition between them1 . Considering that
+from the JYFLTRAP value [11], while in the new CPT             the reported half-lives are of the order of hundreds of
+measurement, which used the PI-ICR method, a contam-           milliseconds, the energy of this M 2 transition can be ex-
+inant was discovered and the new value is consistent with
+the JYFLTRAP result [12].
+   The mass of 140 I is known from the CPT measure-
+ment performed with the TOF-ICR technique [7] where             1 In principle, lower multipolarities (E1, M 1, E2) might be also
+
+only one state was observed. However, a more recent de-           possible, however, this would lead to half-lives orders of magni-
+cay study performed at RIBF, RIKEN indicated a pres-              tude shorter than hundreds of milliseconds reported in Ref. [30].
+                                                                                                                                     5
+
+
+Table I. The frequency ratios r = νc,ref /νc and corresponding mass-excess values ∆ determined in this work. Reference ions
+(Ref.), the excitation times for the TOF-ICR technique Ttrap (accumulation times for the PI-ICR technique, marked with t ),
+the AME20 [22] values (∆lit. ) and differences between this work and AME20 (Diff. = ∆ − ∆lit. ) are also added. Half-lives
+(T1/2 ) and spin-parity assignments (J π ) are taken from NUBASE20 [20] except for 140 I for which they are taken from Ref. [30].
+The 140x I nuclide was assigned to a mixture of three long-lived states, see text for details. # indicates spin-parity assignments
+based on systematics.
+Nuclide   T1/2          Jπ          Ref.     Ttrap (ms)         r                         ∆ (keV)           ∆lit. (keV) Diff. (keV)
+137
+    Sb    497(21) ms    7/2+ #      136
+                                        Xe   25-150-25          1.007 566 669(50)         −60011.3(63)      −60060(50) 49(50)
+136
+    I     83.4(4) s     (1− )       136 m
+                                        I    300t               0.999 998 301(34)         −79550.5(44)      −79545(14) −6(15)
+136 m
+    I     46.6(11) s    (6− )       133
+                                        Cs   300t               1.022 643 126(25)         −79331.2(31)
+                                    136
+                                        Xe   25-750-25          1.000 056 0335(48)        −79335.54(61)
+                                                                   weighted mean:         −79335.38(82)     −79339(5)     3.6(51)
+137
+    I     24.13(12) s   7/2+ #      133
+                                        Cs 25-350-25, 25-750-25 1.030 191 2863(39)        −76362.07(48)     −76356(8)     −6.1(80)
+138
+    I     6.26(3) s     (1− )       133
+                                        Cs 25-350-25            1.037 750 9941(66)        −71963.34(82)
+                                    130
+                                        Xe 25-350-25            1.061 732 5002(53)        −71963.60(64)
+                                                                   weighted mean:         −71963.50(50)     −71980(6)     17(6)
+139
+   I      2.280(11) s   7/2+ #      133
+                                        Cs 25-350-25            1.045 303 392(18)         −68469.6(22)      −68471(4)     1.4(46)
+140 x
+   I      0.38(2) sa    (2− , 3)a   133
+                                        Cs 25-350-25            1.052 867 0435(51)
+                                    133
+                                        Cs 484t , 674t          1.052 867 028(12)
+                                                 weighted mean: 1.052 867 0411(56)        −63582.90(69) −63606(12) 23(12)
+141
+    I     420(7) ms 7/2+ #          133
+                                        Cs 25-150-25            1.060 420 876(36)         −59911.2(45) −59927(16) 16(17)
+142
+    I     235(11) ms 2− #           133
+                                        Cs 100                  1.067 985 99(48)          −54843(59)    −54803(5) −40(59)
+a T           π                                                                                               π    −
+   1/2 and J are of the ground state, as reported in Ref. [30]. For the low-spin isomer T1/2 = 0.91(5) s and J = (0 , 1), while for the
+  high-spin isomer T1/2 = 0.47(4) s and J π = (4− , 5) [30].
+
+
+
+pected to be of the order of a few tens of keV or lower                                    IV.    SUMMARY
+[55] which is below the resolving power reached in this
+work.
+                                                                        We have reported on the Penning-trap measurements
+   Since for the iodine isotopes the determined mass val-
+                                                                     of 137 Sb and 136−142 I performed with the JYFLTRAP
+ues are either in agreement with, or very close to, the lit-
+                                                                     double Penning trap mass spectrometer. The results re-
+erature values (see Table I), the effect of the new masses
+                                                                     ported in this work improved the precision compared to
+on the calculated neutron-capture rates for the r pro-
+                                                                     the literature values for all the studied isotopes with the
+cess is almost negligible as compared to AME20 and
+                                                                     exception of 142 I, which was recently reported from CPT
+is therefore not discussed further. The biggest differ-
+                                                                     [8]. In general, the results are in good agreement with
+ence is observed for 137 Sb where the updated mass value
+                                                                     the CPT measurements [6–8].
+leads also to a more precise neutron-capture Q-value,
+Qn,γ = 3576(9) keV, as compared to the AME20 value,                     For 137 Sb, our result agrees with the previous Penning-
+Qn,γ = 3620(50) keV [22]. Our Q-value rules out the                  trap mass measurement from CPT [7] but is eight times
+value based on the 137 Sb mass from the ESR measure-                 more precise. This allows us to firmly rule out the mass
+ment, Qn,γ = 4170(170) keV.                                          value obtained for 137 Sb at the ESR [17]. The obtained
+   The impact on the neutron-capture 136 Sb(n, γ)137 Sb              neutron-capture rate for 136 Sb(n, γ)137 Sb is in agreement
+reaction rate was studied using the Talys 1.96 code [56].            with the rate calculated with AME20 [22] but is around
+A comparison between this work (JYFLTRAP), AME20                     five times more precise at T = 1 GK. For 136 I, the ground
+[22], and ESR [17] is presented in Fig. 6 for temperatures           state mass and the isomer excitation energy were mea-
+T ≤ 5 GK relevant for neutron captures in the r process              sured directly for the first time. The latter is in agree-
+(see e.g. Refs. [2, 57]). At higher temperatures, photo-             ment with NUBASE20 [20] but is more than three times
+disintegrations dominate and abundances are determined               more precise. Our result also confirms the AME20 as-
+by the nuclear statistical equilibrium. The reaction rate            signment [5] that the CPT mass value for 136 I [6] belongs
+obtained with the 137 Sb mass value from this work and               to the isomeric state.
+AME20 agree with each other. However, for example at                    The mass values for 138,140 I reported in this work dif-
+a characteristic r-process temperature of T = 1 GK [57],             fer from the CPT measurements [6, 7] by 17(6) keV and
+the former is around 7% lower than the latter and, in ad-            23(12) keV, respectively. A plausible explanation for the
+dition, it is around five times more precise. The reaction           discrepancy between the 138 I mass values could be an un-
+rate calculated with the ESR result significantly deviates           resolved contaminant ion shifting the measured value. At
+from both, this work and AME20, and it is about twice                the same time, in the case of 140 I a discrepancy between
+larger. Thus, our measurement rules out such a neutron-              the two Penning-trap values might be related to different
+capture reaction rate.                                               isomeric yield ratios linked to different beam production
+                                                                                                                                          6
+
+
+                                        (a)                      ESR
+                                                                                methods. Recently, three long-lived states in 140 I were
+
+
+
+
+Reaction rate (mol 1cm3s 1)
+                                                                                observed in the β-decay study [30] and while they were
+                                                                 AME20          not resolved in this work, nor at CPT, a 30 keV excitation
+                                                                 JYFLTRAP       energy limit was deduced in this work.
+
+                              105                                                  We have improved the knowledge of the nuclear masses
+                                                                                north-east of doubly magic 132 Sn. Although the changes
+                                                                                to the literature values are less than 50 keV, the measure-
+                                                                                ments improve the precision for most of the studied cases
+                                                                                and help to make more accurate r-process calculations.
+                                                                                The observed differences for 138,140 I show that it is
+                                                                                important to cross-check the results from different facil-
+                              104                                               ities to obtain not only precise but more accurate results.
+                                        (b)
+                              2.5
+
+
+
+Rate/RateAME20
+                              2.0
+
+                              1.5                                                              ACKNOWLEDGMENTS
+
+
+                              1.0
+                                                                                  This project has received funding from the Euro-
+                                    0         1      2      3      4        5   pean Union’s Horizon 2020 Research and Innovation Pro-
+                                                  Temperature (GK)              gramme under Grant Agreements No. 771036 (ERC CoG
+                                                                                MAIDEN) and No. 861198–LISA–H2020-MSCA-ITN-
+  Figure 6. (a) Astrophysical reaction rates calculated with the                2019, from the European Union’s Horizon Europe Re-
+  Talys 1.96 code [56] for the reaction 136 Sb(n, γ)137 Sb using the            search and Innovation Programme under Grant Agree-
+  mass value for 137 Sb from this work (JYFLTRAP), AME20                        ment No. 101057511 (EURO-LABS), and from the
+  [22] and ESR [17]. The AME20 value is based on the CPT                        Academy of Finland projects No. 295207, No. 306980,
+  result [7] and the mass of 136 Sb was adopted from AME20 for                  No. 327629, No. 354589 and No. 354968. J.R. acknowl-
+  all three cases. (b) Reaction rate ratios with respect to the                 edges financial support from the Vilho, Yrjö and Kalle
+  AME20 rate.                                                                   Väisälä Foundation.
+
+
+
+
+         [1] E. M. Burbidge, G. R. Burbidge, W. A. Fowler, and                   [6] J. Van Schelt, D. Lascar, G. Savard, J. A. Clark,
+             F. Hoyle, Rev. Mod. Phys. 29, 547 (1957), URL https:                    S. Caldwell, A. Chaudhuri, J. Fallis, J. P. Greene,
+             //link.aps.org/doi/10.1103/RevModPhys.29.547.                           A. F. Levand, G. Li, et al., Phys. Rev. C 85,
+         [2] J. J. Cowan, C. Sneden, J. E. Lawler, A. Apra-                          045805 (2012), URL https://link.aps.org/doi/10.
+             hamian, M. Wiescher, K. Langanke, G. Martínez-                          1103/PhysRevC.85.045805.
+             Pinedo, and F.-K. Thielemann, Rev. Mod. Phys. 93,                   [7] J. Van Schelt, D. Lascar, G. Savard, J. A. Clark, P. F.
+             015002 (2021), URL https://link.aps.org/doi/10.                         Bertone, S. Caldwell, A. Chaudhuri, A. F. Levand,
+             1103/RevModPhys.93.015002.                                              G. Li, G. E. Morgan, et al., Phys. Rev. Lett. 111,
+         [3] M. Mumpower, R. Surman, G. McLaughlin, and A. Apra-                     061102 (2013), URL https://link.aps.org/doi/10.
+             hamian, Progr. Part. Nucl. Phys. 86, 86 (2016),                         1103/PhysRevLett.111.061102.
+             ISSN 0146-6410, URL https://www.sciencedirect.                      [8] R. Orford, J. Clark, G. Savard, A. Aprahamian,
+             com/science/article/pii/S0146641015000897.                              F. Buchinger, M. Burkey, D. Gorelov, J. Klimes, G. Mor-
+         [4] S. Nikas, A. Kankainen, O. Beliuskina, and                              gan, A. Nystrom, et al., Nuclear Instruments and Meth-
+             D. Nesterenko, HNPS Advances in Nuclear Physics                         ods in Physics Research Section B: Beam Interactions
+             28, 86–92 (2022), URL https://eproceedings.                             with Materials and Atoms 463, 491 (2020), ISSN 0168-
+             epublishing.ekt.gr/index.php/hnps/article/view/                         583X, URL https://www.sciencedirect.com/science/
+             3605.                                                                   article/pii/S0168583X19302009.
+         [5] W. Huang, M. Wang, F. Kondev, G. Audi, and S. Naimi,                [9] H. Raimbault-Hartmann, G. Audi, D. Beck, G. Bollen,
+             Chinese Physics C 45, 030002 (2021), URL https://                       M. de Saint Simon, H.-J. Kluge, M. König,
+             doi.org/10.1088/1674-1137/abddb0.                                       R. Moore, S. Schwarz, G. Savard, et al., Nuclear
+                                                                                                                            7
+
+     Physics A 706, 3 (2002), ISSN 0375-9474, URL                      A. de Roubin, and M. Vilen, International Journal
+     https://www.sciencedirect.com/science/article/                    of Mass Spectrometry 435, 204 (2019), ISSN 1387-
+     pii/S0375947402008631.                                            3806, URL https://www.sciencedirect.com/science/
+[10] A. Jaries, M. Stryjczyk, A. Kankainen, T. Ero-                    article/pii/S1387380618303257.
+     nen, Z. Ge, M. Mougeot, A. Raggio, and J. Ruot-              [25] M. Ramalho, Z. Ge, T. Eronen, D. A. Nesterenko,
+     salainen, The European Physical Journal A 60, 37                  J. Jaatinen, A. Jokinen, A. Kankainen, J. Kostensalo,
+     (2024), ISSN 1434-601X, URL https://doi.org/10.                   J. Kotila, M. I. Krivoruchenko, et al., Phys. Rev. C
+     1140/epja/s10050-024-01248-z.                                     106, 015501 (2022), URL https://link.aps.org/doi/
+[11] J. Hakala, J. Dobaczewski, D. Gorelov, T. Eronen,                 10.1103/PhysRevC.106.015501.
+     A. Jokinen, A. Kankainen, V. S. Kolhinen, M. Korte-          [26] M. Horana Gamage, R. Bhandari, G. Bollen, N. D. Gam-
+     lainen, I. D. Moore, H. Penttilä, et al., Phys. Rev. Lett.        age, A. Hamaker, D. Puentes, M. Redshaw, R. Ringle,
+     109, 032501 (2012), URL https://link.aps.org/doi/                 S. Schwarz, C. S. Sumithrarachchi, et al., Phys. Rev. C
+     10.1103/PhysRevLett.109.032501.                                   106, 065503 (2022), URL https://link.aps.org/doi/
+[12] R. Orford, Ph.D. thesis, McGill University (2018), URL            10.1103/PhysRevC.106.065503.
+     https://escholarship.mcgill.ca/concern/theses/               [27] U. Hager, V.-V. Elomaa, T. Eronen, J. Hakala, A. Joki-
+     6h440v95x.                                                        nen, A. Kankainen, S. Rahaman, S. Rinta-Antila,
+[13] M. Vilen, J. M. Kelly, A. Kankainen, M. Brodeur,                  A. Saastamoinen, T. Sonoda, et al., Phys. Rev. C
+     A. Aprahamian, L. Canete, T. Eronen, A. Jokinen,                  75, 064302 (2007), URL https://link.aps.org/doi/
+     T. Kuta, I. D. Moore, et al., Phys. Rev. Lett. 120,               10.1103/PhysRevC.75.064302.
+     262701 (2018), URL https://link.aps.org/doi/10.              [28] M. Hukkanen, W. Ryssens, P. Ascher, M. Bender,
+     1103/PhysRevLett.120.262701.                                      T. Eronen, S. Grévy, A. Kankainen, M. Stryjczyk,
+[14] D. J. Hartley, F. G. Kondev, R. Orford, J. A. Clark,              L. Al Ayoubi, S. Ayet, et al., Phys. Rev. C 107,
+     G. Savard, A. D. Ayangeakaa, S. Bottoni, F. Buchinger,            014306 (2023), URL https://link.aps.org/doi/10.
+     M. T. Burkey, M. P. Carpenter, et al., Phys. Rev. Lett.           1103/PhysRevC.107.014306.
+     120, 182502 (2018), URL https://link.aps.org/doi/            [29] G. Audi, M. Wang, A. Wapstra, F. Kondev, M. Mac-
+     10.1103/PhysRevLett.120.182502.                                   Cormick, X. Xu, and B. Pfeiffer, Chinese Physics
+[15] M. Vilen, J. M. Kelly, A. Kankainen, M. Brodeur,                  C 36, 1287 (2012), URL https://doi.org/10.1088/
+     A. Aprahamian, L. Canete, R. P. de Groote,                        1674-1137/36/12/002.
+     A. de Roubin, T. Eronen, A. Jokinen, et al., Phys. Rev. C    [30] A. Yagi, A. Odahara, H. Nishibata, R. Lozeva, C.-
+     101, 034312 (2020), URL https://link.aps.org/doi/                 B. Moon, S. Nishimura, K. Yoshida, N. Yoshinaga,
+     10.1103/PhysRevC.101.034312.                                      C. Watanabe, K. Higashiyama, et al., Phys. Rev. C
+[16] M. Vilen, J. M. Kelly, A. Kankainen, M. Brodeur,                  105, 044325 (2022), URL https://link.aps.org/doi/
+     A. Aprahamian, L. Canete, T. Eronen, A. Jokinen,                  10.1103/PhysRevC.105.044325.
+     T. Kuta, I. D. Moore, et al., Phys. Rev. Lett. 124,          [31] M. König, G. Bollen, H.-J. Kluge, T. Otto, and
+     129901 (2020), URL https://link.aps.org/doi/10.                   J. Szerypo, International Journal of Mass Spectrom-
+     1103/PhysRevLett.124.129901.                                      etry and Ion Processes 142, 95 (1995), ISSN 0168-
+[17] R. Knöbel, M. Diwisch, H. Geissel, Y. A. Litvinov,                1176, URL https://www.sciencedirect.com/science/
+     Z. Patyk, W. R. Plaß, C. Scheidenberger, B. Sun, H. We-           article/pii/016811769504146C.
+     ick, F. Bosch, et al., The European Physical Journal         [32] G. Gräff, H. Kalinowsky, and J. Traut, Zeitschrift für
+     A 52, 138 (2016), ISSN 1434-601X, URL https://doi.                Physik A Atoms and Nuclei 297, 35 (1980), ISSN 0939-
+     org/10.1140/epja/i2016-16138-6.                                   7922, URL https://doi.org/10.1007/BF01414243.
+[18] Brett, S., Bentley, I., Paul, N., Surman, R., and Apra-      [33] S. Eliseev, K. Blaum, M. Block, A. Dörr, C. Droese,
+     hamian, A., Eur. Phys. J. A 48, 184 (2012), URL https:            T. Eronen, M. Goncharov, M. Höcker, J. Ketter, E. Mi-
+     //doi.org/10.1140/epja/i2012-12184-4.                             naya Ramirez, et al., Appl. Phys. B 114, 107 (2014),
+[19] S. Goriely, Astron. Astrophys. 342, 881 (1999),                   URL https://doi.org/10.1007/s00340-013-5621-0.
+     URL https://ui.adsabs.harvard.edu/abs/1999A&A.               [34] D. A. Nesterenko, T. Eronen, A. Kankainen, L. Canete,
+     ..342..881G.                                                      A. Jokinen, I. D. Moore, H. Penttilä, S. Rinta-
+[20] F. Kondev, M. Wang, W. Huang, S. Naimi, and G. Audi,              Antila, A. de Roubin, and M. Vilen, Eur. Phys. J. A.
+     Chinese Physics C 45, 030001 (2021), URL https://                 54, 154 (2018), URL https://doi.org/10.1140/epja/
+     doi.org/10.1088/1674-1137/abddae.                                 i2018-12589-y.
+[21] B. Fogelberg, K. A. Mezilev, V. I. Isakov, K. I. Erokhina,   [35] D. Nesterenko, A. Kankainen, J. Kostensalo, C. Nobs,
+     H. Mach, E. Ramström, and H. Gausemel, Phys. Rev.                 A. Bruce, O. Beliuskina, L. Canete, T. Eronen,
+     C 75, 054308 (2007), URL https://link.aps.org/doi/                E. Gamba, S. Geldhof, et al., Physics Letters
+     10.1103/PhysRevC.75.054308.                                       B 808, 135642 (2020), ISSN 0370-2693, URL
+[22] M. Wang, W. Huang, F. Kondev, G. Audi, and S. Naimi,              https://www.sciencedirect.com/science/article/
+     Chinese Physics C 45, 030003 (2021), URL https://                 pii/S0370269320304457.
+     doi.org/10.1088/1674-1137/abddaf.                            [36] D. A. Nesterenko, K. Blaum, P. Delahaye, S. Eliseev,
+[23] M. Goncharov, K. Blaum, M. Block, C. Droese,                      T. Eronen, P. Filianin, Z. Ge, M. Hukkanen,
+     S. Eliseev, F. Herfurth, E. Minaya Ramirez, Y. N.                 A. Kankainen, Y. N. Novikov, et al., Phys. Rev. C
+     Novikov, L. Schweikhard, and K. Zuber, Phys. Rev. C               106, 024310 (2022), URL https://link.aps.org/doi/
+     84, 028501 (2011), URL https://link.aps.org/doi/                  10.1103/PhysRevC.106.024310.
+     10.1103/PhysRevC.84.028501.                                  [37] D. A. Nesterenko, J. Ruotsalainen, M. Stryjczyk,
+[24] D. Nesterenko, L. Canete, T. Eronen, A. Joki-                     A. Kankainen, L. Al Ayoubi, O. Beliuskina, P. Dela-
+     nen, A. Kankainen, Y. Novikov, S. Rinta-Antila,                   haye, T. Eronen, M. Flayol, Z. Ge, et al., Phys. Rev. C
+                                                                                                                            8
+
+     108, 054301 (2023), URL https://link.aps.org/doi/                A. Kankainen, et al., Nuclear Instruments and Meth-
+     10.1103/PhysRevC.108.054301.                                     ods in Physics Research Section B: Beam Interactions
+[38] A. Jaries, M. Stryjczyk, A. Kankainen, L. Al Ayoubi,             with Materials and Atoms 463, 382 (2020), ISSN 0168-
+     O. Beliuskina, P. Delahaye, T. Eronen, M. Flayol,                583X, URL https://www.sciencedirect.com/science/
+     Z. Ge, W. Gins, et al., Phys. Rev. C 108,                        article/pii/S0168583X19302344.
+     064302 (2023), URL https://link.aps.org/doi/10.             [48] M. Kretzschmar, International Journal of Mass Spec-
+     1103/PhysRevC.108.064302.                                        trometry 264, 122 (2007), ISSN 1387-3806, URL
+[39] T. Eronen, V. Kolhinen, V.-V. Elomaa, D. Gorelov,                https://www.sciencedirect.com/science/article/
+     U. Hager, J. Hakala, A. Jokinen, A. Kankainen, P. Kar-           pii/S1387380607001649.
+     vonen, S. Kopecky, et al., Eur. Phys. J. A 48, 46 (2012),   [49] S. George, K. Blaum, F. Herfurth, A. Herlert, M. Kret-
+     URL https://doi.org/10.1140/epja/i2012-12046-1.                  zschmar, S. Nagy, S. Schwarz, L. Schweikhard, and
+[40] I. D. Moore, T. Eronen, D. Gorelov, J. Hakala, A. Joki-          C. Yazidjian, International Journal of Mass Spec-
+     nen, A. Kankainen, V. Kolhinen, J. Koponen, H. Penttilä,         trometry 264, 110 (2007), ISSN 1387-3806, URL
+     I. Pohjalainen, et al., Nuc. Inst. and Meth. in Physics          https://www.sciencedirect.com/science/article/
+     Research Section B: Beam Interactions with Materials             pii/S1387380607001662.
+     and Atoms 317, 208 (2013), URL https://doi.org/10.          [50] D. Nesterenko, T. Eronen, Z. Ge, A. Kankainen, and
+     1016/j.nimb.2013.06.036.                                         M. Vilen, Eur. Phys. Jour. A 57, 302 (2021), URL https:
+[41] P. Karvonen, I. D. Moore, T. Sonoda, T. Kessler,                 //doi.org/10.1140/epja/s10050-021-00608-3.
+     H. Penttilä, K. Peräjärvi, P. Ronkanen, and J. Äystö,       [51] A. Kellerbauer, K. Blaum, G. Bollen, F. Herfurth, H.-J.
+     Nucl. Instrum. Meth. Phys. Res. B 266, 4794 (2008),              Kluge, M. Kuckein, E. Sauvan, C. Scheidenberger, and
+     URL https://doi.org/10.1016/j.nimb.2008.07.022.                  L. Schweikhard, Eur. Phys. J. D 22, 53 (2003), URL
+[42] A. Nieminen, J. Huikari, A. Jokinen, J. Äystö, P. Camp-          https://doi.org/10.1140/epjd/e2002-00222-0.
+     bell, and E. C. A. Cochrane, Nucl. Instrum. Meth. Phys.     [52] C. Roux, K. Blaum, M. Block, C. Droese, S. Eliseev,
+     Res. A 469, 244 (2001), URL https://doi.org/10.                  M. Goncharov, F. Herfurth, E. M. Ramirez, D. A.
+     1016/S0168-9002(00)00750-6.                                      Nesterenko, Y. N. Novikov, et al., The European Phys-
+[43] G. Gabrielse and F. Mackintosh, International Journal            ical Journal D 67, 146 (2013), ISSN 1434-6079, URL
+     of Mass Spectrometry and Ion Processes 57, 1 (1984),             https://doi.org/10.1140/epjd/e2013-40110-x.
+     ISSN 0168-1176, URL https://www.sciencedirect.              [53] L. Canete, A. Kankainen, T. Eronen, D. Gorelov,
+     com/science/article/pii/0168117684850612.                        J. Hakala, A. Jokinen, V. S. Kolhinen, J. Koponen,
+[44] V. Kolhinen, S. Kopecky, T. Eronen, U. Hager, J. Hakala,         I. D. Moore, J. Reinikainen, et al., The European Phys-
+     J. Huikari, A. Jokinen, A. Nieminen, S. Rinta-Antila,            ical Journal A 52, 124 (2016), ISSN 1434-601X, URL
+     J. Szerypo, et al., Nuclear Instruments and Methods in           https://doi.org/10.1140/epja/i2016-16124-0.
+     Physics Research Section A: Accelerators, Spectrometers,    [54] L. Canete, Ph.D. thesis, University of Jyväskylä (2019),
+     Detectors and Associated Equipment 528, 776 (2004),              URL https://jyx.jyu.fi/handle/123456789/62968.
+     ISSN 0168-9002, URL https://www.sciencedirect.              [55] S. Garg, B. Maheshwari, B. Singh, Y. Sun, A. Goel,
+     com/science/article/pii/S0168900204009854.                       and A. K. Jain, Atomic Data and Nuclear Data
+[45] G. Savard, S. Becker, G. Bollen, H.-J. Kluge, R. B.              Tables 150, 101546 (2023), ISSN 0092-640X, URL
+     Moore, T. Otto, L. Schweikhard, H. Stolzenberg, and              https://www.sciencedirect.com/science/article/
+     U. Wiess, Phys. Lett. A 158, 247 (1991), URL https:              pii/S0092640X22000468.
+     //doi.org/10.1016/0375-9601(91)91008-2.                     [56] A. Koning, S. Hilaire, and S. Goriely, The Eu-
+[46] T. Eronen, V.-V. Elomaa, U. Hager, J. Hakala,                    ropean Physical Journal A 59, 131 (2023), ISSN
+     A. Jokinen, A. Kankainen, S. Rahaman, J. Ris-                    1434-601X, URL https://doi.org/10.1140/epja/
+     sanen, C. Weber, and J. Äystö, Nucl. Instrum.                    s10050-023-01034-3.
+     Meth. Phys. Res. B 266, 4527 (2008), ISSN 0168-             [57] M. Arnould and S. Goriely, Progr. Part. Nucl.
+     583X, URL http://www.sciencedirect.com/science/                  Phys. 112, 103766 (2020), ISSN 0146-6410, URL
+     article/pii/S0168583X08007696.                                   https://www.sciencedirect.com/science/article/
+[47] M. Vilén, L. Canete, B. Cheal, A. Giatzoglou, R. de              pii/S0146641020300132.
+     Groote, A. de Roubin, T. Eronen, S. Geldhof, A. Jokinen,
+

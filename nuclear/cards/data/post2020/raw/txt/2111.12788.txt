@@ -1,0 +1,1130 @@
+                                           Mass measurements of 60−63 Ga reduce x-ray burst model uncertainties and extend the
+                                                          evaluated T = 1 isobaric multiplet mass equation
+                                                  S. F. Paul,1, 2, ∗ J. Bergmann,3 J. D. Cardona,1, 4 K. A. Dietrich,1, 2 E. Dunling,1, 5 Z. Hockenbery,1, 6
+                                                  C. Hornung,3, 7 C. Izzo,1 A. Jacobs,1, 8 A. Javaji,1, 8 B. Kootte,1, 4 Y. Lan,1, 8 E. Leistenschneider,1, 8, †
+                                                     E. M. Lykiardopoulou,1, 8 I. Mukul,1 T. Murböck,1 W. S. Porter,1, 8 R. Silwal,1, ‡ M. B. Smith,1
+                                                      J. Ringuette,1, 9 T. Brunner,6 T. Dickel,3, 7 I. Dillmann,1, 10 G. Gwinner,4 M. MacCormick,11
+                                                      M. P. Reiter,12 H. Schatz,13, 14, 15 N. A. Smirnova,16 J. Dilling,1, 8 and A. A. Kwiatkowski1, 10
+                                                                     1
+                                                                     TRIUMF, 4004 Wesbrook Mall, Vancouver, British Columbia V6T 2A3, Canada
+                                                                           2
+                                                                             Ruprecht-Karls-Universität Heidelberg, Heidelberg D-69117, Germany
+                                                                    3
+                                                                      II. Physikalisches Institut, Justus-Liebig-Universität, Gießen D-35392, Germany
+                                                       4
+                                                         Department of Physics and Astronomy, University of Manitoba, Winnipeg, Manitoba R3T 2N2, Canada
+                                                                     5
+                                                                       Department of Physics, University of York, York YO10 5DD, United Kingdom
+                                                                    6
+
+
+
+
+arXiv:2111.12788v2 [nucl-ex] 13 Dec 2021
+                                                                      Department of Physics, McGill University, Montréal, Québec H3A 2T8, Canada
+                                                               7
+                                                                 GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt D-64291, Germany
+                                             8
+                                               Department of Physics and Astronomy, University of British Columbia, Vancouver, British Columbia V6T 1Z1, Canada
+                                                                   9
+                                                                     Department of Physics, Colorado School of Mines, Golden, Colorado 80401, USA
+                                                  10
+                                                     Department of Physics and Astronomy, University of Victoria, Victoria, British Columbia V8P 5C2, Canada
+                                                                          11
+                                                                             Université Paris-Saclay, CNRS/IN2P3, IJCLab, 91405 Orsay, France
+                                                 12
+                                                    Institute for Particle and Nuclear Physics, The University of Edinburgh, EH9 3FD Edinburgh, United Kingdom
+                                                                                      13
+                                                                                         National Superconducting Cyclotron Laboratory,
+                                                                               Michigan State University, East Lansing, Michigan 48824, USA
+                                                      14
+                                                         Department of Physics and Astronomy, Michigan State University, East Lansing, Michigan 48824, USA
+                                                                           15
+                                                                              Joint Institute for Nuclear Astrophysics Center for the Evolution of
+                                                                               the Elements (JINA-CEE), East Lansing, Michigan 48854, USA
+                                                                 16
+                                                                    CENBG (CNRS/IN2P3 - Université de Bordeaux), 33175 Gradignan Cedex, France
+                                                                                                  (Dated: December 15, 2021)
+                                                            We report precision mass measurements of neutron-deficient gallium isotopes approaching the
+                                                         proton drip line. The measurements of 60−63 Ga performed with the TITAN multiple-reflection
+                                                         time-of-flight mass spectrometer provide a more than threefold improvement over the current lit-
+                                                         erature mass uncertainty of 61 Ga and mark the first direct mass measurement of 60 Ga. The im-
+                                                         proved precision of the 61 Ga mass has important implications for the astrophysical rp process, as
+                                                         it constrains essential reaction Q values near the 60 Zn waiting point. Based on calculations with a
+                                                         one-zone model, we demonstrate the impact of the improved mass data on prediction uncertainties
+                                                         of x-ray burst models. The first-time measurement of the 60 Ga ground-state mass establishes the
+                                                         proton-bound nature of this nuclide; thus, constraining the location of the proton drip line along
+                                                         this isotopic chain. Including the measured mass of 60 Ga further enables us to extend the evaluated
+                                                         T = 1 isobaric multiplet mass equation up to A = 60.
+
+
+                                                                I.   INTRODUCTION                            proton captures (p,γ) and slower β decays that can syn-
+                                                                                                             thesize neutron-deficient elements up to the A ≈ 100 re-
+                                              Type I x-ray bursts are recurring thermonuclear ex-            gion [11, 13].
+                                           plosions occurring on the surface of accreting neutron               The rp process rapidly drives matter towards heavier
+                                           stars [1–4]. Comparisons of the observed light curves             nuclides along the N = Z line, until the combination of
+                                           with model predictions constrain the properties of neu-           a small or negative proton capture Q value Q(p,γ) and a
+                                           tron stars [2, 5–7] and the extreme states of neutron-            comparatively long β-decay half-life causes the mass flow
+                                           rich matter found in the neutron star crust [8, 9]. The           to stall [14] at so-called waiting point nuclei. The reac-
+                                           composition of burst ashes and the characteristic shape           tion flow impedance imposed by the slow β decay of a
+                                           of the burst light curves, with a fast rise followed by           waiting point nucleus i can be bypassed by the sequen-
+                                           a slow decay of the luminosity, are determined by the             tial two-proton capture i(p, γ)j(p, γ)k. In this case, a
+                                           underlying nuclear reaction sequences [2, 10, 11]. The            local (p,γ)-(γ,p)-equilibrium develops between the wait-
+                                           primary energy source of x-ray bursts is the rapid pro-           ing point nucleus and the intermediate nucleus j, and
+                                           ton capture process (rp process) [12], a succession of fast       the net forward reaction flow is determined by the Saha
+                                                                                                             equation for the two-proton capture reaction rate [14]:
+                                                                                                                                              3
+                                                                                                                                         2π~2 2         Qi(p,γ)
+                                                                                                                                                              
+                                           ∗ Corresponding author: stefan.paul@triumf.ca                                     2Gj
+                                                                                                             h2p, γii =                           exp             hp, γij ,
+                                           † Present address: CERN, 1211 Geneva 23, Switzerland                          (2Jp + 1)Gi µkB T               kB T
+                                           ‡ Present address: Department of Physics and Astronomy, Ap-                                                                 (1)
+                                             palachian State University, Boone, North Carolina, 28608, USA   where Gi and Gj denote the respective partition func-
+                                                                                                                          2
+
+tions, Jp is the proton spin, µ is the reduced mass for        its mirror nucleus, yielding typical mass accuracies of
+a proton and nucleus i, T is the temperature, hp, γij is       ≈ 100 keV [17, 29]. Even smaller prediction uncertainties
+the proton-capture rate on nucleus j, and Qi(p,γ) is the Q     have been demonstrated with mass relations involving
+value for proton capture on nucleus i, i.e. the mass differ-   more than two nuclei, such as the Garvey-Kelson mass
+ence between the initial and final states. Due to the expo-    relations [30, 31] or the isobaric multiplet mass equa-
+nential dependence of the two-proton capture rate on the       tion [32, 33].
+Q value, the rp-process flow is highly sensitive to nuclear       According to the isobaric multiplet mass equation
+masses, and x-ray burst models rely critically on accurate     (IMME), the mass excesses (ME) of an isobaric multi-
+nuclear mass inputs. In addition, most of the relevant         plet, characterized by the total isospin T and a given set
+proton capture rates hp, γi have not been measured and         of other quantum numbers α, follow a quadratic form as
+must be calculated [15]; these reaction rate calculations      function of the isospin projection Tz = (N − Z)/2:
+require well-known Q-values to pin down the energies of
+unmeasured reaction resonances [16, 17]. In this way, nu-
+clear masses additionally affect burst model predictions         ME(α, T, Tz ) = a(α, T ) + b(α, T ) Tz + c(α, T ) Tz2 . (2)
+through theoretical proton capture rates. Finally, ac-
+curate resonance energies are also critical to guide and       The coefficients a, b and c are either determined by fit-
+enable future direct measurements of reaction rates. De-       ting experimental mass excesses [32, 34] or from theo-
+spite extensive efforts at rare isotope beam facilities [18–   retical predictions [35]. The IMME can be used to pre-
+22] some of the relevant input masses are still not known      dict masses of proton-rich nuclei with uncertainties as
+to the required precision of ≈ 10 keV [5, 17, 23].             low as a few 10 keV [32]. It further provides a conceptu-
+   Here, we address nuclear uncertainties near the 60 Zn       ally simple, yet powerful framework to study the charge-
+rp-process waiting point [8] with precision mass mea-          dependence of the nuclear interaction [36]. Experimen-
+surements of 60 Ga and 61 Ga. The 60 Zn waiting point          tal IMME coefficients are crucial for the construction of
+(T1/2 = 2.38 min. [24]) is of particular importance, as        isospin non-conserving (INC) shell-model Hamiltonians,
+it may produce departures from the standard power-law          since they are used to adjust the charge-dependent terms
+decay of the burst luminosity [25]. Two complementary,         in the Hamiltonian [37]. The inclusion of phenomeno-
+large-scale sensitivity studies [15, 17] identified relevant   logical INC forces has been shown to be important for
+nuclear masses and reaction rates for x-ray burst models       shell-model calculations in the sd shell [36] and the lower
+respectively, and both emphasized the urgent need for          pf shell [38]. The situation is more diffuse in the upper
+improved experimental data near 60 Zn. Schatz et al. [17]      pf shell [39, 40], as published compilations [32, 34] of
+found the 40 keV literature uncertainty [26] of 61 Ga to be    experimental IMME coefficients for T = 1 and higher-
+one of only a few remaining mass uncertainties that have       order multiplets currently only extend up to A ≈ 60.
+significant impact on predicted x-ray burst light curves.      More experimental data on isobaric multiplets at higher
+Based on this result and possible underestimation of sys-      masses is needed to assess the importance of INC forces
+tematic uncertainties in earlier measurements, they rec-       in the upper pf shell [39, 40] and, if necessary, to tune
+ommended a more accurate re-determination of this mass         their associated strength parameters [41]. Since charge-
+value. The analysis by Cyburt et al. [15] and other re-        dependent microscopic forces have so far failed to repro-
+action rate sensitivity studies [3, 27] have identified the    duce the experimental data in the pf shell [42, 43], a
+unmeasured 61 Ga(p,γ)62 Ge reaction rate as a key ingre-       well-tuned phenomenological Hamiltonian would offer an
+dient for reliable burst models. Accurate mass values          attractive alternative for accurate predictions for nuclear
+for 61 Ga and 62 Ge are also important inputs for reliable     structure and astrophysics.
+calculations of this reaction rate. In principle, it is also      In this work, mass measurements of neutron-deficient
+possible that the rp process at least partially bypasses the   gallium isotopes near the proton drip line are reported.
+60
+   Zn waiting point via the 59 Zn(p,γ)60 Ga(p,γ)61 Ge two-     We present a significantly more precise mass value for
+proton capture sequence. The strength of this branching        the key rp-process nucleus 61 Ga and demonstrate its im-
+depends sensitively on the 59 Zn(p,γ)60 Ga Q value (see        pact on the reliability of x-ray burst models. We fur-
+Eqn. 1) and therefore on the previously unknown 60 Ga          ther report the first direct mass measurement of 60 Ga
+mass.                                                          and discuss its implications for a 60 Zn rp-process by-
+   At A ≈ 60 − 100, many of the masses of neutron-             pass, the location of the proton drip line, and the T = 1
+deficient nuclei along the rp-process path have not been       IMME. The experiment was performed at TRIUMF’s Ion
+measured accurately [17], oftentimes forcing astrophys-        Trap for Atomic and Nuclear Science (TITAN) [44], a
+ical models to rely on mass predictions. With typical          series of charged-particle traps for precision mass mea-
+RMS deviations of several 100 keV [28], global mass            surements and in-trap decay spectroscopy of short-lived
+models are usually insufficient for astrophysical applica-     isotopes. For the presented measurements, TITAN’s
+tions. Better mass predictions can be obtained with lo-        multiple-reflection time-of-flight mass spectrometer [45]
+cal mass extrapolations. With theoretical Coulomb dis-         was deployed to leverage its combination of high mass
+placement energies, the mass of a proton-rich nucleus          accuracy, high sensitivity and drastic suppression of iso-
+can be deduced from the usually well-known mass of             baric contamination.
+                                                                                                                        3
+
+                 II.   EXPERIMENT                             is then operated in either of the following modes:
+                                                                 1. Regular mass measurement: Throughout the first
+    The gallium isotopes of interest were produced at the           subcycle, the ion samples are kept in the injection
+TRIUMF Isotope Separator and Accelerator (ISAC) fa-                 trap. At the beginning of the second subcycle, they
+cility [46] by impinging a 480 MeV, 55 µA proton beam               are injected into the TOF analyzer for the mass
+onto a ZrC target. The generated nuclides were element-             measurement.
+selectively ionized by TRIUMF’s Resonant Laser Ion
+Source TRILIS [47]. The resulting singly charged ions            2. Mass measurement with mass-selective retrapping:
+were then accelerated to a transport energy of 20 keV               At the beginning of the first subcycle, the ion sam-
+and sent through ISAC’s two-stage mass separator [48]               ples are injected into the TOF analyzer for mass
+for selection of the mass unit of interest.                         separation via time of flight. Once the ions of in-
+    The continuous rare isotope beam was guided into                terest have acquired sufficient separation from un-
+TITAN’s helium-gas-filled radiofrequency quadrupole                 desired isobaric contamination, they are selectively
+(RFQ) cooler & buncher [49], which supplied cold ion                retrapped and recooled in the injection trap. Mean-
+bunches at an output rate of 50 Hz. Using a pulsed                  while, contaminant ions remaining in the TOF an-
+drift tube, the ejected ion packets were then reduced to            alyzer are removed by electrostatic deflection. In
+a transport energy of 1.3 keV and subsequently guided               the second subcycle, the purified ion samples are
+to TITAN’s multiple-reflection time-of-flight mass spec-            re-injected for the mass measurement, analogous
+trometer (MR-TOF-MS).                                               to operation mode (1).
+    The MR-TOF-MS [45] is comprised of a helium-gas-          Providing mass separation powers of several 100 000 and
+filled RFQ transport section (p ≈ 2 × 10−2 mbar) and          background suppression factors as high as 104 [54], mass-
+a time-of-flight (TOF) analyzer (p < 1 × 10−7 mbar)           selective retrapping allows one to leverage the character-
+with two opposing ion mirrors [50]. The TOF analyzer          istics of the isotope-separation on-line (ISOL) method,
+is framed by a linear Paul trap for preparation of cold       namely high rare isotope production yields at the expense
+ion bunches on the injection end, and a TOF detec-            of heavy isobaric contamination. After the first utiliza-
+tor (ETP MagneTOF™) on the opposite end. After fi-            tion in [56], the technique has been successfully used in
+nal cooling and preparation in the injection trap, the        several other on-line measurements at TITAN [57, 58].
+ions were injected into the TOF analyzer and underwent           In this experiment, mass-selective retrapping was used
+gradual mass separation by many reflections between the       in the mass measurements of 60 Ga and 61 Ga. The sup-
+isochronous ion mirrors. A dynamic time-focus shift [51]      pression of isobaric background allowed the incoming rare
+was performed by applying a suitable set of mirror volt-      isotope beam intensity to be raised by factors of 50 and
+ages during the first reflection. Independent of the num-     5 in the cases of 60 Ga and 61 Ga, respectively, while keep-
+ber of ion reflections, this procedure guarantees narrow      ing the total event rate on the detector at  1 per cycle.
+TOF foci, both at the detector and near the injection         This greatly reduced the measurement durations, with-
+trap. To perform a mass measurement, after a well-            out adding systematic uncertainties due to ion-ion in-
+defined number of laps in the TOF analyzer, referred          teractions. The use of mass-selective retrapping proved
+to as isochronous turns (IT), the far-side ion mirror was     essential for the first direct mass measurement of 60 Ga.
+opened to eject the ions towards the detector. The ion        Only the strong suppression of close-lying isobaric con-
+arrival times at the detector were recorded using a time-     taminants enabled the minute 60 Ga signal (detected rate
+to-digital converter and the dedicated Mass Acquistion        ≈ 7 × 10−4 pps) to be elevated above the extended tails
+software (MAc) [52, 53]. More details on technical as-        of contaminant peaks with orders of magnitude higher
+pects and the performance of TITAN’s MR-TOF-MS can            intensity (see Fig. 1). Out of a total rate of ≈ 10 000 pps
+be found in [54].                                             delivered to the TITAN beam line only ≈ 0.025 pps cor-
+    In this experiment, the ions of interest were kept in     responded to 60 Ga ions. This highlights the remark-
+the TOF analyzer for 327–400 IT, corresponding to total       able background-handling capability and sensitivity of
+flight times of 5.1–6.2 ms. At each mass unit, unam-          TITAN’s MR-TOF-MS.
+biguous identification of the peak of interest was ensured
+by verifying the more than fivefold reduction in gallium
+yield when the ionizing TRILIS laser beam was blocked                        III.    DATA ANALYSIS
+(see Fig. 2).
+    In the case of overwhelming isobaric contamination, so-     The data analysis followed the general methodology
+called mass-selective retrapping [55] can be used to purify   presented in [60]. In the following, we briefly reiterate
+the ion beam within the MR-TOF-MS, thus deploying             the most essential analysis steps and point out notewor-
+the mass spectrometer as its own isobar separator. This       thy departures from the procedures described in [60].
+operation mode is facilitated by splitting each MR-TOF-       Most notably, for the present publication an open-source
+MS cycle into two subcycles of identical length. The first    Python package [61] for fitting low-count mass spec-
+subcycle is set aside for optional beam purification; the     tra with hyper-exponentially modified Gaussian (hyper-
+second one is used for the mass measurement. The device       EMG) [59] line shapes was developed. Details on the
+                                                                                                                                                                                                        4
+
+                     105
+                     1.0                   44 Ti16 O+                        41 Ca19 F+   Retrapping off                             1.0                                               Ga lasers off
+                              44 Sc16 O+                                                                                             103
+                     104                                                                  Measurement                                                                                  Measurement
+                                                             47 Ti12 C1 H+                time: 32 min.                                                    61 Ga+         45 Sc16 O+   time: 2.3 min.
+                     103                                                                                                             102
+                     0.8                                                                                                             0.8
+                     102
+                                                                                                                                     101
+                     101
+
+
+
+
+Counts per 35.8 µu                                                                                              Counts per 35.8 µu
+                        0                                                                                                            100
+                     10
+                     0.6                                                                                                             0.6
+                            59.952 59.954 59.956 59.958 59.960 59.962 59.964                                                                  60.947 60.948 60.949 60.950 60.951 60.952 60.953
+
+                     105
+                                           44 Ti16 O+
+                                                                             41 Ca19 F+   Retrapping on                                                   61 Ga+          45 Sc16 O+   Ga lasers on
+                                                            47 Ti12 C1 H+                                                            103
+                     104
+                     0.4      44 Sc16 O+
+                                                                                          Measurement                                0.4                                               Measurement
+                                                        60 Ga+
+                                                                                          time: 16 h                                                                                   time: 33.3 min.
+                     103                                                                                                             102
+
+                     102
+                     0.2                                                                                                             0.21
+                                                                                                                                     10
+                     101
+
+                     100                                                                                                             100
+
+                     0.00.059.952 59.954
+                                    0.2  59.9560.459.958 59.960
+                                                           0.6  59.9620.859.964                           1.0                        0.00.0   60.947 0.2         0.4 60.950 0.6
+                                                                                                                                                      60.948 60.949                    0.8 60.953
+                                                                                                                                                                            60.951 60.952               1.0
+                                                                 m/z (u)                                                                                            m/z (u)
+
+  FIG. 1. Mass spectra acquired at A = 60 with mass-selective                                                     FIG. 2. Mass spectra acquired at A = 61 with the ioniz-
+  retrapping turned off (top) and on (bottom). The intensities                                                    ing laser beam blocked (top) and unblocked (bottom). The
+  of peaks outside the retrapping TOF gate (gray-shaded area)                                                     laser-induced increase of the relative intensity of the lower-
+  were suppressed by up to two orders of magnitude, enabling a                                                    mass peak provided additional verification of the gallium peak
+  fiftyfold increase of the incoming rare isotope beam intensity                                                  assignment. For both spectra mass-selective retrapping was
+  and resulting in the observation of the minute 60 Ga signal.                                                    used to suppress contaminant peaks outside the shown mass
+  The solid red lines mark maximum-likelihood fits obtained                                                       range. The solid red lines mark maximum-likelihood fits ob-
+  using a hyper-EMG model function [59] with two positive and                                                     tained using a hyper-EMG model function [59] with two pos-
+  two negative exponential tails. Colored dashed lines indicate                                                   itive and one negative exponential tails. Colored dashed lines
+  the fit components associated with each peak. For clarity,                                                      indicate the fit components associated with each peak. For
+  only for every second bin is the Poisson counting uncertainty                                                   clarity, error bars are only shown for every second bin. The
+  indicated by an error bar. The total measurement durations                                                      total measurement durations are given in the respective mass
+  are given in the respective mass spectra.                                                                       spectra.
+
+
+  statistical and numerical methods implemented in the fit-
+                                                                                                                  into calibration blocks with lengths on the order of 1–
+  ting package as well as results from extensive tests with
+                                                                                                                  100 s and the calibration parameter b is determined for
+  synthetic spectra will be reported in a forthcoming pub-
+                                                                                                                  each block separately by fitting a Gaussian distribution
+  lication [62].
+                                                                                                                  to a well-known isobaric reference peak. This procedure
+     The measured times of flight t were converted to mass-
+                                                                                                                  resulted in high mass resolving powers on the order of
+  to-charge ratios ( m
+                     z ) using the following calibration equa-                                                                    m
+                                                                                                                  R(FWHM) = ∆m       = 250 000.
+  tion:
+                                                                                                                     For each spectrum, a high-statistics reference peak was
+                                               m    c (t − t0 )2                                                  selected as the shape calibrant peak and was individually
+                                                 =               ,                                   (3)
+                                               z   (1 + NIT b)2                                                   fitted using Pearson’s chi-squared statistic χ2P [63, 64] as
+                                                                                                                  the cost function to be minimized. The optimal model
+  where c, b and t0 are calibration parameters and NIT is                                                         function for the description of the mass peaks was au-
+  the number of completed isochronous turns. The calibra-                                                         tomatically determined by fitting the shape calibration
+  tion constants c and t0 were determined before the beam                                                         peak with hyper-EMG distributions including succes-
+  time in an off-line measurement with several stable ref-                                                        sively higher orders of exponential tails on either side of
+  erence ions of well-known mass. Temperature drifts and                                                          the peak. Models for which the best-fit amplitude param-
+  fluctuations of the isochronous mirror voltages broaden                                                         eter of any exponential tail agreed with zero within its 1σ-
+  the TOF peaks and degrade the mass resolving power.                                                             interval were excluded. Amongst the remaining hyper-
+  These effects were compensated with a time-resolved cal-                                                        EMG models, the one resulting in the lowest chi-squared
+  ibration (TRC) [60], in which the acquired data is split                                                        per degree of freedom was selected. Ideally, the shape cal-
+                                                                                                                          5
+
+ibrant peak has high statistics and is baseline-separated      tions, and uncertainty from non-ideal ejection from the
+from other peaks. For the spectra at A = 60 and A = 61         TOF analyzer.
+no fully separated peak was available as a shape cali-            The uncertainties of the fitted peak positions were eval-
+brant (see Fig. 1 and Fig. 2, respectively). Hence, the        uated with Monte Carlo methods. The statistical uncer-
+peak-shape calibration at A = 60 was performed by fit-         tainties of the peak positions and amplitudes were es-
+ting the neighboring 41 Ca19 F+ and 47 Ti12 C1 H+ peaks        timated by performing a parametric bootstrap. Specif-
+together, enforcing identical line shapes for both peaks.      ically, for each MLE fit 1000 synthetic data sets were
+Similarly, at A = 61 the peak shape was calibrated by          created by sampling an identical number of events as in
+simultaneously fitting the 61 Ga+ and 45 Sc16 O+ peaks.        the measured spectrum from the best-fit model. The
+   All peaks in the mass range of interest were then si-       MLE fit was reperformed on all synthetic spectra and the
+multaneously fitted in a binned maximum likelihood es-         statistical mass uncertainty was estimated as the sam-
+timation (MLE) using the following Poisson likelihood          ple standard deviation of the obtained peak centroids.
+ratio [63, 65] as cost function:                               Uncertainties in the peak-shape parameters were also
+                                                               propagated into the final mass values using a similar
+                N                               
+                                                               Monte Carlo approach. However, since all ion-of-interest
+               X                            yi
+        L=2        f (xi ) − yi + yi ln              ,   (4)   and mass-calibrant peaks were sufficiently separated from
+                                          f (xi )
+               i=1                                             other mass peaks, this contribution was found to be on
+                                                                                                       −8
+                                                               a negligible level of ( ∆m
+                                                                                        m )PS < 1 × 10    in all cases.
+where the summation runs over all N bins, yi denotes
+                                                                  Particular care was taken to evaluate possible system-
+the measured number of counts in the i-th bin and f (xi )
+                                                               atic uncertainties arising in the fitting process. The ef-
+is the respective model prediction. In contrast to a reg-
+                                                               fects of the finite width of the mass bins as well as the
+ular χ2 fit, this approach properly treats the counting
+                                                               impact of the chosen fit ranges in the shape calibration
+statistics in each bin as a Poisson process and yields
+                                                               and the final MLE fit were quantified and found to be
+unbiased fit results, even in low-count scenarios [65].
+                                                               negligible for all reported cases.
+Further, L asymptotically converges to a χ2 distribu-
+                                                                  Systematic mass shifts may arise when the voltages of
+tion and, hence, provides a convenient goodness-of-fit
+                                                               the exit-side ion mirror are switched to release the ions
+measure, which has been shown to remain valid in low-
+                                                               towards the detector. These shifts are caused if ions of
+statistics situations [66]. To account for dark counts and
+                                                               interest and calibrant ions probe different time-varying
+ions reaching the detector after collisions with residual-
+                                                               electric fields. The mass uncertainties related to such
+gas atoms, a uniform background was added to the multi-
+                                                               non-ideal ejection (NIE) were estimated following the
+peak fit model. Since the shape parameters were prede-
+                                                               procedure described in [60] and resulted in uncertainty
+termined in the peak-shape calibration, only the peak                                                        −7
+                                                               contributions of ( ∆mm )NIE ≈ 1.2 − 1.6 × 10      for the re-
+amplitudes and positions, and the amplitude of the uni-
+                                                               ported cases.
+form background were varied in the MLE fits. The fit
+curves obtained at A = 60 and A = 61 are shown in                 The mass uncertainty due to the time-resolved cal-
+Fig. 1 and Fig. 2, respectively.                               ibration parameter b was calculated as ( ∆m      m )TRC =
+   The ionic mass values mion and the (atomic) mass ex-        2 ∆b
+                                                                  b , where  ∆b  denotes  the standard  error of  the mean
+cesses ME were calculated as:                                  variation of b between neighboring calibration blocks.
+                                                               This uncertainty contribution typically amounted to
+                                                                                    −7
+                  (m/z)cal,lit                                 ( ∆m
+                                                                 m )TRC ≈ 1 × 10       .
+           mion =              (m/z)MLE z,               (5)
+                 (m/z)cal,MLE                                     The magnitude of possible mass shifts due to ion-ion
+            ME = mion + z me − A u,                      (6)   interactions in the TOF analyzer depends on the specific
+                                                               ion-optical tune, the count rate, the detection efficiency
+where (m/z)MLE and (m/z)cal,MLE denote the respec-             and the composition of the isobaric ion samples under
+tive fit centroids of the ion-of-interest and mass-calibrant   study. Based on test measurements with stable molec-
+peak, (m/z)cal,lit is the ionic literature mass of the cal-    ular beams from the off-line ion source terminal [68] for
+ibrant species, me is the electron mass and z denotes          ISAC, the relative mass uncertainty from ion-ion inter-
+the ion charge state. Electron binding energies of the         actions was estimated by scaling a conservative upper
+                                                                                                −7
+singly charged ions were neglected since they are only rel-    limit of ( ∆m
+                                                                          m )ion−ion = 1.7 × 10    per detected ion to the
+evant at mass precisions  1 keV. The final mass values        respective count rate in each spectrum.
+were verified in an independent analysis with a different
+code [67] for least-squares fitting with hyper-EMG line
+shapes.                                                                             IV.   RESULTS
+   The final mass uncertainties were derived by adding
+the following contributions in quadrature: statistical un-       The mass values obtained in this work for 60−63 Ga are
+certainty of the peak-of-interest centroid, statistical un-    compiled in Table I, along with literature values from
+certainty of the mass-calibrant centroid, literature un-       the 2020 Atomic Mass Evaluation (AME2020) [26] and
+certainty of the calibrant mass, uncertainty of the TRC,       results from earlier indirect experimental determinations.
+peak-shape uncertainty, uncertainty from ion-ion interac-      In the following, we describe our experimental results for
+                                                                                                                        6
+
+each isotope and compare them to previously available         measurement uncertainties. With a relative mass uncer-
+                                                                                     −7
+data.                                                         tainty of ∆m
+                                                                        m = 2.1 × 10    , our result is three times more
+                                                              precise than the AME2020 value and four times more
+                                                              precise than the storage ring measurement.
+                             63
+                        A.        Ga
+
+                                                                                            60
+   The literature mass of 63 Ga is well-established in                                D.         Ga
+AME2020 with an uncertainty of 1.3 keV, based on a Pen-
+ning trap measurement at ISOLTRAP [75]. Despite the              Previous to our study, the ground-state mass of 60 Ga
+high precision of the literature value, we re-determined      had never been measured directly. Due to the lack of
+the mass of 63 Ga to (1) provide an independent confirma-     experimental data, multiple theoretical estimates [17, 29,
+tion of the Penning trap measurement, and (2) diagnose        83, 84] of the mass excess or one-proton separation energy
+the beam composition. Objective (2) is particularly rel-      of 60 Ga have been derived from Coulomb displacement
+evant in the presence of isobaric beam contamination,         energies (CDEs).
+since tracing isotopic chains through multiple mass units        Until recently, the only detailed experimental investi-
+provided additional confirmation for peak assignments.        gation of 60 Ga was a decay study performed by Maz-
+   Our final 63 Ga mass excess value of −56563(14) keV is     zocchi et al. [69] in 2001. This study experimentally es-
+the variance-weighted mean of three separate measure-         tablished the half-life of 60 Ga and identified the isobaric
+ments at 327 IT, 337 IT & 347 IT, respectively. The           analog state (IAS) in 60 Zn. Based on the well-known
+variance weights were derived from the corresponding          mass of the IAS in 60 Zn and systematics of experimental
+statistical uncertainties. Since the measurements were        CDEs [85], they deduced a semi-empirical estimate for
+performed at total rates of ≈ 0.9 detected particles per      the 60 Ga mass excess of −40010(60) keV and a corre-
+cycle, the final mass uncertainty is dominated by the con-    sponding one-proton separation energy of 40(70) keV.
+servative limit placed on mass shifts from ion-ion inter-        A recent study of the β-decay of 60 Ge by Orrigo et
+                                  −7
+actions, ( ∆m
+            m )ion−ion = 1.7 × 10    . The obtained mass      al. [70] determined the mass excess of the IAS in 60 Ga and
+value agrees with the more precise AME2020 value within       provided a more precise derivation of the 60 Ga ground-
+1.2σ.                                                         state mass. In that experiment, the 60 Ge decays popu-
+                                                              lated excited states in the daughter nuclide 60 Ga, which
+                             62
+                                                              then either de-excited via gamma emission or decayed
+                        B.        Ga
+                                                              to states in 59 Zn by emission of a proton (β-delayed
+                                                              proton emission). Combining the measured proton en-
+   Due to the superallowed nature of its β decay, 62 Ga has   ergies with the well-known 59 Zn ground-state mass, Or-
+been the subject of extensive experimental efforts [76–79].   rigo et al. determined the mass excess of the IAS in 60 Ga
+The evaluated literature mass in AME2020 is known to          as −37045(15) keV. Under the hypothesis that the IAS
+sub-keV precision based on a QEC -value measurement by        de-excites through the observed 1775 keV and 837 keV
+the JYFLTRAP Penning trap [80].                               gamma transitions, they further deduced a 60 Ga ground-
+   In this work, we obtained a 62 Ga mass excess of           state mass excess of −40016(15) keV and a corresponding
+−51992(14) keV, which agrees with the literature value        proton separation energy of 90(15) keV. Their underlying
+within the quoted uncertainty. The measurement was            hypothesis about the gamma de-excitation of the IAS is
+performed at a total rate of ≈ 0.9 detected ions per cy-      strengthened by mirror symmetry arguments. However,
+cle; hence, the mass uncertainty is dominated by the          they conceded that the discrepancy between the observed
+estimated limit on shifts due to ion-ion interactions,        Fermi transition strength (B(F ) = 3.1(1)) and theoret-
+                        −7
+( ∆m
+  m )ion−ion = 1.7 × 10    .                                  ical expectation (B(F ) = 4) could be caused by unde-
+                                                              tected gamma transitions [70] from the IAS. This raises
+                                                              questions about the reliability of the mass excess deduced
+                             61
+                        C.        Ga                          in that study.
+                                                                 The present work marks the first direct measurement
+  AME2020 lists the mass excess of 61 Ga as                   of the 60 Ga ground-state mass. The 41(8) measured
+                                                              60
+−47130(40) keV based on a β-endpoint measure-                    Ga events (see Fig. 1) were accumulated over a to-
+ment [81] and a direct mass measurement at the CSRe           tal measurement duration of ≈ 16 hours and resulted
+storage ring [82]. These inputs contributed almost            in a statistically-limited mass uncertainty of ∆m     m   =
+equally to the evaluated value [74]. A more precise           5 × 10−7 . Since our direct mass measurement is es-
+determination of this mass value has been recom-              sentially free from additional assumptions, our 60 Ga
+mended [17] due to its astrophysical importance and           mass value can be considered more reliable than previ-
+concerns about possible underestimation of systematic         ous results. Our mass excess value of −40005(30) keV
+uncertainties in the previous measurements.                   lies more than 400 keV below the AME2020 [26]
+  The experimental mass excess of −47114(12) keV re-          value of −39590# (200# ) keV extrapolated from trends
+ported here confirms the previous results within the given    in the mass surface (# ), but is consistent with the
+                                                                                                                                          7
+
+
+TABLE I. Overview of the mass excess values obtained in this work (labelled TITAN) in comparison to literature values
+from AME2020 [26], the semiempirical estimate from Mazzocchi et al. [69] and the indirect experimental result from Orrigo et
+al. [70]. The last column indicates the deviations between our mass excess values and the ones from AME2020. The respective
+ion species used for the mass calibration and the number of acquired gallium events Nevents are also listed. Half-lives T1/2 are
+taken from ENSDF [24, 71–73].
+
+Nuclide    T1/2     Nevents Calibrant species                                      Mass excess (keV)
+           (ms)                                    TITAN            AME2020           Ref. [69]       Ref. [70]     TITAN - AME2020
+60                              41    19   +                           #       #
+   Ga        70         41          Ca F         −40005(30)     −39590 (200 )       −40010(60)       −37045(15)        −415# (202# )
+61                               45
+   Ga       167       1001          Sc16 O+      −47114(12)       −47130(40)            -                -                16(42)
+62                               46
+   Ga       116        954          Ti16 O+      −51992(14)      −51987.0(0.6)          -                -               −5(14)
+63                               47
+   Ga      3240      48099          Ti16 O+      −56563(14)      −56547.1(1.3)          -                -               −16(14)
+# Extrapolated values based on trends from the mass surface [74].
+
+
+
+
+AME2003 [86] value of −40000# (110# ) keV. In this re-               surements [91, 92]. The gallium chain is a particularly
+gion of the nuclear chart, multiple other works [70, 87–89]          challenging case, since 60 Ga and 61 Ga lie very close to the
+have found similar discrepancies with extrapolated values            expected proton drip line. Combining our mass results
+from atomic mass evaluations after AME2003. Our mea-                 with the well-established literature masses for the neigh-
+sured 60 Ga mass adds an important anchor point to mit-              boring zinc isotopes [26], we obtain purely experimental
+igate these issues in future mass evaluations. Additional            proton separation energies for 60−63 Ga (see Table II) and
+mass measurements in this region are desirable [70]. Our             can investigate the location of the proton drip line along
+result is in excellent agreement with the mass excess of             this isotopic chain.
+−40005(100) keV obtained from theoretical CDE [29] and                  Fig. 3 shows the experimental proton separation en-
+the measured mass of the 60 Cu mirror nucleus [90]. It also          ergies obtained in this work in comparison to literature
+shows 1σ agreement with the respective values deduced                values from AME2020 and mass model predictions. The
+by Mazzocchi et al. [69] and Orrigo et al. [70].                     selected global mass models, namely FRDM2012 [93],
+                                                                     HFB30 [94], SkM* [95], and WS4 [96], are a represen-
+                                                                     tative set of well-established models, commonly used for
+                    V.    DISCUSSION                                 astrophysical calculations. None of these global mass
+                                                                     models closely reproduce the experimental results. The
+  In the following, we discuss the implications of our data          spread in the model predictions illustrates the typical ac-
+in the context of the proton drip line along the gallium             curacy of global mass models, which has been shown to
+chain, give an update on the T = 1 IMME multiplets in                be on the order of 500 keV [28]. In terms of drip line
+the pf shell, and use the IMME to predict the unmea-                 predictions, this translates into a scatter by circa one
+sured mass excess of 61 Ge. Further, the consequences of             isotope. Except for SkM*, the global models considered
+the improved mass data for models of type I x-ray bursts             here underpredict the proton separation energy of 60 Ga.
+are reported.
+                                                                       Recent studies [97–99] have exploited Bayesian infer-
+                                                                     ence and machine learning to improve the predictive
+     A.   Location of the proton drip line at Z = 31
+
+   The proton drip line is defined as the point along an
+isotopic chain where the (one-)proton separation energy,             TABLE II. Proton separation energies obtained in this work
+                                                                     compared to values from AME2020 [26], and indirectly de-
+ Sp (Z, A) = ME(Z −1, A−1)+ME(1 H)−ME(Z, A), (7)                     duced results from measurements by Mazzocchi et al. [69] and
+                                                                     Orrigo et al. [70].
+becomes negative. As a fundamental boundary of nu-
+clear stability, it provides an ideal testing ground for             Nuclide                             Sp (keV)
+nuclear mass models and local mass predictions. The-                               TITAN           AME2020          Ref. [69]   Ref. [70]
+oretical mappings of the drip line can further be used                 60
+                                                                          Ga         78(30)       −340# (200# )      40(70)      90(15)
+to identify candidates for exotic two-proton radioactivity             61
+(see for example [83]).                                                   Ga        229(12)          250(40)            -           -
+                                                                       62
+   Since the Coulomb barrier allows for some nuclei to                    Ga       2932(21)         2927(16)            -           -
+                                                                       63
+exist beyond the proton drip line, its exact localization is              Ga       2684(14)        2668.0(1.4)          -           -
+an experimental challenge and requires accurately mea-
+                                                                     # Extrapolated values based on trends from the mass surface [74].
+sured Sp values, ideally obtained from direct mass mea-
+                                                                                                                                     8
+
+              3.5
+                                      Mazzocchi et al.
+                                      Orrigo et al.
+              3.0
+                               0.2
+
+
+                    Sp (MeV)
+              2.5
+                               0.0
+              2.0
+
+
+
+ S p (MeV)
+              1.5        −0.2                                                                             FRDM12
+                                     60 Ga               61 Ga
+                                                                                                          HFB30
+              1.0
+                                                                                                          SkM*
+              0.5                                                                                         WS4
+                                                                                                          FL-MAC-NP
+              0.0                                                                                         Brown et al.
+                                                                                                          AME2020
+             −0.5
+                                                                                                          This work + AME2020
+
+                                     60Ga                61Ga                        62Ga                         63Ga
+
+
+FIG. 3. Trend of the proton separation energies along the gallium chain. The inset shows A = 60 and A = 61 with expanded
+ordinate scale. For clarity, the Sp (60 Ga) values of Mazzocchi et al. [69] and Orrigo et al. [70] are only shown in the inset and were
+slightly offset horizontally. Due to the small proton separation energies of 60 Ga and 61 Ga, global mass models (dashed lines),
+and estimates from systematic trends of experimental CDEs (open circle) or the mass surface (open square) cannot reliably
+predict the location of the proton drip line. Because of the associated uncertainties, drip line predictions from theoretical CDEs
+(dotted lines) from FL-MAC-NP [35] and Brown et al. [29] are likewise insufficient. Only precision measurements (dark blue
+and magenta dots) can establish 60 Ga to be proton-bound and constrain the location of the drip line along this isotopic chain.
+
+
+power of global mass models. The proton-drip line map-               tal trend and suggest 60 Ga to be proton-bound with
+pings from [100] deployed Bayesian model averaging of                Sp (60 Ga) = 70(140) keV. Both theoretical CDE esti-
+various mass models and predicted 60 Ga as a drip line               mates of Sp (60 Ga) are compatible with experimental val-
+nucleus with > 80% probability for it to be proton-                  ues, but the prediction uncertainties are too large to pin
+bound. This is in agreement with experiment and in-                  down the exact location of the proton drip line along the
+dicates the potential of such refinements to global mass             gallium chain.
+models. More experimental tests are needed to evalu-                    Based on our direct mass measurement of 60 Ga, we
+ate the reliability of mass predictions from these novel             obtain Sp = 78(30) keV, demonstrating 60 Ga to be
+approaches.                                                          proton-bound with 2.6σ confidence. This is in strong
+   Decent agreement with the experimental data at A ≤                disagreement with the estimated value from trends of
+61 is obtained with proton separation energies from the-             the mass surface (# ) [74] given in AME2020 [26] (Sp =
+oretical CDEs. A recent mapping of the proton drip                   −336# (200# ) keV), which suggests 60 Ga to be proton-
+line [35] used CDEs deduced from theoretical IMME b                  unbound. Our result shows 1σ agreement with the
+coefficients. In this approach, the b coefficients were              semiempirical estimate by Mazzocchi et al. [69] (Sp =
+calculated with FL-MAC-NP, a modified version of the                 40(70) keV) and confirms the more precise experimen-
+macroscopic part of the finite-range liquid drop model               tal value of 90(15) keV indirectly deduced by Orrigo et
+(FRLDM) [101], and then used to derive the masses                    al. [70]. We emphasize that the latter, in contrast to our
+of proton-rich nuclei from the literature masses of their            direct mass measurement, relies on assumptions about
+neutron-rich mirror isotopes. FL-MAC-NP (black dot-                  the gamma de-excitation of the IAS in 60 Ga. The de-
+ted line in Fig. 3) places 60 Ga right on the proton drip            cent agreement with our value supports the assump-
+line, with Sp (60 Ga) = 0(180) keV. An earlier map-                  tions made by Orrigo et al. Combined, these two ex-
+ping of the proton drip line was presented by Brown et               perimental results yield a variance-weighted mean of
+al. [29] based on CDEs from Skyrme Hartree-Fock cal-                 Sp (60 Ga) = 88(18) keV, establishing the proton-bound
+culations. Mass tables derived from these CDEs have                  nature of 60 Ga, and constraining the location of the pro-
+been used for one-zone x-ray burst calculations in sev-              ton drip line at Z = 31.
+eral studies [15, 17, 29, 102], including the present work.             To firmly establish the location of the proton drip
+The CDEs from Brown et al. (orange dotted line in                    line, it is also necessary to experimentally confirm the
+Fig. 3) show impressive agreement with the experimen-                first isotope beyond the proposed drip line, in this case
+                                                                                                                              9
+
+59
+   Ga, as proton-unbound. This question was addressed
+                                                               TABLE III. Experimental and theoretical IMME coefficients
+by Stolz et al. [103, 104] in an isotope search with the
+                                                               obtained for the lowest-lying T = 1 multiplet at A = 60. The
+A1900 fragment separator at the National Superconduct-         obtained a coefficients were omitted as, for isospin triplets,
+ing Cyclotron Laboratory. From the non-observation of          they always equal the mass excess of the Tz = 0 state.
+59
+   Ga in fragmentation reactions induced by a 78 Kr34+
+beam impinged on a beryllium target, they obtained very        Source of                 Ex (Tz = 0)        b          c
+strong evidence that 59 Ga is proton-unbound. The ag-          mass data                    (keV)         (keV)      (keV)
+gregated results from Stolz et al., Orrigo et al. and this     This work + AME2020        4852.2(7)    −9170(15)    147(15)
+work provide very strong evidence that 60 Ga is the last       cdGX1A                        4235       −9061.9       103.5
+proton-bound gallium isotope and marks the location of
+the proton drip line.
+
+                                                               citation energy with a CDE prediction for Ex (60 Zni ).
+     B.   Status of the T = 1 isobaric multiplet mass          The same level was later observed as a cascade of β-
+                 equation in the pf shell                      delayed gamma rays in βγ-spectroscopy studies by Maz-
+                                                               zocchi et.al [69] and Orrigo et al. [70], which both iden-
+   The most recent comprehensive survey of experimen-          tified it as the T = 1 IAS. In [69] this identification was
+tal data on isobaric analog states (IAS) and the associ-       supported by the coincident detection of the observed β-
+ated coefficients in the isobaric multiplet mass equation      delayed γ emission, and the agreement of the observed
+(IMME) was published in 2014 by MacCormick et al. [32].        β-decay strength with the theoretical expectation for a
+In that evaluation, for the first time IAS were included       pure Fermi transition. The latter suggests that potential
+in the mass network, correctly accounting for correlations     unobserved γ transitions only contributed marginally, if
+between nuclei involved in the IAS multiplets. In cases        at all, to the γ de-excitation of 60 Zni . In agreement with
+where several observations of the same state had been          NUBASE2020 [109], we hence identified the lower-lying
+made, sometimes through different reactions, the rela-         evaluated level at Ex = 4852.2(7) keV as 60 Zni and used
+tive influence of each measurement was evaluated follow-       its excitation energy in our experimental evaluation.
+ing the well-established procedures from [105]. In their          To compare the experimental results to shell-model
+survey, due to missing experimental data, the T = 1            predictions, we derived theoretical IMME coefficients
+triplets could only be evaluated up to A = 58 with gaps        from calculations in the full pf shell. The calculations
+at A = 44, 52 and 56. As demonstrated in [41], these           were performed using the NuShellX@MSU shell-model
+gaps have all been filled by recent mass measurements          code [110] with the isospin-nonconserving Hamiltonian
+of 44g,m V [41], 52g,m Co [31] and 56 Cu [22], respectively.   cdGX1A [111], an extension of the effective interaction
+The addition of our directly measured 60 Ga mass com-          GXPF1A [112] with charge-dependent terms from [37]
+pletes the experimental data on the lowest-lying T = 1         and [113]. The experimental and theoretical IMME coef-
+multiplets up to A = 60.                                       ficients obtained at A = 60 and the respective excitation
+   We performed an updated evaluation of the quadratic         energy of 60 Zni are shown in Table III.
+IMME for the T = 1 multiplets from A = 42 to A = 60.              The resulting trends of the experimental and theoret-
+The selection of input data proceeded according to the         ical IMME coefficients are shown in Fig. 4. The c co-
+scheme detailed in [32]. Unless otherwise stated, ground-      efficients for isospin triplets exhibit a staggering behav-
+state masses were taken from AME2020 [26], and IAS             ior, which has been attributed to Coulomb pairing ef-
+identifications and the corresponding level energies were      fects [114], supplemented by smaller contributions from
+adapted from ENSDF, after careful evaluation of the            nuclear two-body interactions [34]. Comparison of our
+input data sources. The associated IMME coefficients           experimental b and c coefficients with the results from
+were then obtained from least-squares fits to the result-      the 2014 survey [32] clearly illustrates the reduced un-
+ing mass excesses of the multiplet members.                    certainties due to the recent precision mass measure-
+   The data selection for the T = 1 multiplet at A = 60        ments [22, 31, 41]. The coefficients for all lowest-lying
+was complicated by the ambiguous identification of the         triplets up to A = 60 are now well constrained by experi-
+lowest-lying T = 1 IAS in zinc, 60 Zni . ENSDF [24] lists      mental data, with the exception of A = 58, where the cur-
+two candidate levels for 60 Zni , with evaluated excitation    rent accuracy of the c coefficient is insufficient to rule out
+energies Ex = 4852.2(7) keV and Ex = 4913.3(9) keV,            a potential reduction in the staggering amplitude. Such
+respectively. Detailed review of the available data            a sudden change in the staggering pattern could indicate
+sources showed that neither of the two reaction stud-          isospin impurities [32] or a misidentified IAS. Currently,
+ies [106, 107] which observed the higher-lying candidate       the experimental precision of this triplet is limited by the
+level could assign it an unambiguous spin-parity or pro-       50 keV uncertainty of the 58 Zn mass deduced from the
+vide conclusive arguments for its identification as the        measured Q value of 58 Ni(π + , π − )58 Zn [115]. To exclude
+IAS. The lower-lying candidate level was first observed        a possible anomaly, a direct mass measurement of 58 Zn
+in 58 Ni(16 O,14 C)60 Zn reactions [108] and suggested as      with < 10 keV accuracy is desirable.
+the IAS, based on the agreement of the observed ex-               The experimental IAS data for the triplet at A = 62 is
+                                                                                                                                           10
+
+
+          −6500
+                                                                             with the experimental IMME trends, as quantified by
+                                                    MacCormick et al. 2014   RMS deviations of 59 keV and 23 keV for the b and c
+                                                    This evaluation          coefficients at 42 ≤ A ≤ 60, respectively. Increased dis-
+          −7000
+                                                    cdGX1A                   crepancies between theory and experiment are found at
+          −7500
+                                                                             A ≥ 58, i.e. beyond the N = Z = 28 shell closures. Re-
+                                                                             adjustment of the INC parametrization from [37, 113]
+
+b (keV)
+          −8000
+                                                                             to the much expanded experimental data available to-
+                                                                             day may alleviate these deviations and extend the high
+          −8500
+                                                                             predictive power of INC Hamiltonians into the upper
+                                                                             pf shell.
+          −9000
+
+                                                                                   C.   IMME prediction for the mass of 61 Ge
+          −9500
+
+               350                                                              The mass of 61 Ge has not yet been measured. We
+                                                                             can combine our improved ground-state mass of 61 Ga
+               300
+                                                                             with experimental data on the other T = 3/2 quadruplet
+               250                                                           members (61 Zni and 61 Cu) to give an IMME prediction
+                                                                             for the mass of 61 Ge.
+                                                                                With our 61 Ga ground-state mass excess and
+     c (keV)
+               200
+                                                                             the literature excitation energy for the IAS [71]
+               150                                                           (Ex = 3162(30) keV), we deduced a mass excess of
+                                                                             −43723(30) keV for the lowest T = 3/2 IAS in 61 Ga.
+               100
+                                                                             Since the excitation energy listed for 61 Zni in ENSDF [71]
+                                                    MacCormick et al. 2014
+               50
+                                                                             (Ex = 3380 keV) is based on a reaction Q value reported
+                                                    This evaluation
+                                                                             without an uncertainty estimate [116], we deduced Ex
+                                                    cdGX1A
+                 0                                                           from a different set of reaction measurements by We-
+                     42   44   46   48   50   52   54   56   58   60    62   ber et al. [117]. Although the IAS identification is not
+                                              A                              discussed in [117], the observed 61 Zn excitation energies
+                                                                             of 3345(20) keV and 3370(60) keV respectively, match the
+                                                                             value reported in [116] and could correspond to the same
+      FIG. 4.     Trends of the IMME b and c coefficients for the
+      lowest-lying T = 1 multiplets in the pf shell. The directly            level. From these two values we obtained a variance-
+      measured mass value for 60 Ga from this work completes the             weighted mean of Ex (61 Zn) = 3348(19) keV. All experi-
+      experimental data on IMME triplets up to A = 60. The                   mental excitation energies are in tension with the theo-
+      updated experimental coefficients (blue dots) improve on an            retical prediction of 3097 keV deduced with the cdGX1A
+      earlier evaluation [32] (red triangles) and exhibit fair agree-        Hamiltonian. A confirmation of our IAS assignment by
+      ment with shell-model predictions obtained with the cdGX1A             a more precise spectroscopy study would be welcomed.
+      Hamiltonian (green squares). Unfilled blue circles indicate fit           The input mass excesses and the coefficients obtained
+      results based on semiempirical input data (see text for de-            from the quadratic IMME fit are listed in Table IV. To
+      tails).                                                                correctly account for correlations between the IMME co-
+                                                                             efficients, the prediction uncertainties were calculated
+                                                                             using the full covariance matrix obtained in the fit.
+      incomplete, since the mass of 62 Ge has not been mea-
+      sured. However, Orrigo et al. [70] recently estimated
+      a 62 Ge mass excess of −42258(140) keV. This estimate                  TABLE IV. Prediction of the unmeasured mass excess of
+      was obtained by adjusting the mass value such that the                 61
+                                                                                Ge (Tz = −3/2) from the T = 3/2 IMME at A = 61.
+      β-decay strength for their observed Fermi transition be-               All values denote mass excesses in keV. The extrapolated
+      tween the isobaric analog ground states of 60 Ge and 62 Ga             AME2020 [26] value for the mass excess of 61 Ge and a mass
+      matched the expected transition strength of B(F ) = 2.                 estimate [17] from a theoretical Coulomb displacement energy
+      We used this mass excess to deduce semiempirical IMME                  (CDE) [29] are also shown.
+      coefficients for A = 62. Within the large uncertainties,
+                                                                                          IMME input data           IMME prediction
+      the semiempirical coefficients seamlessly extend the ex-
+      perimental trends, continuing both the expected drop in                Tz = +3/2      Tz = +1/2     Tz = −1/2   Tz = −3/2
+      the b coefficients and the staggering in the c coefficients.           −61984(1)       −53001(25)       −43723(30)      −34150(117)
+      To verify these tendencies, a ground-state mass measure-                                              AME2020: −33790# (300# )
+      ment of the Tz = −1 triplet member 62 Ge is needed.                                                 CDE estimate: −34065(100)
+        The shell-model predictions obtained with the
+                                                                             # Extrapolated values based on trends from the mass surface [74].
+      cdGX1A framework are overall in reasonable agreement
+                                                                                                                                                    11
+
+This resulted in a predicted 61 Ge ground-state mass ex-
+cess of −34150(117) keV. Within the large uncertain-
+ties, this value is consistent with the extrapolated value                                                                        Previous status
+of −33790# (300# ) keV from AME2020. Our mass ex-
+
+
+
+
+                                                                     Luminosity (1016 erg/(g s))
+                                                                                                                                  This work
+trapolation further agrees with a theoretical estimate                                             8
+of −34065(100) keV [17] deduced with a CDE from
+Brown et al. [29].                                                                                 6
+
+
+                                                                                                   4
+ D.   Implications for the rp process in x-ray bursts
+
+                                                                                                   2
+   We explored the impact of our improved mass values
+on model predictions of x-ray burst light curves using a
+self-consistent one-zone model [11, 17], which emulates                                            0
+computationally costly multi-zone models closely enough                                                0   10   20          30     40               50
+to identify relevant nuclear uncertainties [15]. We used                                                         Time (s)
+model A defined in [17], which reaches a peak tempera-
+ture of 2 GK and is characterized by a strong rp-process       FIG. 5. Dispersion of predicted x-ray burst light curves re-
+flow beyond the A = 60 region. We analyzed the impact          sulting from 3σ-variation of the improved 60−61 Ga mass data
+of the reduced mass uncertainties of 60 Ga and 61 Ga by        from this work (blue solid lines) in comparison to AME2020
+varying mass values by 3σ. Proton-capture rates were           (red dashed lines). The areas between the obtained light
+recalculated for each Q-value variation using the Hauser-      curves were filled for clarity. The more precise 61 Ga mass
+Feshbach model code TALYS [118]. Reverse photodis-             value significantly constrains the predicted light curve.
+integration rates were determined via detailed balance,
+again using the new Q values.
+                                                                                       1.1
+   The new masses are relevant for the 60 Zn waiting point                                                                        Previous status
+in the rp process. First we investigated the possibility of                                                                       This work
+the rp process bypassing the 60 Zn waiting point via the
+
+
+
+
+                                                               Ratio of luminosities
+                                                                                       1.0
+two-proton capture sequence 59 Zn(p,γ)60 Ga(p,γ)61 Ge. A
+possible branching at 59 Zn into this sequence depends
+critically on the 59 Zn(p,γ) Q value, or equivalently the                              0.9
+60
+   Ga proton separation energy, Sp (60 Ga). As (p,γ)-(γ,p)
+equilibrium is established between 59 Zn and 60 Ga, the
+reaction flow and thus the branching depends exponen-                                  0.8
+
+tially on Sp (60 Ga) (see Eqn. 1). With the first direct
+measurement of the 60 Ga mass in this work, resulting in
+                                                                                       0.7
+Sp (60 Ga)=78(30) keV, the branching can now be deter-
+mined with certainty. Despite 60 Ga being proton-bound,                                                0   50   100         150      200
+we found a negligible branching of the order of 10−4 ,                                                           Time (s)
+which has no impact on burst observables.
+   The delay the 60 Zn waiting point imposes on the rp         FIG. 6.      Ratio of the two light curves obtained from 3σ-
+process is determined by the two-proton capture sequence       variation of the 60−61 Ga mass data (ratio of the envelopes in
+60
+   Zn(p,γ)61 Ga(p,γ)62 Ge. The 61 Ga mass determines the       Fig. 5) from this work (blue solid line) and from AME2020
+efficiency of the first step, which again depends expo-        (red dashed line), respectively. The narrow peaks at 5 s and
+nentially on Sp (61 Ga) due to the (p,γ)-(γ,p) equilibrium     50 s arise from small discontinuities in the light curves when
+between 60 Zn and 61 Ga. Compared to AME2020, our              the model switches between different opacity descriptions.
+measurements yield a three times more precise 61 Ga pro-       The new mass data reduces the mass-induced prediction un-
+ton separation energy, Sp (61 Ga) = 229(12) keV (see Ta-       certainties in the x-ray burst light curve by more than a factor
+ble II). To investigate the impact of the improved pre-        of two.
+cision of Sp (61 Ga), we recalculated the 60 Zn(p,γ) and
+the 61 Ga(γ,p) rate using 3σ mass variations for 60 Zn and
+61
+   Ga from AME2020 and from this work. The resulting           of the 61 Ga mass still produces a small effect. This indi-
+burst light curve variations are shown in Fig. 5 and Fig. 6.   cates that, for the chosen astrophysical conditions, even
+They show the characteristic deviations from standard          higher mass accuracies on the order of 1 keV would be
+power-law cooling that the 60 Zn waiting point can in-         needed to fully eliminate mass-induced model uncertain-
+duce. The new 61 Ga mass value reduces the Sp (61 Ga)-         ties in this particular case. Such precision levels have
+induced uncertainties in the burst light curve by more         recently been demonstrated with an MR-TOF mass spec-
+than a factor of two. The remaining 12 keV uncertainty         trometer [119], encouraging a future re-measurement of
+                                                                                                                        12
+
+the 61 Ga mass. However, other nuclear uncertainties in        due to the uncertainty of Sp (61 Ga) [17]. The remaining
+this region are now of higher astrophysical relevance.         12 keV uncertainty still produces a noticeable effect.
+   The most critical uncertainty related to the 60 Zn wait-    However, the largest remaining uncertainty related to
+ing point is now the unknown 61 Ga(p, γ)62 Ge reaction         the 60 Zn waiting point is now the 61 Ga(p,γ) reaction
+rate. We note that our 61 Ga mass value also affects the       rate. Our improved 61 Ga mass value is an important
+Q value of this reaction. However, at present, this does       step towards an accurate Q value, and thus reliable
+not noticeably improve burst model predictions, since the      calculations of this key reaction rate. Currently, rate
+Q-value uncertainty remains dominated by the large er-         calculations remain limited by the large uncertainty of
+ror of the unmeasured mass of 62 Ge. Nevertheless, our         the experimentally unkown mass of 62 Ge. We therefore
+measurement marks an important step towards a reliable         recommend that future experimental efforts focus on
+determination of this key reaction rate and provides ad-       a precision mass measurement of this nuclide. With
+ditional motivation for an accurate mass measurement of        tighter constraints on the 61 Ga(p,γ) rate, the sensitivity
+62
+   Ge.                                                         of x-ray burst models to nuclear uncertainties near 60 Zn
+                                                               could be reassessed.
+
+         VI.   SUMMARY AND OUTLOOK
+
+   We have performed precision MR-TOF mass measure-                           ACKNOWLEDGMENTS
+ments of neutron-deficient gallium isotopes in the direct
+vicinity of the proton drip line. The obtained mass val-          We would like to thank the TRIUMF Beam Deliv-
+ues confirm the literature mass values for 62−63 Ga, im-       ery and Resonant Ionization Laser Ion Source groups
+prove the mass uncertainty for 61 Ga by more than a fac-       for their excellent support in the realization of this ex-
+tor of 3 and mark the first direct measurement of the          periment. This work was supported by the Natural
+60
+   Ga ground-state mass.                                       Sciences and Engineering Research Council of Canada
+   The new 60 Ga mass enabled an accurate determination        (NSERC), the Canada Foundation for Innovation (CFI),
+of the one-proton separation energy of this nuclide, pro-      the Canada-UK Foundation, the Brazilian Conselho
+viding very strong evidence that 60 Ga is the last proton-     Nacional de Desenvolvimento Cientı́fico e Technológico
+bound nuclide in its isotopic chain. Using the new 60 Ga       (CNPq) under grant 249121/2013-1, the Helmholtz Asso-
+mass, we completed the experimentally evaluated IMME           ciation of German Research Centers through the Nuclear
+triplets up to A = 60 and resolved literature ambigui-         Astrophysics Virtual Institute (VH-VI-417), German Re-
+ties about the assignment of the lowest-lying T = 1 iso-       search Foundation (DFG), grant No. SCHE 1969/2-1,
+baric analog state in 60 Zn. The obtained IMME coeffi-         the German Federal Ministry for Education and Research
+cients continue the expected trends and were found to          (BMBF), grant No. 05P19RGFN1 and 05P21RGFN1,
+be in reasonable agreement with shell-model predictions        the Hessian Ministry for Science and Art through the
+derived from the isospin-nonconserving cdGX1A Hamil-           LOEWE Center HICforFAIR, the JLU and GSI un-
+tonian. Earlier studies of nuclides in this region have        der the JLU-GSI strategic Helmholtz partnership agree-
+pointed out issues with masses predicted from trends of        ment, the UKRI Science and Technology Facilities Coun-
+the mass surface. Our 60 Ga measurement provides an ad-        cil (STFC) grant No. ST/P004008/1, the US National
+ditional fixpoint for future atomic mass evaluations and       Science Foundation under PHY-1419765, PHY 14-30152
+can be expected to mitigate the reported discrepancies.        (Joint Institute for Nuclear Astrophysics JINA-CEE),
+   Our 60,61 Ga mass measurements have important im-           PHY-1913554, IN2P3/CNRS (France) via the ENFIA
+plications for the rp process in x-ray bursts. We find that    Master Project, the US Department of Energy (DOE) Of-
+the new 60 Ga mass excludes the possibility of a bypass of     fice of Science under Grant DE-SC0017649, the Deutsche
+the 60 Zn waiting point via two-proton capture on 59 Zn.       Forschungsgemeinschaft (DFG) under Grant FR 601/3-
+The new, more precise 61 Ga mass significantly reduces         1. TRIUMF receives federal funding via the National
+the uncertainty in x-ray burst light curve predictions         Research Council of Canada (NRC).
+
+
+
+
+  [1] H. Schatz and K. Rehm, Nuclear Physics A 777,                  (2018), URL https://doi.org/10.3847%2F1538-4357%
+      601 (2006), ISSN 0375-9474, special Issue on Nuclear           2Faac3d3.
+      Astrophysics, URL https://www.sciencedirect.com/           [4] D. K. Galloway and L. Keek, Thermonuclear X-ray
+      science/article/pii/S0375947405008791.                         Bursts (Springer Berlin Heidelberg, Berlin, Heidel-
+  [2] A. Parikh, J. José, G. Sala, and C. Iliadis, Progress         berg, 2021), pp. 209–262, ISBN 978-3-662-62110-3, URL
+      in Particle and Nuclear Physics 69, 225 (2013),                https://doi.org/10.1007/978-3-662-62110-3_5.
+      ISSN 0146-6410, URL https://www.sciencedirect.             [5] H. Schatz, International Journal of Mass Spectrometry
+      com/science/article/pii/S0146641012001354.                     251, 293 (2006).
+  [3] Z. Meisel, The Astrophysical Journal 860, 147              [6] Z. Meisel, A. Deibel, L. Keek, P. Shternin, and J. El-
+                                                                                                                          13
+
+     fritz, Journal of Physics G: Nuclear and Particle Physics        D. Puentes, M. Redshaw, et al., Phys. Rev. Lett. 120,
+     45, 093001 (2018), URL https://doi.org/10.1088/                  032701 (2018), URL https://link.aps.org/doi/10.
+     1361-6471/aad171.                                                1103/PhysRevLett.120.032701.
+ [7] Z. Meisel, G. Merz, and S. Medvid, The Astrophysi-          [23] N. N. Duy, P.-T. Ho, and N. K. Uyen, Journal of the
+     cal Journal 872, 84 (2019), URL https://doi.org/10.              Korean Physical Society 76, 881 (2020), URL https:
+     3847%2F1538-4357%2Faafede.                                       //doi.org/10.3938/jkps.76.881.
+ [8] J. L. Fisker, H. Schatz, and F.-K. Thielemann, The As-      [24] E. Browne and J. Tuli, Nuclear Data Sheets
+     trophysical Journal Supplement Series 174, 261 (2008),           114,    1849       (2013),   ISSN 0090-3752,      URL
+     URL https://doi.org/10.1086/521104.                              https://www.sciencedirect.com/science/article/
+ [9] N. Chamel and P. Haensel, in Living Reviews in Rela-             pii/S0090375213000823.
+     tivity (Springer, 2008), vol. 11, pp. 139 – 141.            [25] in ’t Zand, J. J. M., Visser, M. E. B., Galloway, D.
+[10] K.-L. Kratz, B. Pfeiffer, M. Hannawald, F.-K. Thiele-            K., Chenevez, J., Keek, L., Kuulkers, E., Sánchez-
+     mann, J. Görres, H. Schatz, and M. Wiescher, Il Nuovo           Fernández, C., and Wörpel, H., Astronomy & Astro-
+     Cimento A (1971-1996) 111, 1043 (1998), URL https:               physics 606, A130 (2017), URL https://doi.org/10.
+     //link.springer.com/article/10.1007/BF03035991.                  1051/0004-6361/201731281.
+[11] H. Schatz, A. Aprahamian, V. Barnard, L. Bild-              [26] M. Wang, W. Huang, F. Kondev, G. Audi, and
+     sten, A. Cumming, M. Ouellette, T. Rauscher, F.-                 S. Naimi, Chinese Physics C 45, 030003 (2021), URL
+     K. Thielemann, and M. Wiescher, Phys. Rev. Lett.                 https://doi.org/10.1088/1674-1137/abddaf.
+     86, 3471 (2001), URL https://link.aps.org/doi/10.           [27] A. Parikh, J. José, F. Moreno, and C. Iliadis, The As-
+     1103/PhysRevLett.86.3471.                                        trophysical Journal Supplement Series 178, 110 (2008),
+[12] R. Wallace and S. E. Woosley, The Astrophysical Jour-            URL https://doi.org/10.1086/589879.
+     nal Supplement Series 45, 389 (1981).                       [28] A. Sobiczewski, Y. Litvinov, and M. Palczewski,
+[13] O. Koike, M. Aki Hashimoto, R. Kuromizu, and S. Ichi-            Atomic Data and Nuclear Data Tables 119, 1 (2018),
+     rou Fujimoto, The Astrophysical Journal 603, 242                 ISSN 0092-640X, URL https://www.sciencedirect.
+     (2004), URL https://doi.org/10.1086/381354.                      com/science/article/pii/S0092640X17300323.
+[14] H. Schatz, A. Aprahamian, J. Görres, M. Wi-                [29] B. A. Brown, R. R. C. Clement, H. Schatz, A. Volya,
+     escher, T. Rauscher, J. Rembges, F.-K. Thielemann,               and W. A. Richter, Phys. Rev. C 65, 045802 (2002),
+     B. Pfeiffer, P. Möller, K.-L. Kratz, et al., Physics            URL https://link.aps.org/doi/10.1103/PhysRevC.
+     Reports 294, 167 (1998), ISSN 0370-1573, URL                     65.045802.
+     https://www.sciencedirect.com/science/article/              [30] G. T. Garvey and I. Kelson, Phys. Rev. Lett. 16,
+     pii/S0370157397000483.                                           197    (1966), URL https://link.aps.org/doi/10.
+[15] R. H. Cyburt, A. M. Amthor, A. Heger, E. Johnson,                1103/PhysRevLett.16.197.
+     L. Keek, Z. Meisel, H. Schatz, and K. Smith, The            [31] Y. H. Zhang, P. Zhang, X. H. Zhou, M. Wang, Y. A.
+     Astrophysical Journal 830, 55 (2016), URL https:                 Litvinov, H. S. Xu, X. Xu, P. Shuai, Y. H. Lam,
+     //doi.org/10.3847%2F0004-637x%2F830%2F2%2F55.                    R. J. Chen, et al., Phys. Rev. C 98, 014319 (2018),
+[16] A. Parikh, J. José, C. Iliadis, F. Moreno, and                  URL https://link.aps.org/doi/10.1103/PhysRevC.
+     T. Rauscher, Phys. Rev. C 79, 045802 (2009),                     98.014319.
+     URL https://link.aps.org/doi/10.1103/PhysRevC.              [32] M. MacCormick and G. Audi, Nuclear Physics
+     79.045802.                                                       A 925, 61            (2014), ISSN 0375-9474, URL
+[17] H. Schatz and W.-J. Ong, The Astrophysical Jour-                 http://www.sciencedirect.com/science/article/
+     nal 844, 139 (2017), URL https://doi.org/10.3847/                pii/S0375947414000220.
+     1538-4357/aa7de9.                                           [33] W.-J. Ong, C. Langer, F. Montes, A. Aprahamian,
+[18] J. A. Clark, K. S. Sharma, G. Savard, A. F. Levand,              D. W. Bardayan, D. Bazin, B. A. Brown, J. Browne,
+     J. C. Wang, Z. Zhou, B. Blank, F. Buchinger,                     H. Crawford, R. Cyburt, et al., Phys. Rev. C 95,
+     J. E. Crawford, S. Gulick, et al., Phys. Rev. C 75,              055806 (2017), URL https://link.aps.org/doi/10.
+     032801 (2007), URL https://link.aps.org/doi/10.                  1103/PhysRevC.95.055806.
+     1103/PhysRevC.75.032801.                                    [34] Y. H. Lam, B. Blank, N. A. Smirnova, J. B.
+[19] M. Breitenfeldt, G. Audi, D. Beck, K. Blaum, S. George,          Bueb, and M. S. Antony, Atomic Data and
+     F. Herfurth, A. Herlert, A. Kellerbauer, H. J. Kluge,            Nuclear Data Tables 99, 680             (2013), ISSN
+     M. Kowalska, et al., Phys. Rev. C 80, 035805 (2009),             0092-640X, URL https://www.sciencedirect.com/
+     URL https://link.aps.org/doi/10.1103/PhysRevC.                   science/article/pii/S0092640X13000569.
+     80.035805.                                                  [35] O. Klochko and N. A. Smirnova, Phys. Rev. C 103,
+[20] A. Kankainen, V.-V. Elomaa, T. Eronen, D. Gorelov,               024316 (2021), URL https://link.aps.org/doi/10.
+     J. Hakala, A. Jokinen, T. Kessler, V. S. Kolhinen,               1103/PhysRevC.103.024316.
+     I. D. Moore, S. Rahaman, et al., Phys. Rev. C 82,           [36] Y. H. Lam, N. A. Smirnova, and E. Caurier, Phys.
+     034311 (2010), URL https://link.aps.org/doi/10.                  Rev. C 87, 054304 (2013), URL https://link.aps.
+     1103/PhysRevC.82.034311.                                         org/doi/10.1103/PhysRevC.87.054304.
+[21] X. L. Tu, H. S. Xu, M. Wang, Y. H. Zhang, Y. A.             [37] W. Ormand and B. Brown, Nuclear Physics
+     Litvinov, Y. Sun, H. Schatz, X. H. Zhou, Y. J.                   A 491, 1            (1989), ISSN 0375-9474, URL
+     Yuan, J. W. Xia, et al., Phys. Rev. Lett. 106,                   https://www.sciencedirect.com/science/article/
+     112501 (2011), URL https://link.aps.org/doi/10.                  pii/0375947489902030.
+     1103/PhysRevLett.106.112501.                                [38] K. Kaneko, Y. Sun, T. Mizusaki, and S. Tazaki, Phys.
+[22] A. A. Valverde, M. Brodeur, G. Bollen, M. Eibach,                Rev. Lett. 110, 172505 (2013), URL https://link.
+     K. Gulyuz, A. Hamaker, C. Izzo, W.-J. Ong,                       aps.org/doi/10.1103/PhysRevLett.110.172505.
+                                                                                                                            14
+
+[39] K. Kaneko, Y. Sun, T. Mizusaki, and S. Tazaki, Phys.      [52] J. Bergmann, Master’s thesis, Justus-Liebig-Universität
+     Rev. C 89, 031302 (2014), URL https://link.aps.                Gießen (2015).
+     org/doi/10.1103/PhysRevC.89.031302.                       [53] T. Dickel, S. A. San Andrés, S. Beck, J. Bergmann,
+[40] K. Kaneko, Y. Sun, T. Mizusaki, and S. Tazaki, Physica         J. Dilling, F. Greiner, C. Hornung, A. Jacobs,
+     Scripta T166, 014011 (2015), URL https://doi.org/              G. Kripko-Koncz, A. Kwiatkowski, et al., Hyperfine In-
+     10.1088/0031-8949/2015/t166/014011.                            teractions 240, 1 (2019), URL https://doi.org/10.
+[41] D. Puentes, G. Bollen, M. Brodeur, M. Eibach, K. Gu-           1007/s10751-019-1610-y.
+     lyuz, A. Hamaker, C. Izzo, S. M. Lenzi, M. MacCormick,    [54] M. Reiter, S. A. S. Andrés, J. Bergmann, T. Dickel,
+     M. Redshaw, et al., Phys. Rev. C 101, 064309 (2020),           J. Dilling, A. Jacobs, A. Kwiatkowski, W. Plaß,
+     URL https://link.aps.org/doi/10.1103/PhysRevC.                 C. Scheidenberger, D. Short, et al., Nuclear In-
+     101.064309.                                                    struments and Methods in Physics Research Sec-
+[42] A. Gadea, S. M. Lenzi, S. Lunardi, N. Mărginean,              tion A: Accelerators, Spectrometers, Detectors and
+     A. P. Zuker, G. de Angelis, M. Axiotis, T. Martı́nez,          Associated Equipment 1018, 165823 (2021), ISSN
+     D. R. Napoli, E. Farnea, et al., Phys. Rev. Lett. 97,          0168-9002, URL https://www.sciencedirect.com/
+     152501 (2006), URL https://link.aps.org/doi/10.                science/article/pii/S0168900221008081.
+     1103/PhysRevLett.97.152501.                               [55] T. Dickel, W. R. Plaß, W. Lippert, J. Lang, M. I.
+[43] W. Ormand, B. Brown, and M. Hjorth-Jensen, Physical            Yavor, H. Geissel, and C. Scheidenberger, Jour-
+     Review C 96, 024323 (2017).                                    nal of The American Society for Mass Spectrometry
+[44] J. Dilling, P. Bricault, M. Smith, and H.-J. Kluge,            28, 1079 (2017), URL https://doi.org/10.1007/
+     Nuclear Instruments and Methods in Physics Re-                 s13361-017-1617-z.
+     search Section B: Beam Interactions with Materials        [56] S. Beck, B. Kootte, I. Dedes, T. Dickel, A. A.
+     and Atoms 204, 492 (2003), ISSN 0168-583X, 14th                Kwiatkowski, E. M. Lykiardopoulou, W. R. Plaß, M. P.
+     International Conference on Electromagnetic Isotope            Reiter, C. Andreoiu, J. Bergmann, et al., Phys. Rev.
+     Separators and Techniques Related to their Applica-            Lett. 127, 112501 (2021), URL https://link.aps.
+     tions, URL http://www.sciencedirect.com/science/               org/doi/10.1103/PhysRevLett.127.112501.
+     article/pii/S0168583X02021183.                            [57] I. Mukul, C. Andreoiu, J. Bergmann, M. Brodeur,
+[45] C. Jesch, T. Dickel, W. R. Plaß, D. Short, S. A. S.            T. Brunner, K. A. Dietrich, T. Dickel, I. Dillmann,
+     Andres, J. Dilling, H. Geissel, F. Greiner, J. Lang,           E. Dunling, D. Fusco, et al., Phys. Rev. C 103,
+     K. G. Leach, et al., in TCP 2014, edited by M. Wada,           044320 (2021), URL https://link.aps.org/doi/10.
+     P. Schury, and Y. Ichikawa (Springer International Pub-        1103/PhysRevC.103.044320.
+     lishing, Cham, 2017), pp. 175 – 184, ISBN 978-3-319-      [58] C. Izzo, J. Bergmann, K. A. Dietrich, E. Dunling,
+     61588-2.                                                       D. Fusco, A. Jacobs, B. Kootte, G. Kripkó-Koncz,
+[46] J. Dilling, R. Krücken, and L. Merminga, ISAC and             Y. Lan, E. Leistenschneider, et al., Phys. Rev. C 103,
+     ARIEL: The TRIUMF Radioactive Beam Facilities and              025811 (2021), URL https://link.aps.org/doi/10.
+     the Scientific Program (Springer, 2014).                       1103/PhysRevC.103.025811.
+[47] J. Lassen, P. Bricault, M. Dombsky, J. P.                 [59] S. Purushothaman, S. A. S. Andrés, J. Bergmann,
+     Lavoie, M. Gillner, T. Gottwald, F. Hellbusch,                 T. Dickel, J. Ebert, H. Geissel, C. Hornung, W. Plaß,
+     A. Teigelhöfer, A. Voss, and K. D. A. Wendt,                  C. Rappold, C. Scheidenberger, et al., International
+     AIP Conference Proceedings 1104, 9              (2009),        Journal of Mass Spectrometry 421, 245               (2017),
+     https://aip.scitation.org/doi/pdf/10.1063/1.3115616,           ISSN 1387-3806, URL http://www.sciencedirect.
+     URL https://aip.scitation.org/doi/abs/10.1063/                 com/science/article/pii/S1387380616302913.
+     1.3115616.                                                [60] A. S. San Andrés, C. Hornung, J. Ebert, W. R. Plaß,
+[48] P. Bricault, R. Baartman, M. Dombsky, A. Hurst,                T. Dickel, H. Geissel, C. Scheidenberger, J. Bergmann,
+     C. Mark, G. Stanford, and P. Schmor, Nuclear                   F. Greiner, E. Haettner, et al., Phys. Rev. C 99,
+     Physics A 701, 49           (2002), ISSN 0375-9474,            064313 (2019), URL https://link.aps.org/doi/10.
+     5th International Conference on Radioactive Nu-                1103/PhysRevC.99.064313.
+     clear Beams, URL https://www.sciencedirect.com/           [61] S. F. Paul, emgfit v0.3.5 - Fitting of time-of-flight mass
+     science/article/pii/S0375947401015469.                         spectra with hyper-EMG models (2020), URL https://
+[49] T. Brunner, M. Smith, M. Brodeur, S. Ettenauer,                doi.org/10.5281/zenodo.4731019.
+     A. Gallant, V. Simon, A. Chaudhuri, A. Lapierre,          [62] S. F. Paul, emgfit - Fitting of time-of-flight mass spec-
+     E. Mané, R. Ringle, et al., Nuclear Instruments and           tra with hyper-EMG models (2021), URL https://doi.
+     Methods in Physics Research Section A: Accelerators,           org/10.5281/zenodo.4731018.
+     Spectrometers, Detectors and Associated Equipment         [63] K. J. Mighell, The Astrophysical Journal 518, 380
+     676 (2012).                                                    (1999), URL https://doi.org/10.1086/307253.
+[50] M. I. Yavor, W. R. Plaß, T. Dickel, H. Geis-              [64] H. Dembinski, M. Schmelling, and R. Waldi, Nu-
+     sel, and C. Scheidenberger, International Journal              clear Instruments and Methods in Physics Re-
+     of Mass Spectrometry 381-382, 1 (2015), ISSN                   search Section A: Accelerators, Spectrometers, Detec-
+     1387-3806, URL https://www.sciencedirect.com/                  tors and Associated Equipment 940, 135 (2019),
+     science/article/pii/S1387380615000202.                         ISSN 0168-9002, URL https://www.sciencedirect.
+[51] T. Dickel, M. I. Yavor, J. Lang, W. R. Plaß, W. Lip-           com/science/article/pii/S0168900219307508.
+     pert, H. Geissel, and C. Scheidenberger, Interna-         [65] W. Cash, The Astrophysical Journal 228, 939
+     tional Journal of Mass Spectrometry 412, 1 (2017),             (1979), URL https://ui.adsabs.harvard.edu/link_
+     ISSN 1387-3806, URL https://www.sciencedirect.                 gateway/1979ApJ...228..939C/doi:10.1086/156922.
+     com/science/article/pii/S1387380616302664.                [66] J. Kaastra, Astronomy & Astrophysics 605, A51
+                                                                                                                            15
+
+     (2017), URL https://doi.org/10.1051/0004-6361/                    S. Rahaman, S. Rinta-Antila, et al., Physics Let-
+     201629319.                                                        ters B 636, 191       (2006), ISSN 0370-2693, URL
+[67] M. B. Smith, T. Murböck, E. Dunling, A. Jacobs,                  https://www.sciencedirect.com/science/article/
+     B. Kootte, Y. Lan, E. Leistenschneider, D. Lunney,                pii/S0370269306004023.
+     E. M. Lykiardopoulou, I. Mukul, et al., Hyperfine In-        [81] L. Weissman, J. Cederkall, J. Äystö, H. Fynbo,
+     teractions 241, 1 (2020), URL https://doi.org/10.                 L. Fraile, V. Fedosseyev, S. Franchoo, A. Jokinen,
+     1007/s10751-020-01722-2.                                          U. Köster, G. Martı́nez-Pinedo, et al., Phys. Rev. C
+[68] K. Jayamanna, F. Ames, G. Cojocaru, R. Baartman,                  65, 044321 (2002), URL https://link.aps.org/doi/
+     P. Bricault, R. Dube, R. Laxdal, M. Marchetto,                    10.1103/PhysRevC.65.044321.
+     M. MacDonald, P. Schmor, et al., Review                      [82] X. Tu, M. Wang, Y. Litvinov, Y. Zhang, H. Xu,
+     of Scientific Instruments 79,           02C711 (2008),            Z. Sun, G. Audi, K. Blaum, C. Du, W. Huang,
+     https://aip.scitation.org/doi/pdf/10.1063/1.2816928,              et al., Nuclear Instruments and Methods in Physics
+     URL https://aip.scitation.org/doi/abs/10.1063/                    Research Section A: Accelerators, Spectrometers, De-
+     1.2816928.                                                        tectors and Associated Equipment 654, 213 (2011),
+[69] C. Mazzocchi, Z. Janas, J. Döring, M. Axiotis, L. Batist,        ISSN 0168-9002, URL https://www.sciencedirect.
+     R. Borcea, D. Cano-Ott, E. Caurier, G. De Angelis,                com/science/article/pii/S0168900211014471.
+     E. Farnea, et al., The European Physical Journal A-          [83] W. E. Ormand, Phys. Rev. C 55, 2407 (1997),
+     Hadrons and Nuclei 12, 269 (2001), URL https://                   URL https://link.aps.org/doi/10.1103/PhysRevC.
+     doi.org/10.1007/s100500170004.                                    55.2407.
+[70] S. E. A. Orrigo, B. Rubio, W. Gelletly, P. Aguilera,         [84] B. J. Cole, Phys. Rev. C 59, 726 (1999), URL https:
+     A. Algora, A. I. Morales, J. Agramunt, D. S. Ahn, P. As-          //link.aps.org/doi/10.1103/PhysRevC.59.726.
+     cher, B. Blank, et al., Phys. Rev. C 103, 014324 (2021),     [85] M. Antony, A. Pape, and J. Britz, Atomic Data
+     URL https://link.aps.org/doi/10.1103/PhysRevC.                    and Nuclear Data Tables 66, 1 (1997), ISSN
+     103.014324.                                                       0092-640X, URL https://www.sciencedirect.com/
+[71] K. Zuber and B. Singh, Nuclear Data Sheets                        science/article/pii/S0092640X97907403.
+     125, 1      (2015), ISSN 0090-3752, URL https:               [86] G. Audi, A. H. Wapstra, and C. Thibault, Nuclear
+     //www.sciencedirect.com/science/article/pii/                      Physics A 729, 337 (2003), ISSN 0375-9474, the
+     S0090375215000022.                                                2003 NUBASE and Atomic Mass Evaluations, URL
+[72] A. L. Nichols, B. Singh, and J. K. Tuli, Nuclear                  https://www.sciencedirect.com/science/article/
+     Data Sheets 113, 973 (2012), ISSN 0090-3752, URL                  pii/S0375947403018098.
+     https://www.sciencedirect.com/science/article/               [87] M. Del Santo, Z. Meisel, D. Bazin, A. Becerril,
+     pii/S0090375212000312.                                            B. Brown, H. Crawford, R. Cyburt, S. George,
+[73] B. Erjun and H. Junde, Nuclear Data Sheets                        G. Grinyer, G. Lorusso, et al., Physics Let-
+     92, 147      (2001), ISSN 0090-3752, URL https:                   ters B 738, 453       (2014), ISSN 0370-2693, URL
+     //www.sciencedirect.com/science/article/pii/                      https://www.sciencedirect.com/science/article/
+     S009037520190002X.                                                pii/S0370269314007461.
+[74] W. Huang, M. Wang, F. Kondev, G. Audi, and                   [88] S. E. A. Orrigo, B. Rubio, Y. Fujita, B. Blank,
+     S. Naimi, Chinese Physics C 45, 030002 (2021), URL                W. Gelletly, J. Agramunt, A. Algora, P. Ascher,
+     https://doi.org/10.1088/1674-1137/abddb0.                         B. Bilgier, L. Cáceres, et al., Phys. Rev. Lett. 112,
+[75] C. Guénaut, G. Audi, D. Beck, K. Blaum, G. Bollen,               222501 (2014), URL https://link.aps.org/doi/10.
+     P. Delahaye, F. Herfurth, A. Kellerbauer, H.-J. Kluge,            1103/PhysRevLett.112.222501.
+     J. Libert, et al., Phys. Rev. C 75, 044303 (2007),           [89] S. E. A. Orrigo, B. Rubio, Y. Fujita, W. Gelletly,
+     URL https://link.aps.org/doi/10.1103/PhysRevC.                    J. Agramunt, A. Algora, P. Ascher, B. Bilgier, B. Blank,
+     75.044303.                                                        L. Cáceres, et al., Phys. Rev. C 93, 044336 (2016),
+[76] C. N. Davids, C. A. Gagliardi, M. J. Murphy, and E. B.            URL https://link.aps.org/doi/10.1103/PhysRevC.
+     Norman, Phys. Rev. C 19, 1463 (1979), URL https:                  93.044336.
+     //link.aps.org/doi/10.1103/PhysRevC.19.1463.                 [90] M. Wang, G. Audi, F. Kondev, W. Huang, S. Naimi,
+[77] B. Hyland, C. E. Svensson, G. C. Ball, J. R. Leslie,              and X. Xu, Chinese Physics C 41, 030003 (2017),
+     T. Achtzehn, D. Albers, C. Andreoiu, P. Bricault,                 URL http://stacks.iop.org/1674-1137/41/i=3/a=
+     R. Churchman, D. Cross, et al., Phys. Rev. Lett. 97,              030003.
+     102501 (2006), URL https://link.aps.org/doi/10.              [91] C. Rauth, D. Ackermann, K. Blaum, M. Block,
+     1103/PhysRevLett.97.102501.                                       A. Chaudhuri, Z. Di, S. Eliseev, R. Ferrer, D. Habs,
+[78] P. Finlay, G. C. Ball, J. R. Leslie, C. E. Svensson, I. S.        F. Herfurth, et al., Phys. Rev. Lett. 100, 012501
+     Towner, R. A. E. Austin, D. Bandyopadhyay, A. Chaf-               (2008), URL https://link.aps.org/doi/10.1103/
+     fey, R. S. Chakrawarthy, P. E. Garrett, et al., Phys.             PhysRevLett.100.012501.
+     Rev. C 78, 025502 (2008), URL https://link.aps.              [92] M. Thoennessen, Reports on Progress in Physics
+     org/doi/10.1103/PhysRevC.78.025502.                               67, 1187 (2004), URL https://doi.org/10.1088/
+[79] A. D. MacLean, A. T. Laffoley, C. E. Svensson, G. C.              0034-4885/67/7/r04.
+     Ball, J. R. Leslie, C. Andreoiu, A. Babu, S. S. Bhat-        [93] P. Möller, W. D. Myers, H. Sagawa, and S. Yoshida,
+     tacharjee, H. Bidaman, V. Bildstein, et al., Phys. Rev.           Phys. Rev. Lett. 108, 052501 (2012), URL
+     C 102, 054325 (2020), URL https://link.aps.org/                   https://link.aps.org/doi/10.1103/PhysRevLett.
+     doi/10.1103/PhysRevC.102.054325.                                  108.052501.
+[80] T. Eronen, V. Elomaa, U. Hager, J. Hakala,                   [94] S. Goriely, N. Chamel, and J. M. Pearson, Phys. Rev. C
+     A. Jokinen, A. Kankainen, I. Moore, H. Penttilä,                 93, 034337 (2016), URL https://link.aps.org/doi/
+                                                                                                                            16
+
+      10.1103/PhysRevC.93.034337.                                      Saltmarsh, Phys. Rev. C 6, 1756 (1972), URL https:
+ [95] J. Bartel, P. Quentin, M. Brack, C. Guet, and H.-                //link.aps.org/doi/10.1103/PhysRevC.6.1756.
+      B. Håkansson, Nuclear Physics A 386, 79 (1982),           [107] R. B. Schubank, J. A. Cameron, and V. P. Janzen, Phys.
+      ISSN 0375-9474, URL https://www.sciencedirect.                   Rev. C 40, 2310 (1989), URL https://link.aps.org/
+      com/science/article/pii/0375947482904031.                        doi/10.1103/PhysRevC.40.2310.
+ [96] N. Wang, M. Liu, X. Wu, and J. Meng, Physics               [108] F. Pougheon, P. Roussel, P. Colombani, H. Doubre,
+      Letters B 734, 215 (2014), ISSN 0370-2693, URL                   and J. Roynette, Nuclear Physics A 193, 305 (1972),
+      https://www.sciencedirect.com/science/article/                   ISSN 0375-9474, URL https://www.sciencedirect.
+      pii/S037026931400358X.                                           com/science/article/pii/0375947472902552.
+ [97] Z. Niu, H. Liang, B. Sun, Y. Niu, J. Guo,                  [109] F. Kondev, M. Wang, W. Huang, S. Naimi, and
+      and J. Meng, Science Bulletin 63, 759            (2018),         G. Audi, Chinese Physics C 45, 030001 (2021), URL
+      ISSN 2095-9273, URL https://www.sciencedirect.                   https://doi.org/10.1088/1674-1137/abddae.
+      com/science/article/pii/S2095927318302135.                 [110] B. Brown and W. Rae, Nuclear Data Sheets
+ [98] L. Neufcourt, Y. Cao, S. A. Giuliani, W. Nazarewicz,             120,     115      (2014),   ISSN 0090-3752,        URL
+      E. Olsen, and O. B. Tarasov, Phys. Rev. C 101,                   https://www.sciencedirect.com/science/article/
+      044307 (2020), URL https://link.aps.org/doi/10.                  pii/S0090375214004748.
+      1103/PhysRevC.101.044307.                                  [111] N. A. Smirnova, B. Blank, B. A. Brown, W. A. Richter,
+ [99] M. Shelley and A. Pastore, Universe 7 (2021), ISSN               N. Benouaret, and Y. H. Lam, Phys. Rev. C 95,
+      2218-1997, URL https://www.mdpi.com/2218-1997/7/                 054301 (2017), URL https://link.aps.org/doi/10.
+      5/131.                                                           1103/PhysRevC.95.054301.
+[100] L. Neufcourt, Y. Cao, S. Giuliani, W. Nazarewicz,          [112] M. Honma, T. Otsuka, B. A. Brown, and T. Mizusaki,
+      E. Olsen, and O. B. Tarasov, Phys. Rev. C 101,                   Phys. Rev. C 69, 034335 (2004), URL https://link.
+      014319 (2020), URL https://link.aps.org/doi/10.                  aps.org/doi/10.1103/PhysRevC.69.034335.
+      1103/PhysRevC.101.014319.                                  [113] W. E. Ormand and B. A. Brown, Phys. Rev. C 52,
+[101] P. Moller, J. Nix, W. Myers, and W. Swiatecki,                   2455 (1995), URL https://link.aps.org/doi/10.
+      Atomic Data and Nuclear Data Tables 59, 185 (1995),              1103/PhysRevC.52.2455.
+      ISSN 0092-640X, URL https://www.sciencedirect.             [114] J. Jänecke, Phys. Rev. 147, 735 (1966), URL https:
+      com/science/article/pii/S0092640X85710029.                       //link.aps.org/doi/10.1103/PhysRev.147.735.
+[102] D. Rodrıguez, V. Kolhinen, G. Audi, J. Äystö, D. Beck,   [115] K. K. Seth, S. Iversen, M. Kaletka, D. Barlow,
+      K. Blaum, G. Bollen, F. Herfurth, A. Jokinen, A. Keller-         A. Saha, and R. Soundranayagam, Physics Let-
+      bauer, et al., The European Physical Journal A-Hadrons           ters B 173, 397       (1986), ISSN 0370-2693, URL
+      and Nuclei 25, 41 (2005), URL https://doi.org/10.                https://www.sciencedirect.com/science/article/
+      1140/epjad/i2005-06-164-3.                                       pii/0370269386904028.
+[103] A. Stolz, T. Baumann, N. Frank, T. Ginter, G. Hitt,        [116] Y. Okuma, T. Motobayashi, K. Takimoto, S. Shimoura,
+      E. Kwan, M. Mocko, W. Peters, A. Schiller, C. Sum-               M. Fukada, T. Suehiro, and T. Yanabu, Ann. rept. 1984,
+      ithrarachchi, et al., Physics Letters B 627, 32 (2005),          RCNP (Osaka) (1985).
+      ISSN 0370-2693, URL https://www.sciencedirect.             [117] D. Weber, G. Crawley, W. Benenson, E. Kashy,
+      com/science/article/pii/S0370269305012748.                       and H. Nann, Nuclear Physics A 313, 385 (1979),
+[104] A. Stolz, T. Baumann, N. Frank, T. Ginter, G. Hitt,              ISSN 0375-9474, URL https://www.sciencedirect.
+      E. Kwan, M. Mocko, W. Peters, A. Schiller, C. Sum-               com/science/article/pii/0375947479905086.
+      ithrarachchi, et al., in The 4th International Confer-     [118] A. Koning and D. Rochman, Nuclear Data Sheets 113,
+      ence on Exotic Nuclei and Atomic Masses (Springer,               2841 (2012), ISSN 0090-3752, special Issue on Nuclear
+      2005), pp. 335 – 338, URL https://doi.org/10.1007/               Reaction Data, URL https://www.sciencedirect.
+      3-540-37642-9_93.                                                com/science/article/pii/S0090375212000889.
+[105] M. Wang, G. Audi, A. Wapstra, F. Kondev, M. Mac-           [119] I. Mardor, S. A. S. Andrés, T. Dickel, D. Amanbayev,
+      Cormick, X. Xu, and B. Pfeiffer, Chinese Physics C               S. Beck, J. Bergmann, H. Geissel, L. Gröf, E. Haettner,
+      36, 1603 (2012), URL https://doi.org/10.1088/                    C. Hornung, et al., Phys. Rev. C 103, 034319 (2021),
+      1674-1137/36/12/003.                                             URL https://link.aps.org/doi/10.1103/PhysRevC.
+[106] M. B. Greenfield, C. R. Bingham, E. Newman, and M. J.            103.034319.
+

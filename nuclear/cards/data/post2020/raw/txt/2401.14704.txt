@@ -1,0 +1,583 @@
+                                                   Ground-state mass of 22 Al and test of state-of-the-art ab initio calculations
+
+                                              M.Z. Sun,1 Y. Yu,1, 2 X.P. Wang,1, 2 M. Wang,1, 2 J.G. Li,1, ∗ Y.H. Zhang,1, 2, † K. Blaum,3 Z.Y. Chen,1, 2 R.J.
+                                            Chen,1, 4 H.Y. Deng,1, 2 C.Y. Fu,1 W.W. Ge,1 W.J. Huang,5, 1 H.Y. Jiao,1, 2 H.H. Li,1, 2 H.F. Li,1 Y.F. Luo,1, 2 T.
+                                           Liao,1, 2 Yu.A. Litvinov,1, 4 M. Si,1 P. Shuai,1 J.Y. Shi,1, 2 Q. Wang,1, 2 Y.M. Xing,1 X. Xu,1 H.S. Xu,1, 2 F.R. Xu,6 Q.
+                                           Yuan,1 T. Yamaguchi,7 X.L. Yan,1 J.C. Yang,1, 2 Y.J. Yuan,1, 2 X.H. Zhou,1, 2 X. Zhou,1 M. Zhang,1 and Q. Zeng1, 8
+                                                                             1
+                                                                               CAS Key Laboratory of High Precision Nuclear Spectroscopy,
+                                                                 Institute of Modern Physics, Chinese Academy of Sciences, Lanzhou 730000, China
+                                                 2
+                                                   School of Nuclear Science and Technology, University of Chinese Academy of Sciences, Beijing 100049, China
+                                                                3
+                                                                  Max-Planck-Institut für Kernphysik, Saupfercheckweg 1, 69117 Heidelberg, Germany
+                                                          4
+                                                            GSI Helmholtzzentrum für Schwerionenforschung, Planckstraße 1, 64291 Darmstadt, Germany
+                                                             5
+                                                               Advanced Energy Science and Technology Guangdong Laboratory, Huizhou, 516007, China
+                                                                    6
+                                                                      State Key Laboratory of Nuclear Physics and Technology, School of Physics,
+                                                                            Peking University, Beijing 100871, People’s Republic of China
+                                                                        7
+
+
+
+
+arXiv:2401.14704v1 [nucl-ex] 26 Jan 2024
+                                                                          Department of Physics, Saitama University, Saitama 338-8570, Japan
+                                                   8
+                                                     School of Nuclear Science and Engineering, East China University of Technology, Nanchang 330013, China
+                                                                                              (Dated: January 29, 2024)
+                                                            The ground-state mass excess of the Tz = −2 drip-line nucleus 22 Al is measured for the first time
+                                                         to be 18103(10) keV using the newly-developed Bρ-defined isochronous mass spectrometry method
+                                                         at the cooler storage ring in Lanzhou. The new mass excess value allowed us to determine the
+                                                         excitation energies of the two low-lying 1+ states in 22 Al with significantly reduced uncertainties of
+                                                         51 keV. Comparing to the analogue states in its mirror nucleus 22 F, the mirror energy differences
+                                                         of the two 1+ states in the 22 Al-22 F mirror pair are determined to be −625(51) keV and −330(51)
+                                                         keV, respectively. The excitation energies and the mirror energy differences are used to test the
+                                                         state-of-the-art ab initio valence-space in-medium similarity renormalization group calculations with
+                                                         four sets of interactions derived from the chiral effective field theory. The mechanism leading to the
+                                                         large mirror energy differences is investigated and attributed to the occupation of the πs1/2 orbital.
+
+
+                                                             I.   INTRODUCTION                                are well addressed by ab initio calculations. Indeed, the
+                                                                                                              results of ab initio calculations for structure of even-even
+                                              In recent years, ab initio calculations have made sig-          and odd-A nuclei align commendably with experimental
+                                           nificant progress, largely due to the introduction of in-          data [11–13]. However, when considering odd-odd nuclei,
+                                           teractions issued from chiral effective field theory [1–           establishing a correspondence between the experimental
+                                           4]. Among these achievements, the valence-space in-                and calculated states becomes challenging. The proton-
+                                           medium similarity renormalization group approach (VS-              neutron interaction between unpaired protons and neu-
+                                           IMSRG) stands out. This novel approach has dramati-                trons complicates the matter further. Consequently, the
+                                           cally expanded the scope of ab initio calculations, bridg-         odd-odd nucleus presents a complementary and stringent
+                                           ing the gap from primarily light-mass region to encom-             testing ground for the ab initio approaches [4], especially
+                                           passing medium-mass domain [4–9]. A pivotal insight                for the drip-line nuclei. Currently, only a few applica-
+                                           from these advanced calculations is the crucial role of            tions of ab initio calculations have been performed for
+                                           the three-nucleon force (3NF). The inclusion of 3NF has            the odd-odd nuclei [14–16].
+                                           proven instrumental in deepening our understanding of                 The level structure of mirror nuclei are commonly ad-
+                                           nuclear properties and elucidating the intricate architec-         dressed and discussed on the basis of isospin symme-
+                                           ture of nuclear structure [4, 8–10]. Nowadays, ab initio           try, which is a basic assumption in particle and nu-
+                                           calculations have demonstrated themselves as a robust              clear physics. However, this symmetry is known to be
+                                           tool in nuclear physics, offering powerful adaptability for        approximate, and the corresponding deviation is called
+                                           addressing fundamental questions in nuclear structure              isospin symmetry breaking (ISB) [17–21]. Studies of
+                                           physics [4, 5].                                                    mirror nuclei offer profound insights into the origin of
+                                              Up to now, the application of ab initio calculations in         ISB and further information about nuclear structure, as
+                                           nuclear structure theory has been mainly concentrated              well as facilitating evaluations of nuclear models [11, 17–
+                                           on even-even and odd-A nuclei. This preference arises              23]. One of the key quantities in the investigation
+                                           because their structure is predominantly influenced by             of ISB in mirror nuclei is the mirror energy difference
+                                           single-particle motions and pairing correlations, which            (MED) [13, 17, 24], which is defined as the difference of
+                                                                                                              excitation energies between the analogue states in mir-
+                                                                                                              ror nuclei. The values of MED amount to a few tens or
+                                                                                                              hundreds of keV [17, 24]. A proton-rich nucleus close to
+                                           ∗ jianguo li@impcas.ac.cn
+                                                                                                              the drip line can exhibit characteristics of weakly-bound
+                                           † yhzhang@impcas.ac.cn
+                                                                                                              unbound system in contrast to the deeply-bound system
+                                                                                                                               2
+
+of its neutron-rich partner. Such disparities lead to pro-
+nounced MED values of mirror nuclei, exhibiting signifi-
+cant ISB. This phenomenon is known as Thomas-Ehrman
+shift (TES) [25, 26].
+   22
+      Al is the lightest bound Al isotope with
+Tz = (N − Z)/2 = −2.          Two low-lying 1+ states in
+            22
+odd-odd Al have been identified via the β-delayed
+one-proton emissions from 22 Si [22]. However, their
+excitation energies have not been precisely determined
+due to the lack of the experimental ground-state mass
+of 22 Al. Using the extrapolated mass value of 22 Al in
+Atomic Mass Evaluation 2020 (AME′ 20) [27] and the
+analogue states of its mirror partner 22 F [28], significant
+isospin symmetry breaking was observed with large
+MED values of −722(403) keV and −427(403) keV for
+the 1+ 1,2 states of
+                     22
+                        Al-22 F mirror pair, respectively. A
+large isospin asymmetry in the 22 Si-22 O mirror Gamow-         FIG. 1. Layout of RIBLL2 and CSRe machines at IMP,
+Teller transitions to the 1+                                    Lanzhou. A pair of identical TOF detectors are installed in
+                                1 states of their daughter
+nuclei (22 Al-22 F) was observed and explained via the          the straight section of CSRe.
+shell-model calculations as due to the loosely bound s1/2
+proton in 22 Al, which could be the origin of possible halo
+structure for the 1+  1 state [22]. Ab initio calculations
+have also been applied to investigate the large MEDs
+of the sd-shell nuclei [11, 23, 29]. The significant
+uncertainties in MEDs of 22 Al-22 F mirror nuclei hinder
+direct comparison with theoretical predictions, thereby
+challenging our understanding of the isospin symmetry
+breaking in the dripline nucleus 22 Al. Thus, precision
+mass measurement of the ground state of 22 Al is urgently
+needed.
+   In this work, we report the first mass measurement of
+the ground state of 22 Al, which enables us to determine
+the MEDs of the 22 Al-22 F mirror pair. The large MEDs
+are investigated using the ab initio calculations with sev-
+eral sets of interactions derived from chiral effective field
+theory, providing a stringent and complementary testing
+ground for the state-of-the-art theoretical model.
+                                                                FIG. 2. Comparison of mass excess (ME) values determined
+                                                                in this work with the literature values in AME′ 20 [27]. The
+   II.   EXPERIMENT AND DATA ANALYSIS                           black circles represent the nuclides used as calibrants, the blue
+                                                                squares stand for the ones used for checking the reliability of
+                                                                our measurement. The mass uncertainties in AME′ 20 are rep-
+   The ground-state mass of 22 Al was measured by using         resented by the gray shadows. The mass of 22 Al (red triangle)
+the newly-established Bρ-defined IMS technique [30, 31].        is measured for the first time in this work.
+The experiment was conducted at the HIRFL-CSR ac-
+celerator complex at the Institute of Modern Physics
+(IMP) in Lanzhou, which is composed of the heavy-               mum momentum acceptance of ±0.33%, and tuned to an
+ion synchrotron CSRm, the in-flight fragment separa-            isochronous ion-optical mode with the transition point
+tor RIBLL2, and the experimental cooler storage ring            γt = 1.339 [34, 35]. On average, about nine ions were
+CSRe [32, 33] (see Fig. 1). In this experiment, beams           stored simultaneously in each injection.
+of 36 Ar15+ were accumulated and accelerated to a rela-            The passing time of the ion was measured by a pair of
+tivistic energy of 400.505 MeV/u by CSRm. Every 25              identical TOF detectors [36] installed in a straight sec-
+s, the high-energy beam was fast extracted and focused          tion of CSRe [37] (see Fig. 1). Each detector consists
+upon a 15 mm beryllium target placed at the entrance            of a thin carbon foil (ϕ40 mm, thickness 18 µg/cm2 )
+of RIBLL2. The reaction fragments, which were fully             and a set of micro-channel plates (MCP). When an ion
+stripped, were separated in flight with RIBLL2 and a            passed through the carbon foil, secondary electrons were
+cocktail beam was injected into CSRe. The RIBLL2-               released from the foil surface and guided to the MCP
+CSRe system was set to a fixed central magnetic rigid-          by perpendicularly arranged electric and magnetic fields.
+ity of 4.841 Tm. CSRe was characterized by a maxi-              Fast timing signals from the anode of the detector were
+                                                                                                                         3
+
+recorded by a digital oscilloscope at a sampling rate of
+50 GHz. The measurement time was 400 µs long for each
+injection, where the recorded two trains of timing signals
+corresponded to ∼630 revolutions of the ions in the ring.
+   A standard data analysis method for Bρ-defined IMS
+was employed [30, 31]. The passing times of the ions were
+extracted from the recorded signals using the constant
+fractional discrimination technique. From the two tim-
+ing sequences of each ion, the revolution time T as well
+as its velocity v was extracted as described in Ref. [38].
+Particle identifications were made by comparing the ob-
+tained experimental revolution time spectrum with the
+simulated one [39]. The magnetic rigidity Bρ and orbit
+length C were thus determined according to
+                       m
+               Bρ =      vγ, and     C = T v.          (1)
+                       q
+
+The {Bρexp , Cexp } dataset for the nuclides with well-       FIG. 3. Comparison of the 22 Al ground-state masses pre-
+known masses (mass uncertainty smaller than 5 keV in          dicted by various mass models with the experimental value
+                                                              reported in this work. The predicted mass values are drawn
+literature [27]) and with more than 100 recorded events
+                                                              with error bars except for the ones labled as “SM”, “Fortune”
+were used to construct the Bρ(C) function. Then, the          and “ab initio”.
+m/q value of any ion including the unknown-mass nuclei
+was derived directly according to
+                                                              nuclei (Fortune) [45] and ab initio calculations (ab ini-
+                      m        Bρ(Cexp )
+                  (     )exp =           .             (2)    tio) [9].
+                      q         (γv)exp                          Among all the predicted masses, the value given by
+                                                              Fortune aligns most closely with the measured one. The
+Ten nuclides (black circles in Fig. 2) were used for cali-    nearly 250-keV difference from the IMME prediction is
+bration, i.e., to construct the Bρ(C) function. To check      most likely due to the misidentification of the T = 2, Jπ
+the reliability of our measurement, masses of other ten       = 4+ isobaric analog state in 22 Ne [40, 46]. The mass
+known-mass nuclei (blue squares in Fig. 2) were rede-         values predicted by the present ab intio calculations de-
+termined which agree well with literature values. Their       viate about 3 MeV from the experimental value. In fact,
+normalized chi-square χn =0.69 indicated that no addi-        about 3.3 MeV deviation was already found in the earlier
+tional systematic errors were needed. 7 Be and 32 Ar were     ab intio calculations for the nuclei from helium through
+not used as calibrants due to their low statistics. Neither   iron [9]. Such systematic deviation in the absolute bind-
+21
+   Mg nor 14 O were used as calibrants because they could     ing energies could be washed out when addressing the
+not be completely separated in the revolution time spec-      excitation energies [2, 11, 29].
+trum. Their mass values were obtained by performing              Thomas-Ehrman shift occurs in the proton drip-line
+double-Gaussian fitting on the m/q spectrum.                  nuclei, where a large MED is exhibited. It provides a
+                                                              unique laboratory to investigate the structural intricacies
+                                                              of nuclei with imbalanced neutron-to-proton ratios [11,
+        III.   RESULTS AND DISCUSSION
+                                                              13, 22, 44, 47, 48]. The MED is expressed as
+
+  The ground-state mass excess of 22 Al was deter-               MED = Ex (J, T, Tz = −T ) − Ex (J, T, Tz = T ),       (3)
+mined to be ME=18103(10) keV, which is 97(400) keV
+smaller than the extrapolated ME=18200(400) keV in            where Ex (J, T, Tz ) denotes the excitation energy of a
+AME′ 20 [27]. The proton separation energy of 22 Al was       state with spin J, isospin T and z-projection Tz . With
+then obtained to be Sp =90(10) keV, showing that this         the precisely measured ground-state mass of 22 Al, the ex-
+nucleus is weakly bound. The measured ground-state            citation energies of the two 1+ states of 22 Al are obtained
+mass of 22 Al is compared with predictions from vari-         by using the reported data of β-delayed proton emis-
+ous mass models in Fig. 3 including AME′ 20 [27], iso-        sions from 22 Si [22] and the known ground-state mass
+baric multiplet mass equation (IMME) [40], improved           of 21 Mg [27]. Comparing to the analogue states in its
+mass extrapolations from the Garvey-Kelson relations          mirror nucleus 22 F [28], the MEDs of the two 1+ states
+(GK+S1n−1p ) [41], mass relations of mirror nuclei (Mass-     in 22 Al-22 F mirror partners are extracted and presented
+Relation) [42], improved Kelson-Garvey mass relations         in Table I, along with the previous results using the mass
+(ImKG) [43], shell model calculation (SM) [44], mass          of 22 Al in AME′ 20 [27]. It is obvious that the absolute
+prediction via parametrization of the differences between     values of the MEDs for both states are reduced by 97 keV
+separation energies for neutrons and protons in mirror        relative to the previous ones. Moreover, the associated
+                                                                                                                            4
+
+
+TABLE I. The excitation energies of the two 1+ states of 22 Al and their corresponding MEDs. The ground-state mass of 22 Al
+reported in this work was used in columns 2 and 3, while the mass in AME′ 20 [27] was used in columns 4 and 5. All energies
+are in keV.
+Jπi                  Ex (IMS)                  MED(IMS)                     Ex (AME′ 20)                     MED(AME′ 20)
+1+
+ 1                   1002(51)                  −625(51)                       905(403)                        −722(403)
+1+
+ 2                   2242(51)                  −330(51)                      2145(403)                        −427(403)
+
+
+
+uncertainties have been notably reduced from 403 keV to        interaction constructed from the chiral N2 LO N N , which
+51 keV originating mainly from the energy uncertainties        yields good agreement for the spectra and position of the
+of the β-delayed protons from 22 Si [22].                      neutron drip line in oxygen, shell-closures in calcium, and
+                                                               the neutron matter equation of state at subsaturation
+   The MEDs of 22 Al-22 F odd-odd mirror nuclei were cal-
+                                                               densities, without resorting to 3N forces [58]. In practical
+culated by an ab initio valence-space in-medium similar-
+                                                               calculations, the harmonic oscillator (HO) basis is used to
+ity renormalization group approach (VS-IMSRG), em-
+                                                               define the model space. Specifically, we use 15 HO major
+ploying several sets of nuclear forces derived from chi-
+                                                               shells (i.e. e = 2n + l ≤ emax = 14) for N N interaction,
+ral effective field theory. The VS-IMSRG approach con-
+                                                               and additional truncation on the 3N matrix elements is
+structs a unitary transformation from the Magnus for-
+                                                               limited as well to e3max = 2na +2nb +2nc +la +lb +lc ≤ 14.
+malism [1, 2]. The effective Hamiltonian within the full
+                                                               The Coulomb force is also included in the calculations.
+sd-shell for valence protons and neutrons above the 16 O
+inner core is constructed. The ensemble normal-ordering           The ground-state mass of 22 Al predicted by ab inito
+procedure is adopted to further capture the effects of 3N      VS-IMSRG calculations using the four chiral potentials
+forces [5, 49]. All operators are truncated at the normal-     are displayed in Fig. 3. The calculated low-lying spectra
+ordered two-body level during the VS-IMSRG calcula-            of 22 Al-22 F are presented in Fig. 4 along with available
+tions, whereby the VS-IMSRG code of Ref. [49] is utilized      experimental data. One see that the calculations agree
+for that matter. Finally, the derived effective Hamilto-       well with experiment within 1 MeV except for the 2+         2
+nian is exactly diagonalized using the shell-model code        state. In particular, the level ordering of the lowest 4+  1,
+from Ref. [50], facilitating our exploration of the physics    3+         +
+                                                                1 , and 21 states in
+                                                                                      22
+                                                                                         F are correctly reproduced. A con-
+of interest in the present work and allowing us to test        sistent result across all calculations is that the excitation
+nuclear forces in any fully open-shell system accessible to    energies of the two 1+ state in 22 Al are invariably lower
+the nuclear shell model.                                       than its counterparts in 22 F, aligning well with experi-
+                                                               mental data. From the above results, although there are
+   In this work, we employ several sets of chiral inter-
+                                                               still disparities in the ordering for some states comparing
+actions. Firstly, 1.8/2.0(EM) is made up of the initial
+                                                               with the experimental data, the ab initio calculations fur-
+chiral next-to-next-to-next-to-leading order (N3 LO) NN
+                                                               nish commendable representations of the low-lying states
+force [51] softened by a similarity renormalization group
+                                                               in the 22 Al-22 F mirror nuclei.
+(SRG) evolution [52] using λSRG = 1.8 fm−1 , and next-
+to-next-to-leading order (N2 LO) 3N interaction with a            To further test the ab initio calculations with different
+non-locally regulation in which the cutoff Λ = 2.0 fm−1 .      interactions, MEDs of the 1+  1,2 states in the
+                                                                                                               22
+                                                                                                                  Al-22 F mir-
+The adopted N N interaction provides accurate descrip-         ror nuclei were calculated and shown in Fig. 5(a) along
+tions of the nucleon-nucleon scattering phase shift, and       with the experimental values obtained in this work and
+the low-energy constants of three-body forces are fitted in    the results from Ref. [22]. The large uncertainties of the
+A = 3 and 4-body systems. The N N +3N EM1.8/2.0 po-            MEDs obtained in Ref. [22] prevent us from benchmark-
+tential successfully reproduces ground- and excited-state      ing theoretical calculations. The uncertainties of MEDs
+energies to the tin region and beyond [6, 8, 9, 53]. Sec-      obtained in this work are significantly reduced, and the
+ondly, we utilize a newly developed chiral potential at        results show that the MED of the 1+    1 states is larger than
+N3 LO combined with an N2 LO 3N interaction including          that of the 1+2 states in
+                                                                                         22
+                                                                                            Al-22 F mirror nuclei. From the
+both local and nonlocal (lnl)3N regulators, labeled by         ab initio calculations, we can see that the MEDs calcu-
+N N + 3N (lnl) [54]. This interaction provides a good de-      lated with 1.8/2.0(EM), NNLOopt , and N N + 3N (lnl)
+scription of ground-state energies from oxygen to nickel       interactions agree with the experimental data, especially
+isotopes. The induced three-body force is neglected in         the result from NNLOopt , while the predicted MED val-
+the present work by employing a large similarity renor-        ues with NNLOsat for the 1+     1,2 states are inverted com-
+malization group cutoff of λ = 2.6 fm−1 for N N +3N (lnl)      paring to the experimental data. Therefore, the MED
+interaction. Next, N2 LOsat is adopted, which is con-          of mirror nuclei serves as a more sensitive observable for
+structed from the N N and 3N both up to the chiral             testing theoretical calculations when comparing the ex-
+N2 LO, and fit to medium-mass data. The N2 LOsat inter-        citation spectra. Moreover, the mirror systems 22 Al-22 F
+action reproduces ground-state energies and radii to the       have been also investigated using ab initio Gamow shell
+nickel region [3, 7, 55–57]. Lastly, we adopt NNLOopt , an     model based on the same EM1.8/2.0 interaction [29].
+                                                                                                                                                                                                                                                5
+
+
+
+
+               4                 E x p                               1 .8 /2 .0 ( E M )                        N N L O             o p t
+                                                                                                                                                   N N + 3 N (ln l)                                               N N L O         sa t
+                                                                                                                                                                                                                                         4 +2
+                                                                                                                                                                                                                                         3 +3
+                                                                                                 4 +2                                                                                   3 3     +
+                                                                                                                                                                                                                    0 1 +
+                                                                                                                                                                                                                                         2 +2
+               3                                   +
+                                                ( 4 ,5 )       +               4 +2              0 1 +
+                                                                                                                     1 +2
+                                                                                                                                           2 +2
+                                                                                                                                                               4 +2                      0 +1                       4 2 +
+                                                                                                                                                                                                                                         1 +2
+                                                   1 +2                        0 +1              2 +2                                      0 +1                                           2 +2                      2 +2
+                                                                                                                                                                0 +1
+
+
+  E (M e V )
+                                                                                                                     4 +2                  1 +2                                                                                          3 +2
+                               1 +2                        +                       +             1 +2                                                                 +                    1 +2                     1 +2
+                                                  2 3                          5 1                                   0 +1                                      5 1
+               2                                 3 +2                          1 +2              5 +1
+                                                                                                                     5 1 +
+                                                                                                                                           2 +2
+                                                                                                                                               +
+                                                                                                                                                                1 +2                          3 +2                  3 +2                 1 +1
+                                                       +                           +                                                       3 2                                               5 +1                       +
+                                                 1 1                           2 2               3 2 +                                                             2 +2                                             1 1
+                                                                                                                                                                                                                                         5 +1
+                                                                                                                     2 +2                  5 +1                                             1 +1
+                                                 5 +1                          1 +1              1 1 +                   +                                       3 +2                                               5 +1
+                                                                                                                     3 2                   1 +1
+                               1 +1
+               1                                 2 2   +
+                                                                               3 +2
+                                                                                                 2 1 +               1 +1
+                                                                                                                                           2 1 +
+                                                                                                                                                                  1 +1
+                                                                                                                                                                                         2 +1                       2 +1
+                                                                                                                                                                                                                                         2 +1
+                                                                               2 +1                                                                            2 +1
+                                                 2 +1                                                                2 +1
+                                                 3 +1                          3 +1              3 +1                3 +1                  3 +1                3 +1                      3 +1                       3 +1                 3 +1
+               0               4 1+
+                                                 4 +1                          4 1 +
+                                                                                                 4 1 +
+                                                                                                                     4 +1                  4 1 +               4 1        +              4 1         +
+                                                                                                                                                                                                                    4 1 +
+                                                                                                                                                                                                                                         4 +1
+
+                   2 2                2 2                          2 2                 2 2               2 2                 2 2                   2 2                        2 2                           2 2             2 2
+                         A l                F                            A l                 F                 A l                   F                   A l                        F                             A l             F
+
+FIG. 4. The calculated spectra of 22 Al/22 F mirror nuclei using ab initio VS-IMSRG calculations with four sets of nuclear
+interactions, including 1.8/2.0 (EM), N N + 3N (lnl), and NNLOsat N N + 3N interactions, and NNLOopt N N interaction, along
+with the experimental spectrum.
+
+
+Within the Gamow shell model calculations, the effective                                                                     the 1+                                              +
+                                                                                                                                   2 states, and the resultant MED of the 11 states
+                                                                                                                                                            +
+Hamiltonian is derived through the many-body pertur-                                                                         is smaller than that of the 12 states, inconsistent with
+bation theory, and continuum coupling is well accounted                                                                      experimental data. Therefore, further optimizations and
+for using the Berggren basis. The results obtained from                                                                      higher order interaction of chiral EFT are needed for the
+ab initio GSM calculations are consistent with those ob-                                                                     NNLOsat interaction to reproduce the experimental data
+tained from VS-IMSRG calculations based on EM1.8/2.0                                                                         of 22 Al.
+interaction.                                                                                                                    Our calculations are consistent with Ref. [22] concern-
+                                                                                                                             ing the mechanism of large shift in the 22 Al-22 F mirror
+   To investigate the origin of significant ISB with large                                                                   states. It is known that the halo structure is related to
+MEDs and to further test the ab initio calculations,                                                                         the occupation of low-l single particle orbit by the valance
+we calculated the average occupations of valence nucle-                                                                      nucleons [59], leading to a larger spatial extension in the
+ons above the inner core 16 O. The results of the 4+      1                                                                  matter distribution. However, a small πs1/2 occupation
+ground state and 1+  1,2 excited states in the proton-rich                                                                   is obtained for the ground-state of 22 Al in our ab initio
+nucleus 22 Al (neutron-rich nucleus 22 F) are presented in                                                                   calculations. Therefore, it should be the 1+1 excited state,
+Fig. 5(b). The proton-rich 22 Al isotope is weakly bound,                                                                    rather than the ground-state of 22 Al, that could have a
+while the mirror nucleus 22 F is deeply bound. All of the                                                                    proton-halo structure.
+calculations reveal that the valence protons (neutrons)
+in the ground state of 22 Al (22 F ) mainly occupy the
+0d5/2 orbital. As for the excited states, the results with
+1.8/2.0(EM), NNLOopt , and N N + 3N (lnl) interactions                                                                                                                        IV.                        SUMMARY
+show that the occupations of the 1s1/2 orbital in the
+1+                                                   +
+  1 mirror states are larger than those in the 12 mir-                                                                          In conclusion, the ground-state mass of 22 Al was mea-
+ror states, implying that the occupied s orbital, which                                                                      sured for the first time with high accuracy using the Bρ-
+is unbound in 22 Al but deeply bound in 22 F, is respon-                                                                     defined IMS technique in CSRe. With the new mass data,
+sible for generating the TES, leading to a large MED                                                                         the MEDs of the two low-lying 1+ states in 22 Al and 22 F
+value. Thus, we can conclude that the occupations of                                                                         mirror nuclei were determined, and their uncertainties
+s wave dominantly drive the significant ISB with a large                                                                     were significantly reduced from 403 keV to 51 keV. Ab
+MED in mirror nuclei, in which the proton-rich nucleus is                                                                    initio VS-IMSRG calculations using four sets of nuclear
+weakly bound or unbound but the neutron-rich nucleus is                                                                      interactions, derived from chiral effective field theory,
+deeply bound. However, the calculations with NNLOsat                                                                         were performed as benchmark tests on the odd-odd nu-
+interaction show that the 1+  1 states of
+                                          22
+                                             Al/22 F bear a                                                                  clei 22 Al and 22 F. The results show that the valence-space
+relatively smaller 1s1/2 average occupation than those of                                                                    in-medium similarity renormalization group calculations
+                                                                                                                                                                                                                                              6
+
+                       0 .0                                                                                                                                                        with 1.8/2.0(EM), NNLOopt and N N + 3N (lnl) interac-
+                                                                                             2 2
+                                                                                                   A l-22F                                                              (a )
+                                                                                                                                                                                   tions well describe the MEDs of 1+   1,2 states in
+                                                                                                                                                                                                                                      22
+                                                                                                                                                                                                                                         Al-22 F
+                      - 0 .2                                                                                                                                                       mirror nuclei, however, the results from NNLOsat inter-
+                                                        J π= 1 +2                                                                                                                  action are inconsistent with experimental data. Further
+                      - 0 .4                                                                                                                                                       calculations of the average occupations of single-particle
+
+M E D (M e V )
+                                                                                                                                                                                   valance orbits reveal that the state bearing a large MED
+                      - 0 .6                                                                                                                                                       and exhibiting Thomas-Erhman shift is mainly driven
+                                                                                                                                                                                   by the occupation of s-wave, which is unbound in the
+                      - 0 .8                                J π= 1 +1                                                                                                              proton-rich nucleus, while being deeply bound in the
+                                                                                                                                                                                   neutron-rich mirror partner. The significant occupation
+                      - 1 .0                                                                                                                                                       of πs1/2 orbit supports the suggested halo structure in
+                                                                                                                                                                                   the 1+1 state of
+                                                                                                                                                                                                    22
+                                                                                                                                                                                                       Al [22] which needs further experimen-
+                                   E x p ( A M E '2 0 ) E x p ( I M S ) 1 . 8 / 2 . 0 ( E M )                         N N L O o p t     N N + 3 N (ln l)            N N L O sa t   tal investigations.
+                                   2 2
+                                         A l-     2 2
+                                                        F                                                         0 d 5 /2            1 s 1 /2             0 d 3 /2      (b )
+                               5
+
+
+                               4
+
+
+                                                                                                                                                                                      Acknowledgments. We thank the staff of the acceler-
+
+  O c c u p a tio n
+                               3
+                                                                                                                                                                                   ator division of IMP for providing the stable 36 Ar beam.
+                                                                                                                                                                                   This work is supported in part by the Strategic Prior-
+                               2
+                                                                                                                                                                                   ity Research Program of Chinese Academy of Sciences
+                                                                                                                                                                                   (Grant No. XDB34000000), the CAS Project for Young
+                               1                                                                                                                                                   Scientists in Basic Research (Grant No. YSBR-002),
+                                                                                                                                                                                   the NSFC (Grants No. 12135017, No. 12121005, No.
+                               0                                                                                                                                                   11975280, No. 12105333, No. 12205340, No. 12322507,
+                                           4 +1              1 +1       1 +2   4 +1        1 +1            1 +2        4 +1    1 +1      1 +2    4 +1        1 +1         1 +2     No. 12305126, No. 12305151), the Gansu Natural Sci-
+                                           1 .8 /2 .0 ( E M )                         N N L O      o p t                  N N + 3 N (ln l)              N N L O          sa t      ence Foundation under Grant No. 22JR5RA123 and
+                                                                                                                                                                                   23JRRA614, and the National Key R&D Program of
+FIG. 5. Mirror energy differences (a) and calculated aver-                                                                                                                         China (Grant No. 2021YFA1601500). Y. M. X. and
+age occupations of single-particle valence orbits (b) of the                                                                                                                       X. X. acknowledge the support from the Youth Innova-
+1+
+ 1,2 states in
+               22
+                  Al/22 F mirror nuclei by employing ab initio                                                                                                                     tion Promotion Association of Chinese Academy of Sci-
+VS-IMSRG calculations with four sets of nuclear interactions.                                                                                                                      ences (Grants No. 2021419 and No. 2022423). X. L.
+The experimental MED values are drawn with error bars while                                                                                                                        Y. acknowledges the support from Young Scholar of Re-
+the calculated values are not. The average occupations cor-                                                                                                                        gional Development, CAS ([2023]15). We acknowledge
+respond to the valence protons and neutrons in 22 Al and 22 F,                                                                                                                     the Gansu Advanced Computing Center for providing
+respectively.                                                                                                                                                                      computational resources.
+
+
+
+
+ [1] H. Hergert, S. Bogner, T. Morris, A. Schwenk, and                                                                                                                              [5] S. R. Stroberg, A. Calci, H. Hergert, J. D. Holt, S. K.
+     K. Tsukiyama, Phys. Rep. 621, 165 (2016), memorial                                                                                                                                 Bogner, R. Roth, and A. Schwenk, Phys. Rev. Lett. 118,
+     Volume in Honor of Gerald E. Brown.                                                                                                                                                032502 (2017).
+ [2] S. R. Stroberg, H. Hergert, S. K. Bogner, and J. D. Holt,                                                                                                                      [6] T. D. Morris, J. Simonis, S. R. Stroberg, C. Stumpf,
+     Ann. Rev. Nucl. Part. Sci 69, 307 (2019).                                                                                                                                          G. Hagen, J. D. Holt, G. R. Jansen, T. Papenbrock,
+ [3] R. F. Garcia Ruiz, M. L. Bissell, K. Blaum,                                                                                                                                        R. Roth, and A. Schwenk, Phys. Rev. Lett. 120, 152503
+     A. Ekström, N. Frömmgen, G. Hagen, M. Ham-                                                                                                                                       (2018).
+     men, K. Hebeler, J. D. Holt, G. R. Jansen,                                                                                                                                     [7] G. Hagen, A. Ekström, C. Forssén, G. R. Jansen,
+     M. Kowalska, K. Kreim, W. Nazarewicz, R. Neugart,                                                                                                                                  W. Nazarewicz, T. Papenbrock, K. A. Wendt, S. Bacca,
+     G. Neyens, W. Nörtershäuser, T. Papenbrock, J. Papuga,                                                                                                                           N. Barnea, B. Carlsson, C. Drischler, K. Hebeler,
+     A. Schwenk, J. Simonis, K. A. Wendt, and D. T. Yor-                                                                                                                                M. Hjorth-Jensen, M. Miorelli, G. Orlandini, A. Schwenk,
+     danov, Nat. Phys. 12, 594 (2016).                                                                                                                                                  and J. Simonis, Nat. Phys. 12, 186 (2016).
+ [4] M. Mougeot, D. Atanasov, J. Karthein, R. N. Wolf,                                                                                                                              [8] M. Wang, Y. H. Zhang, X. Zhou, X. H. Zhou, H. S. Xu,
+     P. Ascher, K. Blaum, K. Chrysalidis, G. Hagen, J. D.                                                                                                                               M. L. Liu, J. G. Li, Y. F. Niu, W. J. Huang, Q. Yuan,
+     Holt, W. J. Huang, G. R. Jansen, I. Kulikov, Y. A.                                                                                                                                 S. Zhang, F. R. Xu, Y. A. Litvinov, K. Blaum, Z. Meisel,
+     Litvinov, D. Lunney, V. Manea, T. Miyagi, T. Papen-                                                                                                                                R. F. Casten, R. B. Cakirli, R. J. Chen, H. Y. Deng,
+     brock, L. Schweikhard, A. Schwenk, T. Steinsberger,                                                                                                                                C. Y. Fu, W. W. Ge, H. F. Li, T. Liao, S. A. Litvinov,
+     S. R. Stroberg, Z. H. Sun, A. Welker, F. Wienholtz, S. G.                                                                                                                          P. Shuai, J. Y. Shi, Y. N. Song, M. Z. Sun, Q. Wang,
+     Wilkins, and K. Zuber, Nat. Phys. 17, 1099 (2021).                                                                                                                                 Y. M. Xing, X. Xu, X. L. Yan, J. C. Yang, Y. J. Yuan,
+                                                                                                                                 7
+
+     Q. Zeng, and M. Zhang, Phys. Rev. Lett. 130, 192501                czyk, D. Curien, O. Dorvaux, J. Nyberg, H. Grawe,
+     (2023).                                                            M. Górska, M. Palacz, K. Lagergren, L. Milechina, J. Ek-
+ [9] S. R. Stroberg, J. D. Holt, A. Schwenk, and J. Simonis,            man, D. Rudolph, C. Andreoiu, M. A. Bentley, W. Gel-
+     Phys. Rev. Lett. 126, 022501 (2021).                               letly, B. Rubio, A. Algora, E. Nacher, L. Caballero,
+[10] K. Hebeler, Phys. Rep. 890, 1 (2021).                              M. Trotta, and M. Moszyński, Phys. Rev. Lett. 97,
+[11] H. H. Li, Q. Yuan, J. G. Li, M. R. Xie, S. Zhang, Y. H.            152501 (2006).
+     Zhang, X. X. Xu, N. Michel, F. R. Xu, and W. Zuo,             [21] K. Kaneko, Y. Sun, T. Mizusaki, and S. Tazaki, Phys.
+     Phys. Rev. C 107, 014302 (2023).                                   Rev. Lett. 110, 172505 (2013).
+[12] S. Zhang, Y. Z. Ma, J. G. Li, B. S. Hu, Q. Yuan, Z. H.        [22] J. Lee, X. X. Xu, K. Kaneko, Y. Sun, C. J. Lin, L. J. Sun,
+     Cheng, and F. R. Xu, 827, 136958.                                  P. F. Liang, Z. H. Li, J. Li, H. Y. Wu, D. Q. Fang, J. S.
+[13] J. G. Li, H. H. Li, S. Zhang, Y. M. Xing, and W. Zuo,              Wang, Y. Y. Yang, C. X. Yuan, Y. H. Lam, Y. T. Wang,
+     Phys. Lett. B 846, 138197 (2023).                                  K. Wang, J. G. Wang, J. B. Ma, J. J. Liu, P. J. Li, Q. Q.
+[14] B. S. Hu, Q. Wu, J. G. Li, Y. Z. Ma, Z. H. Sun, N. Michel,         Zhao, L. Yang, N. R. Ma, D. X. Wang, F. P. Zhong, S. H.
+     and F. R. Xu, Phys. Lett. B 802, 135206.                           Zhong, F. Yang, H. M. Jia, P. W. Wen, M. Pan, H. L.
+[15] A. Lepailleur, O. Sorlin, L. Caceres, B. Bastin, C. Borcea,        Zang, X. Wang, C. G. Wu, D. W. Luo, H. W. Wang,
+     R. Borcea, B. A. Brown, L. Gaudefroy, S. Grévy, G. F.             C. Li, C. Z. Shi, M. W. Nie, X. F. Li, H. Li, P. Ma,
+     Grinyer, G. Hagen, M. Hjorth-Jensen, G. R. Jansen,                 Q. Hu, G. Z. Shi, S. L. Jin, M. R. Huang, Z. Bai, Y. J.
+     O. Llidoo, F. Negoita, F. de Oliveira, M.-G. Porquet,              Zhou, W. H. Ma, F. F. Duan, S. Y. Jin, Q. R. Gao, X. H.
+     F. Rotaru, M.-G. Saint-Laurent, D. Sohler, M. Stanoiu,             Zhou, Z. G. Hu, M. Wang, M. L. Liu, R. F. Chen, and
+     and J. C. Thomas, Phys. Rev. Lett. 110, 082502 (2013).             X. W. Ma (RIBLL Collaboration), Phys. Rev. Lett. 125,
+[16] M. Vandebrouck, A. Lepailleur, O. Sorlin, T. Aumann,               192503 (2020).
+     C. Caesar, M. Holl, V. Panin, F. Wamers, S. R.                [23] H. H. Li, J. G. Li, M. R. Xie, and Z. W., Chin. Phys. C
+     Stroberg, J. D. Holt, F. de Oliveira Santos, H. Alvarez-           47, 124101 (2023).
+     Pol, L. Atar, V. Avdeichikov, S. Beceiro-Novo, D. Be-         [24] G. A. Miller, A. K. Opper, and E. J. Stephenson, Ann.
+     mmerer, J. Benlliure, C. A. Bertulani, S. K. Bogner,               Rev. Nucl. Part. Sci 56, 253 (2006).
+     J. M. Boillos, K. Boretzky, M. J. G. Borge, M. Caamaño,      [25] R. G. Thomas, Phys. Rev. 88, 1109 (1952).
+     E. Casarejos, W. Catford, J. Cederkäll, M. Chartier,         [26] J. B. Ehrman, Phys. Rev. 81, 412 (1951).
+     L. Chulkov, D. Cortina-Gil, E. Cravo, R. Crespo,              [27] M. Wang, W. J. Huang, F. G. Kondev, G. Audi, and
+     U. Datta Pramanik, P. Dı́az Fernández, I. Dillmann,               S. Naimi, Chin. Phys. C 45, 030003 (2021).
+     Z. Elekes, J. Enders, O. Ershova, A. Estradé, F. Fari-       [28] https://www.nndc.bnl.gov/ensdf/.
+     non, L. M. Fraile, M. Freer, D. Galaviz, H. Geis-             [29] Z. C. Xu, S. Zhang, J. G. Li, S. L. Jin, Q. Yuan, Z. H.
+     sel, R. Gernhäuser, J. Gibelin, P. Golubev, K. Göbel,            Cheng, N. Michel, and F. R. Xu, Phys. Rev. C 108,
+     J. Hagdahl, T. Heftrich, M. Heil, M. Heine, A. Heinz,              L031301 (2023).
+     A. Henriques, H. Hergert, A. Hufnagel, A. Ignatov,            [30] M. Wang, M. Zhang, X. Zhou, Y. H. Zhang, Y. A. Litvi-
+     H. T. Johansson, B. Jonson, J. Kahlbow, N. Kalantar-               nov, H. S. Xu, R. J. Chen, H. Y. Deng, C. Y. Fu, W. W.
+     Nayestanaki, R. Kanungo, A. Kelic-Heil, A. Knyazev,                Ge, H. F. Li, T. Liao, S. A. Litvinov, P. Shuai, J. Y. Shi,
+     T. Kröll, N. Kurz, M. Labiche, C. Langer, T. Le Bleis,            M. Si, R. S. Sidhu, Y. N. Song, M. Z. Sun, S. Suzuki,
+     R. Lemmon, S. Lindberg, J. Machado, J. Marganiec,                  Q. Wang, Y. M. Xing, X. Xu, T. Yamaguchi, X. L. Yan,
+     F. M. Marqués, A. Movsesyan, E. Nacher, M. Na-                    J. C. Yang, Y. J. Yuan, Q. Zeng, and X. H. Zhou, Phys.
+     jafi, E. Nikolskii, T. Nilsson, C. Nociforo, S. Paschalis,         Rev. C 106, L051301 (2022).
+     A. Perea, M. Petri, S. Pietri, R. Plag, R. Reifarth,          [31] M. Zhang, X. Zhou, M. Wang, Y. H. Zhang, Y. A. Litvi-
+     G. Ribeiro, C. Rigollet, M. Röder, D. Rossi, D. Savran,           nov, H. S. Xu, R. J. Chen, H. Y. Deng, C. Y. Fu, W. W.
+     H. Scheit, A. Schwenk, H. Simon, I. Syndikus, J. T.                Ge, H. F. Li, T. Liao, S. A. Litvinov, P. Shuai, J. Y. Shi,
+     Taylor, O. Tengblad, R. Thies, Y. Togano, P. Velho,                R. S. Sidhu, Y. N. Song, M. Z. Sun, S. Suzuki, Q. Wang,
+     V. Volkov, A. Wagner, H. Weick, C. Wheldon, G. Wil-                Y. M. Xing, X. Xu, T. Yamaguchi, X. L. Yan, J. C. Yang,
+     son, J. S. Winfield, P. Woods, D. Yakorev, M. Zhukov,              Y. J. Yuan, Q. Zeng, and X. H. Zhou, Eur. Phys. J. A
+     A. Zilges, and K. Zuber (R3B collaboration), Phys. Rev.            59, 27 (2023).
+     C 96, 054305 (2017).                                          [32] J. W. Xia, W. L. Zhan, B. W. Wei, Y. J. Yuan, M. T.
+[17] A. P. Zuker, S. M. Lenzi, G. Martı́nez-Pinedo, and                 Song, W. Z. Zhang, X. D. Yang, P. Yuan, D. Q. Gao,
+     A. Poves, Phys. Rev. Lett. 89, 142502 (2002).                      H. W. Zhao, X. T. Yang, G. Q. Xiao, K. T. Man, J. R.
+[18] J. Ekman, D. Rudolph, C. Fahlander, A. P. Zuker, M. A.             Dang, X. H. Cai, Y. F. Wang, J. Y. Tang, W. M. Qiao,
+     Bentley, S. M. Lenzi, C. Andreoiu, M. Axiotis, G. de An-           Y. N. Rao, Y. He, L. Z. Mao, and Z. Z. Zhou, Nucl.
+     gelis, E. Farnea, A. Gadea, T. Kröll, N. Mărginean,              Instrum. Methods Phys. Res., Sect. A 488, 11 (2002).
+     T. Martinez, M. N. Mineva, C. Rossi-Alvarez, and C. A.        [33] W. L. Zhan, H. S. Xu, G. Q. Xiao, J. W. Xia, H. W.
+     Ur, Phys. Rev. Lett. 92, 132502 (2004).                            Zhao, and Y. J. Yuan, Nucl. Phys. A The 10th In-
+[19] M. A. Bentley, C. Chandler, M. J. Taylor, J. R. Brown,             ternational Conference on Nucleus-Nucleus Collisions
+     M. P. Carpenter, C. Davids, J. Ekman, S. J. Freeman,               (NN2009), 834, 694c (2010).
+     P. E. Garrett, G. Hammond, R. V. F. Janssens, S. M.           [34] X. L. Tu, H. S. Xu, M. Wang, Y. H. Zhang, Y. A. Litvi-
+     Lenzi, C. J. Lister, R. du Rietz, and D. Seweryniak,               nov, Y. Sun, H. Schatz, X. H. Zhou, Y. J. Yuan, J. W.
+     Phys. Rev. Lett. 97, 132501 (2006).                                Xia, G. Audi, K. Blaum, C. M. Du, P. Geng, Z. G. Hu,
+[20] A. Gadea, S. M. Lenzi, S. Lunardi, N. Mărginean, A. P.            W. X. Huang, S. L. Jin, L. X. Liu, Y. Liu, X. Ma, R. S.
+     Zuker, G. de Angelis, M. Axiotis, T. Martı́nez, D. R.              Mao, B. Mei, P. Shuai, Z. Y. Sun, H. Suzuki, S. W. Tang,
+     Napoli, E. Farnea, R. Menegazzo, P. Pavan, C. A. Ur,               J. S. Wang, S. T. Wang, G. Q. Xiao, X. Xu, T. Yam-
+     D. Bazzacco, R. Venturelli, P. Kleinheinz, P. Bednar-              aguchi, Y. Yamaguchi, X. L. Yan, J. C. Yang, R. P. Ye,
+                                                                                                                            8
+
+     Y. D. Zang, H. W. Zhao, T. C. Zhao, X. Y. Zhang, and            Rev. C 89, 044327 (2014).
+     W. L. Zhan, Phys. Rev. Lett. 106, 112501 (2011).           [45] H. T. Fortune, Phys. Rev. C 97, 034301 (2018).
+[35] Zhang Y. H., Y. A. Litvinov, T. Uesaka, and H. S. Xu,      [46] M. MacCormick and G. Audi, Nucl. Phys. A 925, 61
+     Phys. Scr. 91, 073002 (2016).                                   (2014).
+[36] Zhang W., X. Tu, M. Wang, Y. Zhang, H. Xu, Y. A.           [47] M. A. Bentley and S. M. Lenzi, Prog. Part. Nucl. Phys.
+     Litvinov, K. Blaum, R. Chen, X. Chen, C. Fu, Z. Ge,             59, 497 (2007).
+     B. Gao, Z. Hu, W. Huang, S. Litvinov, D. Liu, X. Ma,       [48] A. Boso, S. M. Lenzi, F. Recchia, J. Bonnard,
+     R. Mao, B. Mei, P. Shuai, B. Sun, J. Xia, G. Xiao,              A. P. Zuker, S. Aydin, M. A. Bentley, B. Cederwall,
+     Y. Xing, X. Xu, T. Yamaguchi, X. Yan, J. Yang, Y. Yuan,         E. Clement, G. de France, A. Di Nitto, A. Dijon, M. Don-
+     Q. Zeng, X. Zhang, H. Zhao, T. Zhao, and X. Zhou, Nucl.         cel, F. Ghazi-Moradi, A. Gadea, A. Gottardo, T. Henry,
+     Instrum. Methods Phys. Res., Sect. A 756, 1 (2014).             T. Hüyük, G. Jaworski, P. R. John, K. Juhász, I. Kuti,
+[37] X.-L. Yan, R.-J. Chen, M. Wang, Y.-J. Yuan, J.-D. Yuan,         B. Melon, D. Mengoni, C. Michelagnoli, V. Modamio,
+     S.-M. Wang, G.-Z. Cai, M. Zhang, Z.-W. Lu, C.-Y. Fu,            D. R. Napoli, B. M. Nyakó, J. Nyberg, M. Palacz,
+     X. Zhou, D.-M. Zhao, Y. A. Litvinov, and Y.-H. Zhang,           J. Timár, and J. J. Valiente-Dobón, Phys. Rev. Lett.
+     Nucl. Instrum. Methods Phys. Res., Sect. A 931, 52              121, 032502 (2018).
+     (2019).                                                    [49] https://github.com/ragnarstroberg/imsrg.
+[38] X. Zhou, M. Zhang, M. Wang, Y. H. Zhang, Y. J.             [50] N. Shimizu, T. Mizusaki, Y. Utsuno, and Y. Tsunoda,
+     Yuan, X. L. Yan, X. H. Zhou, H. S. Xu, X. C. Chen,              Comput. Phys. Commun. 244, 372 (2019).
+     Y. M. Xing, R. J. Chen, X. Xu, P. Shuai, C. Y. Fu,         [51] D. R. Entem and R. Machleidt, Phys. Rev. C 68,
+     Q. Zeng, M. Z. Sun, H. F. Li, Q. Wang, T. Bao, M. Si,           041001(R) (2003).
+     H. Y. Deng, M. Z. Liu, T. Liao, J. Y. Shi, Y. N. Song,     [52] S. K. Bogner, R. J. Furnstahl, and R. J. Perry, Phys.
+     J. C. Yang, W. W. Ge, Y. A. Litvinov, S. A. Litvinov,           Rev. C 75, 061001 (2007).
+     R. S. Sidhu, T. Yamaguchi, S. Omika, K. Wakayama,          [53] T. Miyagi, S. R. Stroberg, P. Navrátil, K. Hebeler, and
+     S. Suzuki, and T. Moriguchi, Phys. Rev. Accel. Beams            J. D. Holt, Phys. Rev. C 105, 014302 (2022).
+     24, 042802 (2021).                                         [54] V. Somà, P. Navrátil, F. Raimondi, C. Barbieri, and
+[39] X. L. Tu, M. Wang, Y. A. Litvinov, Y. H. Zhang, H. S.           T. Duguet, Phys. Rev. C 101, 014318 (2020).
+     Xu, Z. Y. Sun, G. Audi, K. Blaum, C. M. Du, W. X.          [55] V. Lapoux, V. Somà, C. Barbieri, H. Hergert, J. D. Holt,
+     Huang, Z. G. Hu, P. Geng, S. L. Jin, L. X. Liu, Y. Liu,         and S. R. Stroberg, Phys. Rev. Lett. 117, 052501 (2016).
+     B. Mei, R. S. Mao, X. W. Ma, H. Suzuki, P. Shuai,          [56] J. Simonis, S. R. Stroberg, K. Hebeler, J. D. Holt, and
+     Y. Sun, S. W. Tang, J. S. Wang, S. T. Wang, G. Q. Xiao,         A. Schwenk, Phys. Rev. C 96, 014303 (2017).
+     X. Xu, J. W. Xia, J. C. Yang, R. P. Ye, T. Yamaguchi,      [57] R. P. de Groote, J. Billowes, C. L. Binnersley, M. L.
+     X. L. Yan, Y. J. Yuan, Y. Yamaguchi, Y. D. Zang, H. W.          Bissell, T. E. Cocolios, T. Day Goodacre, G. J. Farooq-
+     Zhao, T. C. Zhao, X. Y. Zhang, X. H. Zhou, and W. L.            Smith, D. V. Fedorov, K. T. Flanagan, S. Franchoo,
+     Zhan, Nuclear Instruments and Methods in Physics Re-            R. F. Garcia Ruiz, W. Gins, J. D. Holt, A. Koszorus,
+     search Section A: Accelerators, Spectrometers, Detectors        K. M. Lynch, T. Miyagi, W. Nazarewicz, G. Neyens,
+     and Associated Equipment 654, 213 (2011).                       P.-G. Reinhard, S. Rothe, H. H. Stroke, A. R. Vernon,
+[40] F. G. Kondev, M. Wang, W. J. Huang, S. Naimi, and               K. D. A. Wendt, S. G. Wilkins, Z. Y. Xu, and X. F.
+     A. G, Chin. Phys. C 45, 030001 (2021).                          Yang, Nat. Phys. 16, 620 (2020).
+[41] Y. Y. Cheng, H. Jiang, Y. M. Zhao, and A. Arima, J.        [58] A. Ekström, G. Baardsen, C. Forssén, G. Ha-
+     Phys. G: Nucl. Part. Phys. 44, 115102 (2017).                   gen, M. Hjorth-Jensen, G. R. Jansen, R. Machleidt,
+[42] Y. Y. Zong, C. Ma, M. Q. Lin, and Y. M. Zhao, Phys.             W. Nazarewicz, T. Papenbrock, J. Sarich, and S. M.
+     Rev. C 105, 034321 (2022).                                      Wild, Phys. Rev. Lett. 110, 192502 (2013).
+[43] J. Tian, N. Wang, C. Li, and J. Li, Phys. Rev. C 87,       [59] I. Tanihata, H. Savajols, and R. Kanungo, Prog. Part.
+     014313 (2013).                                                  Nucl. Phys. 68, 215 (2013).
+[44] C. Yuan, C. Qi, F. Xu, T. Suzuki, and T. Otsuka, Phys.
+

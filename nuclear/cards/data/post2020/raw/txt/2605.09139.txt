@@ -1,0 +1,1256 @@
+                                                           Nuclear charge radii of aluminium isotopes at the proton drip line
+
+                                                 A. J. Brinson ,1, ∗ B. J. Rickey ,2, 3, † P. Arthuis ,4 A. Belley ,1 S. E. Campbell ,2, 3 X. Chen ,2
+                                                  A. Dockery ,2, 3 S. Elhatisari ,5 H. Erington, ,2, 3 N. D. Gamage, ,2 R. F. Garcia Ruiz ,1, 6, ‡
+                                                    M. Heinz ,7, 8 J. D. Holt,9, 10 C. M. Ireland ,2, 3 C. Izzo ,2 C. M. Jones,11 J. Karthein ,1, §
+                                              K. König ,12, 13 D. J. Lee ,2, 3 Y.-Z. Ma ,2, 3 F. M. Maier ,2 U.-G. Meißner ,14, 15 K. Minamisono ,2, 3, ¶
+                                                         M. D. Moenter ,2, 3, § J. M. Munoz ,1 W. Nörtershäuser ,12, 13 A. Ortiz-Cortes ,2
+                                                  J. Palmes ,12 S. Papa,11 F. C. Pastrana Cruz ,1 R. Ringle,2, 3 H. Sims,2, 3 C. Sumithrarachchi,2
+                                                      A. R. Vernon ,1, 16 T. Wang ,17 S. G. Wilkins ,1, ∗∗ R. B. Yadav ,11 and S. Zhang 15
+                                                  1
+                                                   Laboratory for Nuclear Science, Massachusetts Institute of Technology, Cambridge, Massachusetts 02139, USA
+                                                          2
+                                                            Facility for Rare Isotope Beams, Michigan State University, East Lansing, Michigan 48824, USA
+                                                      3
+                                                        Department of Physics and Astronomy, Michigan State University, East Lansing, Michigan 48824, USA
+                                                                           4
+                                                                             Université Paris-Saclay, CNRS/IN2P3, IJCLab, 91405 Orsay, France
+                                           5
+                                             Faculty of Natural Sciences and Engineering, Gaziantep Islam Science and Technology University, Gaziantep 27010, Turkey
+
+
+
+
+arXiv:2605.09139v2 [nucl-ex] 15 May 2026
+                                                                    6
+                                                                      Harvard-MIT Center for Ultracold Atoms, Cambridge, Massachusetts 02138, USA
+                                                    7
+                                                      National Center for Computational Sciences, Oak Ridge National Laboratory, Oak Ridge, TN 37831, USA
+                                                                      8
+                                                                        Physics Division, Oak Ridge National Laboratory, Oak Ridge, TN 37831, USA
+                                                                                          9
+                                                                                            TRIUMF, Vancouver, BC V6T 2A3, Canada
+                                                                       10
+                                                                          Department of Physics, McGill University, Montréal, QC H3A 2T8, Canada
+                                                                                        11
+                                                                                           Department of Biological and Physical Sciences,
+                                                                              South Carolina State University, Orangeburg, South Carolina, USA
+                                                                12
+                                                                   Institut für Kernphysik, Technische Universität Darmstadt, 64289 Darmstadt, Germany
+                                                             13
+                                                                Helmholtz Research Academy Hesse for FAIR, GSI Darmstadt, 64291 Darmstadt, Germany
+                                                                             14
+                                                                                Helmholtz-Institut fur Strahlen- und Kernphysik and Bethe Center
+                                                                             for Theoretical Physics, Universität Bonn, D-53115 Bonn, Germany
+                                                         15
+                                                            Institute for Advanced Simulation (IAS-4), Forschungszentrum Jülich, D-52425 Jülich, Germany
+                                                              16
+                                                                 Department of Physics, William & Mary, 300 Ukrop Way, Williamsburg, VA 23185, USA
+                                                                                 17
+                                                                                    School of Physics, Peking University, Beijing 100871, China
+                                                                                                       (Dated: May 18, 2026)
+                                                             Understanding the evolution of nuclear size away from stability remains a central challenge in
+                                                          nuclear physics. In neutron-deficient systems, charge radii can be highly sensitive to the interplay
+                                                          between strong and electromagnetic interactions, and the effects of weak binding, giving rise to exotic
+                                                          nuclear phenomena. However, experimental data on these systems has been limited by short lifetimes
+                                                          and low production rates. Here we report the first laser-spectroscopy measurements of nuclear
+                                                          charge radii along the neutron-deficient aluminium isotopic chain, from 25 Al to the proton-drip-line
+                                                          nucleus 22 Al, using the Resonance Ionization Spectroscopy Experiment (RISE) at the Facility for
+                                                          Rare Isotope Beams (FRIB). Our measurements reveal a step-like increase in charge radius toward
+                                                          the drip line, with similar radii for 22, 23 Al. A comparison of our results with those of their mirror
+                                                          partners reveals an almost identical correlation with the calculated proton skins and is consistent
+                                                          with the systematic trend of well-bound nuclei. These results offer insight for understanding the
+                                                          evolution of nuclear size at the proton dripline and place important constraints on modern nuclear
+                                                          theory. They also demonstrate the unique combined capabilities of RISE and FRIB to probe the
+                                                          structures of previously inaccessible nuclei at the limits of existence.
+
+
+                                              The size of the atomic nucleus encodes information                 development of nuclear theory. Over the past decades,
+                                           about the details of the interactions among its constituent           high-resolution laser spectroscopy has made major contri-
+                                           protons and neutrons. Experimental knowledge of nu-                   butions to this field [1], revealing subtle trends in charge
+                                           clear radii can therefore provide critical guidance for the           radii across long isotopic chains and exposing unexpected
+                                                                                                                 structural features such as rapid changes of the nuclear
+                                                                                                                 size in neutron-rich nuclei [2–4], odd–even staggering [5],
+                                                                                                                 the continuum effect [6, 7] and the emergence of halos in
+                                            ∗ brinson@mit.edu
+                                            † rickey@tamu.edu; Present Address: The Cyclotron Institute at
+                                                                                                                 weakly bound systems [8, 9].
+                                             Texas A&M University, College Station, Texas 77840, USA               Several neutron-halo nuclei are now known near the
+                                            ‡ rgarciar@mit.edu
+                                                                                                                 neutron drip line [9, 10], whereas proton halos are much
+                                            § Present Address: Cyclotron Institute and Department of Physics
+                                                                                                                 rarer because the Coulomb barrier suppresses extended
+                                              & Astronomy, Texas A&M University, College Station, Texas
+                                              77840, USA                                                         proton distributions. For nuclei near stability, the charge
+                                            ¶ minamiso@frib.msu.edu                                              distribution is governed primarily by the strong nuclear
+                                           ∗∗ Present Address: Facility for Rare Isotope Beams, Michigan State
+                                                                                                                 force, whereas for neutron-deficient systems, the charge
+                                              University, East Lansing, USA                                      radius can be dramatically influenced by the balance be-
+                                                                                                                         2
+
+tween electromagnetic and strong interactions. Near the         sulting neutral atomic bunch is overlapped with multiple
+proton drip line, weak binding can lead to pronounced           laser beams in an ultra-high-vacuum interaction region
+spatial extensions of nuclear densities [11]. Typically,        (pressure ≲ 5 × 10−9 mbar), enabling collinear resonance
+short lifetimes (often below one second) and low pro-           ionization spectroscopy. Resonant excitation is driven by
+duction yields have prevented direct measurements of            a pulsed frequency-locked narrow-linewidth Ti:Sa laser,
+nuclear charge radii for these nuclei. In particular, several   while a pulsed Nd:YAG laser is used for non-resonant
+light neutron-deficient nuclei with proton number Z < 18,       ionization from the excited electronic state. The reionized
+whose properties can be described with high accuracy by         atoms are subsequently deflected through a 45◦ electro-
+modern ab initio nuclear-structure calculations, have re-       static bender and directed onto a MagneTOF ion detector.
+mained experimentally inaccessible to laser-spectroscopy        Hyperfine-structure spectra and their isotope shifts are
+studies, the technique of choice for extracting changes in      obtained by varying the velocity of the initial ion bunch
+the nuclear charge radii away from stability [1].               by applying a scanning voltage to the CEC, which is
+   The aluminium isotopic chain (Z = 13) provides a par-        equivalent to Doppler tuning the frequency of the first-
+ticularly attractive testing ground for understanding the       step laser in the laboratory frame. Further details of the
+evolution of nuclear charge radii [12]. With a single proton    experimental setup can be found in Methods, as well as
+hole below the sub-shell closure at Z = 14, the aluminium       in Refs. [20, 28, 29].
+isotopes exhibit a rich interplay between single-particle          The neutron-deficient aluminium isotopes were pro-
+and collective degrees of freedom [13]. On the neutron-         duced by fragmentation of a 28 Si primary beam accel-
+deficient side, theory predicts unusual structural behavior     erated by the FRIB linear accelerator. The isotopes of
+driven by weak binding and deformation, and a possible          interest were filtered by the ARIS fragment separator [32]
+proton-halo configuration has been suggested for 22Al [14],     and then sent to the gas stopping cell. The stopped beam
+as well as 23Al [15]. Recent measurements have confirmed        was then transported to the BECOLA RFQCB, where it
+that 22Al is the last bound aluminium isotope [16], with        was cooled via collisions with room temperature helium
+a proton-separation energy of only 100.4(8) keV [17, 18].       buffer gas. The cooled and bunched ions, with about 1 µs
+However, a spin assignment of 4+ disfavors a halo con-          temporal width, were then accelerated to 29916.8(3) eV.
+figuration in this nucleus [19]. Yet, until now, no experi-     The acceleration voltage was monitored by a high-voltage
+mental information on its charge radius, or those of its        resistive divider and stabilized with a feedback system
+isotopic neighbors, was available. Here, we report the          consisting of the voltage divider and a small power supply
+first laser-spectroscopy measurements of nuclear charge         [31].
+radii along the neutron-deficient aluminium isotopic chain,        A two-step resonant excitation and selective ionization
+from 25Al down to the proton-drip-line nucleus 22Al. The        scheme was used to measure the resonant structures of
+measurements were performed using the newly commis-             the 3s2 3p 2P1/2 → 3s2 5s 2S1/2 transition in the neutral
+sioned Resonance Ionization Spectroscopy Experiment             Al. For the resonant step, ∼1 µJ pulses of 265 nm light
+(RISE) [20], marking the first on-line operation of this        were produced by locking an injection seeded cavity to a
+instrument.                                                     continuous-wave TiSa laser and single-pass tripling with a
+                                                                pair of BBO and BiBO crystals. The Matisse was locked at
+                                                                a different frequency for each isotope measured so that the
+       I. THE RESONANCE IONIZATION                              anticollinear Doppler-shifted resonance would occur at the
+     SPECTROSCOPY EXPERIMENT (RISE)                             same nominal beam energy of 29916.8(3) eV. For selective
+                                                                ionization, 34 mJ pulses of nonresonant 532 nm light were
+                                                                produced by a frequency doubled Merion Nd:YAG laser.
+   RISE [20] is a newly developed high-sensitivity instru-
+                                                                The nonresonant pulses were spatially and temporally
+ment for collinear laser spectroscopy at the Facility for
+                                                                overlapped with the excitation pulses, with a delay of
+Rare Isotope Beams (FRIB). Installed as an extension
+                                                                40 ns from the resonant laser pulse, to minimize the loss
+to the BEam COoling LAser spectroscopy (BECOLA)
+                                                                of resonant signal due to spontaneous decay of the excited
+facility [21, 22] at FRIB, RISE combines a bunched low-
+                                                                state.
+energy ion beam with narrowband pulsed lasers to perform
+collinear resonance ionization spectroscopy [2, 5, 23, 24]
+of short-lived isotopes with yields of only a few hun-
+dred ions per second. A layout of the RISE exper-                        II.   RESULTS AND DISCUSSION
+iment integrated at FRIB is shown in Fig. 1. Low-
+energy radioactive ions from the Advanced Cryogenic                Hyperfine spectra were collected for the short-lived
+Gas Stopper (ACGS) [25] are transported to the radio-           isotopes 22,23,24,25Al, shown in Fig. 5. For the produc-
+frequency quadrupole cooler–buncher (RFQCB) [26] at             tion of 24Al, both the ground (I π = 4+ ) and low-lying-
+the BECOLA facility. The singly charged ions are then           isomeric (I π = 1+ ) states were populated and transported
+cooled, bunched and accelerated to ∼30 keV and injected         to BECOLA. These states could not be isolated, and their
+into the collinear laser spectroscopy apparatus. Prior to       hyperfine spectra were measured simultaneously. The
+laser interaction, the ions are neutralized in flight using     recorded spectra were analyzed using a model that ac-
+a sodium-vapor charge-exchange cell (CEC)[27]. The re-          counts for both the hyperfine splitting and the line-shape
+                                                                                                                                                             3
+
+  A.
+
+                                                      Energy                Fragment     Production
+                  Advanced Cryogenic Gas                                    separator
+                      Stopper (ACGS)                  Analyzer                             target
+                                                                              (ARIS)         12
+                                                                                                C                     FRIB
+   Electrostatic and
+   Magnetic elements                                                                                        Linear Accelerator
+                                                                                                                 (LINAC)
+                                         Momentum
+                                         compresion              Energy                            28
+                                                                                                      Si
+                Al+                        wedge                 degrader                       290 MeV/u
+               30 keV
+
+  B.
+                                                                                                                  Ion
+                                                                                                                detector
+                        RFQ cooler
+                        and buncher                                                                                                           532 nm
+                                                                                        Interaction                              37689 cm-1
+                                              Neutralization                                                     Al   +
+                                                   cell                                    region                                             3s2 5s 2S1/2
+
+                                        Al+       Na                                       Al                     Al
+                                                                                                                                     0 cm-1
+                                                                                                                                              265 nm
+
+                                                                      Al+                                                                     3s2 3p 2P1/2
+                        Electrostatic                          Dumped
+                         deflectors                            remaining ions
+
+
+
+FIG. 1. Experiment Layout. As shown in Panel A, a 28 Si beam was accelerated to 290 MeV/u and impinged on a 12 C
+target. The fragmentation products were then filtered by the Advanced Rare Isotope Separator (ARIS) [30] to isolate a desired
+isobar. The highly energetic Al isotopes were then decelerated and momentum compressed by an energy degrader and wedge,
+respectively, before being injected to the advanced cryogenic gas stopper (ACGS) [25], where they were stopped, cooled, and
+subsequently redirected to the BECOLA facility in the stopped-beam experimental area in FRIB, shown in panel B. After the
+gas stopper, the ions were re-accelerated to ∼30 keV, mass separated with a magnetic dipole to remove stable contaminants
+resulting from the gas stopping process, and injected into a radio-frequency quadrupole cooler-buncher (RFQCB) [26] in the
+BECOLA facility. In the RFQCB, Al ions were collisionally cooled by a room-temperature He buffer gas and then stored for up
+to 10 ms before being released in bunches at a 100 Hz repetition rate synchronized with the laser pulses. The bunches were then
+accelerated to an energy of 30 keV [31] and passed through a Charge-Exchange Cell (CEC) [27] for in-flight neutralization. The
+CEC was held at a variable potential with respect to the rest of the beamline to tune the bunch velocity prior to neutralization.
+Any remaining ions were removed from the bunches by an electrostatic ion deflector located directly after the CEC. The neutral
+bunch was then overlapped in succession by two laser pulses: (1) a 1 µJ 265 nm pulse for resonant excitation, and (2) a 34 mJ
+532 nm pulse for selective ionization. Atoms re-ionized by this laser sequence were steered onto a single-ion detector and
+correlated with the CEC potential and laser frequency to construct a hyperfine spectrum in their rest frame.
+
+
+asymmetries arising from charge-exchange processes in                                   where F = 70.11(13) MHz/fm2 and K = −0.7(21) GHz·u
+the sodium vapor [33]. Each spectrum was fitted with                                    are the field- and mass-shift factors given by state-of-
+a Voigt profile to account for the various sources of line                              the-art atomic physics calculations, respectively [34], and
+broadening. Details of the fitting procedure and data                                   µA,27 ≡ 1/mA − 1/m27 is the inverse mass difference
+analysis are explained in Methods, ‘Measured spectra and                                relative to the reference isotope, 27Al. The extracted
+data analysis’.                                                                         nuclear charge radii results are given in Table I, and
+   During the fitting, all hyperfine components were con-                               compared with our theoretical results in Fig. 2. We com-
+strained to share common width and side-peak parameters.                                pare with charge radius predictions from ab initio nuclear
+The amplitudes of the individual hyperfine components                                   structure calculations [36, 37] using Hamiltonians with
+were treated as free parameters to allow independent ad-                                two- and three-nucleon interactions from chiral effective
+justment of transition intensities. For each isotope, A, the                            field theory [38, 39]. We employ two complementary
+centroid frequency, ν0A , was extracted from the best-fit                               many-body methods, nuclear lattice effective field theory
+parameters, and the centroid of 27Al was subtracted to                                  (NLEFT) [40] and the valence-space in-medium similarity
+calculate the isotope shift, δν A,27 ≡ ν0A − ν027 . The result-                         renormalization group (VS-IMSRG) [41, 42].
+ing isotope shifts for all measured isotopes are shown in
+Table I.                                                                                   The experimental results suggest a step-like growth
+   Finally, the differential mean-squared (ms) charge radii                             in nuclear size approaching the proton drip line, with
+with respect to 27Al, δ⟨rch2 A,27
+                             ⟩    , could be extracted from
+                                                                                        23
+                                                                                          Al and 22Al exhibiting similar radii within experimental
+the measured isotope shifts using the approximate relation                              uncertainties. This trend does not indicate a pronounced
+                                                                                        proton-halo configuration in 22Al, which could be due to
+                                δν A,27 − KµA,27                                        a dominant d5/2 configuration for the valence protons
+                  2 A,27
+               δ⟨rch ⟩   =                       ,                              (1)     in its ground state [19, 43]. The importance of orbital
+                                        F
+                                                                                                                               4
+
+
+TABLE I. Isotope shifts and extracted nuclear charge radii of neutron-deficient aluminium isotopes. Isotope
+shifts, δν A,27 ≡ ν0A − ν027 , measured relative to 27Al. These isotope-shift values were used to extract the changes in the
+differential mean-square nuclear charge radii, δ⟨r2 ⟩ch , using the field- and mass-shift constants, F = 70.11(13) MHz/fm2 and
+K = −0.7(21) GHz·u [34], respectively. Absolute nuclear charge radii were obtained with reference to the charge radius of
+27
+  Al, Rch (27Al) = 3.0614(29) fm, which is based on a recent reevaluation [35] and a new calculation of nuclear polarization
+effects. Statistical, systematic, and atomic theory uncertainties are given in parentheses, square brackets, and curly braces,
+respectively. The isomer shift between the isomeric and the ground state of 24Al can be obtained with higher accuracy, since
+both states are recorded simultaneously in a single spectrum and the isomer shift has a negligible mass-shift contribution. The
+results are δν 24m,24 = 6.6(29)MHz and δ⟨rch2 24m,24
+                                              ⟩      = 0.0940(410){2}fm2 , which corresponds to an isomeric radius difference of
+δRch = 0.015(6) fm. The influence of a possible hyperfine structure anomaly on the isotope and isomer shifts is discussed in
+Methods, ‘Systematic uncertainties’ and is expected to be considerably smaller than the statistical uncertainty of our results.
+                                                                                          p
+                           Isotope     Iπ δν A,27 (stat)[sys] δ⟨rch
+                                                                 2 A,27
+                                                                    ⟩   (stat)[sys]{th}         2
+                                                                                              ⟨rch ⟩ (tot)
+                               25
+                                 Al 5/2+ −2.5(17)[39] MHz          −0.01(2)[6]{ 9} fm2 3.060(18) fm
+                               24
+                                 Al   4+ −2.6(25)[39] MHz           0.01(4)[6]{14} fm2 3.063(25) fm
+                             24m
+                                 Al   1+ 4.0(28)[39] MHz            0.10(4)[6]{14} fm2 3.078(25) fm
+                               23
+                                 Al 5/2+ 5.0(22)[39] MHz            0.14(3)[6]{19} fm2 3.083(33) fm
+                               22
+                                 Al   4+ 2.6(51)[39] MHz            0.12(7)[6]{25} fm2 3.081(43) fm
+
+
+angular momentum and the Coulomb interaction on the                the ground-state energy and charge radius of 16 O [48].
+differential ms charge radius for a weakly-bound proton           We propagate this distribution forward to obtain poste-
+is discussed in the Supplementary Information.                     rior predictive distributions for the charge radii of alu-
+   NLEFT calculations employ chiral effective field the-           minium isotopes that quantify the nuclear Hamiltonian
+ory (χEFT) interactions up to next-to-next-to-next-to-             uncertainty at NNLO. Directly solving the VS-IMSRG
+leading order (N3 LO) (for a review, see [38]), combined           for all of these samples is a computationally intractable
+with a recently developed wavefunction-matching frame-             task, so we use the newly developed nuclear emulator
+work that improves convergence and mitigates Monte                 FRAME [49], which can predict results of full many-body
+Carlo sign problems [40]. This approach enables precise            calculations over complete isotopic chains. Trained on
+predictions of binding energies and charge radii across            more than 25,000 VS-IMSRG calculations in multiple
+light- and medium-mass nuclei using full A-body lattice            isotopic chains, the emulator reproduces the test data set
+Monte Carlo calculations. The low-energy constants of              consisting of VS-IMSRG predictions of absolute charge
+the three-nucleon forces are adjusted to reproduce the             radii of aluminium isotopes with a root mean-squared
+binding energies of select light and medium-mass nuclei.           error of 0.003 fm. More details on the VS-IMSRG calcu-
+Within this framework, nuclear charge radii are obtained           lations and FRAME emulator can be found in Methods,
+directly from the calculated proton-density distributions,        ‘VS-IMSRG and FRAME’.
+achieving agreement with empirical data at the level of               In Fig. 2b, the significant difference in charge radii pre-
+0.03 fm. The same methodology was successfully bench-              dicted using the 1.8/2.0 (EM) and NNLOsat Hamiltonians
+marked in recent measurements of silicon isotopes [44],            illustrates the strong sensitivity of charge radii to nuclear
+where NLEFT reproduced absolute charge radii. Further              forces. The 1.8/2.0 (EM) Hamiltonian is only optimized
+progress on calculating nuclear radii within this frame-           to few-body data and significantly underpredicts charge
+work was reported in [45]. Further details on the NLEFT            radii in medium-mass nuclei. The NNLOsat Hamiltonian
+calculations can be found in the Methods, ‘Nuclear Lattice         is additionally optimized to ground-state energies and
+Effective Field Theory’.                                           charge radii of selected carbon and oxygen isotopes, yield-
+   Our ab initio VS-IMSRG calculations solve the A-body            ing more accurate predictions for charge radii [50, 51].
+Schrödinger equation to compute the structure of nuclei            Both our NLEFT Hamiltonian and the distribution of
+starting from two- and three-nucleon interactions from             NNLO Hamiltonians used by the FRAME emulator are fit
+chiral effective field theory [38, 39]. To probe the un-           to or calibrated with ground-state properties of medium-
+certainty of the nuclear interactions, we consider two             mass nuclei. This allows them to accurately reproduce
+Hamiltonians that differ in their construction and how             the measured charge radii.
+they are fit to data: 1.8/2.0 (EM) [46] and NNLOsat [47].             Finer structural details can be investigated by consid-
+We also employ a distribution of Hamiltonians at next-             ering the differential mean-square charge radii, where
+to-next-to-leading order (NNLO) in chiral effective field          correlated uncertainties in neighboring isotopes largely
+theory with explicit ∆-isobar degrees of freedom [48].             cancel. Interestingly, the NLEFT calculations predict a
+This distribution consists of more than 8000 weighted              reduction in the nuclear charge radius toward the pro-
+samples constructed through history matching to deter-             ton dripline, with 22Al having a smaller radius than 23Al.
+mine allowed ranges for the low-energy couplings in the           This behavior is different for the VS-IMSRG predictions,
+Hamiltonians followed by importance resampling based              which consistently show a gradual increase in the radius
+on the reproduction of few-body observables as well as             toward the proton dripline. For 23Al, which contains two
+                                                                                                                                                                           5
+
+                                                                       RISE (Exp.)
+                                                                                                                             Mass number A
+                       0.3 (a)                                         FRAME                       0.4   25                24        23                   22             0.4
+                                                                       NLEFT                             This work ( Rchmirror)
+                                                                                                         NLEFT (rpp rnn)
+
+
+
+
+δ r 2 27, A (fm 2 )
+                                                                       NNLO sat
+                       0.2                                             1.8/2.0 (EM)
+                                                                                                         FRAME (rpp rnn)
+
+
+
+
+                                                                                                                                                                               Rpn of Al isotopes (fm)
+                                                                                                   0.3   CC/AFDMC
+                                                                                                         Predicted 22F                                                   0.3
+
+                                                                                      Rchmirror (fm)
+                       0.1
+                                                                                                                                                           22Al 22F
+                                                                                                   0.2                                                                   0.2
+®
+                                                                                                                                                           (predicted)
+                       0.0
+­
+                                                                                                                                              23Al 23Ne
+
+
+
+                       0.1                                                                         0.1                            24Al 24Na                              0.1
+                                                                                                              25Al 25Mg
+                      3.20                                                                         0.0 0.040                                                             0.0
+                             (b)                                                                                     0.083     0.130        0.182
+                      3.15                                                                                       Isospin asymmetry I = |N Z|/A
+
+                      3.10                                                              FIG. 3. Mirror charge-radius differences and proton
+
+
+ Rch (fm)
+                                                                                                                                     mirror
+                                                                                        skins. Mirror charge-radius differences ∆Rch        (left axis)
+                      3.05                                                              compared with the proton skin ∆Rpn = rpp − rnn (right
+                                                                                        axis) of aluminium isotopes calculated from NLEFT (red open
+                      3.00                                                              circles) and FRAME (blue open diamonds), as a function
+                                                                                        of the isospin asymmetry I. Mirror partner radii are from
+                      2.95                                                              Ref. [35]. The open square at A = 22 shows the value of
+                                                                                        22
+                                                                                          Al–22 F using our measurement 22Al and the predicted value
+                      2.90                                                              of 22 F from VS-IMSRG calculations, Rch = 2.84 fm. The
+                               22 Al   23 Al   24 Al   25 Al   26 Al       27 Al        green band shows the predicted trend from CC and AFDMC
+                                                                                                          mirror
+                                                                                        calculations, ∆Rch       = 1.574 I ± 0.021 fm [56]. See text
+                                                                                        for details.
+FIG. 2. Differential mean-squared and absolute nu-
+clear charge radii. Using the atomic factors calculated in
+Ref. [34], differential mean-squared charge radii relative to                            Al [53]. However, under approximate charge symme-
+                                                                                        27
+27
+  Al (a) and absolute charge radii (b) were extracted from                             try, the difference in charge radii between mirror nuclei,
+the isotope shift measurements. These experimental results                             ∆Rch mirror
+                                                                                                   ≡ Rch (Al) − Rch (mirror), provides a direct ex-
+are compared with various ab initio methods. The experi-                               perimental proxy for the proton skin, ∆Rpn ≡ rpp − rnn ,
+mental error bars only show the propagated statistical and
+                                                                                       i.e. the difference between the point-proton and point-
+systematic uncertainties from the isotope shift measurements,
+while the grey band represents the total uncertainty including                         neutron root-mean-square radii [54, 55]. Using our new
+the covariance from the atomic factors. Table I shows the                              experimental results together with the mirror partner radii
+total uncertainty breakdown. The error bars on VS-IMSRG                                Rch (25 Mg) = 3.026(3) fm, Rch (24 Na) = 2.963(11) fm, and
+predictions using the 1.8/2.0 (EM) and NNLOsat Hamilto-                                Rch (23 Ne) = 2.899(10) fm from Ref. [35], we can extract
+nians indicate model-space uncertainties, while those on the                           the charge-radius differences between mirror nuclei shown
+predictions using the FRAME emulator quantify the total                                with black filled squares in Fig. 3 (left axis) as a function
+effective field theory and emulator uncertainties. The error                           of the isospin asymmetry I = |N − Z|/A. On the right
+bars on Nuclear Lattice EFT (NLEFT) predictions quantify                               axis, the same scale is used to display the proton skin
+the statistical uncertainties of the Monte Carlo calculations.                         ∆Rpn of the aluminium isotopes, as computed by the two
+                                                                                       ab initio approaches discussed in this work: NLEFT (red
+                                                                                       open circles, from Table III) and FRAME (light-blue open
+neutrons beyond N = 8, a relative increase, or “kink,” in                              diamonds, with the neutron radius calculated from the
+the charge radius reflects the effect of the N = 8 shell                               NNLOsat Hamiltonian). The green band shows the slope
+closure, which has been observed in lighter nuclei [8, 52].                            obtained from coupled cluster (CC) and auxiliary field
+   Two mechanisms for the observed increase in charge                                  diffusion Monte Carlo (AFDMC) calculations of light and
+radii towards the proton drip line are possible: a spa-                                medium-mass nuclei [56].
+tially extended proton distribution could emerge, as                                      Both the experimental mirror charge-radius differences
+expected for a proton halo; or the proton skin could                                   and the predicted proton skins of aluminium isotopes
+grow gradually, driven by the increasing proton-neutron                                follow the trend expected for well-bound nuclei as a func-
+asymmetry that characterizes well-bound nuclei. The                                    tion of isospin asymmetry. This disfavors a proton-halo
+charge radius alone does not allow us to distinguish                                   structure for these isotopes. If a proton halo were present
+these. To investigate this, a comparison between the                                   in 22Al or 23Al, the valence proton would extend well
+evolution of the proton and neutron radii is needed. Mea-                              beyond the neutron core, producing a proton skin signif-
+suring neutron radii is challenging even in stable iso-                                icantly larger than the systematic trend established by
+topes, so the neutron radius has only been measured in                                 well-bound mirror pairs [35, 56]. The mirror charge-radius
+                                                                                                                                       6
+
+difference would then appear as a clear outlier above the          and DE-SC0000661. We acknowledge support from the National
+linear trend in Fig. 3. An extension of Fig. 3 to other nu-        Science Foundation, grant No. PHY-21-11185, and by the Deutsche
+clei, including the inclusion of a two-proton halo nucleus,        Forschungsgemeinschaft (DFG, German Research Foundation) –
+                                                                   Project-ID 279384907 – SFB 1245. A.J.B. acknowledges support
+is shown in Methods, ‘Mirror nuclei and proton skin’.              from the NSF AGEP Fellowship 6949423. We are grateful for the
+                                                                   technical support provided by the Bates Laboratory at MIT, and
+                                                                   in particular we thank Ernest E. Ihloff for his invaluable assistance
+                                                                   during the construction and installation of the RISE instrument. We
+   III.   CONCLUSIONS AND PERSPECTIVES                             also extend gratitude to John McGlashing and Joseph D Cucinotta
+                                                                   for their tireless assistance at MIT, as well as for transporting much
+   We present the first laser-spectroscopy measurements of         of the RISE equipment to FRIB. J.K. acknowledges support from
+                                                                   a Feodor-Lynen postdoctoral research fellowship funded by the
+the nuclear charge radii of aluminium isotopes from stable         Alexander-von-Humboldt Foundation. S.E.C. acknowledges support
+27
+  Al to the proton-drip-line nucleus 22Al. These results           from the DOE NNSA SSGF under DE-NA0003960. C.M.I. acknowl-
+were enabled by the newly commissioned RISE instrument             edges support from the MSU ASET Traineeship under the DOE
+at the BECOLA facility at FRIB, which demonstrated                 award no. DE-SC0018362. P.A. acknowledges support by the Eu-
+                                                                   ropean Union under the Marie Skłodowska-Curie grant agreement
+high-sensitivity measurements of isotopes produced at the
+                                                                   No. 101152722. Views and opinions expressed are however those of
+limits of nuclear existence. The combined capabilities of          the author(s) only and do not necessarily reflect those of the Euro-
+RISE and FRIB will enable precision laser spectroscopy             pean Union or the European Research Executive Agency (REA).
+measurements of short-lived nuclei that were previously            Neither the European Union nor the granting authority can be held
+inaccessible.                                                      responsible for them. A.B. acknowledges the support of the Natural
+                                                                   Sciences and Engineering Research Council of Canada (NSERC)
+   Our results show a correlation between the proton skin          [PDF-587464-2024]. We are grateful for discussions with the NLEFT
+and mirror charge-radius differences, with the observed            Collaboration, and support acknowledgements for NLEFT Collabo-
+charge radii of Al isotopes following the pattern estab-           ration members are as follows: S.E. [Scientific and Technological
+lished by well-bound nuclei. A proton halo in 22,23Al, as          Research Council of Turkey (TUBITAK project no. 123F464)];
+suggested by earlier studies [14, 15, 17], would require           D.L. and Y.-Z.M [U.S. Department of Energy grants DE-S0013365,
+                                                                   DE-SC0023175, DE-SC0026198, Oak Ridge Leadership Computing
+the proton distribution to extend significantly beyond the         Facility computing resources through the INCITE award “Ab-initio
+neutron core, yielding a mirror shift well in excess of the        nuclear structure and nuclear reactions”, National Energy Research
+systematic trend. Our results rule out such an enhance-            Scientific Computing Center (NERSC) using NERSC award NP-
+ment at the present level of precision. These findings are         ERCAP0036535, the Advanced Cyberinfrastructure Coordination
+                                                                   Ecosystem: Services & Support (ACCESS) program through allo-
+supported by two complementary ab initio nuclear calcu-
+                                                                   cation PHY250148]; U.-G.M. and S.Z. [EXOTIC grant from the
+lations: NLEFT calculations reproduce the absolute scale           European Research Council (ERC) under the European Union’s
+of the measured charge radii, with a predicted reduction           Horizon 2020 research and innovation programme (grant agreement
+from 23Al to 22Al, consistent with the effect expected for         No. 101018170), U.-G.-M. [CAS President’s International Fellow-
+the shell closure at N = 8. In contrast, VS-IMSRG calcu-           ship Initiative (PIFI) (Grant No. 2025PD0022), Gauss Centre for
+                                                                   Supercomputing e.V. (www.gauss-centre.eu) for computing time on
+lations exhibit a monotonic increase of the radii toward           the GCS Supercomputer JUWELS at Jülich Supercomputing Centre
+the drip line.                                                     (JSC) and on HoreKa by the National High-Performance Computing
+   Our developments open a path towards the systematic             Center at KIT (NHR@KIT)]; T.W. [NSFC of China under Grants
+exploration of charge radii in the most neutron deficient          No. 12125501 and No. 12550007]; R.B.Y. [National Science Founda-
+                                                                   tion Award No. 2137718]. The work of M.H. was supported by the
+isotopes of elements up to and beyond Z = 14. Extending
+                                                                   Laboratory Directed Research and Development Program of Oak
+laser spectroscopy measurements to neighboring elements,           Ridge National Laboratory, managed by UT-Battelle, LLC, for the
+including Si (Z = 14), P (Z = 15), and S (Z = 16), which           U.S. Department of Energy and by the U.S. Department of Energy,
+can now be produced at FRIB, will allow a comprehensive            Office of Science, Office of Advanced Scientific Computing Research
+understanding of shell effects, deformation, and halo              and Office of Nuclear Physics, Scientific Discovery through Ad-
+                                                                   vanced Computing (SciDAC) program (SciDAC-5 NUCLEI). This
+formation in medium-mass nuclei.           The combined            research used resources of the Oak Ridge Leadership Computing
+capabilities of RISE at BECOLA and FRIB now make                   Facility located at Oak Ridge National Laboratory, which is sup-
+precision laser spectroscopy measurements possible                 ported by the Office of Science of the Department of Energy under
+in regions of the nuclear chart where electromagnetic,             contract No. DE-AC05-00OR22725. M.H. gratefully acknowledges
+strong, and continuum effects intertwine most strongly.            the Gauss Centre for Supercomputing e.V. (www.gauss-centre.eu)
+                                                                   for funding this project by providing computing time through the
+The aluminium chain represents the first milestone                 John von Neumann Institute for Computing (NIC) on the GCS
+in this program, with exotic isotopes with extreme                 Supercomputer JUWELS at Jülich Supercomputing Centre (JSC).
+proton-to-neutron ratios across the nuclear chart now
+                                                                   Author Contributions A.R.V., R.F.G.R and K.M. are the spokes-
+within reach, motivating future studies of nuclear size at         people of the experiment. B. J. R., A. D., K. M., M. D. M., A.
+the limits of stability.                                           O.C., and H. S. prepared and maintained the laser spectroscopy
+                                                                   apparatus locally with contributions from MIT personnel; A.R.V.,
+Acknowledgments This material is based upon work supported         S.G.W., and A.J.B.. X.C., N.D.G., C.I., and C.S. developed and
+by the U.S. Department of Energy, Office of Science, Office of     provided stopped beams of radioactive Al isotopes for the experi-
+Nuclear Physics and used resources of the Facility for Rare Iso-   ment. A.J.B., B.J.R., S.E.C., A.D., H.E., R.F.G.R., C.M.I., C.M.J.,
+tope Beams (FRIB) Operations, which is a DOE Office of Science     F.M.M., K.M., M.D.M., A.O.C., J.P., S.P., F.C.P.C., R.R., H.S.,
+User Facility under Award Number DE-SC0023633. The RISE            S.G.W., and R.B.Y. conducted the measurements during the beam
+experiment was supported by the Office of Nuclear Physics, U.S.    time. A.J.B. and B.J.R. performed the data analysis. P.A., A.B.,
+Department of Energy, under grants DE-SC0021176, DE-SC0021179      M.H., and J.M.M. performed IMSRG theoretical calculations. S.E.,
+                                                                                                                                        7
+
+D.J.L., Y.Z.M., U.G.M., T.W., and S.Z. performed NLEFT the-           and secured funding. All authors discussed the results, contributed
+oretical calculations. A. J. B. and R. F. G. R. wrote the initial     to the interpretation of the data, and reviewed and edited the
+manuscript with input from B. J. R., A. B., D. J. L., K. M., and C.   manuscript. A.J.B. and B.J.R. contributed equally to this work.
+S.. A.J.B, J.M.M., R.F.G.R.,and A.B prepared the figures with in-     Competing Interests The authors declare no competing interests.
+put from all co-authors. R.F.G.R. and K.M. supervised the project     Data Availability The data that support the findings of this study
+                                                                      are available from the corresponding author upon request.
+
+
+
+
+ [1] Yang, X. F., Wang, S. J., Wilkins, S. G. & Garcia Ruiz,               Experiment at Facility for Rare Isotope Beams. Phys.
+     R. F. Laser spectroscopy for the study of exotic nuclei.              Rev. Res. 8, 013276 (2026).
+     Prog. Part. Nucl. Phys. 129, 104005 (2022).                      [21] Minamisono, K. et al. Commissioning of the collinear laser
+ [2] Koszorús, A. et al. Charge radii of exotic potassium                  spectroscopy system in the BECOLA facility at NSCL.
+     isotopes challenge nuclear theory and the magic character             Nucl. Instrum. Methods Phys. Res., Sect. A 709, 85–94
+     of N = 32. Nature Phys. 17, 439 (2021).                               (2013).
+ [3] Garcia Ruiz, R. F. et al. Unexpectedly large charge              [22] Rossi, D. M. et al. A field programmable gate array-based
+     radii of neutron-rich calcium isotopes. Nature Phys. 12,              time-resolved scaler for collinear laser spectroscopy with
+     594–598 (2016).                                                       bunched radioactive potassium beams. Rev. Sci. Instrum.
+ [4] Karthein, J. et al. Electromagnetic properties of indium              85, 093503 (2014).
+     isotopes illuminate the doubly magic character of 100 Sn.        [23] Schulz, C. et al. Resonance ionization spectroscopy on a
+     Nature Phys. 20, 1719–1725 (2024).                                    fast atomic ytterbium beam. J. Phys. B 24, 4831 (1991).
+ [5] de Groote, R. et al. Measurement and microscopic de-             [24] Flanagan, K. T. et al. Collinear resonance ionization
+     scription of odd–even staggering of charge radii of exotic            spectroscopy of neutron-deficient francium isotopes. Phys.
+     copper isotopes. Nature Phys. 16, 620–624 (2020).                     Rev. Lett. 111, 212501 (2013).
+ [6] Miller, A. J. et al. Proton superfluidity and charge radii in    [25] Lund, K. R. et al. Online tests of the Advanced Cryogenic
+     proton-rich calcium isotopes. Nat. Phys. 15, 432 (2019).              Gas Stopper at NSCL. Nucl. Instrum. Methods Phys. Res.,
+ [7] König, K. et al. Surprising charge-radius kink in the Sc              Sect. B 463, 378–381 (2020).
+     isotopes at A = 20. Phys. Rev. Lett. 131, 102501 (2023).         [26] Barquest, B. R. et al. RFQ beam cooler and buncher
+ [8] Geithner, W. et al. Masses and charge radii of 17−22 Ne               for collinear laser spectroscopy of rare isotopes. Nucl.
+     and the two-proton-halo candidate 17 Ne. Phys. Rev. Lett.             Instrum. Methods Phys. Res., Sect. A 866, 18–28 (2017).
+     101, 252502 (2008).                                              [27] Klose, A. et al. Tests of atomic charge-exchange cells
+ [9] Lu, Z.-T. et al. Colloquium: Laser probing of neutron-rich            for collinear laser spectroscopy. Nucl. Instrum. Methods
+     nuclei in light atoms. Rev. Mod. Phys. 85, 1383–1400                  Phys. Res., Sect. A 678, 114–121 (2012).
+     (2013).                                                          [28] Rickey, B. J. Investigating the Possible Halo Structure in
+                                                                           22
+[10] Tanihata, I. et al. Measurements of interaction cross                   Al and 23Al. Ph.D. dissertation, Michigan State Univer-
+     sections and nuclear radii in the light p-shell region. Phys.         sity (2025).
+     Rev. Lett. 55, 2676 (1985).                                      [29] Rickey, B. J. et al. Hyperfine structures of 4s, 5s, 2S1/2 , 3p
+[11] Lin, Y. R., Wang, S. M. & Nazarewicz, W. Nuclear radii                2
+                                                                            P1/2,3/2 , and mixed ndγ 2D3/2,5/2 states in 27Al I. Phys.
+     of proton-unbound systems. Phys. Rev. Lett. 136, 122501               Rev. A 113, 042824 (2026).
+     (2026).                                                          [30] Hausmann, M. et al. Design of the Advanced Rare Isotope
+[12] Heylen, H. et al. High-resolution laser spectroscopy of               Separator ARIS at FRIB. , Nucl. Instrum. Methods Phys.
+     27−32
+           Al. Phys. Rev. C 103, 014318 (2021).                            Res., Sect. B 317, 349 (2013).
+[13] Phillips, J. S. et al. Clarifying the N, Z = 14 shells near      [31] König, K. et al. High voltage determination and stabi-
+     the drip lines from the spectroscopy of 22 Si and 21 Al.              lization for collinear laser spectroscopy applications. Rev.
+     Phys. Rev. Lett. 135, 252501 (2025).                                  Sci. Instrum. 95, 083307 (2024).
+[14] Lee, J. et al. Large Isospin Asymmetry in 22 Si–22 O Mirror      [32] Portillo, M. et al. Commissioning of the Advanced Rare
+     Gamow-Teller Transitions Reveals the Halo Structure of                Isotope Separator ARIS at FRIB. Nucl. Instrum. Methods
+     22
+        Al. Phys. Rev. Lett. 125, 192503 (2020).                           Phys. Res., Sect. B 540, 151–157 (2023).
+[15] Cai, X. Z. et al. Existence of a proton halo in 23 Al and        [33] Dockery, A., Minamisono, K., Ortiz-Cortes, A. & Rickey,
+     its significance. Phys. Rev. C 65, 024610 (2002).                     B. Spectral line-shape in collinear laser spectroscopy after
+[16] Kostyleva, D. et al. Observation and spectroscopy of                  atomic charge exchange. Spectrochim. Acta, Part B 233,
+     the proton-unbound nucleus Al 21. Phys. Rev. C 110,                   107280 (2025).
+     L031301 (2024).                                                  [34] Skripnikov, L. V. et al. Isotope-shift factors with quantum
+[17] Campbell, S. E. et al. Precision Mass Measurement of the              electrodynamics effects for many-electron systems: A
+     Proton Dripline Halo Candidate 22 Al. Phys. Rev. Lett.                study of the nuclear charge radius of 26mAl. Phys. Rev. A
+     132, 152501 (2024).                                                   110, 012807 (2024).
+[18] Sun, M. et al. Ground-state mass of 22Al and test of             [35] Ohayon, B. Critical evaluation of reference charge radii
+     state-of-the-art ab initio calculations. Chin. Phys. C 48,            and applications in mirror nuclei. At. Data Nucl. Data
+     034002 (2024).                                                        Tables 165, 101732 (2025).
+[19] Jensen, E. A. M. et al. A ground state 22 Al halo is unlikely.   [36] Hergert, H. A Guided Tour of ab initio Nuclear Many-
+     arXiv:2601.03961 (2026). 2601.03961.                                  Body Theory. Front. Phys. 8, 379 (2020).
+[20] Brinson, A. J. et al. Resonance Ionization Spectroscopy          [37] Miyagi, T. Nuclear radii from first principles. Front. Phys.
+                                                                                                                                  8
+
+     13, 1581854 (2025).                                           [59] Huang, W. J., Wang, M., Kondev, F. G., Audi, G. &
+[38] Epelbaum, E., Hammer, H.-W. & Meißner, U.-G. Modern                Naimi, S. The AME 2020 atomic mass evaluation (I).
+     theory of nuclear forces. Rev. Mod. Phys. 81, 1773–1825            Evaluation of input data, and adjustment procedures.
+     (2009).                                                            Chin. Phys. C 45, 030002 (2021).
+[39] Machleidt, R. & Entem, D. R. Chiral effective field theory    [60] Honkanen, J., Kortelahti, M., Äystö, J., Eskola, K. &
+     and nuclear forces. Phys. Rep. 503, 1–75 (2011).                   Hautojärvi, A. Decay of 24Al and 24Alm to γ-Ray and
+[40] Elhatisari, S. et al. Wavefunction matching for solving            α-Particle Emitting States in 24Mg. Phys. Scr. 19, 239
+     quantum many-body problems. Nature (London) 630,                   (1979).
+     59–63 (2024). 2210.17488.                                     [61] König, K. et al. On the performance of wavelength meters:
+[41] Hergert, H., Bogner, S. K., Morris, T. D., Schwenk, A. &           Part 2—frequency-comb based characterization for more
+     Tsukiyama, K. The In-Medium Similarity Renormaliza-                accurate absolute wavelength determinations. Appl. Phys.
+     tion Group: A Novel Ab Initio Method for Nuclei. Phys.             B:Lasers Opt. 126, 86– (2020).
+     Rep. 621, 165–222 (2016).                                     [62] Elhatisari, S. et al. Ab initio calculations of the isotopic
+[42] Stroberg, S. R., Bogner, S. K., Hergert, H. & Holt, J. D.          dependence of nuclear clustering. Phys. Rev. Lett. 119,
+     Nonempirical Interactions for the Nuclear Shell Model:             222505 (2017).
+     An Update. Ann. Rev. Nucl. Part. Sci. 69, 307–362             [63] Zhang, S., Elhatisari, S., Meißner, U.-G. & Shen, S. Lat-
+     (2019).                                                            tice simulation of nucleon distribution and shell closure in
+[43] Xu, Z. C., Shang, H. Y., Wang, S. M. & Ma, Y. G.                   the proton-rich nucleus 22si. Phys. Lett. B 869, 139839
+     Structure evolution of ground and excited states in the            (2025).
+     exotic nucleus 22 Al. arXiv:2602.01552 (2026). 2602.01552.    [64] Filin, A. A. et al. High-accuracy calculation of the
+[44] König, K. et al. Nuclear charge radii of silicon isotopes.         deuteron charge and quadrupole form factors in chiral
+     Phys. Rev. Lett. 132, 162502 (2024).                               effective field theory. Phys. Rev. C 103, 024313 (2021).
+[45] Ren, Z., Elhatisari, S. & Meißner, U.-G. Ab initio study      [65] Lin, Y.-H., Hammer, H.-W. & Meißner, U.-G. New in-
+     of the radii of oxygen isotopes. Phys. Rev. Lett. 135,             sights into the nucleon’s electromagnetic structure. Phys.
+     152502 (2025).                                                     Rev. Lett. 128, 052002 (2022).
+[46] Hebeler, K., Bogner, S. K., Furnstahl, R. J., Nogga, A.       [66] Tsukiyama, K., Bogner, S. K. & Schwenk, A. In-medium
+     & Schwenk, A. Improved nuclear matter calculations                 similarity renormalization group for open-shell nuclei.
+     from chiral low-momentum interactions. Phys. Rev. C                Phys. Rev. C 85, 061304 (2012).
+     83, 031301 (2011).                                            [67] Bogner, S. K. et al. Nonperturbative shell-model inter-
+[47] Ekström, A. et al. Accurate nuclear radii and binding              actions from the in-medium similarity renormalization
+     energies from a chiral interaction. Phys. Rev. C 91, 051301        group. Phys. Rev. Lett. 113, 142501 (2014).
+     (2015).                                                       [68] Stroberg, S. R., Hergert, H., Holt, J. D., Bogner, S. K. &
+[48] Jiang, W., Forssén, C., Djärv, T. & Hagen, G. Emulating            Schwenk, A. Ground and excited states of doubly open-
+     ab initio computations of infinite nucleonic matter. Phys.         shell nuclei from ab initio valence-space Hamiltonians.
+     Rev. C 109, 064314 (2024).                                         Phys. Rev. C 93, 051301(R) (2016).
+[49] Munoz, J. M. et al. Linking electromagnetic moments to        [69] Stroberg, S. R. et al. Nucleus-Dependent Valence-Space
+     nuclear interactions with a global physics-driven machine-         Approach to Nuclear Structure. Phys. Rev. Lett. 118,
+     learning emulator (2026). 2603.26905.                              032502 (2017).
+[50] Hagen, G. et al. Neutron and weak-charge distributions        [70] Shimizu, N., Mizusaki, T., Utsuno, Y. & Tsunoda, Y.
+     of the 48 Ca nucleus. Nature Phys. 12, 186–190 (2016).             Thick-restart block Lanczos method for large-scale shell-
+[51] Somà, V., Barbieri, C., Duguet, T. & Navrátil, P. Mov-             model calculations. Comput. Phys. Commun. 244, 372–
+     ing away from singly-magic nuclei with Gorkov Green’s              384 (2019).
+     function theory. Eur. Phys. J. A 57, 135 (2021).              [71] Friar, J. L., Martorell, J. & Sprung, D. W. L. Nuclear
+[52] Ohayon, B. et al. Nuclear charge radii of Na isotopes:             sizes and the isotope shift. Phys. Rev. A 56, 4579 (1997).
+     Interplay of atomic and nuclear theory. Phys. Rev. C 105,          nucl-th/9707016.
+     L031305 (2022).                                               [72] Ong, A., Berengut, J. C. & Flambaum, V. V. Effect of
+[53] Androić, D. et al. Determination of the 27Al Neutron Dis-          spin-orbit nuclear charge density corrections due to the
+     tribution Radius from a Parity-Violating Electron Scat-            anomalous magnetic moment on halonuclei. Phys. Rev.
+     tering Measurement. Phys. Rev. Lett. 128, 132501 (2022).           C 82, 014320 (2010). 1006.5508.
+[54] Brown, B. A. Mirror charge radii and the neutron equation     [73] Heinz, M. et al. Improved structure of calcium isotopes
+     of state. Phys. Rev. Lett. 119, 122502 (2017).                     from ab initio calculations. Phys. Rev. C 111, 034311
+[55] Yang, J. & Piekarewicz, J. Difference in proton radii of           (2025). 2411.16014.
+     mirror nuclei as a possible surrogate for the neutron skin.   [74] Workman, R. L. et al. Review of Particle Physics. Progr.
+     Phys. Rev. C 97, 014314 (2018).                                    Theoret. Exp. Phys. 2022, 083C01 (2022).
+[56] Novario, S. J., Lonardoni, D., Gandolfi, S. & Hagen, G.       [75] Miyagi, T., Stroberg, S. R., Navrátil, P., Hebeler, K. &
+     Trends of neutron skins and radii of mirror nuclei from            Holt, J. D. Converged ab initio calculations of heavy
+     first principles. Phys. Rev. Lett. 130, 032501 (2023).             nuclei. Phys. Rev. C 105, 014302 (2022).
+[57] Bendali, N., Duong, H. T., Juncar, P., Saint Jalm, J. M.      [76] Simonis, J., Stroberg, S. R., Hebeler, K., Holt, J. D.
+     & Vialle, J. L. Na+ -Na charge exchange processes studied          & Schwenk, A. Saturation with chiral interactions and
+     by collinear laser spectroscopy. J. Phys. B:At., Mol. Opt.         consequences for finite nuclei. Phys. Rev. C 96, 014303
+     Phys. 19, 233 (1986).                                              (2017).
+[58] König, K., Minamisono, K., Lantis, J., Pineda, S. &           [77] Arthuis, P., Hebeler, K. & Schwenk, A. Neutron-rich
+     Powel, R. Beam energy determination via collinear laser            nuclei and neutron skins from chiral low-resolution inter-
+     spectroscopy. Phys. Rev. A 103, 032806 (2021).                     actions (2024). 2401.06675.
+                                                                                                                                  9
+
+[78] Jiang, W. G. et al. Accurate bulk properties of nuclei
+     from A = 2 to ∞ from potentials with ∆ isobars. Phys.
+     Rev. C 102, 054301 (2020).
+[79] Tews, I., Davoudi, Z., Ekström, A., Holt, J. D. & Lynn,
+     J. E. New ideas in constraining nuclear forces. J. Phys.
+     G 47, 103001 (2020).
+[80] Cook, P., Jammooa, D., Hjorth-Jensen, M., Lee, D. D.
+     et al. Parametric matrix models. Nat. Commun. 16, 5929
+     (2025).
+[81] Belley, A., Munoz, J. M. & Garcia Ruiz, R. F. Global
+     framework for emulation of nuclear calculations. Phys.
+     Rev. Lett. 136, 082501 (2026).
+[82] Zhao, J. W. et al. Charge radii of 11−16 C, 13−17 N            FIG. 4. Laser system. A continuous wave (CW) Tita-
+     and 15−18 O determined from their charge-changing cross-       nium:Sapphire (Ti:Sa) laser system (Matisse), pumped by a
+     sections and the mirror-difference charge radii. Phys. Lett.   CW frequency-doubled neodymium-doped yttrium orthovana-
+     B 858, 139082 (2024).                                          date (Nd:YVO4 ) laser (Millennia) was used to seed an injection-
+[83] Yu, Y. et al. Nuclear structure of dripline nuclei             seeded Ti:Sa cavity pumped at 10 kHz, producing high-energy
+     elucidated through precision mass measurements of              laser pulses locked to the Matisse frequency. Single-pass BBO
+     23
+        Si, 26 P, 27,28 S, and 31 Ar. Phys. Rev. Lett. 133,         doubling and BiBO tripling yielded ∼ 265 nm light for reso-
+     222501 (2024). URL https://link.aps.org/doi/10.                nant excitation, while a frequency-doubled 100 Hz neodymium-
+     1103/PhysRevLett.133.222501.                                   doped yttrium aluminium garnet (Nd:YAG) laser (Merion)
+                                                                    supplied the ionization pulse.
+
+                        METHODS
+                                                                    excited states, A3P and A5S , respectively, the transition
+                                                                    from a ground total angular momentum F = I + J to
+                        Laser system
+                                                                    excited F ′ = I + J ′ occurs at a frequency given by:
+
+   A schematic diagram of the laser systems and the                         νF F ′ = ν0 +
+                                                                                            1
+                                                                                              (A5S KF ′ IJ ′ − A3P KF IJ ) ,    (2)
+scheme employed during the experiment are shown in                                          2
+Fig. 4. A continuous-wave (CW) frequency-doubled
+                                                                    where KF IJ ≡ F (F + 1) − I(I + 1) − J(J + 1). The line-
+neodymium-doped yttrium orthovanadate laser (Spec-
+                                                                    shapes of these individual resonances are determined by
+tra Physics Millennia) pumped a CW single-mode ring
+                                                                    a combination of natural linewidth, Doppler broadening,
+Titanium:Sapphire (Ti:Sa) laser (Spectra Physics Ma-
+                                                                    and beam energy jitter, and are well described by a Voigt
+tisse TS), which was used to seed and frequency-lock an
+                                                                    profile:
+injection-seeded Ti:Sa cavity. The injection-seeded Ti:Sa
+was pumped by a 10 kHz frequency-doubled neodymium-
+                                                                                      Z ∞
+                                                                                                   Γ        1                 2  2
+
+doped yttrium aluminium garnet laser (Photonics TU-H).              L(δF,F ; γ, σ) =
+                                                                            ′
+                                                                                                 2 + Γ2 )
+                                                                                                          √     e−(δF,F ′ −x) /2σ dx,
+                                                                                        −∞  π(x             2πσ
+This configuration produces high-energy Ti:Sa pulses with                                                                         (3)
+frequencies set by the Matisse output. The pulses are               where Γ and σ represent the broadening terms of
+frequency doubled and tripled in single-pass BBO and                Lorentzian and Gaussian nature, respectively, and δF,F ′ ≡
+BiBO crystals to generate ∼ 265 nm light for resonant               ν −νF F ′ is the detuning from resonance. For each of these
+excitation of the 3s2 3p 2 P1/2 → 3s2 5s 2 S1/2 transition.         primary peaks, there also exist corresponding satellite
+The fundamental frequencies of both Ti:Sa lasers were               peaks (sp) due to energy-exchange processes in the CEC
+monitored by a wavemeter (High Finesse WSU-30). A                   during neutralization [27, 57]. The character of the satel-
+frequency-doubled 100 Hz Nd:YAG laser (Quantel Merion               lite peak is mainly determined by the ion bunch beam
+MW 7-100) provides the selective ionization pulses.                 energy, the species of alkali used for neutralization, and
+                                                                    the electronic energy structure of the beam element [33].
+                                                                    These satellite peaks were accommodated by introducing
+           Measured spectra and data analysis                       additional peaks to the model, scaled and shifted by free
+                                                                    parameters psp , δsp , respectively.
+   Fig. 5 shows the measured hyperfine spectra for                     Summing the contributions from all primary and satel-
+27,25−22
+        Al on the 3s2 3p 2 P1/2 → 3s2 5s 2 S1/2 transition.         lite peaks, as well as a linear background term, the total
+The extracted centroids were then used to determine the             spectrum for a single nuclear species, is given by
+isotope shifts relative to 27Al, as shown in the lower panel.                                                                   
+                                                                                       X                     L(δF F ′ ; γ, σ)
+                                                                    S(ν) = b + kν +         hF F ′ ×                                ,
+  For the 3s2 3p 2 P1/2 → 3s2 5s 2 S1/2 transition in alu-                             FF′
+                                                                                                      +psp L(δF F ′ − δsp ; γ, σ)
+minium, there is a characteristic spectrum of 4 primary                                                                           (4)
+peaks, due to the hyperfine interaction. For a transition           where hF F ′ is the overall amplitude for the hyperfine tran-
+centroid ν0 , and hyperfine constants for the ground and            sition from F to F ′ . This amounts to 13 free parameters:
+                                                                                                                                                 10
+
+                                           Frequency - 027 (MHz)                        The production yields and measurement times for the
+                           -1000    -500           0       500       1000
+        2000                                                                 27Al    aluminium isotopes studied in this work are summarized
+                                                                                     in Table II. The beam intensities were determined using
+        1000                                                                         a Si surface-barrier detector located before the BECOLA
+                                                                                     RFQCB. The ions were stopped in an aluminium foil
+                                                                             25Al    placed in front of the detector, and the emitted β parti-
+                                                                                     cles were detected, corresponding to a solid-angle coverage
+                      10                                                             of approximately 30%. For A = 24, both the ground and
+                                                                                     isomeric states were populated. In the absence of inde-
+
+
+
+
+Count rate (ions/s)
+                       0                                                             pendent yield information, equal production of the two
+                                                                              24Al   states was assumed. Throughout the experiment, 27Al
+                      10                                                    24mAl
+                                                                                     hyperfine spectra were collected as reference spectra for a
+                       5                                                             beam energy calibration. Fig. 6 shows the measurement
+                       0                                                             times and beam-energy deviations extracted from the
+                       3                                                     23Al    reference-isotope measurements, as well as the measure-
+                       2                                                             ment intervals for all short-lived isotopes. Using a linear
+                       1                                                             fit of the calibration data in Fig. 6 and the timestamps of
+                                                                                     the individual voltage steps across each spectrum, a cor-
+                                                                             22Al    rection was applied to the beam energies for all short-lived
+                0.2                                                                  isotopes. Further details on this beam energy correction
+                                                                                     procedure can be found in [20, 58].
+                0.0
+                      27                                                             TABLE II. Isotope masses, production yields, and mea-
+A                     25                                                             surement times. The rates of Al isotopes were measured
+                      23                                                             using a Si surface barrier detector located right before the
+                               -4              0                 4              8    injection into the BECOLA RFQ cooler/buncher. The beams
+                                            IsotopeShift (MHz)                       were stopped in an aluminium foil placed in front of the de-
+                                                                                     tector, and the emitted β decays were detected, covering a
+                                                                                     solid angle of approximately 30%. Values with an asterisk
+     FIG. 5.          Measured hyperfine structure spectra.
+                                                                                     indicate beams which had magnesium contamination. The
+     Top: Spectra of the 3s2 3p 2 P1/2 → 3s2 5s 2 S1/2 transition
+                                                                                     quoted rates are estimates of the amount of aluminium; see
+     in 27,25,24,23,22Al. For each spectrum, the structure is split into             Ref. [28] for details. The mass values of 22Al and 23−27Al were
+     4 primary peaks due to the hyperfine interaction between the                    taken from Ref. [17] and [59], respectively. The mass for 24mAl
+     nuclear spin and the total electronic angular momentum. For                     was obtained using the 425.8(1) keV excitation energy of the
+     each of these primary peaks, there is a corresponding satellite                 isomeric state [60]. For A = 24, the total measured yield was
+     peak due to energy transfer in the charge-exchange process                      28 000 cps between both the ground and isomeric states.
+     [33], which appears at higher energy for the present case of
+                                                                                           A Mass (u)            Yield (pps) Meas. time (h)
+     anticollinear laser and Al-beam propagation. The spectrum
+     for 24Al also contains an isomeric state produced during the                          25 24.99042831(7)           36000               3.3
+     fragmentation process. Bottom: Isotope shift values and un-                           24 23.99994760(24)          28000               9.9
+     certainties for each isotope, obtained by extracting centroids                        23 23.0072444(4)           19199*              10.6
+     from each of the above spectra and subtracting the centroid                           22 22.01942311(30)          1102*              19.7
+     for 27Al. For 24Al, the spectrum was Doppler shifted using the
+     ground and isomer masses to extract the respective centroids.                     By fitting the energy-corrected spectra for each isotope,
+                                                                                     the isotope shifts were derived from the best-fit estimates
+                                                                                     on the centroids as δν A,27 = ν0A − ν027 . These shifts are
+                                                                                     given in Table I.
+     2 for the linear background (b and k), 4 for the peak
+     heights (hF F ′ ), 2 for the Voigt lineshape (γ and σ), 2 for
+     describing the satellite peaks (p, νsp ), and 3 to describe the                                 1.   Systematic uncertainties
+     resonant frequencies (ν0 , A3P , and A5S ). Since the same
+     electronic transition was measured for each isotope, the                          The dominant sources of systematic uncertainty are
+                                      (A)       (A)   (A)
+     ratio of hyperfine constants, αA ≡ A3P /A5S , should be                         enumerated below:
+     the same for every isotope, up to the level of a differential                     a. Wavemeter uncertainty Unlike the case of the ab-
+     hyperfine anomaly. This ratio was measured for 27Al, and                        solute centroid discussed in [20], most of the WSU-30
+     then used to constrain the fits for the rare isotope spectra.                   wavemeter uncertainty cancels out for isotope shift mea-
+     For the case of 24Al, 6 additional parameters were needed                       surements, since most of this systematic uncertainty is
+     to capture the spectrum, corresponding to the isomer                            found to be highly correlated, and reproducible over time
+     peak heights, one hyperfine constant, and the isomer’s                          [61]. The uncertainty that does not cancel for difference
+     centroid.                                                                       measurements is due to the local error structure across
+                                                                                                                              11
+
+         6.7                                                      isotopes considered.
+                   25Al        23Al        24Al        22Al
+                                                                     c. Beam-energy correction By evaluating the energy
+         6.8                                                      calibration function uncertainty at the average scan time
+                                                                  for each isotope, a characteristic beam energy uncertainty
+         6.9                                                      is determined. This beam energy uncertainty ranges
+
+E (eV)
+                                                                  from 10-16 mV for the rare isotope scans, translating to
+         7.0                                                      0.3-0.48 MHz uncertainty in the rare isotope centroids.
+                                                                  A 3.6 mV uncertainty in the anti/colinear analysis for
+         7.1                                                      27
+                                                                    Al [20] also contributes a 0.1 MHz uncertainty on the
+                                                                  reference centroid.
+         7.2                                                         d. A-ratio uncertainty The measured ratio between
+                                                                  the ground and excited state hyperfine structure constants
+         7.3                                                                                             A27
+               0          20          40          60      80      for 27Al was measured to be αA   27
+                                                                                                      ≡ A3P27 = 3.684(2), and
+                                 Time (hours)                                                              5S
+                                                                  was used to constrain the fits for the unstable isotopes.
+                                                                  To account for the uncertainty in αA , centroids were
+FIG. 6.     Beam-energy calibration. The black points             also extracted from fits sampling 1σ around the best
+show the measured beam energy deviations over time, with          value. The resulting centroid shifts were found to be
+associated error bars, calculated from centroid measurements      below 0.06 MHz for all isotopes. We note that we similarly
+on 27Al spectra taken regularly throughout the experiment.        checked the dependence of the isotope and isomer shifts
+The dashed line indicates a linear best fit for the beam energy   on a possible HFS anomaly, assuming an anomaly as large
+correction vs time, which was applied to the unstable isotope     as 1%. Even in this extreme case, the change of the isomer
+data. The colored bands display the measurement intervals         shift was only about half of its statistical uncertainty and
+for each unstable isotope.                                        the effect was smaller in all other reported shifts.
+
+
+the free spectral range of the wavemeter’s highest reso-            Nuclear Lattice Effective Field Theory (NLEFT)
+lution interferometer (3 MHz), and temporal drift not
+compensated for by autocalibration (0.05 MHz). Since                 Our ab initio lattice simulations were performed using
+the centroid for 27Al was determined from anticollinear           a high-fidelity chiral N3 LO wavefunction matching Hamil-
+and collinear spectroscopy measurements at two distinct           tonian [40]. We employed a lattice spacing of a = 1.32
+frequency setpoints, the non-canceling uncertainty con-           fm and a box size of L3 = 103 . All lattice results were
+tribution for this isotope is 2.1 MHz, coming from un-            obtained after Euclidean-time extrapolation, ensuring con-
+                                           √
+certainty propagation of the formula ν0 = νa νc , where           vergence to the true ground state. Following the strategy
+νa/c represent the centroids measured with anti/collinear         of our previous work [44], we fit the three-nucleon coef-
+spectroscopy, respectively. All other isotopes were only                    (l)      (t)
+                                                                  ficients cE and cE to ensure good agreement with the
+measured at a single frequency setpoint, and thus con-            binding energies of the aluminium isotopic chain. Proton
+tribute 3 MHz each. The total wavemeter uncertainty               and neutron radii were computed on the lattice using the
+                                                 (wm)
+for each isotope shift measurement is therefore σδν A,27 =        pinhole method [45, 62, 63]. Higher-order corrections from
+                                                                  chiral interactions were included perturbatively. Charge
+q
+   σν227 + σν2A = 3.7 MHz.
+                                                                  radii were obtained from point-proton radii rpp using the
+   b. Random variation It is possible for the recorded            standard formula: rch                                 3ℏ2
+                                                                                                              Z Rn + 4m2 c2 ,
+                                                                                                      + Rp2 + N
+                                                                                          2       2               2
+                                                                                              = rpp
+centroids to be affected by time-varying systematics. Ex-                   2
+                                                                                                                          p
+
+amples of such systematics include frequency drift of the         where 4m
+                                                                         3ℏ
+                                                                           2 c2 ≈ 0.033 fm , Rn = −0.105−0.006 fm [64] and
+                                                                                          2   2         +0.005   2
+                                                                           p
+helium-neon laser used for calibrating the wavemeter,
+                                                                            −0.002−0.002 fm [65].
+                                                                  Rp = 0.840+0.003+0.002
+ambient fluctuations of the voltage divider, and imper-
+fect realignment of the resonant excitation laser with the
+path of the aluminium atom bunches. Since the refer-              TABLE III. NLEFT calculation for charge, proton, and neu-
+ence isotope was measured throughout the experiment,              tron radii, units in fm.
+the centroid scatter from the energy corrected calibration                    Isotope ⟨rch ⟩ ⟨rpp ⟩   ⟨rnn ⟩
+measurements can be used to estimate the total uncer-                           22
+                                                                                  Al   3.081(10) 2.971(10) 2.730(11)
+tainty from all time-varying sources. By grouping the                           23
+                                                                                  Al   3.100(12) 2.991(12) 2.810(11)
+calibration results from each realignment and compar-                           24
+                                                                                  Al   3.086(5) 2.979(5) 2.834(5)
+ing the observed variance of the calibration centroids                          25
+                                                                                  Al   3.078(15) 2.972(15) 2.901(10)
+(1.2 MHz2 ) with the expected variance from the centroids’
+statistical uncertainties (0.5 MHz2 ), a residual systematic        A notable feature of the aluminium charge radii is a
+drift of 0.85 MHz was deduced. For the isotope shifts, this       pronounced kink between 22−24Al. In general, charge radii
+uncertainty
+√             should be added in quadrature, contributing         are expected to increase toward the proton drip line due to
+  2 ∗ 0.85 ≈ 1.25 MHz of systematic uncertainty for all           the reduced strength of attractive pn correlations. While
+                                                                                                                         12
+
+this overall trend is observed, 23Al stands out among          Hamiltonians with two- and three-nucleon interactions
+the monotonic behavior, exhibiting an enhanced charge          from chiral effective field theory to probe this uncertainty.
+radius, as also seen in Fig 8. A similar pattern was           They differ in their construction and how they are fit
+reproduced in our lattice calculations. Some relevant          to data. The 1.8/2.0 (EM) Hamiltonian [46] is opti-
+data are summarized in Tab III. A possible origin of the       mized to nucleon-nucleon scattering data and ground-
+23
+  Al charge radius kink is neutron pairing.                    state properties of nuclei with A ≤ 4. It accurately
+   As the mass number decreases from A = 25 to A = 22,         predicts ground-state energies and spectra across the nu-
+the neutron radius generally decreases; however, 23Al          clear chart but severely underpredicts charge radii [76].
+shows a distinctly larger value than average: rnn (A =         The 1.8/2.0 (EM7.5) and 1.8/2.0 (sim7.5) Hamiltoni-
+23) − [rnn (A = 22) + rnn (A = 24)]/2 = 0.028. This            ans [77] are constructed in a similar manner but addi-
+suggests that the two neutrons above the N = 8 closed          tionally the short-range low-energy constants of the three-
+shell form a neutron pair and can spatially move more          nucleon potential were optimized to the ground-state
+freely than the remaining nucleons. Thus, the resulting        energy and charge radius of 16 O. The NNLOsat Hamil-
+shift of the nuclear center of mass leads to an enhancement    tonian [47] is similarly optimized to the ground-state
+of both the proton and charge radii.                           energies and charge radii of 14 C and 16 O and additionally
+                                                               the ground-state energies of 22,24,25 O. The ∆NNLOGO
+                                                               Hamiltonian [78] is optimized to nuclear matter properties
+               VS-IMSRG and FRAME                              instead of medium-light nuclei. All of the Hamiltonians
+                                                               optimized to nuclei A > 4 or nuclear matter yield sig-
+                                                               nificantly more accurate predictions of charge radii of
+   The valence-space in-medium similarity renormalization      medium-mass nuclei [79].
+group [41, 42, 66–69] is an ab initio many-body method
+                                                                  We also employ a distribution of Hamiltonians at next-
+that solves the many-body Schrödinger equation for nu-
+                                                               to-next-to-leading order in chiral effective field theory
+clear Hamiltonians with two- and three-nucleon potentials
+                                                               with explicit ∆-isobar degrees of freedom [48]. This distri-
+from chiral effective field theory [38, 39]. From a Hartree-
+                                                               bution comprises over 8000 weighted samples with varying
+Fock state, it computes a unitary transformation that
+                                                               low-energy constants. The allowed combinations of low-
+decouples a core and valence space from the remaining
+                                                               energy constants are determined through an iterative
+Hilbert space. This transformation is truncated at the
+                                                               history matching procedure with based nucleon-nucleon
+normal-ordered two-body level, the VS-IMSRG(2) approx-
+                                                               scattering data and the properties of A = 2, 3, and 4 nu-
+imation. The resulting effective valence-space Hamilto-
+                                                               clei. The relative weight of each interaction is determined
+nian is diagonalized using kshell [70], giving the ground-
+                                                               from a likelihood based on the reproduction of few-body
+state energy. Other ground-state observables are evalu-
+                                                               observables as well as the ground-state energy and charge
+ated by consistently transforming the associated operator
+                                                               radius of 16 O.
+and evaluating its expectation value in the decoupled
+valence space.                                                    Directly solving the VS-IMSRG for this distribution of
+   We compute charge radii starting from the point-            Hamiltonians for all aluminium isotopes of interest would
+proton radius operator, including finite-nucleon-size, spin-   be a computationally intractable task. Instead we train
+orbit, and Darwin-Foldy corrections [71–73]: rch     2
+                                                          =    and employ the newly developed FRAME emulator [49],
+                                  2                            which allows us to accurately sample nuclear charge radii
+ rpp + rso + Rp + Z Rn + 4m2 c2 with Rn = −0.116 fm2
+   2       2       2   N 2      3ℏ           2
+                                                               predictions for thousands of values of the LECs at a frac-
+                                p
+
+and Rp2 = 0.707 fm2 [74]. The value used for Rn2 differs       tion of the time and cost of a full many-body calculation.
+from that used in NLEFT calculations, but this differ-         FRAME combines parametric matrix models [80] with
+ence is negligible for this study. Spin-orbit corrections,     the multi-fidelity architecture and multi-isotope encoder
+which are not included in NLEFT calculations, range from       of the BANNANE emulator [81]. As such, it preserves the
+≈ 0.00fm2 in 27Al to ≈ 0.05fm2 in 22Al. These corrections      Hamiltonian structure, enabling accurate predictions even
+are small compared to the Monte Carlo sampling uncer-          when extrapolating to unseen parameters, emulates over
+tainty in our NLEFT calculations and compared to the           different nuclei simultaneously, and can be trained using
+Hamiltonian uncertainty quantified using the FRAME             mostly inexpensive calculations in small model spaces
+emulator.                                                      (with emax significantly smaller than 12).
+   Our calculations are expanded in a spherical harmonic          The FRAME emulator is trained using the set of 8188
+oscillator basis with oscillator frequency ℏω = 16 MeV,        nuclear Hamiltonians discussed above. More than 25000
+truncated to include states with 2n + l ≤ emax = 12 (with      training samples were generated along the oxygen, alu-
+the principal quantum number n and the orbital angular         minium, and silicon isotopic chains using VS-IMSRG
+momentum l). Three-body potential matrix elements are          calculations at different model-space truncations emax
+truncated at E3max = 24 [75], sufficient for convergence       (which serve as different fidelities in the model). Table IV
+up to tin isotopes. For our calculations of aluminium          shows the number of data points used for each isotope and
+isotopes, we employ an 16 O core and an sd-shell valence       fidelity. Most notably, the vast majority of the training
+space.                                                         data is taken at low fidelity, meaning that inexpensive
+   Nuclear Hamiltonians are uncertain. We use several          calculations are sufficient to train the model.
+                                                                                                                                                                   13
+
+                                                                                        25
+TABLE IV. Number of training samples per isotopes                                                     22 Al          25 Al
+and fidelity for the FRAME emulator. The number of                                                    23 Al          26 Al
+                                                                                        50            24 Al          27 Al
+samples used to train the FRAME emulator for each isotope
+                                                                                                      24m Al
+and each fidelity level (given by the model-space truncation
+emax ). The samples are taken randomly from the set of ∼8000                            75
+Hamiltonians from Ref. [48]. We see that only few samples of
+
+
+
+
+                                                               FRAME: Egs (MeV)
+the most expensive calculations (i.e., emax = 10) are needed                        100
+to obtain reliable prediction with the emulator.
+              Isotope              emax                                             125
+                          4      6      8    10
+              12
+                 O     293    306    302    85                                      150
+              13
+                 O     294    297    303    30
+              14
+                 O     863    375    295    70                                      175
+              15
+                 O     285    306    300    78
+              16
+                 O     292    297    201    43                                      200
+              17
+                 O     301    289    279    50
+              18
+                 O     291    302    296    50                                      225
+              19
+                 O     287    279    249    60
+              20
+                 O     305    292    308    68                                                  225      200   175    150    125     100     75         50         25
+              21
+              22
+                 O     266    294    297    65                                                                 VS-IMSRG: Egs (MeV)
+                 O     280    312    300    74
+              23
+                 O     304    300    312    69                                          3.6
+              24
+                 O     302    305    280    72
+              22
+                 Al    141     58    254   147
+              23                                                                        3.5
+                Al     228    263    285   67
+              24
+                Al     545    541    285   79
+              25
+                Al     283    268    285   73                                           3.4
+              26
+
+
+
+
+                                                                      FRAME: Rch (fm)
+                Al     299    288    298   71
+              27
+                Al     298    282    297   61                                           3.3
+              28
+                 Si    369    130    64     38
+              29
+                 Si    358    134    58     37
+              30                                                                        3.2
+                 Si    344    141    46     38
+              31
+                 Si    362    139    70     44
+              32
+                 Si    365    139    36     36                                          3.1
+              33
+                 Si    357    134    70     38
+              34
+                 Si    369    151    66     42
+              35                                                                        3.0
+                 Si    350    150    78     28
+              36
+                 Si    355    153    75     34
+              37
+                 Si    387    150    77     33                                          2.9
+              38
+                 Si    377    158    71     34
+                                                                                              2.9       3.0    3.1     3.2     3.3     3.4        3.5        3.6
+                                                                                                               VS-IMSRG: Rch (fm)
+
+   Figure 7 shows the comparison between VS-IMSRG              FIG. 7. Test of emulator. Calculations of the ground-state
+predictions and emulated predictions using FRAME for           energies and charge radii of 22Al–27Al using the VS-IMSRG
+the test dataset for ground-state energies and charge radii.   compared to emulated results using the FRAME emulator.
+We see that in both cases, the emulator reproduces the         For both observables, the emulator reproduces the VS-IMSRG
+exact calculations very well. In particular, we find a root    calculations very well, following the line y = x very closely.
+mean-squared error (RMSE) of 0.3 MeV for ground-state
+energies and 0.003 fm for charge radii. In both cases, the
+uncertainty of the emulator is negligible compared to the
+other sources of uncertainties (Hamiltonian uncertainty,
+many-body method, etc.). We find that including the
+data from other isotopic chains significantly improves the
+performance of the emulator, reducing the RMSE from            samples computed using the FRAME emulator quanti-
+0.008 fm from the emulator trained only on aluminium           fies the emulator and LEC uncertainties. Our error bars
+data to 0.003 fm with the emulator trained on all data.        indicate the 68% credible intervals for the computed distri-
+This highlights the capability of the emulator to learn        butions. These uncertainties are compared to the NLEFT
+information across different isotopic chains.                  results and VS-IMSRG results using the 5 interactions
+   The posterior predictive distribution from the over 8000    described above in Fig. 8.
+                                                                                                                                               14
+
+
+TABLE V. All theoretical values computed for this work. Uncertainties for NLEFT results represent statistical uncertainties from
+the Monte Carlo, FRAME uncertainties represents total Bayesian evaluation of the Hamiltonian uncertainties and uncertainties
+from other VS-IMSRG calculations represent model space truncation uncertainties.
+                                     22          23          24            24m         25            26            27
+         Interaction                   Al          Al          Al             Al         Al            Al            Al
+                         ⟨rch ⟩   3.081(10)   3.100(12)    3.086(5)      3.101(15)  3.078(15)      3.051(8)     3.064 (6)
+           NLEFT         ⟨rpp ⟩   2.971(10)   2.991(12)    2.979(5)      2.994(15)  2.972(15)      2.946(8)     2.960(6)
+                         ⟨rnn ⟩   2.730(11)   2.810(11)    2.834(5)                 2.901(10)     2.924(12)     2.929(12)
+                         ⟨rch ⟩   3.085(36)   3.065(35)   3.066(39)      3.112(39)  3.056(35)     3.045(33)     3.042(32)
+          FRAME          ⟨rpp ⟩   2.978(38)   2.961(36)   2.966(40)      2.996(41)  2.957(36)     2.950(34)     2.949(33)
+                         ⟨rch ⟩   3.014(7)     3.003(4)    2.992(2)                  2.986(3)      2.984(3)     2.970(3)
+        ∆NNLOGO          ⟨rpp ⟩   2.894(8)     2.887(4)    2.878(2)                  2.875(3)      2.877(3)     2.864(3)
+                         ⟨rnn ⟩   2.639(1)     2.707(1)    2.758(1)                  2.811(1)      2.850(1)     2.880(1)
+                         ⟨rch ⟩   3.031(1)     3.028(4)    3.020(7)                  3.022(8)      3.011(9)     3.011(9)
+          NNLOsat        ⟨rpp ⟩   2.912(1)     2.913(4)    2.908(7)                  2.912(9)     2.904(10)     2.907(10)
+                         ⟨rnn ⟩   2.668(7)     2.742(9)    2.791(9)                  2.850(9)      2.876(8)     2.921(9)
+                         ⟨rch ⟩   2.962(6)     2.948(2)    2.937(1)                  2.936(1)      2.937(1)     2.920(1)
+       1.8/2.0 (EM)      ⟨rpp ⟩   2.841(7)     2.830(2)    2.821(1)                  2.823(1)      2.828(2)     2.812(1)
+                         ⟨rnn ⟩   2.574(1)     2.643(1)    2.670(1)                  2.755(1)      2.799(1)     2.833(2)
+                         ⟨rch ⟩   3.121(9)     3.113(5)    3.145(7)                  3.111(3)      3.125(3)     3.090(1)
+      1.8/2.0 (EM7.5)    ⟨rpp ⟩   3.006(9)     3.001(5)    3.040(8)                  3.005(3)      3.023(3)     2.989(2)
+                         ⟨rnn ⟩   2.737(1)     2.819(1)    2.886(1)                  2.939(2)      2.994(3)     3.005(3)
+                         ⟨rch ⟩   3.121(10)    3.112(6)   3.142(20)                 3.114(3)       3.121(3)      3.096(3)
+      1.8/2.0 (sim7.5)   ⟨rpp ⟩   3.007(11)    3.000(6)   3.038(22)                 3.009(4)       3.012(3)      2.995(2)
+                         ⟨rnn ⟩   2.732(1)     2.820(1)    2.886(1)                  2.941(2)      2.991(3)     3.011(3)
+
+
+
+                                                                 RISE (Exp.)                     Mirror nuclei and proton skin
+                       0.3 (a)                                   FRAME
+                                                                 NLEFT
+
+
+
+
+δ r 2 27, A (fm 2 )
+                                                                 ∆NNLO GO              Under approximate charge symmetry, the difference
+                       0.2                                       NNLO sat           in charge radii between mirror nuclei is a direct proxy
+                                                                 1.8/2.0 (EM)
+                                                                                    for the proton skin (see Fig. 3). If a proton halo were
+                       0.1                                       1.8/2.0 (EM7.5)
+                                                                                    present, the valence proton would extend well beyond the
+®                                                                1.8/2.0 (sim7.5)
+                                                                                    neutron core, producing a ∆Rch    mirror
+                                                                                                                             significantly larger
+                       0.0
+­
+                                                                                    than the systematic trend established for pairs of well-
+                                                                                    bound mirror nuclei [35, 56]. Fig. 9 tests this expectation
+                       0.1                                                          by plotting the mirror charge radii difference ∆Rch     mirror
+
+                                                                                    as a function of the isospin asymmetry I = |N − Z|/A
+                      3.20                                                          for all mirror pairs with experimentally known charge
+                             (b)                                                    radii [35] (grey squares), together with our new measure-
+                      3.15                                                          ments for 25Al–25 Mg, 24Al–24 Na, and 23Al–23 Ne (black
+                                                                                    squares). The green band shows the CC/AFDMC predic-
+                      3.10                                                          tion ∆r = 1.574 I ± 0.021 fm [56]. All three aluminium
+
+ Rch (fm)
+                                                                                    mirror shifts closely follow this band, indicating that the
+                      3.05                                                          observed increase in charge radii toward the proton drip
+                      3.00                                                          line follows the pattern of well-bound nuclei rather than
+                                                                                    reflecting the development of an anomalous proton exten-
+                      2.95                                                          sion. To test this hypothesis against a known proton-halo
+                                                                                    system, we also show the mirror charge-radius difference
+                      2.90                                                          for 17 Ne–17 N (red star), using the experimentally mea-
+                               22 Al   23 Al   24 Al   25 Al   26 Al    27 Al       sured charge radii Rch (17 Ne) = 3.042(21) fm [8] and
+                                                                                    Rch (17 N) = 2.47(9) fm [82]. The resulting mirror shift of
+                                                                                    0.572(92) fm is a clear outlier on the mirror trend shown
+FIG. 8. Differential mean-squared and absolute nuclear                              in Fig. 9, consistent with the extended proton distribution
+charge radii. Same as Fig. 2 but including all interactions
+                                                                                    expected for the two-proton halo in 17 Ne. Recent preci-
+considered in this work. See text for more details.
+                                                                                    sion mass measurements of sd-shell dripline nuclei have
+                                                                                    suggested that mirror energy differences can serve as an
+                                                                                    indicator of proton-halo formation, suggesting the absence
+                                                                                    of a halo in the ground states of 22,23 Al but noting that
+                                                                                  15
+
+                    This work ( Rchmirror)
+             0.6    Literature                           17Ne 17N
+                    CC/AFDMC
+                    Predicted 22F
+             0.5    17Ne (two-proton halo)
+
+
+
+
+Rchmirror (fm)
+             0.4
+             0.3
+             0.2                                                    22Al 22F
+                                                                    (predicted)
+                                                    23Al 23Ne
+             0.1                        24Al 24Na
+
+                       25Al 25Mg
+             0.0   0.04            0.08       0.12        0.16         0.20
+                                 Isospin asymmetry I = |N Z|/A
+
+ FIG. 9. Mirror charge-radius differences vs. isospin
+ asymmetry. Black squares show the results from this work,
+ while grey squares are taken from the literature [35]. The
+ green band represents the CC/AFDMC prediction [56]. The
+ open square denotes the 22 Al–22 F mirror charge radii dif-
+ ference, using the present 22 Al result and a predicted 22 F
+ value, from IMSRG calculations, Rch =2.84 fm. The red star
+ indicates the charge radii difference between the measured
+ two-proton halo 17 Ne (Rch =3.042(21) fm) [8] and its mirror
+ 17
+    N (Rch =2.47(9) fm) [82].
+
+
+  charge radii measurements, reported in this work, were
+  needed to draw definitive conclusions [83].
+                                                                                                                          16
+                                                                          √
+        SUPPLEMENTARY INFORMATION                              where κ = 2µS/ℏ is the inverse decay length and Cl is
+                                                               the normalization constant. Near threshold, matching to
+         Nuclear charge radii near drip lines                  the interior wavefunction implies that the square of the
+                                                               ANC scales as Cl2 ∝ κ2l+1 (up to short-range corrections).
+   The purpose of this section is to provide context for the   This yields the standard halo threshold laws:
+qualitative charge-radius signature that may be expected
+from a halo configuration and to relate this discussion to         • s-wave (l = 0):
+the present measurements of 22,23 Al. In particular, 22 Al
+                                                                                                 1   1
+has a very small proton separation energy and has been                                 ⟨r2 ⟩ ∼      ∝ .                  (8)
+discussed as a possible proton-halo candidate. At the                                            κ2  S
+same time, the charge radii measured in this work do not
+show a pronounced enhancement of 22 Al relative to 23 Al,          • p-wave (l = 1):
+and the mirror charge-radius differences appear to follow
+the trend expected for well-bound nuclei. This motivates                                         1   1
+                                                                                    ⟨r2 ⟩ ∼        ∝√ .                  (9)
+a simple estimate of how a possible halo contribution to                                         κ    S
+the charge radius may depend not only on weak binding,
+but also on orbital angular momentum and the Coulomb               • d-wave (l = 2): There is no divergence in ⟨r2 ⟩
+interaction.                                                         from the tail contribution. ⟨r2 ⟩ approaches a finite
+   A halo configuration is generally associated with a               constant.
+valence-nucleon wave function that extends well beyond
+the nuclear core. Such an extension can be favored near
+threshold, but weak binding alone does not necessarily                      Case II: Charged particle (proton)
+imply a large contribution to the charge radius. The
+spatial extent of the valence particle also depends on
+the orbital angular momentum and, for protons, on the             For a proton, the exterior potential includes the repul-
+Coulomb barrier. The single-particle model discussed           sive Coulomb term VC (r) = Ze2 /r. The radial equation
+below is therefore not intended as a quantitative descrip-     for r > R is:
+tion of the many-body charge radius of 22 Al. Rather, it
+                                                                         d2 ul
+                                                                                                      
+                                                                                        2ηκ l(l + 1)
+provides a simple reference point for understanding how                        −  κ2
+                                                                                     +       +           ul = 0,      (10)
+a very weakly bound proton in a higher-ℓ configuration                    dr2            r       r2
+can be consistent with the absence of a clear proton-halo
+signature in the measured charge radii.                        where η = Ze2 µ/(ℏ2 κ) is the Sommerfeld parameter.
+   We assume a finite spherical well potential of depth V0       Using the WKB approximation in the barrier region,
+and radius R. The radial wavefunction ul (r) satisfies the                      rr                         
+Schrödinger equation:
+                                                                                  Z
+                                                                                             2ηκ l(l + 1) ′ 
+                                                                  ul (r) ∼ exp −      κ2 + ′ +           dr , (11)
+     ℏ2 d2 ul
+                 2
+                 ℏ l(l + 1)
+                                                                                             r     r′2
+   −          +             + V (r) ul (r) = −Sul (r), (5)                         R
+     2µ dr2         2µr2
+                                                               and for R ≪ r ≪ η/κ, the Coulomb term dominates,
+where S is the separation energy (S > 0 for bound states).
+                                                               giving
+The mean-square radius is given by:
+                         Z ∞                                                            h p     i
+                 ⟨r2 ⟩ =     r2 |ul (r)|2 dr.         (6)                   ul (r) ∼ exp −2 2ηκr .        (12)
+                         0
+
+Near the threshold (S → 0), the behavior of ⟨r2 ⟩ is gov-        This steep decay suppresses the asymptotic tail, and
+erned by the asymptotic tail of the wavefunction in the        the exterior contribution to the radius scales as Iext ∝ S 3 ,
+classically forbidden exterior region (r > R) and the be-      vanishing as S → 0.
+havior of the asymptotic normalization constant (ANC).
+                                                                   • For l ≥ 1: The normalization remains dominated
+                                                                     by the interior region, so ⟨r2 ⟩p remains finite as
+             Case I: Neutral particle (neutron)                      S → 0.
+
+   For a neutron, V (r) = 0 for r > R. The exterior                • For l = 0: Although there is no centrifugal barrier,
+wavefunction is determined by the centrifugal barrier and            the Coulomb barrier still suppresses the asymptotic
+is given by the modified spherical Bessel function of the            tail strongly enough that the exterior contribution
+second kind, kl (κr) [9]:                                            to the radius vanishes as S → 0. The mean-square
+                                                                     radius therefore also approaches a finite limit at
+                                                                     zero binding. However, this limiting threshold value
+                   r
+                     2κr
+       ul (r) = Cl       kl (κr) ∼ Cl e−κr (r → ∞), (7)              can be large.
+                      π
+                                                                                                                         17
+
+   For 22 Al, the valence proton is expected to predom-        interpretation that the observed radii are more naturally
+inantly occupy the 1d5/2 orbital (ℓ = 2) [17]. In the          connected to the gradual evolution of the proton distribu-
+simple single-particle picture discussed above, this im-       tion captured by the many-body calculations than to a
+plies that the mean-square radius does not acquire the         strongly developed halo tail.
+strong near-threshold enhancement associated with an
+s-wave halo, and that the spatial extent of the valence
+proton is limited by the combined effects of the centrifu-
+gal and Coulomb barriers, as summarized in Table VI.           TABLE VI. Scaling of ⟨r2 ⟩ with separation energy S as S → 0.
+This provides useful context for the results discussed in
+the main text: the measured charge radii of 22,23 Al are                 Orbital Neutron       Proton
+similar within uncertainties, and the mirror charge-radius               s-wave ∝ S −1 Finite but can be large
+differences follow the same systematics as the calculated                p-wave ∝ S −1/2       Finite
+proton skins. Thus, while the single-particle estimates                  d-wave Finite         Finite
+presented in this section are not intended as quantitative
+predictions for the charge radius of 22 Al, they support the
+

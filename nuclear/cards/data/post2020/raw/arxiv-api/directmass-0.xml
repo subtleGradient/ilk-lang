@@ -1,0 +1,744 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/YUNuE2rd3uzRXOAmOPrtaBNImP4</id>
+  <title>arXiv Query: search_query=abs:"direct mass" AND cat:nucl-ex AND submittedDate:"202101010000 TO 202612312359"&amp;id_list=&amp;start=0&amp;max_results=200</title>
+  <updated>2026-12-07T04:06:56Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=abs:%22direct+mass%22+AND+(cat:nucl-ex+AND+submittedDate:%22202101010000+TO+202612312359%22)&amp;start=0&amp;max_results=200&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>200</opensearch:itemsPerPage>
+  <opensearch:totalResults>6</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2209.13713v1</id>
+    <title>Studying Gamow-Teller transitions and the assignment of isomeric and ground states at $N=50$</title>
+    <updated>2022-09-27T21:53:11Z</updated>
+    <link href="https://arxiv.org/abs/2209.13713v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2209.13713v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Direct mass measurements of neutron-deficient nuclides around the $N=50$ shell closure below $^{100}$Sn were performed at the FRS Ion Catcher (FRS-IC) at GSI, Germany. The nuclei were produced by projectile fragmentation of $^{124}$Xe, separated in the fragment separator FRS and delivered to the FRS-IC. The masses of 14 ground states and two isomers were measured with relative mass uncertainties down to $1\times 10^{-7}$ using the multiple-reflection time-of-flight mass spectrometer of the FRS-IC, including the first direct mass measurements of $^{98}$Cd and $^{97}$Rh. A new $Q_\mathrm{EC} = 5437\pm67$ keV was obtained for $^{98}$Cd, resulting in a summed Gamow-Teller (GT) strength for the five observed transitions ($0^+\longrightarrow1^+$) as $B(\text{GT})=2.94^{+0.32}_{-0.28}$. Investigation of this result in state-of-the-art shell model approaches sheds light into a better understanding of the GT transitions in even-even isotones at $N=50$. The excitation energy of the long-lived isomeric state in $^{94}$Rh was determined for the first time to be $293\pm 21$ keV. This, together with the shell model calculations, allows the level ordering in $^{94}$Rh to be understood.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-09-27T21:53:11Z</published>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>Ali Mollaebrahimi</name>
+      <arxiv:affiliation>Nuclear Energy Group, ESRIG, University of Groningen, Groningen, The Netherlands</arxiv:affiliation>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität, Gießen, Germany</arxiv:affiliation>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Christine Hornung</name>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität, Gießen, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Timo Dickel</name>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität, Gießen, Germany</arxiv:affiliation>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Daler Amanbayev</name>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität, Gießen, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Gabriella Kripko-Koncz</name>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität, Gießen, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Wolfgang R. Plaß</name>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität, Gießen, Germany</arxiv:affiliation>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Samuel Ayet San Andrés</name>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität, Gießen, Germany</arxiv:affiliation>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Sönke Beck</name>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität, Gießen, Germany</arxiv:affiliation>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Andrey Blazhev</name>
+      <arxiv:affiliation>Institut für Kernphysik, Universität zu Köln, Köln, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Julian Bergmann</name>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität, Gießen, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Hans Geissel</name>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität, Gießen, Germany</arxiv:affiliation>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Magdalena Górska</name>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Hubert Grawe</name>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Florian Greiner</name>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität, Gießen, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Emma Haettner</name>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Nasser Kalantar-Nayestanaki</name>
+      <arxiv:affiliation>Nuclear Energy Group, ESRIG, University of Groningen, Groningen, The Netherlands</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Ivan Miskun</name>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität, Gießen, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Frédéric Nowacki</name>
+      <arxiv:affiliation>Université de Strasbourg, CNRS, Strasbourg, France</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Christoph Scheidenberger</name>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität, Gießen, Germany</arxiv:affiliation>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+      <arxiv:affiliation>Helmholtz Research Academy Hesse for FAIR</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Soumya Bagchi</name>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität, Gießen, Germany</arxiv:affiliation>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+      <arxiv:affiliation>Indian Institute of Technology</arxiv:affiliation>
+      <arxiv:affiliation>Saint Mary's University, Halifax, Canada</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Dimiter L. Balabanski</name>
+      <arxiv:affiliation>Extreme Light Infrastructure-Nuclear Physics</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Ziga Brencic</name>
+      <arxiv:affiliation>Jozef Stefan Institute, Ljubljana, Slovenia</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Olga Charviakova</name>
+      <arxiv:affiliation>National Centre for Nuclear Research, Warszawa, Poland</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Paul Constantin</name>
+      <arxiv:affiliation>Extreme Light Infrastructure-Nuclear Physics</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Masoumeh Dehghan</name>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Jens Ebert</name>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität, Gießen, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Lizzy Gröf</name>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität, Gießen, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Oscar Hall</name>
+      <arxiv:affiliation>University of Edinburgh, Edinburgh, United Kingdom</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Muhsin N. Harakeh</name>
+      <arxiv:affiliation>Nuclear Energy Group, ESRIG, University of Groningen, Groningen, The Netherlands</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Satbir Kaur</name>
+      <arxiv:affiliation>Saint Mary's University, Halifax, Canada</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Anu Kankainen</name>
+      <arxiv:affiliation>University of Jyväskylä, Jyväskylä, Finland</arxiv:affiliation>
+      <arxiv:affiliation>Helsinki Institute of Physics, Helsinki, Finland</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Ronja Knöbel</name>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Daria A. Kostyleva</name>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität, Gießen, Germany</arxiv:affiliation>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Natalia Kurkova</name>
+      <arxiv:affiliation>Flerov Laboratory of Nuclear Reactions, Dubna, Russia</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Natalia Kuzminchuk</name>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Israel Mardor</name>
+      <arxiv:affiliation>Tel Aviv University, Tel Aviv, Israel</arxiv:affiliation>
+      <arxiv:affiliation>Soreq Nuclear Research Center, Yavne, Israel</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Dragos Nichita</name>
+      <arxiv:affiliation>Extreme Light Infrastructure-Nuclear Physics</arxiv:affiliation>
+      <arxiv:affiliation>Doctoral School in Engineering and Applications of Lasers and Accelerators, University Polytechnica of Bucharest, Bucharest, Romania</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Jan-Hendrik Otto</name>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität, Gießen, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Zygmunt Patyk</name>
+      <arxiv:affiliation>National Centre for Nuclear Research, Warszawa, Poland</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Stephane Pietri</name>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Sivaji Purushothaman</name>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Moritz Pascal Reiter</name>
+      <arxiv:affiliation>University of Edinburgh, Edinburgh, United Kingdom</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Ann-Kathrin Rink</name>
+      <arxiv:affiliation>II. Physikalisches Institut, Justus-Liebig-Universität, Gießen, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Heidi Roesch</name>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+      <arxiv:affiliation>Technische Universität Darmstadt, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Anamaria Spătaru</name>
+      <arxiv:affiliation>Extreme Light Infrastructure-Nuclear Physics</arxiv:affiliation>
+      <arxiv:affiliation>Doctoral School in Engineering and Applications of Lasers and Accelerators, University Polytechnica of Bucharest, Bucharest, Romania</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Goran Stanic</name>
+      <arxiv:affiliation>Johannes Gutenberg-Universität Mainz, Mainz, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Alexandru State</name>
+      <arxiv:affiliation>Extreme Light Infrastructure-Nuclear Physics</arxiv:affiliation>
+      <arxiv:affiliation>Doctoral School in Engineering and Applications of Lasers and Accelerators, University Polytechnica of Bucharest, Bucharest, Romania</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Yoshiki K. Tanaka</name>
+      <arxiv:affiliation>High Energy Nuclear Physics Laboratory, RIKEN, Saitama, Japan</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Matjaz Vencelj</name>
+      <arxiv:affiliation>Jozef Stefan Institute, Ljubljana, Slovenia</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Helmut Weick</name>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>John S. Winfield</name>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Michael I. Yavor</name>
+      <arxiv:affiliation>Institute for Analytical Instrumentation, RAS, Petersburg, Russia</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Jianwei Zhao</name>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <arxiv:doi>10.1016/j.physletb.2023.137833</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1016/j.physletb.2023.137833" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2511.19673v4</id>
+    <title>Exploration for Astromers near $^{132}$Sn with the Canadian Penning Trap</title>
+    <updated>2026-04-14T21:14:23Z</updated>
+    <link href="https://arxiv.org/abs/2511.19673v4" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2511.19673v4" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Nuclear isomers can have significant impacts on astrophysical nucleosynthesis processes, with recent efforts demonstrating that the population of isomeric states with different half-lives may require separate treatment in reaction networks to accurately capture the differences in heating or in identifiable electromagnetic signals. Several potential so-called ``astromers'' in tin and antimony isotopes near doubly-magic $^{132}$Sn were identified and direct mass measurements of their ground and isomeric states were performed with the Canadian Penning Trap at Argonne National Laboratory's CARIBU facility, and their impact on astrophysical reaction rates and in reaction networks calculated. It was found that $^{129g,m}$Sn, with measured mass excesses of $-80 593.2(25)$ keV and $-80 557.4(25)$ keV, respectively, and an excitation energy of $35.8(35)$ keV, behaves as an astromer during neutron capture in the $i$-process and in the $r$-process.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-11-24T20:15:26Z</published>
+    <arxiv:comment>7 pages, 8 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Phys. Rev. C 113, 065803 (2026)</arxiv:journal_ref>
+    <author>
+      <name>A. A. Valverde</name>
+    </author>
+    <author>
+      <name>S. Cupp</name>
+    </author>
+    <author>
+      <name>A. Gross</name>
+    </author>
+    <author>
+      <name>B. Liu</name>
+    </author>
+    <author>
+      <name>M. R. Mumpower</name>
+    </author>
+    <author>
+      <name>G. W. Misch</name>
+    </author>
+    <author>
+      <name>W. S. Porter</name>
+    </author>
+    <author>
+      <name>D. Ray</name>
+    </author>
+    <author>
+      <name>M. Brodeur</name>
+    </author>
+    <author>
+      <name>D. P. Burdette</name>
+    </author>
+    <author>
+      <name>N. Callahan</name>
+    </author>
+    <author>
+      <name>A. Cannon</name>
+    </author>
+    <author>
+      <name>J. A. Clark</name>
+    </author>
+    <author>
+      <name>A. T. Gallant</name>
+    </author>
+    <author>
+      <name>D. E. M. Hoff</name>
+    </author>
+    <author>
+      <name>A. M. Houff</name>
+    </author>
+    <author>
+      <name>K. Kolos</name>
+    </author>
+    <author>
+      <name>F. G. Kondev</name>
+    </author>
+    <author>
+      <name>O. S. Kubiniec</name>
+    </author>
+    <author>
+      <name>A. LaLiberte</name>
+    </author>
+    <author>
+      <name>G. E. Morgan</name>
+    </author>
+    <author>
+      <name>R. Orford</name>
+    </author>
+    <author>
+      <name>C. Quick</name>
+    </author>
+    <author>
+      <name>F. Rivero</name>
+    </author>
+    <author>
+      <name>D. Santiago-Gonzalez</name>
+    </author>
+    <author>
+      <name>G. Savard</name>
+    </author>
+    <author>
+      <name>N. D. Scielzo</name>
+    </author>
+    <author>
+      <name>K. S. Sharma</name>
+    </author>
+    <author>
+      <name>L. Varriano</name>
+    </author>
+    <arxiv:doi>10.1103/p2lt-gchf</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/p2lt-gchf" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2308.15270v3</id>
+    <title>High-precision Penning-trap mass measurements of Cd and In isotopes at JYFLTRAP remove the fluctuations in the two-neutron separation energies</title>
+    <updated>2024-08-16T11:05:52Z</updated>
+    <link href="https://arxiv.org/abs/2308.15270v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2308.15270v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We report on the first direct mass measurements of the $^{118,119}$Cd and $^{117-119}$In isotopes performed at the Ion Guide Isotope Separator On-Line facility using the JYFLTRAP double Penning trap mass spectrometer. The masses of $^{117}$In and $^{118}$Cd isotopes are in agreement with the literature, while $^{118,119}$In and $^{119}$Cd differ from literature by 49, 13 and 85 keV (6.1, 1.9 and 2.1 standard deviations), respectively. The excitation energy of the $^{118}$In first isomeric state, $E_x = 40.3(25)$ keV, was determined for the first time. The updated mass values removed the fluctuations observed in the two-neutron separation energies and lead to a smoother linear decrease of both isotopic chains. The $\log(ft)$ value for the $^{118}$Cd decay is also found to increase from 3.93(6) to 4.089(8). The reported results indicate an absence of significant structural changes around $N=70$.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-08-29T13:01:50Z</published>
+    <arxiv:comment>8 pages, 3 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Phys. Rev. C 108, 064302 (2023)</arxiv:journal_ref>
+    <author>
+      <name>A. Jaries</name>
+    </author>
+    <author>
+      <name>M. Stryjczyk</name>
+    </author>
+    <author>
+      <name>A. Kankainen</name>
+    </author>
+    <author>
+      <name>L. Al Ayoubi</name>
+    </author>
+    <author>
+      <name>O. Beliuskina</name>
+    </author>
+    <author>
+      <name>P. Delahaye</name>
+    </author>
+    <author>
+      <name>T. Eronen</name>
+    </author>
+    <author>
+      <name>M. Flayol</name>
+    </author>
+    <author>
+      <name>Z. Ge</name>
+    </author>
+    <author>
+      <name>W. Gins</name>
+    </author>
+    <author>
+      <name>M. Hukkanen</name>
+    </author>
+    <author>
+      <name>D. Kahl</name>
+    </author>
+    <author>
+      <name>S. Kujanpää</name>
+    </author>
+    <author>
+      <name>D. Kumar</name>
+    </author>
+    <author>
+      <name>I. D. Moore</name>
+    </author>
+    <author>
+      <name>M. Mougeot</name>
+    </author>
+    <author>
+      <name>D. A. Nesterenko</name>
+    </author>
+    <author>
+      <name>S. Nikas</name>
+    </author>
+    <author>
+      <name>H. Penttilä</name>
+    </author>
+    <author>
+      <name>D. Pitman-Weymouth</name>
+    </author>
+    <author>
+      <name>I. Pohjalainen</name>
+    </author>
+    <author>
+      <name>A. Raggio</name>
+    </author>
+    <author>
+      <name>W. Rattanasakuldilok</name>
+    </author>
+    <author>
+      <name>A. de Roubin</name>
+    </author>
+    <author>
+      <name>J. Ruotsalainen</name>
+    </author>
+    <author>
+      <name>V. Virtanen</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevC.108.064302</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevC.108.064302" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2111.12788v2</id>
+    <title>Mass measurements of $^{60-63}$Ga reduce x-ray burst model uncertainties and extend the evaluated $T=1$ isobaric multiplet mass equation</title>
+    <updated>2021-12-13T21:52:32Z</updated>
+    <link href="https://arxiv.org/abs/2111.12788v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2111.12788v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We report precision mass measurements of neutron-deficient gallium isotopes approaching the proton drip line. The measurements of $^{60-63}$Ga performed with the TITAN multiple-reflection time-of-flight mass spectrometer provide a more than threefold improvement over the current literature mass uncertainty of $^{61}$Ga and mark the first direct mass measurement of $^{60}$Ga. The improved precision of the $^{61}$Ga mass has important implications for the astrophysical rp process, as it constrains essential reaction Q-values near the $^{60}$Zn waiting point. Based on calculations with a one-zone model, we demonstrate the impact of the improved mass data on prediction uncertainties of X-ray burst models. The first-time measurement of the $^{60}$Ga ground-state mass establishes the proton-bound nature of this nuclide; thus, constraining the location of the proton drip line along this isotopic chain. Including the measured mass of $^{60}$Ga further enables us to extend the evaluated $T=1$ isobaric multiplet mass equation up to $A=60$.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.HE" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-11-24T20:38:04Z</published>
+    <arxiv:comment>16 pages, 6 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Phys. Rev. C 104, 065803 (2021)</arxiv:journal_ref>
+    <author>
+      <name>S. F. Paul</name>
+    </author>
+    <author>
+      <name>J. Bergmann</name>
+    </author>
+    <author>
+      <name>J. D. Cardona</name>
+    </author>
+    <author>
+      <name>K. A. Dietrich</name>
+    </author>
+    <author>
+      <name>E. Dunling</name>
+    </author>
+    <author>
+      <name>Z. Hockenbery</name>
+    </author>
+    <author>
+      <name>C. Hornung</name>
+    </author>
+    <author>
+      <name>C. Izzo</name>
+    </author>
+    <author>
+      <name>A. Jacobs</name>
+    </author>
+    <author>
+      <name>A. Javaji</name>
+    </author>
+    <author>
+      <name>B. Kootte</name>
+    </author>
+    <author>
+      <name>Y. Lan</name>
+    </author>
+    <author>
+      <name>E. Leistenschneider</name>
+    </author>
+    <author>
+      <name>E. M. Lykiardopoulou</name>
+    </author>
+    <author>
+      <name>I. Mukul</name>
+    </author>
+    <author>
+      <name>T. Murböck</name>
+    </author>
+    <author>
+      <name>W. S. Porter</name>
+    </author>
+    <author>
+      <name>R. Silwal</name>
+    </author>
+    <author>
+      <name>M. B. Smith</name>
+    </author>
+    <author>
+      <name>J. Ringuette</name>
+    </author>
+    <author>
+      <name>T. Brunner</name>
+    </author>
+    <author>
+      <name>T. Dickel</name>
+    </author>
+    <author>
+      <name>I. Dillmann</name>
+    </author>
+    <author>
+      <name>G. Gwinner</name>
+    </author>
+    <author>
+      <name>M. MacCormick</name>
+    </author>
+    <author>
+      <name>M. P. Reiter</name>
+    </author>
+    <author>
+      <name>H. Schatz</name>
+    </author>
+    <author>
+      <name>N. A. Smirnova</name>
+    </author>
+    <author>
+      <name>J. Dilling</name>
+    </author>
+    <author>
+      <name>A. A. Kwiatkowski</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevC.104.065803</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevC.104.065803" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.21588v1</id>
+    <title>Recent Advances and Precision Measurements with the JYFLTRAP Double Penning Trap Mass Spectrometer</title>
+    <updated>2026-11-16T18:55:25Z</updated>
+    <link href="https://arxiv.org/abs/2611.21588v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.21588v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>High-precision atomic-mass measurements with the JYFLTRAP double Penning-trap mass spectrometer at the IGISOL facility provide direct information on decay energies, nuclear binding and shell evolution, isomer excitation energies, and masses relevant to nuclear astrophysics. Recent work has combined the phase-imaging ion-cyclotron-resonance (PI-ICR) method with established ion-purification and selective ion-production techniques to study low-yield nuclei and resolve isomeric states. At JYFLTRAP/IGISOL, mass-selective buffer-gas cooling, Ramsey cleaning, resonance ionization spectroscopy (RIS), phase-dependent cleaning, and species-resolved PI-ICR analysis are used in complementary combinations according to the ion yield and the required separation. Laser-frequency tagging correlates individual ion events with the corresponding laser frequency and enables state-resolved resonance-ionization spectra. Selected ion bunches are used for direct mass measurements with PI-ICR or time-of-flight ion-cyclotron resonance (TOF-ICR), for ion counting, or for post-trap decay spectroscopy. When multiple species or states are present, resolved PI-ICR phase spots allow the mass-measurement data to be assigned to the corresponding component. Examples from the recent program include high-precision $Q$-value measurements, neutron-deficient nuclei below $^{100}$Sn, neutron-rich fission fragments, rapid structural evolution around $N\approx60$, and rare-earth nuclei relevant to the astrophysical $r$ process.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-16T18:55:25Z</published>
+    <arxiv:comment>8 pages, 2 figures, conference proceeding</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>Zhuang Ge</name>
+    </author>
+    <author>
+      <name>Natalia Ambrosio-Macias</name>
+    </author>
+    <author>
+      <name>Anita Candiello</name>
+    </author>
+    <author>
+      <name>Saikumar Chinthakayala</name>
+    </author>
+    <author>
+      <name>Tommi Eronen</name>
+    </author>
+    <author>
+      <name>Arthur Jaries</name>
+    </author>
+    <author>
+      <name>Anu Kankainen</name>
+    </author>
+    <author>
+      <name>Angelos Karadimas</name>
+    </author>
+    <author>
+      <name>Brian Kootte</name>
+    </author>
+    <author>
+      <name>Maxime Mougeot</name>
+    </author>
+    <author>
+      <name>Iain Moore</name>
+    </author>
+    <author>
+      <name>Luis Miguel Motilla Martinez</name>
+    </author>
+    <author>
+      <name>Heikki Penttilä</name>
+    </author>
+    <author>
+      <name>Stefanos Pelonis</name>
+    </author>
+    <author>
+      <name>Prince Shaheen Parvez</name>
+    </author>
+    <author>
+      <name>Mikael Reponen</name>
+    </author>
+    <author>
+      <name>Simon Rausch</name>
+    </author>
+    <author>
+      <name>Jouni Ruotsalainen</name>
+    </author>
+    <author>
+      <name>Alexandre Roger</name>
+    </author>
+    <author>
+      <name>Wirunchana Rattanasakuldilok</name>
+    </author>
+    <author>
+      <name>Jan Saren</name>
+    </author>
+    <author>
+      <name>Marek Stryjczyk</name>
+    </author>
+    <author>
+      <name>Jouni Suhonen</name>
+    </author>
+    <author>
+      <name>Ville Virtanen</name>
+    </author>
+    <author>
+      <name>Miikka Winter</name>
+    </author>
+    <author>
+      <name>the IGISOL Collaboration</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2611.34355v2</id>
+    <title>Direct mass measurements of the high-spin isomers in self-conjugate $^{94}$Ag</title>
+    <updated>2026-11-26T13:16:29Z</updated>
+    <link href="https://arxiv.org/abs/2611.34355v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2611.34355v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Two decades ago, two-proton emission from a $(21^+)$ isomeric state in $^{94}$Ag was reported. This report has remained the sole example of possible two-proton radioactivity in a nucleus with an odd number of protons on the chart of nuclei. A debate regarding the viability of the decay mode has been ongoing due to the unknown mass of the isomer. Here, using state-selective laser ionization in a hot cavity catcher, we present multi-reflection time-of-flight mass spectrometry of the long-lived isomeric states of $^{94}$Ag and its one-proton decay daughter $^{93}$Pd. For the first time, direct mass measurements of the $(7^+)$ and $(21^+)$ isomeric states set the stage for an independent discussion of the energetics of these decays. We rule out the two-proton emission from the $(21^+)$ state as previously reported and reveal the one-proton decay energy to be significantly lower. State-of-the-art shell-model calculations reproduce the energy gap of the $(7^+)$ and the $(21^+)$ states as well as the half-life of the $(21^+)$ state, implying the $(21^+)$ state is likely near-spherical, contradicting the reported explanation for the two-proton radioactivity. Importantly, the techniques employed are a stepping stone towards the first laser spectroscopic investigation of a proton-emitting state</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-11-25T13:23:50Z</published>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>Ville Virtanen</name>
+    </author>
+    <author>
+      <name>Mikael Reponen</name>
+    </author>
+    <author>
+      <name>Duy Duc Dao</name>
+    </author>
+    <author>
+      <name>Frédéric Nowacki</name>
+    </author>
+    <author>
+      <name>Tommi Eronen</name>
+    </author>
+    <author>
+      <name>Anu Kankainen</name>
+    </author>
+    <author>
+      <name>Olga Beliuskina</name>
+    </author>
+    <author>
+      <name>Lucia Caceres</name>
+    </author>
+    <author>
+      <name>Saikumar Chinthakayala</name>
+    </author>
+    <author>
+      <name>Ruben P. de Groote</name>
+    </author>
+    <author>
+      <name>Zhuang Ge</name>
+    </author>
+    <author>
+      <name>Jason D. Holt</name>
+    </author>
+    <author>
+      <name>Baishan Hu</name>
+    </author>
+    <author>
+      <name>Arthur Jaries</name>
+    </author>
+    <author>
+      <name>Brian Kootte</name>
+    </author>
+    <author>
+      <name>Gabriella Kripkó-Koncz</name>
+    </author>
+    <author>
+      <name>Sonja Kujanpää</name>
+    </author>
+    <author>
+      <name>Gwendal Loaëc</name>
+    </author>
+    <author>
+      <name>Iain D. Moore</name>
+    </author>
+    <author>
+      <name>Luis Miguel Motilla</name>
+    </author>
+    <author>
+      <name>Maxime Mougeot</name>
+    </author>
+    <author>
+      <name>Stylianos Nikas</name>
+    </author>
+    <author>
+      <name>Ilkka Pohjalainen</name>
+    </author>
+    <author>
+      <name>Andrea Raggio</name>
+    </author>
+    <author>
+      <name>Wirunchana Rattanasakuldilok</name>
+    </author>
+    <author>
+      <name>Nicolas Richterich</name>
+    </author>
+    <author>
+      <name>Jouni Ruotsalainen</name>
+    </author>
+    <author>
+      <name>Marek Stryjczyk</name>
+    </author>
+    <author>
+      <name>Juha Äystö</name>
+    </author>
+  </entry>
+</feed>

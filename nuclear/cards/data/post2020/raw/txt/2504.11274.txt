@@ -1,0 +1,490 @@
+                                               Isomeric yield ratios and mass spectrometry of Y and Nb isotopes in the neutron-rich
+                                                                       N=60 region: the unusual case of 98 Y
+
+                                            Simone Cannarozzoa , Stephan Pompa , Anu Kankainenb , Iain Mooreb , Marek Stryjczykb , Ali Al-Adilia , Andreas Soldersa , Ville
+                                              Virtanenb , Tommi Eronenb , Zhihao Gaoa , Zhuang Geb , Arthur Jariesb , Mattias Lantza , Maxime Mougeotb , Heikki Penttiläb ,
+                                                                                         Andrea Raggiob , Jouni Ruotsalainenb
+                                                                            a Department of Physics and Astronomy, Uppsala University, Box 516, Uppsala, 751 20, Sweden
+                                                                b Department of Physics, Accelerator Laboratory, University of Jyvaskyla, P.O. Box 35(YFL), Jyvaskyla, 40014, Finland
+
+
+
+
+arXiv:2504.11274v3 [nucl-ex] 18 Aug 2025
+                                           Abstract
+                                           The isomeric yield ratio (IYR) of fission products is an observable that carries relevant information about the fragments emerging
+                                           from the scission of a fissioning nucleus. We report on IYR of 96,98,100 Y and 100,102 Nb, together with the previously reported values
+                                           for 97 Y and 99 Nb, produced in the 28 MeV α-induced fission of 232 Th at the Ion Guide Isotope Separation On-Line (IGISOL)
+                                           facility of the University of Jyväskylä. We measured the IYR using two different techniques, the phase-imaging ion-cyclotron-
+                                           resonance (PI-ICR) and the multiple-reflection time-of-flight mass spectrometry (MR-TOF-MS) methods. Moreover, we measured
+                                           the masses of the long-lived states in 98,100 Y and 100,102 Nb populated via in-trap β-decay of their precursors. Since the β-decay
+                                           selectively populates states with a favourable spin-parity, we could identify the measured state and show that the ground state is
+                                           the low-spin state in the cases of 98 Y and 100 Nb, while it is the high-spin state in the cases of 100 Y and 102 Nb. This measurement
+                                           confirms the spin-parity assignments of all the nuclei as they are reported in the NUBASE2020 evaluations, disagreeing with the
+                                           assignment for 100 Y reported in the ENSDF evaluation.
+                                              Making also use of previously reported data, we observe an anomalously low IYR for the N = 59 isotope 98 Y as compared to
+                                           other yttrium or neighboring niobium isotopes. This behavior is very rare across the nuclear chart and is posited to be connected to
+                                           the characteristic shape coexistence of 98 Y, and to the change in the charge radii of the ground and excited states in the N = 58 − 60
+                                           region.
+
+
+                                           1. Introduction                                                                   populate higher spin states, i.e. the IYR values are typically
+                                                                                                                             larger than 0.5 [10, 11, 12, 13, 14].
+                                              In binary fission, two highly excited fission fragments (FFs)                     In this work we present the IYR measurement of 96,98,100 Y
+                                           are produced. These fragments de-excite via prompt-neutron                        and 100,102 Nb produced by the 28 MeV α-particle induced fis-
+                                           and γ-ray emission, resulting in what are commonly referred                       sion of 232 Th at the Ion Guide Isotope Separation On-Line
+                                           to as fission products (FPs) [1, 2, 3]. The de-excitation of the                  (IGISOL) facility (Table 1). We also utilize the IYRs of 97 Y
+                                           FPs can populate either the ground state or a long-lived excited                  and 99 Nb obtained in the same experimental campaing but pre-
+                                           state, which may further decay via internal transition (IT) or                    sented in Ref. [14].
+                                           β-decay.
+                                                                                                                                The nuclei under analysis belong to a unique region in the
+                                              The relative population of isomeric states, the so-called iso-
+                                                                                                                             nuclear chart, that has been intensively studied in the past years
+                                           meric yield ratio (IYR), is influenced, among other factors, by
+                                                                                                                             [17, 18]. Nuclei with proton number Z between 37 and 41 (Rb,
+                                           the angular momentum of the fission fragment (FFs) emerging
+                                                                                                                             Sr, Y, Zr, and Nb) show a sudden onset of the ground state de-
+                                           from scission, and by the spins of the isomeric states [4, 5, 6, 7].
+                                                                                                                             formation when crossing the neutron number N = 60.
+                                           Here we define the IYR as:
+                                                                                                                                Laser spectroscopy data suggest that the ground state shape
+                                                                                  Yhs                                        of yttrium isotopes is near-spherical at the neutron shell closure
+                                                                       IYR =              ,                         (1)      N = 50, but becomes increasingly more oblate when moving
+                                                                                Yhs + Yls
+                                                                                                                             toward more neutron-rich isotopes. At N = 60, the ground-state
+                                             where Yhs and Yls represent the FP yields of the high-spin                      shape shifts into a strongly deformed prolate configuration. The
+                                           and low-spin states, for an isomeric pair.                                        N = 59 isotope 98 Y represents the transitional nucleus [19, 20]
+                                             The FFs emerging from scission typically carry a significant                    where the two shapes coexist. Although the ground state of 98 Y
+                                           amount of angular momentum, regardless of the fissioning sys-                     does not allow a direct measurement of the quadrupole moment,
+                                           tem [8, 9]. As a result, during de-excitation, FPs preferentially                 a probe of the corresponding deformation, it is assumed that its
+                                                                                                                             shape follows the trend of the lighter isotopes. At the same
+                                              Email addresses: simone.cannarozzo@physics.uu.se (Simone
+                                                                                                                             time, 98m Y exhibits a similar prolate shape to that of 99 Y.
+                                           Cannarozzo), stephan.pomp@physics.uu.se (Stephan Pomp)                               Additionally, the mean-squared charge radius of 98m Y is
+                                           Preprint submitted to Physics Letters B                                                                                                      August 26, 2025
+Table 1: Measured IYR of Y and Nb isotopes from 232 Th(α,f) and relevant nuclear data. All IYRs were measured using the PI-ICR technique, except for 96 Y,
+which was measured using the MR-TOF-MS. The values of half-life (t1/2 ), spin (Iπ ) and excitation energy (E x ) are taken from the NUBASE2020 evaluation [15].
+The excitation energy of 96 Y was taken from Ref. [16]. The IYRs of nuclei marked with (*) were first reported in Ref. [14].
+                                                     Ground state                           Excited state
+                                      Nuclide       t1/2 (s)   Iπ          t1/2 (s)             Iπ        E x (keV)      IYR
+                                      96
+                                         Y          5.34(5)    0−          9.6(2)               8+       1540.5(4)      0.58(2)
+                                      97
+                                         Y (*)      3.75(3) 1/2−           1.17(3)            9/2+      667.52(23)     0.800(5)
+                                      98
+                                         Y         0.548(2)    0−          2.32(8)           (6+ , 7+ )   465.7(7)     0.129(4)
+                                      100
+                                          Y         0.94(3)    4+         0.727(6)              1+        144(16)      0.727(9)
+                                      99
+                                         Nb (*)     15.0(2) 9/2+          150(12)             1/2−       365.27(8)     0.732(9)
+                                      100
+                                          Nb         1.5(2)    1+         2.99(11)             (5+ )       313(8)       0.80(1)
+                                      102
+                                          Nb         4.3(4)   (4+ )       1.31(16)             (1+ )        94(7)       0.74(1)
+
+
+      1.0                                                                                     In total, we determined the IYR of 5 FPs. Of these, the MR-
+                                                                   2.00                    TOF-MS was applied for 96 Y (Sec. 2.1) and the PI-ICR tech-
+      0.8                                                          1.75                    nique in the JYFLTRAP for 98,100 Y and 99,100 Nb (Sec. 2.2).
+               IYR - Y                                                                        In addition, we performed dedicated mass measurements
+                           IYR - Nb
+                                                                   1.50
+                                                                        r2 (fm2)
+      0.6                                                                                  employing the so-called in-trap decay method for 98,100 Y and
+                                                                                           100,102
+IYR                                                                1.25                            Nb to determine the ordering of the isomeric states, i.e.
+      0.4        r2 - Y
+                                                                                           identifying which is the high-spin and which is the low-spin
+                                                                   1.00                    state. For 100 Y, the ENSDF [26] and Nubase 2020 evaluations
+      0.2                                                          0.75
+                                                                                           (based on Ref. [27]) do not agree as they report the opposite
+                                                                                           state ordering. In the case of 102 Nb, the ENSDF evaluation [28]
+                          r2 - Nb
+      0.0                                                          0.50                    explicitly calls for a dedicated measurement for the state order-
+                57        58            59        60      61                               ing of the two isomers.
+                                        N
+Figure 1: In black, IYR of Y (Z = 39) and Nb (Z = 41) isotopes produced by the             2.1. IYR measurement with the MR-TOF-MS for 96 Y
+28 MeV α-particle induced fission for 233 Th as a function of neutron number
+N. In red, the changes in the mean-square charge radii δ⟨r2 ⟩ (data from Ref.
+[21]) compared to 89 Y and 93 Nb for yttrium and niobium isotopes, respectively.               While MR-TOF-MS are well established devices for high-
+Hollow markers correspond to δ⟨r2 ⟩ of the isomeric states (data taken from Ref.           precision nuclear mass measurements, and for the search for
+[19]).                                                                                     new isomers [29, 30, 31, 32, 33, 34, 35, 35, 36], their use for
+                                                                                           IYR measurements is less common [37]. The method is based
+                                                                                   ′       on the fact that ions with the same energy but different mass-
+closer to that of 99 Y than that of 98 Y. Experimental δ⟨r2 ⟩A,A
+                                                                                           over-charge ratios
+                                                                                                            p (m/q) disperse in time-of-flight (TOF) ac-
+data [21, 19] show that the large change between the two iso-
+                                                                                           cording to t = a m/q + b, where the parameter a depends on
+meric states δ⟨r2 ⟩98,98m = 0.86 fm2 is even greater than the one
+                                                                                           the ion path and the parameter b is a constant.
+between the two ground states δ⟨r2 ⟩98,99 = 0.82 fm2 (See Fig. 1).
+                                                                                               During this measurement, the ions were trapped and reflected
+                                                                                           between electrostatic mirrors in the MR-TOF-MS, so that the
+2. Experimental methods                                                                    time-of-flight could be increased to separate relative mass-over-
+                                                                                           chrage differences around 10−5 within 10-30 ms TOF. This res-
+   The fission products were produced using a 10 mg/cm2 232 Th                             olution was sufficient to resolve mass differences above roughly
+target irradiated with 32 MeV α-particles from the K-130 cy-                               1 MeV/c2 at 96 u, meaning that isobars, as well as isomeric
+clotron, resulting in an estimated average energy of 28 MeV                                states with excitation energies of this order or higher, could be
+within the target. The positively charged FPs were then ex-                                separated.
+tracted by 30 kV electrostatic potential, and transported to a                                 The MR-TOF-MS mass spectrum for A=96 is shown in Fig-
+55◦ dipole magnet for isobar selection. Finally, the contin-                               ure 2. For the IYR measurement of 96 Y, 864 revolutions in the
+uous beam of fission products was collected in a radiofre-                                 trap were required to resolve the isomer from the ground state.
+quency quadrupole cooler-buncher (RFQ-CB) [22, 23], and                                    The peaks corresponding to the two isomeric states of 96 Y are
+delivered as short ion bunches to either the Multi-Reflection                              fitted using a skewed gaussian distribution. The fit is used to
+Time-of-Flight Mass Spectrometer (MR-TOF-MS) [24] or to                                    calculate the number of counts in the peaks and the resulting
+the JYFLTRAP double Penning trap mass spectrometer. Fur-                                   yield ratio as IYRexp = Chs /(Chs + Cls ). The measurement was
+ther experimental details are provided in the following subsec-                            performed three times, and the reported IYR is the weighted av-
+tions [25]. Further experimental details are given in the follow-                          erage of the three single values further corrected for the decay
+ing subsections.                                                                           losses during the transport (more details in Refs. [38]).
+                                                                                       2
+                       96Mo
+                                      96mYY unk.                96Rb
+                       96Nb            96                                                tected images for the studied nuclides.
+                       96Zr                 96Sr
+                                                                                            The number of counts in each spot was determined by count-
+                                                                                         ing all ions detected within 3σ of the spots’ centers. The IYR
+             102                                                                         is finally evaluated based on the number of counts in the spots,
+                                                                                         with corrections applied for factors such as spots tails, detec-
+                                                                                         tor spatial non-uniformity, and decay losses during transport.
+
+    Counts
+                                                                                         (more details in Refs. [14, 43, 45]).
+             101
+
+
+             100
+                   95.90      95.91       95.92           95.93
+             102                        Mass [u]
+                                                                 96Y
+                                                                 96mY
+
+
+
+    Counts   101
+
+                                                                                         Figure 3: PI-ICR images for the studied Y and Nb isotopes. In each figure,
+                                                                                         the ground state (gs) and excited state (exc) have been indicated as well as the
+                                                                                         phase accumulation time.
+             100
+                           95.9160 95.9175 95.9190
+                                   Mass [u]
+                                                                                         2.3. Mass spectrometry of 98,100 Y and 100,102 Nb with selective
+Figure 2: MR-TOF-MS mass spectrum of fission products with mass A = 96                        in-trap beta decay
+produced by the 232 Th(α,f) fission reaction. The top plot shows the complete
+spectrum, while the bottom plot presents a zoom in of the nuclei of interest, i.e.          A dedicated measurement was performed to identify the low-
+the isomeric states of 96 Y. The time of flight of 96 Y was 28.254 ms after 864          and high-spin states of 98,100 Y and 100,102 Nb, and to verify their
+revolutions.                                                                             masses using the time-of-flight ion cyclotron resonance (TOF-
+                                                                                         ICR) [25, 59] technique with the JYFLTRAP Penning trap.
+2.2. IYR measurement with the PI-ICR technique at JYFLTRAP                               In this measurement, the FPs were produced by the proton-
+                                                                                         induced fission of 238 U at an average energy of 24 MeV.
+   The phase-imaging ion cyclotron resonance (PI-ICR) tech-                                 The idea behind the technique is to trap precursor nuclei in
+nique [39, 40, 41] was initially applied to high-precision mass                          the first Penning trap, which mainly decay by β-emission into a
+spectrometry but is also a well-established method to measure                            specific isomeric state due to spin selection rules [60, 61]. By
+the IYR of FPs, as shown in Refs. [10, 42, 13, 14]. The mea-                             measuring the mass of the decay product in the second trap,
+surements included in this work are part of an experimental                              and comparing it to known values, the spin can be linked to a
+campaign already presented in detail in Refs. [14, 43].                                  specific mass, thereby unambiguously determining the order-
+   In the PI-ICR technique, Penning traps were used to spatially                         ing of the isomeric states. In this measurement, the TOF-ICR
+separate ions. Ions with different mass accumulated a differ-                            technique was applied as at the time of the measurement, the
+ent phase within a certain applied phase accumulation time tacc .                        PI-ICR method was not available.
+Thus, even low-lying excited states (E x < 100 keV) could be                                In the following, 98 Y will be used as an example to illustrate
+resolved from the ground state.                                                          the technique. A more detailed description and the results of
+   The isobaric ion bunch from the RFQ-CB contained not only                             the in-trap decay measurements will be reported in a separate
+the ions of interest but also other isobars. To remove these,                            publication [62].
+the mass-selective buffer-gas cooling method [44] was applied                               The precursor of 98 Y, 98 Sr (t1/2 = 653(20) ms) was allowed
+in the first trap of JYFLTRAP. In the second trap, the ground                            to β-decay in the first trap. It has a spin 0+ and therefore dom-
+and the excited states were spatially separated. Finally, the ions                       inantly populates the low-spin state of 98 Y [26]. The produced
+were extracted from the second trap and detected by a position                           doubly charged 98 Y2+ ions were centered in the first trap us-
+sensitive microcannel plate detector (2D MCP). The phase ac-                             ing the buffer-gas cooling technique [44]. The ions were sent
+cumulation time was selected to resolve the states at distinct                           to the second trap where their mass was determined using the
+but consistent positions on the detector. Figure 3 shows the de-                         TOF-ICR technique [25, 59].
+                                                                                     3
+                                                                                                           This work
+                     0.8                                                                                   238U(p24,f) - H.Kudo1998
+                                                                                                           238U(n1,f) - J.M.Campbell1997
+                                                                                                           238U(p24,f) - M.Tanikawa1993
+                                                                                                           238U(p25,f) - V.Rakopoulos2018
+                     0.6                                                                                   238U(p25,f) - Z.Gao2023
+                                                                                                           232Th(p13,f) - S.Goto1999
+                                                                                                           232Th(p25,f) - V.Rakopoulos2018
+               IYR   0.4                                                                                   235U(n25,f) - D.E.Troutner1963
+                                                                                                           235U(n25,f) - H.O.Denschlag1977
+                                                                                                           235U(n25,f) - M.Weis1981
+                                                                                                           235U(n25,f) - S.V.Tipnis1998
+                     0.2                                                                                   252Cf(sf) - V.P.Bugrov1985
+                                                                                                           239Pu(n25,f) - A.Bail2009
+                                                                                                           233U(n25,f) - C.Lietz1986
+                     0.0                                                                                   233U(n25,f) - F.Martin2011
+                             96Y        97Y        98Y       100Y       99Nb        100Nb    102Nb
+
+
+Figure 4: IYR of Y and Nb isotopic series compared to bibliographic data from different fissioning systems retrieved from the nuclear data library EXFOR [46].
+The reason for the disagreement on the IYR of 99 Nb is not clearly identifiable, but might be related to using an outdated decay scheme in the γ-spectroscopy
+measurements. Data taken from Refs. [47, 48, 49, 11, 13, 50, 51, 52, 53, 54, 55, 56, 57, 58]
+
+
+   The measured mass for the low-spin state of 98 Y matched the                    99
+                                                                                     Nb and 100 Nb, i.e. the transitional niobium isotopes at N =
+literature for the ground state within the uncertainties. Thus,                    60, show no such behaviour.
+we can unambiguously assign the low-spin state as the ground
+                                                                                      Figure 4 shows the measured data together with literature
+state and the high-spin state as the excited one.
+                                                                                   data from different fissioning systems. It shows that this is not
+                                                                                   the first time such a low value for the IYR of 98 Y has been ob-
+                                                                                   served. The IYR values reported in Refs. [54, 56, 58] for vari-
+3. Results and discussion                                                          ous fissioning systems, show as well that the population of the
+                                                                                   low-spin state of 98 Y was strongly favored. Note that the reason
+   The measured IYRs are reported in Table 1 and Figure 1.                         for the strong disagreement on the IYR of 99 Nb in Figure 4 is
+Additionally, through the in-trap decay and TOF-ICR we found                       not clearly identified, but might be related to an outdated decay
+that for 98 Y and 100 Nb the ground state is the low-spin state. In                scheme being used in the γ-spectroscopy measurements.
+the cases of 100 Y and 102 Nb, the state ordering is the opposite.                    Most of the 98 Y nuclei produced in fission actually come
+This confirms the state ordering of the NUBASE2020 evalu-                          from neutron evaporation of the neutron-rich precursors, with
+ations of these four nuclei as given in [15], and reverses the                     significant contributions typically up to N+4 (102 Y). Both the
+ENSDF one in the case of 100 Y [26], clarifying a disagreement                     prolate shape and the mean squared charge radii of the neutron-
+between the ENSDF and NUBASE2020 evaluations. There-                               rich precursors of 98 Y are more similar to those of 98m Y (see
+fore, this measurement dismisses the possibility that the IYR of                   Fig. 1). It is therefore again surprising that the excited 98 Y*,
+98
+   Y is an outlier caused by false state ordering.                                 before the γ-ray de-excitation, produced by the neutron emis-
+   It is commonly accepted that FFs emerge from fission car-                       sion of prolate nuclei most likely proceeds towards a smaller
+rying several units of angular momentum, around 6-7 ℏ for the                      oblate shape.
+spontaneous fission of 252 Cf [8, 9, 7, 11, 10]. Most of this an-
+gular momentum is removed by the γ-ray emission that follows                          What we present as observations of IYR results from an
+the prompt neutron evaporation, as these neutrons are com-                         ensemble of highly-excited initial states of fragments that de-
+monly assumed to not carry a significant amount of angular                         excite to the potential minima, i.e., the isomeric states of a nu-
+momentum.                                                                          cleus. If it is possible to define a shape for excited fragments, it
+   Typically, each nucleus emits 3-4 photons before reaching                       could be seen as a superposition of many states, that might, on
+one of the isomeric states. Due to selection rules, low multipo-                   average, even be spherical. Thus, this poses the question about
+larity transitions are favored during the de-excitation process,                   the de-excitation path taken by the fragments on a potential en-
+with each photon carrying 1-2 ℏ. This qualitatively explains                       ergy surface towards isomeric states.
+why the probability of populating a higher-spin state is larger                       Finally, this result suggests that the IYR could be used to
+for almost all FPs. This is however not true for 98 Y.                             investigate other nuclei where shape coexistence is observed,
+   Thanks to the use of two high-resolution methods in the same                    such as the isomeric states of 79 Zn. Additionally, anomalously
+experimental setup, we can clearly observe that 98 Y is the only                   low IYR could also be an indicator for identifying possible
+yttrium isotope with an anomalously low IYR. Conversely, both                      shape coexistence in other nuclei.
+                                                                               4
+Acknowledgements                                                                            D. A. Nesterenko, M. Reponen, S. Rinta-Antila, A. de Roubin,
+                                                                                            M. Vilén, M. Österlund, H. Penttilä, Isomeric fission yield ratios
+   We acknowledge the staff of the Accelerator Laboratory of                                for odd-mass cd and in isotopes using the phase-imaging ion-
+University of Jyväskylä (JYFL-ACCLAB) for providing a sta-                                cyclotron-resonance technique, Phys. Rev. C 99 (2019) 014617.
+                                                                                            doi:10.1103/PhysRevC.99.014617.
+ble online beam. This work was supported by the Swedish Re-                                 URL            https://link.aps.org/doi/10.1103/PhysRevC.99.
+search Council (Ref. No. 2020-04238) and has received fund-                                 014617
+ing from the Euratom research and training program 2014-2018                           [11] V. Rakopoulos, M. Lantz, A. Solders, A. Al-Adili, A. Mattera, L. Canete,
+                                                                                            T. Eronen, D. Gorelov, A. Jokinen, A. Kankainen, V. S. Kolhinen, I. D.
+under grant agreement No. 847594 (ARIEL). We acknowledge
+                                                                                            Moore, D. A. Nesterenko, H. Penttilä, I. Pohjalainen, S. Rinta-Antila,
+support from the Research Council of Finland under grant num-                               V. Simutkin, M. Vilén, A. Voss, S. Pomp, First isomeric yield ratio
+bers 295207, 327629, and 354968, the European Union’s Hori-                                 measurements by direct ion counting and implications for the angular
+zon 2020 Research and Innovation Programme under Grant                                      momentum of the primary fission fragments, Phys. Rev. C 98 (2018)
+                                                                                            024612. doi:10.1103/PhysRevC.98.024612.
+Agreement No’s 771036 (ERC CoG MAIDEN) and 861198-                                          URL            https://link.aps.org/doi/10.1103/PhysRevC.98.
+LISA-H2020-MSCA-ITN-2019.                                                                   024612
+                                                                                       [12] C. Sears, A. Mattera, E. McCutchan, A. Sonzogni, D. Brown,
+                                                                                            D. Potemkin, Compilation and evaluation of isomeric fission yield ratios,
+References                                                                                  Nuclear Data Sheets 173 (2021) 118–143. doi:10.1016/j.nds.2021.
+                                                                                            04.005.
+ [1] A. N. Andreyev, K. Nishio, K.-H. Schmidt, Nuclear fission: A review               [13] Z. Gao, A. Solders, A. Al-Adili, S. Cannarozzo, M. Lantz,
+     of experimental advances and phenomenology, Reports on Progress in                     S. Pomp, O. Beliuskina, T. Eronen, S. Geldhof, A. Kankainen,
+     Physics 81 (1) (2018) 016301. doi:10.1088/1361-6633/aa82eb.                            I. D. Moore, D. Nesterenko, H. Penttilä, Isomeric yield ratios in
+ [2] K.-H. Schmidt, B. Jurado, Review on the progress in nuclear fission -                  proton-induced fission of 238 U, Phys. Rev. C 108 (2023) 054613.
+     experimental methods and theoretical descriptions, Reports on Progress                 doi:10.1103/PhysRevC.108.054613.
+     in Physics 81 (10) (2018). doi:10.1088/1361-6633/aacfa7.                               URL           https://link.aps.org/doi/10.1103/PhysRevC.108.
+ [3] N. Schunck, D. Regnier, Theory of nuclear fission, Progress in Particle                054613
+     and Nuclear Physics 125 (2022) 103963. doi:https://doi.org/10.                    [14] S. Cannarozzo, S. Pomp, A. Solders, A. Al-Adili, Z. Gao, M. Lantz,
+     1016/j.ppnp.2022.103963.                                                               H. Penttilä, A. Kankainen, I. Moore, T. Eronen, Z. Ge, J. Ruotsalainen,
+     URL https://www.sciencedirect.com/science/article/pii/                                 M. Mougeot, V. Virtanen, A. Jaries, M. Stryjczyk, A. Raggio, Disentan-
+     S0146641022000242                                                                      gling the influence of excitation energy and compound nucleus angular
+ [4] R. Vandenbosch, J. R. Huizenga, Isomeric cross-section ratios for reac-                momentum on fission fragment angular momentum, Phys. Rev. C 111
+     tions producing the isomeric pair hg197,197m , Phys. Rev. 120 (1960) 1313–             (2025) L031601. doi:10.1103/PhysRevC.111.L031601.
+     1318. doi:10.1103/PhysRev.120.1313.                                                    URL           https://link.aps.org/doi/10.1103/PhysRevC.111.
+     URL https://link.aps.org/doi/10.1103/PhysRev.120.1313                                  L031601
+ [5] J. R. Huizenga, R. Vandenbosch, Interpretation of isomeric cross-section          [15] F. Kondev, M. Wang, W. Huang, S. Naimi, G. Audi, The NUBASE2020
+     ratios for (n, γ) and (γ, n) reactions, Phys. Rev. 120 (1960) 1305–1312.               evaluation of nuclear physics properties, Chinese Physics C 45 (3) (2021)
+     doi:10.1103/PhysRev.120.1305.                                                          030001. doi:10.1088/1674-1137/abddae.
+     URL https://link.aps.org/doi/10.1103/PhysRev.120.1305                                  URL https://dx.doi.org/10.1088/1674-1137/abddae
+ [6] A. Al-Adili, V. Rakopoulos, A. Solders, Extraction of angular momenta             [16] L. W. Iskra, S. Leoni, B. Fornal, C. Michelagnoli, F. Kandzia,
+     from isomeric yield ratios, The Eur. Phys. J. A 55 (4) (2019) 61. doi:                 N. Mărginean, M. Barani, S. Bottoni, N. Cieplicka-Oryńczak,
+     10.1140/epja/i2019-12731-5.                                                            G. Colombi, C. Costache, F. C. L. Crespi, J. Dudouet, M. Jentschel,
+     URL https://doi.org/10.1140/epja/i2019-12731-5                                         Y. H. Kim, U. Köster, R. Lica, R. Mărginean, C. Mihai, R. E. Mihai,
+ [7] Z. Gao, A. Solders, A. Al-Adili, S. Cannarozzo, M. Lantz, S. Pomp,                     C. R. Nita, S. Pascu, C. Porzio, D. Reygadas, E. Ruiz-Martinez, A. Tur-
+     H. Sjöstrand, Estimating angular momenta of fission fragments from                    turica, γ spectroscopy of the 96 Y isotope: Searching for the onset of
+     isomeric yield ratios using talys, Phys. Rev. C 109 (2024) 064626.                     shape coexistence before n = 60, Phys. Rev. C 102 (2020) 054324.
+     doi:10.1103/PhysRevC.109.064626.                                                       doi:10.1103/PhysRevC.102.054324.
+     URL          https://link.aps.org/doi/10.1103/PhysRevC.109.                            URL           https://link.aps.org/doi/10.1103/PhysRevC.102.
+     064626                                                                                 054324
+ [8] J. B. Wilhelmy, E. Cheifetz, R. C. Jared, S. G. Thompson, H. R. Bowman,           [17] P. E. Garrett, M. Zielińska, E. Clément, An experimental view on shape
+     J. O. Rasmussen, Angular momentum of primary products formed in the                    coexistence in nuclei, Progress in Particle and Nuclear Physics 124 (2022)
+     spontaneous fission of 252 Cf, Phys. Rev. C 5 (1972) 2041–2060. doi:                   103931. doi:10.1016/j.ppnp.2021.103931.
+     10.1103/PhysRevC.5.2041.                                                               URL https://www.sciencedirect.com/science/article/pii/
+     URL https://link.aps.org/doi/10.1103/PhysRevC.5.2041                                   S0146641021000922
+ [9] J. N. Wilson, D. Thisse, M. Lebois, N. Jovančević, D. Gjestvang, R. Cana-       [18] T. Togashi, Y. Tsunoda, T. Otsuka, N. Shimizu, Quantum Phase Tran-
+     van, M. Rudigier, D. Étasse, R.-B. Gerst, L. Gaudefroy, E. Adamska,                   sition in the Shape of Zr isotopes, Phys. Rev. Lett. 117 (2016) 172502.
+     P. Adsley, A. Algora, M. Babo, K. Belvedere, J. Benito, G. Benzoni,                    doi:10.1103/PhysRevLett.117.172502.
+     A. Blazhev, A. Boso, S. Bottoni, M. Bunce, R. Chakma, N. Cieplicka-                    URL https://link.aps.org/doi/10.1103/PhysRevLett.117.
+     Oryńczak, S. Courtin, M. L. Cortés, P. Davies, C. Delafosse, M. Fallot,              172502
+     B. Fornal, L. Fraile, A. Gottardo, V. Guadilla, G. Häfner, K. Hauschild,         [19] B. Cheal, M. Gardner, M. Avgoulea, J. Billowes, M. Bissell, P. Camp-
+     M. Heine, C. Henrich, I. Homm, F. Ibrahim, Ł. W. Iskra, P. Ivanov,                     bell, T. Eronen, K. Flanagan, D. Forest, J. Huikari, A. Jokinen,
+     S. Jazrawi, A. Korgul, P. Koseoglou, T. Kröll, T. Kurtukian-Nieto,                    B. Marsh, I. Moore, A. Nieminen, H. Penttilä, S. Rinta-Antila, B. Tord-
+     L. Le Meur, S. Leoni, J. Ljungvall, A. Lopez-Martens, R. Lozeva,                       off, G. Tungate, J. Äystö, The shape transition in the neutron-rich
+     I. Matea, K. Miernik, J. Nemer, S. Oberstedt, W. Paulsen, M. Piersa,                   yttrium isotopes and isomers, Phys. Lett., Section B: Nuclear, Elemen-
+     Y. Popovitch, C. Porzio, L. Qi, D. Ralet, P. H. Regan, K. Rezynkina,                   tary Particle and High-Energy Physics 645 (2-3) (2007) 133 – 137.
+     V. Sánchez-Tembleque, S. Siem, C. Schmitt, P.-A. Söderström, C. Sürder,            doi:10.1016/j.physletb.2006.12.053.
+     G. Tocabens, V. Vedia, D. Verney, N. Warr, B. Wasilewska, J. Wieder-                   URL https://www.scopus.com/inward/record.uri?eid=2-s2.
+     hold, M. Yavahchova, F. Zeiser, S. Ziliani, Angular momentum gen-                      0-33846224681&doi=10.1016%2fj.physletb.2006.12.053&
+     eration in nuclear fission, Nature 590 (7847) (2021) 566–570. doi:                     partnerID=40&md5=22382be9f8cb6d938143e740f5ce5131
+     10.1038/s41586-021-03304-w.                                                       [20] W. Urban, M. Czerwiński, J. Kurpeta, T. Rzaca-Urban, J. Wiśniewski,
+[10] V. Rakopoulos, M. Lantz, S. Pomp, A. Solders, A. Al-Adili, L. Canete,                  T. Materna, L. Iskra, A. Smith, I. Ahmad, A. Blanc, H. Faust,
+     T. Eronen, A. Jokinen, A. Kankainen, A. Mattera, I. D. Moore,
+
+                                                                                   5
+     U. Köster, M. Jentschel, P. Mutti, T. Soldner, G. Simpson, J. Pinston,               F. Herfurth, M. Kowalska, S. Kreim, Y. Litvinov, D. Lunney, V. Manea,
+     G. De France, C. Ur, V.-V. Elomaa, T. Eronen, J. Hakala, A. Jokinen,                  D. Neidherr, M. Rosenbusch, L. Schweikhard, J. Stanja, K. Zuber,
+     A. Kankainen, I. Moore, J. Rissanen, A. Saastamoinen, J. Szerypo,                     Isoltrap’s multi-reflection time-of-flight mass separator/spectrometer,
+     C. Weber, J. Äystö, Shape coexistence in the odd-odd nucleus y 98:                  International Journal of Mass Spectrometry 349-350 (1) (2013) 123 –
+     The role of the g9/2 neutron extruder, Phys. Rev. C 96 (4) (2017).                    133. doi:10.1016/j.ijms.2013.03.020.
+     doi:10.1103/PhysRevC.96.044333.                                                       URL            https://www.scopus.com/inward/record.uri?eid=
+     URL           https://www.scopus.com/inward/record.uri?eid=                           2-s2.0-84885628440&doi=10.1016%2fj.ijms.2013.03.020&
+     2-s2.0-85032572856&doi=10.1103%2fPhysRevC.96.044333&                                  partnerID=40&md5=7a8ae87acd9b269f9fc13d0cb9ecf906
+     partnerID=40&md5=566c685fd646e8f061dd418c90421746                                [32] P. Schury, M. Wada, Y. Ito, F. Arai, S. Naimi, T. Sonoda, H. Wollnik,
+[21] I. Angeli, K. Marinova, Table of experimental nuclear ground state charge             V. Shchepunov, C. Smorra, C. Yuan, A high-resolution multi-reflection
+     radii: An update, Atomic Data and Nuclear Data Tables 99 (1) (2013) 69–               time-of-flight mass spectrograph for precision mass measurements at
+     95. doi:https://doi.org/10.1016/j.adt.2011.12.006.                                    riken/slowri, Nuclear Instruments and Methods in Physics Research Sec-
+     URL https://www.sciencedirect.com/science/article/pii/                                tion B: Beam Interactions with Materials and Atoms 335 (2014) 39–53.
+     S0092640X12000265                                                                     doi:https://doi.org/10.1016/j.nimb.2014.05.016.
+[22] A. Nieminen, J. Huikari, A. Jokinen, J. Äystö, P. Campbell, E. Cochrane,            URL https://www.sciencedirect.com/science/article/pii/
+     Beam cooler for low-energy radioactive ions, Nucl. Instrum. Methods                   S0168583X1400559X
+     Phys. Res. A 469 (2) (2001) 244–253. doi:10.1016/S0168-9002(00)                  [33] M. Rosenbusch, M. Wada, S. Chen, A. Takamine, S. Iimura, D. Hou,
+     00750-6.                                                                              W. Xian, S. Yan, P. Schury, Y. Hirayama, Y. Ito, H. Ishiyama, S. Kimura,
+     URL https://www.sciencedirect.com/science/article/pii/                                T. Kojima, J. Lee, J. Liu, S. Michimasa, H. Miyatake, J. Moon, M. Mukai,
+     S0168900200007506                                                                     S. Naimi, S. Nishimura, T. Niwase, T. Sonoda, Y. Watanabe, H. Wollnik,
+[23] V. Virtanen, T. Eronen, A. Kankainen, O. Beliuskina, P. Campbell, R. De-              The new mrtof mass spectrograph following the zerodegree spectrometer
+     laplanche, Z. Ge, R. de Groote, M. Hukkanen, A. Jaries, R. Kronholm,                  at riken’s ribf facility, Nuclear Instruments and Methods in Physics
+     I. Moore, A. Raggio, A. de Roubin, J. Ruotsalainen, M. Schuh, Minia-                  Research, Section A: Accelerators, Spectrometers, Detectors and Associ-
+     turised cooler-buncher for reduction of longitudinal emittance at igisol,             ated Equipment 1047 (2023). doi:10.1016/j.nima.2022.167824.
+     Nuclear Instruments and Methods in Physics Research Section A: Accel-                 URL            https://www.scopus.com/inward/record.uri?eid=
+     erators, Spectrometers, Detectors and Associated Equipment 1072 (2025)                2-s2.0-85145663733&doi=10.1016%2fj.nima.2022.167824&
+     170186. doi:https://doi.org/10.1016/j.nima.2024.170186.                               partnerID=40&md5=e1e0edbdc0d3fba9a6fd1a2eb17ae929
+     URL https://www.sciencedirect.com/science/article/pii/                           [34] A. A. Kwiatkowski, J. Dilling, S. Malbrunot-Ettenauer, M. P. Reiter, 15
+     S0168900224011124                                                                     years of precision mass measurements at titan, Eur. Phys. J. A 60 (4)
+[24] V. Virtanen, To be submitted.                                                         (2024). doi:10.1140/epja/s10050-024-01241-6.
+[25] T. Eronen, V. Kolhinen, V.-V. Elomaa, D. Gorelov, U. Hager, J. Hakala,                URL https://www.scopus.com/inward/record.uri?eid=2-s2.
+     A. Jokinen, A. Kankainen, P. Karvonen, S. Kopecky, I. Moore, H. Pent-                 0-85191386959&doi=10.1140%2fepja%2fs10050-024-01241-6&
+     tilä, S. Rahaman, S. Rinta-Antila, J. Rissanen, A. Saastamoinen,                     partnerID=40&md5=9a0a9e9d4afc33caa2485ef7de63aacc
+     J. Szerypo, C. Weber, J. Äystö, Jyfltrap: A penning trap for precision         [35] P. Chauveau, P. Delahaye, G. De France, S. El Abir, J. Lory, Y. Mer-
+     mass spectroscopy and isobaric purification, Eur. Phys. J. A 48 (4) (2012)            rer, M. Rosenbusch, L. Schweikhard, R. Wolf, Pilgrim, a multi-
+     1 – 21. doi:10.1140/epja/i2012-12046-1.                                               reflection time-of-flight mass spectrometer for spiral2-s3 at ganil,
+     URL           https://www.scopus.com/inward/record.uri?eid=                           Nuclear Instruments and Methods in Physics Research, Section B:
+     2-s2.0-84860489504&doi=10.1140%2fepja%2fi2012-12046-1&                                Beam Interactions with Materials and Atoms 376 (2016) 211 – 215.
+     partnerID=40&md5=3ce44275cc456f80230c8936b8689b03                                     doi:10.1016/j.nimb.2016.01.025.
+[26] B. Singh, J. Chen, Nuclear data sheets for a=100, Nuclear Data Sheets                 URL            https://www.scopus.com/inward/record.uri?eid=
+     172 (2021) 1–542. doi:https://doi.org/10.1016/j.nds.2021.                             2-s2.0-84957068765&doi=10.1016%2fj.nimb.2016.01.025&
+     02.001.                                                                               partnerID=40&md5=6238cf932933b30348010e0a79144f08
+     URL https://www.sciencedirect.com/science/article/pii/                           [36] B. Schultz, J. Kelly, C. Nicoloff, J. Long, S. Ryan, M. Brodeur, Construc-
+     S0090375221000016                                                                     tion and simulation of a multi-reflection time-of-flight mass spectrometer
+[27] K. Baczynska, J. Billowes, P. Campbell, F. C. Charlwood, B. Cheal,                    at the university of notre dame, Nuclear Instruments and Methods in
+     T. Eronen, D. H. Forest, A. Jokinen, T. Kessler, I. D. Moore, M. Rüffer,             Physics Research, Section B: Beam Interactions with Materials and
+     G. Tungate, J. Äystö, Nuclear spin determination of 100my by collinear              Atoms 376 (2016) 251 – 255. doi:10.1016/j.nimb.2016.02.043.
+     laser spectroscopy of optically pumped ions, Journal of Physics G: Nu-                URL            https://www.scopus.com/inward/record.uri?eid=
+     clear and Particle Physics 37 (10) (2010) 105103. doi:10.1088/                        2-s2.0-84978009710&doi=10.1016%2fj.nimb.2016.02.043&
+     0954-3899/37/10/105103.                                                               partnerID=40&md5=4a1d88cfb4c0939a86765444a04527f0
+     URL https://dx.doi.org/10.1088/0954-3899/37/10/105103                            [37] S. Ayet San Andrés, C. Hornung, J. Ebert, W. R. Plaß, T. Dickel, H. Geis-
+[28] D. De Frenne, Nuclear data sheets for a = 102, Nuclear Data Sheets                    sel, C. Scheidenberger, J. Bergmann, F. Greiner, E. Haettner, C. Jesch,
+     110 (8) (2009) 1745–1915. doi:https://doi.org/10.1016/j.nds.                          W. Lippert, I. Mardor, I. Miskun, Z. Patyk, S. Pietri, A. Pihktelev,
+     2009.06.002.                                                                          S. Purushothaman, M. P. Reiter, A.-K. Rink, H. Weick, M. I. Yavor,
+     URL https://www.sciencedirect.com/science/article/pii/                                S. Bagchi, V. Charviakova, P. Constantin, M. Diwisch, A. Finlay, S. Kaur,
+     S0090375209000581                                                                     R. Knöbel, J. Lang, B. Mei, I. D. Moore, J.-H. Otto, I. Pohjalainen,
+[29] T. Dickel, W. Plaß, A. Becker, U. Czok, H. Geissel, E. Haettner, C. Jesch,            A. Prochazka, C. Rappold, M. Takechi, Y. K. Tanaka, J. S. Winfield,
+     W. Kinsel, M. Petrick, C. Scheidenberger, A. Simon, M. Yavor, A high-                 X. Xu, High-resolution, accurate multiple-reflection time-of-flight mass
+     performance multiple-reflection time-of-flight mass spectrometer and iso-             spectrometry for short-lived, exotic nuclei of a few events in their
+     bar separator for the research with exotic nuclei, Nucl. Instrum. Meth-               ground and low-lying isomeric states, Phys. Rev. C 99 (2019) 064313.
+     ods Phys. Res. A: Accelerators, Spectrometers, Detectors and Associ-                  doi:10.1103/PhysRevC.99.064313.
+     ated Equipment 777 (2015) 172–188. doi:10.1016/j.nima.2014.                           URL            https://link.aps.org/doi/10.1103/PhysRevC.99.
+     12.094.                                                                               064313
+     URL https://www.sciencedirect.com/science/article/pii/                           [38] S. Cannarozzo, From scission to metastability: the role of isomeric yield
+     S0168900214015629                                                                     ratios in fission studies, Phd thesis, Uppsala University, Uppsala (2025).
+[30] T. Dickel, A. Mollaebrahimi, Unveiling nuclear isomers through                   [39] S. Eliseev, K. Blaum, M. Block, C. Droese, M. Goncharov, E. Mi-
+     multiple-reflection time-of-flight mass spectrometry, The Eur. Phys.                  naya Ramirez, D. A. Nesterenko, Y. N. Novikov, L. Schweikhard,
+     J. Special Topics 233 (5) (2024) 1181–1190. doi:10.1140/epjs/                         Phase-imaging ion-cyclotron-resonance measurements for short-
+     s11734-024-01156-9.                                                                   lived nuclides, Phys. Rev. Lett. 110 (2013) 082501.                   doi:
+     URL https://doi.org/10.1140/epjs/s11734-024-01156-9                                   10.1103/PhysRevLett.110.082501.
+[31] R. Wolf, F. Wienholtz, D. Atanasov, D. Beck, K. Blaum, C. Borgmann,                   URL https://link.aps.org/doi/10.1103/PhysRevLett.110.
+
+
+                                                                                  6
+     082501                                                                                 URL http://dx.doi.org/10.1007/BF02349539
+[40] D. Nesterenko, T. Eronen, A. Kankainen, L. Canete, A. Jokinen,                    [51] D. E. Troutner, R. L. Ferguson, G. D. O‘Kelley, Yields and Half-Lives in
+     I. Moore, H. Penttilä, S. Rinta-Antila, A. de Roubin, M. Vilen,                       the Mass-99 Fission Product Chain, Physical Review 130 (1963) 1466.
+     Phase-imaging ion-cyclotron-resonance technique at the jyfltrap dou-                   doi:10.1103/PhysRev.130.1466.
+     ble penning trap mass spectrometer, Eur. Phys. J. A 54 (9) (2018).                     URL http://dx.doi.org/10.1103/PhysRev.130.1466
+     doi:10.1140/epja/i2018-12589-y.                                                   [52] H. Denschlag, G. Fischbach, H. Meixler, G. Paffrath, W. Rudolph,
+     URL           https://www.scopus.com/inward/record.uri?eid=                            M. Weis, K. Wolfsberg, Progress Report 1976, inst. Nuclear Chem. Mainz
+     2-s2.0-85053236153&doi=10.1140%2fepja%2fi2018-12589-y&                                 Univ. Annual Reports (1977).
+     partnerID=40&md5=6c9f3ef8f593a43f33b5271258c4569d                                 [53] M. Weis, H. O. Denschlag, Fractional independent yields of 99 Y, 99 Zr,
+[41] D. A. Nesterenko, T. Eronen, Z. Ge, A. Kankainen, M. Vilen, Study of                   99m Nb and 99g Nb in the thermal neutron induced fission of 235 U, Jour-
+
+     radial motion phase advance during motion excitations in a Penning trap                nal of Inorganic and Nuclear Chemistry 43 (1981) 437. doi:10.1016/
+     and accuracy of JYFLTRAP mass spectrometer, Eur. Phys. J. A 57 (11)                    0022-1902(81)80480-0.
+     (2021) 302. doi:10.1140/epja/s10050-021-00608-3.                                       URL http://dx.doi.org/10.1016/0022-1902(81)80480-0
+[42] Z. Gao, A. Solders, A. Al-Adili, O. Beliuskina, T. Eronen,                        [54] S. V. Tipnis, J. M. Campbell, G. P. Couchell, S. Li, H. V. Nguyen, D. J.
+     A. Kankainen, M. Lantz, I. Moore, D. Nesterenko, H. Penttilä,                         Pullen, W. A. Schier, E. H. Seabury, T. R. England, Yields of short-lived
+     S. Pomp, H. Sjöstrand, Applying machine learning methods for the                      fission products produced following 235 U(nth , f ), Phys. Rev. C 58 (1998)
+     analysis of two-dimensional mass spectra, Eur. Phys. J. A 59 (7) (2023).               905–915. doi:10.1103/PhysRevC.58.905.
+     doi:https://doi.org/10.1140/epja/s10050-023-01080-x.                                   URL https://link.aps.org/doi/10.1103/PhysRevC.58.905
+     URL https://www.scopus.com/inward/record.uri?eid=2-s2.                            [55] Vop.At.Nauki i Tekhn.,Ser.Yaderno-Reak.Konstanty (1) (1985) 66.
+     0-85165938661&doi=10.1140%2fepja%2fs10050-023-01080-x&                            [56] A. Bail, O. Serot, L. Mathieu, O. Litaize, T. Materna, U. Köster, H. Faust,
+     partnerID=40&md5=e0e42bda2b3929be80278f3f375c2e74                                      A. Letourneau, S. Panebianco, Isotopic yield measurement in the heavy
+[43] Cannarozzo, Simone, Pomp, Stephan, Solders, Andreas, Al-Adili, Ali,                    mass region for 239 pu thermal neutron induced fission, Phys. Rev. C 84
+     Gao, Zhihao, Lantz, Mattias, Phase-imaging ion cyclotron resonance                     (2011) 034605. doi:10.1103/PhysRevC.84.034605.
+     data analysis for isomeric yield ratios measurement, EPJ Web Conf. 322                 URL           https://link.aps.org/doi/10.1103/PhysRevC.84.
+     (2025) 08007. doi:10.1051/epjconf/202532208007.                                        034605
+     URL https://doi.org/10.1051/epjconf/202532208007                                  [57] C. Lietz, H. O. Denschlag, W. Ditz, U. Guttler, B. Sohnius, P. Stumpf,
+[44] G. Savard, S. Becker, G. Bollen, H.-J. Kluge, R. Moore, T. Otto,                       H. Faust, Isomeric Ratios and Distribution of Angular Momentum in
+     L. Schweikhard, H. Stolzenberg, U. Wiess, A new cooling technique                      the Reaction 233 U(nth ,f) at Various Kinetic Energies of the Fragments.,
+     for heavy ions in a penning trap, Phys. Lett. A 158 (5) (1991) 247–252.                Progress Report 272U, report from CEC-Countries and CEC to NEANDC
+     doi:10.1016/0375-9601(91)91008-2.                                                      (1986).
+     URL https://www.sciencedirect.com/science/article/pii/                            [58] F. Martin, C. Sage, G. Kessedjian, C. O. Bacri, A. Bidaud, A. Billebaud,
+     0375960191910082                                                                       N. Capellan, S. Chabod, R. Cywinski, X. Doligez, H. Faust, U. Köster,
+[45] S. Cannarozzo, Isomeric yield ratio studies in nuclear reactions and                   A. Letourneau, T. Materna, L. Mathieu, O. Méplan, S. Panebianco,
+     alpha-particle induced fission of thorium, Licentiate thesis, Uppsala                  O. Sérot, Measurements of the mass and isotopic yields of the 233u(nth, f)
+     University, Uppsala, available at https://uu.diva-portal.org/                          reaction at the lohengrin spectrometer, in: 2011 2nd International Confer-
+     smash/record.jsf?pid=diva2:1842007 (2023).                                             ence on Advancements in Nuclear Instrumentation, Measurement Meth-
+     URL             https://urn.kb.se/resolve?urn=urn:nbn:se:uu:                           ods and their Applications, 2011, pp. 1–7. doi:10.1109/ANIMMA.
+     diva-524345                                                                            2011.6172920.
+[46] N. Otuka, E. Dupont, V. Semkova, B. Pritychenko, A. Blokhin,                      [59] M. König, G. Bollen, H.-J. Kluge, T. Otto, J. Szerypo, Quadrupole exci-
+     M. Aikawa, S. Babykina, M. Bossant, G. Chen, S. Dunaeva, R. Forrest,                   tation of stored ion motion at the true cyclotron frequency, International
+     T. Fukahori, N. Furutachi, S. Ganesan, Z. Ge, O. Gritzay, M. Herman,                   Journal of Mass Spectrometry and Ion Processes 142 (1) (1995) 95–116.
+     S. Hlavač, K. Katō, B. Lalremruata, Y. Lee, A. Makinaga, K. Matsumoto,               doi:https://doi.org/10.1016/0168-1176(95)04146-C.
+     M. Mikhaylyukova, G. Pikulina, V. Pronyaev, A. Saxena, O. Schw-                        URL https://www.sciencedirect.com/science/article/pii/
+     erer, S. Simakov, N. Soppera, R. Suzuki, S. Takács, X. Tao, S. Taova,                 016811769504146C
+     F. Tárkányi, V. Varlamov, J. Wang, S. Yang, V. Zerkin, Y. Zhuang,               [60] M. Hukkanen, W. Ryssens, P. Ascher, M. Bender, T. Eronen, S. Grévy,
+     Towards a more complete and accurate experimental nuclear reaction                     A. Kankainen, M. Stryjczyk, L. Al Ayoubi, S. Ayet, O. Beliuskina,
+     data library (exfor): International collaboration between nuclear reac-                C. Delafosse, W. Gins, M. Gerbaux, A. Husson, A. Jokinen, D. A.
+     tion data centres (nrdc), Nuclear Data Sheets 120 (2014) 272–276. doi:                 Nesterenko, I. Pohjalainen, M. Reponen, S. Rinta-Antila, A. de Roubin,
+     10.1016/j.nds.2014.07.065.                                                             A. P. Weaver, Odd-odd neutron-rich rhodium isotopes studied with
+     URL https://www.sciencedirect.com/science/article/pii/                                 the double penning trap jyfltrap, Phys. Rev. C 107 (2023) 014306.
+     S0090375214005171                                                                      doi:10.1103/PhysRevC.107.014306.
+[47] H. Kudo, M. Maruyama, M. Tanikawa, T. Shinozuka, M. Fujioka, Most                      URL          https://link.aps.org/doi/10.1103/PhysRevC.107.
+     Probable Charge of Fission Products in 24 MeV Proton Induced Fission                   014306
+     of 238 U, Physical Review, Part C, Nuclear Physics 57 (1998) 178. doi:            [61] M. Hukkanen, W. Ryssens, P. Ascher, M. Bender, T. Eronen, S. Grévy,
+     10.1103/PhysRevC.57.178.                                                               A. Kankainen, M. Stryjczyk, L. Al Ayoubi, S. Ayet, O. Beliuskina,
+     URL http://dx.doi.org/10.1103/PhysRevC.57.178                                          C. Delafosse, Z. Ge, M. Gerbaux, W. Gins, A. Husson, A. Jaries,
+[48] J. M. Campbell, G. P. Couchell, S. Li, H. V. Nguyen, D. J. Pullen, E. H.               S. Kujanpää, M. Mougeot, D. A. Nesterenko, S. Nikas, H. Penttilä,
+     Seabury, W. A. Schier, S. V. Tipnis, T. R. England, Yields of Short-                   I. Pohjalainen, A. Raggio, M. Reponen, S. Rinta-Antila, A. de Roubin,
+     Lived Fission Products following 238 U Fast Fission, Vol. 2, 1997, p. 1323,            J. Ruotsalainen, V. Virtanen, A. P. Weaver, Binding energies of ground
+     conf.on Nucl.Data for Sci.and Techn., Trieste 1997.                                    and isomeric states in neutron-rich ruthenium isotopes: Measurements
+[49] M. Tanikawa, H. Kudo, H. Sunaoshi, M. Wada, T. Shinozuka, M. Fu-                       at jyfltrap and comparison to theory, Phys. Rev. C 108 (2023) 064315.
+     jioka, Isomeric yield ratios of fission products in the system of 24 mev               doi:10.1103/PhysRevC.108.064315.
+     proton-induced fission of 238 U, Zeitschrift für Physik A Hadrons and                 URL          https://link.aps.org/doi/10.1103/PhysRevC.108.
+     Nuclei 347 (1) (1993) 53–62. doi:10.1007/BF01301277.                                   064315
+     URL https://www.scopus.com/inward/record.uri?eid=2-s2.                            [62] J. Ruotsalainen, M. Stryjczyk, submitted.
+     0-0001879739&doi=10.1007%2fBF01301277&partnerID=40&
+     md5=436b2ff82e66c7da758cf3c52443423f
+[50] S. Goto, D. Kaji, H. Kudo, M. Fujita, T. Shinozuka, M. Fujioka, Iso-
+     meric Yield Ratios of Fission Products in Proton-Induced Fission of
+     232 Th, Journal of Radioanalytical and Nuclear Chemistry 239 (1999) 109.
+
+     doi:10.1007/BF02349539.
+
+
+                                                                                   7
+

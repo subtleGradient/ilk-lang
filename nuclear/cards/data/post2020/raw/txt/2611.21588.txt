@@ -1,0 +1,430 @@
+                                           Recent Advances and Precision Measurements with the
+                                           JYFLTRAP Double Penning Trap Mass Spectrometer
+                                           Zhuang Ge1 , Natalia Ambrosio-Macias1 , Anita Candiello1,2 , Saikumar Chinthakayala1,3 , Tommi Ero-
+                                           nen1 , Arthur Jaries1,4,5 , Anu Kankainen1 , Angelos Karadimas1,2 , Brian Kootte1 , Maxime Mougeot1 ,
+                                           Iain Moore1 , Luis Miguel Motilla Martinez1,3 , Heikki Penttilä1 , Stefanos Pelonis1,2 , Prince
+                                           Shaheen Parvez1,6 , Mikael Reponen1 , Simon Rausch1 , Jouni Ruotsalainen1,6 , Alexandre Roger1 ,
+
+
+
+
+arXiv:2611.21588v1 [nucl-ex] 16 Nov 2026
+                                           Wirunchana Rattanasakuldilok1 , Jan Saren1 , Marek Stryjczyk1,7 , Jouni Suhonen1 , Ville Virta-
+                                           nen1,3 , Miikka Winter1 , and the IGISOL Collaboration1
+                                           1 Department of Physics, University of Jyväskylä, P.O. Box 35, FI-40014 Jyväskylä, Finland
+                                           2 KU Leuven, Instituut voor Kern- en Stralingsfysica, B-3001 Leuven, Belgium
+                                           3 GANIL, CEA/DSM-CNRS/IN2P3, Bd Henri Becquerel, 14000 Caen, France
+                                           4 Max-Planck-Institut für Kernphysik, Saupfercheckweg 1, 69117 Heidelberg, Germany
+                                           5 Experimental Physics Department, CERN, CH-1211 Geneva 23, Switzerland
+                                           6 GSI Helmholtzzentrum für Schwerionenforschung GmbH, 64291 Darmstadt, Germany
+                                           7 Institut Laue-Langevin, 38042 Grenoble, France
+
+                                           Corresponding author: zhuang.z.ge@jyu.fi
+
+                                           (Received September 25, 2026)
+
+                                           High-precision atomic-mass measurements with the JYFLTRAP double Penning-trap mass spec-
+                                           trometer at the IGISOL facility provide direct information on decay energies, nuclear binding and
+                                           shell evolution, isomer excitation energies, and masses relevant to nuclear astrophysics. Recent
+                                           work has combined the phase-imaging ion-cyclotron-resonance (PI-ICR) method with established
+                                           ion-purification and selective ion-production techniques to study low-yield nuclei and resolve iso-
+                                           meric states. At JYFLTRAP/IGISOL, mass-selective buffer-gas cooling, Ramsey cleaning, reso-
+                                           nance ionization spectroscopy (RIS), phase-dependent cleaning, and species-resolved PI-ICR anal-
+                                           ysis are used in complementary combinations according to the ion yield and the required separation.
+                                           Laser-frequency tagging correlates individual ion events with the corresponding laser frequency and
+                                           enables state-resolved resonance-ionization spectra. Selected ion bunches are used for direct mass
+                                           measurements with PI-ICR or time-of-flight ion-cyclotron resonance (TOF-ICR), for ion counting,
+                                           or for post-trap decay spectroscopy. When multiple species or states are present, resolved PI-ICR
+                                           phase spots allow the mass-measurement data to be assigned to the corresponding component. Ex-
+                                           amples from the recent program include high-precision Q-value measurements, neutron-deficient
+                                           nuclei below 100 Sn, neutron-rich fission fragments, rapid structural evolution around N ≈ 60, and
+                                           rare-earth nuclei relevant to the astrophysical r process.
+                                           KEYWORDS: Penning-trap mass spectrometry, JYFLTRAP, PI-ICR, decay Q value, nuclear iso-
+                                           mer, low-Q decay, r process
+
+
+
+                                           1   Introduction
+                                              Atomic masses provide direct access to binding energies, nucleon separation energies, shell
+                                           gaps, reaction thresholds, isomer excitation energies, and decay-energy releases. Precision mass
+
+
+                                                                                             1
+measurements therefore connect nuclear-structure and astrophysics studies with investigations of
+weak decays and other precision applications. High precision must be accompanied by reliable
+isotope and nuclear-state assignment: if a low-lying isomer or another component is not resolved,
+the measured mass can be assigned to the wrong nuclear state, with an energy difference far larger
+than the statistical uncertainty of the measurement.
+    The IGISOL method is particularly effective for precision mass measurements because reaction
+products are stopped in helium and extracted largely independently of their chemical properties [1].
+At JYFLTRAP, the double Penning trap combines this production mechanism with high-resolution
+ion purification and precision mass determination in a 7-T superconducting magnet [2, 3]. The
+mass of the ion of interest is determined from its cyclotron-frequency ratio to a reference ion. The
+commissioning and subsequent routine use of PI-ICR at JYFLTRAP [4,5] have been especially im-
+portant because ion species and isomeric states with sufficiently different cyclotron frequencies can
+be resolved as distinct phase spots for suitable phase-accumulation times. Together with selective
+ion-source and cleaning methods, PI-ICR has enabled precision measurements of low-yield nuclei
+and low-lying isomeric states.
+    Figure 1 summarizes a selection of published JYFLTRAP results since AME2020 (2021–
+2026) [6, 7] discussed in this review. The highlighted nuclei span low-Q β and electron-capture
+decays, neutron-deficient nuclei below 100 Sn, neutron-rich systems toward 78 Ni and 132 Sn, the
+rapidly changing N ≈ 60 region, and rare-earth nuclei relevant to the astrophysical r process. For
+direct decay-energy measurements, both members of a directly measured parent–daughter pair are
+included. For other mass measurements, both the ion of interest and the reference nuclide are in-
+cluded when they are explicitly documented in the source data; this criterion is applied consistently
+throughout the chart.
+
+
+              RFQ          PURIFICATION             PRECISION
+                               TRAP                   TRAP
+           accumulation                               isomeric
+                          isobaric
+              cooling                                  cleaning
+                          cleaning
+             bunching                                [if needed]
+                                      re-cooling
+                                     re-centering
+                                                     TOF-ICR
+                                                    measurement
+
+           (a)                                        PI-ICR
+                                                    measurement
+
+
+
+
+                                                                                           (b)
+
+
+
+
+Figure 1: Overview of selected recent JYFLTRAP mass, isomer, and decay-energy measurements
+from the 2021–2026 period. The chart contains 133 highlighted nuclides from recent JYFLTRAP
+measurements, including 48 for which long-lived nuclear states were resolved and it illustrates the
+broad coverage of the program. The upper-left flow diagram (a) summarizes RFQ accumulation,
+preparation-trap purification, optional isomeric cleaning, and precision-trap TOF-ICR or PI-ICR
+measurements. The lower-right schematic (b) shows the JYFLTRAP double-trap geometry in the
+7-T magnetic field and the position-sensitive MCP detector used for phase imaging; the small inset
+illustrates representative ion-motion and phase-manipulation patterns used for ion centering and
+damping, as well as for checks of the trapping-field homogeneity.
+
+
+
+
+                                                                   2
+2   Ion preparation, selective production, and PI-ICR identification at JYFLTRAP
+     The IGISOL–JYFLTRAP measurement chain combines ion production with RFQ accumula-
+tion, cooling, and bunching [8, 9], preparation-trap purification, and precision-trap mass measure-
+ments [2, 3]. In the precision trap, the mass is obtained from the cyclotron-frequency ratio between
+the ion of interest and a reference ion. PI-ICR adds position-sensitive phase imaging [4, 5]: with a
+suitable phase-accumulation time, ion species or nuclear states with sufficiently different cyclotron
+frequencies appear as separate phase spots. Selective ion production and higher-resolution cleaning
+can therefore be combined with PI-ICR to monitor the ion composition and assign the measured
+component to a specific isotope or isomeric state.
+     For precision mass-ratio measurements, reference-ion and ion-of-interest measurements are in-
+terleaved so that temporal magnetic-field variations can be interpolated and their effect minimized.
+Same-A or nearby-mass reference ions are used when available to reduce mass-dependent system-
+atic effects. Low ion counts per bunch minimize ion–ion interactions. Cleaning frequencies and
+phase-accumulation times are varied when needed, and the data are checked for contamination
+and ion-number-dependent shifts by comparing frequency ratios for different detected ion-count
+classes. When more than one isotope or isomeric state is present, PI-ICR phase-spot gates allow
+the frequency-ratio data for each resolved component to be analyzed separately.
+     Figure 2 shows four examples in which ion-preparation or selective-production methods are
+combined with PI-ICR for isotope- or state-resolved identification.
+     Buffer-gas cleaning + PI-ICR. Mass-selective buffer-gas cooling in the preparation trap is used
+to purify and center the ions before transfer to the precision trap. Cleaning-frequency scans can be
+evaluated using species-resolved PI-ICR ion counts. In the A = 154 example in Fig. 2(a), 154 Sm,
+154 Pm, and 154 Nd are clearly separated in the corresponding PI-ICR phase image. Applying phase-
+
+spot gates makes it possible to evaluate the preparation-trap cleaning response species by species
+and to select the quadrupolar cleaning frequency for the desired component. The panel is included
+as a representative recent measurement example of the combined cleaning and PI-ICR identification
+procedure.
+     Ramsey cleaning + PI-ICR. When the required separation cannot be achieved with buffer-
+gas cleaning alone, Ramsey dipolar cleaning in the precision trap is used to separate ion species
+or isomeric states with small mass differences. The unwanted component is excited to a larger
+radial amplitude and removed during transfer back through the narrow diaphragm, after which the
+remaining ions are re-cooled and re-centered in the preparation trap. In the A = 136 example in
+Fig. 2(b), the cleaning-frequency response is determined separately for 136 Cs, 136 Xe, and 136m Cs
+using PI-ICR phase-spot gates for the corresponding resolved components; the same phase image
+verifies the ion composition after cleaning. This procedure was applied in the direct 136 Cs–136 Ba
+decay-energy measurement [10].
+     Laser-frequency tagging + PI-ICR. Resonance ionization spectroscopy provides element
+and/or state selectivity at the ion source. When the used laser frequency is recorded for each
+detected ion, events from a chosen isotope or isomeric state can be selected with PI-ICR phase-spot
+gates; correlating those events with the tagged laser frequency then yields a separate laser spectrum
+for that component. Figure 2(c) illustrates this procedure for 96 Ag and 96m Ag. PI-ICR-assisted
+resonance-ionization spectroscopy was previously demonstrated for neutron-deficient silver iso-
+topes at very low ion rates [11]. The hot-cavity catcher laser ion source together with PI-ICR was
+subsequently used for the high-precision mass measurements of 95−97 Ag below 100 Sn [12].
+     Phase-dependent cleaning + PI-ICR. Close-lying ion species can also be separated using the
+difference in their accumulated radial phases. After a selected phase-evolution time, the extrac-
+tion timing for transfer back through the narrow diaphragm to the preparation trap is adjusted so
+that the desired component is transmitted while another component is suppressed. The lower-right
+panel of Fig. 2 illustrates this procedure for 144 Sm, 144 Pm, and 144 Nd: the relative ion populations
+change with the extraction-phase delay, and the transmitted species are resolved in the PI-ICR im-
+
+
+                                                  3
+     (a)                 Buffer gas cleaning + PI-ICR       (b)         Ramsey cleaning + PI-ICR
+
+
+
+
+     (c)          Laser tagging + PI-ICR
+                                                            (d)       Phase dependent cleaning + PI-ICR
+
+
+
+
+           Wavelength - 984.49(nm)                                (              )
+
+
+
+
+Figure 2: Four representative JYFLTRAP examples of ion preparation or selective production com-
+bined with PI-ICR phase-spot identification; panels (a) and (d) show recent measurement data. (a)
+Preparation-trap buffer-gas cleaning of the A = 154 isobars 154 Sm, 154 Pm, and 154 Nd, with the cor-
+responding PI-ICR phase spots. (b) Ramsey cleaning of the A = 136 system, where the response
+is evaluated separately for 136 Cs, 136 Xe, and 136m Cs using PI-ICR phase-spot gates. (c) Laser-
+frequency tagging of 96 Ag and 96m Ag; ion events selected with the corresponding phase-spot gates
+are correlated with the tagged laser frequency. (d) Phase-dependent separation of 144 Sm, 144 Pm,
+and 144 Nd by varying the extraction-phase delay; the upper axis gives the corresponding relative
+cleaning phase from 0◦ to 360◦ . The PI-ICR images allow the transmitted ion species or isomeric
+state to be assigned; measurements at several phase-accumulation times can be used, when required,
+to confirm an unambiguous assignment.
+
+age. Phase-based separation was demonstrated at JYFLTRAP with short-lived 127 In states [4] and
+provides an additional option when species with small mass differences must be separated within a
+short preparation cycle.
+    These techniques provide complementary selectivity at different stages of the experimental cy-
+cle: resonance ionization at production, mass-selective buffer-gas cooling in the preparation trap,
+Ramsey or phase-dependent cleaning when higher resolving power is required, and PI-ICR phase-
+spot identification during the precision measurement. In laser-spectroscopy measurements, ion
+events selected by the phase-spot gates can also be correlated with the tagged laser frequency. The
+combined approach has enabled precision studies of low-yield isotopes, including state-resolved
+mass measurements, direct decay-energy measurements, and resonance-ionization-spectroscopy
+studies.
+    JYFLTRAP is also being coupled to complementary IGISOL devices. RAPTOR was devel-
+oped to combine resonance-ionization spectroscopy with ion manipulation and laser-assisted state-
+selective purification in conjunction with JYFLTRAP [13]. The commissioned IGISOL MR-TOF
+mass spectrometer provides rapid mass analysis, separation, and ion counting [14]. These devel-
+opments complement the established JYFLTRAP preparation sequence rather than forming part of
+every measurement cycle.
+    Many of the observables discussed below are obtained from mass differences. One- and two-
+neutron separation energies trace changes in nuclear binding, a ground state–isomer mass difference
+gives the corresponding excitation energy, and a parent–daughter mass difference gives the decay Q
+value. In Penning-trap measurements these mass differences are obtained from cyclotron-frequency
+ratios. With PI-ICR and state-selective preparation, the measured component can be assigned to the
+
+
+                                                        4
+corresponding isotope or isomeric state; in suitable cases, relative populations can also be deter-
+mined. Across these measurements, the preparation sequence is chosen to preserve sufficient yield
+while removing or identifying components that could bias the mass determination. The optimum
+combination therefore depends on the ion yield, half-life, and isomeric composition, with PI-ICR
+phase-spot gates providing the final state-resolved event assignment.
+
+3   Low-Q decays and neutrino-mass candidates
+    A low-Q β-decay or electron-capture branch energy enhances the relative spectral weight near
+the corresponding endpoint, but a small ground-state-to-ground-state mass difference alone does
+not define a useful neutrino-mass candidate. The final-state excitation energy, transition type, and
+partial half-life must also be known; for electron capture, atomic-vacancy energies and widths,
+shell occupancy, electron density at the nucleus, exchange and overlap corrections, and shake-
+up and shake-off effects also enter. The recent JYFLTRAP program therefore uses direct mass
+differences as the experimental energy anchor and combines them with nuclear spectroscopy and
+atomic calculations.
+    The measurements have both confirmed and excluded proposed low-Q branches. For 159 Dy, the
+directly measured QEC = 364.73(19) keV gives branch energies of 1.18(19) and 2.68(19) keV to
+selected 159 Tb states [15]. The 131 I measurement gives Qβ− = 972.25(19) keV and establishes an
+allowed branch with Q∗ = 1.03(23) keV [16]. In contrast, improved masses of 72 As, 76 As, and 155 Tb
+showed that several previously proposed ultralow transitions are energetically forbidden [17, 18].
+The 136 Cs measurement also changed the interpretation of two proposed low-energy branches: one
+becomes energetically forbidden, while another remains allowed with a few-keV decay energy [10].
+    A wider set of measurements has progressively replaced evaluation-based branch energies by di-
+rect parent–daughter mass differences. Measurements involving 75 Se/75 As constrained an ultralow
+electron-capture branch in the A = 75 system [19]. For 111 In, the measured QEC = 857.63(17) keV
+leads to candidate branches in the few-keV range when combined with the 111 Cd level scheme [20].
+These cases show the different possible outcomes of a low-Q search: a candidate can survive with
+a substantially reduced energy uncertainty, move outside the interesting range, or be excluded once
+the branch energy is fixed.
+    Recent technetium measurements demonstrate why state resolution and decay-energy precision
+must be treated together. For 95 Tc, the 38.910(40)-keV isomer had to be separated from the ground
+state before a reliable electron-capture Q value could be obtained [21]. For 97 Tc, the directly mea-
+sured QEC = 324.82(21) keV improves the AME2020-based precision by about a factor of 19 and
+gives Q∗EC = 4.8(10) keV for the candidate transition to the 320(1)-keV state in 97 Mo [22]. Simi-
+larly, the 77 As–77 Se mass difference improved the decay-energy precision by about a factor of 24
+relative to AME2020 and fixes a Q∗ = 4.360(70) keV branch [23].
+    Two cases further extend the accessible energy scale. For 110m Ag, a high-precision 109 Ag mass
+measurement using 110 Cd as reference, combined with known spectroscopic information, gives
+an allowed β branch with Q∗ = 405(135) eV [24]. For 113 Sn, the 77.389(19)-keV isomer was
+resolved and the ground-state electron-capture energy was determined as 1039.25(19) keV; an al-
+lowed 9.60(20)-keV branch lies near the L-shell binding energies of the daughter atom, where
+many-electron atomic effects become important [25]. These measurements illustrate the main role
+of Penning-trap data in neutrino-mass candidate searches: not simply to find the smallest tabulated
+Q value, but to determine the relevant branch energy with a well-defined nuclear-state assignment.
+
+4   Masses for nuclear structure, astrophysics, and precision applications
+    Below 100 Sn, the masses of 95−97 Ag and the resolved long-lived states in 96 Ag provide a direct
+test of the N = 50 shell closure on the proton-rich side [12]. The 95 Ag mass was determined
+directly for the first time, while the long-lived states in 96 Ag were separated using the PI-ICR
+method. The resulting separation-energy trends support a robust N = 50 shell closure and provide
+
+
+                                                 5
+improved reaction energetics for calculations involving the neutron-deficient Ag chain. In the same
+experiment, selective hot-cavity laser ionization enhanced the production of the silver isotopes,
+while PI-ICR provided the precision mass measurement and separation of the long-lived states.
+     Toward doubly magic 78 Ni, measurements of 74,75 Ni and 76−78 Cu extended the experimental
+mass surface and improved the corresponding separation-energy systematics [26]. A dedicated
+high-resolution study of 76 Cu subsequently resolved the two long-lived states and established an
+excitation energy of 64.8(25) keV, reversing the earlier ground-state/isomer assignment [27]. The
+ground and isomeric states in 79 Zn were also measured with high precision; the isomer excitation
+energy of about 942 keV provides an important benchmark for shape coexistence close to 78 Ni [28].
+     The neutron-rich A ≈ 100 region shows how precision mass and state-resolved measurements
+trace rapid structural changes. Precision masses of 104 Y, 106 Zr, 104,104m,109 Nb, and 111,112 Mo mapped
+the mass surface across the neutron midshell at N = 66 [29]. New 104−106 Tc masses remove irregu-
+larities in earlier separation-energy trends and indicate a smoother evolution through the N ≈ 60 re-
+gion [30]. State-resolved measurements of 98,100 Y and 100,102 Nb, including states populated through
+in-trap β decay, add isomeric-yield information and clarify the unusual structure of 98 Y [31]. Mea-
+surements of 91 Sr and 95 Y provide further anchors for the same rapidly changing mass surface [32].
+     A broad set of fission-fragment measurements has extended state-resolved information through
+neutron-rich Ru, Rh, Pd, Ag, Cd, In, Sn, Sb, and I isotopes. Long-lived states in 113,115 Ru and
+110,112,114,116,118 Rh have been separated directly, and an additional long-lived state in 114 Rh was
+
+identified in a later dedicated measurement [33–35]. The neutron-rich Ag chain 113−125 Ag has been
+studied through complementary Penning-trap and laser-spectroscopy measurements, including the
+ordering of long-lived states and the discovery of a new isomer in 118 Ag [36, 37]. In 124 Ag the
+188.2(25)-keV isomer excitation energy was determined directly and the improved 124,125 Ag masses
+reduce the mass contribution to the uncertainty of the corresponding neutron-capture rate [38].
+     Measurements of neutron-rich Cd and In isotopes and dedicated studies of low-lying In isomers
+have removed ambiguities from unresolved states and improved local separation-energy trends [39,
+40]. A wider fission-fragment campaign determined new or improved state energies including
+119m Pd and 132m Sb [41]. Around 132 Sn, measurements of 137 Sb and 136−142 I extend the mass surface
+
+on the neutron-rich side and constrain reaction and decay energetics [42]. The 131 Sn mass has also
+been used together with isomerically purified 131 In decay spectroscopy to refine the level structure
+of 131 Sn [43]. The recent 129 Sb measurement gives Qβ = 2411.3(12) keV and excludes the previ-
+ously proposed ultralow ground-state branches. For 129m Sb, the revised mass gives Q∗ ≈ 3.3(13)
+keV to a known 129 Te level, but the unknown spin-parity of that level and the high spin of the isomer
+make its relevance as an ultralow-Q candidate doubtful [44].
+     In the rare-earth region, high-precision masses of 167−169 Tb, 167−171 Dy, and 169−171 Ho extend the
+separation-energy systematics to the neutron midshell at N = 104 [45]. The masses of 169 Tb, 170 Dy,
+and 171 Dy were determined experimentally for the first time, and the two long-lived states in 170 Ho
+were resolved with E x = 150.8(54) keV. The resulting neutron-capture rates shift calculated rare-
+earth r-process abundances by roughly 15–30% for some trajectories relative to results obtained
+with AME2020 masses. Complementary JYFLTRAP measurements of 148−153 La and 151 Ce initially
+indicated a pronounced bump in the lanthanum two-neutron separation energies around N ≈ 92–94,
+with an energy gain of about 0.4 MeV [46]. A subsequent independent mass–lifetime measurement
+identified a lower-mass 149 La ground state, removing the previously inferred bump and replacing
+it with a kink-like structure [47]. The precise 173 Hf mass provides an additional constraint on the
+structure of 173 Lu and on reaction energetics relevant to the γ process [48].
+     Precision mass spectrometry also provides decay energies and excitation energies for near-stable
+systems. The 84 Sr mass was measured with a relative precision of 4.8 × 10−10 , about 30 times more
+precise than the AME2020 value, giving a directly determined 2β+ decay energy of 1790.115(37)
+keV [49]. Direct Qββ measurements of 98 Mo and 104 Ru reduce the energy-scale uncertainty entering
+double-beta-decay calculations [50, 51]; for 104 Ru the measured value is Qββ = 1297.705(36) keV.
+
+
+                                                   6
+More recently, the 122 Sn double-beta-decay energy was determined as 373.58(12) keV, improving
+the precision by about a factor of 20; improved information was also obtained for 124 Sn [52]. Direct
+ground–isomer mass differences also provide spectroscopic information independently of a decay
+scheme, as illustrated by the first direct determination of the 180m Ta excitation energy, 76.79(55)
+keV [53].
+
+5   Summary and outlook
+    Recent JYFLTRAP work has increasingly combined established purification and selective-
+production methods with PI-ICR to extend precision measurements to low-yield nuclei and low-
+lying isomers while identifying or suppressing residual contaminants. The measurements reviewed
+here demonstrate how state-resolved mass measurements and direct decay-energy determinations
+contribute to low-Q decay studies, shell-evolution and deformation systematics, astrophysical re-
+action energetics, and precision Q-value measurements. Future developments will further broaden
+this approach through faster and more selective preparation of short-lived ions and stronger cou-
+pling to complementary IGISOL devices. RAPTOR [13] represented an important step toward
+combining resonance-ionization spectroscopy, ion manipulation, and laser-assisted state-selective
+purification with JYFLTRAP. A dedicated laser-cooling trap is currently under development for
+improved ion cooling, manipulation, and preparation. The commissioned IGISOL MR-TOF mass
+spectrometer [14] provides rapid mass analysis, separation, and ion counting and offers an addi-
+tional purification stage before precision trapping. In parallel, stronger coupling to selective ion
+sources, improved state-selective and phase-dependent preparation, and downstream measurements
+with purified ion bunches will provide additional capabilities for ion counting and decay spec-
+troscopy. Together, these developments preserve the core role of JYFLTRAP as a high-precision
+mass spectrometer while extending its capability to prepare isotope- and state-selected ion samples
+for complementary experiments.
+
+Acknowledgments
+   This work was supported by the Research Council of Finland (RCF) through Projects Nos.
+314733, 315179, 320062, 327629, 345869, and 368322. Z.G. acknowledges support from RCF
+Project No. 354589. A.K. acknowledges support from RCF Projects Nos. 354968, 369714, and
+374065. Support from the European Union’s Horizon 2020 research and innovation programme
+under Grant Agreements Nos. 771036 (ERC CoG MAIDEN) and 861198 (LISA) is acknowledged.
+This project has also received funding from the European Union’s Horizon Europe research and
+innovation programme under Grant Agreement No. 101057511 (EURO-LABS). J.S. acknowledges
+support from the NEPTUN project (PNRR-I8/C9-CF264, Contract No. 760100/23.05.2023 of the
+Romanian Ministry of Research, Innovation and Digitization).
+
+References
+ [1] I. D. Moore, P. Dendooven, and J. Ärje, Hyperfine Interact. 223, 17 (2014).
+ [2] T. Eronen et al., Eur. Phys. J. A 48, 46 (2012).
+ [3] A. Kankainen, T. Eronen, D. A. Nesterenko, A. de Roubin, and M. Vilén, Hyperfine Interact. 241, 43
+     (2020).
+ [4] D. A. Nesterenko et al., Eur. Phys. J. A 54, 154 (2018).
+ [5] D. A. Nesterenko, T. Eronen, Z. Ge, A. Kankainen, and M. Vilén, Eur. Phys. J. A 57, 302 (2021).
+ [6] M. Wang, W. J. Huang, F. G. Kondev, G. Audi, and S. Naimi, Chin. Phys. C 45, 030003 (2021).
+ [7] F. G. Kondev, M. Wang, W. J. Huang, S. Naimi, and G. Audi, Chin. Phys. C 45, 030001 (2021).
+ [8] A. Nieminen et al., Nucl. Instrum. Methods Phys. Res. A 469, 244 (2001).
+ [9] V. A. Virtanen et al., Nucl. Instrum. Methods Phys. Res. A 1072, 170186 (2025).
+[10] Z. Ge et al., Phys. Rev. C 108, 045502 (2023).
+
+
+                                                        7
+[11] M. Reponen et al., Nat. Commun. 12, 4596 (2021).
+[12] Z. Ge et al., Phys. Rev. Lett. 133, 132503 (2024).
+[13] S. Kujanpää et al., Nucl. Instrum. Methods Phys. Res. B 541, 388 (2023).
+[14] V. A. Virtanen et al., Nucl. Instrum. Methods Phys. Res. A 1088, 171513 (2026).
+[15] Z. Ge et al., Phys. Rev. Lett. 127, 272301 (2021).
+[16] T. Eronen et al., Phys. Lett. B 830, 137135 (2022).
+[17] Z. Ge et al., Phys. Rev. C 103, 065502 (2021).
+[18] Z. Ge et al., Phys. Rev. C 106, 015502 (2022).
+[19] M. Ramalho et al., Phys. Rev. C 106, 015501 (2022).
+[20] Z. Ge et al., Phys. Lett. B 832, 137226 (2022).
+[21] Z. Ge et al., Phys. Lett. B 859, 139094 (2024).
+[22] Z. Ge et al., Phys. Rev. C 112, 035501 (2025).
+[23] Z. Ge et al., Eur. Phys. J. A 60, 104 (2024).
+[24] J. Ruotsalainen et al., Phys. Rev. Lett. 134, 172501 (2025).
+[25] Z. Ge et al., Phys. Rev. C 114, 035501 (2026).
+[26] S. Giraud et al., Phys. Lett. B 833, 137309 (2022).
+[27] L. Canete et al., Phys. Lett. B 853, 138663 (2024).
+[28] L. Nies et al., Phys. Rev. Lett. 131, 222503 (2023).
+[29] M. Hukkanen et al., Phys. Lett. B 856, 138916 (2024).
+[30] J. Ruotsalainen et al., Phys. Rev. C 112, 064302 (2025).
+[31] S. Cannarozzo et al., Phys. Lett. B 871, 140012 (2025).
+[32] A. Jaries et al., Eur. Phys. J. A 60, 37 (2024).
+[33] M. Hukkanen et al., Phys. Rev. C 108, 064315 (2023).
+[34] M. Hukkanen et al., Phys. Rev. C 107, 014306 (2023).
+[35] M. Stryjczyk et al., Phys. Lett. B 862, 139359 (2025).
+[36] R. P. de Groote et al., Phys. Lett. B 848, 138352 (2024).
+[37] B. van den Borne et al., Phys. Rev. C 111, 014329 (2025).
+[38] J. Ruotsalainen et al., Phys. Rev. C 111, 044314 (2025).
+[39] A. Jaries et al., Phys. Rev. C 108, 064302 (2023).
+[40] D. A. Nesterenko et al., Phys. Rev. C 108, 054301 (2023).
+[41] A. Jaries et al., Phys. Rev. C 110, 034326 (2024).
+[42] O. Beliuskina et al., Phys. Rev. C 110, 034325 (2024).
+[43] J. Benito et al., Phys. Rev. C 110, 014328 (2024).
+[44] M. Winter et al., Eur. Phys. J. A 62, 123 (2026).
+[45] A. Jaries et al., Phys. Rev. C 110, 045809 (2024).
+[46] A. Jaries et al., Phys. Rev. Lett. 134, 042501 (2025).
+[47] S. Kimura et al., Phys. Rev. Lett. 136, 232501 (2026).
+[48] A. Jaries et al., Eur. Phys. J. A 59, 263 (2023).
+[49] Z. Ge et al., Eur. Phys. J. A 60, 147 (2024).
+[50] D. A. Nesterenko et al., Eur. Phys. J. A 58, 44 (2022).
+[51] J. Ruotsalainen et al., Eur. Phys. J. A 61, 33 (2025).
+[52] E. Kauppinen et al., Eur. Phys. J. A 61, 281 (2025).
+[53] D. A. Nesterenko et al., Phys. Rev. C 106, 024310 (2022).
+
+
+
+
+                                                         8
+

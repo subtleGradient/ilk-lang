@@ -1,0 +1,415 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/74RIcDk7Yq8VUGFz1WslntlgsmM</id>
+  <title>arXiv Query: search_query=abs:KISS AND abs:mass AND submittedDate:"202101010000 TO 202612312359"&amp;id_list=&amp;start=0&amp;max_results=200</title>
+  <updated>2026-12-07T04:06:30Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=abs:KISS+AND+(abs:mass+AND+submittedDate:%22202101010000+TO+202612312359%22)&amp;start=0&amp;max_results=200&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>200</opensearch:itemsPerPage>
+  <opensearch:totalResults>12</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2104.13951v1</id>
+    <title>A discontinuity in the luminosity-mass relation and fluctuations in the evolutionary tracks of low-mass and low-metallicity stars at the Gaia M-dwarf gap</title>
+    <updated>2021-04-28T18:21:02Z</updated>
+    <link href="https://arxiv.org/abs/2104.13951v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2104.13951v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The Gaia M-dwarf gap is a recently discovered feature in the colour-magnitude diagram that shows a deficiency of low-mass and low-metallicity stars at the lower end of the main sequence. We aim at performing theoretical stellar modelling at low metallicities using a fine mass step and a fine time step, looking specifically for the transition of models from partially to fully convective, since the convective kissing instability that occurs at this transition is believed to be the cause of the gap. Stellar evolution models with metallicities of Z = 0.01, Z = 0.001 and Z = 0.0001 are performed using MESA, with a mass step of 0.00025 M$_{\odot}$ and a time step of 50,000 years. The small time step produced models that experience loops in their evolutionary tracks in the Hertzsprung-Russell (HR) diagram. The fluctuations in effective temperature and luminosity correspond to repeated events in which the bottom of the convective envelope merges with the top of the convective core, transporting $^3$He from the core to the surface. In addition to the episodes of switching from partially to fully convective, several near-merger events that produced low amplitude fluctuations were also found. Low-metallicity models undergo the convective kissing instability for longer portions of their lifetime and with higher fluctuation amplitudes than models with higher metallicities. The small mass step used in the models revealed a discontinuity in the luminosity-mass relation at all three metallicities.</summary>
+    <category term="astro-ph.SR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2021-04-28T18:21:02Z</published>
+    <arxiv:comment>Accepted to A&amp;A</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.SR"/>
+    <arxiv:journal_ref>A&amp;A 650, A184 (2021)</arxiv:journal_ref>
+    <author>
+      <name>Santana Mansfield</name>
+    </author>
+    <author>
+      <name>Pavel Kroupa</name>
+    </author>
+    <arxiv:doi>10.1051/0004-6361/202140536</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1051/0004-6361/202140536" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.09179v1</id>
+    <title>A quaternionic construction behind $841$-point kissing arrangement in ${\mathbb R}^{12}$</title>
+    <updated>2026-08-25T06:16:14Z</updated>
+    <link href="https://arxiv.org/abs/2609.09179v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.09179v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Recently, a new record kissing arrangement of $841$ points in $\mathbb R^{12}$ was obtained numerically by optimization (Takhanov-Assylbekov-Yun, 2026). The configuration was released as a coordinate file, without a mathematical description of its structure. The purpose of this paper is to provide such a description. The key observation is that the geometry becomes transparent once we regard $\mathbb R^{12}\cong \mathbb H^3$ as the Cartesian product of three copies of the quaternion algebra.
+  We first introduce a new $840$-point kissing arrangement with a certain quaternionic structure. It consists of three mutually orthogonal regular $24$-cells, supported on the three quaternionic coordinate factors $\mathbb H\times\{0\}\times\{0\}$, $\{0\}\times\mathbb H\times\{0\}$, $\{0\}\times\{0\}\times\mathbb H$, together with two $384$-point families obtained by lifting affine sets of the form $$\{(u,v,w)\in (\mathbb F_2^2)^3\mid u+v+w=η\},$$ to quaternionic triples (whose components belong to the binary octahedral group $2O$) and then applying suitable component-wise rotations and weightings.
+  A characteristic feature of this construction is a pronounced asymmetry among the three quaternionic factors. For the $816$ vectors obtained after removing the third $24$-cell, most of the squared norm is concentrated in the first two quaternionic coordinates, while the third coordinate carries systematically less mass. Thus, the third four-dimensional factor contains more available space than the first two.
+  We then show that this $840$-point configuration provides a natural structural model for the numerical $841$-point record.
+  Finally, we introduce a notion of the general quaternionic construction in dimensions divisible by $4$, and check that record kissing arrangements in ${\mathbb R}^{4k}$, $k\leq 5$, admit a quaternionic construction.</summary>
+    <category term="math.RA" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.IT" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="math.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-08-25T06:16:14Z</published>
+    <arxiv:primary_category term="math.RA"/>
+    <author>
+      <name>Rustem Takhanov</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2209.12649v2</id>
+    <title>Design report of the KISS-II facility for exploring the origin of uranium</title>
+    <updated>2022-11-07T09:55:53Z</updated>
+    <link href="https://arxiv.org/abs/2209.12649v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2209.12649v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>One of the critical longstanding issues in nuclear physics is the origin of the heavy elements such as platinum and uranium. The r-process hypothesis is generally supported as the process through which heavy elements are formed via explosive rapid neutron capture. Many of the nuclei involved in heavy-element synthesis are unidentified, short-lived, neutron-rich nuclei, and experimental data on their masses, half-lives, excited states, decay modes, and reaction rates with neutron etc., are incredibly scarce. The ultimate goal is to understand the origin of uranium. The nuclei along the pathway to uranium in the r-process are in "Terra Incognita". In principle, as many of these nuclides have more neutrons than 238U, this region is inaccessible via the in-flight fragmentation reactions and in-flight fission reactions used at the present major facilities worldwide. Therefore, the multi-nucleon transfer (MNT) reaction, which has been studied at the KEK Isotope Separation System (KISS), is attracting attention. However, in contrast to in-flight fission and fragmentation, the nuclei produced by the MNT reaction have characteristic kinematics with broad angular distribution and relatively low energies which makes them non-amenable to in-flight separation techniques. KISS-II would be the first facility to effectively connect production, separation, and analysis of nuclides along the r-process path leading to uranium. This will be accomplished by the use of a large solenoid to collect MNT products while rejecting the intense primary beam, a large helium gas catcher to thermalize the MNT products, and an MRTOF mass spectrograph to perform mass analysis and isobaric purification of subsequent spectroscopic studies. The facility will finally allow us to explore the neutron-rich nuclides in this Terra Incognita.</summary>
+    <category term="physics.ins-det" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-09-22T05:20:58Z</published>
+    <arxiv:comment>Editors: Yutaka Watanabe and Yoshikazu Hirayama</arxiv:comment>
+    <arxiv:primary_category term="physics.ins-det"/>
+    <author>
+      <name>Takamichi Aoki</name>
+    </author>
+    <author>
+      <name>Yoshikazu Hirayama</name>
+    </author>
+    <author>
+      <name>Hironobu Ishiyama</name>
+    </author>
+    <author>
+      <name>SunChan Jeong</name>
+    </author>
+    <author>
+      <name>Sota Kimura</name>
+    </author>
+    <author>
+      <name>Yasuhiro Makida</name>
+    </author>
+    <author>
+      <name>Hiroari Miyatake</name>
+    </author>
+    <author>
+      <name>Momo Mukai</name>
+    </author>
+    <author>
+      <name>Shunji Nishimura</name>
+    </author>
+    <author>
+      <name>Katsuhisa Nishio</name>
+    </author>
+    <author>
+      <name>Toshitaka Niwase</name>
+    </author>
+    <author>
+      <name>Tatsuhiko Ogawa</name>
+    </author>
+    <author>
+      <name>Hiroki Okuno</name>
+    </author>
+    <author>
+      <name>Marco Rosenbusch</name>
+    </author>
+    <author>
+      <name>Peter Schury</name>
+    </author>
+    <author>
+      <name>Yutaka Watanabe</name>
+    </author>
+    <author>
+      <name>Michiharu Wada</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2610.28745v1</id>
+    <title>Gravothermal Evolution of Self-Interacting Dark Matter Halos across Knudsen Numbers</title>
+    <updated>2026-10-20T18:00:12Z</updated>
+    <link href="https://arxiv.org/abs/2610.28745v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2610.28745v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>If the dark matter self-interacts elastically via a light mediator, then at relative velocities above a scale $w$ dictated by particle physics parameters, the cross section scales as $σ\propto v^{-4}$. Depending on the value of $w$, the self-interaction cross section in low-mass halos could be (much) larger than has been previously studied extensively. We perform kinetic simulations of isolated self-interacting dark matter halos using the code KiSS-SIDM for a wide range of halo masses, concentrations, and cross sections from $50 \,\mathrm{cm}^2 \, \mathrm{g}^{-1}$ to $250{,}000 \, \mathrm{cm}^2 \, \mathrm{g}^{-1}$, including several velocity-dependent and fully differential (anisotropic) cross sections. We demonstrate that for idealized NFW halos the collapse time can be predicted from the Knudsen number at the scale radius of the halo. We perform similar calculations for halos extracted from cosmological simulations using either $N$-body (collisionless) or SPH (strongly collisional) dynamics, and then evolve cutouts with KiSS-SIDM. For these halos, the collapse times differ from the idealized NFW simulations by up to a factor of a few. Further, we calibrate a hydrostatic fluid model to these results, which solves the structure equations as a boundary value problem via two-point shooting. The fluid calculation predicts that for velocity-independent cross sections, a convective region of the halo develops late in the collapse. The collapse times agree well between the kinetic simulations and the fluid code, especially in the velocity-independent case. The density profiles agree well in some cases, which include all of the velocity-dependent cross section runs.</summary>
+    <category term="astro-ph.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-10-20T18:00:12Z</published>
+    <arxiv:comment>19 pages, 9 figures</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.CO"/>
+    <author>
+      <name>James Gurian</name>
+    </author>
+    <author>
+      <name>Suroor Seher Gandhi</name>
+    </author>
+    <author>
+      <name>Neal Dalal</name>
+    </author>
+    <author>
+      <name>Simon May</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2208.04969v1</id>
+    <title>Benchmarking MESA isochrones against the Hyades single star sequence</title>
+    <updated>2022-08-09T18:00:11Z</updated>
+    <link href="https://arxiv.org/abs/2208.04969v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2208.04969v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Based on GAIA EDR3, we revisit and update our sample of bonafide single stars in the Hyades open cluster. The small observational uncertainties in parallax and photometry of EDR3 result in a tightly defined stellar sequence, which is ideal for the testing and calibration of theoretical stellar evolutionary tracks and isochrones. We benchmark the solar-scaled MESA evolutionary models against the single star sequence. We find that the non-rotating MESA models for [Fe/H] = +0.25 provide a good fit for stars with masses above 0.85, and very low mass stars below 0.25 M$_\odot$. For stars with masses between 0.25 and 0.85 M$_\odot$ the models systematically under predict the observed stellar luminosity. One potential limitation of the models for partially convective stars more massive than 0.35 M$_\odot$ is the prescription of (superadiabatic) convection with the mixing-length theory parameter $α_{\rm ML}$ tuned to match the Solar model. Below 0.35 M$_\odot$, the increased scatter in the stellar sequence might be a manifestation of the convective kissing instability, which is driven by variations in the $^3$He nuclear energy production rate due to instabilities at the convective core to envelope boundary. For a Hyades-like stellar population, the application of solar-scaled models to subsolar mass stars could result in a significant underestimate of the age, or an overestimate of the metallicity. We suggest that future grids of solar-scaled evolutionary stellar models could be complemented by Hyades-scaled models in the mass range 0.25 to 0.85 M$_\odot$.</summary>
+    <category term="astro-ph.SR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2022-08-09T18:00:11Z</published>
+    <arxiv:comment>7 pages, 3 figures, accepted by MNRAS. The full Table 1 is included in the MNRAS supplementary online material, and will be made available via VizieR</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.SR"/>
+    <author>
+      <name>Wolfgang Brandner</name>
+    </author>
+    <author>
+      <name>Per Calissendorff</name>
+    </author>
+    <author>
+      <name>Taisiya Kopytova</name>
+    </author>
+    <arxiv:doi>10.1093/mnras/stac2247</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1093/mnras/stac2247" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2301.10798v1</id>
+    <title>Updated High-Temperature Opacities for the Dartmouth Stellar Evolution Program and their Effect on the Jao Gap Location</title>
+    <updated>2023-01-25T19:26:09Z</updated>
+    <link href="https://arxiv.org/abs/2301.10798v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2301.10798v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>  The Jao Gap, a 17 percent decrease in stellar density at $M_G \sim10$ identified in both Gaia DR2 and EDR3 data, presents a new method to probe the interior structure of stars near the fully convective transition mass. The Gap is believed to originate from convective kissing instability wherein asymmetric production of $^{3}$He causes the core convective zone of a star to periodically expand and contract and consequently the stars' luminosity to vary. Modeling of the Gap has revealed a sensitivity in its magnitude to a population's metallicity primarily through opacity. Thus far, models of the Jao Gap have relied on OPAL high-temperature radiative opacities. Here we present updated synthetic population models tracing the Gap location modeled with the Dartmouth stellar evolution code using the OPLIB high-temperature radiative opacities. Use of these updated opacities changes the predicted location of the Jao Gap by $\sim0.05$ mag as compared to models which use the OPAL opacities. This difference is likely too small to be detectable in empirical data.</summary>
+    <category term="astro-ph.SR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-01-25T19:26:09Z</published>
+    <arxiv:comment>15 pages, 13 figures; Accepted for publication in The Astrophysical Journal</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.SR"/>
+    <author>
+      <name>Emily M. Boudreaux</name>
+    </author>
+    <author>
+      <name>Brian C. Chaboyer</name>
+    </author>
+    <arxiv:doi>10.3847/1538-4357/acb685</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.3847/1538-4357/acb685" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2309.07523v1</id>
+    <title>The convective kissing instability in low-mass M-dwarf models: convective overshooting, semi-convection, luminosity functions, surface abundances and star cluster age dating</title>
+    <updated>2023-09-14T08:48:38Z</updated>
+    <link href="https://arxiv.org/abs/2309.07523v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2309.07523v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Low-mass models of M-dwarfs that undergo the convective kissing instability fluctuate in luminosity and temperature resulting in a gap in the main sequence that is observed in the $Gaia$ data. During this instability, the models have repeated periods of full convection where the material is mixed throughout the model. Stellar evolution models are performed using MESA with varying amounts of convective overshooting and semi-convection. We find that the amplitude and intensity of the instability is reduced with increasing amounts of overshooting but sustained when semi-convection is present. This is reflected in the loops in the evolutionary tracks in the Hertzsprung-Russell diagram. The surface abundances of $^1$H, $^3$He, $^4$He, $^{12}$C, $^{14}$N and $^{16}$O increase or decrease over time due to the convective boundary, however the relative abundance changes are very small and not likely observable. The mass and magnitude values from the models are assigned to a synthetic population of stars from the mass-magnitude relation to create colour-magnitude diagrams, which reproduce the M-dwarf gap as a large indent into the blueward edge of the main sequence (MS). This is featured in the luminosity function as a small peak and dip. The width of the MS decreases over time along with the difference in width between the MS at masses higher and lower than the instability. The parallel offset and relative angle between the upper and lower parts of the MS also change with time along with the mass-magnitude relation. Potential age-dating methods for single stars and stellar populations are described.</summary>
+    <category term="astro-ph.SR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-09-14T08:48:38Z</published>
+    <arxiv:comment>11 pages, 13 figures, accepted for publication to MNRAS</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.SR"/>
+    <author>
+      <name>Santana Mansfield</name>
+    </author>
+    <author>
+      <name>Pavel Kroupa</name>
+    </author>
+    <arxiv:doi>10.1093/mnras/stad2587</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1093/mnras/stad2587" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2509.17906v1</id>
+    <title>The Role of the Convective Kissing Instability in Cataclysmic Variable Evolution</title>
+    <updated>2025-09-22T15:32:11Z</updated>
+    <link href="https://arxiv.org/abs/2509.17906v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2509.17906v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The convective kissing instability (CKI) is postulated to occur in low mass stars around the fully convective transition. Non-equilibrium $^{3}$He burning leads to the merging of core and envelope convective zones, which causes abrupt decreases in the stellar radius. It has been suggested by van Saders &amp; Pinsonneault (2012) that these effects may be relevant for cataclysmic variables (CVs). We have performed stellar evolution modeling to study the role of the CKI in CV evolution. We find that the CKI has no effect on normal CVs which evolve via magnetic braking and gravitational radiation above the period gap. CKI cycles either do not occur or are abruptly halted once mass transfer begins. If only gravitational radiation is considered, the CKI does occur. The abrupt radius changes can cause detachment phases which produce small period gaps with widths of a few minutes. We describe how the size of the period gaps is controlled by the $^{3}$He profiles of the secondaries. We also discuss how the results of this study apply to the evolution of strong field polars, where the magnetic field of the white dwarf is strong enough to suppress magnetic braking.</summary>
+    <category term="astro-ph.SR" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-09-22T15:32:11Z</published>
+    <arxiv:comment>9 pages, 6 figures, accepted for publication in PASP</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.SR"/>
+    <author>
+      <name>Conor M. Larsen</name>
+    </author>
+    <author>
+      <name>James MacDonald</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2412.01872v1</id>
+    <title>Uranus Study Report: KISS</title>
+    <updated>2024-12-02T15:47:36Z</updated>
+    <link href="https://arxiv.org/abs/2412.01872v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2412.01872v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Determining the internal structure of Uranus is a key objective for planetary science. Knowledge of Uranus's bulk composition and the distribution of elements is crucial to understanding its origin and evolutionary path. In addition, Uranus represents a poorly understood class of intermediate-mass planets (intermediate in size between the relatively well studied terrestrial and gas giant planets), which appear to be very common in the Galaxy. As a result, a better characterization of Uranus will also help us to better understand exoplanets in this mass and size regime. Recognizing the importance of Uranus, a Keck Institute for Space Studies (KISS) workshop was held in September 2023 to investigate how we can improve our knowledge of Uranus's internal structure in the context of a future Uranus mission that includes an orbiter and a probe. The scientific goals and objectives of the recently released Planetary Science and Astrobiology Decadal Survey were taken as our starting point. We reviewed our current knowledge of Uranus's interior and identified measurement and other mission requirements for a future Uranus spacecraft, providing more detail than was possible in the Decadal Survey's mission study and including new insights into the measurements to be made. We also identified important knowledge gaps to be closed with Earth-based efforts in the near term that will help guide the design of the mission and interpret the data returned.</summary>
+    <category term="astro-ph.IM" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.EP" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-12-02T15:47:36Z</published>
+    <arxiv:comment>Study Report prepared for the W. M. Keck Institute for Space Studies (KISS). Study title: Determining the Interior Structure of Uranus: A Case Study for Leveraging Cross-Discipline Science to Answer Tough Questions. Study dates: September 11-15, 2023. Team Leads: Mark Hofstadter, Ravit Helled, and David Stevenson</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.IM"/>
+    <author>
+      <name>Mark Hofstadter</name>
+    </author>
+    <author>
+      <name>Ravit Helled</name>
+    </author>
+    <author>
+      <name>David J. Stevenson</name>
+    </author>
+    <author>
+      <name>Bethany Ehlmann</name>
+    </author>
+    <author>
+      <name>Mandy Bethkenhagen</name>
+    </author>
+    <author>
+      <name>Hao Cao</name>
+    </author>
+    <author>
+      <name>Junjie Dong</name>
+    </author>
+    <author>
+      <name>Maryame El Moutamid</name>
+    </author>
+    <author>
+      <name>Anton Ermakov</name>
+    </author>
+    <author>
+      <name>Jim Fuller</name>
+    </author>
+    <author>
+      <name>Tristan Guillot</name>
+    </author>
+    <author>
+      <name>Benjamin Idini</name>
+    </author>
+    <author>
+      <name>Andre Izidoro</name>
+    </author>
+    <author>
+      <name>Yohai Kaspi</name>
+    </author>
+    <author>
+      <name>Tanja Kovacevic</name>
+    </author>
+    <author>
+      <name>Valéry Lainey</name>
+    </author>
+    <author>
+      <name>Steve Levin</name>
+    </author>
+    <author>
+      <name>Jonathan Lunine</name>
+    </author>
+    <author>
+      <name>Christopher Mankovich</name>
+    </author>
+    <author>
+      <name>Stephen Markham</name>
+    </author>
+    <author>
+      <name>Marius Millot</name>
+    </author>
+    <author>
+      <name>Olivier Mousis</name>
+    </author>
+    <author>
+      <name>Simon Müller</name>
+    </author>
+    <author>
+      <name>Nadine Nettelmann</name>
+    </author>
+    <author>
+      <name>Francis Nimmo</name>
+    </author>
+    <author>
+      <name>Marzia Parisi</name>
+    </author>
+    <author>
+      <name>Krista Soderland</name>
+    </author>
+    <author>
+      <name>Lars Stixrude</name>
+    </author>
+    <author>
+      <name>Nick Teanby</name>
+    </author>
+    <author>
+      <name>Allona Vazan</name>
+    </author>
+    <arxiv:doi>10.7907/1k6kh-fjs61</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.7907/1k6kh-fjs61" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2609.06677v1</id>
+    <title>Unsupported Cyclotomic Divisors in Three-Prime Integer Tilings</title>
+    <updated>2026-09-06T15:37:01Z</updated>
+    <link href="https://arxiv.org/abs/2609.06677v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2609.06677v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Cyclotomic divisibility imposes strong prime-power structure on integer tiles. We study unsupported cyclotomic divisors: mixed-order divisors for which none of the prime-power components of the order divides the mask, although every prime in the order divides the tile cardinality. Kiss, Łaba, Marshall and Somlai asked whether such a phenomenon can occur in the three-prime setting. We prove that unsupported cyclotomic divisors already occur for periods with three distinct prime factors. For primes \(p&lt;q&lt;r\), we characterize the square-period case: an unsupported factor \(Φ_{pqr}\) occurs in a tiling of \(\ZZ_{(pqr)^2}\) if and only if \(r\in\langle p,q\rangle\), and every such tile lies in a single residue class modulo \(r\). Among cyclic tilings with the unsupported order dividing the specified modulus, the smallest modulus is \(180\); if the order has three distinct prime factors, it is \(900\). An Apéry-set construction gives examples for every triple at period \(p^2q^2r^3\).The proof of our results combines Fourier rigidity, a three-cylinder decomposition, and an integer mass obstruction.</summary>
+    <category term="math.NT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-09-06T15:37:01Z</published>
+    <arxiv:comment>19 pages</arxiv:comment>
+    <arxiv:primary_category term="math.NT"/>
+    <author>
+      <name>Hu Tan</name>
+    </author>
+    <author>
+      <name>Ying Zhang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2602.18218v2</id>
+    <title>First Dark Photon Search Results from the Dandelion Experiment</title>
+    <updated>2026-03-17T13:34:34Z</updated>
+    <link href="https://arxiv.org/abs/2602.18218v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2602.18218v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>This paper presents the first results from the Dandelion experiment, a directional detection, which searches for 1 meV dark photon dark matter. We use a spherical mirror to convert dark photons into standard millimeter-wavelength photons that can then be detected with an array of 221 Kinetic Inductance Detectors (KIDs) cooled down to 150 mK within the KISS-NIKA camera ( (KIDs Interferometric Spectral Surveyor) and operating between 150 and 350 GHz. We used 1480 minutes of data to search for the signal of dark photons in the KID detectors, which is expected to be modulated due to the Earth's rotation. Our main challenge was to deal with a large background from room temperature and stray-light fluctuations. We used a de-correlation analysis to remove these background fluctuations. Templates of the background fluctuations were constructed from a Principal Component Analysis decomposition of detector measurements outside the expected Field of View trajectory of dark photons. We found that the dark photon signal was consistent with zero, giving a new upper limit on the dark photon's kinetic mixing, $χ$, with masses between 0.6 meV and 1.4 meV. These are the first constraints on dark photons as a dark matter candidate using an array of KIDs at millimeter wavelength.</summary>
+    <category term="astro-ph.CO" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="physics.ins-det" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-02-20T13:56:03Z</published>
+    <arxiv:comment>14 pages, 10 figures</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.CO"/>
+    <author>
+      <name>I. Ourahou</name>
+    </author>
+    <author>
+      <name>S. Savorgnano</name>
+    </author>
+    <author>
+      <name>C. Beaufort</name>
+    </author>
+    <author>
+      <name>M. Bastero-Gil</name>
+    </author>
+    <author>
+      <name>J. Bounmy</name>
+    </author>
+    <author>
+      <name>A. Catalano</name>
+    </author>
+    <author>
+      <name>J. Macias-Perez</name>
+    </author>
+    <author>
+      <name>D. Santos</name>
+    </author>
+    <author>
+      <name>C. Smith</name>
+    </author>
+    <author>
+      <name>F. Naraghi</name>
+    </author>
+    <author>
+      <name>D. Tourres</name>
+    </author>
+    <author>
+      <name>F. Vezzu</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2402.14984v2</id>
+    <title>Correlations between Ca II H&amp;K Emission and the Gaia M dwarf Gap</title>
+    <updated>2024-02-27T13:13:19Z</updated>
+    <link href="https://arxiv.org/abs/2402.14984v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2402.14984v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The Gaia M dwarf gap, also known as the Jao Gap, is a novel feature discovered in the Gaia DR2 G vs. BP-RP color magnitude diagram. This gap represents a 17 percent decrease in stellar density in a thin magnitude band around the convective transition mass ($\sim 0.35 M_{\odot}$) on the main sequence. Previous work has demonstrated a paucity of Hydrogen Alpha emission coincident with the G magnitude of the Jao Gap in the solar neighborhood. The exact mechanism which results in this paucity is as of yet unknown; however, the authors of the originating paper suggest that it may be the result of complex variations to a star's magnetic topology driven by the Jao Gap's characteristic formation and breakdown of stars' radiative transition zones. We present a follow up investigating another widely used magnetic activity metric, Calcium II H\&amp;K emission. Ca II H\&amp;K activity appears to share a similar anomalous behavior as H$α$ does near the Jao Gap magnitude. We observe an increase in star-to-star variation of magnetic activity near the Jao Gap. We present a toy model of a stars magnetic field evolution which demonstrates that this increase may be due to stochastic disruptions to the magnetic field originating from the periodic mixing events characteristic of the convective kissing instabilities which drive the formation of the Jao Gap.</summary>
+    <category term="astro-ph.SR" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.EP" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="astro-ph.GA" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-02-22T21:47:09Z</published>
+    <arxiv:comment>11 pages, 9 Figures, 1 Table, Accepted to ApJ for Publication on Feb 22, 2024</arxiv:comment>
+    <arxiv:primary_category term="astro-ph.SR"/>
+    <author>
+      <name>Emily M. Boudreaux</name>
+    </author>
+    <author>
+      <name>Aylin Garcia Soto</name>
+    </author>
+    <author>
+      <name>Brian C. Chaboyer</name>
+    </author>
+  </entry>
+</feed>

@@ -1,0 +1,478 @@
+                                           High-Precision Mass Measurements of Proton-Rich Rh, Pd, Cd isotopes in the vicinity of 100 Sn and
+                                                               Impact on X-Ray Burst and Supernova Nucleosynthesis
+
+                                                D. S. Hou,1, ∗ W. D. Xian,2, 1 M. Rosenbusch,3 M. Wada,4, 5, 6, † P. Schury,6 A. Takamine,7, 3 Y. Luo,8, 9 J. Lee,1, ‡ H.
+                                                Ishiyama,3 S. Nishimura,3 C. Y. Fu,1, 5 A. Dohi,10, 11 H. Feng,12 Z. He,12 S. Kimura,6 T. Niwase,7, 3 V. H. Phong,3 T.
+                                                   T. Yeung,13, 3 Q. B. Zeng,5, 3 S. X. Zha,1 Y. Hirayama,6 Y. Ito,6 S. Iimura,14 T. Gao,1 J. M. Yap,1 M. Zhang,5
+                                               T. Kajino,12, 15, 16 Y. X. Watanabe,6 F. Browne,17 S. D. Chen,18 M. L. Cortés,3 P. Doornenbal,3 N. Fukuda,3 H. Haba,3
+                                                   K. Kusaka,3 T. M. Kojima,3 S. Kubono,3 X. Y. Liu,1 Z. Liu,5, 19 W. Marshall,18 S. Michimasa,3 J. Y. Moon,20
+                                                    H. Miyatake,6 M. Mukai,6 M. Ohtake,3 S. Paschalis,18 M. Petri,18 Y. Shimizu,3 T. Sonoda,3 H. Suzuki,3 H.
+                                                   Takeda,3 R. Taniuchi,18 Y. Togano,3 L. Tetly,18 H. Ueno,3 H. Wollnik,21 Y. Yanagisawa,3 and M. Yoshimoto3
+                                                                   1 Department of Physics, The University of Hong Kong, Pokfulam, Hong Kong, China
+                                                                               2 Sino-French Institute of Nuclear Engineering and Technology,
+
+                                                                                       Sun Yat-Sen University, Zhuhai, 519082, Guangdong, China
+                                                                                          3 RIKEN Nishina Center for Accelerator-Based Science,
+
+
+
+
+arXiv:2602.23776v1 [nucl-ex] 27 Feb 2026
+                                                                                         RIKEN, 2-1 Hirosawa, Wako, 351-0198, Saitama, Japan
+                                                                        4 Advanced Energy Science And Technology GuangDong Laboratory, Huizhou, China
+                                                                                      5 State Key Laboratory of Heavy Ion Science and Technology,
+
+                                                                         Institute of Modern Physics, Chinese Academy of Sciences, Lanzhou 730000, China
+                                                                     6 Wako Nuclear Science Center (WNSC), Institute of Particle and Nuclear Studies (IPNS),
+
+                                                                      High Energy Accelerator Research Organization (KEK), Wako, Saitama 351-0198, Japan
+                                                             7 Department of Physics, Kyushu University, Hakozaki, Higashi-Ku, Fukuoka, 812-8581, Kyushu, Japan
+                                                                                      8 School of Physics, Peking University, Beijing 100871, China
+                                                                     9 Kavli Institute for Astronomy and Astrophysics, Peking University, Beijing 100871, China
+                                                                  10 RIKEN Pioneering Research Institute (PRI), 2-1 Hirosawa, Wako, Saitama 351-0198, Japan
+                                                                       11 RIKEN Center for Interdisciplinary Theoretical & Mathematical Sciences (iTHEMS),
+
+                                                                                          RIKEN 2-1 Hirosawa, Wako, Saitama 351-0198, Japan
+                                                                        12 School of Physics, Peng Huanwu Collaborative Center for Research and Education,
+
+                                                 and International Research Center for Big-Bang Cosmology and Element Genesis, Beihang University, Beijing 100191, China
+                                                                13 Department of Physics, The University of Tokyo, 7-3-1 Hongo, Bunkyo, Tokyo 113-0033, Japan
+                                                                      14 Department of Physics, Rikkyo University, Wurststrasse, Itabashi, 88888, Tokyo, Japan
+                                                            15 Graduate School of Science, The University of Tokyo, 7-3-1 Hongo, Bunkyo-ku, Tokyo 113-033, Japan
+                                                                 16 National Astronomical Observatory of Japan, 2-21-1 Osawa, Mitaka, Tokyo 181-8588, Japan
+                                                        17 Department of Physics and Astronomy, The University of Manchester, M13 9PL, Manchester United Kingdom
+                                                     18 School of Physics, Engineering and Technology, University of York, Heslington, York, YO10 5DD, United Kingdom
+                                                                                  19 University of Chinese Academy of Sciences, Beijing 100049, China
+                                                                           20 Institute for Basic Science, Yuseong-daero 1689-gil, Daejeon, 305-811, Korea.
+                                                                              21 Department of Chemistry and Biochemistry, New Mexico State University,
+
+                                                                                         MSC 3C, Las Cruces, 30001, New Mexico, United States
+                                                                                                          (Dated: March 2, 2026)
+                                                           Using the ZeroDegree multi-reflection time-of-flight mass spectrograph of the CRISMASS project at RIKEN
+                                                        Radioactive Isotope Beam Factory, we performed high-precision mass measurements of proton-rich nuclei near
+                                                        the doubly magic nucleus 100 Sn, achieving uncertainties on the order of 10 keV. The masses of 91 Rh, 92 Pd,
+                                                        and 96 Cd were determined for the first time with high precision, and the accuracy of several additional masses
+                                                        was substantially improved. Incorporating the new data into X-ray burst simulations significantly reduces the
+                                                        abundance uncertainties in the 𝐴 = 90-100 region, shifting the reaction flow toward 𝐴 = 90 production and
+                                                        suppressing the synthesis of heavier nuclei. Further investigation of the 𝜈 𝑝-process indicates that 99 Rh plays a
+                                                        significant role in the reaction flow within the mass region studied. These high-precision mass measurements
+                                                        refine the mass surface near 100 Sn and provide critical constraints on models of proton-rich nucleosynthesis.
+
+
+                                              Proton-rich nucleosynthesis in explosive astrophysical en-           and 𝜌 ≈ 106 g cm−3 . The burning is initially triggered by 𝑝 𝑝-
+                                           vironments plays a crucial role in shaping the isotopic com-            chains and triple-𝛼-reaction. The temperature continues to
+                                           position of the universe [1]. One prominent manifestation of            rise through the 𝛽-limited hot CNO cycle until 𝑇 ≈ 0.5 GK is
+                                           such processes occurs in Type I X-ray bursts (XRBs), which              reached, after which the nucleosynthesis of heavier proton-rich
+                                           are thermonuclear explosions taking place on the surface of             nuclei proceeds mainly via 𝛼𝑝-process (a sequence of proton
+                                           a neutron star accreting hydrogen- and helium-rich matter               captures and (𝛼, 𝑝) reactions) and rapid proton capture process
+                                           from its low mass companion[2–5]. The explosive nuclear                 (𝑟 𝑝-process), consisting of a sequence of proton captures and
+                                           burning is ignited once the accreted envelope reaches suffi-            subsequent 𝛽+ -decays [6–10]. Under the extreme conditions
+                                           ciently high temperature and density, typically 𝑇 ≈ 0.2 GK              during these bursts, the 𝑟 𝑝-process can synthesize nuclei up
+                                                                                                                                        2
+
+
+       (a)                                                               energies.
+                                         97In        98In        99In       The final isotopic abundances produced by proton-rich
+        (p, γ)          (γ, p)
+                                                                         nucleosynthesis processes are of broad astrophysical impor-
+                 A El                                                    tance [11, 13, 17]. Such processes constrain the origin of
+                                 95Cd    96Cd       97Cd        98Cd
+                         (β
+                           +,                                            heavy proton-rich nuclei [18] and, in the case of XRBs, de-
+                            ν)                                           termine the long-term thermal and compositional structure of
+                                 94Ag    95Ag       96Ag        97Ag     accreting neutron-star envelopes [19]. In particular, the com-
+      Proton dripline                                                    position of the burst ashes governs the thermal properties of the
+                                                                         neutron-star crust and influences the subsequent cooling phase
+         91Pd            92Pd    93Pd    94Pd       95Pd        96Pd
+                                                                         of the star [20]. A quantitative understanding of these abun-
+                                                                         dances requires detailed nuclear reaction network calculations.
+         90Rh            91Rh    92Rh    93Rh                            However, such calculations are highly sensitive to nuclear in-
+                                                                         put parameters, in particular nuclear masses [21, 22]. Large
+                                                                         mass uncertainties can shift reaction equilibria, modify reac-
+                         90Ru    91Ru    92Ru                            tion pathways, and alter the predicted abundance distributions.
+                                                                         High-precision mass measurements in the region near 100 Sn
+       (b)                                                               are therefore crucial for constraining both 𝑟 𝑝- and 𝜈 𝑝-process
+                                                                         models and for reliably predicting their nucleosynthetic signa-
+          100Ag          101Ag   102Ag   103Ag       104Ag       105Ag
+                                                                         tures.
+                                                                            In recent years, high-precision mass measurements of
+          99Pd           100Pd   101Pd   102Pd      103Pd        104Pd   proton-rich isotopes around 100 Sn have been performed [23–
+                                                                         27]. The masses of several key nuclei in this region, how-
+                                                                         ever, remain experimentally unknown or poorly constrained.
+          98Rh            99Rh   100Rh                       (n, γ)      Schatz and Ong [22] have pointed out that mass uncertainties
+                                                     A El
+                                                             (n          of nuclei in the 𝐴 ≈ 90-100 range, such as 91 Rh, 93 Pd, 94 Ag,
+                                                                ,p
+                                                                   )     and 96 Ag, can significantly affect XRB light curves and final
+          97Ru            98Ru   99Ru            (p, γ)
+                                                                         abundances. Many of these 𝑁 ≈ 𝑍 nuclei are still not well de-
+                                                                         termined experimentally, with the recommended values in the
+FIG. 1. Schematic reaction flows of 𝑟 𝑝 -(a) and 𝜈 𝑝 (b)-processes.      2020 Atomic Mass Evaluation (AME2020) [28] mostly based
+Nuclides included in the updated 𝑟 𝑝 and 𝜈 𝑝 -process calculations are   on theoretical estimates or extrapolations from mirror nuclei.
+indicated by the blue boxes, while stable nuclides are shown as the
+                                                                         Moreover, some nuclei in this mass range exhibit small proton-
+black squares. The thick (thin) arrows indicate the main (secondary)
+reaction flow branches.                                                  capture 𝑄 values (𝑄 ( 𝑝,𝛾) < 1 MeV), making the reaction flow
+                                                                         particularly sensitive to mass uncertainties and indicating that
+                                                                         improved mass precision can substantially reduce the uncer-
+                                                                         tainties in the predicted 𝐴 ≈ 90–100 abundances in the burst
+to the region near the doubly magic nucleus 100 Sn before the            ashes[4, 29].
+reaction flow terminates in the SnSbTe cycle [11].                          In this Letter, we report high-precision mass measure-
+   Proton-rich nucleosynthesis is not limited to the XRBs. It            ments of proton-rich nuclei in the vicinity of the doubly
+is also expected to occur in the 𝜈 𝑝-process, which operates             magic nucleus 100 Sn and present 𝑟 𝑝- and 𝜈 𝑝-process calcu-
+in high-entropy and proton-rich environments under intense               lations based on the newly measured masses. These mea-
+neutrino irradiation. The 𝜈 𝑝-process refers to nucleosynthesis          surements were performed at the Radioactive Isotope Beam
+in neutrino-heated ejecta characterized by active weak inter-            Factory (RIBF) [30] of RIKEN Nishina Center, whose high-
+actions. Such conditions are typically established in the in-            intensity heavy-ion beams and advanced in-flight separation
+nermost ejecta of core-collapse supernovae over timescales of            capabilities uniquely enable access to extremely proton-rich
+several seconds [12–14]. With sufficiently high neutrino lumi-           isotopes relevant to stellar nucleosynthesis processes. A 345
+nosities, the weak interaction 𝜈¯𝑒 + 𝑝 → 𝑛 + 𝑒 + proceeds at a           MeV/nucleon 124 Xe primary beam, delivered by the supercon-
+significant rate, providing a continuous supply of free neutrons         ducting ring cyclotron (SRC) at an intensity of 140 pnA, im-
+in the neutrino-driven winds. This enables the synthesis of              pinged on a 3 mm 9 Be production target located at the entrance
+heavier proton-rich nuclei beyond 𝐴 > 64 through sequences               of the BigRIPS fragment separator [31, 32]. The projectile-
+of proton-capture and neutron-induced reactions [13]. The 𝜈 𝑝-           fragmentation products of interest, including the most proton-
+process has been proposed [13] as a potential mechanism for              rich Mo, Ru, Rh, Pd, Ag, Cd, and In isotopes along the 𝑟 𝑝-
+producing the light 𝑝-nuclei [1] 92,94 Mo and 96,98 Ru, whose            process path, were separated in flight by BigRIPS and trans-
+astrophysical origin remains uncertain [15, 16]. Quantitative            ported to a liquid-hydrogen secondary target. The unreacted
+predictions of proton-rich nucleosynthesis critically depend on          secondary beam and reaction products were subsequently
+nuclear masses in the 𝐴 ≈ 80–100 region, where both 𝑟 𝑝- and             guided through the ZeroDegree spectrometer (ZDS) and in-
+𝜈 𝑝-process reaction flows (Fig. 1) are controlled by separation         jected into the ZeroDegree multi-reflection time-of-flight mass
+                                                                                                                                                                                                                     3
+
+
+                    103 (a)                        91
+                                                    Ru                                            (b)                          92
+                                                                                                                                Rh                                        (c)           96
+                                                                                                                                                                                         Pd
+
+
+
+
+Counts per 80 keV                                                       Counts per 80 keV                                                    Counts per 80 keV
+                                                                                                                                                                                                 96
+                                                                                              3                                                                       3                           Ag
+                                                                                            10                                                                   10              96
+                      2           91                                                                           92
+                                                                                                                   Ru                                                             Rh                   16
+                                                                                                                                                                                                        O32S
+                    10              Tc
+                                                                                                        92
+                                                                 91                          2           Tc                                                       2
+                                                                                                                                                                 10
+                                                                  Rh                        10
+                                                                                                                                                                          96
+                    10 91                                                                         92                                                                        Ru
+                                                                                                   Mo                                                            10
+                         Mo                                                                 10                                         92                                                                      96
+                                                                                                                                        Pd                                                                      Cd
+                     1                                                                       1                                                                    1
+                          −80          −75   −70         −65   −60                                 −85 −80 −75 −70 −65 −60 −55                                             −85 −80 −75 −70 −65 −60 −55
+                                   Mass Excess (MeV)                                                     Mass Excess (MeV)                                                            Mass Excess (MeV)
+
+FIG. 2. TOF spectra coverted to the mass excess scale for the isobaric chains with A = (a) 91, (b) 92, and (c) 96, measured with the MRTOF-MS.
+The spectra include the contributions from proton-rich nuclei of interest as well as contaminant species. For 16 O32 S in (c), the mass excess
+shown corresponds to twice its actual value. Prominent peaks corresponding to the identified nuclides are labeled. The most intense peaks in
+each spectrum (91 Ru, 92 Ru, and 96 Pd) were used to determine the peak-shape parameters employed in the fitting procedure.
+
+
+spectrograph (ZD-MRTOF-MS) [33] of the RIKEN-KEK Col-                                                                   accounts for the fixed delay between the TDC start signal and
+laborative RI Stopper and Mrtof-based Analyzer and Spec-                                                                the actual ejection pulse of the flat trap. In this work, 𝑡 0 was
+troscopy System (CRISMASS) project.                                                                                     fixed at a premeasured value of 100 ns. Owing to the use of
+   The ZD-MRTOF setup behind the ZDS consists of three                                                                  isobaric mass references, the contribution of 𝑡 0 variations to
+main components: radio-frequency carpet-type helium gas                                                                 mass uncertainty (< 10−9 ) is negligible [41]. Other systematic
+catcher (RFGC) [34], an ion trap chamber [35], and an                                                                   uncertainties of ZD-MRTOF-MS were investigated for ions
+MRTOF-MS. The radioactive ions transmitted through the                                                                  around 𝐴 ≈ 90 in Ref. [33], where a systematic uncertainty of
+ZDS first passed through a remotely controlled rotatable en-                                                            3 keV was recommended for this mass region. The TOFs of the
+ergy degrader, which adjusted their kinetic energies to en-                                                             analyte and reference ions were extracted by fitting the peaks in
+sure efficient stopping inside the RFGC. In the RFGC, a                                                                 the time spectra with a modified exponential Gaussian hybrid
+combination of DC fields and a two-stage RF-carpet [36–39]                                                              function [42].
+transports the ions toward a small extraction orifice. The                                                                 Precise mass values were obtained for proton-rich nuclei
+extracted ions were further transported through a differen-                                                             spanning the 𝐴 = 89–99 isobaric chains, substantially extend-
+tially pumped ion-guide section into the triplet ion trap cham-                                                         ing the experimental coverage of high-accuracy in the region
+ber, where analyte ions and alkali reference ions were ac-                                                              near the doubly magic nucleus 100 Sn. Figure 2 shows the rep-
+cumulated, cooled, and alternately injected into a planar-                                                              resentative mass spectra for 𝐴 = 91, 92, and 96 isobaric series,
+geometry Paul trap (“flat trap”). After cooling, the ions were                                                          for which a mass resolving power of 𝑅𝑚 ≈ 6.0 × 105 was
+orthogonally ejected into the MRTOF-MS and reflected ≈                                                                  achieved. In practice, to avoid misidentification of low-yield
+690 laps between electrostatic mirrors until a time focus was                                                           ions from contaminants, the analyte ions were measured with
+reached. During the multiple reflections, unwanted noniso-                                                              different laps in the MRTOF analyzer during the experiment,
+baric contaminant ions, extracted from the RFGC in much                                                                 resulting in distinct TOF distributions that precluded a direct
+larger quantities than the ions of interest, were efficiently re-                                                       combination of events. To overcome this limitation, the TOF
+moved using an in-MRTOF deflector (IMD) [33, 40]. The                                                                   data were converted into a unified mass spectrum, in which
+purified ions were finally detected with a fast ion-impact detec-                                                       the different TOF branches are projected onto a common mass
+tor [24], and their times of flight (TOFs) relative to the ejection                                                     axis, allowing all the detected events to be combined. This
+from the flat trap were recorded using a time-to-digital con-                                                           procedure enables the clear identification of low-yield iso-
+verter (TDC) model (MCS6A, Fast ComTec) with a time reso-                                                               topes such as 92 Pd and 96 Cd, whose peaks become clearly
+lution of 100 ps.                                                                                                       resolved only after this transformation. To ensure unambigu-
+   To determine the masses of the ions of interest, a single-                                                           ous identification, a systematic analysis of possible molecular
+reference method was employed,                                                                                          contaminants was performed. No singly charged molecular
+                                                                                                                        ions with masses close to those of 92 Pd and 96 Cd were found
+                                                            2
+                                   𝑞𝑥             𝑡 𝑥 − 𝑡0        𝑞𝑥                                                    in this mass region.
+                              𝑚𝑥 =       𝑚 ref                  =       𝑚 ref 𝜌 2 ,                          (1)           The mass excess (ME) values determined in this work are
+                                   𝑞 ref         𝑡 ref − 𝑡 0      𝑞 ref
+                                                                                                                        summarized in Table I, with all reference masses taken from
+where 𝑚 𝑥 and 𝑚 ref are the masses of the analyte and reference                                                         AME2020. We report the first precise determinations of ME
+ions with charges states 𝑞 𝑥 and 𝑞 ref , respectively. In this work,                                                    values of 91 Rh, 92 Pd, and 96 Cd, achieving uncertainties on
+the analyte and reference ions were measured in charge states                                                           the order of 10 keV. For several additional nuclei, includ-
+of 2+ and 1+, respectively. The quantities 𝑡 𝑥 and 𝑡 ref denote the                                                     ing 93 Pd, 96 Ag, 97 Cd, 99 Rh, and 99 In, our measured mass
+measured TOFs, and 𝜌 is the corresponding TOF ratio used to                                                             excess values show deviations from the AME2020 evalua-
+derive the analyte mass from the reference ion. The offset 𝑡 0                                                          tions. The AME2020 values of 93 Pd and 97 Cd were de-
+                                                                                                                                         4
+
+
+TABLE I. Experimental mass excess values determined in this measurement: Ion species of analyte and reference ions, mass ratio 𝜌 2 for mass
+calibration, measured mass excess MEMRTOF , mass excess from the AME2020 MEAME2020 , mass deviation calculated as ΔME = MEMRTOF −
+MEAME2020 , and the total number of the detected ions 𝑁ion in this work. The extrapolation value of AME2020 is indicated with the # symbol.
+Species         Reference                  𝜌2                  MEMRTOF (keV)           MEAME2020 (keV)          ΔME (keV)            𝑁ion
+ 89 Nb            89 Tc           0.9998405508(818)             −80603(9)                −80626(24)               23(25)              72
+ 89 Mo            89 Tc           0.9999079519(357)             −75020(6)                 −75015(4)                −5(7)             408
+ 90 Nb            90 Tc           0.9998572903(1696)            −82678(14)                −82662(3)              −16(15)              10
+ 90 Mo            90 Tc           0.9998872112(647)             −80172(7)                 −80173(3)                 1(7)             125
+ 90 Ru            90 Tc           1.0000696913(233)             −64887(4)                 −64884(4)                −3(5)            1969
+ 91 Mo            91 Tc           0.9999262393(1117)            −82233(10)                −82209(6)              −24(12)              50
+ 91 Ru            91 Tc           1.0000915343(358)             −68235(5)                 −68240(2)                 5(5)            3283
+ 91 Rh            91 Tc           1.0002070022(828)             −58456(8)               −58570(298)#            114(298)#             96
+ 92 Mo            92 Ru           0.9998538969(1184)            −86811(10)               −86809(0.2)             −2(10.4)             43
+  92 Tc           92 Ru            0.9999459346(512)            −78930(6)                 −78926(3)                −4(7)             274
+ 92 Rh            92 Ru            1.0001320792(261)            −62992(5)                 −62999(4)                 7(6)            11464
+ 92 Pd            92 Ru           1.0002295723(2916)            −54645(25)              −54779(345)#            134(346)#              8
+  93 Tc           93 Rh           0.9998311944(1707)            −83623(15)                −83606(1)              −17(15)               18
+ 93 Ru            93 Rh            0.9999053832(797)            −77202(8)                 −77217(2)                15(8)              116
+ 93 Pd            93 Rh            1.0001147006(758)            −59083(8)               −58982(370)             −101(370)             132
+ 94 Rh            94 Pd           0.9999219043(1121)            −72935(11)                −72908(3)              −27(12)              270
+ 96 Ru            96 Pd            0.9998893454(536)            −86070(7)                −86080(0.2)              10(6.7)             122
+ 96 Rh            96 Pd            0.9999608645(160)            −79680(5)                −79688(10)                8(11)             1933
+ 96 Ag            96 Pd            1.0001291921(435)            −64641(7)                −64512(90)              −129(90)            4171
+ 96 Cd            96 Pd           1.0002310496(1790)            −55540(17)              −55572(410)#             32(410)#              8
+ 97 Ru            97 Pd           0.9999080325(2896)            −86108(27)                −86121(3)               13(27)               8
+ 97 Rh            97 Pd            0.9999473290(342)            −82561(7)                −82598(35)               37(36)              539
+ 97 Ag            97 Pd             1.0000761187(74)            −70934(6)                −70904(12)              −30(13)            89057
+ 97 Cd            97 Pd           1.0001915988(1448)            −60509(14)              −60734(420)              225(420)             117
+ 99 Rh            99 Cd           0.9998309001(2510)            −85513(23)               −85585(19)               72(30)                8
+ 99 Pd            99 Cd           0.9998670610(1187)            −82181(11)                −82183(5)                2(12)               59
+ 99 Ag            99 Cd            0.9999264604(424)            −76708(5)                 −76712(6)                 4(8)              797
+  99 In           99 Cd            1.0000923834(825)            −61418(9)               −61376(298)              −42(298)             118
+
+
+
+rived indirectly from 𝛽-endpoint measurements [43]; our di-            newly measured masses of 91 Rh, 92 Pd, and 96 Cd, together with
+rect measurements therefore provide essential new constraints.         the substantially improved mass values for 93 Pd, 97 Cd, 96 Ag,
+The ME value of 93 Pd was recently measured by the FRS                 99 Rh and 99 In. All relevant proton-capture and inverse reaction
+
+group at −59127 (35) keV [44] and is consistent with our re-           rates were recalculated using the updated masses. By varying
+sult. In the case of 99 In, our result is fully consistent with        each mass within its 1𝜎 uncertainty, we quantified how the
+the recent ISOLTRAP value of −61429(77) keV [25], while                updated mass surface modifies the 𝑟 𝑝-process reaction path
+reducing the mass uncertainty to 9 keV. Our ME value for               and alters the final isotopic composition of the burst ashes.
+96 Ag, −64641(7) keV, is consistent within 3𝜎 with the re-
+
+cent high-precision JYFLTRAP Penning trap measurement of                  Figure 3 shows the final isotopic abundances in the burst
+−64656.69(95) keV [26]. The deviation observed for 99 Rh ex-           ashes. The dashed and solid curves correspond to the calcu-
+ceeds one standard deviation from AME2020, but remains in              lations using AME2020 mass values and the newly measured
+agreement within 3𝜎. We note that the AME2020 value for                masses, respectively, while the red and blue shaded bands
+99 Rh was derived indirectly from 𝛽-decay measurement[45].             indicate the 1𝜎 abundance variations originating from the
+The results for the remaining ion species are consistent with          corresponding mass uncertainties. Using AME2020 mass
+the AME2020 evalutions.                                                values, the predicted abundances exhibit significant uncer-
+                                                                       tainties of nearly an order of magnitude around 𝐴 = 90 and
+   To evaluate the impact of the newly measured masses on              factors of about five for 90 < 𝐴 < 100. These large
+the 𝑟 𝑝-process, we performed one-zone XRB simulations[46,             uncertainties are dominated by the poorly known mass of
+47]. The calculations follow the thermodynamic evolution               91 Rh (uncertainty: 298 keV) [22]. Because the 90 Ru( 𝑝, 𝛾) 91 Rh
+
+and isotopic abundances in a single zone at constant pressure          reaction has a small 𝑄 value, a 300 keV mass uncertainty trans-
+𝑃 = 𝑃ign = 1023.03 dyn/cm2 , neglecting temperature, density           lates into a variation of the reverse photodisintegration rate by
+and composition gradients. The model parameters and setup              about a factor of 30 at 𝑇 = 1 GK, which is the corresponding
+are the same as Ref. [48], where 𝑟 𝑝-process reaches the regions       temperature in our trajectories. Our new mass measurement
+with SnSbTe cycle. The reaction network incorporated the               drastically reduces this uncertainty. Moreover, the newly de-
+                                                                                                                                                                                                                   5
+
+              100                                                                                                                                                                             $ 0 (    
+             10 1
+
+
+
+                                                                                              / X P L Q R V L W \  1038   H U J  V 
+                                                                                                                                                                                              = '  0 5 7 2 )
+             10 2                                                                                                                        
+             10 3                                                                                                                        
+Xi           10 4                                                                                                                        
+             10 5                                                                                                                        
+             10 6           $ 0 (                                                                                                    
+             10 7           = '  0 5 7 2 )                                                                                              
+                                                                                                                                        
+                         0 5 7 2 )  $ 0 (                                                                                       
+                                                                                                                                     
+                                                                                                                                     
+ 5 D W L R                                                                                     5 D W L R                             
+                                                                                                                                     
+                                                                                                                                              0 5 7 2 )  $ 0 (    
+                                                                                                                                                          
+                                                0 D V V  Q X P E H U                                                                                                        7 L P H   V 
+
+FIG. 3.     Comparison of the final abundance in ashes from                                  FIG. 4. X-ray luminosity as a function of time using AME2020
+AME2020 (blue line with shadow) and new masses (with 1𝜎 uncer-                               masses (blue line with shadow) and new masses (red line with shadow,
+tainty) measured by the MRTOF (red line with shadow). The bottom                             1𝜎 uncertainty). The bottom panel shows the ratio of luminosity.
+panel shows the ratio of these final abundances.
+
+                                                                                             is 72 keV higher than the value determined by the 𝛽-endpoint
+                                                                                             measurement[45], increasing the 99 Rh(𝑛, 𝛾)100 Rh reaction rate
+termined mass of 91 Rh yields a smaller 𝑄 value of 0.86 MeV,
+                                                                                             by 2.7%. Model calculations show that only heavier proto-
+compared to 0.98 MeV from AME2020, which enhances the
+                                                                                             neutron stars (≈ 2.0 𝑀⊙ ) produce significant 99 Rh yields, with
+𝛽+ decay flow of 90 Ru relative to proton capture. This shift
+                                                                                             a 99 Rh/H ratio exceeding 10−10 . The enhanced reaction rate
+amplifies the final abundance at 𝐴 = 90 and suppresses the
+                                                                                             increases the final abundances of 102 Pd and 104 Pd by about
+production of heavier nuclei (Fig. 1 (a)). In addition to 91 Rh,
+                                                                                             1.5%. We find that, within the mass region covered by this
+the mass of 97 Cd has been demonstrated to play an important
+                                                                                             work, 99 Rh plays a significant role in the 𝜈 𝑝-process reaction
+role on XRBs studies since their ( 𝑝, 𝛾) reactions also have
+                                                                                             flow. It should be noted, however, that the detailed reaction
+𝑄 ≤ 1 MeV [4, 29]. With AME2020 masses, the resulting
+                                                                                             flow depends sensitively on the underlying astrophysical con-
+uncertainties in the final abundances of the 𝐴 = 98, 99 nuclei
+                                                                                             ditions. For example, Wanajo et al. [52] showed that adopting
+reach about 30%. Our new measurements reduce the mass
+                                                                                             a wind-termination radius of 300 km shifts the 𝜈 𝑝-process path
+uncertainties of these nuclei to the order of 10 keV, lowering
+                                                                                             further from stability, potentially redirecting the flow through
+the corresponding abundance uncertainties. We compare the
+                                                                                             more proton-rich nuclei such as 91 Rh, 92 Pd, and 93 Pd. A sys-
+calculated XRB light curves as shown in Figure 4. The new
+                                                                                             tematic investigation of such environmental dependencies will
+mass values significantly reduce the uncertainty of the late-
+                                                                                             be presented in a forthcoming study.
+time light-curve tail, in particular around 𝑡 ≈ 350 s.
+                                                                                                In summary, we have performed high-precision mass mea-
+    We also investigated the impact of the new mass measure-                                 surements of proton-rich nuclei near the doubly magic nucleus
+ments on the 𝜈 𝑝-process by modeling neutrino-driven winds                                   100 Sn, substantially extending experimental coverage along the
+using a general-relativistic, steady-state, and spherically sym-                             𝐴 = 89-99 isobaric chains. We report the first precise mass
+metric framework [49, 50]. In our calculation, the mass and                                  determinations of 91 Rh, 92 Pd, and 96 Cd, together with the sig-
+radius of the proto-neutron star, the temperature and luminos-                               nificantly improved mass values for several additional nuclei
+ity of the neutrino-driven wind are consistent with 3D core-                                 of astrophysical relevance. Incorporating the new masses into
+collapse supernova simulations [51]. To explore the sensitiv-                                XRB simulations, we demonstrate that the previously large
+ity to different astrophysical conditions, we considered a range                             uncertainties in abundances around 𝐴 = 90, dominated by the
+of progenitors and initial setups, covering electron fractions                               poorly known mass of 91 Rh, are significantly reduced. The
+0.5 ≤ 𝑌𝑒 ≤ 0.7. The influence of the new masses was quan-                                    reaction flow is consequently shifted toward enhanced pro-
+tified by incorporating the corresponding changes in reaction                                duction at 𝐴 = 90 with suppressed synthesis of heavier nuclei.
+𝑄 values into the reaction network and evaluating their impact                               We further show that, within the mass region studied in this
+on the predicted isotopic abundances.                                                        work, 99 Rh plays a significant role in the 𝜈 𝑝-process reaction
+    The 𝜈 𝑝-process proceeds in proton-rich regions near the                                 flow. This highlights the necessity for future high-precision
+line of stability. Among the nuclei measured in this work,                                   mass measurements closer to the line of stability to achieve a
+99 Rh lies on the 𝜈 𝑝-process reaction path and influences the                               more comprehensive understanding of the abundances of light
+final abundances. Our first direct mass determination of 99 Rh                               𝑝-nuclei. Beyond their astrophysical relevance, the masses
+                                                                                                                                                 6
+
+measured in this work also provide valuable benchmarks for                      M.-K. Cheoun, H. Ko, and G. J. Mathews, The Astrophysical
+investigating shell evolution near 100 Sn; a detailed discussion                Journal 924, 29 (2022).
+will be presented in a forthcoming publication.                            [17] O. Koike, M.-a. Hashimoto, R. Kuromizu, and S.-i. Fujimoto,
+                                                                                The Astrophysical Journal 603, 242 (2004).
+   We are grateful to the RIKEN Nishina Center for
+                                                                           [18] M. Arnould and S. Goriely, Physics Reports 384, 1 (2003).
+Accelerator-based Science and the Center for Nuclear Study                 [19] H. Schatz, L. Bildsten, A. Cumming, and M. Wiescher, The
+at the University of Tokyo. This work was supported by Re-                      Astrophysical Journal 524, 1014 (1999).
+search Grants Council (RGC) of Hong Kong (GRF-17300625,                    [20] D. Page and S. Reddy, (2012), arXiv:1201.5602 [nucl-th].
+GRF-17312522) and the National Natural Science Foun-                       [21] C. Fröhlich and T. Rauscher, in AIP Conference Proceedings,
+dation of China (Grant Number:12525507 and 12135004),                           Vol. 1484 (American Institute of Physics, 2012) pp. 232–239.
+the Japan Society for the Promotion of Science, KAK-                       [22] H. Schatz and W.-J. Ong, The Astrophysical Journal 844, 139
+                                                                                (2017).
+ENHI, Grant Numbers 17H06090, 20H05648, 22H01257,
+                                                                           [23] Y. M. Xing, C. X. Yuan, M. Wang, Y. H. Zhang, X. H. Zhou,
+22H04946, 25H01273,19K14750, and 21K13951, and also                             Y. A. Litvinov, K. Blaum, H. S. Xu, T. Bao, R. J. Chen, C. Y.
+RIKEN programs (r-EMU and RiNA-Net). Y.L. is sup-                               Fu, B. S. Gao, W. W. Ge, J. J. He, W. J. Huang, T. Liao, J. G. Li,
+ported by Boya fellowship of Peking University and the                          H. F. Li, S. Litvinov, S. Naimi, P. Shuai, M. Z. Sun, Q. Wang,
+China Postdoctoral Science Foundation under Grant Num-                          X. Xu, F. R. Xu, T. Yamaguchi, X. L. Yan, J. C. Yang, Y. J.
+ber 2025T180924. A.D. is supported by JSPS KAKENHI                              Yuan, Q. Zeng, M. Zhang, and X. Zhou, Phys. Rev. C 107,
+(Grant No. J25K17403). T.K. is supported by the National                        014304 (2023).
+                                                                           [24] T. Niwase, W. Xian, M. Wada, M. Rosenbusch, S. Chen,
+Key R&D Program of China (2022YFA1602401) and the Na-
+                                                                                A. Takamine, J. Liu, S. Iimura, D. Hou, S. Yan, H. Ishiyama,
+tional Natural Science Foundation of China (No. 12335009                        H. Miyatake, S. Nishimura, D. Kaji, K. Morimoto, Y. Hirayama,
+and 12435010).                                                                  Y. X. Watanabe, S. Kimura, P. Schury, and H. Wollnik, Progress
+                                                                                of Theoretical and Experimental Physics 2023, 031H01 (2023).
+                                                                           [25] M. Mougeot, D. Atanasov, J. Karthein, R. Wolf, P. Ascher,
+                                                                                K. Blaum, K. Chrysalidis, G. Hagen, J. Holt, W. Huang, et al.,
+                                                                                Nature Physics 17, 1099 (2021).
+   ∗ houdsh@hku.hk                                                         [26] Z. Ge, M. Reponen, T. Eronen, B. Hu, M. Kortelainen,
+   † michiharu.wada@gdlhz.ac.cn                                                 A. Kankainen, I. Moore, D. Nesterenko, C. Yuan, O. Beliuskina,
+   ‡ jleehc@hku.hk                                                              L. Cañete, R. de Groote, C. Delafosse, T. Dickel, A. de Roubin,
+ [1] C. Bertulani and T. Kajino, Progress in Particle and Nuclear               S. Geldhof, W. Gins, J. D. Holt, M. Hukkanen, A. Jaries, A. Joki-
+     Physics 89, 56 (2016).                                                     nen, A. Koszorús, G. Kripkó-Koncz, S. Kujanpää, Y. H. Lam,
+ [2] S. Woosley and R. E. Taam, Nature 263, 101 (1976).                         S. Nikas, A. Ortiz-Cortes, H. Penttilä, D. Pitman-Weymouth,
+ [3] P. Joss, Nature 270, 310 (1977).                                           W. Plaß, I. Pohjalainen, A. Raggio, S. Rinta-Antila, J. Romero,
+ [4] A. Parikh, J. José, G. Sala, and C. Iliadis, Progress in Particle         M. Stryjczyk, M. Vilen, V. Virtanen, and A. Zadvornaya, Phys.
+     and Nuclear Physics 69, 225 (2013).                                        Rev. Lett. 133, 132503 (2024).
+ [5] Z. Meisel, A. Deibel, L. Keek, P. Shternin, and J. Elfritz, Journal   [27] C. Hornung, D. Amanbayev, I. Dedes, G. Kripko-Koncz,
+     of Physics G: Nuclear and Particle Physics 45, 093001 (2018).              I. Miskun, N. Shimizu, S. Ayet San Andrés, J. Bergmann,
+ [6] R. K. Wallace and S. E. Woosley, The Astrophysical Journal                 T. Dickel, J. Dudek, J. Ebert, H. Geissel, M. Górska,
+     Supplement Series 45, 389 (1981).                                          H. Grawe, F. Greiner, E. Haettner, T. Otsuka, W. R. Plaß,
+ [7] L. van Wormer, J. Görres, C. Iliadis, M. Wiescher, and F. K.              S. Purushothaman, A.-K. Rink, C. Scheidenberger, H. Weick,
+     Thielemann, Astrophys. J. 432, 326 (1994).                                 S. Bagchi, A. Blazhev, O. Charviakova, D. Curien, A. Finlay,
+ [8] H. Schatz, A. Aprahamian, J. Görres, M. Wiescher, T. Rauscher,            S. Kaur, W. Lippert, J.-H. Otto, Z. Patyk, S. Pietri, Y. K. Tanaka,
+     J. Rembges, F.-K. Thielemann, B. Pfeiffer, P. Möller, K.-L.               Y. Tsunoda, and J. S. Winfield, Physics Letters B 802, 135200
+     Kratz, H. Herndl, B. Brown, and H. Rebel, Physics Reports 294,             (2020).
+     167 (1998).                                                           [28] M. Wang, W. Huang, F. Kondev, G. Audi, and S. Naimi, Chinese
+ [9] S. E. Woosley, A. Heger, A. Cumming, R. D. Hoffman, J. Pruet,              Physics C 45, 030003 (2021).
+     T. Rauscher, J. L. Fisker, H. Schatz, B. A. Brown, and M. Wi-         [29] A. Parikh, J. José, C. Iliadis, F. Moreno, and T. Rauscher, Phys.
+     escher, The Astrophysical Journal Supplement Series 151, 75                Rev. C 79, 045802 (2009).
+     (2004).                                                               [30] Y. Yano, Nuclear Instruments and Methods in Physics Research
+[10] J. L. Fisker, H. Schatz, and F.-K. Thielemann, The Astrophysical           Section B: Beam Interactions with Materials and Atoms 261,
+     Journal Supplement Series 174, 261 (2008).                                 1009 (2007), the Application of Accelerators in Research and
+[11] H. Schatz, A. Aprahamian, V. Barnard, L. Bildsten, A. Cum-                 Industry.
+     ming, M. Ouellette, T. Rauscher, F.-K. Thielemann, and M. Wi-         [31] T. Kubo, Nuclear Instruments and Methods in Physics Research
+     escher, Phys. Rev. Lett. 86, 3471 (2001).                                  Section B: Beam Interactions with Materials and Atoms 204, 97
+[12] S. Wanajo, The Astrophysical Journal 647, 1323 (2006).                     (2003).
+[13] C. Fröhlich, G. Martı́nez-Pinedo, M. Liebendörfer, F.-K. Thiele-    [32] T. Kubo, D. Kameda, H. Suzuki, N. Fukuda, H. Takeda,
+     mann, E. Bravo, W. R. Hix, K. Langanke, and N. T. Zinner, Phys.            Y. Yanagisawa, M. Ohtake, K. Kusaka, K. Yoshida, N. Inabe,
+     Rev. Lett. 96, 142502 (2006).                                              T. Ohnishi, A. Yoshida, K. Tanaka, and Y. Mizoi, Progress of
+[14] J. Pruet, R. D. Hoffman, S. E. Woosley, H.-T. Janka, and                   Theoretical and Experimental Physics 2012, 03C003 (2012).
+     R. Buras, The Astrophysical Journal 644, 1028 (2006).                 [33] M. Rosenbusch, M. Wada, S. Chen, A. Takamine, S. Iimura,
+[15] N. N. Weinberg, L. Bildsten, and H. Schatz, The Astrophysical              D. Hou, W. Xian, S. Yan, P. Schury, Y. Hirayama, Y. Ito,
+     Journal 639, 1018 (2006).                                                  H. Ishiyama, S. Kimura, T. Kojima, J. Lee, J. Liu, S. Michi-
+[16] H. Sasaki, Y. Yamazaki, T. Kajino, M. Kusakabe, T. Hayakawa,               masa, H. Miyatake, J. Moon, M. Mukai, S. Naimi, S. Nishimura,
+                                                                                                                                           7
+
+     T. Niwase, T. Sonoda, Y. Watanabe, and H. Wollnik, Nuclear             Rev. C 97, 064306 (2018).
+     Instruments and Methods in Physics Research Section A: Ac-        [43] J. Park, R. Krücken, D. Lubos, R. Gernhäuser, M. Lewitow-
+     celerators, Spectrometers, Detectors and Associated Equipment          icz, S. Nishimura, D. S. Ahn, H. Baba, B. Blank, A. Blazhev,
+     1047, 167824 (2023).                                                   P. Boutachkov, F. Browne, I. Čeliković, G. de France, P. Door-
+[34] D. S. Hou, A. Takamine, M. Rosenbusch, W. D. Xian, S. Iimura,          nenbal, T. Faestermann, Y. Fang, N. Fukuda, J. Giovinazzo,
+     S. D. Chen, M. Wada, H. Ishiyama, P. Schury, Z. M. Niu,                N. Goel, M. Górska, H. Grawe, S. Ilieva, N. Inabe, T. Isobe,
+     H. Z. Liang, S. X. Yan, P. Doornenbal, Y. Hirayama, Y. Ito,            A. Jungclaus, D. Kameda, G. D. Kim, Y.-K. Kim, I. Kojouharov,
+     S. Kimura, T. M. Kojima, W. Korten, J. Lee, J. J. Liu, Z. Liu,         T. Kubo, N. Kurz, Y. K. Kwon, G. Lorusso, K. Moschner, D. Mu-
+     S. Michimasa, H. Miyatake, J. Y. Moon, S. Naimi, S. Nishimura,         rai, I. Nishizuka, Z. Patel, M. M. Rajabali, S. Rice, H. Saku-
+     T. Niwase, T. Sonoda, D. Suzuki, Y. X. Watanabe, K. Wimmer,            rai, H. Schaffner, Y. Shimizu, L. Sinclair, P.-A. Söderström,
+     and H. Wollnik, Phys. Rev. C 108, 054312 (2023).                       K. Steiger, T. Sumikama, H. Suzuki, H. Takeda, Z. Wang,
+[35] Y. Ito, P. Schury, M. Wada, F. Arai, H. Haba, Y. Hirayama,             H. Watanabe, J. Wu, and Z. Y. Xu, Phys. Rev. C 99, 034313
+     S. Ishizawa, D. Kaji, S. Kimura, H. Koura, M. MacCormick,              (2019).
+     H. Miyatake, J. Y. Moon, K. Morimoto, K. Morita, M. Mukai,        [44] G. Kripkó-Koncz, W. R. Plaß, I. Dedes, D. D. Dao, T. Dickel,
+     I. Murray, T. Niwase, K. Okada, A. Ozawa, M. Rosenbusch,               C. Hornung, D. Amanbayev, S. A. S. Andrés, S. Beck,
+     A. Takamine, T. Tanaka, Y. X. Watanabe, H. Wollnik, and S. Ya-         J. Bergmann, A. Blazhev, J. Dudek, H. Geissel, E. Haet-
+     maki, Phys. Rev. Lett. 120, 152501 (2018).                             tner, N. Kalantar-Nayestanaki, I. Mardor, I. Miskun, A. Mol-
+[36] M. Wada, Y. Ishida, T. Nakamura, Y. Yamazaki, T. Kambara,              laebrahimi, X. Mougeot, I. Mukha, F. Nowacki, C. Schei-
+     H. Ohyama, Y. Kanai, T. M. Kojima, Y. Nakai, N. Ohshima,               denberger, J. Äystö, S. Bagchi, D. L. Balabanski, A. Baran,
+     A. Yoshida, T. Kubo, Y. Matsuo, Y. Fukuyama, K. Okada,                 i. c. v. Brenčič, V. Charviakova, P. Constantin, M. Dehghan,
+     T. Sonoda, S. Ohtani, K. Noda, H. Kawakami, and I. Katayama,           A. Gaamouci, Z. Ge, M. Górska, L. Gröf, O. Hall, M. N.
+     Nuclear Instruments and Methods in Physics Research Section            Harakeh, J.-P. Hucka, A. Kankainen, R. Knöbel, D. A. Kostyl-
+     B: Beam Interactions with Materials and Atoms 204, 570 (2003).         eva, N. Kurkova, N. Kuzminchuk, D. Nichita, Z. Patyk, S. Pietri,
+[37] A. Takamine, M. Wada, Y. Ishida, T. Nakamura, K. Okada,                S. Purushothaman, M. P. Reiter, M. Reponen, H. Roesch,
+     Y. Yamazaki, T. Kambara, Y. Kanai, T. M. Kojima, Y. Nakai,             A. Spătaru, G. Stanic, A. State, Y. K. Tanaka, M. c. v. Vencelj,
+     N. Oshima, A. Yoshida, T. Kubo, S. Ohtani, K. Noda,                    H. Weick, J. Yang, M. I. Yavor, and J. Zhao (for the Super-FRS
+     I. Katayama, P. Hostain, V. Varentsov, and H. Wollnik, Review          Experiment Collaboration), Phys. Rev. Res. 7, L042022 (2025).
+     of Scientific Instruments 76, 103503 (2005).                      [45] M. Phelps and D. Sarantites, Nuclear Physics A 135, 116 (1969).
+[38] G. Bollen, International Journal of Mass Spectrometry 299, 131    [46] O. Koike, M. Hashimoto, K. Arai, and S. Wanajo, Astronomy
+     (2011).                                                                and Astrophysics 342, 464 (1999).
+[39] F. Arai, Y. Ito, M. Wada, P. Schury, T. Sonoda, and H. Mita,      [47] A. Dohi, M.-a. Hashimoto, R. Yamada, Y. Matsuo, and M. Y.
+     International Journal of Mass Spectrometry 362, 56 (2014).             Fujimoto, Progress of Theoretical and Experimental Physics
+[40] W. Xian, M. Rosenbusch, V. Phong, M. Wada, P. Schury, D. Hou,          2020, 033E02 (2020).
+     A. Takamine, S. Chen, T. Niwase, Y. Hirayama, et al., Frontiers   [48] M. Zhang, Y. Luo, A. Dohi, X. Xu, X. L. Yan, T. Kajino, Y. H.
+     in Physics 13, 1644477 (2025).                                         Zhang, and M. Wang, Phys. Rev. C 112, 065808 (2025).
+[41] P. Schury, M. Wada, Y. Ito, F. Arai, S. Naimi, T. Sonoda,         [49] Y.-Z. Qian and S. Woosley, The Astrophysical Journal 471, 331
+     H. Wollnik, V. Shchepunov, C. Smorra, and C. Yuan, Nuclear             (1996).
+     Instruments and Methods in Physics Research Section B: Beam       [50] K. Otsuki, H. Tagoshi, T. Kajino, and S.-y. Wanajo, The Astro-
+     Interactions with Materials and Atoms 335, 39 (2014).                  physical Journal 533, 424 (2000).
+[42] M. Rosenbusch, Y. Ito, P. Schury, M. Wada, D. Kaji, K. Mori-      [51] A. Burrows, D. Radice, D. Vartanyan, H. Nagakura, M. A.
+     moto, H. Haba, S. Kimura, H. Koura, M. MacCormick, H. Miy-             Skinner, and J. C. Dolence, MNRAS 491, 2715 (2020).
+     atake, J. Y. Moon, K. Morita, I. Murray, T. Niwase, A. Ozawa,     [52] S. Wanajo, H.-T. Janka, and S. Kubono, The Astrophysical Jour-
+     M. Reponen, A. Takamine, T. Tanaka, and H. Wollnik, Phys.              nal 729, 46 (2011).
+

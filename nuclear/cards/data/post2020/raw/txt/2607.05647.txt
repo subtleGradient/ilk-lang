@@ -1,0 +1,681 @@
+                                            Interplay between Nuclear Shell Structure and Pairing around Doubly Magic 132 Sn
+
+                                                  R. Simpson ,1, 2, ∗ G. Palkanoglou ,1, † E.C. Brisley,1, 2 J.D. Cardona,1, 3 A. Czihaly,1, 4 S. Kakkar,1, 3
+                                                   M. Simonov,5, 6 E. Taylor,1, 7 C. Walls,1, 3 P. Weligampola,1, 3 C. Chambers,1 F. Maldonado Millán,1
+                                                   A. Mollaebrahimi,5, 8 D. Ray,1 A. Weaver,1 J. Yu,8 I. Dillmann,1, 4 A. Gezerlis ,9, ‡ G. Gwinner,1, 3
+                                                     A. O. Macchiavelli,10 S. Malbrunot-Ettenauer ,1, 11, § M.P. Reiter,12 and A. A. Kwiatkowski1, 4
+                                                                                 1
+                                                                                   TRIUMF, Vancouver, British Columbia, V6T 2A3, Canada
+                                            2
+                                                Department of Physics & Astronomy, University of British Columbia, Vancouver, British Columbia V6T 1Z1, Canada
+                                                       3
+                                                         Department of Physics and Astronomy, University of Manitoba, Winnipeg, Manitoba, R3T 2N2 Canada
+                                                  4
+                                                    Department of Physics and Astronomy, University of Victoria, Victoria, British Columbia, V8O 5C2, Canada
+                                                                       5
+                                                                         II. Physikalisches Institut, Justus-Liebig-Universität, Gießen, 35392, Germany.
+                                                        6
+                                                          Helmholtz Forschungsakademie Hessen für FAIR (HFHF), Campus Gießen, Gießen, 35392, Germany.
+                                                    7
+                                                      Department of Physics and Astronomy, University of Western Ontario, London, Ontario, N6A 3K7 Canada
+                                                               8
+                                                                 GSI Helmholtz Center for Heavy Ion Research, Campus Gießen, 35392, Gießen, Germany
+                                                                       9
+                                                                         Department of Physics, University of Guelph, Guelph, ON N1G 2W1, Canada
+                                                                  10
+                                                                     Physics Division, Oak Ridge National Laboratory, Oak Ridge, Tennessee 37831, USA
+                                                                   11
+                                                                      Department of Physics, University of Toronto, Toronto, Ontario, M5S 1A7, Canada
+                                                         12
+                                                            School of Physics and Astronomy, The University of Edinburgh, Edinburgh, EH9 3FD, Scotland, UK
+                                                           Shell structure in finite quantum systems gives rise to sudden changes in observable properties,
+                                                        while pairing correlations often compete against such discontinuities. The region near the doubly
+                                                        magic nucleus 132 Sn provides a fertile ground for testing the combined effect of shell structure
+                                                        and pairing. Here, we provide a novel phenomenological interpretation of existing mass data in the
+
+
+
+
+arXiv:2607.05647v1 [nucl-ex] 6 Jul 2026
+                                                        vicinity of the Z = 50 and N = 82 shell closures, which we further investigate by performing original
+                                                        Hartree-Fock-Bogolyubov (HFB) mean-field calculations for even-Z nuclei: we find that the proton
+                                                        shell structure enhances an asymmetry of the neutron odd-even staggering in binding energies. We
+                                                        also report mass measurements of 137,138 Sb, including the first experimental mass determination of
+                                                        138
+                                                            Sb, performed using TRIUMF’s Ion Trap for Atomic and Nuclear Science (TITAN). Together
+                                                        with existing experimental data, our results reveal an interplay between shell structure and pairing
+                                                        in odd-Z nuclei which is more challenging to interpret phenomenologically or using HFB, thereby
+                                                        motivating future experimental and theoretical pairing studies in heavy neutron-rich nuclides.
+
+
+                                             Introduction — Shell structure arises in finite fermionic      well as systematic patterns in nuclear spins and pari-
+                                          systems from the Pauli exclusion principle under spa-             ties, magnetic moments, excitation energies, and transi-
+                                          tial confinement. Introduced in the context of dis-               tion strengths between nuclear states. Nuclear pairing,
+                                          tributing electrons across atomic orbitals—a finding that         in turn, is one of the sources behind the well-known odd-
+                                          proved paradigmatic for the formulation of quantum                even staggering of nuclear binding energies and charge
+                                          mechanics—the concept of shell filling, characterized by          radii in finite nuclei, and also has important implications
+                                          pronounced energy gaps, was subsequently found to also            for the study of superfluidity in neutron stars [12].
+                                          govern the structure of atomic nuclei [1–6], quantum                 In contrast to other fermionic systems, nuclear pairing
+                                          dots [7], metal nanoclusters [8], and trapped ultracold           energies (typically 2 MeV) are of the same order of mag-
+                                          Fermi gases [9]. Another hallmark of fermionic systems            nitude as the energy gaps between nuclear (sub)shells
+                                          is the tendency of two fermions to form pairs, typically          (1–5 MeV), leading to a rich interplay. While shell struc-
+                                          with zero total angular momentum. The consequences                ture governs the behavior of near-magic nuclei, leading to
+                                          of such pairing are diverse, including the emergence of           abrupt observable changes across shell closures, pairing
+                                          superconductivity through Cooper pairs [10] and super-            effects are most pronounced in mid-shell regions. In some
+                                          fluidity in fermionic systems [11].                               regions of the nuclear chart, pairing appears to weaken
+                                             In low-energy nuclear physics, where protons and neu-          shell effects even near magic numbers, resulting in more
+                                          trons bind to form atomic nuclei, the structure and be-           gradual changes in nuclear properties. Such competition
+                                          havior of these nuclei are governed by both shell effects         between shell structure and pairing may become increas-
+                                          and nucleon pairing. Shell structure gives rise to a vari-        ingly important in more weakly bound systems, i.e., in
+                                          ety of observable phenomena, most notably the enhanced            nuclei located farther from the valley of stability [13–15].
+                                          binding associated with so-called magic numbers for pro-
+                                          tons (Z ) or neutrons (N ) reflecting shell closures, as             In this Letter, we report on the successful mean-field
+                                                                                                            description of an intriguing trend in the odd–even stag-
+                                                                                                            gering (OES) of binding energies around the doubly
+                                          ∗ ranes@triumf.ca                                                 magic tin isotope 132 Sn, reported in Ref. [16], which il-
+                                          † gpalkanoglou@triumf.ca                                          lustrates this remarkable interplay between nuclear shell
+                                          ‡ gezerlis@uoguelph.ca
+                                                                                                            structure and pairing far away from stability. We ex-
+                                          § sette@triumf.ca
+                                                                                                            tend our analysis and theoretical modeling to isotopic
+                                                                                                                         2
+
+chains well beyond tin, demonstrating that proton sub-         ∆(3) (N ) at N = 81 with those at N = 83. Initially
+shell closures also shape this interplay. To broaden our       adopted for Sn, Te, Xe [16], we follow this perspective
+study further, we present precision mass measurements of       and extend it to all 12 even-Z elements for which ∆(3) (N )
+antimony isotopes, consisting of 137 Sb with a 2.5-fold im-    along the N = 81, 83 isotones are known experimentally,
+proved precision and a first time determination of 138 Sb,     see Fig. 1(c). As noted in Ref. [16], the asymmetry be-
+enabling an investigation of the role of unpaired protons      tween ∆(3) (N = 81) and ∆(3) (N = 83) is largest for Sn
+in this competition between shell structure and pairing.       (Z = 50) and decreases with increasing Z. Interestingly,
+   Phenomenological interpretation of existing mass data       our extension of this comparison to Z ≥ 56 reveals a
+— The OES of binding energies, obtained from mass              non-monotonic behavior: the two ∆(3) (N ) become nearly
+measurements, can be traced to pairing correlations in         identical at Z = 56, 58, then diverge again, reaching a
+the nuclear ground-state wavefunction: even-mass nuclei        maximum difference at Z = 64, after which this differ-
+are fully paired and more bound than odd-mass ones [23–        ences decreases once more and vanishes toward Z = 68.
+25]. The amplitude of the staggering can be extracted by       Thus, also considering values for Cd (Z = 48), the asym-
+finite difference formulas comparing the binding energy of     metry between ∆(3) (N = 81) and ∆(3) (N = 83) exhibits
+even- with odd-mass nuclei, typically via the three-point      local maxima at Z = 50 and Z = 64, see dashed ver-
+formula,                                                       tical lines in Fig. 1(c). According to our single-particle
+                                                               energies obtained via theoretical calculations (see sup-
+              (−1)n                                            plemental material), the proton shell gap at Z = 64 is
+ ∆(3) (n) =         [B(n + 1) − 2B(n) + B(n − 1)] , (1)
+                2                                              ≈ 2 − 3 MeV, indicative of a pronounced subshell closure
+                                                               at this proton number. In contrast, a near degeneracy
+where n is the particle number of one nucleonic species,
+                                                               (≲ 0.7 MeV) of the g7/2 and d5/2 orbitals suppresses
+N or Z, and B(N, Z) is the binding energy of the nu-
+                                                               the emergence of a distinct sub-shell closure at Z = 58,
+cleus [25–27]. In essence, B(N, Z) of even-mass and odd-
+                                                               leaving neutron pairing correlations largely unaffected by
+mass nuclei fall on two separate curves separated by ∆(3)
+                                                               proton shell effects, see solid gray line in Fig. 1(c).
+when plotted as a function of N or Z. The OES, i.e.,
+∆(3) , is then connected to the pairing gap (the energy           Phenomenologically, one thus concludes that the differ-
+cost of breaking a Cooper pair). Condensation of Cooper        ence between ∆(3) (N = 81) and ∆(3) (N = 83) is largest
+pairs is the mechanism behind fermionic superfluidity,         at proton (sub-)shell closures, where the underlying shell
+linking ∆(3) to the nucleus’ superfluid properties [28–31].    structure leaves a pronounced imprint on neutron pairing
+   Figure 1(a) summarizes experimentally known                 correlations. In the proton mid-shell regions, the ∆(3) (N )
+∆(3) (N ) across isotopic chains of even-Z elements            values for the N = 81 and N = 83 isotones converge
+around 132 Sn. As reported in Ref. [16], ∆(3) (N ) shows       and become nearly identical. This contrasts with the
+a strong asymmetry between N = 81 and N = 83 in Sn,            behavior observed for N < 77, where ∆(3) (N ) remains
+but a much weaker one in Te and Xe. We complement              fairly constant as a function of Z, showing neither a pro-
+the observations of Ref. [16] by adding data along the         nounced signature of the shell closure Z = 50 nor a signif-
+Ba and Ce isotopic chains from Ref. [17], as well as from      icant reduction in the proton mid-shell region (see Fig. 3
+recent mass measurements of even more neutron-rich Sn          in Supplemental Material). For example, ∆(3) (N = 73)
+isotopes [21]. Neglecting less influential local phenom-       in Sn, with its closed proton shell, is virtually indistin-
+ena, such as the one in Ce at N = 77 and N = 79, clear         guishable from that in mid-shell Ce, see also Fig. 1(a),
+global trends emerge: For smaller N , ∆(3) (N ) are found      while the difference between Sn and Ce is the most sig-
+at ∼ 1.25 MeV for all displayed isotopic chains and            nificant feature of both ∆(3) (N = 81) and ∆(3) (N = 83).
+gradually decrease with fairly similar slope (at least up      The latter is traced to two factors that underscore the
+to N ∼ 77) when approaching the N = 82 shell closure.          intricate interplay between shell structure and pairing:
+For N > 82, ∆(3) (N ) remain flat to first order over N .      (1) an attenuation of ∆(3) (N = 81), consistent with neu-
+Thanks to Ref. [21], this is now also confirmed for Sn, yet    tron pairing correlations that smear out the neutron shell
+the values are strikingly different for each isotopic chain,   structure at N = 82 in the proton-mid shell region, and
+ranging from ≈0.6 MeV in Sn, seemingly increasing with         (2) specifically low ∆(3) (N = 83) values for Z = 50 and
+Z until reaching ≈0.9 MeV in Ce. Most remarkable,              Z = 64 at which the proton (sub)shell closures seemingly
+however, is the transition of ∆(3) (N ) across the N = 82      weaken the (neutron) pairing’s impact.
+shell closure, visualized by ∆(3) (N = 81): While Sn              Pairing theory — Following the work in Ref. [16],
+exhibits a continuation of the overall downward linear         the OES around 132 Sn has attracted attention in shell-
+trend within this shell, ∆(3) (N = 81) for Xe, Ba, and Ce      model [32, 33] and Density Functional Theory [34] stud-
+is already reduced to the quasi-constant value observed        ies. The shell-model calculations identified the impor-
+for ∆3 (N ) in the shell above N = 82. ∆(3) (N = 81) for       tance of the neutron-proton interaction [33] and the right
+Te, only two protons above the Z = 50 shell closure,           shell-structure in explaining the relevant behavior. The
+exhibits an intermediate behavior between Sn and the           DFT studies corroborated the importance of the single-
+other displayed isotopic chains.                               particle levels (also see Ref. [35]), also emphasizing that
+   Reference [16] examined these relative trends for dif-      the type of pairing interaction is significant. Crucially,
+ferent Z around the N = 82 shell closure by comparing          all calculations have focused on the closest neighbors to
+                                                                                                                                       3
+
+                 1.5                                 1.2                                      1.2 (d)
+                       (a)               Sn (Z = 50)     (c)
+                                         Te (Z = 52)                                          1.0
+                                         Xe (Z = 54) 1.0                                      0.8
+                                         Ba (Z = 56)
+  (3)(N) (MeV)
+                                         Ce (Z = 58)                                          0.6
+                 1.0 1.5                             0.8                                      0.4
+                     1.0 (b)
+                               Sn                                                             1.0 (e)                         N = 81
+                           HFB                       0.6                                      0.8                             N = 81
+                     0.5 Exp                                                         N = 81                                   Offset
+                 0.5                                                                 N = 83   0.6                             N = 83
+                         75 79 83 87
+                                                     0.4
+                     69 73 77 81 85            89          48   52     56 60 64        68           48   52     56 60 64        68
+                              Neutron Number                         Proton Number                            Proton Number
+
+FIG. 1. Odd-even staggering of binding energies around 132 Sn. (a) Experimental ∆(3) (N ) along even-Z isotopic chains for odd-
+N in the vicinity of the N = 82 shell closure. The plotted data is based on Ref. [17], in agreement with recent studies [18–20].
+TITAN measurements involving previously unknown Sn masses [21] are indicated as open diamonds. The inset (b) compares
+experimental ∆(3) (N ) in Sn isotopes with the staggering of the pairing correlation energy Ecorr from Hartree-Fock-Bogolyubov
+(HFB) theory. The vertical bands in (a) highlight ∆(3) (N = 81) (orange) and ∆(3) (N = 83) (blue), which are separately
+displayed in (c) as a function of Z, also extending to nuclei not shown in (a), including recently determined Yb masses [22].
+The corresponding theoretical results for spherical and deformed HFB calculations are displayed in (d) and (e), respectively.
+
+
+132
+    Sn, that is, Te and Xe isotopes, missing the chance to                  Using HFB, we calculate the pairing correlation en-
+identify the trend as part of a pattern that repeats for                 ergy (the pairing’s contribution to the binding energy),
+heavier nuclei along the N = 81 and 83 isotones.                         Ecorr (N, Z) = EHFB (N, Z) − ENS (N, Z), where ENS is
+   In this Letter, we investigate the origin of this pat-                the energy of the normal (non-superfluid) state, obtained
+tern by performing original calculations in Hartree-Fock-                from Eq. 2 for vanishing κ. Next, we determine the OES
+Bogolyubov (HFB) theory, a mean-field description ex-                    based on Ecorr : since any slowly changing part of the
+plicitly including pairing correlations. In HFB, a nuclear               binding energy approximately drops out in Eq. 1, this ap-
+ground-state is computed as                                              proach captures the pairing’s contribution to the OES.
+                    
+                                        1
+                                                                        We validate the calculated OES values against exper-
+EHFB (N, Z) = Tr ϵ(N, Z)ρ(N, Z) − ∆(N, Z)κ(N, Z)                         imental data for Sn isotopes, see Fig. 1(b). Excellent
+                                        2                                agreement is obtained, despite the absence of any ad hoc
+                                                       (2)               fitting parameters in our HFB model.
+   where ρ(N, Z) and κ(N, Z) are the normal and anoma-                      The behavior of ∆(3) (N ) seen in Fig. 1(a) can thus be
+lous (or pair) density matrices for the nucleus, respec-                 interpreted as arising from the growth of the neutron
+tively [36]. For a given nucleus, the single-particle                    pairing correlations when the proton number increases
+spectrum ϵi is determined by solving a Schrödinger’s                    (see supplemental material), reflecting the importance of
+equation with a spherical or axially deformed Woods-                     interactions across nucleonic species. The neutron pair-
+Saxon trapping potential and a spin-orbit term [37, 38].                 ing correlations, in turn, smear the neutron shell clo-
+The pairing potential is connected to the anomalous                      sure at N = 82, thereby leading to a less-pronounced
+density     and a two-body interaction as ∆ij (N, Z) =                   asymmetry of the pairing gaps across it. This picture
+1
+  P
+2    kl v ijkl κkl (N, Z). A novel aspect of our HFB for-                is laid out in Fig. 1(d), which shows the OES for the
+mulation is that it allows for proton-neutron pairing in                 N = 81 and N = 83 isotonic chains (on either side of
+singlet and triplet states [37, 38]. This type of pairing                the shell closure), using spherical HFB. Theory results
+does not arise for most of the neutron-rich isotopes stud-               for ∆(3) (N ) qualitatively exhibit the same features at
+ied here because the proton and neutron Fermi surfaces                   (sub)shell closures as the experimental data in Fig. 1(c),
+remain separated by several MeV, making the pairing                      further corroborating our interpretation. Spherical HFB
+of particles across them unlikely; yet, as we move to-                   reproduces particularly well the trends of experimental
+wards the proton-rich side of the N = 81 and N = 83                      ∆(3) (N = 81) starting form Z = 48 up to Z = 56, where
+isotonic chains, see Fig. 1(c), we do find a sizable con-                ∆(3) (N = 81) ≈ ∆(3) (N = 83). For ∆(3) (N = 83),
+tribution from proton-neutron (spin-triplet) pairing at                  theory likewise captures the overall increase with Z, but
+the ground states, up to 20% for the most proton-                        predict a nearly linear dependence that differs markedly
+rich isotopes. We describe odd-even isotopes as one-                     from experiment. The latter deficiency is overcome by
+quasiparticle states by imposing an odd number parity                    the deformed HFB calculation (see supplemental mate-
+to the density matrices [37, 39], and the odd-odd iso-                   rial), which accurately describes the curvature and abso-
+topes as two-quasiparticle states (a marked improvement                  lute values of ∆(3) (N = 83) until Z = 60, see Fig. 1(e).
+over the fully paired descriptions of Refs. [37, 40]).                   Within the same range of Z, the relative trends in
+                                                                                                                                            4
+
+
+                          (a)
+
+
+Counts per 3.2 ns
+                                                                          TABLE I. Atomic masses of Sb isotopes as determined
+                    102         137Nd +     137Pm +                       by TITAN. Data are listed as an atomic mass ratio
+                                   137I +                 137Sb +         (mion /mcalibrant ) to the main TOF-calibrating species and as
+                                                137Sm +
+                    101                                                   the mass excess (ME); numbers in parentheses represent un-
+                                                                          certainties. For comparison, the Atomic Mass Evaluation re-
+                                                                          ports the ME of 137 Sb as -60060(50) keV/c2 [17]. The mass
+                    100                                                   of 138 Sb is measured for the first time.
+                          13.8 14.0 14.2 14.4 14.6 14.8 15.0 15.2
+                                                                           Species Calibrant          Mass Ratio        METITAN (keV/c2 )
+                                                               138Sb +
+
+
+Counts per 3.2 ns
+                          (b)         138Sm +      6 (c)
+                              138I +               3
+                                                                            137
+                                                                                  Sb   137
+                                                                                             Cs   1.000 207 858 (156)      -60037 (20)
+                    101 138Pm +                    0
+                                                                            138
+                                                                                  Sb   138
+                                                                                             Ba   1.000 263 755 (525)      -54379 (68)
+                                                   15.4 15.6 15.8
+                                                           138Sb +
+                    10 0
+                                                                          well-established procedure [49, 50] and incorporate the
+                       14.0      14.4      14.8         15.2       15.6   use of mass-selective retrapping [51] to further clean the
+                                       Time of Flight ( s)                beam of isobaric contaminants at each atomic mass unit
+                                                                          A. The resulting TOF spectra for A = 137 and A = 138
+FIG. 2. Time-of-Flight spectra (TOF) recorded by TITAN                    are shown in Fig. 2, including TOF peaks associated with
+                                                                          137
+during the Sb measurement campaign, shown as a function of                    Sb+ (103 counts) and 138 Sb+ ions (14 counts).
+ion counts versus time elapsed since ion extraction from the                 Once the data acquisition is complete, the masses of
+MR-TOF-MS analyzer, for (a) A = 137 with 678 turns in the                 the ion species are determined through analysis with our
+analyzer and (b) A = 138 with 703 turns providing a mass                  emgfit package [52] which fits hyper-EMG functions to
+resolving power of R = m/δm ≈390,000. Inset (c) shows a
+                                                                          the TOF data [53]. Statistical and systematic uncertain-
+zoom around the peak associated with 138 Sb+ ions. Peaks
+corresponding to the main calibrants 137 Cs+ and 138 Ba+ , re-
+                                                                          ties are estimated following previously established proce-
+spectively, are outside of the displayed TOF range.                       dures outlined in Ref. [54, 55]. Due to the low production
+                                                                          yields of the ions of interest, the statistical uncertainty
+                                                                          of ≈20 keV for 137 Sb and ≈68 keV for 138 Sb, respec-
+∆(3) (N = 81) are qualitatively reproduced, too, though                   tively, dominate over the systematic error which is as-
+the absolute value at Z = 54 is underestimated by ap-                     signed as δm/m = 1 × 10−7 . As an accuracy check,
+proximately 0.1 MeV, see (red) dashed curve in Fig. 1(e).                 all labeled peaks in Fig. 2 are compared with literature
+   Having demonstrated that our novel theoretical HFB                     values reported in Ref. [17], showing good agreement. Ta-
+calculations reproduce well the available experimental                    ble I summarizes the experimental Sb results. Our final
+data, we seek more demanding tests of their predictive                    atomic mass for 137 Sb agrees with the literature value,
+power. Extending the comparison of Fig. 1(c) towards                      while reducing the uncertainty by a factor of approxi-
+lower (higher) Z is, however, experimentally difficult, as                mately 2.5. The mass of 138 Sb was previously unknown
+the corresponding nuclei lie increasingly far from stabil-                and is determined here for the first time. These results re-
+ity. Through mass measurements of Sb isotopes, we thus                    duce the uncertainty of ∆(3) (N = 85) in Sb and allow for
+turn to odd-Z nuclei, where the presence of an unpaired                   the first experimental evaluation of Sb’s ∆(3) (N = 86).
+proton provides a more challenging setting for theory.                       OES including odd-Z nuclei — Figure 3(a) depicts ex-
+   Experiment — High-precision mass measurements of                       perimental ∆(3) (N ) for nuclei with odd proton numbers
+Sb isotopes in the vicinity of 132 Sn are performed us-                   (Z > 50) along the isotonic chains N = 83–88. We first
+ing TRIUMF’s Ion Trap for Atomic and Nuclear Science                      observe that, for Z ≥ 55, all isotonic ∆(3) (N ) curves
+(TITAN) [41] located within the Isotope Separator and                     increase only gradually with Z, resulting in a relatively
+Accelerator (ISAC) [42, 43] facility at TRIUMF. Short-                    flat behavior (with the exception of a kink at Z = 59
+lived radionuclei are produced by impinging a 480 MeV,                    for N = 86 and N = 87, indicative of a local, unre-
+≈18 µA proton beam onto a uranium carbide target.                         lated effect). This is consistent with the trends seen in
+Neutral atoms diffusing out of the production target                      even-Z isotonic chains for Z ≥ 54, see Fig. 3(b). For
+are ionized using either TRIUMF’s Resonant Laser Ion                      Z ≤ 53, almost all ∆(3) (N ) values are significantly re-
+Source (TRILIS) [44] in the case of Sb, or surface ioniza-                duced, with the effect becoming progressively stronger
+tion [45] for all other species delivered to TITAN. Follow-               toward the proton shell closure at Z = 50.
+ing electrostatic acceleration, the resulting radioactive                    As revealed by our new Sb mass data, this weakening of
+ion beam is filtered by a magnetic dipole mass separator                  ∆(3) (N ) is not nearly as strong for odd-Z ∆(3) (N = 85)
+[46] before being injected into TITAN’s radiofrequency                    and ∆(3) (N = 86). For illustrative purposes, the iso-
+quadrupole cooler-buncher (RFQcb) [47]. There, the                        tonic ∆(3) (N ) curves shown in Fig. 3(c) are vertically
+ions are cooled, accumulated, and subsequently trans-                     shifted such that their respective value at Z = 55 aligns
+ferred as an ion bunch to a multiple-reflection time-of-                  with the N = 86 curve. We observe that the slope in
+flight mass spectrometer (MR-TOF-MS) [48], where the                      ∆(3) (N ) between Z = 51 and Z = 55 greatly varies for
+mass measurements are carried out. The latter follow a                    different isotonic chains: For N = 83, ∆(3) (N ) increases
+                                                                                                                               5
+
+
+                     51    53      55       57         59        61   which ∆(3) (N = 85) and ∆(3) (N = 86) are as large as
+               1.0                                                    their associated isotonic values for Z ≥ 55.
+                     (a)                                                 As already noted, our deformed HFB calculations re-
+               0.8                                                    produce well the increase of even-Z ∆(3) (N = 83) from
+                                                                      initially low values at the proton shell closure Z = 50
+
+(3)(N) (MeV)
+               0.6                                                    to its saturation in the mid-shell region around Z = 58.
+                                                                      Similar agreement between HFB results and experiment
+               0.4              1.0 (b)                               in this Z range is also found for N > 83. Within our
+                                                                      model, the increase in ∆(3) (N ) with Z - beginning from
+                                0.8                                   their reduced values at the proton shell closure - arises
+               0.2
+                                0.6                                   from an enhancement in the neutron-neutron pairing cor-
+                                    50 52         54    56      58    relations induced by interactions across nucleonic species.
+               0.8   (c)                                              For nuclei with odd Z, however, both spherical and de-
+                                                            N = 83
+(3)(N) (MeV)
+                                                            N = 84    formed HFB calculations yield results inconsistent with
+               0.6                                          N = 85    experimental ∆(3) (N ). Various attempts to improve our
+                                                            N = 86    HFB model did not lead to a satisfactory description,
+               0.4                                          N = 87    motivating more comprehensive extensions of our frame-
+                                                            N = 88    work to odd-odd nuclei in the region.
+               0.2                                                       Summary — We have investigated the odd-even stag-
+                     51    53      55       57         59        61   gering of nuclear binding energies in the vicinity of the
+                                  Proton Number                       Z = 50 and N = 82 shell closures. We find evidence that
+                                                                      the proton shell structure influences neutron pairing at
+                                                                      both Z = 50 and Z = 64, enhancing an asymmetry of
+FIG. 3. Experimental odd-even staggering of binding en-
+                                                                      the neutron OES across N = 82. This effect is partly
+ergies ∆(3) (N ) above 132 Sn for isotonic chains N = 83 to
+N = 88, for (a) odd-Z and (b) even-Z nuclei. Data points
+                                                                      driven by unusually low OES values at or near proton
+improved/introduced in the present work are indicated by              shell closures for N ≥ 83. Our new mass measurements
+open symbols. In (c), data shown in (a) are vertically shifted        of 137,138 Sb reveal that, for Z = 51 these values increase
+by isotonic-specific offsets such that all chains are aligned at      with the addition of neutrons, while a similar recovery
+Z = 55 to the value ∆(3) (N = 86). See text for details.              toward larger OES is generally observed in the proton
+                                                                      mid-shell region, where the N = 82 signature in the OES
+                                                                      is washed out. HFB calculations successfully reproduce
+steeply with Z. With each added neutron, however, this                the latter phenomena, highlighting the importance of in-
+increase becomes progressively weaker until the corre-                teractions across nucleonic species. The former behav-
+sponding curves are nearly flat by N = 85 and N = 86,                 ior is more challenging to interpret phenomenologically
+consistent with their respective trend above Z ≥ 55.                  and within HFB theory, motivating further theoretical
+   Phenomenologically, the differences in ∆(3) (N ) be-               and experimental efforts, notably mass measurements of
+tween the various N values at Z = 51 and Z = 53                       more neutron-rich isotopes such as of Sn, Sb and I, to
+could, at first sight, be understood as a consequence of              achieve a comprehensive understanding of this interplay
+N = 83 corresponding to a single valence neutron out-                 between shell structure and pairing.
+side the closed neutron shell, where pairing correlations                Acknowledgments — We would like to thank and TRI-
+are expected to be strongly suppressed; the addition of               UMF’s technical teams, in particular Targets and Ion
+further neutrons would progressively enhance pairing cor-             Source group and Beam Delivery, the TITAN Collabora-
+relations and thus increase ∆(3) (N ), as indeed observed             tion, as well as M. Good for his technical assistance, and
+for odd-Z nuclei with Z = 53 and - given our new Sb data              P.-G. Reinhard for insightful conversations. TITAN is
+- even more pronounced in Z = 51. This picture is, how-               funded by the Natural Sciences and Engineering Research
+ever, incomplete: ∆(3) (N ) in even-Z nuclei remain low               Council (NSERC) of Canada and through TRIUMF by
+for all Z = 50, independently of the number of valence                the National Research Council (NRC) of Canada. R. S.
+neutrons above N = 82, see again Fig. 3(b). Addition-                 acknowledges support from the NSERC Graduate Re-
+ally, this argument would not explain why the isotonic                search Scholarship. The work of A.G. was supported
+chains exhibit a rapid increase in ∆(3) (N ) with proton              by NSERC and the Canada Foundation for Innovation
+number before reaching saturation at Z = 54 or Z = 55,                (CFI). Computational resources have been provided by
+respectively. As discussed in connection with Fig. 1(c),              Compute Ontario through the Digital Research Alliance
+the reduced ∆(3) (N ) values between Z = 50 and Z = 53                of Canada, and by the National Energy Research Scien-
+may instead reflect a more general impact of the Z = 50               tific Computing Center (NERSC), which is supported by
+proton shell closure on neutron pairing. Intriguingly, as             the U.S. Department of Energy, Office of Science, un-
+our new data indicates, such a shell-structure effect ap-             der contract No. DE-AC02-05CH11231. M.P.R. was
+pears to be overcome by stronger neutron pairing in more              supported by UKRI STFC under grant agreement no.
+neutron-rich Sb (Z = 51) and I (Z = 53) isotopes, in                  ST/Y000293/1.
+                                                                                                                                6
+
+
+
+
+ [1] M. G. Mayer, On closed shells in nuclei, Phys. Rev. 74,            phase transition near N = 90, Phys. Rev. C 111, 054307
+     235 (1948).                                                        (2025).
+ [2] M. G. Mayer, On closed shells in nuclei. ii, Phys. Rev.       [19] S. Kimura, M. Wada, H. Haba, H. Ishiyama, S. Ishizawa,
+     75, 1969 (1949).                                                   Y. Ito, T. Niwase, M. Rosenbusch, P. Schury, and
+ [3] O. Haxel, J. H. D. Jensen, and H. E. Suess, On the                 A. Takamine, Comprehensive mass measurement study
+     ”magic numbers” in nuclear structure, Phys. Rev. 75,               of 252 Cf fission fragments with MRTOF-MS and detailed
+     1766 (1949).                                                       study of masses of neutron-rich Ce isotopes, Phys. Rev.
+ [4] B. Brown, The nuclear shell model towards the drip lines,          C 110, 045810 (2024).
+     Progress in Particle and Nuclear Physics 47, 517 (2001).      [20] B. Liu, M. Brodeur, J. Clark, D. Ray, G. Savard,
+ [5] E. Caurier, G. Martı́nez-Pinedo, F. Nowacki, A. Poves,             A. Valverde, D. Burdette, A. Houff, A. Mitra, G. Morgan,
+     and A. P. Zuker, The shell model as a unified view of              R. Orford, W. Porter, C. Quick, F. Rivero, K. Sharma,
+     nuclear structure, Rev. Mod. Phys. 77, 427 (2005).                 and L. Varriano, Precise mass measurement of the
+                                                                        149
+ [6] K. Hebeler, J. Holt, J. Menéndez, and A. Schwenk, Nu-                 La-149 Ce-149 Pr isobaric chain, arXiv preprint arXiv
+     clear forces and their impact on neutron-rich nuclei and           2601.09959 (2026).
+     neutron-rich matter, Ann. Rev. Nucl. Part. Sci. 65, 457       [21] A. Mollaebrahimi, C. Walls, T. Dickel, T. Miyagi,
+     (2015).                                                            A. Sieverding, C. Andreoiu, J. Ash, B. Ashrafkhani,
+ [7] S. M. Reimann and M. Manninen, Electronic structure                I. Belosevic, J. Bergman, C. Brown, T. Brunner, J. Car-
+     of quantum dots, Rev. Mod. Phys. 74, 1283 (2002).                  dona, L. Egoriti, G. Gelinas, G. Gwinner, Z. Hock-
+ [8] J. P. Wilcoxon and B. L. Abrams, Synthesis, structure              enbery, J. D. Holt, A. Jacobs, S. Kakkar, B. Kootte,
+     and properties of metal nanoclusters, Chem. Soc. Rev.              J. Lassen, E. M. Lykiardopoulou, S. Malbrunot-
+     35, 1162 (2006).                                                   Ettenauer, G. Martı́nez-Pinedo, S. F. Paul, W. R. Plaß,
+ [9] S. Giorgini, L. P. Pitaevskii, and S. Stringari, Theory of         M. P. Reiter, A. Ridley, C. Scheidenberger, R. I. Thomp-
+     ultracold atomic fermi gases, Rev. Mod. Phys. 80, 1215             son, Y. Wang, M. E. Wieser, and A. A. Kwiatkowski,
+     (2008).                                                            Precision mass measurements reveal low neutron pairing
+[10] K. H. Bennemann and J. B. Ketterson, eds., Supercon-               in tin beyond N = 82 and its impact on stellar nucle-
+     ductivity (Springer-Verlag, 2008).                                 osynthesis, Physical Review Letters 134, 232701 (2025).
+[11] G. C. Strinati, P. Pieri, G. Röpke, P. Schuck, and M. Ur-    [22] S. Beck, B. Kootte, I. Dedes, T. Dickel, A. A.
+     ban, The BCS–BEC crossover: From ultra-cold fermi                  Kwiatkowski, E. M. Lykiardopoulou, W. R. Plaß,
+     gases to nuclear systems, Phys. Rept. 738, 1 (2018).               M. P. Reiter, C. Andreoiu, J. Bergmann, T. Brunner,
+[12] D. J. Dean and M. Hjorth-Jensen, Pairing in nuclear sys-           D. Curien, J. Dilling, J. Dudek, E. Dunling, J. Flow-
+     tems: from neutron stars to finite nuclei, Rev. Mod. Phys.         erdew, A. Gaamouci, L. Graham, G. Gwinner, A. Jacobs,
+     75, 607 (2003).                                                    R. Klawitter, Y. Lan, E. Leistenschneider, N. Minkov,
+[13] J. Dobaczewski, W. Nazarewicz, T. Werner, J. Berger,               V. Monier, I. Mukul, S. F. Paul, C. Scheidenberger, R. I.
+     C. Chinn, and J. Dechargé, Mean-field description of              Thompson, J. L. Tracy, M. Vansteenkiste, H.-L. Wang,
+     ground-state properties of drip-line nuclei: Pairing and           M. E. Wieser, C. Will, and J. Yang, Mass Measurements
+     continuum effects, Physical Review C 53, 2809 (1996).              of Neutron-Deficient Yb Isotopes and Nuclear Structure
+[14] J. Erler, N. Birge, M. Kortelainen, W. Nazarewicz,                 at the Extreme Proton-Rich Side of the N = 82 Shell,
+     E. Olsen, A. M. Perhac, and M. Stoitsov, The limits of             Phys. Rev. Lett. 127, 112501 (2021).
+     the nuclear landscape, Nature 486, 509 (2012).                [23] A. Bohr, B. R. Mottelson, and D. Pines, Possible anal-
+[15] O. Sorlin and M.-G. Porquet, Nuclear magic numbers:                ogy between the excitation spectra of nuclei and those of
+     New features far from stability, Progress in Particle and          the superconducting metallic state, Phys. Rev. 110, 936
+     Nuclear Physics 61, 602 (2008).                                    (1958).
+[16] J. Hakala, J. Dobaczewski, D. Gorelov, T. Eronen,             [24] A. Bohr and B. R. Mottelson, Nuclear structure, vol. 1
+     A. Jokinen, A. Kankainen, V. S. Kolhinen, M. Korte-                (1969).
+     lainen, I. D. Moore, H. Penttilä, S. Rinta-Antila, J. Ris-   [25] W. Satula, J. Dobaczewski, and W. Nazarewicz, Odd-
+     sanen, A. Saastamoinen, V. Sonnenschein, and J. Äystö,           even staggering of nuclear masses: Pairing or shape ef-
+     Precision mass measurements beyond 132 Sn: Anoma-                  fect?, Physical Review Letters 81, 3599 (1998).
+     lous behavior of odd-even staggering of binding energies,     [26] T. Duguet, P. Bonche, P.-H. Heenen, and J. Meyer,
+     Phys. Rev. Lett. 109, 032501 (2012).                               Pairing correlations. ii. microscopic analysis of odd-even
+[17] W. J. Huang, M. Wang, F. G. Kondev, G. Audi, and                   mass staggering in nuclei, Physical Review C 65, 014311
+     S. Naimi, The AME 2020 atomic mass evaluation (I).                 (2001).
+     Evaluation of input data, and adjustment procedures,          [27] M. Bender, P.-H. Heenen, and P.-G. Reinhard, Self-
+     Chinese Physics C 45, 030002 (2021).                               consistent mean-field models for nuclear structure, Re-
+[18] A. Spătaru, G. Kripkó-Koncz, T. Dickel, C. Hornung,              views of Modern Physics 75, 121 (2003).
+     W. R. Plaß, P. Constantin, D. Amanbayev, S. Ayet              [28] D. M. Brink and R. A. Broglia, Nuclear superfluidity:
+     San Andrés, D. L. Balabanski, S. Beck, J. Bergmann,               pairing in finite systems (Cambridge University Press,
+     H. Geissel, N. Kalantar-Nayestanaki, J. Kehat, I. Mar-             2005).
+     dor, N. Minkov, A. Mollaebrahimi, C. Scheidenberger,          [29] A. J. Miller, K. Minamisono, A. Klose, D. Garand,
+     M. Wasserheß, H. Wilsenach, and J. Zhao, Broadband                 C. Kujawa, J. Lantis, Y. Liu, B. Maaß, P. Mantica,
+     mass measurements with the FRS ion catcher facility at             W. Nazarewicz, et al., Proton superfluidity and charge
+     GSI and theory developments investigating the shape-               radii in proton-rich calcium isotopes, Nature physics 15,
+                                                                                                                                  7
+
+     432 (2019).                                                    [47] T. Brunner, M. J. Smith, M. Brodeur, S. Ettenauer,
+[30] G. Palkanoglou, F. K. Diakonos, and A. Gezerlis, From               A. T. Gallant, V. V. Simon, A. Chaudhuri, A. Lapierre,
+     odd-even staggering to the pairing gap in neutron matter,           E. Mané, R. Ringle, et al., TITAN’s digital RFQ ion
+     Physical Review C 102, 064324 (2020).                               beam cooler and buncher, operation and performance,
+[31] T. Duguet, B. Bally, and A. Tichai, Zero-pairing limit              Nuclear Instruments and Methods in Physics Research
+     of hartree-fock-bogoliubov reference states, Physical Re-           Section A: Accelerators, Spectrometers, Detectors and
+     view C 102, 054320 (2020).                                          Associated Equipment 676, 32 (2012).
+[32] B. A. Brown, The nuclear pairing gap–how low can it            [48] C. Jesch, T. Dickel, W. R. Plaß, D. Short, S. A. S. An-
+     go?, in Journal of Physics: Conference Series, Vol. 580             dres, J. Dilling, H. Geissel, F. Greiner, J. Lang, K. G.
+     (2015) p. 012016.                                                   Leach, W. Lippert, C. Scheidenberger, and M. I. Yavor,
+[33] L. Coraggio, A. Covello, A. Gargano, and N. Itaco, Be-              The MR-TOF-MS isobar separator for the TITAN facil-
+     havior of odd-even mass staggering around 132 Sn, Phys-             ity at TRIUMF, TCP 2014 , 175 (2017).
+     ical Review C 88, 041304 (2013).                               [49] E. Leistenschneider, M. P. Reiter, S. Ayet San Andrés,
+[34] H. Shi, X.-B. Wang, G.-X. Dong, and H. Wang, Ab-                    B. Kootte, J. D. Holt, P. Navrátil, C. Babcock, C. Barbi-
+     normal odd-even staggering behavior around 132 Sn stud-             eri, B. R. Barquest, J. Bergmann, J. Bollig, T. Brunner,
+     ied by density functional theory, Chinese Physics C 44,             E. Dunling, A. Finlay, H. Geissel, L. Graham, F. Greiner,
+     094108 (2020).                                                      H. Hergert, C. Hornung, C. Jesch, R. Klawitter, Y. Lan,
+[35] R. Orlandi, S. Pain, S. Ahn, A. Jungclaus, K. Schmitt,              D. Lascar, K. G. Leach, W. Lippert, J. E. McKay,
+     D. Bardayan, W. Catford, R. Chapman, K. Chipps,                     S. F. Paul, A. Schwenk, D. Short, J. Simonis, V. Somà,
+     J. Cizewski, et al., Neutron-hole states in 131 Sn and spin-        R. Steinbrügge, S. R. Stroberg, R. Thompson, M. E.
+     orbit splitting in neutron-rich nuclei, Physics Letters B           Wieser, C. Will, M. Yavor, C. Andreoiu, T. Dickel, I. Dill-
+     785, 615 (2018).                                                    mann, G. Gwinner, W. R. Plaß, C. Scheidenberger, A. A.
+[36] P. Ring, P. Schuck, and M. Strayer, The nuclear many-               Kwiatkowski, and J. Dilling, Dawning of the N = 32
+     body problem (1983).                                                shell closure seen through precision mass measurements
+[37] A. Gezerlis, G. Bertsch, and Y. Luo, Mixed-spin pairing             of neutron-rich titanium isotopes, Physical Review Let-
+     condensates in heavy nuclei, Physical review letters 106,           ters 120, 062503 (2018).
+     252502 (2011).                                                 [50] M. P. Reiter, S. A. San Andrés, J. Bergmann, T. Dickel,
+[38] G. Palkanoglou, M. Stuck, and A. Gezerlis, Spin-triplet             J. Dilling, A. Jacobs, A. A. Kwiatkowski, W. R. Plaß,
+     pairing in heavy nuclei is stable against deformation,              C. Scheidenberger, D. Short, et al., Commissioning and
+     Physical Review Letters 134, 032501 (2025).                         performance of TITAN’s Multiple-Reflection Time-of-
+[39] L. Robledo and G. Bertsch, Application of the gradient              Flight Mass-Spectrometer and isobar separator, Nuclear
+     method to Hartree-Fock-Bogoliubov theory, Physical Re-              Instruments and Methods in Physics Research Section A:
+     view C 84, 014312 (2011).                                           Accelerators, Spectrometers, Detectors and Associated
+[40] G. Palkanoglou and A. Gezerlis, Symmetry properties of              Equipment 1018, 165823 (2021).
+     pair correlations in heavy deformed nuclei, arXiv preprint     [51] T. Dickel, W. R. Plaß, W. Lippert, J. Lang, M. I. Ya-
+     arXiv:2505.08879 (2025).                                            vor, H. Geissel, and C. Scheidenberger, Isobar separation
+[41] A. A. Kwiatkowski, J. Dilling, S. Malbrunot-Ettenauer,              in a multiple-reflection time-of-flight mass spectrometer
+     et al., 15 years of precision mass measurements at TI-              by mass-selective re-trapping, Journal of the American
+     TAN, The European Physics Journal A 60 (2024).                      Society for Mass Spectrometry 28, 1079 (2017).
+[42] G. C. Ball, G. Hackman, and R. Krücken, The TRIUMF-           [52] S. F. Paul, emgfit - fitting of time-of-flight mass spectra
+     ISAC facility: two decades of discovery with rare isotope           with hyper-emg models (2020).
+     beams, Physica Scripta 91, 093002 (2016).                      [53] S. Purushothaman, S. Ayet San Andrés, J. Bergmann,
+[43] G. C. Ball, I. Dillmann, A. Garnsworthy, G. Gwinner,                T. Dickel, J. Ebert, H. Geissel, C. Hornung, W. Plaß,
+     R. Kanungo, G. Morris, and C. Ruiz, The TRIUMF-                     C. Rappold, C. Scheidenberger, Y. Tanaka, and M. Ya-
+     ISAC facility: Recent highlights in RIB science and fu-             vor, Hyper-emg: A new probability distribution func-
+     ture prospects with ARIEL, Nuclear Physics News 30,                 tion composed of exponentially modified gaussian dis-
+     27 (2020).                                                          tributions to analyze asymmetric peak shapes in high-
+[44] J. Lassen, R. Li, M. Mostamand, A. Gacsbaranyi,                     resolution time-of-flight mass spectrometry, International
+     P. Kunz, C. Babcock, D. Bishop, A. Teigelhöfer, F. Ames,           Journal of Mass Spectrometry 421, 245 (2017).
+     and A. Gottberg, Developments at triumf’s laser reso-          [54] S. Ayet San Andrés, C. Hornung, J. Ebert, W. R. Plaß,
+     nance ionization ion source & multi-element operation,              T. Dickel, H. Geissel, C. Scheidenberger, J. Bergmann,
+     Nuclear Instruments and Methods in Physics Research                 F. Greiner, E. Haettner, C. Jesch, W. Lippert, I. Mar-
+     Section B: Beam Interactions with Materials and Atoms               dor, I. Miskun, Z. Patyk, S. Pietri, A. Pihktelev, S. Pu-
+     541, 137 (2023).                                                    rushothaman, M. P. Reiter, A.-K. Rink, H. Weick, M. I.
+[45] M. Dombsky, D. Bishop, P. Bricault, D. Dale, A. Hurst,              Yavor, S. Bagchi, V. Charviakova, P. Constantin, M. Di-
+     K. Jayamanna, R. Keitel, M. Olivo, P. Schmor, and                   wisch, A. Finlay, S. Kaur, R. Knöbel, J. Lang, B. Mei,
+     G. Stanford, Commissioning and initial operation of a               I. D. Moore, J.-H. Otto, I. Pohjalainen, A. Prochazka,
+     radioactive beam ion source at ISAC, Review of Scien-               C. Rappold, M. Takechi, Y. K. Tanaka, J. S. Winfield,
+     tific Instruments 71, 978 (2000).                                   and X. Xu, High-resolution, accurate multiple-reflection
+[46] P. Bricault, R. Baartman, M. Dombsky, A. Hurst,                     time-of-flight mass spectrometry for short-lived, exotic
+     C. Mark, G. Stanford, and P. Schmor, TRIUMF-ISAC                    nuclei of a few events in their ground and low-lying iso-
+     target station and mass separator commissioning, Nu-                meric states, Physical Review C 99, 064313 (2019).
+     clear Physics A 701, 49 (2002), 5th International Con-         [55] S. F. Paul, J. Bergmann, J. D. Cardona, K. A. Diet-
+     ference on Radioactive Nuclear Beams.                               rich, E. Dunling, Z. Hockenbery, C. Hornung, C. Izzo,
+                                                                                                                    8
+
+A. Jacobs, A. Javaji, B. Kootte, Y. Lan, E. Leistenschnei-   M. P. Reiter, H. Schatz, N. A. Smirnova, J. Dilling, and
+der, E. M. Lykiardopoulou, I. Mukul, T. Murböck, W. S.      A. A. Kwiatkowski, Mass measurements of 60–63 Ga re-
+Porter, R. Silwal, M. B. Smith, J. Ringuette, T. Brun-       duce x-ray burst model uncertainties and extend the eval-
+ner, T. Dickel, I. Dillmann, G. Gwinner, M. MacCormick,      uated T = 1 isobaric multiplet mass equation, Physical
+                                                             Review C 104, 065803 (2021).
+  Supplemental Material for: Interplay between Nuclear Shell Structure and Pairing
+                             around Doubly Magic 132 Sn
+        R. Simpson ,1, 2, ∗ G. Palkanoglou ,1, † E.C. Brisley,1, 2 J.D. Cardona,1, 3 A. Czihaly,1, 4 S. Kakkar,1, 3
+         M. Simonov,5, 6 E. Taylor,1, 7 C. Walls,1, 3 P. Weligampola,1, 3 C. Chambers,1 F. Maldonado Millán,1
+         A. Mollaebrahimi,5, 8 D. Ray,1 A. Weaver,1 J. Yu,8 I. Dillmann,1, 4 A. Gezerlis ,9, ‡ G. Gwinner,1, 3
+           A. O. Macchiavelli,10 S. Malbrunot-Ettenauer ,1, 11, § M.P. Reiter,12 and A. A. Kwiatkowski1, 4
+                               1
+                                         TRIUMF, Vancouver, British Columbia, V6T 2A3, Canada
+  2
+      Department of Physics & Astronomy, University of British Columbia, Vancouver, British Columbia V6T 1Z1, Canada
+             3
+               Department of Physics and Astronomy, University of Manitoba, Winnipeg, Manitoba, R3T 2N2 Canada
+        4
+          Department of Physics and Astronomy, University of Victoria, Victoria, British Columbia, V8O 5C2, Canada
+                             5
+                               II. Physikalisches Institut, Justus-Liebig-Universität, Gießen, 35392, Germany.
+              6
+                Helmholtz Forschungsakademie Hessen für FAIR (HFHF), Campus Gießen, Gießen, 35392, Germany.
+          7
+            Department of Physics and Astronomy, University of Western Ontario, London, Ontario, N6A 3K7 Canada
+                     8
+                       GSI Helmholtz Center for Heavy Ion Research, Campus Gießen, 35392, Gießen, Germany
+                             9
+                               Department of Physics, University of Guelph, Guelph, ON N1G 2W1, Canada
+                        10
+                           Physics Division, Oak Ridge National Laboratory, Oak Ridge, Tennessee 37831, USA
+                         11
+                            Department of Physics, University of Toronto, Toronto, Ontario, M5S 1A7, Canada
+               12
+                  School of Physics and Astronomy, The University of Edinburgh, Edinburgh, EH9 3FD, Scotland, UK
+
+
+
+   In this supplemental material document we provide ad-       as shown in Fig. 1 of this supplemental material. Along
+ditional details quantifying the arguments made in the         the N = 81 and N = 83 isotones, the correlation energy
+main text. We present calculations of the pairing corre-       grows with Z, reaching a plateau at Z = 58. Comparing
+lation energies, the underlying single-particle states em-     with the trends seen in Fig. 1 (c)-(e) of the main text, the
+ployed, as well as, some details on our deformed Hartree-      picture described there emerges: the pairing correlation
+Fock-Bogolyubov (HFB) formulation. Finally we present          energy grows with the proton number, antagonizing the
+the neutron odd-even staggering (OES) on isotones away         shell-effects’ reduction of the OES across shells.
+from the N = 82 shell closure demonstrating the contrast          The shell and sub-shell structure — In the main text we
+with the mid-shell behavior.                                   have repeatedly mentioned the expected shell structure
+   Pairing correlation energy from HFB — In the main           around 132 Sn. In Fig. 2 of this supplemental material we
+text we performed HFB calculations of the OES using            present the single-particle states employed in our calcu-
+                                                               lations which dictate the shell structure underlying our
+              (−1)n                                            HFB description. These states are obtained by solving
+ ∆(3) (n) =         [B(n + 1) − 2B(n) + B(n − 1)] , (1)
+                2                                              a Schrödinger’s equation with a Wood-Saxon trapping
+and replacing the binding energy with the pairing corre-       potential and with or without spin-orbit splitting. The
+lation energy defined as,                                      (sub)shell closures are marked by gray bands. The shell
+                                                               gaps shown in Fig. 2 of this supplemental material are es-
+         Ecorr (N, Z) = EHFB (N, Z) − ENS (N, Z) ,      (2)    sential in reproducing the experimental trends of Fig. 1
+                                                               (c)-(e) in the main text. Consequently, we find that the
+where ENS (N, Z) stands for the energy of a normal (non-       spin-orbit splitting that dictates them is equally impor-
+superfluid) state. Since HFB theory is variational, Ecorr      tant.
+quantifies the strength of the pairing correlations, with         Deformed HFB calculations — Our deformed HFB
+vanishing Ecorr signifying a normal-state ground state.        calculations treat deformation statically by deforming
+This means that Ecorr can act as an order parameter            the Wood-Saxon trapping potential that generates our
+for the superfluid phase in the nucleus’ ground state. In      single-particle states:
+extended systems this role can also be played by the OES                                                      i−1
+but in systems with finite size an increase in Ecorr might
+                                                                                               h
+                                                                   VWS (r; N, Z, β) = V0 (N, Z) 1 + el(r;β)/a     ,    (3)
+not translate to larger OES due to shell-effects: this is at
+the center of the arguments put forth in the main text.
+Indeed, the pairing correlations along the N = 81 and          where V0 (N, Z) contains an N − Z dependence [1, 2],
+N = 83 isotones grow as one moves away from Z = 50             l(r) is the length from the deformed nuclear surface, and
+                                                               a = 0.67 fm is the surface’s diffuseness; in our spherical
+                                                               formulation the β-dependence is dropped. For more de-
+                                                               tails on our deformed HFB formulation see Refs. [3, 4].
+∗ ranes@triumf.ca                                              We do not determine the deformation parameters self-
+† gpalkanoglou@triumf.ca                                       consistently but rather prescribe them based on their
+‡ gezerlis@uoguelph.ca
+                                                               realistic predictions for the region. We have used the
+§ sette@triumf.ca
+                                                               tabulation of Ref. [5] to guide our choices. For the cal-
+                                                                                                                                                 2
+
+                                                                                  −8
+                     10                                                                                                   i13/2            l=0
+                                                       Sn (Z=50)
+                                                       Te (Z=52)              −10                     f                                    l=1
+                                                                                                                          h9/2             l=2
+                                                       Xe (Z=54)                                                          f 7/2
+                      8                                                       −12                                                          l=3
+                                                       Ba (Z=56)                                                                           l=4
+
+
+
+       Ecorr [MeV]
+                                                       Ce (Z=58)                                      h                                    l=5
+                      6
+                                                                              −14
+                                                                                                                                           l=6
+
+
+
+                                                                     [MeV]
+                                                                              −16                     s                   h11/2
+                                                                                        Z = 68                            d3/2 s1/2
+                      4                                                                               d
+                                                                              −18       Z = 64                            d5/2
+                                                                                        Z = 58                            g7/2
+                      2                                                       −20
+                                                                                                      g
+                                                                              −22
+                      0                                                                 Z = 50                            g9/2
+                          75   77   79       81   83       85                 −24
+                                         N                                                                                p1/2
+                                                                                                      p
+                                                                              −26                                         p3/2
+
+
+FIG. 1. The pairing correlation energy of even-Z isotopes,                                            w/o S.O.   with S.O.
+which acts as the order parameter of the superfluid state at
+the ground state of the nuclei, quantifying their pairing cor-     FIG. 2. A single-particle spectrum employed in the HFB cal-
+relations.                                                         culations. The orbital angular momentum and the total an-
+                                                                   gular momentum (when employing spin-orbit splitting) are
+                                                                   also shown for each state. The shell-closures are marked by
+culations presented in Fig. 1(e) in the main text, the nu-         gray bands. The single-particle spectrum is N, Z-dependent
+clei were taken to be of quadrupole deformation inde-              [see Eq. (3)] and demonstrated here for N = Z = 82; we find
+pendent of Z, i.e., β2 (N ), with β2 (80) = β2 (81) = 0.032,       that the features described in the main text are independent
+β2 (82) = β2 (84) = 0, and β2 (83) = −0.032. These values          of Z.
+correspond to the average values expected for the relevant
+parts of these isotonic chains as predicted in Ref. [5].
+   The resulting OES provides a good description of the
+experimental data for Z < 60 in the N = 83 isotone,
+while the N = 81 isotone reproduces the general trends
+but with diminished values.
+   For Z > 60, the OES decreases to approximately
+∼ 0.4, MeV at Z = 64 in both isotones before in-
+creasing again, not reflecting the experimental trend in                          1.4
+this region. This behavior originates from the non-
+self-consistent treatment of deformation in our model.
+Within the present approach, the underlying nuclear                               1.2
+structure then evolves too rapidly from nucleus to nu-
+cleus for Z > 60, causing ∆(3) values derived from Ecorr
+
+                                                                   (3)(N) (MeV)
+to no longer provide a reliable estimate of the experimen-                        1.0
+tally observed OES. These findings motivate future work
+aimed at implementing a fully self-consistent treatment
+of deformation.                                                                   0.8
+   Available experimental data — Extending upon
+Fig. 1(c) from the main text, in Fig. 3 of this supple-
+mental material, we display results for isotonic chains of
+                                                                                                                 N = 69           N = 75
+                                                                                  0.6
+odd-N values from N = 69 to N = 75 (all data taken                                                               N = 71           N = 81
+from Ref. [6]), in addition to the data shown in the main                                                        N = 73           N = 83
+text. See main text for detailed discussion.                                      0.4
+                                                                                        48       52       56      60    64            68
+                                                                                                          Proton Number
+
+                                                                   FIG. 3. Odd-even staggering of binding energies: The N = 81
+                                                                   and N = 83 isotonic chains from Fig. 1(c) in the main text
+                                                                   are pictured alongside analogous data from the odd-N chains
+                                                                   for 69 ≤ N ≤ 75.
+                                                                                                                               3
+
+
+
+
+[1] A. Bohr and B. R. Mottelson, Nuclear structure, vol. 1         [4] G. Palkanoglou and A. Gezerlis, Symmetry properties of
+    (1969).                                                            pair correlations in heavy deformed nuclei, arXiv preprint
+[2] R. Orlandi, S. Pain, S. Ahn, A. Jungclaus, K. Schmitt,             arXiv:2505.08879 (2025).
+    D. Bardayan, W. Catford, R. Chapman, K. Chipps,                [5] P. Möller, A. J. Sierk, T. Ichikawa, and H. Sagawa, Nu-
+    J. Cizewski, et al., Neutron-hole states in 131sn and spin-        clear ground-state masses and deformations: Frdm (2012),
+    orbit splitting in neutron-rich nuclei, Physics Letters B          Atomic Data and Nuclear Data Tables 109, 1 (2016).
+    785, 615 (2018).                                               [6] W. J. Huang, M. Wang, F. G. Kondev, G. Audi, and
+[3] G. Palkanoglou, M. Stuck, and A. Gezerlis, Spin-triplet            S. Naimi, The AME 2020 atomic mass evaluation (I). Eval-
+    pairing in heavy nuclei is stable against deformation, Phys-       uation of input data, and adjustment procedures, Chinese
+    ical Review Letters 134, 032501 (2025).                            Physics C 45, 030002 (2021).
+

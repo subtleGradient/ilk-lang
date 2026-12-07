@@ -1,0 +1,734 @@
+                                                 Production of neptunium and plutonium nuclides from uranium carbide using
+                                                                             1.4-GeV protons
+                                             M. Au,1, 2, ∗ M. Athanasakis-Kaklamanakis,1, 3 L. Nies,1, 4 R. Heinke,1 K. Chrysalidis,1 U. Köster,1, 5 P. Kunz,6
+                                           B. Marsh,1 M. Mougeot,1, 7, † L. Schweikhard,4 S. Stegemann,1 Y. Vila Gracia,1 Ch. E. Düllmann,2, 8, 9 and S. Rothe1
+                                                             1
+                                                                 European Organization for Nuclear Research (CERN), Meyrin, 1211 Geneva, Switzerland
+                                                                            2
+                                                                              Johannes Gutenberg-Universität Mainz, 55099 Mainz, Germany
+                                                                                3
+                                                                                  Katholieke Universiteit Leuven, B-3001 Leuven, Belgium
+                                                                                  4
+                                                                                    University of Greifswald, 17489 Greifswald, Germany
+                                                                                      5
+                                                                                        Institut Laue-Langevin, 38000 Grenoble, France
+                                                                                          6
+                                                                                            TRIUMF, V6T 2A3 Vancouver, Canada
+                                                                           7
+                                                                             Max Planck Institut für Kernphysik, 69117 Heidelberg, Germany
+                                                                     8
+                                                                       GSI Helmholtzzentrum für Schwerionenforschung, 64291 Darmstadt, Germany
+                                                                                    9
+                                                                                      Helmholtz Institute Mainz, 55099 Mainz, Germany
+
+
+
+
+arXiv:2303.12226v1 [nucl-ex] 21 Mar 2023
+                                                                                                    (Dated: March 23, 2023)
+                                                             Accelerator-based techniques are one of the leading ways to produce radioactive nuclei. In this
+                                                          work, the Isotope Separation On-Line method was employed at the CERN-ISOLDE facility to
+                                                          produce neptunium and plutonium from a uranium carbide target material using 1.4-GeV protons.
+                                                          Neptunium and plutonium were laser-ionized and extracted as 30-keV ion beams. A Multi-Reflection
+                                                          Time-of-Flight mass spectrometer was used for ion identification by means of time-of-flight measure-
+                                                          ments as well as for isobaric separation. Isotope shifts were investigated for the 395.6-nm ground
+                                                          state transition in 236,237,239 Np and the 413.4-nm ground state transition in 236,239,240 Pu. Rates of
+                                                          235−241
+                                                                  Np and 234−241 Pu ions were measured and compared with predictions of in-target production
+                                                          mechanisms simulated with Geant4 and FLUKA to elucidate the processes by which these nuclei,
+                                                          which contain more protons than the target nucleus, are formed. 241 Pu is the heaviest nuclide
+                                                          produced and identified at a proton-accelerator-driven facility to date. We report the availability of
+                                                          neptunium and plutonium as two additional elements at CERN-ISOLDE and discuss the limit of
+                                                          accelerator-based isotope production at high-energy proton accelerator facilities for nuclides in the
+                                                          actinide region.
+
+
+                                                              I.    INTRODUCTION                                   of the most limiting factors in their study and use. Re-
+                                                                                                                   search reactors are the leading method of production for
+                                              The actinide region of the nuclear chart is a focus of               the study of some actinide isotopes, producing a selec-
+                                           research for topics including the r-process and astrophys-              tion of species [16]. Some specific isotopes can also be
+                                           ical isotopic abundances [1], nuclear fission [2, 3], nu-               obtained through generators made from decaying parent
+                                           clear medicine [4, 5], environmental monitoring [6], and                nuclides, for example 227 Th (and 227 Ra) produced from
+                                                                                                                   227
+                                           energy production [7]. Experimental measurements of                         Ac [17]. Alternatively, actinides can be produced at
+                                           nuclear masses, β-decay, neutron capture, and fission                   accelerator facilities using a projectile on a thin target
+                                           properties are required to benchmark theoretical nuclear                to induce fusion-evaporation reactions or multi-nucleon
+                                           structure models, but are missing for many nuclei [8, 9].               transfer. The reaction products can then be separated
+                                           Laser spectroscopy has the capability to reveal both nu-                in-flight as ion beams; long-lived isotopes can be col-
+                                           clear and atomic information through techniques such as                 lected for off-line isolation and use [18]. The Isotope
+                                           high-resolution resonance ionization and collinear laser                Separation On-Line (ISOL) method uses an energetic
+                                           spectroscopy [10–12]. Resonance ionization laser schemes                driver beam that interacts with a thick target, gener-
+                                           have been developed for many actinide elements [13, 14],                ating reaction products that diffuse through the target
+                                           facilitating the use of laser ionization as a spectroscopic             material and effuse to the ion source where they are ion-
+                                           technique, a tool for efficient and element-selective pro-              ized and extracted as an ion beam. The ISOLDE facility
+                                           duction of radioactive ion beams, as well as for trace                  at CERN uses 1.4-GeV protons from the CERN Proton
+                                           element detection [15].                                                 Synchrotron Booster to produce and deliver more than
+                                              All actinide nuclides are radioactive. 232 Th and                    1000 different nuclide species [19, 20]. Uranium carbide
+                                           235,238
+                                                   U are available naturally in macroscopic quanti-                (UCx ) from depleted uranium is one of the most com-
+                                           ties, but the majority of the other actinide isotopes must              monly used target materials [21, 22]. The ISOL method
+                                           be artificially produced, with production often being one               is typically able to provide isotopes lighter than the tar-
+                                                                                                                   get nucleus through fission, fragmentation, and spalla-
+                                                                                                                   tion reactions. The production of above-target elements
+                                                                                                                   (higher proton number Z than the target nucleus) has
+                                           ∗ Corresponding author: mia.au@cern.ch
+                                                                                                                   barely been studied. In the case of the 238 U target nu-
+                                           † Present address: Univeristy of Jyväskylä, 40014 Jyväskylä, Fin-
+                                                                                                                   cleus, above-target production pathways would reach into
+                                             land
+                                                                                                                          2
+
+the elusive transuranium region.                               energy and geometry to model reaction pathways. This
+   Beams of 238 Np (2019) and 239 Pu (2013) were pro-          was used to model 109 1.4-GeV primary protons irra-
+duced at TRIUMF, Canada from the ISOL method with              diating a UCx target (83.2 wt% U and 16.8 wt% C)
+500-MeV protons from two separate UCx targets using            of natural uranium, consisting of 234 U (0.005 %), 235 U
+resonance laser ionization in rhenium hot cavity surface       (0.72 %), and 238 U (99.275 %). The difference caused by
+ion sources, and isotopic yields were reported [25, 26].       the 235 U content is expected to be negligible. Excessive
+The extraction behaviour of actinide beams from the            decay time was included in the Geant4 model to evalu-
+UCx target matrix still remains largely uncharacterized.       ate the largest feasible effect of previous irradiation and
+Experimental data on availability, intensity and purity of     cooling time, i.e., all inventory has been allowed to decay,
+Np and Pu ion beams will enable experiments on these           considering a decay time extending to timescales relevant
+elements at ISOL facilities. Identifying the high-Z limits     to the scheduling of future experiments [9792 days (≈27
+of the accelerator-based production technique at proton        years) after primary impact]. The FLUKA and Geant4
+accelerator facilities gives essential information for the     models were used to compare modeled rates with exper-
+field of actinide research. Theoretical estimates can be       imental rates achievable by using a previously irradiated
+provided by models describing the processes occurring          target. Further details of the models can be found in
+in collisions of 1.4-GeV protons with target nuclei like       Appendix A.
+the Monte Carlo code FLUKA [27, 28], which is used to             The experimental setup is shown schematically in
+describe nuclide production at ISOLDE [20].                    Fig. 1. Ions were formed using the Resonance Ioniza-
+                                                               tion Laser Ion Source (RILIS) [23, 34] and a rhenium
+                                                               hot cavity surface ion source. Ions were extracted as
+                    II.   METHODS                              30-keV ion beams, which were mass-separated using the
+                                                               General Purpose Separator (GPS) dipole magnet. The
+   The depleted UCx target (UC2 -C2 with 0.25 wt% 235 U,       two-step ionization schemes [14] shown in Fig. 1 were
+82.95 wt% 238 U, 16.8 wt% C, density 3.67 g/cm3 ) used for     chosen, using intra-cavity second harmonic generation in
+the experiment was irradiated using 5(1018 ) protons over      titanium:sapphire (Ti:Sa) lasers [35, 36] for the first exci-
+a time of 313 h (≈2 weeks) while actively used for isotope     tation step (FES) and second excitation step (SES) of Np
+production and extraction during an experiment ending          and Pu laser ionization schemes. A grating Ti:Sa laser
+on the 12th of November 2018. After a 929(1) day (≈2.5         [37] was also used to perform scans of the FES wave-
+year) cooling period, first investigations were conducted      length, with typical laser FWHM of 7 GHz. Simultaneous
+using the remaining long-lived inventory. At 934.0(5)          application of a uranium laser ionization scheme [38] dur-
+days of cooling time, another irradiation of 8.5(1017 ) 1.4-   ing beam composition studies enabled the identification
+GeV protons was performed on the target unit. Subse-           of potential contaminants such as 238 U from the target
+quent measurements were taken both with and without            material. Further details of the ion source are described
+direct irradiation over an experimental period ending at       in Appendix B.
+942.4(5) days after the end of the initial irradiation. In        The target and ion source are heated separately by re-
+this study, measurements were taken under three condi-         sistive (Joule) heating, such that the ion source could
+tions:                                                         be at 2000 ◦ C for surface ionization while keeping the
+                                                               target at temperatures estimated to be 500(200) ◦ C by
+“before, off”: Before any additional irradiation (after the    conduction only. With the ion source heated to facilitate
+               cooling period).                                surface ionization of the released species, the target tem-
+                                                               perature was increased stepwise in 100-300 ◦ C increments
+ “after, off”: After re-irradiation, without the proton        from 1000 ◦ C to a maximum of 2100 ◦ C in the “before,
+               beam actively hitting the target.               off” condition. At nominal target temperature (2000 ◦ C),
+ “after, on”: After re-irradiation, with the proton beam       additional heat deposition from the proton beam is ex-
+              actively hitting the target.                     pected to contribute less than 10% to the total target
+                                                               heating power. Further details regarding the target tem-
+   The FLUKA model of in-target production was used            perature are described in Appendix B.
+to predict production of elements up to plutonium for a           Mass scans with the laser ionization switched on/off
+beam of 1.4-GeV protons, Gaussian full-width at half-          were conducted using the ISOLDE GPS separator mag-
+maximum (FWHM) 6.35 mm, on a depleted UCx target               net in the “after, off” condition. Because of the potential
+[20]. Particle fluence spectra caused by the 1.4-GeV pro-      increase in surface ionization caused by additional heat-
+ton beam are modeled along with the inventory of ra-           ing from laser power deposition, mass scans with lasers
+dionuclides produced during irradiation. The simulated         “off” were done with the FES blocked or detuned from
+fluence was additionally used as input for the ActiWiz         resonance, and the SES on resonance. Isotope shifts are
+software [29] to calculate in-target inventory of long-lived   on the order of 1-2 GHz per neutron number and were
+actinides after 734 days (≈2 years) of cooling time [30].      not corrected for during the mass scans. In this work,
+A Geant4 [31, 32] package-based model developed at             “MagneToF detector” refers to the detector immediately
+TRIUMF [33] was adapted to the ISOLDE proton beam              after the mass-separator magnet, unless “ISOLTRAP
+                                                                                                                          3
+
+
+
+
+FIG. 1. Schematic of the experimental setup. Isotopes are generated in the UCx target by 1.4-GeV protons (up to 2 µA) from
+the CERN Proton Synchrotron Booster. Reaction products diffuse and effuse into the hot cavity ion source where they can be
+resonantly ionized by lasers from RILIS [23]. Ions are extracted as a beam via the 30-kV extraction electrode and separated
+by their mass-to-charge ratio in the separator magnet. The mass-separated beam is either sent to a MagneToF detector [24] or
+through the central beamline to ISOLTRAP, where the ions are cooled and bunched in the RFQ-cb and sent to the MR-ToF
+MS for isobaric mass separation.
+
+
+MagneToF detector” is explicitly indicated. Rates on            Several of these isotopes (228−229,242−244 Np, 242−244 Pu,
+the MagneToF detector are reported as the Faraday cup           and 235−240,242−244 Am) were predicted with event rates
+(FC) equivalent absolute ion intensity calculated from          less than 100 per 109 primaries and are therefore not in-
+the manufacturer-provided gain curve [24].                      cluded in Table I. The Geant4 model suggests that the
+   For analysis of the beam composition using mass              production of some isotopes features a large contribution
+spectrometry, the beam from the ISOLDE GPS was                  from decay. For example, the dominant mechanism to
+cooled and bunched in the ISOLTRAP Radio-Frequency              form 239 Pu from the target material is 238 U undergoing
+Quadrupole Cooler-Buncher (RFQ-cb) [39] using he-               neutron capture to 239 U, which decays with a half-life
+lium buffer gas. Ion bunches were then injected into            of 23.45 min through 239 Np (2.3 days) into 239 Pu, with
+the ISOLTRAP Multi-Reflection Time-of-Flight Mass               98.2 % of the 239 U produced from neutron capture re-
+Spectrometer (MR-ToF MS) [40] and captured between              actions, 97.1 % of the 239 Np produced by 239 U decay,
+the electrostatic mirror potentials using the in-trap lift      and 99.7 % of the 239 Pu events produced by 239 Np de-
+method [41]. Further details can be found in Appendix           cay. This makes 239 Pu, and other long-lived isotopes
+C.                                                              with significant decay feeding, available in measurable
+                                                                quantities without continuous proton irradiation. Other
+                                                                isotopes, such as 236,237 Pu, are predicted to form pri-
+                    III.   RESULTS                              marily through reactions rather than decay, particularly
+                                                                in the case of 237 Pu since there is no contribution from
+   The production mechanisms extracted from the                 in-target decay of the long-lived 237 Np. With the excep-
+Geant4 model predict that some species (239,240 U,              tions of 241 Am (162 events, 97.5 % from decay of 241 Pu),
+236,238,241
+            Np, 234−237 Pu) are entirely or primarily gener-    and 243 Am, (7 events, 5 from decay of 243 Pu), all Am
+ated by inelastic reactions. Others (237,239 Np, 238,239 Pu)    isotopes were predicted to come entirely from inelastic
+form primarily through decay of a parent nucleus. The           reactions with protons and heavy ions. These isotopes
+reaction pathways summarized in Table I predict differ-         produced dominantly through direct reactions are thus
+ent possibilities for in-target inventory of these species      not expected to be available in off-line operation.
+using pre-irradiated targets compared to the situation             Pu ion beams were detectable at the lowest target tem-
+during direct irradiation.                                      peratures among the studied actinide beams, with reso-
+   The isotopes of Np, Pu and Am observed with at least         nant laser response visible on the MagneToF detector
+one event in the Geant4 model with 109 primary pro-             at a target temperature of at least 1150 ◦ C in the “be-
+ton projectiles are: 228−244 Np, 234−244 Pu and 235−244 Am.     fore, off” condition. Np ion beams were identified only
+                                                                                                                             4
+
+
+TABLE I. Production mechanisms in % of total events for selected nuclides of interest calculated using Geant4
+QGSP INCLXX+ABLA with 109 1.4-GeV proton primaries. Inelastic and Decay columns give the sums over inelastic and
+radioactive decay processes, respectively. The larger contribution is indicated in bold. Various capture reactions are included
+in the model but not shown in the table. Some processes with event fractions below 1 % are not shown and only the dominant
+parent nucleus and its corresponding percentage fraction of total events are given. The number of total events is scaled from
+109 protons to obtain the nuclides per µC equivalent
+                                                            3
+isotope    Inelastic:        p       n          d       t    He      α     ions    Decay:      parent            nuclides/µC
+234                                                                                            234
+    U            36.4     28.4     7.2        0.4       -      -      -       -      63.6          Pa    59.4    6.7×109
+236                                                                                            236
+    U           65.5      52.2    11.8        0.8       -      -      -       -      34.3          Pa    34.3    1.3×1010
+237                                                                                            237
+    U           70.5      61.7     7.4        0.9     0.1      -      -       -      29.0          Pa    29.0    1.9×1010
+239 a
+    U             1.9        -        -       1.3     0.5      -    0.1       -         -      -            -    2.2×109
+240
+    U          100.0         -        -          -   85.7      -   11.9     2.4         -      -            -    2.1×106
+231                                                                                            231
+    Np          99.0      93.1        -       3.5     0.5      -      -       -       1.0          Pu     1.0    1.3×106
+232
+    Np         100.0      92.3     0.3        5.4     0.3    0.1      -       -         -      -            -    1.3×107
+233                                                                                            233
+    Np          99.8      91.1     0.2        6.1     0.5    0.1      -       -       0.2          Pu     0.2    3.6×107
+234
+    Np           100      89.9     0.2        7.7     0.7    0.1      -       -         -      -            -    2.0×108
+235                                                                                            235
+    Np          99.8      88.4     0.2        8.9     1.0    0.2      -       -       0.2          Pu     0.2    3.8×108
+236
+    Np         100.0      86.2     0.1       11.1     1.4    0.2      -       -         -      -            -    8.7×108
+237                                                                                            237
+    Np            3.7      3.0        -       0.6     0.1      -      -       -      96.3          U     96.3    2.0×1010
+238
+    Np         100.0      61.0        -      27.4     8.8    1.1    0.4       -         -      -            -    3.9×108
+                                                                                               239
+239
+    Np            3.0        -        -       2.2     0.6    0.2    0.1       -      97.0          U     97.0    2.2×109
+240                                                                                            240
+    Np          73.0         -        -          -   47.8    5.2   18.8     1.3      27.0          U     27.0    7.8×106
+241
+    Np         100.0         -        -          -      -      -   96.3     3.7         -      -            -    6.8×105
+235                                                                                            235
+    Pu          99.2      62.5        -          -      -   18.8   10.9       -       0.8          Am     0.8    8.0×105
+236                                                                                            236
+    Pu          97.1      67.8        -          -      -   13.5   12.5       -       2.9          Np     1.9    1.3×106
+237
+    Pu          99.5      39.7        -          -      -   15.5   39.7     0.3       0.5      -            -    2.3×106
+238                                                                                            238
+    Pu            0.9      0.1        -          -      -    0.1    0.7       -      99.1          Np    99.1    4.0×108
+239                                                                                            239
+    Pu            0.3        -        -          -      -      -    0.3       -      99.7          Np    99.7    2.2×109
+240                                                                                            240
+    Pu           24.0        -        -          -      -    2.5   20.9     0.6      76.0          Np    75.5    1.0×107
+241                                                                                            241
+    Pu          53.9         -        -          -      -      -   51.7     2.2      46.1          Np    46.1    1.4×106
+                                 a 239
+                                         U is 98.1 % produced by neutron capture reactions.
+
+
+at target temperatures above 2100 ◦ C. The laser ioniza-           as a shoulder on the large 238 U peak. The difference
+tion schemes presented in Fig. 1 for Np and Pu showed              was modeled with Gaussian peaks fixed at the masses of
+                                                                   235,236−239
+resonant enhancement on nominal mass 237 (Fig. 2) and                          Np.
+239 (Fig. 3) beams, respectively, corresponding to the                ToF spectra from the MR-ToF MS were used for beam
+isotopes 237 Np and 239 Pu, which were predicted to have           composition identification. Non-isobaric contamination
+the largest in-target inventory for the elements Np and            in an isobaric ToF spectrum can be matched with the
+Pu (Tab. I).                                                       corresponding mass on a given number of revolutions by
+   After irradiating the target with additional proton             using the ToF calibration (e.g. Fig. 6). In cases where
+beam and heating to 1990 ◦ C, a mass scan of the GPS               a laser scheme was available for the contaminant (e.g.
+                                                                   235,238
+separator magnet on the MagneToF detector showed a                         U from the target material), the laser effect on the
+laser effect for Pu on the masses 236, 239 and 240 (Fig. 4).       contaminant was used for additional identification (see
+The laser wavelengths were optimized on 239 Pu. Fitting            Fig. 7).
+the difference between the mass spectra with lasers on                On nominal mass 236, 236 Pu was identified in the MR-
+and lasers off with a sum model of seven Gaussian peaks            ToF MS after trapping for 1000 revolutions using laser
+fixed at the masses of 234−240 Pu (Fig. 4) gives peaks cor-        response. It was present in the ToF spectrum along with
+responding to the laser response on each mass. For 237 Pu,         a non-isobaric contaminant that showed no change in in-
+only an upper limit can be extracted.                              tensity with the Pu FES. The contaminant arrived 3.7 µs
+   For Np, a very small laser enhancement effect was visi-         earlier than the 236 Pu. This corresponds within 60 ns
+ble in a mass spectrum at a target temperature of 2110 ◦ C         to the expected time-of-flight of 235 U16 O2 on 940 revolu-
+(Fig. 5). 237 Np, the longest-lived Np isotope, can be seen        tions (Fig. 6). Since the mass resolving power of the GPS
+                                                                                                                               5
+
+
+
+
+FIG. 2. Np laser ionization resonance on mass 237 at a target
+temperature of 2110 ◦ C and the “after, off” condition. Rates
+from the GLM MagneToF detector. Left: FES scan using
+25645 cm−1 for the SES. The Gaussian fit shown gives a peak
+width of 6.3 GHz. Right: SES scan using 25277.8 cm−1 for the
+FES. The Gaussian fit shown gives a peak width of 27.57 GHz
+which is typical for auto-ionizing states. Blue line: a shoulder
+at 25646.25 cm−1 which could come from another atomic or
+molecular ion with the same mass-to-charge ratio.
+                                                                   FIG. 5. a) Signal on the MagneToF detector during a mass
+                                                                   scan of the ISOLDE GPS in the “after, off” condition. The
+                                                                   mass spectrum taken with the laser scheme for resonant ion-
+                                                                   ization of Np (Fig. 1) is shown in red. The mass spectrum
+                                                                   with the FES laser off resonance is shown in black. b) The
+                                                                   difference between “lasers on” and “lasers off” mass scans in
+                                                                   a) fitted with a model of combined Gaussians. c) Difference
+                                                                   between the experimental data and the fit shown in b).
+
+
+
+
+FIG. 3. Pu laser ionization resonance on mass 239 at a tar-
+get temperature of 1990 ◦ C and the “after, off” condition.
+Rates from the MagneToF detector. Left: FES scan using
+24690.4 cm−1 for the SES. Gaussian fit gives a peak width of
+5.7 GHz. Right: SES scan using 24188.4 cm−1 for the FES.
+Gaussian fit gives a peak width of 33.8 GHz.
+
+
+
+
+                                                                   FIG. 6. ToF spectrum of mass 236 separated by the GPS
+                                                                   with the Pu ionization scheme in the ion source. Trapping
+                                                                   the ions for 1000 revs in the ISOLTRAP MR-ToF MS gives
+                                                                   two visible ion ToF traces in the ToF range of interest for
+                                                                   236
+                                                                       Pu (red). The Pu FES was blocked around 1000 shots,
+                                                                   which led to a significant reduction in intensity of the trace
+                                                                   around 37018.5 µs.
+
+
+
+                                                                   would have prevented simultaneous injection of Pu and
+FIG. 4. a) Signal on the MagneToF detector during a mass           UO2 into the ISOLTRAP RFQ-cb, some surface-ionized
+scan of the ISOLDE GPS in the “after, off” condition. The          235
+                                                                       U appears to have formed 235 U16 O2 in the RFQ-cb.
+mass spectrum taken with the laser scheme for resonant ion-        235
+                                                                       U is also known to be present in the target material
+ization of Pu (Fig. 1) is shown in red. The mass spectrum
+with the FES laser off resonance is shown in black. b) The
+                                                                   and is an expected contaminant that would not be fully
+difference between “lasers on” and “lasers off” mass scans in      suppressed by the separator magnet.
+a) fitted with a model of combined Gaussians. c) Difference           On nominal mass 239, 239 Pu was identified with the
+between the experimental data and the fit shown in b).             ISOLTRAP MR-ToF MS along with contaminants. At
+                                                                   1000 revolutions, the ToF centroid of the contaminant
+                                                                                                                             6
+
+
+
+
+                                                                 FIG. 8. ToF spectrum of mass 240 separated by the GPS and
+                                                                 trapping for 990 revs in the ISOLTRAP MR-ToF MS. Red
+                                                                 and blue show the expected ToFs for 240 Pu and 240 Pu16 O2 at
+                                                                 990 and 930 revolutions, respectively. Horizontal dotted lines
+                                                                 indicate a change in the laser configuration; laser scheme(s)
+                                                                 applied (U, Pu) are indicated.
+
+
+                                                                    On nominal mass 240, 240 Pu was identified in the MR-
+                                                                 ToF MS with only one trace visible at 1000 revolutions.
+                                                                 On 990 revolutions, a contaminant was present 4.86 µs
+                                                                 later than 240 Pu, which matched with the expected ToF
+                                                                 of 240 Pu16 O2 on 930 revolutions (Fig. 8). Both traces
+                                                                 dropped noticeably in count rate when the Pu FES was
+                                                                 blocked. No count rates above background were observed
+                                                                 on this mass with the U laser in the ion source and the
+                                                                 Pu FES blocked.
+                                                                    The 395.6-nm transition in Np and the 413.4-nm tran-
+FIG. 7.      ToF spectrum of mass 239 separated by the           sition in Pu were scanned for 3 isotopes each (Figs. 9,10)
+GPS, trapped for 1000, 992, 990 and 800 revolutions in the       using the grating Ti:Sa laser. The Gaussian fit gave a
+ISOLTRAP MR-ToF MS. Vertical axes show the summed
+                                                                 FWHM of approximately 5 GHz. From the three iso-
+counts and counts per 10 cycles (shots) for each number of
+revolutions. The color scale indicates the number of counts in   topes, the linear best fits found for the isotope shifts
+a 10 ns time bin. Horizontal axes show ToF since bunch ejec-     with respect to nuclide mass were: yNp = 0.320(63)m −
+tion from the RFQ-cb with respect to the predicted ToF for       76(15) cm−1 and yPu = −0.0514(7)m+12.29(0.16) cm−1 .
+239
+    Pu. Horizontal dotted lines indicate a change in the laser   For Np, deviations from linearity are larger than experi-
+configuration; laser scheme(s) applied (U, Pu) are indicated     mental uncertainty, suggesting that the isotope shifts are
+on the left.                                                     not linear. 236 Np, with an odd neutron number, appears
+                                                                 to exhibit a smaller isotope shift than the extrapolation of
+                                                                 the data points 237,239 Np, which both have even numbers
+was earlier than the 239 Pu as shown in Fig. 7. The              of neutrons. For Pu, deviations from linearity are within
+contaminant at 1000 revolutions responded to the Pu              the absolute uncertainty of the wavemeter (0.03 cm−1 )
+laser scheme and matched the predicted time-of-flight for        and the uncertainty given by the linear best fit.
+239
+    Pu16 O at a lower number of revolutions. Laser-ionized          The time structure of isotope release from thick tar-
+239
+    Pu appears to have formed 239 Pu16 O in the RFQ-cb.          gets exhibits an element-dependent behavior that limits
+With trapping time corresponding to 992 and 990 revo-            extraction of short-lived isotopes using the ISOL tech-
+lutions of 239 Pu, the 239 PuO was not visible, confirming       nique. For 239 Pu, the release time was evaluated by
+that it is non-isobaric. 238 U from the target material          recording the response to stopping direct proton irradia-
+was identified as another contaminant. The ToF trace             tion (Fig. 11) after irradiation with a proton intensity of
+matched the expected ToF of 238 U and responded to the           1 µA with a constant ion current indicating steady-state
+U laser ionization scheme, but not the Pu laser scheme.          conditions of production and release. For Pu, steady-
+On 800 revolutions another contaminant was identified,           state conditions were achieved after irradiation times on
+matching the expected ToF of 238 U16 O.                          the order of 600 s. The signal on an FC for 239 Pu was
+                                                                                                                                7
+
+
+
+
+                                                                   FIG. 11. Release response of 239 Pu at 1990 ◦ C target tem-
+                                                                   perature after the target was irradiated with an integrated
+                                                                   current of 1 µA of protons. Data is shown in blue and the
+                                                                   best fit using an exponential decay is shown in orange. Time
+FIG. 9. Intensity on the MagneToF detector vs. the laser           0 indicates the stop of irradiation. The grey vertical line in-
+wavenumber of the Np FES for mass-separated ion beams:             dicates blocking the Pu FES from the ion source and the
+a) A=236, b) A=237, c) A=239 from the GPS. Wavenum-                resulting surface ionized background.
+bers are with respect to the centroid of the FES resonance of
+237
+    Np, shown as the dotted blue line in b). d) Plot of isotope
+shift with respect to 237 Np and linear best fit (black dashed
+                                                                   recorded immediately after stopping irradiation. An ex-
+line). The fit’s large 95% confidence interval indicated in grey
+extends beyond the plot range. e) residuals shown as the dif-
+                                                                   ponential of the form A exp −t  τ + C was used to fit the
+ference between the measured isotope shift and the best fit        data. Here, C represents the constant background on the
+shown in d).                                                       FC. The amplitude A of the exponentially falling signal
+                                                                   indicates the rate of isotopes generated by protons on
+                                                                   target. The exponential decrease captures the combined
+                                                                   release following many individual pulses, and therefore
+                                                                   sets an upper limit for the time required to extract a
+                                                                   Pu isotope from the UCx target. At a target temper-
+                                                                   ature of 1990(50) ◦ C, this upper limit of the extraction
+                                                                   time constant τ was evaluated to be 430(34) s. For the
+                                                                   24110-year half-life of the 239 Pu used in this experiment,
+                                                                   the contribution of radioactive decay to the decrease of
+                                                                   signal during the 500 s measurement is 6.6×10−10 of the
+                                                                   initial amount and is therefore negligible in the determi-
+                                                                   nation of the release time.
+                                                                      The modeled inventory generated by 1 µC of pro-
+                                                                   ton primaries using Geant4 and FLUKA is compared
+                                                                   against the measured values in Fig. 12. Resonance signal
+                                                                   height on each mass and peak heights from the sum of the
+                                                                   Gaussian fits gives a rate of the laser-ionized species with-
+                                                                   out considering the surface-ionized species or surface-
+                                                                   ionized contaminants. ToF compositions indicate negligi-
+                                                                   ble contributions from surface ionization of Pu compared
+                                                                   to the laser-ionized Pu ions. From evaluation of the iso-
+FIG. 10. Intensity on the GLM MagneToF detector vs. the            tope shifts and the laser linewidth of approximately 5
+wavenumber of doubled Ti:Sa light of the Pu FES for mass-          GHz, the effect in intensity of the different isotopes can
+separated ion beams: a) A=236, b) A=239, c) A=240 from             be estimated (Figs. 9,10).
+the GPS. Wavenumbers in a,b,c) are with respect to the cen-
+troid of the FES resonance of 239 Pu, shown as the dotted blue
+line in b). d) Plot of isotope shift with respect to 239 Pu and
+                                                                                      IV.    DISCUSSION
+linear best fit (black dashed line) with its 95% confidence in-
+terval indicated in grey. e) residuals shown as the difference
+between the measured isotope shift and the best fit shown in          Isotope shifts are connected to the changes in nuclear
+d).                                                                charge radii and are therefore not necessarily expected to
+                                                                   be linear with neutron number [42], especially in the ac-
+                                                                   tinide region of the nuclear chart [12]. The 236,239,240 Pu
+                                                                                                                         8
+
+                                                                use of pre-irradiated uranium carbide targets combined
+                                                                with production of isotopes through inelastic reactions
+                                                                during irradiation and can be achieved at nominal (1850-
+                                                                2150 ◦ C) UCx target temperatures. In contrast, rates of
+                                                                Np isotopes are below 106 ions s−1 even with protons on
+                                                                target and target temperatures above 2100 ◦ C, indicating
+                                                                poor release efficiency as follows from a comparison with
+                                                                simulated production rates. Maximum rates observed
+                                                                experimentally in this work are reported in Tab. II. Fur-
+                                                                ther developments may be required to enhance extraction
+                                                                from the target or improve the efficiency of resonance ion-
+                                                                ization laser schemes.
+                                                                   Mass scans and ToF measurements of ion beams mass-
+                                                                separated by the separator magnets show considerable
+                                                                rates of surface-ionized 235,238 U on the nearby masses
+                                                                of interest. The mass-separated actinide beams from
+FIG. 12. Combined rates of laser-ionized Np (top) and Pu        ISOLDE formed molecules in the ISOLTRAP RFQ-cb,
+(bottom) beams from laser resonances (circles), mass scans      creating contaminants several mass units away from the
+(left arrows), protons on/off measurements (right arrows),      species of interest, particularly for U and Pu. These con-
+and FC measurements (up arrows) shown with predicted to-        taminants account for non-isobaric contaminants in the
+tal in-target production rates from the FLUKA and Geant4        ToF spectra. In many cases the ToF could be matched
+models as bars. The rates from direct reactions are shown in    with a laser effect and corresponding number of revo-
+light blue and pink for FLUKA and Geant4 respectively. The      lutions to identify a likely contaminant (Fig. 7). The
+fractions from decay reactions are shown using orange and
+                                                                molecular formation decreased the effective efficiency of
+purple bars for ActiWiz and Geant4 respectively. Marker
+colors indicate the target temperature in ◦ C during the mea-
+                                                                the species of interest, therefore ion rates from the MR-
+surement (blue: below nominal, black: nominal, red: above       ToF MS measurements are not reported.
+nominal) and the marker fill indicates the irradiation state       The Geant4 model (Table I) predicts trends in pro-
+during the measurement (empty: offline measurement be-          duction mechanisms for these above-target isotopes. The
+fore re-irradiation, half-filled: measurement taken after re-   light Np isotopes 228−236 Np are produced to more than
+irradiation with the proton beam “off”, filled: online mea-     99% through inelastic reactions, with direct irradiation
+surement during irradiation).                                   contributing more than 85% to the total production for
+                                                                all of these isotopes. 237,239,240 Np show large production
+                                                                fractions through decay, with 96.3%, 97.0% and 27.0%,
+TABLE II. Maximum rates reported for Np and Pu ions             respectively. 240,241 Np were mostly produced through in-
+at target temperatures between 1850 and 2150 ◦ C. Measure-      elastic reactions with 240 Np mainly from tritons (47.8%)
+ments where uncertainties are larger than the measured value    and α-particles (18.8%), and 241 Np dominantly from α-
+are not included.
+                                                                particles (96.3%) and heavier ions (3.7%). Heavier iso-
+mass (u)             Np (ions/s)               Pu (ions/s)      topes 242−244 Np were modeled with less than 5 events
+  235                   2(1)E+4                 2.3(2)E+5       each, entirely from heavy ions. For Pu, inelastic reactions
+                                                                with protons and α-particles contributed dominantly to
+  236                1.76(14)E+3               1.38(2)E+5
+                                                                the modeled production of the lighter isotopes 234−237 Pu,
+  237                1.56(51)E+5                < 2.8E+4        while the heavier isotopes 238−244 Pu result largely from
+  238                  1.3(1)E+6               8.5(2.6)E+6      the β-decay of Np isotopes and, for isotopes above 240 Pu,
+  239                 1.55(4)E+5               6.82(9)E+6       also from heavy ion inelastic reactions. For 237,239 Np
+  240                 1.7(14)E+2               2.14(4)E+4       and 238,239 Pu, decay contributions are described in both
+  241                  7.1(4)E+1                2.6(7)E+4       models. The FLUKA model and the direct reaction con-
+                                                                tribution from the Geant4 model agree well for Np but
+                                                                show slightly different behaviour in the case of Pu. Dif-
+                                                                ferences in the predictions of decay contributions given
+isotope shifts agree with linearity, but the 236,237,239 Np     by the ActiWiz model and the Geant4 model could be
+isotope shifts are not well-described by a linear fit. The      attributed to the difference in the modeled cooling time.
+offsets could suggest odd-even staggering or the presence          Events of 235−240,242−244 Am were modeled to be be-
+of a kink in the nuclear charge radius. These preliminary       tween 1 and 100 events per 109 primary protons. 162
+measurements motivate future campaigns to extract fur-          events of 241 Am were modeled dominantly from 241 Pu
+ther information about the nuclear charge radii of Np.          decay. Two of the Am isotopes seen in the model,
+                                                                242,244
+   From laser resonances, laser on/off mass scans and pro-              Am, have short half lives (16 h and 10 h respec-
+ton on/off measurements, ion beam rates are reported for        tively) and β-decay into 242,244 Cm. Neither 242 Cm nor
+235−241                                                         244
+        Pu (Fig. 12). These rates are achievable with the           Cm decay into the next element, Bk, marking the Z-
+                                                                                                                            9
+
+limit of elements available for experiments at high-energy      above 2100 ◦ C, while target temperatures required for Pu
+proton-accelerator-based thick target facilities. To reach      were above 1150 ◦ C. Pu is released within 400-500 s at
+usable rates of nuclides with higher proton numbers,            nominal target temperatures. The demonstrated avail-
+these facilities could employ heavier target nuclei, im-        ability of Np and Pu beams at ISOLDE brings two new
+prove extraction efficiency by several orders of magni-         actinide elements into reach for experiments at ISOL fa-
+tude, or improve experimental sensitivity and increase          cilities with useful intensities of specific isotopes as func-
+duration. There are limited practical options for targets       tions of different experimental parameters such as decay
+of bulk material with nuclei heavier than 238 U, where de-      time. Information on laser ionization schemes, magni-
+creasing half-lives and available quantities of actinide tar-   tudes of isotope shifts, and release temperatures informs
+gets come with increased costs and radioactivity handling       future experiments requesting beams of these elements.
+considerations. These results demonstrate the availabil-           241
+                                                                       Pu is the heaviest nuclide identified at a proton-
+ity of two new transuranium beams from UCx targets at           accelerator-driven ISOL facility to date. While extremely
+the ISOLDE facility with rates typically required for cur-      sensitive experiments may be capable of extending stud-
+rent experimental sensitivity. Additionally, comparisons        ies one element higher to specific isotopes of Am dis-
+of production pathways with measured rates suggest the          cussed here, the investigation of production mechanisms
+potential availability of a select few Am isotopes for ex-      suggests that plutonium is the high-Z limit of heavy nu-
+periments with state-of-the art sensitivity.                    clide production from 1.4-GeV protons on a 238 U target
+                                                                with typical rates required for current experimental sen-
+                                                                sitivity.
+                  V.   CONCLUSIONS
+
+                                                                               ACKNOWLEDGMENTS
+   From 1.4-GeV proton irradiations of a UCx target,
+above-target nuclides of neptunium and plutonium have
+been produced, released from the hot target, reso-                 The authors gratefully acknowledge technical support
+nantly laser-ionized and identified as ion beams at the         from E. Barbero, M. Bovigny, B. Crepieux, J. Cruikshank
+ISOLDE facility. Production mechanisms modeled by               and the ISOLDE operations staff. This project has re-
+Geant4 predict production-pathway-specific yields. On           ceived funding from the European Union’s Horizon 2020
+the neutron-deficient side of stability, Np and Pu isotopes     Research and Innovation Program (grant No. 861198
+are formed through inelastic reactions, mostly induced          project ‘LISA’ MSCA ITN). The authors acknowledge
+by protons. Decay contributions from β-decaying U pre-          support from the German Federal Ministry of Educa-
+cursors are significant for 237,239,240 Np and 238−244 Pu,      tion and Research (BMBF) for ISOLTRAP (grant No.
+with the β-decay of Np contributing to the Pu inven-            05P18HGCIA and 05P21HGCI1). L.N. acknowledges
+tory. The use of previously irradiated targets with long        support from the Wolfgang Gentner Program (grant No.
+cooling times thus contributes to the in-target inventory       13E18CHA).
+especially of Pu isotopes, while neutron-deficient isotopes
+are produced dominantly from direct irradiation.
+   Two-step ionization schemes using intra-cavity dou-                Appendix A: In-target production models
+bled Ti:Sa lasers were applied to resonantly ionize both
+Np and Pu. Isotope shifts were investigated for the                The FLUKA Monte-Carlo model of in-target produc-
+395.6-nm ground state transition in 236,237,239 Np and the      tion is a standard tool available for users of the CERN-
+413.4-nm ground state transition in 236,239,240 Pu. To our      ISOLDE facility, with a database of modeled values [20].
+knowledge, there is no data available in literature for the     This model uses the ABLA description of nuclear de-
+charge radius of Np nuclei. With two odd-odd nuclei and         excitation through particle evaporation and fission for
+odd-even 236 Np, Np isotope shifts did not follow a linear      the decay pathways of nuclear systems [43]. The FLUKA
+trend. Further measurements are required to extract in-         model incorporates no cooling time for radioactive de-
+formation about the nuclear charge radii. In the case of        cay. Instead, the FLUKA model of particle fluence spec-
+Pu, isotope shifts are linear with nucleon number in the        tra in the target was used as input to the ActiWiz Cre-
+investigated range and can be extrapolated for use over         ator software version 3.4 [29]. ActiWiz is based on 100
+a wider range of isotopes.                                      CPU years of FLUKA calculations modeling interactions
+   Ion production rates were measured for 235−240 Np and        of protons, charged pions, photons, and neutrons above
+234−240                                                         20 MeV with the evaluated libraries JEFF 3.3, ENDF
+        Pu (Fig. 12). ToF MS spectra show surface-
+ionized contamination on the masses of interest, origi-         VIII.0 and EAF2010 for neutrons below 20 MeV. The
+nating from the uranium carbide target material. Oxide          ActiWiz model was used to extend the FLUKA model to
+formation is observed in a gas-filled RFQ-cb. Compar-           include the inventory of radionuclides produced during
+ing the observed rates with predicted in-target inventory       the cooling period and is detailed in Ref. [30].
+gives an estimation for the extraction efficiency of Np on         Geant4 (version geant4-11) was used with physics list
+the order of 0.001% and Pu on the order of 0.1%. Tar-           QGSP INCLXX HP ABLA, an experimental physics list
+get temperatures required for observable rates of Np were       using the Liège intranuclear cascade model for nucleon-
+                                                                                                                        10
+
+nucleus interactions below 3 GeV, with neutronHP (high           where T is the absolute temperature, kB is the Boltz-
+precision neutron package) for neutron cross-sections be-      mann constant, m is the mass of the atom, ν0 is the
+low 20 MeV and de-excitation modeled using ABLA with           nominal laser frequency, and c is the speed of light in
+datasets for neutron, proton and pion cross-sections for       vacuum. For the employed transitions around 400 nm,
+elastic, inelastic, capture and fission reactions as de-       the Doppler broadening at 2000 ◦ C thus corresponds to
+scribed in [32].                                               Gaussian peak shapes with FWHM above 1.6 GHz for
+   Predictions from the INCLXX and ABLA models show            a mass of 238 u. Laser linewidth and power-broadening
+good agreement for a selection of lighter isotopic chains      may increase the experimentally observed peak widths
+measured at ISOLDE [44].                                       further [23].
+
+
+
+ Appendix B: Target and resonance ionization laser                         Appendix C: Ion beam analysis
+                   ion source
+
+                                                                 The ion beams mass-separated by the GPS separa-
+   The measured temperature was calibrated against the         tor magnet were injected into the ISOLTRAP RFQ-
+target and ion source heating current and required power       cb, where they were collisionally cooled with the He
+using an optical pyrometer up to 2000 ◦ C. The calibra-        buffer gas at pressures up to 10−5 mbar measured within
+tion data were extrapolated to estimate the target and         1 m of the injection. After ejection from the RFQ-cb,
+ion source temperatures during the experiment with an          the ion bunch energy was reduced to 3.2 keV using a
+uncertainty estimated to be 100 ◦ C. The calibration was       pulsed drift tube. Ion bunches were then injected into
+performed before the loading of the target material and        the ISOLTRAP MR-ToF MS [40] and trapped between
+the first irradiation of the target.                           the electrostatic mirror potentials using the in-trap lift
+   Three diode pumped solid-state (DPSS) Nd:YAG                method [41] for typically 1000 revolutions before release
+lasers were used to pump a total of four titanium:sapphire     and detection of the ions’ time of flight (ToF). The differ-
+(Ti:Sa) lasers based on wavelength selection by grating        ence in ToF allows components with different mass-over-
+tuning [35] or a combination of a Lyot filter and Fabry-       charge ratios m/q to be separated in time t with a mass
+Perot etalon [36] with a repetition rate of 10 kHz. One        resolving power R given by:
+intra-cavity—second-harmonic generation (IC-doubled)
+grating Ti:Sa laser [37] was used to provide the first exci-                              m    t
+                                                                                    R=      =                         (C1)
+tation step (FES) for either Pu or Np, with typical out-                                 ∆m   2∆t
+put power up to 400 mW. The other three IC-doubled
+Ti:Sa lasers were used to provide the second excitation          where t is the absolute time-of-flight and ∆t is the
+step (SES) of Pu, the identical wavelength of the FES          FWHM of the ToF distribution. After trapping times of
+and SES of U, and the SES of Np, each with up to 2.5 W         up to 40 ms, the ions were ejected onto the ISOLTRAP
+of output power. The Pu resonance ionization scheme            MagneToF detector. Ion arrival times were measured
+was developed by Kneip et al [14] and uses a FES from          from the time of ejection from the RFQ-cb and recorded
+the ground state to the 5f 5 6d2 7s J=1 state followed by      with 100 ps resolution. Mass resolving powers R in excess
+a SES to an auto-ionizing state located above the ioniza-      of 105 were achieved for the investigated mass range.
+tion potential. The U scheme was developed by Savina              Additionally, non-isobaric beam components formed in
+et al [38] and features a two-step, single wavelength ion-     the trapping and cooling process from the mass-separated
+ization from the ground state to an auto-ionizing state.       beam can be identified. These components can appear
+Several schemes were investigated for Np using a FES of        in the same ToF spectrum when travelling through the
+25277.6 cm−1 from the ground state to a J=9/2 state.           in-trap lift cavity of the MR-ToF MS with the isobaric
+   To switch between ionizing Pu or Np, the grating Ti:Sa      beam component on a different number of revolutions
+was changed between the Pu FES and the Np FES.                 during bunch ejection. Non-isobaric components were
+Wavelength scans of the FES were done by changing the          identified by varying the trapping time of the isobaric
+diffraction grating angle. Small-range wavelength scans        beam bunch in the MR-ToF MS. This leads to differ-
+of the second step were done manually by changing the          ent absolute ejection times, which increases the chance
+etalon angle. The frequency of the Ti:Sa lasers was mea-       that the non-isobaric component is separated from the
+sured using a High Finesse WS7 wavemeter (uncertainty          isobaric beam bunch. The ISOLTRAP MR-ToF MS was
+20% of the laser linewidth) to sample the fundamental,         calibrated using 85,87 Rb and 133 Cs from the ISOLTRAP
+non-frequency-doubled mode. Atomic transitions in the          offline ion source and using 238 U from the ISOLDE GPS
+ion source are expected to be Doppler-broadened, with          target and ion source. The reference measurements were
+the FWHM given by ∆νD where:                                   used to create a calibration to relate known masses to an
+                              r                                expected ToF in the form:
+                                8kB T ln 2
+                   ∆νD = ν0                            (B1)
+                                                                                                  p
+                                   mc2                                        tcalibration (m) = a m/q + b          (C2)
+                                                                                                                               11
+
+                                                                  where a and b are the calibrated parameters.
+
+
+
+
+ [1] E. M. Holmbeck, R. Surman, A. Frebel, G. C. McLaugh-         [17] D. McAlister and E. Horwitz, Chromatographic gener-
+     lin, M. R. Mumpower, T. M. Sprouse, T. Kawano,                    ator systems for the actinides and natural decay series
+     N. Vassh, and T. C. Beers, Characterizing r-Process Sites         elements, Radiochim. Acta , 151 (2011).
+     through Actinide Production, in J. Phys: Conference Se-      [18] Y. Blumenfeld, T. Nilsson, and P. V. Duppen, Facilities
+     ries, Vol. 1668 (2020) arXiv:2001.08792.                          and methods for radioactive ion beam production, Phys-
+ [2] M. R. Mumpower, T. Kawano, T. M. Sprouse, N. Vassh,               ica Scripta 2013, 014023 (2013).
+     E. M. Holmbeck, R. Surman, and P. Möller, β -delayed        [19] R. Catherall, W. Andreazza, M. Breitenfeldt, A. Dor-
+     Fission in r -process Nucleosynthesis, Astrophys. J. 869,         sival, G. J. Focker, T. P. Gharsa, T. J. Giles, J. L.
+     14 (2018), arXiv:1802.04398.                                      Grenard, F. Locci, P. Martins, S. Marzari, J. Schip-
+ [3] A. N. Andreyev, K. Nishio, and K.-H. Schmidt, Nu-                 per, A. Shornikov, and T. Stora, The ISOLDE facility,
+     clear fission: a review of experimental advances and phe-         J. Phys. G. 44, 1 (2017).
+     nomenology, Rep. Prog. Phys. 81, 61 (2018).                  [20] J. Ballof, J. Ramos, A. Molander, K. Johnston, S. Rothe,
+ [4] E. R. Birnbaum, M. E. Fassbender, M. G. Ferrier, K. D.            T. Stora, and Ch. E. Düllmann, The upgraded ISOLDE
+     John, and T. Mastren, Actinides in medicine, in Ency-             yield database - a new tool to predict beam intensities,
+     clopedia of Inorganic and Bioinorganic Chemistry (John            Nucl. Instrum. Methods B 463, 211 (2020).
+     Wiley and Sons, Ltd, 2018) pp. 1–21.                         [21] J. Ramos, Thick solid targets for the production and on-
+ [5] A. K. H. Robertson, C. F. Ramogida, P. Schaffer, and              line release of radioisotopes: The importance of the ma-
+     V. Radchenko, Development of 225 Ac Radiopharmaceu-               terial characteristics – a review, Nucl. Instrum. Methods
+     ticals: TRIUMF Perspectives and Experiences, Current              B 463, 201 (2020).
+     Radiopharmaceuticals 11, 156 (2018).                         [22] A. Gottberg, Target materials for exotic ISOL beams,
+ [6] A. Kudo, Radioactivity in the Environment (Elsevier Sci-          Nucl. Instrum. Methods B 376, 8 (2016).
+     ence, 2001).                                                 [23] V. Fedosseev, K. Chrysalidis, T. D. Goodacre, B. Marsh,
+ [7] J. Lee, Nuclear Reactor Physics and Engineering (John             S. Rothe, C. Seiffert, and K. Wendt, Ion beam production
+     Wiley and Sons, Inc., 2020).                                      and study of radioactive isotopes with the laser ion source
+ [8] T. Kajino and G. J. Mathews, Impact of new data for               at ISOLDE, J. Phys. G 44, 1 (2017).
+     neutron-rich heavy nuclei on theoretical models for r-       [24] D. Stresau, K. Hunter, W. Sheils, P. Raffin, and Y. Be-
+     process nucleosynthesis, Rep. Prog. Phys. 80, 1 (2017).           nari, A new class of robust sub-nanosecond ToF detec-
+ [9] K.-H. Schmidt and B. Jurado, Review on the progress               tors with high dynamic range, 54th ASMS Conference on
+     in nuclear fission—experimental methods and theoretical           Mass Spectroscopy, Seattle, Washington (2006).
+     descriptions, Rep. Prog. Phys 81, 64 (2018).                 [25] P. Kunz, Triumf yield database (2022).
+[10] V. Sonnenschein, Laser developments and high resolution      [26] P. Kunz, J. Lassen, C. Andreoiu, and F. H. Garcia,
+     resonance ionization spectroscopy of actinide elements,           Transuranium isotopes at ISAC/TRIUMF, Nucl. In-
+     Ph.D. thesis, University of Jyväskylä (2015).                   strum. Methods B 534, 90 (2023).
+[11] A. Voss, V. Sonnenschein, P. Campbell, B. Cheal,             [27] T. Boöhlen, F. Cerutti, M. Chin, A. Fassó, A. Ferrari,
+     T. Kron, I. D. Moore, I. Pohjalainen, S. Raeder,                  P. Ortega, A. Mairani, P. Sala, G. Smirnov, and V. Vla-
+     N. Trautmann, and K. Wendt, High-resolution laser spec-           choudis, The fluka code: Developments and challenges
+     troscopy of long-lived plutonium isotopes, Phys. Rev. A           for high energy and medical applications, Nuclear Data
+     95, 1 (2017), arXiv:1703.01845.                                   Sheets , 211 (2014).
+[12] M. Block, M. Laatiaoui, and S. Raeder, Recent progress       [28] A. Ferrari, P. Sala, A. Fassò, and J. Ranft, CERN-2005-
+     in laser spectroscopy of the actinides, Prog. Part. and           10, Tech. Rep. (CERN, 2005).
+     Nucl. Phys. 116, 0 (2021), arXiv:2010.11941.                 [29] H. Vincke and C. Theis, ActiWiz – optimizing your nu-
+[13] P. Kunz, G. Huber, G. Passler, and N. Trautmann, Ef-              clide inventory at proton accelerators with a computer
+     ficient three-step, two-color ionization of plutonium us-         code, Prog. Nucl. Sci. Tech. 4, 228 (2014).
+     ing a resonance enhanced 2-photon transition into an au-     [30] C. Duchemin, T. Cocolios, M. Fedosseev, B. Marsh,
+     toionizing state, Eur. Phys. J. D 29, 183 (2004).                 S. Rothe, and T. Stora, EDMS No. 2379738, Tech. Rep.
+[14] N. Kneip, Ch. E. Düllmann, V. Gadelshin, R. Heinke,              (CERN, European Organization for Nuclear Research,
+     C. Mokry, S. Raeder, J. Runke, D. Studer, N. Traut-               2020).
+     mann, F. Weber, and K. Wendt, Highly selective two-          [31] J. Allison, K. Amako, J. Apostolakis, P. Arce, M. Asai,
+     step laser ionization schemes for the analysis of actinide        T. Aso, E. Bagli, A. Bagulya, S. Banerjee, G. Bar-
+     mixtures, Hyperfine Interactions 241, 1 (2020).                   rand, B. Beck, A. Bogdanov, D. Brandt, J. Brown,
+[15] S. Raeder, N. Kneip, T. Reich, D. Studer, N. Trautmann,           H. Burkhardt, P. Canal, D. Cano-Ott, S. Chauvie,
+     and K. Wendt, Recent developments in resonance ion-               K. Cho, G. Cirrone, G. Cooperman, M. Cortés-Giraldo,
+     ization mass spectrometry for ultra-trace analysis of ac-         G. Cosmo, G. Cuttone, G. Depaola, L. Desorgher,
+     tinide elements, Radiochim. Acta 107, 645 (2019).                 X. Dong, A. Dotti, V. Elvira, G. Folger, Z. Fran-
+[16] J. Roberto, C. Alexander, R. Boll, J. Burns, J. Ezold,            cis, A. Galoyan, L. Garnier, M. Gayer, K. Genser,
+     L. Felker, S. Hogle, and K. Rykaczewski, Actinide targets         V. Grichine, S. Guatelli, P. Guèye, P. Gumplinger,
+     for the synthesis of super-heavy elements, Nucl. Phys. A          A. Howard, I. Hřivnáčová, S. Hwang, S. Incerti,
+     944, 99 (2015), special Issue on Superheavy Elements.             A. Ivanchenko, V. Ivanchenko, F. Jones, S. Jun, P. Kai-
+                                                                                                                            12
+
+     taniemi, N. Karakatsanis, M. Karamitros, M. Kelsey,              fine Interactions 196, 161 (2010).
+     A. Kimura, T. Koi, H. Kurashige, A. Lechner, S. Lee,        [38] M. R. Savina, B. H. Isselhardt, A. Kucher, R. Trappitsch,
+     F. Longo, M. Maire, D. Mancusi, A. Mantero, E. Men-              B. V. King, D. Ruddle, R. Gopal, and I. Hutcheon, High
+     doza, B. Morgan, K. Murakami, T. Nikitina, L. Pandola,           useful yield and isotopic analysis of uranium by reso-
+     P. Paprocki, J. Perl, I. Petrović, M. Pia, W. Pokorski,         nance ionization mass spectrometry, Anal. Chem. 89,
+     J. Quesada, M. Raine, M. Reis, A. Ribon, A. Ristić Fira,        6224 (2017).
+     F. Romano, G. Russo, G. Santin, T. Sasaki, D. Sawkey,       [39] F. Herfurth et al., A linear radiofrequency ion trap for
+     J. Shin, I. Strakovsky, A. Taborda, S. Tanaka, B. Tomé,         accumulation, bunching, and emittance improvement of
+     T. Toshito, H. Tran, P. Truscott, L. Urban, V. Uzhinsky,         radioactive ion beams, Nucl. Instrum. Methods A 469,
+     J. Verbeke, M. Verderi, B. Wendt, H. Wenzel, D. Wright,          254 (2001).
+     D. Wright, T. Yamashita, J. Yarba, and H. Yoshida, Re-      [40] R. N. Wolf, F. Wienholtz, D. Atanasov, D. Beck,
+     cent developments in GEANT4, Nucl. Instrum. Methods              K. Blaum, C. Borgmann, F. Herfurth, M. Kowalska,
+     A 835, 186 (2016).                                               S. Kreim, Y. A. Litvinov, D. Lunney, V. Manea, D. Nei-
+[32] CERN, GEANT4 User Documentation, Tech. Rep.                      dherr, M. Rosenbusch, L. Schweikhard, J. Stanja, and
+     (CERN, 2022).                                                    K. Zuber, ISOLTRAP’s multi-reflection time-of-flight
+[33] F. H. Garcia, C. Andreoiu, and P. Kunz, Calculation of           mass separator/spectrometer, Int. J. Mass Spec. 349-
+     in-target production rates for isotope beam production at        350, 123 (2013).
+     TRIUMF, Nucl. Instrum. Methods B 412, 174 (2017).           [41] F. Wienholtz, D. Beck, K. Blaum, C. Borgmann,
+[34] S. Rothe, T. Day Goodacre, D. V. Fedorov, V. N. Fe-              M. Breitenfeldt, R. B. Cakirli, S. George, F. Her-
+     dosseev, B. A. Marsh, P. L. Molkanov, R. E. Rossel,              furth, J. D. Holt, M. Kowalska, S. Kreim, D. Lunney,
+     M. D. Seliverstov, M. Veinhard, and K. D. Wendt, Laser           V. Manea, J. Menéndez, D. Neidherr, M. Rosenbusch,
+     ion beam production at CERN-ISOLDE: New features                 L. Schweikhard, A. Schwenk, J. Simonis, J. Stanja, R. N.
+     - More possibilities, Nucl. Instrum. Methods B 376, 91           Wolf, and K. Zuber, Masses of exotic calcium isotopes
+     (2016).                                                          pin down nuclear forces, Nature 498, 346 (2013).
+[35] V. Sonnenschein, I. D. Moore, I. Pohjalainen, M. Re-        [42] X. F. Yang, S. J. Wang, S. G. Wilkins, and R. F. Ruiz,
+     ponen, S. Rothe, and K. Wendt, Intracavity Frequency             Laser spectroscopy for the study of exotic nuclei, Prog.
+     Doubling and Difference Frequency Mixing for Pulsed ns           Part. Nucl. Phys. 129, 104005 (2023), arXiv:2209.15228.
+     Ti:Sapphire Laser Systems at On-Line Radioactive Ion        [43] A. Kelic, M. V. Ricciardi, and K.-H. Schmidt, ABLA07
+     Beam Facilities, in Proceedings of the Conference on Ad-         - towards a complete description of the decay channels
+     vances in Radioactive Isotope Science (ARIS2014), Vol.           of a nuclear system from spontaneous fission to multi-
+     030126 (JPS Conf. Proc. 6, 2015) pp. 1–6.                        fragmentation, in Proceedings of the Joint ICTP-IAEA
+[36] S. Rothe, B. A. Marsh, C. Mattolat, V. N. Fedosseev, and         Advanced Workshop on Model Codes for Spallation Re-
+     K. Wendt, A complementary laser system for ISOLDE                actions, ICTP Trieste, Italy, 4-8 February 2008 (2009)
+     RILIS, J. Phys: Conference Series 312, 1 (2011).                 pp. 181–221, arXiv:0906.4193.
+[37] A. Teigelhöfer, P. Bricault, O. Chachkova, M. Gillner,     [44] S. Lukić, F. Gevaert, A. Kelić, M. V. Ricciardi, K. H.
+     J. Lassen, J. P. Lavoie, R. Li, J. Meißner, W. Neu, and          Schmidt, and O. Yordanov, Systematic comparison of
+     K. D. Wendt, Grating tuned Ti:Sa laser for in-source             ISOLDE-SC yields with calculated in-target production
+     spectroscopy of Rydberg and autoionizing states, Hyper-          rates, Nucl. Instrum. Methods A 565, 784 (2006).
+

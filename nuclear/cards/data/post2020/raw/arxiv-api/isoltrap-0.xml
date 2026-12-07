@@ -1,0 +1,616 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/4A5fxZZEwA6u6tLMZoTgFimPOEs</id>
+  <title>arXiv Query: search_query=abs:ISOLTRAP AND submittedDate:"202101010000 TO 202612312359"&amp;id_list=&amp;start=0&amp;max_results=200</title>
+  <updated>2026-12-07T04:02:51Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=abs:ISOLTRAP+AND+submittedDate:%22202101010000+TO+202612312359%22&amp;start=0&amp;max_results=200&amp;id_list=" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>200</opensearch:itemsPerPage>
+  <opensearch:totalResults>7</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2604.18287v1</id>
+    <title>Constraining the trend of the $N = 50$ shell gap towards $^{100}$Sn with the masses of $^{96-98}$Cd</title>
+    <updated>2026-04-20T13:58:45Z</updated>
+    <link href="https://arxiv.org/abs/2604.18287v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2604.18287v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We present the first determination of the $N = 50$ empirical shell gap at $Z = 48$ by precise mass measurements of the neutron-deficient cadmium isotopes $^{96-98}$Cd with the ISOLTRAP mass spectrometer at ISOLDE-CERN, including the first precise determination of the excitation energy of the $25/2^+$ isomer in $^{97}$Cd. Through the systematics of Coulomb Displacement Energies, we further deduce the empirical shell gap in the higher-$Z$ isotopic chains, tightly constraining the $^{100}$Sn mass-surface region. The new experimental data suggest an enhancement of the gap towards $^{100}$Sn, which is discussed in comparison to state-of-the-art calculations using energy-density functional and new ab initio approaches.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-04-20T13:58:45Z</published>
+    <arxiv:comment>8 pages, 2 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>D. Lange</name>
+    </author>
+    <author>
+      <name>D. Atanasov</name>
+    </author>
+    <author>
+      <name>M. Au</name>
+    </author>
+    <author>
+      <name>A. Belley</name>
+    </author>
+    <author>
+      <name>M. Benhatchi</name>
+    </author>
+    <author>
+      <name>K. Blaum</name>
+    </author>
+    <author>
+      <name>R. B. Cakirli</name>
+    </author>
+    <author>
+      <name>P. F. Giesel</name>
+    </author>
+    <author>
+      <name>A. Herlert</name>
+    </author>
+    <author>
+      <name>J. D. Holt</name>
+    </author>
+    <author>
+      <name>B. S. Hu</name>
+    </author>
+    <author>
+      <name>A. Jaries</name>
+    </author>
+    <author>
+      <name>C. Klink</name>
+    </author>
+    <author>
+      <name>Yu. A. Litvinov</name>
+    </author>
+    <author>
+      <name>D. Lunney</name>
+    </author>
+    <author>
+      <name>V. Manea</name>
+    </author>
+    <author>
+      <name>F. Mehlhorn</name>
+    </author>
+    <author>
+      <name>T. Miyagi</name>
+    </author>
+    <author>
+      <name>M. Mougeot</name>
+    </author>
+    <author>
+      <name>S. Naimi</name>
+    </author>
+    <author>
+      <name>L. Nies</name>
+    </author>
+    <author>
+      <name>M. Schlaich</name>
+    </author>
+    <author>
+      <name>Ch. Schweiger</name>
+    </author>
+    <author>
+      <name>L. Schweikhard</name>
+    </author>
+    <author>
+      <name>T. Shickele</name>
+    </author>
+    <author>
+      <name>A. Todd</name>
+    </author>
+    <author>
+      <name>W. Wojtaczka</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2603.13868v1</id>
+    <title>Mass spectrometry of $^{75}$Zn ground and isomeric states from in-trap decay of $^{75}$Cu</title>
+    <updated>2026-03-14T09:57:18Z</updated>
+    <link href="https://arxiv.org/abs/2603.13868v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2603.13868v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We report on high-precision mass measurements of the ground and first isomeric state of $^{75}$Zn, performed using the time-of-flight ion-cyclotron-resonance technique at the ISOLTRAP Penning-trap mass spectrometer at ISOLDE/CERN. The isomeric state was produced using in-trap decay of $^{75}$Cu. This marks the first direct investigation of the isomeric state of $^{75}$Zn via mass spectrometry. The isomer was observed at an excitation energy of 123.7(20) keV, in 2$\,σ$ agreement with the value previously determined through decay spectroscopy. In addition, our measurements correct a misassignment of the ground-state mass excess based on a previous measurement by Baruah et al., revising the value to -62681.0(21) keV. To further investigate the earlier discrepancy, we explored the spin-parity assignments of the ground and isomeric states in $^{75}$Zn using Skyrme Hartree-Fock plus Bardeen-Cooper-Schrieffer theoretical calculations, given the absence of definitive experimental data. In light of the laser spectroscopy results from Wraith et al., our results add strong evidence for a spin-1/2 ground state, which would agree with large-scale shell-model predictions as well as explaining disagreements with the Monte Carlo Shell Model.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-03-14T09:57:18Z</published>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>M. Müller</name>
+    </author>
+    <author>
+      <name>N. A. Althubiti</name>
+    </author>
+    <author>
+      <name>D. Atanasov</name>
+    </author>
+    <author>
+      <name>K. Blaum</name>
+    </author>
+    <author>
+      <name>R. B. Cakirli</name>
+    </author>
+    <author>
+      <name>T. E. Cocolios</name>
+    </author>
+    <author>
+      <name>F. Herfurth</name>
+    </author>
+    <author>
+      <name>S. Kreim</name>
+    </author>
+    <author>
+      <name>D. Lunney</name>
+    </author>
+    <author>
+      <name>V. Manea</name>
+    </author>
+    <author>
+      <name>N. Minkov</name>
+    </author>
+    <author>
+      <name>D. Neidherr</name>
+    </author>
+    <author>
+      <name>M. Rosenbusch</name>
+    </author>
+    <author>
+      <name>L. Schweikhard</name>
+    </author>
+    <author>
+      <name>A. Welker</name>
+    </author>
+    <author>
+      <name>F. Wienholtz</name>
+    </author>
+    <author>
+      <name>R. N. Wolf</name>
+    </author>
+    <arxiv:doi>10.1103/wj4z-r1vq</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/wj4z-r1vq" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2509.05538v1</id>
+    <title>Extending the low-$Z$ "border'' of the $A=100$ region of deformation with precision mass spectrometry of $^{96-98}$Kr</title>
+    <updated>2025-09-05T23:31:34Z</updated>
+    <link href="https://arxiv.org/abs/2509.05538v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2509.05538v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The onset of collective nuclear behavior in the ${N=60}$, ${A\sim100}$, region is examined through high-precision mass measurements of $^{96-98}$Kr, performed with the ISOLTRAP mass spectrometer at ISOLDE, CERN. Our results for $^{96-97}$Kr agree with previous measurements, with our new $^{97}$Kr Penning-trap mass value three times more precise. The mass value of $^{98}$Kr is measured for the first time. The new mass surface, together with comparisons to beyond-mean-field theoretical predictions, suggests that collectivity persists for the ${Z=36}$ isotopes, blurring the apparent ``low-$Z$ boundary'' of this deformed region.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2025-09-05T23:31:34Z</published>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Phys. Rev. C 112, 034307 (2025)</arxiv:journal_ref>
+    <author>
+      <name>D. Lunney</name>
+    </author>
+    <author>
+      <name>V. Manea</name>
+    </author>
+    <author>
+      <name>M. Mougeot</name>
+    </author>
+    <author>
+      <name>L. Nies</name>
+    </author>
+    <author>
+      <name>N. A. Althubiti</name>
+    </author>
+    <author>
+      <name>D. Atanasov</name>
+    </author>
+    <author>
+      <name>K. Blaum</name>
+    </author>
+    <author>
+      <name>A. Herlert</name>
+    </author>
+    <author>
+      <name>W. -J. Huang</name>
+    </author>
+    <author>
+      <name>J. Karthein</name>
+    </author>
+    <author>
+      <name>I. Kulikov</name>
+    </author>
+    <author>
+      <name>Yu. A. Litvinov</name>
+    </author>
+    <author>
+      <name>D. Neidherr</name>
+    </author>
+    <author>
+      <name>T. R. Rodríguez</name>
+    </author>
+    <author>
+      <name>M. Rosenbusch</name>
+    </author>
+    <author>
+      <name>L. Schweikhard</name>
+    </author>
+    <author>
+      <name>T. Steinsberger</name>
+    </author>
+    <author>
+      <name>A. Welker</name>
+    </author>
+    <author>
+      <name>F. Wienholtz</name>
+    </author>
+    <author>
+      <name>R. N. Wolf</name>
+    </author>
+    <arxiv:doi>10.1103/dhbh-12sc</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/dhbh-12sc" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2410.17995v3</id>
+    <title>Refining the nuclear mass surface with the mass of $^{103}$Sn</title>
+    <updated>2025-01-18T08:22:22Z</updated>
+    <link href="https://arxiv.org/abs/2410.17995v3" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2410.17995v3" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Mass measurements with the ISOLTRAP mass spectrometer at CERN-ISOLDE improve mass uncertainties of neutron-deficient tin isotopes towards doubly-magic $^{100}$Sn. The mass uncertainty of $^{103}$Sn was reduced by a factor of 4, and the new value for the mass excess of -67104(18) keV is compared with nuclear \textit{ab initio} and density functional theory calculations. Based on these results and local trends in the mass surface, the masses of $^{101,103}$Sn, as determined through their $Q_{\textrm{EC}}$ values, were found to be inconsistent with the new results. From our measurement for $^{103}$Sn, we extrapolate the mass excess of $^{101}$Sn to -60005(300) keV, which is significantly more bound than previously suggested. By correcting the mass values for $^{101,103}$Sn, we also adjust the values of $^{104}$Sb, $^{105,107}$Te, $^{108}$I, $^{109,111}$Xe, and $^{112}$Cs near the proton drip line which are connected through their $α$- and proton $Q$-values. The results show an overall smoothening of the mass surface, suggesting the absence of deformation energy above the ${N=50}$ shell closure.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-10-23T16:11:26Z</published>
+    <arxiv:comment>13 pages, 6 figures, published in Phys. Rev. C 111, 014315 - 9 January, 2025</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>L. Nies</name>
+    </author>
+    <author>
+      <name>D. Atanasov</name>
+    </author>
+    <author>
+      <name>M. Athanasakis-Kaklamanakis</name>
+    </author>
+    <author>
+      <name>M. Au</name>
+    </author>
+    <author>
+      <name>C. Bernerd</name>
+    </author>
+    <author>
+      <name>K. Blaum</name>
+    </author>
+    <author>
+      <name>K. Chrysalidis</name>
+    </author>
+    <author>
+      <name>P. Fischer</name>
+    </author>
+    <author>
+      <name>R. Heinke</name>
+    </author>
+    <author>
+      <name>C. Klink</name>
+    </author>
+    <author>
+      <name>D. Lange</name>
+    </author>
+    <author>
+      <name>D. Lunney</name>
+    </author>
+    <author>
+      <name>V. Manea</name>
+    </author>
+    <author>
+      <name>B. A. Marsh</name>
+    </author>
+    <author>
+      <name>M. Müller</name>
+    </author>
+    <author>
+      <name>M. Mougeot</name>
+    </author>
+    <author>
+      <name>S. Naimi</name>
+    </author>
+    <author>
+      <name>Ch. Schweiger</name>
+    </author>
+    <author>
+      <name>L. Schweikhard</name>
+    </author>
+    <author>
+      <name>F. Wienholtz</name>
+    </author>
+    <arxiv:doi>10.1103/PhysRevC.111.014315</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevC.111.014315" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2310.18065v2</id>
+    <title>Reinvestigation of $^{91}$Sr and $^{95}$Y atomic masses using the JYFLTRAP Penning trap</title>
+    <updated>2023-12-24T13:11:30Z</updated>
+    <link href="https://arxiv.org/abs/2310.18065v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2310.18065v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>We report on the precise mass measurements of the $^{91}$Sr and $^{95}$Y isotopes performed using the JYFLTRAP double Penning trap mass spectrometer. The mass-excess values from this work, ${\mathrm{ME}(^{91}\mathrm{Sr}) = -83645.5(13)}$ keV and ${\mathrm{ME}(^{95}\mathrm{Y}) = -81226.4(10)}$ keV, deviate by 6.5(52) keV and $-18(7)$ keV from the Atomic Mass Evaluation 2020 (AME20). In the case of $^{91}$Sr the new result disagrees with the ISOLTRAP value, while for $^{95}$Y, it agrees with the older JYFLTRAP value.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-10-27T11:27:43Z</published>
+    <arxiv:comment>6 pages, 2 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Eur. Phys. J. A 60, 37 (2024)</arxiv:journal_ref>
+    <author>
+      <name>A. Jaries</name>
+    </author>
+    <author>
+      <name>M. Stryjczyk</name>
+    </author>
+    <author>
+      <name>A. Kankainen</name>
+    </author>
+    <author>
+      <name>T. Eronen</name>
+    </author>
+    <author>
+      <name>Z. Ge</name>
+    </author>
+    <author>
+      <name>M. Mougeot</name>
+    </author>
+    <author>
+      <name>A. Raggio</name>
+    </author>
+    <author>
+      <name>J. Ruotsalainen</name>
+    </author>
+    <arxiv:doi>10.1140/epja/s10050-024-01248-z</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1140/epja/s10050-024-01248-z" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2310.16915v1</id>
+    <title>Further evidence for shape coexistence in $^{79}$Zn$^{m}$ near doubly-magic $^{78}$Ni</title>
+    <updated>2023-10-25T18:29:22Z</updated>
+    <link href="https://arxiv.org/abs/2310.16915v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2310.16915v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Isomers close to doubly-magic $^{78}_{28}$Ni$_{50}$ provide essential information on the shell evolution and shape coexistence near the ${Z=28}$ and ${N=50}$ double shell closure. We report the excitation energy measurement of the $1/2^{+}$ isomer in $^{79}_{30}$Zn$_{49}$ through independent high-precision mass measurements with the JYFLTRAP double Penning trap and with the ISOLTRAP Multi-Reflection Time-of-Flight Mass Spectrometer. We unambiguously place the $1/2^{+}$ isomer at 942(10) keV, slightly below the $5/2^+$ state at 983(3) keV. With the use of state-of-the-art shell-model diagonalizations, complemented with Discrete Non Orthogonal shell-model calculations which are used here the first time to interpret shape coexistence, we find low-lying deformed intruder states, similar to other ${N=49}$ isotones. The $1/2^{+}$ isomer is interpreted as the band-head of a low-lying deformed structure akin to a predicted low-lying deformed band in $^{80}$Zn, and points to shape coexistence in $^{79,80}$Zn similar to the one observed in $^{78}$Ni. The results make a strong case for confirming the claim of shape coexistence in this key region of the nuclear chart.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-10-25T18:29:22Z</published>
+    <arxiv:comment>10 pages, three figures, two tables. Accepted to Phys. Rev. Lett</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <arxiv:journal_ref>Phys. Rev. Lett. 131, 222503 (2023)</arxiv:journal_ref>
+    <author>
+      <name>L. Nies</name>
+      <arxiv:affiliation>European Organization for Nuclear Research</arxiv:affiliation>
+      <arxiv:affiliation>Institut für Physik, Universität Greifswald, 17487 Greifswald, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>L. Canete</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator laboratory, P.O. Box 35</arxiv:affiliation>
+      <arxiv:affiliation>Department of Physics, University of Surrey, Guildford, GU2 7X5, United Kingdom</arxiv:affiliation>
+    </author>
+    <author>
+      <name>D. D. Dao</name>
+      <arxiv:affiliation>Université de Strasbourg, CNRS, IPHC UMR 7178, F-67000 Strasbourg, France</arxiv:affiliation>
+    </author>
+    <author>
+      <name>S. Giraud</name>
+      <arxiv:affiliation>GANIL, Bd Henri Becquerel, BP 55027, F-14076 Caen Cedex 5, France</arxiv:affiliation>
+    </author>
+    <author>
+      <name>A. Kankainen</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator laboratory, P.O. Box 35</arxiv:affiliation>
+    </author>
+    <author>
+      <name>D. Lunney</name>
+      <arxiv:affiliation>Université Paris-Saclay, CNRS/IN2P3, IJCLab, 91405 Orsay, France</arxiv:affiliation>
+    </author>
+    <author>
+      <name>F. Nowacki</name>
+      <arxiv:affiliation>Université de Strasbourg, CNRS, IPHC UMR 7178, F-67000 Strasbourg, France</arxiv:affiliation>
+    </author>
+    <author>
+      <name>B. Bastin</name>
+      <arxiv:affiliation>GANIL, Bd Henri Becquerel, BP 55027, F-14076 Caen Cedex 5, France</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. Stryjczyk</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator laboratory, P.O. Box 35</arxiv:affiliation>
+    </author>
+    <author>
+      <name>P. Ascher</name>
+      <arxiv:affiliation>LP2i Bordeaux, UMR5797, Université de Bordeaux, CNRS, France</arxiv:affiliation>
+    </author>
+    <author>
+      <name>K. Blaum</name>
+      <arxiv:affiliation>Max-Planck-Institut für Kernphysik, 69117 Heidelberg, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>R. B. Cakirli</name>
+      <arxiv:affiliation>Department of Physics, Istanbul University, Istanbul 34134, Turkey</arxiv:affiliation>
+    </author>
+    <author>
+      <name>T. Eronen</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator laboratory, P.O. Box 35</arxiv:affiliation>
+    </author>
+    <author>
+      <name>P. Fischer</name>
+      <arxiv:affiliation>Institut für Physik, Universität Greifswald, 17487 Greifswald, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. Flayol</name>
+      <arxiv:affiliation>LP2i Bordeaux, UMR5797, Université de Bordeaux, CNRS, France</arxiv:affiliation>
+    </author>
+    <author>
+      <name>V. Girard Alcindor</name>
+      <arxiv:affiliation>GANIL, Bd Henri Becquerel, BP 55027, F-14076 Caen Cedex 5, France</arxiv:affiliation>
+    </author>
+    <author>
+      <name>A. Herlert</name>
+      <arxiv:affiliation>FAIR GmbH, Planckstraße 1, 64291 Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>A. Jokinen</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator laboratory, P.O. Box 35</arxiv:affiliation>
+    </author>
+    <author>
+      <name>A. Khanam</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator laboratory, P.O. Box 35</arxiv:affiliation>
+      <arxiv:affiliation>Department of Applied Physics, Aalto University, P.O. Box 15100, FI-00076 Aalto, Finland</arxiv:affiliation>
+      <arxiv:affiliation>Department of Physics, University of Helsinki, P.O. Box 43, FI-00014 Helsinki, Finland</arxiv:affiliation>
+    </author>
+    <author>
+      <name>U. Köster</name>
+      <arxiv:affiliation>European Organization for Nuclear Research</arxiv:affiliation>
+      <arxiv:affiliation>Institut Laue-Langevin, 38000 Grenoble, France</arxiv:affiliation>
+    </author>
+    <author>
+      <name>D. Lange</name>
+      <arxiv:affiliation>Max-Planck-Institut für Kernphysik, 69117 Heidelberg, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>I. D. Moore</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator laboratory, P.O. Box 35</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. Müller</name>
+      <arxiv:affiliation>Max-Planck-Institut für Kernphysik, 69117 Heidelberg, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. Mougeot</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator laboratory, P.O. Box 35</arxiv:affiliation>
+    </author>
+    <author>
+      <name>D. A. Nesterenko</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator laboratory, P.O. Box 35</arxiv:affiliation>
+    </author>
+    <author>
+      <name>H. Penttilä</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator laboratory, P.O. Box 35</arxiv:affiliation>
+    </author>
+    <author>
+      <name>C. Petrone</name>
+      <arxiv:affiliation>IFIN-HH, P.O. Box MG-6, 077125 Bucharest-Magurele, Romania</arxiv:affiliation>
+    </author>
+    <author>
+      <name>I. Pohjalainen</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator laboratory, P.O. Box 35</arxiv:affiliation>
+    </author>
+    <author>
+      <name>A. de Roubin</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator laboratory, P.O. Box 35</arxiv:affiliation>
+    </author>
+    <author>
+      <name>V. Rubchenya</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator laboratory, P.O. Box 35</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Ch. Schweiger</name>
+      <arxiv:affiliation>Max-Planck-Institut für Kernphysik, 69117 Heidelberg, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>L. Schweikhard</name>
+      <arxiv:affiliation>Institut für Physik, Universität Greifswald, 17487 Greifswald, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. Vilen</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator laboratory, P.O. Box 35</arxiv:affiliation>
+    </author>
+    <author>
+      <name>J. Äystö</name>
+      <arxiv:affiliation>University of Jyväskylä, Department of Physics, Accelerator laboratory, P.O. Box 35</arxiv:affiliation>
+    </author>
+    <arxiv:doi>10.1103/PhysRevLett.131.222503</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevLett.131.222503" title="doi"/>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2306.02033v1</id>
+    <title>Isomeric excitation energy for $^{99}$In$^{m}$ from mass spectrometry reveals constant trend next to doubly magic $^{100}$Sn</title>
+    <updated>2023-06-03T07:25:35Z</updated>
+    <link href="https://arxiv.org/abs/2306.02033v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2306.02033v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>The excitation energy of the 1/2$^-$ isomer in $^{99}$In at ${N=50}$ is measured to be 671(37) keV and the mass uncertainty of the 9/2$^+$ ground state is significantly reduced using the ISOLTRAP mass spectrometer at ISOLDE/CERN. The measurements exploit a major improvement in the resolution of the multi-reflection time-of-flight mass spectrometer. The results reveal an intriguing constancy of the $1/2^-$ isomer excitation energies in neutron-deficient indium that persists down to the $N = 50$ shell closure, even when all neutrons are removed from the valence shell. This trend is used to test large-scale shell model, \textit{ab initio}, and density functional theory calculations. The models have difficulties describing both the isomer excitation energies and ground-state electromagnetic moments along the indium chain.</summary>
+    <category term="nucl-ex" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="nucl-th" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2023-06-03T07:25:35Z</published>
+    <arxiv:comment>13 pages, 4 figures</arxiv:comment>
+    <arxiv:primary_category term="nucl-ex"/>
+    <author>
+      <name>L. Nies</name>
+      <arxiv:affiliation>European Organization for Nuclear Research</arxiv:affiliation>
+      <arxiv:affiliation>Institut für Physik, Universität Greifswald, 17487 Greifswald, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>D. Atanasov</name>
+      <arxiv:affiliation>European Organization for Nuclear Research</arxiv:affiliation>
+      <arxiv:affiliation>Present address: LP2i Bordeaux, UMR5797, Université de Bordeaux, CNRS, France</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. Athanasakis-Kaklamanakis</name>
+      <arxiv:affiliation>European Organization for Nuclear Research</arxiv:affiliation>
+      <arxiv:affiliation>KU Leuven, Instituut voor Kern- en Stralingsfysica, B-3001 Leuven, Belgium</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. Au</name>
+      <arxiv:affiliation>European Organization for Nuclear Research</arxiv:affiliation>
+      <arxiv:affiliation>Johannes Gutenberg-Universität Mainz, 55128 Mainz, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>K. Blaum</name>
+      <arxiv:affiliation>Max-Planck-Institut für Kernphysik, 69117 Heidelberg, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>J. Dobaczewski</name>
+      <arxiv:affiliation>School of Physics, Engineering and Technology, University of York, Heslington, York, UK</arxiv:affiliation>
+      <arxiv:affiliation>Institute of Theoretical Physics, Faculty of Physics, University of Warsaw, Warsaw, Poland</arxiv:affiliation>
+    </author>
+    <author>
+      <name>B. S. Hu</name>
+      <arxiv:affiliation>TRIUMF, Vancouver, British Columbia, Canada</arxiv:affiliation>
+    </author>
+    <author>
+      <name>J. D. Holt</name>
+      <arxiv:affiliation>TRIUMF, Vancouver, British Columbia, Canada</arxiv:affiliation>
+      <arxiv:affiliation>Department of Physics, McGill University, Montreal, Quebec, Canada</arxiv:affiliation>
+    </author>
+    <author>
+      <name>J. Karthein</name>
+      <arxiv:affiliation>Massachusetts Institute of Technology, Cambridge, MA-02139, USA</arxiv:affiliation>
+    </author>
+    <author>
+      <name>I. Kulikov</name>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>Yu. A. Litvinov</name>
+      <arxiv:affiliation>GSI Helmholtzzentrum für Schwerionenforschung GmbH, Darmstadt, Germany</arxiv:affiliation>
+      <arxiv:affiliation>ExtreMe Matter Institute EMMI, GSI Helmholtzzentrum für Schwerionenforschung GmbH, 64291 Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>D. Lunney</name>
+      <arxiv:affiliation>Université Paris-Saclay, CNRS/IN2P3, IJCLab, 91405 Orsay, France</arxiv:affiliation>
+    </author>
+    <author>
+      <name>V. Manea</name>
+      <arxiv:affiliation>Université Paris-Saclay, CNRS/IN2P3, IJCLab, 91405 Orsay, France</arxiv:affiliation>
+    </author>
+    <author>
+      <name>T. Miyagi</name>
+      <arxiv:affiliation>Institut für Kernphysik, Technische Universität Darmstadt, 64289 Darmstadt, Germany</arxiv:affiliation>
+      <arxiv:affiliation>ExtreMe Matter Institute EMMI, GSI Helmholtzzentrum für Schwerionenforschung GmbH, 64291 Darmstadt, Germany</arxiv:affiliation>
+      <arxiv:affiliation>Max-Planck-Institut für Kernphysik, 69117 Heidelberg, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>M. Mougeot</name>
+      <arxiv:affiliation>European Organization for Nuclear Research</arxiv:affiliation>
+      <arxiv:affiliation>Max-Planck-Institut für Kernphysik, 69117 Heidelberg, Germany</arxiv:affiliation>
+      <arxiv:affiliation>Present address: University of Jyväskylä, Department of Physics, Accelerator laboratory, P.O. Box 35</arxiv:affiliation>
+    </author>
+    <author>
+      <name>L. Schweikhard</name>
+      <arxiv:affiliation>Institut für Physik, Universität Greifswald, 17487 Greifswald, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>A. Schwenk</name>
+      <arxiv:affiliation>Institut für Kernphysik, Technische Universität Darmstadt, 64289 Darmstadt, Germany</arxiv:affiliation>
+      <arxiv:affiliation>ExtreMe Matter Institute EMMI, GSI Helmholtzzentrum für Schwerionenforschung GmbH, 64291 Darmstadt, Germany</arxiv:affiliation>
+      <arxiv:affiliation>Max-Planck-Institut für Kernphysik, 69117 Heidelberg, Germany</arxiv:affiliation>
+    </author>
+    <author>
+      <name>K. Sieja</name>
+      <arxiv:affiliation>IPHC, CNRS/IN2P3 et Université de Strasbourg, F-67037 Strasbourg, France</arxiv:affiliation>
+    </author>
+    <author>
+      <name>F. Wienholtz</name>
+      <arxiv:affiliation>Institut für Kernphysik, Technische Universität Darmstadt, 64289 Darmstadt, Germany</arxiv:affiliation>
+    </author>
+    <arxiv:doi>10.1103/PhysRevLett.131.022502</arxiv:doi>
+    <link rel="related" href="https://doi.org/10.1103/PhysRevLett.131.022502" title="doi"/>
+  </entry>
+</feed>

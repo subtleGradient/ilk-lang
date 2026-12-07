@@ -1,0 +1,409 @@
+                                                            Precise Mass Measurement of the 149 La-149 Ce-149 Pr isobaric chain
+
+                                            B. Liu,1, 2 M. Brodeur,1, ∗ J.A. Clark,2 D. Ray,3, 2 G. Savard,2, 4 A.A. Valverde,3, 2 D.P. Burdette,2 A.M. Houff,1
+                                            A. Mitra,1 G.E. Morgan,5, 2 R. Orford,6 W.S. Porter,1 C. Quick,1 F. Rivero,1 K.S. Sharma,3 and L. Varriano4, 2, †
+                                                        1
+                                                          Department of Physics and Astronomy, University of Notre Dame, Notre Dame, IN 46556, USA
+                                                                     2
+                                                                       Physics Division, Argonne National Laboratory, Lemont, IL 60439, USA
+                                                        3
+                                                          Department of Physics and Astronomy, University of Manitoba, Winnipeg, MB R3T 2N2, Canada
+                                                                     4
+                                                                       Department of Physics, University of Chicago, Chicago, IL 60637, USA
+                                                        5
+                                                          Department of Physics and Astronomy, Louisiana State University, Baton Rouge, LA 70803, USA
+                                                       6
+                                                         Nuclear Science Division, Lawrence Berkeley National Laboratory, Berkeley, California 94720, USA
+                                                                                             (Dated: January 16, 2026)
+                                                            Penning trap mass measurements of 149 La, 149 Ce, and 149 Pr were performed with the Canadian
+                                                         Penning Trap (CPT) at the CARIBU facility of Argonne National Laboratory using the phase-
+                                                         imaging ion-cyclotron-resonance technique. The resulting mass excess of 149 La differs by 221 keV
+                                                         from a recent JYFLTRAP measurement, resulting in a significant change in the profile of the
+
+
+
+
+arXiv:2601.09959v1 [nucl-ex] 15 Jan 2026
+                                                         two-neutron separation energy for that isotopic chain. The mass excesses of 149 Ce and 149 Pr are
+                                                         determined with an eight-fold improvement in precision compared to previous time-of-flight ion-
+                                                         cyclotron-resonance measurements; the 149 Ce value is consistent with AME2020, while the 149 Pr
+                                                         mass excess is lower by 17.5 keV. The mass excesses of 149 La and 149 Pr reported in this work have
+                                                         been confirmed recently by a measurement with a multi-reflection time-of-flight mass spectrometer
+                                                         coupled to a β-time of flight detector at RIKEN, providing further validation of the present results.
+
+
+                                                                I.   INTRODUCTION                            delivered from the Californium Rare Isotope Breeder Up-
+                                                                                                             grade (CARIBU) facility [5, 6] at Argonne National Lab-
+                                              Over the past decades, atomic masses have been used            oratory (ANL).
+                                           to uncover changes in nuclear structure from the van-                The CARIBU facility employs a 252 Cf fission source
+                                           ishing of the N = 20 nuclear shell in neutron-rich Na             positioned at the entrance of a large-volume helium-filled
+                                           isotopes, reported in the seminal work of Thibault et al.         gas catcher. This catcher collects the wide range of fis-
+                                           [1], to the discovery of the N = 32 shell closure in Ca           sion fragments and guides them toward the extraction
+                                           isotopes at ISOLTRAP [2]. These changes in nuclear                region. Downstream, a high-resolution magnetic separa-
+                                           structure were found by inspecting the two-neutron sep-           tor (R = m/∆m ∼10,000) removes non-isobaric contam-
+                                           aration energy S2n of neighboring isotopic chains where           inants [7]. The remaining isobaric beam is directed into a
+                                           a shell closure is followed by a sudden drop in S2n -values.      radio frequency quadrupole (RFQ) cooler-buncher, where
+                                           Likewise, that same mass metric can be used to uncover            the ions are cooled, collected and formed into bunches.
+                                           or confirm regions of rapid changes in nuclear shape such         These bunches are then passed through a multi-reflection
+                                           as the ones near N = 60 [3]. In such cases, the onset             time-of-flight (MR-TOF) spectrometer, which provides
+                                           of deformation is indicated by a sudden increase in the           mass resolving power up to 100,000 and enables removal
+                                           S2n -value.                                                       of the isobaric contaminants [8]. At the MR-TOF exit, a
+                                              More recently, high-precision mass measurements of             Bradbury–Nielsen gate (BNG) is used to eliminate resid-
+                                           lanthanide isotopes using the JYFLTRAP Penning trap               ual unwanted species based on their time of flight.
+                                           [4] indicated a two-isotope persistence of the increased             The purified beam is then transferred to the CPT
+                                           S2n -value at N = 93 and 94, unlike the single jump at            tower. This system first consists of a Paul trap serving
+                                           N = 93 observed for the Ce chain. In order to indepen-            as a preparation trap to cool and bunch the ions prior
+                                           dently confirm this trend, high-precision mass measure-           to injection into the Penning trap, which is housed in-
+                                           ments of 149 La, 149 Ce, and 149 Pr were performed using          side a large superconducting magnet at the top of the
+                                           the Canadian Penning Trap mass spectrometer at the                tower. Following the measurement cycle inside the Pen-
+                                           CARIBU facility.                                                  ning trap, the ions are extracted from the Penning trap
+                                                                                                             and guided through a long drift tube toward a position-
+                                                                                                             sensitive microchannel plate (PS-MCP) detector, posi-
+                                                         II.     EXPERIMENT SETUP                            tioned far enough from the magnetic field to allow proper
+                                                                                                             detection. A detailed description of the CPT tower setup
+                                             The experiments were performed with the Canadian                at CARIBU is provided in [5, 9].
+                                           Penning Trap (CPT) mass spectrometer, using beams
+
+                                                                                                                       III.   MEASUREMENT METHOD
+                                           ∗ mbrodeur@nd.edu
+                                           † Present address: Center for Experimental Nuclear Physics and       In Penning trap mass spectrometry, the mass of an ion
+                                             Astrophysics, University of Washington, Seattle, WA 98195       is determined from its cyclotron frequency based on the
+                                                                                                                       2
+
+following equation:
+                                                                             νc,cal q
+                                                                       m=             (mcal − qcal me ) + qme ,      (3)
+                              qB                                              νc qcal
+                        νc =      ,                     (1)
+                             2πm                                 where m, q, νc denote the mass, charge and cyclotron
+   where B is the magnetic field encompassing the trap        frequencies. The subscript cal refers to the calibrant.
+and νc is the cyclotron frequency of the ion of interest      The electron mass is denoted by me . Contributions from
+of charge q and mass m. In a Penning trap, the ion mo-        electron binding energies can be neglected at the level of
+tion consists of three eigenmotions: an axial oscillation     precision considered in this work.
+and two radial motions – the reduced cyclotron motion
+and the magnetron motion. The sum of the two radial
+motion frequencies yields the cyclotron frequency of the        IV.   EXPERIMENTAL DETAILS AND DATA
+ion. The cyclotron frequency can be measured using                        ANALYSIS METHODS
+either the time-of-flight ion-cyclotron-resonance (TOF-
+ICR) method [10, 11] or the phase-imaging ion-cyclotron-         The mass measurements of 149 La, 149 Ce, and 149 Pr
+resonance (PI-ICR) [12] method. In recent years the           (all doubly-charged) were performed using the CPT with
+CPT system has been primarily using the PI-ICR tech-          CARIBU beams. Singly-charged 12 C6 1 H6 was taken as
+nique since it provides higher precision and allows to per-   the calibrant for the measurement and it was also pro-
+fom a measurement with a lower number of ions as com-         duced within the CARIBU system. It was chosen as a cal-
+pared to the TOF-ICR technique. The implementation            ibrant due to having a mass-to-charge ratio close to that
+of the PI-ICR technique at the CPT is described in detail     of the ions of interest, thereby reducing mass-dependent
+in [13].                                                      systematic effects.
+   At the CPT, in a typical PI-ICR measurement cycle,            To ensure precise and accurate measurements, signif-
+ions are first captured in the Penning trap and subse-        icant effort was dedicated to confirm the identity of the
+quently manipulated using a sequence of radiofrequency        isotope of interest before any measurement. This was
+(RF) excitations. First, a dipole excitation at the re-       achieved by scanning the BNG gate timing to selectively
+duced cyclotron frequency is applied to excite the ions to    introduce all nearby isotopes into the trap, followed by
+a larger orbital radius, after which the ions are left ro-    determining their cyclotron frequencies using accumula-
+tating in mainly a reduced cyclotron motion for a given       tion times ranging from a few milliseconds up to sev-
+amount of time tacc . Different ion species with different    eral hundred milliseconds. The resulting frequency val-
+mass-to-charge ratios exhibit distinct reduced cyclotron      ues were compared with those expected based on the
+frequency and accumulate different phases during this         AME2020 [14] mass excess to distinguish each isotope.
+time interval. A subsequent quadrupole excitation con-        In addition, the relative abundance of the observed ion
+verts the ions from the reduced cyclotron motion to a         species were compared against the known fission yields
+magnetron motion in preparation for ejection. After ejec-     of 252 Cf as a secondary validation. Fig. 1 shows a rep-
+tion, the ions are transported through a drift tube and       resentative measurement count histogram in which both
+                                                              149
+detected by the PS-MCP detector, where their phases               La and 149 Ce ion spots are clearly identified during a
+are recorded. In a typical measurement, two phases are        typical 149 La measurement.
+recorded: a reference phase is first taken with zero ac-         Great care was taken to minimize potential systematic
+cumulation time and then a final phase is taken with a        effects and improve accuracy starting from the measure-
+chosen non-zero accumulation time. The difference be-         ment stage. The total ion rate was generally kept be-
+tween the reference phase and final phase yields the total    low 1.5 Hz during the measurement. This ensures that,
+accumulated phase difference and is used to determine         with a 500 ms accumulation time, fewer than one ion is
+the cyclotron frequency of the ion of interest via:           typically present in the trap on average, thereby min-
+                                                              imizing ion–ion interaction effects. In addition, to re-
+                       ϕtot    ϕdiff + 2πN                    duce the systematic effect from the accumulation time,
+               νc =          =             ,           (2)    the cyclotron frequency of the ion of interest and the
+                      2πtacc      2πtacc                      calibrant were measured within the same accumulation
+   where ϕtot is total phase accumulated between the ref-     time range of 486–487 ms. Furthermore, the accumula-
+erence phase and the final phase, ϕdiff is the phase dif-     tion times were carefully chosen such that the final phase
+ference between the two measured phase spots, and N is        spot lands within 10 degrees of the initial reference phase
+the integer number of turns that the final phase advanced     spot thereby minimizing distortion effects arising from
+beyond the reference phase.                                   non-circular ion trajectories or PS-MCP image distor-
+   In practice, rather than determining the magnetic field    tion. Finally, to suppress the effect from the system’s
+strength and calculating the mass directly from Eq. 1,        temporal drifts, measurements of the calibrant and of
+the cyclotron frequency of a calibrant with a relatively      the isotope of interest were performed back-to-back and
+well-known mass is measured. The mass of the ion of           under identical trap conditions.
+interest is then determined from the ratio of the cyclotron      Despite the precautions taken during data collection,
+frequencies,                                                  several systematic effects remain and had to be treated
+                                                                                                                                              3
+ a
+486.647ms
+                                                                 12
+                   10                                                                         0.93
+                       8 149                                     10
+                             La                                                               0.92
+                       6
+
+
+                                                                               1204758 (Hz)
+                       4                                          8                           0.91
+              y (mm)   2                                              counts
+                                                                                              0.90
+                       0          149Ce                           6
+                                                                                  c                                            fit
+                       -2                                                                     0.89                             mean
+                                                                  4                                                            data
+                       -4
+                                                                                              0.88
+                       -6                                                                             486.0 486.2 486.4 486.6 486.8 487.0
+                         -10 -7.5 -5 -2.5 0      2.5 5            2                                                tacc (ms)
+                                    x (mm)
+                                                                                   FIG. 2. Measured cyclotron frequency of 149 Ce as a function
+            FIG. 1. Typical count histograms recorded during the mea-              of accumulation time tacc from 486 ms to 487 ms. The dashed
+            surement of 149 La, where both 149 La and 149 Ce were present          red curve shows a sinusoidal fit of the data. The horizontal
+            in the trap. The sparse counts distributed around are at-              green line marks the mean cyclotron frequency extracted from
+            tributed primarily to background noise.                                the fit. The yellow shaded band represent the fit uncertainty
+                                                                                   of the mean frequency, while
+                                                                                                              p the wider green band is the fit
+                                                                                   uncertainty scaled by the χ2 =1.41 from the fit.
+
+
+            during the analysis. First, the measured phase retains a
+            dependence on the accumulation time. To characterize                   and an associated increase in the total uncertainty of
+            this behavior, the final phase was recorded multiple times             about 30%. In contrast, for the measurements of 149 Ce
+            at closely spaced accumulation times tacc . As described               and 149 Pr, few or no contaminant species were observed,
+            in [13], 6–7 measurements spanning at least one full mag-              and the corresponding reference phase corrections were
+            netron period were typically acquired, resulting in a si-              negligible.
+            nusoidal dependence of the extracted cyclotron frequency                  Finally, the measured cyclotron frequency ratio poten-
+            on tacc . As shown in Fig. 2, the data were collected over             tially has a mass-to-charge dependent shift arising from
+            tacc from 486 to 487 ms and were fitted with a sinusoidal              any offset in the measured cyclotron frequency. To quan-
+            function, from which the mean cyclotron frequency was                  tify this effect, we calculated the mass-dependent correc-
+            extracted.                                                             tion from a series of benchmark measurements and in-
+               In addition, a residual dependence of the cyclotron fre-            corporated the magnitude of this correction as an addi-
+            quency on the position on the MCP detector has been                    tional systematic uncertainty in our analysis [16]. While
+            observed. To account for this angular dependency, the                  this provides an estimate of the magnitude of the mass-
+            measured frequencies were corrected using the empirical                dependent shift, additional systematic effects have been
+            equation of angle position described in [15, 16]. This                 observed that may limit the accuracy with which this
+            correction resulted in a systematic downward shift of the              correction can be reliably applied. To be conservative,
+            extracted mass excesses by approximately 4–5 keV for all               the magnitude of this estimated shift in the cyclotron
+            measured isotopes. This similar shift arises because all               frequency ratio, 1.4 × 10−9 , was added in quadrature to
+            isotopes of interest were measured around similar posi-                the uncertainty of the frequency ratio, rather than being
+            tions on the detector and were calibrated using the same               applied as a direct correction. Consequently, the uncer-
+            reference, which was at a different position.                          tainties of the mass excesses are increased by less than
+               When more than one ion species is present in the trap,              0.2 keV.
+            the measured reference phase is a population-weighted
+            combination of each individual reference phases rather
+            than that of a single species. Consequently, the true ref-                               V.   MEASUREMENT RESULTS AND
+            erence phase of the ion of interest need be disentangled                                           DISCUSSION
+            from the ensemble average. This reference-phase correc-
+            tion was carried out following the method of [13] and with                The cyclotron-frequency ratios following the analy-
+            modifications described in [16]. For the measurement of                sis procedure described above are listed in Table I to-
+            149
+                La, 149 Ce was the only additional species present in              gether with the mass excesses calculated using the mass
+            the trap, resulting in a correction of approximately 1 keV             of the calibrant molecule, which was determined from the
+                                                                                                                                                                                               4
+
+                                       ★                                                                         13
+                                                                                                                      ■                                                        ■   AME2020
+                          200                                                                                             ■              ■   ■
+                                                                                                                                   ■              ■
+                                                                                                                               ■                                               ●   JYFLTRAP
+                                                                                                                 12 ■     ★
+                                                                                                                          ■    ■        ★
+                                                                                                                                        ■    ■
+                                                                                                                                             ★                                 ★   CPT
+                          100                                                                                                      ■
+                                                                                                                                   ★
+
+
+
+
+ME-AME ground ME (keV)
+                                                                                          ● CPT                       ■                           ★
+                                                                                                                                                  ■       ■
+                                                                             ▲                                            ■
+
+
+                                                                                                    S2 n (MeV)
+                                 ● ■        ◀           ▲                                 ● CPT                  11 ■          ★
+                                                                                                                               ■
+                                                                                                                                   ■                      ■
+                                                                                                                                                          ★
+                                                                                                                                                                 ■
+                            0                   ●                ●                ●         2006                          ■             ■
+                                                                                                                                        ★         ■
+                                                                                                                                                  ★                  ■
+                                                                     ●                ◀                                                      ★
+                                                                                                                                             ■
+                                                                                                                               ■
+                                                                                                                               ★
+                                                                                                                      ■                                          ★         ■
+                                                             ■                            ■ 2003                                                          ★      ■
+                                                                                                                 10       ■        ■
+                                                                                                                                   ★                                 ★
+                                                                                                                                                                     ■
+                         - 100
+                                                                                          ◆ 1987                               ■        ★
+                                                                                                                                        ■
+                                                                                                                                        ●    ■
+                                                                                                                                             ★    ●
+                                                                                                                                                  ■       ●      ★         ■
+                                                                                                                                                                           ★
+                                                                                                                                                                                   ■
+                                                                                                                                             ●            ★                              ■
+                                                    ◆                                     ▲ 1995                                   ■                      ■          ★
+                                                                                                                                                                                   ■
+                                                                                                                                                                                   ★
+                         - 200                                                                                    9                                              ★
+                                                                                                                                                                 ●         ★
+                                                                                                                                                                                   Pr
+                                                                                                                                                                                             ■
+                                                                                                                                         ■
+                                                                                          ▼ 1967                                             ■    ■                  ●
+                                                                                                                                                                           Ce                Nd
+                                                                                                                                                          ■ Ba        La
+                                                                                          ★ JYFL
+                         - 300                                                                                            88       90        92           94         96            98        100
+                                                                         ▼                ◀ RIKEN
+                                                                                                                                                      N
+                         - 400
+                                       La               Ce                   Pr
+                                                                                                    FIG. 4. Two-neutron separation energies S2n for the isotopic
+                                                                                                    chains of Ba, La, Ce, Pr, and Nd from the AME2020 [14].
+                                                                                                    Also shown are recent JYFLTRAP results for the La chain,
+                                                                                                    and CPT results [22–24] for the La, Ce and Pr chains. S2n -
+FIG. 3. Mass excess difference between this work and the                                            values affected by measurements from this work are circled.
+AME2020 [14] ground state for 149 La, 149 Ce, and 149 Pr. The
+solid red line and red shaded bands indicate the AME2020
+ground state value and uncertainty range. Results from
+this work are compared with all experimental data present
+in AME2020: 2006 [5], 2003 [18], 1987 [19], 1995 [20],
+                                                                                                    than the AME2020 value by 17.5 keV. This small discrep-
+1967 [21]. The measurement results from JYFLTRAP [4] and
+RIKEN [17] are also shown for comparison.                                                           ancy of about 1.8σ has also been resolved by a MR-TOF
+                                                                                                    measurement by the RIKEN group [17], which agrees
+                                                                                                    with the new measurement result from this work.
+                                                                                                       The two-neutron separation energies of isotopes af-
+                                                                                                    fected by the mass measurement of 149 La, 149 Ce, and
+                                                                                                    149
+AME2020 value for hydrogen and ignoring molecular en-                                                   Pr from this work are encircled in Fig. 4. Shown in
+ergies. This table also provides the AME2020 values for                                             black are new S2n values for the La, Ce, and Pr iso-
+comparison. Also given are the mass excesses based on                                               topic chains based on all mass measurements performed
+the recent measurements from the JYFLTRAP group [4]                                                 with the CPT at CARIBU [22–24] since the release of
+and using the RIKEN MR-TOF [17]. The mass excess                                                    the AME2020. Measurements with the CPT added four
+obtained here is also shown in Fig. 3, alongside all pre-                                           new S2n values to the Ce chain. In the Pr chain, the
+viously reported experimental results considered in the                                             S2n values of 154 Pr and 156 Pr are the most affected, both
+AME2020 evaluation and the more recent values from                                                  due to the mass measurement of 154 Pr that was 140.7
+JYFLTRAP and RIKEN.                                                                                 keV more bound that the AME2020 value based on a
+   As shown in Fig. 3, our 149 La value is significantly more                                       single β endpoint measurement. The other significant
+precise than the AME2020 while agreeing with it. It is                                              change in S2n values due to a mass measurement from
+also 221.6 keV more bound than the recent JYFLTRAP                                                  the CPT is observed for 149 La and 151 La against the re-
+measurement. Such discrepancy is concerning, warrant-                                               cent JYFLTRAP results. Both of these changes are due
+ing further investigation. Fortunately, during the prepa-                                           to the 149 La mass value from this work. Using the CPT
+ration of this manuscript, a mass measurement using an                                              mass excesses, the previously seen two-isotope-long jump
+MR-TOF at RIKEN in combination with a β-TOF de-                                                     in S2n is now only concentrated to 150 La resulting in a
+tector [17], unambiguously confirmed our result.                                                    S2n profile closer to the one seen in the Ce chain.
+   The mass excess of 149 Ce from our work is also consis-
+tent with the AME2020 value, based on a measurement
+by the CPT [5] using the TOF-ICR technique, while be-                                                                              VI.       CONCLUSION
+ing eight times more precise. Fig. 3 also shows previous
+β-end point measurements in the AME2020 from which                                                    In this work, we report high precision mass measure-
+the mass excess of 149 Ce could be derived. Good agree-                                             ments of 149 La, 149 Ce, and 149 Pr, all measured using the
+ment is reached with these measurements with the ex-                                                PI-ICR technique with the CPT at the CARIBU facility.
+ception of the 1987 result.                                                                         The mass excess of 149 La is 221 keV lower than the previ-
+   Likewise, for 149 Pr, our mass excess is about eight                                             ously measured value by JYFLTRAP [4]. Our result has
+times more precise than the AME2020 value derived                                                   been confirmed in a recent study, published during the
+from a CPT measurement using the TOF-ICR technique.                                                 writing of this manuscript, using the RIKEN MR-TOF
+However, the mass excess obtained in this work is lower                                             [17] where they measured both its mass and half-life. We
+                                                                                                                               5
+
+
+TABLE I. Cyclotron frequency ratio and mass excess (ME) of the 149 La, 149 Ce, 149 Pr measured by the CPT. The mass excess
+from the AME2020 [14], MEAME , from JYFLTRAP [4], MEJYFL , and the RIKEN MR-TOF [17], MERIKEN are also listed. All
+the isotopes of interest were in the 2+ charge state. The calibrant 12 C6 1 H6 was in 1+ charge state.
+Nuclide      Calibration           νccal /νc           ME(keV)        MEAME (keV)         MEJYFL (keV)        MERIKEN (keV)
+ 149          12
+     La          C6 1 H6       0.954139215(11)       -60209.9(16)     -60220(200)         -59988.3(28)         -60209.7(50)
+ 149          12
+     Ce          C6 1 H6      0.9540947582(84)       -66674.0(12)      -66670(10)
+ 149
+     Pr       12
+                 C6 1 H6      0.9540646172(89)       -71056.5(13)      -71039(10)                               -71059.5(52)
+
+
+
+also report the eight times more precise masses for 149 Ce                      ACKNOWLEDGMENTS
+and 149 Pr then the AME2020 values based on measure-
+ments made using the TOF-ICR technique with the CPT.
+While the 149 Ce mass excess agrees with the AME2020              This work is supported in part by the National Sci-
+value, the mass excess of 149 Pr is lower by 17.5 keV (or       ence Foundation under Grant No. PHY-2310059; by the
+1.8σ). The value of 149 Pr from this work been confirmed        U.S. Department of Energy, Office of Nuclear Physics,
+by a recent MR-TOF measurement by the same RIKEN                under Contract No. DE-AC02-06CH11357; by NSERC
+group as 149 La [17]. Together, these results establish an      (Canada), under Grant No. SAPPJ-2018-00028; by the
+improved and independently validated mass surface for           University of Notre Dame; and with resources of ANL,
+the A=149 isobaric chain.                                       the ATLAS facility, and Office of Science User Facility.
+
+
+
+
+ [1] C. Thibault, R. Klapisch, C. Rigaud, A. M. Poskanzer,           tromagnetic Isotope Separators and Techniques Related
+     R. Prieels, L. Lessard, and W. Reisdorf, Phys. Rev. C           to their Applications.
+     12, 644 (1975).                                             [8] T. Y. Hirsh, N. Paul, M. Burkey, A. Aprahamian,
+ [2] F. Wienholtz, D. Beck, K. Blaum, C. Borgmann,                   F. Buchinger, S. Caldwell, J. A. Clark, A. F. Levand,
+     M. Breitenfeldt, R. B. Cakirli, S. George, F. Her-              L. L. Ying, S. T. Marley, G. E. Morgan, A. Nystrom,
+     furth, J. D. Holt, M. Kowalska, S. Kreim, D. Lunney,            R. Orford, A. P. Galvan, J. Rohrer, G. Savard, K. S.
+     V. Manea, J. Menéndez, D. Neidherr, M. Rosenbusch,             Sharma, and K. Siegl, Nuclear Instruments and Methods
+     L. Schweikhard, A. Schwenk, J. Simonis, J. Stanja, R. N.        in Physics Research Section B: Beam Interactions with
+     Wolf, and K. Zuber, Nature 498, 346 (2013).                     Materials and Atoms 376, 229 (2016), proceedings of the
+ [3] U. Hager, T. Eronen, J. Hakala, A. Jokinen, V. S. Kol-          XVIIth International Conference on Electromagnetic Iso-
+     hinen, S. Kopecky, I. Moore, A. Nieminen, M. Oinonen,           tope Separators and Related Topics (EMIS2015), Grand
+     S. Rinta-Antila, J. Szerypo, and J. Äystö, Phys. Rev.         Rapids, MI, U.S.A., 11-15 May 2015.
+     Lett. 96, 042504 (2006).                                    [9] D. Ray, A. Valverde, M. Brodeur, F. Buchinger, J. Clark,
+ [4] A. Jaries, M. Stryjczyk, A. Kankainen, T. Eronen, O. Be-        B. Liu, G. Morgan, R. Orford, W. Porter, G. Savard,
+     liuskina, T. Dickel, M. Flayol, Z. Ge, M. Hukkanen,             K. Sharma, and X. Yan, Nuclear Instruments and Meth-
+     M. Mougeot, S. Nikas, I. Pohjalainen, A. Raggio, M. Re-         ods in Physics Research Section A: Accelerators, Spec-
+     ponen, J. Ruotsalainen, and V. Virtanen, Phys. Rev.             trometers, Detectors and Associated Equipment 1076,
+     Lett. 134, 042501 (2025).                                       170433 (2025).
+ [5] G. Savard, J. Wang, K. Sharma, H. Sharma, J. Clark,        [10] M. König, G. Bollen, H.-J. Kluge, T. Otto, and J. Sz-
+     C. Boudreau, F. Buchinger, J. Crawford, J. Greene,              erypo, International Journal of Mass Spectrometry and
+     S. Gulick, A. Hecht, J. Lee, A. Levand, N. Scielzo,             Ion Processes 142, 95 (1995).
+     W. Trimble, J. Vaz, and B. Zabransky, International        [11] G. Bollen, R. B. Moore, G. Savard, and H. Stolzenberg,
+     Journal of Mass Spectrometry 251, 252 (2006), ultra-            J. Appl. Phys. 68, 4355 (1990).
+     accurate mass spectrometry and related topics dedicated    [12] S. Eliseev, K. Blaum, M. Block, C. Droese, M. Gon-
+     to H.-J. Kluge on the occasion of his 65th birthday an-         charov, E. Minaya Ramirez, D. A. Nesterenko, Y. N.
+     niversary.                                                      Novikov, and L. Schweikhard, Phys. Rev. Lett. 110,
+ [6] G. Savard, S. Baker, C. Davids, A. Levand, E. Moore,            082501 (2013).
+     R. Pardo, R. Vondrasek, B. Zabransky, and G. Zinkann,      [13] R. Orford, J. Clark, G. Savard, A. Aprahamian,
+     Nuclear Instruments and Methods in Physics Research             F. Buchinger, M. Burkey, D. Gorelov, J. Klimes, G. Mor-
+     Section B: Beam Interactions with Materials and Atoms           gan, A. Nystrom, W. Porter, D. Ray, and K. Sharma,
+     266, 4086 (2008), proceedings of the XVth International         Nuclear Instruments and Methods in Physics Research
+     Conference on Electromagnetic Isotope Separators and            Section B: Beam Interactions with Materials and Atoms
+     Techniques Related to their Applications.                       463, 491 (2020).
+ [7] C. N. Davids and D. Peterson, Nuclear Instruments and      [14] M. Wang, W. Huang, F. Kondev, G. Audi, and S. Naimi,
+     Methods in Physics Research Section B: Beam Interac-            Chinese Physics C 45, 030003 (2021).
+     tions with Materials and Atoms 266, 4449 (2008), pro-      [15] B. Liu, M. Brodeur, J. A. Clark, I. Dedes, J. Dudek, F. G.
+     ceedings of the XVth International Conference on Elec-          Kondev, D. Ray, G. Savard, A. A. Valverde, A. Baran,
+                                                                                                                             6
+
+     D. P. Burdette, A. M. Houff, R. Orford, W. S. Porter,       [22] R. Orford, A phase-imaging technique for precision mass
+     F. Rivero, K. S. Sharma, and L. Varriano, Phys. Rev. C           measurements of neutron-rich nuclei with the Canadian
+     111, 034308 (2025).                                              Penning Trap mass spectrometer, Phd thesis, McGill Uni-
+[16] B. Liu, Towards High-Precision Mass Measurements at              versity (2019).
+     the N=126 Factory, Phd thesis, University of Notre Dame     [23] R. Orford, N. Vassh, J. A. Clark, G. C. McLaugh-
+     (2025).                                                          lin, M. R. Mumpower, D. Ray, G. Savard, R. Surman,
+[17] S. Kimura, M. Wada, H. Haba, Y. Hirayama,                        F. Buchinger, D. P. Burdette, M. T. Burkey, D. A.
+     H. Ishiyama, Y. Ito, T. Niwase, M. Rosenbusch,                   Gorelov, J. W. Klimes, W. S. Porter, K. S. Sharma, A. A.
+     P. Schury, H. Ueno, Y. X. Watanabe, and Y. Ya-                   Valverde, L. Varriano, and X. L. Yan, Phys. Rev. C 105,
+     manouchi, “New ground state in 149 la: Lanthanum iso-            L052802 (2022).
+     topes lose their distinctive feature in two-neutron sepa-   [24] D. Ray, N. Vassh, B. Liu, A. A. Valverde, M. Brodeur,
+     ration energies,” (2025), arXiv:2511.11033 [nucl-ex].            J. A. Clark, G. C. McLaughlin, M. R. Mumpower, R. Or-
+[18] M. Shibata, T. Shindou, K. Kawade, Y. Kojima,                    ford, W. S. Porter, G. Savard, K. S. Sharma, R. Surman,
+     A. Taniguchi, Y. Kawase, and S. Ichikawa, in Exotic              F. Buchinger, D. P. Burdette, N. Callahan, A. T. Gallant,
+     Nuclei and Atomic Masses, edited by J. Äystö, P. Den-          D. E. M. Hoff, K. Kolos, F. G. Kondev, G. E. Morgan,
+     dooven, A. Jokinen, and M. Leino (Springer Berlin Hei-           F. Rivero, D. Santiago-Gonzalez, N. D. Scielzo, L. Varri-
+     delberg, Berlin, Heidelberg, 2003) pp. 479–479.                  ano, C. M. Weber, G. E. Wilson, and X. L. Yan, “Mass
+[19] M. Graefenstedt, U. Keyser, F. Münnich,              and        measurements of neutron-rich nuclides using the cana-
+     F. Schreiber, in AIP Conference Proceedings, Vol. 164            dian penning trap to inform predictions in the r-process
+     (American Institute of Physics, 1987) pp. 30–40.                 rare-earth peak region,” (2024), arXiv:2411.06310 [nucl-
+[20] T. Ikuta, A. Taniguchi, H. Yamamoto, K. Kawade, and              ex].
+     Y. Kawase, Journal of the Physical Society of Japan 64,
+     3244 (1995).
+[21] J. Van Klinken and L. Taff, Nuclear Physics A 99, 473
+     (1967).
+

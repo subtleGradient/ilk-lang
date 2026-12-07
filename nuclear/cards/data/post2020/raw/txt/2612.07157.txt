@@ -1,0 +1,904 @@
+                                           Probing the evolution of deformation beyond N = 90 and the astrophysical r-process
+                                                  through high-precision mass measurements of neutron-rich 146−151 Ba
+                                            S. Rausch,1, ∗ N. Ambrosio-Macias,1 L. Canete,2, 3 S. Chinthakayala,1, 2, 3 T. Eronen,1 Z. Ge,1 A. Kankainen,1, †
+                                                    I. Moore,1 M. Reponen,1 A. Roger,1 P. Shaheen Parvez,1, 4 V.A. Virtanen,1, 2 and M. Winter1
+                                                                   1
+                                                                    University of Jyväskylä, Department of Physics, Accelerator Laboratory, Finland
+                                                         2
+                                                             Grand Accélérateur National d’Ions Lourds (GANIL), CEA/DRF-CNRS/IN2P3, Caen, France
+                                                                                    3
+                                                                                      Université de Caen Normandie, Caen, France
+                                                                4
+                                                                  GSI Helmholtzzentrum für Schwerionenforschung GmbH, 64291 Darmstadt, Germany
+                                                                                                (Dated: December 7, 2026)
+                                                           The atomic masses of neutron-rich isotopes 146−151 Ba (Z = 56, N = 90 - 95) have been measured
+                                                        with the JYFLTRAP double Penning trap mass spectrometer at the IGISOL facility, employing the
+                                                        phase-imaging ion-cyclotron-resonance (PI-ICR) technique. The mass excess of 151 Ba was deter-
+                                                        mined with a Penning trap for the first time. Its value of −44 954(16) keV is 14 keV lower than the
+
+
+
+
+arXiv:2612.07157v1 [nucl-ex] 4 Dec 2026
+                                                        extrapolation of the Atomic Mass Evaluation 2020 (AME20), with a precision improved by a factor
+                                                        of 25, and agrees with a recent independent time-of-flight measurement by the TITAN collabora-
+                                                        tion. The masses of 146−150 Ba were measured with uncertainties of ≤ 2.5 keV. While the results for
+                                                        147
+                                                            Ba, 149 Ba and 150 Ba agree with the AME20 values within 2 σ, statistically significant deviations
+                                                        of −20.1(22) keV (9 σ) for 146 Ba and +9.1(21) keV (4.4 σ) for 148 Ba were found. The new mass
+                                                        values establish the two-neutron separation energies of the barium chain with keV precision up to
+                                                        N = 94 and extend them to N = 95, with their evolution being best described by the SV-min
+                                                        parametrization of the Skyrme energy-density functional. The S2n values decrease monotonically,
+                                                        with a slope that steepens from N = 93 onwards, indicating that the pronounced shape evolution
+                                                        of this region is not reflected in the two-neutron separation energies. The new masses are used to
+                                                        evaluate the 150 Ba(n, γ)151 Ba reaction rate, which is relevant for modeling the formation of the rare-
+                                                        earth abundance peak and the production of europium in the astrophysical rapid neutron capture
+                                                        process. Its mass-related uncertainty is reduced from a factor of 5 to about ±4%, well below the
+                                                        spread of the statistical-model predictions.
+
+
+                                                              I.    INTRODUCTION                              i.e. at the end of the r-process when the neutron flux has
+                                                                                                              dropped and the accumulated neutron-rich nuclei decay
+                                             Two dominant processes are responsible for the for-              back towards stability [7, 8]. Precision mass measure-
+                                          mation of elements heavier than iron, the slow (s) and              ments in this region therefore serve two purposes; they
+                                          the rapid (r) neutron capture process [1]. The r-process            provide direct input for r-process network calculations
+                                          produces the heaviest elements in nature, such as gold              and also benchmark the mass models used for the nuclei
+                                          and uranium, as well as the most neutron-rich isotopes              that remain experimentally inaccessible [10–12].
+                                          [2, 3]. Its reaction path and the resulting abundance pat-
+                                                                                                                 In the heavier isotopic chains of this region, an on-
+                                          tern depend on the properties of the involved nuclei, in
+                                                                                                              set of strong quadrupole deformation is well established
+                                          particular on neutron-capture rates, β-decay half-lives,
+                                                                                                              from the sharp decrease of the excitation energies of the
+                                          and nuclear masses [3, 4]. Nuclear masses, for exam-
+                                                                                                              first 2+ states around N ≈ 90 [13], and is reflected
+                                          ple, determine the neutron-capture Q values and thus the
+                                                                                                              as a kink in the two-neutron separation energies S2n
+                                          neutron-capture and photodisintegration rates [4]. Sen-
+                                                                                                              around N = 90–93 [14]. Interestingly, this kink ap-
+                                          sitivity studies have quantified the impact of individual
+                                                                                                              pears to shift to higher neutron numbers with decreas-
+                                          masses on the calculated r-process abundances [4–6], and
+                                                                                                              ing proton number Z, occurring around N ≈ 90 in Pr
+                                          have identified the neutron-rich lanthanide region as par-
+                                                                                                              but at N = 93 in Ce and La [14–16]. The barium
+                                          ticularly influential for the formation of the rare-earth
+                                                                                                              isotopes (Z = 56), as the next chain towards lower Z,
+                                          abundance peak at A ≈ 160–165 [7–9].
+                                                                                                              are therefore the natural candidate to test whether this
+                                             While the main r-process abundance peaks originate
+                                                                                                              trend continues. However, no such kink has been ob-
+                                          from neutron shell closures at N = 50, 82, and 126, the
+                                                                                                              served within the experimentally known barium masses,
+                                          origin of the rare-earth peak is not related to a major
+                                                                                                              which in AME20 extend only up to 150 Ba (N = 94).
+                                          shell closure. Instead, it has been attributed to a possi-
+                                                                                                              In addition, the barium isotopes around 144,146 Ba ex-
+                                          ble sub-shell closure, or to changes of nuclear structure,
+                                                                                                              hibit some of the strongest octupole correlations known
+                                          e.g. an onset of deformation, which causes material to
+                                                                                                              in the nuclear chart [17–19]. Energy-density-functional
+                                          accumulate in the A ≈ 160 region during the freeze-out,
+                                                                                                              calculations predict the octupole deformation β3 to van-
+                                                                                                              ish around A = 148–150 while the quadrupole deforma-
+                                                                                                              tion β2 keeps increasing [20]. Additionally, symmetry-
+                                          ∗ simon.s.rausch@jyu.fi
+                                                                                                              conserving configuration-mixing calculations indicate in-
+                                          † anu.kankainen@jyu.fi
+                                                                                                              creasingly quadrupole-deformed ground states with a
+                                                                                                                         2
+
+persisting octupole character up to 150 Ba [21]. High-        current of 20 µA was employed. After production, the
+precision mass measurements extending beyond N = 92           fission fragments were thermalized in a helium-filled gas
+are needed to study whether these changes in nuclear          cell at a pressure of about 250 mbar, from which they
+structure manifest themselves in the binding energies.        were extracted, predominantly as singly-charged ions,
+For the r-process, the masses of 149−151 Ba have more-        and guided by a sextupole ion guide (SPIG) [34] to-
+over been identified as influential in sensitivity studies    wards the mass separator. The ions were accelerated to
+[4].                                                          an energy of 30q keV and subsequently mass-separated
+   The literature mass values of the neutron-rich barium      with respect to their mass-to-charge ratio A/q using a
+isotopes of the Atomic Mass Evaluation 2020 (AME20)           55◦ dipole magnet with a typical mass resolving power
+[22, 23] are mostly based on measurements with the            of M/∆M ≈ 500 [35]. The quasi-continuous beam of
+Canadian Penning Trap (CPT) mass spectrometer at Ar-          the selected isobars was then accumulated, cooled, and
+gonne National Laboratory [24], later operated at the         bunched in a helium-filled radio-frequency quadrupole
+CARIBU facility [25, 26], and on isochronous mass spec-       (RFQ) cooler-buncher [36, 37].
+trometry at the FRS-ESR facility at GSI [27–29]. Sev-            To minimize mass-dependent systematic effects in
+eral discrepancies exist between the results of these two     the measured frequency ratios, isobaric 146 Nd+ and
+                                                              147−150
+setups. As evaluated in AME20, the two CPT mea-                        Sm+ , produced with a local glow-discharge ion
+surements of 146 Ba [24, 25] deviate from each other by       source at the offline ion source station [38], were used as
+75(22) keV and the storage-ring results for 146 Ba [27, 28]   references. For 151 Ba, radioactive 151 Nd+ ions were used.
+and 149,150 Ba [29] deviate from the CPT values by up            The cooled and bunched ions were injected into the
+to 1.6 MeV. Additionally, the mass of 147 Ba relies on a      JYFLTRAP double Penning trap mass spectrometer [31],
+single CPT measurement with an uncertainty of about           located in a 7-T superconducting solenoid. In the first,
+20 keV [24] and the precise CPT values for 148−150 Ba         gas-filled purification trap, the ions of interest were sepa-
+have not yet been published in a peer-reviewed journal        rated with the mass-selective buffer-gas cooling technique
+but only reported in a PhD thesis [25]. The mass of           [39], with a typical mass resolving power of around 105 .
+151                                                           The purified ion samples were then transferred to the sec-
+    Ba had not been measured at all at the time of this
+experiment and the AME20 extrapolation carried an un-         ond precision trap, where the atomic mass M of a nuclide
+certainty of 400 keV [22]. During the present analysis,       was determined by measuring the cyclotron frequency
+first mass values for 151 Ba and 152 Ba were obtained with
+                                                                                             1 q
+a multi-reflection time-of-flight mass spectrometer (MR-                             νc =        B,                    (1)
+ToF-MS) by the TITAN collaboration at TRIUMF with                                           2π m
+uncertainties of 22 and 38 keV, respectively [30], and the    of the ion with charge q and mass m in the magnetic
+mass of 149 Ba was remeasured with an MR-ToF-MS at            field B of the trap. The magnetic field was calibrated by
+RIKEN [16].                                                   measuring the cyclotron frequency νc,ref of a well-known
+   In this article, we report high-precision Penning-trap     reference ion. For singly charged ions, the atomic mass
+mass measurements of 146−151 Ba performed with the            of the nuclide of interest was obtained from the measured
+JYFLTRAP double Penning trap mass spectrometer [31]           frequency ratio r = νc,ref /νc via
+at the Ion Guide Isotope Separator On-Line (IGISOL) fa-
+cility [32], including the first Penning-trap mass measure-                   M = r (Mref − me ) + me ,                (2)
+ment of 151 Ba, whose mass was based on extrapolation
+only in AME20. In Sec. II the experimental method is          where Mref is the atomic mass of the reference nuclide
+described whereas Sec. III presents the results and com-      and me the electron mass. The reference masses were
+pares them with previous measurements. Finally, Sec. IV       taken from AME20 [22]. Electron binding energies were
+discusses the consequences for the evolution of nuclear       neglected as they are on the order of a few eV.
+structure in the barium chain and for the astrophysical          The cyclotron frequencies were measured with the
+r-process.                                                    phase-imaging ion-cyclotron-resonance (PI-ICR) tech-
+                                                              nique [40, 41], which is in routine use at JYFLTRAP
+                                                              [35, 42]. In this method, the radial ion motion is pro-
+          II.   EXPERIMENTAL METHOD                           jected onto a position-sensitive microchannel-plate de-
+                                                              tector after a phase accumulation time tacc . This is done
+                                                              for both the magnetron and the cyclotron motion and
+   The measurements were performed at the IGISOL fa-          additionally once by damping the motions into a center
+cility of the University of Jyväskylä. The neutron-rich     spot for the position reference (see Fig. 1). The cyclotron
+barium isotopes were produced via proton-induced fis-         frequency is obtained from the phase accumulation time
+sion using a 25-MeV proton beam delivered by the K130         and the angle between the two phase images, given by
+cyclotron [33] on a 15 mg/cm2 nat U target. For 146 Ba        their polar angles α+ and α− with respect to the center
+and 147 Ba, a proton-beam current of only 3 µA was used       spot,
+as the production rates were high and the ion current
+had to be limited to avoid overfilling the traps. For the                        (α+ − α− ) + 2π(n+ + n− )
+more exotic 148−151 Ba isotopes, the maximum available                    νc =                             ,           (3)
+                                                                                          2π tacc
+                                                                                                                                    3
+
+where n+ and n− are the numbers of complete revolu-
+tions of the reduced cyclotron and the magnetron mo-                                              Events
+tion during tacc [41]. Phase accumulation times between                             15                30        45                 60
+tacc = 107 ms (151 Ba) and 800 ms (147 Ba) were employed
+(see Table I for the individual values), chosen such that                16        Magnetron motion             Cyclotron motion
+potential isobaric contaminants could be resolved and
+systematic shifts due to unresolved contaminants were                     8                                      +
+
+
+                                                                y [mm]
+avoided. To minimize the possibility of misidentification
+of an isotope, all cases were measured with two different                 0
+accumulation times, with the exception of 151 Ba, where                                  Center                      Center
+the limited time and low production cross section did not                 8
+allow for a second accumulation time. The frequency ra-
+tio of each nuclide was determined from multiple individ-                16
+ual runs, interleaving the ion of interest and the reference
+                                                                              10    0        10            10   0        10
+to account for temporal drifts of the magnetic field.                                             x [mm]
+   Count-rate related frequency shifts, caused by ion-ion
+interactions of simultaneously stored ions, were investi-       FIG. 1. Projection of the radial ion motion onto the position-
+gated with a Z-class analysis [43] individually for each        sensitive detector in a PI-ICR measurement of the reference
+                                                                151
+data set. The frequency ratios were extracted separately            Nd+ ion for a phase accumulation time of tacc = 107 ms.
+                                                                Left: magnetron phase image. Right: cyclotron phase im-
+for bunches containing exactly one, exactly two, up to a
+                                                                age. In both panels the center spot, obtained by damping
+maximum of five detected ions per bunch, and the analy-         the radial motions, is also shown. The cyclotron frequency is
+sis was then restricted to the count-rate classes for which     determined from the phase accumulation time and the differ-
+the results were mutually consistent. Depending on the          ence of the two phase angles, α+ − α− , measured with respect
+data set, this corresponded to an upper limit of three to       to the center spot, according to Eq. (3).
+five detected ions allowed per bunch.
+   After a quench of the superconducting solenoid of
+JYFLTRAP in April 2024, the magnet was re-energized             inner error was adopted as the final statistical uncer-
+and re-aligned with respect to the trap. Temporal fluc-         tainty. The final frequency ratios were determined with
+tuations of the magnetic field were determined by mea-          relative precisions between 1.8 × 10−9 and 1.2 × 10−7 ,
+suring stable K, Rb and Cs isotopes for more than 7 days        corresponding to mass uncertainties of 1.3–16 keV. These
+in total. This resulted in an uncertainty contribution of       mass uncertainties include the AME20 uncertainties of
+δB/B = 3.70 × 10−12 min−1 × ∆t, where ∆t is the time            the reference masses, which dominate for 146−148 Ba. In
+between the two adjacent reference measurements. This           the following, the results are discussed for each isotope.
+updated value is of the same order of magnitude as the             146
+                                                                       Ba: Our mass excess, −64 886.4(13) keV, agrees
+one determined before the quench [35].                          with the CPT value of Ref. [25] to within 0.3(21) keV,
+   Further systematic uncertainties due to imperfect ion-       but is 20.1(22) keV (9 σ) lower than the AME20 value,
+motion projection, magnetic-field inhomogeneities, and          which is based solely on that measurement [22, 25]. The
+trap alignment were taken into account as described in          discrepancy originates from an internal inconsistency of
+Refs. [35, 42]. As a result of the mass-doublet configura-      Ref. [25]. For the mass doublet 146 Ba2+ /C6 H+     6 , Ref. [25]
+tion, their contribution to the final frequency-ratio uncer-    lists a cyclotron-frequency ratio of 0.934 887 856(12) to-
+tainties is at the 10−11 level and thus negligible compared     gether with a mass-excess value of −64 886.1(17) keV.
+to the statistical uncertainties. The inner and outer er-       Converting the frequency ratio with the atomic mass of
+rors of the weighted mean of the frequency ratios were          C6 H6 yields −64 866.2 keV, which reproduces the AME20
+compared via the Birge ratio [44], and the larger of the        value but differs by 19.9 keV from the mass excess given
+two was adopted as the final statistical uncertainty. No        in the same row. The mass excess, and not the frequency
+isomeric states are known either in the studied nuclides        ratio, is the final result of Ref. [25]. Its Fig. 6-5 shows the
+or their isobaric references that could have affected the       difference to the earlier CPT value of Ref. [24] as about
+measurements [45].                                              +55 keV, which corresponds to the tabulated mass ex-
+                                                                cess (+55.3 keV) and not to the converted frequency ra-
+                                                                tio (+75.2 keV). The AME20 value, evaluated from the
+                     III.   RESULTS                             frequency ratio, is therefore too high by about 20 keV,
+                                                                and we suggest the re-evaluation of the 146 Ba value.
+   Table I summarizes the measured cyclotron-frequency             The older measurements of 146 Ba scatter consider-
+ratios and the corresponding mass excess values. The            ably around our value. The earlier CPT measurement
+listed uncertainties of the frequency ratios contain the        of Savard et al. [24], ME = −64 941.4(221) keV, is
+statistical and systematic uncertainty contributions dis-       55.0(221) keV more bound than our result, a deviation of
+cussed in Sec. II. For the statistical uncertainty, the Birge   2.5 σ, and differs by the same amount from the later CPT
+ratios [44] are below unity for all cases and therefore the     value. Ref. [25] attributes this difference to a frequency
+                                                                                                                                                       4
+
+
+   TABLE I. Results for the neutron-rich barium isotopes: Neutron number N , half-life T1/2 [45], reference nuclide, phase
+   accumulation time(s) tacc , measured cyclotron-frequency ratio r = νc,ref /νc , mass-excess value ME of this work, the AME20
+   value [22], and the difference ∆ = MEthis work − MEAME20 . The symbol # marks an extrapolated, non-experimental AME20
+   value.
+      Nuclide                N       T1/2 (ms)             Ref.   tacc (ms)         r = νc,ref /νc                 ME (keV)                    ∆ (keV)
+                                                                                                         this work          AME20
+               146                                       146
+                   Ba        90        2150(40)              Nd   713, 794     1.000 118 010 1(18)     −64 886.4(13)    −64 866.3(18)         −20.1(22)
+               147                                       147
+                   Ba        91          893(1)              Sm   748, 800     1.000 138 624 9(27)     −60 295.2(13)    −60 264(20)           −31(20)
+               148                                       148
+                   Ba        92          620(5)              Sm   389, 425     1.000 158 223 3(50)     −57 535.9(14)    −57 544.9(15)         +9.1(21)
+               149                                       149
+                   Ba        93          349(4)              Sm   191, 226     1.000 175 260 8(93)     −52 824.6(17)    −52 830.6(25)         +6.0(31)
+               150                                       150
+                   Ba        94          258(5)              Sm   170, 220     1.000 194 449(16)       −49 897.2(25)    −49 889.8(57)         −7.4(62)
+               151                                       151
+                   Ba        95          167(5)              Nd     107        1.000 184 87(12)        −44 954(16)      −44 940(400)#         −14(400)
+
+
+
+                       500                                                                 sible origins of this deviation are discussed below.
+                                                                                              149
+                                                                                                  Ba: For 149 Ba, our value agrees with the CPT-
+                                                                                           based AME20 value [22, 25] within 2.0 σ and with a re-
+                         0                                                                 cent MR-ToF-MS measurement at RIKEN within 0.4 σ.
+
+
+
+
+MElit. MEJYFL [keV]
+                                                                                           Our mass excess, −52 824.6(17) keV, is 6.0(31) keV less
+                       500                                                                 bound and more precise than the AME20 value. The
+                                                                                           RIKEN value, −52 821.5(84) keV, was obtained with
+                                                                                           149
+                                                                                               Ba as a control nuclide in a study of 149 La [16].
+                      1000                                                                 The FRS-ESR value [29], ME = −53 120.3(1751) keV, is
+                                  JYFLTRAP (this work)                                     296(175) keV more bound than our value, corresponding
+                                  CPT [Savard 2006]                                        to 1.7 σ of the storage-ring uncertainty.
+                                  CPT [Orford 2018]
+                      1500        ESR [Knoebel 2008]                                          150
+                                                                                                  Ba: For 150 Ba, our value confirms the CPT result
+                                  ESR [Sun 2008]
+                                  ESR [Knoebel 2016]                                       and contradicts the storage-ring value. Our mass excess,
+                                  AME20 extrapolation                                      −49 897.2(25) keV, agrees with the AME20 value, which
+                      2000        TITAN [Yeh 2026]
+                                                                                           also stems from the CPT thesis result [22, 25], within
+                             146         147      148 149 150                 151          1.2 σ and improves the precision by more than a factor of
+                                                 mass number A                             two. The FRS-ESR result [29], ME = −51 520(346) keV,
+                                                                                           is 1 623(346) keV (4.7 σ) more bound than our value,
+   FIG. 2. Differences of the literature mass-excess values of                             which indicates that the storage-ring values of Ref. [29]
+   146−151
+           Ba to the results of this work. The red band indicates                          carry a systematic uncertainty beyond the quoted one.
+   the 1 σ uncertainty of the JYFLTRAP values. Shown are the
+   individual CPT (blue) [24, 25] and FRS-ESR (green) [27–29]                                 The storage-ring deviations are most likely caused by
+   input values as compiled in AME20 [22], as well as the AME20                            the mass calibration. For isochronous mass spectrom-
+   extrapolation for 151 Ba (black) and the recent MR-ToF-MS                               etry in a storage ring the revolution time is converted
+   measurement at TITAN (orange) [30]. Data points at the                                  into a mass through a calibration that is strictly valid
+   same mass number are slightly offset horizontally for clarity.                          only within a narrow m/q window around the isochronic-
+                                                                                           ity setting of the ring [29]. Both affected isotopes lie
+                                                                                           at the neutron-rich edge of the covered range, and their
+   shift caused by nearby contamination in the earlier TOF-                                deviations from the Penning-trap values share the same
+   ICR data. Of the two storage-ring values, the FRS-ESR                                   sign and grow with mass number, from 296(175) keV at
+   result of Ref. [27], ME = −64 849(104) keV, agrees with                                 A = 149 to 1 623(346) keV at A = 150, as expected
+   our value (0.4 σ), whereas the result of Ref. [28], ME =                                for a calibration extrapolated beyond its validated range
+   −65 170(131) keV, deviates by 284(131) keV (2.2 σ).                                     rather than for a statistical fluctuation. The same con-
+      147
+          Ba: For 147 Ba, our result improves the preci-                                   sideration applies to the 146 Ba value of Ref. [28]. It is the
+   sion by a factor of 15.        Previously, its mass was                                 heaviest of the nuclides measured in that work, while the
+   known only from the early CPT measurement of Ref. [22,                                  heaviest calibration mass used there is 143 Cs, so that the
+                                                                                           146
+   24] with an uncertainty of about 20 keV. Our value,                                         Ba value rests on a calibration extrapolated by three
+   −60 295.2(13) keV, is 31(20) keV more bound, a devia-                                   mass units.
+   tion of 1.6 σ.                                                                             The origin of the 148 Ba deviation remains open.
+      148
+          Ba: 148 Ba is the only case with a significant de-                               Expressed as a relative frequency-ratio deviation, it
+   viation from the CPT measurement of Ref. [25], on                                       amounts to 6.6 × 10−8 . For comparison, current CPT
+   which the AME20 value is based [22]. Our value,                                         PI-ICR measurements adopt a systematic uncertainty of
+   −57 535.9(14) keV, is 9.1(21) keV (4.4 σ) less bound. Pos-                              3 × 10−9 covering electric-field instabilities, ion-ion in-
+                                                                                                                                              5
+
+
+TABLE II. Neutron separation energies Sn , two-neutron sep-                  13                                               Ba, AME20
+                                                                                                                              Ba, this work
+aration energies S2n , and local slopes ∆S2n = S2n (N ) −
+                                                                                                                 Pr
+S2n (N − 1) of the neutron-rich barium isotopes derived from                 12
+the mass values of this work. The values at N = 90 and 91
+additionally use the AME20 masses of 144,145 Ba [23]. All val-
+ues are given in keV.                                                        11                                  Ce
+
+                                                                 S2n [MeV]
+Nuclide     N          Sn             S2n            ∆S2n
+146
+    Ba      90     5 441.5(86)    9 261.9(73)                                10                                  La
+147
+    Ba      91     3 480.2(18)    8 921.7(86)      −340(11)
+148
+    Ba      92     5 311.9(19)    8 792.1(19)       −130(9)                   9
+149
+    Ba      93     3 360.1(22)    8 672.0(22)     −120.1(29)
+                                                                              8
+150
+    Ba      94     5 143.9(30)    8 504.0(29)     −168.0(36)
+151                                                                                                              Cs
+    Ba      95      3 128(17)       8 272(16)      −232(17)
+                                                                                  86            88     90       92       94            96
+                                                                                                     neutron number N
+
+
+                                                                             10.0
+
+teractions and the non-circular projection [46], which
+the observed deviation exceeds by more than an order
+                                                                              9.5
+of magnitude. Among the effects characterized at the
+CPT after the completion of Ref. [25], only drifts of the                     9.0
+                                                                 S2n [MeV]
+trapping potential prior to the 2022 upgrade of the volt-
+age supply reach a comparable size, up to ≈ 1 × 10−7 ,
+or ≈ 14 keV at A = 148, in extreme cases [46]. Addi-                          8.5
+tionally, the angular dependence introduced by the non-
+circular projection onto the detector contributes at most
+≈ 8 × 10−8 (≈ 11 keV), and only if the ion of interest                        8.0
+and the calibrant are measured at opposite positions on                                     SkM*     SLy4
+                                                                                            UNEDF0   BSkG4
+the projection ellipse. However, the corresponding an-                                      SV-min   DZ
+gles are not documented for the barium data sets [46].                        7.5           SkP      WS4
+                                                                                            FRDM     this work
+A new measurement of 148 Ba with the current correction                                     UNEDF1
+scheme would settle the question.                                                      89      90    91 92 93 94          95          96
+                                                                                                      neutron number N
+   151
+       Ba: For 151 Ba, our measurement reduces the mass           FIG. 3. (a) Two-neutron separation energies S2n of the bar-
+uncertainty from 400 to 16 keV and confirms both the              ium isotopes from this work (red squares) compared with the
+AME20 extrapolation and the recent TITAN value. It                AME20 values [23] (black circles). The neighboring isotopic
+is the first direct measurement of this mass in a Penning         chains are shown in gray for comparison. They are based
+trap. In total, 33 151 Ba+ ions were detected, correspond-        on AME20, except for the lanthanum chain, for which the
+ing to a rate of about one ion per 61 minutes. This rate          more recent values of Ref. [14] are adopted together with the
+is consistent with the observed rates of the other barium         revised 149 La mass of Refs. [15, 16]. Note that the experi-
+                                                                  mental uncertainties are smaller than the symbol size on this
+isotopes and the expected production cross section. Al-
+                                                                  scale. (b) Comparison of the experimental S2n values with
+though this case was measured with only a single accumu-          the predictions of the FRDM [47], the Skyrme energy-density
+lation time, the consistent production rate, the measured         functionals SkM∗ [48], SkP [49], SV-min [50], UNEDF0 [51],
+frequency, and the absence of any alternative isotope or          UNEDF1 [52], and SLy4 [53], the BSkG4 model [54], the Du-
+molecule matching this frequency allow for an unambigu-           flo - Zuker mass formula [55], and the WS4 model [56].
+ous identification of the ions as 151 Ba+ . The determined
+value, −44 954(16) keV, agrees with the AME20 extrapo-
+lation of −44 940(400) keV [22] and is within 1.0 σ of the
+MR-ToF-MS value from TITAN, −44 982(22) keV [30].
+Our measurement yields the most precise value to date.
+The TITAN results for 149 Ba and 150 Ba likewise agree
+with the present values, within 0.4 σ and 0.1 σ, respec-
+tively [30].
+                                                                                                                             6
+
+                                                                  signature in the S2n values at all. With Z = 56, barium
+TABLE III. Comparison of global mass models and energy-
+                                                                  lies only six protons above the Z = 50 shell closure, and
+density functionals with the experimental results of this work.
+Given are the root-mean-square deviations of the predicted        the abruptness of the shape change that drives the ef-
+two-neutron separation energies over N = 90–95, rms(S2n ),        fect in the heavier chains weakens as the proton number
+of the predicted local slopes over N = 93–95, rms(∆S2n ), of      approaches the closed shell. In this case no kink would
+the predicted one-neutron separation energies, rms(Sn ), and      appear at any neutron number, and the S2n curve would
+of the predicted mass excesses, rms(ME) over N = 90–95.           continue its smooth, steepening decrease.
+All values are given in keV and the models are ordered by            Figure 3(b) compares the experimental S2n values with
+rms(S2n ).                                                        the predictions of a set of global mass models and
+Model              rms(S2n ) rms(∆S2n ) rms(Sn ) rms(ME)          energy-density functionals. The corresponding root-
+                                                                  mean-square deviations are summarized in Table III.
+SV-min [50]              60         40       41      2059
+                                                                  Over the six measured values (N = 90–95), SV-min [50]
+WS4 [56]                121        100       69       119         reproduces the S2n trend best with an rms deviation of
+UNEDF0 [51]             138         60      198       451         60 keV, whereas SkM∗ [48] deviates by more than 1 MeV,
+BSkG4 [54]              146         32      109       243         with the remaining models lying in between. The picture
+SkP [49]                163         89      187       173         changes when the absolute mass excesses are compared
+Duflo - Zuker [55]      309        138      201       526         instead, as also listed in Table III. There WS4 [56] is clos-
+FRDM [47]               360        192      230       549         est to the data with an rms deviation of 119 keV, which
+UNEDF1 [52]             421         53      279      1709         is easily explained given that its parameters are fitted
+SLy4 [53]               727        128      356      5503
+                                                                  closely to the existing experimental masses of this re-
+                                                                  gion. It is followed by SkP [49] and BSkG4 [54], whereas
+SkM∗ [48]              1035        131      547      2342
+                                                                  SV-min, which describes the S2n trend best, is off by
+                                                                  about 2 MeV. The two rankings differ because they test
+                                                                  different properties of a model. A deviation of the calcu-
+                   IV.    DISCUSSION                              lated mass surface that varies only slowly with N shifts
+                                                                  all absolute masses but largely cancels in S2n , whereas
+    A.    Evolution of the two-neutron separation                 S2n and its local slope probe the derivative of the mass
+                        energies                                  surface and thus the underlying structural evolution. A
+                                                                  model may accordingly reproduce masses well and trends
+   The one-neutron and two-neutron separation energies            poorly, or the converse.
+derived from the new mass values are listed in Table II,             A more demanding test is whether the models also re-
+together with the local slopes ∆S2n = S2n (N )−S2n (N −           produce the local slopes ∆S2n , which are sensitive to the
+1). The values for N = 92–95 are derived entirely from            underlying structural evolution. Restricting the compari-
+masses measured in this work, while those for N = 90              son to N = 93–95, where all S2n values derive solely from
+and 91 additionally use the AME20 masses of 144 Ba and            masses measured in this work, BSkG4 [54] and SV-min
+145                                                               perform best with rms deviations of 32 and 40 keV, re-
+    Ba [23]. The S2n curve of the barium chain is thereby
+established with keV precision up to N = 94 and ex-               spectively, and the FRDM [47] worst with a deviation of
+tended to N = 95.                                                 192 keV. The characteristic experimental feature is the
+   The two-neutron separation energies of the Ba isotopes         change of slope of −64(17) keV between N = 94 and
+illustrated in Fig. 3 show a steeper decrease up to N = 91,       N = 95 noted above. SV-min, UNEDF1, SkM∗ and
+followed by a flatter trend at N = 92–93 and another              WS4 predict a steepening slope, SkP, UNEDF0 and Du-
+steepening at N = 94, which becomes even more pro-                flo - Zuker yield an essentially constant or even flatten-
+nounced at N = 95. This behavior is qualitatively differ-         ing slope, and BSkG4, the FRDM and SLy4 overesti-
+ent from that of the neighboring heavier chains. In La,           mate the effect by a factor of two to four (Table III). No
+Ce, and Pr the onset of quadrupole deformation mani-              single model therefore reproduces both the absolute S2n
+fests itself as a local flattening, or even a bump, of the        values and their local evolution, although the deviations
+S2n curve around N ≈ 90–93 (see Fig. 3(a) and Ref. [14]),         found here remain small compared to the global rms un-
+with the feature shifting to higher neutron numbers for           certainties of 0.5 to 1.5 MeV with which these models
+lower Z. In the barium chain however no such flattening           describe the nuclear chart as a whole. It should be noted
+or bump is observed up to N = 95. Instead, the slope              that odd-A nuclei are usually not calculated explicitly in
+becomes steeper, showing no indication of a kink as a             EDF-based mass models but are estimated from the pair-
+result of an onset of deformation at N = 94–95.                   ing gaps of the neighboring even-even nuclei [14], which
+   Two interpretations for the missing kink are possible.         limits the significance of a slope comparison involving
+(i) If the systematic shift of the feature with decreasing Z      N = 93 and N = 95. Overall, SV-min and, to a lesser
+continues, the corresponding kink in barium could sim-            extent, BSkG4 provide the most balanced description in
+ply be located at N ≳ 96 and thus outside the range               the measured range.
+covered here. (ii) Alternatively, the deformation may set            To decide between the missing kink scenarios (i) and
+in too gradually in the barium chain to produce a visible         (ii), we compare the quadrupole deformations and defor-
+                                                                                                                      7
+
+mation energies predicted for barium with those of the      retain an octupole character up to 150 Ba [21]. The iso-
+chains in which a kink is observed. The predictions fa-     topes measured here thus span precisely the range in
+vor scenario (ii). Along the barium chain, BSkG4 [54]       which the octupole collectivity of the barium chain is
+predicts the quadrupole deformation to grow gradually,      expected to weaken or disappear.
+from β2 = 0.230 at N = 90 to 0.314 at N = 95, in steps         In the FRDM and BSkG4 the sudden loss of octupole
+of only 0.010 to 0.020 per neutron, whereas the chains      correlation energy is directly visible in their own S2n val-
+in which a kink is observed exhibit abrupt increases at     ues. The FRDM predicts the local slope to change from
+a single neutron number, from β2 = 0.229 to 0.300 at        −590 keV at N = 92 to +110 keV at N = 93, i.e. an
+N = 90 in Pr, from 0.250 to 0.300 at N = 91 in Ce,          increase of S2n . SLy4 and SkM∗ produce a plateau with
+and from 0.205 to 0.235 at N = 90 and again from 0.280      slopes of about +10 keV at N = 93–94 and N = 91–92,
+to 0.311 at N = 94 in La. The same distinction ap-          respectively, and BSkG4 shows a marked flattening at
+pears in the deformation energy of the WS4 model [56],      N = 93–94. The measured slopes show no such fea-
+which rises in constant steps of about 0.7 MeV per neu-     ture but a smooth and monotonically increasing decline,
+tron along the barium chain, from 2.7 MeV at N = 90 to      which excludes an abrupt collapse of the octupole de-
+7.1 MeV at N = 96, but by 0.9 to 1.2 MeV per neutron at     formation at N = 92–93 as predicted by these models.
+N = 91–92 in Ce and Pr, from 3.1 to 5.1 MeV and from        This does not imply the absence of the octupole degree
+3.3 to 5.5 MeV, respectively. These abrupt increases are    of freedom, but rather that its evolution does not pro-
+indeed accompanied by a kink in the S2n values of the       duce a resolvable feature in the two-neutron separation
+same model. Evaluating S2n from the BSkG4 mass table        energies. An octupole contribution to the binding en-
+yields a local slope of −19 keV at N = 91 in Ce and of      ergy that is constant along the chain cancels in S2n ,
++423 keV at N = 91 in Pr, i.e. a pronounced flattening      and one that varies linearly with N cancels in the lo-
+or even a bump, whereas the barium chain, for which         cal slopes. Moreover, the associated gain in binding en-
+no abrupt increase of β2 is predicted, shows only a weak    ergy is small in this region. Ref. [20] finds values below
+flattening of about −115 keV at N = 93–94 followed by       500 keV for most reflection-asymmetric lanthanides, cor-
+a renewed steepening. A kink in S2n thus requires a sud-    responding to potential-energy surfaces that are soft in
+den gain of deformation energy, while a gradual shape       the octupole direction and to an octupole collectivity of
+change leaves S2n smooth.                                   transitional rather than static character. A gain of this
+   The positions of these features are, however, not        size affects the local slopes by only a fraction of its mag-
+quantitatively reproduced. The calculated deformations      nitude as long as it varies smoothly along the chain, and
+therefore only support the qualitative statement that a     is then not resolvable against the observed slopes of 120
+gradual shape change, as predicted for barium, does not     to 340 keV. Only an abrupt disappearance, as predicted
+produce a kink, but they cannot be used to predict at       by the FRDM and BSkG4, would leave a comparable
+which neutron number a kink would appear in a given         signature. The present data therefore constrain models
+chain. The recently reported TITAN mass of 152 Ba [30]      in which the octupole deformation collapses at a single
+also supports this hypothesis. Combined with our 150 Ba     neutron number, but they cannot distinguish between a
+value it yields S2n (152 Ba) = 7 962(38) keV and a slope    gradual weakening and the persisting octupole character
+of −309(41) keV at N = 96, i.e. the decrease continues      suggested in Ref. [21]. We note that the shape evolu-
+and, within the large uncertainty, may steepen further.     tion discussed here is essentially axial. BSkG4, which
+No flattening is therefore observed up to N = 96, which     includes triaxial degrees of freedom, predicts only weak
+disfavors scenario (i) and supports scenario (ii). A more   triaxiality along the barium chain, with β22 ≤ 0.015 over
+precise measurement of 152 Ba and an extension to 153 Ba    N = 90–96, and the octupole-deformed lanthanides are
+would allow a firm conclusion.                              found to be axially symmetric in Ref. [20], although a
+   In addition to the quadrupole deformation, octupole      γ-soft character has been inferred for 146 Ba from spec-
+deformation has been predicted and observed in this re-     troscopy [57].
+gion, with the barium isotopes around N = 88–90 among          In summary, neither the quadrupole nor the octupole
+the most pronounced cases in the nuclear chart [17]. Di-    degree of freedom produces a resolvable feature in the
+rect measurements of the E3 transition strength have es-    S2n values of barium up to N = 96. The predicted
+tablished reflection-asymmetric shapes in 144 Ba [18] and   deformations and the TITAN mass of 152 Ba both indi-
+146
+    Ba [19], and 146 Ba is the only lanthanide predicted    cate that the quadrupole deformation grows gradually in
+to be octupole-deformed by all nine energy-density func-    this chain, so that the kink observed in La, Ce and Pr
+tionals surveyed in Ref. [20]. Towards higher neutron       is most likely absent in barium rather than shifted be-
+numbers the predictions diverge. The FRDM [47] and          yond the measured range. Models predicting an abrupt
+BSkG4 [54] predict the octupole deformation to vanish       shape change along the barium chain, such as the oc-
+abruptly between N = 91 and N = 92, from |β3 | = 0.123      tupole collapse in the FRDM and BSkG4, are disfavored
+and 0.125, respectively, to exactly zero, whereas β-decay   by the data, while SV-min, which reproduces the steep-
+spectroscopy of 148,150 Ba at ISOLDE, compared with         ening slope, describes the measured trend best.
+symmetry-conserving configuration-mixing calculations,         Beyond the shape degrees of freedom, the new masses
+indicates increasingly quadrupole-deformed shapes that      allow us to probe the neutron pairing correlations inde-
+                                                                                                                                                         8
+
+pendently of the S2n trend. The three-point indicator is                                                                                     This work
+evaluated here directly from the binding energies [58]:                                         106                                          AME20
+
+
+
+
+                                                                Reaction rate [cm3 mol−1 s−1]
+                 (−1)N +1
+∆(3)
+ n (Z,N ) =
+                      2                                                                         105
+           (BE(Z, N + 1) − 2 BE(Z, N ) + BE(Z, N − 1)) .
+                                                          (4)
+   From the masses of this work we obtain 981(4), 916(2),
+976(2), 892(2), 1 008(9) and 853(25) keV for N = 90–95,                                         104
+where the values at N = 90 and 95 additionally use the
+AME20 mass of 145 Ba [22] and the TITAN mass of 152 Ba
+[30], respectively. The values alternate with the parity of
+N , the even-N ones lying systematically about 100 keV                                          103
+higher than their odd-N neighbors. This staggering is                                                 0        2       4            6    8           10
+expected and does not reflect a difference in the pair-                                                                    T [GK]
+ing correlations between even and odd N . At even N
+the indicator contains a mean-field contribution from the          FIG. 4. Astrophysical 150 Ba(n, γ)151 Ba reaction rate calcu-
+single-particle level spacing in addition to the pairing gap       lated with TALYS [59] using the AME20 masses (blue line
+[58].                                                              and shaded band) and the masses of this work (red line and
+   The odd-N values, which probe the pairing gap of                band). The lines show the calculations with the central mass
+the unpaired neutron most directly, decrease slightly, by          values, the bands the mass-induced uncertainty obtained by
+63(25) keV, between N = 91 and N = 95. The neutron                 shifting the mass excesses of 150 Ba and 151 Ba to the limits
+                                                                   of their 1 σ intervals. With the masses of this work, the un-
+pairing gap thus changes by only about 7% across the
+                                                                   certainty band shrinks to about ±4% and is therefore barely
+measured range, and no anomaly of the kind reported                wider than the line itself.
+for the rare-earth region at higher neutron numbers [10]
+is observed. The indicator discriminates the models in-
+dependently of S2n . Over the odd-N values BSkG4 and
+SV-min reproduce it best, with rms deviations of 17 and                                           B.      Impact on the astrophysical r-process
+36 keV, whereas UNEDF1 and UNEDF0 underestimate
+the gap by about 180 keV throughout and SkP overesti-                 The neutron-capture Q value of 150 Ba, Qnγ =
+mates it by a comparable amount.                                   Sn (151 Ba) = 3 128(17) keV, is now known with a pre-
+   At even N , the comparison therefore also tests this            cision of about 17 keV, compared to the previous uncer-
+mean-field term. SV-min agrees best with the data, with            tainty of 400 keV from the AME20 extrapolation, and is
+an rms deviation of 27 keV, and UNEDF1 remains the                 6 keV larger than the value obtained with the AME20
+largest outlier with 193 keV. More instructive than the            masses of both nuclides (3 122 keV). To quantify the im-
+absolute deviation is the amplitude of the staggering it-          pact on the 150 Ba(n, γ)151 Ba reaction rate, the rate was
+self, i.e. the difference between the mean even-N and              calculated with the TALYS code (version 2.2) [59] using
+odd-N values, which isolates the mean-field term from              the set of nuclear models recommended for astrophysical
+the overall offset of a model. Experimentally it amounts           applications in Ref. [60] (combination 85n8n1255). The
+to 101 keV. It is present in all models considered here, but       mass-induced uncertainty of the rate was determined in a
+its size varies considerably. SV-min and UNEDF1 repro-             min-max approach, i.e. by repeating the calculation with
+duce it to within about 10 keV, even though UNEDF1                 the mass excesses shifted to the limits of their 1 σ inter-
+misses the absolute scale by almost 200 keV, whereas the           vals. The resulting rates are shown in Fig. 4, where the
+FRDM overestimates it by nearly a factor of two. A                 lines correspond to the central mass values. With the
+model may therefore describe the pairing gap well and              AME20 input, the 1 σ uncertainty band spans a factor
+the parity dependence poorly, or the converse. The or-             of about 5 over the astrophysically relevant temperature
+dering also differs from that obtained for S2n , which il-         range and is dominated entirely by the uncertainty of
+                  (3)
+lustrates that ∆n tests the pairing strength rather than           the extrapolated 151 Ba mass. With the newly measured
+the global trend of the mass surface.                              masses of this work, the band shrinks to about ±4%,
+   The models thus differ substantially not only in the            consistent with the improvement of the Qnγ precision
+absolute S2n values but also in their local evolution, and         by a factor of 24. The ten most trusted model combi-
+these differences grow beyond the measured range. Since            nations of Ref. [60], in contrast, yield rates between 0.4
+the r-process path in this region lies beyond the isotopes         and 1.25 times the recommended one at 0.5 - 3 GK, so
+measured here, the spread in the predicted slopes trans-           that the uncertainty of the rate is now dominated by the
+lates directly into the uncertainty of the extrapolated            statistical-model inputs.
+neutron separation energies and thereby of the calculated             After freeze-out, the A = 151 isobaric chain decays to
+abundances.                                                        the long-lived 151 Eu via the 90-yr isotope 151 Sm, while
+                                                                                                                                                            9
+
+the neighboring A = 150 chain terminates at 150 Nd. Eu-                                     101
+ropium is one of the few heavy elements produced al-
+                                                                                                      (a) Ye = 0.01   0.08
+most exclusively by the r-process and is therefore widely                                                             0.06
+used as an observational tracer of r-process enrichment,                                                              0.04
+                                                                                            100
+
+
+
+                                                                abundance Y (scaled)
+e.g. via the [Eu/Fe] ratio in metal-poor stars [61]. The                                                              0.02
+masses reported here determine the reaction flow through                                                                     146 150 154 158
+this region and thus enter the predicted final abundances
+at A ≈ 150–151. Mass sensitivity studies of Mumpower                                   10−1
+et al. [4, 5], in which individual masses were varied
+by ±0.5 MeV, quantify the resulting change of the final
+abundance pattern with a global metric F . The masses
+of 149−151 Ba are listed among the influential ones, with F                            10−2
+values up to 1.22 for the four astrophysical trajectories                                                             AME20
+considered there, namely low-entropy and high-entropy                                                                 this work
+hot wind, cold wind and neutron-star merger [4]. The                                                                  solar r [Arnould 2007]
+masses of 146−148 Ba were not varied in those studies be-
+                                                                                       10−120
+                                                                                          3
+                                                                                               130 140 150 160 170 180 190 200
+cause they were already experimentally known.                                                          mass number A
+   To explore the impact of the more precise mass values                                2.0 (b)
+
+
+
+
+                                                                        ( = 150) / Y(A = 151)
+on the final r-process abundances, reaction network cal-
+culations were performed with the WinNet code (version                                          1.5
+1.1.6) [63] for parametrized trajectories with constant
+electron fractions Ye from 0.01 to 0.29 in steps of 0.01, the
+range in which the reaction flow reaches the rare-earth                                         1.0
+region. The trajectories follow the adiabatic-expansion
+model of Ref. [64], which was developed for core-collapse                                       0.5
+supernovae, with a modified expansion timescale. Tem-                         YA
+                                                                                                                          solar r      AME20    this work
+perature and density evolve as T = 9 GK (1 + t/τ )−1 and                                        0.0
+ρ = 6.1 × 106 g cm−3 (1 + t/τ )−3 with τ = 12 ms, cor-                                                   0.05     0.10 0.15 0.20               0.25
+responding to a homologous expansion from a radius of                                                              electron fraction Ye
+100 km with a velocity of about 8300 km s−1 . The cal-
+culations start in nuclear statistical equilibrium at an           FIG. 5. (a) Final r-process abundances for a parametrized
+entropy of 52 kB per baryon and include nuclear self-              trajectory with Ye = 0.01, calculated with the recommended
+heating. Test calculations with slightly different initial         TALYS model combination and the AME20 masses (blue) or
+                                                                   the masses of this work (red), compared with the solar r-
+conditions changed the results only marginally. All re-
+                                                                   process abundances of Ref. [62] (open circles), which are nor-
+action rates, including β decays and β-delayed neutron             malized to Y (Si) = 106 . The calculated abundances were
+emission, were taken from the JINA REACLIB database                scaled by a single factor such that their sum over 145 ≤ A ≤
+[65], and fission was treated with the default settings of         160 matches the solar one. The two calculations coincide on
+WinNet [63]. The 150 Ba(n, γ)151 Ba and 151 Ba(n, γ)152 Ba         this scale. The inset shows the region around A = 150 on a
+rates were replaced by TALYS rates calculated with the             linear scale. (b) Abundance ratio Y (A = 150)/Y (A = 151)
+recommended model combination, fitted in the REA-                  as a function of the electron fraction Ye of the trajectory. The
+CLIB format, and the inverse (γ, n) rates were derived             black line and the gray band show the solar ratio and its range
+from detailed balance. For Ye = 0.01, the calculations             [62].
+were repeated with all ten most trusted model combi-
+nations of Ref. [60]. As for the rate, three calculations
+were performed for each mass set, one with the central             one most closely in this region. In the rare-earth region,
+masses of 150 Ba and 151 Ba and two with both masses               A ≈ 145–165, the calculated pattern follows the solar
+shifted in opposite directions by 1 σ. The calculated              one to within a factor of two, whereas the abundances
+final abundances were scaled such that their sum over              at A ≈ 170–185 and in the third peak are overestimated.
+145 ≤ A ≤ 160 matches that of the solar r-process abun-            The conclusions drawn here, however, hold for all trajec-
+dances of Ref. [62].                                               tories (see Fig. 5(b)). For all of them, the abundances
+   The new masses leave the calculated abundances es-              obtained with the central AME20 masses and with those
+sentially unchanged but narrow their mass-induced un-              of this work differ by less than 0.2%, while the mass-
+certainty (Fig. 5). Figure 5(a) shows this for Ye = 0.01,          induced variation of Y (A = 150) decreases from up to
+which lies at the extreme neutron-rich end of the condi-           6% to below 0.6%. For Ye > 0.29 the abundances at
+tions discussed for r-process sites. Such conditions corre-        A ≳ 140 drop by many orders of magnitude and are not
+spond to the main r process, which dominates the abun-             shown.
+dances between A ≈ 120 and 200, and this trajectory was               Independently of the masses, the calculated ratio
+chosen because the resulting pattern resembles the solar           Y (A = 150)/Y (A = 151) stays about a factor of two be-
+                                                                                                                          10
+
+low the solar value of 1.08+0.85
+                           −0.13 [62] for all Ye (Fig. 5(b)).   cision, and with a recent independent time-of-flight mea-
+At Ye = 0.01, it amounts to 0.59, mainly due to an over-        surement [30] within 1.0 σ.
+production of A = 151 by about 50%, while A = 150 is               The two-neutron separation energies of the barium
+reproduced to within 20%. The discrepancy is far larger         chain are now established up to N = 95 and show a signif-
+than the remaining mass-induced uncertainty. Since any          icantly steepening decrease, with no indication of the flat-
+combination of these trajectories yields a weighted av-         tening or kink that marks the onset of quadrupole defor-
+erage of their individual ratios, which lie between 0.46        mation in the heavier isotopic chains. Among the mod-
+and 0.63, it cannot be removed by combining trajecto-           els considered, SV-min reproduces the S2n values and
+ries with different electron fractions either, independent      slopes best, while no single model reproduces both the
+of their relative weights. Nor is it removed by the alter-      absolute masses and their trend best. The data further
+native TALYS model combinations, which, for Ye = 0.01,          exclude the abrupt collapse of the octupole deformation
+change the 150 Ba(n, γ)151 Ba rate by up to a factor of 2.4     around N = 92 predicted by the FRDM and BSkG4. We
+but Y (A = 150) and Y (A = 151) by less than 10%. The           therefore conclude that neither the gradual growth of the
+same odd-even pattern, with odd mass numbers overpro-           quadrupole deformation nor the predicted and observed
+duced relative to their even neighbors, appears through-        octupole collectivity of the neutron-rich barium isotopes
+out A ≈ 145–152 (inset of Fig. 5(a)). The discrepancy           leaves a resolvable imprint on the two-neutron separation
+therefore does not originate from the barium masses or                                                 (3)
+                                                                energies. The three-point indicator ∆n derived from the
+the capture rates studied here. It may reflect the simpli-      new masses yields a neutron pairing gap that decreases by
+fied parametrized trajectories, which do not represent a        only 63(25) keV, i.e. about 7%, over N = 91–95, showing
+realistic r-process environment, as well as other nuclear       no sign of the pairing anomaly reported for the rare-earth
+inputs of the network, e.g. the β-decay properties of the       region at higher neutron numbers [10].
+very neutron-rich nuclei along the isobaric chains.                The precisely determined Qnγ value of 150 Ba re-
+   In summary, the new masses do not shift the calcu-           moves the dominant mass-related uncertainty of the
+                                                                150
+lated rate and abundances significantly, but they reduce            Ba(n, γ)151 Ba reaction rate and thereby sharpens the
+the mass-related uncertainty to a level that is small com-      nuclear-physics input for modeling the r-process abun-
+pared to that of the statistical-model inputs. For the          dances in the region of the rare-earth peak, in particular
+masses beyond N = 95, the measured S2n values and               for the A = 151 chain feeding long-lived 151 Eu. Network
+their steepening slope provide a benchmark that favors          calculations show that the new masses change the final
+SV-min and BSkG4 (Sec. IV A).                                   abundances at A = 150–151 by less than 0.2% but reduce
+                                                                the mass-induced uncertainty of Y (A = 150) from up to
+                                                                6% to below 0.6%.
+                    V.    SUMMARY
+
+   The masses of the neutron-rich isotopes 146−151 Ba were                     ACKNOWLEDGMENTS
+measured with the JYFLTRAP double Penning trap em-
+ploying the PI-ICR technique against isobaric reference           We acknowledge the staff of the Accelerator Labora-
+ions, including the first Penning-trap mass measurement         tory of University of Jyväskylä (JYFL-ACCLAB) for
+of 151 Ba. The new mass values reach uncertainties of           providing stable online beam. We thank the support
+1.3–16 keV. They resolve an inconsistent literature entry       by the Research Council of Finland projects under grant
+for 146 Ba, for which the AME20 value is found to be too        numbers No. 354968, 374065 (Centre of Excellence in
+high by about 20 keV, improve the precision for 147 Ba by       Neutron-Star Physics), 354589, 368322, and 369714.
+a factor of 15, reveal a significant deviation from AME20
+of +9.1(21) keV for 148 Ba, confirm the CPT-based val-
+ues for 149,150 Ba, and expose large systematic deviations                      DATA AVAILABILITY
+of the FRS-ESR storage-ring results for 149,150 Ba. The
+mass of 151 Ba was found to agree with the AME20 ex-              The datasets generated in the experiment and analyzed
+trapolation within 14 keV, with a 25-fold improved pre-         for the current study are publicly available at [66].
+
+
+
+
+ [1] A. Arcones and F.-K. Thielemann, Origin of the ele-             J. Mendoza-Temis, B. D. Metzger, M. R. Mumpower,
+     ments, Astron. Astrophys. Rev. 31, 1 (2023).                    G. Perdikakis, J. Pereira, B. W. O’Shea, R. Reifarth,
+ [2] C. J. Horowitz, A. Arcones, B. Côté, I. Dillmann,             A. M. Rogers, D. M. Siegel, A. Spyrou, R. Surman,
+     W. Nazarewicz, I. U. Roederer, H. Schatz, A. Apra-              X. Tang, T. Uesaka, and M. Wang, r-process nucleosyn-
+     hamian, D. Atanasov, A. Bauswein, T. C. Beers, J. Bliss,        thesis: connecting rare-isotope beam facilities with the
+     M. Brodeur, J. A. Clark, A. Frebel, F. Foucart, C. J.           cosmos, J. Phys. G 46, 083001 (2019).
+     Hansen, O. Just, A. Kankainen, G. C. McLaughlin, J. M.      [3] J. J. Cowan, C. Sneden, J. E. Lawler, A. Aprahamian,
+     Kelly, S. N. Liddick, D. M. Lee, J. Lippuner, D. Martin,        M. Wiescher, K. Langanke, G. Martı́nez-Pinedo, and F.-
+                                                                                                                              11
+
+     K. Thielemann, Origin of the heaviest elements: The               spectrometry, Phys. Rev. Lett. 134, 042501 (2025).
+     rapid neutron-capture process, Rev. Mod. Phys. 93,           [15] B. Liu, M. Brodeur, J. A. Clark, D. Ray, G. Savard,
+     015002 (2021).                                                    A. A. Valverde, D. P. Burdette, A. M. Houff, A. Mi-
+ [4] M. R. Mumpower, R. Surman, G. C. McLaughlin, and                  tra, G. E. Morgan, R. Orford, W. S. Porter, C. Quick,
+     A. Aprahamian, The impact of individual nuclear proper-           F. Rivero, K. S. Sharma, and L. Varriano, Precise mass
+     ties on r-process nucleosynthesis, Prog. Part. Nucl. Phys.        measurement of the 149 La−149 Ce−149 Pr isobaric chain,
+     86, 86 (2016).                                                    Phys. Rev. C 114, 044322 (2026).
+ [5] M. R. Mumpower, R. Surman, D.-L. Fang, M. Beard,             [16] S. Kimura, M. Wada, H. Haba, Y. Hirayama,
+     P. Möller, T. Kawano, and A. Aprahamian, Impact of               H. Ishiyama, Y. Ito, T. Niwase, M. Rosenbusch,
+     individual nuclear masses on r-process abundances, Phys.          P. Schury, H. Ueno, Y. X. Watanabe, and Y. Ya-
+     Rev. C 92, 035807 (2015).                                         manouchi, New Ground State in 149 La Removes Two-
+ [6] M. Mumpower, R. Surman, D.-L. Fang, M. Beard, and                 Neutron-Separation-Energy Anomaly in Lanthanum Iso-
+     A. Aprahamian, The impact of uncertain nuclear masses             topes, Phys. Rev. Lett. 136, 232501 (2026).
+     near closed shells on the r-process abundance pattern, J.    [17] W. R. Phillips, I. Ahmad, H. Emling, R. Holzmann,
+     Phys. G 42, 034027 (2015).                                        R. V. F. Janssens, T.-L. Khoo, and M. W. Drigert,
+ [7] M. R. Mumpower, G. C. McLaughlin, and R. Surman,                  Octupole deformation in neutron-rich barium isotopes,
+     Formation of the rare-earth peak: Gaining insight into            Phys. Rev. Lett. 57, 3257 (1986).
+     late-time r-process dynamics, Phys. Rev. C 85, 045801        [18] B. Bucher, S. Zhu, C. Y. Wu, R. V. F. Janssens, D. Cline,
+     (2012).                                                           A. B. Hayes, M. Albers, A. D. Ayangeakaa, P. A. But-
+ [8] R. Surman, J. Engel, J. R. Bennett, and B. S. Meyer,              ler, C. M. Campbell, M. P. Carpenter, C. J. Chiara, J. A.
+     Source of the rare-earth element peak in r-process nucle-         Clark, H. L. Crawford, M. Cromaz, H. M. David, C. Dick-
+     osynthesis, Phys. Rev. Lett. 79, 1809 (1997).                     erson, E. T. Gregor, J. Harker, C. R. Hoffman, B. P. Kay,
+ [9] R. Orford, N. Vassh, J. A. Clark, G. C. McLaughlin,               F. G. Kondev, A. Korichi, T. Lauritsen, A. O. Macchi-
+     M. R. Mumpower, G. Savard, R. Surman, A. Apra-                    avelli, R. C. Pardo, A. Richard, M. A. Riley, G. Savard,
+     hamian, F. Buchinger, M. T. Burkey, D. A. Gorelov,                M. Scheck, D. Seweryniak, M. K. Smith, R. Vondrasek,
+     T. Y. Hirsh, J. W. Klimes, G. E. Morgan, A. Nys-                  and A. Wiens, Direct evidence of octupole deformation in
+     trom, and K. S. Sharma, Precision mass measurements               neutron-rich 144 Ba, Phys. Rev. Lett. 116, 112503 (2016).
+     of neutron-rich neodymium and samarium isotopes and          [19] B. Bucher, S. Zhu, C. Y. Wu, R. V. F. Janssens, R. N.
+     their role in understanding rare-earth peak formation,            Bernard, L. M. Robledo, T. R. Rodrı́guez, D. Cline, A. B.
+     Phys. Rev. Lett. 120, 262702 (2018).                              Hayes, A. D. Ayangeakaa, M. Q. Buckner, C. M. Camp-
+[10] M. Vilén, J. M. Kelly, A. Kankainen, M. Brodeur,                 bell, M. P. Carpenter, J. A. Clark, H. L. Crawford, H. M.
+     A. Aprahamian, L. Canete, T. Eronen, A. Jokinen,                  David, C. Dickerson, J. Harker, C. R. Hoffman, B. P. Kay,
+     T. Kuta, I. D. Moore, M. R. Mumpower, D. A.                       F. G. Kondev, T. Lauritsen, A. O. Macchiavelli, R. C.
+     Nesterenko, H. Penttilä, I. Pohjalainen, W. S. Porter,           Pardo, G. Savard, D. Seweryniak, and R. Vondrasek, Di-
+     S. Rinta-Antila, R. Surman, A. Voss, and J. Äystö, Pre-         rect Evidence for Octupole Deformation in 146 Ba and
+     cision mass measurements on neutron-rich rare-earth iso-          the Origin of Large E1 Moment Variations in Reflection-
+     topes at JYFLTRAP: Reduced neutron pairing and im-                Asymmetric Nuclei, Phys. Rev. Lett. 118, 152504 (2017).
+     plications for r-process calculations, Phys. Rev. Lett.      [20] Y. Cao, S. E. Agbemava, A. V. Afanasjev,
+     120, 262701 (2018).                                               W. Nazarewicz, and E. Olsen, Landscape of pear-
+[11] M. Vilén, J. M. Kelly, A. Kankainen, M. Brodeur,                 shaped even-even nuclei, Phys. Rev. C 102, 024311
+     A. Aprahamian, L. Canete, R. P. de Groote,                        (2020).
+     A. de Roubin, T. Eronen, A. Jokinen, I. D. Moore, M. R.      [21] R. Lică, G. Benzoni, T. R. Rodrı́guez, M. J. G. Borge,
+     Mumpower, D. A. Nesterenko, J. O’Brien, A. Pardo Per-             L. M. Fraile, H. Mach, A. I. Morales, M. Madurga,
+     domo, H. Penttilä, M. Reponen, S. Rinta-Antila, and              C. O. Sotty, V. Vedia, H. De Witte, J. Benito, R. N.
+     R. Surman, Exploring the mass surface near the rare-              Bernard, T. Berry, A. Bracco, F. Camera, S. Ceruti,
+     earth abundance peak via precision mass measurements              V. Charviakova, N. Cieplicka-Oryńczak, C. Costache,
+     at JYFLTRAP, Phys. Rev. C 101, 034312 (2020).                     F. C. L. Crespi, J. Creswell, G. Fernandez-Martı́nez,
+[12] A. Jaries, S. Nikas, A. Kankainen, T. Eronen, O. Be-              H. Fynbo, P. T. Greenlees, I. Homm, M. Huyse,
+     liuskina, T. Dickel, M. Flayol, Z. Ge, M. Hukkanen,               J. Jolie, V. Karayonchev, U. Köster, J. Konki, T. Kröll,
+     M. Mougeot, I. Pohjalainen, A. Raggio, M. Reponen,                J. Kurcewicz, T. Kurtukian-Nieto, I. Lazarus, M. V.
+     J. Ruotsalainen, M. Stryjczyk, and V. Virtanen, Probing           Lund, N. Mărginean, R. Mărginean, C. Mihai, R. E. Mi-
+     the N = 104 midshell region for the r process via pre-            hai, A. Negret, A. Orduz, Z. Patyk, S. Pascu, V. Puck-
+     cision mass spectrometry of neutron-rich rare-earth iso-          nell, P. Rahkila, E. Rapisarda, J. M. Regis, L. M. Rob-
+     topes with the JYFLTRAP double Penning trap, Phys.                ledo, F. Rotaru, N. Saed-Samii, V. Sánchez-Tembleque,
+     Rev. C 110, 045809 (2024).                                        M. Stanoiu, O. Tengblad, M. Thuerauf, A. Turturica,
+[13] Brookhaven National Laboratory, NuDat database, Na-               P. Van Duppen, and N. Warr (IDS Collaboration), Evo-
+     tional Nuclear Data Center, https://www.nndc.bnl.                 lution of deformation in neutron-rich Ba isotopes up to
+     gov/nudat3/ (2025), retrieved 28.08.2026.                         A = 150, Phys. Rev. C 97, 024305 (2018).
+[14] A. Jaries, M. Stryjczyk, A. Kankainen, T. Eronen, O. Be-     [22] W. J. Huang, M. Wang, F. G. Kondev, G. Audi, and
+     liuskina, T. Dickel, M. Flayol, Z. Ge, M. Hukkanen,               S. Naimi, The AME 2020 atomic mass evaluation (I).
+     M. Mougeot, S. Nikas, I. Pohjalainen, A. Raggio, M. Re-           Evaluation of input data, and adjustment procedures,
+     ponen, J. Ruotsalainen, and V. Virtanen, Prominent                Chin. Phys. C 45, 030002 (2021).
+     bump in the two-neutron separation energies of neutron-      [23] M. Wang, W. J. Huang, F. G. Kondev, G. Audi, and
+     rich lanthanum isotopes revealed by high-precision mass           S. Naimi, The AME 2020 atomic mass evaluation (II).
+                                                                                                                                12
+
+     Tables, graphs and references, Chin. Phys. C 45, 030003           cation, Eur. Phys. J. A 48, 46 (2012).
+     (2021).                                                      [32] I. D. Moore, T. Eronen, D. Gorelov, J. Hakala, A. Joki-
+[24] G. Savard, J. C. Wang, K. S. Sharma, H. Sharma, J. A.             nen, A. Kankainen, V. S. Kolhinen, J. Koponen, H. Pent-
+     Clark, C. Boudreau, F. Buchinger, J. E. Crawford, J. P.           tilä, I. Pohjalainen, M. Reponen, J. Rissanen, A. Saasta-
+     Greene, S. Gulick, A. A. Hecht, J. K. P. Lee, A. F.               moinen, S. Rinta-Antila, V. Sonnenschein, and J. Äystö,
+     Levand, N. D. Scielzo, W. Trimble, J. Vaz, and B. J.              Towards commissioning the new IGISOL-4 facility, Nucl.
+     Zabransky, Studies of neutron-rich isotopes with the CPT          Instrum. Methods Phys. Res. B 317, 208 (2013).
+     mass spectrometer and the CARIBU project, Int. J. Mass       [33] E. Liukkonen, New K130 cyclotron at Jyväskylä, in Pro-
+     Spectrom. 251, 252 (2006).                                        ceedings of the 13th International Conference on Cy-
+[25] R. Orford, A phase-imaging technique for precision mass           clotrons and their Applications (World Scientific, Van-
+     measurements of neutron-rich nuclei with the Canadian             couver, BC, Canada, 1992) pp. 22–27.
+     Penning Trap mass spectrometer, Ph.D. thesis, McGill         [34] P. Karvonen, I. D. Moore, T. Sonoda, T. Kessler,
+     University, Montreal, Canada (2018).                              H. Penttilä, K. Peräjärvi, P. Ronkanen, and J. Äystö, A
+[26] R. Orford, J. A. Clark, G. Savard, A. Aprahamian,                 sextupole ion beam guide to improve the efficiency and
+     F. Buchinger, M. T. Burkey, D. A. Gorelov, J. W. Klimes,          beam quality at IGISOL, Nucl. Instrum. Methods Phys.
+     G. E. Morgan, A. Nystrom, W. S. Porter, D. Ray, and               Res. B 266, 4794 (2008).
+     K. S. Sharma, Improving the measurement sensitivity of       [35] D. A. Nesterenko, T. Eronen, Z. Ge, A. Kankainen, and
+     the Canadian Penning Trap mass spectrometer through               M. Vilén, Study of radial motion phase advance during
+     PI-ICR, Nucl. Instrum. Methods Phys. Res. B 463, 491              motion excitations in a Penning trap and accuracy of
+     (2020).                                                           JYFLTRAP mass spectrometer, Eur. Phys. J. A 57, 302
+[27] R. Knöbel, Neuartige isochrone Massenmessung kur-                (2021).
+     zlebiger neutronenreicher, gespeicherter Kerne am FRS-       [36] A. Nieminen, J. Huikari, A. Jokinen, J. Äystö, P. Camp-
+     ESR, Ph.D. thesis, Justus-Liebig-Universität Gießen,             bell, and E. C. A. Cochrane, Beam cooler for low-energy
+     Gießen, Germany (2008).                                           radioactive ions, Nucl. Instrum. Methods Phys. Res. A
+[28] B. Sun, R. Knöbel, Y. A. Litvinov, H. Geissel, J. Meng,          469, 244 (2001).
+     K. Beckert, F. Bosch, D. Boutin, C. Brandau, L. Chen,        [37] V. A. Virtanen, T. Eronen, A. Kankainen, O. Beliuskina,
+     I. J. Cullen, C. Dimopoulou, B. Fabian, M. Hausmann,              P. Campbell, R. Delaplanche, Z. Ge, R. P. de Groote,
+     C. Kozhuharov, S. A. Litvinov, M. Mazzocco, F. Montes,            M. Hukkanen, A. Jaries, R. Kronholm, I. D. Moore,
+     G. Münzenberg, A. Musumarra, S. Nakajima, C. Nocif-              A. Raggio, A. de Roubin, J. Ruotsalainen, and M. Schuh,
+     oro, F. Nolden, T. Ohtsubo, A. Ozawa, Z. Patyk, W. R.             Miniaturised cooler-buncher for reduction of longitudinal
+     Plaß, C. Scheidenberger, M. Steck, T. Suzuki, P. M.               emittance at IGISOL, Nucl. Instrum. Methods Phys. Res.
+     Walker, H. Weick, N. Winckler, M. Winkler, and T. Yam-            A 1072, 170186 (2025).
+     aguchi, Nuclear structure studies of short-lived neutron-    [38] M. Vilén, L. Canete, B. Cheal, A. Giatzoglou,
+     rich nuclei with the novel large-scale isochronous mass           R. de Groote, A. de Roubin, T. Eronen, S. Geldhof,
+     spectrometry at the FRS-ESR facility, Nucl. Phys. A               A. Jokinen, A. Kankainen, I. D. Moore, D. A. Nesterenko,
+     812, 1 (2008).                                                    H. Penttilä, I. Pohjalainen, M. Reponen, and S. Rinta-
+[29] R. Knöbel, M. Diwisch, H. Geissel, Y. A. Litvinov,               Antila, A new off-line ion source facility at IGISOL, Nucl.
+     Z. Patyk, W. R. Plaß, C. Scheidenberger, B. Sun, H. We-           Instrum. Methods Phys. Res. B 463, 382 (2020).
+     ick, F. Bosch, D. Boutin, L. Chen, C. Dimopoulou,            [39] G. Savard, S. Becker, G. Bollen, H.-J. Kluge, R. B.
+     A. Dolinskii, B. Franczak, B. Franzke, M. Hausmann,               Moore, T. Otto, L. Schweikhard, H. Stolzenberg, and
+     C. Kozhuharov, J. Kurcewicz, S. A. Litvinov, M. Matoš,           U. Wiess, A new cooling technique for heavy ions in a
+     M. Mazzocco, G. Münzenberg, S. Nakajima, C. Nocif-               Penning trap, Phys. Lett. A 158, 247 (1991).
+     oro, F. Nolden, T. Ohtsubo, A. Ozawa, J. Stadlmann,          [40] S. Eliseev, K. Blaum, M. Block, C. Droese, M. Gon-
+     M. Steck, T. Suzuki, P. M. Walker, M. Winkler, and                charov, E. Minaya Ramirez, D. A. Nesterenko, Y. N.
+     T. Yamaguchi, New results from isochronous mass mea-              Novikov, and L. Schweikhard, Phase-imaging ion-
+     surements of neutron-rich uranium fission fragments with          cyclotron-resonance measurements for short-lived nu-
+     the FRS-ESR-facility at GSI, Eur. Phys. J. A 52, 138              clides, Phys. Rev. Lett. 110, 082501 (2013).
+     (2016).                                                      [41] S. Eliseev, K. Blaum, M. Block, A. Dörr, C. Droese,
+[30] T.-H. Yeh, J. D. Cardona, Y. Wang, J. Ash,                        T. Eronen, M. Goncharov, M. Höcker, J. Ketter,
+     B. Ashrafkhani, I. Belosovic, J. Bergmann, E. Dun-                E. Minaya Ramirez, D. A. Nesterenko, Y. N. Novikov,
+     ling, L. Egoriti, G. Gelinas, G. Gwinner, Z. Hocken-              and L. Schweikhard, A phase-imaging technique for
+     bery, C. Izzo, A. Jacobs, S. Kakkar, B. Kootte, E. M.             cyclotron-frequency measurements, Appl. Phys. B 114,
+     Lykiardopoulou, T. Murböck, A. Mollaebrahimi, A. Rid-            107 (2014).
+     ley, S. F. Paul, W. S. Porter, M. P. Reiter, J. Ringuette,   [42] D. A. Nesterenko, T. Eronen, A. Kankainen, L. Canete,
+     R. Simpson, C. Walls, M. R. Mumpower, N. Vassh,                   A. Jokinen, I. D. Moore, H. Penttilä, S. Rinta-Antila,
+     and A. A. Kwiatkowski, TITAN mass measurements of                 A. de Roubin, and M. Vilén, Phase-Imaging Ion-
+     neutron-rich Cs, Ba and r-process lanthanide abundances           Cyclotron-Resonance technique at the JYFLTRAP dou-
+     (2026), arXiv:2608.05476 [nucl-ex].                               ble Penning trap mass spectrometer, Eur. Phys. J. A 54,
+[31] T. Eronen, V. S. Kolhinen, V.-V. Elomaa, D. Gorelov,              154 (2018).
+     U. Hager, J. Hakala, A. Jokinen, A. Kankainen, P. Kar-       [43] A. Kellerbauer, K. Blaum, G. Bollen, F. Herfurth, H.-
+     vonen, S. Kopecky, I. D. Moore, H. Penttilä, S. Rahaman,         J. Kluge, M. Kuckein, E. Sauvan, C. Scheidenberger,
+     S. Rinta-Antila, J. Rissanen, A. Saastamoinen, J. Sz-             and L. Schweikhard, From direct to absolute mass mea-
+     erypo, C. Weber, and J. Äystö, JYFLTRAP: a Penning              surements: A study of the accuracy of ISOLTRAP, Eur.
+     trap for precision mass spectroscopy and isobaric purifi-
+                                                                                                                                13
+
+     Phys. J. D 22, 53 (2003).                                          Janssens, F. G. Kondev, S. H. Liu, A. V. Ramayya,
+[44] R. T. Birge, The calculation of errors by the method of            J. Rissanen, G. Savard, D. Seweryniak, R. Shearman,
+     least squares, Phys. Rev. 40, 207 (1932).                          A. A. Sonzogni, S. L. Tabor, W. B. Walters, E. Wang,
+[45] F. G. Kondev, M. Wang, W. J. Huang, S. Naimi, and                  and S. Zhu, γ-soft 146 Ba and the role of non-axial shapes
+     G. Audi, The NUBASE2020 evaluation of nuclear physics              at N ∼ 90, Phys. Rev. C 93, 014306 (2016).
+     properties, Chin. Phys. C 45, 030001 (2021).                  [58] M. Hukkanen, W. Ryssens, P. Ascher, M. Bender, T. Ero-
+[46] D. Ray, A. A. Valverde, M. Brodeur, F. Buchinger,                  nen, S. Grévy, A. Kankainen, M. Stryjczyk, L. Al Ayoubi,
+     J. A. Clark, B. Liu, G. E. Morgan, R. Orford, W. S.                S. Ayet, O. Beliuskina, C. Delafosse, W. Gins, M. Ger-
+     Porter, G. Savard, K. S. Sharma, and X. L. Yan, Phase-             baux, A. Husson, A. Jokinen, D. A. Nesterenko, I. Po-
+     imaging ion-cyclotron-resonance mass spectrometry with             hjalainen, M. Reponen, S. Rinta-Antila, A. de Roubin,
+     the Canadian Penning Trap at CARIBU, Nucl. Instrum.                and A. P. Weaver, Odd-odd neutron-rich rhodium iso-
+     Methods Phys. Res. A 1076, 170433 (2025).                          topes studied with the double Penning trap JYFLTRAP,
+[47] P. Möller, A. J. Sierk, T. Ichikawa, and H. Sagawa,               Phys. Rev. C 107, 014306 (2023).
+     Nuclear ground-state masses and deformations:                 [59] A. Koning, S. Hilaire, and S. Goriely, TALYS: modeling
+     FRDM(2012), At. Data Nucl. Data Tables 109–110, 1                  of nuclear reactions, Eur. Phys. J. A 59, 131 (2023).
+     (2016).                                                       [60] D. Rochman, A. Koning, S. Goriely, and S. Hilaire,
+[48] J. Bartel, P. Quentin, M. Brack, C. Guet, and H.-B.                TENDL-astro: A new nuclear data set for astrophysics
+     Håkansson, Towards a better parametrisation of Skyrme-            interest, Nucl. Phys. A 1053, 122951 (2025).
+     like effective forces: A critical study of the SkM force,     [61] M. Palla, M. Molero, D. Romano, and A. Mucciarelli, Eu-
+     Nucl. Phys. A 386, 79 (1982).                                      ropium, we have a problem. Modelling r-process enrich-
+[49] J. Dobaczewski, H. Flocard, and J. Treiner, Hartree-               ment across Local Group galaxies, Astron. Astrophys.
+     Fock-Bogolyubov description of nuclei near the neutron-            699, A209 (2025).
+     drip line, Nucl. Phys. A 422, 103 (1984).                     [62] M. Arnould, S. Goriely, and K. Takahashi, The r-process
+[50] P. Klüpfel, P.-G. Reinhard, T. J. Bürvenich, and J. A.           of stellar nucleosynthesis: Astrophysics and nuclear
+     Maruhn, Variations on a theme by Skyrme: A systematic              physics achievements and mysteries, Phys. Rep. 450, 97
+     study of adjustments of model parameters, Phys. Rev. C             (2007).
+     79, 034310 (2009).                                            [63] M. Reichert, C. Winteler, O. Korobkin, A. Arcones,
+[51] M. Kortelainen, T. Lesinski, J. Moré, W. Nazarewicz,              J. Bliss, M. Eichler, U. Frischknecht, C. Fröhlich,
+     J. Sarich, N. Schunck, M. V. Stoitsov, and S. Wild,                R. Hirschi, M. Jacobi, J. Kuske, G. Martı́nez-Pinedo,
+     Nuclear energy density optimization, Phys. Rev. C 82,              D. Martin, D. Mocelj, T. Rauscher, and F.-K. Thiele-
+     024313 (2010).                                                     mann, The nuclear reaction network WinNet, Astrophys.
+[52] M. Kortelainen, J. McDonnell, W. Nazarewicz, P.-G.                 J. Suppl. Ser. 268, 66 (2023).
+     Reinhard, J. Sarich, N. Schunck, M. V. Stoitsov, and          [64] C. Freiburghaus, J.-F. Rembges, T. Rauscher, E. Kolbe,
+     S. M. Wild, Nuclear energy density optimization: Large             F.-K. Thielemann, K.-L. Kratz, B. Pfeiffer, and J. J.
+     deformations, Phys. Rev. C 85, 024304 (2012).                      Cowan, The astrophysical r-process: A comparison of cal-
+[53] E. Chabanat, P. Bonche, P. Haensel, J. Meyer, and                  culations following adiabatic expansion with classical cal-
+     R. Schaeffer, A Skyrme parametrization from subnuclear             culations based on neutron densities and temperatures,
+     to neutron star densities Part II. Nuclei far from stabili-        Astrophys. J. 516, 381 (1999).
+     ties, Nucl. Phys. A 635, 231 (1998).                          [65] R. H. Cyburt, A. M. Amthor, R. Ferguson, Z. Meisel,
+[54] G. Grams, N. N. Shchechilin, A. Sánchez-Fernández,               K. Smith, S. Warren, A. Heger, R. D. Hoffman,
+     W. Ryssens, N. Chamel, and S. Goriely, Skyrme-Hartree-             T. Rauscher, A. Sakharuk, H. Schatz, F.-K. Thielemann,
+     Fock-Bogoliubov mass models on a 3D mesh: IV. Im-                  and M. Wiescher, The JINA REACLIB database: its
+     proved description of the isospin dependence of pairing,           recent updates and impact on type-I X-ray bursts, As-
+     Eur. Phys. J. A 61, 35 (2025).                                     trophys. J. Suppl. Ser. 189, 240 (2010).
+[55] J. Duflo and A. P. Zuker, Microscopic mass formulas,          [66] S. Rausch, A. Kankainen, N. Ambrosio-Macias,
+     Phys. Rev. C 52, R23 (1995).                                       L. Canete, S. Chinthakayala, T. Eronen, Z. Ge,
+[56] N. Wang, M. Liu, X. Wu, and J. Meng, Surface diffuse-              I. Moore, P. Shaheen Parvez, M. Reponen, et al.,
+     ness correction in global mass formula, Phys. Lett. B 734,         JYFL-ACCLAB-I338: Mass measurements of neutron-
+     215 (2014).                                                        rich barium isotopes for the r-process and probing the
+[57] A. J. Mitchell, C. J. Lister, E. A. McCutchan, M. Al-              evolution of nuclear structure, https://doi.org/10.
+     bers, A. D. Ayangeakaa, P. F. Bertone, M. P. Carpen-               23729/fd-d872bb1b-cf19-37f3-aacf-c0f5a94563fa
+     ter, C. J. Chiara, P. Chowdhury, J. A. Clark, P. Copp,             (2026), University of Jyväskylä.
+     H. M. David, A. Y. Deo, B. DiGiovine, N. D’Olympia,
+     R. Dungan, R. D. Harding, J. Harker, S. S. Hota, R. V. F.
+

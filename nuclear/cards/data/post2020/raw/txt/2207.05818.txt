@@ -1,0 +1,376 @@
+                                           High-precision mass measurement of 24 Si and a refined determination of the rp process
+                                                                      at the A = 22 waiting point
+
+                                           D. Puentes,1, 2, ∗ Z. Meisel,3, 4 G. Bollen,1, 5 A. Hamaker,1, 2 C. Langer,6 E. Leistenschneider,2 C. Nicoloff,1, 2 W.-J.
+                                           Ong,7, 4 M. Redshaw,2, 8 R. Ringle,2 C. S. Sumithrarachchi,2 J. Surbrook,1, 2 A. A. Valverde,9 and I. T. Yandow1, 2
+                                                    1
+                                                       Department of Physics and Astronomy, Michigan State University, East Lansing, Michigan 48824, USA
+                                                                2
+                                                                  National Superconducting Cyclotron Laboratory, East Lansing, Michigan 48824, USA
+                                           3
+                                             Institute of Nuclear & Particle Physics, Department of Physics and Astronomy, Ohio University, Athens, Ohio 45701, USA
+                                                                4
+                                                                  Joint Institute for Nuclear Astrophysics – Center for the Evolution of the Elements,
+                                                                            Michigan State University, East Lansing, Michigan 48824, USA
+                                                                        5
+                                                                          Facility for Rare Isotope Beams, East Lansing, Michigan 48824, USA
+                                                                           6
+                                                                             University of Applied Sciences Aachen, 52066 Aachen, Germany
+                                              7
+                                                Nuclear and Chemical Sciences Division, Lawrence Livermore National Laboratory, Livermore, California 94550, USA
+
+
+
+
+arXiv:2207.05818v1 [nucl-ex] 12 Jul 2022
+                                                            8
+                                                              Department of Physics, Central Michigan University, Mount Pleasant, Michigan 48859, USA
+                                                         9
+                                                           Department of Physics and Astronomy, University of Manitoba, Winnipeg, MB R3T 2N2, Canada
+                                                                                                  (Dated: July 14, 2022)
+                                                           We report a high precision mass measurement of 24 Si, performed with the LEBIT facility at the
+                                                        National Superconducting Cyclotron Laboratory. The atomic mass excess, 10 753.8(37) keV, is a
+                                                        factor of 5 more precise than previous results. This substantially reduces the uncertainty of the
+                                                        23
+                                                           Al(p, γ)24 Si reaction rate, which is a key part of the rapid proton capture (rp) process powering
+                                                        Type I X-ray bursts. The updated rate constrains the onset temperature of the (α, p) process at
+                                                        the 22 Mg waiting-point to a precision of 9%.
+
+
+                                              Type I X-ray bursts occur at astrophysical sites con-         light curve. The importance of this reaction stems from
+                                           sisting of a binary star system where a neutron star ac-         its direct connection to the 22 Mg waiting point along
+                                           cretes H/He-rich matter from a companion star, leading           the rp process [12]. The Q value for 22 Mg(p, γ) (0.141
+                                           to nuclear burning on the neutron star surface [1, 2]. As        MeV) [13] is small enough to establish a (γ, p)-(p, γ) equi-
+                                           the temperature increases, the hot CNO cycle proceeds            librium [14], which makes it difficult for the rp process
+                                           until the triple-α process is initiated with an ensuing          to proceed in this mass region. There is evidence [14]
+                                           thermonuclear runaway. The thermonuclear runaway ex-             that the 22 Mg waiting point can be bypassed via the
+                                                                                                            22
+                                           plosion consists of multiple competing reaction sequences           Mg(α, p) reaction. However, it is also possible for the
+                                                                                                            23
+                                           including the rapid proton (rp) [3] and (α, p) [4] pro-             Al(p, γ) reaction to undergo resonant capture to only
+                                           cesses. The rate at which the runaway occurs as well             a few low lying states in 24 Si when certain conditions
+                                           as the reaction sequence competition depends on fac-             are assumed for X-ray bursts. This network competition
+                                           tors such as accretion rate and fuel composition. The            in the reaction flow has been investigated in previous
+                                           only observable from these explosions, however, is the           experiments, providing constraints on when 22 Mg(α, p)
+                                           X-ray burst light curve, which can be recorded with tele-        becomes significant during X-ray burst events [15]. How-
+                                           scopes like the Neutron Star Interior Composition Ex-            ever, uncertainties in the 23 Al(p, γ) reaction need to be
+                                           plorer (NICER) [5].                                              resolved in order to confirm the flow of the rp process at
+                                             In addition to the astrophysical conditions, the main          this waiting point. A recent experiment measured γ rays
+                                           determinant of the shape of the light curve is the nuclear       from 23 Al(d, n) [16] to identify unbound states in 24 Si,
+                                           physics involved [6]. The nuclear physics input consists of      making the uncertainty in the mass of 24 Si (19 keV [13])
+                                           the fast (p, γ), (α, γ) and (α, p) reaction rates and slow β +   the dominant source of uncertainty for the 23 Al(p, γ) re-
+                                           decays. Single-zone [7] and multi-zone [8, 9] X-ray burst        action rate. A high-precision mass measurement of 24 Si
+                                           models have been used to understand the impact of the            would constrain the rp process in this mass region by pre-
+                                           uncertainties derived from these nuclear physics inputs          cisely quantifying the bypass of the 22 Mg waiting point.
+                                           [10, 11]. Through these analyses, it was shown that only         In this Letter, we present a new high-precision mass mea-
+                                           a few reactions play a large role in the uncertainties of        surement of 24 Si using Penning trap mass spectrometry.
+                                           the simulated light curves [10]. The dramatic variations            A beam of 24 Si was produced at the National Super-
+                                           in the simulated light curve due to these reaction rate          conducting Cyclotron Laboratory (NSCL) [17] via pro-
+                                           uncertainties can make it difficult to extract astrophysi-       jectile fragmentation of a 28 Si14+ beam, at an energy of
+                                           cal parameters from comparisons with observed bursting           160 A MeV, with a 1530 mg/cm2 thin beryllium foil tar-
+                                           events.                                                          get. The resulting cocktail beam was purified using the
+                                              One of those influential reactions is the 23 Al(p, γ)24 Si    A1900 Fragment Separator [17]. Afterwards, the beam
+                                           reaction. Variations within the uncertainty of this reac-        was sent through a momentum compression beamline,
+                                           tion rate lead to significant shifts in the simulated X-ray      passing through aluminum degraders and an Al wedge
+                                                                                                                                               2
+
+to degrade the beam energy before entering the gas stop-
+per [18]. Interactions between the 24 Si ions and helium
+                                                                                   46
+gas in the stopper slowed the rare isotope ions, which
+were then extracted using a combination of direct cur-
+rent and radio frequency (RF) fields. After extraction          s]                 45
+
+
+from the gas cell, the rare isotope ions were injected
+
+
+                                                                Time of Flight [
+into a Radio-Frequency Quadrupole (RFQ), accelerated                               44
+
+to an energy of 30 keV and purified with a magnetic
+dipole mass separator based on their mass-to-charge ra-                            43
+tio (A/Q). Following the beam stopping facility, 24 Si was
+delivered as a molecular ion, [24 SiO2 H]+ at A = 57. The
+                                                                                   42
+beam was then transported to the Low Energy Beam and
+Ion Trap (LEBIT) [19] facility where the mass measure-
+ments were performed.                                                              41
+                                                                                        -40   -30   -20   -10      0     10     20   30   40
+   The first component of the LEBIT facility is a beam
+cooler and buncher [20]. The ions were cooled, collected,                                                 RF
+                                                                                                               - 2520811 [Hz]
+
+and ejected as a pulsed beam. The pulsed ion beam was
+subsequently injected into the 9.4 T Penning trap mass         FIG. 1. An example of a 75-ms [24 SiO2 H]+ time-of-flight
+spectrometer [21] and directed off-axis relative to the trap   Ramsey cyclotron resonance curve from which νc was deter-
+center using Lorentz steerers [22], capturing the ions in      mined. The line shape is described in Ref. [27].
+an initial magnetron orbit. During trapping, contami-
+nants were purged using a sum of dipole RF excitations at
+the identified contaminants’ reduced cyclotron frequen-        νc ([24 SiO2 H]+ )/νc ([12 C3 H2 F]+ ) was determined to be
+cies and a broadband SWIFT excitation [23, 24] to re-          R̄ = 1.000085151(71) with an associated Birge Ratio [28]
+move contaminant ions. The major contaminants identi-          of 1.03. Most systematic uncertainties in R̄ scale lin-
+fied during the experiment were [C3 H2 F]+ , [C2 HS]+ and      early with the mass difference between the ion of interest
+[C3 H5 O]+ . The Time-of-Flight Ion Cyclotron Resonance        and the reference ion [25]. This mass-dependent shift has
+(TOF-ICR) technique was then used to measure the mass          been measured to be ∆R̄ = 2×10−10/u [29], which is neg-
+of the ion of interest. In this method, a quadrupole ex-       ligible for isobaric species. Other systematic uncertain-
+citation is performed for a range of frequencies near the      ties include relativistic effects, ion-ion interactions, and
+cyclotron frequency, νc = qB/2πm, of the ion of inter-         non-linear magnetic field fluctuations. Relativistic effects
+est [25, 26]. As the RF excitation, νRF , approaches νc ,      are negligible compared to the statistical uncertainty [30].
+the magnetron motion is converted to reduced cyclotron         Ion-ion interactions were limited by excluding shots with
+motion. The conversion is maximized when νRF ≈ νc .            more than 5 ions. The non-linear fluctuations in the mag-
+Following the excitation, the ions are ejected from the        netic field are on the order of ∆R̄ = 10−9 /hour [31]. The
+trap to a microchannel plate (MCP) detector, where the         longest single measurement was 2.5 hours making these
+time of flight is recorded. During the conversion, the ions    fluctuations negligible as well. As a result, the uncer-
+gain energy, which is observed as a minimum in the TOF         tainty of our averaged frequency measurement is statis-
+response curve. The theoretical line shape can be fit to       tical.
+the data to extract νc [26].                                      The mass excess of 24 Si is extracted directly from R̄,
+   Another excitation scheme, known as a Ramsey ex-            and was determined to be 10 753.8(37) keV. Our mass is
+citation [27], was also performed in this experiment.          in good agreement with the AME2020 (10 745(19) keV),
+This generates a TOF pattern visible in FIG. 1 and de-         and a factor of 5 more precise. The AME2020 value is
+scribed by Ref [27], which allows superior precision to the    primarily based on a 1980 pion double-charge exchange
+simple RF excitation scheme for the same ion trapping          reaction measurement [33]. With our measurement, a
+times. 18 measurements of [24 SiO2 H]+ were performed,         new proton separation energy for 24 Si was calculated to
+consisting of 6 normal quadrupole excitation measure-          be 3 283.2(37) keV.
+ments and 12 Ramsey excitation measurements. The                  With a precisely known Q value, the flow following
+normal quadrupole excitation measurements were per-            the 22 Mg waiting point in the rp process is strictly con-
+formed with 50 ms and 75 ms excitations. The Ramsey            strained based on nuclear physics information. FIG. 2
+measurements were performed with 25 ms, 50 ms, 75 ms,          displays the impact of the new Q value on the uncer-
+100 ms and 150 ms excitations.                                 tainty of the 23 Al(p, γ) reaction rate. Also shown in FIG.
+   Cyclotron frequency measurements of [24 SiO2 H]+            2 are the 22 Mg(p, γ) reaction rate, which is represented
+were bracketed between two reference measurements              by the black band, based on information from Ref. [32],
+of [12 C3 H2 F]+ to track variations in the magnetic           and the reaction rate experimentally determined for the
+                                                               22
+field strength. The weighted average of the ratio for             Mg(α, p) reaction represented by the blue band from
+                                                                                                                                              3
+
+
+                                                                               TABLE I. Resonance levels used in the narrow-resonance ap-
+                                                                               proximation for the reaction rate calculation. Experimen-
+                                                                               tal information is taken from Ref. [16]. Other levels were
+                                                                               calculated with the NuShellX@MSU package with their cor-
+                                                                               responding spectroscopic factors, radiative widths and pro-
+                                                                               ton widths [34], as denoted by *. Excitation energies from
+                                                                               NuShellX@MSU calculations were defined with uncertainties
+                                                                               of 150 keV [35]. The reaction rate was calculated with a
+                                                                               Monte Carlo program to determine a robust rate uncertainty.
+                                                                               A complete description of the reaction rate calculation can be
+                                                  22
+                                                       Mg(p, )
+                                                                  23
+                                                                       Al      found in the text.
+                                                  22               25
+                                                       Mg(   ,p)        Al
+                                                                                Ex (MeV)      J    l       C2 S     Γγ (eV)       Γp (eV)
+                                                  23             24        1
+                                                       Al(p, )        Si
+                                                                                 3.449(5)     2    0     0.7(4)    1.9 × 10−2    1.0 × 10−4
+                                                  23             24        2
+                                                       Al(p, )        Si                           2    0.002(1)
+                                                                                                   2     0.3(2)
+                                                                                 3.471(6)     0    2     0.8(4)    1.6 × 10−3    6.2 × 10−5
+                                                                               4.256(150)*    3    0       0.59    1.3 × 10−2     9.0 × 103
+                                                                                                   2       0.17
+FIG. 2. The reaction rates for 23 Al(p, γ) (Wolf et al. 2019                   5.353(150)*    3    0     0.0012    2.8 × 10−2     3.6 × 103
+[16], denoted by the superscript 1, and this work, denoted                                         2       0.11
+by the superscript 2), 22 Mg(p, γ) (Iliadis et al. 2010, [32])                 5.504(150)*    2    0      0.044    2.2 × 10−1     2.8 × 104
+and 22 Mg(α, p) (Randhawa et al. 2020, [15]) from 0.1 to 2                                         2      0.068
+GK. Our calculations show a dramatic reduction in the 1-σ                      5.564(150)*    4    2      0.048    2.2 × 10−2     2.2 × 103
+reaction rate uncertainty for 23 Al(p, γ) as a result of our new               6.004(150)*    4    2       0.28    6.5 × 10−3     2.8 × 104
+mass measurement and the corresponding resonance energies.                     6.056(150)*    0    2      0.053    3.4 × 10−3     5.6 × 103
+                                                                               6.072(150)*    2    0      0.012    5.0 × 10−2     2.4 × 104
+                                                                                                   2      0.093
+Ref. [15]. We estimate the 22 Mg(α, p) reaction rate un-
+certainty to be ±80% based on the uncertainty for the
+lowest-energy cross section measurement from Ref. [15].
+   The 23 Al(p, γ) reaction rate was calculated using the                      cal S-factor reported in Ref. [41] were varied with a Log-
+narrow resonance approximation [36]. The information                           normal distribution as well. The experimental ground
+that contributed to this calculation can be found in Table                     state spectroscopic factor was varied with its experimen-
+I, based on experimental information [16], and, for higher                     tal uncertainty while the three theoretical values calcu-
+lying states, on calculations with NuShellX@MSU [34]                           lated for the first excited state assumed a factor uncer-
+that were included in the reaction rate calculation of Ref.                    tainty of 2. After varying the spectroscopic factor, the
+[16]. Based on a previous measurement of longitudinal                          corresponding astrophysical S-factors S(E0 ) were scaled
+momentum distributions of 24 Si states [37], we assigned                       to calculate the new S-factor before summing all four con-
+the 3471 state with J=0 and used the information from                          tributions in the direct capture component calculation.
+Ref. [16].                                                                     The results for the calculated rate for the 23 Al(p, γ) rate
+   The reaction rate properties varied using a Monte                           can be found in Table II.
+Carlo random sampling approach. The excitation ener-                              We assessed the impact of the new 24 Si mass on
+gies in the unbound states of 24 Si and the Q value for the                    the onset of the αp-process by calculating the flow at
+23
+   Al(p, γ) reaction were varied, assuming a normal distri-                    the 22 Mg bottleneck. To first order, at this point in
+bution. The impact of the proton penetration factor was                        the reaction network, there is a competition between
+also included in the reaction rate calculation [38]. The                       23
+                                                                                  Al(p, γ) and 22 Mg(α, p), given the rather long half-life
+excitation energies derived from NuShellX@MSU calcu-                           of 22 Mg, 3.88 s [42], and low proton separation energy
+lations were defined with uncertainties of 150 keV [35].                       Sp of 23 Al, 0.141 MeV [13]. The flow into the αp-
+The radiative widths and spectroscopic factors were var-                       process is defined as λα,p / (λp,γ + λα,p ). The rates are
+ied with a Log-normal distribution [39]. All radiative                         λi = W (Xi /Ai ) ρNA hσvi, where Xi and Ai are the mass
+partial widths assumed a factor uncertainty of 2 [40].                         fraction and mass number of hydrogen and helium for the
+The same factor uncertainty was used for all theoretical                       23
+                                                                                  Al(p, γ) and 22 Mg(α, p) reactions, respectively [43]. W
+spectroscopic factors. Experimental spectroscopic fac-                         is a weight factor, which is the equilibrium abundance of
+tors and uncertainties were varied using relations found                       the nuclide as determined by the Saha equation [6, 44].
+in Ref. [39]. The proton partial widths were scaled, based                     Since the 22 Mg β + -decay rate is too slow to compete, only
+on the impact of the spectroscopic factor variation.                           strong and electromagnetic interactions are involved in
+   For the direct capture component of the reaction rate                       the flow, and the density dependence cancels. For Xi , we
+calculation, the spectroscopic factors for each astrophysi-                    take the conditions determined by Ref. [45] for the X-ray
+                                                                                                                                                                   4
+
+
+TABLE II. The recommended reaction rate based on information from Ref. [16] and this work. Also included are the lower
+(16th percentile) and upper (64th percentile) uncertainties of this reaction.
+ T9                                                                                                      NA < σv > (cm3 /s/mole)
+                                 Recommended                                                                     Lower                                    Upper
+0.1                               8.195 × 10−7                                                                4.777 × 10−7                             1.402 × 10−6
+0.15                              2.754 × 10−4                                                                1.640 × 10−4                             4.642 × 10−4
+ 0.2                              4.481 × 10−3                                                                2.602 × 10−3                             7.761 × 10−3
+ 0.3                              6.168 × 10−2                                                                3.432 × 10−2                             1.114 × 10−1
+ 0.4                              2.022 × 10−1                                                                1.099 × 10−1                             3.746 × 10−1
+ 0.5                              3.834 × 10−1                                                                2.052 × 10−1                             7.212 × 10−1
+ 0.6                              5.594 × 10−1                                                                2.967 × 10−1                                 1.064
+ 0.7                              7.096 × 10−1                                                                3.745 × 10−1                                 1.360
+ 0.8                              8.328 × 10−1                                                                4.392 × 10−1                                 1.601
+ 0.9                              9.381 × 10−1                                                                4.950 × 10−1                                 1.801
+ 1.0                                  1.034                                                                   5.482 × 10−1                                 1.979
+ 1.5                                  1.707                                                                   9.329 × 10−1                                 3.303
+ 2.0                                  3.222                                                                       2.010                                    6.553
+
+
+
+                                                                                                         shifts the temperature for significant αp-process flow, e.g.
+         100
+                                                                                                         0.99 ± 0.09 GK for the XH = 0.06 XHe = 0.19 ignition
+                                                                                     Wolf et al. 2019
+                                                                                                         conditions from the calculations of Ref. [43], the precision
+                80
+                                                                                     This work
+                                                                                                         remains 9%. Therefore, we firmly establish the relevance
+                                                                                                         of the αp-process in powering X-ray burst light curves by
+
+
+
+
+                                           ,p) Flow Uncertainty Spread
+ ,p) Flow [%]
+                                                                                                         determining under which conditions there is (α, p) break-
+                60
+                                                                         80
+                                                                                                         out from the 22 Mg waiting-point.
+                                                                         60
+
+
+                40
+                                                                         40
+ (
+                                                                                                            This Letter presents the first high-precision mass mea-
+                                                                         20
+                                                                                                         surement of 24 Si using Penning trap mass spectrome-
+                20
+                                                                          0
+                                                                               0.5     1.0   1.5   2.0
+                                                                                                         try, resulting in a mass excess of 10 753.8(37) keV.
+                                           (                                          T9 [GK]
+                                                                                                         The achieved precision reduces the uncertainty of the
+                                                                                                         23
+                 0
+                                                                                                            Al(p, γ) reaction rate, pinpointing the temperature
+                     0.6   0.9     1.2                                   1.5           1.8               when the the αp-process turns-on in X-ray bursts with
+                                 T9 [GK]                                                                 22
+                                                                                                            Mg(α, p) to 9%. Further refinement would require more
+                                                                                                         precise resonance strength determinations for 23 Al(p, γ),
+FIG. 3. Flow through 22 Mg(α, p) for the temperature range of
+                                                                                                         as was recently submitted for publication [46], and a mea-
+relevance for X-ray bursts, where the solid black lines assume                                           surement of the 22 Mg(α, p) cross section to lower center-
+the 23 Al(p, γ) reaction rate uncertainty of Ref. [16] and the                                           of-mass energies.
+dashed red lines correspond to the uncertainty from this work.
+The inset shows the uncertainty spread in the (α, p) flow,
+which peaks at temperatures reached during the light curve                                                 This material is based upon work supported by the
+rise in X-ray burst model calculations.                                                                  U.S. National Science Foundation through Grants No.
+                                                                                                         PHY-1565546, PHY-2111185 (The Precision Frontier at
+                                                                                                         FRIB: Masses, Radii, Moments, and Fundamental Inter-
+burst ignition region, where XH = 0.03 and XHe = 0.31.                                                   actions), PHY-1430152 (Joint Institute for Nuclear As-
+   Results are shown in FIG. 3 over the range of tempera-                                                trophysics – Center for the Evolution of the Elements),
+tures of relevance for X-ray bursts. For the following dis-                                              and No. PHY-191355, as well as the U.S. Department of
+cussion, we adopt 10% of flow through 22 Mg(α, p) as the                                                 Energy, Office of Science, Office of Nuclear Physics un-
+point when the αp-process becomes significant. Previ-                                                    der Grants No. DE-FG02-88ER40387, DE-SC0019042,
+ously, using the 23 Al(p, γ) reaction rate uncertainty from                                              DE-NA0003909, and DE-SC0015927. A.A.V. acknowl-
+Ref. [16], the uncertainty band for when the αp-process                                                  edges support from NSERC (Canada) under Contract
+becomes significant is T9 = 0.94±0.15 GK. With the new                                                   No. SAPPJ2018-00028. Part of this work was performed
+24
+   Si mass, this uncertainty band becomes 0.93±0.08 GK,                                                  under the auspices of the U.S. Department of Energy
+precisely pinpointing the onset of the αp-process in X-                                                  by Lawrence Livermore National Laboratory under Con-
+ray bursts. While adopting other ignition conditions                                                     tract DE-AC52-07NA27344.
+                                                                                                                               5
+
+                                                                   [20] S.      Schwarz,      G.       Bollen,      R.     Ringle,
+                                                                        J.          Savory,         and        P.          Schury,
+                                                                        Nucl. Instrum. Methods Phys. Res. A 816, 131 (2016).
+  ∗
+     puentes@frib.msu.edu                                          [21] R. Ringle,        G. Bollen,      A. Prinke,      J. Sa-
+ [1] W. H. Lewin, J. Van Paradijs, and R. E. Taam,                      vory,    P. Schury, S. Schwarz, and T. Sun,
+     Space Sci. Rev. 62, 223 (1993).                                    Nucl. Instrum. Methods Phys. Res. A 604, 536 (2009).
+ [2] H. Schatz and K. Rehm, Nucl. Phys. A 777, 601 (2006).         [22] R. Ringle,        G. Bollen,      A. Prinke,      J. Sa-
+ [3] H. Schatz, A. Aprahamian, J. Görres, M. Wiescher,                 vory,    P. Schury, S. Schwarz, and T. Sun,
+     T. Rauscher, J. Rembges, F.-K. Thielemann, B. Pfeif-               Int. J. Mass Spectrom. 263, 38 (2007).
+     fer, P. Möller, K.-L. Kratz, H. Herndl, B. Brown, and        [23] K. Blaum, D. Beck, G. Bollen, P. Delahaye, C. Guénaut,
+     H. Rebel, Phys. Rep. 294, 167 (1998).                              F. Herfurth, A. Kellerbauer, H.-J. Kluge, D. Lun-
+ [4] R.       Wallace       and      S.       E.      Woosley,          ney, S. Schwarz, L. Schweikhard, and C. Yazidjian,
+     Astrophys. J. Suppl. Ser. 45, 389 (1981).                          Europhys. Lett. (EPL) 67, 586 (2004).
+ [5] P. Bult, D. Altamirano, Z. Arzoumanian, A. V. Bilous,         [24] A. Kwiatkowski, G. Bollen, M. Redshaw, R. Ringle, and
+     D. Chakrabarty, K. C. Gendreau, T. Güver, G. K. Jai-              S. Schwarz, Int. J. Mass Spectrom. 379, 9 (2015).
+     sawal, E. Kuulkers, C. Malacaria, M. Ng, A. Sanna, and        [25] G. Bollen, R. B. Moore, G. Savard, and H. Stolzenberg,
+     T. E. Strohmayer, Astrophys. J. 907, 79 (2021).                    J. Appl. Phys. 68, 4355 (1990).
+ [6] Z. Meisel, A. Deibel, L. Keek, P. Shternin, and J. Elfritz,   [26] M.          König,       G.         Bollen,         H.-J.
+     J. Phys. G 45, 093001 (2018).                                      Kluge,         T.     Otto,      and      J.      Szerypo,
+ [7] H.     Schatz,     A.    Aprahamian,       V.    Barnard,          Int. J. Mass Spectrom. Ion Processes 142, 95 (1995).
+     L.    Bildsten,     A.    Cumming,       M.     Ouellette,    [27] M. Kretzschmar, Int. J. Mass Spectrom. 264, 122 (2007).
+     T. Rauscher, F.-K. Thielemann, and M. Wiescher,               [28] R. T. Birge, Phys. Rev. 40, 207 (1932).
+     Phys. Rev. Lett. 86, 3471 (2001).                             [29] K. Gulyuz, J. Ariche, G. Bollen, S. Bustabad,
+ [8] A. Heger, A. Cumming, D. K. Galloway, and S. E.                    M. Eibach, C. Izzo, S. J. Novario, M. Redshaw,
+     Woosley, Astrophys. J Lett. 671, L141 (2007).                      R. Ringle, R. Sandler, S. Schwarz, and A. A. Valverde,
+ [9] M. Zamfir, A. Cumming, and D. K. Galloway,                         Phys. Rev. C 91, 055501 (2015).
+     Astrophys. J. 749, 69 (2012).                                 [30] L.       S.       Brown       and      G.       Gabrielse,
+[10] R. H. Cyburt, A. M. Amthor, A. Heger, E. John-                     Rev. Mod. Phys. 58, 233 (1986).
+     son, L. Keek, Z. Meisel, H. Schatz, and K. Smith,             [31] R. Ringle, T. Sun, G. Bollen, D. Davies, M. Facina,
+     Astrophys. J. 830, 55 (2016).                                      J. Huikari, E. Kwan, D. J. Morrissey, A. Prinke, J. Sa-
+[11] A. Parikh, J. José, F. Moreno, and C. Iliadis,                    vory, P. Schury, S. Schwarz, and C. S. Sumithrarachchi,
+     Astrophys. J. Suppl. Ser. 178, 110 (2008).                         Phys. Rev. C 75, 055503 (2007).
+[12] J. L. Fisker, F.-K. Thielemann, and M. Wiescher,              [32] C. Iliadis, R. Longland, A. Champagne, A. Coc, and
+     Astrophys. J. 608, L61 (2004).                                     R. Fitzgerald, Nucl. Phys. A 841, 31 (2010).
+[13] W. Huang, M. Wang, F. Kondev, G. Audi, and S. Naimi,          [33] G. R. Burleson, G. S. Blanpied, G. H. Daw, A. J. Vi-
+     Chin. Phys. C 45, 030002 (2021).                                   escas, C. L. Morris, H. A. Thiessen, S. J. Greene, W. J.
+[14] L. van Wormer, J. Görres, C. Iliadis, M. Wiescher, and            Braithwaite, W. B. Cottingame, D. B. Holtkamp, I. B.
+     F. K. Thielemann, Astrophys. J. 432, 326 (1994).                   Moore, and C. F. Moore, Phys. Rev. C 22, 1180 (1980).
+[15] J. S. Randhawa, Y. Ayyad, W. Mittig, Z. Meisel,               [34] B.     A.      Brown    and      W.    D.      M.     Rae,
+     T. Ahn, S. Aguilar, H. Alvarez-Pol, D. W. Bardayan,                Nucl. Data Sheets 120, 115 (2014).
+     D. Bazin, S. Beceiro-Novo, D. Blankstein, L. Carpen-          [35] J.      Henderson       and       S.     R.     Stroberg,
+     ter, M. Cortesi, D. Cortina-Gil, P. Gastis, M. Hall,               Phys. Rev. C 102, 031303 (2020).
+     S. Henderson, J. J. Kolata, T. Mijatovic, F. Ndayisabye,      [36] W. A. Fowler, G. R. Caughlan, and B. A. Zimmerman,
+     P. O’Malley, J. Pereira, A. Pierre, H. Robert, C. San-             Annu. Rev. Astron. Astrophys. 5, 525 (1967).
+     tamaria, H. Schatz, J. Smith, N. Watwood, and J. C.           [37] B. Longfellow, A. Gade, J. A. Tostevin, E. C.
+     Zamora, Phys. Rev. Lett. 125, 202701 (2020).                       Simpson, B. A. Brown, A. Magilligan, D. Bazin,
+[16] C. Wolf, C. Langer, F. Montes, J. Pereira, W.-J. Ong,              P. C. Bender, M. Bowry, B. Elman, E. Lunderberg,
+     T. Poxon-Pearson, S. Ahn, S. Ayoub, T. Baumann,                    D. Rhodes, M. Spieker, D. Weisshaar, and S. J. Williams,
+     D. Bazin, P. C. Bender, B. A. Brown, J. Browne,                    Phys. Rev. C 101, 031303 (2020).
+     H. Crawford, R. H. Cyburt, E. Deleeuw, B. El-                 [38] J. Humblet, W. A. Fowler, and B. A. Zimmerman, As-
+     man, S. Fiebiger, A. Gade, P. Gastis, S. Lipschutz,                tron. Astrophys. 177, 317 (1987).
+     B. Longfellow, Z. Meisel, F. M. Nunes, G. Perdikakis,         [39] R. Longland, C. Iliadis, A. Champagne, J. New-
+     R. Reifarth, W. A. Richter, H. Schatz, K. Schmidt,                 ton, C. Ugalde, A. Coc, and R. Fitzgerald,
+     J. Schmitt, C. Sullivan, R. Titus, D. Weisshaar,                   Nucl. Phys. A 841, 1 (2010).
+     P. J. Woods, J. C. Zamora, and R. G. T. Zegers,               [40] W. A. Richter, B. A. Brown, R. Longland,
+     Phys. Rev. Lett. 122, 232701 (2019).                               C. Wrede, P. Denissenkov, C. Fry, F. Herwig,
+[17] D.      Morrissey,     B.    Sherrill,     M.     Steiner,         D. Kurtulgil, M. Pignatari, and R. Reifarth,
+     A.        Stolz,       and        I.       Wiedenhoever,           Phys. Rev. C 102, 025801 (2020).
+     Nucl. Instrum. Methods Phys. Res. B 204, 90 (2003).           [41] A. Banu, F. Carstoiu, N. L. Achouri, W. N. Catford,
+[18] C. Sumithrarachchi, D. Morrissey, S. Schwarz, K. Lund,             M. Chartier, B. Fernández-Domı́nguez, M. Horoi, B. Lau-
+     G. Bollen, R. Ringle, G. Savard, and A. Villari,                   rent, N. A. Orr, S. Paschalis, N. Patterson, B. Pietras,
+     Nucl. Instrum. Methods Phys. Res. B 463, 305 (2020).               B. T. Roeder, P. Roussel-Chomaz, J. S. Thomas, L. Tra-
+[19] R.     Ringle,     S.   Schwarz,     and     G.    Bollen,         che, and R. E. Tribble, Phys. Rev. C 86, 015806 (2012).
+     Int. J. Mass Spectrom. 349-350, 87 (2013).                    [42] M. S. Basunia, Nuclear Data Sheets 127, 69 (2015).
+                                                                                                            6
+
+[43] G.         Merz         and         Z.      Meisel,   [45] J. L. Fisker, H. Schatz, and F.-K. Thielemann,
+     Mon. Not. R. Astron. Soc. 500, 2958 (2021).                Astrophys. J. Suppl. Ser. 174, 261 (2008).
+[44] E. Brown, Stellar Astrophysics (Open Astrophysics     [46] G. Lotay, Private communication.
+     Bookshelf, 2015).
+

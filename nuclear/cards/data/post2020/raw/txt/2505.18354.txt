@@ -1,0 +1,507 @@
+                                           High-precision Penning trap mass measurements of neutron-rich chlorine isotopes at
+                                                                        the N = 28 shell closure
+
+                                                   H. Erington,1, 2, ∗ G. Bollen,1, 2 G. Dykstra,3 A. Hamaker,1, 2 C. M. Ireland,1, 2 C. R. Nicoloff,1, 2
+                                               D. Puentes,1, 2 R. Ringle,1, 2 S. Schwarz,1 C. S. Sumithrarachchi,1 A. A. Valverde,4, 5 and I. T. Yandow1, 2
+                                                                    1
+                                                                     Facility for Rare Isotope Beams, East Lansing, Michigan, 48824, USA
+                                                   2
+                                                    Department of Physics and Astronomy, Michigan State University, East Lansing, Michigan 48824, USA
+                                                      3
+                                                        Department of Integrative Biology, Michigan State University, East Lansing, Michigan 48824, USA
+                                                                4
+                                                                  Physics Division, Argonne National Laboratory, Lemont, Illinois 60439, USA
+                                                 5
+                                                   Department of Physics and Astronomy, University of Manitoba, Winnipeg, Manitoba MB R3T 2N2, Canada
+                                                                                           (Dated: September 10, 2025)
+                                                       Although it is known that the N = 28 spherical shell closure erodes, the strength of the closure with
+                                                       decreasing proton number Z < 20 is an open question in nuclear structure. In this region of interest,
+                                                       high-precision mass measurements of neutron-rich 43−45 Cl isotopes were performed at the Low
+
+
+
+
+arXiv:2505.18354v3 [nucl-ex] 8 Sep 2025
+                                                       Energy Beam and Ion Trap (LEBIT) when coupled to the National Superconducting Cyclotron Lab.
+                                                       The resulting mass excesses (MEs) are ME(43 Cl) = -24114.4(1.7) keV, ME(44 Cl) = -20450.8(10.6)
+                                                       keV, and ME(45 Cl) = -18240.1(3.7) keV, and improve the uncertainty of these masses by up to
+                                                       a factor of ∼40 compared to the previous values reported in the 2020 Atomic Mass Evaluation.
+                                                       Comparison to ab initio calculations using the Valence-Space In-Medium Similarity Renormalization
+                                                       Group (VS-IMSRG) shows good agreement up to and including the closure.
+
+
+                                                              INTRODUCTION                                 con chain (Z = 14), it is known that the N = 28 spheri-
+                                                                                                           cal shell gap is eroded around 42 Si [13–16]. There is also
+                                             The nuclear shell model, with “magic” numbers of in-          evidence of both shape and configuration coexistence in
+                                                                                                           44
+                                          creased stability, has been successful both theoretically           S [17–23], which can indicate an “island of inversion”
+                                          and experimentally for decades. Originating from the in-         [24]. Despite the data available, this region is not fully
+                                          troduction of the spin-orbit coupling term to the Woods-         described [25–27].
+                                          Saxon potential, magic numbers were explained by shell              To fully characterize the erosion in the N = 28 region
+                                          closures appearing at at 2, 8, 20, 28, 50, 82, and 126           for Z < 20, chains of intermediate proton number must
+                                          across the nuclear chart [1]. However, away from the             be studied and compared to theory. The isotopic chains
+                                          valley of β-stability, we observe that magic numbers can         of interest are argon (Z = 18), chlorine (Z = 17), sulfur
+                                          shift, or their special properties fade [2]. The experi-         (Z = 16), and phosphorus (Z = 15). These lie between
+                                          mental evidence for the erosion of the traditional magic         the doubly magic 48 Ca and the spherical closure erosion
+                                          numbers is key to our modern understanding of nuclear            occurring in 42 Si. In addition to spectroscopic data, the
+                                          structure and the mechanisms that drive it [3].                  strength of a closure is also characterized by the trends
+                                             A particular region of interest is near the doubly magic      of nuclear binding energies along isotopic chains. Im-
+                                          nucleus 48 Ca. One focus is quantifying the strength of the      proving our knowledge of binding energies requires pre-
+                                          neutron shell closure at N = 28 as the proton number,            cise mass measurements that reduce the uncertainty of
+                                          Z, decreases below 20, where there is the possibility for        present mass values and determine new masses far from
+                                          the erosion of the shell or the emergence of sub-shell clo-      β-stability.
+                                          sures. The magic number 28 is the first magic number                Only two high-precision mass measurement results
+                                          produced from the spin-orbit interaction [1], allowing for       have been published in the N = 28 region along the
+                                          insight into its evolution with neutron-proton asymme-           isotopic chains of interest [11, 28]. In 2009, the Low
+                                          try, as well as the contribution of other interaction terms.     Energy Beam and Ion Trap (LEBIT) [29], when cou-
+                                          Furthermore, this region can be characterized in phe-            pled to the National Superconducting Cyclotron Lab
+                                          nomenological shell-model calculations, offering quantifi-       (NSCL), measured the masses of neutron-rich 40−44 S iso-
+                                          able insight into the components of the nuclear inter-           topes [28]. These measurements improved the charac-
+                                          action responsible for the structural evolution observed         terization of the sulfur chain up to N = 28 and are
+                                          experimentally [4]. Specifically, the recent valence-space       consistent with previous literature values; however, a
+                                          formulation of the in-medium similarity renormalization          large uncertainty remains for N = 29 and 30. In 2020,
+                                          group (VS-IMSRG) ab initio calculations [5] have shown           high-precision mass measurements of 46−48 Ar were per-
+                                          agreement up to and at the drip line where experimen-            formed with the ISOLTRAP mass spectrometer [30, 31]
+                                          tal data are available. The VS-IMSRG and other models            at ISOLDE/CERN [11]. The results find a persistent
+                                          can be compared against new data in the N = 28 region            but slightly reduced shell closure compared to the cal-
+                                          as it is obtained [6–12].                                        cium chain; however, the binding energy strength must
+                                             From experimental studies of E(2+   1 ) values in the sili-   also be considered alongside spectroscopic data and the-
+                                                                                                                         2
+
+oretical calculations [32, 33]. Importantly, these argon
+measurements cover N = 28, 29, 30, providing full char-
+acterization of the argon chain around N = 28 for mass
+measurements. Other than these studies, only time-of-
+flight measurements have reached beyond N = 28 for
+all isotopic chains of interest, which have experimental
+uncertainties greater than 100 keV [34–36] that cannot
+reveal the closure’s strength. For this reason, precision
+mass measurements in this region of the nuclear chart
+are highly desirable to fully characterize the strength of
+the shell closure.
+   This work reports the first high-precision mass mea-
+surements of 43−45 Cl using the Time-of-Flight Ion Cy-
+clotron Resonance (TOF-ICR) technique [37–39] at
+LEBIT. These measurements provide a characterization
+of the mass surface up to N = 28, and the values are
+compared to previous measurements. Additionally, the
+new binding-energy trends are compared to the recent
+VS-IMSRG calculations to test agreement at N = 28.
+                                                              FIG. 1. Schematic of the NSCL gas cell and LEBIT facility.
+
+                    EXPERIMENT
+                                                              a dipole magnet with a resolving power of approximately
+   At the NSCL’s Coupled Cyclotron Facility, a 48 Ca pri-     1500, which selected all ion species based on the mass-to-
+mary beam was accelerated to 140 MeV/u and impinged           charge ratio A/Q for the corresponding chlorine isotope,
+on a 9 Be target of thickness 846 mg/cm2 . The produced       ensuring that bare 43 Cl+ , 44 Cl+ , and 45 Cl+ was delivered
+fragments were sent through the A1900 fragment separa-        to LEBIT.
+tor [40] where the 43−45 Cl isotopes were identified at the      After entering LEBIT, the selected continuous beam
+focal plane via the energy loss and time-of-flight (∆E        was injected into a linear buffer-gas-filled Paul trap cooler
+vs TOF) PID method and selected. After the separa-            and buncher [44]. Here, the beam is accumulated for a set
+tion, the beam proceeded via a momentum compression           duration, cooled with a He buffer gas, and then ejected
+beamline to the gas stopping area. Before entering a gas      in distinct ion bunches. Following extraction, the ion
+cell, the beam was slowed with aluminum degraders and         bunches are guided and injected into the 9.4 T Penning
+dispersion matched with an aluminum wedge. The effec-         trap mass spectrometer [45]. Figure 1 shows a schematic
+tive thicknesses of the rotatable degraders were adjusted     of the gas cell and LEBIT facility.
+for each individual chlorine isotope to optimize stopping        Ions in the Penning trap are confined radially via a ho-
+efficiency, allowing the beam to enter the gas cell at less   mogeneous magnetic field B and axially via a quadrupo-
+than 1 MeV. The gas stopping area utilizes two gas cells,     lar electrostatic field. While confined, the ions undergo
+the Room Temperature Gas Cell (RTGC) [41] and the             three independent eigenmodes of motion resulting from
+Advanced Cryogenic Gas Cell (ACGS) [42]. The gas cell         the superposition of the two fields. Two of these occur
+used for each chlorine isotope was chosen based on the        in the radial plane of motion, ν+ (reduced cyclotron fre-
+impurities and efficiency upon extraction.                    quency) and ν− (magnetron frequency), and one in the
+   In the RTGC or ACGS, the highly charged ions un-           axial plane, νz (axial frequency). Under typical operat-
+dergo collisions with the helium gas and the chlorine         ing conditions where the magnetic field is much stronger
+isotopes recombined down to a charge state of +1. In          than the electrostatic field, ν− ≪ νz < ν+ , and in an
+the RTGC the ions are transported by a combination of         ideal trap, the approximation of the cyclotron frequency,
+radiofrequency (RF) and direct current (DC) fields and        νc , can be written as
+gas flow. In the ACGS, the ions are transported via ion-
+carpet surfing [43] using an RF electric wave and a DC
+                                                                                                   qB
+push field. In both gas cells, the ions are then extracted                      νc = ν− + ν+ =                         (1)
+                                                                                                  2πm
+into an RF quadrupole (RFQ) ion guide. The gas stop-
+ping and LEBIT facilities are raised to 30 kV while the       where q is the charge of the ion, B is the strength of the
+transport beam line between them is at ground poten-          magnetic field, and m is the mass of the ion. The error
+tial. This configuration allows the ions to be accelerated    resulting from this approximation is negligible compared
+to 30 keV during transport and then slowed before enter-      to the statistical errors [46] obtained in these measure-
+ing LEBIT. During transport, the ions are sent through        ments.
+                                                                                                                            3
+
+                                                                   of interest are singly charged, the final reported atomic
+                                                                   mass M is found using
+
+
+                                                                                 M = ([Mref − me ]/R̄) + me               (3)
+
+                                                                   where R̄ is the weighted average of all cyclotron frequency
+                                                                   ratios, Mref is the atomic mass of the neutral reference
+                                                                   atom/molecule and me is the electron mass. Electron
+                                                                   binding energy is neglected as the statistical uncertainty
+                                                                   of the measurement dominates. All measurements re-
+                                                                   ported were performed with singly charged ions.
+                                                                      For all measurements, reference ion measurements are
+FIG. 2. A summed TOF spectrum for all of the 45 Cl mea-            interleaved with those of the ion of interest to obtain a
+surements taken using the LEBIT 9.4 T Penning trap mass            linearly interpolated value of B at the time the ion of
+spectrometer. The spectrum is formed by 3789 ions. The             interest is measured. Seven independent measurements
+width of the central dip corresponds to the inverse of the ex-     with tRF = 100 ms were made of 43 Cl+ using 39 K+ as
+citation time of tRF = 100 ms. A χ2 minimization fit to the        the reference, of which the final three utilized the pulsed
+analytical curve described in [39], depicted in red, was used to
+determine the frequency νRF = νc occurring at the minimum
+                                                                   Ramsey resonance technique [48]. Seven independent
+time-of-flight.                                                    measurements with tRF = 50 ms were made of 44 Cl+ ,
+                                                                   using [12 C14 N1 H2 16 O]+ (A = 44) and 39 K+ as refer-
+                                                                   ences. Four independent measurements with tRF = 100
+   The masses of 43−45 Cl were determined by the Time-of-          ms of 45 Cl+ were made using [28 Si16 O1 H]+ (A = 45) as
+Flight Ion Cyclotron Resonance (TOF-ICR) technique.                the reference ion. The molecules used as references were
+Ions extracted from the cooler-buncher were steered off-           produced in the gas cell due to ionization of impurities in
+axis with Lorentz steerers [47], inducing initial mag-             helium gas and were co-delivered with the ion of interest.
+netron motion upon capture in the trap. An azimuthal               The constituent masses of such molecules are known with
+quadrupolar RF field pulse νRF close to the expected               high precision, resulting in a well-defined cyclotron fre-
+cyclotron frequency is applied to the ions for a chosen            quency that enabled their identification and subsequent
+excitation time, tRF . In the case where νRF = νc , the            use as reference species. Each measurement required be-
+slow magnetron motion is fully converted into the fast             tween 20 min and 2 hr to produce a resonance curve,
+reduced cyclotron motion, increasing the radial kinetic            depending on the isotope.
+energy of the ions. Upon ejection from the trap, ions
+move through the magnetic field gradient before strik-
+ing the Multi-Channel Plate (MCP) detector. Ions with                                     RESULTS
+larger radial kinetic energy experience a greater force
+when moving through the magnetic field gradient due                   The resulting difference of the frequency ratio for each
+to their interaction with the magnetic moment, causing             individual measurement, R, from the mean frequency ra-
+them to arrive at the MCP detector faster and, therefore,          tio, R̄, for the series of measurements is shown in Fig. 3.
+producing a shorter time of flight (TOF). Repeating the               Several sources of systematic effects contribute to the
+cycle of trapping, excitation, and measurement at differ-          uncertainty δR in R̄. When 39 K+ is used as the refer-
+ent RF frequencies results in a resonance curve with a             ence ion, there is a mass difference of a few mass units
+minimum at νRF = νc . An example of this resonance                 between it and the ion of interest. It has been found
+curve with the summed 45 Cl data is shown in Fig. 2.               that systematic shifts in R̄ (Eq. 3) scale linearly with
+   A reference ion is needed to obtain the mass of the ion         this mass difference, which is over an order of magni-
+of interest. This reference enables the mass of the ion of         tude smaller than the statistical uncertainty. There are
+interest to be determined relative to the reference mass           also mass-dependent shifts related to inhomogeneity in
+via the cyclotron frequency ratio R,                               the magnetic field and trap imperfections, which have
+                                                                   been studied at LEBIT in detail and are known to add
+                           νc         q · mref                     δR ≈ 2 × 10−10 /u [51], as well as non-linear temporal
+                   R=             =                         (2)    shifts which contribute δR < 10−9 per hour [52]. To
+                         νc,ref       qref · m
+                                                                   mitigate these, regular reference measurements were con-
+where q and qref are the charges and m and mref are                ducted. Isobaric contamination was mitigated using a
+the masses of the ion of interest and the reference ion,           dipolar RF excitation applied to the central ring elec-
+respectively.                                                      trode near their respective reduced cyclotron frequencies
+  For the case when both the reference ion and the ion             [53]. Finally, events with greater than six detected ions
+                                                                                                                            4
+
+
+TABLE I. Mean ratios R̄ and the corresponding mass excesses calculated from the data shown in Fig. 3. Values from the
+AME2020 [49] are shown for comparison. Half-lives are taken from the NUBASE2020 evaluation [50].
+
+                                                                                                    Mass Excess (keV)
+Ion of Interest          Half-life              Reference            R̄ = νc /νc,ref           This work          AME2020
+
+43
+     Cl+                 3.13(9) s                39
+                                                       K+           0.906677379(40)          -24114.4(1.7)        -24160(60)
+
+44
+     Cl+               562(106) ms          [12 C14 N1 H16
+                                                        2 O]
+                                                            +
+                                                                    1.00080941(39)           -20453.0(16.1)
+                                                   39 +
+                                                     K              0.88597939(30)           -20448.6(14.0)
+                                                                       Average               -20450.8(10.6)       -20480(90)
+
+45
+     Cl+                413(25) ms            [28 Si16 O1 H]+       0.999983276(89)          -18240.1(3.7)       -18260(140)
+
+
+
+were discarded to avoid shifts from Coulomb interactions
+in the trap for all measurements.
+
+
+
+
+                                                                  FIG. 4. Comparison between the values found for the 43−45 Cl
+                                                                  mass excesses obtained in this work (red triangle) and pre-
+                                                                  vious works subtracting the experimental mass excess from
+                                                                  the AME2020 mass excess. The gray band represents the
+                                                                  AME2020 one standard deviation.
+
+
+                                                                                         DISCUSSION
+
+                                                                     The mass values obtained in this work agree well with
+FIG. 3. Difference of the measured frequency ratio R from         the AME2020 and are more precise, see Table I. Using
+the mean ratio R̄ for each independent series of measurements.    these newly obtained masses, an evaluation of the neu-
+The data points are grouped by the reference ion, as indicated.
+                                                                  tron shell gap up to N = 28 can be performed. In this
+Gray band shows the ±1σ uncertainty in R̄.
+                                                                  evaluation, quantities known as mass filters are of inter-
+                                                                  est, determined via mass differences. One such quantity
+                                                                  is the three-point estimator of the pairing gap, defined as
+   The mean frequency ratios R̄ for each independent se-
+ries of measurements are listed in Table I, along with their                           (−1)N
+statistical uncertainties. Additionally, Fig. 4 shows the            ∆3n (N, Z) =            [ME(N + 1, Z)
+                                                                                         2                                (4)
+results compared to both the Atomic Mass Evaluation                                     − 2ME(N, Z) + ME(N − 1, Z)]
+2020 (AME2020) [49] and the previous measurements of
+these isotopes [34, 35]. Each measured isotope is less            where ME denotes the mass excess of the respective iso-
+bound by 45.5(60.0) keV, 29.5(90.6) keV, and 19.8(140.0)          tope. This quantity is most commonly used to show the
+keV than the AME2020 value, with an increased preci-              odd-even staggering effect, which is produced by the en-
+sion by a factor of 34, 8, and 37 for 43 Cl, 44 Cl, and 45 Cl     ergy discrepancy between even and odd numbered nuclei
+respectively.                                                     due to the presence or absence of paired nuclei. At the
+                                                                                                                        5
+
+crossing of a shell closure, this staggering is enhanced, as    between theory and experiment was found for the argon
+the ∆3n is also related to the single-particle level spacing    chain in the N = 28 region [11, 59].
+[54]. It is related to the one-neutron shell gap via               From updated VS-IMSRG calculations that use the
+                                                                1.8/2.0(EM) NN+3N Hamiltonian and include a correc-
+                                                                tion for systematic error through Bayesian analysis [5],
+        ∆1n (Nclosure , Z) = 2 × ∆3n (Nclosure , Z).     (5)    the S1n values and their errors were used to calculate the
+                                                                theoretical ∆3n values for the chlorine chain based on
+   From this relation, one would expect a significant en-       Eq. 5, shown as the shaded region in Fig. 5. The errors
+hancement at N = 28. Figure 5 shows the ∆3n for the             shown in this shaded region are propagated from the 68%
+potassium, chlorine, and phosphorus chains. The masses          uncertainty band of the posterior distribution for the S1n
+measured in this work contribute to the calculated values       values outlined in [5]. The plot shows that the trend in
+at N = 25 through N = 29 for the chlorine chain. The            the calculation from the experimental data is consistent
+plot shows a significant decrease in the one-neutron shell      with the VS-IMSRG calculations, albeit with some offset
+gap for chlorine (∆1n (28, 17) = 2.294 ± 0.098 MeV) com-        within error, until the point at N = 29, where the er-
+pared to potassium (∆1n (28, 19) = 3.726 ± 0.002 MeV),          ror bar remains large due to the dominant contribution
+while maintaining a slightly greater one-neutron shell gap      of the mass uncertainty for 46 Cl and 47 Cl. If confirmed,
+compared to phosphorus (∆1n (28, 15) = 2.122 ± 0.591            this discrepancy in the trend could provide additional in-
+MeV). This is expected as the proton number decreases,          sight into pairing effects and the mean field contribution
+however, it should be noted that the chlorine value at          [35, 54]. As such, precise mass measurements beyond
+N = 28 still requires the use of the AME2020 value for          N = 28 would be required to better characterize the
+46
+   Cl. Due to the large uncertainty remaining for both          shape of the three-point estimator and the strength of
+chlorine and phosphorus, the difference in their ∆1n val-       the shell closure for the chlorine chain.
+ues may be more or less pronounced.
+
+                                                                                   CONCLUSIONS
+
+                                                                   Penning trap mass measurements of 43−45 Cl were per-
+                                                                formed at LEBIT, improving the uncertainty of these iso-
+                                                                topes by up to a factor of ∼40. The results are in agree-
+                                                                ment with previous values from the AME2020 and enable
+                                                                more precise determinations of nuclear structure effects
+                                                                using mass filters. Theoretical calculations and measure-
+                                                                ment calculations of the three-point estimator agree rea-
+                                                                sonably well. However, the large uncertainty from the
+                                                                less precise and unmeasured masses from AME2020 does
+                                                                not yet allow the N = 28 shell closure strength to be
+                                                                determined with desirable accuracy. High-precision mass
+                                                                measurements of 46,47 Cl, as well as measurements in the
+                                                                S and P isotope chains beyond N = 28, would bring clar-
+                                                                ity to this question. As of 2022, LEBIT is now coupled to
+FIG. 5. The three-point estimator of the pairing gap ranging    the Facility for Rare Isotope Beams (FRIB), which can
+from N = 24 to N = 30. Potassium (Z = 19) and phospho-          provide the necessary rates for high-precision measure-
+rus (Z = 15) values are extracted from the AME2020 and          ments beyond N = 28 and down the isotopic chains of
+are represented by squares and triangles, respectively. Black
+                                                                interest, making them within reach in the near future.
+circles represent chlorine (Z = 17) values from the AME2020,
+and the calculated values impacted by this work are shown
+as blue circles. All calculated values that include AME2020
+extrapolations are indicated by open shapes. VS-IMSRG val-                    ACKNOWLEDGMENTS
+ues and uncertainties are indicated by orange dots and the
+shaded orange region.                                              This material is based upon work supported by the
+                                                                U.S. Department of Energy, Office of Science, Office
+   Additionally, comparing to theoretical models utilizing      of Nuclear Physics, and used resources of the Facility
+ab initio methods and interactions developed in chiral          for Rare Isotope Beams (FRIB) Operations, which is a
+effective field theory [55] in this region is critical con-     DOE Office of Science User Facility under Award Num-
+sidering that binding energy observables validate where         ber DE-SC0023633. This work was conducted with the
+these models are successful and where additional insight        support of Michigan State University and the U.S. Na-
+can be gained. Using the VS-IMSRG [56–59], agreement            tional Science Foundation under contracts nos. PHY-
+                                                                                                                                  6
+
+1565546 and PHY-2111185, the DOE, Office of Nuclear                    F. Herfurth, A. Herlert, J. D. Holt, J. Karthein, D. Lun-
+Physics under contract no. DE-AC02-06CH11357, DE-                      ney, V. Manea, P. Navrátil, D. Neidherr, M. Rosen-
+AC02-05CH11231, and DE-SC0022538. A.A.V acknowl-                       busch, L. Schweikhard, A. Schwenk, V. Somà, A. Welker,
+edges support from the DOE, Office of Nuclear Physics                  F. Wienholtz, R. N. Wolf, and K. Zuber, Examining the
+                                                                       N = 28 shell closure through high-precision mass mea-
+under contract no. DE-AC02-06CH11357 and NSERC                         surements of 46–48 Ar, Phys. Rev. C 102, 014301 (2020).
+(Canada), Application No. SAPPJ-2018-00028. C.M.I.                [12] L. A. Riley, I. Conroy, A. M. Himmelreich, M. Heinze,
+acknowledges support from the ASET Traineeship under                   J. Kosa, B. McNulty, P. D. Cottle, M. Spieker, A. Volya,
+the DOE award no. DE-SC0018362.                                        A. L. Conley, D. Houlihan, B. Kelly, K. W. Kemper,
+                                                                       S. M. Ali, T. Beck, S. A. Gillespie, M. Hausmann,
+                                                                       S. Noji, J. Pereira, D. Weisshaar, J. Chung-Jung, P. Far-
+                                                                       ris, A. Gade, G. Grauvogel, A. M. Hill, Z. Rahman,
+                                                                       R. G. T. Zegers, B. Longfellow, and N. D. Pathirana,
+   ∗
+     erington@frib.msu.edu                                             Determination of proton and neutron contributions to
+                                                                                     +
+ [1] M. G. Mayer, On Closed Shells in Nuclei. II, Phys. Rev.           the 0+g.s. → 21 excitations in
+                                                                                                      42
+                                                                                                         Si and 44 S using inelastic
+     75, 1969 (1949).                                                  proton scattering in inverse kinematics and intermediate-
+ [2] T. Otsuka, R. Fujimoto, Y. Utsuno, B. A. Brown,                   energy Coulomb excitation, Phys. Rev. C 112, 014331
+     M. Honma, and T. Mizusaki, Magic Numbers in Exotic                (2025).
+     Nuclei and Spin-Isospin Properties of the NN Interac-        [13] B. Bastin, S. Grévy, D. Sohler, O. Sorlin, Z. Dombrádi,
+     tion, Phys. Rev. Lett. 87, 082502 (2001).                         N. L. Achouri, J. C. Angélique, F. Azaiez, D. Bai-
+ [3] O. Sorlin and M.-G. Porquet, Nuclear magic numbers:               borodin, R. Borcea, C. Bourgeois, A. Buta, A. Bürger,
+     New features far from stability, Progress in Particle and         R. Chapman, J. C. Dalouzy, Z. Dlouhy, A. Drouard,
+     Nuclear Physics 61, 602 (2008).                                   Z. Elekes, S. Franchoo, S. Iacob, B. Laurent, M. Lazar,
+ [4] N. Smirnova, B. Bally, K. Heyde, F. Nowacki, and                  X. Liang, E. Liénard, J. Mrazek, L. Nalpas, F. Negoita,
+     K. Sieja, Shell evolution and nuclear forces, Physics Let-        N. A. Orr, Y. Penionzhkevich, Z. Podolyák, F. Pougheon,
+     ters B 686, 109 (2010).                                           P. Roussel-Chomaz, M. G. Saint-Laurent, M. Stanoiu,
+ [5] S. R. Stroberg, J. D. Holt, A. Schwenk, and J. Simonis,           I. Stefan, F. Nowacki, and A. Poves, Collapse of the
+     Ab Initio Limits of Atomic Nuclei, Phys. Rev. Lett. 126,          N = 28 Shell Closure in 42 Si, Phys. Rev. Lett. 99, 022503
+     022501 (2021).                                                    (2007).
+ [6] H. Scheit, T. Glasmacher, B. A. Brown, J. A. Brown,          [14] S. Takeuchi, M. Matsushita, N. Aoi, P. Doornenbal,
+     P. D. Cottle, P. G. Hansen, R. Harkewicz, M. Hellström,          K. Li, T. Motobayashi, H. Scheit, D. Steppenbeck,
+     R. W. Ibbotson, J. K. Jewell, K. W. Kemper, D. J. Mor-            H. Wang, H. Baba, D. Bazin, L. Càceres, H. Crawford,
+     rissey, M. Steiner, P. Thirolf, and M. Thoennessen, New           P. Fallon, R. Gernhäuser, J. Gibelin, S. Go, S. Grévy,
+     Region of Deformation: The Neutron-Rich Sulfur Iso-               C. Hinke, C. R. Hoffman, R. Hughes, E. Ideguchi,
+     topes, Phys. Rev. Lett. 77, 3967 (1996).                          D. Jenkins, N. Kobayashi, Y. Kondo, R. Krücken,
+ [7] S. Calinescu, L. Cáceres, S. Grévy, O. Sorlin,                  T. Le Bleis, J. Lee, G. Lee, A. Matta, S. Michimasa,
+     Z. Dombrádi, M. Stanoiu, R. Astabatyan, C. Borcea,               T. Nakamura, S. Ota, M. Petri, T. Sako, H. Saku-
+     R. Borcea, M. Bowry, W. Catford, E. Clément, S. Fran-            rai, S. Shimoura, K. Steiger, K. Takahashi, M. Takechi,
+     choo, R. Garcia, R. Gillibert, I. H. Guerin, I. Kuti,             Y. Togano, R. Winkler, and K. Yoneda, Well Devel-
+     S. Lukyanov, A. Lepailleur, V. Maslov, P. Mor-                    oped Deformation in 42 Si, Phys. Rev. Lett. 109, 182501
+     fouace, J. Mrazek, F. Negoita, M. Niikura, L. Perrot,             (2012).
+     Z. Podolyák, C. Petrone, Y. Penionzhkevich, T. Roger,       [15] S. R. Stroberg, A. Gade, J. A. Tostevin, V. M. Bader,
+     F. Rotaru, D. Sohler, I. Stefan, J. C. Thomas, Z. Vajta,          T. Baugher, D. Bazin, J. S. Berryman, B. A. Brown,
+     and E. Wilson, Coulomb excitation of 44 Ca and 46 Ar,             C. M. Campbell, K. W. Kemper, C. Langer, E. Lunder-
+     Phys. Rev. C 93, 044333 (2016).                                   berg, A. Lemasson, S. Noji, F. Recchia, C. Walz, D. Weis-
+ [8] R. Winkler, A. Gade, T. Baugher, D. Bazin, B. A.                  shaar, and S. J. Williams, Single-particle structure of sil-
+     Brown, T. Glasmacher, G. F. Grinyer, R. Meharc-                   icon isotopes approaching 42 Si, Phys. Rev. C 90, 034301
+     hand, S. McDaniel, A. Ratkiewicz, and D. Weisshaar,               (2014).
+     Quadrupole Collectivity beyond N = 28: Intermediate-         [16] A. Gade, B. A. Brown, J. A. Tostevin, D. Bazin,
+     Energy Coulomb Excitation of 47,48 Ar, Phys. Rev. Lett.           P. C. Bender, C. M. Campbell, H. L. Crawford, B. El-
+     108, 182501 (2012).                                               man, K. W. Kemper, B. Longfellow, E. Lunderberg,
+ [9] R. W. Ibbotson, T. Glasmacher, P. F. Mantica, and                 D. Rhodes, and D. Weisshaar, Is the Structure of 42 Si
+     H. Scheit, Coulomb excitation of odd-A neutron-rich               Understood?, Phys. Rev. Lett. 122, 222501 (2019).
+     π(s − d) and ν(f − p) shell nuclei, Phys. Rev. C 59, 642     [17] T. Glasmacher, B. Brown, M. Chromik, P. Cottle,
+     (1999).                                                           M. Fauerbach, R. Ibbotson, K. Kemper, D. Morrissey,
+[10] B. Longfellow, D. Weisshaar, A. Gade, B. A. Brown,                H. Scheit, D. Sklenicka, and M. Steiner, Collectivity in
+                                                                       44
+     D. Bazin, K. W. Brown, B. Elman, J. Pereira, D. Rhodes,              S, Physics Letters B 395, 163 (1997).
+     and M. Spieker, Shape Changes in the N = 28 Island of        [18] A. Gade, P. Adrich, D. Bazin, B. A. Brown, J. M. Cook,
+     Inversion: Collective Structures Built on Configuration-          C. A. Diget, T. Glasmacher, S. McDaniel, A. Ratkiewicz,
+     Coexisting States in 43 S, Phys. Rev. Lett. 125, 232501           K. Siwek, and D. Weisshaar, In-Beam γ-Ray Spec-
+     (2020).                                                           troscopy of Very Neutron-Rich Nuclei: Excited States
+[11] M. Mougeot, D. Atanasov, C. Barbieri, K. Blaum,                   in 46 S and 48 Ar, Phys. Rev. Lett. 102, 182502 (2009).
+     M. Breitenfeld, A. de Roubin, T. Duguet, S. George,          [19] L. Gaudefroy, J. M. Daugas, M. Hass, S. Grévy,
+                                                                       C. Stodel, J. C. Thomas, L. Perrot, M. Girod, B. Rossé,
+                                                                                                                                7
+
+     J. C. Angélique, D. L. Balabanski, E. Fiori, C. Force,             rissey, G. K. Pang, A. M. Prinke, J. Savory, P. Schury,
+     G. Georgiev, D. Kameda, V. Kumar, R. L. Lozeva,                     S. Schwarz, and C. S. Sumithrarachchi, High-precision
+     I. Matea, V. Méot, P. Morel, B. S. N. Singh, F. Nowacki,           Penning trap mass measurements of neutron-rich sulfur
+     and G. Simpson, Shell Erosion and Shape Coexistence in              isotopes at the N = 28 shell closure, Phys. Rev. C 80,
+     43
+     16 S27 , Phys. Rev. Lett. 102, 092501 (2009).                       064321 (2009).
+[20] C. Force, S. Grévy, L. Gaudefroy, O. Sorlin, L. Cáceres,     [29] R. Ringle, S. Schwarz, and G. Bollen, Penning trap mass
+     F. Rotaru, J. Mrazek, N. L. Achouri, J. C. Angélique,              spectrometry of rare isotopes produced via projectile
+     F. Azaiez, B. Bastin, R. Borcea, A. Buta, J. M. Dau-                fragmentation at the LEBIT facility, International Jour-
+     gas, Z. Dlouhy, Z. Dombrádi, F. De Oliveira, F. Negoita,           nal of Mass Spectrometry 349-350, 87 (2013), 100 years
+     Y. Penionzhkevich, M. G. Saint-Laurent, D. Sohler,                  of Mass Spectrometry.
+     M. Stanoiu, I. Stefan, C. Stodel, and F. Nowacki, Prolate-     [30] M. Mukherjee, D. Beck, K. Blaum, G. Bollen, J. Dilling,
+     Spherical Shape Coexistence at N = 28 in 44 S, Phys.                S. George, F. Herfurth, A. Herlert, A. Kellerbauer, H.-
+     Rev. Lett. 105, 102501 (2010).                                      J. Kluge, S. Schwarz, L. Schweikhard, and C. Yazidjian,
+[21] D. Santiago-Gonzalez, I. Wiedenhöver, V. Abramkina,                ISOLTRAP: An on-line Penning trap for mass spectrom-
+     M. L. Avila, T. Baugher, D. Bazin, B. A. Brown, P. D.               etry on short-lived nuclides, The European Physical Jour-
+     Cottle, A. Gade, T. Glasmacher, K. W. Kemper, S. Mc-                nal A 35, 1 (2008).
+     Daniel, A. Rojas, A. Ratkiewicz, R. Meharchand, E. C.          [31] R. Wolf, F. Wienholtz, D. Atanasov, D. Beck, K. Blaum,
+     Simpson, J. A. Tostevin, A. Volya, and D. Weisshaar,                C. Borgmann, F. Herfurth, M. Kowalska, S. Kreim,
+     Triple configuration coexistence in 44 S, Phys. Rev. C 83,          Y. A. Litvinov, D. Lunney, V. Manea, D. Neidherr,
+     061305 (2011).                                                      M. Rosenbusch, L. Schweikhard, J. Stanja, and K. Zuber,
+[22] B. Longfellow, D. Weisshaar, A. Gade, B. A. Brown,                  ISOLTRAP’s multi-reflection time-of-flight mass separa-
+     D. Bazin, K. W. Brown, B. Elman, J. Pereira, D. Rhodes,             tor/spectrometer, International Journal of Mass Spec-
+     and M. Spieker, Quadrupole collectivity in the neutron-             trometry 349-350, 123 (2013), 100 years of Mass Spec-
+     rich sulfur isotopes 38,40,42,44 S, Phys. Rev. C 103, 054309        trometry.
+     (2021).                                                        [32] S. Bhattacharyya, M. Rejmund, A. Navin, E. Cau-
+[23] J. J. Parker, I. Wiedenhöver, P. D. Cottle, J. Baker,              rier, F. Nowacki, A. Poves, R. Chapman, D. O’Donnell,
+     D. McPherson, M. A. Riley, D. Santiago-Gonzalez,                    M. Gelin, A. Hodsdon, X. Liang, W. Mittig, G. Mukher-
+     A. Volya, V. M. Bader, T. Baugher, D. Bazin, A. Gade,               jee, F. Rejmund, M. Rousseau, P. Roussel-Chomaz, K.-
+     T. Ginter, H. Iwasaki, C. Loelius, C. Morse, F. Recchia,            M. Spohr, and C. Theisen, Structure of Neutron-Rich Ar
+     D. Smalley, S. R. Stroberg, K. Whitmore, D. Weisshaar,              Isotopes Beyond N = 28, Phys. Rev. Lett. 101, 032501
+     A. Lemasson, H. L. Crawford, A. O. Macchiavelli, and                (2008).
+     K. Wimmer, Isomeric Character of the Lowest Observed           [33] A. Gade, D. Bazin, C. A. Bertulani, B. A. Brown, C. M.
+     4+ State in 44 S, Phys. Rev. Lett. 118, 052501 (2017).              Campbell, J. A. Church, D. C. Dinca, J. Enders, T. Glas-
+[24] F. Nowacki, A. Poves, E. Caurier, and B. Bounthong,                 macher, P. G. Hansen, Z. Hu, K. W. Kemper, W. F.
+     Shape Coexistence in 78 Ni as the Portal to the Fifth Is-           Mueller, H. Olliver, B. C. Perry, L. A. Riley, B. T.
+     land of Inversion, Phys. Rev. Lett. 117, 272501 (2016).             Roeder, B. M. Sherrill, J. R. Terry, J. A. Tostevin, and
+[25] A. Gade, B. A. Brown, D. Bazin, C. M. Campbell,                     K. L. Yurkewicz, Knockout from 46 Ar : ℓ = 3 neutron
+     J. A. Church, D. C. Dinca, J. Enders, T. Glasmacher,                removal and deviations from eikonal theory, Phys. Rev.
+     M. Horoi, Z. Hu, K. W. Kemper, W. F. Mueller, T. Ot-                C 71, 051301 (2005).
+     suka, L. A. Riley, B. T. Roeder, T. Suzuki, J. R. Terry,       [34] F. Sarazin, H. Savajols, W. Mittig, F. Nowacki, N. A.
+     K. L. Yurkewicz, and H. Zwahlen, Evolution of the                   Orr, Z. Ren, P. Roussel-Chomaz, G. Auger, D. Bai-
+     E(1/2+             +
+             1 ) − E(3/21 ) energy spacing in odd-mass K, Cl,            borodin, A. V. Belozyorov, C. Borcea, E. Caurier,
+     and P isotopes for N = 20−28, Phys. Rev. C 74, 034322               Z. Dlouhý, A. Gillibert, A. S. Lalleman, M. Lewitowicz,
+     (2006).                                                             S. M. Lukyanov, F. de Oliveira, Y. E. Penionzhkevich,
+[26] L. A. Riley, D. Bazin, J. Belarge, P. C. Bender, B. A.              D. Ridikas, H. Sakuraı̈, O. Tarasov, and A. de Vismes,
+     Brown, P. D. Cottle, B. Elman, A. Gade, S. D. Gregory,              Shape Coexistence and the N = 28 Shell Closure Far
+     E. B. Haldeman, K. W. Kemper, B. R. Klybor, M. A.                   from Stability, Phys. Rev. Lett. 84, 5062 (2000).
+     Liggett, S. Lipschutz, B. Longfellow, E. Lunderberg,           [35] B. Jurado, H. Savajols, W. Mittig, N. Orr, P. Roussel-
+     T. Mijatovic, J. Pereira, L. M. Skiles, R. Titus, A. Volya,         Chomaz, D. Baiborodin, W. Catford, M. Chartier, C. De-
+     D. Weisshaar, J. C. Zamora, and R. G. T. Zegers, Inverse-           monchy, Z. Dlouhý, A. Gillibert, L. Giot, A. Khouaja,
+     kinematics proton scattering from 42,44 S,41,43 P, and the          A. Lépine-Szily, S. Lukyanov, J. Mrazek, Y. Penionzhke-
+     collapse of the N = 28 major shell closure, Phys. Rev. C            vich, S. Pita, M. Rousseau, and A. Villari, Mass mea-
+     100, 044312 (2019).                                                 surements of neutron-rich nuclei near the N = 20 and 28
+[27] V. Tripathi, B. Longfellow, A. Volya, E. Rubino,                    shell closures, Physics Letters B 649, 43 (2007).
+     C. Benetti, J. F. Perello, S. L. Tabor, S. N. Liddick,         [36] Z. Meisel, S. George, S. Ahn, J. Browne, D. Bazin,
+     P. C. Bender, M. P. Carpenter, J. J. Carroll, A. Chester,           B. A. Brown, J. F. Carpino, H. Chung, R. H. Cyburt,
+     C. J. Chiara, K. Childers, B. R. Clark, B. P. Crider,               A. Estradé, M. Famiano, A. Gade, C. Langer, M. Matoš,
+     J. T. Harke, R. Jain, S. Luitel, M. J. Mogannam,                    W. Mittig, F. Montes, D. J. Morrissey, J. Pereira,
+     T. H. Ogunbeku, A. L. Richard, S. Saha, O. A. Shehu,                H. Schatz, J. Schatz, M. Scott, D. Shapira, K. Smith,
+     R. Unz, Y. Xiao, and Y. Zhu, Exploring β decay and                  J. Stevens, W. Tan, O. Tarasov, S. Towers, K. Wimmer,
+     β-delayed neutron emission in exotic 46,47 Cl isotopes              J. R. Winkelbauer, J. Yurkon, and R. G. T. Zegers, Mass
+     (2025), arXiv:2502.19378 [nucl-ex].                                 Measurements Demonstrate a Strong N = 28 Shell Gap
+[28] R. Ringle, C. Bachelet, M. Block, G. Bollen, M. Facina,             in Argon, Phys. Rev. Lett. 114, 022501 (2015).
+     C. M. Folden, C. Guénaut, A. A. Kwiatkowski, D. J. Mor-
+                                                                                                                                8
+
+[37] G. Bollen, R. B. Moore, G. Savard, and H. Stolzen-                Spectrometry 263, 38 (2007).
+     berg, The accuracy of heavy-ion mass measurements            [48] M. Kretzschmar, The Ramsey method in high-precision
+     using time of flight-ion cyclotron resonance in a Pen-            mass spectrometry with Penning traps: Theoretical foun-
+     ning trap, Journal of Applied Physics 68, 4355 (1990),            dations, International Journal of Mass Spectrometry
+     https://doi.org/10.1063/1.346185.                                 264, 122 (2007).
+[38] S. Becker, G. Bollen, F. Kern, H.-J. Kluge, R. Moore,        [49] M. Wang, W. Huang, F. Kondev, G. Audi, and S. Naimi,
+     G. Savard, L. Schweikhard, and H. Stolzenberg, Mass               The AME 2020 atomic mass evaluation (II). Tables,
+     measurements of very high accuracy by time-of-flight ion          graphs and references*, Chinese Physics C 45, 030003
+     cyclotron resonance of ions injected into a Penning trap,         (2021).
+     International Journal of Mass Spectrometry and Ion Pro-      [50] F. G. Kondev, M. Wang, W. J. Huang, S. Naimi, and
+     cesses 99, 53 (1990).                                             G. Audi, The NUBASE2020 evaluation of nuclear physics
+[39] M. König, G. Bollen, H.-J. Kluge, T. Otto, and J. Sz-            properties*, Chin. Phys. C 45, 030001 (2021).
+     erypo, Quadrupole excitation of stored ion motion at the     [51] K. Gulyuz, J. Ariche, G. Bollen, S. Bustabad, M. Eibach,
+     true cyclotron frequency, International Journal of Mass           C. Izzo, S. J. Novario, M. Redshaw, R. Ringle, R. San-
+     Spectrometry and Ion Processes 142, 95 (1995).                    dler, S. Schwarz, and A. A. Valverde, Determination of
+[40] D. Morrissey, B. Sherrill, M. Steiner, A. Stolz, and              the direct double-β-decay Q value of 96 Zr and atomic
+     I. Wiedenhoever, Commissioning the A1900 projectile               masses of 90−92,94,96 Zr and 92,94−98,100 Mo, Phys. Rev. C
+     fragment separator, Nuclear Instruments and Methods               91, 055501 (2015).
+     in Physics Research Section B: Beam Interactions with        [52] R. Ringle, T. Sun, G. Bollen, D. Davies, M. Facina,
+     Materials and Atoms 204, 90 (2003), 14th International            J. Huikari, E. Kwan, D. J. Morrissey, A. Prinke,
+     Conference on Electromagnetic Isotope Separators and              J. Savory, P. Schury, S. Schwarz, and C. S. Sum-
+     Techniques Related to their Applications.                         ithrarachchi, High-precision Penning trap mass measure-
+[41] C. Sumithrarachchi, D. Morrissey, S. Schwarz, K. Lund,            ments of 37,38 Ca and their contributions to conserved vec-
+     G. Bollen, R. Ringle, G. Savard, and A. Villari, Beam             tor current and isobaric mass multiplet equation, Phys.
+     thermalization in a large gas catcher, Nuclear Instru-            Rev. C 75, 055503 (2007).
+     ments and Methods in Physics Research Section B: Beam        [53] K. Blaum, D. Beck, G. Bollen, P. Delahaye, C. Guénaut,
+     Interactions with Materials and Atoms 463, 305 (2020).            F. Herfurth, A. Kellerbauer, H.-J. Kluge, D. Lunney,
+[42] K. Lund, G. Bollen, D. Lawton, D. Morrissey, J. Ottar-            S. Schwarz, L. Schweikhard, and C. Yazidjian, Popula-
+     son, R. Ringle, S. Schwarz, C. Sumithrarachchi, A. Vil-           tion inversion of nuclear states by a Penning trap mass
+     lari, and J. Yurkon, Online tests of the Advanced Cryo-           spectrometer, Europhysics Letters 67, 586 (2004).
+     genic Gas Stopper at NSCL, Nuclear Instruments and           [54] W. Satula, J. Dobaczewski, and W. Nazarewicz, Odd-
+     Methods in Physics Research Section B: Beam Interac-              Even Staggering of Nuclear Masses: Pairing or Shape
+     tions with Materials and Atoms 463, 378 (2020).                   Effect?, Phys. Rev. Lett. 81, 3599 (1998).
+[43] G. Bollen, “Ion surfing” with radiofrequency carpets,        [55] H. Hergert, A Guided Tour of ab initio Nu-
+     International Journal of Mass Spectrometry 299, 131               clear Many-Body Theory, Frontiers in Physics 8,
+     (2011).                                                           10.3389/fphy.2020.00379 (2020).
+[44] S. Schwarz, G. Bollen, R. Ringle, J. Savory, and             [56] S. R. Stroberg, H. Hergert, J. D. Holt, S. K. Bogner, and
+     P. Schury, The LEBIT ion cooler and buncher, Nuclear              A. Schwenk, Ground and excited states of doubly open-
+     Instruments and Methods in Physics Research Section A:            shell nuclei from ab initio valence-space Hamiltonians,
+     Accelerators, Spectrometers, Detectors and Associated             Phys. Rev. C 93, 051301 (2016).
+     Equipment 816, 131 (2016).                                   [57] S. R. Stroberg, A. Calci, H. Hergert, J. D. Holt, S. K.
+[45] R. Ringle, G. Bollen, A. Prinke, J. Savory, P. Schury,            Bogner, R. Roth, and A. Schwenk, Nucleus-Dependent
+     S. Schwarz, and T. Sun, The LEBIT 9.4T Penning trap               Valence-Space Approach to Nuclear Structure, Phys.
+     mass spectrometer, Nuclear Instruments and Methods in             Rev. Lett. 118, 032502 (2017).
+     Physics Research Section A: Accelerators, Spectrometers,     [58] S. R. Stroberg, H. Hergert, S. K. Bogner, and J. D. Holt,
+     Detectors and Associated Equipment 604, 536 (2009).               Nonempirical Interactions for the Nuclear Shell Model:
+[46] G. Gabrielse, Why Is Sideband Mass Spectrometry Pos-              An Update, Annual Review of Nuclear and Particle Sci-
+     sible with Ions in a Penning Trap?, Phys. Rev. Lett. 102,         ence 69, 307–362 (2019).
+     172501 (2009).                                               [59] H. Hergert, S. Bogner, T. Morris, A. Schwenk, and
+[47] R. Ringle, G. Bollen, A. Prinke, J. Savory, P. Schury,            K. Tsukiyama, The In-Medium Similarity Renormaliza-
+     S. Schwarz, and T. Sun, A “Lorentz” steerer for ion in-           tion Group: A novel ab initio method for nuclei, Physics
+     jection into a Penning trap, International Journal of Mass        Reports 621, 165 (2016), memorial Volume in Honor of
+                                                                       Gerald E. Brown.
+
