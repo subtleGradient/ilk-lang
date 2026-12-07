@@ -50,7 +50,7 @@ this page is a diagnostic of the code, not a prediction or a score.
   - L1890 `right=0.0` (no tail beyond 12.42 fm).
   - L1880 `k_modes = (0, 2, 4, 6)`.
   - L1905 selection `eigh(h_hyp)[0][1]`.
-  - L1866–1868 `dgs, _ = delta_t_gordon_perp(...)`.
+  - L1871 `dgs, _ = delta_t_gordon_perp(...)`.
 - The docstring (L17–22) and NG L95 still state 7.466 MeV, −2.46% / −2.45%.
 - **Cross-pin consistency:**
   - The control reproduces the `d2bda8d` receipt E(0⁺₂) = −84.822 MeV
