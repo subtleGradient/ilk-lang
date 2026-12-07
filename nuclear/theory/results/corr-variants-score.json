@@ -1,0 +1,469 @@
+{
+  "reference_zeros": {
+    "Sick-compilation": {
+      "zero": 1.8490449618439495,
+      "q_bracket": [
+        1.8151,
+        1.8723
+      ],
+      "endpoint_error_envelope": [
+        1.8474569199425845,
+        1.8506620047462636
+      ]
+    },
+    "AV18-IL7-GFMC-1b": {
+      "zero": 1.8820972616539975,
+      "q_bracket": [
+        1.8,
+        1.9
+      ],
+      "endpoint_error_envelope": [
+        1.8752236185547957,
+        1.8888498547567174
+      ]
+    },
+    "AV18-IL7-GFMC-1b+2b": {
+      "zero": 1.8856247427230406,
+      "q_bracket": [
+        1.75,
+        2.0
+      ],
+      "endpoint_error_envelope": [
+        1.87690969093047,
+        1.8941481994459834
+      ]
+    }
+  },
+  "reference_moments": {
+    "magnetic_moment": {
+      "value": 0.822043,
+      "error": 3e-06
+    },
+    "quadrupole_moment": {
+      "value": -0.08059999999999999,
+      "error": 0.0006000000000000001
+    }
+  },
+  "comparators": {
+    "Q": {
+      "SA-NCSM": -0.08,
+      "NCSM": -0.064,
+      "VMC": -0.33,
+      "GFMC": -0.2
+    },
+    "mu": {
+      "GFMC IA": 0.817,
+      "GFMC SNPA": 0.807,
+      "GFMC chiral": 0.837,
+      "SA-NCSM": 0.839,
+      "NCSM": 0.838,
+      "VMC": 0.828
+    },
+    "zero": {
+      "AV18-IL7-GFMC-1b": 1.8820972616539975,
+      "AV18-IL7-GFMC-1b+2b": 1.8856247427230406
+    }
+  },
+  "states": {
+    "6Li": {
+      "identity": {
+        "norm": 1.6214071918914326,
+        "norm_se": 0.17240334374455227,
+        "issues": [
+          "bare angular norm not converged",
+          "bare norm replay outside tolerance"
+        ],
+        "rows": {
+          "Q": {
+            "estimate": 0.06487248434605215,
+            "se": 1.4129751441698848,
+            "abs_residual": 0.14547248434605214,
+            "upper_error": 3.48715870030783,
+            "closest_error_including_identity": 0.0005999999999999894,
+            "passed": false
+          },
+          "mu": {
+            "estimate": 0.8346646525203522,
+            "se": 0.06189146053600579,
+            "abs_residual": 0.012621652520352189,
+            "upper_error": 0.1589949566880059,
+            "closest_error_including_identity": 0.00504300000000002,
+            "passed": false
+          }
+        },
+        "pass": false
+      },
+      "V-local": {
+        "norm": 1.0844157135507997,
+        "norm_se": 0.08120983310530522,
+        "issues": [
+          "bare angular norm not converged",
+          "bare norm replay outside tolerance"
+        ],
+        "rows": {
+          "Q": {
+            "estimate": 4.294459650515629,
+            "se": 1.715261904916531,
+            "abs_residual": 4.375059650515628,
+            "upper_error": 8.431654055643225,
+            "closest_error_including_identity": 0.0005999999999999894,
+            "passed": false
+          },
+          "mu": {
+            "estimate": 1.4613116678558722,
+            "se": 0.714548979913128,
+            "abs_residual": 0.6392686678558722,
+            "upper_error": 2.32917700535042,
+            "closest_error_including_identity": 0.00504300000000002,
+            "passed": false
+          }
+        },
+        "pass": false
+      },
+      "state-load": {
+        "norm": 0.8612776034128767,
+        "norm_se": 0.05808834572742983,
+        "issues": [
+          "bare angular norm not converged",
+          "bare norm replay outside tolerance"
+        ],
+        "rows": {
+          "Q": {
+            "estimate": 4.828868007191604,
+            "se": 1.7925318865067128,
+            "abs_residual": 4.909468007191603,
+            "upper_error": 9.14880591877998,
+            "closest_error_including_identity": 0.0005999999999999894,
+            "passed": false
+          },
+          "mu": {
+            "estimate": 1.4603445673042714,
+            "se": 0.6942553788245316,
+            "abs_residual": 0.6383015673042715,
+            "upper_error": 2.280215538224289,
+            "closest_error_including_identity": 0.00504300000000002,
+            "passed": false
+          }
+        },
+        "pass": false
+      },
+      "packet-load": {
+        "norm": 0.8449906402793514,
+        "norm_se": 0.057190754113204484,
+        "issues": [
+          "bare angular norm not converged",
+          "bare norm replay outside tolerance"
+        ],
+        "rows": {
+          "Q": {
+            "estimate": 4.841454895656353,
+            "se": 1.7846149190205844,
+            "abs_residual": 4.922054895656353,
+            "upper_error": 9.142669179140036,
+            "closest_error_including_identity": 0.0005999999999999894,
+            "passed": false
+          },
+          "mu": {
+            "estimate": 1.4675078858144117,
+            "se": 0.70537435457833,
+            "abs_residual": 0.6454648858144117,
+            "upper_error": 2.3136752343921625,
+            "closest_error_including_identity": 0.00504300000000002,
+            "passed": false
+          }
+        },
+        "pass": false
+      },
+      "coordinate-load": {
+        "norm": 0.8758730769271907,
+        "norm_se": 0.06143440947148522,
+        "issues": [
+          "bare angular norm not converged",
+          "bare norm replay outside tolerance"
+        ],
+        "rows": {
+          "Q": {
+            "estimate": 4.765805169351834,
+            "se": 1.8677940898572705,
+            "abs_residual": 4.846405169351834,
+            "upper_error": 9.26373819186428,
+            "closest_error_including_identity": 0.0005999999999999894,
+            "passed": false
+          },
+          "mu": {
+            "estimate": 1.4174782910324397,
+            "se": 0.6548627665557867,
+            "abs_residual": 0.5954352910324398,
+            "upper_error": 2.1441857339368755,
+            "closest_error_including_identity": 0.00504300000000002,
+            "passed": false
+          }
+        },
+        "pass": false
+      },
+      "J1-local": {
+        "norm": 1.0311707952564102,
+        "norm_se": 0.10426157024380124,
+        "issues": [
+          "bare angular norm not converged",
+          "bare norm replay outside tolerance"
+        ],
+        "rows": {
+          "Q": {
+            "estimate": 1.133724086014141,
+            "se": 1.3899498680318096,
+            "abs_residual": 1.214324086014141,
+            "upper_error": 4.501555523909371,
+            "closest_error_including_identity": 0.0005999999999999894,
+            "passed": false
+          },
+          "mu": {
+            "estimate": 5.336600217999109,
+            "se": 3.3094821886694716,
+            "abs_residual": 4.514557217999109,
+            "upper_error": 12.341482594202411,
+            "closest_error_including_identity": 0.00504300000000002,
+            "passed": false
+          }
+        },
+        "pass": false
+      },
+      "D-identity": {
+        "norm": 1.037143859029183,
+        "norm_se": 0.13089787937748137,
+        "issues": [
+          "bare angular norm not converged",
+          "bare norm replay outside tolerance"
+        ],
+        "rows": {
+          "Q": {
+            "estimate": 3.2504288579322385,
+            "se": 1.5337477611233832,
+            "abs_residual": 3.3310288579322385,
+            "upper_error": 6.95834231298904,
+            "closest_error_including_identity": 0.0005999999999999894,
+            "passed": false
+          },
+          "mu": {
+            "estimate": 1.830087199973042,
+            "se": 0.9354214225993901,
+            "abs_residual": 1.008044199973042,
+            "upper_error": 3.2203158644206,
+            "closest_error_including_identity": 0.00504300000000002,
+            "passed": false
+          }
+        },
+        "pass": false
+      },
+      "S-column": {
+        "norm": 1.0465735694004277,
+        "norm_se": 0.12666239752151434,
+        "issues": [
+          "bare angular norm not converged",
+          "bare norm replay outside tolerance"
+        ],
+        "rows": {
+          "Q": {
+            "estimate": 0.983531000506674,
+            "se": 2.0650079584473637,
+            "abs_residual": 1.064131000506674,
+            "upper_error": 5.94787482223469,
+            "closest_error_including_identity": 0.0005999999999999894,
+            "passed": false
+          },
+          "mu": {
+            "estimate": 5.3082643932233315,
+            "se": 3.8095746301764573,
+            "abs_residual": 4.486221393223332,
+            "upper_error": 13.495865393590654,
+            "closest_error_including_identity": 0.00504300000000002,
+            "passed": false
+          }
+        },
+        "pass": false
+      }
+    },
+    "12C": {
+      "identity": {
+        "norm": 1.0507050962595628,
+        "norm_se": 0.016819262379781662,
+        "issues": [
+          "bare norm replay outside tolerance"
+        ],
+        "rows": {
+          "zero": {
+            "estimate": 1.7195735657038063,
+            "se": 0.006197985240848853,
+            "leave_one_out": [
+              1.7206120820254411,
+              1.7176329704799882,
+              1.7219214317109541,
+              1.7157703610097919,
+              1.722610790021805,
+              1.716909234379911,
+              1.7211832973280048,
+              1.7199823814575625
+            ],
+            "abs_residual": 0.12947139614014325,
+            "upper_error": 0.14412963123475078,
+            "closest_error_including_identity": 0.03305229981004798,
+            "passed": false
+          }
+        },
+        "pass": false
+      },
+      "V-local": {
+        "norm": 0.9946674726779392,
+        "norm_se": 0.09823514900911168,
+        "issues": [
+          "bare norm replay outside tolerance",
+          "opposite sides of first node not resolved"
+        ],
+        "rows": {
+          "zero": {
+            "estimate": 1.6968904048754614,
+            "se": 0.08360478717877115,
+            "leave_one_out": [
+              1.6739744007196309,
+              1.6497538254602768,
+              1.6929534428829225,
+              1.6878439042085882,
+              1.6969741228929403,
+              1.7651473179060466,
+              1.7190010637166848,
+              1.6958333577410492
+            ],
+            "abs_residual": 0.15215455696848812,
+            "upper_error": 0.3498798786462819,
+            "closest_error_including_identity": 0.03305229981004798,
+            "passed": false
+          }
+        },
+        "pass": false
+      },
+      "state-load": {
+        "norm": 0.40469058141852393,
+        "norm_se": 0.015865233603497723,
+        "issues": [
+          "bare norm replay outside tolerance"
+        ],
+        "rows": {
+          "zero": {
+            "estimate": 1.5935210045932038,
+            "se": 0.03744749827642716,
+            "leave_one_out": [
+              1.578066419162061,
+              1.6040835481691142,
+              1.584932027059323,
+              1.583680097782306,
+              1.5903189827681194,
+              1.619836076015144,
+              1.6089227003118995,
+              1.5815635536841426
+            ],
+            "abs_residual": 0.2555239572507457,
+            "upper_error": 0.34408729067449595,
+            "closest_error_including_identity": 0.03305229981004798,
+            "passed": false
+          }
+        },
+        "pass": false
+      },
+      "packet-load": {
+        "norm": 0.461171934803025,
+        "norm_se": 0.08089423978872122,
+        "issues": [
+          "bare norm replay outside tolerance",
+          "missing central or leave-one-out first zero"
+        ],
+        "rows": {},
+        "pass": false
+      },
+      "coordinate-load": {
+        "norm": 0.5266113990960937,
+        "norm_se": 0.01325147163036839,
+        "issues": [
+          "bare norm replay outside tolerance"
+        ],
+        "rows": {
+          "zero": {
+            "estimate": 1.5607718415355496,
+            "se": 0.0339733014589009,
+            "leave_one_out": [
+              1.5450022162392492,
+              1.5630663980834776,
+              1.5508996090168758,
+              1.5554130725499649,
+              1.5594573896401027,
+              1.5887480333239867,
+              1.5710919066990725,
+              1.5538243910176988
+            ],
+            "abs_residual": 0.2882731203083999,
+            "upper_error": 0.3686199782587005,
+            "closest_error_including_identity": 0.03305229981004798,
+            "passed": false
+          }
+        },
+        "pass": false
+      },
+      "J1-local": {
+        "norm": -0.45869232847813624,
+        "norm_se": 1.5418279865981446,
+        "issues": [
+          "bare norm replay outside tolerance",
+          "model norm unresolved",
+          "nonpositive central or leave-one-out norm"
+        ],
+        "rows": {},
+        "pass": false
+      },
+      "D-identity": {
+        "norm": 0.35738622862785163,
+        "norm_se": 0.6416215176973421,
+        "issues": [
+          "bare norm replay outside tolerance",
+          "model norm unresolved",
+          "opposite sides of first node not resolved",
+          "leave-one-out node unstable"
+        ],
+        "rows": {
+          "zero": {
+            "estimate": 1.0601868000526735,
+            "se": 0.6793706928785079,
+            "leave_one_out": [
+              0.997123399398616,
+              1.6251892194420288,
+              0.9840842875769784,
+              0.7770808692662243,
+              1.0394949592413156,
+              0.7255439135724654,
+              0.9416471297325338,
+              0.9200907978096289
+            ],
+            "abs_residual": 0.788858161791276,
+            "upper_error": 2.3955698504489473,
+            "closest_error_including_identity": 0.03305229981004798,
+            "passed": false
+          }
+        },
+        "pass": false
+      },
+      "S-column": {
+        "norm": 0.4888537316391674,
+        "norm_se": 0.4994713568583309,
+        "issues": [
+          "bare norm replay outside tolerance",
+          "model norm unresolved",
+          "missing central or leave-one-out first zero"
+        ],
+        "rows": {},
+        "pass": false
+      }
+    }
+  },
+  "primary_pass": false,
+  "host": "cake",
+  "wall_s": 0.01183429200318642,
+  "peak_rss_MiB": 102.265625
+}
