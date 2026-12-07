@@ -1,7 +1,7 @@
 ---
 id: task-nuclear-gap-loop-correlated-states
 level: low
-status: pending
+status: in-progress
 blocked_by: []
 ---
 
