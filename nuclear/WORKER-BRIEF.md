@@ -55,6 +55,11 @@ You are one of several parallel workers on the nuclear project, in the git workt
   - set `done` with an `## Evidence` section (commands, files, commits, hosts, numbers) when its
     "Done when" holds
   - otherwise leave a `## Status` section
-- **GitHub:** don't post to Binyamin's repo. The orchestrator sends one digest a day; put
-  anything for him in your results file under "For Binyamin".
+- **Classify what you find.**
+  - A physics *edge case* that needs the author's decision goes in a short draft at
+    `nuclear/edge-cases/<slug>.md`, in the format of
+    [edge-cases/README.md](edge-cases/README.md). Don't post it; an edge-case worker posts after
+    checking for duplicates.
+  - General, engineering or performance work goes back to the orchestrator as a proposed task.
+  - Data notes go in your results file.
 - **Final reply:** short and factual. What was done, the key numbers, commits, and what's left.

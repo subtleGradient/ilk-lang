@@ -1,0 +1,50 @@
+---
+id: task-nuclear-edge-cases
+level: low
+status: pending
+blocked_by: []
+---
+
+# Collect physics edge cases and file them as issues for Binyamin (standing)
+
+Follow [the edge-case protocol](../nuclear/edge-cases/README.md). Standing task, re-run as new
+results land.
+
+**First batch:** today's findings that need his physics. For each, draft
+`nuclear/edge-cases/<slug>.md` from the results files, check for duplicates against his open
+issues #103–#112 (comment on an existing issue instead of opening a new one when it already covers
+the point), then post and record the issue link in the README index.
+
+1. **Uncorrelated exported states.**
+   - The A=3 moments come out exactly at the free nucleon values, with D-state 0%.
+   - The ⁴He form-factor zero is at 22.65 vs about 10 fm⁻².
+   - The correlator questions are in the [corr-states audit](../nuclear/theory/results/corr-states-audit.md).
+2. **¹⁴C GT hindrance:** B_GT is 4.05 against 1.17 × 10⁶ times smaller measured, and the decay
+   comes out at 1.8 d against 5,700 y. Do the #106 three- and four-body spectator terms act inside
+   these states?
+3. **M04 `03af72a` Hoyle and ¹³C:**
+   - Hoyle 2.80 MeV below the model's own 3α threshold
+   - ¹³C neutron-unbound (S_n = −1.474 MeV)
+   - see the [final-M05 audit](../nuclear/theory/results/m05-final-audit.md), M04 section
+4. **Single-particle spectrum:**
+   - ¹⁷O *and* ¹⁷F inverted (1/2⁺ below 5/2⁺)
+   - spin–orbit splittings 30–40% small near ¹⁶O/⁴⁰Ca
+   - ⁵⁶Ni ± 1 overbound by 6–8 MeV, with the f splitting about 11–12 vs 7.2–7.5 MeV
+   - see [odd-spins](../nuclear/theory/results/odd-spins-score.md)
+5. **Typed β knobs:**
+   - the ³H |M_GT|² computed from his own states is 2.894 / 2.995 (typed: 3)
+   - his typed Σ moves T½ away from the measurement (Σ = 0 gives 12.30 y vs 12.32 measured)
+   - see [gt-matrix](../nuclear/theory/results/gt-matrix.md)
+6. **α decay of odd-A nuclei:** no hindrance factor, so M05 loses to Royer on odd-A/odd–odd
+   ([alpha-chartwide](../nuclear/theory/results/alpha-chartwide.md)). Is a hindrance mechanism
+   intended?
+7. **A=7:** ⁷Li line 454.65 keV printed vs 474.1 in the NG text; mirror shift 24 vs 48.5 keV
+   (already asked on #110; comment there only if there is something new).
+8. **Free α-shape minima below the hand-picked shapes:** ²⁰Ne −165.76 vs −161.72 MeV (more
+   overbinding). Fold this into the existing #105 shape-list question as a comment.
+
+**Pace:** post at most four new issues per day; queue the rest in the README index as "drafted",
+for the next day. Lead each with what held up.
+
+Done for this batch when every item is posted (or folded into an existing issue) and indexed.
+Leave the task pending afterwards as the standing queue.
