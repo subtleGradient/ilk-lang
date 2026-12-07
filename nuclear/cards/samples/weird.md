@@ -734,6 +734,28 @@ Measured values that disagree with each other or with models, and bookkeeping th
 
     **likely cause:** evaluation.
 
+## Added in round 20 (seed 20261247, `--no-repeat`)
+
+108. **Second blind-test hit: ¹⁴⁷Yb.** Drawn from the `dripline` stratum, it was discovered in 2026 (FRIB text: "3 events"). The post-2020 list row now links the dossier. The same paper ran a "¹⁴⁶Yb setting", yet [¹⁴⁶Yb](../dossiers/nuc-70-76.md) is still unobserved. → [nuc-70-77](../dossiers/nuc-70-77.md)
+
+    **likely cause:** discovery after the NUBASE2020 cut-off.
+
+109. **A nucleus "discovered" whose ground-state half-life was never measured.** ¹⁴⁰Dy was identified in 2002 through its 7 µs 8⁻ K isomer, which feeds the ground-state band. NUBASE2020 still has only an estimate (700# ms) for the ground state. → [nuc-66-74](../dossiers/nuc-66-74.md)
+
+    **likely cause:** none; identification by isomer decay does not measure the ground-state lifetime.
+
+110. **¹⁵²Dy charge radius ± 0.25 fm.** The Live Chart gives 5.0950(2482) fm, about 50 times the typical uncertainty of neighbouring radii (our comparison with ¹⁶¹Dy's 0.0459 fm and stable-isotope values of ~0.005 fm). → [nuc-66-86](../dossiers/nuc-66-86.md)
+
+    **likely cause:** measurement (a model-dependent or poorly constrained radius; source not checked).
+
+111. **Three more NUBASE-vs-ENSDF disagreements.**
+    - ⁹⁵Ru T½: 1.607(4) h vs 1.643(13) h, 2.6σ.
+    - ²⁵²Es Jπ: (4⁺) vs (5⁻).
+    - ¹²⁶Sb: ENSDF dates from 2003, and a (13⁺) isomer found in 2019 post-dates it.
+    - → [nuc-44-51](../dossiers/nuc-44-51.md), [nuc-99-153](../dossiers/nuc-99-153.md), [nuc-51-75](../dossiers/nuc-51-75.md)
+
+    **likely cause:** evaluation.
+
 ## Mine (sampler and dossier errors caught)
 
 - **Hypernucleus ids and status.** The v1 hand list mixed id conventions and marked ²⁰⁹ΛPb "observed"; only ²⁰⁸ΛPb has been measured ([PRC 53, 1210 (1996)](https://doi.org/10.1103/PhysRevC.53.1210)). Fixed, with weights kept. → [exotic-lambda-nuc-82-126](../dossiers/exotic-lambda-nuc-82-126.md)
@@ -820,3 +842,8 @@ Measured values that disagree with each other or with models, and bookkeeping th
 - **Round 19.**
   - **Discovery flags.** All six ambiguity flags resolved to the paper the FRIB helper had picked; no corrections needed.
   - **Memory-typed claims removed.** Three claims were typed from memory: ²¹⁹Th "fastest α decays among actinides", a forbiddenness assignment for ²⁴⁷Cm's β⁻ decay, and a mislabelled subclass line on ¹³⁰Cd. All are removed or reworded.
+- **Round 20.**
+  - **Wrong discovery paper.** The FRIB helper picked the wrong paper on three of eight ambiguity flags: ³He (1933 → FRIB's 1934Ol02), ²⁸⁸Fl (2000 → 2004Og07) and ¹³⁹Ce (1938 → 1948Po01). All are corrected.
+  - **Memory-typed details replaced.** Production details for ²⁷⁸Nh (naming claim, cross-section scale) were typed from memory. They are replaced with FRIB's text.
+  - **Unchecked claims removed or verified.** Pd's "only element with no s electrons" was not checked and is removed. ³He being the only stable Z > N nuclide besides ¹H was verified by scanning NUBASE. ²⁷¹Sg's "among the longest-lived" was verified and narrowed to "second-longest, after ²⁶⁹Sg".
+  - **Wrong holes in my reports.** For several rounds I reported the coverage holes as "Z 0–8 and Z 9–20 far p-rich". `coverage.py` lists Z 104–118 and Z 9–20 far p-rich (Z 0–8 far p-rich has 0.0 % of sampler weight, so it is not counted). I had read the bold zeros in the table instead of the "Biggest undrawn regions" line. This round filled Z 104–118, leaving only Z 9–20.

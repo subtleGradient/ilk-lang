@@ -124,8 +124,9 @@ Each dossier drawn by this stratum, and every dossier with a specific tag, has a
 | 20261244 | 30 | default weights + `--no-repeat`; 30 new, including a blind-test hit (²⁵²Rf, 2025) | [draws-20261244.csv](draws-20261244.csv) |
 | 20261245 | 30 | default weights + `--no-repeat`; 30 new | [draws-20261245.csv](draws-20261245.csv) |
 | 20261246 | 30 | default weights + `--no-repeat`; 30 new | [draws-20261246.csv](draws-20261246.csv) |
+| 20261247 | 30 | default weights + `--no-repeat`; 30 new, including a second blind-test hit (¹⁴⁷Yb, 2026) | [draws-20261247.csv](draws-20261247.csv) |
 
-All 596 dossiers are in [`../dossiers/`](../dossiers/). Oddities found along the way are in [weird.md](weird.md).
+All 626 dossiers are in [`../dossiers/`](../dossiers/). Oddities found along the way are in [weird.md](weird.md).
 
 ## Dossier template
 
