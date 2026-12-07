@@ -32,7 +32,10 @@ What the property machines in [`../../theory/`](../../theory/) give for this car
 |---|---|---|---|
 | block-bond BB-0 (0 fitted parameters) | 🍏 2448.7 ± 1853.5 keV/nucleon | 🍌 2572.68044 keV/nucleon (AME2020) | Δ = -124 keV/nucleon = -0.4 MeV total |
 | block-bond BB-fit (9 contact energies refit to AME masses) | 🍍 2448.7 ± 3159.1 keV/nucleon | 🍌 2572.68044 keV/nucleon (AME2020) | Δ = -124 keV/nucleon = -0.4 MeV total |
+| block-bond v2 BB2-0 (prereg `7d4878f`, 0 fitted parameters) | 🍏 2448.7 ± 2777.7 keV/nucleon | 🍌 2572.68044 keV/nucleon (AME2020) | Δ = -124 keV/nucleon = -0.4 MeV total |
+| block-bond v2 BB2-fit (5 scale factors, cross-fold) | 🍍 2448.7 ± 1919.4 keV/nucleon | 🍌 2572.68044 keV/nucleon (AME2020) | Δ = -124 keV/nucleon = -0.4 MeV total |
 | block-bond radius (0 fitted parameters) | 🍏 2.006 ± 0.500 fm | 🍌 1.9661 ± 0.0030 fm | Δ = +0.04 fm (+2 %) |
+| block-bond v2 radius (0 fitted parameters) | 🍏 2.006 ± 0.229 fm | 🍌 1.9661 ± 0.0030 fm | Δ = +0.04 fm (+2 %) |
 | odd-block-moment (block rule, hub g_l = Z/A, 0 fitted parameters) | 🍏 -1.926 ± 1.417 μN | 🍌 -2.12762531 μN (ENSDF) | Δ = +0.20 μN |
 
 **Not a test on this nuclide:** `nuc-2-1` is one of the 11 nuclides whose own monograph energies define block-bond's inputs (²H, ³H, ³He, ⁴He, ⁶Li, ⁷Li, ⁷Be, ¹²C, ¹³C, ¹⁴C, ¹⁴N; [block-bond results](../../theory/results/block-bond.md)). Agreement here is built in.
@@ -44,6 +47,13 @@ Known failure modes ([block-bond results](../../theory/results/block-bond.md)):
 - **Odd-even bookkeeping.** Block bookkeeping (t blocks, lone n/p) produces a large spurious odd-even staggering.
 - **Radii.** Charge radii are about 18 % too large chart-wide (rms 0.87 fm): the FCC α lattice has about half of saturation density.
 - **Shells.** No shell effects are modelled; errors exceed shell energies.
+
+Block-bond v2 ([v2 results](../../theory/results/block-bond-v2.md)):
+
+- **Verdict (preregistered, `7d4878f`): fails all four criteria, and fails worse than v1.** BB2-0 rms 288.3 MeV over 2,548 measured masses (v1 44.8); split-R test 303.8 MeV (v1 47.2); BB2-fit split-H out-of-sample 27.6 MeV against 3.7 for a 5-parameter refit liquid drop.
+- **Cause (from the results file).** Fitting NG's immersion form to NG's light-nucleus seam energies gives χ₂ < 0, so per-contact binding grows with coordination. Each dineutron in a heavy nucleus comes out bound by about 45 MeV (measured S₂ₙ 10–16 MeV), giving a mean overbinding of +486 MeV at A ≥ 200 and no neutron drip line.
+- **Radii.** BB2-0 charge radii have a median error of +27 % (v1 +18 %), rms 1.26 fm over 907 measured radii.
+- **±.** v2's band is a cross-fold q68 of |ΔB| per A band ("other H fold"), not calibrated on this card.
 
 Moment machine notes ([odd-block-moment results](../../theory/results/odd-block-moment.md)):
 

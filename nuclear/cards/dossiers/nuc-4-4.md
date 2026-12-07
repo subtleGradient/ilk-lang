@@ -40,8 +40,11 @@ What the property machines in [`../../theory/`](../../theory/) give for this car
 | alpha-gas 0⁺ (n = 2, s-wave Numerov on V_BO; 0 fitted parameters) | 🍏 E_R = +248.8 keV, Γ = 12.5 keV | 🍌 E_R = Q_α = +91.84 keV above 2α (AME2020); Γ = 5.57(25) eV (ENSDF) | Δ = +157 keV (calibration, not scored) |
 | block-bond BB-0 (0 fitted parameters) | 🍏 7361.4 ± 695.1 keV/nucleon | 🍌 7062.4356 keV/nucleon (AME2020) | Δ = +299 keV/nucleon = +2.4 MeV total |
 | block-bond BB-fit (9 contact energies refit to AME masses) | 🍍 7351.7 ± 1184.7 keV/nucleon | 🍌 7062.4356 keV/nucleon (AME2020) | Δ = +289 keV/nucleon = +2.3 MeV total |
+| block-bond v2 BB2-0 (prereg `7d4878f`, 0 fitted parameters) | 🍏 7382.4 ± 1041.6 keV/nucleon | 🍌 7062.4356 keV/nucleon (AME2020) | Δ = +320 keV/nucleon = +2.6 MeV total |
+| block-bond v2 BB2-fit (5 scale factors, cross-fold) | 🍍 7268.2 ± 719.8 keV/nucleon | 🍌 7062.4356 keV/nucleon (AME2020) | Δ = +206 keV/nucleon = +1.6 MeV total |
 | alpha-bond (N = Z α-conjugate only) | 🍏 7361.4 ± 97.6 keV/nucleon | 🍌 7062.4356 keV/nucleon (AME2020) | Δ = +299 keV/nucleon = +2.4 MeV total |
 | block-bond radius (0 fitted parameters) | 🍏 2.696 ± 0.500 fm | no measured radius | — |
+| block-bond v2 radius (0 fitted parameters) | 🍏 2.580 ± 0.343 fm | no measured radius | — |
 | alpha-bond radius | 🍏 2.696 ± 0.513 fm | no measured radius | — |
 | cluster-rotor E(2⁺₁) (rigid α rotor, prereg primary; 0 fitted parameters) | 🍏 3553 ± 1830 keV | 🍌 3030 keV (ENSDF, the machine's comparator) | x = +0.17, grade **hit** |
 | cluster-rotor B(E2; 2⁺₁→0⁺) | 🍏 20.6 ± 18.1 e²fm⁴ (multiplicative error) | no measured B(E2) | not graded (no measured value) |
@@ -62,6 +65,14 @@ Known failure modes ([block-bond results](../../theory/results/block-bond.md)):
 - **This card's A band (2-19).** BB-0 rms 6.6 MeV, mean +1.1 MeV over 93 measured nuclides.
 - **Radii.** Charge radii are about 18 % too large chart-wide (rms 0.87 fm): the FCC α lattice has about half of saturation density.
 - **Shells.** No shell effects are modelled; errors exceed shell energies.
+
+Block-bond v2 ([v2 results](../../theory/results/block-bond-v2.md)):
+
+- **Verdict (preregistered, `7d4878f`): fails all four criteria, and fails worse than v1.** BB2-0 rms 288.3 MeV over 2,548 measured masses (v1 44.8); split-R test 303.8 MeV (v1 47.2); BB2-fit split-H out-of-sample 27.6 MeV against 3.7 for a 5-parameter refit liquid drop.
+- **Cause (from the results file).** Fitting NG's immersion form to NG's light-nucleus seam energies gives χ₂ < 0, so per-contact binding grows with coordination. Each dineutron in a heavy nucleus comes out bound by about 45 MeV (measured S₂ₙ 10–16 MeV), giving a mean overbinding of +486 MeV at A ≥ 200 and no neutron drip line.
+- **This card is in v2's one success region.** α-conjugate N = Z nuclei up to ⁴⁰Ca come within +0.3 to +5.3 MeV of experiment with zero fitted parameters (v1: −0.2 to −6.2).
+- **Radii.** BB2-0 charge radii have a median error of +27 % (v1 +18 %), rms 1.26 fm over 907 measured radii.
+- **±.** v2's band is a cross-fold q68 of |ΔB| per A band ("other H fold"), not calibrated on this card.
 
 Cluster-rotor notes ([cluster-rotor results](../../theory/results/cluster-rotor.md)):
 

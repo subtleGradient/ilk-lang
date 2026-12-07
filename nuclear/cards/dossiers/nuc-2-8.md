@@ -40,7 +40,10 @@ What the property machines in [`../../theory/`](../../theory/) give for this car
 |---|---|---|---|
 | block-bond BB-0 (0 fitted parameters) | 🍏 4104.1 ± 556.0 keV/nucleon | 🍌 2995.134 keV/nucleon (AME2020) | Δ = +1109 keV/nucleon = +11.1 MeV total |
 | block-bond BB-fit (9 contact energies refit to AME masses) | 🍍 4802.1 ± 947.7 keV/nucleon | 🍌 2995.134 keV/nucleon (AME2020) | Δ = +1807 keV/nucleon = +18.1 MeV total |
+| block-bond v2 BB2-0 (prereg `7d4878f`, 0 fitted parameters) | 🍏 5049.7 ± 825.7 keV/nucleon | 🍌 2995.134 keV/nucleon (AME2020) | Δ = +2055 keV/nucleon = +20.5 MeV total |
+| block-bond v2 BB2-fit (5 scale factors, cross-fold) | 🍍 4251.5 ± 671.4 keV/nucleon | 🍌 2995.134 keV/nucleon (AME2020) | Δ = +1256 keV/nucleon = +12.6 MeV total |
 | block-bond radius (0 fitted parameters) | 🍏 2.596 ± 0.500 fm | no measured radius | — |
+| block-bond v2 radius (0 fitted parameters) | 🍏 2.481 ± 0.343 fm | no measured radius | — |
 
 Known failure modes ([block-bond results](../../theory/results/block-bond.md)):
 
@@ -48,6 +51,13 @@ Known failure modes ([block-bond results](../../theory/results/block-bond.md)):
 - **This card's A band (2-19).** BB-0 rms 6.6 MeV, mean +1.1 MeV over 93 measured nuclides.
 - **Radii.** Charge radii are about 18 % too large chart-wide (rms 0.87 fm): the FCC α lattice has about half of saturation density.
 - **Shells.** No shell effects are modelled; errors exceed shell energies.
+
+Block-bond v2 ([v2 results](../../theory/results/block-bond-v2.md)):
+
+- **Verdict (preregistered, `7d4878f`): fails all four criteria, and fails worse than v1.** BB2-0 rms 288.3 MeV over 2,548 measured masses (v1 44.8); split-R test 303.8 MeV (v1 47.2); BB2-fit split-H out-of-sample 27.6 MeV against 3.7 for a 5-parameter refit liquid drop.
+- **Cause (from the results file).** Fitting NG's immersion form to NG's light-nucleus seam energies gives χ₂ < 0, so per-contact binding grows with coordination. Each dineutron in a heavy nucleus comes out bound by about 45 MeV (measured S₂ₙ 10–16 MeV), giving a mean overbinding of +486 MeV at A ≥ 200 and no neutron drip line.
+- **Radii.** BB2-0 charge radii have a median error of +27 % (v1 +18 %), rms 1.26 fm over 907 measured radii.
+- **±.** v2's band is a cross-fold q68 of |ΔB| per A band ("other H fold"), not calibrated on this card.
 
 Related card `ion-2-8-q1` (the H-like ion of this nucleus) has a 🍏 hydrogenic-1s ionization energy of 54.4227 eV; see the machine notes in [machines.md](../../theory/machines.md).
 

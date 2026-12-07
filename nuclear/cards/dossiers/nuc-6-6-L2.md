@@ -55,8 +55,11 @@ What the property machines in [`../../theory/`](../../theory/) give for this car
 | alpha-gas 0⁺, **preregistered rule** (same state as D1) (largest inner rms below the K = 0 barrier; 0 fitted parameters) | 🍏 +371.8 ± 187 keV above threshold (E_x = 7646.5 keV) | 🍌 E_x = 7654.07 ± 0.19 keV → +379.4 keV above the 3α threshold (ENSDF; AME2020 threshold 7274.7 keV) | Δ = -8 keV (calibration, not scored) |
 | block-bond BB-0 (0 fitted parameters) | 🍏 7662.0 ± 463.4 keV/nucleon | 🍌 7680.1446 keV/nucleon (AME2020) | Δ = -18 keV/nucleon = -0.2 MeV total |
 | block-bond BB-fit (9 contact energies refit to AME masses) | 🍍 7642.7 ± 789.8 keV/nucleon | 🍌 7680.1446 keV/nucleon (AME2020) | Δ = -37 keV/nucleon = -0.4 MeV total |
+| block-bond v2 BB2-0 (prereg `7d4878f`, 0 fitted parameters) | 🍏 7704.0 ± 694.4 keV/nucleon | 🍌 7680.1446 keV/nucleon (AME2020) | Δ = +24 keV/nucleon = +0.3 MeV total |
+| block-bond v2 BB2-fit (5 scale factors, cross-fold) | 🍍 7475.6 ± 479.9 keV/nucleon | 🍌 7680.1446 keV/nucleon (AME2020) | Δ = -205 keV/nucleon = -2.5 MeV total |
 | alpha-bond (N = Z α-conjugate only) | 🍏 7662.0 ± 102.0 keV/nucleon | 🍌 7680.1446 keV/nucleon (AME2020) | Δ = -18 keV/nucleon = -0.2 MeV total |
 | block-bond radius (0 fitted parameters) | 🍏 2.956 ± 0.500 fm | 🍌 2.4702 ± 0.0022 fm | Δ = +0.49 fm (+20 %) |
+| block-bond v2 radius (0 fitted parameters) | 🍏 2.815 ± 0.229 fm | 🍌 2.4702 ± 0.0022 fm | Δ = +0.35 fm (+14 %) |
 | alpha-bond radius | 🍏 2.956 ± 0.562 fm | 🍌 2.4702 ± 0.0022 fm | Δ = +0.49 fm (+20 %) |
 
 **Not a test on this state:** `nuc-6-6` is an alpha-gas **calibration** case (A ≤ 12), seen before the preregistration was frozen ([alpha-gas-prereg.md](../../theory/results/alpha-gas-prereg.md) §3). Agreement here is not a prediction.
@@ -76,6 +79,14 @@ Known failure modes ([block-bond results](../../theory/results/block-bond.md)):
 - **This card's A band (2-19).** BB-0 rms 6.6 MeV, mean +1.1 MeV over 93 measured nuclides.
 - **Radii.** Charge radii are about 18 % too large chart-wide (rms 0.87 fm): the FCC α lattice has about half of saturation density.
 - **Shells.** No shell effects are modelled; errors exceed shell energies.
+
+Block-bond v2 ([v2 results](../../theory/results/block-bond-v2.md)):
+
+- **Verdict (preregistered, `7d4878f`): fails all four criteria, and fails worse than v1.** BB2-0 rms 288.3 MeV over 2,548 measured masses (v1 44.8); split-R test 303.8 MeV (v1 47.2); BB2-fit split-H out-of-sample 27.6 MeV against 3.7 for a 5-parameter refit liquid drop.
+- **Cause (from the results file).** Fitting NG's immersion form to NG's light-nucleus seam energies gives χ₂ < 0, so per-contact binding grows with coordination. Each dineutron in a heavy nucleus comes out bound by about 45 MeV (measured S₂ₙ 10–16 MeV), giving a mean overbinding of +486 MeV at A ≥ 200 and no neutron drip line.
+- **This card is in v2's one success region.** α-conjugate N = Z nuclei up to ⁴⁰Ca come within +0.3 to +5.3 MeV of experiment with zero fitted parameters (v1: −0.2 to −6.2).
+- **Radii.** BB2-0 charge radii have a median error of +27 % (v1 +18 %), rms 1.26 fm over 907 measured radii.
+- **±.** v2's band is a cross-fold q68 of |ΔB| per A band ("other H fold"), not calibrated on this card.
 
 Related card `ion-6-6-q5` (the H-like ion of this nucleus) has a 🍏 hydrogenic-1s ionization energy of 490.018 eV; see the machine notes in [machines.md](../../theory/machines.md).
 
