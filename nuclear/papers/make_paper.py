@@ -151,8 +151,9 @@ def read_rads(path):
 
 
 def load_rads(Z, N, el, from_reference):
-    """Radiation of the ground-state parent only. Returns (rads, number of isomer-parent rows dropped)."""
-    rads, dropped = {}, 0
+    """Radiation of the ground-state parent only. Returns (rads, isomer-parent rows dropped, rows dropped
+    because ENSDF puts the parent at an unknown energy offset, X)."""
+    rads, dropped, unplaced = {}, 0, 0
     for t in TYPES:
         p = (CARDS / "data/reference" / f"iaea-decay_rads-{Z + N}{el.lower()}-{t}.csv" if from_reference
              else CARDS / "data/raw/decay_rads" / f"nuc-{Z}-{N}-{t}.csv")
@@ -162,10 +163,12 @@ def load_rads(Z, N, el, from_reference):
         if rows is not None:
             keep = [r for r in rows if num(r.get("p_energy")) == 0 and not r.get("p_energy_shift")
                     and (r.get("p_z"), r.get("p_n")) == (str(Z), str(N))]
-            dropped += len(rows) - len(keep)
+            offset = sum(not r.get("p_energy") or bool(r.get("p_energy_shift")) for r in rows)
+            unplaced += offset
+            dropped += len(rows) - len(keep) - offset
             rows = keep or None
         rads[t] = rows
-    return rads, dropped
+    return rads, dropped, unplaced
 
 
 def link(cid, rel="../cards/dossiers"):
@@ -191,7 +194,7 @@ def main(Z, N, flags=None):
     L0 = levels[0] if levels and levels[0]["level_idx"] == "0" else {}
     stable = g["half_life_raw"].startswith("stbl")  # includes `stbl >9.9Zy` (observationally stable)
     unobserved = g["existence"] == "estimated_only"
-    rads, dropped = load_rads(Z, N, el, note.get("rads_from_reference"))
+    rads, dropped, unplaced = load_rads(Z, N, el, note.get("rads_from_reference"))
     modes = nubase_modes(g["decay_modes_raw"])
     o = []
     w = o.append
@@ -504,8 +507,9 @@ def main(Z, N, flags=None):
                     end = f", endpoint {r['max_energy']}" if r.get("max_energy") else ""
                     w(f"| {'β⁺' if pos else 'β⁻'} (mean{end}), to level {r['daughter_level_energy'] or '?'} | "
                       f"{pm(r['mean_energy'], r['unc_me'])} | {pm(r['intensity_beta'], r['unc_ib'])} | evaluated, ENSDF decay_rads |")
+        xlines = {r["energy"] for r in rads.get("x") or []}
         for r in rads.get("g") or []:
-            what = "γ± (annihilation)" if r["energy"] == "511" and not r["start_level_energy"] else f"γ {r['start_level_energy'] or '?'} → {r['end_level_energy'] or '?'}"
+            what = "γ (no levels given; same energy as an X line)" if not r["start_level_energy"] and r["energy"] in xlines else "γ± (annihilation)" if r["energy"] == "511" and not r["start_level_energy"] else f"γ {r['start_level_energy'] or '?'} → {r['end_level_energy'] or '?'}"
             w(f"| {what} | {pm(r['energy'], r['unc_en'])} | {pm(r['intensity'], r['unc_i'])} | evaluated, ENSDF decay_rads |")
         for r in rads.get("a") or []:
             to = f" → {nm(int(r['d_z']), int(r['d_n']))} {r['daughter_level_energy']}" if r.get("daughter_level_energy") else ""
@@ -523,6 +527,10 @@ def main(Z, N, flags=None):
     if dropped:
         w("")
         w(f"{dropped} rows of the response belong to an isomer parent (`p_energy` ≠ 0) and are left out.")
+    if unplaced:
+        w("")
+        w(f"{unplaced} rows belong to a parent state at an unknown energy offset (X). ENSDF does not say whether it is the "
+          "ground state, so they are left out.")
     w("")
 
     # 6 levels
@@ -738,6 +746,18 @@ def main(Z, N, flags=None):
                          f"above Q = {r['q']} keV; " + ("consistent within its uncertainty." if ok else "outside its stated uncertainty."))
     if dropped:
         flags.append(("isomer_rows_dropped", str(dropped)))
+    if unplaced:
+        flags.append(("radiation_parent_at_unknown_offset", str(unplaced)))
+    xlines = {r["energy"] for r in rads.get("x") or []}
+    dup = sum(not r["start_level_energy"] and r["energy"] in xlines for r in rads.get("g") or [])
+    if dup:
+        notes.append(f"**{dup} rows of the γ response carry no levels and repeat X-line energies** (§5). Do not count them twice.")
+        flags.append(("xray_lines_in_gamma_response", str(dup)))
+    parent_t = next((num(r.get("half_life_sec")) for v in rads.values() if v for r in v), None)
+    if parent_t and ta and not (hl_sys or stable) and not 2 / 3 < parent_t / ta < 1.5:
+        notes.append(f"**The radiation parent's half-life ({parent_t:.4g} s) is not NUBASE2020's ground-state value ({ta:.4g} s).** "
+                     "The two sources may disagree on which state is the ground state; check before using §4.2 and §5.")
+        flags.append(("radiation_parent_halflife_mismatch", f"decay_rads {parent_t:.4g} s; NUBASE2020 {ta:.4g} s"))
     if rads and not stable and len(empty) == len(rads) and not unobserved:
         flags.append(("no_ground_state_radiation", g["decay_modes_raw"]))
     if unobserved and any(rads.values()):
@@ -777,14 +797,14 @@ def main(Z, N, flags=None):
         w("- ENSDF decay radiation via IAEA LiveChart `decay_rads`: `https://nds.iaea.org/relnsd/v1/data?fields=decay_rads"
           f"&nuclides={A}{el.lower()}&rad_types=<type>`.")
     w(f"- Conventional mass models: [models README](../cards/data/models/README.md).")
-    return "\n".join(o) + "\n"
+    return re.sub(r"\]\((?=[+-]\))", "]\\\\(", "\n".join(o)) + "\n"
 
 
 def paper_stats(Z, N):
     cid = f"nuc-{Z}-{N}"
     nuc, levels, gammas, *_ = data()
     note = data()[5].get(cid, {})
-    rads, _ = load_rads(Z, N, nuc[cid]["element"], note.get("rads_from_reference"))
+    rads = load_rads(Z, N, nuc[cid]["element"], note.get("rads_from_reference"))[0]
     return len(levels.get(cid, [])), len(gammas.get(cid, [])), [t for t, v in rads.items() if v], rads
 
 

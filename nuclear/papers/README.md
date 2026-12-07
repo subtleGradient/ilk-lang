@@ -1,46 +1,63 @@
 # Per-nuclide papers
 
 One paper per nuclide, requested by Binyamin on [#112](https://github.com/lilalittle/asymmetric-tensor/issues/112).
+There is a paper for every NUBASE2020 ground state: measured data only, theory cells empty.
 
 | File | What |
 |---|---|
+| [index.md](index.md) | every paper by Z, coverage counts and data-note counts |
+| `nuc-Z-N.md` | one paper per ground state |
+| [c11.md](c11.md) | the first instance, ¹¹C (Binyamin's pick); same text as [nuc-6-5.md](nuc-6-5.md) |
 | [template.md](template.md) | the skeleton, with a short guide per section and the tag rules |
-| [c11.md](c11.md) | first instance: ¹¹C, measured data only, theory slots empty (Binyamin's pick) |
-| [make_paper.py](make_paper.py) | writes the measured half of a paper from the card data files (stdlib only) |
+| [make_paper.py](make_paper.py) | writes the papers, the index and the data notes (stdlib only) |
+| [notes.json](notes.json) | sourced per-nuclide statements that are in no data file (today only ¹¹C) |
+| [fetch_decay_rads.py](fetch_decay_rads.py) | fetches the decay radiation and writes the [manifest](../cards/data/decay_rads_manifest.csv) |
+| [data-notes.csv](data-notes.csv) | one row per difference between sources or API defect, per nuclide |
+| [spot_check.py](spot_check.py), [spot-check.md](spot-check.md) | papers compared with the raw source files |
 
-Status: draft, waiting for Binyamin's review and for his M04 Full-K ¹¹B/¹¹C run to fill the theory slots
-([task](../../.tasks/task-nuclear-paper-template-c11.md)).
+Status: drafts. The theory slots wait for Binyamin's runs; the ¹¹C paper waits for his review and for the
+M04 Full-K ¹¹B/¹¹C run ([task](../../.tasks/task-nuclear-paper-template-c11.md)).
 
-## Generate a paper for another nuclide
+## Regenerate
 
-1. Fetch the decay radiation (skip for stable nuclides). Save each response as-is:
+From the repo root:
 
-   ```sh
-   for t in bp bm a g e x; do
-     curl -sS -o nuclear/cards/data/reference/iaea-decay_rads-<A><el>-$t.csv \
-       "https://nds.iaea.org/relnsd/v1/data?fields=decay_rads&nuclides=<A><el>&rad_types=$t"
-   done
-   ```
+```sh
+python3 -I nuclear/papers/fetch_decay_rads.py     # network, ~14 000 requests, about 1 h; skips what is cached
+python3 -I nuclear/papers/make_paper.py --all     # papers, index.md, data-notes.csv
+python3 -I nuclear/papers/spot_check.py > nuclear/papers/spot-check.md
+python3 -I nuclear/papers/make_paper.py 6 5 | diff - nuclear/papers/c11.md   # one paper on stdout
+```
 
-   A body of `0` means "valid request, no data"; the script reports those types as "none listed". Each CSV
-   carries the ENSDF cut-off, authors and `Extraction_date`.
-2. Add the nuclide's prose to `NOTES` in [make_paper.py](make_paper.py): proposed block content, its source,
-   the boundary blocks `(Z, N, label)`, the theory run it waits on, and any request-specific data notes.
-   Everything else comes from the data.
-3. Run from the repo root: `python3 -I nuclear/papers/make_paper.py Z N > nuclear/papers/<a><el>.md`.
+The decay radiation cache (`nuclear/cards/data/raw/decay_rads/`) is gitignored. **Without it the generator
+still runs, but §5 reads "not fetched"**, so fetch before regenerating. The manifest records URL, fetch time,
+status, size and sha256 of every response. A body of `0` means "valid request, no data".
 
-The script reads, relative to `nuclear/`:
+To add sourced prose for one nuclide (proposed block content, the theory run it waits on, request-specific data
+notes), add an entry to [notes.json](notes.json). Everything else comes from the data.
 
-| Data | File | Gives |
+| Data | File (under `nuclear/`) | Gives |
 |---|---|---|
-| AME2020, NUBASE2020 | `cards/data/measured/nuclides.csv` | masses, B/A, thresholds, Q values, T½, Jπ, decay modes (parent scan), radius, abundance |
+| AME2020, NUBASE2020 | `cards/data/measured/nuclides.csv` | masses, B/A, thresholds, Q values, T½, Jπ, decay modes (parents, daughters), radius, abundance |
 | ENSDF levels | `cards/data/ensdf/levels.csv.gz` | level scheme, widths, level decay modes, moments, ENSDF T½ |
 | ENSDF gammas | `cards/data/ensdf/gammas.csv.gz` | γ cascades, multipolarities, B(λ) |
-| decay radiation | `cards/data/reference/iaea-decay_rads-<A><el>-<type>.csv` | branches, log ft, β/ν/ε/γ energies and intensities |
+| decay radiation | `cards/data/raw/decay_rads/` (¹¹C: `cards/data/reference/`) | branches, log ft, β/ν/ε/α/γ/electron/X-ray lines |
 | mass models | `cards/data/measured/properties-models.csv.gz` | conventional mass-excess comparators |
 | viewer | `cards/viz/catalog.js` | whether an architecture picture exists |
 
-Check that [c11.md](c11.md) is current: `python3 -I nuclear/papers/make_paper.py 6 5 | diff - nuclear/papers/c11.md`.
+## Reading rules
 
-Not automated yet: a cited shell-model comparator for levels, T½ and moments (§8), and the theory columns,
-which come only from Binyamin's runs.
+- A value marked "estimated from systematics" (AME2020 or NUBASE2020 `#`) is not a measurement. §8 leaves it
+  out of the measured column.
+- Radiation rows are those of the **ground-state parent**. `decay_rads` also returns isomer decays, and parents
+  at an unknown energy offset (X) that may or may not be the ground state; both are dropped, and the paper says
+  how many rows.
+- The γ response can repeat X-ray lines with no levels. They are kept as served and labelled.
+- Numbers are printed as served, including long floating-point tails in some LiveChart intensities.
+- The β⁻ response repeats the column name `unc_me`; the second one belongs to the endpoint energy.
+- Long tables are shortened in three places: §5 lists the 10 most intense electron and X-ray lines of each
+  type, §7 gives counts instead of rows above 60 incomplete levels, and §8 stops after 12 excited levels.
+- Boundary blocks (α, d, t, h) and their removal energies are references, not a proposed block content.
+
+Not automated: a cited shell-model comparator for levels, T½ and moments (§8), and the theory columns, which
+come only from Binyamin's runs.
