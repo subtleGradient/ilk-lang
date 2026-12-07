@@ -57,6 +57,12 @@ continuous scale minimization alone gains only 0.01433 MeV.
 controls](alpha-shape-gen-oxygen-control.json), cake, 21.7 s / 153.0 MiB.
 Both runs used upstream Python unchanged.
 
+The [seven displaced restarts](alpha-shape-gen-oxygen-restarts.jsonl) also
+converged, in 98.9 s on tosh (97.9 MiB). Together **8/8** converge to
+−132.6008 to −132.6002 MeV with radii 2.5608–2.5613 fm. None matches the
+regular tetrahedron. The spread of 0.0006 MeV is much smaller than the
+0.157 MeV gained by releasing the shape.
+
 ## Cost on the nine exposed cores
 
 [Python timing fixture](alpha-shape-gen-pilot.jsonl): at Euler order 6, one
