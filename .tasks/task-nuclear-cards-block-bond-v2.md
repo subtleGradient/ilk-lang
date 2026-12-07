@@ -1,7 +1,7 @@
 ---
 id: task-nuclear-cards-block-bond-v2
 level: low
-status: pending
+status: in-progress
 blocked_by: ["task-nuclear-cards-block-bond", "task-nuclear-cards-alpha-gas"]
 ---
 
