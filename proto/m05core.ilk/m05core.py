@@ -211,31 +211,47 @@ def case(label):
 def replay():
     """The upstream main(), unmodified except that su4_proj_alphasq is the C kernel."""
     import contextlib
+    import difflib
     import io
-    import textwrap
+    import resource
     import time
     m05 = setup()[0]
     kernel = Kernel()
+    spent = {"calls": 0, "wall": 0.0, "cpu": 0.0}
+    run = kernel.run
+
+    def timed(*args):
+        t, c = time.perf_counter(), time.process_time()
+        out = run(*args)
+        spent["calls"] += 1
+        spent["wall"] += time.perf_counter() - t
+        spent["cpu"] += time.process_time() - c
+        return out
+
+    kernel.run = timed
     install(m05, kernel)
     buf = io.StringIO()
     argv, sys.argv = sys.argv, ["m05"]
-    t0 = time.time()
+    t0, c0 = time.perf_counter(), time.process_time()
     try:
         with contextlib.redirect_stdout(buf):
             m05.main()
     finally:
         sys.argv = argv
-    wall = time.time() - t0
-    wrap = lambda text: [w for line in text.splitlines() for w in (textwrap.wrap(line, 79, drop_whitespace=False,
-                         replace_whitespace=False) or [""])]
+    wall, cpu = time.perf_counter() - t0, time.process_time() - c0
     ref = (ROOT / "repos/asymmetric-tensor/Nuclear Geometry/trefoil_05_Output.txt").read_text()
-    a = [s.rstrip() for s in wrap(ref) if s.strip()]
-    b = [s.rstrip() for s in wrap(buf.getvalue()) if s.strip()]
-    import difflib
-    diff = [d for d in difflib.unified_diff(a, b, "trefoil_05_Output.txt", "with m05core", lineterm="", n=0)]
+
+    def wrap(text):  # the author's capture is hard-wrapped at 79 columns
+        return [line[i:i + 79].rstrip() for line in text.splitlines() for i in range(0, len(line), 79)
+                if line[i:i + 79].strip()]
+
+    diff = list(difflib.unified_diff(wrap(ref), wrap(buf.getvalue()), "trefoil_05_Output.txt", "with m05core",
+                                     lineterm="", n=0))
     print(buf.getvalue())
-    print(f"== m05core replay: {kernel.symbol}, main() wall {wall:.1f} s")
-    print("\n".join(diff) or "== no differences")
+    rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / (1024 ** 2 if sys.platform == "darwin" else 1024)
+    print(f"== m05core replay: {kernel.symbol}, main() {wall:.1f} s wall, {cpu:.1f} s cpu; kernel {spent['calls']} calls, "
+          f"{spent['wall']:.1f} s wall, {spent['cpu']:.1f} s cpu; peak RSS {rss:.0f} MiB; load {os.getloadavg()}")
+    print("\n".join(diff) or "== no differences from trefoil_05_Output.txt")
 
 
 if __name__ == "__main__":
