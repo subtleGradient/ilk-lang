@@ -16,7 +16,19 @@ bosons only if a story actually needs them; leave string theory out.
 Writers' secret: one resident has been three bosons in a trench coat since
 episode one. Leave the choice of resident open until casting. Plant a tiny
 tell: in group photos their face always smiles a beat before their hand waves.
-Save the reveal for a later episode.
+Save the reveal for a later episode. The disguise is a gag, not a claim
+about what a measured nuclear constituent is made of.
+
+For each transformation, pick an observed process first. Candidate: in
+carbon-14 beta-minus decay a neutron becomes a proton, the nucleus becomes
+nitrogen-14, and an electron and an electron antineutrino leave. The villa
+holds a memorial; the missing resident walks back in wearing the rival jersey.
+The jersey is wardrobe, not a literal color charge. Don't assign this decay
+to the helium-4 pilot.
+
+Foreshadow with a trefoil knot in the coat cord or a toroidal vortex in the
+steam above a mug. If a later reveal interprets those shapes as internal
+structure, distinguish the model's interpretation from the measured decay.
 Think Fruit Love Island inside a nucleus: crushes, confessionals,
 bad edits and group-chat screenshots. Each short should work for someone who
 just wants to know who leaked the screenshot.
