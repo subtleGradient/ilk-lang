@@ -1,0 +1,29 @@
+# What fans actually collect
+
+The first purchase is a favorite little asshole, not a diagram. Give each resident a silhouette, an expression and one belonging they'd deny under oath. Keep those three legible in clay, on a shirt and in sixteen pixels. Proton/neutron is a role; a reversible jacket carries the current affiliation. A jersey change shouldn't make somebody's favorite toy obsolete.
+
+| Visual audition | Tell you can recognize across a room | First physical release | On-screen payoff |
+|---|---|---|---|
+| Jacket Club | Pia's boxing-glove shoulders; Nell's beanbag slouch and zipper brow | Two vinyl figures with a reversible varsity jacket. A tiny room key is permanently sculpted into its lining. | Turning the jacket inside out exposes who had the key. |
+| Trophy Club | Two handles versus a chipped bowling crown; both smile for photos when furious | Silver foil doubles card; slide the sleeve and the engraved names exchange places | Freeze on the handshake long enough to catch whose hand stole the plaque. |
+| Laundry Club | A felt varsity letter with lashes versus a heel-striped lost sock | Embroidered patches and soft toys. Both fit in the same oversized little jacket. | One recognizes her stolen jacket on the other's livestream by a crooked repair stitch. |
+
+**Cards:** the front is the publicity still. The back is the uncropped receipt plus one sentence naming what physically happened. Put episode, resident and house in separate fields so a collector can track an allegiance change. A two-card set should tell a complete joke without needing a rare pull.
+
+**Shirts:** make something a fan would wear *in character*. Carbon alumni shirt, one-color print; its Nitrogen counterpart has precisely the same roster on the back, with one position crossed out. The matching pair is the joke.
+
+**Game:** *Damage Deposit*, a local two-player dorm minigame. One roommate shifts a stain toward the boundary between two beds by tugging a shared elastic sheet; the other releases their corner before the bursar takes a photo. A painted grid deforms with the cloth, so viewers can distinguish a transported mark from a new stain. Ten-second rounds; no science quiz to unlock the punchline.
+
+**Toy play test:** hand someone two unlabelled prototypes and the jacket. Ask them to stage a betrayal. If they have to ask what a nucleon is before either character can be petty, the design still needs work.
+
+### Laundry Club screen test: “Condition: like new,” 26 seconds
+
+| Time | Shot and sound |
+|---|---|
+| 0–3 | Phone fills the frame. Grey Sock is auctioning a jacket. Pinned comment from Varsity Letter: **I'M STILL WEARING THE MATCHING PANTS.** |
+| 3–9 | Sock holds the cuff up to the lens. “She made twelve of these allegations. This is a *very* common jacket.” Someone bids $4. |
+| 9–16 | Back in her room, Letter pulls on her matching cuff. A crooked row of stitches straightens under tension, then curls back. Split screen: exactly that crooked stitch in the seller's cuff, down to the skipped loop. The bids stop. |
+| 16–22 | Sock, still live: “As my attorney advised me, all sales are final.” A bid comes in for $5. It is her attorney. |
+| 22–26 | Letter holds her cuff beside the frozen listing: “You hemmed stolen goods on **my account**?” Freeze the two stitches next to each other. That's the front and back of the card. |
+
+The stitches give the deformation something to track; the *pattern* is the identifying receipt, not a claim that all cloth recovers perfectly. The story plays even if the viewer's only question is why the lawyer wants the jacket.
