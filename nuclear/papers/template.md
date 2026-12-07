@@ -18,8 +18,9 @@ number traceable.
 | `computed-then-tuned` | a calculation with any parameter fitted to data on this nuclide | as `computed`, plus which data were fitted |
 | `conventional` | a standard-physics model value (shell model, mass model) | model, citation |
 
-> **Theory slots stay empty until the theory run for this nuclide arrives.** We do not fill them with our own
-> calculations or guesses. Write `slot` in an empty theory cell.
+> **Theory cells are filled only from results files committed in this repo**, with tag, pin, file and verdict
+> (§8.2). Replays, our variants and preregistered tests stay labelled as such. Never fill one from a guess or an
+> uncommitted run. Write `slot` in an empty theory cell.
 
 ## 1. Architecture
 

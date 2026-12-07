@@ -15,10 +15,14 @@ Stdlib only. Reads (paths relative to nuclear/):
   cards/data/reference/iaea-decay_rads-*    tracked radiation files, for nuclides whose notes say so
   cards/viz/catalog.js                      architecture configurations, if any
   papers/notes.json                         sourced per-nuclide statements that are in no data file
-Theory sections are emitted as empty slots. Nothing here is a theory calculation.
+Theory and comparator cells are filled by theory_wiring.py from results files and tables as committed at HEAD;
+every other theory cell is an empty slot. This file computes no theory.
 """
 import csv, functools, gzip, json, math, re, sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I drops the script's directory
+import theory_wiring as tw
 
 NUC = Path(__file__).resolve().parents[1]
 CARDS = NUC / "cards"
@@ -175,8 +179,8 @@ def link(cid, rel="../cards/dossiers"):
     return f"[`{cid}`]({rel}/{cid}.md)" if cid in data()[7] else f"`{cid}` (no dossier yet)"
 
 
-def main(Z, N, flags=None):
-    """The paper text. `flags`, if given, collects (kind, detail) data conflicts."""
+def main(Z, N, flags=None, fill=None):
+    """The paper text. `flags` collects (kind, detail) data conflicts, `fill` counts wired values, if given."""
     A = Z + N
     nuc, all_levels, all_gammas, all_mods, all_feeders, all_notes, cat, _ = data()
     flags = [] if flags is None else flags
@@ -189,6 +193,20 @@ def main(Z, N, flags=None):
     mass_tag = lambda *zn: "estimated from systematics (AME2020 `#`), **not a measurement**" if est(*zn) else "evaluated, AME2020"
     name = nm(Z, N)
     note = all_notes.get(cid, {})
+    th = tw.build(nuc, all_levels).get(cid) or tw.Card()
+    used = []  # source keys in order of first use; §8.2 lists them
+    fill = {} if fill is None else fill
+
+    def ref(source, where):
+        """'tag [S#]' for one wired value, and count it."""
+        if source not in used:
+            used.append(source)
+        tag = tw.SRC[source][0]
+        fill[where, tag, source] = fill.get((where, tag, source), 0) + 1
+        return f"{tag} [S{used.index(source) + 1}]"
+
+    def cells(items, where):
+        return "; ".join(f"{v} · {ref(s, where)}" for v, s in items) or "slot"
     levels = all_levels.get(cid, [])
     gammas = all_gammas.get(cid, [])
     L0 = levels[0] if levels and levels[0]["level_idx"] == "0" else {}
@@ -225,8 +243,9 @@ def main(Z, N, flags=None):
         w(f"> **{name} has never been observed** (NUBASE2020). Every mass, half-life and spin below is an estimate "
           "from systematics, not a measurement.")
         w("")
-    w("> **Theory slots are empty on purpose.** They wait for " + note.get("run", "Binyamin's run for this nuclide") +
-      ". Nothing in them may come from our own computations or guesses.")
+    w("> **Filled theory and comparator cells come only from committed results files** and carry a tag and an `[S#]` "
+      "key; §8.2 gives code, pin, results file and verdict. Replays and our variants are not predictions. Every "
+      "`slot` is empty on purpose and waits for " + note.get("run", "Binyamin's run for this nuclide") + ".")
     w("")
 
     # 1 architecture
@@ -240,6 +259,11 @@ def main(Z, N, flags=None):
       + (f"configurations {', '.join(f'`{v}`' for v in vid)}." if vid else
          f"no A = {A} {name} configuration. The run must supply block positions and orientations so one can be drawn."))
     w("")
+
+    for v, s in th.arch:
+        w(f"- {v} · {ref(s, '§1 architecture')}")
+    if th.arch:
+        w("")
 
     def vcell(z, n):
         v = f"{z + n}{nuc[f'nuc-{z}-{n}']['element']}"
@@ -554,7 +578,8 @@ def main(Z, N, flags=None):
     w("| # | E (keV) | Jπ | T½ | Theory E (keV) | Theory Jπ |")
     w("|---|---|---|---|---|---|")
     for r in below:
-        w(f"| {r['level_idx']} | {pm(r['energy_keV'], r['energy_unc_keV'])} | {r['jp'] or '—'} | {ensdf_hl(r['half_life_raw'])} | slot | slot |")
+        w(f"| {r['level_idx']} | {pm(r['energy_keV'], r['energy_unc_keV'])} | {r['jp'] or '—'} | {ensdf_hl(r['half_life_raw'])} | "
+          f"{cells(th.levels.get(r['level_idx'], {"e": [], "jp": []})['e'], '§6 levels')} | {cells(th.levels.get(r['level_idx'], {"e": [], "jp": []})['jp'], '§6 levels')} |")
     w("")
     w("### 6.2 γ transitions")
     w("")
@@ -574,15 +599,18 @@ def main(Z, N, flags=None):
                     fin = f"≈ {c['energy_keV']} {c['jp']} (by energy, ours; API gives no final level)"
         bw = "; ".join(f"{k[2:-3].upper()} {r[k]}" for k in ("b_e1_wu", "b_m1_wu", "b_e2_wu", "b_m2_wu") if r[k])
         w(f"| {r['start_level_energy_keV'] or '(offset)'} {r['start_level_jp']} | {pm(r['energy_keV'], r['energy_unc_keV'])} | "
-          f"{pm(r['relative_intensity'], r['relative_intensity_unc'])} | {fin} | {r['multipolarity'] or '—'} | {bw or '—'} | slot |")
+          f"{pm(r['relative_intensity'], r['relative_intensity_unc'])} | {fin} | {r['multipolarity'] or '—'} | {bw or '—'} | "
+          f"{cells(th.gammas.get((r['start_level_idx'], r['end_level_idx']), []), '§6 γ')} |")
     w("")
     w(f"### 6.3 Levels at or above {low_name} (particle-unbound)" if lowest else "### 6.3 Particle-unbound levels")
     w("")
+    both = lambda r: th.levels.get(r['level_idx'], {"e": [], "jp": []})
     w("| # | E (keV) | Jπ | T | T½ or Γ | Decay (ENSDF) | Theory E, Jπ, Γ |")
     w("|---|---|---|---|---|---|---|")
     for r in above:
         w(f"| {r['level_idx']} | {pm(r['energy_keV'], r['energy_unc_keV'])} | {r['jp'] or '—'} | {r['isospin'] or '—'} | "
-          f"{ensdf_hl(r['half_life_raw'])} | {lvl_modes(r['decay_modes'])} | slot |")
+          f"{ensdf_hl(r['half_life_raw'])} | {lvl_modes(r['decay_modes'])} | "
+          f"{cells(both(r)['e'] + both(r)['jp'], '§6 levels')} |")
     w("")
     if offset:
         w("### 6.4 Levels on an unknown energy offset")
@@ -592,7 +620,7 @@ def main(Z, N, flags=None):
         w("| # | X + E (keV) | Jπ | T½ | Theory E, Jπ |")
         w("|---|---|---|---|---|")
         for r in offset:
-            w(f"| {r['level_idx']} | {r['energy_shift'] or '?'} + {r['energy_offset_keV'] or '?'} | {r['jp'] or '—'} | {ensdf_hl(r['half_life_raw'])} | slot |")
+            w(f"| {r['level_idx']} | {r['energy_shift'] or '?'} + {r['energy_offset_keV'] or '?'} | {r['jp'] or '—'} | {ensdf_hl(r['half_life_raw'])} | {cells(both(r)['e'] + both(r)['jp'], '§6 levels')} |")
         w("")
 
     # 7 intermediate states
@@ -626,34 +654,69 @@ def main(Z, N, flags=None):
     # 8 comparison
     w("## 8. Measured vs theory vs conventional")
     w("")
-    w("| Quantity | Measured (evaluated) | Theory (" + (note.get("run", "run").split(" (")[0]) + ") | Δ | Conventional comparator |")
+    w("Δ = model − measured in the row's unit unless marked (×ratio, dex, %); the conventional Δ follows its value. "
+      "Each filled cell ends with its tag and source key (§8.2). Energies of levels are in keV. "
+      f"`{tw.WHELD}`: this card is in the gap-loop lockbox or the heavy-anchor roster, and no committed results file "
+      "reports that comparison.")
+    w("")
+    w("| Quantity | Measured (evaluated, unless noted) | Theory | Δ theory | Conventional comparator (Δ) |")
     w("|---|---|---|---|---|")
     meas = lambda v: "— (not measured; systematics estimate in §2)" if est((Z, N)) else v
-    w(f"| Mass excess (keV) | {meas(pm(g['mass_excess_keV'], g['mass_excess_unc_keV']))} | slot | slot | §8.1 |")
-    w(f"| B/A (keV) | {meas(pm(g['binding_energy_per_nucleon_keV'], g['binding_energy_per_nucleon_unc_keV']))} | slot | slot | — |")
-    w(f"| Jπ (g.s.) | {'— (not measured)' if jp_sys else g['spin_parity'] or '—'} | slot | slot | not yet cited |")
+    base = []  # (row key, label, measured, blank comparator cell)
+    row = lambda key, label, measured, blank="—": base.append((key, label, measured, blank))
+    row("me", "Mass excess (keV)", meas(pm(g['mass_excess_keV'], g['mass_excess_unc_keV'])), "§8.1")
+    row("ba", "B/A (keV)", meas(pm(g['binding_energy_per_nucleon_keV'], g['binding_energy_per_nucleon_unc_keV'])))
+    row("jp", "Jπ (g.s.)", '— (not measured)' if jp_sys else g['spin_parity'] or '—', "not yet cited")
     nubase_t = ("stable" if stable else "— (not measured)" if hl_sys or not g["half_life_s"]
                 else f"{pm(g['half_life_s'], g['half_life_unc_s'])} (NUBASE2020)")
     ensdf_t = f"; {pm(L0['half_life_s'], L0['half_life_unc_s'])} (ENSDF)" if L0.get("half_life_s") else ""
-    w(f"| T½ (s) | {nubase_t}{ensdf_t} | slot | slot | not yet cited |")
+    row("t12", "T½ (s)", nubase_t + ensdf_t, "not yet cited")
     for r in bp if few else []:
         if r.get("log_ft"):
-            w(f"| log ft | {pm(r['log_ft'], r['unc_lf'])} | slot | slot | not yet cited |")
+            row("logft", "log ft", pm(r['log_ft'], r['unc_lf']), "not yet cited")
         if r.get("intensity_ec"):
-            w(f"| ε / (ε+β⁺) (%) | {pm(r['intensity_ec'], r['unc_ie'])} | slot | slot | not yet cited |")
+            row("ec", "ε / (ε+β⁺) (%)", pm(r['intensity_ec'], r['unc_ie']), "not yet cited")
     if not few:
-        w("| β/ε branches and log ft | §4.2 | slot | slot | not yet cited |")
-    for k, lab in (("s_p", "S_p (keV)"), ("q_alpha", "S_α (keV)"), ("s_n", "S_n (keV)")):
+        row("branches", "β/ε branches and log ft", "§4.2", "not yet cited")
+    for k, key, lab in (("s_p", "sp", "S_p (keV)"), ("q_alpha", "sa", "S_α (keV)"), ("s_n", "sn", "S_n (keV)")):
         v = [t for t in thr if t[3] == k]
         if v:
-            shown = "— (not measured; estimate in §3)" if est((Z, N), v[0][4]) else f"{v[0][1]:.4f} ± {v[0][2]}"
-            w(f"| {lab} | {shown} | slot | slot | — |")
-    w(f"| μ (μN) | {pm(L0.get('magnetic_moment_mu_N'), L0.get('magnetic_moment_unc'))} | slot | slot | not yet cited |")
-    w(f"| Q (b) | {pm(L0.get('quadrupole_moment_b'), L0.get('quadrupole_moment_unc'))} | slot | slot | not yet cited |")
-    w(f"| r_ch (fm) | {pm(g['charge_radius_fm'], g['charge_radius_unc_fm']) if g['charge_radius_fm'] else '— (not measured)'} | slot | — | — |")
+            row(key, lab, "— (not measured; estimate in §3)" if est((Z, N), v[0][4]) else f"{v[0][1]:.4f} ± {v[0][2]}")
+    row("mu", "μ (μN)", pm(L0.get('magnetic_moment_mu_N'), L0.get('magnetic_moment_unc')), "not yet cited")
+    row("q", "Q (b)", pm(L0.get('quadrupole_moment_b'), L0.get('quadrupole_moment_unc')), "not yet cited")
+    row("rch", "r_ch (fm)", pm(g['charge_radius_fm'], g['charge_radius_unc_fm']) if g['charge_radius_fm'] else '— (not measured)')
     excited = [r for r in below if r["level_idx"] != "0"]
     for r in excited[:12]:
-        w(f"| E({r['jp'] or '?'}) (keV) | {pm(r['energy_keV'], r['energy_unc_keV'])} | slot | slot | not yet cited |")
+        row(f"E:{r['level_idx']}", f"E({r['jp'] or '?'}) (keV)", pm(r['energy_keV'], r['energy_unc_keV']), "not yet cited")
+    standard = len(base)
+    # rows that exist only because something was computed for them
+    shown = {b[0] for b in base}
+    by_idx = {r["level_idx"]: r for r in levels}
+    for key, extra in th.rows.items():
+        if key in shown:
+            continue
+        if key.startswith("E:"):
+            r = by_idx[key[2:]]
+            row(key, f"E({r['jp'] or '?'}), level {key[2:]} (keV)", pm(r['energy_keV'], r['energy_unc_keV']))
+        else:
+            row(key, extra["label"], extra["measured"] or "—")
+    seen = set()
+    for n, (key, lab, measured, blank) in enumerate(base):
+        slot = "slot" if n < standard else "—"  # only the paper's own rows wait for a theory value
+        extra = th.rows.get(key, {"th": [], "cv": []}) if key not in seen else {"th": [], "cv": []}
+        seen.add(key)
+        for i in range(max(1, len(extra["th"]), len(extra["cv"]))):
+            t = d = slot if not extra["th"] else "″"
+            c = blank if not extra["cv"] else "″"
+            if i < len(extra["th"]):
+                v, d, s = extra["th"][i]
+                t = f"{v} · {ref(s, '§8 theory')}"
+            if i < len(extra["cv"]):
+                v, dc, s = extra["cv"][i]
+                bare = dc.startswith(("×", "agrees", "differs", "**", "withheld"))
+                dc = "" if dc == "—" else f" ({dc})" if bare else f" (Δ {dc})"
+                c = f"{v}{dc} · {ref(s, '§8 conventional')}"
+            w(f"| {lab if not i else '″'} | {measured if not i else '″'} | {t} | {d} | {c} |")
     if len(excited) > 12:
         w(f"| E of {len(excited) - 12} further levels (keV) | §6.1 | slot | slot | not yet cited |")
     w("")
@@ -669,12 +732,25 @@ def main(Z, N, flags=None):
         w("| Model | Mass excess (keV) | Model − AME2020 (keV) |")
         w("|---|---|---|")
         for r in mods:
-            w(f"| {r['model']} | {r['value']} | {float(r['value']) - float(g['mass_excess_keV']):+.1f} |")
+            d = tw.WHELD if cid in tw.sealed() else f"{float(r['value']) - float(g['mass_excess_keV']):+.1f}"
+            w(f"| {r['model']} | {r['value']} | {d} |")
+            fill["§8.1 mass models", "conventional", "mass-model"] = fill.get(("§8.1 mass models", "conventional", "mass-model"), 0) + 1
     else:
         w("— (no conventional mass-model value on file for this nuclide)")
     w("")
     w("A cited shell-model comparator for levels, T½, log ft and moments is not yet on file"
       + (" (candidate: S. Cohen and D. Kurath, Nucl. Phys. 73 (1965) 1)." if 6 <= A <= 16 else "."))
+    w("")
+
+    w("### 8.2 Sources of the filled cells")
+    w("")
+    if used:
+        w("| Key | Tag | Calculation or model | Pin | Results file | Verdict |")
+        w("|---|---|---|---|---|---|")
+        for i, s in enumerate(used, 1):
+            w(f"| S{i} | " + " | ".join(tw.SRC[s]) + " |")
+    else:
+        w("— (nothing computed or conventional is wired into this paper)")
     w("")
 
     # 9 what the run must supply
@@ -814,13 +890,20 @@ def write_all():
     order = sorted(nuc.values(), key=lambda r: (int(r["Z"]), int(r["N"])))
     conflicts, cover, rows, total = [], {}, [], 0
 
+    fills, papers_with = {}, {}
+
     def count(k, yes=True):
         cover[k] = cover.get(k, 0) + bool(yes)
 
     for g in order:
         Z, N, cid = int(g["Z"]), int(g["N"]), g["card_id"]
         flags = []
-        text = main(Z, N, flags)
+        fill = {}
+        text = main(Z, N, flags, fill)
+        for k, v in fill.items():
+            fills[k] = fills.get(k, 0) + v
+        for tag in {k[1] for k in fill}:
+            papers_with[tag] = papers_with.get(tag, 0) + 1
         (out / f"{cid}.md").write_text(text, encoding="utf-8")
         if notes_by.get(cid, {}).get("alias"):
             (out / notes_by[cid]["alias"]).write_text(text, encoding="utf-8")
@@ -861,8 +944,8 @@ def write_all():
         kinds[k] = kinds.get(k, 0) + 1
 
     o = ["# Per-nuclide papers: index", "",
-         "Generated by [make_paper.py](make_paper.py) (do not hand-edit; regenerate). Measured data only; theory cells are "
-         "empty slots. See the [README](README.md) and the [spot check](spot-check.md).", "",
+         "Generated by [make_paper.py](make_paper.py) (do not hand-edit; regenerate). Measured data, plus theory and comparator "
+         "values from committed results ([fill counts](theory-fill.md)); other theory cells are empty slots. See the [README](README.md) and the [spot check](spot-check.md).", "",
          "## Coverage", "", "| What | Nuclides |", "|---|---|"]
     o += [f"| {k.strip()} | {v} |" for k, v in cover.items()]
     o += ["", "## Data notes", "",
@@ -879,9 +962,27 @@ def write_all():
             last = z
         o.append(row.rsplit("|", 1)[0] + "|")
     (out / "index.md").write_text("\n".join(o) + "\n", encoding="utf-8")
+    write_fill(out, fills, papers_with)
     print(f"{len(order)} papers, {total / 1e6:.1f} MB; {len(conflicts)} data notes")
     for k, v in list(cover.items()) + sorted(kinds.items()):
         print(f"{v:6d}  {k}")
+
+
+def write_fill(out, fills, papers_with):
+    places = ["§1 architecture", "§6 levels", "§6 γ", "§8 theory", "§8 conventional", "§8.1 mass models"]
+    tags = ["computed", "computed-then-tuned", "conventional"]
+    o = ["# Slot fill counts", "", "Written by [make_paper.py](make_paper.py) `--all` (do not hand-edit). A count is one "
+         "tagged value printed in one place; a value shown in both §6 and §8 counts twice. [c11.md](c11.md) is a copy of "
+         "nuc-6-5 and is not counted again.", "", "## By tag", "", "| Tag | Papers with at least one | Values |", "|---|---|---|"]
+    o += [f"| {t} | {papers_with.get(t, 0)} | {sum(v for k, v in fills.items() if k[1] == t)} |" for t in tags]
+    o += ["", "## By place", "", "| Place | " + " | ".join(tags) + " |", "|---|---|---|---|"]
+    o += [f"| {p} | " + " | ".join(str(sum(v for k, v in fills.items() if k[:2] == (p, t))) for t in tags) + " |" for p in places]
+    o += ["", "## By source", "", "| Source id | Tag | Results file | Values |", "|---|---|---|---|"]
+    for sid in sorted({k[2] for k in fills}):
+        tag, _, _, path, _ = tw.SRC.get(sid, ("conventional", "", "", "[models README](../cards/data/models/README.md)", ""))
+        o.append(f"| `{sid}` | {tag} | {path} | {sum(v for k, v in fills.items() if k[2] == sid)} |")
+    o += ["", "Not wired: the heavy-anchor forecast. No predictions of it are committed, and its outputs are sealed."]
+    (out / "theory-fill.md").write_text("\n".join(o) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
