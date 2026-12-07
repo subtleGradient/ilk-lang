@@ -37,3 +37,5 @@ The tone is curious and concise. Lead with what held up; gaps are milestones, no
 | [Odd-parent α hindrance](alpha-odd-hindrance.md) | [#107 comment](https://github.com/lilalittle/asymmetric-tensor/issues/107#issuecomment-7491709357) | commented 2026-12-07 |
 | [A=7 mirror lines](a7-mirror-lines.md) | [#110 replay comment](https://github.com/lilalittle/asymmetric-tensor/issues/110#issuecomment-7478254392) | already asked |
 | [Free α shapes](free-alpha-shapes.md) | [#105 comment](https://github.com/lilalittle/asymmetric-tensor/issues/105#issuecomment-7491709415) | commented 2026-12-07 |
+| [Heavy-anchor stress response](heavy-anchor-stress.md) | [#105 comment](https://github.com/lilalittle/asymmetric-tensor/issues/105#issuecomment-7497986637) | commented 2026-12-07 |
+| [M04 AMT charge-operator basis](m04-be2-amt-basis.md) | [#115](https://github.com/lilalittle/asymmetric-tensor/issues/115) | posted 2026-12-07 |

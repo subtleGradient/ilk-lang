@@ -1,7 +1,7 @@
 ---
 id: task-nuclear-edge-cases
 level: low
-status: in-progress
+status: pending
 blocked_by: []
 ---
 
@@ -72,5 +72,17 @@ Leave the task pending afterwards as the standing queue.
    and is `poly[ch](Σ)` meant to be used past its calibrated Σ range? Lead with what held up: the
    calculator is bounded, variational and fast (1.4 s per evaluation at i13/2).
    Source: [anchor-forecast](../nuclear/theory/results/anchor-forecast.md).
-2. **The M04 fast-kernel edge-case draft** the M04 kernel worker filed (see
-   `nuclear/edge-cases/`), if it's a physics question rather than engineering.
+2. **The M04 fast-kernel draft:** review the
+   [AMT charge-operator basis](../nuclear/edge-cases/m04-be2-amt-basis.md) and post it
+   if it asks a physics question.
+
+### Evidence for the second batch
+
+- [#105 follow-up](https://github.com/lilalittle/asymmetric-tensor/issues/105#issuecomment-7497986637)
+  gives the full-quartic and secant RMS errors on identical open rows and asks
+  for the intended stress response. No lockbox rows were opened.
+- [#115](https://github.com/lilalittle/asymmetric-tensor/issues/115) asks which operator M04's
+  AMT weight represents, since rotating occupied orbitals leaves the states and bare
+  B(E2) fixed but moves the weighted result.
+- Rechecked #103–#114 for duplicates using `gh issue view`, posted with `gh issue comment`
+  and `gh issue create`, and verified both bodies with `gh api`. Draft commit: `10aaf47`.
