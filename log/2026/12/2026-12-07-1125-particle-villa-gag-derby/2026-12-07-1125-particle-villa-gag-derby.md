@@ -26,6 +26,8 @@ Treat the different resident roles and even house isotopes as separate casting c
 
 ## How a bit grows legs
 
+Two independent producer cuts are ready to read aloud: [The Duet](crossover-cut.md) borrows the Dutch gate camera to expose the Ukrainian wedding crop; [The Callbacks](booth-cut.md) lets the fansubber see a caress where the dub collector hears a silenced wineglass. In the latter, mute the dub **after** the note dies so the audience can distinguish the hand damping the glass from the editor dropping the voice track. Both are standalone auditions; neither requires making the crossover canon.
+
 | Scale | What carries over | Example with room 214 |
 |---|---|---|
 | One short | A complete transaction; somebody pays for it | Rue buys exclusive access, opens the door, and finds a ticket dispenser. She takes a number *before* calling her lawyer. |
