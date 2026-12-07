@@ -803,6 +803,34 @@ Measured values that disagree with each other or with models, and bookkeeping th
 
     **likely cause:** evaluation.
 
+## Added in round 23 (seed 20261250, `--no-repeat`)
+
+120. **Isomer discovery years: three FRIB-later-than-NUBASE gaps of more than a decade.**
+
+     | Isomer | NUBASE2020 | FRIB |
+     |---|---|---|
+     | ¹²⁹In (29/2⁺), 110 ms | 2004 | 2021 |
+     | ¹⁸⁰Hf 12⁺, 940 ns | 2000 | 2016 |
+     | ¹⁸⁰Hf 4⁻, 570 µs | 1990 | 1999 |
+     | ¹²¹Cd 11/2⁻, 8.3 s | 1982 | 1974 (FRIB earlier) |
+
+     - For ¹²⁹In, FRIB credits a 2021 TRIUMF paper; NUBASE2020 already listed the state with 2004.
+     - → [nuc-49-80-m1](../dossiers/nuc-49-80-m1.md), [nuc-72-108-m1](../dossiers/nuc-72-108-m1.md), [nuc-48-73-m1](../dossiers/nuc-48-73-m1.md)
+
+     **likely cause:** evaluation (tentative vs firm assignment; not checked).
+
+121. **An isomer that can β-decay while its ground state is stable.** ¹⁸⁰ᵐHf (8⁻, 1142 keV, 5.5 h) has a β⁻ branch of 0.31 %, but stable ¹⁸⁰Hf has Q_β⁻ = −846 keV. The isomer's energy opens a window of about +296 keV (our arithmetic). → [nuc-72-108-m1](../dossiers/nuc-72-108-m1.md)
+
+     **likely cause:** none (energetics). Noted as a clean example.
+
+122. **¹²⁹In half-life: 570(10) ms (NUBASE2020) vs 611(5) ms (ENSDF), 3.7σ apart** (our arithmetic). This is the third-largest half-life gap logged, after ¹³⁰Cd (4.9σ, item 105) and ¹⁸⁷Ta (4.0σ, item 78); ¹³⁰Cd is in the same N = 80–82 region. → [nuc-49-80-m1](../dossiers/nuc-49-80-m1.md)
+
+     **likely cause:** evaluation (data selection near ¹³²Sn; not checked which).
+
+123. **²⁶⁶Rf: estimated at 4 h, never seen.** NUBASE2020's estimate would make it one of the longest-lived superheavies. FRIB records it as "not discovered yet", noted only as a possible EC path from ²⁶⁶Db. → [nuc-104-162](../dossiers/nuc-104-162.md)
+
+     **likely cause:** none (an estimate with no production route).
+
 ## Mine (sampler and dossier errors caught)
 
 - **Hypernucleus ids and status.** The v1 hand list mixed id conventions and marked ²⁰⁹ΛPb "observed"; only ²⁰⁸ΛPb has been measured ([PRC 53, 1210 (1996)](https://doi.org/10.1103/PhysRevC.53.1210)). Fixed, with weights kept. → [exotic-lambda-nuc-82-126](../dossiers/exotic-lambda-nuc-82-126.md)
@@ -905,3 +933,9 @@ Measured values that disagree with each other or with models, and bookkeeping th
     - "Odd–odd superheavies have the longest half-lives": removed.
     - ²⁸⁶Nh as "one of the longest-lived": verified by scanning NUBASE and narrowed to "longest measured".
     - Guessed tag line on ²²⁹Th: fixed.
+- **Round 23.**
+  - **Card left out.** I skipped one card (²⁵³Cm) in the batch script; caught by the missing-file check and written.
+  - **Self-contradictory verdict.** I first called ²⁷⁸Mt "the longest-lived Mt" while listing ²⁷⁷Mt at 9 s; corrected to "one of the two longest".
+  - **Overreach softened.** "Rare case of an isomer-only weak decay" (¹⁸⁰ᵐHf) is now a plain energetics statement.
+  - **Discovery flags.** All six FRIB ambiguity flags were correct.
+  - **Wrong ranking.** I first called ¹²⁹In's gap the "second-largest logged". ¹⁸⁷Ta (4.0σ) ranks above it, so it is third; fixed after rechecking the log.
