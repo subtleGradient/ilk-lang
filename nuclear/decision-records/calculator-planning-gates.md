@@ -59,3 +59,24 @@ it was held out for the preceding version. A repair may improve the old case
 and still fail as physics. Freeze the repaired version and test a different
 observable or roster, recording failures as well as gains. No author approval
 is required to test a labelled extension.
+
+## Decision after the Astra review
+
+Adopt the [synthesis](../../log/2026/12/2026-12-07-astrapair-gan-working-calculators/FINAL.md)
+for `d2bda8d`, and the [audit correction](../../log/2026/12/2026-12-07-astrapair-gan-working-calculators/DISSENT.md)
+for `01ada1f`. The first build is the ³H/³He elastic charge form factor:
+finite-momentum shape can fail even if a charge radius agrees, and folded
+Argonne densities give a cheap, competitive control. Freeze the operator and
+row list before scoring. Archive the neutron–proton replay after convergence
+and resolution checks; its small advantage over ENDF reverses on the second
+experiment. For mirror displacements authorize timing only, not a full solve.
+The synthesis's numerical comparisons are debate evidence, not new worker
+receipts. No candidate is promoted on cost or accuracy by this decision.
+
+The new M05 changes the next diagnostic, not those comparisons. Replay its
+reported singlet crossing at Σ = 0.1621, then vary box size and mesh spacing
+separately before interpreting the crossing. Replaying named anchor scales
+does not supply a scale-selection rule for an unseen nucleus. Do not wait on
+the already answered #106, restart chart-wide fitting, or silently substitute
+new M04 for the old Hamiltonian. The earlier three-cluster gates remain tests
+of possible repairs, not a reason to delay the first form-factor calculation.
