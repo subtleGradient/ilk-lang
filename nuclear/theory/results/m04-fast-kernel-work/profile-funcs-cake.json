@@ -1,0 +1,369 @@
+{
+ "host": "cake",
+ "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+ "numpy": "2.5.4",
+ "wall_s": 2418.3283351660066,
+ "cpu_s": 2404.944361,
+ "peak_rss_mib": 6214.78125,
+ "load": [
+  13.1064453125,
+  15.458984375,
+  13.6865234375
+ ],
+ "calls": {
+  "prep_config": 207,
+  "det_and_minors": 28262,
+  "c3_full_svd": 5747,
+  "orb_f_mats": 151,
+  "batch_euler_states": 14129,
+  "batch_4center_mw": 33626,
+  "slater_ie_covariant": 3155,
+  "delta_t_box_unified": 3259,
+  "delta_t_gordon_perp": 3868,
+  "q2_slater_batch": 770,
+  "r2_ilam_cov": 3134,
+  "solve_hw_spectrum": 33,
+  "eval_be2_full_k": 2,
+  "run_full_k_cov": 5,
+  "eval_be2_gcm": 2
+ },
+ "cumulative_s": {
+  "prep_config": 0.1302186363027431,
+  "det_and_minors": 10.61884129876853,
+  "c3_full_svd": 152.006224529905,
+  "orb_f_mats": 0.09125858714105561,
+  "batch_euler_states": 1.7988301543227863,
+  "batch_4center_mw": 180.86935470614117,
+  "slater_ie_covariant": 2132.0796984828776,
+  "delta_t_box_unified": 22.35034921221086,
+  "delta_t_gordon_perp": 140.005272090144,
+  "q2_slater_batch": 81.46113175922073,
+  "r2_ilam_cov": 41.585927606909536,
+  "solve_hw_spectrum": 0.009996207052608952,
+  "eval_be2_full_k": 28.027489123982377,
+  "run_full_k_cov": 1565.102853874967,
+  "eval_be2_gcm": 53.77334766698186
+ },
+ "self_s": {
+  "prep_config": 0.1302186363027431,
+  "det_and_minors": 10.61884129876853,
+  "c3_full_svd": 152.006224529905,
+  "orb_f_mats": 0.09125858714105561,
+  "batch_euler_states": 1.7988301543227863,
+  "batch_4center_mw": 180.86935470614117,
+  "slater_ie_covariant": 1843.1800385528768,
+  "delta_t_box_unified": 19.093890153511893,
+  "delta_t_gordon_perp": 120.01269234143547,
+  "q2_slater_batch": 79.4391917969042,
+  "r2_ilam_cov": 10.464678285527043,
+  "solve_hw_spectrum": 0.009996207052608952,
+  "eval_be2_full_k": 0.28992157473112457,
+  "run_full_k_cov": 0.0343975517898798,
+  "eval_be2_gcm": 0.020924991986248642
+ },
+ "self_by_stage_s": {
+  "1:prep_config": 0.018961377936648205,
+  "1:det_and_minors": 0.2159337874618359,
+  "1:c3_full_svd": 0.5912209992238786,
+  "1:orb_f_mats": 0.017647332948399708,
+  "1:batch_euler_states": 0.034094124916009605,
+  "1:batch_4center_mw": 2.059209119848674,
+  "1:slater_ie_covariant": 6.3125196180481,
+  "1:delta_t_box_unified": 0.1361446260707453,
+  "1:delta_t_gordon_perp": 6.363983838673448,
+  "1:q2_slater_batch": 0.0010577930661384016,
+  "1:r2_ilam_cov": 0.11038491592626087,
+  "1:solve_hw_spectrum": 0.0008843749528750777,
+  "2:prep_config": 0.04216137813637033,
+  "2:orb_f_mats": 0.024619335046736524,
+  "2:batch_euler_states": 1.2576975506090093,
+  "2:det_and_minors": 1.2265308072092012,
+  "2:batch_4center_mw": 32.81857472777483,
+  "2:slater_ie_covariant": 58.296981457446236,
+  "2:delta_t_box_unified": 2.243966571142664,
+  "2:delta_t_gordon_perp": 113.64870850276202,
+  "2:r2_ilam_cov": 2.233030697912909,
+  "2:solve_hw_spectrum": 0.002540874993428588,
+  "2:c3_full_svd": 7.027501073112944,
+  "2:q2_slater_batch": 27.349205247010104,
+  "2:eval_be2_full_k": 0.28992157473112457,
+  "3:prep_config": 0.010425542073789984,
+  "3:orb_f_mats": 0.009388625010615215,
+  "3:batch_euler_states": 0.20155531232012436,
+  "3:det_and_minors": 2.639374995371327,
+  "3:batch_4center_mw": 31.191767218639143,
+  "3:slater_ie_covariant": 218.83965064270888,
+  "3:delta_t_box_unified": 2.0866865087882616,
+  "3:r2_ilam_cov": 2.297896218544338,
+  "3:run_full_k_cov": 0.018643466901266947,
+  "3:solve_hw_spectrum": 0.0011147080222144723,
+  "3:c3_full_svd": 14.593193760636495,
+  "4:prep_config": 0.05867033815593459,
+  "4:orb_f_mats": 0.03960329413530417,
+  "4:batch_euler_states": 0.30548316647764295,
+  "4:det_and_minors": 6.537001708726166,
+  "4:batch_4center_mw": 114.79980363987852,
+  "4:c3_full_svd": 129.7943086969317,
+  "4:slater_ie_covariant": 1559.7308868346736,
+  "4:delta_t_box_unified": 14.627092447510222,
+  "4:r2_ilam_cov": 5.823366453143535,
+  "4:solve_hw_spectrum": 0.005456249084090814,
+  "4:q2_slater_batch": 52.088928756827954,
+  "4:eval_be2_gcm": 0.020924991986248642,
+  "4:run_full_k_cov": 0.01575408488861285
+ },
+ "by_shape": {
+  "slater_ie_covariant p7 n7 E72": {
+   "calls": 168,
+   "s": 856.9807185030368
+  },
+  "slater_ie_covariant p6 n7 E72": {
+   "calls": 120,
+   "s": 405.95982624494354
+  },
+  "slater_ie_covariant p6 n8 E72": {
+   "calls": 72,
+   "s": 394.5232868329913
+  },
+  "slater_ie_covariant p5 n5 E98": {
+   "calls": 250,
+   "s": 209.73319237169926
+  },
+  "delta_t_gordon_perp p3 n3 E72": {
+   "calls": 3360,
+   "s": 127.3144099402707
+  },
+  "slater_ie_covariant p3 n3 E72": {
+   "calls": 1680,
+   "s": 68.08678450153093
+  },
+  "slater_ie_covariant p6 n6 E20": {
+   "calls": 108,
+   "s": 57.90493120494648
+  },
+  "slater_ie_covariant p4 n5 E72": {
+   "calls": 224,
+   "s": 50.04935680193012
+  },
+  "q2_slater_batch p6 n6 E540": {
+   "calls": 64,
+   "s": 49.75098383601289
+  },
+  "slater_ie_covariant p7 n7 E40": {
+   "calls": 15,
+   "s": 40.977595957927406
+  },
+  "slater_ie_covariant p6 n8 E60": {
+   "calls": 6,
+   "s": 27.947611500014318
+  },
+  "q2_slater_batch p3 n3 E576": {
+   "calls": 640,
+   "s": 27.72311296220869
+  },
+  "r2_ilam_cov p7 n7 E72": {
+   "calls": 168,
+   "s": 12.187854542135028
+  },
+  "slater_ie_covariant p4 n4 E32": {
+   "calls": 106,
+   "s": 7.7370703671185765
+  },
+  "delta_t_box_unified p7 n7 E72": {
+   "calls": 168,
+   "s": 7.362026039103512
+  },
+  "delta_t_gordon_perp p4 n4 E32": {
+   "calls": 106,
+   "s": 7.325029918982182
+  },
+  "r2_ilam_cov p6 n7 E72": {
+   "calls": 120,
+   "s": 6.612772289663553
+  },
+  "r2_ilam_cov p5 n5 E98": {
+   "calls": 250,
+   "s": 6.18866370813339
+  },
+  "r2_ilam_cov p6 n8 E72": {
+   "calls": 72,
+   "s": 5.416943791991798
+  },
+  "r2_ilam_cov p3 n3 E72": {
+   "calls": 1680,
+   "s": 5.090480480517726
+  },
+  "slater_ie_covariant p4 n3 E20": {
+   "calls": 171,
+   "s": 4.613059792027343
+  },
+  "slater_ie_covariant p3 n4 E20": {
+   "calls": 171,
+   "s": 4.495141616789624
+  },
+  "delta_t_box_unified p6 n7 E72": {
+   "calls": 120,
+   "s": 4.063620126107708
+  },
+  "q2_slater_batch p6 n6 E180": {
+   "calls": 64,
+   "s": 3.9852594189869706
+  },
+  "delta_t_box_unified p6 n8 E72": {
+   "calls": 72,
+   "s": 3.2533244581718463
+  },
+  "r2_ilam_cov p4 n5 E72": {
+   "calls": 224,
+   "s": 2.8388534624536987
+  },
+  "delta_t_gordon_perp p4 n3 E20": {
+   "calls": 171,
+   "s": 2.6458323389524594
+  },
+  "delta_t_gordon_perp p3 n4 E20": {
+   "calls": 171,
+   "s": 2.63594422294409
+  },
+  "delta_t_box_unified p3 n3 E72": {
+   "calls": 1680,
+   "s": 2.281604065123247
+  },
+  "delta_t_box_unified p5 n5 E98": {
+   "calls": 250,
+   "s": 2.038570322067244
+  },
+  "slater_ie_covariant p4 n4 E576": {
+   "calls": 1,
+   "s": 1.475515041995095
+  },
+  "slater_ie_covariant p6 n6 E60": {
+   "calls": 1,
+   "s": 1.3759804160217755
+  },
+  "r2_ilam_cov p6 n6 E20": {
+   "calls": 108,
+   "s": 1.200769660208607
+  },
+  "delta_t_box_unified p6 n6 E20": {
+   "calls": 216,
+   "s": 1.1697315028577577
+  },
+  "delta_t_box_unified p4 n5 E72": {
+   "calls": 224,
+   "s": 1.0014879907248542
+  },
+  "r2_ilam_cov p7 n7 E40": {
+   "calls": 15,
+   "s": 0.586591544066323
+  },
+  "r2_ilam_cov p6 n8 E60": {
+   "calls": 6,
+   "s": 0.38623812497826293
+  },
+  "r2_ilam_cov p4 n4 E32": {
+   "calls": 91,
+   "s": 0.36244857907877304
+  },
+  "delta_t_box_unified p7 n7 E40": {
+   "calls": 15,
+   "s": 0.3545549179543741
+  },
+  "r2_ilam_cov p4 n3 E20": {
+   "calls": 171,
+   "s": 0.34906237668474205
+  },
+  "r2_ilam_cov p3 n4 E20": {
+   "calls": 171,
+   "s": 0.34130267502041534
+  },
+  "delta_t_box_unified p6 n8 E60": {
+   "calls": 6,
+   "s": 0.23073575005400926
+  },
+  "delta_t_box_unified p4 n3 E20": {
+   "calls": 171,
+   "s": 0.19771358906291425
+  },
+  "delta_t_box_unified p4 n4 E32": {
+   "calls": 106,
+   "s": 0.19673083303496242
+  },
+  "delta_t_box_unified p3 n4 E20": {
+   "calls": 171,
+   "s": 0.19607357805944048
+  },
+  "slater_ie_covariant p6 n6 E1": {
+   "calls": 4,
+   "s": 0.15437316600582562
+  },
+  "slater_ie_covariant p1 n1 E20": {
+   "calls": 45,
+   "s": 0.045541291940025985
+  },
+  "delta_t_gordon_perp p6 n6 E1": {
+   "calls": 3,
+   "s": 0.03989416698459536
+  },
+  "delta_t_gordon_perp p1 n1 E20": {
+   "calls": 45,
+   "s": 0.029203751997556537
+  },
+  "r2_ilam_cov p1 n1 E20": {
+   "calls": 45,
+   "s": 0.01766854099696502
+  },
+  "slater_ie_covariant p1 n2 E20": {
+   "calls": 6,
+   "s": 0.00936295697465539
+  },
+  "slater_ie_covariant p2 n1 E20": {
+   "calls": 6,
+   "s": 0.00902799898176454
+  },
+  "delta_t_gordon_perp p1 n2 E20": {
+   "calls": 6,
+   "s": 0.007490666030207649
+  },
+  "delta_t_gordon_perp p2 n1 E20": {
+   "calls": 6,
+   "s": 0.00746708398219198
+  },
+  "delta_t_box_unified p6 n6 E1": {
+   "calls": 3,
+   "s": 0.00410904100863263
+  },
+  "r2_ilam_cov p1 n2 E20": {
+   "calls": 6,
+   "s": 0.0029394979937933385
+  },
+  "r2_ilam_cov p2 n1 E20": {
+   "calls": 6,
+   "s": 0.002905708010075614
+  },
+  "q2_slater_batch p6 n6 E1": {
+   "calls": 2,
+   "s": 0.0017755420121829957
+  },
+  "slater_ie_covariant p2 n2 E1": {
+   "calls": 1,
+   "s": 0.001321916002780199
+  },
+  "r2_ilam_cov p2 n2 E1": {
+   "calls": 1,
+   "s": 0.00043262497638352215
+  },
+  "delta_t_box_unified p1 n1 E20": {
+   "calls": 45,
+   "s": 5.2041927119717e-05
+  },
+  "delta_t_box_unified p1 n2 E20": {
+   "calls": 6,
+   "s": 7.664959412068129e-06
+  },
+  "delta_t_box_unified p2 n1 E20": {
+   "calls": 6,
+   "s": 7.291993824765086e-06
+  }
+ }
+}
