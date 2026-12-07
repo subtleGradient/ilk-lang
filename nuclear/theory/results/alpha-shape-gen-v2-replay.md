@@ -11,6 +11,7 @@ remains the historical comparison.
 |---|---:|---:|---:|---:|---|
 | [¹⁶O](alpha-shape-gen-v2-oxygen/checkpoint-08.json) | 8/8, all three families | −132.600757 | +0.0000005 | −0.171114 | Matches confirmed v1; no second basin observed |
 | [²⁰Ne](alpha-shape-gen-v2-neon/checkpoint-08.json) | 8/8, all three families | −165.762191 | −0.000014 | −3.947525 | Matches confirmed v1; no second basin observed |
+| [²⁴Mg](alpha-shape-gen-v2-magnesium/checkpoint-08.json) | 8/8, all three families | −200.646170 | −0.000081 | −13.335293 | Matches confirmed v1; no second basin observed |
 
 ## Cost by α count
 
@@ -21,6 +22,7 @@ Peak memory is per process; it is not summed over starts.
 |---:|---|---:|---:|---:|---:|
 | 4 | tosh / 3 | 86.1 | 10.8 | 1.8 | 98.1 / 95.3 |
 | 5 | tosh / 3 | 805.8 | 100.7 | 4.2 | 130.2 / 95.3 |
+| 6 | tosh / 3 | 3,032.7 | 379.1 | 0.1 | 131.2 / 79.2 |
 
 ## Silicon development test
 
