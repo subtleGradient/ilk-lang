@@ -2,7 +2,7 @@
 id: task-nuclear-cards
 level: medium
 status: pending
-blocked_by: ["task-nuclear-cards-measured", "task-nuclear-cards-theory-map", "task-nuclear-cards-sampler", "task-nuclear-cards-ensdf", "task-nuclear-cards-atomic", "task-nuclear-cards-models", "task-nuclear-cards-block-bond", "task-nuclear-cards-alpha-gas"]
+blocked_by: ["task-nuclear-cards-measured", "task-nuclear-cards-theory-map", "task-nuclear-cards-sampler", "task-nuclear-cards-ensdf", "task-nuclear-cards-atomic", "task-nuclear-cards-models", "task-nuclear-cards-block-bond", "task-nuclear-cards-alpha-gas", "task-nuclear-cards-block-bond-v2"]
 ---
 
 # A deck of cards for every pattern of stuff, measured vs derived

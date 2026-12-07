@@ -1,0 +1,13 @@
+---
+id: task-nuclear-cards-block-bond-v2
+level: low
+status: pending
+blocked_by: ["task-nuclear-cards-block-bond", "task-nuclear-cards-alpha-gas"]
+---
+
+# Block-bond iteration 2: full α–α curve and in-medium contacts
+
+Replace the four-point potential with the V_BO(R) curve recomputed by the alpha-gas machine
+(with its Coulomb tail), add the monograph's coordination-dependent contact energies, and
+optimize geometry instead of one greedy lattice. New prereg before comparison. Done when
+held-out rms is reported against the same comparators as v1.
