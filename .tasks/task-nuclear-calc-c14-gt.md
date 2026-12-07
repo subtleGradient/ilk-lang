@@ -1,7 +1,7 @@
 ---
 id: task-nuclear-calc-c14-gt
 level: low
-status: pending
+status: in-progress
 blocked_by: []
 ---
 
