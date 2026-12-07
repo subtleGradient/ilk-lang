@@ -18,3 +18,4 @@ Blind pairs for Tom, in showing order. Open both pictures separately at equal si
 14. Long Runner | long-runner.png | Top Step | top-step.png
 15. Ninth Girl | ninth-girl.png | Hard Hat | hard-hat.png
 16. Evening Pen | evening-pen.png | Pink Afternoon | pink-afternoon.png
+17. Late Shift | late-shift.png | House Arrest | house-arrest.png
