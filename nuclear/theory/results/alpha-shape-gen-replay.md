@@ -1,5 +1,20 @@
 # Free α-centre search: exposed-core replay
 
+The [frozen global-search rule](alpha-shape-gen-search-rule.md) supersedes the
+initial eight-start pooling criterion below. A checked local energy alone is
+an upper bound. Verification under this rule is separate from the historical
+local-grid runs.
+
+| α count | Completed starts | Search host | Sum of search wall time | Mean per start | Frozen-rule status |
+|---:|---:|---|---:|---:|---|
+| 4 | 8 | cake Python (1), tosh C (7) | 382.0 s | 283.1 s Python; 14.1 s C | further single-point grid checks required |
+| 5 | 8 | cake C | 538.6 s | 67.3 s | further single-point grid checks required |
+| 6 | 8 | tosh C | 4,948.3 s | 618.5 s | [restart-confirmed](alpha-shape-gen-magnesium-confirmation.json), 8/8; no second basin observed |
+| 7 | 8 | cake C | 5,888.8 s | 736.1 s | best observed once; further starts required |
+
+Times are elapsed per sequential search worker (C with two threads). The
+qualification runs and independent controls are itemized separately below.
+
 **¹⁶O: a free shape lies below the best regular tetrahedron.** On M05 at `03af72a`,
 one compact lattice start gives \(E_\mathrm{LOCV4}=-132.600564\) MeV and
 \(r_\mathrm{ch}=2.560972\) fm at Euler order 28. The continuously scale-minimized
