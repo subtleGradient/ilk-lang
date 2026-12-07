@@ -138,6 +138,15 @@ of possible repairs, not a reason to delay the first form-factor calculation.
 
 - **¹⁴C → ¹⁴N GT hindrance (M04 `03af72a` states): clean fail** (prereg `e4efb26`, restart disclosure `3a8ac91`, raw `091a230`, score `7095861`, [results](../theory/results/c14-gt.md)). Both nuclei pass the binding gate. Converged B_GT = 4.05, which is 1.17 × 10⁶ times the strength implied by the measured log ft; Stage 4B at Σ = 0 gives T½ = 1.83 d against 5.70(3) ky. The states carry no cancellation: an unhindered allowed strength. Conventionally the hindrance needs three-nucleon forces (Maris et al., PRL 106, 202502, 2011). **Open target for the theory:** do the #106 three- and four-body spectator terms produce the cancellation when they act in the A=14 states? That would be a frozen test of his many-body terms on a famous anomaly.
 
+- **³H/³He magnetic moments (one-body, free g-factors): fail** (prereg `84cfc22`, compute `d45475d`, score `9ea2d8a`, [results](../theory/results/a3-moments.md)). M04 LOCV: +2.793 / −1.913 μN, exactly the free proton and neutron moments, with **zero D-state**. M03: +2.754 / −1.872, D-state about 0.003%. The AV18+UIX one-body benchmark is +2.569 / −1.749, and all four values miss its 0.05 μN tolerance.
+- **Gap cluster from today (for gap-loop lap 2):** the exported few-body *states* carry no tensor D-state and almost no short-range correlation, although the *energies* include them through LOCV healing. Evidence:
+  - A=3 moments at the pure-S Schmidt limit
+  - ⁴He form-factor zero at 22.65 vs about 10 fm⁻²
+  - the A=3 form-factor pass is mostly radius
+  - ¹⁴C GT unhindered
+
+  Candidate fix (ours, zero parameters): apply M04's own LOCV pair-correlation operator, including its ³S₁–³D₁ tensor part, to the exported states. Validate it on observables that did not motivate it (e.g. ⁶Li quadrupole moment, deuteron-like D/S in ⁶Li, ¹²C/¹⁶O form-factor zeros).
+
 ## Queued for the next digest to Binyamin (one post per day)
 
 - *(Posted on #105 by the audit, 2026-12-07; no repeat needed.)* **M04 at `03af72a` (storyboard worker, first stage only, tosh):** the Hoyle block gives −87.530 MeV, 2.80 MeV *below* the model's own 3α threshold. That is Ex ≈ 4.76 MeV against 7.654 MeV measured; the docstring still says 7.466. M04 also prints the ¹²C(n,γ₀) capture line as −1,473.9 keV against 4,946.1 measured. Both are unverified single runs: confirm with a full run before posting, and frame them as code output to check.
@@ -153,3 +162,4 @@ of possible repairs, not a reason to delay the first form-factor calculation.
 - **Lead the digest with this:** his LOCV A=3 states pass the preregistered form-factor screen (³He 5.3% median), with honest caveats (mostly radius; Argonne better). ⁴He diffraction-minimum test next.
 - Form factors: A=3 LOCV passes the screen, but ⁴He shows the shape gap (zero at 22.65 vs ~10 fm⁻²). Ask whether his LOCV correlation f(r) is meant to modify the charge density, and whether M04 has a density export with it.
 - ¹⁴C: M04's ¹⁴C/¹⁴N states bind, but give an unhindered GT (B_GT 4.05, T½ 1.8 d vs 5,700 y). Ask whether the #106 spectator 3B/4B terms are meant to act inside these states, and offer to freeze a test of them on ¹⁴C.
+- **Main ask for the digest:** his LOCV heals energies with tensor and short-range correlation, but the states we can export from M04 are pure S-wave (A=3 moments equal the free nucleon moments, D-state 0%; ⁴He form-factor zero far out; ¹⁴C GT unhindered). Is there a correlated-state export (the LOCV f(r) and tensor operator applied to the wavefunction), or should we build that as a labelled extension?
