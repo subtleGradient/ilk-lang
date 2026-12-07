@@ -33,3 +33,5 @@ energy interval, multipolarity and a companion branch that could distinguish
 two level schemes. Record what observation would rule it out. Ask Binyamin
 which ambiguity a spectroscopy measurement could actually resolve, without
 using the eventual comparison spectrum to choose tolerances.
+
+Asked upstream in [asymmetric-tensor #110](https://github.com/lilalittle/asymmetric-tensor/issues/110).
