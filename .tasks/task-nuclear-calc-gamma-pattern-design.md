@@ -1,7 +1,7 @@
 ---
 id: task-nuclear-calc-gamma-pattern-design
 level: low
-status: pending
+status: in-progress
 blocked_by: ["task-nuclear-calc-gamma-a7-replay"]
 ---
 
