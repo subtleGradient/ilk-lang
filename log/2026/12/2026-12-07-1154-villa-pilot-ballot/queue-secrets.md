@@ -1,0 +1,15 @@
+Pinned Letter | pinned-letter.png | Spare Vial | spare-vial.png
+Widow's Ring | widows-ring.png | Spice Tin | spice-tin.png
+
+## Backstage
+
+Team: secrets. These follow up C (a secret under a floorboard). No floorboard, sock, bed, card or key. Each picture uses a different kind of secret object and a different relationship.
+
+- **Pinned Letter** (Regency period drama, candlelit ballroom). A young noblewoman curtsies low to a stern, decorated duke. Behind her, her lady's maid tucks a folded, sealed letter into the cuff of the noblewoman's long glove and glances sideways at the duke. Object: a letter. Relationship: a maid and mistress who are co-conspirators against the man who outranks them both. Hidden question: who wrote the letter, and does the noblewoman even know it is there?
+- **Spare Vial** (hard sci-fi, crew mess on a rationed spaceship). The captain counts foil ration packs into piles. Under the table, the grey-haired ship's doctor presses a small medicine vial into a young mechanic's shaking hand and keeps a calm face toward the captain. Object: medicine. Relationship: the doctor goes around the captain's rationing for this kid. Hidden question: who is the vial really for, and what does the doctor want back?
+- **Widow's Ring** (Western, frontier graveside at noon). While the preacher reads, the veiled widow slips off her wedding ring and drops it into the young gravedigger's pocket. The dead man's hard-faced brother turns toward them. Object: a wedding ring. Relationship: a new widow and a gravedigger who has some prior bond with her, watched by the dead man's brother. Hidden question: what is the gravedigger to her, and what did he do?
+- **Spice Tin** (contemporary TV cooking competition). A formidable senior judge stops mid-bite, wide-eyed and close to tears. Across the counter, a contestant hides a battered old spice tin behind her back. Behind the judge, her sous chef gives the contestant a tiny warning shake of the head. Object: a family recipe or spice mix. Relationship: a stranger is cooking with something that belongs to the judge's past, and the judge's own assistant is warning her off. Hidden question: whose tin is it, and why does the sous chef want it kept hidden?
+
+Pairing: pair 1 sets a warm, opulent historical ballroom against a cold, cramped future spaceship. In both, the secret is handed over under the eyes of the person in charge. Pair 2 is staged in public and in daylight, with a dusty funeral against a glossy studio. In both, the secret lands on, or comes from, someone with no standing at the event.
+
+Render notes: each pair came from one native `codex exec` image_gen diptych, cropped at the white gutter (x 764–773). The diptychs stay in session scratch only. On the first take of pair 2, the judge looked like a real celebrity chef, so that take was rejected and the pair re-rendered with a clearly fictional judge. The rejected take is in scratch only. The Spice Tin contestant is shown mostly from behind, in three-quarter view, so her face is the weakest read of the four. The Pinned Letter maid looks to be holding the letter rather than tucking it into the glove.
