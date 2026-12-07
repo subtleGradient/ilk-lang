@@ -1,7 +1,7 @@
 ---
 id: task-nuclear-calc-alpha-shape-gen
 level: low
-status: pending
+status: in-progress
 blocked_by: []
 ---
 
