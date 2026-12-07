@@ -1,7 +1,7 @@
 ---
 id: task-nuclear-calc-ilk-alphagas
 level: low
-status: pending
+status: stale
 blocked_by: ["task-nuclear-cards-alpha-gas-3b"]
 ---
 
@@ -16,3 +16,11 @@ trend. Waits for the 3b worker to release `nuclear/theory/machines/alpha_gas*.py
 
 Done when the package passes `align` and `check` on cake and tosh within a stated tolerance of the
 Python reference, with gas and wall time per variant recorded in [`nuclear/ilk-machines/README.md`](../nuclear/ilk-machines/README.md).
+
+## Status: stale
+
+Superseded by the [alpha-gas-3b results](../nuclear/theory/results/alpha-gas-3b.md) (`3649b7b`).
+Our three-α force collapses ²⁰Ne/²⁴Mg. Binyamin's published repairs leave no localized state.
+The biggest open caveat is that this solver averages the new terms over all configurations, so
+the next step needs a different method (non-averaged hyperspherical terms, or M05's fermion kernel
+at dilute sizes, as he suggests), not a faster port of this one.

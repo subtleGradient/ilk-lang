@@ -28,6 +28,9 @@ tools/ilk-remote clean tosh [LANE|--all]                                # remove
 - **Sync.** The script rsyncs the worktree as it is, including uncommitted and untracked files. It skips what
   `.gitignore` ignores, `.git`, and venvs. Each lane gets its own directory, `~/ilk-lanes/<branch>`. The host's
   `proto/build/` survives between runs, so rebuilds there are incremental.
+  **Several workers on one branch must each pass `--lane NAME`** (e.g. `--lane alpha-gas`). Otherwise they
+  share `~/ilk-lanes/<branch>`, and each sync deletes files another worker's run is still using
+  (seen 2026-12-07 on lane/nuclear). Clean those lanes with `clean HOST NAME` when done.
 - **Run.** The command runs from the lane root under `nice 5`, with `ilk` on PATH. On Linux, `ilk` uses a shared
   venv, `~/ilk-lanes/.venv-ref`, which is created on the host's first run. On macOS, `ilk` is the lane's own flake,
   built with Nix, and Core ML finds an existing `.venv-coreml`. Before the command starts, the script prints the
