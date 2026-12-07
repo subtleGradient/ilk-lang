@@ -1,0 +1,961 @@
+nuclide,z,n,table,kind,detail,api,nubase2020,ensdf_cutoff
+12Li,3,9,levels_L0,limit_as_value,question_api_100,N=100,n ?,1-Jan-2017
+12Li,3,9,ground_states_all,limit_as_value,question_api_100,N=100,n ?,1-Jan-2017
+6Be,4,2,levels_L0,sum_over_100,sum=200;unc=0;nubase_limit_modes=none,A=100;2P=100,2p=100,23-Aug-2001
+6Be,4,2,ground_states_all,sum_over_100,sum=200;unc=0;nubase_limit_modes=none,A=100;2P=100,2p=100,23-Aug-2001
+13Be,4,9,levels_L0,limit_as_value,question_api_100,N=100,n ?,1-Aug-2024
+16B,5,11,levels_L0,limit_as_value,question_api_100,N=100,n ?,16-Jan-2016
+16B,5,11,ground_states_all,limit_as_value,question_api_100,N=100,n ?,16-Jan-2016
+20C,6,14,levels_L0,limit_as_value,limit_api_equals_limit,B-2N=18.6,B-2n<18.6,9-June-2017
+20C,6,14,ground_states_all,limit_as_value,limit_api_equals_limit,B-2N=18.6,B-2n<18.6,9-June-2017
+22C,6,16,levels_L0,limit_as_value,limit_api_equals_limit,B-2N=37,B-2n<37,1-Apr-2015
+22C,6,16,ground_states_all,limit_as_value,limit_api_equals_limit,B-2N=37,B-2n<37,1-Apr-2015
+10N,7,3,levels_L0,limit_as_value,question_api_100,P=100,p ?,20-July-2017
+10N,7,3,ground_states_all,limit_as_value,question_api_100,P=100,p ?,20-July-2017
+22O,8,14,levels_L0,limit_as_value,limit_api_equals_limit,B-N=22,B-n<22,1-Apr-2015
+22O,8,14,ground_states_all,limit_as_value,limit_api_equals_limit,B-N=22,B-n<22,1-Apr-2015
+13F,9,4,levels_L0,limit_as_value,question_api_100,P=100,p ?,1-Aug-2024
+22F,9,13,levels_L0,limit_as_value,limit_api_equals_limit,B-N=11,B-n<11,1-Apr-2015
+22F,9,13,ground_states_all,limit_as_value,limit_api_equals_limit,B-N=11,B-n<11,1-Apr-2015
+23F,9,14,levels_L0,limit_as_value,limit_api_equals_limit,B-N=14,B-n<14,1-Jun-2020
+23F,9,14,ground_states_all,limit_as_value,limit_api_equals_limit,B-N=14,B-n<14,1-Jun-2020
+24F,9,15,levels_L0,limit_as_value,limit_api_equals_limit,B-N=5.9,B-n<5.9,31-Mar-2022
+24F,9,15,ground_states_all,limit_as_value,limit_api_equals_limit,B-N=5.9,B-n<5.9,31-Mar-2022
+31F,9,22,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,24-Jun-2022
+31F,9,22,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,24-Jun-2022
+35Na,11,24,levels_L0,limit_as_value,question_api_zero,B-N=0,B-n ?,30-Sep-2025
+35Na,11,24,ground_states_all,limit_as_value,question_api_zero,B-N=0,B-n ?,15-DEC-2017
+40Mg,12,28,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,21-MAY-2021
+40Mg,12,28,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,21-MAY-2021
+31Al,13,18,levels_L0,limit_as_value,limit_api_equals_limit,B-N=1.6,B-n<1.6,24-Jun-2022
+31Al,13,18,ground_states_all,limit_as_value,limit_api_equals_limit,B-N=1.6,B-n<1.6,24-Jun-2022
+35Al,13,22,ground_states_all,limit_as_value,question_api_zero,B-2N=0,B-2n ?,15-DEC-2017
+36Al,13,23,levels_L0,limit_as_value,limit_api_equals_limit,B-N=31,B-n<31,31-Dec-2011
+36Al,13,23,ground_states_all,limit_as_value,limit_api_equals_limit,B-N=31,B-n<31,31-Dec-2011
+40Al,13,27,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,30-Sep-2015
+40Al,13,27,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,30-Sep-2015
+41Al,13,28,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,30-Sep-2015
+41Al,13,28,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,30-Sep-2015
+35Si,14,21,levels_L0,limit_as_value,limit_api_equals_limit,B-N=5,B-n<5,30-Sep-2025
+35Si,14,21,ground_states_all,limit_as_value,limit_api_equals_limit,B-N=5,B-n<5,31-MAY-2015
+41Si,14,27,levels_L0,limit_as_value,limit_api_zero,B-N=0,B-n>55,30-Sep-2015
+41Si,14,27,ground_states_all,limit_as_value,limit_api_zero,B-N=0,B-n>55,30-Sep-2015
+44Si,14,30,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,20-Jun-2023
+44Si,14,30,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,31-Jul-2011
+25P,15,10,levels_L0,limit_as_value,question_api_100,P=100,p ?,31-May-2025
+25P,15,10,ground_states_all,limit_as_value,question_api_100,P=100,p ?,1-Feb-2008
+44P,15,29,levels_L0,limit_as_value,question_api_number,B-N=75(8),B-n ?,20-Jun-2023
+46P,15,31,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,15-Jul-2000
+46P,15,31,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,15-Jul-2000
+42S,16,26,levels_L0,limit_as_value,limit_api_other_number,B-N=4,B-n<1,31-May-2016
+42S,16,26,ground_states_all,limit_as_value,limit_api_other_number,B-N=4,B-n<1,31-May-2016
+44Cl,17,27,levels_L0,limit_as_value,limit_api_equals_limit,B-N=8,B-n<8,20-Jun-2023
+44Cl,17,27,ground_states_all,limit_as_value,limit_api_equals_limit,B-N=8,B-n<8,31-Jul-2011
+47Cl,17,30,levels_L0,limit_as_value,limit_api_equals_limit,B-N=3,B-n<3,1-Apr-2025
+47Cl,17,30,ground_states_all,limit_as_value,limit_api_equals_limit,B-N=3,B-n<3,20-Feb-2007
+50Cl,17,33,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,15-Apr-2019
+50Cl,17,33,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,15-Apr-2019
+51Cl,17,34,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,1-Mar-2016
+51Cl,17,34,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,1-Mar-2016
+52Cl,17,35,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,21-MAY-2021
+52Cl,17,35,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,21-MAY-2021
+47Ar,18,29,levels_L0,limit_as_value,limit_api_equals_limit,B-N=0.2,B-n<0.2,1-Apr-2025
+47Ar,18,29,ground_states_all,limit_as_value,limit_api_equals_limit,B-N=0.2,B-n<0.2,20-Feb-2007
+51Ar,18,33,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,1-Mar-2016
+51Ar,18,33,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,1-Mar-2016
+52Ar,18,34,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,21-MAY-2021
+52Ar,18,34,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,21-MAY-2021
+55K,19,36,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,30-Apr-2022
+55K,19,36,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,30-Apr-2022
+56K,19,37,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,25-Mar-2022
+56K,19,37,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,25-Mar-2022
+48Ca,20,28,levels_L0,limit_as_value,question_api_number,B-=22,B- ?,30-Nov-2021
+48Ca,20,28,ground_states_all,limit_as_value,question_api_number,B-=22,B- ?,30-Nov-2021
+58Ca,20,38,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,08-Sept-2023
+59Sc,21,38,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,1-Apr-2018
+59Sc,21,38,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,1-Apr-2018
+61Sc,21,40,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,25-Mar-2019
+61Sc,21,40,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,25-Mar-2019
+62Ti,22,40,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,30-Jun-2023
+64Ti,22,42,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,12-Nov-2021
+64Ti,22,42,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,12-Nov-2021
+50V,23,27,levels_L0,limit_as_value,question_api_number,B-=0.7(0.7),B- ?,15-Apr-2019
+50V,23,27,ground_states_all,limit_as_value,question_api_number,B-=0.7(0.7),B- ?,15-Apr-2019
+59V,23,36,levels_L0,limit_as_value,limit_api_other_number,B-N=0.03,B-n>3,1-Apr-2018
+59V,23,36,ground_states_all,limit_as_value,limit_api_other_number,B-N=0.03,B-n>3,1-Apr-2018
+63V,23,40,levels_L0,limit_as_value,limit_api_other_number,B-N=29,B-n>35,30-Sep-2023
+63V,23,40,ground_states_all,limit_as_value,limit_api_equals_limit,B-N=35,B-n>35,28-Aug-2008
+65V,23,42,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,1-Aug-2009
+68Cr,24,44,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,1-Mar-2012
+68Cr,24,44,levels_L0,limit_as_value,question_api_zero,B-N=0,B-n ?,1-Mar-2012
+68Cr,24,44,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,1-Mar-2012
+68Cr,24,44,ground_states_all,limit_as_value,question_api_zero,B-N=0,B-n ?,1-Mar-2012
+47Mn,25,22,levels_L0,limit_as_value,limit_api_equals_limit,ECP=1.7,B+p<1.7,1-Apr-2025
+47Mn,25,22,ground_states_all,limit_as_value,limit_api_other_number,ECP=3.4(0.9),B+p<1.7,20-Feb-2007
+60Mn,25,35,ground_states_all,sum_over_100,sum=200;unc=0;nubase_limit_modes=none,B-=100;IT=100,B-=100,31-Dec-2012
+61Mn,25,36,levels_L0,limit_as_value,question_api_number,B-N=0.2,B-n ?,25-Mar-2019
+61Mn,25,36,ground_states_all,limit_as_value,question_api_number,B-N=0.2,B-n ?,25-Mar-2019
+70Mn,25,45,levels_L0,limit_as_value,question_api_number,B-N=50(20),B-n ?,1-Jul-2016
+70Mn,25,45,ground_states_all,limit_as_value,question_api_number,B-N=50(20),B-n ?,1-Jul-2016
+73Mn,25,48,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,16-May-2019
+73Mn,25,48,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,16-May-2019
+68Fe,26,42,levels_L0,limit_as_value,limit_api_zero,B-N=0,B-n>0,1-Mar-2012
+68Fe,26,42,ground_states_all,limit_as_value,limit_api_zero,B-N=0,B-n>0,1-Mar-2012
+72Fe,26,46,levels_L0,limit_as_value,question_api_number,B-N=27.6,B-n ?,1-May-2009
+72Fe,26,46,ground_states_all,limit_as_value,question_api_number,B-N=27.6,B-n ?,1-May-2009
+76Fe,26,50,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,08-JAN-2024
+76Fe,26,50,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,17-Dec-2022
+51Co,27,24,levels_L0,limit_as_value,limit_api_equals_limit,ECP=3.8,B+p<3.8,1-Mar-2016
+51Co,27,24,ground_states_all,limit_as_value,limit_api_equals_limit,ECP=3.8,B+p<3.8,1-Mar-2016
+72Co,27,45,levels_L0,limit_as_value,limit_api_other_number,B-N=6,B-n>4,1-May-2009
+72Co,27,45,ground_states_all,limit_as_value,limit_api_other_number,B-N=6,B-n>4,1-May-2009
+75Co,27,48,levels_L0,limit_as_value,limit_api_equals_limit,B-N=16,B-n<16,30-Jun-2013
+75Co,27,48,ground_states_all,limit_as_value,limit_api_equals_limit,B-N=16,B-n<16,30-Jun-2013
+78Co,27,51,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,17-Dec-2022
+78Co,27,51,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,17-Dec-2022
+48Ni,28,20,levels_L0,limit_as_value,question_api_number,B+P=30(20),B+p ?,30-Nov-2021
+48Ni,28,20,ground_states_all,limit_as_value,question_api_number,B+P=30(20),B+p ?,30-Nov-2021
+81Ni,28,53,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,1-Sep-2024
+81Ni,28,53,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,17-Dec-2022
+83Cu,29,54,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,17-Dec-2022
+83Cu,29,54,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,17-Dec-2022
+60Ga,31,29,levels_L0,limit_as_value,limit_api_equals_limit,B+A=0.023(0.02),B+A<0.023 20,31-Dec-2012
+60Ga,31,29,ground_states_all,limit_as_value,limit_api_equals_limit,B+A=0.023(0.02),B+A<0.023 20,31-Dec-2012
+61Ga,31,30,levels_L0,limit_as_value,limit_api_equals_limit,ECP=0.25,B+p<0.25,25-Jan-2015
+61Ga,31,30,ground_states_all,limit_as_value,limit_api_equals_limit,ECP=0.25,B+p<0.25,25-Jan-2015
+59Ge,32,27,levels_L0,limit_as_value,limit_api_equals_limit,2P=0.2,2p<0.2,1-Apr-2018
+59Ge,32,27,ground_states_all,limit_as_value,limit_api_equals_limit,2P=0.2,2p<0.2,1-Apr-2018
+89Ge,32,57,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,30-Nov-2021
+89Ge,32,57,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,30-Nov-2021
+90Ge,32,58,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,1-Mar-2020
+90Ge,32,58,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,1-Mar-2020
+89As,33,56,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,30-Nov-2021
+89As,33,56,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,30-Nov-2021
+90As,33,57,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,1-Mar-2020
+90As,33,57,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,1-Mar-2020
+91As,33,58,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,1-Sep-2013
+91As,33,58,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,1-Sep-2013
+92As,33,59,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,15-Sep-2012
+92As,33,59,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,15-Sep-2012
+63Se,34,29,levels_L0,limit_as_value,limit_api_equals_limit,2P=0.5,2p<0.5,30-Sep-2023
+63Se,34,29,ground_states_all,limit_as_value,limit_api_equals_limit,2P=0.5,2p<0.5,18-March-2022
+64Se,34,30,levels_L0,limit_as_value,question_api_100,EC+B+=100,B+ ?,12-Nov-2021
+64Se,34,30,ground_states_all,limit_as_value,question_api_100,EC+B+=100,B+ ?,12-Nov-2021
+92Se,34,58,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,15-Sep-2012
+92Se,34,58,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,15-Sep-2012
+93Se,34,59,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,15-Dec-2010
+93Se,34,59,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,15-Dec-2010
+94Se,34,60,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,1-Jan-2006
+94Se,34,60,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,1-Jan-2006
+78Br,35,43,levels_L0,limit_as_value,limit_api_equals_limit,B-=0.01,B-<0.01,30-Jun-2009
+78Br,35,43,ground_states_all,limit_as_value,limit_api_equals_limit,B-=0.01,B-<0.01,30-Jun-2009
+95Br,35,60,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,30-Jun-2009
+95Br,35,60,levels_L0,limit_as_value,question_api_number,B-N=34,B-n ?,30-Jun-2009
+95Br,35,60,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,30-Jun-2009
+95Br,35,60,ground_states_all,limit_as_value,question_api_number,B-N=34,B-n ?,30-Jun-2009
+96Br,35,61,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,1-Apr-2008
+96Br,35,61,levels_L0,limit_as_value,question_api_number,B-N=27.6,B-n ?,1-Apr-2008
+96Br,35,61,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,1-Apr-2008
+96Br,35,61,ground_states_all,limit_as_value,question_api_number,B-N=27.6,B-n ?,1-Apr-2008
+97Br,35,62,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,30-SEP-2019
+97Br,35,62,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,30-SEP-2019
+98Br,35,63,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,15-Feb-2020
+98Br,35,63,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,15-Feb-2020
+67Kr,36,31,levels_L0,limit_as_value,question_api_number,EC+B+=63(14),B+ ?,18-March-2022
+67Kr,36,31,ground_states_all,limit_as_value,question_api_number,EC+B+=63(14),B+ ?,18-March-2022
+70Kr,36,34,levels_L0,limit_as_value,limit_api_equals_limit,ECP=1.3,B+p<1.3,1-Jul-2016
+70Kr,36,34,ground_states_all,limit_as_value,limit_api_equals_limit,ECP=1.3,B+p<1.3,1-Jul-2016
+104Rb,37,67,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+104Rb,37,67,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+100Y,39,61,levels_L0,limit_as_value,question_api_number,B-N=1.02(0.06),B-n ?,31-Jan-2021
+100Y,39,61,ground_states_all,limit_as_value,question_api_number,B-N=1.02(0.06),B-n ?,31-Jan-2021
+102Y,39,63,levels_L0,limit_as_value,limit_api_other_number,B-N=4.9(1.2),B-n<2.6,31-Dec-2008
+102Y,39,63,ground_states_all,limit_as_value,limit_api_other_number,B-N=4.9(1.2),B-n<2.6,31-Dec-2008
+105Y,39,66,levels_L0,limit_as_value,limit_api_equals_limit,B-N=82,B-n<82,1-Apr-2019
+105Y,39,66,ground_states_all,limit_as_value,limit_api_equals_limit,B-N=82,B-n<82,1-Apr-2019
+105Zr,40,65,levels_L0,limit_as_value,limit_api_equals_limit,B-N=2,B-n<2,1-Apr-2019
+105Zr,40,65,ground_states_all,limit_as_value,limit_api_equals_limit,B-N=2,B-n<2,1-Apr-2019
+106Zr,40,66,levels_L0,limit_as_value,limit_api_equals_limit,B-N=7,B-n<7,10-JUN-2015
+106Zr,40,66,ground_states_all,limit_as_value,limit_api_equals_limit,B-N=7,B-n<7,10-JUN-2015
+107Zr,40,67,levels_L0,limit_as_value,limit_api_equals_limit,B-N=23,B-n<23,10-JUN-2015
+107Zr,40,67,ground_states_all,limit_as_value,limit_api_equals_limit,B-N=23,B-n<23,10-JUN-2015
+113Zr,40,73,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+113Zr,40,73,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+116Nb,41,75,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+116Nb,41,75,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+82Mo,42,40,levels_L0,limit_as_value,question_api_100,EC+B+=100,B+ ?,1-Mar-2019
+82Mo,42,40,ground_states_all,limit_as_value,question_api_100,EC+B+=100,B+ ?,1-Mar-2019
+111Mo,42,69,levels_L0,limit_as_value,limit_api_equals_limit,B-N=12,B-n<12,20-JUL-2015
+111Mo,42,69,ground_states_all,limit_as_value,limit_api_equals_limit,B-N=12,B-n<12,20-JUL-2015
+119Mo,42,77,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+119Mo,42,77,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+122Tc,43,79,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+122Tc,43,79,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+118Ru,44,74,levels_L0,limit_as_value,question_api_number,B-N=4.6,B-n ?,14-Jan-2022
+118Ru,44,74,ground_states_all,limit_as_value,question_api_number,B-N=4.6,B-n ?,14-Jan-2022
+125Ru,44,81,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+125Ru,44,81,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+90Rh,45,45,levels_L0,limit_as_value,limit_api_equals_limit,ECP=0.7,B+p<0.7,1-Mar-2020
+90Rh,45,45,ground_states_all,limit_as_value,limit_api_equals_limit,ECP=0.7,B+p<0.7,1-Mar-2020
+120Rh,45,75,levels_L0,limit_as_value,limit_api_other_number,B-N=5.4,B-n<9.3,30-JUN-2017
+120Rh,45,75,ground_states_all,limit_as_value,limit_api_other_number,B-N=5.4,B-n<9.3,30-JUN-2017
+123Rh,45,78,levels_L0,limit_as_value,limit_api_other_number,B-N=24.2(1.4),B-n>24,15-Apr-2021
+123Rh,45,78,ground_states_all,limit_as_value,limit_api_other_number,B-N=24.2(1.4),B-n>24,15-Apr-2021
+128Rh,45,83,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+128Rh,45,83,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+90Pd,46,44,levels_L0,limit_as_value,question_api_100,EC+B+=100,B+ ?,1-Mar-2020
+90Pd,46,44,ground_states_all,limit_as_value,question_api_100,EC+B+=100,B+ ?,1-Mar-2020
+120Pd,46,74,levels_L0,limit_as_value,limit_api_equals_limit,B-N=0.7,B-n<0.7,30-JUN-2017
+120Pd,46,74,ground_states_all,limit_as_value,limit_api_equals_limit,B-N=0.7,B-n<0.7,30-JUN-2017
+121Pd,46,75,levels_L0,limit_as_value,limit_api_equals_limit,B-N=0.8,B-n<0.8,20-Jan-2009
+121Pd,46,75,ground_states_all,limit_as_value,limit_api_equals_limit,B-N=0.8,B-n<0.8,20-Jan-2009
+122Pd,46,76,levels_L0,limit_as_value,limit_api_equals_limit,B-N=2.5,B-n<2.5,15-JAN-2014
+122Pd,46,76,ground_states_all,limit_as_value,limit_api_equals_limit,B-N=2.5,B-n<2.5,15-JAN-2014
+130Pd,46,84,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+130Pd,46,84,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+131Pd,46,85,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+131Pd,46,85,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+106Ag,47,59,levels_L0,limit_as_value,question_api_number,B-=1,B- ?,1-May-2007
+106Ag,47,59,ground_states_all,limit_as_value,question_api_number,B-=1,B- ?,1-May-2007
+120Ag,47,73,levels_L0,limit_as_value,limit_api_equals_limit,B-N=0.003,B-n<0.003,1-Dec-2001
+120Ag,47,73,ground_states_all,limit_as_value,limit_api_equals_limit,B-N=0.003,B-n<0.003,1-Dec-2001
+129Ag,47,82,levels_L0,limit_as_value,limit_api_zero,B-N=0,B-n<20,31-May-2014
+129Ag,47,82,ground_states_all,limit_as_value,limit_api_zero,B-N=0,B-n<20,31-May-2014
+98Cd,48,50,levels_L0,limit_as_value,limit_api_equals_limit,ECP=0.029,B+p<0.029,15-Feb-2020
+98Cd,48,50,ground_states_all,limit_as_value,limit_api_equals_limit,ECP=0.029,B+p<0.029,15-Feb-2020
+99Cd,48,51,levels_L0,limit_as_value,limit_api_equals_limit,B+A=0.0001,B+A<1e-4,1-Jul-2017
+99Cd,48,51,ground_states_all,limit_as_value,limit_api_equals_limit,B+A=0.0001,B+A<1e-4,1-Jul-2017
+114Cd,48,66,ground_states_all,limit_as_value,question_api_100,2B-=100,2B- ?,1-Jan-2012
+98In,49,49,levels_L0,limit_as_value,limit_api_equals_limit,ECP=0.13,B+p<0.13,15-Feb-2020
+98In,49,49,ground_states_all,limit_as_value,limit_api_equals_limit,ECP=0.13,B+p<0.13,15-Feb-2020
+127In,49,78,levels_L0,limit_as_value,limit_api_equals_limit,B-N=0.03,B-n<0.03,1-Oct-2009
+127In,49,78,ground_states_all,limit_as_value,limit_api_equals_limit,B-N=0.03,B-n<0.03,1-Oct-2009
+100Sn,50,50,levels_L0,limit_as_value,limit_api_equals_limit,ECP=17,B+p<17,31-Jan-2021
+100Sn,50,50,ground_states_all,limit_as_value,limit_api_equals_limit,ECP=17,B+p<17,31-Jan-2021
+140Sn,50,90,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+140Sn,50,90,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+104Sb,51,53,levels_L0,limit_as_value,limit_api_equals_limit,ECP=7,B+p<7,30-Mar-2007
+104Sb,51,53,levels_L0,limit_as_value,limit_api_other_number,P=1,p<7,30-Mar-2007
+104Sb,51,53,levels_L0,sum_over_100,sum=101;unc=0;nubase_limit_modes=P,B+=100;P=1,B+=?;B+p<7;p<7;A ?,30-Mar-2007
+104Sb,51,53,ground_states_all,limit_as_value,limit_api_equals_limit,ECP=7,B+p<7,30-Mar-2007
+104Sb,51,53,ground_states_all,limit_as_value,limit_api_other_number,P=1,p<7,30-Mar-2007
+104Sb,51,53,ground_states_all,sum_over_100,sum=101;unc=0;nubase_limit_modes=P,B+=100;P=1,B+=?;B+p<7;p<7;A ?,30-Mar-2007
+107Te,52,55,levels_L0,limit_as_value,question_api_number,EC+B+=30(30),B+ ?,1-Mar-2008
+107Te,52,55,ground_states_all,limit_as_value,question_api_number,EC+B+=30(30),B+ ?,1-Mar-2008
+110Te,52,58,ground_states_all,limit_as_value,question_api_number,A=0.00067,A ?,1-Aug-2011
+145Te,52,93,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+145Te,52,93,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+108I,53,55,levels_L0,limit_as_value,question_api_number,EC+B+=9,B+ ?,1-Jul-2008
+108I,53,55,ground_states_all,limit_as_value,question_api_number,EC+B+=9,B+ ?,1-Jul-2008
+147I,53,94,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,9-Mar-2022
+147I,53,94,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,9-Mar-2022
+134Xe,54,80,levels_L0,limit_as_value,question_api_zero,2B-=0,2B- ?,31-Jul-2004
+134Xe,54,80,ground_states_all,limit_as_value,question_api_zero,2B-=0,2B- ?,31-Jul-2004
+147Xe,54,93,levels_L0,limit_as_value,limit_api_equals_limit,B-N=8,B-n<8,9-Mar-2022
+147Xe,54,93,ground_states_all,limit_as_value,limit_api_equals_limit,B-N=8,B-n<8,9-Mar-2022
+149Xe,54,95,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,23-Aug-2022
+149Xe,54,95,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,23-Aug-2022
+150Xe,54,96,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+150Xe,54,96,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+112Cs,55,57,levels_L0,limit_as_value,limit_api_equals_limit,A=0.26,A<0.26,1-Aug-2014
+112Cs,55,57,ground_states_all,limit_as_value,limit_api_equals_limit,A=0.26,A<0.26,1-Aug-2014
+120Cs,55,65,levels_L0,limit_as_value,limit_api_equals_limit,B+A=0.00002(0.000004),B+A<2.0e-5 4,1-Dec-2001
+120Cs,55,65,levels_L0,limit_as_value,limit_api_equals_limit,B+P=0.000007(0.000003),B+p<7e-6 3,1-Dec-2001
+120Cs,55,65,ground_states_all,limit_as_value,limit_api_equals_limit,B+A=0.00002(0.000004),B+A<2.0e-5 4,1-Dec-2001
+120Cs,55,65,ground_states_all,limit_as_value,limit_api_equals_limit,B+P=0.000007(0.000003),B+p<7e-6 3,1-Dec-2001
+152Cs,55,97,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2018
+152Cs,55,97,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2018
+115Ba,56,59,levels_L0,limit_as_value,limit_api_equals_limit,B+P=15,B+p>15,1-Sep-2012
+115Ba,56,59,ground_states_all,limit_as_value,limit_api_equals_limit,B+P=15,B+p>15,1-Sep-2012
+117La,57,60,levels_L0,limit_as_value,question_api_number,EC+B+=6.1(0.7),B+ ?,1-Mar-2009
+117La,57,60,ground_states_all,limit_as_value,question_api_number,EC+B+=6.1(0.7),B+ ?,1-Mar-2009
+157La,57,100,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+157La,57,100,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+161Pr,59,102,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+161Pr,59,102,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+125Nd,60,65,levels_L0,limit_as_value,limit_api_zero,ECP=0,B+p>0,1-Jan-2010
+125Nd,60,65,ground_states_all,limit_as_value,limit_api_zero,ECP=0,B+p>0,1-Jan-2010
+128Nd,60,68,levels_L0,limit_as_value,question_api_100,EC+B+=100,B+ ?,28-Feb-2015
+128Nd,60,68,ground_states_all,limit_as_value,question_api_100,EC+B+=100,B+ ?,28-Feb-2015
+163Nd,60,103,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+163Nd,60,103,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+137Pm,61,76,levels_L0,limit_as_value,question_api_100,EC+B+=100,B+ ?,1-Oct-2006
+137Pm,61,76,ground_states_all,limit_as_value,question_api_100,EC+B+=100,B+ ?,1-Oct-2006
+162Pm,61,101,levels_L0,limit_as_value,question_api_number,B-N=1.79(0.19),B-n ?,19-Sep-2023
+164Pm,61,103,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+164Pm,61,103,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+165Pm,61,104,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,31-OCT-2022
+165Pm,61,104,levels_L0,limit_as_value,question_api_number,B-N=13.3(6.2),B-n ?,31-OCT-2022
+165Pm,61,104,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+167Sm,62,105,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,22-Aug-2023
+167Sm,62,105,levels_L0,limit_as_value,question_api_number,B-N=16,B-n ?,22-Aug-2023
+167Sm,62,105,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+168Sm,62,106,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+168Sm,62,106,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+131Eu,63,68,levels_L0,limit_as_value,question_api_number,EC+B+=11(9),B+ ?,17-Jul-2022
+131Eu,63,68,ground_states_all,limit_as_value,question_api_number,EC+B+=11(9),B+ ?,17-Jul-2022
+138Eu,63,75,levels_L0,limit_as_value,question_api_100,EC+B+=100,B+ ?,30-Sep-2017
+138Eu,63,75,ground_states_all,limit_as_value,question_api_100,EC+B+=100,B+ ?,30-Sep-2017
+165Eu,63,102,levels_L0,limit_as_value,question_api_number,B-N=0.4,B-n ?,31-Oct-2022
+167Eu,63,104,levels_L0,limit_as_value,question_api_number,B-N=1.95(0.38),B-n ?,22-Aug-2023
+169Eu,63,106,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,1-Oct-2025
+169Eu,63,106,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+169Gd,64,105,levels_L0,limit_as_value,question_api_number,B-N=0.7,B-n ?,1-Oct-2025
+171Gd,64,107,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+171Gd,64,107,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+172Gd,64,108,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+172Gd,64,108,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+138Tb,65,73,levels_L0,limit_as_value,question_api_100,EC+B+=100,B+ ?,30-Sep-2017
+138Tb,65,73,ground_states_all,limit_as_value,question_api_100,EC+B+=100,B+ ?,30-Sep-2017
+140Tb,65,75,levels_L0,limit_as_value,limit_api_other_number,EC+B+=100,EC<3,20-Nov-2018
+140Tb,65,75,ground_states_all,limit_as_value,limit_api_other_number,EC+B+=100,EC<3,20-Nov-2018
+150Tb,65,85,levels_L0,limit_as_value,question_api_number,A=0.05,A ?,1-Apr-2013
+150Tb,65,85,ground_states_all,limit_as_value,question_api_number,A=0.05,A ?,1-Apr-2013
+152Tb,65,87,levels_L0,limit_as_value,question_api_number,A=0.0000007,A ?,31-Aug-2013
+152Tb,65,87,ground_states_all,limit_as_value,question_api_number,A=0.0000007,A ?,31-Aug-2013
+154Tb,65,89,ground_states_all,limit_as_value,question_api_number,B-=0.1,B- ?,1-May-2008
+173Tb,65,108,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+173Tb,65,108,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+174Tb,65,109,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+174Tb,65,109,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+175Dy,66,109,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,29-Oct-2024
+175Dy,66,109,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+176Dy,66,110,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+176Dy,66,110,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+178Ho,67,111,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+178Ho,67,111,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+144Er,68,76,levels_L0,limit_as_value,question_api_100,EC+B+=100,B+ ?,1-Sep-2004
+144Er,68,76,ground_states_all,limit_as_value,question_api_100,EC+B+=100,B+ ?,1-Sep-2004
+177Er,68,109,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,30-Aug-2019
+177Er,68,109,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,30-Aug-2019
+179Er,68,111,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+179Er,68,111,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+180Er,68,112,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+180Er,68,112,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,31-JAN-2021
+180Tm,69,111,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,1-Feb-2015
+180Tm,69,111,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,1-Feb-2015
+153Yb,70,83,levels_L0,limit_as_value,question_api_number,A=10,A ?,16-Aug-2020
+153Yb,70,83,ground_states_all,limit_as_value,question_api_number,A=10,A ?,16-Aug-2020
+183Yb,70,113,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,15-Apr-2015
+183Yb,70,113,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,15-Apr-2015
+150Lu,71,79,levels_L0,limit_as_value,question_api_number,EC+B+=29.1(1.9),B+ ?,1-Apr-2013
+150Lu,71,79,ground_states_all,limit_as_value,question_api_number,EC+B+=29.1(1.9),B+ ?,1-Apr-2013
+154Lu,71,83,levels_L0,limit_as_value,question_api_100,EC+B+=100,B+ ?,22-Aug-2022
+154Lu,71,83,levels_L0,limit_as_value,question_api_zero,A=0,A ?,22-Aug-2022
+156Lu,71,85,levels_L0,limit_as_value,question_api_number,EC+B+=5,B+ ?,1-Mar-2012
+156Lu,71,85,ground_states_all,limit_as_value,question_api_number,EC+B+=5,B+ ?,1-Mar-2012
+160Lu,71,89,levels_L0,limit_as_value,question_api_number,A=0.0001,A ?,1-May-2021
+160Lu,71,89,ground_states_all,limit_as_value,question_api_number,A=0.0001,A ?,1-May-2021
+186Lu,71,115,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,1-Mar-2022
+186Lu,71,115,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,1-Mar-2022
+187Lu,71,116,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,31-Mar-2022
+187Lu,71,116,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,31-Mar-2022
+188Lu,71,117,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,1-Feb-2018
+188Lu,71,117,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,1-Feb-2018
+163Hf,72,91,levels_L0,limit_as_value,question_api_number,A=0.0001,A ?,31-DEC-2014
+163Hf,72,91,ground_states_all,limit_as_value,question_api_number,A=0.0001,A ?,31-DEC-2014
+183Hf,72,111,ground_states_all,sum_over_100,sum=200;unc=0;nubase_limit_modes=none,IT=100;B-=100,B-=100,15-Apr-2015
+187Hf,72,115,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,31-Mar-2022
+187Hf,72,115,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,31-Mar-2022
+188Hf,72,116,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,1-Feb-2018
+188Hf,72,116,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,1-Feb-2018
+190Hf,72,118,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,15-Oct-2020
+190Hf,72,118,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,15-Oct-2020
+158Ta,73,85,levels_L0,limit_as_value,question_api_number,EC+B+=9,B+ ?,1-Feb-2017
+158Ta,73,85,ground_states_all,limit_as_value,question_api_number,EC+B+=9,B+ ?,1-Feb-2017
+163Ta,73,90,levels_L0,limit_as_value,question_api_number,A=0.2,A ?,12-Apr-2010
+163Ta,73,90,ground_states_all,limit_as_value,question_api_number,A=0.2,A ?,12-Apr-2010
+191Ta,73,118,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,1-Dec-2023
+193Ta,73,120,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,31-Mar-2017
+193Ta,73,120,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,31-Mar-2017
+194Ta,73,121,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,3-Sep-2021
+194Ta,73,121,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,3-Sep-2021
+159W,74,85,levels_L0,limit_as_value,question_api_number,EC+B+=0.1,B+ ?,31-Dec-2010
+159W,74,85,ground_states_all,limit_as_value,question_api_number,EC+B+=0.1,B+ ?,31-Dec-2010
+160W,74,86,levels_L0,limit_as_value,question_api_number,EC+B+=13(8),B+ ?,1-May-2021
+160W,74,86,ground_states_all,limit_as_value,question_api_number,EC+B+=13(8),B+ ?,1-May-2021
+162W,74,88,levels_L0,limit_as_value,question_api_number,EC+B+=54.8(1.6),B+ ?,19-Sep-2023
+162W,74,88,ground_states_all,limit_as_value,question_api_number,EC+B+=54.8(1.6),B+ ?,29-FEB-2016
+163W,74,89,levels_L0,limit_as_value,question_api_number,EC+B+=86(2),B+ ?,12-Apr-2010
+163W,74,89,ground_states_all,limit_as_value,question_api_number,EC+B+=86(2),B+ ?,12-Apr-2010
+165W,74,91,levels_L0,limit_as_value,question_api_number,A=0.2,A ?,31-Oct-2022
+165W,74,91,ground_states_all,limit_as_value,question_api_number,A=0.2,A ?,15-Apr-2006
+191W,74,117,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,1-Dec-2023
+192W,74,118,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,15-Jun-2012
+192W,74,118,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,15-Jun-2012
+193W,74,119,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,31-Mar-2017
+193W,74,119,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,31-Mar-2017
+194W,74,120,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,3-Sep-2021
+194W,74,120,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,3-Sep-2021
+161Re,75,86,levels_L0,limit_as_value,question_api_number,A=1.4,A ?,1-Jun-2011
+161Re,75,86,levels_L0,sum_over_100,sum=101.4;unc=0;nubase_limit_modes=P+A,P=100;A=1.4,p~100;A ?,1-Jun-2011
+161Re,75,86,ground_states_all,limit_as_value,question_api_number,A=1.4,A ?,1-Jun-2011
+161Re,75,86,ground_states_all,sum_over_100,sum=101.4;unc=0;nubase_limit_modes=P+A,P=100;A=1.4,p~100;A ?,1-Jun-2011
+162Re,75,87,levels_L0,limit_as_value,question_api_number,EC+B+=6(6),B+ ?,19-Sep-2023
+162Re,75,87,ground_states_all,limit_as_value,question_api_number,EC+B+=6(6),B+ ?,1-Mar-2007
+163Re,75,88,levels_L0,limit_as_value,question_api_number,EC+B+=68(3),B+ ?,10-JUN-2015
+163Re,75,88,ground_states_all,limit_as_value,question_api_number,EC+B+=68(3),B+ ?,10-JUN-2015
+164Re,75,89,levels_L0,limit_as_value,question_api_number,EC+B+=42,B+ ?,30-Nov-2017
+164Re,75,89,ground_states_all,limit_as_value,question_api_number,EC+B+=42,B+ ?,30-Nov-2017
+196Re,75,121,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,30-SEP-2013
+196Re,75,121,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,30-SEP-2013
+164Os,76,88,levels_L0,limit_as_value,question_api_number,EC+B+=4,B+ ?,30-Nov-2017
+164Os,76,88,ground_states_all,limit_as_value,question_api_number,EC+B+=4,B+ ?,30-Nov-2017
+167Os,76,91,levels_L0,limit_as_value,question_api_number,EC+B+=49(5),B+ ?,22-Aug-2023
+167Os,76,91,ground_states_all,limit_as_value,question_api_number,EC+B+=43(8),B+ ?,8-SEPT-2009
+171Os,76,95,levels_L0,limit_as_value,question_api_number,EC+B+=98.2(0.21),B+ ?,30-Jun-2018
+171Os,76,95,ground_states_all,limit_as_value,question_api_number,EC+B+=98.2(0.21),B+ ?,30-Jun-2018
+201Os,76,125,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,20-Sep-2022
+201Os,76,125,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,20-Sep-2022
+202Os,76,126,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,1-Sep-2023
+203Os,76,127,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,4-Jul-2021
+203Os,76,127,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,4-Jul-2021
+167Ir,77,90,levels_L0,limit_as_value,question_api_number,EC+B+=17.5(2.5),B+ ?,22-Aug-2023
+167Ir,77,90,ground_states_all,limit_as_value,question_api_number,EC+B+=20(10),B+ ?,1-Aug-2001
+170Ir,77,93,levels_L0,limit_as_value,question_api_number,EC+B+=94.8(1.7),B+ ?,1-Oct-2018
+170Ir,77,93,ground_states_all,limit_as_value,question_api_number,EC+B+=94.8(1.7),B+ ?,1-Oct-2018
+171Ir,77,94,levels_L0,limit_as_value,question_api_number,EC+B+=85(2),B+ ?,30-Jun-2018
+171Ir,77,94,ground_states_all,limit_as_value,question_api_number,EC+B+=85(2),B+ ?,30-Jun-2018
+203Ir,77,126,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,4-Jul-2021
+203Ir,77,126,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,4-Jul-2021
+205Ir,77,128,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,20-Apr-2020
+205Ir,77,128,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,20-Apr-2020
+170Pt,78,92,levels_L0,limit_as_value,question_api_number,EC+B+=2,B+ ?,1-Oct-2018
+170Pt,78,92,ground_states_all,limit_as_value,question_api_number,EC+B+=2,B+ ?,1-Oct-2018
+171Pt,78,93,levels_L0,limit_as_value,question_api_number,EC+B+=10(7),B+ ?,30-Jun-2018
+171Pt,78,93,ground_states_all,limit_as_value,question_api_number,EC+B+=10(7),B+ ?,30-Jun-2018
+172Pt,78,94,levels_L0,limit_as_value,question_api_number,EC+B+=6(6),B+ ?,15-Mar-2010
+172Pt,78,94,ground_states_all,limit_as_value,question_api_number,EC+B+=6(6),B+ ?,15-Mar-2010
+173Pt,78,95,levels_L0,limit_as_value,question_api_number,EC+B+=16(6),B+ ?,15-AUG-2015
+173Pt,78,95,ground_states_all,limit_as_value,question_api_number,EC+B+=16(6),B+ ?,15-AUG-2015
+174Pt,78,96,levels_L0,limit_as_value,question_api_number,EC+B+=24(8),B+ ?,1-Nov-1998
+174Pt,78,96,ground_states_all,limit_as_value,question_api_number,EC+B+=24(8),B+ ?,1-Nov-1998
+175Pt,78,97,levels_L0,limit_as_value,question_api_number,EC+B+=36(5),B+ ?,29-Oct-2024
+175Pt,78,97,ground_states_all,limit_as_value,question_api_number,EC+B+=36(5),B+ ?,1-Jun-2004
+176Pt,78,98,levels_L0,limit_as_value,question_api_number,EC+B+=60(2),B+ ?,15-Sep-2005
+176Pt,78,98,ground_states_all,limit_as_value,question_api_number,EC+B+=60(2),B+ ?,15-Sep-2005
+205Pt,78,127,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,20-Apr-2020
+205Pt,78,127,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,20-Apr-2020
+206Pt,78,128,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,21-Jan-2025
+207Pt,78,129,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,31-AUG-2022
+207Pt,78,129,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,31-AUG-2022
+208Pt,78,130,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,1-JUN-2022
+208Pt,78,130,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,1-JUN-2022
+175Au,79,96,levels_L0,limit_as_value,question_api_number,EC+B+=10(7),B+ ?,29-Oct-2024
+187Au,79,108,levels_L0,limit_as_value,question_api_number,A=0.003,A ?,1-Nov-2008
+187Au,79,108,ground_states_all,limit_as_value,question_api_number,A=0.003,A ?,1-Nov-2008
+189Au,79,110,levels_L0,limit_as_value,limit_api_equals_limit,A=0.00003,A<3e-5,15-Apr-2017
+189Au,79,110,ground_states_all,limit_as_value,limit_api_equals_limit,A=0.00003,A<3e-5,15-Apr-2017
+190Au,79,111,levels_L0,limit_as_value,limit_api_equals_limit,A=0.000001,A<1e-6,15-Oct-2020
+190Au,79,111,ground_states_all,limit_as_value,limit_api_equals_limit,A=0.000001,A<1e-6,15-Oct-2020
+207Au,79,128,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,31-AUG-2022
+207Au,79,128,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,31-AUG-2022
+208Au,79,129,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,1-JUN-2022
+208Au,79,129,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,1-JUN-2022
+209Au,79,130,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,30-Sep-2013
+209Au,79,130,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,30-Sep-2013
+178Hg,80,98,levels_L0,limit_as_value,question_api_number,EC+B+=30,B+ ?,31-May-2008
+178Hg,80,98,ground_states_all,limit_as_value,question_api_number,EC+B+=30,B+ ?,31-May-2008
+187Hg,80,107,levels_L0,limit_as_value,question_api_number,A=0.00037,A ?,1-Nov-2008
+187Hg,80,107,ground_states_all,limit_as_value,question_api_number,A=0.00037,A ?,1-Nov-2008
+189Hg,80,109,levels_L0,limit_as_value,question_api_number,A=0.00003,A ?,15-Apr-2017
+189Hg,80,109,ground_states_all,limit_as_value,question_api_number,A=0.00003,A ?,15-Apr-2017
+190Hg,80,110,levels_L0,limit_as_value,question_api_number,A=0.00000034,A ?,15-Oct-2020
+190Hg,80,110,ground_states_all,limit_as_value,question_api_number,A=0.00000034,A ?,15-Oct-2020
+212Hg,80,132,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,1-Aug-2020
+212Hg,80,132,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,1-Aug-2020
+213Hg,80,133,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,1-Jan-2022
+213Hg,80,133,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,1-Jan-2022
+214Hg,80,134,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,1-May-2021
+214Hg,80,134,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,1-May-2021
+215Hg,80,135,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,1-JUN-2022
+215Hg,80,135,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,1-JUN-2022
+216Hg,80,136,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,5-Aug-2025
+177Tl,81,96,levels_L0,limit_as_value,question_api_number,P=27(13),p ?,30-Aug-2019
+177Tl,81,96,ground_states_all,limit_as_value,question_api_number,P=27(13),p ?,30-Aug-2019
+182Tl,81,101,levels_L0,limit_as_value,limit_api_other_number,A=5,A>0.49,15-Jul-2015
+182Tl,81,101,ground_states_all,limit_as_value,limit_api_other_number,A=5,A>0.49,15-Jul-2015
+187Tl,81,106,levels_L0,limit_as_value,question_api_number,A=0.03,A ?,1-Nov-2008
+187Tl,81,106,ground_states_all,limit_as_value,question_api_number,A=0.03,A ?,1-Nov-2008
+194Tl,81,113,levels_L0,limit_as_value,question_api_number,A=0.0000001,A ?,3-Sep-2021
+194Tl,81,113,ground_states_all,limit_as_value,question_api_number,A=0.0000001,A ?,3-Sep-2021
+216Tl,81,135,levels_L0,limit_as_value,limit_api_equals_limit,B-N=11.5,B-n<11.5,5-Aug-2025
+217Tl,81,136,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,1-DEC-2017
+217Tl,81,136,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,1-DEC-2017
+182Pb,82,100,levels_L0,limit_as_value,question_api_number,EC+B+=2,B+ ?,15-Jul-2015
+182Pb,82,100,ground_states_all,limit_as_value,question_api_number,EC+B+=2,B+ ?,15-Jul-2015
+184Pb,82,102,levels_L0,limit_as_value,question_api_number,EC+B+=20(15),B+ ?,1-Oct-2009
+184Pb,82,102,ground_states_all,limit_as_value,question_api_number,EC+B+=20(15),B+ ?,1-Oct-2009
+186Pb,82,104,levels_L0,limit_as_value,question_api_number,EC+B+=60(8),B+ ?,1-Mar-2022
+186Pb,82,104,ground_states_all,limit_as_value,question_api_number,EC+B+=60(8),B+ ?,1-Mar-2022
+196Pb,82,114,levels_L0,limit_as_value,limit_api_equals_limit,A=0.00003,A<3e-5,1-Jan-2006
+196Pb,82,114,ground_states_all,limit_as_value,limit_api_equals_limit,A=0.00003,A<3e-5,1-Jan-2006
+202Pb,82,120,ground_states_all,sum_over_100,sum=101;unc=0;nubase_limit_modes=none,B+=100;A=1,EC=100,1-May-2007
+219Pb,82,137,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,19-May-2021
+219Pb,82,137,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,19-May-2021
+185Bi,83,102,levels_L0,limit_as_value,question_api_number,P=90(2),p ?,1-Nov-2005
+185Bi,83,102,levels_L0,limit_as_value,question_api_number,A=10(2),A ?,1-Nov-2005
+185Bi,83,102,ground_states_all,limit_as_value,question_api_number,P=90(2),p ?,1-Nov-2005
+185Bi,83,102,ground_states_all,limit_as_value,question_api_number,A=10(2),A ?,1-Nov-2005
+191Bi,83,108,levels_L0,limit_as_value,question_api_number,EC+B+=49(10),B+ ?,1-Dec-2023
+191Bi,83,108,ground_states_all,limit_as_value,question_api_number,EC+B+=49(10),B+ ?,29-FEB-2016
+197Bi,83,114,levels_L0,limit_as_value,question_api_number,A=0.0001,A ?,1-Jan-2002
+197Bi,83,114,ground_states_all,limit_as_value,question_api_number,A=0.0001,A ?,1-Jan-2002
+222Bi,83,139,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,25-Sep-2023
+224Bi,83,141,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,08-Mar-2022
+224Bi,83,141,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,08-Mar-2022
+192Po,84,108,levels_L0,limit_as_value,question_api_number,EC+B+=0.5,B+ ?,15-Jun-2012
+192Po,84,108,ground_states_all,limit_as_value,question_api_number,EC+B+=0.5,B+ ?,15-Jun-2012
+194Po,84,110,levels_L0,limit_as_value,question_api_number,EC+B+=7(7),B+ ?,3-Sep-2021
+194Po,84,110,ground_states_all,limit_as_value,question_api_number,EC+B+=7(7),B+ ?,3-Sep-2021
+195Po,84,111,levels_L0,limit_as_value,question_api_number,EC+B+=6(4),B+ ?,1-Mar-2014
+195Po,84,111,ground_states_all,limit_as_value,question_api_number,EC+B+=6(4),B+ ?,1-Mar-2014
+196Po,84,112,levels_L0,limit_as_value,question_api_number,EC+B+=2,B+ ?,1-Jan-2006
+196Po,84,112,ground_states_all,limit_as_value,question_api_number,EC+B+=2,B+ ?,1-Jan-2006
+197Po,84,113,levels_L0,limit_as_value,question_api_number,EC+B+=56(7),B+ ?,1-Jan-2002
+197Po,84,113,ground_states_all,limit_as_value,question_api_number,EC+B+=56(7),B+ ?,1-Jan-2002
+224Po,84,140,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,08-Mar-2022
+224Po,84,140,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,08-Mar-2022
+196At,85,111,levels_L0,limit_as_value,question_api_number,EC+B+=4.9,B+ ?,1-Jan-2006
+196At,85,111,ground_states_all,limit_as_value,question_api_number,EC+B+=4.9,B+ ?,1-Jan-2006
+198At,85,113,levels_L0,limit_as_value,question_api_number,EC+B+=10(10),B+ ?,1-Dec-2015
+198At,85,113,ground_states_all,limit_as_value,question_api_number,EC+B+=10(10),B+ ?,1-Dec-2015
+199At,85,114,levels_L0,limit_as_value,question_api_number,EC+B+=10(5),B+ ?,15-Oct-2006
+199At,85,114,ground_states_all,limit_as_value,question_api_number,EC+B+=10(5),B+ ?,15-Oct-2006
+216At,85,131,ground_states_all,limit_as_value,question_api_number,B-=0.006,B- ?,1-Mar-2007
+216At,85,131,ground_states_all,limit_as_value,question_api_number,EC=0.0000003,EC ?,1-Mar-2007
+218At,85,133,levels_L0,limit_as_value,question_api_number,B-=0.05(0.05),B- ?,30-Oct-2019
+218At,85,133,ground_states_all,limit_as_value,question_api_number,B-=0.05(0.05),B- ?,30-Oct-2019
+229At,85,144,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,23-Oct-2025
+196Rn,86,110,levels_L0,limit_as_value,question_api_number,EC+B+=0.06,B+ ?,1-Jan-2006
+196Rn,86,110,ground_states_all,limit_as_value,question_api_number,EC+B+=0.06,B+ ?,1-Jan-2006
+199Rn,86,113,levels_L0,limit_as_value,question_api_number,EC+B+=6,B+ ?,15-Oct-2006
+199Rn,86,113,ground_states_all,limit_as_value,question_api_number,EC+B+=6,B+ ?,15-Oct-2006
+200Rn,86,114,levels_L0,limit_as_value,question_api_number,EC+B+=14,B+ ?,1-Aug-2023
+200Rn,86,114,ground_states_all,limit_as_value,question_api_number,EC+B+=14,B+ ?,1-Jun-2022
+202Rn,86,116,levels_L0,limit_as_value,question_api_number,EC+B+=22(8),B+ ?,1-Sep-2023
+202Rn,86,116,ground_states_all,limit_as_value,question_api_number,EC+B+=22(8),B+ ?,1-May-2007
+204Rn,86,118,levels_L0,limit_as_value,question_api_number,EC+B+=27.6(0.9),B+ ?,1-Oct-2009
+204Rn,86,118,ground_states_all,limit_as_value,question_api_number,EC+B+=27.6(0.9),B+ ?,1-Oct-2009
+210Rn,86,124,levels_L0,limit_as_value,question_api_number,EC+B+=4(1),B+ ?,31-Mar-2014
+210Rn,86,124,ground_states_all,limit_as_value,question_api_number,EC+B+=4(1),B+ ?,31-Mar-2014
+231Rn,86,145,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,31-Aug-2022
+231Rn,86,145,ground_states_all,limit_as_value,question_api_100,B-=100,B- ?,31-Aug-2022
+200Fr,87,113,levels_L0,limit_as_value,question_api_number,EC+B+=2.5,B+ ?,1-Aug-2023
+204Fr,87,117,levels_L0,limit_as_value,question_api_number,EC+B+=8(2),B+ ?,1-Oct-2009
+204Fr,87,117,ground_states_all,limit_as_value,question_api_number,EC+B+=8(2),B+ ?,1-Oct-2009
+207Fr,87,120,levels_L0,limit_as_value,question_api_number,EC+B+=5(2),B+ ?,1-Aug-2010
+207Fr,87,120,ground_states_all,limit_as_value,question_api_number,EC+B+=5(2),B+ ?,1-Aug-2010
+210Fr,87,123,levels_L0,limit_as_value,question_api_number,EC+B+=40(30),B+ ?,31-Mar-2014
+210Fr,87,123,ground_states_all,limit_as_value,question_api_number,EC+B+=40(30),B+ ?,31-Mar-2014
+216Fr,87,129,ground_states_all,limit_as_value,question_api_number,EC=0.0000002,B+ ?,1-Mar-2007
+207Ra,88,119,levels_L0,limit_as_value,question_api_number,EC+B+=14,B+ ?,1-Aug-2010
+207Ra,88,119,ground_states_all,limit_as_value,question_api_number,EC+B+=14,B+ ?,1-Aug-2010
+208Ra,88,120,levels_L0,limit_as_value,question_api_number,EC+B+=5,B+ ?,1-Jun-2007
+208Ra,88,120,ground_states_all,limit_as_value,question_api_number,EC+B+=5,B+ ?,1-Jun-2007
+210Ra,88,122,levels_L0,limit_as_value,question_api_number,EC+B+=4,B+ ?,31-Mar-2014
+210Ra,88,122,ground_states_all,limit_as_value,question_api_number,EC+B+=4,B+ ?,31-Mar-2014
+211Ra,88,123,levels_L0,limit_as_value,question_api_number,EC+B+=7,B+ ?,28-FEB-2013
+211Ra,88,123,ground_states_all,limit_as_value,question_api_number,EC+B+=7,B+ ?,28-FEB-2013
+212Ra,88,124,levels_L0,limit_as_value,question_api_number,EC+B+=15,B+ ?,1-Aug-2020
+212Ra,88,124,ground_states_all,limit_as_value,question_api_number,EC+B+=15,B+ ?,1-Aug-2020
+216Ra,88,128,ground_states_all,limit_as_value,limit_api_equals_limit,EC=0.00000001,EC<1e-8,1-Mar-2007
+229Ra,88,141,ground_states_all,sum_over_100,sum=200;unc=0;nubase_limit_modes=none,B-=100;A=100,B-=100,1-Jun-2008
+208Ac,89,119,levels_L0,limit_as_value,question_api_number,EC=1,B+ ?,1-Jun-2007
+208Ac,89,119,ground_states_all,limit_as_value,question_api_number,EC=1,B+ ?,1-Jun-2007
+211Ac,89,122,levels_L0,limit_as_value,question_api_number,EC+B+=0.2,B+ ?,28-FEB-2013
+211Ac,89,122,ground_states_all,limit_as_value,question_api_number,EC+B+=0.2,B+ ?,28-FEB-2013
+212Ac,89,123,levels_L0,limit_as_value,question_api_number,EC+B+=5,B+ ?,1-Aug-2020
+212Ac,89,123,ground_states_all,limit_as_value,question_api_number,EC+B+=5,B+ ?,1-Aug-2020
+217Ac,89,128,levels_L0,limit_as_value,question_api_number,EC+B+=2,B+ ?,1-DEC-2017
+217Ac,89,128,levels_L0,sum_over_100,sum=102;unc=0;nubase_limit_modes=A+B+,A=100;B+=2,A~100;B+ ?,1-DEC-2017
+217Ac,89,128,ground_states_all,limit_as_value,question_api_number,EC+B+=2,B+ ?,1-DEC-2017
+217Ac,89,128,ground_states_all,sum_over_100,sum=102;unc=0;nubase_limit_modes=A+B+,A=100;B+=2,A~100;B+ ?,1-DEC-2017
+220Ac,89,131,levels_L0,limit_as_value,question_api_number,EC=0.0005,B+ ?,31-Oct-2010
+220Ac,89,131,ground_states_all,limit_as_value,question_api_number,EC=0.0005,B+ ?,31-Oct-2010
+223Ac,89,134,levels_L0,limit_as_value,question_api_number,EC=1,EC ?,1-May-2001
+223Ac,89,134,ground_states_all,limit_as_value,question_api_number,EC=1,EC ?,1-May-2001
+209Th,90,119,levels_L0,limit_as_value,question_api_100,A=100,A ?,30-Sep-2013
+209Th,90,119,ground_states_all,limit_as_value,question_api_100,A=100,A ?,30-Sep-2013
+216Th,90,126,ground_states_all,limit_as_value,question_api_number,EC+B+=0.01,B+ ?,1-Mar-2007
+220Th,90,130,levels_L0,limit_as_value,question_api_number,EC=0.0000002,EC ?,30-Nov-2014
+220Th,90,130,ground_states_all,limit_as_value,question_api_number,EC=0.0000002,EC ?,30-Nov-2014
+225Th,90,135,levels_L0,limit_as_value,question_api_number,EC=10,EC ?,1-Dec-2008
+225Th,90,135,ground_states_all,limit_as_value,question_api_number,EC=10,EC ?,1-Dec-2008
+230Th,90,140,levels_L0,limit_as_value,limit_api_equals_limit,SF=0.000000000004,SF<4e-12,26-Sep-2023
+230Th,90,140,ground_states_all,limit_as_value,limit_api_equals_limit,SF=0.000000000004,SF<4e-12,1-May-2012
+216Pa,91,125,ground_states_all,limit_as_value,question_api_number,EC=2,B+ ?,1-Mar-2007
+220Pa,91,129,levels_L0,limit_as_value,question_api_number,EC+B+=0.0000003,B+ ?,31-Oct-2010
+220Pa,91,129,ground_states_all,limit_as_value,question_api_number,EC+B+=0.0000003,B+ ?,31-Oct-2010
+231Pa,91,140,levels_L0,limit_as_value,limit_api_equals_limit,SF=0.0000000003,SF<3e-10,31-Aug-2022
+231Pa,91,140,ground_states_all,limit_as_value,limit_api_equals_limit,SF=0.0000000003,SF<3e-10,31-Aug-2022
+223U,92,131,levels_L0,limit_as_value,question_api_number,EC+B+=0.2,B+ ?,1-May-2001
+223U,92,131,ground_states_all,limit_as_value,question_api_number,EC+B+=0.2,B+ ?,1-May-2001
+233U,92,141,levels_L0,limit_as_value,limit_api_equals_limit,SF=0.00000000006,SF<6e-11,8-Oct-2020
+233U,92,141,ground_states_all,limit_as_value,limit_api_equals_limit,SF=0.00000000006,SF<6e-11,8-Oct-2020
+241U,92,149,levels_L0,limit_as_value,question_api_100,B-=100,B- ?,12-Apr-2023
+229Np,93,136,levels_L0,limit_as_value,question_api_number,EC+B+=32(11),B+ ?,23-Oct-2025
+229Np,93,136,ground_states_all,limit_as_value,question_api_number,EC=32(11),B+ ?,1-Jun-2008
+230Np,93,137,levels_L0,limit_as_value,limit_api_equals_limit,EC+B+=97,B+<97,26-Sep-2023
+230Np,93,137,levels_L0,limit_as_value,limit_api_equals_limit,A=3,A>3,26-Sep-2023
+230Np,93,137,ground_states_all,limit_as_value,limit_api_equals_limit,EC+B+=97,B+<97,1-May-2012
+230Np,93,137,ground_states_all,limit_as_value,limit_api_equals_limit,A=3,A>3,1-May-2012
+232Np,93,139,levels_L0,limit_as_value,question_api_number,A=0.0002,A ?,1-Nov-2004
+232Np,93,139,ground_states_all,limit_as_value,question_api_number,A=0.0002,A ?,1-Nov-2004
+237Np,93,144,levels_L0,limit_as_value,limit_api_equals_limit,SF=0.0000000002,SF<2e-10,15-Mar-2006
+237Np,93,144,ground_states_all,limit_as_value,limit_api_equals_limit,SF=0.0000000002,SF<2e-10,15-Mar-2006
+229Pu,94,135,levels_L0,limit_as_value,limit_api_equals_limit,SF=7,SF<7,23-Oct-2025
+231Pu,94,137,levels_L0,limit_as_value,question_api_number,EC+B+=90,B+ ?,31-Aug-2022
+231Pu,94,137,ground_states_all,limit_as_value,question_api_number,EC+B+=90,B+ ?,31-Aug-2022
+232Pu,94,138,levels_L0,limit_as_value,limit_api_other_number,A=10,A<20,1-Nov-2004
+232Pu,94,138,ground_states_all,limit_as_value,limit_api_other_number,A=10,A<20,1-Nov-2004
+240Pu,94,146,ground_states_all,limit_as_value,limit_api_equals_limit,{+34}Si=0.000000000013,34Si<1.3e-11,31-Jul-2008
+241Pu,94,147,levels_L0,limit_as_value,limit_api_equals_limit,SF=0.000000000000024,SF<2.4e-14,30-Sep-2015
+241Pu,94,147,ground_states_all,limit_as_value,limit_api_equals_limit,SF=0.000000000000024,SF<2.4e-14,30-Sep-2015
+229Am,95,134,ground_states_all,limit_as_value,question_api_number,EC+B+=9,B+ ?,20-DEC-2015
+230Am,95,135,levels_L0,limit_as_value,limit_api_equals_limit,ECSF=30,B+SF>30,26-Sep-2023
+232Am,95,137,levels_L0,limit_as_value,question_api_number,A=3,A ?,1-Nov-2004
+232Am,95,137,ground_states_all,limit_as_value,question_api_number,A=3,A ?,1-Nov-2004
+233Am,95,138,levels_L0,limit_as_value,question_api_number,EC+B+=95.5(1.5),B+ ?,8-Oct-2020
+233Am,95,138,ground_states_all,limit_as_value,question_api_number,EC+B+=95.5(1.5),B+ ?,8-Oct-2020
+238Cm,96,142,levels_L0,limit_as_value,question_api_number,EC=96.16(0.18),EC ?,1-Jun-2014
+238Cm,96,142,ground_states_all,limit_as_value,question_api_number,EC=96.16(0.18),EC ?,1-Jun-2014
+240Cm,96,144,levels_L0,limit_as_value,question_api_number,EC=0.5,EC ?,27-Sep-2024
+240Cm,96,144,ground_states_all,limit_as_value,question_api_number,EC=0.5,EC ?,31-Jul-2008
+250Cm,96,154,levels_L0,limit_as_value,question_api_number,A=18,A ?,1-Aug-2001
+250Cm,96,154,levels_L0,limit_as_value,question_api_number,B-=8,B- ?,1-Aug-2001
+250Cm,96,154,ground_states_all,limit_as_value,question_api_number,A=18,A ?,1-Aug-2001
+250Cm,96,154,ground_states_all,limit_as_value,question_api_number,B-=8,B- ?,1-Aug-2001
+234Bk,97,137,ground_states_all,limit_as_value,limit_api_equals_limit,A=80,A>80,1-Jun-2006
+234Bk,97,137,ground_states_all,limit_as_value,limit_api_equals_limit,EC=20,B+<20,1-Jun-2006
+236Bk,97,139,levels_L0,limit_as_value,question_api_number,A=17,A ?,1-Apr-2022
+236Bk,97,139,ground_states_all,limit_as_value,question_api_number,A=17,A ?,1-Apr-2022
+239Bk,97,142,levels_L0,limit_as_value,limit_api_other_number,SF=1,SF<0.01,30-Jun-2013
+239Bk,97,142,levels_L0,limit_as_value,limit_api_other_number,A=1,A<0.01,30-Jun-2013
+239Bk,97,142,levels_L0,sum_over_100,sum=101;unc=0;nubase_limit_modes=B++SF+A,B+=99;SF=1;A=1,B+~100;A<0.01;SF<0.01,30-Jun-2013
+239Bk,97,142,ground_states_all,limit_as_value,limit_api_other_number,SF=1,SF<0.01,30-Jun-2013
+239Bk,97,142,ground_states_all,limit_as_value,limit_api_other_number,A=1,A<0.01,30-Jun-2013
+239Bk,97,142,ground_states_all,sum_over_100,sum=101;unc=0;nubase_limit_modes=B++SF+A,B+=99;SF=1;A=1,B+~100;A<0.01;SF<0.01,30-Jun-2013
+242Bk,97,145,levels_L0,limit_as_value,question_api_number,A=0.5(0.5),A ?,31-Dec-2021
+242Bk,97,145,ground_states_all,limit_as_value,question_api_number,A=0.5(0.5),A ?,31-Dec-2021
+244Bk,97,147,levels_L0,limit_as_value,question_api_number,EC=99.994(0.003),B+ ?,31-Aug-2017
+244Bk,97,147,ground_states_all,limit_as_value,question_api_number,EC=99.994(0.003),B+ ?,31-Aug-2017
+241Cf,98,143,levels_L0,limit_as_value,question_api_number,EC+B+=75,B+ ?,30-Sep-2015
+241Cf,98,143,ground_states_all,limit_as_value,question_api_number,EC+B+=75,B+ ?,30-Sep-2015
+242Cf,98,144,levels_L0,limit_as_value,limit_api_equals_limit,SF=0.014,SF<0.014,31-Dec-2021
+242Cf,98,144,ground_states_all,limit_as_value,limit_api_equals_limit,SF=0.014,SF<0.014,31-Dec-2021
+246Cf,98,148,ground_states_all,limit_as_value,question_api_number,EC=0.004,EC ?,1-Jan-2011
+256Cf,98,158,levels_L0,limit_as_value,question_api_number,A=0.000001,A ?,22-Mar-2017
+256Cf,98,158,ground_states_all,limit_as_value,question_api_number,A=0.000001,A ?,22-Mar-2017
+243Es,99,144,levels_L0,limit_as_value,question_api_number,EC+B+=39(6),B+ ?,30-Sep-2013
+243Es,99,144,levels_L0,limit_as_value,limit_api_equals_limit,SF=1,SF<1,30-Sep-2013
+243Es,99,144,ground_states_all,limit_as_value,question_api_number,EC+B+=39(6),B+ ?,30-Sep-2013
+243Es,99,144,ground_states_all,limit_as_value,limit_api_equals_limit,SF=1,SF<1,30-Sep-2013
+250Es,99,151,levels_L0,limit_as_value,question_api_number,A=3,A ?,1-Aug-2001
+250Es,99,151,ground_states_all,limit_as_value,question_api_number,A=3,A ?,1-Aug-2001
+254Es,99,155,levels_L0,limit_as_value,limit_api_equals_limit,SF=0.000003,SF<3e-6,31-Jan-2019
+254Es,99,155,ground_states_all,limit_as_value,limit_api_equals_limit,SF=0.000003,SF<3e-6,31-Jan-2019
+241Fm,100,141,levels_L0,limit_as_value,limit_api_equals_limit,A=14,A<14,30-Sep-2015
+241Fm,100,141,levels_L0,limit_as_value,limit_api_equals_limit,EC=12,B+<12,30-Sep-2015
+241Fm,100,141,levels_L0,sum_over_100,sum=104;unc=0;nubase_limit_modes=A+B+,SF=78;A=14;B+=12,SF=?;A<14;B+<12,30-Sep-2015
+241Fm,100,141,ground_states_all,limit_as_value,limit_api_equals_limit,A=14,A<14,30-Sep-2015
+241Fm,100,141,ground_states_all,limit_as_value,limit_api_equals_limit,EC=12,B+<12,30-Sep-2015
+241Fm,100,141,ground_states_all,sum_over_100,sum=104;unc=0;nubase_limit_modes=A+B+,SF=78;A=14;B+=12,SF=?;A<14;B+<12,30-Sep-2015
+243Fm,100,143,levels_L0,limit_as_value,question_api_number,EC+B+=10,B+ ?,30-Sep-2013
+243Fm,100,143,levels_L0,sum_over_100,sum=110;unc=3.16;nubase_limit_modes=B+,A=91;B+=10;SF=9,A=91 3;SF=9 3;B+ ?,30-Sep-2013
+243Fm,100,143,ground_states_all,limit_as_value,question_api_number,EC+B+=10,B+ ?,30-Sep-2013
+243Fm,100,143,ground_states_all,sum_over_100,sum=110;unc=3.16;nubase_limit_modes=B+,A=91;B+=10;SF=9,A=91 3;SF=9 3;B+ ?,30-Sep-2013
+244Fm,100,144,levels_L0,limit_as_value,limit_api_equals_limit,SF=97,SF>97,31-Aug-2017
+244Fm,100,144,levels_L0,limit_as_value,limit_api_equals_limit,EC=2,B+<2,31-Aug-2017
+244Fm,100,144,levels_L0,limit_as_value,limit_api_equals_limit,A=1,A<1,31-Aug-2017
+244Fm,100,144,ground_states_all,limit_as_value,limit_api_equals_limit,SF=97,SF>97,31-Aug-2017
+244Fm,100,144,ground_states_all,limit_as_value,limit_api_equals_limit,EC=2,B+<2,31-Aug-2017
+244Fm,100,144,ground_states_all,limit_as_value,limit_api_equals_limit,A=1,A<1,31-Aug-2017
+245Fm,100,145,levels_L0,limit_as_value,limit_api_other_number,EC+B+=11.5,B+<7,14-Feb-2023
+245Fm,100,145,levels_L0,limit_as_value,limit_api_equals_limit,SF=0.3,SF<0.3,14-Feb-2023
+245Fm,100,145,levels_L0,sum_over_100,sum=111.8;unc=0;nubase_limit_modes=A+B++SF,A=100;B+=11.5;SF=0.3,A~100;B+<7;SF<0.3,14-Feb-2023
+246Fm,100,146,levels_L0,limit_as_value,limit_api_equals_limit,EC+B+=1.3,EC<1.3,31-Jul-2022
+246Fm,100,146,levels_L0,sum_over_100,sum=100.9;unc=0.781;nubase_limit_modes=B+,A=93.2;SF=6.4;B+=1.3,A=93.2 6;SF=6.8 6;EC<1.3,31-Jul-2022
+246Fm,100,146,ground_states_all,limit_as_value,limit_api_equals_limit,EC=1.3,EC<1.3,1-Jan-2011
+246Fm,100,146,ground_states_all,sum_over_100,sum=101.3;unc=0.849;nubase_limit_modes=B+,A=93.2;SF=6.8;B+=1.3,A=93.2 6;SF=6.8 6;EC<1.3,1-Jan-2011
+247Fm,100,147,levels_L0,limit_as_value,question_api_number,EC+B+=36,B+ ?,31-Mar-2014
+247Fm,100,147,ground_states_all,limit_as_value,question_api_number,EC+B+=36,B+ ?,31-Mar-2014
+248Fm,100,148,levels_L0,limit_as_value,question_api_number,EC=7,B+ ?,30-Jun-2024
+248Fm,100,148,levels_L0,sum_over_100,sum=107.1;unc=0.05;nubase_limit_modes=A+B+,A=100;B+=7;SF=0.1,A~100;B+ ?;SF=0.10 5,30-Jun-2024
+248Fm,100,148,ground_states_all,limit_as_value,question_api_number,EC=5(5),B+ ?,1-Sep-2014
+249Fm,100,149,levels_L0,limit_as_value,question_api_number,EC+B+=84(1),B+ ?,12-Oct-2023
+249Fm,100,149,ground_states_all,limit_as_value,question_api_number,EC+B+=67(9),B+ ?,31-Dec-2010
+250Fm,100,150,levels_L0,limit_as_value,question_api_number,EC=10,EC ?,1-Aug-2001
+250Fm,100,150,ground_states_all,limit_as_value,question_api_number,EC=10,EC ?,1-Aug-2001
+244Md,101,143,levels_L0,limit_as_value,question_api_number,EC+B+=14,B+ ?,15-FEB-2021
+244Md,101,143,levels_L0,sum_over_100,sum=114;unc=0;nubase_limit_modes=A+B+,A=100;B+=14,A~100;B+ ?;B+SF<14,15-FEB-2021
+244Md,101,143,ground_states_all,limit_as_value,question_api_number,EC+B+=14,B+ ?,15-FEB-2021
+244Md,101,143,ground_states_all,sum_over_100,sum=114;unc=0;nubase_limit_modes=A+B+,A=100;B+=14,A~100;B+ ?;B+SF<14,15-FEB-2021
+247Md,101,146,levels_L0,limit_as_value,limit_api_equals_limit,SF=0.1,SF<0.1,31-Mar-2014
+247Md,101,146,ground_states_all,limit_as_value,limit_api_equals_limit,SF=0.1,SF<0.1,31-Mar-2014
+249Md,101,148,levels_L0,limit_as_value,question_api_number,EC+B+=25,B+ ?,12-Oct-2023
+249Md,101,148,ground_states_all,limit_as_value,question_api_number,EC+B+=40,B+ ?,31-Dec-2010
+251Md,101,150,levels_L0,limit_as_value,question_api_number,EC+B+=90(1),B+ ?,23-Sep-2022
+251Md,101,150,ground_states_all,limit_as_value,question_api_number,EC+B+=90,B+ ?,1-Jan-2012
+256Md,101,155,levels_L0,limit_as_value,limit_api_equals_limit,SF=3,SF<3,22-Mar-2017
+256Md,101,155,levels_L0,sum_over_100,sum=103;unc=0.99;nubase_limit_modes=SF,B+=90.8;A=9.2;SF=3,B+=90.8 7;A=9.2 7;SF<3,22-Mar-2017
+256Md,101,155,ground_states_all,limit_as_value,limit_api_equals_limit,SF=3,SF<3,22-Mar-2017
+256Md,101,155,ground_states_all,sum_over_100,sum=103;unc=0.99;nubase_limit_modes=SF,B+=90.8;A=9.2;SF=3,B+=90.8 7;A=9.2 7;SF<3,22-Mar-2017
+257Md,101,156,levels_L0,limit_as_value,question_api_number,SF=1,SF ?,1-Mar-2012
+257Md,101,156,ground_states_all,limit_as_value,question_api_number,SF=1,SF ?,1-Mar-2012
+259Md,101,158,levels_L0,limit_as_value,question_api_number,A=1.3,A ?,1-Aug-2011
+259Md,101,158,levels_L0,sum_over_100,sum=101.3;unc=0;nubase_limit_modes=SF+A,SF=100;A=1.3,SF~100;A ?,1-Aug-2011
+259Md,101,158,ground_states_all,limit_as_value,question_api_number,A=1.3,A ?,1-Aug-2011
+259Md,101,158,ground_states_all,sum_over_100,sum=101.3;unc=0;nubase_limit_modes=SF+A,SF=100;A=1.3,SF~100;A ?,1-Aug-2011
+260Md,101,159,levels_L0,limit_as_value,limit_api_other_number,A=25,A<5,1-Oct-1998
+260Md,101,159,levels_L0,limit_as_value,limit_api_other_number,EC=23,EC<5,1-Oct-1998
+260Md,101,159,ground_states_all,limit_as_value,limit_api_other_number,A=25,A<5,1-Oct-1998
+260Md,101,159,ground_states_all,limit_as_value,limit_api_other_number,EC=23,EC<5,1-Oct-1998
+249No,102,147,levels_L0,limit_as_value,question_api_100,A=100,A ?,12-Oct-2023
+249No,102,147,ground_states_all,limit_as_value,question_api_100,A=100,A ?,12-Feb-2023
+250No,102,148,levels_L0,limit_as_value,question_api_number,A=2,A ?,15-SEP-2006
+250No,102,148,levels_L0,sum_over_100,sum=102;unc=0;nubase_limit_modes=SF+A,SF=100;A=2,SF~100;A ?;B+ ?,15-SEP-2006
+250No,102,148,ground_states_all,limit_as_value,question_api_number,A=2,A ?,15-SEP-2006
+250No,102,148,ground_states_all,sum_over_100,sum=102;unc=0;nubase_limit_modes=SF+A,SF=100;A=2,SF~100;A ?;B+ ?,15-SEP-2006
+251No,102,149,levels_L0,limit_as_value,limit_api_other_number,SF=0.0014,SF<0.3,23-Sep-2022
+251No,102,149,levels_L0,limit_as_value,question_api_zero,EC+B+=0,B+ ?,23-Sep-2022
+251No,102,149,ground_states_all,limit_as_value,limit_api_equals_limit,SF=0.3,SF<0.3,1-Jan-2012
+253No,102,151,levels_L0,limit_as_value,question_api_number,EC+B+=45(3),B+ ?,1-Mar-2012
+253No,102,151,ground_states_all,limit_as_value,question_api_number,EC+B+=45(3),B+ ?,1-Mar-2012
+257No,102,155,levels_L0,limit_as_value,question_api_number,SF=1.5,SF ?,1-Mar-2012
+257No,102,155,levels_L0,sum_over_100,sum=116.5;unc=15;nubase_limit_modes=SF,A=85;B+=30;SF=1.5,A=85 8;B+=15 8;SF ?,1-Mar-2012
+257No,102,155,ground_states_all,limit_as_value,question_api_number,SF=1.5,SF ?,1-Mar-2012
+257No,102,155,ground_states_all,sum_over_100,sum=116.5;unc=15;nubase_limit_modes=SF,A=85;B+=30;SF=1.5,A=85 8;B+=15 8;SF ?,1-Mar-2012
+259No,102,157,levels_L0,limit_as_value,limit_api_equals_limit,SF=10,SF<10,1-Aug-2011
+259No,102,157,levels_L0,sum_over_100,sum=110;unc=5.66;nubase_limit_modes=SF,A=75;B+=25;SF=10,A=75 4;EC=25 4;SF<10,1-Aug-2011
+259No,102,157,ground_states_all,limit_as_value,limit_api_equals_limit,SF=10,SF<10,1-Aug-2011
+259No,102,157,ground_states_all,sum_over_100,sum=110;unc=5.66;nubase_limit_modes=SF,A=75;B+=25;SF=10,A=75 4;EC=25 4;SF<10,1-Aug-2011
+252Lr,103,149,levels_L0,limit_as_value,question_api_number,EC+B+=60,B+ ?,1-Jan-2021
+252Lr,103,149,levels_L0,sum_over_100,sum=102;unc=0;nubase_limit_modes=B++A+SF,B+=60;A=40;SF=2,A~98;SF~2;B+ ?,1-Jan-2021
+252Lr,103,149,ground_states_all,limit_as_value,question_api_number,EC+B+=60,B+ ?,1-Jan-2021
+252Lr,103,149,ground_states_all,sum_over_100,sum=102;unc=0;nubase_limit_modes=B++A+SF,B+=60;A=40;SF=2,A~98;SF~2;B+ ?,1-Jan-2021
+254Lr,103,151,levels_L0,limit_as_value,limit_api_equals_limit,SF=0.1,SF<0.1,31-Jan-2019
+254Lr,103,151,ground_states_all,limit_as_value,limit_api_equals_limit,SF=0.1,SF<0.1,31-Jan-2019
+255Lr,103,152,levels_L0,limit_as_value,question_api_number,SF=0.1,SF ?,1-Nov-2011
+255Lr,103,152,ground_states_all,limit_as_value,question_api_number,SF=0.1,SF ?,1-Nov-2011
+256Lr,103,153,levels_L0,limit_as_value,limit_api_equals_limit,SF=0.03,SF<0.03,22-Mar-2017
+256Lr,103,153,ground_states_all,limit_as_value,limit_api_equals_limit,SF=0.03,SF<0.03,22-Mar-2017
+257Lr,103,154,levels_L0,limit_as_value,question_api_number,EC=15,B+ ?,1-Mar-2012
+257Lr,103,154,levels_L0,limit_as_value,question_api_number,SF=0.033,SF ?,1-Mar-2012
+257Lr,103,154,levels_L0,sum_over_100,sum=115.033;unc=0;nubase_limit_modes=A+B++SF,A=100;B+=15;SF=0.033,A~100;B+ ?;SF ?,1-Mar-2012
+257Lr,103,154,ground_states_all,limit_as_value,question_api_number,EC=15,B+ ?,1-Mar-2012
+257Lr,103,154,ground_states_all,limit_as_value,question_api_number,SF=0.033,SF ?,1-Mar-2012
+257Lr,103,154,ground_states_all,sum_over_100,sum=115.033;unc=0;nubase_limit_modes=A+B++SF,A=100;B+=15;SF=0.033,A~100;B+ ?;SF ?,1-Mar-2012
+262Lr,103,159,levels_L0,limit_as_value,limit_api_equals_limit,SF=10,SF<10,1-Aug-2001
+262Lr,103,159,ground_states_all,limit_as_value,limit_api_equals_limit,SF=10,SF<10,1-Aug-2001
+264Lr,103,161,levels_L0,limit_as_value,question_api_100,SF=100,SF ?,27-Jan-2023
+264Lr,103,161,ground_states_all,limit_as_value,question_api_100,SF=100,SF ?,27-Jan-2023
+253Rf,104,149,levels_L0,limit_as_value,question_api_number,A=17(6),A ?,12-Feb-2023
+253Rf,104,149,ground_states_all,limit_as_value,question_api_number,A=17(6),A ?,12-Feb-2023
+254Rf,104,150,levels_L0,limit_as_value,limit_api_equals_limit,A=1.5,A<1.5,26-Jun-2023
+254Rf,104,150,levels_L0,sum_over_100,sum=101.5;unc=0;nubase_limit_modes=SF+A,SF=100;A=1.5,SF~100;A<1.5,26-Jun-2023
+254Rf,104,150,ground_states_all,limit_as_value,limit_api_equals_limit,A=1.5,A<1.5,31-Jan-2019
+254Rf,104,150,ground_states_all,sum_over_100,sum=101.5;unc=0;nubase_limit_modes=SF+A,SF=100;A=1.5,SF~100;A<1.5,31-Jan-2019
+255Rf,104,151,levels_L0,limit_as_value,limit_api_other_number,EC+B+=1,B+<6,1-Nov-2011
+255Rf,104,151,ground_states_all,limit_as_value,limit_api_other_number,EC+B+=1,B+<6,1-Nov-2011
+259Rf,104,155,levels_L0,limit_as_value,limit_api_other_number,SF=8(2),SF<3,1-Aug-2011
+259Rf,104,155,ground_states_all,limit_as_value,limit_api_other_number,SF=8(2),SF<3,1-Aug-2011
+259Rf,104,155,ground_states_all,sum_over_100,sum=115;unc=2.83;nubase_limit_modes=SF,A=92;B+=15;SF=8,A=85 4;B+=15 4;SF<3,1-Aug-2011
+263Rf,104,159,levels_L0,limit_as_value,question_api_number,A=30,A ?,31-Jul-1999
+263Rf,104,159,ground_states_all,limit_as_value,question_api_number,A=30,A ?,31-Jul-1999
+265Rf,104,161,levels_L0,limit_as_value,question_api_number,A=0.2,A ?,1-Jan-2018
+267Rf,104,163,levels_L0,sum_over_100,sum=133.3;unc=0;nubase_limit_modes=none,SF=100;A=33.3,SF=100,14-Sep-2021
+267Rf,104,163,ground_states_all,sum_over_100,sum=133.3;unc=0;nubase_limit_modes=none,SF=100;A=33.3,SF=100,14-Sep-2021
+255Db,105,150,levels_L0,limit_as_value,question_api_number,A=80,A ?,1-Nov-2011
+255Db,105,150,ground_states_all,limit_as_value,question_api_number,A=80,A ?,1-Nov-2011
+257Db,105,152,levels_L0,limit_as_value,limit_api_equals_limit,A=94,A>94,1-Mar-2012
+257Db,105,152,levels_L0,limit_as_value,limit_api_equals_limit,SF=6,SF<6,1-Mar-2012
+257Db,105,152,ground_states_all,limit_as_value,limit_api_equals_limit,A=94,A>94,1-Mar-2012
+257Db,105,152,ground_states_all,limit_as_value,limit_api_equals_limit,SF=6,SF<6,1-Mar-2012
+260Db,105,155,levels_L0,limit_as_value,question_api_number,EC=2.5,B+ ?,1-Oct-1998
+260Db,105,155,levels_L0,sum_over_100,sum=102.5;unc=0.849;nubase_limit_modes=B+,A=90.4;SF=9.6;B+=2.5,A=90.4 6;SF=9.6 6;B+ ?,1-Oct-1998
+260Db,105,155,ground_states_all,limit_as_value,question_api_number,EC=2.5,B+ ?,1-Oct-1998
+260Db,105,155,ground_states_all,sum_over_100,sum=102.5;unc=0.849;nubase_limit_modes=B+,A=90.4;SF=9.6;B+=2.5,A=90.4 6;SF=9.6 6;B+ ?,1-Oct-1998
+267Db,105,162,levels_L0,sum_over_100,sum=125;unc=0;nubase_limit_modes=none,SF=100;A=25,SF=100,14-Sep-2021
+267Db,105,162,ground_states_all,sum_over_100,sum=125;unc=0;nubase_limit_modes=none,SF=100;A=25,SF=100,14-Sep-2021
+258Sg,106,152,levels_L0,limit_as_value,question_api_number,A=20,A ?,25-Aug-2017
+258Sg,106,152,ground_states_all,limit_as_value,question_api_number,A=20,A ?,25-Aug-2017
+259Sg,106,153,levels_L0,limit_as_value,question_api_number,SF=20,SF ?,1-Aug-2011
+259Sg,106,153,levels_L0,limit_as_value,question_api_number,EC=13,B+ ?,1-Aug-2011
+259Sg,106,153,levels_L0,sum_over_100,sum=123;unc=10;nubase_limit_modes=A+SF+B+,A=90;SF=20;B+=13,A~100;SF ?;B+ ?,1-Aug-2011
+259Sg,106,153,ground_states_all,limit_as_value,question_api_number,SF=20,SF ?,1-Aug-2011
+259Sg,106,153,ground_states_all,limit_as_value,question_api_number,EC=13,B+ ?,1-Aug-2011
+259Sg,106,153,ground_states_all,sum_over_100,sum=123;unc=10;nubase_limit_modes=A+SF+B+,A=90;SF=20;B+=13,A~100;SF ?;B+ ?,1-Aug-2011
+261Sg,106,155,ground_states_all,sum_over_100,sum=101;unc=0;nubase_limit_modes=none,A=100;SF=1,A=98.1 4;B+=1.3 3;SF=0.6 2,31-Jul-1999
+262Sg,106,156,levels_L0,limit_as_value,question_api_number,A=22,A ?,1-Aug-2001
+262Sg,106,156,ground_states_all,limit_as_value,question_api_number,A=22,A ?,1-Aug-2001
+264Sg,106,158,levels_L0,limit_as_value,limit_api_other_number,SF=100,SF>80,25-Nov-2006
+264Sg,106,158,levels_L0,limit_as_value,question_api_number,A=36,A ?,25-Nov-2006
+264Sg,106,158,levels_L0,sum_over_100,sum=136;unc=0;nubase_limit_modes=SF+A,SF=100;A=36,SF>80;A ?,25-Nov-2006
+264Sg,106,158,ground_states_all,limit_as_value,limit_api_other_number,SF=100,SF>80,25-Nov-2006
+264Sg,106,158,ground_states_all,limit_as_value,question_api_number,A=36,A ?,25-Nov-2006
+264Sg,106,158,ground_states_all,sum_over_100,sum=136;unc=0;nubase_limit_modes=SF+A,SF=100;A=36,SF>80;A ?,25-Nov-2006
+265Sg,106,159,levels_L0,limit_as_value,limit_api_equals_limit,A=50,A>50,1-Jan-2018
+265Sg,106,159,levels_L0,limit_as_value,question_api_number,SF=50,SF ?,1-Jan-2018
+265Sg,106,159,ground_states_all,limit_as_value,question_api_number,SF=50,SF ?,1-Aug-2015
+265Sg,106,159,ground_states_all,limit_as_value,limit_api_equals_limit,A=50,A>50,1-Aug-2015
+266Sg,106,160,levels_L0,limit_as_value,limit_api_other_number,SF=100,SF>90,31-Jan-2019
+266Sg,106,160,ground_states_all,limit_as_value,limit_api_other_number,SF=100,SF>90,31-Jan-2019
+266Sg,106,160,ground_states_all,sum_over_100,sum=118;unc=0;nubase_limit_modes=SF,SF=100;A=18,SF>90,31-Jan-2019
+269Sg,106,163,levels_L0,limit_as_value,question_api_number,SF=15,SF ?,14-Sep-2021
+269Sg,106,163,levels_L0,sum_over_100,sum=115;unc=0;nubase_limit_modes=A+SF,A=100;SF=15,A~100;SF ?,14-Sep-2021
+269Sg,106,163,ground_states_all,limit_as_value,question_api_number,SF=15,SF ?,14-Sep-2021
+269Sg,106,163,ground_states_all,sum_over_100,sum=115;unc=0;nubase_limit_modes=A+SF,A=100;SF=15,A~100;SF ?,14-Sep-2021
+260Bh,107,153,levels_L0,limit_as_value,question_api_number,EC=18,B+ ?,15-MAR-2016
+260Bh,107,153,levels_L0,limit_as_value,question_api_number,SF=18,SF ?,15-MAR-2016
+260Bh,107,153,levels_L0,sum_over_100,sum=136;unc=0;nubase_limit_modes=A+B++SF,A=100;B+=18;SF=18,A~100;B+ ?;SF ?,15-MAR-2016
+260Bh,107,153,ground_states_all,limit_as_value,question_api_number,SF=18,SF ?,15-MAR-2016
+260Bh,107,153,ground_states_all,limit_as_value,question_api_number,EC=18,B+ ?,15-MAR-2016
+260Bh,107,153,ground_states_all,sum_over_100,sum=136;unc=0;nubase_limit_modes=A+SF+B+,A=100;SF=18;B+=18,A~100;B+ ?;SF ?,15-MAR-2016
+261Bh,107,154,ground_states_all,limit_as_value,question_api_number,SF=10,SF ?,31-Jul-1999
+267Bh,107,160,levels_L0,sum_over_100,sum=108;unc=0;nubase_limit_modes=none,A=100;SF=8,A=100,14-Sep-2021
+267Bh,107,160,ground_states_all,sum_over_100,sum=108;unc=0;nubase_limit_modes=none,A=100;SF=8,A=100,14-Sep-2021
+271Bh,107,164,levels_L0,sum_over_100,sum=125;unc=0;nubase_limit_modes=none,A=100;SF=25,A=100,14-Sep-2021
+271Bh,107,164,ground_states_all,sum_over_100,sum=125;unc=0;nubase_limit_modes=none,A=100;SF=25,A=100,14-Sep-2021
+278Bh,107,171,levels_L0,limit_as_value,question_api_number,A=50,A ?,31-Jan-2019
+278Bh,107,171,levels_L0,sum_over_100,sum=150;unc=0;nubase_limit_modes=SF+A,SF=100;A=50,SF~100;A ?,31-Jan-2019
+278Bh,107,171,ground_states_all,limit_as_value,question_api_number,A=50,A ?,31-Jan-2019
+278Bh,107,171,ground_states_all,sum_over_100,sum=150;unc=0;nubase_limit_modes=SF+A,SF=100;A=50,SF~100;A ?,31-Jan-2019
+265Hs,108,157,ground_states_all,limit_as_value,question_api_number,SF=1,SF ?,31-Jul-1999
+265Hs,108,157,ground_states_all,sum_over_100,sum=101;unc=0;nubase_limit_modes=A+SF,A=100;SF=1,A~100;SF ?,31-Jul-1999
+267Hs,108,159,levels_L0,limit_as_value,limit_api_other_number,A=100,A>80,14-Sep-2021
+267Hs,108,159,ground_states_all,limit_as_value,limit_api_other_number,A=100,A>80,14-Sep-2021
+269Hs,108,161,levels_L0,sum_over_100,sum=105;unc=0;nubase_limit_modes=none,A=100;SF=5,A=100,14-Sep-2021
+269Hs,108,161,ground_states_all,sum_over_100,sum=105;unc=0;nubase_limit_modes=none,A=100;SF=5,A=100,14-Sep-2021
+270Hs,108,162,levels_L0,limit_as_value,question_api_number,SF=50,SF ?,31-Jan-2019
+270Hs,108,162,ground_states_all,limit_as_value,question_api_number,SF=50,SF ?,31-Jan-2019
+271Hs,108,163,levels_L0,limit_as_value,question_api_100,A=100,A ?,14-Sep-2021
+271Hs,108,163,levels_L0,limit_as_value,question_api_number,SF=15,SF ?,14-Sep-2021
+271Hs,108,163,levels_L0,sum_over_100,sum=115;unc=0;nubase_limit_modes=A+SF,A=100;SF=15,A ?;SF ?,14-Sep-2021
+271Hs,108,163,ground_states_all,limit_as_value,question_api_100,A=100,A ?,14-Sep-2021
+271Hs,108,163,ground_states_all,limit_as_value,question_api_number,SF=15,SF ?,14-Sep-2021
+271Hs,108,163,ground_states_all,sum_over_100,sum=115;unc=0;nubase_limit_modes=A+SF,A=100;SF=15,A ?;SF ?,14-Sep-2021
+273Hs,108,165,levels_L0,limit_as_value,question_api_number,SF=12.5,SF ?,14-Sep-2021
+273Hs,108,165,levels_L0,sum_over_100,sum=112.5;unc=0;nubase_limit_modes=A+SF,A=100;SF=12.5,A~100;SF ?,14-Sep-2021
+273Hs,108,165,ground_states_all,limit_as_value,question_api_number,SF=12.5,SF ?,14-Sep-2021
+273Hs,108,165,ground_states_all,sum_over_100,sum=112.5;unc=0;nubase_limit_modes=A+SF,A=100;SF=12.5,A~100;SF ?,14-Sep-2021
+275Hs,108,167,levels_L0,sum_over_100,sum=120;unc=0;nubase_limit_modes=none,A=100;SF=20,A=100,14-Sep-2021
+275Hs,108,167,ground_states_all,sum_over_100,sum=120;unc=0;nubase_limit_modes=none,A=100;SF=20,A=100,14-Sep-2021
+277Hs,108,169,levels_L0,limit_as_value,question_api_number,A=50,A ?,14-Sep-2021
+277Hs,108,169,levels_L0,sum_over_100,sum=150;unc=0;nubase_limit_modes=SF+A,SF=100;A=50,SF~100;A ?,14-Sep-2021
+277Hs,108,169,ground_states_all,limit_as_value,question_api_number,A=50,A ?,14-Sep-2021
+277Hs,108,169,ground_states_all,sum_over_100,sum=150;unc=0;nubase_limit_modes=SF+A,SF=100;A=50,SF~100;A ?,14-Sep-2021
+278Hs,108,170,levels_L0,limit_as_value,question_api_number,A=50,A ?,31-Jan-2019
+278Hs,108,170,levels_L0,sum_over_100,sum=150;unc=0;nubase_limit_modes=SF+A,SF=100;A=50,SF~100;A ?,31-Jan-2019
+278Hs,108,170,ground_states_all,limit_as_value,question_api_number,A=50,A ?,31-Jan-2019
+278Hs,108,170,ground_states_all,sum_over_100,sum=150;unc=0;nubase_limit_modes=SF+A,SF=100;A=50,SF~100;A ?,31-Jan-2019
+266Mt,109,157,levels_L0,limit_as_value,question_api_number,SF=25,SF ?,31-Jan-2019
+266Mt,109,157,ground_states_all,limit_as_value,question_api_number,SF=25,SF ?,31-Jan-2019
+275Mt,109,166,levels_L0,sum_over_100,sum=125;unc=0;nubase_limit_modes=none,A=100;SF=25,A=100,14-Sep-2021
+275Mt,109,166,ground_states_all,sum_over_100,sum=125;unc=0;nubase_limit_modes=none,A=100;SF=25,A=100,14-Sep-2021
+277Mt,109,168,levels_L0,limit_as_value,question_api_number,A=20,A ?,14-Sep-2021
+277Mt,109,168,levels_L0,sum_over_100,sum=120;unc=0;nubase_limit_modes=A,SF=100;A=20,SF=100;A ?,14-Sep-2021
+277Mt,109,168,ground_states_all,limit_as_value,question_api_number,A=20,A ?,14-Sep-2021
+277Mt,109,168,ground_states_all,sum_over_100,sum=120;unc=0;nubase_limit_modes=A,SF=100;A=20,SF=100;A ?,14-Sep-2021
+282Mt,109,173,levels_L0,limit_as_value,question_api_number,SF=50,SF ?,31-Jan-2019
+282Mt,109,173,levels_L0,sum_over_100,sum=150;unc=0;nubase_limit_modes=A+SF,A=100;SF=50,A~100;SF ?,31-Jan-2019
+282Mt,109,173,ground_states_all,limit_as_value,question_api_number,SF=50,SF ?,31-Jan-2019
+282Mt,109,173,ground_states_all,sum_over_100,sum=150;unc=0;nubase_limit_modes=A+SF,A=100;SF=50,A~100;SF ?,31-Jan-2019
+269Ds,110,159,levels_L0,sum_over_100,sum=125;unc=0;nubase_limit_modes=none,A=100;SF=25,A=100,14-Sep-2021
+269Ds,110,159,ground_states_all,sum_over_100,sum=125;unc=0;nubase_limit_modes=none,A=100;SF=25,A=100,14-Sep-2021
+273Ds,110,163,levels_L0,sum_over_100,sum=117;unc=0;nubase_limit_modes=A,A=100;SF=17,A~100,14-Sep-2021
+273Ds,110,163,ground_states_all,sum_over_100,sum=117;unc=0;nubase_limit_modes=A,A=100;SF=17,A~100,14-Sep-2021
+277Ds,110,167,levels_L0,limit_as_value,question_api_number,SF=12.5,SF ?,14-Sep-2021
+277Ds,110,167,levels_L0,sum_over_100,sum=112.5;unc=0;nubase_limit_modes=A+SF,A=100;SF=12.5,A~100;SF ?,14-Sep-2021
+277Ds,110,167,ground_states_all,limit_as_value,question_api_number,SF=12.5,SF ?,14-Sep-2021
+277Ds,110,167,ground_states_all,sum_over_100,sum=112.5;unc=0;nubase_limit_modes=A+SF,A=100;SF=12.5,A~100;SF ?,14-Sep-2021
+279Ds,110,169,levels_L0,sum_over_100,sum=101;unc=0;nubase_limit_modes=none,SF=88.5;A=12.5,SF=88 5;A=12 5,14-Sep-2021
+279Ds,110,169,ground_states_all,sum_over_100,sum=101;unc=0;nubase_limit_modes=none,SF=88.5;A=12.5,SF=88 5;A=12 5,14-Sep-2021
+282Ds,110,172,levels_L0,limit_as_value,question_api_number,SF=50,SF ?,31-Jan-2019
+282Ds,110,172,levels_L0,sum_over_100,sum=150;unc=0;nubase_limit_modes=A+SF,A=100;SF=50,A~100;SF ?,31-Jan-2019
+282Ds,110,172,ground_states_all,limit_as_value,question_api_number,SF=50,SF ?,31-Jan-2019
+282Ds,110,172,ground_states_all,sum_over_100,sum=150;unc=0;nubase_limit_modes=A+SF,A=100;SF=50,A~100;SF ?,31-Jan-2019
+279Rg,111,168,levels_L0,sum_over_100,sum=125;unc=0;nubase_limit_modes=none,A=100;SF=25,A=100,14-Sep-2021
+279Rg,111,168,ground_states_all,sum_over_100,sum=125;unc=0;nubase_limit_modes=none,A=100;SF=25,A=100,14-Sep-2021
+286Rg,111,175,levels_L0,limit_as_value,question_api_number,SF=54,SF ?,31-Jan-2019
+286Rg,111,175,levels_L0,sum_over_100,sum=154;unc=0;nubase_limit_modes=A+SF,A=100;SF=54,A~100;SF ?,31-Jan-2019
+286Rg,111,175,ground_states_all,limit_as_value,question_api_number,SF=54,SF ?,31-Jan-2019
+286Rg,111,175,ground_states_all,sum_over_100,sum=154;unc=0;nubase_limit_modes=A+SF,A=100;SF=54,A~100;SF ?,31-Jan-2019
+277Cn,112,165,levels_L0,sum_over_100,sum=117;unc=0;nubase_limit_modes=none,A=100;SF=17,A=100,14-Sep-2021
+277Cn,112,165,ground_states_all,sum_over_100,sum=117;unc=0;nubase_limit_modes=none,A=100;SF=17,A=100,14-Sep-2021
+281Cn,112,169,levels_L0,limit_as_value,question_api_number,SF=12.5,SF ?,14-Sep-2021
+281Cn,112,169,levels_L0,sum_over_100,sum=112.5;unc=0;nubase_limit_modes=A+SF,A=100;SF=12.5,A~100;SF ?,14-Sep-2021
+281Cn,112,169,ground_states_all,limit_as_value,question_api_number,SF=12.5,SF ?,14-Sep-2021
+281Cn,112,169,ground_states_all,sum_over_100,sum=112.5;unc=0;nubase_limit_modes=A+SF,A=100;SF=12.5,A~100;SF ?,14-Sep-2021
+282Cn,112,170,levels_L0,limit_as_value,question_api_number,A=7,A ?,31-Jan-2019
+282Cn,112,170,levels_L0,sum_over_100,sum=107;unc=0;nubase_limit_modes=SF+A,SF=100;A=7,SF~100;A ?,31-Jan-2019
+282Cn,112,170,ground_states_all,limit_as_value,question_api_number,A=7,A ?,31-Jan-2019
+282Cn,112,170,ground_states_all,sum_over_100,sum=107;unc=0;nubase_limit_modes=SF+A,SF=100;A=7,SF~100;A ?,31-Jan-2019
+284Cn,112,172,levels_L0,sum_over_100,sum=103;unc=0;nubase_limit_modes=none,SF=100;A=3,SF=100,31-Jan-2019
+284Cn,112,172,ground_states_all,sum_over_100,sum=103;unc=0;nubase_limit_modes=none,SF=100;A=3,SF=100,31-Jan-2019
+285Cn,112,173,levels_L0,sum_over_100,sum=106;unc=0;nubase_limit_modes=none,A=100;SF=6,A=100,14-Sep-2021
+285Cn,112,173,ground_states_all,sum_over_100,sum=106;unc=0;nubase_limit_modes=none,A=100;SF=6,A=100,14-Sep-2021
+286Cn,112,174,levels_L0,limit_as_value,question_api_number,SF=50,SF ?,31-Jan-2019
+286Cn,112,174,levels_L0,sum_over_100,sum=150;unc=0;nubase_limit_modes=A+SF,A=100;SF=50,A~100;SF ?,31-Jan-2019
+286Cn,112,174,ground_states_all,limit_as_value,question_api_number,SF=50,SF ?,31-Jan-2019
+286Cn,112,174,ground_states_all,sum_over_100,sum=150;unc=0;nubase_limit_modes=A+SF,A=100;SF=50,A~100;SF ?,31-Jan-2019
+283Nh,113,170,levels_L0,sum_over_100,sum=125;unc=0;nubase_limit_modes=none,A=100;SF=25,A=100,14-Sep-2021
+283Nh,113,170,ground_states_all,sum_over_100,sum=125;unc=0;nubase_limit_modes=none,A=100;SF=25,A=100,14-Sep-2021
+285Nh,113,172,levels_L0,sum_over_100,sum=105;unc=0;nubase_limit_modes=none,A=100;SF=5,A=100,14-Sep-2021
+285Nh,113,172,ground_states_all,sum_over_100,sum=105;unc=0;nubase_limit_modes=none,A=100;SF=5,A=100,14-Sep-2021
+290Nh,113,177,levels_L0,limit_as_value,limit_api_equals_limit,SF=50,SF<50,31-Jan-2019
+290Nh,113,177,levels_L0,sum_over_100,sum=150;unc=0;nubase_limit_modes=A+SF,A=100;SF=50,A~100;SF<50,31-Jan-2019
+290Nh,113,177,ground_states_all,limit_as_value,limit_api_equals_limit,SF=50,SF<50,31-Jan-2019
+290Nh,113,177,ground_states_all,sum_over_100,sum=150;unc=0;nubase_limit_modes=A+SF,A=100;SF=50,A~100;SF<50,31-Jan-2019
+284Fl,114,170,levels_L0,limit_as_value,question_api_number,A=25,A ?,31-Jan-2019
+284Fl,114,170,levels_L0,sum_over_100,sum=125;unc=0;nubase_limit_modes=SF+A,SF=100;A=25,SF~100;A ?,31-Jan-2019
+284Fl,114,170,ground_states_all,limit_as_value,question_api_number,A=25,A ?,31-Jan-2019
+284Fl,114,170,ground_states_all,sum_over_100,sum=125;unc=0;nubase_limit_modes=SF+A,SF=100;A=25,SF~100;A ?,31-Jan-2019
+285Fl,114,171,levels_L0,limit_as_value,limit_api_other_number,SF=12.5,SF<20,14-Sep-2021
+285Fl,114,171,levels_L0,sum_over_100,sum=112.5;unc=0;nubase_limit_modes=A+SF,A=100;SF=12.5,A~100;SF<20,14-Sep-2021
+285Fl,114,171,ground_states_all,limit_as_value,limit_api_other_number,SF=12.5,SF<20,14-Sep-2021
+285Fl,114,171,ground_states_all,sum_over_100,sum=112.5;unc=0;nubase_limit_modes=A+SF,A=100;SF=12.5,A~100;SF<20,14-Sep-2021
+287Fl,114,173,levels_L0,limit_as_value,question_api_number,SF=5,SF ?,14-Sep-2021
+287Fl,114,173,levels_L0,sum_over_100,sum=105;unc=0;nubase_limit_modes=A+SF,A=100;SF=5,A~100;SF ?,14-Sep-2021
+287Fl,114,173,ground_states_all,limit_as_value,question_api_number,SF=5,SF ?,14-Sep-2021
+287Fl,114,173,ground_states_all,sum_over_100,sum=105;unc=0;nubase_limit_modes=A+SF,A=100;SF=5,A~100;SF ?,14-Sep-2021
+288Fl,114,174,levels_L0,limit_as_value,question_api_number,SF=3,SF ?,31-Jan-2019
+288Fl,114,174,levels_L0,sum_over_100,sum=103;unc=0;nubase_limit_modes=A+SF,A=100;SF=3,A~100;SF ?,31-Jan-2019
+288Fl,114,174,ground_states_all,limit_as_value,question_api_number,SF=3,SF ?,31-Jan-2019
+288Fl,114,174,ground_states_all,sum_over_100,sum=103;unc=0;nubase_limit_modes=A+SF,A=100;SF=3,A~100;SF ?,31-Jan-2019
+289Fl,114,175,levels_L0,limit_as_value,question_api_number,SF=6,SF ?,14-Sep-2021
+289Fl,114,175,levels_L0,sum_over_100,sum=106;unc=0;nubase_limit_modes=A+SF,A=100;SF=6,A~100;SF ?,14-Sep-2021
+289Fl,114,175,ground_states_all,limit_as_value,question_api_number,SF=6,SF ?,14-Sep-2021
+289Fl,114,175,ground_states_all,sum_over_100,sum=106;unc=0;nubase_limit_modes=A+SF,A=100;SF=6,A~100;SF ?,14-Sep-2021
+290Fl,114,176,levels_L0,limit_as_value,limit_api_other_number,EC+B+=100,B+<50,31-Jan-2019
+290Fl,114,176,levels_L0,limit_as_value,question_api_number,SF=50,SF ?,31-Jan-2019
+290Fl,114,176,levels_L0,sum_over_100,sum=200;unc=0;nubase_limit_modes=B++SF+A,B+=100;SF=50;A=50,A~100;SF ?;B+<50,31-Jan-2019
+290Fl,114,176,ground_states_all,limit_as_value,limit_api_other_number,EC+B+=100,B+<50,31-Jan-2019
+290Fl,114,176,ground_states_all,limit_as_value,question_api_number,SF=50,SF ?,31-Jan-2019
+290Fl,114,176,ground_states_all,sum_over_100,sum=200;unc=0;nubase_limit_modes=B++SF+A,B+=100;SF=50;A=50,A~100;SF ?;B+<50,31-Jan-2019
+287Mc,115,172,levels_L0,sum_over_100,sum=125;unc=0;nubase_limit_modes=none,A=100;SF=25,A=100,14-Sep-2021
+287Mc,115,172,ground_states_all,sum_over_100,sum=125;unc=0;nubase_limit_modes=none,A=100;SF=25,A=100,14-Sep-2021
+289Mc,115,174,levels_L0,sum_over_100,sum=105;unc=0;nubase_limit_modes=none,A=100;SF=5,A=100,14-Sep-2021
+289Mc,115,174,ground_states_all,sum_over_100,sum=105;unc=0;nubase_limit_modes=none,A=100;SF=5,A=100,14-Sep-2021
+290Lv,116,174,levels_L0,limit_as_value,question_api_number,SF=8,SF ?,31-Jan-2019
+290Lv,116,174,levels_L0,sum_over_100,sum=108;unc=0;nubase_limit_modes=A+SF,A=100;SF=8,A~100;SF ?,31-Jan-2019
+290Lv,116,174,ground_states_all,limit_as_value,question_api_number,SF=8,SF ?,31-Jan-2019
+290Lv,116,174,ground_states_all,sum_over_100,sum=108;unc=0;nubase_limit_modes=A+SF,A=100;SF=8,A~100;SF ?,31-Jan-2019
+291Lv,116,175,levels_L0,limit_as_value,question_api_number,SF=20,SF ?,14-Sep-2021
+291Lv,116,175,levels_L0,sum_over_100,sum=120;unc=0;nubase_limit_modes=A+SF,A=100;SF=20,A~100;SF ?,14-Sep-2021
+291Lv,116,175,ground_states_all,limit_as_value,question_api_number,SF=20,SF ?,14-Sep-2021
+291Lv,116,175,ground_states_all,sum_over_100,sum=120;unc=0;nubase_limit_modes=A+SF,A=100;SF=20,A~100;SF ?,14-Sep-2021
+292Lv,116,176,levels_L0,limit_as_value,question_api_number,SF=9,SF ?,31-Jan-2019
+292Lv,116,176,levels_L0,sum_over_100,sum=109;unc=0;nubase_limit_modes=A+SF,A=100;SF=9,A~100;SF ?,31-Jan-2019
+292Lv,116,176,ground_states_all,limit_as_value,question_api_number,SF=9,SF ?,31-Jan-2019
+292Lv,116,176,ground_states_all,sum_over_100,sum=109;unc=0;nubase_limit_modes=A+SF,A=100;SF=9,A~100;SF ?,31-Jan-2019
+293Lv,116,177,levels_L0,limit_as_value,question_api_number,SF=12.5,SF ?,14-Sep-2021
+293Lv,116,177,levels_L0,sum_over_100,sum=112.5;unc=0;nubase_limit_modes=A+SF,A=100;SF=12.5,A~100;SF ?,14-Sep-2021
+293Lv,116,177,ground_states_all,limit_as_value,question_api_number,SF=12.5,SF ?,14-Sep-2021
+293Lv,116,177,ground_states_all,sum_over_100,sum=112.5;unc=0;nubase_limit_modes=A+SF,A=100;SF=12.5,A~100;SF ?,14-Sep-2021
+293Ts,117,176,levels_L0,sum_over_100,sum=106;unc=0;nubase_limit_modes=none,A=100;SF=6,A=100,14-Sep-2021
+293Ts,117,176,ground_states_all,sum_over_100,sum=106;unc=0;nubase_limit_modes=none,A=100;SF=6,A=100,14-Sep-2021
+294Og,118,176,levels_L0,limit_as_value,question_api_number,SF=20,SF ?,31-Jan-2019
+294Og,118,176,levels_L0,sum_over_100,sum=120;unc=0;nubase_limit_modes=A+SF,A=100;SF=20,A~100;SF ?,31-Jan-2019
+294Og,118,176,ground_states_all,limit_as_value,question_api_number,SF=20,SF ?,31-Jan-2019
+294Og,118,176,ground_states_all,sum_over_100,sum=120;unc=0;nubase_limit_modes=A+SF,A=100;SF=20,A~100;SF ?,31-Jan-2019
