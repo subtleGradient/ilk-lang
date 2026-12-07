@@ -1,4 +1,6 @@
 table,key,field,raw,problem
+ground_states,gs 86-144,levels L0,,no per-nuclide ground-state row; bulk-table Jpi not used
+ground_states,gs 92-159,levels L0,,no per-nuclide ground-state row; bulk-table Jpi not used
 levels,4-9 L0,unit_hl,0.43 20,unknown half-life unit
 levels,7-5 L18,unc_hl,16 keV +20-16,asymmetric width uncertainty reaches zero width
 levels,8-5 L6,unc_hl,10 keV +19-10,asymmetric width uncertainty reaches zero width

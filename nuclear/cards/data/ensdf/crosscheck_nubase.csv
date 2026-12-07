@@ -1,28 +1,30 @@
 card_id,what,ensdf,nubase2020
-nuc-1-6,spin_parity,(1/2+),1/2+#
 nuc-2-7,spin_parity,1/2+,1/2(+)
 nuc-2-8,spin_parity,(0+),0+
+nuc-4-9,spin_parity,1/2-,(1/2-)
 nuc-5-14,spin_parity,3/2-,(3/2-)
 nuc-6-13,spin_parity,(1/2+),1/2+
 nuc-7-3,spin_parity,(1-),"1-,2-"
 nuc-7-15,spin_parity,(0-),0-#
+nuc-8-5,spin_parity,3/2-,(3/2-)
+nuc-8-17,spin_parity,(3/2+),3/2+#
 nuc-9-4,spin_parity,(5/2+),1/2+#
 nuc-9-14,spin_parity,(5/2+),5/2+
 nuc-9-15,spin_parity,(3+),3+
-nuc-9-16,spin_parity,5/2+,(5/2+)
 nuc-9-18,spin_parity,(5/2+),5/2+#
 nuc-10-19,spin_parity,(3/2+),(3/2-)
 nuc-11-7,spin_parity,(1)-,1-#
-nuc-11-21,spin_parity,(3- 4-),(3-)
 nuc-11-24,spin_parity,(3/2+),3/2+#
 nuc-13-8,spin_parity,(5/2+),5/2+#
 nuc-13-18,spin_parity,5/2(+),5/2+*
 nuc-13-20,spin_parity,(5/2)+,5/2+*
 nuc-13-21,spin_parity,(4-),4-
-nuc-13-22,spin_parity,(5/2+),"(5/2+,3/2+)"
+nuc-13-22,spin_parity,(5/2)+,"(5/2+,3/2+)"
 nuc-13-25,spin_parity,(0-),0-#
 nuc-13-26,spin_parity,(5/2+),5/2+#
 nuc-14-9,spin_parity,(5/2)+,3/2+#
+nuc-14-11,spin_parity,(5/2+),5/2+
+nuc-14-19,spin_parity,(3/2)+,3/2+*
 nuc-14-21,spin_parity,(7/2)-,7/2-#
 nuc-15-10,spin_parity,(1/2+),1/2+#
 nuc-15-28,spin_parity,1/2+,(1/2+)
@@ -33,7 +35,6 @@ nuc-17-26,spin_parity,(1/2+),(3/2+)
 nuc-17-28,spin_parity,(1/2+),(3/2+)
 nuc-17-29,spin_parity,(2-),2-#
 nuc-18-27,spin_parity,5/2- 7/2-,"(5/2-,7/2-)"
-nuc-19-16,spin_parity,(3/2)+,3/2+
 nuc-19-27,spin_parity,(2-),2-*
 nuc-19-29,spin_parity,1(-),1-*
 nuc-19-30,spin_parity,(1/2+ 3/2+),1/2+*
@@ -41,7 +42,6 @@ nuc-19-31,spin_parity,0(-),0-*
 nuc-19-33,spin_parity,(2-),2-#
 nuc-19-34,spin_parity,(3/2+),3/2+
 nuc-19-36,spin_parity,(3/2+),3/2+#
-nuc-20-15,spin_parity,(1/2+),1/2+#
 nuc-20-17,spin_parity,(3/2+),3/2+*
 nuc-20-31,spin_parity,3/2(-),3/2-*
 nuc-20-33,spin_parity,(1/2-),1/2-#
@@ -56,25 +56,27 @@ nuc-23-32,spin_parity,(7/2-),7/2-#
 nuc-23-33,spin_parity,1+,(1+)
 nuc-23-36,spin_parity,(5/2- 3/2-),(5/2-)
 nuc-23-38,spin_parity,(3/2- 5/2-),(3/2-)
-nuc-23-40,spin_parity,7/2-,"(3/2-,5/2-)"
 nuc-23-41,spin_parity,(0 1 2),"(1,2)"
 nuc-24-21,spin_parity,(7/2-),7/2-#
-nuc-24-41,spin_parity,(1/2-),1/2-#
+nuc-24-39,spin_parity,(1/2-),1/2-#
 nuc-25-22,spin_parity,(5/2-),5/2-#
 nuc-25-36,spin_parity,5/2(-),5/2-*
-nuc-25-37,spin_parity,(1+),1+*
+nuc-25-38,spin_parity,5/2(-),5/2-*
 nuc-25-39,spin_parity,1(+),1+*
 nuc-25-42,spin_parity,(5/2-),5/2-#
 nuc-25-43,spin_parity,>3,(3)
 nuc-25-44,spin_parity,(5/2-),5/2-#
 nuc-26-19,spin_parity,(3/2+),3/2+#
 nuc-26-21,spin_parity,(7/2-),7/2-#
+nuc-26-37,spin_parity,5/2-,(5/2-)
 nuc-26-41,spin_parity,(5/2+),(1/2-)
+nuc-26-43,spin_parity,(1/2-),1/2-#
 nuc-27-25,spin_parity,(6+),6+
 nuc-27-26,spin_parity,(7/2-),7/2-#
 nuc-27-39,spin_parity,(3+),(1+)
 nuc-27-43,spin_parity,(6- 7-),(1+)
 nuc-27-45,spin_parity,[6- 7-],"(6-,7-)"
+nuc-27-49,spin_parity,(1-),(8-)
 nuc-28-23,spin_parity,(7/2-),7/2-#
 nuc-28-39,spin_parity,(1/2)-,1/2-
 nuc-28-49,spin_parity,(9/2+),9/2+#
@@ -82,23 +84,26 @@ nuc-29-26,spin_parity,(3/2-),3/2-#
 nuc-29-42,spin_parity,3/2(-),3/2-*
 nuc-29-43,spin_parity,(2),2-*
 nuc-29-46,spin_parity,5/2(-),5/2-*
+nuc-29-47,spin_parity,3(-),3-*
 nuc-29-49,spin_parity,(4- 5- 6-),(6-)*
 nuc-30-27,spin_parity,(7/2-),7/2-#
 nuc-30-45,spin_parity,(7/2+),7/2+*
-nuc-30-51,spin_parity,(5/2+),"(1/2+,5/2+)"
 nuc-31-33,spin_parity,0+,0(+#)
-nuc-31-45,spin_parity,(2+ 3+),2-*
+nuc-31-45,spin_parity,2(-),2-*
 nuc-31-46,spin_parity,3/2(-),3/2-*
 nuc-31-47,spin_parity,(3+),2-*
 nuc-31-48,spin_parity,3/2(-),3/2-*
 nuc-31-49,spin_parity,6(-),6-*
-nuc-31-50,spin_parity,(5/2-),5/2-*
+nuc-31-50,spin_parity,5/2(-),5/2-*
 nuc-31-51,spin_parity,(2-),2-*
 nuc-31-53,spin_parity,(0-),0-#
 nuc-32-29,spin_parity,(3/2-),3/2-#
+nuc-32-31,spin_parity,(3/2-),3/2-#
+nuc-32-33,spin_parity,(3/2)-,3/2-
 nuc-32-49,spin_parity,(9/2+),9/2+#
 nuc-32-51,spin_parity,(5/2)+,(5/2+)
 nuc-32-55,spin_parity,(5/2+),5/2+#
+nuc-33-32,spin_parity,(3/2-),3/2-#
 nuc-33-33,spin_parity,[0+],0+      T=1
 nuc-33-50,spin_parity,(5/2-),5/2-#
 nuc-33-51,spin_parity,(3-),(2-)
@@ -108,6 +113,7 @@ nuc-34-31,spin_parity,(3/2-),3/2-#
 nuc-34-33,spin_parity,(5/2-),5/2-#
 nuc-34-55,spin_parity,(5/2+),5/2+#
 nuc-34-59,spin_parity,(1/2+),1/2+#
+nuc-35-51,spin_parity,1-,(1-)
 nuc-35-52,spin_parity,(5/2-),5/2-
 nuc-35-53,spin_parity,(2-),(1-)
 nuc-35-54,spin_parity,(5/2-),"(3/2-,5/2-)"
@@ -118,7 +124,6 @@ nuc-36-59,spin_parity,1/2(+),1/2+*
 nuc-36-61,spin_parity,(3/2+),3/2+#
 nuc-37-36,spin_parity,(3/2-),3/2-#
 nuc-37-38,spin_parity,3/2(-),3/2-*
-nuc-37-39,spin_parity,1(-),1-*
 nuc-37-41,spin_parity,0(+),0+*
 nuc-37-54,spin_parity,3/2(-),3/2-*
 nuc-37-57,spin_parity,3(-),3-*
@@ -128,6 +133,7 @@ nuc-37-63,spin_parity,(4-),4-#
 nuc-37-64,spin_parity,(3/2+),3/2+#
 nuc-38-39,spin_parity,5/2(+),5/2+*
 nuc-38-41,spin_parity,3/2(-),3/2-*
+nuc-39-37,spin_parity,(1-),1-#
 nuc-39-38,spin_parity,(5/2+),5/2+#
 nuc-39-40,spin_parity,(5/2+),5/2+#
 nuc-39-41,spin_parity,(4-),4-
@@ -286,12 +292,10 @@ nuc-59-93,spin_parity,(4+),4+
 nuc-59-97,spin_parity,(1+),1+#
 nuc-59-98,spin_parity,(3/2-),3/2-#
 nuc-59-99,spin_parity,(5-),5-#
-nuc-59-100,spin_parity,(3/2-),3/2-#
 nuc-60-65,spin_parity,(5/2),(5/2)(+#)
 nuc-60-69,spin_parity,(5/2+),7/2-#
 nuc-60-75,spin_parity,9/2(-),9/2-*
 nuc-60-97,spin_parity,(5/2-),5/2-#
-nuc-60-99,spin_parity,(7/2+),7/2+#
 nuc-60-101,spin_parity,(1/2-),1/2-#
 nuc-61-67,spin_parity,5 6 7,4+#
 nuc-61-68,spin_parity,(5/2-),5/2+#
@@ -300,7 +304,6 @@ nuc-61-73,spin_parity,(2+),(5+)
 nuc-61-75,spin_parity,(2),7+#
 nuc-61-76,spin_parity,11/2-,5/2-#
 nuc-61-77,spin_parity,(1+),3-#
-nuc-61-93,spin_parity,(3 4),(4+)
 nuc-61-94,spin_parity,5/2-,(5/2-)
 nuc-61-95,spin_parity,4(+),4+
 nuc-61-101,spin_parity,(2+),2+#
@@ -308,11 +311,12 @@ nuc-61-102,spin_parity,(5/2-),5/2-#
 nuc-62-73,spin_parity,(3/2+ 5/2+),(7/2+)
 nuc-62-95,spin_parity,(3/2-),3/2-#
 nuc-62-101,spin_parity,(1/2-),1/2-#
-nuc-62-103,spin_parity,(5/2-),5/2-#
+nuc-62-105,spin_parity,(7/2-),7/2-#
 nuc-63-73,spin_parity,(7+),6+#
 nuc-63-74,spin_parity,(11/2-),5/2+#
 nuc-63-75,spin_parity,(6-),2-#
 nuc-63-95,spin_parity,(1-),1-*
+nuc-63-99,spin_parity,(6+),1+#
 nuc-63-101,spin_parity,(3),3-#
 nuc-63-104,spin_parity,(5/2+),5/2+#
 nuc-63-105,spin_parity,(6-),6-#
@@ -322,13 +326,11 @@ nuc-64-77,spin_parity,1/2+,(1/2+)
 nuc-64-79,spin_parity,(1/2)+,1/2+
 nuc-64-99,spin_parity,(5/2- 7/2+),7/2+
 nuc-64-103,spin_parity,(5/2-),5/2-#
-nuc-64-105,spin_parity,(7/2-),7/2-#
 nuc-65-80,spin_parity,(3/2+),(11/2-)
 nuc-65-86,spin_parity,1/2(+),1/2+*
 nuc-65-89,spin_parity,0,3-*
 nuc-65-97,spin_parity,1-,(1-)
 nuc-65-101,spin_parity,(2-),(1-)
-nuc-65-104,spin_parity,(3/2+),3/2+#
 nuc-65-107,spin_parity,(6+),6+#
 nuc-66-85,spin_parity,7/2(-),7/2-*
 nuc-66-87,spin_parity,7/2(-),7/2-*
@@ -352,7 +354,6 @@ nuc-69-106,spin_parity,(1/2+),(1/2)+
 nuc-69-108,spin_parity,(1/2+),1/2+#
 nuc-70-83,spin_parity,(7/2-),7/2-
 nuc-70-89,spin_parity,5/2(-),5/2-*
-nuc-70-105,spin_parity,(7/2-),7/2-*
 nuc-71-79,spin_parity,(2+),(5-)
 nuc-71-86,spin_parity,(1/2+ 3/2+),(1/2+)
 nuc-71-92,spin_parity,1/2(+),1/2+*
@@ -364,6 +365,7 @@ nuc-71-110,spin_parity,(7/2+),7/2+#
 nuc-71-112,spin_parity,(7/2+),7/2+#
 nuc-72-83,spin_parity,(7/2-),7/2-#
 nuc-72-85,spin_parity,(7/2-),7/2-
+nuc-72-95,spin_parity,(5/2-),(5/2)-
 nuc-72-97,spin_parity,5/2-,(5/2-)
 nuc-72-99,spin_parity,7/2(+),7/2+*
 nuc-72-103,spin_parity,5/2(-),5/2-
@@ -372,11 +374,10 @@ nuc-73-92,spin_parity,(9/2-),"(1/2+,3/2+)"
 nuc-73-95,spin_parity,(2- 3+),(3+)
 nuc-73-113,spin_parity,(3-),3#
 nuc-73-119,spin_parity,(1 2),(2)
-nuc-74-93,spin_parity,(+),(5/2-)
 nuc-74-95,spin_parity,(5/2-),5/2-#
 nuc-75-84,spin_parity,(1/2+),1/2+#
 nuc-75-87,spin_parity,(2-),(2)-
-nuc-75-92,spin_parity,(9/2-),9/2-
+nuc-75-92,spin_parity,(1/2+),9/2-
 nuc-75-95,spin_parity,(5+),"(8-,9-)#"
 nuc-75-97,spin_parity,(5+),(2+)
 nuc-75-100,spin_parity,(5/2-),5/2-#
@@ -387,6 +388,7 @@ nuc-75-119,spin_parity,(0+ 1),1-#
 nuc-75-120,spin_parity,[3/2-],5/2+#
 nuc-76-87,spin_parity,(7/2-),7/2-
 nuc-76-91,spin_parity,(7/2-),7/2-
+nuc-76-93,spin_parity,(7/2-),(5/2-)
 nuc-76-125,spin_parity,(1/2-),1/2-#
 nuc-76-127,spin_parity,(9/2+),9/2+#
 nuc-77-88,spin_parity,(1/2+),1/2+#
@@ -394,14 +396,13 @@ nuc-77-89,spin_parity,(2-),(2)-
 nuc-77-94,spin_parity,(1/2+),1/2+
 nuc-77-96,spin_parity,(3/2+ 5/2+),"(1/2+,3/2+)"
 nuc-77-97,spin_parity,(3+),"(2+,3-)"
-nuc-77-98,spin_parity,(5/2-),(1/2+)
 nuc-77-119,spin_parity,(0-),"(1,2-)"
 nuc-77-125,spin_parity,(1- 2-),(2-)
 nuc-77-126,spin_parity,(3/2+),3/2+#
 nuc-77-128,spin_parity,(3/2+),3/2+#
 nuc-78-87,spin_parity,(7/2-),7/2-#
+nuc-78-89,spin_parity,(7/2-),7/2-#
 nuc-78-93,spin_parity,(7/2-),7/2-
-nuc-78-97,spin_parity,7/2-,(7/2-)
 nuc-78-127,spin_parity,(9/2+),9/2+#
 nuc-79-91,spin_parity,(2-),(2)-
 nuc-79-92,spin_parity,(1/2+),1/2+
@@ -411,7 +412,7 @@ nuc-79-102,spin_parity,(3/2-),(5/2-)
 nuc-79-104,spin_parity,(5/2)-,5/2-*
 nuc-79-108,spin_parity,1/2(+),1/2+*
 nuc-79-126,spin_parity,(3/2+),3/2+#
-nuc-79-127,spin_parity,5+ 6+,6+#
+nuc-79-127,spin_parity,(5+ 6+),6+#
 nuc-79-130,spin_parity,(3/2+),3/2+#
 nuc-80-99,spin_parity,(7/2-),7/2-*
 nuc-80-107,spin_parity,3/2(-),3/2-*
@@ -429,7 +430,6 @@ nuc-81-104,spin_parity,(1/2+),1/2+*
 nuc-81-106,spin_parity,(1/2+),1/2+
 nuc-81-107,spin_parity,(2-),2-#
 nuc-81-108,spin_parity,(1/2+),1/2+
-nuc-81-110,spin_parity,(1/2+),1/2+*
 nuc-81-111,spin_parity,(2-),2-*
 nuc-81-112,spin_parity,1/2(+),1/2+*
 nuc-81-129,spin_parity,(5+),5+#
@@ -438,7 +438,7 @@ nuc-82-99,spin_parity,(13/2+),(9/2-)
 nuc-82-101,spin_parity,(3/2-),3/2-*
 nuc-82-105,spin_parity,(3/2-),3/2-*
 nuc-82-107,spin_parity,(3/2-),3/2-*
-nuc-82-109,spin_parity,(3/2-),3/2-
+nuc-82-109,spin_parity,3/2(-),3/2-
 nuc-82-111,spin_parity,(3/2-),3/2-#
 nuc-82-133,spin_parity,(9/2+),9/2+#
 nuc-83-102,spin_parity,1/2+,9/2-#
@@ -450,6 +450,7 @@ nuc-83-112,spin_parity,[9/2-],9/2-*
 nuc-83-114,spin_parity,(9/2-),9/2-*
 nuc-83-115,spin_parity,(2+ 3+),3+*
 nuc-83-129,spin_parity,1(-),1-*
+nuc-83-133,spin_parity,(8-),"(6-,7-)"
 nuc-83-134,spin_parity,(9/2-),9/2-#
 nuc-83-135,spin_parity,(6- 7- 8-),8-#
 nuc-83-136,spin_parity,(9/2-),9/2-#
@@ -467,8 +468,7 @@ nuc-85-110,spin_parity,(1/2+),1/2+*
 nuc-85-112,spin_parity,(9/2-),9/2-*
 nuc-85-113,spin_parity,(3+),3+*
 nuc-85-114,spin_parity,(9/2-),9/2-*
-nuc-85-117,spin_parity,(2+ 3+),3+*
-nuc-85-121,spin_parity,(5)+,(6)+*
+nuc-85-131,spin_parity,1(-),1-
 nuc-85-133,spin_parity,(3- 2-),"(2-,3-)*"
 nuc-85-135,spin_parity,3,3-#
 nuc-86-111,spin_parity,(3/2-),3/2-
@@ -480,9 +480,9 @@ nuc-86-141,spin_parity,(5/2),(3/2+)*
 nuc-86-145,spin_parity,(1/2+),1/2+#
 nuc-87-115,spin_parity,(3+),3+*
 nuc-87-117,spin_parity,(3+),3+*
-nuc-87-119,spin_parity,(2+ 3+),3+*
 nuc-87-136,spin_parity,3/2(-),3/2-*
 nuc-87-137,spin_parity,1(-),1-*
+nuc-87-143,spin_parity,(3),2+#
 nuc-87-146,spin_parity,(1/2+),1/2+#
 nuc-88-113,spin_parity,3/2-,(3/2-)
 nuc-88-117,spin_parity,(3/2-),3/2-
@@ -492,7 +492,6 @@ nuc-88-127,spin_parity,(9/2+),9/2+#
 nuc-88-131,spin_parity,(7/2+),(7/2)+
 nuc-88-145,spin_parity,(1/2+),1/2+#
 nuc-89-116,spin_parity,(9/2-),9/2-
-nuc-89-117,spin_parity,(3+),3+
 nuc-89-118,spin_parity,(9/2-),9/2-
 nuc-89-119,spin_parity,(3+),3+
 nuc-89-120,spin_parity,(9/2-),9/2-
@@ -501,7 +500,6 @@ nuc-89-125,spin_parity,5(+),5+*
 nuc-89-132,spin_parity,(3/2-),9/2-#
 nuc-89-136,spin_parity,(3/2-),3/2-
 nuc-89-137,spin_parity,(1),(1-)
-nuc-89-140,spin_parity,(3/2+),3/2+
 nuc-90-119,spin_parity,(13/2+),5/2-#
 nuc-90-127,spin_parity,(9/2+),9/2+#
 nuc-90-129,spin_parity,(9/2+),9/2+#
@@ -512,16 +510,15 @@ nuc-90-147,spin_parity,(5/2+),5/2+#
 nuc-91-124,spin_parity,(9/2-),9/2-
 nuc-91-126,spin_parity,(9/2-),9/2-
 nuc-91-127,spin_parity,(8-),8-#
-nuc-91-138,spin_parity,(5/2+),5/2+
 nuc-91-144,spin_parity,(3/2-),3/2-
 nuc-91-145,spin_parity,1(+),1(-)
 nuc-91-146,spin_parity,(1/2+),1/2+
 nuc-91-147,spin_parity,(3-),3-#
 nuc-91-148,spin_parity,(3/2),1/2+#
 nuc-92-129,spin_parity,(9/2+),9/2+#
-nuc-92-137,spin_parity,(3/2+),3/2+
 nuc-92-139,spin_parity,(5/2-),5/2+#
 nuc-93-126,spin_parity,(9/2-),9/2-#
+nuc-93-136,spin_parity,(5/2+),5/2+#
 nuc-93-138,spin_parity,(5/2-),5/2+#
 nuc-93-139,spin_parity,(4+),(5-)
 nuc-93-140,spin_parity,(5/2+),5/2+#
@@ -531,9 +528,9 @@ nuc-93-150,spin_parity,(5/2),5/2+#
 nuc-93-151,spin_parity,(7-),7-#
 nuc-94-135,spin_parity,(3/2+),3/2+#
 nuc-94-153,spin_parity,(1/2+),1/2+#
+nuc-95-134,spin_parity,(5/2-),5/2-#
 nuc-95-142,spin_parity,5/2(-),5/2-
 nuc-95-144,spin_parity,(5/2)-,5/2-
-nuc-95-150,spin_parity,(5/2)+,5/2+
 nuc-95-151,spin_parity,(7-),7-
 nuc-95-152,spin_parity,(5/2),5/2#
 nuc-96-143,spin_parity,(7/2-),7/2-#
@@ -542,7 +539,8 @@ nuc-97-139,spin_parity,(4+ 6-),4+#
 nuc-97-142,spin_parity,(3/2- 7/2+),(7/2+)
 nuc-97-146,spin_parity,(3/2-),3/2-
 nuc-97-147,spin_parity,(4-),4-
-nuc-97-151,spin_parity,(6+ 8-),6+#
+nuc-97-148,spin_parity,(3/2-),3/2-
+nuc-97-151,spin_parity,(6+),6+#
 nuc-98-143,spin_parity,(7/2-),7/2-#
 nuc-99-141,spin_parity,(1+),4-#
 nuc-99-148,spin_parity,(3/2-),(7/2+)
@@ -552,11 +550,12 @@ nuc-99-153,spin_parity,(5-),(4+)
 nuc-99-155,spin_parity,(7+),7+
 nuc-99-157,spin_parity,(1+ 0-),7+#
 nuc-100-143,spin_parity,(7/2-),7/2-#
+nuc-100-145,spin_parity,(1/2+),1/2+#
 nuc-100-149,spin_parity,(7/2+),7/2+
 nuc-100-151,spin_parity,(9/2-),9/2-
 nuc-100-157,spin_parity,(9/2+),9/2+
-nuc-101-144,spin_parity,(1/2-),(7/2-)
 nuc-101-146,spin_parity,(7/2-),7/2-#
+nuc-101-150,spin_parity,7/2-,(7/2-)
 nuc-101-154,spin_parity,(7/2-),7/2-
 nuc-101-157,spin_parity,(8-),8-#
 nuc-102-147,spin_parity,(5/2+),5/2+#

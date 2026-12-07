@@ -16,9 +16,20 @@ Fetched 2026-12-07 (UTC).
   `ENSDF_publication_cut-off` dates run from 1990 to 2026, so the data is newer than the "April 2022 snapshot" the guide names.
   Every row keeps `ensdf_cutoff` and `ensdf_authors`. `extraction_date` (as reported by the
   API) is 2026-12-07 for every row.
-- `nuclides=all` works **only** for `ground_states`. For `levels` and `gammas` it silently returns
+- `nuclides=all` is accepted only for `ground_states`. For `levels` and `gammas` it silently returns
   the ground-states table, so levels and gammas were fetched one nuclide at a time (6 772
-  requests, at most 6 concurrent, with retry). The guide's return codes, sent as a bare number instead of CSV:
+  requests, at most 6 concurrent, with retry).
+- **The bulk `ground_states&nuclides=all` table is a different, partly wrong table**, not a
+  bulk form of the per-nuclide data (see [the bulk ground-states investigation](../../weird/livechart-bulk-ground-states.md)):
+  - for 460 nuclides it carries an older ENSDF cut-off than the per-nuclide `levels` rows, and 76 of
+    them have a different Jπ (`bulk_vs_levels_gs.csv`);
+  - it has decay modes that ENSDF does not (²²⁹Ra `A 100`);
+  - it puts excited-level moments on ground states.
+
+  `parse.py` uses it only as the nuclide index and for abundances, which the `levels`
+  group lacks. The bulk abundances are used only where they equal NUBASE2020, which all 288 do;
+  those rows carry flags `livechart_bulk_table;equals_nubase2020`. Ground-state Jπ, half-life and moments
+  all come from the per-nuclide `levels` L0 row. The guide's return codes, sent as a bare number instead of CSV:
   `0` = valid request with no data, `1`–`5` = request errors, `6` = unknown error.
   Responses with code `0` are cached as `raw/<field>/*.invalid`. A code-`6` response (³⁸Ar gammas, transient) was
   re-fetched successfully.
@@ -31,7 +42,12 @@ Fetched 2026-12-07 (UTC).
 python3 -I scripts/fetch.py          # idempotent; fills raw/ and raw/fetch_log.jsonl
 python3 -I scripts/parse.py          # writes every CSV below (reads ../../build/raw/nubase_4.mas20.txt)
 python3 -I scripts/crosscheck.py     # writes crosscheck_nubase.csv
+gzip -n -9 -c levels.csv > levels.csv.gz; gzip -n -9 -c gammas.csv > gammas.csv.gz
 ```
+
+`parse.py` also reads [`livechart-branch-audit.csv`](../../weird/livechart-branch-audit.csv) for the
+`livechart_operator_lost` flags. `levels.csv` and `gammas.csv` are git-ignored; the tracked copies are the
+`.gz` files.
 
 `raw/` is git-ignored, following the same convention as `build/raw/`. `manifest.csv` lists every cached file
 with its URL, fetch time (UTC), HTTP status, size and sha256, so the cache can be rebuilt and
@@ -41,15 +57,16 @@ verified.
 
 | file | rows | content |
 |---|---:|---|
-| `properties_long.csv` | 11 726 | shared long format (schema §3), **the only file the merger ingests** |
-| `levels.csv` | 194 983 | one row per ENSDF adopted level (ground state = `level_idx` 0) |
-| `gammas.csv` | 299 105 | one row per γ transition between adopted levels |
+| `properties_long.csv` | 11 739 | shared long format (schema §3), **the only file the merger ingests** |
+| `levels.csv(.gz)` | 194 983 | one row per ENSDF adopted level (ground state = `level_idx` 0) |
+| `gammas.csv(.gz)` | 299 105 | one row per γ transition between adopted levels |
 | `moments.csv` | 3 916 | μ and Q for ground states and excited levels, plus an audit of the API's ground-state moment table |
 | `abundances.csv` | 288 | natural isotopic abundance |
 | `nubase_level_map.csv` | 2 099 | NUBASE2020 non-ground states (not IAS) matched to ENSDF levels by energy |
 | `not_in_nubase.csv` | 29 | LiveChart ground states that have no NUBASE2020 entry (see below) |
-| `crosscheck_nubase.csv` | 568 | ground-state Jπ disagreements with NUBASE2020 (audit only) |
-| `parse_errors.csv` | 370 | values that did not parse or are physically impossible; these are left out of `properties_long.csv` |
+| `bulk_vs_levels_gs.csv` | 460 | ground states where the bulk table's ENSDF cut-off or Jπ differs from the per-nuclide L0 row (audit only) |
+| `crosscheck_nubase.csv` | 567 | ground-state Jπ disagreements with NUBASE2020 (audit only) |
+| `parse_errors.csv` | 372 | values that did not parse or are physically impossible; these are left out of `properties_long.csv` |
 | `manifest.csv` | 6 773 | raw cache manifest |
 | `sources.csv` | 1 | `iaea-livechart-ensdf` (schema §6) |
 
@@ -94,7 +111,8 @@ For example, ENSDF writes `0+` for even-even nuclides nobody has observed. So th
 | `width_keV`, `width_unc_keV` | when ENSDF quotes a width Γ (eV/keV/MeV) instead of T½. T½ = ħ ln2/Γ with ħ = 6.582119569e-16 eV s, flag `from_width`. The T½ uncertainty from a symmetric width uncertainty is first order (`unc_first_order`). |
 | `half_life_raw` | operator, value, unit and compact uncertainty exactly as served |
 | `half_life_flags` | also `approx` (AP: value kept), `stable`, `raw_unit=`, `unparsed` |
-| `decay_modes` | up to three modes as `MODE=%(unc)` |
+| `decay_modes` | up to three modes as `MODE=%(unc)`. **The API has no operator column for branches**, so ENSDF `LE`, `LT`, `GT`, `>0` and `AP` are served as bare numbers (`>0` becomes `0`). See [the dropped-branch-operators investigation](../../weird/livechart-dropped-branch-operators.md). Do not use these as values, and never sum them. |
+| `decay_flags` | `no_branch_operator_in_api` on every row with branches. On L0 rows listed in `livechart-branch-audit.csv` (408 nuclides), also `livechart_operator_lost` and `audit=<detail>` (with `;` written as `|`). No branch value enters `properties_long.csv`; the deck takes branches from NUBASE2020. |
 | `isospin`, `magnetic_moment_*`, `quadrupole_moment_*`, `ensdf_*` | as served |
 
 All our half-life conversions agree with the API's own `half_life_sec` to better than 1e-6. The symmetric uncertainties agree to 2 %; `parse.py` flags and logs any disagreement, and none occurred.
@@ -151,13 +169,13 @@ When energies tie, the match prefers a level with a half-life. The match uses en
 ## Nuclides in LiveChart but not in NUBASE2020
 
 These 29 ground states have ENSDF datasets but no NUBASE2020 entry. Most are bare
-placeholders: ENSDF mass-chain stubs, some with an assumed `0+`. A few (¹⁴⁹Lu, ²⁰⁷Th, ²¹⁴U, ¹⁸Mg) carry
+placeholders: ENSDF mass-chain stubs, some with an assumed `0+`. A few (⁴n, ¹⁸Mg, ¹⁴⁹Lu, ²⁰⁷Th, ²¹⁴U) carry
 half-lives or widths and were probably reported after NUBASE2020. All of their rows in
 `properties_long.csv` are `conventional` + `not_in_nubase`. Their levels are still in `levels.csv`.
 
 | card | nuclide | Jπ | half-life (raw) | ENSDF cut-off |
 |---|---|---|---|---|
-| `nuc-0-4` | 4-n | 0+ | LT 2.6 MeV | 30-Aug-2017 |
+| `nuc-0-4` | 4-n | 0+ | 1.75 MeV 37 | 25-Sept-2023 |
 | `nuc-0-6` | 6-n | — | — | 15-March-2017 |
 | `nuc-12-6` | 18-Mg | 0+ | 0.12 MeV 10 | 2-Feb-2022 |
 | `nuc-35-66` | 101-Br | — | — | 31-JAN-2021 |
@@ -174,13 +192,13 @@ half-lives or widths and were probably reported after NUBASE2020. All of their r
 | `nuc-90-117` | 207-Th | — | 10 ms +46-5 | 31-AUG-2022 |
 | `nuc-92-122` | 214-U | 0+ | 0.52 ms +95-21 | 1-May-2021 |
 | `nuc-92-152` | 244-U | 0+ | — | 31-Aug-2017 |
-| `nuc-92-153` | 245-U | — | — | 22-Jun-2015 |
-| `nuc-92-154` | 246-U | 0+ | — | 23-Jun-2015 |
+| `nuc-92-153` | 245-U | — | — | 14-Feb-2023 |
+| `nuc-92-154` | 246-U | 0+ | — | 31-Jul-2022 |
 | `nuc-92-155` | 247-U | — | — | 23-Jun-2015 |
-| `nuc-92-156` | 248-U | 0+ | — | 23-Jun-2015 |
-| `nuc-92-157` | 249-U | — | — | 23-Jun-2015 |
+| `nuc-92-156` | 248-U | 0+ | — | 30-Jun-2024 |
+| `nuc-92-157` | 249-U | — | — | 12-Oct-2023 |
 | `nuc-92-158` | 250-U | 0+ | — | 23-Jun-2015 |
-| `nuc-92-159` | 251-U | — | — | 23-Jun-2015 |
+| `nuc-92-159` | 251-U | — | — | — (no per-nuclide data) |
 | `nuc-92-161` | 253-U | — | — | 23-Jun-2015 |
 | `nuc-92-162` | 254-U | 0+ | — | 31-Jan-2019 |
 | `nuc-92-163` | 255-U | — | — | 23-Jun-2015 |
@@ -191,7 +209,7 @@ half-lives or widths and were probably reported after NUBASE2020. All of their r
 
 - ENSDF systematics markers (`#`) never appear in the API's Jπ or level fields. If the evaluator
   used systematics, the API does not show it (see Labels above for the NUBASE guard on ground states).
-- Ground-state Jπ differs from NUBASE2020 for 568 of 2 803 nuclides (`crosscheck_nubase.csv`). Most
+- Ground-state Jπ differs from NUBASE2020 for 567 of 2 816 nuclides (`crosscheck_nubase.csv`). Most
   differences are tentative in one source and firm in the other, or come from evaluation dates. All 288 abundances match
   NUBASE2020 exactly.
 - `parse_errors.csv`: 357 impossible moments (see moments.csv above), four `?` half-lives, two values with no unit (¹³Be gs `0.43 20`, ¹⁷⁵Tm gs

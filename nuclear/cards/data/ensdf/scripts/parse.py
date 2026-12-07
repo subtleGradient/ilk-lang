@@ -20,6 +20,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 RAW = os.path.join(ROOT, "raw")
 NUBASE = os.path.normpath(os.path.join(ROOT, "..", "..", "build", "raw", "nubase_4.mas20.txt"))
+# Whole-chart audit of Live Chart decay branches vs NUBASE2020 operators (cards/weird/).
+BRANCH_AUDIT = os.path.normpath(os.path.join(ROOT, "..", "..", "weird", "livechart-branch-audit.csv"))
 SRC = "iaea-livechart-ensdf"
 SRC_NUBASE_MAP = "iaea-livechart-ensdf"
 NOTE = "ensdf-livechart"
@@ -338,11 +340,14 @@ def nubase_gs():
         if line.startswith("#") or len(line) < 60 or line[7] != "0":
             continue
         a, z = int(line[0:3]), int(line[4:7])
-        out[(z, a - z)] = {"jp": line[88:102].strip(), "discovery": line[114:118].strip()}
+        m = re.search(r"IS=([\d.]+)", line[119:])
+        out[(z, a - z)] = {"jp": line[88:102].strip(), "discovery": line[114:118].strip(),
+                           "IS": m.group(1) if m else ""}
     return out
 
 
 NOT_IN_NUBASE = []
+BULK_DIFF = []
 
 
 def main():
@@ -391,16 +396,43 @@ def main():
                 L(cid, prop, v, u, unit, raw=f"levels L0 {vf}={v};unc={u}")
         return got
 
+    # ---- per-nuclide levels files (read once). Their L0 row is the ground state.
+    # The bulk ground_states table (nuclides=all) is stale for ~460 nuclides and puts
+    # excited-level moments on ground states (cards/weird/livechart-bulk-ground-states.md),
+    # so ground-state Jpi, half-life and moments come from L0. The bulk table is used only
+    # as the nuclide index and for abundances (absent from the levels group; all 288
+    # equal NUBASE2020 exactly, checked below).
+    level_files = {}
+    for p in sorted(glob.glob(os.path.join(RAW, "levels", "*.csv"))):
+        zz, nn = (int(x) for x in os.path.basename(p).split("_")[0].split("-"))
+        level_files[(zz, nn)] = (p, read_rows(p))
+    l0 = {k: next((r for r in rows if r.get("idx") == "0"), None) for k, (p, rows) in level_files.items()}
+    branch_audit = {}
+    if os.path.exists(BRANCH_AUDIT):
+        for r in csv.DictReader(open(BRANCH_AUDIT, newline="", encoding="utf-8")):
+            if r["table"] == "levels_L0":
+                branch_audit.setdefault((int(r["z"]), int(r["n"])), []).append(r["detail"] or r["kind"])
+    else:
+        err("inputs", "", "", BRANCH_AUDIT, "branch audit CSV missing; livechart_operator_lost flags not set")
+
     # ---- ground states
-    for (z, n), r in sorted(gs_by.items()):
+    for (z, n), rb in sorted(gs_by.items()):
         cid = card(z, n)
         key = f"gs {z}-{n}"
-        jp = r["jp"]
+        r = l0.get((z, n))
+        jp = r["jp"] if r else ""
+        if r is None:
+            err("ground_states", key, "levels L0", "", "no per-nuclide ground-state row; bulk-table Jpi not used")
+        elif rb["jp"] != jp or rb.get("ensdfpublicationcut-off", "") != r.get("ensdf_publication_cut-off", ""):
+            BULK_DIFF.append({"card_id": cid, "bulk_jp": rb["jp"], "levels_l0_jp": jp,
+                              "bulk_cutoff": rb.get("ensdfpublicationcut-off", ""),
+                              "levels_cutoff": r.get("ensdf_publication_cut-off", "")})
         nb = nub.get((z, n))
         if nub and nb is None:
-            NOT_IN_NUBASE.append({"card_id": cid, "z": z, "n": n, "a": z + n, "symbol": r["symbol"], "jp": jp,
-                                  "half_life_raw": " ".join(x for x in (r["operator_hl"], r["half_life"], r["unit_hl"], r["unc_hl"]) if x),
-                                  "ensdf_cutoff": r.get("ensdfpublicationcut-off", ""), "ensdf_authors": r.get("ensdfauthors", "")})
+            src = r or {}
+            NOT_IN_NUBASE.append({"card_id": cid, "z": z, "n": n, "a": z + n, "symbol": rb["symbol"], "jp": jp,
+                                  "half_life_raw": " ".join(x for x in (src.get("operator_hl", ""), src.get("half_life", ""), src.get("unit_hl", ""), src.get("unc_hl", "")) if x),
+                                  "ensdf_cutoff": src.get("ensdf_publication_cut-off", ""), "ensdf_authors": src.get("ensdf_authors", "")})
         if jp:
             fl, lab = jp_flags(jp), "measured"
             if nb is not None and not nb["discovery"]:
@@ -410,23 +442,24 @@ def main():
                 fl.append("nubase_jp_systematics")  # NUBASE2020 marks this gs Jpi as from systematics
                 lab = "conventional"
             L(cid, "spin_parity", jp, flags=fl, raw=jp, label=lab)
-        a, ua = r["abundance"], r["unc_a"]
+        a, ua = rb["abundance"], rb["unc_a"]
         if a:
+            nis = nb.get("IS", "") if nb else ""
             if dec(a) is None or (ua and dec(ua) is None):
                 err("ground_states", key, "abundance", f"{a} {ua}", "abundance not numeric")
+            elif not (nis and dec(nis) == dec(a)):
+                err("ground_states", key, "abundance", f"{a} {ua} nubase={nis}", "bulk-table abundance not confirmed by NUBASE2020; not used")
             else:
-                abund.append({"card_id": cid, "z": z, "n": n, "a": z + n, "symbol": r["symbol"],
+                abund.append({"card_id": cid, "z": z, "n": n, "a": z + n, "symbol": rb["symbol"],
                               "abundance_pct": a, "unc_pct": ua, "source_id": SRC})
-                L(cid, "natural_abundance", a, ua, "%", raw=f"abundance={a};unc_a={ua}")
-        elif ua:
-            err("ground_states", key, "unc_a", ua, "uncertainty without value")
+                L(cid, "natural_abundance", a, ua, "%", flags=["livechart_bulk_table", "equals_nubase2020"],
+                  raw=f"abundance={a};unc_a={ua}")
+        elif rb["unc_a"]:
+            err("ground_states", key, "unc_a", rb["unc_a"], "uncertainty without value")
 
     # ---- levels
-    files = sorted(glob.glob(os.path.join(RAW, "levels", "*.csv")))
     have_levels = set()
-    for p in files:
-        zz, nn = (int(x) for x in os.path.basename(p).split("_")[0].split("-"))
-        rows = read_rows(p)
+    for (zz, nn), (p, rows) in sorted(level_files.items()):
         have_levels.add((zz, nn))
         nlev, emax, emax_unc, shifted = 0, None, "", 0
         for r in rows:
@@ -448,6 +481,13 @@ def main():
                     pct = r.get(f"decay_{k}_%", "")
                     u = r.get(f"unc_{k}", "")
                     dm.append(m + (f"={pct}" if pct else "") + (f"({u})" if u else ""))
+            dflags = []
+            if dm:
+                # the API has no operator column for branches: LE/LT/GT/>0 are served as numbers
+                dflags.append("no_branch_operator_in_api")
+            if idx == "0" and (z, n) in branch_audit:
+                dflags.append("livechart_operator_lost")
+                dflags += [f"audit={d.replace(';', '|')}" for d in branch_audit[(z, n)]]
             levels.append({"card_id": cid, "gs_card_id": card(z, n), "z": z, "n": n, "a": z + n,
                            "symbol": r["symbol"], "level_idx": idx,
                            "energy_keV": ec["energy_keV"], "energy_unc_keV": ec["energy_unc_keV"],
@@ -458,7 +498,7 @@ def main():
                            "half_life_bound_s": hl["half_life_bound_s"], "width_keV": hl["width_keV"],
                            "width_unc_keV": hl["width_unc_keV"], "half_life_raw": hl["half_life_raw"],
                            "half_life_flags": ";".join(hl["half_life_flags"]),
-                           "decay_modes": " ".join(dm), "isospin": iso,
+                           "decay_modes": " ".join(dm), "decay_flags": ";".join(dflags), "isospin": iso,
                            "magnetic_moment_mu_N": r.get("magnetic_dipole", ""), "magnetic_moment_unc": r.get("unc_mn", ""),
                            "quadrupole_moment_b": r.get("electric_quadrupole", ""), "quadrupole_moment_unc": r.get("unc_eq", ""),
                            "energy_flags": ";".join(ec["energy_flags"]),
@@ -507,7 +547,8 @@ def main():
                 st = "gs_table_differs_from_levels_L0"
             else:
                 st = "gs_table_only"
-            sub = {"symbol": r["symbol"], "jp": r["jp"], vf: v, uf: r.get(uf, "")}  # this one moment only
+            jp0 = l0[(z, n)]["jp"] if l0.get((z, n)) else r["jp"]  # judge against the current (L0) Jpi
+            sub = {"symbol": r["symbol"], "jp": jp0, vf: v, uf: r.get(uf, "")}  # this one moment only
             moment_rows(sub, card(z, n), z, n, 0, "ground_states", "unc_md", "unc_eq", "0", status=st)
 
     # ---- gammas
@@ -590,13 +631,14 @@ def main():
     write("levels.csv", levels, ["card_id", "gs_card_id", "z", "n", "a", "symbol", "level_idx", "energy_keV", "energy_unc_keV",
                                  "energy_shift", "energy_offset_keV", "ripl_shift_keV", "energy_flags", "jp", "jp_order", "jp_flags",
                                  "half_life_s", "half_life_unc_s", "half_life_bound_s", "width_keV", "width_unc_keV",
-                                 "half_life_raw", "half_life_flags", "decay_modes", "isospin",
+                                 "half_life_raw", "half_life_flags", "decay_modes", "decay_flags", "isospin",
                                  "magnetic_moment_mu_N", "magnetic_moment_unc", "quadrupole_moment_b", "quadrupole_moment_unc",
                                  "ensdf_cutoff", "ensdf_authors", "extraction_date"])
     write("gammas.csv", gammas, list(gammas[0].keys()) if gammas else ["gs_card_id"])
     write("moments.csv", moments, ["card_id", "z", "n", "a", "symbol", "level_idx", "level_energy_keV", "jp", "property",
                                    "value", "unc", "unit", "api_table", "status", "source_id", "ref_note", "ensdf_cutoff"])
     write("not_in_nubase.csv", NOT_IN_NUBASE, ["card_id", "z", "n", "a", "symbol", "jp", "half_life_raw", "ensdf_cutoff", "ensdf_authors"])
+    write("bulk_vs_levels_gs.csv", BULK_DIFF, ["card_id", "bulk_jp", "levels_l0_jp", "bulk_cutoff", "levels_cutoff"])
     write("abundances.csv", abund, ["card_id", "z", "n", "a", "symbol", "abundance_pct", "unc_pct", "source_id"])
     write("nubase_level_map.csv", nmap, ["nubase_card_id", "z", "n", "nubase_letter", "nubase_exc_keV", "nubase_dexc_keV",
                                          "nubase_jp", "ensdf_card_id", "ensdf_energy_keV", "ensdf_unc_keV", "delta_keV",
