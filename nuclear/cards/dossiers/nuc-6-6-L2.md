@@ -48,15 +48,23 @@ Subclass `cluster_state`.
 
 What the property machines in [`../../theory/`](../../theory/) give for this card today (upstream rev `d2bda8d`). 🍏 = derived without this card's measured value; 🍍 = fitted. The "±" on block-bond values is the machine's per-A-band q68 error, earned over *all* measured nuclides including this one (flag `unc_calibrated_on_card`), so a z-score here is not an independent test.
 
-No machine computes excited or isomeric states. The machines' ground-state values for `nuc-6-6` are listed below for context only; they are not predictions for this state.
+**alpha-gas computes this state** (first rows below). The other machines' values are for the ground state `nuc-6-6`, listed for context only.
 
 | Machine | Value | Measured (or systematics) | Δ |
 |---|---|---|---|
+| alpha-gas 0⁺, **preregistered rule** (same state as D1) (largest inner rms below the K = 0 barrier; 0 fitted parameters) | 🍏 +371.8 ± 187 keV above threshold (E_x = 7646.5 keV) | 🍌 E_x = 7654.07 ± 0.19 keV → +379.4 keV above the 3α threshold (ENSDF; AME2020 threshold 7274.7 keV) | Δ = -8 keV (calibration, not scored) |
 | block-bond BB-0 (0 fitted parameters) | 🍏 7662.0 ± 463.4 keV/nucleon | 🍌 7680.1446 keV/nucleon (AME2020) | Δ = -18 keV/nucleon = -0.2 MeV total |
 | block-bond BB-fit (9 contact energies refit to AME masses) | 🍍 7642.7 ± 789.8 keV/nucleon | 🍌 7680.1446 keV/nucleon (AME2020) | Δ = -37 keV/nucleon = -0.4 MeV total |
 | alpha-bond (N = Z α-conjugate only) | 🍏 7662.0 ± 102.0 keV/nucleon | 🍌 7680.1446 keV/nucleon (AME2020) | Δ = -18 keV/nucleon = -0.2 MeV total |
 | block-bond radius (0 fitted parameters) | 🍏 2.956 ± 0.500 fm | 🍌 2.4702 ± 0.0022 fm | Δ = +0.49 fm (+20 %) |
 | alpha-bond radius | 🍏 2.956 ± 0.562 fm | 🍌 2.4702 ± 0.0022 fm | Δ = +0.49 fm (+20 %) |
+
+**Not a test on this state:** `nuc-6-6` is an alpha-gas **calibration** case (A ≤ 12), seen before the preregistration was frozen ([alpha-gas-prereg.md](../../theory/results/alpha-gas-prereg.md) §3). Agreement here is not a prediction.
+
+Alpha-gas notes ([alpha-gas results](../../theory/results/alpha-gas.md)):
+
+- **Model.** Point α bosons with the theory's pairwise 2α potential V_BO ("text" anchor, A-AG-2); no 3α force (A-AG-3).
+- **Chart-wide verdict.** ¹²C reproduced (+0.372 vs +0.379 MeV, calibration). Held out: ¹⁶O consistent, ²⁰Ne miss, ²⁴Mg miss or consistent-with-σ≈2 MeV; no hits under either rule. For n ≥ 5 the pairwise attraction pulls the gas state *below* the nα threshold, opposite to every candidate and conventional α-boson model.
 
 **Not a test on this nuclide:** `nuc-6-6` is one of the 11 nuclides whose own monograph energies define block-bond's inputs (²H, ³H, ³He, ⁴He, ⁶Li, ⁷Li, ⁷Be, ¹²C, ¹³C, ¹⁴C, ¹⁴N; [block-bond results](../../theory/results/block-bond.md)). Agreement here is built in.
 
@@ -72,10 +80,13 @@ Known failure modes ([block-bond results](../../theory/results/block-bond.md)):
 Related card `ion-6-6-q5` (the H-like ion of this nucleus) has a 🍏 hydrogenic-1s ionization energy of 490.018 eV; see the machine notes in [machines.md](../../theory/machines.md).
 
 <!-- theory-notes:begin -->
-**This is the theory side's flagship target.**
-- **What exists so far:** machine #2 `alpha-gas-0plus` ([machines.md](../../theory/machines.md), rank 2) solves the n-α hyperspherical problem on Binyamin's 2α potential V_BO(R). For n = 3 the replica of the monograph's Hoyle solve gives an excitation of **7.466 MeV** against the measured **🍌 7.654 MeV** (machines.md). That is a 188 keV underestimate, our arithmetic.
-- **Fruit:** the replica number is shown in prose only, not as a 🍏 card value. No *committed* `alpha-gas-0plus.json` exists yet (status 2026-12-07: outputs exist in `data/derived/` but are uncommitted work in progress in another session, with no results write-up yet, so they are not shown here), and the ¹²C case is the calibration seen before freezing ([alpha-gas preregistration](../../theory/results/alpha-gas-prereg.md), §3). The held-out tests are n ≥ 4 (¹⁶O, ²⁰Ne, ²⁴Mg, ²⁸Si).
-- **Rerun:** when the machine publishes its JSON, rerun [`theory_sections.py`](../samples/theory_sections.py).
+**The monograph's own Hoyle number.** NG prints 7.466 MeV. The machine's replica of that solve reproduces it exactly, but [alpha-gas results](../../theory/results/alpha-gas.md) §2 finds it "is not a property of his potential". Four recipe choices move it by 0.5–1.3 MeV each:
+- the 12.5 fm box;
+- a spurious K = 2 channel;
+- a curve 0.464 MeV/pair deeper than the stated V_BO;
+- a literal ground energy from a different calculation.
+
+The machine value in the table above uses the preregistered "text" convention. The results file calls its 7 keV agreement "partly luck", since the anchor-convention sensitivity is ±0.19 MeV.
 <!-- theory-notes:end -->
 
 Not yet derived: everything else on this card (half-life, decay modes, spin, moments, levels). Gap-fill assumptions are listed in [assumptions.md](../../theory/assumptions.md).

@@ -53,4 +53,4 @@ Not yet derived: everything else on this card (half-life, decay modes, spin, mom
 
 ## Sources
 
-N. Bjerge & K.J. Broström (1936) via FRIB; I. Tanihata et al., PLB 160, 380 (1985); L.-B. Wang et al., PRL 93, 142501 (2004); NUBASE2020; AME2020; IAEA Live Chart.
+T. Bjerge & K.J. Brostrom (1936) via FRIB; I. Tanihata et al., PLB 160, 380 (1985); L.-B. Wang et al., PRL 93, 142501 (2004); NUBASE2020; AME2020; IAEA Live Chart.

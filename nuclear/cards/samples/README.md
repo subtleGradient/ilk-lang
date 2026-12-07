@@ -115,8 +115,9 @@ Each dossier drawn by this stratum, and every dossier with a specific tag, has a
 | 20261235 | 12 | default weights; 9 new, 3 re-draws (taken next in order to reach about 30 new cards) | [draws-20261235.csv](draws-20261235.csv) |
 | 20261236 | 30 | default weights + `--no-repeat` (60/40, no boost, no focus); 30 new, 0 re-draws | [draws-20261236.csv](draws-20261236.csv) |
 | 20261237 | 30 | default weights + `--no-repeat`; 30 new, including the ³⁹K Rydberg and Yb⁺ ²F₇/₂ holes | [draws-20261237.csv](draws-20261237.csv) |
+| 20261238 | 30 | default weights + `--no-repeat`; 30 new | [draws-20261238.csv](draws-20261238.csv) |
 
-All 326 dossiers are in [`../dossiers/`](../dossiers/). Oddities found along the way are in [weird.md](weird.md).
+All 356 dossiers are in [`../dossiers/`](../dossiers/). Oddities found along the way are in [weird.md](weird.md).
 
 ## Dossier template
 
@@ -205,6 +206,19 @@ python3 -B nuclear/cards/samples/theory_sections.py nuc-82-116  # print one sect
 - **Why:** dossiers stay reproducible from the committed state, and another session's work in progress is not published early.
 - **Skipped files are printed.** On 2026-12-07 these were the uncommitted `alpha-gas-0plus*.json` (no `results/alpha-gas.md` yet; the JSON's selection rule is marked as a post-hoc deviation) and three `cluster-rotor-*.json`.
 - **Updating:** once they are committed, rerunning the generator adds them. The alpha-gas hand notes on ⁸Be, the Hoyle state, ¹⁶O 0⁺ at 15.1 MeV and ²⁴Mg then need revising, and alpha-gas keys its values by ground-state id, so the mapping to state cards must be added.
+
+**Alpha-gas (round 11).** `alpha-gas-0plus.json` is now committed (995113f). It keys its values by ground-state id, so the generator maps them onto the cards that *are* the states:
+- `nuc-4-4` → ⁸Be ground state, calibration;
+- `nuc-6-6` → Hoyle state `nuc-6-6-L2`, calibration;
+- `nuc-8-8` → `nuc-8-8-L35`, the preregistered held-out comparator.
+
+How the values are shown:
+- **Prereg rule first:** the preregistered-rule value (`prereg_rule_*`) is the primary 🍏 row.
+- **D1 second:** the JSON's headline value, deviation D1 (lowest quasi-bound state, chosen after seeing n ≥ 4 output), is shown second and labelled *post hoc*. `results/alpha-gas.md` itself puts D1 on its tables; the card order follows the coordinator's decision.
+- **Scoring:** both are scored with the preregistered §4 tolerance.
+- **Calibration cases:** ¹²C and ⁸Be are labelled calibration, "not scored".
+- **No state card yet:** ²⁰Ne, ²⁴Mg and ²⁸Si have no measured state card. Their predictions appear only as a context note on the ground-state card (²⁴Mg).
+- **Cluster-rotor:** committed in d6df4d2 but deliberately not used yet, because it is still in progress.
 
 **Moments (round 10).** `odd-block-moment.json` (machine #5, committed 608113b) adds a 🍏 μ row for odd-A ground states and, for context, on their isomer cards. Each row comes with:
 - the machine's verdict (it loses to free and quenched Schmidt lines);

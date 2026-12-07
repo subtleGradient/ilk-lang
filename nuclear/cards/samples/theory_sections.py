@@ -56,11 +56,77 @@ with open(os.path.join(CARDS, "data", "measured", "properties.csv"), newline="")
             k = (r["card_id"], r["property"])
             if k not in ie_elem or RANK[r["kind"]] < RANK[ie_elem[k]["kind"]]:
                 ie_elem[k] = r
-        if r["kind"] in ("measured", "systematics") and r["property"] in ("binding_energy_per_nucleon", "charge_radius", "ionization_energy[1]", "magnetic_moment"):
+        if r["kind"] in ("measured", "systematics") and r["property"] in ("binding_energy_per_nucleon", "charge_radius", "ionization_energy[1]", "magnetic_moment", "q_alpha"):
             k = (r["card_id"], r["property"])
             # prefer measured over systematics
             if k not in meas or (meas[k]["kind"] != "measured" and r["kind"] == "measured"):
                 meas[k] = r
+
+# ENSDF level energies, for state cards that a machine maps onto.
+LEVEL_E = {}
+with open(os.path.join(CARDS, "data", "ensdf", "levels.csv"), newline="") as fh:
+    for r in csv.DictReader(fh):
+        if r["energy_keV"]:
+            LEVEL_E[r["card_id"]] = (float(r["energy_keV"]), r["energy_unc_keV"])
+
+# alpha-gas-0plus keys its values by ground-state id; the physical object is a 0+ state.
+# Map each key to the card that *is* that state (results/alpha-gas.md §5 candidates that have cards).
+AG_STATE = {"nuc-4-4": "nuc-4-4", "nuc-6-6": "nuc-6-6-L2", "nuc-8-8": "nuc-8-8-L35"}
+AG_CARD = {v: k for k, v in AG_STATE.items()}
+AG_NAMES = {"nuc-10-10": "²⁰Ne", "nuc-12-12": "²⁴Mg", "nuc-14-14": "²⁸Si"}
+
+
+def ag_class(d, sig):
+    """Preregistered scoring (alpha-gas-prereg.md §4): hit if |Δ| <= max(σ, 0.30 MeV), consistent if <= 2x."""
+    t = max(sig or 0.0, 300.0)
+    return "hit" if abs(d) <= t else "consistent" if abs(d) <= 2 * t else "miss"
+
+
+def alpha_gas_rows(cid):
+    """Rows and notes for a card that is an alpha-gas state (via AG_CARD)."""
+    ag = der.get("alpha-gas-0plus", {}).get("values", {})
+    agx = der.get("alpha-gas-0plus-ex", {}).get("values", {})
+    key = AG_CARD.get(cid)
+    if not key or key not in ag:
+        return [], []
+    v, vx = ag[key], agx.get(key, {})
+    thr = vx.get("threshold_keV_AME2020")
+    rows, notes = [], []
+    if key == "nuc-4-4":
+        mv = meas.get(("nuc-4-4", "q_alpha"))
+        meas_s = "%s E_R = Q_α = %+.2f keV above 2α (AME2020); Γ = 5.57(25) eV (ENSDF)" % (mv["fruit"], float(mv["value"])) if mv else "—"
+        mval = float(mv["value"]) if mv else None
+        rows.append("| alpha-gas 0⁺ (n = 2, s-wave Numerov on V_BO; 0 fitted parameters) | 🍏 E_R = %+.1f keV, Γ = %.1f keV | %s | Δ = %+.0f keV (calibration, not scored) |" % (v["value"], v["width_keV"], meas_s, v["value"] - mval if mval is not None else float("nan")))
+    else:
+        e = LEVEL_E.get(cid)
+        mthr = e[0] - thr if (e and thr) else None
+        meas_s = "🍌 E_x = %s ± %s keV → %+.1f keV above the %dα threshold (ENSDF; AME2020 threshold %.1f keV)" % (e[0], e[1], mthr, int(key.split("-")[1]) // 2, thr) if mthr is not None else "—"
+        pv, ps, pw = v.get("prereg_rule_value_keV"), v.get("prereg_rule_sigma_keV"), v.get("prereg_rule_width_keV")
+        same = pv is not None and abs(pv - v["value"]) < 0.05
+        if pv is not None:
+            d = pv - mthr if mthr is not None else None
+            rows.append("| alpha-gas 0⁺, **preregistered rule**%s (largest inner rms below the K = 0 barrier; 0 fitted parameters) | 🍏 %+.1f ± %.0f keV above threshold (E_x = %.1f keV)%s | %s | %s |" % (
+                " (same state as D1)" if same else "", pv, ps, thr + pv, ", Γ = %.0f keV" % pw if pw else "", meas_s,
+                ("Δ = %+.0f keV (calibration, not scored)" % d if v.get("calibration") else "Δ = %+.0f keV → **%s** (prereg §4)" % (d, ag_class(d, ps))) if d is not None else "—"))
+        if not same:
+            d = v["value"] - mthr if mthr is not None else None
+            rows.append("| alpha-gas 0⁺, *post-hoc rule D1* (lowest quasi-bound 0⁺; chosen after seeing n ≥ 4 output) | 🍏 *post hoc*: %+.1f ± %.0f keV above threshold (E_x = %.1f keV) | same | %s |" % (
+                v["value"], v["unc"], vx.get("value", thr + v["value"]),
+                "Δ = %+.0f keV → %s (prereg §4 tolerance, applied to a post-hoc value)" % (d, ag_class(d, v["unc"])) if d is not None else "—"))
+        if not same:
+            notes.append("**Two values, prereg first.** The preregistered selection rule's value is primary. The JSON's headline `value` is deviation **D1** (lowest quasi-bound 0⁺), chosen after the n ≥ 4 output was seen; `results/alpha-gas.md` puts D1 on its own tables. The results file reports the prereg-rule state for this nucleus as K-unconverged (a broad continuum pseudo-state), which is why D1 exists. Neither rule scores a hit.\n")
+    if v.get("calibration"):
+        notes.append("**Not a test on this state:** `%s` is an alpha-gas **calibration** case (A ≤ 12), seen before the preregistration was frozen ([alpha-gas-prereg.md](../../theory/results/alpha-gas-prereg.md) §3). Agreement here is not a prediction.\n" % key)
+    else:
+        notes.append("**Held-out test:** this state was the preregistered comparator for n = %d ([alpha-gas-prereg.md](../../theory/results/alpha-gas-prereg.md) §4), looked up only after the freeze.\n" % (int(key.split("-")[1]) // 2))
+    notes.append("Alpha-gas notes ([alpha-gas results](../../theory/results/alpha-gas.md)):\n")
+    notes.append("- **Model.** Point α bosons with the theory's pairwise 2α potential V_BO (\"text\" anchor, A-AG-2); no 3α force (A-AG-3).")
+    notes.append("- **Chart-wide verdict.** ¹²C reproduced (+0.372 vs +0.379 MeV, calibration). Held out: ¹⁶O consistent, ²⁰Ne miss, ²⁴Mg miss or consistent-with-σ≈2 MeV; no hits under either rule. For n ≥ 5 the pairwise attraction pulls the gas state *below* the nα threshold, opposite to every candidate and conventional α-boson model.")
+    if key == "nuc-4-4":
+        notes.append("- **⁸Be.** The model gives +249 keV and Γ = 12.5 keV against +91.84 keV and 5.57 eV; the results file notes this matches the monograph's own statement that the static ⁸Be is unbound by about 0.26 MeV.")
+    notes.append("")
+    return rows, notes
+
 
 BB = der.get("block-bond-binding", {}).get("audit", {})
 BBR = der.get("block-bond-radius", {}).get("audit", {})
@@ -94,8 +160,12 @@ def section(cid):
         z, n, rest = int(m.group(1)), int(m.group(2)), m.group(3)
         a = z + n
         gid = "nuc-%d-%d" % (z, n)
-        if rest:
+        ag_rows, ag_notes = alpha_gas_rows(cid)
+        if rest and ag_rows:
+            pre.append("**alpha-gas computes this state** (first rows below). The other machines' values are for the ground state `%s`, listed for context only.\n" % gid)
+        elif rest:
             pre.append("No machine computes excited or isomeric states. The machines' ground-state values for `%s` are listed below for context only; they are not predictions for this state.\n" % gid)
+        rows.extend(ag_rows)
         for mach, prop, fruit, label in (("block-bond-binding", "binding_energy_per_nucleon", "🍏", "block-bond BB-0 (0 fitted parameters)"),
                                          ("block-bond-fit-binding", "binding_energy_per_nucleon", "🍍", "block-bond BB-fit (9 contact energies refit to AME masses)"),
                                          ("alpha-bond-binding", "binding_energy_per_nucleon", "🍏", "alpha-bond (N = Z α-conjugate only)"),
@@ -145,6 +215,11 @@ def section(cid):
             notes.append("- **Shells.** No shell effects are modelled; errors exceed shell energies.")
         else:
             notes.append("No machine output for `%s` (block-bond covers AME2020 nuclides plus the WS4/FRDM 'beyond' set; this card is outside it)." % gid)
+        notes[:0] = ag_notes
+        agv = der.get("alpha-gas-0plus", {}).get("values", {})
+        if not rest and gid in agv and gid in AG_NAMES:
+            v = agv[gid]
+            notes.append("\nalpha-gas also predicts an excited %s 0⁺ gas state (not this ground state): preregistered rule 🍏 %+.0f ± %.0f keV above the %dα threshold; post-hoc D1 %+.0f ± %.0f keV. The tentative measured candidates and the scoring are in [alpha-gas results](../../theory/results/alpha-gas.md) §5; no card exists for that state yet." % (AG_NAMES[gid], v["prereg_rule_value_keV"], v["prereg_rule_sigma_keV"], a // 4, v["value"], v["unc"]))
         ob = der.get("odd-block-moment", {}).get("values", {})
         if gid in ob:
             v = ob[gid]

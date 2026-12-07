@@ -37,11 +37,20 @@ What the property machines in [`../../theory/`](../../theory/) give for this car
 
 | Machine | Value | Measured (or systematics) | Δ |
 |---|---|---|---|
+| alpha-gas 0⁺ (n = 2, s-wave Numerov on V_BO; 0 fitted parameters) | 🍏 E_R = +248.8 keV, Γ = 12.5 keV | 🍌 E_R = Q_α = +91.84 keV above 2α (AME2020); Γ = 5.57(25) eV (ENSDF) | Δ = +157 keV (calibration, not scored) |
 | block-bond BB-0 (0 fitted parameters) | 🍏 7361.4 ± 695.1 keV/nucleon | 🍌 7062.4356 keV/nucleon (AME2020) | Δ = +299 keV/nucleon = +2.4 MeV total |
 | block-bond BB-fit (9 contact energies refit to AME masses) | 🍍 7351.7 ± 1184.7 keV/nucleon | 🍌 7062.4356 keV/nucleon (AME2020) | Δ = +289 keV/nucleon = +2.3 MeV total |
 | alpha-bond (N = Z α-conjugate only) | 🍏 7361.4 ± 97.6 keV/nucleon | 🍌 7062.4356 keV/nucleon (AME2020) | Δ = +299 keV/nucleon = +2.4 MeV total |
 | block-bond radius (0 fitted parameters) | 🍏 2.696 ± 0.500 fm | no measured radius | — |
 | alpha-bond radius | 🍏 2.696 ± 0.513 fm | no measured radius | — |
+
+**Not a test on this state:** `nuc-4-4` is an alpha-gas **calibration** case (A ≤ 12), seen before the preregistration was frozen ([alpha-gas-prereg.md](../../theory/results/alpha-gas-prereg.md) §3). Agreement here is not a prediction.
+
+Alpha-gas notes ([alpha-gas results](../../theory/results/alpha-gas.md)):
+
+- **Model.** Point α bosons with the theory's pairwise 2α potential V_BO ("text" anchor, A-AG-2); no 3α force (A-AG-3).
+- **Chart-wide verdict.** ¹²C reproduced (+0.372 vs +0.379 MeV, calibration). Held out: ¹⁶O consistent, ²⁰Ne miss, ²⁴Mg miss or consistent-with-σ≈2 MeV; no hits under either rule. For n ≥ 5 the pairwise attraction pulls the gas state *below* the nα threshold, opposite to every candidate and conventional α-boson model.
+- **⁸Be.** The model gives +249 keV and Γ = 12.5 keV against +91.84 keV and 5.57 eV; the results file notes this matches the monograph's own statement that the static ⁸Be is unbound by about 0.26 MeV.
 
 **Calibration nuclide:** `nuc-4-4` (A = 8) is inside alpha-bond's calibration split (A ≤ 28); its alpha-bond uncertainty band was set on these nuclides.
 
@@ -55,12 +64,7 @@ Known failure modes ([block-bond results](../../theory/results/block-bond.md)):
 Related card `ion-4-4-q3` (the H-like ion of this nucleus) has a 🍏 hydrogenic-1s ionization energy of 217.723 eV; see the machine notes in [machines.md](../../theory/machines.md).
 
 <!-- theory-notes:begin -->
-**Alpha-gas calibration case.** ⁸Be is one of the two calibration cases that machine #2 `alpha-gas-0plus` saw before its preregistration was frozen ([alpha-gas preregistration](../../theory/results/alpha-gas-prereg.md), §3):
-- **Measured:** E_R = 🍌 +91.84 keV, Γ = 🍌 5.57 eV.
-- **"text" V_BO convention (Numerov, s-wave):** E_R = +249 keV, Γ = 12.5 keV.
-- **"ng15" convention:** the state comes out *bound* by 177 keV.
-
-These numbers appear in prose only, not as 🍏 card values, because they are calibration, not prediction. No *committed* alpha-gas JSON exists (status 2026-12-07: outputs exist in `data/derived/` but are uncommitted work in progress in another session, with no results write-up yet, so they are not shown here).
+With the as-coded "ng15" potential instead of the preregistered "text" anchor, ⁸Be comes out *bound* by 177 keV ([alpha-gas results](../../theory/results/alpha-gas.md) §4). The anchor choice (A-AG-2) is the open question for the theory's author: which curve is V_BO?
 <!-- theory-notes:end -->
 
 Not yet derived: everything else on this card (half-life, decay modes, spin, moments, levels). Gap-fill assumptions are listed in [assumptions.md](../../theory/assumptions.md).

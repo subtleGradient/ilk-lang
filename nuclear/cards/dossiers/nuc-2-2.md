@@ -65,4 +65,4 @@ Not yet derived: everything else on this card (half-life, decay modes, spin, mom
 
 ## Sources
 
-E. Rutherford (1908) via FRIB; NUBASE2020 and its remarks; AME2020; IAEA Live Chart. ENSDF via IAEA Live Chart.
+E. Rutherford & H. Geiger (1908) via FRIB; NUBASE2020 and its remarks; AME2020; IAEA Live Chart. ENSDF via IAEA Live Chart.

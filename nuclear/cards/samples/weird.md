@@ -346,6 +346,7 @@ Measured values that disagree with each other or with models, and bookkeeping th
     - ENSDF: 15097(5) keV, 660 keV above S₄α.
     - The counting also differs: the model's 0⁺₆ is the ENSDF ordering column's 5th 0⁺.
     - This is the alpha-gas machine's preregistered n = 4 comparator. No machine number was computed or used here.
+    - **Update (round 11):** alpha-gas is now committed (995113f). The preregistered rule gives +1.36 ± 0.56 MeV above threshold (Γ ≈ 0.8 MeV, K-unconverged); post-hoc D1 gives +0.25 ± 0.36 MeV. Both are "consistent" with the measured +0.66 MeV under the prereg tolerance, and neither is a hit.
     - → [nuc-8-8-L35](../dossiers/nuc-8-8-L35.md)
 
     **likely cause:** model.
@@ -482,6 +483,37 @@ Measured values that disagree with each other or with models, and bookkeeping th
 
     **likely cause:** evaluation.
 
+## Added in round 11 (seed 20261238, `--no-repeat`)
+
+71. **The evaluations disagree on ground-state spin and parity.**
+    - ¹⁵¹Ce: (3/2⁻) in NUBASE2020, (5/2⁺) in ENSDF via Live Chart.
+    - ¹²⁹Nd: 7/2⁻# (systematics) in NUBASE2020, (5/2⁺) in ENSDF.
+    - Both are tentative in each source, and the parities differ.
+    - → [nuc-58-93](../dossiers/nuc-58-93.md), [nuc-60-69-m1](../dossiers/nuc-60-69-m1.md)
+
+    **likely cause:** evaluation (different data sets and spin arguments near the octupole region).
+
+72. **Boron-like and beryllium-like ions with only semi-empirical ionization energies.**
+    - NIST ASD gives bracketed (semi-empirical) values for B-like F⁴⁺, Si⁹⁺ and Rb³²⁺, and for Be-like Rb³³⁺, all from one reference, L11770 (Be-like Si¹⁰⁺ cites c192).
+    - Even a light, astrophysically common ion like Si X has no ionization energy measured from a Rydberg series.
+    - → [ion-9-10-q4](../dossiers/ion-9-10-q4.md), [ion-14-14-q9](../dossiers/ion-14-14-q9.md), [ion-37-48-q33](../dossiers/ion-37-48-q33.md)
+
+    **likely cause:** measurement gap (series limits for these ions come from isoelectronic fits).
+
+73. **Three more discovery-year disagreements** (extends items 52, 58, 64, 70).
+
+    | Isomer | FRIB | NUBASE2020 |
+    |---|---|---|
+    | ²⁰⁵ᵐRa | 1996 | 1995 |
+    | ²¹⁰ⁿAt | 1978 | 1975 |
+    | ¹⁵⁹ᵐHo | 1965 | 1966 |
+
+    **likely cause:** evaluation.
+
+74. **⁶⁴As: proton-unbound by extrapolation, observed anyway.** AME2020's extrapolated mass gives S_p ≈ −100 keV, yet ⁶⁴As β⁺-decays with T½ = 69 ms. This is the same pattern as ²²Al (item 40) before its 2024 mass measurement. → [nuc-33-31](../dossiers/nuc-33-31.md)
+
+    **likely cause:** evaluation (extrapolated mass), or a proton emitter slowed by the Coulomb barrier. A Penning-trap mass would settle it.
+
 ## Mine (sampler and dossier errors caught)
 
 - **Hypernucleus ids and status.** The v1 hand list mixed id conventions and marked ²⁰⁹ΛPb "observed"; only ²⁰⁸ΛPb has been measured ([PRC 53, 1210 (1996)](https://doi.org/10.1103/PhysRevC.53.1210)). Fixed, with weights kept. → [exotic-lambda-nuc-82-126](../dossiers/exotic-lambda-nuc-82-126.md)
@@ -533,3 +565,8 @@ Measured values that disagree with each other or with models, and bookkeeping th
   - a cross-reference to item 51 that it did not contain (now points at the scratch scorer run).
   - **Generator crash.** `theory_sections.py` crashed on a new auxiliary file (`alpha-gas-vbo-curve.json`, which has no `machine` key). It would also have published another session's uncommitted alpha-gas outputs. Fixed: the generator now skips files without a `machine` key and untracked files.
   - **Stale hand notes.** My hand notes saying "no alpha-gas JSON exists" were stale, and are reworded to "no committed".
+- **Round 11.**
+  - **Wrong author initials.** An audit against FRIB's own reference lines found **36 Sources author entries (rounds 6–11)** whose author initials, and in one case a surname, I had supplied from memory and got wrong. Examples: "T. Sakurai" for H. Sakurai, "R.N. Woods" for C.L. Woods, "Rundstam" for Rudstam, and "E. Rutherford" alone for "E. Rutherford & H. Geiger". All were rewritten from the FRIB reference lines.
+  - **Placeholder keys.** Five NSR keys I had left as placeholders ("1904Ru…") are filled from the abstracts.
+  - **DOI citations checked.** All 149 DOI-linked citations were checked against Crossref first authors, and none were wrong.
+  - **Arithmetic slip.** A Cs n = 286 transition frequency was 33× too high, with an invented "clock coincidence". Caught before writing the conclusion.
