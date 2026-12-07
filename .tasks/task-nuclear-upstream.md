@@ -1,7 +1,7 @@
 ---
 id: task-nuclear-upstream
 level: medium
-status: pending
+status: done
 blocked_by: ["task-nuclear-asymmetric-tensor-import", "task-nuclear-asymmetric-tensor-updates"]
 ---
 
@@ -10,3 +10,16 @@ blocked_by: ["task-nuclear-asymmetric-tensor-import", "task-nuclear-asymmetric-t
 Done when the squashed subtree is in place and the recurring update
 procedure is verified. Keep historical solution receipts pinned to the
 upstream revisions that produced them.
+
+## Evidence
+
+Both blockers are done. The procedure (`tools/subtree-pull`, run in a temporary clean worktree
+when the lane has untracked worker files, then fast-forwarded) was used twice on 2026-12-07:
+
+- `37fbc6d` imported upstream `01ada1f`
+- `ea357c3` imported `03af72a`
+
+Each time, `git rev-parse <commit>:repos/asymmetric-tensor` equalled the fetched upstream tree.
+Cadence is manual and event-triggered, per [ilk-lang #2](https://github.com/subtleGradient/ilk-lang/issues/2).
+Receipts cite their pin: `d2bda8d` for the Astra-ranked tests, `01ada1f` for the M05 crossing and
+anchor replay, `03af72a` for the final-M05 audit.
