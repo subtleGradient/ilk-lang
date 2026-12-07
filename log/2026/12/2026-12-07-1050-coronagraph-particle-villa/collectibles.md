@@ -1,5 +1,9 @@
 # What fans actually collect
 
+**Screen direction, from the Fruit Love Island reference:** cast these as adult 3D reality contestants first. Give each an unmistakable head shape, mobile brows and eyelids, expressive hands, and a wardrobe worth gossiping about. Letty's felt L can become a swept varsity-crest hairstyle; the simplified L silhouette still works on her patch. The boards below audition merch. For the actual show, fill a vertical frame with a face and a social predicament. Shoot poolside house parties at sunset, then cut to a jewel-toned confessional where a guest can ruin a friendship with one glance. Give the villas their own campus architecture, house colors and signage.
+
+**Screen test:** Letty in green satin, holding a hotel key just below her collarbone. Someone off camera asks if the night went well. She turns the key so the room number faces the lens, keeps smiling, and looks past the interviewer: “Ask whoever's still in 214.” Hold on the instant her eyes move before her smile does. The prop and expression should read at phone size before a caption lands.
+
 ![The three illustrated cast auditions](cast-auditions.jpg)
 
 Full-size boards: [Laundry Club](laundry-club.png) · [Trophy Club](trophy-club.png) · [Jacket Club](jacket-club.png). Editable artwork: [Laundry](laundry-club.svg), [Trophy](trophy-club.svg), [Jacket](jacket-club.svg). The [campus adoption cards](campus-pets.md) extend the same wardrobe and habitat idea to pets.
