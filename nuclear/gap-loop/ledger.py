@@ -328,6 +328,13 @@ def parse_m05(path):
     return st2, st3, st3b, hl
 
 
+# Rows a lap-1 numerical check showed to be box artefacts (lap1.md, N3): the 17O 0d3/2 "resonance"
+# moves +0.58 -> +0.49 -> +0.14 MeV as the Stage 3 box goes 18 -> 36 -> 72 fm, and the 17O* n
+# half-life is computed from it. With --drop-unconverged they are not scored.
+UNCONVERGED_3A = {("17O* (16O + B_n)", "0d_3/2 (3/2+)")}
+UNCONVERGED_HL = {"17O*(3/2+)"}
+DROP_UNCONVERGED = False
+
 HL_CARDS = {"17O*(3/2+)": "nuc-8-9", "212Po": "nuc-84-128", "216Rn": "nuc-86-130", "220Ra": "nuc-88-132",
             "224Th": "nuc-90-134", "238U": "nuc-92-146", "n^0": "nuc-0-1", "3H": "nuc-1-2",
             "15O": "nuc-8-7", "17F": "nuc-9-8", "39Ca": "nuc-20-19", "41Sc": "nuc-21-20"}
@@ -362,6 +369,8 @@ def cls_m05(L, m05_path, bmeas, rmeas, mg_be, mg_r, mg_sn, mg_sp):
     # Stage 3A
     gs, ex, conv, used = [], [], [], []
     for r in st3:
+        if DROP_UNCONVERGED and (r["sys"], r["orb"]) in UNCONVERGED_3A:
+            continue
         cards = M05_3A.get(r["sys"])
         if not cards or not all(L.keep(c) for c in cards):
             continue
@@ -397,6 +406,8 @@ def cls_m05(L, m05_path, bmeas, rmeas, mg_be, mg_r, mg_sn, mg_sp):
     a_l, b_l = [], []
     for nm, mod, exp in hl:
         c = HL_CARDS.get(nm)
+        if DROP_UNCONVERGED and nm in UNCONVERGED_HL:
+            continue
         if c and L.keep(c) and mod > 0 and exp > 0:
             (a_l if nm[0].isdigit() and nm not in ("3H", "15O", "17F", "39Ca", "41Sc") else b_l).append(
                 math.log10(mod / exp))
@@ -424,9 +435,13 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--split", choices=("dev", "holdout"), required=True)
     ap.add_argument("--m05", default=str(RES / "m05-full-run.txt"))
+    ap.add_argument("--drop-unconverged", action="store_true",
+                    help="do not score rows a numerical check showed to be unconverged (lap-1 fix N3)")
     ap.add_argument("--csv")
     ap.add_argument("--json")
     a = ap.parse_args(argv)
+    global DROP_UNCONVERGED
+    DROP_UNCONVERGED = a.drop_unconverged
     L = Ledger(a.split)
     bmeas = measured("binding_energy_per_nucleon")
     rmeas = measured("charge_radius")
