@@ -11,9 +11,15 @@ local-grid runs.
 | 5 | 8 | cake C | 538.6 s | 67.3 s | further single-point grid checks required |
 | 6 | 8 | tosh C | 4,948.3 s | 618.5 s | [restart-confirmed](alpha-shape-gen-magnesium-confirmation.json), 8/8; no second basin observed |
 | 7 | 8 | cake C | 5,888.8 s | 736.1 s | best observed once; further starts required |
+| 9 | 1 | cake C | 1,273.0 s | 1,273.0 s | [exploratory seed zero only](alpha-shape-gen-argon-start0.jsonl) |
 
 Times are elapsed per sequential search worker (C with two threads). The
 qualification runs and independent controls are itemized separately below.
+
+³⁶Ar seed zero was above the tournament winner: −316.29877 MeV, or
++7.67673 MeV against the audit's scale-minimized mesh. It passed the local
+grid test at orders 28/40. This is one trial energy, not a validated mass,
+radius or survey of the basins.
 
 **¹⁶O: a free shape lies below the best regular tetrahedron.** On M05 at `03af72a`,
 one compact lattice start gives \(E_\mathrm{LOCV4}=-132.600564\) MeV and
