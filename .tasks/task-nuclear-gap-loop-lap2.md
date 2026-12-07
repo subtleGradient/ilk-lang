@@ -1,7 +1,7 @@
 ---
 id: task-nuclear-gap-loop-lap2
 level: low
-status: pending
+status: in-progress
 blocked_by: ["task-nuclear-gap-loop-lap1", "task-nuclear-calc-anchor-slater-scale"]
 ---
 
