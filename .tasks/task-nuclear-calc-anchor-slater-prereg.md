@@ -41,8 +41,23 @@ In short:
   charge radii, the Ca radius shift, and skins against CREX v2 / PREX v2.
 - **Expectation:** the exposed ⁴⁰Ca bound (binding residual ≳ +71 MeV) means absolute binding
   and the Ca gain cannot both pass. The useful questions are neutron addition, radii and skins.
-- **Still to freeze:** the implementation hash, after the scaling task passes the release gates
-  (exchange fixtures, species-weight fixtures, intrinsic skins, two grids with the LS endpoint
-  actually at 28 fm, and reproduction of the ⁴⁰Ca equal-width point). That hash must be
-  committed before any reserved evaluation. I followed the synthesis; the audit's
-  spin–orbit-endpoint check goes to the scaling worker.
+- **Calculator freeze:** the [calculator hash](../nuclear/theory/results/anchor-slater-forecast-freeze.md)
+  was committed in `99b88fe` after the scaling task passed the exchange, species-weight,
+  intrinsic skin, mesh, and exposed ⁴⁰Ca release checks.
+
+## Status
+
+The [forecast and lap-end report](../nuclear/theory/results/anchor-forecast.md) are complete for
+the authorized non-lockbox scope. No chart-wide follow-up. Four panels remain incomplete;
+their full score is pending the next permitted lockbox opening. No opening was logged.
+
+## Evidence
+
+- Implementation and 1,471-row dev refit `7210c0c`; preregistration `4e33b79`; non-lockbox
+  scoring scope `bad6b8f`.
+- `anchor_forecast.py run` in lanes `anchor-fc-cake` and `anchor-fc-tosh`; `assemble` committed
+  all 288 results with no truth joined in `659d9b2`. Measured 8.707 core-hours and 148.2 MiB
+  peak worker RSS, or ≤14.05 core-hours with the charge for the abandoned first attempts.
+- `anchor_forecast_score_nonlockbox.py` joined the open reference rows once in `c77891b`.
+  Primary failed the Ca shift and skins, and its mass-ordering verdict is unresolved.
+  The lockbox-dependent panels have no pass/fail verdict.
