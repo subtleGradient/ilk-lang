@@ -720,6 +720,20 @@ Measured values that disagree with each other or with models, and bookkeeping th
 
     **likely cause:** evaluation age.
 
+## Added in round 19 (seed 20261246, `--no-repeat`)
+
+105. **¹³⁰Cd half-life: the largest NUBASE-vs-ENSDF half-life gap logged so far** (the previous largest was ¹⁸⁷Ta, 4.0σ, item 78; checked by grepping the dossiers and this file). NUBASE2020 has 126.8(1.8) ms; ENSDF via Live Chart has 162(7) ms, 4.9σ apart (our arithmetic). ENSDF dates from 2008 ("ens 08"). ¹³⁰Cd is an N = 82 r-process waiting point, so the difference matters. → [nuc-48-82](../dossiers/nuc-48-82.md)
+
+    **likely cause:** evaluation age (later measurements in NUBASE, not checked which).
+
+106. **²⁴⁷Cm: an energetically open β⁻ decay that is never listed.** Q_β⁻ = +43.6 keV (Live Chart); 43(6) keV from AME2020 masses (our arithmetic). NUBASE2020 lists α = 100 % (T½ 15.6 My) only. Like ²²²Fr's EC (item 89), but here the window is clearly open. → [nuc-96-151](../dossiers/nuc-96-151.md)
+
+    **likely cause:** none; the branch is presumably too slow to see. Noted as an untested decay mode.
+
+107. **²³²Np spin and parity.** (5⁻) in NUBASE2020, (4⁺) in ENSDF via Live Chart. → [nuc-93-139](../dossiers/nuc-93-139.md)
+
+    **likely cause:** evaluation.
+
 ## Mine (sampler and dossier errors caught)
 
 - **Hypernucleus ids and status.** The v1 hand list mixed id conventions and marked ²⁰⁹ΛPb "observed"; only ²⁰⁸ΛPb has been measured ([PRC 53, 1210 (1996)](https://doi.org/10.1103/PhysRevC.53.1210)). Fixed, with weights kept. → [exotic-lambda-nuc-82-126](../dossiers/exotic-lambda-nuc-82-126.md)
@@ -803,3 +817,6 @@ Measured values that disagree with each other or with models, and bookkeeping th
 - **Round 18.**
   - **Wrong discovery paper.** The FRIB helper picked the wrong discovery paper for ²⁵⁶Es: a 1976 conference report instead of FRIB's 1981Lo15. This is the third round running with such an error, all on flagged cases. Corrected.
   - **Memory-typed claims removed.** Three claims were typed from memory: ²⁶⁷Bh "first bohrium chemistry", ¹⁰⁹Pd as a medical source, and ²⁰⁶Bi "among the highest isomers in the deck" (never surveyed). All are removed or replaced with FRIB wording. The ²⁴⁴Np half-life I typed was then checked against NUBASE and is correct.
+- **Round 19.**
+  - **Discovery flags.** All six ambiguity flags resolved to the paper the FRIB helper had picked; no corrections needed.
+  - **Memory-typed claims removed.** Three claims were typed from memory: ²¹⁹Th "fastest α decays among actinides", a forbiddenness assignment for ²⁴⁷Cm's β⁻ decay, and a mislabelled subclass line on ¹³⁰Cd. All are removed or reworded.
