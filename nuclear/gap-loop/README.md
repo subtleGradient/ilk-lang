@@ -1,0 +1,42 @@
+# Gap loop: calculate the zoo, find gaps, fix, recalculate
+
+The user's proposal (2026-12-07): compute everything we can for the card zoo, measure the gaps,
+guess causes, make the smallest code fix that closes them, find the theory change that implies
+that fix, then recalculate everything. Repeat. The rules below keep it from turning into curve
+fitting.
+
+## Rules
+
+1. **Frozen split.** [`holdout.py`](holdout.py) puts about 20% of cards in the holdout, keyed on
+   card ID. Its rule was committed before any loop fix. Fixes are chosen by looking at **dev**
+   cards only. Look at the holdout only at a lap's end, once per lap, with the lap's fixes already
+   committed. Earlier models (block-bond, cluster-rotor and others) saw residuals for every card,
+   so the holdout guards against *future* tuning only. Post-2020 measurements and never-computed
+   observables are a stronger test.
+2. **Second observable.** A fix aimed at one observable (say masses) must be checked on another it
+   wasn't aimed at (radii, separation energies, levels, moments). A fix that helps only its target
+   is a fit.
+3. **Baseline gap, not zero.** Report each gap beside a conventional model's gap on the same
+   cards (liquid drop, the published tables in `cards/data/models/`). If the conventional model
+   misses by just as much, the gap is a measurement or scope problem, not a theory clue.
+4. **Price every fix.** Record how many free numbers each fix adds, and whether it touches the
+   published theory, a gap-fill of ours, or only numerics (box size, mesh, basis). Numerical fixes
+   come first and cost nothing. They aren't physics.
+5. **Theory lift.** Before recalculating, write the code fix as a change to an equation, with its
+   motivation from the continuum picture and its limits (low density, high density, A → 1). Label
+   it ours. If the only motivation is "it closes the gap", record it as fitted.
+6. **Ledger.** Each lap commits: gaps before (dev), the hypotheses, the fix, its price, gaps after
+   (dev), then the holdout and second-observable scores in a separate later commit.
+
+## Prerequisite
+
+The loop can only work on cards some calculator covers. Today that is the light nuclei, A ≤ 4
+few-body results, the H- and He-like atoms and the failed chart-wide block-bond models. Coverage
+of the rest comes from the anchor-core route
+([`task-nuclear-calc-anchor-slater-replay`](../../.tasks/task-nuclear-calc-anchor-slater-replay.md)).
+Lap 1 therefore uses existing gaps:
+
+- ³H/³He too extended ([form factor](../theory/results/trinucleon-ff.md))
+- M05's thresholds box-limited ([crossing](../theory/results/m05-crossing.md))
+- block-bond binding and radii ([v2](../theory/results/block-bond-v2.md))
+- odd-A moments ([moments](../theory/results/odd-block-moment.md))
