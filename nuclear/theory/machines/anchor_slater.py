@@ -60,6 +60,45 @@ ALLOWED = {"4He": (2, 2), "16O": (8, 8), "40Ca": (20, 20), "56Ni": (28, 28)}
 SHELL_ORDER = [(0, 0, 1), (0, 1, 3), (0, 1, 1), (0, 2, 5), (1, 0, 1), (0, 2, 3), (0, 3, 7)]
 
 
+def ho_shells(Nmax):
+    """Every subshell (n, l, 2j) of major shells 0..Nmax."""
+    return [((N - l) // 2, l, j2) for N in range(Nmax + 1) for l in range(N % 2, N + 1, 2)
+            for j2 in ((2 * l + 1, 2 * l - 1) if l else (1,))]
+
+
+# Closures of the frozen heavy-anchor design (log/2026/12/2026-12-07-astrapair-gan-heavy-anchors/FINAL.md,
+# "Frozen calculator"): full HO shells, plus the next stretched subshell, plus 0g7/2 1d5/2 for 64. Inputs, not
+# derived. Counts 2/8/20/28 give the same subshell sets as SHELL_ORDER (asserted in anchor_slater_gates.py).
+DESIGN_CLOSURES = {2: (0, []), 8: (1, []), 20: (2, []), 40: (3, []), 70: (4, []), 112: (5, []), 168: (6, []),
+                   28: (2, [(0, 3, 7)]), 50: (3, [(0, 4, 9)]), 82: (4, [(0, 5, 11)]), 126: (5, [(0, 6, 13)]),
+                   64: (3, [(0, 4, 9), (0, 4, 7), (1, 2, 5)])}
+
+
+def design_occupation(count, remove=()):
+    """Subshell list for `count` nucleons of one species under the frozen design; `remove` drops subshells
+    (e.g. neutron 1p1/2 from 40 for 66Ni, 2p1/2 from 126 for 206Pb). Returns occupations only; computes nothing."""
+    Nmax, extra = DESIGN_CLOSURES[count + sum(j2 + 1 for _, _, j2 in remove)]
+    sel = ho_shells(Nmax) + list(extra)
+    for r in remove:
+        sel.remove(tuple(r))
+    assert sum(j2 + 1 for _, _, j2 in sel) == count
+    return sel
+
+
+# The six frozen readings (FINAL.md): primary and five one-change variants. Keyword arguments to AnchorSlater.
+READINGS = {
+    "primary": {},                                    # pair spectator mean, full clipped quartic, kappa = 1/2
+    "global": {"sigma_mode": "bar"},                  # particle-weighted global Sigma at polynomial and Coulomb
+    "kappa0": {"ls_factor": 0.0},
+    "kappa1": {"ls_factor": 1.0},
+    "secant": {"sigma_trunc": "secant"},
+    "curvature": {"sigma_trunc": "curvature"},
+}
+
+# Release-gate grids (nq, nx, n_so, r_so/fm).
+GRIDS = {"coarse": (40, 481, 351, 14.0), "fine": (64, 961, 1401, 28.0)}
+
+
 # The calculator uses only M05's module constants and SuperNucleonEngine (the source from `HBAR_C =` to the end
 # of `class SuperNucleonEngine`). That span is byte-identical in 01ada1f and in 03af72a (repo commit ea357c3),
 # which changed only later stages (the alpha-cluster kernel, Stage 3/4). So the calculator accepts any file whose
@@ -178,6 +217,18 @@ class Basis:
             out += M
         return out
 
+    def axis_ops(self, mat1d):
+        """[X, Y, Z]: mat1d acting on one Cartesian axis (identity on the others), each nc x nc."""
+        C = np.array(self.cart)
+        out = []
+        for ax in range(3):
+            M = np.ones((self.nc, self.nc))
+            for ax2 in range(3):
+                a, c = C[:, ax2][:, None], C[:, ax2][None, :]
+                M = M * (mat1d[a, c] if ax2 == ax else (a == c))
+            out.append(M)
+        return out
+
     def radial_ladder(self, l, j2, nrad):
         """[rows_0, ..., rows_{nrad-1}]: |n l j m> for n = 0..nrad-1 with consistent m labels and the standard
         radial sign convention of radial_ho (rows_n = sign * normalised P_{l+2n} r^2 rows_{n-1})."""
@@ -240,21 +291,34 @@ def hermite_1d(nmax, b, x):
     return out
 
 
-def gauss_1d(nmax, bA, bB, betas, nq=40, nx=481):
-    """I[k, a, c, b, d] = int phi_a(x1) phi_c(x1) exp(-beta_k (x1-x2)^2) phi_b(x2) phi_d(x2), exact to quadrature.
+def gauss_1d(nmax, bA, bB, betas, nq=40, nx=481, bA_ket=None, bB_ket=None):
+    """I[k, a, c, b, d] = int phi_a(x1; bA) phi_c(x1; bA_ket) exp(-beta_k (x1-x2)^2) phi_b(x2; bB) phi_d(x2; bB_ket),
+    exact to quadrature. Ket widths default to the bra widths (direct integrals); pn spatial exchange needs
+    bA_ket = bB, bB_ket = bA because the kets are swapped with their species.
 
-    exp(-beta u^2) = (1/2pi) int dk sqrt(pi/beta) exp(-k^2/4beta) exp(iku). The products phi_a phi_c have
-    Fourier transforms poly(k) exp(-k^2 b^2/4), so the k integral is Gauss-Hermite exact for nq >= ~2 nmax+3.
+    exp(-beta u^2) = (1/2pi) int dk sqrt(pi/beta) exp(-k^2/4beta) exp(iku). A product of HO functions of widths
+    b, b' has Fourier transform poly(k) exp(-k^2 / 2s), s = 1/b^2 + 1/b'^2 (= b^2/4 for b = b'), so the k integral
+    is Gauss-Hermite exact for nq >= ~2 nmax+3. beta = 0 (a constant kernel, fixtures only) is the product of overlaps.
     """
+    bA_ket = bA if bA_ket is None else bA_ket
+    bB_ket = bB if bB_ket is None else bB_ket
     t, w = hermgauss(nq)
-    xg = np.linspace(-12.0 * max(bA, bB), 12.0 * max(bA, bB), nx)
+    bmax = max(bA, bB, bA_ket, bB_ket)
+    xg = np.linspace(-12.0 * bmax, 12.0 * bmax, nx)
     dx = xg[1] - xg[0]
-    fa, fb = hermite_1d(nmax, bA, xg), hermite_1d(nmax, bB, xg)
-    pa = fa[:, None, :] * fa[None, :, :]       # (a, c, x)
-    pb = fb[:, None, :] * fb[None, :, :]
+    pa = hermite_1d(nmax, bA, xg)[:, None, :] * hermite_1d(nmax, bA_ket, xg)[None, :, :]     # (a, c, x)
+    pb = hermite_1d(nmax, bB, xg)[:, None, :] * hermite_1d(nmax, bB_ket, xg)[None, :, :]
+    envA = 0.5 / (bA ** -2 + bA_ket ** -2)
+    envB = 0.5 / (bB ** -2 + bB_ket ** -2)
     out = np.zeros((len(betas), nmax + 1, nmax + 1, nmax + 1, nmax + 1))
     for kk, beta in enumerate(betas):
-        gam = 1.0 / (4.0 * beta) + 0.25 * (bA * bA + bB * bB)
+        if beta == 0.0:
+            out[kk] = np.einsum("ac,bd->acbd", pa.sum(2) * dx, pb.sum(2) * dx)
+            continue
+        if bA_ket == bA and bB_ket == bB:   # same expression as before the exchange repair (bit-identical)
+            gam = 1.0 / (4.0 * beta) + 0.25 * (bA * bA + bB * bB)
+        else:
+            gam = 1.0 / (4.0 * beta) + envA + envB
         k = t / np.sqrt(gam)
         ph = np.exp(1j * k[:, None] * xg[None, :])                         # (q, x)
         FA = np.einsum("acx,qx->qac", pa, ph) * dx                          # F_ac(k)
@@ -278,6 +342,14 @@ def onebody_1d(nmax, b):
             dd[i, i + 1] = np.sqrt(i + 1) / (np.sqrt(2.0) * b)      # <i| d/dx |i+1>
             dd[i + 1, i] = -np.sqrt(i + 1) / (np.sqrt(2.0) * b)
     return p2, dd, x2
+
+
+def x_1d(nmax, b):
+    """1D matrix of x in phi_n(x; b): <i|x|i+1> = b sqrt((i+1)/2)."""
+    X = np.zeros((nmax + 1, nmax + 1))
+    for i in range(nmax):
+        X[i, i + 1] = X[i + 1, i] = b * np.sqrt((i + 1) / 2.0)
+    return X
 
 
 def _axis_field(Ms, X3, par):
@@ -356,13 +428,22 @@ class AnchorSlater:
     """E(b_p, b_n) for a spherical closed-(sub)shell Z, N determinant with M05's operators."""
 
     def __init__(self, Z, N, nmax=None, *, sigma_mode="pair_mean", ls_factor=0.5, cm_two_body=True,
-                 zero_compliance=False, nq=40, nx=481, n_so=351, contraction="axis", n_rad_extra=0,
-                 occupation=None):
-        self.nq, self.nx, self.n_so = nq, nx, n_so
+                 zero_compliance=False, nq=40, nx=481, n_so=351, r_so=14.0, contraction="axis", n_rad_extra=0,
+                 occupation=None, sigma_trunc="full", pn_exchange="repaired", compliance=None):
+        """sigma_mode: "pair_mean" (primary: x_qq' = (S_q + S_q')/2 - mutual wake) | "bar" (particle-weighted global).
+        sigma_trunc: "full" (primary: clipped quartic poly) | "secant" | "curvature" (scalar truncations, see _poly).
+        pn_exchange: "repaired" (swap ket widths with the indices) | "legacy" (bra widths on swapped kets; pre-gate).
+        (nq, nx, n_so, r_so): k quadrature, 1D x grid, V_LS radial grid points and endpoint (fm).
+        compliance: fixtures only, {"alphas": a, "s_pp": w, "s_nn": w, "s_pn": w} replaces the 5-Gaussian s fits.
+        """
+        self.nq, self.nx, self.n_so, self.r_so = nq, nx, n_so, float(r_so)
+        if sigma_trunc not in ("full", "secant", "curvature") or pn_exchange not in ("repaired", "legacy"):
+            raise ValueError((sigma_trunc, pn_exchange))
+        self.sigma_trunc, self.pn_exchange = sigma_trunc, pn_exchange
         self.m, self.eng = engine(strict=False)
         if occupation is None:
             sel = {"p": Basis.select(Z), "n": Basis.select(N)}
-        else:   # explicit subshell lists (cost receipts with nonphysical occupations only)
+        else:   # explicit subshell lists: design_occupation() inputs, or nonphysical cost occupations
             sel = {"p": list(occupation[0]), "n": list(occupation[1])}
             Z, N = (sum(j2 + 1 for _, _, j2 in sel[q]) for q in ("p", "n"))
         self.Z, self.N, self.A = Z, N, Z + N
@@ -394,6 +475,11 @@ class AnchorSlater:
         self.zero_compliance = zero_compliance
         e = self.eng
         self.fits = {k: (0.0 * v if zero_compliance and k[0] == "s" else v) for k, v in e.fits.items()}
+        self.al5c = e.al5                      # compliance (s_*) Gaussian exponents
+        if compliance is not None:
+            self.al5c = np.asarray(compliance["alphas"], dtype=float)
+            for k in ("s_pp", "s_nn", "s_pn"):
+                self.fits[k] = np.asarray(compliance[k], dtype=float)
         self.set_theta(None)
 
     def set_theta(self, theta):
@@ -427,8 +513,8 @@ class AnchorSlater:
         return {"full": r, "R": np.einsum("asbs->ab", r), "S": np.einsum("asbt,kts->kab", r, SIGMA)}
 
     # 3D spatial two-body tensors W[k, c, d, c', d'] for a list of Gaussian exponents
-    def _W(self, betas, bA, bB):
-        I = gauss_1d(self.B.nmax, bA, bB, np.asarray(betas), self.nq, self.nx)
+    def _W(self, betas, bA, bB, bA_ket=None, bB_ket=None):
+        I = gauss_1d(self.B.nmax, bA, bB, np.asarray(betas), self.nq, self.nx, bA_ket, bB_ket)
         if self.contraction == "axis":
             return AxisW(I, self.B)
         C = np.array(self.B.cart)
@@ -440,22 +526,27 @@ class AnchorSlater:
                    ca[None, None, None, :]]
         return W
 
-    def _traces(self, W, A, B):
-        """T00, T10, T01, T11 = sum_{i in A, j in B} <ij| V P_r^x P_sigma^y |ij> for each Gaussian."""
+    def _traces(self, W, A, B, Wx=None):
+        """T00, T10, T01, T11 = sum_{i in A, j in B} <ij| V P_r^x P_sigma^y |ij> for each Gaussian.
+
+        W holds direct integrals (particle 1 width A on bra and ket, particle 2 width B). Wx holds the spatial
+        exchange integrals <c d|V|D C> with ket widths swapped (particle-1 ket of species B); Wx = W for like pairs.
+        """
+        Wx = W if Wx is None else Wx
         rA, rB = self.rho[A], self.rho[B]
         RA, RB = rA["R"], rB["R"]
         if isinstance(W, AxisW):
             # sum_{st} rA[C t, c s] rB[D s, d t] = (RA RB + sum_k SA_k SB_k) / 2
             T00 = W.trace("tr_dir", RA, RB)
-            T10 = W.trace("tr_exc", RA, RB)
+            T10 = Wx.trace("tr_exc", RA, RB)
             T01 = 0.5 * (T00 + sum(W.trace("tr_dir", rA["S"][k], rB["S"][k]) for k in range(3)))
-            T11 = 0.5 * (T10 + sum(W.trace("tr_exc", rA["S"][k], rB["S"][k]) for k in range(3)))
+            T11 = 0.5 * (T10 + sum(Wx.trace("tr_exc", rA["S"][k], rB["S"][k]) for k in range(3)))
             return T00.real, T10.real, T01.real, T11.real
         Mx = np.einsum("Ctcs,Dsdt->CcDd", rA["full"], rB["full"])     # spin-swapped product
         T00 = np.einsum("kcdCD,Cc,Dd->k", W, RA, RB).real
-        T10 = np.einsum("kcdDC,Cc,Dd->k", W, RA, RB).real
+        T10 = np.einsum("kcdDC,Cc,Dd->k", Wx, RA, RB).real
         T01 = np.einsum("kcdCD,CcDd->k", W, Mx).real
-        T11 = np.einsum("kcdDC,CcDd->k", W, Mx).real
+        T11 = np.einsum("kcdDC,CcDd->k", Wx, Mx).real
         return T00, T10, T01, T11
 
     def _meanfield(self, W5, q, qq, fitkey, like):
@@ -478,22 +569,16 @@ class AnchorSlater:
             G -= np.einsum("cdCD,Csdt->csDt", Wc, r["full"])
         return G.reshape(2 * nc, 2 * nc)
 
-    def energy(self, bp, bn, detail=False, theta=None):
-        if theta is not None:
-            self.set_theta(theta)
-        m, e = self.m, self.eng
-        B = self.B
-        W = {}
-        betas = e.betas
-        al5 = e.al5
-        widths = {"pp": (bp, bp), "nn": (bn, bn), "pn": (bp, bn), "np": (bn, bp)}
-        for key, (bA, bB) in widths.items():
-            if key == "np":
-                continue
-            W[key] = self._W(betas, bA, bB)
-            W[key + "5"] = self._W(al5, bA, bB)
-        W["np5"] = self._W(al5, bn, bp)
-        # --- compliance Sigma (#105 Q12): (2 J_dir - J_exc) s_qq + 2 J_dir s_pn, in orbital space
+    def compliance_sigma(self, bp, bn, W=None):
+        """Compliance Sigma (#105 Q12): (2 J_dir - J_exc) s_qq + 2 J_dir s_pn, in orbital space, and the pair arguments.
+
+        Species means S_q = tr S_q / Q. Spectator ("pair_mean", primary): x_qq' = (S_q + S_q')/2 - u_qq', with the
+        mutual wake u_qq = (like direct-minus-exchange trace)/(Q(Q-1)), u_pn = (unlike direct trace)/(ZN). "bar":
+        every argument is the particle-weighted global mean (Z S_p + N S_n)/A, at polynomial and Coulomb sites.
+        """
+        if W is None:
+            W = {"pp5": self._W(self.al5c, bp, bp), "nn5": self._W(self.al5c, bn, bn),
+                 "pn5": self._W(self.al5c, bp, bn), "np5": self._W(self.al5c, bn, bp)}
         Gp_like = self._meanfield(W["pp5"], "p", "p", "s_pp", True)
         Gn_like = self._meanfield(W["nn5"], "n", "n", "s_nn", True)
         Gp = Gp_like + self._meanfield(W["pn5"], "p", "n", "s_pn", False)
@@ -520,6 +605,50 @@ class AnchorSlater:
             s_pair = {"pp": sig_bar, "nn": sig_bar, "pn": sig_bar}
         else:
             raise ValueError(self.sigma_mode)
+        return {"Sp": Sp, "Sn": Sn, "sig_p": sig_p, "sig_n": sig_n, "sig_bar": sig_bar, "s_pair": s_pair,
+                "u": {"pp": mut_pp, "nn": mut_nn, "pn": mut_pn}, "coulomb_multiplier": 1.0 + s_pair["pp"]}
+
+    def _poly(self, ch, x):
+        """Even-channel SOG coefficients at pair argument x, clipped to [0, 3.6] (M05 eval_poly).
+
+        full: the degree-4 STEP12 polynomial P (primary). secant: P(0) + x (P(t) - P(0))/t with t = M05 sig_pp_4
+        = 2 s_pn_4 for like pairs, sig_pn_4 = s_pp_4 + s_pn_4 for pn. curvature: like pairs secant; pn the quadratic
+        through P(0), P(t) with slope P'(0). Neither truncation is an exact M05 cluster contraction.
+        """
+        e = self.eng
+        if self.sigma_trunc == "full":
+            return e.eval_poly(ch, x)
+        xc = float(np.clip(x, 0.0, 3.6))
+        p = e.poly[ch]
+        pn = "_pn_" in ch
+        t = (e.s_pp_4 + e.s_pn_4) if pn else 2.0 * e.s_pn_4
+        P0, Pt = p[0], e.eval_poly(ch, t)
+        if self.sigma_trunc == "secant" or not pn:
+            return P0 + xc * (Pt - P0) / t
+        c2 = (Pt - P0 - p[1] * t) / (t * t)
+        return P0 + p[1] * xc + c2 * xc * xc
+
+    def energy(self, bp, bn, detail=False, theta=None):
+        if theta is not None:
+            self.set_theta(theta)
+        m, e = self.m, self.eng
+        B = self.B
+        W = {}
+        betas = e.betas
+        al5 = self.al5c
+        widths = {"pp": (bp, bp), "nn": (bn, bn), "pn": (bp, bn), "np": (bn, bp)}
+        for key, (bA, bB) in widths.items():
+            if key == "np":
+                continue
+            W[key] = self._W(betas, bA, bB)
+            W[key + "5"] = self._W(al5, bA, bB)
+        W["np5"] = self._W(al5, bn, bp)
+        # pn spatial exchange <p n|V|n p>: the kets carry their own species' widths (release gate 1)
+        W["pnx"] = self._W(betas, bp, bn, bn, bp) if (self.pn_exchange == "repaired" and bp != bn) else W["pn"]
+        cs = self.compliance_sigma(bp, bn, W)
+        Sp, Sn, s_pair = cs["Sp"], cs["Sn"], cs["s_pair"]
+        sig_p, sig_n, sig_bar = cs["sig_p"], cs["sig_n"], cs["sig_bar"]
+        Z, N, A = self.Z, self.N, self.A
         # --- kinetic with compliance F = (1+S)^-1 (M05:577-578, 665-674), CM one-body piece included
         m_tot = Z * m.M_P + N * m.M_N
         hc2 = m.HBAR_C ** 2
@@ -558,10 +687,9 @@ class AnchorSlater:
         vcoul = e.sog["VCoul_erf"]
         odd = e.odd_sog
 
-        def ep(ch, s):
-            return e.eval_poly(ch, s)
-
-        tr = {k: self._traces(W[k], k[0], k[1]) for k in ("pp", "nn", "pn")}
+        ep = self._poly
+        tr = {k: self._traces(W[k], k[0], k[1]) for k in ("pp", "nn")}
+        tr["pn"] = self._traces(W["pn"], "p", "n", W["pnx"])
 
         def chan(T, pi, s):   # sum <ij| V P_pi P_S |ij> per Gaussian
             T00, T10, T01, T11 = T
@@ -581,21 +709,54 @@ class AnchorSlater:
         E = T1 + T2 + V_pp + V_coul + V_nn + V_pn + E_ls
         if not detail:
             return E
-        # radii: point-proton <r^2> with HO CM correction; charge radius as M05:883-884
-        r2p = float(np.trace(self.Up.conj() @ np.kron(op3(x2["p"], None), np.eye(2)) @ self.Up.T).real) / Z
-        r2n = float(np.trace(self.Un.conj() @ np.kron(op3(x2["n"], None), np.eye(2)) @ self.Un.T).real) / N
+        # radii: point-proton <r^2> with HO CM correction; charge radius as M05:883-884 (CHOICE-9, unchanged)
+        rad = self.radii(bp, bn)
+        r2p, r2n = rad["r2_p_lab"], rad["r2_n_lab"]
         bbar2 = (Z * bp * bp + N * bn * bn) / A
         lam = (1.0 - m.ETA_CAV_PKT * (sig_bar / (1.0 + sig_bar))) ** (-0.5)
         rE = np.sqrt(r2p - 1.5 * bbar2 / A + lam * (m.R2_EP + (N / Z) * m.RE2_N))
         return {"E": E, "T1": T1, "T2_cm": T2, "V_pp_nuc": V_pp, "V_coul": V_coul, "V_nn": V_nn,
                 "V_pn": V_pn, "E_ls": E_ls, "Sigma_bar": sig_bar, "Sigma_p": sig_p, "Sigma_n": sig_n,
-                "Sigma_pair": s_pair, "f_bar": f_bar, "rE": float(rE), "r_p": float(np.sqrt(r2p)),
-                "r_n": float(np.sqrt(r2n)), "bp": bp, "bn": bn}
+                "Sigma_pair": s_pair, "u_wake": cs["u"], "coulomb_multiplier": cs["coulomb_multiplier"],
+                "clipped": {k: bool(v < 0.0 or v > 3.6) for k, v in s_pair.items()},
+                "f_bar": f_bar, "rE": float(rE), "r_p": float(np.sqrt(r2p)), "r_n": float(np.sqrt(r2n)),
+                "r_p_int": rad["r_p_int"], "r_n_int": rad["r_n_int"], "skin_int": rad["skin_int"],
+                "D_p": rad["D_p"], "D_n": rad["D_n"], "bp": bp, "bn": bn, "grid": self.grid()}
+
+    def grid(self):
+        r_lo = 1e-3
+        return {"nq": self.nq, "nx": self.nx, "n_so": self.n_so, "r_so_fm": self.r_so,
+                "dr_so_fm": (self.r_so - r_lo) / (self.n_so - 1), "nmax": self.B.nmax}
+
+    def radii(self, bp, bn):
+        """Lab and intrinsic point radii of a centred determinant (release gate 3).
+
+        D_q = <|sum_{i in q} r_i|^2> = sum_i <i|r^2|i> - sum_{i,j in q} |<i|r|j>|^2 (exchange included; the direct
+        term (sum_i <i|r|i>)^2 vanishes for a centred determinant). r_q,int^2 = r_q,lab^2 - 2 D_q/(A Q) + (D_p+D_n)/A^2.
+        """
+        out = {}
+        D, r2 = {}, {}
+        for q, b, U, Q in (("p", bp, self.Up, self.Z), ("n", bn, self.Un, self.N)):
+            x2 = self.B.op1(onebody_1d(self.B.nmax, b)[2])
+            s_r2 = float(np.trace(U.conj() @ np.kron(x2, np.eye(2)) @ U.T).real)
+            ex = 0.0
+            for Xax in self.B.axis_ops(x_1d(self.B.nmax, b)):
+                g = U.conj() @ np.kron(Xax, np.eye(2)) @ U.T
+                ex += float(np.sum(np.abs(g) ** 2))
+            D[q], r2[q] = s_r2 - ex, s_r2 / Q
+        A = self.A
+        for q, Q in (("p", self.Z), ("n", self.N)):
+            out[f"r2_{q}_lab"] = r2[q]
+            out[f"r2_{q}_int"] = r2[q] - 2.0 * D[q] / (A * Q) + (D["p"] + D["n"]) / A ** 2
+            out[f"r_{q}_int"] = float(np.sqrt(out[f"r2_{q}_int"]))
+            out[f"D_{q}"] = D[q]
+        out["skin_int"] = out["r_n_int"] - out["r_p_int"]
+        return out
 
     def _spin_orbit(self, bp, bn):
         """sum_i <i| V_LS |i> with V_LS = +3 hb2/2m0 (1/r) dlambda/dr l.s, lambda folded from fits l_*."""
         m, e = self.m, self.eng
-        r = np.linspace(1e-3, 14.0, self.n_so)
+        r = np.linspace(1e-3, self.r_so, self.n_so)
         dr = r[1] - r[0]
         orbs = {q: self._radial_orbitals(q, b, r) for q, b in (("p", bp), ("n", bn))}
         dens = {q: sum((j2 + 1) * R * R for _, j2, R in orbs[q]) / (4 * np.pi) for q in orbs}

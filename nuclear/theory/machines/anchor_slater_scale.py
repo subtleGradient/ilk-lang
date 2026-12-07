@@ -52,7 +52,8 @@ def rss_mib():
 def host():
     return {"host": socket.gethostname(), "machine": platform.machine(), "python": platform.python_version(),
             "numpy": np.__version__, "m05_file_sha256": AS.load_m05(strict=False).FILE_SHA256,
-            "m05_engine_span_sha256": AS.M05_ENGINE_SPAN_SHA256}
+            "m05_engine_span_sha256": AS.M05_ENGINE_SPAN_SHA256, "loadavg_at_start": os.getloadavg(),
+            "cpus": os.cpu_count()}
 
 
 def jsonable(d):
@@ -60,6 +61,10 @@ def jsonable(d):
         return {k: jsonable(v) for k, v in d.items()}
     if isinstance(d, (list, tuple)):
         return [jsonable(v) for v in d]
+    if isinstance(d, (np.bool_, bool)):
+        return bool(d)
+    if isinstance(d, np.integer):
+        return int(d)
     if isinstance(d, (np.floating, float)):
         return float(d)
     if isinstance(d, np.ndarray):
