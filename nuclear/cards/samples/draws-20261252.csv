@@ -1,0 +1,36 @@
+# sampler: nuclear/cards/samples/sample.py --seed 20261252 --n 30 --strata existence:0.6,expensive:0.4 --no-repeat
+# input ground-states.csv sha256=c942d8c12143c3454fc7f84e731ae28b9561646903fe8e60643f3d0f47227135
+# input nubase_4.mas20.txt sha256=1585a5eea86c5e17e90307c7e6e786d060049c4039e392a261ff6db977df9859
+# p_draw = probability of this card on a single draw under these strata (before de-duplication)
+# expensive_tags = every 'expensive' subclass the card belongs to, whichever stratum drew it
+draw,card_id,stratum,category,label,weight_in_category,p_draw,expensive_tags,note
+1,nuc-38-54,existence,nuclide_known,92Sr,0.480486,0.000177,abinitio_heavy,evaluated_finite 2.611 h; mass evaluated_non_extrapolated
+2,nuc-26-40,existence,nuclide_known,66Fe,0.321086,0.00033,abinitio_heavy|rprocess,evaluated_finite 467 ms; mass evaluated_non_extrapolated
+3,nuc-72-105-m2,expensive,shape_isomer,177Hf-m2,0.052749,0.000156,shape_isomer,isomer E*=1342.4 keV T1/2=55.9 us
+4,nuc-18-35,existence,nuclide_known,53Ar,0.135204,4.98e-05,abinitio_heavy,estimated 20# ms; mass estimated
+5,nuc-80-125-m2,expensive,shape_isomer,205Hg-m2,0.0418902,0.000124,shape_isomer,isomer E*=3316.6 keV T1/2=5.89 us
+6,nuc-6-18,existence,nuclide_beyond,24C,1,0.000698,dripline,neutron-rich +1 past NUBASE2020
+7,nuc-32-46,existence,nuclide_known,78Ge,0.471209,0.000174,abinitio_heavy,evaluated_finite 88.0 m; mass evaluated_non_extrapolated
+8,nuc-120-179,expensive,superheavy,299E120,0.159089,0.000289,superheavy,"superheavy, unnamed element"
+9,nuc-119-182,expensive,superheavy,301E119,0.165858,0.000301,superheavy,"superheavy, unnamed element"
+10,nuc-79-88,existence,nuclide_beyond,167Au,1,0.000698,dripline,proton-rich -1 past NUBASE2020
+11,nuc-97-150,expensive,fission,247Bk,0.72737,0.000722,abinitio_heavy|heavy_odd|fission,evaluated_finite 1.38 ky; mass evaluated_non_extrapolated
+12,nuc-52-69,existence,nuclide_known,121Te,0.563789,0.000272,abinitio_heavy|heavy_odd,evaluated_finite 19.31 d; mass evaluated_non_extrapolated
+13,nuc-67-86-m1,existence,isomer,153Ho-m1,0.435061,6.11e-05,,isomer E*=68.7 keV T1/2=9.3 m
+14,nuc-70-93,existence,nuclide_known,163Yb,0.437834,0.000211,abinitio_heavy|heavy_odd,evaluated_finite 11.05 m; mass evaluated_non_extrapolated
+15,nuc-47-78,existence,nuclide_known,125Ag,0.303856,0.000312,abinitio_heavy|rprocess,evaluated_finite 160 ms; mass evaluated_non_extrapolated
+16,nuc-106-161,expensive,superheavy,267Sg,0.204323,0.00052,abinitio_heavy|heavy_odd|fission|superheavy,evaluated_finite 1.8 m; mass estimated
+17,nuc-25-45,existence,nuclide_known,70Mn,0.135164,4.98e-05,abinitio_heavy,evaluated_finite 19.9 ms; mass estimated
+18,nuc-18-21,existence,nuclide_known,39Ar,0.701009,0.00022,,evaluated_finite 268 y; mass evaluated_non_extrapolated
+19,nuc-50-52,existence,nuclide_known,102Sn,0.354807,0.000131,abinitio_heavy,evaluated_finite 3.8 s; mass evaluated_non_extrapolated
+20,nuc-12-13,existence,nuclide_known,25Mg,1,0.000314,,stable stbl; mass evaluated_non_extrapolated
+21,nuc-46-83,expensive,rprocess,129Pd,0.138729,0.000142,abinitio_heavy|rprocess,evaluated_finite 31 ms; mass estimated
+22,nuc-37-33,expensive,dripline,70Rb,0.5,0.000698,dripline,proton-rich -1 past NUBASE2020
+23,nuc-62-79,existence,nuclide_known,141Sm,0.436546,0.000211,abinitio_heavy|heavy_odd,evaluated_finite 10.2 m; mass evaluated_non_extrapolated
+24,nuc-60-103,expensive,heavy_odd,163Nd,0.146354,7.07e-05,abinitio_heavy|heavy_odd,estimated 80# ms; mass estimated
+25,nuc-85-107,expensive,dripline,192At,0.261507,0.000354,abinitio_heavy|heavy_odd|dripline,evaluated_finite 11.5 ms; mass evaluated_non_extrapolated
+26,nuc-50-65,expensive,abinitio_heavy,115Sn,1,0.000483,abinitio_heavy|heavy_odd,stable stbl; mass evaluated_non_extrapolated
+27,nuc-87-136,existence,nuclide_known,223Fr,0.44891,0.000217,abinitio_heavy|heavy_odd,evaluated_finite 22.00 m; mass evaluated_non_extrapolated
+28,nuc-22-28,existence,nuclide_known,50Ti,1,0.000368,abinitio_heavy,stable stbl; mass evaluated_non_extrapolated
+29,nuc-50-72-m2,expensive,shape_isomer,122Sn-m2,0.0532488,0.000158,shape_isomer,isomer E*=2765.5 keV T1/2=62 us
+30,atom-55-78-ryd77,existence,excited_atom,133Cs Rydberg n=77,0.00294068,1.52e-05,,Rydberg

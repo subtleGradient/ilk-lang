@@ -129,8 +129,9 @@ Each dossier drawn by this stratum, and every dossier with a specific tag, has a
 | 20261249 | 30 | default weights + `--no-repeat`; 30 new, including the first ⁷Li Rydberg card | [draws-20261249.csv](draws-20261249.csv) |
 | 20261250 | 30 | default weights + `--no-repeat`; 30 new | [draws-20261250.csv](draws-20261250.csv) |
 | 20261251 | 30 | default weights + `--no-repeat`; 30 new, including a third blind-test hit (⁹⁸Sn, 2025) | [draws-20261251.csv](draws-20261251.csv) |
+| 20261252 | 30 | default weights + `--no-repeat`; 30 new | [draws-20261252.csv](draws-20261252.csv) |
 
-All 746 dossiers are in [`../dossiers/`](../dossiers/). Oddities found along the way are in [weird.md](weird.md).
+All 776 dossiers are in [`../dossiers/`](../dossiers/). Oddities found along the way are in [weird.md](weird.md).
 
 ## Dossier template
 

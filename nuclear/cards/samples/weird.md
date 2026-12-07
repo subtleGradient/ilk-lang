@@ -856,6 +856,28 @@ Measured values that disagree with each other or with models, and bookkeeping th
 
      **likely cause:** evaluation.
 
+## Added in round 25 (seed 20261252, `--no-repeat`)
+
+129. **Two more Live Chart export cases.**
+     - ¹⁹²At: the Live Chart ground state is NUBASE's (9⁻,10⁻) isomer (88 ms), not the 3⁺# 11.5 ms state. The order is "*&", E* = 0(40) keV. This is the fifth such case (items 96, 102).
+     - ⁵³Ar: the lower limit "> 620 ns" is exported as a half-life of "620 ns", with β⁻2n listed as the first decay mode. This is the same operator drop as ⁴⁵P (item 82).
+     - → [nuc-85-107](../dossiers/nuc-85-107.md), [nuc-18-35](../dossiers/nuc-18-35.md)
+
+     **likely cause:** evaluation export.
+
+130. **Discovery-year disagreements, four more.**
+     - ¹⁷⁷Hf (19/2⁻), 55.9 µs: NUBASE 1976 vs FRIB 1998.
+     - ¹⁵³ᵐHo: NUBASE 1963 vs FRIB "isomerism first established" 1971.
+     - ⁷³Rb: NUBASE 1996 vs FRIB 1993 (a proton-unbound excited state seen in β-delayed protons).
+     - ¹⁷⁰Au: NUBASE 2002 vs FRIB 2004.
+     - → [nuc-72-105-m2](../dossiers/nuc-72-105-m2.md), [nuc-67-86-m1](../dossiers/nuc-67-86-m1.md), [nuc-37-33](../dossiers/nuc-37-33.md), [nuc-79-88](../dossiers/nuc-79-88.md)
+
+     **likely cause:** evaluation.
+
+131. **A typo inside FRIB.** The ⁷²Rb abstract's first sentence says "The first identification of 72 Br was reported in 2017", while the cited title is "Discovery of 72 Rb: A Nuclear Sandbank Beyond the Proton Drip Line". → [nuc-37-33](../dossiers/nuc-37-33.md)
+
+     **likely cause:** typo in the compilation.
+
 ## Mine (sampler and dossier errors caught)
 
 - **Hypernucleus ids and status.** The v1 hand list mixed id conventions and marked ²⁰⁹ΛPb "observed"; only ²⁰⁸ΛPb has been measured ([PRC 53, 1210 (1996)](https://doi.org/10.1103/PhysRevC.53.1210)). Fixed, with weights kept. → [exotic-lambda-nuc-82-126](../dossiers/exotic-lambda-nuc-82-126.md)
@@ -967,3 +989,9 @@ Measured values that disagree with each other or with models, and bookkeeping th
 - **Round 24.**
   - **Wrong discovery paper.** The FRIB helper picked the wrong paper on three of six ambiguity flags: ²⁸³Cn (1999 → FRIB's 2004Og07), ¹⁹⁷Po (1964 → 1965Br17) and ²¹³Ra's ground-state source on the isomer card (1952 → 1955Mo68, the same fix as round 16). All are corrected.
   - **Unchecked neighbour claims verified.** ²⁵⁷Es as the heaviest Es and ²⁸⁷⁻²⁹⁰Mc as observed were written before checking. Both are now verified against NUBASE.
+- **Round 25.**
+  - **Wrong discovery paper.** The FRIB helper picked the wrong paper on one of five ambiguity flags: ¹⁰²Sn (1993 → FRIB's 1994Le27). Corrected.
+  - **Memory-typed claims removed.** Three claims were removed:
+    - ²²³Fr as "the only Fr isotope in nature";
+    - a femtobarn cross-section figure on the Z = 119/120 cards;
+    - a vague ²⁰C table row.
