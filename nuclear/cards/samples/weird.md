@@ -514,6 +514,57 @@ Measured values that disagree with each other or with models, and bookkeeping th
 
     **likely cause:** evaluation (extrapolated mass), or a proton emitter slowed by the Coulomb barrier. A Penning-trap mass would settle it.
 
+## Added in round 12 (seed 20261239, `--no-repeat`)
+
+75. **Discovery credit is not the first-cited paper.** For ¹⁵⁶W and ¹⁶⁰Os the FRIB abstracts cite 2023Br10 first, but state: "Thus the primary credit for the discovery is given to Yang et al." (2024Ya04, submitted six days earlier). My round-7 bulk import used the first-cited key. Both rows of the [post-2020 list](post-2020-discoveries.csv) are now corrected, and a text scan of all 142 rows found no other credit notes. → [nuc-74-82](../dossiers/nuc-74-82.md), [nuc-76-84](../dossiers/nuc-76-84.md)
+
+    **likely cause:** mine (import heuristic); FRIB's text is explicit.
+
+76. **²⁸⁶Rg: three sources, three answers.**
+
+    | Source | What it says |
+    |---|---|
+    | NUBASE2020 | discovery year 2016, with the measured half-life "not trusted by evaluator", replaced by a 10# s estimate |
+    | ENSDF (Live Chart) | 11 (+51 −5) min |
+    | FRIB | "²⁸⁶Rg has not been discovered yet": the chain was a 2016 reassignment, later disfavoured, "still uncertain" |
+
+    My first draft of the card said "exists, observed 2016"; it is rewritten to "not established". → [nuc-111-175](../dossiers/nuc-111-175.md)
+
+    **likely cause:** evaluation (single disputed chain).
+
+77. **²⁶¹Rf: which state is the ground state?**
+    - NUBASE2020: ground state 2.1 s (82 % SF), isomer 74 s (α), flagged "&" (ordering uncertain).
+    - ENSDF via Live Chart: ground state 68(3) s, α.
+    - → [nuc-104-157](../dossiers/nuc-104-157.md)
+
+    **likely cause:** evaluation (unknown relative energies).
+
+78. **¹⁸⁷Ta half-life.** NUBASE2020 prints "2.3 m 6", i.e. 2.3(6) min. ENSDF gives 283(10) s = 4.7 min, which is 4.0σ away on NUBASE's error (our arithmetic). → [nuc-73-114](../dossiers/nuc-73-114.md)
+
+    **likely cause:** evaluation (newer data in ENSDF, or a NUBASE value error; not checked).
+
+79. **¹²⁴In: is the "isomer" the ground state?**
+    - NUBASE2020 gives the 8⁻ state E* = −20(60) keV ("BD"), i.e. possibly below the 3⁺ "ground state".
+    - ENSDF gives the ground state (1)⁺, not 3⁺.
+    - → [nuc-49-75](../dossiers/nuc-49-75.md)
+
+    **likely cause:** evaluation (β-decay end-point energies only).
+
+80. **Four more discovery-year disagreements** (extends items 52, 58, 64, 70, 73).
+
+    | Isomer | FRIB | NUBASE2020 |
+    |---|---|---|
+    | ¹²⁰ⁿSn | 1986 | 1987 |
+    | ¹⁴⁸ᵐPm | 1952 | 1951 |
+    | ¹⁹²ᵐPo | 2003 | 1999 |
+    | ¹²⁵ᵐCd | 1989 | 1986 |
+
+    **likely cause:** evaluation.
+
+81. **¹⁰Be half-life: 1.387(12) My (NUBASE2020) vs 1.51(4) My (ENSDF), 2.9σ apart.** ¹⁰Be is a standard cosmogenic dating isotope, so the choice matters for exposure ages (general). → [nuc-4-6](../dossiers/nuc-4-6.md)
+
+    **likely cause:** evaluation (ENSDF data set older).
+
 ## Mine (sampler and dossier errors caught)
 
 - **Hypernucleus ids and status.** The v1 hand list mixed id conventions and marked ²⁰⁹ΛPb "observed"; only ²⁰⁸ΛPb has been measured ([PRC 53, 1210 (1996)](https://doi.org/10.1103/PhysRevC.53.1210)). Fixed, with weights kept. → [exotic-lambda-nuc-82-126](../dossiers/exotic-lambda-nuc-82-126.md)
@@ -570,3 +621,8 @@ Measured values that disagree with each other or with models, and bookkeeping th
   - **Placeholder keys.** Five NSR keys I had left as placeholders ("1904Ru…") are filled from the abstracts.
   - **DOI citations checked.** All 149 DOI-linked citations were checked against Crossref first authors, and none were wrong.
   - **Arithmetic slip.** A Cs n = 286 transition frequency was 33× too high, with an invented "clock coincidence". Caught before writing the conclusion.
+- **Round 12** (rule in force: no names, initials, years or titles from memory).
+  - **Sources lines from FRIB records.** All Sources author strings are now generated from FRIB reference lines (`fribref.py` in the session scratchpad). Discovery sentences are quoted verbatim.
+  - **First key is not always the discovery.** Checking each card's Sources against the name in FRIB's first sentence showed that the first NSR key in the PDF text is not always the discovery paper: for ²⁶¹Rf (1970Gh01, not 2021Ko07) and ²⁸⁴Cn (2004Og07, not a 2007 review) the PDF layout put another key first. Both are fixed.
+  - **²⁸⁶Rg.** Its first draft took NUBASE's discovery year as proof of existence (item 76).
+  - **Named rule removed.** I removed a named spin-coupling rule I had typed from memory on ²⁴²Np.

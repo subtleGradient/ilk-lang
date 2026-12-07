@@ -116,8 +116,9 @@ Each dossier drawn by this stratum, and every dossier with a specific tag, has a
 | 20261236 | 30 | default weights + `--no-repeat` (60/40, no boost, no focus); 30 new, 0 re-draws | [draws-20261236.csv](draws-20261236.csv) |
 | 20261237 | 30 | default weights + `--no-repeat`; 30 new, including the ³⁹K Rydberg and Yb⁺ ²F₇/₂ holes | [draws-20261237.csv](draws-20261237.csv) |
 | 20261238 | 30 | default weights + `--no-repeat`; 30 new | [draws-20261238.csv](draws-20261238.csv) |
+| 20261239 | 30 | default weights + `--no-repeat`; 30 new, including the last cluster-state hole (¹⁰Be) | [draws-20261239.csv](draws-20261239.csv) |
 
-All 356 dossiers are in [`../dossiers/`](../dossiers/). Oddities found along the way are in [weird.md](weird.md).
+All 386 dossiers are in [`../dossiers/`](../dossiers/). Oddities found along the way are in [weird.md](weird.md).
 
 ## Dossier template
 
@@ -219,6 +220,11 @@ How the values are shown:
 - **Calibration cases:** ¹²C and ⁸Be are labelled calibration, "not scored".
 - **No state card yet:** ²⁰Ne, ²⁴Mg and ²⁸Si have no measured state card. Their predictions appear only as a context note on the ground-state card (²⁴Mg).
 - **Cluster-rotor:** committed in d6df4d2 but deliberately not used yet, because it is still in progress.
+
+**Cluster-rotor (round 12).** Machine #3 (committed in d6df4d2; [results](../../theory/results/cluster-rotor.md)) adds E(2⁺₁) and B(E2; 2⁺₁→0⁺) rows to N = Z α-conjugate **ground-state** cards only.
+- **Values:** the preregistered primary variant (raw FCC geometry, lowest allowed 2⁺) from `cluster-rotor-e2plus.json` and `cluster-rotor-be2.json`. The radius-scaled and "strongest-state" variants are not shown.
+- **Comparators and grades:** the per-nucleus grade (hit / near / miss / miss (absent)) and the machine's measured comparator are parsed from the results table, so the card shows exactly what the preregistered scoring used.
+- **Notes on each card:** the chart-wide verdict (the preregistered test fails), and whether the nucleus is in the A ≤ 28 calibration half of the error model or held out.
 
 **Moments (round 10).** `odd-block-moment.json` (machine #5, committed 608113b) adds a 🍏 μ row for odd-A ground states and, for context, on their isomer cards. Each row comes with:
 - the machine's verdict (it loses to free and quenched Schmidt lines);

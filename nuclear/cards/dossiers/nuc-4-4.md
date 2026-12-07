@@ -43,6 +43,8 @@ What the property machines in [`../../theory/`](../../theory/) give for this car
 | alpha-bond (N = Z α-conjugate only) | 🍏 7361.4 ± 97.6 keV/nucleon | 🍌 7062.4356 keV/nucleon (AME2020) | Δ = +299 keV/nucleon = +2.4 MeV total |
 | block-bond radius (0 fitted parameters) | 🍏 2.696 ± 0.500 fm | no measured radius | — |
 | alpha-bond radius | 🍏 2.696 ± 0.513 fm | no measured radius | — |
+| cluster-rotor E(2⁺₁) (rigid α rotor, prereg primary; 0 fitted parameters) | 🍏 3553 ± 1830 keV | 🍌 3030 keV (ENSDF, the machine's comparator) | x = +0.17, grade **hit** |
+| cluster-rotor B(E2; 2⁺₁→0⁺) | 🍏 20.6 ± 18.1 e²fm⁴ (multiplicative error) | no measured B(E2) | not graded (no measured value) |
 
 **Not a test on this state:** `nuc-4-4` is an alpha-gas **calibration** case (A ≤ 12), seen before the preregistration was frozen ([alpha-gas-prereg.md](../../theory/results/alpha-gas-prereg.md) §3). Agreement here is not a prediction.
 
@@ -60,6 +62,13 @@ Known failure modes ([block-bond results](../../theory/results/block-bond.md)):
 - **This card's A band (2-19).** BB-0 rms 6.6 MeV, mean +1.1 MeV over 93 measured nuclides.
 - **Radii.** Charge radii are about 18 % too large chart-wide (rms 0.87 fm): the FCC α lattice has about half of saturation density.
 - **Shells.** No shell effects are modelled; errors exceed shell energies.
+
+Cluster-rotor notes ([cluster-rotor results](../../theory/results/cluster-rotor.md)):
+
+- **Verdict (preregistered test fails).** Held-out (A ≥ 32): 3 of 11 B(E2) hit or near (rule: at least half), median |ln ratio| 1.02 against 0.56–0.71 for the FRDM2012, HFB-24 and BSkG3 β₂ tables; 0 of 16 E(2⁺) hit or near. It works only where cluster physics is known to work (⁸Be/¹²C energies; ²⁰Ne/²⁴Mg/⁶⁸Se B(E2)).
+- **Grades** are the results file's per-nucleus grades for the preregistered primary variant (raw FCC geometry, lowest allowed 2⁺): B(E2) hit |ln r| ≤ ln 1.5, near ≤ ln 3; E(2⁺) hit |x| ≤ 0.20, near ≤ 0.50; a predicted zero or missing 2⁺ against a measured one is "miss (absent)".
+- **Calibration half:** this nucleus (A ≤ 28) is in the error-model calibration set, so its ± band was set partly on it. The predicted value itself used no E2 data.
+
 
 Related card `ion-4-4-q3` (the H-like ion of this nucleus) has a 🍏 hydrogenic-1s ionization energy of 217.723 eV; see the machine notes in [machines.md](../../theory/machines.md).
 

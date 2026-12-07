@@ -128,6 +128,52 @@ def alpha_gas_rows(cid):
     return rows, notes
 
 
+# cluster-rotor (machine #3): per-nucleus grades and the machine's measured comparators are read
+# from the results table (preregistered primary variant = "raw + T2, lowest state").
+CR_TABLE = {}
+_crp = os.path.join(CARDS, "..", "theory", "results", "cluster-rotor.md")
+if "cluster-rotor-e2plus" in der and os.path.exists(_crp):
+    _sup = str.maketrans("⁰¹²³⁴⁵⁶⁷⁸⁹", "0123456789")
+    for line in open(_crp):
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) == 14 and re.match(r"^[⁰¹²³⁴⁵⁶⁷⁸⁹]+[A-Z][a-z]?$", cells[0]):
+            a_ = int(re.match(r"^([⁰¹²³⁴⁵⁶⁷⁸⁹]+)", cells[0]).group(1).translate(_sup))
+            CR_TABLE["nuc-%d-%d" % (a_ // 2, a_ // 2)] = {"set": cells[1], "E_meas": cells[3], "x": cells[4], "B_meas": cells[7], "r": cells[8], "grade": cells[13]}
+
+
+def cluster_rotor_rows(gid, a):
+    e = der.get("cluster-rotor-e2plus", {}).get("values", {})
+    b = der.get("cluster-rotor-be2", {}).get("values", {})
+    t = CR_TABLE.get(gid)
+    if gid not in e or not t:
+        return [], []
+    gb, ge = [g.strip() for g in (t["grade"].split("/") + ["·"])[:2]]
+    def g(x):
+        return "grade **%s**" % x if x not in ("·", "") else "not graded (no measured value)"
+    rows = []
+    ev, bv = e.get(gid), b.get(gid)
+    em = ("🍌 %s keV (ENSDF, the machine's comparator)" % t["E_meas"]) if t["E_meas"] else "no measured E(2⁺₁)"
+    bm = ("🍌 %s e²fm⁴ (ENSDF, the machine's comparator)" % t["B_meas"]) if t["B_meas"] else "no measured B(E2)"
+    if ev is None:
+        rows.append("| cluster-rotor E(2⁺₁) (rigid α rotor, prereg primary; 0 fitted parameters) | 🍏 no 2⁺ in the ground band (boson symmetry) | %s | %s |" % (em, g(ge)))
+        rows.append("| cluster-rotor B(E2; 2⁺₁→0⁺) | 🍏 absent | %s | %s |" % (bm, g(gb)))
+    else:
+        rows.append("| cluster-rotor E(2⁺₁) (rigid α rotor, prereg primary; 0 fitted parameters) | 🍏 %.0f ± %.0f keV | %s | %s%s |" % (ev["value"], ev["unc"], em, ("x = %s, " % t["x"]) if t["x"] else "", g(ge)))
+        if bv and bv["value"] < 1e-3:
+            rows.append("| cluster-rotor B(E2; 2⁺₁→0⁺) | 🍏 0 (lowest allowed 2⁺ is a dark K = 2 state) | %s | %s |" % (bm, g(gb)))
+        elif bv:
+            rows.append("| cluster-rotor B(E2; 2⁺₁→0⁺) | 🍏 %.1f ± %.1f e²fm⁴ (multiplicative error) | %s | %s%s |" % (bv["value"], bv["unc"], bm, ("ln ratio = %s, " % t["r"]) if t["r"] and t["r"] != "absent" else "", g(gb)))
+    notes = ["\nCluster-rotor notes ([cluster-rotor results](../../theory/results/cluster-rotor.md)):\n",
+             "- **Verdict (preregistered test fails).** Held-out (A ≥ 32): 3 of 11 B(E2) hit or near (rule: at least half), median |ln ratio| 1.02 against 0.56–0.71 for the FRDM2012, HFB-24 and BSkG3 β₂ tables; 0 of 16 E(2⁺) hit or near. It works only where cluster physics is known to work (⁸Be/¹²C energies; ²⁰Ne/²⁴Mg/⁶⁸Se B(E2)).",
+             "- **Grades** are the results file's per-nucleus grades for the preregistered primary variant (raw FCC geometry, lowest allowed 2⁺): B(E2) hit |ln r| ≤ ln 1.5, near ≤ ln 3; E(2⁺) hit |x| ≤ 0.20, near ≤ 0.50; a predicted zero or missing 2⁺ against a measured one is \"miss (absent)\"."]
+    if t["set"] == "cal":
+        notes.append("- **Calibration half:** this nucleus (A ≤ 28) is in the error-model calibration set, so its ± band was set partly on it. The predicted value itself used no E2 data.")
+    else:
+        notes.append("- **Held out:** the ± bands come from A ≤ 28 and are far too narrow here (held-out coverage 0/16 for E(2⁺), 1/11 for B(E2)).")
+    notes.append("")
+    return rows, notes
+
+
 BB = der.get("block-bond-binding", {}).get("audit", {})
 BBR = der.get("block-bond-radius", {}).get("audit", {})
 
@@ -216,6 +262,10 @@ def section(cid):
         else:
             notes.append("No machine output for `%s` (block-bond covers AME2020 nuclides plus the WS4/FRDM 'beyond' set; this card is outside it)." % gid)
         notes[:0] = ag_notes
+        if not rest:
+            cr_rows, cr_notes = cluster_rotor_rows(gid, a)
+            rows.extend(cr_rows)
+            notes.extend(cr_notes)
         agv = der.get("alpha-gas-0plus", {}).get("values", {})
         if not rest and gid in agv and gid in AG_NAMES:
             v = agv[gid]
