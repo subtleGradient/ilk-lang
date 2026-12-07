@@ -831,6 +831,31 @@ Measured values that disagree with each other or with models, and bookkeeping th
 
      **likely cause:** none (an estimate with no production route).
 
+## Added in round 24 (seed 20261251, `--no-repeat`)
+
+124. **Two more large superheavy-region half-life splits.**
+     - ²⁵⁴Lr: 12.0(9) s (NUBASE2020) vs 18.1(1.8) s (ENSDF), 3.0σ. ENSDF's value sits near the 20.3 s isomer found in 2019, which suggests the ENSDF number mixes both states (not checked).
+     - ²⁶¹Db: 4.7(1.0) s with SF 73 % (NUBASE2020) vs 1.8 (+0.4 −0.3) s with α listed first (ENSDF, evaluated 1999).
+     - → [nuc-103-151](../dossiers/nuc-103-151.md), [nuc-105-156](../dossiers/nuc-105-156.md)
+
+     **likely cause:** evaluation (unresolved isomer mixing; ENSDF age).
+
+125. **¹⁸⁰W 14⁻ isomer discovery: 1966 (NUBASE2020) vs 2002 (FRIB).** At 36 years, this is the largest FRIB-later gap in this log (previous largest: ¹³⁹ⁿNd, 28 years, item 83; checked by grepping this file). → [nuc-74-106-m2](../dossiers/nuc-74-106-m2.md)
+
+     **likely cause:** evaluation (an early tentative observation versus FRIB's criterion; not checked).
+
+126. **¹¹⁶Mo: Live Chart lists only β⁻n and β⁻2n as decay modes.** decay_1 = "B-N", decay_2 = "B-2N", with no plain β⁻. NUBASE2020 has β⁻ = 100 % with β⁻n ? and β⁻2n ?. → [nuc-42-74](../dossiers/nuc-42-74.md)
+
+     **likely cause:** evaluation export.
+
+127. **Third blind-test hit: ⁹⁸Sn (2025).** Drawn as "beyond NUBASE", it is the lightest tin known, two neutrons below ¹⁰⁰Sn. FRIB notes an earlier thesis report (2013). The post-2020 list row now links the dossier. → [nuc-50-48](../dossiers/nuc-50-48.md)
+
+     **likely cause:** discovery after the NUBASE2020 cut-off.
+
+128. **¹⁹⁷Po half-life: 53.6(9) s vs 84(16) s, 1.9σ** (NUBASE2020 vs ENSDF). → [nuc-84-113](../dossiers/nuc-84-113.md)
+
+     **likely cause:** evaluation.
+
 ## Mine (sampler and dossier errors caught)
 
 - **Hypernucleus ids and status.** The v1 hand list mixed id conventions and marked ²⁰⁹ΛPb "observed"; only ²⁰⁸ΛPb has been measured ([PRC 53, 1210 (1996)](https://doi.org/10.1103/PhysRevC.53.1210)). Fixed, with weights kept. → [exotic-lambda-nuc-82-126](../dossiers/exotic-lambda-nuc-82-126.md)
@@ -939,3 +964,6 @@ Measured values that disagree with each other or with models, and bookkeeping th
   - **Overreach softened.** "Rare case of an isomer-only weak decay" (¹⁸⁰ᵐHf) is now a plain energetics statement.
   - **Discovery flags.** All six FRIB ambiguity flags were correct.
   - **Wrong ranking.** I first called ¹²⁹In's gap the "second-largest logged". ¹⁸⁷Ta (4.0σ) ranks above it, so it is third; fixed after rechecking the log.
+- **Round 24.**
+  - **Wrong discovery paper.** The FRIB helper picked the wrong paper on three of six ambiguity flags: ²⁸³Cn (1999 → FRIB's 2004Og07), ¹⁹⁷Po (1964 → 1965Br17) and ²¹³Ra's ground-state source on the isomer card (1952 → 1955Mo68, the same fix as round 16). All are corrected.
+  - **Unchecked neighbour claims verified.** ²⁵⁷Es as the heaviest Es and ²⁸⁷⁻²⁹⁰Mc as observed were written before checking. Both are now verified against NUBASE.
