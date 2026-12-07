@@ -1,0 +1,216 @@
+{
+ "upstream": "01ada1f",
+ "m05_sha256": "7fa7671365965f611f41602f1d87c07e6f72ceac0cb2db21dc85f992a77a0b41",
+ "mode": "single",
+ "host": "tosh",
+ "machine": "x86_64",
+ "python": "3.12.16",
+ "numpy": "2.5.5",
+ "engine_build_s": 0.335382898003445,
+ "total_s": 10.95148621199769,
+ "peak_rss_MiB": 888.29296875,
+ "alpha": {
+  "E": -28.243249469856238,
+  "rE": 1.6898979092644426
+ },
+ "cores": [
+  {
+   "core": "16O",
+   "N_alpha": 4,
+   "A": 16,
+   "polyhedron": "regular tetrahedron",
+   "scales_fm": [
+    1.6
+   ],
+   "E_C3": -125.32663805995945,
+   "E_IE4": -128.19593211690872,
+   "E_exp_in_code": -127.619,
+   "rE": 2.578806842612429,
+   "rE_exp_in_code": 2.699,
+   "Sigma_bar": 0.36961751147863686,
+   "Sigma_p": 0.3694819459868011,
+   "Sigma_n": 0.36975307697047255,
+   "zeta": 0.816496580927726,
+   "distinct_rotations": [
+    4
+   ],
+   "wall_s": 0.012059597996994853
+  },
+  {
+   "core": "20Ne",
+   "N_alpha": 5,
+   "A": 20,
+   "polyhedron": "D3h trigonal bipyramid (axial 1.18 s)",
+   "scales_fm": [
+    1.85
+   ],
+   "E_C3": -175.54193543456617,
+   "E_IE4": -179.00736494582904,
+   "E_exp_in_code": -160.645,
+   "rE": 2.8245277784622598,
+   "rE_exp_in_code": 3.006,
+   "Sigma_bar": 0.3634761579670401,
+   "Sigma_p": 0.36334392858279896,
+   "Sigma_n": 0.3636083873512812,
+   "zeta": 0.7569798373912487,
+   "distinct_rotations": [
+    10
+   ],
+   "wall_s": 0.04989763200865127
+  },
+  {
+   "core": "24Mg",
+   "N_alpha": 6,
+   "A": 24,
+   "polyhedron": "D2h bitetrahedron/octahedron (0.92 s, 1.28 s)",
+   "scales_fm": [
+    1.98
+   ],
+   "E_C3": -203.05930819651584,
+   "E_IE4": -208.13622046019876,
+   "E_exp_in_code": -198.257,
+   "rE": 2.9285078903310664,
+   "rE_exp_in_code": 3.057,
+   "Sigma_bar": 0.39245420969473854,
+   "Sigma_p": 0.3923113576374358,
+   "Sigma_n": 0.39259706175204134,
+   "zeta": 0.7358565047267055,
+   "distinct_rotations": [
+    2
+   ],
+   "wall_s": 0.028766863004420884
+  },
+  {
+   "core": "28Si",
+   "N_alpha": 7,
+   "A": 28,
+   "polyhedron": "centre + puckered hexagon (1.18 s, z=+-0.32 s)",
+   "scales_fm": [
+    2.18
+   ],
+   "E_C3": -239.9437205335488,
+   "E_IE4": -247.50682966853046,
+   "E_exp_in_code": -236.537,
+   "rE": 3.2134535936297692,
+   "rE_exp_in_code": 3.122,
+   "Sigma_bar": 0.4007981560584739,
+   "Sigma_p": 0.40065170924251003,
+   "Sigma_n": 0.4009446028744378,
+   "zeta": 0.6453807633578543,
+   "distinct_rotations": [
+    7
+   ],
+   "wall_s": 0.36684360601066146
+  },
+  {
+   "core": "32S",
+   "N_alpha": 8,
+   "A": 32,
+   "polyhedron": "D4d square antiprism (z=+-0.62 s)",
+   "scales_fm": [
+    2.18
+   ],
+   "E_C3": -300.590426022848,
+   "E_IE4": -306.6407791414019,
+   "E_exp_in_code": -271.781,
+   "rE": 3.26196192496739,
+   "rE_exp_in_code": 3.261,
+   "Sigma_bar": 0.3806975961345859,
+   "Sigma_p": 0.3805602828122819,
+   "Sigma_n": 0.38083490945688997,
+   "zeta": 0.6485699777373283,
+   "distinct_rotations": [
+    4
+   ],
+   "wall_s": 0.414669366000453
+  },
+  {
+   "core": "36Ar",
+   "N_alpha": 9,
+   "A": 36,
+   "polyhedron": "centre + cube (0.72 s)",
+   "scales_fm": [
+    2.32
+   ],
+   "E_C3": -304.9144277258645,
+   "E_IE4": -313.4965709929196,
+   "E_exp_in_code": -306.717,
+   "rE": 3.419919613328039,
+   "rE_exp_in_code": 3.39,
+   "Sigma_bar": 0.3947806567415573,
+   "Sigma_p": 0.3946380771889945,
+   "Sigma_n": 0.39492323629412013,
+   "zeta": 0.6475859054837728,
+   "distinct_rotations": [
+    2
+   ],
+   "wall_s": 0.27233181000337936
+  },
+  {
+   "core": "40Ca",
+   "N_alpha": 10,
+   "A": 40,
+   "polyhedron": "tetrahedron 0.58 s + octahedron 1.22 s",
+   "scales_fm": [
+    2.42
+   ],
+   "E_C3": -310.8979377020472,
+   "E_IE4": -322.18344823065837,
+   "E_exp_in_code": -342.052,
+   "rE": 3.490164703266872,
+   "rE_exp_in_code": 3.478,
+   "Sigma_bar": 0.4278464295562999,
+   "Sigma_p": 0.4276898187240853,
+   "Sigma_n": 0.42800304038851456,
+   "zeta": 0.5753848597020053,
+   "distinct_rotations": [
+    2
+   ],
+   "wall_s": 0.4563672270014649
+  },
+  {
+   "core": "52Fe",
+   "N_alpha": 13,
+   "A": 52,
+   "polyhedron": "centre + icosahedron (1.22 s)",
+   "scales_fm": [
+    2.62
+   ],
+   "E_C3": -515.9967843835323,
+   "E_IE4": -531.1652139718013,
+   "E_exp_in_code": -447.698,
+   "rE": 3.7042551948151314,
+   "rE_exp_in_code": 3.6,
+   "Sigma_bar": 0.4262527825340108,
+   "Sigma_p": 0.4261001892630962,
+   "Sigma_n": 0.4264053758049254,
+   "zeta": 0.5805158349620403,
+   "distinct_rotations": [
+    3
+   ],
+   "wall_s": 3.662092800004757
+  },
+  {
+   "core": "56Ni",
+   "N_alpha": 14,
+   "A": 56,
+   "polyhedron": "octahedron 0.88 s + cube 0.76 s",
+   "scales_fm": [
+    2.68
+   ],
+   "E_C3": -557.236424100744,
+   "E_IE4": -579.7133280804987,
+   "E_exp_in_code": -483.996,
+   "rE": 3.7387557190320004,
+   "rE_exp_in_code": 3.75,
+   "Sigma_bar": 0.46177085157897424,
+   "Sigma_p": 0.46160419346157483,
+   "Sigma_n": 0.4619375096963737,
+   "zeta": 0.5769877569269468,
+   "distinct_rotations": [
+    2
+   ],
+   "wall_s": 5.350518114006263
+  }
+ ]
+}

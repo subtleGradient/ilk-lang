@@ -1,7 +1,7 @@
 ---
 id: task-nuclear-calc-anchor-slater-replay
 level: low
-status: pending
+status: in-progress
 blocked_by: []
 ---
 
