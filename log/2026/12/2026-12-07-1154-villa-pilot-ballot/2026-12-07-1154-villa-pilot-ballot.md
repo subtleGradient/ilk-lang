@@ -18,6 +18,8 @@ The [six waiting challengers](challengers.md) cover a silent bedside short, base
 
 **Q2 receipt:** 1/C by a long shot. Tom wanted to inspect the object and know why someone was sneaking. He said he'd comment and subscribe to find out; that's stated intent, not observed TikTok behavior. He saw the furniture, two sumo contestants and key in 2/D, but didn't care about the people or what they were doing. The useful difference was the question he volunteered, not the number of unexplained objects. Don't collapse the two wins into a rule that every pilot needs a sneaking character.
 
+**S1 receipt:** A, **Ten / Hundred**, over C, **Loose Board**. Tom would subscribe to both; A won on questions about relationships, status and value. C stays eligible for third place. Use stable short names drawn from a visible detail, not teaser copy. Q3 names: E, **Live Mic**; F, **Hold the Line**.
+
 Eight distinct pilots enter four opening pairs. Compare winners in two semifinals and a final. Compare the two losing semifinalists for the third slot. **Eight decisions total give a lead pilot and two other commissions.** This is a fast bracket, not an assertion that an early loser could never beat a finalist. Pairs, not a ranked menu, are the default presentation. Swap left/right display order on alternating ballots; keep the IDs unchanged.
 
 Record only Tom's actual votes with [`ballot.py`](ballot.py), run from any directory. Without arguments it prints the open pair; `python3 ballot.py vote Q1 B` illustrates the syntax, **not a recorded vote**. The script creates a sibling `votes.tsv`. Commit the receipt after each vote and return the next pair. If a slot is redealt, keep a dated replacement note so that the slot's vote always has a traceable version.
