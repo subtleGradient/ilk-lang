@@ -2,7 +2,7 @@
 id: task-nuclear-calculators
 level: medium
 status: pending
-blocked_by: ["task-nuclear-calc-trinucleon-ff-score", "task-nuclear-calc-np-archive", "task-nuclear-calc-mirror-timing", "task-nuclear-calc-m05-crossing", "task-nuclear-calc-m04-two-revision", "task-nuclear-calc-gamma-a7-replay", "task-nuclear-calc-gamma-pattern-design", "task-nuclear-calc-b11-gamma", "task-nuclear-calc-b11-source-audit", "task-nuclear-calc-anchor-slater-prereg", "task-nuclear-calc-odd-spins", "task-nuclear-calc-three-cluster-projector", "task-nuclear-cards-alpha-gas-3b", "task-nuclear-cards-ilk-port", "task-nuclear-calc-ilk-alphagas", "task-nuclear-gap-loop-lap1", "task-nuclear-gap-loop-lap2"]
+blocked_by: ["task-nuclear-calc-trinucleon-ff-score", "task-nuclear-calc-np-archive", "task-nuclear-calc-mirror-timing", "task-nuclear-calc-m05-crossing", "task-nuclear-calc-m04-two-revision", "task-nuclear-calc-gamma-a7-replay", "task-nuclear-calc-gamma-pattern-design", "task-nuclear-calc-b11-source-audit", "task-nuclear-calc-anchor-slater-prereg", "task-nuclear-calc-odd-spins", "task-nuclear-calc-three-cluster-projector", "task-nuclear-cards-alpha-gas-3b", "task-nuclear-cards-ilk-port", "task-nuclear-calc-ilk-alphagas", "task-nuclear-gap-loop-lap1", "task-nuclear-gap-loop-lap2"]
 ---
 
 # Calculators from Binyamin's theory that work, ranked and tested
