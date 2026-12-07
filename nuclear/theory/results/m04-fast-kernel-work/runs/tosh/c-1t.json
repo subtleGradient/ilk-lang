@@ -10,34 +10,34 @@
  "numpy": "2.5.5",
  "cpus": 8,
  "load_before": [
-  15.27099609375,
-  11.23193359375,
-  9.7861328125
+  3.9736328125,
+  4.10400390625,
+  4.6748046875
  ],
  "load_after": [
-  9.38427734375,
-  10.162109375,
-  9.69384765625
+  5.07177734375,
+  4.53564453125,
+  4.75048828125
  ],
- "wall_s": 255.18416084398632,
- "cpu_s": 251.380308268,
- "peak_rss_mib": 96.8203125,
+ "wall_s": 164.23498377698706,
+ "cpu_s": 163.71845742,
+ "peak_rss_mib": 96.5,
  "stages": [
   {
-   "line": "[Stage 1/4 | +  1.2s] Checks, 8Be WKB, & Hoyle Jacobi done...",
-   "rss_mib": 88.203125
+   "line": "[Stage 1/4 | +  0.7s] Checks, 8Be WKB, & Hoyle Jacobi done...",
+   "rss_mib": 87.92578125
   },
   {
-   "line": "[Stage 2/4 | + 26.8s] Z=1..3 (2H..7Be) & B(E2)/B(M1) done...",
-   "rss_mib": 93.6953125
+   "line": "[Stage 2/4 | + 23.2s] Z=1..3 (2H..7Be) & B(E2)/B(M1) done...",
+   "rss_mib": 93.5
   },
   {
-   "line": "[Stage 3/4 | + 41.4s] Z=4,5 (9Be, Full-K 10B) done...",
-   "rss_mib": 94.6953125
+   "line": "[Stage 3/4 | + 31.8s] Z=4,5 (9Be, Full-K 10B) done...",
+   "rss_mib": 94.375
   },
   {
-   "line": "[Stage 4/4 | +255.2s] Z=6,7 (12C..14N) done...",
-   "rss_mib": 96.8203125
+   "line": "[Stage 4/4 | +164.2s] Z=6,7 (12C..14N) done...",
+   "rss_mib": 96.5
   }
  ],
  "calls": {
@@ -58,21 +58,21 @@
   "eval_be2_gcm": 2
  },
  "self_s": {
-  "slater_ie_covariant": 209.2112167995947,
-  "r2_ilam_cov": 11.490994121617405,
-  "delta_t_box_unified": 11.094957981520565,
-  "batch_euler_states": 7.6531971139484085,
-  "q2_slater_batch": 7.02407876244979,
-  "delta_t_gordon_perp": 5.824537052860251,
-  "eval_be2_full_k": 1.1043328060186468,
-  "prep_config": 0.4901502800057642,
-  "orb_f_mats": 0.3374035879969597,
-  "engine_init": 0.17224361200351268,
-  "run_full_k_cov": 0.08818822968169115,
-  "eval_be2_gcm": 0.07629804319003597,
-  "solve_hw_spectrum": 0.02132830093614757,
-  "c3_full_svd": 0.0021022509899921715,
-  "det_and_minors": 0.0017026080167852342
+  "slater_ie_covariant": 130.73426463117357,
+  "r2_ilam_cov": 7.590658182714833,
+  "delta_t_box_unified": 6.978161537786946,
+  "batch_euler_states": 6.081297407246893,
+  "q2_slater_batch": 5.758983892039396,
+  "delta_t_gordon_perp": 4.875110983790364,
+  "eval_be2_full_k": 1.0751447191287298,
+  "prep_config": 0.31602369286702015,
+  "orb_f_mats": 0.2068496519641485,
+  "engine_init": 0.10750634898431599,
+  "run_full_k_cov": 0.04119660067954101,
+  "eval_be2_gcm": 0.03556968297925778,
+  "solve_hw_spectrum": 0.01424509211210534,
+  "c3_full_svd": 0.0013470579870045185,
+  "det_and_minors": 0.0010677440150175244
  },
  "solves": [
   {
@@ -516,5 +516,5 @@
    ]
   }
  ],
- "utc": "2026-12-07T21:02:16Z"
+ "utc": "2026-12-07T22:59:52Z"
 }

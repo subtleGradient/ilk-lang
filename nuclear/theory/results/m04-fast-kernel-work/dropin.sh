@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The drop-in instructions, followed literally in an empty directory: a copy of the upstream script, the two
-# package folders beside it, and the three lines before main(). Then `m04core.py replay` against a reference.
+# package folders beside it, and four lines added before main(). Then `m04core.py replay` against a reference.
 #
 #   dropin.sh REFERENCE.txt        run from the repository root; PYTHON (default ilk-python) needs NumPy and SciPy
 set -eu

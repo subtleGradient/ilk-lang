@@ -1,6 +1,6 @@
 {
- "reference": "nuclear/theory/results/m04-fast-kernel-work/runs/cake/py",
- "new": "nuclear/theory/results/m04-fast-kernel-work/runs/cake/c",
+ "reference": "runs/cake/py",
+ "new": "runs/cake/c",
  "blocks": {
   "4He": {
    "solves": 1,

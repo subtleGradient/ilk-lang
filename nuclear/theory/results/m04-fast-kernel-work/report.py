@@ -47,17 +47,22 @@ def speed():
     return "\n".join(out).strip()
 
 
+HELPERS = ("batch_4center_mw", "c3_full_svd", "det_and_minors")  # timed separately; only the Python calls them
+
+
 def functions():
     out = ["| function (self time, s) | " + " | ".join(f"{h} {k}" for h in HOSTS for k, _ in RUNS) + " |",
            "|---|" + "---|" * (len(HOSTS) * len(RUNS))]
     runs = [load(h, k) for h in HOSTS for k, _ in RUNS]
+
+    def row(label, value):
+        out.append(f"| {label} | " + " | ".join("—" if not r else f"{value(r):.1f}" for r in runs) + " |")
+
     for f in FUNCS:
-        out.append(f"| `{f}` | " + " | ".join("—" if not r else f"{r['self_s'].get(f, 0.0):.1f}" for r in runs) + " |")
-    out.append("| everything else | " + " | ".join(
-        "—" if not r else f"{r['wall_s'] - sum(r['self_s'].get(f, 0.0) for f in FUNCS):.1f}" for r in runs) + " |")
-    out.append("")
-    out.append("The Python's `slater_ie_covariant` row holds its nested calls' own entries separately "
-               "(`batch_4center_mw`, `c3_full_svd`, `det_and_minors`), so for Python they are in 'everything else'.")
+        row(f"`{f}`", lambda r, f=f: r["self_s"].get(f, 0.0))
+    row("Python helpers of those (`batch_4center_mw`, `c3_full_svd`, `det_and_minors`)",
+        lambda r: sum(r["self_s"].get(f, 0.0) for f in HELPERS))
+    row("everything else", lambda r: r["wall_s"] - sum(r["self_s"].get(f, 0.0) for f in FUNCS + HELPERS))
     return "\n".join(out)
 
 
@@ -82,8 +87,9 @@ def main():
         return
     text = DOC.read_text()
     for name, body in tables.items():
-        text = re.sub(rf"(<!-- tables:{name} -->\n).*?(\n<!-- /tables -->)", lambda m: m[1] + "\n" + body + "\n" + m[2],
-                      text, flags=re.S)
+        text, n = re.subn(rf"(<!-- tables:{name} -->).*?(<!-- /tables -->)",
+                          lambda m: f"{m[1]}\n\n{body}\n\n{m[2]}", text, flags=re.S)
+        assert n == 1, f"marker tables:{name} not found once"
     DOC.write_text(text)
 
 
