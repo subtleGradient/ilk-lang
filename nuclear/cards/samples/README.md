@@ -111,8 +111,10 @@ Each dossier drawn by this stratum, and every dossier with a specific tag, has a
 | 20261231 | 13 | expensive only, `--boost-holes 4 --hand-only --focus halo,shape_isomer:300` (all 4 remaining halos, all 9 remaining shape/isomer entries) | [draws-20261231.csv](draws-20261231.csv) |
 | 20261232 | 3 | existence only, `--boost-holes 4 --anion-weight 0.08 --focus anion,antimatter:500` (Ar⁻, Ne⁻, anti-⁶Li) | [draws-20261232.csv](draws-20261232.csv) |
 | 20261233 | 6 | existence only, `--boost-holes 40 --focus excited_atom:500` (5 Rydberg, H 2S; no Li/K, see below) | [draws-20261233.csv](draws-20261233.csv) |
+| 20261234 | 30 | **default weights** (60/40, no boost, no focus); 21 new cards, 9 re-draws of existing dossiers | [draws-20261234.csv](draws-20261234.csv) |
+| 20261235 | 12 | default weights; 9 new, 3 re-draws (taken next in order to reach about 30 new cards) | [draws-20261235.csv](draws-20261235.csv) |
 
-All 236 dossiers are in [`../dossiers/`](../dossiers/). Oddities found along the way are in [weird.md](weird.md).
+All 266 dossiers are in [`../dossiers/`](../dossiers/). Oddities found along the way are in [weird.md](weird.md).
 
 ## Dossier template
 
@@ -236,6 +238,13 @@ python3 -B nuclear/cards/samples/coverage.py
 - **Use in round 5:** the user asked to prioritise the remaining holes (ion classes, cluster states, exotic atoms). F = 3 was used on `ion, cluster_state, exotic_atom, exotic_hyper` for 20261217–19, then F = 10 on `ion, cluster_state` for a 3-card seed (20261220) that reached the Hoyle state.
 - **Effect:** the ion classes He-like, bare and low-charge, and the Hoyle state, are now covered.
 - **Still empty (fixed in round 6, below):** negative ions remain at 0. Their weight is small even after focusing (q = −1 gets 0.15 of a 1/√q-normalised distribution per element). A dedicated hand list of real negative ions (H⁻, Au⁻, Cl⁻, …) would be the next fix.
+
+### Default-weight rounds and re-draws (round 8)
+
+Without `--boost-holes`, nothing excludes cards drawn in earlier seeds. Each seed still draws without replacement within itself.
+- **Re-draws:** a draw of a card that already has a dossier is kept in the log as drawn. It gets no new dossier and counts as a re-draw.
+- **Round 8:** 12 of 42 draws were re-draws (29 %), all of high-weight hand-list cards ([weird.md](weird.md) item 62).
+- **Stopping rule:** seed 20261235 was taken next in order, with n = 12, to bring the number of new cards to 30. The n was fixed before drawing.
 
 ### Draining the hand lists (round 7)
 

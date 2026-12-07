@@ -1,0 +1,18 @@
+# sampler: nuclear/cards/samples/sample.py --seed 20261235 --n 12 --strata existence:0.6,expensive:0.4
+# input ground-states.csv sha256=c942d8c12143c3454fc7f84e731ae28b9561646903fe8e60643f3d0f47227135
+# input nubase_4.mas20.txt sha256=1585a5eea86c5e17e90307c7e6e786d060049c4039e392a261ff6db977df9859
+# p_draw = probability of this card on a single draw under these strata (before de-duplication)
+# expensive_tags = every 'expensive' subclass the card belongs to, whichever stratum drew it
+draw,card_id,stratum,category,label,weight_in_category,p_draw,expensive_tags,note
+1,nuc-50-80,existence,nuclide_known,130Sn,0.420322,0.000107,abinitio_heavy,evaluated_finite 3.72 m; mass evaluated_non_extrapolated
+2,nuc-49-82,expensive,rprocess,131In,0.311758,0.0002,abinitio_heavy|rprocess,evaluated_finite 261.5 ms; mass evaluated_non_extrapolated
+3,exotic-muonium,expensive,exotic_hyper,muonium (mu+ e-),1,0.00385,exotic_hyper,observed
+4,nuc-51-78-m2,existence,isomer,129Sb-m2,0.124011,5.53e-05,shape_isomer,isomer E*=1861.06 keV T1/2=2.23 us
+5,nuc-48-77-m2,expensive,shape_isomer,125Cd-m2,0.0475417,7.07e-05,shape_isomer,isomer E*=1648 keV T1/2=19 us
+6,nuc-25-40,existence,nuclide_known,65Mn,0.294938,7.53e-05,abinitio_heavy,evaluated_finite 91.9 ms; mass evaluated_non_extrapolated
+7,nuc-66-98,existence,nuclide_known,164Dy,1,0.000255,abinitio_heavy,stable stbl; mass evaluated_non_extrapolated
+8,ion-91-140-q91,existence,ion,231Pa +91,0.0317482,1.53e-05,,charge state +91 of 91 electrons
+9,exotic-antiprotonic-helium,existence,exotic_atom,antiprotonic helium (He++ pbar e-),1,0.00385,exotic_hyper,observed
+10,nuc-49-71,expensive,rprocess,120In,0.351428,0.000226,abinitio_heavy|rprocess,evaluated_finite 3.08 s; mass evaluated_non_extrapolated
+11,exotic-lambda-nuc-1-1,existence,hypernucleus,hypertriton (Lambda 3H),1,0.00521,exotic_hyper,observed 1950s
+12,nuc-52-63,existence,nuclide_known,115Te,0.427466,0.000139,abinitio_heavy|heavy_odd,evaluated_finite 5.8 m; mass evaluated_non_extrapolated

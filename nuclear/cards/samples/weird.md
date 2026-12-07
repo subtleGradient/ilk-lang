@@ -385,6 +385,9 @@ Measured values that disagree with each other or with models, and bookkeeping th
 
 53. **²²⁹ᵐTh energy:** NUBASE2020 has 8.15(10) eV; the 2024 laser resonance gives 2020.409(7) THz = 8.3557 eV. That is 2.1σ apart on NUBASE's error. → [nuc-90-139-m1](../dossiers/nuc-90-139-m1.md)
 
+    - **NUBASE's inputs:** its remark says 8.15(10) eV is "rounded from 8.15(0.10) eV, average 20Si22 = 8.10(0.17) eV, 20Ge.A = 8.09(+0.14−0.19) eV, 19Se13 = 8.28(0.03,stat)(0.16,syst) eV".
+    - **All low:** every input sits below the laser value (by 0.08 to 0.27 eV).
+
     **likely cause:** measurement (pre-2024 indirect determinations); now resolved by direct laser excitation.
 
 54. **¹⁸⁰ᵐTa limit superseded.** NUBASE2020 gives > 45 Py. The Majorana Demonstrator (2023) excludes T½ < 2.9 × 10¹⁷ y in all channels, with limits up to 1.5 × 10¹⁹ y. → [nuc-73-107-m1](../dossiers/nuc-73-107-m1.md)
@@ -402,6 +405,38 @@ Measured values that disagree with each other or with models, and bookkeeping th
 57. **A ³¹Ne decay mode that NUBASE does not list.** Live Chart lists "B-4N" for ³¹Ne; NUBASE2020 has only β⁻n ? and β⁻2n ?. → [nuc-10-21](../dossiers/nuc-10-21.md)
 
     **likely cause:** evaluation export.
+
+## Added in round 8 (seeds 20261234–35: default weights, no boost, no focus)
+
+58. **Discovery-year disagreements are routine for isomers** (extends item 52).
+
+    | Isomer | FRIB | NUBASE2020 |
+    |---|---|---|
+    | ¹⁷⁶ᵐYb | 1962 | 1967 |
+    | ⁹¹ᵐTc | 1976 | 1975 |
+    | ¹²⁵ⁿCd | 2012 | 2011 |
+
+    - **Ground states too:** ¹¹⁵Te is 1960 in FRIB and 1961 in NUBASE2020.
+    - Of the 7 isomer cards drawn this round, 3 disagree on the year. Some ±1 differences are probably online-publication vs issue year; the 1962/1967 case is not.
+    - → [nuc-70-106-m1](../dossiers/nuc-70-106-m1.md), [nuc-43-48-m1](../dossiers/nuc-43-48-m1.md), [nuc-48-77-m2](../dossiers/nuc-48-77-m2.md)
+
+    **likely cause:** evaluation (credit criteria; publication-date conventions).
+
+59. **¹⁸³ᵐHg half-life: an estimate in NUBASE2020, measured since.** NUBASE2020 gives "> 5# µs" for the 13/2⁺ isomer; its decay was first observed in 2022, at 290(30) µs (PLB 833, 137345). → [nuc-80-103](../dossiers/nuc-80-103.md)
+
+    **likely cause:** evaluation cut-off (newer data).
+
+60. **¹⁴⁵Dy half-life:** 9.5(1.0) s (NUBASE2020) vs 6(2) s (ENSDF), 1.6σ apart. → [nuc-66-79](../dossiers/nuc-66-79.md)
+
+    **likely cause:** evaluation (input selection).
+
+61. **The hydrogenic-1s drift continues to Z = 91** (extends item 36). For H-like Pa, the machine gives 🍏 128935 eV against NIST's 🍊 128507(3) eV: +428 eV (+3330 ppm). The offset grows steeply with Z: Be +26, F +93, Gd +1471, Pa +3330 ppm. → [ion-91-140-q91](../dossiers/ion-91-140-q91.md)
+
+    **likely cause:** model (no QED, no finite nuclear size).
+
+62. **Repeat rate under default weights.** With no hole boost, 12 of the 42 draws (29 %) were cards that already had dossiers. All 12 were hand-list or other high-weight cards (Ps⁻, muonium, the hypertriton, ¹¹Li, ¹¹Be, ³¹Ne, ²⁹F, the Hoyle state, …). The expensive stratum's hand-listed subclasses are small populations with large weights. So a "representative" deck keeps re-drawing them, and the long tail of ordinary nuclides grows only through the existence stratum. → [README](README.md#batches)
+
+    **likely cause:** sampler design (by construction, not an error).
 
 ## Mine (sampler and dossier errors caught)
 
@@ -436,3 +471,6 @@ Measured values that disagree with each other or with models, and bookkeeping th
   - **Seed peeking.** For Li/K Rydberg cards I first ran seeds 20261233–37 into scratch files and looked at the draws. That is seed-peeking. I discarded those runs and then used seed 20261233 as-is with n = 6, which drew no Li or K. Disclosed in the README.
   - **Ran another owner's script.** I ran `data/post2020/scripts/score.py` in place, which rewrote `scores_dripline.csv`. I reverted it with `git checkout` and reran it only on a scratch copy.
   - **Wrong author.** The H-dibaryon draft named the Belle paper's first author as "Kim" from memory. Replaced with "Belle Collaboration".
+- **Round 8.**
+  - **Bare-ion text.** The theory generator told bare-ion cards that the "many-electron pipeline is not built". A bare nucleus has no electrons at all. Fixed: bare ions now get their own sentence. This also rewrote the committed F⁹⁺ card.
+  - **²²⁹ᵐTh check.** Last round I quoted NUBASE's ²²⁹ᵐTh 8.15(10) eV without reading the remark. The legend says precise values for that isomer are "given in the comments". I checked: 8.15(10) eV is the remark's average, so the card was right. Item 53 now lists the inputs.

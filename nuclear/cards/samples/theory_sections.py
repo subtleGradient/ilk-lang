@@ -153,7 +153,11 @@ def section(cid):
             rows.append("| hydrogenic-1s (Dirac point-nucleus formula with reduced mass, 0 fitted parameters) | 🍏 %.10g eV | %s |" % (v["value"], comp))
         elif mi:
             z, n, q = map(int, mi.groups())
-            notes.append("No machine covers this card. hydrogenic-1s computes only the H-like ion (charge +%d); this ion has %d electrons. The theory's many-electron atomic pipeline is not built ([property map](../../theory/property-map.md))." % (z - 1, z - q))
+            if q == z:
+                hl = der.get("hydrogenic-1s", {}).get("values", {}).get("ion-%d-%d-q%d" % (z, n, z - 1))
+                notes.append("This card is a bare nucleus: no electrons, so there is no atomic property to compute. Its formation energy from the H-like ion is the H-like 1s ionization energy%s. The nucleus itself is covered by the nuclide card `nuc-%d-%d`." % ((", for which hydrogenic-1s gives 🍏 %.6g eV (card `ion-%d-%d-q%d`)" % (hl["value"], z, n, z - 1)) if hl else "", z, n))
+            else:
+              notes.append("No machine covers this card. hydrogenic-1s computes only the H-like ion (charge +%d); this ion has %d electrons. The theory's many-electron atomic pipeline is not built ([property map](../../theory/property-map.md))." % (z - 1, z - q))
         elif re.match(r"ion-\d+-\d+-qm1", cid):
             notes.append("No machine covers this card. It is a negative ion (one electron more than the neutral atom), and electron affinities need the many-electron atomic pipeline, which is not built ([property map](../../theory/property-map.md)).")
         else:
