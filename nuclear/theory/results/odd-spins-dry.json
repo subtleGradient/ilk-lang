@@ -1,0 +1,59 @@
+{
+ "mode": "dry",
+ "env": {
+  "pin": "03af72a",
+  "m05_sha256": "f49585c12193a5d1c3b29949edcc0bf976c6e8d425407f8e97ee23587b0b94ff",
+  "own_sha256": {
+   "odd_spins.py": "ec22f8aac6ff74dcd1fd0a6295edda13157ffb5dfdf59362b516ff6cbe31ae00",
+   "odd_spins_ws.py": "c5a458cd8ea4d0c167253009e21b794215ce327782477ad44e42f839ab0caa24",
+   "odd_spins_data.py": "ab0ab075d303393a2b5f6671eeb92ed243dd8a48ef6389f018d5e0cc9622a624"
+  },
+  "host": "cake",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.10",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "time_utc": "2026-12-07T15:58:45Z"
+ },
+ "grids": [
+  [
+   18.0,
+   320
+  ],
+  [
+   27.0,
+   480
+  ],
+  [
+   36.0,
+   640
+  ],
+  [
+   18.0,
+   640
+  ]
+ ],
+ "author_grid": [
+  18.0,
+  320
+ ],
+ "lmax": 5,
+ "dry": {
+  "n": {
+   "n_arrays": 6,
+   "shapes_ok": true,
+   "finite": true,
+   "solver_finite": true
+  },
+  "p": {
+   "n_arrays": 6,
+   "shapes_ok": true,
+   "finite": true,
+   "solver_finite": true
+  }
+ },
+ "polyhedron_default_14": "O_h Rhombic Dodec (6a+8a)",
+ "n_candidates_14": 2,
+ "wall_s": 0.3,
+ "peak_rss_mib": 100.9
+}

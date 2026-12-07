@@ -1,7 +1,7 @@
 ---
 id: task-nuclear-calc-odd-spins
 level: low
-status: pending
+status: in-progress
 blocked_by: ["task-nuclear-calc-anchor-slater-replay"]
 ---
 
