@@ -34,8 +34,16 @@ Radial freedom (CHOICE-8 alternative; default n_rad_extra=0 = pure HO as before)
   variational. Radial excitations are built in the Cartesian basis as P_{N+2} r^2 |n l j m> with the
   standard sign of <R_{n+1 l}|r^2|R_{n l}>, so the radial functions used by the V_LS fold match.
 
-Scope: validation on M05's own cores only (4He, 16O, 40Ca, 56Ni). The CLI refuses other nuclei.
-`occupation=` (explicit subshell lists) exists for cost receipts with nonphysical occupations only.
+Release gates (log/2026/12/2026-12-07-astrapair-gan-heavy-anchors/FINAL.md; anchor_slater_gates.py):
+  pn spatial exchange integrates the swapped kets with their own species' widths (pn_exchange="repaired"; the
+  pre-gate "legacy" bra-width form stays selectable for the published shifts); intrinsic radii and skins via
+  D_q = <|sum_q r_i|^2> (radii()); V_LS grid endpoint r_so is a parameter (GRIDS); READINGS holds the primary and
+  the five one-change variants (global Sigma, kappa 0/1, scalar secant/curvature); design_occupation() gives the
+  frozen closures. M05 file: 01ada1f, or any file whose engine span equals 01ada1f's (03af72a does; see load_m05).
+
+Scope: this module evaluates whatever it is given. Its drivers (anchor_slater_run/_scale/_gates) compute only
+M05's own cores (4He, 16O, 40Ca, 56Ni), the (2,8)/(8,2) Sigma/radius fixtures and nonphysical cost occupations.
+`occupation=` takes explicit subshell lists (design_occupation() inputs, or nonphysical cost occupations).
 """
 import functools
 import hashlib

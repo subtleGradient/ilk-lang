@@ -37,6 +37,11 @@ RUN_JSON = SC.RUN_JSON
 TRIAL_40CA = (1.7569406263, -412.983015)       # exposed equal-width receipt (fidelity-tosh.json, 40Ca/equal_b)
 STARTS = ((1.4, 1.4), (2.4, 2.4))
 BOUNDS = ((0.9, 3.5), (0.9, 3.5))
+# Replay ftol (anchor_slater_run.py). gtol 1e-3 MeV/fm, not the replay's 1e-4: at 40Ca's curvature (~1.3e3 MeV/fm^2)
+# 1e-4 asks for b to 1e-7 fm, where E moves by ~1e-11 MeV (roundoff), and the line search ends ABNORMAL at the
+# minimum. 1e-3 still fixes b to ~1e-6 fm and E to ~1e-9 MeV.
+GATE_LBFGS = {"ftol": 1e-10, "gtol": 1e-3}
+H_GRAD = 1e-5                                 # central-difference step (fm)
 
 
 def code_hash():
@@ -186,14 +191,21 @@ def min_job(args):
     def f(x):
         nev[0] += 1
         return c.energy(x[0], x[1])
+
+    def fg(x):   # central differences: forward differences (replay) left 6/96 line searches ABNORMAL at the minimum
+        g = np.array([(f(x + H_GRAD * e) - f(x - H_GRAD * e)) / (2 * H_GRAD) for e in np.eye(2)])
+        return f(x), g
     t0 = time.perf_counter()
-    res = minimize(f, np.array(start), method="L-BFGS-B", bounds=BOUNDS,
-                   options={"ftol": 1e-13, "gtol": 1e-6, "eps": 1e-6, "maxiter": 200})
+    res = minimize(fg, np.array(start), jac=True, method="L-BFGS-B", bounds=BOUNDS, options=GATE_LBFGS)
+    restarts = 0
+    while not res.success and restarts < 3:   # restart from the endpoint (fresh L-BFGS memory), recorded
+        res = minimize(fg, res.x, jac=True, method="L-BFGS-B", bounds=BOUNDS, options=GATE_LBFGS)
+        restarts += 1
     wall = time.perf_counter() - t0
     d = c.energy(res.x[0], res.x[1], detail=True)
     d = {k: d[k] for k in DETAIL}
     interior = all(lo + 1e-3 < v < hi - 1e-3 for v, (lo, hi) in zip(res.x, BOUNDS))
-    d.update({"success": bool(res.success), "message": str(res.message), "interior": interior, "nit": int(res.nit),
+    d.update({"success": bool(res.success), "message": str(res.message), "interior": interior, "nit": int(res.nit), "restarts": restarts,
               "n_eval": nev[0], "wall_s": wall, "per_eval_s": wall / max(nev[0], 1), "start": start,
               "peak_rss_MiB": SC.rss_mib()})
     return name, reading, gname, start, d
