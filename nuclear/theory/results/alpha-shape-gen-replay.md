@@ -83,6 +83,19 @@ fit order 20, checked at 28) has \(r_\mathrm{ch}=2.98138\) fm. It is
 needed order 28 fits followed by order 40 checks; both reached the same
 energy within 0.001 MeV. Tosh, two C threads, 4,948.3 s / 130.5 MiB.
 
+## ²⁸Si replay
+
+[All eight starts](alpha-shape-gen-silicon-restarts.jsonl) fall below the
+audit's capped octahedron (−228.80505 MeV), but **only one finds the lowest
+energy**. Restart 7, fit order 28 and checked at 40, gives −245.42218 MeV and
+\(r_\mathrm{ch}=3.07160\) fm, **16.61713 MeV below** the audit winner.
+Its shortest α–α separation is 2.358 fm. Five starts agree near −241.174 MeV;
+the other two give −240.985 and −240.939 MeV. All eight passed the numerical
+convergence checks. The 4.248 MeV gap between the two lowest groups is
+therefore a restart dependence, not the estimated Euler-grid error. Under the
+current pooling rule the best result lacks independent confirmation and would
+not qualify for scoring. Cake, two C threads, 5,888.8 s / 134.2 MiB.
+
 ## Cost on the nine exposed cores
 
 [Python timing fixture](alpha-shape-gen-pilot.jsonl): at Euler order 6, one
