@@ -1,7 +1,7 @@
 ---
 id: task-nuclear-edge-cases
 level: low
-status: pending
+status: in-progress
 blocked_by: []
 ---
 
