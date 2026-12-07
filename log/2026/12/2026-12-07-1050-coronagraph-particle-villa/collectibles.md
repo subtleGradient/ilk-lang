@@ -4,6 +4,14 @@
 
 **Screen test:** Letty in green satin, holding a hotel key just below her collarbone. Someone off camera asks if the night went well. She turns the key so the room number faces the lens, keeps smiling, and looks past the interviewer: “Ask whoever's still in 214.” Hold on the instant her eyes move before her smile does. The prop and expression should read at phone size before a caption lands.
 
+### What to take from the second visual reference
+
+- [AICUT's cast workflow](https://www.aicut.pro/how-to/fruit-love-island) includes the strawberry turnaround itself. It carries the fruit surface across the neck and shoulders, saves multiple views and expressions of the character, then uses those references for scene start frames. Apply that continuity to Letty: scarlet velvet nap runs from crest to temple, with a fine gold selvedge curling behind her ear. She should still read as Letty with her house jacket off. Record a front, profile, back, and three-quarter view at identical scale in neutral light before approving the glamour still. Keep a single brow nick on her anatomical left through every camera reversal.
+- In [Pixar's *Elemental* production notes](https://www.pixar.com/elemental), the Water family's penthouse is essentially an indoor pool. Visiting Ember has a specific etiquette problem: how can she sit on the float furniture? Give our guests similarly inconvenient sets. At Trophy Club's mirrored dinner table, Rue can smile at her host or hide what her spare hand is doing, but not both.
+- [Netflix's *Single's Inferno*, season one, episode two](https://www.netflix.com/title/81436209) makes a change of location change who can learn the dates' ages and jobs. Give 214 its own social rule: only a resident gets to sign the *inside* of the guest ledger. An ex can lie about spending the night; their fresh signature on the inside page is harder to explain.
+
+**Acting test:** same lens, outfit and light, three consecutive close-ups: *I saw the text; I saw who sent it; I realized the camera saw me*. The first can be all pupils, the second a look past the phone, the third a smile put back on half a beat late. If those all read as the same shocked face, fix the performance before adding another costume or particle effect.
+
 ![The three illustrated cast auditions](cast-auditions.jpg)
 
 Full-size boards: [Laundry Club](laundry-club.png) · [Trophy Club](trophy-club.png) · [Jacket Club](jacket-club.png). Editable artwork: [Laundry](laundry-club.svg), [Trophy](trophy-club.svg), [Jacket](jacket-club.svg). The [campus adoption cards](campus-pets.md) extend the same wardrobe and habitat idea to pets.
