@@ -1,0 +1,30 @@
+card_id,z,n,a,symbol,jp,half_life_raw,ensdf_cutoff,ensdf_authors
+nuc-0-4,0,4,4,n,0+,LT 2.6 MeV,30-Aug-2017,J.E. Purcell and  C.G. Sheu
+nuc-0-6,0,6,6,n,,,15-March-2017,J.H. Kelley and  G.C. Sheu
+nuc-12-6,12,6,18,Mg,0+,0.12 MeV 10,2-Feb-2022,J.E. Purcell and  J.H. Kelley and  G.C. Sheu
+nuc-35-66,35,66,101,Br,,,31-JAN-2021,BALRAJ SINGH
+nuc-36-66,36,66,102,Kr,0+,,31-JAN-2021,BALRAJ SINGH
+nuc-37-68,37,68,105,Rb,,,31-JAN-2021,BALRAJ SINGH
+nuc-37-69,37,69,106,Rb,,,31-JAN-2021,BALRAJ SINGH
+nuc-38-70,38,70,108,Sr,0+,,31-JAN-2021,BALRAJ SINGH
+nuc-39-71,39,71,110,Y,,,31-JAN-2021,BALRAJ SINGH
+nuc-39-72,39,72,111,Y,,,31-JAN-2021,BALRAJ SINGH
+nuc-40-74,40,74,114,Zr,0+,,31-JAN-2021,BALRAJ SINGH
+nuc-41-76,41,76,117,Nb,,,31-JAN-2021,BALRAJ SINGH
+nuc-71-78,71,78,149,Lu,(11/2-),0.45 us +17-10,23-Aug-2022,Balraj Singh and Jun Chen
+nuc-72-79,72,79,151,Hf,,,3-JAN-2020,BALRAJ SINGH
+nuc-90-117,90,117,207,Th,,10 ms +46-5,31-AUG-2022,BALRAJ SINGH
+nuc-92-122,92,122,214,U,0+,0.52 ms +95-21,1-May-2021,Shaofei Zhu and E. A. McCutchan
+nuc-92-152,92,152,244,U,0+,,31-Aug-2017,C.D. Nesaraja
+nuc-92-153,92,153,245,U,,,22-Jun-2015,A.A. Sonzogni and B. Singh
+nuc-92-154,92,154,246,U,0+,,23-Jun-2015,A.A. Sonzogni and B. Singh
+nuc-92-155,92,155,247,U,,,23-Jun-2015,A.A. Sonzogni and B. Singh
+nuc-92-156,92,156,248,U,0+,,23-Jun-2015,A.A. Sonzogni and B. Singh
+nuc-92-157,92,157,249,U,,,23-Jun-2015,A.A. Sonzogni and B. Singh
+nuc-92-158,92,158,250,U,0+,,23-Jun-2015,A.A. Sonzogni and B. Singh
+nuc-92-159,92,159,251,U,,,23-Jun-2015,A.A. Sonzogni and B. Singh
+nuc-92-161,92,161,253,U,,,23-Jun-2015,A.A. Sonzogni and B. Singh
+nuc-92-162,92,162,254,U,0+,,31-Jan-2019,BALRAJ SINGH
+nuc-92-163,92,163,255,U,,,23-Jun-2015,A.A. Sonzogni and B. Singh
+nuc-98-138,98,138,236,Cf,,,1-Apr-2022,Shaofei Zhu
+nuc-116-178,116,178,294,Lv,0+,,31-Jan-2019,BALRAJ SINGH
