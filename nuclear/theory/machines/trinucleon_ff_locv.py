@@ -151,7 +151,7 @@ def evaluate_isotope(m04, m03_bank, scope, raw_configs, z, n, ge, kelly, moments
             ov, pt = point_kernels(m04, left, right, euler, q_all, vectors)
             ov_shift, pt_shift = point_kernels(m04, left, right, euler, q_check, vectors, shift)
             shift_error = max(shift_error, float(np.max(np.abs(ov - ov_shift))),
-                              float(np.max(np.abs(pt[:, :len(q_check)] - pt_shift))))
+                              float(np.max(np.abs(pt[:, :, :len(q_check)] - pt_shift))))
             # Positive control: leaving the observable in raw laboratory coordinates
             # should make it sensitive to the origin of the same translated packets.
             _, lab = point_kernels(m04, left, right, euler, q_check[-1:], np.eye(z + n))
@@ -160,7 +160,7 @@ def evaluate_isotope(m04, m03_bank, scope, raw_configs, z, n, ge, kelly, moments
             )
             lab_shift = max(lab_shift, float(np.max(np.abs(lab - lab_shifted))))
             overlap[i, j] = weights @ ov
-            point_mats[:, :, i, j] = pt @ weights
+            point_mats[:, :, i, j] = weights @ pt
             if i != j:
                 overlap[j, i] = overlap[i, j].conjugate()
                 point_mats[:, :, j, i] = point_mats[:, :, i, j].conjugate()

@@ -11,7 +11,7 @@ elements have to be taken in M04's displaced Slater-packet basis.
 | Artifact | SHA-256 |
 |---|---|
 | [M04](../../../repos/asymmetric-tensor/Nuclear%20Geometry/trefoil_04_part2_quantum_gcm_z3_to_z7.py) at `03af72a68c705d12448070b69044686253d787eb` | `7d8d41dd90788d25c5709f00ed635a2996aa0190c2a3ebb18595f24c7285582f` |
-| [LOCV exporter and basis adapter](../machines/trinucleon_ff_locv.py) | `e581c6f72a504fd720cc83af494872af0c1bcc13e010e432dd68e36bf46adf5e` |
+| [LOCV exporter and basis adapter](../machines/trinucleon_ff_locv.py) | `f62b149721e1eb806b9735f5e27ce9626d6fa95d1c90baf9908d4a615a375dbc` |
 | [Frozen operator](../machines/trinucleon_ff.py) | `14eeb34eba96785ee716c14baefac364c5957ede92486f897fe0383810df6d3e` |
 | [Frozen scorer](../machines/trinucleon_ff_score.py) | `6618ad144bca092c0a4e06864913e43ca3e16d289a7f04b7abb399374eb78be0` |
 | [Collard rows](../../cards/data/reference/collard1964-table2.csv) | `e482c15201e13a55bbe03d86f68173f5cc9caa429ba6bfece9ebefc283085d5e` |
@@ -83,6 +83,11 @@ This is distinct from M04's own \(I_\Lambda\). No diagnostic rescues a primary m
 Commit this protocol and its adapter, run the model without reading the Collard observations,
 commit the model/state output, then invoke the unchanged scorer and commit that result.
 Record host, wall time and peak RSS. The endorsed hosts are cake (preferred) or tosh.
+
+The first cake attempt after `0fc79a9` stopped before writing or displaying any model output:
+the adapter interchanged the projection-grid and momentum axes at the shift check and
+contraction. The adapter hash above includes the axis fix. The calculation and criteria are
+unchanged.
 
 ```sh
 tools/ilk-remote cake --lane ff-locv --no-merge \
