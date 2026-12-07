@@ -11,12 +11,18 @@ local-grid runs.
 | 5 | 8 | cake C | 538.6 s | 67.3 s | [restart-confirmed](alpha-shape-gen-checkpoint-initial.json), 8/8; no second basin observed |
 | 6 | 8 | tosh C | 4,948.3 s | 618.5 s | [restart-confirmed](alpha-shape-gen-magnesium-confirmation.json), 8/8; no second basin observed |
 | 7 | 8 | cake C | 5,888.8 s | 736.1 s | [best observed once](alpha-shape-gen-checkpoint-initial.json); 4.24834 MeV to next basin; extend |
+| 8 | 1 | tosh C | 5,998.5 s | 5,998.5 s | [exploratory seed zero only](alpha-shape-gen-sulfur-start0.jsonl) |
 | 9 | 1 | cake C | 1,273.0 s | 1,273.0 s | [exploratory seed zero only](alpha-shape-gen-argon-start0.jsonl) |
 
 Times are elapsed per sequential search worker (C with two threads). The
 qualification runs and independent controls are itemized separately below.
 The first post-freeze endpoint checks for α counts 4, 5 and 7 took another
 29.3 s on cake (133.4 MiB); every endpoint passed the tighter integration test.
+
+³²S seed zero reached −285.35822 MeV on orders 28/40, 12.85553 MeV below the
+audit mesh. Peak RSS was 129.7 MiB. This **single** trial supplies only an
+upper bound and an exposed comparison for v2; it does not establish a basin
+hit rate, a second-basin gap, or a validated model result.
 
 ³⁶Ar seed zero was above the tournament winner: −316.29877 MeV, or
 +7.67673 MeV against the audit's scale-minimized mesh. It passed the local
