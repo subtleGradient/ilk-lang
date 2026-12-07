@@ -438,6 +438,28 @@ Measured values that disagree with each other or with models, and bookkeeping th
 
     **likely cause:** sampler design (by construction, not an error).
 
+## Added in round 9 (seed 20261236: `--no-repeat`, otherwise default weights)
+
+63. **¹⁸⁴Os: NUBASE and ENSDF disagree on its half-life by a factor of 5, and on the decay mode.**
+    - **NUBASE2020:** 11.2(2.3) Ty for α decay (remark: "α decay half-life from 14Pe22; other 2β⁺ 13Be07 > 25 Py").
+    - **ENSDF via Live Chart:** 5.6 × 10¹³ y with decay_1 = 2B+.
+    - So the half-life differs by 5×, and the number is attached to a mode NUBASE gives only a lower limit for.
+    - → [nuc-76-108](../dossiers/nuc-76-108.md)
+
+    **likely cause:** evaluation (ENSDF A = 184 data set predates the 2014 α measurement; mode label possibly mis-mapped in export). Not checked against the ENSDF data set itself.
+
+64. **One more discovery-year disagreement** (extends items 52 and 58). FRIB dates ¹⁶⁹ᵐTm (316 keV, 660 ns) to 1948 (DeBenedetti & McGowan); NUBASE2020 says 1950. → [nuc-69-100-m1](../dossiers/nuc-69-100-m1.md)
+
+    **likely cause:** evaluation.
+
+65. **²⁶⁴Rf is a gap inside the known rutherfordium chain.** ²⁶³Rf (2003) and ²⁶⁵Rf (2010) are known, and ²⁶⁶,²⁶⁸,²⁷⁰Rf have been seen in decay chains. ²⁶⁴Rf has not been observed, although NUBASE estimates T½ ≈ 1 h. Its α-decay feeder ²⁶⁸Sg (found 2023) fissions instead (T_SF = 13 (+17 −4) s). → [nuc-104-160](../dossiers/nuc-104-160.md)
+
+    **likely cause:** physics plus reaction kinematics (no feasible production path yet).
+
+66. **A misprint in FRIB's own abstract.** The FRIB abstract for ²⁵⁷Sg has the title line "258 Sg", while its text says ²⁵⁷Sg. My round-7 bulk import copied the title, so the blind-test row read 258Sg until the blind-test worker caught it this round.
+
+    **likely cause:** source typo (FRIB abstract), propagated by my parser.
+
 ## Mine (sampler and dossier errors caught)
 
 - **Hypernucleus ids and status.** The v1 hand list mixed id conventions and marked ²⁰⁹ΛPb "observed"; only ²⁰⁸ΛPb has been measured ([PRC 53, 1210 (1996)](https://doi.org/10.1103/PhysRevC.53.1210)). Fixed, with weights kept. → [exotic-lambda-nuc-82-126](../dossiers/exotic-lambda-nuc-82-126.md)
@@ -474,3 +496,11 @@ Measured values that disagree with each other or with models, and bookkeeping th
 - **Round 8.**
   - **Bare-ion text.** The theory generator told bare-ion cards that the "many-electron pipeline is not built". A bare nucleus has no electrons at all. Fixed: bare ions now get their own sentence. This also rewrote the committed F⁹⁺ card.
   - **²²⁹ᵐTh check.** Last round I quoted NUBASE's ²²⁹ᵐTh 8.15(10) eV without reading the remark. The legend says precise values for that isomer are "given in the comments". I checked: 8.15(10) eV is the remark's average, so the card was right. Item 53 now lists the inputs.
+- **Round 9** (blind-test worker's corrections and my own).
+  - **Not discoveries.** My round-7 FRIB scan imported ¹⁸²Bi and ¹⁸³Bi as discoveries. Their FRIB abstracts say they "ha[ve] not been observed" (lifetime limit < 0.3 µs). The first-key heuristic only looked at the NSR key. Both rows now read observation = not observed. A text check of all scanned rows found no other "not observed" cases.
+  - **Wrong mass number.** The ²⁵⁷Sg row said 258Sg (item 66).
+  - **Draft slips caught before reporting:**
+    - an invented co-author on the ²³⁸Am discovery ("S.G. Thompson"; FRIB says Street et al.);
+    - a claim that ²⁶⁸Sg was unobserved (it was found in 2023);
+    - an unverified quote of the ¹³F paper title;
+    - an unsourced ⁴He monopole claim, now cited to PRL 130, 152502 (2023).

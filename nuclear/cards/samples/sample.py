@@ -495,6 +495,9 @@ def main():
                     help="reweight toward undrawn categories/regions (see coverage.py); 0 = off, replays old seeds")
     ap.add_argument("--anion-weight", type=float, default=0.0, metavar="W",
                     help="existence-stratum weight of the anion hand list (default 0, which replays old seeds)")
+    ap.add_argument("--no-repeat", action="store_true",
+                    help="give weight 0 to every card id logged by an earlier seed (draws-<seed>.csv with a smaller seed), "
+                         "so no card is drawn twice across rounds; other weights unchanged. Default off, which replays old seeds")
     ap.add_argument("--hand-only", action="store_true",
                     help="restrict the shape_isomer subclass to its hand list (drop the NUBASE E* > 1 MeV isomers); default off, which replays old seeds")
     ap.add_argument("--focus", default="", metavar="CAT[,CAT...][:F]",
@@ -527,6 +530,12 @@ def main():
                 EW[nm] *= fac
             else:
                 raise SystemExit("--focus: unknown category/subclass %r" % nm)
+    if args.no_repeat:
+        # Only earlier seeds' logs count (not dossier files), so this seed replays exactly.
+        import coverage
+        seen_before = set(coverage.drawn(before_seed=args.seed))
+        pop = {c: [(x[0], x[1], 0.0 if x[0] in seen_before else x[2], x[3]) for x in lst] for c, lst in pop.items()}
+        sub = {c: [(x[0], x[1], 0.0 if x[0] in seen_before else x[2], x[3]) for x in lst] for c, lst in sub.items()}
     # A fully drawn (boosted to weight 0) category or subclass cannot be picked; this only
     # happens once a hand list is drained, so it never affects older seeds.
     for c in CW:
@@ -572,7 +581,7 @@ def main():
 
     out = args.out or os.path.join(HERE, "draws-%d.csv" % args.seed)
     with open(out, "w", newline="") as f:
-        f.write("# sampler: nuclear/cards/samples/sample.py --seed %d --n %d --strata %s%s\n" % (args.seed, args.n, args.strata, ((" --boost-holes %g" % args.boost_holes) if args.boost_holes else "") + ((" --focus %s" % args.focus) if args.focus else "") + ((" --anion-weight %g" % args.anion_weight) if args.anion_weight else "") + (" --hand-only" if args.hand_only else "")))
+        f.write("# sampler: nuclear/cards/samples/sample.py --seed %d --n %d --strata %s%s\n" % (args.seed, args.n, args.strata, ((" --boost-holes %g" % args.boost_holes) if args.boost_holes else "") + ((" --focus %s" % args.focus) if args.focus else "") + ((" --anion-weight %g" % args.anion_weight) if args.anion_weight else "") + (" --hand-only" if args.hand_only else "") + (" --no-repeat" if args.no_repeat else "")))
         if args.boost_holes:
             f.write("# boost-holes: counts come from draws-<seed>.csv logs with seed < %d only, so this file replays exactly; see coverage.py\n" % args.seed)
         f.write("# input ground-states.csv sha256=%s\n" % sha256(GROUND))

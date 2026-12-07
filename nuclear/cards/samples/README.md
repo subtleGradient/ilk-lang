@@ -113,8 +113,9 @@ Each dossier drawn by this stratum, and every dossier with a specific tag, has a
 | 20261233 | 6 | existence only, `--boost-holes 40 --focus excited_atom:500` (5 Rydberg, H 2S; no Li/K, see below) | [draws-20261233.csv](draws-20261233.csv) |
 | 20261234 | 30 | **default weights** (60/40, no boost, no focus); 21 new cards, 9 re-draws of existing dossiers | [draws-20261234.csv](draws-20261234.csv) |
 | 20261235 | 12 | default weights; 9 new, 3 re-draws (taken next in order to reach about 30 new cards) | [draws-20261235.csv](draws-20261235.csv) |
+| 20261236 | 30 | default weights + `--no-repeat` (60/40, no boost, no focus); 30 new, 0 re-draws | [draws-20261236.csv](draws-20261236.csv) |
 
-All 266 dossiers are in [`../dossiers/`](../dossiers/). Oddities found along the way are in [weird.md](weird.md).
+All 296 dossiers are in [`../dossiers/`](../dossiers/). Oddities found along the way are in [weird.md](weird.md).
 
 ## Dossier template
 
@@ -239,6 +240,15 @@ python3 -B nuclear/cards/samples/coverage.py
 - **Effect:** the ion classes He-like, bare and low-charge, and the Hoyle state, are now covered.
 - **Still empty (fixed in round 6, below):** negative ions remain at 0. Their weight is small even after focusing (q = −1 gets 0.15 of a 1/√q-normalised distribution per element). A dedicated hand list of real negative ions (H⁻, Au⁻, Cl⁻, …) would be the next fix.
 
+### `--no-repeat` (round 9; the standard from seed 20261236 on)
+
+The deck's purpose is coverage, so a card already drawn should not be drawn again.
+- **What it does:** every card id that appears in an **earlier seed's** log (`draws-<seed>.csv` with a smaller seed) gets weight 0. All other weights stay at their base values. Among undrawn cards the sampler is therefore still representative of the base weights, without the hole boost's reweighting toward empty regions.
+- **Replay:** only logs from earlier seeds count, not dossier files, so a seed replays exactly whatever is written later. At the time of adding it, the set of logged ids and the set of dossier files were identical (296 = 296, no orphans either way).
+- **Empty categories:** a category or subclass emptied this way gets weight 0, by the round-7 drained-category rule.
+- **Default:** off, so all older seeds replay unchanged. It is recorded in the log header.
+- **Usage:** `python3 -B sample.py --seed <next> --n 30 --no-repeat`
+
 ### Default-weight rounds and re-draws (round 8)
 
 Without `--boost-holes`, nothing excludes cards drawn in earlier seeds. Each seed still draws without replacement within itself.
@@ -290,6 +300,6 @@ Columns:
 - NUBASE2020 status (absent, or present as systematics) and NUBASE2020's systematic values where present
 - what was measured (most are in-flight identifications only), with fruit
 - citation, URL, and dossier if one exists
-- `observation`: bound vs unbound resonance (round 7)
+- `observation`: bound, unbound resonance (round 7), or not observed (round 9: ¹⁸²,¹⁸³Bi, which FRIB lists with only a lifetime limit)
 
 Because NUBASE2020 and any model tuned before 2021 could not have seen these, they are a natural blind test of predictions: existence, half-lives, Q_α/Q_p where measured. Candidate rows that turned out not to be discoveries were excluded: ²⁹⁴Lv ("not been discovered yet" per FRIB), and ²³⁶Cf and ¹⁵¹Hf (no FRIB abstract found). The list is not exhaustive. It covers the batches touched here, the ENSDF worker's `not_in_nubase.csv`, and two RIBF papers.
