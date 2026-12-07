@@ -1,7 +1,7 @@
 ---
 id: task-nuclear-calc-he4-ff
 level: low
-status: in-progress
+status: done
 blocked_by: []
 ---
 
@@ -28,3 +28,23 @@ second maximum, which tests shape in a way a radius alone cannot.
 4. Export, then score, in separate commits.
 
 Done when data, prereg, export and score are committed in that order, with a verdict.
+
+## Evidence
+
+- `bb8b82e` — [Frosch rows](../nuclear/cards/data/reference/he4-ff-frosch1967.csv) and
+  [transcription audit](../nuclear/theory/results/he4-ff-data.md). 21 rows extracted from
+  Camsonne's vector replots and checked against Arnold's independent scan; 20 were scored.
+- `e32c12e` — [preregistration](../nuclear/theory/results/he4-ff-prereg.md), fixed code and
+  Argonne AV18+UX control, before any ⁴He prediction. Both original A = 3 modules were
+  imported unchanged.
+- `e64f48a` — [model export](../nuclear/theory/results/he4-ff-model.json). M04 `03af72a`
+  gives −28.243249470 MeV and an intrinsic charge slope radius of 1.690010 fm. Norm,
+  overlap, translation and slope checks pass.
+- `124a8a7` — [results](../nuclear/theory/results/he4-ff.md) and
+  [score](../nuclear/theory/results/he4-ff-score.json). **STOP**: C1/C2 pass, C3/C4/C5 fail.
+  Resolved median error 50.14%, first zero 22.65 fm⁻² (required 9.5–11.0), and
+  \(\lvert F\rvert=0.000282\) at 16 fm⁻² vs 0.009810 observed.
+- Ran the [frozen export and score commands](../nuclear/theory/results/he4-ff-prereg.md#frozen-artifacts-and-run-order)
+  on cake with `tools/ilk-remote --lane he4-ff`: 0.738 s wall / 203.9 MiB peak RSS for export
+  and 0.040 s / 26.8 MiB for score. Verified input and output hashes, all 120 pulls, and
+  Git commit order. `tools/ilk-remote clean cake he4-ff` removed the lane.
