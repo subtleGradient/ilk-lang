@@ -98,6 +98,8 @@ def main():
     parser.add_argument("--first-restart", type=int, default=0)
     parser.add_argument("--restarts", type=int, default=8)
     parser.add_argument("--iterations", type=int, default=100)
+    parser.add_argument("--fast-receipt", type=Path,
+                        help="use a compiled cell qualified on the exposed free-shape fixtures")
     args = parser.parse_args()
     counts = list(map(int, args.counts.split(",")))
     grids = list(map(int, args.grids.split(",")))
@@ -112,12 +114,19 @@ def main():
 
     begin = time.monotonic()
     audit._init()
+    backend = "upstream-python"
+    if args.fast_receipt:
+        if args.mode == "work":
+            parser.error("the representative-board probe traces the upstream Python")
+        from alpha_shape_gen_fast import checked_attach
+
+        backend = checked_attach(args.fast_receipt)
     with args.output.open("x", buffering=1) as out:
         def write(**data):
             data.update(wall_s=time.monotonic() - begin, rss_MiB=peak_rss_mib())
             print(json.dumps(data, allow_nan=False), file=out)
 
-        write(environment=env_info(), mode=args.mode, counts=counts, grids=grids,
+        write(environment=env_info(), backend=backend, mode=args.mode, counts=counts, grids=grids,
               first_restart=args.first_restart, restarts=args.restarts, iterations=args.iterations)
         for count in counts:
             for restart in range(args.first_restart, args.first_restart + args.restarts):
