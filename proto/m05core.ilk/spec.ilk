@@ -33,5 +33,5 @@
         evidence tolerance, the representative count exact.
 \ev     golden 20: the nine printed core winners on euler_grid_o3(6,6,6) and (16,16,16), and two bra≠ket pairs (the GCM path) on (6,6,6) · tol abs 0, rel 1e-9
 \cap    2 <= na <= 32, nrot >= 1. All arrays binary64, C-contiguous, readable for the call; out and stats written.
-        Creates and joins up to 256 pthreads; allocates about 80 bytes per rotation. binary64
+        Creates and joins up to 256 pthreads; allocates about 130 bytes per rotation. binary64
         round-to-nearest ties-to-even, no FP contraction.
