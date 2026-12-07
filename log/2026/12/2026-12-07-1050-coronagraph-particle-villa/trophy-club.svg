@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1500" height="980" viewBox="0 0 1500 980" role="img" aria-labelledby="title desc">
+  <title id="title">Trophy Club — The Exchange</title>
+  <desc id="desc">Press still and souvenir card for Particle Villa. Pip, an indignant silver loving cup, shakes hands with Rue, a crowned bowling-pin trophy. Rue smiles at the camera while her other hand lifts Pip's engraved name off his plinth. The souvenir has a sliding silver-foil name exchange.</desc>
+  <defs>
+    <linearGradient id="night" x2=".85" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#300e20"/><stop offset=".5" stop-color="#70263a"/><stop offset="1" stop-color="#350f21"/>
+    </linearGradient>
+    <linearGradient id="arc" x2="1" y2=".23">
+      <stop stop-color="#3c2334"/><stop offset=".13" stop-color="#efe3dc"/><stop offset=".26" stop-color="#9f909d"/><stop offset=".43" stop-color="#fff8e6"/><stop offset=".53" stop-color="#a293a3"/><stop offset=".7" stop-color="#473246"/><stop offset=".87" stop-color="#e7d7d3"/><stop offset="1" stop-color="#837184"/>
+    </linearGradient>
+    <linearGradient id="chrome" x1=".26" y1="0" x2=".58" y2="1">
+      <stop stop-color="#a79aa9"/><stop offset=".15" stop-color="#fff7e9"/><stop offset=".36" stop-color="#e9dfdd"/><stop offset=".48" stop-color="#aaa1ad"/><stop offset=".50" stop-color="#513547"/><stop offset=".60" stop-color="#725367"/><stop offset=".83" stop-color="#e7c3c7"/><stop offset="1" stop-color="#fffae4"/>
+    </linearGradient>
+    <linearGradient id="pin" x1=".05" y1=".2" x2=".96" y2=".36">
+      <stop stop-color="#79667c"/><stop offset=".13" stop-color="#e8d9db"/><stop offset=".27" stop-color="#fffcee"/><stop offset=".48" stop-color="#ded1d6"/><stop offset=".72" stop-color="#9e8394"/><stop offset=".8" stop-color="#725364"/><stop offset=".94" stop-color="#f3dad3"/><stop offset="1" stop-color="#b09aa5"/>
+    </linearGradient>
+    <linearGradient id="lime" x2=".4" y2="1"><stop stop-color="#fffeca"/><stop offset=".35" stop-color="#e5f641"/><stop offset=".68" stop-color="#c5cd44"/><stop offset="1" stop-color="#8b7c37"/></linearGradient>
+    <linearGradient id="foil" x1="0" y1=".12" x2="1" y2=".7"><stop stop-color="#938897"/><stop offset=".25" stop-color="#fff8e0"/><stop offset=".36" stop-color="#d5d1e8"/><stop offset=".48" stop-color="#f1eaaf"/><stop offset=".65" stop-color="#a5a0b3"/><stop offset=".78" stop-color="#fff9eb"/><stop offset="1" stop-color="#9c9299"/></linearGradient>
+    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1.15" fill="#fbdec7"/></pattern>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#5c3240" stroke-width="1"/></pattern>
+    <path id="flash" d="M0 -22Q2 -3 6 -2L20 0Q3 2 2 7L0 22Q-2 3 -6 2L-20 0Q-3 -2 -2 -6Z"/>
+    <g id="cup-head" stroke="#321725" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Cast handles: open countershapes stay visible even on the small card. -->
+      <g fill="none">
+        <path id="left-handle" d="M168 178C116 131 76 140 89 191C97 221 124 246 143 245Q158 244 158 228Q148 240 134 230C111 215 93 183 105 171Q118 158 157 192"/>
+        <use xlink:href="#left-handle" stroke="#301b29" stroke-width="24"/><use xlink:href="#left-handle" stroke="url(#arc)" stroke-width="16"/>
+        <path id="right-handle" d="M365 181C404 134 449 142 437 188C428 222 397 249 378 246Q365 244 365 230Q378 242 393 228C412 211 430 183 419 171Q408 159 376 195"/>
+        <use xlink:href="#right-handle" stroke="#301b29" stroke-width="23"/><use xlink:href="#right-handle" stroke="url(#arc)" stroke-width="15"/>
+        <path d="M88 174Q85 140 120 149M408 150Q437 141 441 164" stroke="#fff8e8" stroke-width="3"/>
+      </g>
+      <path d="M148 159Q258 172 380 143C384 232 358 292 281 320C271 325 255 325 245 320C183 304 151 245 148 159Z" fill="url(#chrome)"/>
+      <path d="M155 164Q168 270 223 302Q175 246 178 172Z" fill="#fffef0" stroke="none"/>
+      <path d="M371 164Q371 252 326 290Q359 240 357 172Z" fill="#695268" stroke="none" opacity=".67"/>
+      <path d="M143 153C162 129 321 115 375 135C399 145 361 162 283 171C206 179 143 176 143 160Z" fill="url(#arc)"/>
+      <ellipse cx="261" cy="150" rx="109" ry="12" transform="rotate(-5 261 150)" fill="#382536" stroke="none"/>
+      <path d="M162 154Q234 133 344 138" fill="none" stroke="#ab929c" stroke-width="3"/>
+      <path d="M149 162Q196 181 316 160" fill="none" stroke="#fffae9" stroke-width="3"/>
+      <!-- Inked eyebrows and sideways, almost-too-polite smile. -->
+      <path d="M188 195Q207 180 239 195L244 204Q215 198 190 201ZM276 198Q300 187 323 173Q327 181 319 188L279 208Z" fill="#381726" stroke="none"/>
+      <path d="M193 212Q216 201 245 215Q232 240 211 236Q200 232 193 212ZM275 216Q298 198 322 195Q324 223 305 231Q285 237 275 216Z" fill="#fffbe9"/>
+      <g fill="#301421" stroke="none"><ellipse cx="232" cy="219" rx="8" ry="12"/><ellipse cx="311" cy="210" rx="8" ry="13"/></g>
+      <g fill="#fff" stroke="none"><circle cx="235" cy="214" r="2.8"/><circle cx="314" cy="205" r="3"/></g>
+      <path d="M251 218Q262 206 271 224L263 231" fill="url(#arc)" stroke-width="3"/>
+      <path d="M213 255Q259 270 316 234Q314 264 280 276Q245 287 213 255Z" fill="#522234"/>
+      <path d="M218 256Q265 267 312 238L307 249Q257 279 229 264Z" fill="#fffbe9" stroke="none"/>
+      <path d="M209 258Q208 247 218 247M313 232Q320 229 323 237M186 241L201 238M326 223L338 216" fill="none" stroke-width="2.8"/>
+      <path d="M237 290Q260 299 278 288" fill="none" stroke="#fff7e1" stroke-width="3"/>
+    </g>
+    <g id="queen-head" stroke="#321725" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <!-- A continuous bowling-pin silhouette, flaring from striped neck to weighted belly. -->
+      <path d="M705 149C711 107 775 96 801 133C827 168 796 204 796 236C795 265 817 284 840 318C874 369 860 418 812 433C769 446 703 435 682 407C658 374 676 331 706 291C725 266 730 245 721 222C709 195 697 176 705 149Z" fill="url(#pin)"/>
+      <path d="M691 343Q679 387 707 409Q687 370 710 320Z" fill="#fffdf0" stroke="none"/>
+      <path d="M834 316Q855 350 847 384Q841 405 820 415Q847 373 824 330Z" fill="#69556b" stroke="none" opacity=".75"/>
+      <path d="M723 229Q753 250 796 235L798 247Q762 265 727 243Z" fill="#74283d" stroke-width="2.8"/>
+      <path d="M728 250Q760 269 799 253L803 263Q763 280 726 264Z" fill="#74283d" stroke-width="2.8"/>
+      <path d="M698 144L675 82L706 98L719 60L742 91L768 48L780 88L804 68L802 99L815 96L807 111L816 115L807 133Q758 126 698 144Z" fill="url(#lime)"/>
+      <path d="M803 69L795 102L808 101L801 112L808 118" fill="none" stroke="#fff6ca" stroke-width="3"/>
+      <path d="M682 89L704 125L710 108M724 74L735 108M766 63L762 101" fill="none" stroke="#fffad8" stroke-width="3"/>
+      <path d="M696 135Q749 116 809 123L807 136Q756 131 700 149Z" fill="url(#arc)"/>
+      <path d="M739 118L750 104L764 115L753 128Z" fill="#792a44" stroke-width="2.5"/><path d="M743 117L750 109L755 114" fill="none" stroke="#efbace" stroke-width="2"/>
+      <path d="M710 162Q722 146 739 154M758 153Q775 143 787 146" fill="none" stroke-width="6"/>
+      <path d="M706 171Q721 160 740 169Q734 186 722 186Q712 184 706 171ZM753 167Q769 158 790 156Q786 177 768 180Q758 180 753 167Z" fill="#fffbe9"/>
+      <path d="M705 171L697 165M708 169L701 160M787 157L795 150M783 157L789 148" fill="none" stroke-width="3.3"/>
+      <g fill="#371426" stroke="none"><ellipse cx="716" cy="174" rx="5.5" ry="8"/><ellipse cx="762" cy="169" rx="6" ry="8.5"/></g>
+      <path d="M744 174L738 187L747 186" fill="none" stroke-width="2.5"/>
+      <path d="M724 196Q747 206 784 181Q778 206 758 213Q738 218 724 196Z" fill="#63253e"/>
+      <path d="M729 198Q753 204 780 185L776 193Q749 209 735 203Z" fill="#fffceb" stroke="none"/>
+      <path d="M780 181Q785 177 790 183M721 197Q721 192 726 192" fill="none" stroke-width="2"/>
+      <circle cx="797" cy="192" r="5" fill="url(#lime)" stroke-width="2"/>
+      <path d="M797 198L801 211L792 219L787 209Z" fill="url(#arc)" stroke-width="2"/>
+      <path d="M712 293Q753 311 805 282L811 289Q756 331 705 307Z" fill="#511e32" stroke-width="2"/>
+      <path d="M744 313L755 309L765 318L756 331L745 328Z" fill="url(#lime)" stroke-width="2.5"/>
+    </g>
+    <clipPath id="scene-clip"><rect width="992" height="607"/></clipPath>
+    <clipPath id="card-clip"><rect x="15" y="49" width="247" height="193" rx="64"/></clipPath>
+    <style>
+      .sans{font-family:'Liberation Sans',Arial,sans-serif}.serif{font-family:'Liberation Serif',Georgia,serif}.mono{font-family:'Liberation Mono',monospace}
+      .micro{font-family:'Liberation Mono',monospace;font-size:14px;letter-spacing:1.15px}.bold{font-weight:700}.ivory{fill:#f9efd9}.acid{fill:#e7f648}.ink{fill:#351525}
+    </style>
+  </defs>
+  <rect width="1500" height="980" fill="#2d101e"/>
+  <path d="M38 55H1462M38 166H1462M38 930H1462" stroke="#a7757c" stroke-width="1.5"/>
+  <g class="micro ivory"><text x="39" y="39">PARTICLE VILLA   /   THE RESIDENT ARCHIVE</text><text x="1461" y="39" text-anchor="end">SILVER SERIES     •     PLATE 02</text></g>
+  <text x="38" y="146" class="serif ivory" font-size="101" font-weight="bold" letter-spacing="-5">Trophy Club</text>
+  <path d="M594 82V144" stroke="#a7757c"/>
+  <text x="624" y="102" class="micro acid">THE EXCHANGE   /   EP. 01</text>
+  <text x="623" y="140" class="serif ivory" font-size="30" font-style="italic">“What an honour.”</text>
+  <g transform="translate(1395 111)" class="acid"><circle r="37" fill="none" stroke="#e7f648"/><circle r="31" fill="none" stroke="#e7f648" stroke-dasharray="2 5"/><text y="8" class="serif bold" font-size="29" text-anchor="middle">TC</text></g>
+  <!-- Contact-sheet frame and publicity still. -->
+  <g transform="translate(38 191)">
+    <g clip-path="url(#scene-clip)">
+      <rect width="992" height="607" fill="url(#night)"/>
+      <path d="M-30 0H240L670 544H416Z" fill="#f6c8a0" opacity=".09"/><path d="M883 0H1011L526 544H352Z" fill="#f6c8a0" opacity=".09"/>
+      <g fill="none" stroke="#e0a197" opacity=".36"><path d="M31 493V258Q31 89 257 89T484 258V493M43 493V258Q43 101 257 101T472 258V493M527 493V244Q527 79 754 79T982 244V493M540 493V244Q540 92 754 92T969 244V493"/><path d="M0 476H992M0 482H992"/></g>
+      <path d="M0 35L324 500H255L0 153ZM992 69L728 493H670L992 25Z" fill="url(#dots)" opacity=".13"/>
+      <path d="M0 520Q508 472 992 515V607H0Z" fill="#521e32"/>
+      <path d="M0 550Q494 494 992 547M0 578Q494 515 992 568" fill="none" stroke="#a15b68" opacity=".53"/>
+      <g fill="#260e1a" opacity=".7"><ellipse cx="264" cy="518" rx="181" ry="19"/><ellipse cx="754" cy="518" rx="171" ry="19"/></g>
+      <!-- The cup's hand on his hip; stems and polished ebonised bases. -->
+      <g stroke="#321725" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M203 279C179 291 119 300 115 342C112 369 142 383 180 379L185 363Q135 364 139 344Q146 323 215 312Z" fill="url(#chrome)"/>
+        <path d="M173 364Q172 351 183 349L200 354Q207 350 211 355Q219 358 215 367Q229 374 217 379Q213 386 201 383Q180 390 174 378Z" fill="url(#pin)"/>
+        <path d="M199 356L207 364M191 364L202 373M186 374L193 379" fill="none" stroke-width="2.5"/>
+        <path d="M244 307Q260 318 285 305Q278 348 285 368Q287 382 311 397L314 408L216 415L214 403Q240 387 245 370Q251 346 244 307Z" fill="url(#arc)"/>
+        <path d="M236 332Q266 342 291 326L289 338Q265 351 238 343Z" fill="url(#chrome)"/>
+        <path d="M239 370Q265 376 288 361L290 370Q269 385 237 378Z" fill="url(#arc)"/>
+        <path d="M213 399Q261 407 310 388L331 403Q289 425 193 420L193 412Z" fill="url(#chrome)"/>
+        <path d="M174 422L193 408Q267 421 334 399L358 414L365 473L350 489L159 495L148 484Z" fill="#432537"/>
+        <path d="M174 422Q267 433 358 414L347 471L155 482Z" fill="#6a4151"/>
+        <path d="M153 477L350 467L365 470L367 483L351 497L147 506L140 496Z" fill="url(#arc)"/>
+        <path d="M142 493L346 483L360 474" fill="none" stroke="#fff0d9" stroke-width="2"/>
+        <path d="M184 439L326 431L321 460L177 467Z" fill="#301b29" stroke="#ae8385" stroke-width="2"/>
+        <circle cx="190" cy="451" r="3" fill="#b89a9c"/><circle cx="314" cy="446" r="3" fill="#b89a9c"/>
+        <path d="M164 502L190 501Q181 515 153 516Q129 515 141 507Z M302 496L330 494Q354 501 348 509Q325 519 303 512Z" fill="#2e1d2a"/>
+        <path d="M718 413Q758 433 805 418L814 438Q758 457 704 441Z" fill="url(#arc)"/>
+        <path d="M700 442L814 432L844 443L848 487L827 500L676 503L671 490L679 455Z" fill="#513042"/>
+        <path d="M679 455L826 449L827 494L675 497Z" fill="#754657"/>
+        <path d="M676 490L829 484L848 476L852 486L832 504L672 510L665 502Z" fill="url(#arc)"/>
+        <path d="M701 459L809 456L809 478L699 481Z" fill="url(#foil)" stroke-width="2.5"/>
+        <path d="M689 509L713 508Q705 520 680 519Q668 517 677 510ZM785 505L810 503Q835 507 830 513Q808 522 787 516Z" fill="#2e1d2a"/>
+      </g>
+      <text x="756" y="474" class="mono bold ink" font-size="16" letter-spacing="3" text-anchor="middle" transform="rotate(-2 756 468)">RUE</text>
+      <!-- Their show hands meet in the flash. -->
+      <g stroke="#321725" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M319 279Q355 275 386 289Q421 307 466 280L482 295Q431 340 382 320Q355 308 321 312Z" fill="url(#chrome)"/>
+        <path d="M463 278L478 272L495 294L479 304Z" fill="url(#lime)"/>
+        <path d="M720 284Q683 273 638 289Q586 308 530 275L515 290Q577 343 649 315Q687 304 714 315Z" fill="url(#pin)"/>
+        <path d="M541 276L529 266L510 288L522 300Z" fill="url(#arc)"/>
+        <path d="M473 281Q482 265 495 264L509 266L525 279Q535 286 527 293Q525 301 518 301Q515 308 508 306Q500 313 492 305L478 296Z" fill="url(#pin)"/>
+        <path d="M524 274L511 262Q504 260 495 265L480 275Q474 281 480 285Q486 288 498 280L502 277L522 294" fill="url(#chrome)"/>
+        <path d="M486 295Q481 289 486 285Q492 282 498 291L505 300Q506 306 499 305ZM502 288L513 300M509 283L520 294" fill="none" stroke-width="2.8"/>
+        <path d="M537 285Q568 302 596 304M372 291Q388 294 402 302" fill="none" stroke="#fffcee" stroke-width="3"/>
+      </g>
+      <use xlink:href="#cup-head"/><use xlink:href="#queen-head"/>
+      <!-- Rue's long free arm loops away from the photo op and hooks the plaque. -->
+      <g stroke="#321725" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M812 293Q840 280 867 300C924 345 894 403 815 410C728 419 647 386 571 393Q524 395 482 420L471 406Q519 371 570 369C661 362 742 398 814 387Q896 377 860 330Q845 311 818 317Z" fill="url(#chrome)"/>
+        <path d="M851 302Q890 316 887 345M815 397Q751 406 677 388M577 375Q545 373 523 385" fill="none" stroke="#fff9e8" stroke-width="3"/>
+        <path d="M488 401L475 396L463 413L476 425L489 418Z" fill="url(#lime)"/>
+        <g transform="rotate(-12 401 430)">
+          <rect x="338" y="417" width="137" height="31" rx="4" fill="url(#foil)"/>
+          <rect x="343" y="421" width="127" height="22" rx="1" fill="none" stroke="#785f66" stroke-width="1"/>
+          <g fill="#523344" stroke="none"><circle cx="349" cy="432" r="2.5"/><circle cx="464" cy="432" r="2.5"/></g>
+          <text x="405" y="438" class="mono bold ink" text-anchor="middle" font-size="18" stroke="none" letter-spacing="4">PIP</text>
+        </g>
+        <path d="M473 400Q466 392 455 396L430 403Q422 407 426 413Q429 417 438 413L449 410Q439 423 445 427Q451 431 458 419Q455 431 461 431Q467 431 471 418Q478 416 480 408Z" fill="url(#pin)"/>
+        <path d="M449 410L454 405M458 419L462 410" fill="none" stroke-width="2.4"/>
+      </g>
+      <g fill="none" stroke="#ebf34f" stroke-width="2.5" stroke-linecap="round"><path d="M329 446L298 453M335 453L319 459M336 438L314 443"/><path d="M498 249L500 237M488 250L481 240M509 250L519 239"/></g>
+      <g fill="#fff5d7"><use xlink:href="#flash" transform="translate(162 156) scale(.9)"/><use xlink:href="#flash" transform="translate(398 153) scale(.47)"/><use xlink:href="#flash" transform="translate(705 101) scale(.64)"/><use xlink:href="#flash" transform="translate(842 371) scale(.57)"/></g>
+      <g fill="#e7f648"><use xlink:href="#flash" transform="translate(343 432) scale(.53)"/><path d="M873 82L881 71L888 75L882 84Z" fill="url(#lime)" stroke="#341526" stroke-width="2"/><path d="M869 88L859 93M864 81L859 82" fill="none" stroke="#caa77f" stroke-width="1.5"/></g>
+      <g class="micro ivory"><text x="23" y="30">PV / PRESS POOL</text><text x="968" y="30" text-anchor="end">STILL   01:08:12</text></g>
+      <g fill="none" stroke="#eac7b8" stroke-width="2"><path d="M20 64V48H36M956 48H972V64M20 542V558H36M956 558H972V542"/></g>
+      <g class="sans bold">
+        <text x="260" y="567" font-size="28" text-anchor="middle" class="ivory">Pip Doubletake</text>
+        <text x="758" y="567" font-size="28" text-anchor="middle" class="ivory">Rue de Lane</text>
+      </g>
+      <g class="micro acid" text-anchor="middle"><text x="260" y="588">01   /   LOVING CUP</text><text x="758" y="588">02   /   BOWLING QUEEN</text></g>
+    </g>
+    <rect width="992" height="607" fill="none" stroke="#a7757c"/>
+  </g>
+  <!-- Actual die-cut card, shown with its foil carrier partially extended. -->
+  <g transform="translate(1050 191)">
+    <rect width="412" height="607" fill="#f1e7cd"/>
+    <g class="ink"><text x="23" y="30" class="micro">OBJECT 02   /   PAPER GOODS</text><path d="M22 44H390" stroke="#83616b"/><text x="22" y="86" class="serif bold" font-size="41" letter-spacing="-1.3">Silver doubles.</text><text x="24" y="112" class="sans" font-size="17">Two rivals. One sliding sleeve.</text></g>
+    <path d="M25 194Q25 132 90 132H386V488H25Z" fill="url(#hatch)" opacity=".2"/>
+    <g transform="translate(56 165) rotate(-6 137 150)">
+      <rect x="7" y="10" width="278" height="310" rx="12" fill="#6a4c58" opacity=".42"/>
+      <rect x="245" y="232" width="75" height="47" rx="7" fill="url(#foil)" stroke="#3c2130" stroke-width="2.5"/>
+      <path d="M287 255H309M300 246L310 255L300 264" fill="none" stroke="#4e293a" stroke-width="3"/>
+      <rect width="277" height="310" rx="12" fill="url(#foil)" stroke="#392030" stroke-width="3"/>
+      <rect x="6" y="6" width="265" height="298" rx="8" fill="none" stroke="#4e3041"/>
+      <path d="M13 45H264M13 279H264" stroke="#654756"/>
+      <text x="14" y="33" class="serif bold ink" font-size="24" letter-spacing="-1">Trophy Club</text><text x="263" y="32" class="mono ink" font-size="12" text-anchor="end">TC • 002</text>
+      <g clip-path="url(#card-clip)">
+        <rect x="15" y="49" width="247" height="193" fill="#662b40"/><path d="M14 201L127 48H214L72 241H15Z" fill="url(#dots)" opacity=".35"/>
+        <use xlink:href="#cup-head" transform="translate(-66 46) scale(.57)"/>
+        <use xlink:href="#queen-head" transform="translate(-281 22) scale(.62)"/>
+        <use xlink:href="#flash" transform="translate(32 92) scale(.43)" fill="#e9f647"/>
+      </g>
+      <rect x="15" y="49" width="247" height="193" rx="64" fill="none" stroke="#573545" stroke-width="2"/>
+      <path d="M139 231V274" stroke="#83646c"/>
+      <g fill="#e9f349" stroke="#4c3040" stroke-width="2"><rect x="18" y="246" width="113" height="25" rx="5"/><rect x="146" y="246" width="113" height="25" rx="5"/></g>
+      <g class="mono bold ink" font-size="17" text-anchor="middle" letter-spacing="3"><text x="75" y="265">RUE</text><text x="203" y="265">PIP</text></g>
+      <text x="138" y="296" class="mono ink" font-size="11.5" text-anchor="middle" letter-spacing="1">VILLA MINT   /   DOUBLES ISSUE</text>
+    </g>
+    <path d="M23 507H389" stroke="#83616b"/><text x="23" y="533" class="micro ink bold">PULL TAB   →   TRADE NAMES</text>
+    <g class="sans ink" font-size="18"><text x="23" y="561">Slide the foil strip. Pip gets Rue’s billing;</text><text x="23" y="585">Rue finally gets top cup.</text></g>
+  </g>
+  <g transform="translate(38 818)">
+    <rect width="1424" height="91" fill="#e6f347"/>
+    <text x="20" y="34" class="micro bold ink">VERSO</text><text x="20" y="62" class="micro ink">THE RECEIPT</text>
+    <path d="M172 17V74" stroke="#75575a"/>
+    <text x="196" y="57" class="serif ink" font-size="35" font-style="italic">Rue shook Pip’s hand and lifted his nameplate with her free one.</text>
+  </g>
+  <g class="micro ivory"><text x="38" y="958">CAMERA HOUSE   /   CARBON</text><text x="749" y="958" text-anchor="middle">THE SILVER SOCIAL REGISTER</text><text x="1462" y="958" text-anchor="end">PV—TC   /   02</text></g>
+</svg>
