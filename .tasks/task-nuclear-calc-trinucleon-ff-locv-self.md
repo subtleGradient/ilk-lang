@@ -18,5 +18,13 @@ CM-subtracted coordinates, so no Tassie–Barker factor applies. Check the M04 s
 translation invariance; if they carry CM motion, the prereg must say how it is removed, decided
 before scoring.
 
-Done when prereg, run and score are committed in order, and the parent task
-`task-nuclear-calc-trinucleon-ff-locv` is closed or marked superseded with a link.
+Done when prereg, run and score are committed in order, and the
+[parent task](task-nuclear-calc-trinucleon-ff-locv.md) is closed or marked superseded with a link.
+
+## Status
+
+The [protocol](../nuclear/theory/results/trinucleon-ff-locv-prereg.md) was frozen in `0fc79a9`
+with a pre-output axis fix in `a7b0064`. The [export](../nuclear/theory/results/trinucleon-ff-locv-model.json)
+includes the projected matrices, complex ground-state coefficients, prepared packet parameters,
+and axial projection weights. M04 replays −8.286828 / −7.418541 MeV; the intrinsic shift check
+passes at 4.44×10⁻¹⁶. Scoring follows this commit.
