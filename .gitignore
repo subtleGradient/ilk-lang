@@ -11,3 +11,6 @@ __pycache__/
 
 # Platform-specific fetched worker binaries/cache (validated summaries live in nuclear/workers/evidence/)
 /.ilk-remote/
+
+# IAEA decay_rads response cache; rebuilt by nuclear/papers/fetch_decay_rads.py, hashes in nuclear/cards/data/decay_rads_manifest.csv
+/nuclear/cards/data/raw/decay_rads/

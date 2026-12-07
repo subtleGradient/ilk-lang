@@ -1,50 +1,49 @@
 #!/usr/bin/env python3
-"""Write the measured half of a per-nuclide paper (see template.md) from the card data files.
+"""Write the measured half of per-nuclide papers (see template.md) from the card data files.
 
-Usage, from the repo root:  python3 -I nuclear/papers/make_paper.py Z N > nuclear/papers/<name>.md
-Check:                      python3 -I nuclear/papers/make_paper.py 6 5 | diff - nuclear/papers/c11.md
+Usage, from the repo root:
+  python3 -I nuclear/papers/make_paper.py Z N      one paper on stdout
+  python3 -I nuclear/papers/make_paper.py --all    every nuc-Z-N.md, c11.md, index.md, data-notes.csv
+Check: python3 -I nuclear/papers/make_paper.py 6 5 | diff - nuclear/papers/c11.md
 
 Stdlib only. Reads (paths relative to nuclear/):
   cards/data/measured/nuclides.csv          AME2020 + NUBASE2020, one row per state
   cards/data/ensdf/levels.csv.gz            ENSDF adopted levels (IAEA LiveChart)
   cards/data/ensdf/gammas.csv.gz            ENSDF adopted gammas (IAEA LiveChart)
   cards/data/measured/properties-models.csv.gz   conventional mass-model comparators
-  cards/data/reference/iaea-decay_rads-<a><el>-<type>.csv   decay radiation, if fetched
+  cards/data/raw/decay_rads/                decay radiation cache (fetch_decay_rads.py; gitignored)
+  cards/data/reference/iaea-decay_rads-*    tracked radiation files, for nuclides whose notes say so
   cards/viz/catalog.js                      architecture configurations, if any
-Theory sections are emitted as empty slots. Per-nuclide prose lives in NOTES below.
+  papers/notes.json                         sourced per-nuclide statements that are in no data file
+Theory sections are emitted as empty slots. Nothing here is a theory calculation.
 """
-import csv, gzip, math, re, sys
+import csv, functools, gzip, json, math, re, sys
 from pathlib import Path
 
 NUC = Path(__file__).resolve().parents[1]
 CARDS = NUC / "cards"
 ME_C2 = 510.99895000  # keV, CODATA 2018
 SUP = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
-MODE = {"B-": (1, -1, "β⁻"), "B+": (-1, 1, "β⁺"), "EC": (-1, 1, "ε"), "EC+B+": (-1, 1, "ε+β⁺"),
-        "p": (-1, 0, "p"), "2p": (-2, 0, "2p"), "n": (0, -1, "n"), "2n": (0, -2, "2n"),
-        "A": (-2, -2, "α"), "B+p": (-2, 1, "β⁺p"), "B+A": (-3, -1, "β⁺α"), "B-n": (1, -2, "β⁻n"),
-        "B-2n": (1, -3, "β⁻2n"), "B-A": (-1, -3, "β⁻α"), "B-p": (0, -1, "β⁻p"), "IT": (0, 0, "γ (IT)")}
+# NUBASE2020 mode -> (dZ, dN, label). dZ None: no single daughter.
+MODE = {"B-": (1, -1, "β⁻"), "B+": (-1, 1, "β⁺"), "EC": (-1, 1, "ε"), "EC+B+": (-1, 1, "ε+β⁺"), "e+": (-1, 1, "e⁺"),
+        "2B-": (2, -2, "2β⁻"), "2B+": (-2, 2, "2β⁺"),
+        "p": (-1, 0, "p"), "2p": (-2, 0, "2p"), "3p": (-3, 0, "3p"), "n": (0, -1, "n"), "2n": (0, -2, "2n"),
+        "3n": (0, -3, "3n"), "A": (-2, -2, "α"), "IT": (0, 0, "γ (IT)"),
+        "B+p": (-2, 1, "β⁺p"), "B+2p": (-3, 1, "β⁺2p"), "B+3p": (-4, 1, "β⁺3p"), "B+A": (-3, -1, "β⁺α"),
+        "B+pA": (-4, -1, "β⁺pα"), "B-n": (1, -2, "β⁻n"), "B-2n": (1, -3, "β⁻2n"), "B-3n": (1, -4, "β⁻3n"),
+        "B-4n": (1, -5, "β⁻4n"), "B-A": (-1, -3, "β⁻α"), "B-p": (0, -1, "β⁻p"), "B-d": (0, -2, "β⁻d"),
+        "B-t": (0, -3, "β⁻t"), "SF": (None, None, "SF"), "B+SF": (None, None, "β⁺SF"), "B-SF": (None, None, "β⁻SF")}
+for _z, _a, _el in ((6, 12, "C"), (6, 14, "C"), (8, 18, "O"), (8, 20, "O"), (9, 23, "F"), (10, 20, "Ne"), (10, 22, "Ne"),
+                    (10, 24, "Ne"), (10, 25, "Ne"), (10, 26, "Ne"), (12, 28, "Mg"), (12, 30, "Mg"), (14, 32, "Si"),
+                    (14, 34, "Si")):
+    MODE[f"{_a}{_el}"] = (-_z, -(_a - _z), str(_a).translate(str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")) + _el + " cluster")
 LVLMODE = {"A": "α", "P": "p", "N": "n", "IT": "γ", "3HE": "³He", "EC+B+": "ε+β⁺", "B+": "β⁺",
            "B-": "β⁻", "EC": "ε"}
 
-# Per-nuclide prose that is not in any data file. Everything else comes from the data.
-NOTES = {
-    (6, 5): {
-        "arch": "2α ⊕ h (two α blocks plus a helion block)",
-        "arch_src": "Binyamin's pick on [#112](https://github.com/lilalittle/asymmetric-tensor/issues/112), 2026-12-07",
-        "blocks": [(2, 2, "α"), (2, 1, "h (helion)")],
-        "run": "M04 Full-K ¹¹B/¹¹C run (`trefoil_04_part2_quantum_gcm_z3_to_z7.py`), announced on #112",
-        "sibling": (5, 6),
-        "extra": [
-            "**Binyamin's #112 numbers vs the data.** His S_α = 7.544 MeV and S_p = 8.690 MeV match AME2020. "
-            "His T½ = 20.364 min is the ENSDF value, not NUBASE2020's 20.3402(53) min (§4.2). His "
-            "β⁺ 99.75 % / ε 0.25 % is a rounding of ENSDF's 99.7669(25) % / 0.233(25) %.",
-            "**The task text's \"¹¹N →p ¹¹C\" is not a decay path.** Proton emission from ¹¹N (Z=7, N=4) "
-            "gives ¹⁰C. ¹¹N is proton-unbound (T½ = 585 ys, p = 100 %), so its β⁺ branch to ¹¹C is not "
-            "observed. No NUBASE2020 state lists a decay that ends on ¹¹C (§4.1).",
-        ],
-    },
-}
+BLOCKS = ((2, 2, "α"), (1, 1, "d"), (1, 2, "t"), (2, 1, "h (helion)"))  # generic boundary blocks
+RAD = {"e": "conversion/Auger electrons", "x": "X-rays", "a": "α", "g": "γ", "bp": "β⁺", "bm": "β⁻"}
+TYPES = ("bp", "bm", "a", "g", "e", "x")
+URL = "https://nds.iaea.org/relnsd/v1/data?fields=decay_rads"
 
 
 def sup(a):
@@ -98,42 +97,115 @@ def nubase_modes(raw):
     return out
 
 
+def daughters_of(z, n, mode):
+    """Daughter (Z, N) list for one NUBASE mode; '24Ne+26Ne' gives two."""
+    out = []
+    for m in ([mode] if mode in MODE else mode.split("+")):
+        d = MODE.get(m)
+        if d and d[0] is not None and m != "IT" and z + d[0] >= 0 and n + d[1] >= 0:
+            out.append((z + d[0], n + d[1]))
+    return out
+
+
+def num(s):
+    try:
+        return float(s)
+    except (TypeError, ValueError):
+        return None
+
+
+@functools.cache
+def data():
+    nuc = {r["card_id"]: r for r in rd(CARDS / "data/measured/nuclides.csv") if re.fullmatch(r"nuc-\d+-\d+", r["card_id"])}
+    levels, gammas, mods, feeders = {}, {}, {}, {}
+    for r in rd(CARDS / "data/ensdf/levels.csv.gz"):
+        levels.setdefault(r["gs_card_id"], []).append(r)
+    for v in levels.values():
+        v.sort(key=lambda r: int(r["level_idx"]))
+    for r in rd(CARDS / "data/ensdf/gammas.csv.gz"):
+        gammas.setdefault(r["gs_card_id"], []).append(r)
+    for r in rd(CARDS / "data/measured/properties-models.csv.gz"):
+        if r["property"] == "mass_excess":
+            mods.setdefault(r["card_id"], []).append(r)
+    for k, r in nuc.items():
+        for m, v in nubase_modes(r["decay_modes_raw"]):
+            for d in daughters_of(int(r["Z"]), int(r["N"]), m):
+                feeders.setdefault(d, []).append((k, r, m, v))
+    notes = json.loads((NUC / "papers/notes.json").read_text(encoding="utf-8"))
+    cat = (CARDS / "viz/catalog.js").read_text(encoding="utf-8")
+    dossiers = {p.stem for p in (CARDS / "dossiers").glob("*.md")}
+    return nuc, levels, gammas, mods, feeders, notes, cat, dossiers
+
+
+def read_rads(path):
+    """One decay_rads response. None for the API's bare `0` (no data). The β⁻ header repeats
+    `unc_me` (mean and max energy); the second one is renamed `unc_max`."""
+    text = path.read_text(encoding="utf-8").strip()
+    if "," not in text:
+        return None
+    rows = list(csv.reader(text.splitlines()))
+    head = rows[0]
+    if "max_energy" in head:
+        head[head.index("max_energy") + 1] = "unc_max"
+    return [dict(zip(head, r)) for r in rows[1:] if r]
+
+
+def load_rads(Z, N, el, from_reference):
+    """Radiation of the ground-state parent only. Returns (rads, number of isomer-parent rows dropped)."""
+    rads, dropped = {}, 0
+    for t in TYPES:
+        p = (CARDS / "data/reference" / f"iaea-decay_rads-{Z + N}{el.lower()}-{t}.csv" if from_reference
+             else CARDS / "data/raw/decay_rads" / f"nuc-{Z}-{N}-{t}.csv")
+        if not p.exists():
+            continue
+        rows = read_rads(p)
+        if rows is not None:
+            keep = [r for r in rows if num(r.get("p_energy")) == 0 and not r.get("p_energy_shift")
+                    and (r.get("p_z"), r.get("p_n")) == (str(Z), str(N))]
+            dropped += len(rows) - len(keep)
+            rows = keep or None
+        rads[t] = rows
+    return rads, dropped
+
+
 def link(cid, rel="../cards/dossiers"):
-    return f"[`{cid}`]({rel}/{cid}.md)" if (CARDS / "dossiers" / f"{cid}.md").exists() else f"`{cid}` (no dossier yet)"
+    return f"[`{cid}`]({rel}/{cid}.md)" if cid in data()[7] else f"`{cid}` (no dossier yet)"
 
 
-def main(Z, N):
+def main(Z, N, flags=None):
+    """The paper text. `flags`, if given, collects (kind, detail) data conflicts."""
     A = Z + N
-    nuc = {r["card_id"]: r for r in rd(CARDS / "data/measured/nuclides.csv")}
+    nuc, all_levels, all_gammas, all_mods, all_feeders, all_notes, cat, _ = data()
+    flags = [] if flags is None else flags
     cid = f"nuc-{Z}-{N}"
     g = nuc[cid]
     el = g["element"]
     nm = lambda z, n: f"{sup(z + n)}{nuc[f'nuc-{z}-{n}']['element']}" if f"nuc-{z}-{n}" in nuc else f"(Z={z}, N={n})"
     me = lambda z, n: (float(nuc[f"nuc-{z}-{n}"]["mass_excess_keV"]), float(nuc[f"nuc-{z}-{n}"]["mass_excess_unc_keV"]))
+    est = lambda *zn: any(nuc.get(f"nuc-{z}-{n}", {}).get("mass_excess_label") == "conventional" for z, n in zn)
+    mass_tag = lambda *zn: "estimated from systematics (AME2020 `#`), **not a measurement**" if est(*zn) else "evaluated, AME2020"
     name = nm(Z, N)
-    note = NOTES.get((Z, N), {})
-    levels = [r for r in rd(CARDS / "data/ensdf/levels.csv.gz") if r["gs_card_id"] == cid]
-    levels.sort(key=lambda r: int(r["level_idx"]))
-    gammas = [r for r in rd(CARDS / "data/ensdf/gammas.csv.gz") if r["gs_card_id"] == cid]
-    L0 = levels[0] if levels else {}
-    ref = CARDS / "data/reference"
-    rads = {}
-    for t in ("bp", "bm", "a", "g", "e", "x"):
-        p = ref / f"iaea-decay_rads-{A}{el.lower()}-{t}.csv"
-        if p.exists():
-            body = p.read_text(encoding="utf-8").strip()
-            rads[t] = rd(p) if "," in body else None
+    note = all_notes.get(cid, {})
+    levels = all_levels.get(cid, [])
+    gammas = all_gammas.get(cid, [])
+    L0 = levels[0] if levels and levels[0]["level_idx"] == "0" else {}
+    stable = g["half_life_raw"].startswith("stbl")  # includes `stbl >9.9Zy` (observationally stable)
+    unobserved = g["existence"] == "estimated_only"
+    rads, dropped = load_rads(Z, N, el, note.get("rads_from_reference"))
+    modes = nubase_modes(g["decay_modes_raw"])
     o = []
     w = o.append
 
     # thresholds
     thr = []
-    for key, lab, sign in (("s_n", "S_n (n + " + nm(Z, N - 1) + ")", 1), ("s_p", "S_p (p + " + nm(Z - 1, N) + ")", 1),
-                           ("q_alpha", "S_α (α + " + nm(Z - 2, N - 2) + ")", -1),
-                           ("s_2n", "S_2n", 1), ("s_2p", "S_2p", 1)):
+    for key, lab, sign, other in (("s_n", "S_n (n + " + nm(Z, N - 1) + ")", 1, (Z, N - 1)),
+                                  ("s_p", "S_p (p + " + nm(Z - 1, N) + ")", 1, (Z - 1, N)),
+                                  ("q_alpha", "S_α (α + " + nm(Z - 2, N - 2) + ")", -1, (Z - 2, N - 2)),
+                                  ("s_2n", "S_2n", 1, (Z, N - 2)), ("s_2p", "S_2p", 1, (Z - 2, N))):
         if g[f"{key}_keV"]:
-            thr.append((lab, sign * float(g[f"{key}_keV"]), g[f"{key}_unc_keV"], key))
-    lowest = min((t for t in thr if t[3] in ("s_n", "s_p", "q_alpha")), key=lambda t: t[1])
+            thr.append((lab, sign * float(g[f"{key}_keV"]), g[f"{key}_unc_keV"], key, other))
+    lowest = min((t for t in thr if t[3] in ("s_n", "s_p", "q_alpha")), key=lambda t: t[1], default=None)
+    low_name = lowest[0].split(" (")[0] if lowest else None
 
     w(f"# {name} (Z = {Z}, N = {N}): measured record and theory slots")
     w("")
@@ -146,6 +218,10 @@ def main(Z, N):
       "fitted to data on this nuclide. `conventional`: a standard-physics model value, named and cited. "
       "Uncertainties are 1σ; `x(y)` means y in the last digits of x.")
     w("")
+    if unobserved:
+        w(f"> **{name} has never been observed** (NUBASE2020). Every mass, half-life and spin below is an estimate "
+          "from systematics, not a measurement.")
+        w("")
     w("> **Theory slots are empty on purpose.** They wait for " + note.get("run", "Binyamin's run for this nuclide") +
       ". Nothing in them may come from our own computations or guesses.")
     w("")
@@ -156,12 +232,16 @@ def main(Z, N):
     w(f"Proposed block content: **{note.get('arch', '— (not yet proposed)')}**" +
       (f", per {note['arch_src']}." if note.get("arch_src") else "."))
     w("")
-    cat = (CARDS / "viz/catalog.js").read_text(encoding="utf-8")
     vid = sorted(set(re.findall(r'"id":"(' + str(A) + el + r'[^"]*)"', cat)))
     w(f"**Picture: THEORY SLOT, empty.** The 3D viewer ([`viz/`](../cards/viz/README.md)) has "
       + (f"configurations {', '.join(f'`{v}`' for v in vid)}." if vid else
          f"no A = {A} {name} configuration. The run must supply block positions and orientations so one can be drawn."))
     w("")
+
+    def vcell(z, n):
+        v = f"{z + n}{nuc[f'nuc-{z}-{n}']['element']}"
+        return f"`{v}`" if '"id":"' + v + '"' in cat else "—"
+
     if note.get("blocks"):
         w("Boundary blocks this nuclide references:")
         w("")
@@ -169,9 +249,7 @@ def main(Z, N):
         w("|---|---|---|---|---|---|")
         for z, n, lab in note["blocks"]:
             b = nuc[f"nuc-{z}-{n}"]
-            v = f"{z + n}{b['element']}"
-            vcell = f"`{v}`" if '"id":"' + v + '"' in cat else "—"
-            w(f"| {lab} | {nm(z, n)} | {link(f'nuc-{z}-{n}')} | {vcell} | "
+            w(f"| {lab} | {nm(z, n)} | {link(f'nuc-{z}-{n}')} | {vcell(z, n)} | "
               f"{pm(b['mass_excess_keV'], b['mass_excess_unc_keV'])} | evaluated, AME2020 |")
         w("")
         # use each listed block once, then repeat them in order until Z and N are used up
@@ -181,7 +259,7 @@ def main(Z, N):
                 use.append((z, n)); zz -= z; nn -= n
             if (zz, nn) == (0, 0):
                 break
-        use.sort(key=lambda b: [x[:2] for x in note["blocks"]].index(b))
+        use.sort(key=lambda b: [tuple(x[:2]) for x in note["blocks"]].index(b))
         if (zz, nn) == (0, 0):
             tot = sum(me(z, n)[0] for z, n in use) - me(Z, N)[0]
             unc = math.sqrt(sum(me(z, n)[1] ** 2 for z, n in use) + me(Z, N)[1] ** 2)
@@ -189,23 +267,44 @@ def main(Z, N):
             w(f"Breakup threshold into the proposed blocks, {lab}: **{tot:.2f} ± {unc:.2f} keV** "
               f"(computed (ours: arithmetic), Σ ME(blocks) − ME({name}), AME2020).")
             w("")
+    else:
+        w("Generic boundary blocks (α, d, t, h). These are references, **not** a proposed block content. "
+          "Removal energy = ME(block) + ME(residual) − ME(" + name + ") (computed (ours: arithmetic)).")
+        w("")
+        w("| Block | Nuclide | Card | Viewer id | Mass excess (keV) | Residual | Removal energy (keV) | Tag, source |")
+        w("|---|---|---|---|---|---|---|---|")
+        for z, n, lab in BLOCKS:
+            b = nuc[f"nuc-{z}-{n}"]
+            res, sep = "—", "—"
+            rz, rn = Z - z, N - n
+            if f"nuc-{rz}-{rn}" in nuc:
+                res = f"{nm(rz, rn)} {link(f'nuc-{rz}-{rn}')}"
+                unc = math.sqrt(me(z, n)[1] ** 2 + me(rz, rn)[1] ** 2 + me(Z, N)[1] ** 2)
+                sep = f"{me(z, n)[0] + me(rz, rn)[0] - me(Z, N)[0]:.2f} ± {unc:.2f}"
+                if est((rz, rn), (Z, N)):
+                    sep += " (from estimated masses)"
+            w(f"| {lab} | {nm(z, n)} | {link(f'nuc-{z}-{n}')} | {vcell(z, n)} | "
+              f"{pm(b['mass_excess_keV'], b['mass_excess_unc_keV'])} | {res} | {sep} | AME2020 |")
+        w("")
 
     # 2 ground state
     w("## 2. Ground state")
     w("")
     w("| Quantity | Value | Tag, source |")
     w("|---|---|---|")
-    w(f"| Jπ | {g['spin_parity'] or '—'} | evaluated, NUBASE2020 |")
+    jp_sys = "jp_systematics" in g["spin_parity_flags"] or unobserved
+    w(f"| Jπ | {g['spin_parity'] or '—'} | " + ("NUBASE2020 estimate from systematics" if jp_sys and g["spin_parity"]
+                                               else "evaluated, NUBASE2020") + " |")
     if L0.get("jp") and L0["jp"] != g["spin_parity"]:
         w(f"| Jπ | {L0['jp']} | evaluated, ENSDF ({L0['ensdf_cutoff']}) |")
     w(f"| Isospin T | {L0.get('isospin') or '—'} | evaluated, ENSDF |")
-    w(f"| Mass excess | {pm(g['mass_excess_keV'], g['mass_excess_unc_keV'], 'keV')} | evaluated, AME2020 |")
-    w(f"| Atomic mass | {pm(g['atomic_mass_micro_u'], g['atomic_mass_unc_micro_u'], 'µu')} | evaluated, AME2020 |")
-    w(f"| B/A | {pm(g['binding_energy_per_nucleon_keV'], g['binding_energy_per_nucleon_unc_keV'], 'keV')} | evaluated, AME2020 |")
+    w(f"| Mass excess | {pm(g['mass_excess_keV'], g['mass_excess_unc_keV'], 'keV')} | {mass_tag((Z, N))} |")
+    w(f"| Atomic mass | {pm(g['atomic_mass_micro_u'], g['atomic_mass_unc_micro_u'], 'µu')} | {mass_tag((Z, N))} |")
+    w(f"| B/A | {pm(g['binding_energy_per_nucleon_keV'], g['binding_energy_per_nucleon_unc_keV'], 'keV')} | {mass_tag((Z, N))} |")
     w(f"| μ | {pm(L0.get('magnetic_moment_mu_N'), L0.get('magnetic_moment_unc'), 'μN')} | evaluated, ENSDF via LiveChart (N.J. Stone tables) |")
     w(f"| Q (spectroscopic) | {pm(L0.get('quadrupole_moment_b'), L0.get('quadrupole_moment_unc'), 'b')} | evaluated, ENSDF via LiveChart (N.J. Stone tables) |")
     w(f"| Charge radius | {pm(g['charge_radius_fm'], g['charge_radius_unc_fm'], 'fm') if g['charge_radius_fm'] else '— (not measured)'} | Angeli & Marinova 2013 |")
-    w(f"| Natural abundance | {pm(g['natural_abundance_pct'], g['natural_abundance_unc_pct'], '%') if g['natural_abundance_pct'] else '— (not in nature)'} | NUBASE2020 |")
+    w(f"| Natural abundance | {pm(g['natural_abundance_pct'], g['natural_abundance_unc_pct'], '%') if g['natural_abundance_pct'] else '— (not in nature)' if not stable else '—'} | NUBASE2020 |")
     w(f"| Discovery | {g['discovery_year'] or '—'} | NUBASE2020 |")
     w("")
 
@@ -214,14 +313,25 @@ def main(Z, N):
     w("")
     w("| Channel | Energy (keV) | Tag, source |")
     w("|---|---|---|")
-    for lab, v, u, key in thr:
-        src = "AME2020" + (" (−Q_α)" if key == "q_alpha" else "")
-        w(f"| {lab} | {v:.4f} ± {u} | evaluated, {src} |")
-    for key, lab in (("q_ec", "Q_EC (→ " + nm(Z - 1, N + 1) + ")"), ("q_beta_minus", "Q_β⁻ (→ " + nm(Z + 1, N - 1) + ")")):
+    for lab, v, u, key, other in thr:
+        src = mass_tag((Z, N), other) + (" (−Q_α)" if key == "q_alpha" else "")
+        w(f"| {lab} | {v:.4f} ± {u} | {src} |")
+    for key, lab, other in (("q_ec", "Q_EC (→ " + nm(Z - 1, N + 1) + ")", (Z - 1, N + 1)),
+                            ("q_beta_minus", "Q_β⁻ (→ " + nm(Z + 1, N - 1) + ")", (Z + 1, N - 1))):
         if g[f"{key}_keV"] and float(g[f"{key}_keV"]) > 0:
-            w(f"| {lab} | {g[f'{key}_keV']} ± {g[f'{key}_unc_keV']} | evaluated, AME2020 |")
+            w(f"| {lab} | {g[f'{key}_keV']} ± {g[f'{key}_unc_keV']} | {mass_tag((Z, N), other)} |")
     w("")
-    w(f"Lowest particle threshold: **{lowest[0].split(' (')[0]} = {lowest[1]:.1f} keV**. Levels below it can decay only by γ (or weak decay).")
+    if not lowest:
+        w("No n, p or α separation energy is on file.")
+    elif lowest[1] <= 0:
+        w(f"Lowest particle threshold: **{low_name} = {lowest[1]:.1f} keV**, which is not positive: the ground state "
+          "itself is energetically open to particle emission.")
+    else:
+        two = [t for t in thr if t[3] in ("s_2n", "s_2p") and t[1] < lowest[1]]
+        w(f"Lowest particle threshold: **{low_name} = {lowest[1]:.1f} keV**. " + (
+            "§6 splits the level scheme there, but " + ", ".join(f"{t[0]} = {t[1]:.1f} keV" for t in two)
+            + " lies lower, so two-nucleon emission opens first and levels below the split are not all γ-only."
+            if two else "Levels below it can decay only by γ (or weak decay)."))
     w("")
 
     # 4 parents, daughters, decay modes
@@ -229,17 +339,17 @@ def main(Z, N):
     w("")
     w("### 4.1 Parents")
     w("")
-    feeders = []
-    for k, r in nuc.items():
-        for m, v in nubase_modes(r["decay_modes_raw"]):
-            d = MODE.get(m)
-            if d and int(r["Z"]) + d[0] == Z and int(r["N"]) + d[1] == N and m != "IT":
-                feeders.append((k, r, m, v))
+    feeders = all_feeders.get((Z, N), [])
     if feeders:
         w("| Parent state | T½ (NUBASE2020) | Mode | Branch (%) |")
         w("|---|---|---|---|")
         for k, r, m, v in feeders:
-            w(f"| {nm(int(r['Z']), int(r['N']))} `{k}` | {r['half_life_raw'] or '—'} | {MODE[m][2]} | {v or '—'} |")
+            w(f"| {nm(int(r['Z']), int(r['N']))} {link(k)} | {r['half_life_raw'] or '—'} | {MODE.get(m, (0, 0, m))[2]} | {v or '—'} |")
+        if any("?" in f[3] for f in feeders):
+            w("")
+            w("`?` marks a mode NUBASE2020 lists as energetically possible but not observed.")
+        w("")
+        w("The isobaric neighbours:")
     else:
         w(f"**No NUBASE2020 state lists a decay mode that ends on {name}** (scan of every row's decay modes). "
           "The isobaric neighbours:")
@@ -252,8 +362,9 @@ def main(Z, N):
             continue
         r = nuc[k]
         ms = nubase_modes(r["decay_modes_raw"])
-        goes = ", ".join(f"{MODE[m][2]} → {nm(z + MODE[m][0], n + MODE[m][1])}" for m, _ in ms if m in MODE) or "stable"
-        feeds = "yes" if any(m in MODE and (z + MODE[m][0], n + MODE[m][1]) == (Z, N) for m, _ in ms) else "no"
+        goes = ", ".join(f"{MODE.get(m, (0, 0, m))[2]} → " + (" + ".join(nm(*d) for d in daughters_of(z, n, m)) or "(no single daughter)")
+                         for m, _ in ms) or ("stable" if r["half_life_raw"].startswith("stbl") else "—")
+        feeds = "yes" if any((Z, N) in daughters_of(z, n, m) for m, _ in ms) else "no"
         w(f"| {nm(z, n)} | {link(k)} | {r['spin_parity'] or '—'} | {r['half_life_raw'] or '—'} | "
           f"{'; '.join(f'{m}={v}' if v else m for m, v in ms) or '—'} | {goes} | {feeds} |")
     w("")
@@ -261,44 +372,87 @@ def main(Z, N):
     w("")
     w("| Quantity | Value | Tag, source |")
     w("|---|---|---|")
-    w(f"| T½ | {g['half_life_raw'] or '—'} = {pm(g['half_life_s'], g['half_life_unc_s'], 's')} | evaluated, NUBASE2020 |")
+    hl_sys = g["half_life_label"] == "conventional" or unobserved
+    hl_tag = "NUBASE2020 estimate from systematics, **not a measurement**" if hl_sys else "evaluated, NUBASE2020"
+    if stable:
+        limit = g["half_life_raw"][4:].strip()
+        w(f"| T½ | stable{f' (no decay seen; limit {limit})' if limit else ''} | {hl_tag} |")
+    elif not g["half_life_raw"] and g["half_life_limit"]:
+        w(f"| T½ | limit {g['half_life_limit']} s | {hl_tag} |")
+    else:
+        w(f"| T½ | {g['half_life_raw'] or '—'} = {pm(g['half_life_s'], g['half_life_unc_s'], 's')} | {hl_tag} |")
+    ensdf_tag = f"evaluated, ENSDF ({L0.get('ensdf_cutoff')}, {L0.get('ensdf_authors', '').replace('  ', ' ')})"
     if L0.get("half_life_raw"):
-        w(f"| T½ | {ensdf_hl(L0['half_life_raw'])} = {pm(L0['half_life_s'], L0['half_life_unc_s'], 's')} | evaluated, ENSDF ({L0['ensdf_cutoff']}, {L0['ensdf_authors'].replace('  ', ' ')}) |")
-    w(f"| Modes | {'; '.join(f'{m}={v}' for m, v in nubase_modes(g['decay_modes_raw'])) or '—'} | evaluated, NUBASE2020 |")
+        shown = ("stable" if L0["half_life_raw"].upper() == "STABLE" else
+                 ensdf_hl(L0["half_life_raw"]) + (f" = {pm(L0['half_life_s'], L0['half_life_unc_s'], 's')}" if L0["half_life_s"] else ""))
+        quantity = "Γ (width)" if re.search(r"\d\S* [kM]?eV\b", L0["half_life_raw"]) else "T½"
+        w(f"| {quantity} | {shown} | {ensdf_tag} |")
+    w(f"| Modes | {'; '.join(f'{m}={v}' if v else m for m, v in modes) or '—'} | evaluated, NUBASE2020 |")
     if L0.get("decay_modes"):
-        w(f"| Modes | {L0['decay_modes']} | evaluated, ENSDF |")
+        lost = " (**the API dropped a limit operator** on at least one branch; do not use as values)" if "livechart_operator_lost" in L0["decay_flags"] else ""
+        w(f"| Modes | {L0['decay_modes']} | evaluated, ENSDF{lost} |")
     bp = (rads.get("bp") or []) + (rads.get("bm") or [])
-    hl_s, hl_u = (float(L0["half_life_s"]), float(L0["half_life_unc_s"])) if L0.get("half_life_s") else (None, None)
-    for r in bp:
+    few = len(bp) <= 2
+    hl_s = num(L0.get("half_life_s")) or None
+    hl_u = num(L0.get("half_life_unc_s")) or 0.0
+    for r in bp if few else []:
         for key, uk, lab in (("intensity_beta", "unc_ib", "β⁺" if "energy_ec" in r else "β⁻"), ("intensity_ec", "unc_ie", "ε")):
             if r.get(key):
-                b, bu = float(r[key]) / 100, float(r[uk] or 0) / 100
                 w(f"| Branch {lab} → {nm(int(r['d_z']), int(r['d_n']))} level {r['daughter_level_energy']} keV | "
-                  f"{r[key]} ± {r[uk]} % | evaluated, ENSDF via LiveChart decay_rads |")
-                if hl_s:
+                  f"{pm(r[key], r[uk])} % | evaluated, ENSDF via LiveChart decay_rads |")
+                b, bu = (num(r[key]) or 0) / 100, (num(r[uk]) or 0) / 100
+                if hl_s and b > 0:
                     t = hl_s / b
                     tu = t * math.hypot(hl_u / hl_s, bu / b)
-                    d = 1 - math.floor(math.log10(tu))  # two significant digits of the uncertainty
-                    w(f"| Partial T½({lab}) | {round(t, d):.{max(d, 0)}f} ± {round(tu, d):.{max(d, 0)}f} s "
-                      f"| computed (ours: arithmetic), ENSDF T½ / branch |")
+                    if tu > 0:
+                        d = 1 - math.floor(math.log10(tu))  # two significant digits of the uncertainty
+                        val = f"{round(t, d):.{max(d, 0)}f} ± {round(tu, d):.{max(d, 0)}f} s" if t < 1e7 else f"{t:.4g} ± {tu:.2g} s"
+                    else:
+                        val = f"{t:.4g} s"
+                    w(f"| Partial T½({lab}) | {val} | computed (ours: arithmetic), ENSDF T½ / branch |")
         if r.get("log_ft"):
-            w(f"| log ft (→ level {r['daughter_level_energy']} keV) | {r['log_ft']} ± {r['unc_lf']} ({'allowed' if r['transition_type'] == 'A' else r['transition_type']}) | evaluated, ENSDF via LiveChart decay_rads |")
+            kind = "allowed" if r["transition_type"] == "A" else r["transition_type"] or "type not given"
+            w(f"| log ft (→ level {r['daughter_level_energy']} keV) | {pm(r['log_ft'], r['unc_lf'])} ({kind}) | evaluated, ENSDF via LiveChart decay_rads |")
     w("")
+    if not few:
+        w(f"Weak-decay branches of the ground state, {len(bp)} daughter levels (evaluated, ENSDF via LiveChart decay_rads; "
+          "intensities in % per parent decay):")
+        w("")
+        w("| Daughter, level (keV) | Mode | I_β (%) | I_ε (%) | log ft | Type |")
+        w("|---|---|---|---|---|---|")
+        for r in bp:
+            w(f"| {nm(int(r['d_z']), int(r['d_n']))} {r['daughter_level_energy'] or '?'} | {'ε/β⁺' if 'energy_ec' in r else 'β⁻'} | "
+              f"{pm(r['intensity_beta'], r['unc_ib'])} | {pm(r.get('intensity_ec'), r.get('unc_ie'))} | "
+              f"{pm(r['log_ft'], r['unc_lf'])} | {r['transition_type'] or '—'} |")
+        w("")
     w("### 4.3 Daughters")
     w("")
-    sib = note.get("sibling") or (Z - 1, N + 1)
-    dl = [r for r in rd(CARDS / "data/ensdf/levels.csv.gz") if r["gs_card_id"] == f"nuc-{sib[0]}-{sib[1]}" and int(r["level_idx"]) <= 1]
-    ds = nuc.get(f"nuc-{sib[0]}-{sib[1]}", {})
-    w(f"| Daughter | Card | Jπ | T½ | First excited level | Tag, source |")
-    w("|---|---|---|---|---|---|")
-    if ds:
-        ex = next((r for r in dl if r["level_idx"] == "1"), None)
-        w(f"| {nm(*sib)} | {link(f'nuc-{sib[0]}-{sib[1]}')} | {ds['spin_parity']} | {ds['half_life_raw'] or '—'} | "
-          f"{pm(ex['energy_keV'], ex['energy_unc_keV'], 'keV') + ' ' + ex['jp'] if ex else '—'} | evaluated, NUBASE2020; ENSDF |")
+    dau = {}
+    for m, v in modes:
+        for d in daughters_of(Z, N, m):
+            if f"nuc-{d[0]}-{d[1]}" in nuc:
+                dau.setdefault(d, []).append(MODE.get(m, (0, 0, m))[2] + (f" {v}" if v else ""))
+    sib = tuple(note["sibling"]) if note.get("sibling") else next(iter(dau), None)
+    if note.get("sibling") and sib not in dau:
+        dau = {sib: [], **dau}
+    first_excited = lambda d: next((r for r in all_levels.get(f"nuc-{d[0]}-{d[1]}", []) if r["level_idx"] == "1" and r["energy_keV"]), None)
+    if dau:
+        w(f"| Daughter | Card | Jπ | T½ | First excited level | Tag, source |")
+        w("|---|---|---|---|---|---|")
+        for d, ms in dau.items():
+            ds = nuc[f"nuc-{d[0]}-{d[1]}"]
+            ex = first_excited(d)
+            label = nm(*d) + (f" ({', '.join(ms)} %)" if len(dau) > 1 else "")
+            w(f"| {label} | {link(f'nuc-{d[0]}-{d[1]}')} | {ds['spin_parity'] or '—'} | {ds['half_life_raw'] or '—'} | "
+              f"{pm(ex['energy_keV'], ex['energy_unc_keV'], 'keV') + ' ' + ex['jp'] if ex else '—'} | evaluated, NUBASE2020; ENSDF |")
+    else:
+        w("Stable: no daughter." if stable else "No single daughter follows from the NUBASE2020 modes on file.")
+    if any(MODE.get(m, (0,))[0] is None for m, _ in modes):
+        w("")
+        w("Spontaneous fission has no single daughter and is not tabulated.")
     w("")
-    if ds and dl and g["q_ec_keV"] and float(g["q_ec_keV"]) > 0:
-        ex = next((r for r in dl if r["level_idx"] == "1"), None)
-        if ex and float(ex["energy_keV"]) > float(g["q_ec_keV"]):
+    if len(dau) == 1 and sib == (Z - 1, N + 1) and (ex := first_excited(sib)) and num(g["q_ec_keV"]) and float(g["q_ec_keV"]) > 0:
+        if float(ex["energy_keV"]) > float(g["q_ec_keV"]):
             w(f"Q_EC = {g['q_ec_keV']} keV is below the daughter's first excited level ({ex['energy_keV']} keV), "
               f"so the weak decay can feed only the {nm(*sib)} ground state.")
             w("")
@@ -306,35 +460,69 @@ def main(Z, N):
     # 5 radiation
     w("## 5. Emitted radiation")
     w("")
-    if not rads:
+    empty = [t for t, v in rads.items() if v is None]
+    if stable:
+        w("— (stable: no decay radiation)")
+    elif not rads:
         w("— (decay_rads not fetched for this nuclide)")
+    elif len(empty) == len(rads):
+        w(f"ENSDF decay_rads lists **no radiation of the ground-state decay** (types asked: {', '.join(RAD[t] for t in rads)}). "
+          f"Request: `{URL}&nuclides={A}{el.lower()}&rad_types=<type>`; responses in the "
+          "[manifest](../cards/data/decay_rads_manifest.csv).")
     else:
-        r0 = next((r[0] for r in rads.values() if r), {})
+        r0 = next(r[0] for r in rads.values() if r)
+        if note.get("rads_from_reference"):
+            files = "Files: " + ", ".join(f"[`{t}`](../cards/data/reference/iaea-decay_rads-{A}{el.lower()}-{t}.csv)" for t in rads) + "."
+        else:
+            files = (f"Types fetched: {', '.join(f'`{t}`' for t in rads)}; URL, fetch time and sha256 per file in the "
+                     "[manifest](../cards/data/decay_rads_manifest.csv).")
         w(f"Source: IAEA LiveChart `decay_rads` (ENSDF decay data set, cut-off {r0.get('ensdf_publication_cut-off', '?')}, "
-          f"{r0.get('ensdf_authors', '?').replace('  ', ' ')}), extraction date {r0.get('Extraction_date', '?')}. "
-          f"Files: " + ", ".join(f"[`{t}`](../cards/data/reference/iaea-decay_rads-{A}{el.lower()}-{t}.csv)" for t in rads) + ".")
+          f"{r0.get('ensdf_authors', '?').replace('  ', ' ')}), extraction date {r0.get('Extraction_date', '?')}. {files}")
         w("")
         w("| Radiation | Energy (keV) | Intensity (% per decay) | Tag, source |")
         w("|---|---|---|---|")
-        for r in bp:
+        for r in bp if few else []:
             pos = "energy_ec" in r
-            w(f"| {'β⁺' if pos else 'β⁻'} (mean) | {pm(r['mean_energy'], r['unc_me'])} | {pm(r['intensity_beta'], r['unc_ib'])} | evaluated, ENSDF decay_rads |")
-            if pos and g["q_ec_keV"]:
-                ep = float(g["q_ec_keV"]) - float(r["daughter_level_energy"] or 0) - 2 * ME_C2
-                w(f"| β⁺ (endpoint) | {ep:.2f} ± {g['q_ec_unc_keV']} | — | computed (ours: arithmetic), Q_EC(AME2020) − E_level − 2mₑc² |")
+            if r["mean_energy"] or r["intensity_beta"]:
+                w(f"| {'β⁺' if pos else 'β⁻'} (mean) | {pm(r['mean_energy'], r['unc_me'])} | {pm(r['intensity_beta'], r['unc_ib'])} | evaluated, ENSDF decay_rads |")
+            lev = num(r["daughter_level_energy"] or 0)
+            if pos and num(r["intensity_beta"]) and g["q_ec_keV"] and lev is not None:
+                ep = float(g["q_ec_keV"]) - lev - 2 * ME_C2
+                if ep > 0:
+                    w(f"| β⁺ (endpoint) | {ep:.2f} ± {g['q_ec_unc_keV']} | — | computed (ours: arithmetic), Q_EC(AME2020) − E_level − 2mₑc² |")
+            if not pos and r.get("max_energy"):
+                w(f"| β⁻ (endpoint) | {pm(r['max_energy'], r.get('unc_max'))} | — | evaluated, ENSDF decay_rads |")
             nu = r.get("nu_mean_energy") or r.get("anti_nu_mean_energy")
             if nu:
                 w(f"| {'ν' if pos else 'ν̄'} (mean, β branch) | {pm(nu, r['unc_ame'])} | {pm(r['intensity_beta'], r['unc_ib'])} | evaluated, ENSDF decay_rads |")
             if pos and r.get("intensity_ec"):
                 w(f"| ν (ε branch, monoenergetic) | {pm(r['energy_ec'], r['unc_eec'])} | {pm(r['intensity_ec'], r['unc_ie'])} | evaluated, ENSDF decay_rads |")
+        if not few:
+            for r in bp:
+                pos = "energy_ec" in r
+                if num(r["intensity_beta"]):
+                    end = f", endpoint {r['max_energy']}" if r.get("max_energy") else ""
+                    w(f"| {'β⁺' if pos else 'β⁻'} (mean{end}), to level {r['daughter_level_energy'] or '?'} | "
+                      f"{pm(r['mean_energy'], r['unc_me'])} | {pm(r['intensity_beta'], r['unc_ib'])} | evaluated, ENSDF decay_rads |")
         for r in rads.get("g") or []:
-            what = "γ± (annihilation)" if r["energy"] == "511" and not r["start_level_energy"] else f"γ {r['start_level_energy']} → {r['end_level_energy']}"
+            what = "γ± (annihilation)" if r["energy"] == "511" and not r["start_level_energy"] else f"γ {r['start_level_energy'] or '?'} → {r['end_level_energy'] or '?'}"
             w(f"| {what} | {pm(r['energy'], r['unc_en'])} | {pm(r['intensity'], r['unc_i'])} | evaluated, ENSDF decay_rads |")
         for r in rads.get("a") or []:
-            w(f"| α | {pm(r.get('energy'), r.get('unc_en'))} | {pm(r.get('intensity'), r.get('unc_i'))} | evaluated, ENSDF decay_rads |")
-        empty = [t for t, v in rads.items() if v is None]
+            to = f" → {nm(int(r['d_z']), int(r['d_n']))} {r['daughter_level_energy']}" if r.get("daughter_level_energy") else ""
+            w(f"| α{to} | {pm(r.get('energy'), r.get('unc_en'))} | {pm(r.get('intensity'), r.get('unc_i'))} | evaluated, ENSDF decay_rads |")
+        for t, lab in (("e", "e⁻"), ("x", "X")):
+            rows = rads.get(t) or []
+            for r in sorted(rows, key=lambda r: -(num(r["intensity"]) or 0))[:10]:
+                w(f"| {lab} ({r['type']} {r['shell']}) | {pm(r['energy'], r['unc_en'])} | {pm(r['intensity'], r['unc_i'])} | evaluated, ENSDF decay_rads |")
         if empty:
-            w(f"| {', '.join({'e': 'conversion/Auger electrons', 'x': 'X-rays', 'a': 'α', 'g': 'γ', 'bp': 'β⁺', 'bm': 'β⁻'}[t] for t in empty)} | — | none listed (API code 0) | ENSDF decay_rads |")
+            w(f"| {', '.join(RAD[t] for t in empty)} | — | none listed (API code 0) | ENSDF decay_rads |")
+        cut = [f"{RAD[t]}: {len(rads[t])}" for t in ("e", "x") if len(rads.get(t) or []) > 10]
+        if cut:
+            w("")
+            w(f"Electron and X-ray rows show the 10 most intense lines of each type; lines on file: {'; '.join(cut)}.")
+    if dropped:
+        w("")
+        w(f"{dropped} rows of the response belong to an isomer parent (`p_energy` ≠ 0) and are left out.")
     w("")
 
     # 6 levels
@@ -345,9 +533,15 @@ def main(Z, N):
           f"extracted {L0['extraction_date']}. {len(levels)} levels including the ground state; {len(gammas)} γ transitions.")
     w("")
     E = lambda r: float(r["energy_keV"])
-    below = [r for r in levels if E(r) < lowest[1]]
-    above = [r for r in levels if E(r) >= lowest[1]]
-    w(f"### 6.1 Levels below {lowest[0].split(' (')[0]} = {lowest[1]:.1f} keV (γ-decaying)")
+    placed = [r for r in levels if r["energy_keV"]]
+    offset = [r for r in levels if not r["energy_keV"]]
+    split = lowest[1] if lowest else math.inf
+    below = [r for r in placed if E(r) < split]
+    above = [r for r in placed if E(r) >= split]
+    if not levels:
+        w("— (no ENSDF adopted levels on file)")
+        w("")
+    w(f"### 6.1 Levels below {low_name} = {lowest[1]:.1f} keV" + ("" if any(t[3] in ("s_2n", "s_2p") and t[1] < lowest[1] for t in thr) or lowest[1] <= 0 else " (γ-decaying)") if lowest else "### 6.1 Levels (no particle threshold on file)")
     w("")
     w("| # | E (keV) | Jπ | T½ | Theory E (keV) | Theory Jπ |")
     w("|---|---|---|---|---|---|")
@@ -362,17 +556,19 @@ def main(Z, N):
     w("|---|---|---|---|---|---|---|")
     for r in sorted(gammas, key=lambda r: (int(r["start_level_idx"]), int(r["gamma_idx"]))):
         if r["end_card_id"]:
-            fin = f"{r['end_level_energy_keV']} {r['end_level_jp']}"
+            fin = f"{r['end_level_energy_keV'] or '(offset)'} {r['end_level_jp']}"
         else:
-            e_f = float(r["start_level_energy_keV"]) - float(r["energy_keV"])
-            c = min(levels, key=lambda l: abs(E(l) - e_f))
-            fin = (f"≈ {c['energy_keV']} {c['jp']} (by energy, ours; API gives no final level)" if abs(E(c) - e_f) <= 15
-                   else "? (API gives no final level)")
+            fin = "? (API gives no final level)"
+            if r["start_level_energy_keV"] and r["energy_keV"] and placed:
+                e_f = float(r["start_level_energy_keV"]) - float(r["energy_keV"])
+                c = min(placed, key=lambda l: abs(E(l) - e_f))
+                if abs(E(c) - e_f) <= 15:
+                    fin = f"≈ {c['energy_keV']} {c['jp']} (by energy, ours; API gives no final level)"
         bw = "; ".join(f"{k[2:-3].upper()} {r[k]}" for k in ("b_e1_wu", "b_m1_wu", "b_e2_wu", "b_m2_wu") if r[k])
-        w(f"| {r['start_level_energy_keV']} {r['start_level_jp']} | {pm(r['energy_keV'], r['energy_unc_keV'])} | "
+        w(f"| {r['start_level_energy_keV'] or '(offset)'} {r['start_level_jp']} | {pm(r['energy_keV'], r['energy_unc_keV'])} | "
           f"{pm(r['relative_intensity'], r['relative_intensity_unc'])} | {fin} | {r['multipolarity'] or '—'} | {bw or '—'} | slot |")
     w("")
-    w(f"### 6.3 Levels at or above {lowest[0].split(' (')[0]} (particle-unbound)")
+    w(f"### 6.3 Levels at or above {low_name} (particle-unbound)" if lowest else "### 6.3 Particle-unbound levels")
     w("")
     w("| # | E (keV) | Jπ | T | T½ or Γ | Decay (ENSDF) | Theory E, Jπ, Γ |")
     w("|---|---|---|---|---|---|---|")
@@ -380,6 +576,16 @@ def main(Z, N):
         w(f"| {r['level_idx']} | {pm(r['energy_keV'], r['energy_unc_keV'])} | {r['jp'] or '—'} | {r['isospin'] or '—'} | "
           f"{ensdf_hl(r['half_life_raw'])} | {lvl_modes(r['decay_modes'])} | slot |")
     w("")
+    if offset:
+        w("### 6.4 Levels on an unknown energy offset")
+        w("")
+        w("ENSDF gives these as X + E with X not measured, so they are not placed against the thresholds.")
+        w("")
+        w("| # | X + E (keV) | Jπ | T½ | Theory E, Jπ |")
+        w("|---|---|---|---|---|")
+        for r in offset:
+            w(f"| {r['level_idx']} | {r['energy_shift'] or '?'} + {r['energy_offset_keV'] or '?'} | {r['jp'] or '—'} | {ensdf_hl(r['half_life_raw'])} | slot |")
+        w("")
 
     # 7 intermediate states
     w("## 7. Intermediate states the standard tables omit")
@@ -387,18 +593,26 @@ def main(Z, N):
     w("**THEORY SLOT, empty.** States the theory predicts (e.g. cluster or hinge configurations) that ENSDF does "
       "not list, each with E, Jπ, structure, decay channel and the nearest ENSDF level, if any.")
     w("")
-    gaps = [r for r in levels[1:] if not r["energy_unc_keV"] or not r["jp"] or "tentative" in r["jp_flags"]
-            or "parity_only" in r["jp_flags"]]
-    w(f"Measured side: ENSDF levels whose record is incomplete ({len(gaps)} of {len(levels) - 1} excited levels), "
+    gaps = [r for r in levels[1:] if r["energy_keV"] and (not r["energy_unc_keV"] or not r["jp"] or "tentative" in r["jp_flags"]
+            or "parity_only" in r["jp_flags"])]
+    w(f"Measured side: ENSDF levels whose record is incomplete ({len(gaps)} of {max(len(placed) - 1, 0)} excited levels), "
       "where a theory assignment would be informative:")
     w("")
-    w("| # | E (keV) | Missing |")
-    w("|---|---|---|")
-    for r in gaps:
-        miss = [m for m, c in (("energy uncertainty", not r["energy_unc_keV"]), ("Jπ", not r["jp"]),
-                               ("firm Jπ (tentative)", "tentative" in r["jp_flags"]), ("J (parity only)", "parity_only" in r["jp_flags"]),
-                               ("decay data", not r["decay_modes"] and not r["half_life_raw"])) if c]
-        w(f"| {r['level_idx']} | {pm(r['energy_keV'], r['energy_unc_keV'])} | {', '.join(miss)} |")
+    MISS = ("energy uncertainty", "Jπ", "firm Jπ (tentative)", "J (parity only)", "decay data")
+    missing = lambda r: [m for m, c in zip(MISS, (not r["energy_unc_keV"], not r["jp"], "tentative" in r["jp_flags"],
+                                                  "parity_only" in r["jp_flags"], not r["decay_modes"] and not r["half_life_raw"])) if c]
+    if len(gaps) <= 60:
+        w("| # | E (keV) | Missing |")
+        w("|---|---|---|")
+        for r in gaps:
+            w(f"| {r['level_idx']} | {pm(r['energy_keV'], r['energy_unc_keV'])} | {', '.join(missing(r))} |")
+    else:
+        w("Too many to list again; counts by missing item (the levels are in §6):")
+        w("")
+        w("| Missing | Levels |")
+        w("|---|---|")
+        for m in MISS:
+            w(f"| {m} | {sum(m in missing(r) for r in gaps)} |")
     w("")
 
     # 8 comparison
@@ -406,32 +620,43 @@ def main(Z, N):
     w("")
     w("| Quantity | Measured (evaluated) | Theory (" + (note.get("run", "run").split(" (")[0]) + ") | Δ | Conventional comparator |")
     w("|---|---|---|---|---|")
-    w(f"| Mass excess (keV) | {pm(g['mass_excess_keV'], g['mass_excess_unc_keV'])} | slot | slot | §8.1 |")
-    w(f"| B/A (keV) | {pm(g['binding_energy_per_nucleon_keV'], g['binding_energy_per_nucleon_unc_keV'])} | slot | slot | — |")
-    w(f"| Jπ (g.s.) | {g['spin_parity']} | slot | slot | not yet cited |")
-    w(f"| T½ (s) | {g['half_life_s']} ± {g['half_life_unc_s']} (NUBASE2020); {L0.get('half_life_s', '—')} ± {L0.get('half_life_unc_s', '')} (ENSDF) | slot | slot | not yet cited |")
-    for r in bp:
+    meas = lambda v: "— (not measured; systematics estimate in §2)" if est((Z, N)) else v
+    w(f"| Mass excess (keV) | {meas(pm(g['mass_excess_keV'], g['mass_excess_unc_keV']))} | slot | slot | §8.1 |")
+    w(f"| B/A (keV) | {meas(pm(g['binding_energy_per_nucleon_keV'], g['binding_energy_per_nucleon_unc_keV']))} | slot | slot | — |")
+    w(f"| Jπ (g.s.) | {'— (not measured)' if jp_sys else g['spin_parity'] or '—'} | slot | slot | not yet cited |")
+    nubase_t = ("stable" if stable else "— (not measured)" if hl_sys or not g["half_life_s"]
+                else f"{pm(g['half_life_s'], g['half_life_unc_s'])} (NUBASE2020)")
+    ensdf_t = f"; {pm(L0['half_life_s'], L0['half_life_unc_s'])} (ENSDF)" if L0.get("half_life_s") else ""
+    w(f"| T½ (s) | {nubase_t}{ensdf_t} | slot | slot | not yet cited |")
+    for r in bp if few else []:
         if r.get("log_ft"):
             w(f"| log ft | {pm(r['log_ft'], r['unc_lf'])} | slot | slot | not yet cited |")
         if r.get("intensity_ec"):
             w(f"| ε / (ε+β⁺) (%) | {pm(r['intensity_ec'], r['unc_ie'])} | slot | slot | not yet cited |")
+    if not few:
+        w("| β/ε branches and log ft | §4.2 | slot | slot | not yet cited |")
     for k, lab in (("s_p", "S_p (keV)"), ("q_alpha", "S_α (keV)"), ("s_n", "S_n (keV)")):
         v = [t for t in thr if t[3] == k]
         if v:
-            w(f"| {lab} | {v[0][1]:.4f} ± {v[0][2]} | slot | slot | — |")
+            shown = "— (not measured; estimate in §3)" if est((Z, N), v[0][4]) else f"{v[0][1]:.4f} ± {v[0][2]}"
+            w(f"| {lab} | {shown} | slot | slot | — |")
     w(f"| μ (μN) | {pm(L0.get('magnetic_moment_mu_N'), L0.get('magnetic_moment_unc'))} | slot | slot | not yet cited |")
     w(f"| Q (b) | {pm(L0.get('quadrupole_moment_b'), L0.get('quadrupole_moment_unc'))} | slot | slot | not yet cited |")
     w(f"| r_ch (fm) | {pm(g['charge_radius_fm'], g['charge_radius_unc_fm']) if g['charge_radius_fm'] else '— (not measured)'} | slot | — | — |")
-    for r in below[1:]:
+    excited = [r for r in below if r["level_idx"] != "0"]
+    for r in excited[:12]:
         w(f"| E({r['jp'] or '?'}) (keV) | {pm(r['energy_keV'], r['energy_unc_keV'])} | slot | slot | not yet cited |")
+    if len(excited) > 12:
+        w(f"| E of {len(excited) - 12} further levels (keV) | §6.1 | slot | slot | not yet cited |")
     w("")
     w("### 8.1 Conventional mass-model comparators")
     w("")
-    mods = [r for r in rd(CARDS / "data/measured/properties-models.csv.gz") if r["card_id"] == cid and r["property"] == "mass_excess"]
+    mods = all_mods.get(cid, [])
     if mods:
         w("Tag: conventional. Source and caveats: [models README](../cards/data/models/README.md). "
           + ("These rows carry `odd_entry_provenance_unverified`: odd-A entries whose source paper could not be identified. "
-             if any("odd_entry_provenance_unverified" in r["flags"] for r in mods) else ""))
+             if any("odd_entry_provenance_unverified" in r["flags"] for r in mods) else "")
+          + ("The AME2020 value here is itself a systematics estimate, so the differences are not model errors." if est((Z, N)) else ""))
         w("")
         w("| Model | Mass excess (keV) | Model − AME2020 (keV) |")
         w("|---|---|---|")
@@ -441,7 +666,7 @@ def main(Z, N):
         w("— (no conventional mass-model value on file for this nuclide)")
     w("")
     w("A cited shell-model comparator for levels, T½, log ft and moments is not yet on file"
-      + (" (candidate: S. Cohen and D. Kurath, Nucl. Phys. 73 (1965) 1)." if A <= 16 else "."))
+      + (" (candidate: S. Cohen and D. Kurath, Nucl. Phys. 73 (1965) 1)." if 6 <= A <= 16 else "."))
     w("")
 
     # 9 what the run must supply
@@ -452,13 +677,17 @@ def main(Z, N):
     w("")
     w("| # | Quantity | Fills |")
     w("|---|---|---|")
+    weak = any(m.startswith(("B", "EC", "e+", "2B")) for m, _ in modes)
+    nbelow = sum(r["level_idx"] != "0" for r in below)
     items = [
-        (f"Ground-state energy of {name}" + (f" and of {nm(*sib)}" if ds else "") + " (absolute, MeV)", "§8 mass excess, B/A; Q_EC"),
+        (f"Ground-state energy of {name}" + (f" and of {nm(*sib)}" if sib and dau else "") + " (absolute, MeV)",
+         "§8 mass excess, B/A" + ("; Q_EC" if num(g["q_ec_keV"]) and float(g["q_ec_keV"]) > 0 else "; Q values" if dau else "")),
         ("Ground-state Jπ", "§8"),
-        (f"E and Jπ of every state below {lowest[0].split(' (')[0]} ({len(below) - 1} measured excited levels)", "§6.1, §8"),
+        (f"E and Jπ of every state below {low_name or 'threshold'} ({nbelow} measured excited levels)", "§6.1, §8"),
         ("E, Jπ, total width and α/p/n/γ partial widths of states above threshold", "§6.3"),
         ("Block positions and orientations of the ground state (and of excited configurations)", "§1 picture"),
-        ("Weak-decay matrix element (B(GT) or log ft), T½, and the ε/β⁺ split if the theory predicts it", "§4.2, §8"),
+        (("Weak-decay matrix element (B(GT) or log ft), T½, and the ε/β⁺ split if the theory predicts it" if weak else
+          "Stability against every decay channel" if stable else "T½ and partial widths of the ground-state decay modes"), "§4.2, §8"),
         ("B(M1), B(E2) for the γ transitions in §6.2", "§6.2"),
         ("μ, spectroscopic Q, charge radius", "§2, §8"),
         ("Intermediate states not in ENSDF: E, Jπ, structure, decay channel", "§7"),
@@ -471,31 +700,68 @@ def main(Z, N):
     w("## 10. Data notes")
     w("")
     notes = list(note.get("extra", []))
-    if L0.get("half_life_s") and g["half_life_s"]:
-        a, ua, b, ub = float(g["half_life_s"]), float(g["half_life_unc_s"]), float(L0["half_life_s"]), float(L0["half_life_unc_s"])
-        z = abs(a - b) / math.hypot(ua, ub)
+    ua, ub = num(g["half_life_unc_s"]), num(L0.get("half_life_unc_s"))
+    ta, tb = num(g["half_life_s"]), num(L0.get("half_life_s"))
+    if ta and tb and (ua or ub) and not (hl_sys or g["half_life_op"] or stable):
+        z = abs(ta - tb) / math.hypot(ua or 0, ub or 0)
         if z > 1:
+            year = re.search(r"\d{4}", L0["ensdf_cutoff"] or "")
+            later = ("NUBASE2020 is the later evaluation." if year and int(year.group()) <= 2020
+                     else "The ENSDF cut-off is later than NUBASE2020.")
             notes.append(f"**Half-life: two evaluations disagree by {z:.1f}σ.** NUBASE2020 {g['half_life_raw']} vs ENSDF "
-                         f"{ensdf_hl(L0['half_life_raw'])} (ENSDF cut-off {L0['ensdf_cutoff']}). NUBASE2020 is the later evaluation.")
+                         f"{ensdf_hl(L0['half_life_raw'])} (ENSDF cut-off {L0['ensdf_cutoff']}). {later}")
+            flags.append(("half_life_gt3sigma" if z > 3 else "half_life_1to3sigma",
+                          f"{z:.1f} sigma; NUBASE2020 {g['half_life_raw']}; ENSDF {L0['half_life_raw']} ({L0['ensdf_cutoff']})"))
+    el_stable = L0.get("half_life_raw", "").upper() == "STABLE"
+    if L0.get("half_life_raw") and stable != el_stable:
+        notes.append(f"**Stability differs between evaluations.** NUBASE2020: {g['half_life_raw'] or 'no value'}; ENSDF: {L0['half_life_raw']}.")
+        flags.append(("stability_differs", f"NUBASE2020 {g['half_life_raw'] or 'none'}; ENSDF {L0['half_life_raw']}"))
+    bare = lambda j: re.sub(r"[()\[\]#* ]", "", j or "")
+    if L0.get("jp") and g["spin_parity"] and not jp_sys and bare(L0["jp"]) != bare(g["spin_parity"]):
+        notes.append(f"**Ground-state Jπ differs.** NUBASE2020 {g['spin_parity']}, ENSDF {L0['jp']} (cut-off {L0['ensdf_cutoff']}).")
+        flags.append(("jp_differs", f"NUBASE2020 {g['spin_parity']}; ENSDF {L0['jp']} ({L0['ensdf_cutoff']})"))
+    if bare(L0.get("jp")) == "0+" and (L0.get("magnetic_moment_mu_N") or L0.get("quadrupole_moment_b")):
+        notes.append("**A moment is listed for a spin-0 ground state**, where it must vanish; treat it as misassigned.")
+        flags.append(("moment_on_spin0", L0["jp"]))
+    if "livechart_operator_lost" in L0.get("decay_flags", ""):
+        flags.append(("api_branch_operator_lost", L0["decay_modes"]))
     nb = nubase_modes(g["decay_modes_raw"])
-    for r in bp:
-        if r.get("intensity_ec") and nb and nb[0][0] == "B+":
+    for r in bp if few else []:
+        if r.get("intensity_ec") and r.get("intensity_beta") and nb and nb[0][0] == "B+":
             notes.append(f"**Branching notation.** NUBASE2020 writes `{g['decay_modes_raw']}` (its B+ includes ε); ENSDF splits "
                          f"β⁺ {r['intensity_beta']} % / ε {r['intensity_ec']} %.")
-        if r.get("energy_ec") and r.get("q") and float(r["energy_ec"]) > float(r["q"]):
-            notes.append(f"**ε neutrino energy above Q.** decay_rads gives E(ν, ε) = {r['energy_ec']} ± {r['unc_eec']} keV, "
-                         f"above Q = {r['q']} keV; consistent within its uncertainty.")
+        eec, q = num(r.get("energy_ec")), num(r.get("q"))
+        if eec and q and eec > q and num(r.get("daughter_level_energy")) == 0:
+            ok = eec - q <= math.hypot(num(r.get("unc_eec")) or 0, num(r.get("unc_q")) or 0)
+            ok = ok or eec - q <= (num(r.get("unc_eec")) or 0)
+            notes.append(f"**ε neutrino energy above Q.** decay_rads gives E(ν, ε) = {pm(r['energy_ec'], r['unc_eec'])} keV, "
+                         f"above Q = {r['q']} keV; " + ("consistent within its uncertainty." if ok else "outside its stated uncertainty."))
+    if dropped:
+        flags.append(("isomer_rows_dropped", str(dropped)))
+    if rads and not stable and len(empty) == len(rads) and not unobserved:
+        flags.append(("no_ground_state_radiation", g["decay_modes_raw"]))
+    if unobserved and any(rads.values()):
+        notes.append("**decay_rads has rows although NUBASE2020 lists the nuclide as never observed.**")
+        flags.append(("radiation_for_unobserved", ""))
     nolink = [r for r in gammas if not r["end_card_id"]]
     if nolink:
         notes.append(f"**{len(nolink)} γ rows have no final level in the API** (flag `end_level_unknown`). §6.2 shows the "
                      "level that matches by energy within 15 keV; that match is ours, not ENSDF's.")
-    nounc = [r for r in below if r["level_idx"] != "0" and not r["energy_unc_keV"]]
-    for r in nounc:
+        flags.append(("gamma_no_final_level", str(len(nolink))))
+    nounc = [r for r in below if r["level_idx"] != "0" and not r["energy_unc_keV"]] if lowest else []
+    if len(nounc) > 3:
+        notes.append(f"**{len(nounc)} levels below the lowest particle threshold have no energy uncertainty** (§6.1, §7).")
+    for r in nounc if len(nounc) <= 3 else []:
         ng = sum(1 for x in gammas if x["start_card_id"] == r["card_id"])
-        notes.append(f"**Level {r['energy_keV']} keV {r['jp']}** has no energy uncertainty, no lifetime and {ng} γ rows, "
+        what = "energy uncertainty" + ("" if r["half_life_raw"] else ", no lifetime")
+        notes.append(f"**Level {r['energy_keV']} keV {r['jp']}** has no {what} and {ng} γ rows, "
                      "though it lies below the lowest particle threshold.")
     if not g["charge_radius_fm"]:
         notes.append("**No measured charge radius.**")
+    if est((Z, N)):
+        notes.append("**The AME2020 mass is a systematics estimate**, not a measurement.")
+    if not levels:
+        notes.append("**No ENSDF adopted levels on file.**")
     for i, s in enumerate(notes, 1):
         w(f"{i}. {s}")
     w("")
@@ -507,12 +773,99 @@ def main(Z, N):
       "Via [`nuclides.csv`](../cards/data/measured/nuclides.csv).")
     w("- NUBASE2020: F.G. Kondev et al., Chin. Phys. C 45, 030001 (2021). Via the same file.")
     w("- ENSDF adopted levels and gammas via the IAEA LiveChart API: [ENSDF data README](../cards/data/ensdf/README.md).")
-    if rads:
+    if rads and not stable:
         w("- ENSDF decay radiation via IAEA LiveChart `decay_rads`: `https://nds.iaea.org/relnsd/v1/data?fields=decay_rads"
           f"&nuclides={A}{el.lower()}&rad_types=<type>`.")
     w(f"- Conventional mass models: [models README](../cards/data/models/README.md).")
     return "\n".join(o) + "\n"
 
 
+def paper_stats(Z, N):
+    cid = f"nuc-{Z}-{N}"
+    nuc, levels, gammas, *_ = data()
+    note = data()[5].get(cid, {})
+    rads, _ = load_rads(Z, N, nuc[cid]["element"], note.get("rads_from_reference"))
+    return len(levels.get(cid, [])), len(gammas.get(cid, [])), [t for t, v in rads.items() if v], rads
+
+
+def write_all():
+    out = NUC / "papers"
+    nuc, levels, gammas, mods, _, notes_by, *_ = data()
+    order = sorted(nuc.values(), key=lambda r: (int(r["Z"]), int(r["N"])))
+    conflicts, cover, rows, total = [], {}, [], 0
+
+    def count(k, yes=True):
+        cover[k] = cover.get(k, 0) + bool(yes)
+
+    for g in order:
+        Z, N, cid = int(g["Z"]), int(g["N"]), g["card_id"]
+        flags = []
+        text = main(Z, N, flags)
+        (out / f"{cid}.md").write_text(text, encoding="utf-8")
+        if notes_by.get(cid, {}).get("alias"):
+            (out / notes_by[cid]["alias"]).write_text(text, encoding="utf-8")
+        total += len(text.encode())
+        conflicts += [(cid, k, d) for k, d in flags]
+        nl, ng, with_rows, rads = paper_stats(Z, N)
+        stable = g["half_life_raw"].startswith("stbl")
+        count("papers (every NUBASE2020 ground state)")
+        count("observed", g["existence"] == "observed")
+        count("never observed (all values are estimates)", g["existence"] != "observed")
+        count("stable (NUBASE2020)", stable)
+        count("AME2020 mass measured", g["mass_excess_label"] == "measured")
+        count("AME2020 mass estimated from systematics", g["mass_excess_label"] != "measured")
+        count("measured half-life value or stable", stable or (g["half_life_label"] == "measured" and g["half_life_s"]))
+        count("with ENSDF levels", nl)
+        count("with excited levels", nl > 1)
+        count("with ENSDF γ transitions", ng)
+        count("with magnetic or quadrupole moment (ground state)", nl and (levels[cid][0]["magnetic_moment_mu_N"] or levels[cid][0]["quadrupole_moment_b"]))
+        count("with measured charge radius", g["charge_radius_fm"])
+        count("with a conventional mass-model value", cid in mods)
+        count("radioactive, decay_rads requested", not stable and rads)
+        count("radioactive, with ground-state radiation rows", with_rows)
+        for t in TYPES:
+            count(f"  decay_rads `{t}` ({RAD[t]}) with rows", t in with_rows)
+        name = f"{sup(Z + N)}{g['element']}"
+        hl = "stable" if stable else g["half_life_raw"] or (f"limit {g['half_life_limit']} s" if g["half_life_limit"] else "—")
+        if g["half_life_label"] == "conventional" and not stable:
+            hl += " (est.)"
+        rows.append((Z, g["element"], f"| [{name}]({cid}.md) | {N} | {Z + N} | {g['spin_parity'] or '—'} | {hl} | {nl} | {ng} | "
+                    f"{' '.join(with_rows) or '—'} |{' never observed' if g['existence'] != 'observed' else ''}"))
+
+    with open(out / "data-notes.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["card_id", "kind", "detail"])
+        w.writerows(conflicts)
+    kinds = {}
+    for _, k, _d in conflicts:
+        kinds[k] = kinds.get(k, 0) + 1
+
+    o = ["# Per-nuclide papers: index", "",
+         "Generated by [make_paper.py](make_paper.py) (do not hand-edit; regenerate). Measured data only; theory cells are "
+         "empty slots. See the [README](README.md) and the [spot check](spot-check.md).", "",
+         "## Coverage", "", "| What | Nuclides |", "|---|---|"]
+    o += [f"| {k.strip()} | {v} |" for k, v in cover.items()]
+    o += ["", "## Data notes", "",
+          "Differences between sources and API defects found while generating; they are data notes, not theory edge cases. "
+          "One row each in [data-notes.csv](data-notes.csv).", "", "| Kind | Nuclides |", "|---|---|"]
+    o += [f"| `{k}` | {v} |" for k, v in sorted(kinds.items())]
+    o += ["", "## Nuclides", "", "By Z: " + " · ".join(f"[{z}](#z--{z})" for z in sorted({r[0] for r in rows})), ""]
+    last = None
+    for z, el, row in rows:
+        if z != last:
+            o += [""] if last is not None else []
+            o += [f"### Z = {z}", "", "| Nuclide | N | A | Jπ (NUBASE2020) | T½ (NUBASE2020) | Levels | γ | Radiation types |",
+                  "|---|---|---|---|---|---|---|---|"]
+            last = z
+        o.append(row.rsplit("|", 1)[0] + "|")
+    (out / "index.md").write_text("\n".join(o) + "\n", encoding="utf-8")
+    print(f"{len(order)} papers, {total / 1e6:.1f} MB; {len(conflicts)} data notes")
+    for k, v in list(cover.items()) + sorted(kinds.items()):
+        print(f"{v:6d}  {k}")
+
+
 if __name__ == "__main__":
-    sys.stdout.write(main(int(sys.argv[1]), int(sys.argv[2])))
+    if sys.argv[1:] == ["--all"]:
+        write_all()
+    else:
+        sys.stdout.write(main(int(sys.argv[1]), int(sys.argv[2])))

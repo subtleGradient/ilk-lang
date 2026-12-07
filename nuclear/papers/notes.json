@@ -1,0 +1,15 @@
+{
+  "nuc-6-5": {
+    "alias": "c11.md",
+    "rads_from_reference": true,
+    "arch": "2α ⊕ h (two α blocks plus a helion block)",
+    "arch_src": "Binyamin's pick on [#112](https://github.com/lilalittle/asymmetric-tensor/issues/112), 2026-12-07",
+    "blocks": [[2, 2, "α"], [2, 1, "h (helion)"]],
+    "run": "M04 Full-K ¹¹B/¹¹C run (`trefoil_04_part2_quantum_gcm_z3_to_z7.py`), announced on #112",
+    "sibling": [5, 6],
+    "extra": [
+      "**Binyamin's #112 numbers vs the data.** His S_α = 7.544 MeV and S_p = 8.690 MeV match AME2020. His T½ = 20.364 min is the ENSDF value, not NUBASE2020's 20.3402(53) min (§4.2). His β⁺ 99.75 % / ε 0.25 % is a rounding of ENSDF's 99.7669(25) % / 0.233(25) %.",
+      "**The task text's \"¹¹N →p ¹¹C\" is not a decay path.** Proton emission from ¹¹N (Z=7, N=4) gives ¹⁰C. ¹¹N is proton-unbound (T½ = 585 ys, p = 100 %), so its β⁺ branch to ¹¹C is not observed. No NUBASE2020 state lists a decay that ends on ¹¹C (§4.1)."
+    ]
+  }
+}
