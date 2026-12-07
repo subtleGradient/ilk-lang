@@ -1,0 +1,26 @@
+{
+  "vacuum_triplet_wound_fm3": 3.7199099359368624e-06,
+  "signed_d_min": -0.003827377076553364,
+  "signed_d_max": 0.0059721111363259,
+  "vacuum_triplet_healing_fm": 2.3638868555872388,
+  "identity": {
+    "3H": {
+      "norm": 1.9999675228225222,
+      "max_F_replay_error": 0.0002646595538136759,
+      "bare_spin_mu": 2.7928473446499997
+    },
+    "3He": {
+      "norm": 2.0000401487799957,
+      "max_F_replay_error": 0.00019429037717318826,
+      "bare_spin_mu": -1.9130427599999995
+    },
+    "4He": {
+      "norm": 0.9998515798242334,
+      "max_F_replay_error": 0.00035243298474695733,
+      "bare_spin_mu": 0.0
+    }
+  },
+  "wall_s": 0.37046291699516587,
+  "peak_rss_MiB": 160.453125,
+  "host": "cake"
+}
