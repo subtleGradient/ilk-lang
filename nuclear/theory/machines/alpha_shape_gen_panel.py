@@ -19,6 +19,7 @@ def main():
     parser.add_argument("directory", type=Path, help="dedicated receipt directory for this count")
     parser.add_argument("existing", type=Path, nargs="*", help="earlier completed raw searches for this count")
     parser.add_argument("--fast-receipt", type=Path)
+    parser.add_argument("--method", choices=("v1", "v2"), default="v1")
     parser.add_argument("--one-checkpoint", action="store_true")
     args = parser.parse_args()
     n = args.count
@@ -27,17 +28,18 @@ def main():
     out = args.directory
     out.mkdir(exist_ok=True, parents=True)
     runs = list(args.existing) + sorted(out.glob("seeds-*.jsonl"))
-    done = len(collect(runs, [n])[0][n]) if runs else 0
+    done = len(collect(runs, [n], args.method)[0][n]) if runs else 0
     backend = ["--fast-receipt", str(args.fast_receipt)] if args.fast_receipt else []
     while True:
         if done >= 8 and done % 4 == 0:
             checkpoint = out / f"checkpoint-{done:02d}.json"
             if not checkpoint.exists():
                 subprocess.run([sys.executable, HERE / "alpha_shape_gen_pool.py", checkpoint,
-                                *runs, "--counts", str(n), "--verify", *backend], check=True)
+                                *runs, "--counts", str(n), "--method", args.method, "--verify", *backend], check=True)
             result = json.loads(checkpoint.read_text())
             # A saved checkpoint is usable only for the same immutable inputs.
-            if result["sources"] != collect(runs, [n])[1] or result["rule_commit"] != "5a8abb3":
+            if (result["sources"] != collect(runs, [n], args.method)[1] or result["rule_commit"] != "5a8abb3"
+                    or result.get("method", "v1") != args.method):
                 raise ValueError(f"stale or different inputs for {checkpoint}")
             core, = result["cores"]
             print(f"{n} alphas, {done} starts: {core['status']}", flush=True)
@@ -55,7 +57,7 @@ def main():
             if partial.exists():
                 raise ValueError(f"unfinished search retained for inspection: {partial}")
             subprocess.run([sys.executable, HERE / "alpha_shape_gen.py", "search", partial,
-                            "--counts", str(n), "--first-restart", str(seed), "--restarts", "1",
+                            "--counts", str(n), "--method", args.method, "--first-restart", str(seed), "--restarts", "1",
                             *backend], check=True)
             partial.rename(run)
             runs.append(run)

@@ -95,7 +95,8 @@ def main():
     parser.add_argument("mode", choices=("pilot", "search", "work"))
     parser.add_argument("output", type=Path)
     parser.add_argument("--counts", default="4,5,6,7,8,9,10,13,14")
-    parser.add_argument("--grids", default="6,10,14,20,28,40,48,56")
+    parser.add_argument("--method", choices=("v1", "v2"), default="v1")
+    parser.add_argument("--grids")
     parser.add_argument("--first-restart", type=int, default=0)
     parser.add_argument("--restarts", type=int, default=8)
     parser.add_argument("--iterations", type=int, default=100)
@@ -103,7 +104,8 @@ def main():
                         help="use a compiled cell qualified on the exposed free-shape fixtures")
     args = parser.parse_args()
     counts = list(map(int, args.counts.split(",")))
-    grids = list(map(int, args.grids.split(",")))
+    default_grids = "10,14,20,28,40,48,56" if args.method == "v2" else "6,10,14,20,28,40,48,56"
+    grids = list(map(int, (args.grids or default_grids).split(",")))
     if not set(counts) <= EXPOSED:
         parser.error("replay only; target access remains closed")
     if not grids or sorted(set(grids)) != grids or min(grids) < 2:
@@ -127,12 +129,18 @@ def main():
             data.update(wall_s=time.monotonic() - begin, rss_MiB=peak_rss_mib())
             print(json.dumps(data, allow_nan=False), file=out)
 
-        write(environment=env_info(), backend=backend, threads=int(os.getenv("M05CORE_THREADS", "1")),
+        write(environment=env_info(), backend=backend, method=args.method, threads=int(os.getenv("M05CORE_THREADS", "1")),
               mode=args.mode, counts=counts, grids=grids,
               first_restart=args.first_restart, restarts=args.restarts, iterations=args.iterations)
         for count in counts:
             for restart in range(args.first_restart, args.first_restart + args.restarts):
-                points = start_points(count, restart)
+                if args.method == "v2":
+                    import alpha_shape_gen_v2 as v2
+
+                    points = v2.start_points(count, restart)
+                    write(count=count, restart=restart, family=v2.family(restart), initial_points=points.tolist())
+                else:
+                    points = start_points(count, restart)
                 for index, grid in enumerate(grids):
                     metadata = dict(count=count, restart=restart, grid=grid)
                     if args.mode == "work":
