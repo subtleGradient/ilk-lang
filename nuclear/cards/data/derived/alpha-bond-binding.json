@@ -1,0 +1,172 @@
+{
+ "machine": "alpha-bond-binding",
+ "property": "binding_energy_per_nucleon",
+ "upstream_rev": "d2bda8d83b861568d0b79c8ab5d3c7d25769c766",
+ "assumptions": [
+  "A1",
+  "A2",
+  "A8",
+  "A11",
+  "A27",
+  "A28",
+  "A29"
+ ],
+ "label": "derived",
+ "audit": {
+  "split": "calibration A <= 28, held-out A > 28",
+  "n_calibration": 7,
+  "n_held_out": 14,
+  "rel_unc_q68": 0.013259337554607675,
+  "held_out_coverage": 0.35714285714285715,
+  "residuals": {
+   "nuc-10-10": 0.00154,
+   "nuc-12-12": 0.0124,
+   "nuc-14-14": 0.02315,
+   "nuc-16-16": 0.02102,
+   "nuc-18-18": 0.01815,
+   "nuc-2-2": 0.00186,
+   "nuc-20-20": 0.01805,
+   "nuc-22-22": 0.00656,
+   "nuc-24-24": 0.00301,
+   "nuc-26-26": 0.0048,
+   "nuc-28-28": 0.00368,
+   "nuc-30-30": 0.01254,
+   "nuc-32-32": 0.02017,
+   "nuc-34-34": 0.02661,
+   "nuc-36-36": 0.03218,
+   "nuc-38-38": 0.03591,
+   "nuc-4-4": 0.04233,
+   "nuc-46-46": 0.03771,
+   "nuc-50-50": 0.0384,
+   "nuc-6-6": 0.00236,
+   "nuc-8-8": 0.0017
+  }
+ },
+ "values": {
+  "nuc-2-2": {
+   "value": 7060.75,
+   "unc": 93.6,
+   "unit": "keV"
+  },
+  "nuc-4-4": {
+   "value": 7361.38,
+   "unc": 97.6,
+   "unit": "keV"
+  },
+  "nuc-6-6": {
+   "value": 7662.0,
+   "unc": 102.0,
+   "unit": "keV"
+  },
+  "nuc-8-8": {
+   "value": 7962.62,
+   "unc": 106.0,
+   "unit": "keV"
+  },
+  "nuc-10-10": {
+   "value": 8019.9,
+   "unc": 106.0,
+   "unit": "keV"
+  },
+  "nuc-12-12": {
+   "value": 8158.28,
+   "unc": 108.0,
+   "unit": "keV"
+  },
+  "nuc-14-14": {
+   "value": 8252.22,
+   "unc": 109.0,
+   "unit": "keV"
+  },
+  "nuc-16-16": {
+   "value": 8314.57,
+   "unc": 110.0,
+   "unit": "keV"
+  },
+  "nuc-18-18": {
+   "value": 8365.3,
+   "unc": 111.0,
+   "unit": "keV"
+  },
+  "nuc-20-20": {
+   "value": 8396.99,
+   "unc": 111.0,
+   "unit": "keV"
+  },
+  "nuc-22-22": {
+   "value": 8477.57,
+   "unc": 112.0,
+   "unit": "keV"
+  },
+  "nuc-24-24": {
+   "value": 8546.41,
+   "unc": 113.0,
+   "unit": "keV"
+  },
+  "nuc-26-26": {
+   "value": 8650.9,
+   "unc": 115.0,
+   "unit": "keV"
+  },
+  "nuc-28-28": {
+   "value": 8674.55,
+   "unc": 115.0,
+   "unit": "keV"
+  },
+  "nuc-30-30": {
+   "value": 8690.72,
+   "unc": 115.0,
+   "unit": "keV"
+  },
+  "nuc-32-32": {
+   "value": 8700.82,
+   "unc": 115.0,
+   "unit": "keV"
+  },
+  "nuc-34-34": {
+   "value": 8702.61,
+   "unc": 115.0,
+   "unit": "keV"
+  },
+  "nuc-36-36": {
+   "value": 8700.59,
+   "unc": 115.0,
+   "unit": "keV"
+  },
+  "nuc-38-38": {
+   "value": 8695.38,
+   "unc": 115.0,
+   "unit": "keV"
+  },
+  "nuc-40-40": {
+   "value": 8643.18,
+   "unc": 115.0,
+   "unit": "keV"
+  },
+  "nuc-42-42": {
+   "value": 8624.59,
+   "unc": 114.0,
+   "unit": "keV"
+  },
+  "nuc-44-44": {
+   "value": 8635.01,
+   "unc": 114.0,
+   "unit": "keV"
+  },
+  "nuc-46-46": {
+   "value": 8587.65,
+   "unc": 114.0,
+   "unit": "keV"
+  },
+  "nuc-48-48": {
+   "value": 8569.28,
+   "unc": 114.0,
+   "unit": "keV"
+  },
+  "nuc-50-50": {
+   "value": 8568.49,
+   "unc": 114.0,
+   "unit": "keV"
+  }
+ }
+}

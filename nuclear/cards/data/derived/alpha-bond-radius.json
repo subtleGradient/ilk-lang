@@ -1,0 +1,163 @@
+{
+ "machine": "alpha-bond-radius",
+ "property": "charge_radius",
+ "upstream_rev": "d2bda8d83b861568d0b79c8ab5d3c7d25769c766",
+ "assumptions": [
+  "A1",
+  "A2",
+  "A8",
+  "A11",
+  "A27",
+  "A28",
+  "A29",
+  "A30"
+ ],
+ "label": "derived",
+ "audit": {
+  "split": "calibration A <= 28, held-out A > 28",
+  "n_calibration": 6,
+  "n_held_out": 5,
+  "rel_unc_q68": 0.19025597765204216,
+  "held_out_coverage": 0.4,
+  "residuals": {
+   "nuc-10-10": 0.15398,
+   "nuc-12-12": 0.18606,
+   "nuc-14-14": 0.21432,
+   "nuc-16-16": 0.21928,
+   "nuc-18-18": 0.20867,
+   "nuc-2-2": 0.00865,
+   "nuc-20-20": 0.21489,
+   "nuc-22-22": 0.18951,
+   "nuc-36-36": 0.18415,
+   "nuc-6-6": 0.19654,
+   "nuc-8-8": 0.14019
+  }
+ },
+ "values": {
+  "nuc-2-2": {
+   "value": 1.69,
+   "unc": 0.322,
+   "unit": "fm"
+  },
+  "nuc-4-4": {
+   "value": 2.6956,
+   "unc": 0.513,
+   "unit": "fm"
+  },
+  "nuc-6-6": {
+   "value": 2.9557,
+   "unc": 0.562,
+   "unit": "fm"
+  },
+  "nuc-8-8": {
+   "value": 3.0775,
+   "unc": 0.586,
+   "unit": "fm"
+  },
+  "nuc-10-10": {
+   "value": 3.4683,
+   "unc": 0.66,
+   "unit": "fm"
+  },
+  "nuc-12-12": {
+   "value": 3.6258,
+   "unc": 0.69,
+   "unit": "fm"
+  },
+  "nuc-14-14": {
+   "value": 3.7916,
+   "unc": 0.721,
+   "unit": "fm"
+  },
+  "nuc-16-16": {
+   "value": 3.9762,
+   "unc": 0.756,
+   "unit": "fm"
+  },
+  "nuc-18-18": {
+   "value": 4.098,
+   "unc": 0.78,
+   "unit": "fm"
+  },
+  "nuc-20-20": {
+   "value": 4.2249,
+   "unc": 0.804,
+   "unit": "fm"
+  },
+  "nuc-22-22": {
+   "value": 4.2959,
+   "unc": 0.817,
+   "unit": "fm"
+  },
+  "nuc-24-24": {
+   "value": 4.3478,
+   "unc": 0.827,
+   "unit": "fm"
+  },
+  "nuc-26-26": {
+   "value": 4.3748,
+   "unc": 0.832,
+   "unit": "fm"
+  },
+  "nuc-28-28": {
+   "value": 4.5073,
+   "unc": 0.858,
+   "unit": "fm"
+  },
+  "nuc-30-30": {
+   "value": 4.6215,
+   "unc": 0.879,
+   "unit": "fm"
+  },
+  "nuc-32-32": {
+   "value": 4.721,
+   "unc": 0.898,
+   "unit": "fm"
+  },
+  "nuc-34-34": {
+   "value": 4.8337,
+   "unc": 0.92,
+   "unit": "fm"
+  },
+  "nuc-36-36": {
+   "value": 4.9302,
+   "unc": 0.938,
+   "unit": "fm"
+  },
+  "nuc-38-38": {
+   "value": 5.0138,
+   "unc": 0.954,
+   "unit": "fm"
+  },
+  "nuc-40-40": {
+   "value": 5.1515,
+   "unc": 0.98,
+   "unit": "fm"
+  },
+  "nuc-42-42": {
+   "value": 5.2551,
+   "unc": 1.0,
+   "unit": "fm"
+  },
+  "nuc-44-44": {
+   "value": 5.333,
+   "unc": 1.01,
+   "unit": "fm"
+  },
+  "nuc-46-46": {
+   "value": 5.4129,
+   "unc": 1.03,
+   "unit": "fm"
+  },
+  "nuc-48-48": {
+   "value": 5.4735,
+   "unc": 1.04,
+   "unit": "fm"
+  },
+  "nuc-50-50": {
+   "value": 5.5394,
+   "unc": 1.05,
+   "unit": "fm"
+  }
+ }
+}

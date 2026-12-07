@@ -1,4 +1,6 @@
-# Draft issues for Binyamin (not posted)
+# Questions for Binyamin
+
+Posted 2026-12-06, grouped into 7 issues on lilalittle/asymmetric-tensor: Q1–3,10 → [#103](https://github.com/lilalittle/asymmetric-tensor/issues/103); Q4,5,15,16 → [#104](https://github.com/lilalittle/asymmetric-tensor/issues/104); Q6–9,12 → [#105](https://github.com/lilalittle/asymmetric-tensor/issues/105); Q21,11 → [#106](https://github.com/lilalittle/asymmetric-tensor/issues/106); Q14,17 → [#107](https://github.com/lilalittle/asymmetric-tensor/issues/107); Q13 → [#108](https://github.com/lilalittle/asymmetric-tensor/issues/108); Q18–20 → [#109](https://github.com/lilalittle/asymmetric-tensor/issues/109). Record answers in [assumptions](assumptions.md).
 
 One issue per real ambiguity, for the coordinator to post on `lilalittle/asymmetric-tensor`.
 Each maps to a [gap-fill assumption](assumptions.md). Line numbers are at `d2bda8d`. Paths are
