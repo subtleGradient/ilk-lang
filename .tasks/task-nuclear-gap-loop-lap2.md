@@ -2,7 +2,7 @@
 id: task-nuclear-gap-loop-lap2
 level: low
 status: pending
-blocked_by: ["task-nuclear-gap-loop-lap1", "task-nuclear-calc-anchor-slater-replay"]
+blocked_by: ["task-nuclear-gap-loop-lap1", "task-nuclear-calc-anchor-slater-scale"]
 ---
 
 # Gap loop, lap 2
