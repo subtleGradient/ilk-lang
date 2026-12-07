@@ -14,7 +14,7 @@ def comparisons(checkpoint, history):
     if checkpoint["rule_commit"] != RULE_COMMITS["v2"] or checkpoint["method"] != "v2":
         raise ValueError("expected a frozen v2 checkpoint")
     audit = json.loads(REFERENCE.read_text())["results"]
-    baselines = defaultdict(list)
+    raw, refined = defaultdict(dict), defaultdict(dict)
     for path in history:
         if path.suffix == ".jsonl":
             records = [json.loads(line) for line in path.read_text().splitlines()]
@@ -22,14 +22,18 @@ def comparisons(checkpoint, history):
                 raise ValueError(f"{path}: not a v1 search")
             for row in records:
                 if "accepted" in row:
-                    baselines[row["count"]].append((row["accepted"]["E_LOCV4"], "local endpoint", path.name))
+                    raw[row["count"]][row["restart"]] = (row["accepted"]["E_LOCV4"], "unconfirmed local endpoint", path.name)
         else:
             record = json.loads(path.read_text())
             if record.get("rule_commit") != RULE_COMMITS["v1"]:
                 raise ValueError(f"{path}: not a v1 checkpoint")
             for core in record["cores"]:
-                if "best" in core:
-                    baselines[core["count"]].append((core["best"]["E_LOCV4"], core["status"], path.name))
+                for endpoint in core["endpoints"]:
+                    if endpoint["status"] == "checked":
+                        status = "checked endpoint"
+                        if endpoint["restart"] in core["agreeing"]:
+                            status = "singleton" if len(core["agreeing"]) == 1 else core["status"]
+                        refined[core["count"]][endpoint["restart"]] = (endpoint["E_LOCV4"], status, path.name)
     for core in checkpoint["cores"]:
         n = core["count"]
         if n not in EXPOSED:
@@ -49,13 +53,15 @@ def comparisons(checkpoint, history):
                    audit_E=reference["E_LOCV4"], v1_status="absent")
         if len(checkpoint["cores"]) == 1:
             row.update(fine_check_wall_s=checkpoint["wall_s"], fine_check_peak_rss_MiB=checkpoint["peak_rss_MiB"])
-        if baselines[n]:
-            value, status, name = min(baselines[n], key=lambda b: (b[0], b[1] != "restart-confirmed"))
+        # A fine check supersedes its own seed's earlier coarse receipt.
+        baselines = {**raw[n], **refined[n]}
+        if baselines:
+            value, status, name = min(baselines.values(), key=lambda b: (b[0], b[1] != "restart-confirmed"))
             row.update(v1_E=value, v1_status=status, v1_source=name)
         if "best" in core:
             energy = core["best"]["E_LOCV4"]
             row.update(best_checked_E=energy, delta_vs_audit_MeV=energy-reference["E_LOCV4"])
-            if baselines[n]:
+            if baselines:
                 delta = energy-row["v1_E"]
                 row.update(delta_vs_lowest_v1_MeV=delta,
                            matches_or_beats_all_observed_v1=core["status"] == "restart-confirmed" and delta <= 0.01)
