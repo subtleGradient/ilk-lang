@@ -14,3 +14,16 @@ here.
 | [#108](https://github.com/lilalittle/asymmetric-tensor/issues/108) | Get odd-A spins from h_rel(μ±) roots over the Pauli-orthonormalized core density; don't hard-code the order. M05 Stage 3A gives ⁴¹Ca 7/2⁻ and ³⁹K 3/2⁺. In ¹⁶O, 1s½/0d5/2 are inverted (a residual he asks us to report). Spherical seniority-1 only; deformed mid-shell needs Nilsson/K projection. | New task `calc-odd-spins`, after the anchor cores exist. Conventional comparators get these spins cheaply, so the bar is high. |
 | [#109](https://github.com/lilalittle/asymmetric-tensor/issues/109) | Use reduced mass everywhere. QED/Lamb and hyperfine terms are outside the theory. Finite nuclear size from the theory's own r_E is optional. The (1s)² formula holds across Z; He 79.0085 vs 79.0052 eV. | Our choices stand. **His own expansion gives 0.15390625 against the exact Hylleraas constant 0.15766643**, so the formula approximates the 1/Z series and does not reproduce it exactly; our He-sequence result already treats it that way. ILK worker told to confirm reduced mass in the port. |
 | [#110](https://github.com/lilalittle/asymmetric-tensor/issues/110) | Primary gamma test: ¹¹B (2α+t) and mirror ¹¹C bound states. In the 6.7–6.8 MeV region, the 7/2⁻ vs 1/2⁺ assignments are told apart by whether companions to 1/2⁻₁ (~4.6 MeV) or 5/2⁻₁ (~2.3 MeV) are present. Secondary: ¹⁰B 1⁺ vs 2⁺ by relative branch to 0⁺₁(T=1), with a double-escape coincidence trap (1021.80 vs 1022.00 keV). He supplies an exposure ledger and lists what is untouched upstream: ¹¹B, ¹¹C, ¹³N, ¹⁸F, ¹⁹F, ²⁰Ne…³⁹K excited states. | **Untouched upstream ≠ blind to us:** our ENSDF snapshot already holds 76 A = 11 gamma rows, and dossier `nuc-6-5` (¹¹C) exists. Neither has been used by any model, so label it "model-unseen, publicly evaluated", not blind. Its evaluated assignments are public, so the test is whether the model reproduces them, not an open assignment. Feeds `calc-gamma-pattern-design`, then `calc-b11-gamma`. |
+
+## Later replies (same day)
+
+- [#112](https://github.com/lilalittle/asymmetric-tensor/issues/112), 13:44 UTC:
+  - He confirms the M05 scale collapse and fixes it, pending push: a coordinate-symmetric Eq. (77) proximity operator replaces `w_co_4`. He reports convex minima, e.g. ¹⁶O at sc ≈ 1.6 fm.
+  - He confirms the Euler grid is unconverged: ¹⁶O converges to −130.95 MeV at (6,6,6)–(10,10,10) on the fixed kernel.
+  - Box-free thresholds are Σ_crit(2n) = 0.0698 and Σ_crit(2p) = 0.3408, consistent with our 1/R extrapolation (≈ 0.07 / 0.33).
+  - Box-free ¹⁷O d3/2 resonance at +0.563 MeV vs +0.941 MeV measured, Γ 85 vs 96 keV.
+  - The LOCV A=3 wavefunctions are exportable from M04.
+  - He asked whether our form factor lacked a CM correction. It didn't ([answered on #111](https://github.com/lilalittle/asymmetric-tensor/issues/111#issuecomment-7484431751)).
+  - He picks ¹¹C for the first per-nuclide paper.
+  - His AI cannot fetch our repo, so key items must be cross-posted on his issues.
+  - All of these are his numbers. We check them after his push.
