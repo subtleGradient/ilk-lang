@@ -1,0 +1,200 @@
+{
+ "what": "cost",
+ "host": "tosh",
+ "machine": "x86_64",
+ "python": "3.12.16",
+ "numpy": "2.5.5",
+ "code_sha256_16": "ddfe1771f98b3480",
+ "threads": "1",
+ "occupation_rule": "protons: all subshells of major shells 0..n_max; neutrons: 0l_{l+1/2}, l=0..n_max",
+ "energies": "evaluated and discarded unread",
+ "rows": [
+  {
+   "nmax_occ": 3,
+   "K": 0,
+   "mode": "axis",
+   "nmax": 3,
+   "n_cart": 20,
+   "pair_cube_even": 8,
+   "Z_dummy": 40,
+   "N_dummy": 20,
+   "highest_subshell": "0f7/2",
+   "n_theta": 0,
+   "build_s": 0.13312483100162353,
+   "eval_s": [
+    0.2177268509985879,
+    0.21778137200453784,
+    0.21834920899709687
+   ],
+   "eval_s_median": 0.21778137200453784,
+   "peak_rss_MiB": 70.08203125
+  },
+  {
+   "nmax_occ": 4,
+   "K": 0,
+   "mode": "axis",
+   "nmax": 4,
+   "n_cart": 35,
+   "pair_cube_even": 13,
+   "Z_dummy": 70,
+   "N_dummy": 30,
+   "highest_subshell": "0g9/2",
+   "n_theta": 0,
+   "build_s": 0.1404141639941372,
+   "eval_s": [
+    0.3111678459972609,
+    0.305556961990078,
+    0.30097401699458715
+   ],
+   "eval_s_median": 0.305556961990078,
+   "peak_rss_MiB": 71.37109375
+  },
+  {
+   "nmax_occ": 5,
+   "K": 0,
+   "mode": "axis",
+   "nmax": 5,
+   "n_cart": 56,
+   "pair_cube_even": 18,
+   "Z_dummy": 112,
+   "N_dummy": 42,
+   "highest_subshell": "0h11/2",
+   "n_theta": 0,
+   "build_s": 0.15714219700021204,
+   "eval_s": [
+    0.39290523499948904,
+    0.3920709289959632,
+    0.3971383570024045
+   ],
+   "eval_s_median": 0.39290523499948904,
+   "peak_rss_MiB": 75.3125
+  },
+  {
+   "nmax_occ": 6,
+   "K": 0,
+   "mode": "axis",
+   "nmax": 6,
+   "n_cart": 84,
+   "pair_cube_even": 25,
+   "Z_dummy": 168,
+   "N_dummy": 56,
+   "highest_subshell": "0i13/2",
+   "n_theta": 0,
+   "build_s": 0.18151513100019656,
+   "eval_s": [
+    0.5212901280028746,
+    0.514339586996357,
+    0.515670880995458
+   ],
+   "eval_s_median": 0.515670880995458,
+   "peak_rss_MiB": 84.59765625
+  },
+  {
+   "nmax_occ": 6,
+   "K": 1,
+   "mode": "axis",
+   "nmax": 8,
+   "n_cart": 165,
+   "pair_cube_even": 41,
+   "Z_dummy": 168,
+   "N_dummy": 56,
+   "highest_subshell": "0i13/2",
+   "n_theta": 35,
+   "build_s": 0.27366804399935063,
+   "eval_s": [
+    1.2264947920048144,
+    1.195617425997625,
+    1.2044559710047906
+   ],
+   "eval_s_median": 1.2044559710047906,
+   "peak_rss_MiB": 131.76171875
+  },
+  {
+   "nmax_occ": 6,
+   "K": 2,
+   "mode": "axis",
+   "nmax": 10,
+   "n_cart": 286,
+   "pair_cube_even": 61,
+   "Z_dummy": 168,
+   "N_dummy": 56,
+   "highest_subshell": "0i13/2",
+   "n_theta": 70,
+   "build_s": 0.532134627996129,
+   "eval_s": [
+    3.070594446005998,
+    3.075294247988495,
+    3.04451523598982
+   ],
+   "eval_s_median": 3.070594446005998,
+   "peak_rss_MiB": 262.70703125
+  },
+  {
+   "nmax_occ": 6,
+   "K": 3,
+   "mode": "axis",
+   "nmax": 12,
+   "n_cart": 455,
+   "pair_cube_even": 85,
+   "Z_dummy": 168,
+   "N_dummy": 56,
+   "highest_subshell": "0i13/2",
+   "n_theta": 105,
+   "build_s": 1.1841407000028994,
+   "eval_s": [
+    7.9683924639975885,
+    7.937304545004736,
+    7.968940097998711
+   ],
+   "eval_s_median": 7.9683924639975885,
+   "peak_rss_MiB": 555.765625
+  },
+  {
+   "nmax_occ": 3,
+   "K": 0,
+   "mode": "dense",
+   "nmax": 3,
+   "n_cart": 20,
+   "pair_cube_even": 8,
+   "Z_dummy": 40,
+   "N_dummy": 20,
+   "highest_subshell": "0f7/2",
+   "n_theta": 0,
+   "build_s": 0.1324687660089694,
+   "eval_s": [
+    0.7134164099988993,
+    0.7151403979951283,
+    0.712732946005417
+   ],
+   "eval_s_median": 0.7134164099988993,
+   "peak_rss_MiB": 221.23828125
+  },
+  {
+   "nmax_occ": 4,
+   "K": 0,
+   "mode": "dense",
+   "nmax": 4,
+   "n_cart": 35,
+   "pair_cube_even": 13,
+   "Z_dummy": 70,
+   "N_dummy": 30,
+   "highest_subshell": "0g9/2",
+   "n_theta": 0,
+   "build_s": 0.1391617320041405,
+   "eval_s": [
+    5.496182409988251,
+    5.506986994005274,
+    5.482453822012758
+   ],
+   "eval_s_median": 5.496182409988251,
+   "peak_rss_MiB": 1486.609375
+  }
+ ],
+ "argv": [
+  "cost",
+  "--configs",
+  "3:0:axis,4:0:axis,5:0:axis,6:0:axis,6:1:axis,6:2:axis,6:3:axis,3:0:dense,4:0:dense",
+  "--json",
+  "../results/anchor-slater-scale-work/cost-tosh.json"
+ ]
+}

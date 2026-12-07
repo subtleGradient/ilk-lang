@@ -51,7 +51,8 @@ def rss_mib():
 
 def host():
     return {"host": socket.gethostname(), "machine": platform.machine(), "python": platform.python_version(),
-            "numpy": np.__version__}
+            "numpy": np.__version__, "m05_file_sha256": AS.load_m05(strict=False).FILE_SHA256,
+            "m05_engine_span_sha256": AS.M05_ENGINE_SPAN_SHA256}
 
 
 def jsonable(d):
@@ -177,59 +178,85 @@ def _eval(args):
 H_FD = 1e-4
 
 
-def radial_one(name, K, x0, pool):
-    c = _calc(name, K)
+def _lbfgs(name, K, x0, pool, stats):
     n = len(x0)
-    stats = {"n_eval": 0, "n_grad": 0}
 
     def fg(x):
         pts = [x] + [x + H_FD * e for e in np.eye(n)] + [x - H_FD * e for e in np.eye(n)]
         vals = pool.map(_eval, [(name, K, p) for p in pts])
         stats["n_eval"] += len(pts); stats["n_grad"] += 1
-        f = vals[0]
-        g = (np.array(vals[1:n + 1]) - np.array(vals[n + 1:])) / (2 * H_FD)
-        return f, g
+        return vals[0], (np.array(vals[1:n + 1]) - np.array(vals[n + 1:])) / (2 * H_FD)
 
     bounds = [(0.9, 3.5), (0.9, 3.5)] + [(None, None)] * (n - 2)
+    return minimize(fg, x0, jac=True, method="L-BFGS-B", bounds=bounds,
+                    options={"ftol": 1e-12, "gtol": 2e-5, "maxiter": 400})
+
+
+def radial_one(name, K, starts, pool):
+    """Best of several starts; each start restarts L-BFGS (fresh Hessian memory) until it gains < 1e-5 MeV."""
+    c = _calc(name, K)
+    n = len(starts[0][1])
+    stats = {"n_eval": 0, "n_grad": 0}
     t0 = time.perf_counter()
-    res = minimize(fg, x0, jac=True, method="L-BFGS-B", bounds=bounds,
-                   options={"ftol": 1e-12, "gtol": 2e-5, "maxiter": 400})
+    runs, best = [], None
+    for label, x0 in starts:
+        x, prev, rounds = np.array(x0, float), np.inf, 0
+        while rounds < 5:
+            res = _lbfgs(name, K, x, pool, stats)   # L-BFGS never ends above its start
+            rounds += 1
+            gain, x, prev = prev - res.fun, res.x, res.fun
+            if gain < 1e-5:
+                break
+        runs.append({"start": label, "E": float(prev), "bp": float(x[0]), "bn": float(x[1]), "rounds": rounds,
+                     "message": str(res.message), "grad_inf": float(np.abs(res.jac).max())})
+        if best is None or res.fun < best[0]:
+            best = (res.fun, x.copy(), res)
     wall = time.perf_counter() - t0
+    E, xb, res = best
     t1 = time.perf_counter()
-    d = c.energy(res.x[0], res.x[1], detail=True, theta=res.x[2:])
+    d = c.energy(xb[0], xb[1], detail=True, theta=xb[2:])
     t_eval = time.perf_counter() - t1
     d = {k: d[k] for k in KEYS + ("bp", "bn", "f_bar", "r_p", "r_n")}
-    d.update({"K": K, "nmax": c.B.nmax, "n_cart": c.B.nc, "n_params": n, "theta": res.x[2:].tolist(),
-              "converged": bool(res.success), "message": str(res.message), "nit": int(res.nit),
-              "grad_inf": float(np.abs(res.jac).max()), "wall_s": wall, "eval_s": t_eval, **stats})
-    return d, res.x
+    d.update({"K": K, "nmax": c.B.nmax, "n_cart": c.B.nc, "n_params": n, "theta": xb[2:].tolist(),
+              "message": str(res.message), "grad_inf": float(np.abs(res.jac).max()), "starts": runs,
+              "wall_s": wall, "eval_s": t_eval, **stats})
+    return d, xb
 
 
-def run_radial(procs, kmax, nuclei):
-    out = {"what": "radial", **host(), "code_sha256_16": code_hash(), "procs": procs, "h_fd": H_FD, "nuclei": {}}
+def pad_theta(name, K, x):
+    """Optimum at K-1 -> same state at K (new radial coefficients zero)."""
+    prev = AS.AnchorSlater(*AS.ALLOWED[name], n_rad_extra=K - 1)
+    th_old, off, th_new = x[2:], 0, []
+    for q in ("p", "n"):
+        for _, _, no in prev.blocks[q]:
+            blk = th_old[off: off + (K - 1) * no].reshape(K - 1, no); off += (K - 1) * no
+            th_new.append(np.vstack([blk, np.zeros((1, no))]).ravel())
+    return np.concatenate([x[:2]] + th_new)
+
+
+def run_radial(procs, kmax, nuclei, scales):
+    out = {"what": "radial", **host(), "code_sha256_16": code_hash(), "procs": procs, "h_fd": H_FD,
+           "start_rule": "warm (K-1 optimum, new coefficients 0) + pure HO at s * K=0 optimum widths, s in "
+                         + str(scales), "nuclei": {}}
     t_all = time.perf_counter()
     with mp.get_context("fork").Pool(procs) as pool:
         for name in nuclei:
             out["nuclei"][name] = {}
-            x = np.array([1.7, 1.7])
+            x, b0 = None, None
             for K in range(kmax + 1):
                 nth = _calc(name, K).n_theta
-                if K > 0:   # warm start: previous optimum, new radial coefficients zero (same state, same E)
-                    xp = [x[0], x[1]]
-                    prev = AS.AnchorSlater(*AS.ALLOWED[name], n_rad_extra=K - 1)
-                    th_old, off_old = x[2:], 0
-                    th_new = []
-                    for q in ("p", "n"):
-                        for _, _, no in prev.blocks[q]:
-                            blk = th_old[off_old: off_old + (K - 1) * no].reshape(K - 1, no); off_old += (K - 1) * no
-                            th_new.append(np.vstack([blk, np.zeros((1, no))]).ravel())
-                    x = np.concatenate([xp] + th_new)
-                assert len(x) == nth + 2
-                d, x = radial_one(name, K, x, pool)
+                if K == 0:
+                    starts = [("b=1.7", np.array([1.7, 1.7]))]
+                else:
+                    starts = [("warm", pad_theta(name, K, x))]
+                    starts += [(f"HO x{s}", np.concatenate([s * b0, np.zeros(nth)])) for s in scales]
+                d, x = radial_one(name, K, starts, pool)
+                if K == 0:
+                    b0 = x[:2].copy()
                 out["nuclei"][name][f"K{K}"] = d
                 print(f"{name:5s} K={K} nmax={d['nmax']} E={d['E']:+.4f} bp={d['bp']:.4f} bn={d['bn']:.4f} "
-                      f"rE={d['rE']:.4f} Sig={d['Sigma_bar']:.4f} params={d['n_params']} nit={d['nit']} "
-                      f"|g|={d['grad_inf']:.1e} {d['message'][:30]} wall={d['wall_s']:.0f}s eval={d['eval_s']:.2f}s",
+                      f"rE={d['rE']:.4f} Sig={d['Sigma_bar']:.4f} params={d['n_params']} "
+                      f"starts={[round(r['E'], 4) for r in d['starts']]} wall={d['wall_s']:.0f}s eval={d['eval_s']:.2f}s",
                       flush=True)
     out["wall_s"] = time.perf_counter() - t_all
     out["peak_rss_MiB"] = {"parent": rss_mib(), "largest_child": resource.getrusage(
@@ -296,7 +323,8 @@ if __name__ == "__main__":
     elif what == "radial":
         nuclei = arg("--nuclei", "4He,16O,40Ca,56Ni").split(",")
         assert all(n in AS.ALLOWED for n in nuclei)
-        res = run_radial(procs, int(arg("--kmax", 2)), nuclei)
+        scales = [float(v) for v in arg("--scales", "0.8").split(",") if v]
+        res = run_radial(procs, int(arg("--kmax", 2)), nuclei, scales)
     elif what == "cost":
         spec = arg("--configs", "3:0:axis,4:0:axis,5:0:axis,6:0:axis,6:1:axis,6:2:axis,3:0:dense,4:0:dense")
         configs = [(int(a), int(b), m, int(arg("--reps", 3))) for a, b, m in (s.split(":") for s in spec.split(","))]

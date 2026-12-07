@@ -84,7 +84,8 @@ def main(procs):
     t_all = time.perf_counter()
     jobs = [(n, v) for n in AS.ALLOWED for v in list(VARIANTS) + ["equal_b"]
             if not (n == "4He" and v in ("ls_off", "ls_full"))]
-    out = {"host": socket.gethostname(), "code_sha256_16": code_hash(), "upstream": "01ada1f",
+    out = {"host": socket.gethostname(), "code_sha256_16": code_hash(), "upstream": "01ada1f engine span",
+           "m05_file_sha256": AS.load_m05(strict=False).FILE_SHA256,
            "procs": procs, "nuclei": {n: {} for n in AS.ALLOWED}}
     with mp.get_context("fork").Pool(procs) as pool:
         for name, vname, d in pool.imap_unordered(job, jobs):

@@ -60,20 +60,39 @@ ALLOWED = {"4He": (2, 2), "16O": (8, 8), "40Ca": (20, 20), "56Ni": (28, 28)}
 SHELL_ORDER = [(0, 0, 1), (0, 1, 3), (0, 1, 1), (0, 2, 5), (1, 0, 1), (0, 2, 3), (0, 3, 7)]
 
 
-@functools.lru_cache(maxsize=1)
-def load_m05():
-    digest = hashlib.sha256(M05_PATH.read_bytes()).hexdigest()
+# The calculator uses only M05's module constants and SuperNucleonEngine (the source from `HBAR_C =` to the end
+# of `class SuperNucleonEngine`). That span is byte-identical in 01ada1f and in 03af72a (repo commit ea357c3),
+# which changed only later stages (the alpha-cluster kernel, Stage 3/4). So the calculator accepts any file whose
+# engine span has this hash; the replay/Brink-check scripts, which call the changed kernel, stay strict.
+M05_ENGINE_SPAN_SHA256 = "7615e443e203f63f54dbcfe9cb90c132ee13198db266f165519e9ce43ec2d148"
+
+
+def m05_engine_span_sha(text):
+    i = text.index("\nHBAR_C =")
+    j = text.index("\ndef ", text.index("\nclass SuperNucleonEngine"))
+    return hashlib.sha256(text[i:j].rstrip().encode()).hexdigest()
+
+
+@functools.lru_cache(maxsize=2)
+def load_m05(strict=True):
+    raw = M05_PATH.read_bytes()
+    digest = hashlib.sha256(raw).hexdigest()
     if digest != M05_SHA256:
-        raise SystemExit(f"M05 hash {digest} != pinned {M05_SHA256} (01ada1f)")
+        if strict:
+            raise SystemExit(f"M05 hash {digest} != pinned {M05_SHA256} (01ada1f)")
+        span = m05_engine_span_sha(raw.decode())
+        if span != M05_ENGINE_SPAN_SHA256:
+            raise SystemExit(f"M05 engine span {span} != 01ada1f's {M05_ENGINE_SPAN_SHA256}")
     spec = importlib.util.spec_from_file_location("m05", M05_PATH)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
+    mod.FILE_SHA256 = digest
     return mod
 
 
-@functools.lru_cache(maxsize=1)
-def engine():
-    m = load_m05()
+@functools.lru_cache(maxsize=2)
+def engine(strict=True):
+    m = load_m05(strict)
     return m, m.SuperNucleonEngine(b_core=1.43)
 
 
@@ -340,7 +359,7 @@ class AnchorSlater:
                  zero_compliance=False, nq=40, nx=481, n_so=351, contraction="axis", n_rad_extra=0,
                  occupation=None):
         self.nq, self.nx, self.n_so = nq, nx, n_so
-        self.m, self.eng = engine()
+        self.m, self.eng = engine(strict=False)
         if occupation is None:
             sel = {"p": Basis.select(Z), "n": Basis.select(N)}
         else:   # explicit subshell lists (cost receipts with nonphysical occupations only)
