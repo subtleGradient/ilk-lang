@@ -156,3 +156,12 @@ small differences from a bare `F₀` integral are expected.
 | ¹²B β⁻ → ¹²C ground, `log ft = 4.0617(5)` | 560,442 ± 866 | 565,001 |
 | ¹²B β⁻ → ¹²C at 4439.82(31) keV, `log ft = 5.143(7)` | 81,333 ± 1,853 | 81,727 |
 | ¹¹C β⁺ → ¹¹B ground, `log ft (EC + β⁺) = 3.5921(19)` and β⁺ fraction 99.7669(25)% | 3.1921 ± 0.0141 | 3.1869 |
+
+## Range of validity (added 2026-12-07 after the chart-wide α test)
+
+The Viola–Seaborg column uses the Sobiczewski–Patyk–Ćwiok (1989) parameter set, which was
+fitted to heavy emitters (Z ≥ 84). Below that range it extrapolates badly: even–even rms is
+1.65 dex at Z = 52–83 and 24.8 dex for ⁸Be, against 0.65 at Z ≥ 84. **Any test that beats this
+column must also beat it within Z ≥ 84, and must beat Royer.** Beating only the extrapolated region
+is a weak-baseline win, not evidence. See [alpha-chartwide](../../../theory/results/alpha-chartwide.md)
+and the gates note.

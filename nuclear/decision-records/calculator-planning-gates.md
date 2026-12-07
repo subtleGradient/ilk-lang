@@ -125,6 +125,15 @@ of possible repairs, not a reason to delay the first form-factor calculation.
 
 - **³H GT from the theory's own states: fails the prereg** (prereg `7f5bb7e`, score `e50c190`, [results](../theory/results/gt-matrix.md)). |M_GT|² = 2.894 (M03) / 2.995 (M04 LOCV; his typed value is 3); corrected ft 5.15% / 7.80% below experiment; both exceed the published one-body benchmark. Post hoc and uncredited: with the computed matrix element and Σ = 0, Stage 4B gives T½ 12.30 / 11.95 y against 12.32 measured, while his typed Σ = 0.18 makes it worse (14.09 / 13.70 y). ¹⁴C hindrance test opened (`task-nuclear-calc-c14-gt`).
 
+- **Chart-wide WKB α (M05 Stage 4A, unchanged, 622 emitters): passes the preregistered gate, but only against a weak comparator** (prereg `c9ce0e2`, run `95e3f69`, score `2e9ea24`, [results](../theory/results/alpha-chartwide.md)). Even–even rms: M05 0.676, Viola–Seaborg 2.164, Royer 0.750 dex. Post hoc breakdown by Z (orchestrator, from the committed run file, no re-scoring):
+
+  | Even–even subset | M05 | Viola–Seaborg | Royer |
+  |---|---|---|---|
+  | Z ≥ 84 (n = 109) | 0.70 | 0.65 | **0.48** |
+  | Z = 52–83 (n = 74) | 0.63 | 1.65 | **0.32** |
+
+  M05 beats Viola–Seaborg only where that 1989 parameter set is extrapolated beyond its fit range, and it loses to Royer in every subset; odd-A and odd–odd lose to both. **Verdict: no evidence of an advantage.** One feature worth noting: M05 is about equally accurate across Z = 52–83 and Z ≥ 84 (0.63 / 0.70) using typed constants, a uniformity the extrapolated Viola–Seaborg set lacks. The comparator README now states the range of validity. Lesson: the gate should have named the strongest comparator (Royer), not the one tested on its own home ground.
+
 ## Queued for the next digest to Binyamin (one post per day)
 
 - *(Posted on #105 by the audit, 2026-12-07; no repeat needed.)* **M04 at `03af72a` (storyboard worker, first stage only, tosh):** the Hoyle block gives −87.530 MeV, 2.80 MeV *below* the model's own 3α threshold. That is Ex ≈ 4.76 MeV against 7.654 MeV measured; the docstring still says 7.466. M04 also prints the ¹²C(n,γ₀) capture line as −1,473.9 keV against 4,946.1 measured. Both are unverified single runs: confirm with a full run before posting, and frame them as code output to check.
