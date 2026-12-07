@@ -1,7 +1,7 @@
 ---
 id: task-nuclear-calc-trinucleon-ff-prereg
 level: low
-status: in-progress
+status: done
 blocked_by: []
 ---
 
@@ -22,3 +22,15 @@ cake or tosh. Cite pin, file and line for every equation; label our extensions a
 Done when a prereg file under `nuclear/theory/results/` freezes code hash, operator, rows,
 comparators and the synthesis's three stop criteria **and is committed before any model value is
 compared with Collard data**. Internal checks may run before; comparison may not.
+
+## Evidence
+
+- `f8b73e0`: calculator `nuclear/theory/machines/trinucleon_ff.py` (sha256 `14eeb34e…`), scorer
+  `trinucleon_ff_score.py` (`6618ad14…`), Collard Table II transcription
+  `nuclear/cards/data/reference/collard1964-table2.csv` (from OSTI scan PDF p. 31, sha256 `ad825236…`),
+  Argonne densities and `trinucleon-ff-work/{checks,comparators}.json`.
+- Internal checks (cake, `trinucleon_ff.py --phase checks`, 11.7 s wall, 438 MB peak RSS): |F(0)−1| = 0 / 1.3e-14;
+  slope r² 3.52412 / 4.23699 fm² equals independent NG-L822 radius to 7e-11 / 2e-10; MC check of analytic
+  matrix elements |pull| ≤ 1.09.
+- Argonne comparator reproduces the audit: F(q²=4) 0.18044 / 0.13935, medians 2.87% / 4.51%.
+- `a739ac9`: [prereg](../nuclear/theory/results/trinucleon-ff-prereg.md), committed alone, before any model-vs-Collard comparison.
