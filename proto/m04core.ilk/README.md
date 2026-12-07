@@ -10,8 +10,8 @@ Results, fidelity and speed: [m04-fast-kernel.md](../../nuclear/theory/results/m
 
 ## Use it
 
-Copy `m04core.ilk/` **and** [`m05core.ilk/`](../m05core.ilk/README.md) side by side (this package includes M05's vector
-`exp` and thread pool). Then:
+Copy `m04core.ilk/` **and** `common.ilk/` side by side (the vector `exp` and the thread pool live in
+`common.ilk`; `m05core.ilk` is no longer needed). Then:
 
 ```python
 sys.path.insert(0, "m04core.ilk")
@@ -36,7 +36,7 @@ python3 proto/m04core.ilk/m04core.py replay [REFERENCE.txt]   # upstream main() 
 
 | path | what |
 |---|---|
-| `spec.ilk` | columns `vsincos`, `csvd` and the five kernels, their laws and evidence |
+| `spec.ilk` | columns `vsincos`, `csvd` and the five kernels, their laws and evidence; `vexp`, `parfor` from `common.ilk` (`@uses`) |
 | `impl/c99/_m04.h` | job struct, complex linear algebra (Jacobi SVD), pair points, minors |
 | `impl/c99/_m04vec.h` | the five kernels and vector `sincos`, instantiated per vector width |
 | `impl/c99/*.c` | 2-lane cells (NEON, SSE2) |
@@ -57,7 +57,7 @@ The `c99` tier uses GNU vector extensions, so it is not strictly C99; the name i
 - **Gaussian sums** are contracted with their weight vectors first.
 - **Gordon term.** (m×u)·(m×v) = (m·m)(u·v) − (m·v)(u·m), so each pair of points needs two weighted exponential sums
   instead of one cross product per quadrature node (30 or 50).
-- **`exp`** is M05's table-and-polynomial exp (results below e⁻⁷⁰⁸ are zero); **`sin`, `cos`** are the fdlibm
+- **`exp`** is `common.ilk`'s table-and-polynomial exp (first written for M05) (results below e⁻⁷⁰⁸ are zero); **`sin`, `cos`** are the fdlibm
   polynomials, vectorized.
 - **Rotated geometry** comes from the upstream `batch_euler_states`. The box term's admittance differences
   (`df_mats`, a nested function upstream) are restated in the binding.

@@ -18,6 +18,8 @@ m05core.install(m05)      # m05 = the imported upstream module; m05.su4_proj_alp
 python3 proto/m05core.ilk/m05core.py replay    # upstream main() with the kernel, diffed against trefoil_05_Output.txt
 ```
 
+- It needs the folder `common.ilk/` beside `m05core.ilk/`: the vector `exp` and the thread pool live there.
+  Copy both.
 - It needs NumPy and a C compiler with GNU vector extensions (gcc or clang) and pthreads. SciPy is needed by the
   upstream module, not by the binding. Linux and macOS; not Windows with MSVC.
 - The binding compiles on first use into `~/.cache/m05core` (`M05CORE_CACHE`), so there is no build step.
@@ -30,9 +32,10 @@ python3 proto/m05core.ilk/m05core.py replay    # upstream main() with the kernel
 
 | path | what |
 |---|---|
-| `spec.ilk` | columns `vexp`, `svd`, `proj`, their laws and evidence |
-| `impl/c99/_proj.h` | job struct, linear algebra, rotation screen and deduplication, thread pool |
-| `impl/c99/_vec.h` | vector exp and the per-rotation Hamiltonian kernel, instantiated per vector width |
+| `spec.ilk` | columns `svd`, `proj`, their laws and evidence; `vexp`, `parfor` from `common.ilk` (`@uses`) |
+| `impl/c99/_proj.h` | job struct, linear algebra, rotation screen and deduplication |
+| `impl/c99/_vec.h` | the per-rotation Hamiltonian kernel, instantiated per vector width |
+| [`../common.ilk/impl/c99/`](../common.ilk/impl/c99/README.md) | `_vexp.h` (vector types and `exp`), `_par.h` (persistent thread pool) |
 | `impl/c99/*.c` | 2-lane cells (NEON, SSE2) |
 | `impl/x86_64_v3/*.c` | the same source at 4 lanes with AVX2, no FMA |
 | `hooks.py` | the golden harness: the upstream Python is the reference |
@@ -49,6 +52,8 @@ The `c99` tier uses GNU vector extensions, so it is not strictly C99; the name i
 - The 28-Gaussian sums are contracted with their weight vectors before use.
 - `exp` is a 64-entry table with a 5th-order polynomial (1 ulp, checked by column `vexp`); results below e⁻⁷⁰⁸
   are zero.
+- Threads come from a pool that stays for the life of the library. A forked child starts its own; Python 3.12+
+  warns about `fork()` in a process that has threads, which now includes one that has called a kernel.
 - The singular values come from a one-sided Jacobi SVD. The screen takes the determinant from LU.
 - Rotations are deduplicated with the author's key (four sums rounded to 7 decimals), rounding with `llrint`
   rather than Python's `round`. All 20 golden cases give the same representative count.

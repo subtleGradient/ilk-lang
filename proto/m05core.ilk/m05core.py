@@ -10,7 +10,8 @@ Drop-in use, from any code that has imported the upstream module as `m05`:
 
 Standalone: with no ilk and no prebuilt library, the binding compiles impl/*/proj.c with $CC (default cc) into
 a cache directory ($M05CORE_CACHE, default ~/.cache/m05core). Needs a C compiler with GNU vector extensions
-(gcc or clang), pthreads and NumPy.
+(gcc or clang), pthreads and NumPy, and the folder common.ilk
+beside this one (the vector exp and the thread pool).
 
     python3 m05core.py replay       run the upstream main() with the kernel installed and diff its printout
                                     against trefoil_05_Output.txt
@@ -30,6 +31,7 @@ import numpy as np
 
 PKG = Path(__file__).resolve().parent
 ROOT = PKG.parents[1]
+COMMON = PKG.parent / "common.ilk/impl"      # the vector exp and the thread pool
 CFLAGS = ["-O2", "-ffp-contract=off", "-fno-math-errno"]
 _DP = ctypes.POINTER(ctypes.c_double)
 
@@ -68,7 +70,10 @@ def build_library(tier=None):
     tier = tier or os.environ.get("M05CORE_TIER") or ("x86_64_v3" if _has_avx2() else "c99")
     cc = os.environ.get("CC", "cc")
     src = PKG / "impl" / tier / "proj.c"
-    deps = [src, PKG / "impl/c99/_proj.h", PKG / "impl/c99/_vec.h"]
+    if not (COMMON / "c99/_par.h").exists():
+        raise RuntimeError(f"m05core needs the folder common.ilk beside {PKG.name}: no {COMMON}")
+    shared = [COMMON / "c99" / f for f in ("_par.h", "_vexp.h", "_vexp2.h")] + [COMMON / "x86_64_v3/_vexp4.h"]
+    deps = [src, PKG / "impl/c99/_proj.h", PKG / "impl/c99/_vec.h", *shared]
     version = subprocess.run([cc, "--version"], capture_output=True, text=True, check=True).stdout
     key = hashlib.sha256(b"".join(f.read_bytes() for f in deps) + version.encode() + platform.machine().encode())
     cache = Path(os.environ.get("M05CORE_CACHE") or Path.home() / ".cache/m05core")
@@ -77,8 +82,9 @@ def build_library(tier=None):
         cache.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=cache) as tmp:
             out = Path(tmp) / lib.name
-            shared = ["-dynamiclib"] if sys.platform == "darwin" else ["-shared", "-fPIC"]
-            subprocess.run([cc, *CFLAGS, *shared, f"-I{PKG / 'impl/c99'}", "-o", out, src, "-lm", "-pthread"],
+            kind = ["-dynamiclib"] if sys.platform == "darwin" else ["-shared", "-fPIC"]
+            inc = [f"-I{d}" for d in (PKG / "impl/c99", COMMON / "c99", COMMON / "x86_64_v3")]
+            subprocess.run([cc, *CFLAGS, *kind, *inc, "-o", out, src, "-lm", "-pthread"],
                            check=True)
             os.replace(out, lib)
     return lib, f"ilk_proj__{tier}"

@@ -1,0 +1,91 @@
+== tosh job d20261207-182039-e307d1, lane pool-tosh: exited rc=0
+== tosh 2026-12-07 18:20:39: pool-tosh$ bash nuclear/theory/results/ilk-shared-pool-work/hosts.sh nuclear/theory/results/ilk-shared-pool-work/tosh 
+threads before and after load/unload: 8 8
+pooltest: ok
+{"host": "tosh", "machine": "x86_64", "tiers": ["c99", "x86_64_v3"], "m05_projections": {"compared": 80, "differ": 0}, "m04_arrays": {"compared": 764, "differ": 0}, "vexp_values": {"compared": 8200000, "differ": 0}}
+PASS common:vexp/x86_64_v3@linux-x86_64    16 cases  worst excess over tol -2.66e-320  (0.0s)
+PASS common:vexp/c99@linux-x86_64          16 cases  worst excess over tol -2.66e-320  (0.0s)
+PASS m05core:vexp/x86_64_v3@linux-x86_64    16 cases  worst excess over tol -2.66e-320  (0.0s)
+PASS m05core:vexp/c99@linux-x86_64         16 cases  worst excess over tol -2.66e-320  (0.0s)
+PASS m05core:parfor/c99@linux-x86_64       60 cases  worst excess over tol +0.00e+00  (0.1s)
+PASS m05core:svd/c99@linux-x86_64          12 cases  worst excess over tol -7.67e-12  (0.0s)
+     golden: 20 projections · max relative difference 9.07e-12 vs upstream Python · failures 0
+PASS m05core:proj/x86_64_v3@linux-x86_64    20 cases  worst excess over tol -9.96e-13  (271.8s)
+     golden: 20 projections · max relative difference 8.99e-12 vs upstream Python · failures 0
+PASS m05core:proj/c99@linux-x86_64         20 cases  worst excess over tol -9.96e-13  (4.4s)
+PASS m04core:vexp/x86_64_v3@linux-x86_64    16 cases  worst excess over tol -2.66e-320  (0.0s)
+PASS m04core:vexp/c99@linux-x86_64         16 cases  worst excess over tol -2.66e-320  (0.0s)
+PASS m04core:parfor/c99@linux-x86_64       60 cases  worst excess over tol +0.00e+00  (0.0s)
+PASS m04core:vsincos/x86_64_v3@linux-x86_64    18 cases  worst excess over tol -1.19e-16  (0.0s)
+PASS m04core:vsincos/c99@linux-x86_64      18 cases  worst excess over tol -1.19e-16  (0.0s)
+PASS m04core:csvd/c99@linux-x86_64         21 cases  worst excess over tol -4.54e-14  (0.0s)
+     golden: 19 calls · max relative difference 1.30e-11 vs upstream Python · failures 0
+PASS m04core:slater/x86_64_v3@linux-x86_64    19 cases  worst excess over tol -2.82e-14  (101.6s)
+     golden: 19 calls · max relative difference 1.29e-11 vs upstream Python · failures 0
+PASS m04core:slater/c99@linux-x86_64       19 cases  worst excess over tol -2.82e-14  (2.0s)
+     golden: 12 calls · max relative difference 2.83e-14 vs upstream Python · failures 0
+PASS m04core:box/x86_64_v3@linux-x86_64    12 cases  worst excess over tol -2.73e-10  (0.8s)
+     golden: 12 calls · max relative difference 2.83e-14 vs upstream Python · failures 0
+PASS m04core:box/c99@linux-x86_64          12 cases  worst excess over tol -2.73e-10  (0.1s)
+     golden: 8 calls · max relative difference 4.14e-15 vs upstream Python · failures 0
+PASS m04core:gordon/x86_64_v3@linux-x86_64     8 cases  worst excess over tol +0.00e+00  (0.9s)
+     golden: 8 calls · max relative difference 4.16e-15 vs upstream Python · failures 0
+PASS m04core:gordon/c99@linux-x86_64        8 cases  worst excess over tol +0.00e+00  (0.0s)
+     golden: 13 calls · max relative difference 2.89e-14 vs upstream Python · failures 0
+PASS m04core:r2/x86_64_v3@linux-x86_64     13 cases  worst excess over tol -4.94e-11  (1.1s)
+     golden: 13 calls · max relative difference 2.88e-14 vs upstream Python · failures 0
+PASS m04core:r2/c99@linux-x86_64           13 cases  worst excess over tol -4.94e-11  (0.1s)
+     golden: 6 calls · max relative difference 1.92e-13 vs upstream Python · failures 0
+PASS m04core:q2/c99@linux-x86_64            6 cases  worst excess over tol -3.96e-12  (5.2s)
+== 2026-12-07 18:28:56: exit 0
+== files written by the job (first 40; --fetch brings them back):
+     nuclear/theory/results/ilk-shared-pool-work/tosh/pooltest.txt
+     nuclear/theory/results/ilk-shared-pool-work/tosh/bits.json
+     nuclear/theory/results/ilk-shared-pool-work/tosh/pooltest
+     nuclear/theory/results/ilk-shared-pool-work/tosh/parfor.so
+     proto/build/probe/aarch64_amx/probe
+     proto/build/probe/aarch64_amx/ident
+     proto/build/probe/agx/probe.c
+     proto/build/probe/agx/probe
+     proto/build/probe/agx/ident
+     proto/build/probe/vulkan/probe.c
+     proto/build/probe/vulkan/probe
+     proto/build/probe/vulkan/ident
+     proto/build/common/scratch/gen/ilk.h
+     proto/build/common/scratch/gen/vulkan/ilk_gemm.glsl
+     proto/build/common/scratch/gen/vulkan/ilk_softmax.glsl
+     proto/build/common/scratch/gen/vulkan/ilk_colscale.glsl
+     proto/build/common/scratch/gen/vulkan/ilk_expneg.glsl
+     proto/build/common/scratch/gen/vulkan/ilk_gelu.glsl
+     proto/build/common/scratch/gen/ilk_vulkan.h
+     proto/build/common/scratch/common.c
+     proto/build/common/scratch/common.s
+     proto/build/common/scratch/libcommon.so
+     proto/build/common/scratch/binding.json
+     proto/build/common/scratch/vulkan/gemm.spv
+     proto/build/common/scratch/vulkan/softmax.spv
+     proto/build/common/scratch/vulkan/colscale.spv
+     proto/build/common/scratch/vulkan/expneg.spv
+     proto/build/common/scratch/vulkan/gelu.spv
+     proto/build/common/scratch/common_vulkan.c
+     proto/build/common/scratch/libcommon_vulkan.so
+     proto/build/m05core/scratch/gen/ilk.h
+     proto/build/m05core/scratch/m05core.c
+     proto/build/m05core/scratch/libm05core.so
+     proto/build/m05core/scratch/binding.json
+     proto/build/m04core/scratch/gen/ilk.h
+     proto/build/m04core/scratch/m04core.c
+     proto/build/m04core/scratch/libm04core.so
+     proto/build/m04core/scratch/binding.json
+     proto/ledger.json
+merged 38 records for linux-x86_64 (common), linux-x86_64 (m04core), linux-x86_64 (m05core)
+skipped darwin-arm64 (common): theirs checked 2026-12-07 18:17, ours 2026-12-07 18:19 (theirs is not newer: a copy, or already merged)
+skipped darwin-arm64 (dllm): theirs checked 2026-12-06 09:12, ours 2026-12-06 09:12 (theirs is not newer: a copy, or already merged)
+skipped linux-x86_64 (dllm): theirs checked 2026-12-06 10:12, ours 2026-12-06 10:12 (theirs is not newer: a copy, or already merged)
+skipped darwin-arm64 (hlike): theirs checked 2026-12-07 03:44, ours 2026-12-07 03:44 (theirs is not newer: a copy, or already merged)
+skipped linux-x86_64 (hlike): theirs checked 2026-12-07 03:44, ours 2026-12-07 03:44 (theirs is not newer: a copy, or already merged)
+skipped darwin-arm64 (m04core): theirs checked 2026-12-07 18:10, ours 2026-12-07 18:21 (theirs is not newer: a copy, or already merged)
+skipped darwin-arm64 (m05core): theirs checked 2026-12-07 13:25, ours 2026-12-07 18:20 (theirs is not newer: a copy, or already merged)
+skipped darwin-arm64 (mayaz): theirs checked 2026-12-06 03:23, ours 2026-12-06 03:23 (theirs is not newer: a copy, or already merged)
+skipped linux-x86_64 (mayaz): theirs checked 2026-12-06 03:33, ours 2026-12-06 03:33 (theirs is not newer: a copy, or already merged)
+== fetched nuclear/theory/results/ilk-shared-pool-work/tosh

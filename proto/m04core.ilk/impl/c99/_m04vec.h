@@ -1,8 +1,8 @@
 /* m04core: the vector part, a template. Include it after defining
- *   M05_VW    lanes per vector (2: NEON / SSE2; 4: AVX2)
- *   M05_F(x)  the instantiation's name for x
- *   M05_ATTR  a function attribute (the target ISA), or empty
- * (the names are M05's because its vector header is imported: vector types, exp, load, store, dot).
+ *   ILK_VW    lanes per vector (2: NEON / SSE2; 4: AVX2)
+ *   ILK_F(x)  the instantiation's name for x
+ *   ILK_ATTR  a function attribute (the target ISA), or empty
+ * (common.ilk's names: include its _vexp2.h or _vexp4.h first, for the vector types, exp, load, store, dot).
  * GNU C vector extensions; built with -ffp-contract=off.
  *
  * Where it differs from the Python (same sums, different arrangement):
@@ -16,19 +16,18 @@
  *     (m.m)(u.v) - (m.v)(u.m), so no quadrature node needs a cross product.
  */
 #include "_m04.h"
-#include "../../../m05core.ilk/impl/c99/_vec.h"
 
-#define VD M05_F(vd)
-#define VI M05_F(vi)
-#define M04_INL static inline __attribute__((always_inline)) M05_ATTR
-#define M04_FN static __attribute__((noinline)) M05_ATTR
-#define M04_PAD(n) ((((n) + M05_VW - 1) / M05_VW) * M05_VW)
+#define VD ILK_F(vd)
+#define VI ILK_F(vi)
+#define M04_INL static inline __attribute__((always_inline)) ILK_ATTR
+#define M04_FN static __attribute__((noinline)) ILK_ATTR
+#define M04_PAD(n) ((((n) + ILK_VW - 1) / ILK_VW) * ILK_VW)
 
 /* sin and cos. x = k pi/2 + r, |r| <= pi/4, with the fdlibm minimax polynomials; libm beyond |x| = 1e5. */
-M04_INL void M05_F(sincos)(VD x, VD *sn, VD *cs) {
+M04_INL void ILK_F(sincos)(VD x, VD *sn, VD *cs) {
     const double shift = 6755399441055744.0, invpio2 = 6.36619772367581382433e-01;
     const double pio2_1 = 1.57079632673412561417e+00, pio2_1t = 6.07710050650619224932e-11;
-    const VD shv = M05_F(set1)(shift);
+    const VD shv = ILK_F(set1)(shift);
     VD t = x * invpio2 + shift;
     VD kd = t - shift;
     VI q = ((VI)t - (VI)shv) & 3;
@@ -53,68 +52,68 @@ M04_INL void M05_F(sincos)(VD x, VD *sn, VD *cs) {
     VD b = (VD)(((VI)s & swap) | ((VI)c & ~swap));
     *sn = (VD)((VI)a ^ ((q & 2) << 62));
     *cs = (VD)((VI)b ^ (((q + 1) & 2) << 62));
-    VI big = (VI)((x > M05_F(set1)(1e5)) | (x < M05_F(set1)(-1e5)));
+    VI big = (VI)((x > ILK_F(set1)(1e5)) | (x < ILK_F(set1)(-1e5)));
     int64_t any = 0;
-    for (int l = 0; l < M05_VW; l++) any |= big[l];
+    for (int l = 0; l < ILK_VW; l++) any |= big[l];
     if (__builtin_expect(any != 0, 0))
-        for (int l = 0; l < M05_VW; l++)
+        for (int l = 0; l < ILK_VW; l++)
             if (big[l]) (*sn)[l] = sin(x[l]), (*cs)[l] = cos(x[l]);
 }
 
 /* sin then cos of n floats widened to double (column vsincos) */
-static M05_ATTR void M05_F(sincos_array)(double *out, const float *x, long n) {
-    for (long i = 0; i < n; i += M05_VW) {
-        VD v = M05_F(set1)(0.0), s, c;
-        for (int l = 0; l < M05_VW && i + l < n; l++) v[l] = (double)x[i + l];
-        M05_F(sincos)(v, &s, &c);
-        for (int l = 0; l < M05_VW && i + l < n; l++) out[i + l] = s[l], out[n + i + l] = c[l];
+static ILK_ATTR void ILK_F(sincos_array)(double *out, const float *x, long n) {
+    for (long i = 0; i < n; i += ILK_VW) {
+        VD v = ILK_F(set1)(0.0), s, c;
+        for (int l = 0; l < ILK_VW && i + l < n; l++) v[l] = (double)x[i + l];
+        ILK_F(sincos)(v, &s, &c);
+        for (int l = 0; l < ILK_VW && i + l < n; l++) out[i + l] = s[l], out[n + i + l] = c[l];
     }
 }
 
 /* er + i ei = exp(-(d2r + i d2i) rate); `real` says d2i is zero */
-M04_INL void M05_F(cexp)(VD d2r, VD d2i, VD rate, int real, VD *er, VD *ei) {
-    VD e = M05_F(exp)(-(d2r * rate));
+M04_INL void ILK_F(cexp)(VD d2r, VD d2i, VD rate, int real, VD *er, VD *ei) {
+    VD e = ILK_F(exp)(-(d2r * rate));
     if (real) {
         *er = e;
-        *ei = M05_F(set1)(0.0);
+        *ei = ILK_F(set1)(0.0);
         return;
     }
     VD s, c;
-    M05_F(sincos)(-(d2i * rate), &s, &c);
+    ILK_F(sincos)(-(d2i * rate), &s, &c);
     *er = e * c;
     *ei = e * s;
 }
 
 /* out[w] = sum_g W[w][g] exp(-dm2 rate[g]) for w in [0,nw), ng a multiple of the width */
-M04_INL void M05_F(expsum)(cd dm2, int real, int ng, const double *rate, const double *W, int stride, int nw,
+M04_INL void ILK_F(expsum)(cd dm2, int real, int ng, const double *rate, const double *W, int stride, int nw,
                            cd *out) {
     double er[M04_MAXGAM] __attribute__((aligned(32))), ei[M04_MAXGAM] __attribute__((aligned(32)));
-    VD xr = M05_F(set1)(dm2.re), xi = M05_F(set1)(dm2.im);
-    for (int g = 0; g < ng; g += M05_VW) {
+    VD xr = ILK_F(set1)(dm2.re), xi = ILK_F(set1)(dm2.im);
+    for (int g = 0; g < ng; g += ILK_VW) {
         VD a, b;
-        M05_F(cexp)(xr, xi, M05_F(load)(rate + g), real, &a, &b);
-        M05_F(store)(er + g, a);
-        M05_F(store)(ei + g, b);
+        ILK_F(cexp)(xr, xi, ILK_F(load)(rate + g), real, &a, &b);
+        ILK_F(store)(er + g, a);
+        ILK_F(store)(ei + g, b);
     }
     for (int w = 0; w < nw; w++) {
         const double *v = W + (size_t)w * stride;
-        out[w].re = M05_F(dot)(v, er, ng);
-        out[w].im = real ? 0.0 : M05_F(dot)(v, ei, ng);
+        out[w].re = ILK_F(dot)(v, er, ng);
+        out[w].im = real ? 0.0 : ILK_F(dot)(v, ei, ng);
     }
 }
 
 /* sum (kr + i ki)(dr + i di) over n lanes */
-M04_INL cd M05_F(cdot)(const double *kr, const double *ki, const double *dr, const double *di, int n) {
-    VD sr = M05_F(set1)(0.0), si = sr;
-    for (int q = 0; q < n; q += M05_VW) {
-        VD a = M05_F(load)(kr + q), b = M05_F(load)(ki + q), c = M05_F(load)(dr + q), d = M05_F(load)(di + q);
+M04_INL cd ILK_F(cdot)(const double *kr, const double *ki, const double *dr, const double *di, int n) {
+    VD sr = ILK_F(set1)(0.0), si = sr;
+    for (int q = 0; q < n; q += ILK_VW) {
+        VD a = ILK_F(load)(kr + q), b = ILK_F(load)(ki + q), c = ILK_F(load)(dr + q), d = ILK_F(load)(di + q);
         sr += a * c - b * d;
         si += a * d + b * c;
     }
-    return cmk(M05_F(hsum)(sr), M05_F(hsum)(si));
+    return cmk(ILK_F(hsum)(sr), ILK_F(hsum)(si));
 }
 
-static int M05_F(allreal)(const m04_job *j) {
+static int ILK_F(allreal)(const m04_job *j) {
     const double *z[4] = {j->zp_u, j->zn_u, j->zp_v, j->zn_v};
     long n[4] = {j->np * 3, j->nn * 3, j->nrot * j->np * 3, j->nrot * j->nn * 3};
     for (int a = 0; a < 4; a++)
@@ -127,7 +126,7 @@ static int M05_F(allreal)(const m04_job *j) {
 
 typedef struct {
     int type, i, jj, k, l, x; /* type 0 pp, 1 nn, 2 pn; x: the exchange pair (pn) */
-} M05_F(quad);
+} ILK_F(quad);
 
 typedef struct {
     const m04_job *job;
@@ -138,16 +137,16 @@ typedef struct {
     /* three-body centre tables per class of the centre width: rate[5][nq], pref[5][nq] */
     double *t3;
     int *c3class; /* [npair] */
-    M05_F(quad) *quads;
+    ILK_F(quad) *quads;
     int *qstart; /* [npair+1] */
     size_t scratch;
     int64_t centres;
-} M05_F(slater_ctx);
+} ILK_F(slater_ctx);
 
 #define M04_TJ (M04_NG + M04_NW28 * M04_NG + M04_NG5 + 3 * M04_NG5)
 
-M04_FN void M05_F(slater_rot)(void *vctx, long e, void *scratch) {
-    M05_F(slater_ctx) *c = (M05_F(slater_ctx) *)vctx;
+M04_FN void ILK_F(slater_rot)(void *vctx, long e, void *scratch) {
+    ILK_F(slater_ctx) *c = (ILK_F(slater_ctx) *)vctx;
     const m04_job *j = c->job;
     const m04_plan *p = &c->plan;
     const int np = p->np, nn = p->nn, nq = c->nq, real = c->real;
@@ -246,9 +245,9 @@ M04_FN void M05_F(slater_rot)(void *vctx, long e, void *scratch) {
         }
         cd ov = cmul(pts->ov[a], pts->ov[b]);
         cd *out = J + (size_t)q * M04_NW;
-        M05_F(expsum)(dm2, real, M04_NG, tj, tj + M04_NG, M04_NG, M04_NW28, out);
+        ILK_F(expsum)(dm2, real, M04_NG, tj, tj + M04_NG, M04_NG, M04_NW28, out);
         const double *r5 = tj + M04_NG + M04_NW28 * M04_NG;
-        M05_F(expsum)(dm2, real, M04_NG5, r5, r5 + M04_NG5, M04_NG5, 3, out + M04_NW28);
+        ILK_F(expsum)(dm2, real, M04_NG5, r5, r5 + M04_NG5, M04_NG5, 3, out + M04_NW28);
         for (int w = 0; w < M04_NW; w++) out[w] = cmul(ov, out[w]);
     }
 
@@ -342,30 +341,30 @@ M04_FN void M05_F(slater_rot)(void *vctx, long e, void *scratch) {
                 /* H[g, n] = sum_d G[g,d] R[n,d], then P3[m,n] = sum_g L[m,g] H[g,n] */
                 double Hr[NL][NL] __attribute__((aligned(32))), Hi[NL][NL] __attribute__((aligned(32)));
                 for (int g = 0; g < n; g++) {
-                    for (int w = 0; w < nl; w += M05_VW) {
-                        VD sr = M05_F(set1)(0.0), si = sr;
+                    for (int w = 0; w < nl; w += ILK_VW) {
+                        VD sr = ILK_F(set1)(0.0), si = sr;
                         for (int d = 0; d < n; d++) {
-                            VD rr = M05_F(load)(Rr[d] + w), ri = M05_F(load)(Ri[d] + w);
+                            VD rr = ILK_F(load)(Rr[d] + w), ri = ILK_F(load)(Ri[d] + w);
                             double gr = G[g][d].re, gi = G[g][d].im;
                             sr += rr * gr - ri * gi;
                             si += ri * gr + rr * gi;
                         }
-                        M05_F(store)(Hr[g] + w, sr);
-                        M05_F(store)(Hi[g] + w, si);
+                        ILK_F(store)(Hr[g] + w, sr);
+                        ILK_F(store)(Hi[g] + w, si);
                     }
                 }
                 for (int mm_ = 0; mm_ < n; mm_++) {
                     double Pr[NL] __attribute__((aligned(32))), Pi[NL] __attribute__((aligned(32)));
-                    for (int w = 0; w < nl; w += M05_VW) {
-                        VD sr = M05_F(set1)(0.0), si = sr;
+                    for (int w = 0; w < nl; w += ILK_VW) {
+                        VD sr = ILK_F(set1)(0.0), si = sr;
                         for (int g = 0; g < n; g++) {
-                            VD hr = M05_F(load)(Hr[g] + w), hi = M05_F(load)(Hi[g] + w);
+                            VD hr = ILK_F(load)(Hr[g] + w), hi = ILK_F(load)(Hi[g] + w);
                             double lr = m->L[mm_ * n + g].re, li = m->L[mm_ * n + g].im;
                             sr += hr * lr - hi * li;
                             si += hi * lr + hr * li;
                         }
-                        M05_F(store)(Pr + w, sr);
-                        M05_F(store)(Pi + w, si);
+                        ILK_F(store)(Pr + w, sr);
+                        ILK_F(store)(Pi + w, si);
                     }
                     for (int k = 0; k < n; k++) {
                         int q = p->pt[s][s][mm_][k], at = mm_ * n + k;
@@ -390,30 +389,30 @@ M04_FN void M05_F(slater_rot)(void *vctx, long e, void *scratch) {
                 M[m] = cscl(cadd(cscl(pts->m[a][m], sb), cscl(pts->m[b][m], sa)), 1.0 / (sa + sb));
         }
         const double *t3 = c->t3 + (size_t)c->c3class[q] * 10 * nq;
-        for (int w = 0; w < nq; w += M05_VW) {
-            VD d2r = M05_F(set1)(0.0), d2i = d2r;
+        for (int w = 0; w < nq; w += ILK_VW) {
+            VD d2r = ILK_F(set1)(0.0), d2i = d2r;
             for (int m = 0; m < 3; m++) {
-                VD dr = M05_F(set1)(M[m].re) - M05_F(load)(qm + 2 * m * nq + w);
-                VD di = M05_F(set1)(M[m].im) - M05_F(load)(qm + (2 * m + 1) * nq + w);
+                VD dr = ILK_F(set1)(M[m].re) - ILK_F(load)(qm + 2 * m * nq + w);
+                VD di = ILK_F(set1)(M[m].im) - ILK_F(load)(qm + (2 * m + 1) * nq + w);
                 d2r += dr * dr - di * di;
                 d2i += 2.0 * (dr * di);
             }
-            VD k0r = M05_F(set1)(0.0), k0i = k0r, k1r = k0r, k1i = k0r, k2r = k0r, k2i = k0r;
+            VD k0r = ILK_F(set1)(0.0), k0i = k0r, k1r = k0r, k1i = k0r, k2r = k0r, k2i = k0r;
             for (int g = 0; g < 5; g++) {
                 VD er, ei;
-                M05_F(cexp)(d2r, d2i, M05_F(load)(t3 + g * nq + w), real, &er, &ei);
-                VD pr = M05_F(load)(t3 + (5 + g) * nq + w);
+                ILK_F(cexp)(d2r, d2i, ILK_F(load)(t3 + g * nq + w), real, &er, &ei);
+                VD pr = ILK_F(load)(t3 + (5 + g) * nq + w);
                 er *= pr;
                 ei *= pr;
                 k0r += er * fit[0 * 5 + g], k0i += ei * fit[0 * 5 + g];
                 k1r += er * fit[1 * 5 + g], k1i += ei * fit[1 * 5 + g];
                 k2r += er * fit[2 * 5 + g], k2i += ei * fit[2 * 5 + g];
             }
-            M05_F(store)(K + 0 * nq + w, k0r), M05_F(store)(K + 1 * nq + w, k0i);
-            M05_F(store)(K + 2 * nq + w, k1r), M05_F(store)(K + 3 * nq + w, k1i);
-            M05_F(store)(K + 4 * nq + w, k2r), M05_F(store)(K + 5 * nq + w, k2i);
-            M05_F(store)(K + 6 * nq + w, 0.5 * (k0r + k2r)), M05_F(store)(K + 7 * nq + w, 0.5 * (k0i + k2i));
-            M05_F(store)(K + 8 * nq + w, 0.5 * (k1r + k2r)), M05_F(store)(K + 9 * nq + w, 0.5 * (k1i + k2i));
+            ILK_F(store)(K + 0 * nq + w, k0r), ILK_F(store)(K + 1 * nq + w, k0i);
+            ILK_F(store)(K + 2 * nq + w, k1r), ILK_F(store)(K + 3 * nq + w, k1i);
+            ILK_F(store)(K + 4 * nq + w, k2r), ILK_F(store)(K + 5 * nq + w, k2i);
+            ILK_F(store)(K + 6 * nq + w, 0.5 * (k0r + k2r)), ILK_F(store)(K + 7 * nq + w, 0.5 * (k0i + k2i));
+            ILK_F(store)(K + 8 * nq + w, 0.5 * (k1r + k2r)), ILK_F(store)(K + 9 * nq + w, 0.5 * (k1i + k2i));
         }
         int have_w = 0;
         cd wpn[2]; /* [0]: pp centre with neutron density, [1]: nn centre with proton density */
@@ -427,15 +426,15 @@ M04_FN void M05_F(slater_rot)(void *vctx, long e, void *scratch) {
         cd cr[3] = {csub(cmul(dm[1], dg[2]), cmul(dm[2], dg[1])), csub(cmul(dm[2], dg[0]), cmul(dm[0], dg[2])),
                     csub(cmul(dm[0], dg[1]), cmul(dm[1], dg[0]))};
         for (int u = c->qstart[q]; u < c->qstart[q + 1]; u++) {
-            const M05_F(quad) *z = &c->quads[u];
+            const ILK_F(quad) *z = &c->quads[u];
             int i = z->i, jj = z->jj, k = z->k, l = z->l;
             if (z->type < 2) {
                 int s = z->type, n = nsp[s];
                 /* dm and dg run from the (i,k) point to the (j,l) point; the pair is stored unordered, and
                  * the cross product does not depend on that order */
                 if (!have_w) {
-                    wpn[0] = M05_F(cdot)(K + 4 * nq, K + 5 * nq, Dr + 2 * nq, Dr + 3 * nq, nq);
-                    wpn[1] = M05_F(cdot)(K + 4 * nq, K + 5 * nq, Dr, Dr + nq, nq);
+                    wpn[0] = ILK_F(cdot)(K + 4 * nq, K + 5 * nq, Dr + 2 * nq, Dr + 3 * nq, nq);
+                    wpn[1] = ILK_F(cdot)(K + 4 * nq, K + 5 * nq, Dr, Dr + nq, nq);
                     have_w = 1;
                 }
                 cd oik = o[s][i * n + k], ojl = o[s][jj * n + l];
@@ -466,7 +465,7 @@ M04_FN void M05_F(slater_rot)(void *vctx, long e, void *scratch) {
                     int lo = k < l ? k : l, hi = k < l ? l : k;
                     int Kp = lo * n - lo * (lo + 1) / 2 + (hi - lo - 1);
                     const double *td = T3 + ((size_t)s * M04_MAXP2 * M04_MAXP2 + I * M04_MAXP2 + Kp) * 2 * nq;
-                    cd t = M05_F(cdot)(K + 2 * s * nq, K + (2 * s + 1) * nq, td, td + nq, nq);
+                    cd t = ILK_F(cdot)(K + 2 * s * nq, K + (2 * s + 1) * nq, td, td + nq, nq);
                     if (k > l) t = cscl(t, -1.0);
                     cmac(&vsame[s], op3, t);
                 }
@@ -495,8 +494,8 @@ M04_FN void M05_F(slater_rot)(void *vctx, long e, void *scratch) {
                 cd hp = {0.0, 0.0}, hn = {0.0, 0.0};
                 const double *qp = Qd + (size_t)(i * np + k) * 2 * nq;
                 const double *qn = Qd + (size_t)(M04_MAXN * M04_MAXN + jj * nn + l) * 2 * nq;
-                hp = M05_F(cdot)(K + 6 * nq, K + 7 * nq, qp, qp + nq, nq);
-                hn = M05_F(cdot)(K + 8 * nq, K + 9 * nq, qn, qn + nq, nq);
+                hp = ILK_F(cdot)(K + 6 * nq, K + 7 * nq, qp, qp + nq, nq);
+                hn = ILK_F(cdot)(K + 8 * nq, K + 9 * nq, qn, qn + nq, nq);
                 cd cof3 = cadd(cmul(hp, c1n), cmul(c1p, hn));
                 cd cof4 = cmul(hp, hn);
                 cmac(&vsec, cof3, cadd(cmul(pj1, EV(13)), cmul(pj0, EV(14))));
@@ -524,9 +523,9 @@ M04_FN void M05_F(slater_rot)(void *vctx, long e, void *scratch) {
     out[3 * E + e] = cadd(cadd(vls_like[0], vls_like[1]), vls_pn);
 }
 
-static M05_ATTR int M05_F(slater)(m04_job *j) {
+static ILK_ATTR int ILK_F(slater)(m04_job *j) {
     if (m04_check(j)) return 1;
-    M05_F(slater_ctx) c;
+    ILK_F(slater_ctx) c;
     memset(&c, 0, sizeof c);
     c.job = j;
     c.n_same = m04_plan_init(&c.plan, j);
@@ -534,14 +533,14 @@ static M05_ATTR int M05_F(slater)(m04_job *j) {
     m04_plan *p = &c.plan;
     const int np = p->np, nn = p->nn;
     c.nq = M04_PAD(c.n_same);
-    c.real = M05_F(allreal)(j);
+    c.real = ILK_F(allreal)(j);
     c.need_c3 = j->flags != 0;
     int rc = 2;
     long nquad = (long)M04_TRI(np) * np * (np - 1) + (long)M04_TRI(nn) * nn * (nn - 1) + (long)np * nn * np * nn;
-    M05_F(quad) *tmp = (M05_F(quad) *)malloc(sizeof(M05_F(quad)) * (size_t)nquad);
+    ILK_F(quad) *tmp = (ILK_F(quad) *)malloc(sizeof(ILK_F(quad)) * (size_t)nquad);
     int *own = (int *)malloc(sizeof(int) * (size_t)nquad);
     double *c3v = NULL;
-    c.quads = (M05_F(quad) *)malloc(sizeof(M05_F(quad)) * (size_t)nquad);
+    c.quads = (ILK_F(quad) *)malloc(sizeof(ILK_F(quad)) * (size_t)nquad);
     if (!tmp || !own || !c.quads) goto done;
     long nu = 0;
     for (int s = 0; s < 2; s++) {
@@ -553,7 +552,7 @@ static M05_ATTR int M05_F(slater)(m04_job *j) {
                         if (k == l) continue;
                         int q = m04_pair(p, p->pt[s][s][i][k], p->pt[s][s][jj][l]);
                         if (q < 0) goto done;
-                        tmp[nu] = (M05_F(quad)){s, i, jj, k, l, 0};
+                        tmp[nu] = (ILK_F(quad)){s, i, jj, k, l, 0};
                         own[nu++] = q;
                     }
     }
@@ -564,7 +563,7 @@ static M05_ATTR int M05_F(slater)(m04_job *j) {
                     int q = m04_pair(p, p->pt[0][0][i][k], p->pt[1][1][jj][l]);
                     int x = m04_pair(p, p->pt[0][1][i][l], p->pt[1][0][jj][k]);
                     if (q < 0 || x < 0) goto done;
-                    tmp[nu] = (M05_F(quad)){2, i, jj, k, l, x};
+                    tmp[nu] = (ILK_F(quad)){2, i, jj, k, l, x};
                     own[nu++] = q;
                 }
     /* counting sort by pair */
@@ -639,8 +638,8 @@ static M05_ATTR int M05_F(slater)(m04_job *j) {
     j->stats[1] = p->npair;
     j->stats[2] = c.centres;
     j->stats[3] = c.n_same;
-    j->stats[5] = M05_VW;
-    rc = m04_each_rotation(j, M05_F(slater_rot), &c, c.scratch, (long)p->npair * 40);
+    j->stats[5] = ILK_VW;
+    rc = m04_each_rotation(j, ILK_F(slater_rot), &c, c.scratch, (long)p->npair * 40);
 done:
     free(tmp);
     free(own);
@@ -659,28 +658,28 @@ done:
 /* the like-particle quadruples (i<j, k != l; each stands for two) and the proton-neutron ones */
 typedef struct {
     int type, i, jj, k, l, pair;
-} M05_F(q4);
+} ILK_F(q4);
 
 typedef struct {
     const m04_job *job;
     m04_plan plan;
     int real, ng;
-    M05_F(q4) *quads;
+    ILK_F(q4) *quads;
     long nquad;
     double *tj;       /* per class of sigma_a + sigma_b */
     int tjn;          /* doubles per class */
     double *w4;       /* box: radial and tangential weights per quadruple's gates [nquad] */
     double pu[2][M04_MAXN][9]; /* box: bra tangential projectors */
-} M05_F(ctx);
+} ILK_F(ctx);
 
 typedef struct {
     m04_points pts;
     m04_minors mn[2];
     cd o[2][M04_MAXN * M04_MAXN];
     cd p2[2][4096];
-} M05_F(base);
+} ILK_F(base);
 
-static M05_ATTR void M05_F(base_eval)(const M05_F(ctx) *c, long e, M05_F(base) *b) {
+static ILK_ATTR void ILK_F(base_eval)(const ILK_F(ctx) *c, long e, ILK_F(base) *b) {
     const m04_job *j = c->job;
     const m04_plan *p = &c->plan;
     m04_points_eval(p, j, e, &b->pts);
@@ -693,7 +692,7 @@ static M05_ATTR void M05_F(base_eval)(const M05_F(ctx) *c, long e, M05_F(base) *
 }
 
 /* raw two-body density of a quadruple: like pairs carry the other species' determinant */
-M04_INL cd M05_F(raw)(const M05_F(base) *b, const M05_F(q4) *z) {
+M04_INL cd ILK_F(raw)(const ILK_F(base) *b, const ILK_F(q4) *z) {
     int s = z->type;
     if (s < 2) {
         int n = b->mn[s].n;
@@ -703,11 +702,11 @@ M04_INL cd M05_F(raw)(const M05_F(base) *b, const M05_F(q4) *z) {
 }
 
 /* all quadruples, with the pair of points of each; want_pairs registers the pairs in the plan */
-static int M05_F(quads)(M05_F(ctx) *c, int want_pairs) {
+static int ILK_F(quads)(ILK_F(ctx) *c, int want_pairs) {
     m04_plan *p = &c->plan;
     int np = p->np, nn = p->nn;
     long n = (long)M04_TRI(np) * np * (np - 1) + (long)M04_TRI(nn) * nn * (nn - 1) + (long)np * nn * np * nn;
-    c->quads = (M05_F(q4) *)malloc(sizeof(M05_F(q4)) * (size_t)n);
+    c->quads = (ILK_F(q4) *)malloc(sizeof(ILK_F(q4)) * (size_t)n);
     if (!c->quads) return -1;
     long u = 0;
     for (int s = 0; s < 2; s++) {
@@ -719,7 +718,7 @@ static int M05_F(quads)(M05_F(ctx) *c, int want_pairs) {
                         if (k == l) continue;
                         int q = want_pairs ? m04_pair(p, p->pt[s][s][i][k], p->pt[s][s][jj][l]) : 0;
                         if (q < 0) return -1;
-                        c->quads[u++] = (M05_F(q4)){s, i, jj, k, l, q};
+                        c->quads[u++] = (ILK_F(q4)){s, i, jj, k, l, q};
                     }
     }
     for (int i = 0; i < np; i++)
@@ -728,7 +727,7 @@ static int M05_F(quads)(M05_F(ctx) *c, int want_pairs) {
                 for (int l = 0; l < nn; l++) {
                     int q = want_pairs ? m04_pair(p, p->pt[0][0][i][k], p->pt[1][1][jj][l]) : 0;
                     if (q < 0) return -1;
-                    c->quads[u++] = (M05_F(q4)){2, i, jj, k, l, q};
+                    c->quads[u++] = (ILK_F(q4)){2, i, jj, k, l, q};
                 }
     c->nquad = u;
     return 0;
@@ -736,7 +735,7 @@ static int M05_F(quads)(M05_F(ctx) *c, int want_pairs) {
 
 /* ---- delta_t_box_unified */
 
-static void M05_F(tanproj)(const double *r, double *P) { /* |u|^2 I - u u^T of the unit vector of r */
+static void ILK_F(tanproj)(const double *r, double *P) { /* |u|^2 I - u u^T of the unit vector of r */
     double nrm = sqrt(r[0] * r[0] + r[1] * r[1] + r[2] * r[2]);
     double u[3] = {0, 0, 0};
     if (nrm > 1e-12)
@@ -747,7 +746,7 @@ static void M05_F(tanproj)(const double *r, double *P) { /* |u|^2 I - u u^T of t
 }
 
 /* z: [n,3] complex; out[i] = projector about the mean of the first nc real parts */
-static void M05_F(projectors)(int n, const double *z, int nc, double (*out)[9]) {
+static void ILK_F(projectors)(int n, const double *z, int nc, double (*out)[9]) {
     int m = n < nc ? n : nc;
     double cm[3] = {0, 0, 0};
     for (int i = 0; i < m; i++)
@@ -756,16 +755,16 @@ static void M05_F(projectors)(int n, const double *z, int nc, double (*out)[9]) 
     for (int i = 0; i < n; i++) {
         double r[3];
         for (int a = 0; a < 3; a++) r[a] = z[(i * 3 + a) * 2] - cm[a];
-        M05_F(tanproj)(r, out[i]);
+        ILK_F(tanproj)(r, out[i]);
     }
 }
 
-M04_FN void M05_F(box_rot)(void *vctx, long e, void *scratch) {
-    M05_F(ctx) *c = (M05_F(ctx) *)vctx;
+M04_FN void ILK_F(box_rot)(void *vctx, long e, void *scratch) {
+    ILK_F(ctx) *c = (ILK_F(ctx) *)vctx;
     const m04_job *j = c->job;
     const m04_plan *p = &c->plan;
-    M05_F(base) *b = (M05_F(base) *)scratch;
-    M05_F(base_eval)(c, e, b);
+    ILK_F(base) *b = (ILK_F(base) *)scratch;
+    ILK_F(base_eval)(c, e, b);
     const int tan = j->flags != 0, nc = (int)j->nc;
     const double M[2] = {j->x[0], j->x[1]}, hc2 = j->x[2] * j->x[2], sc[2] = {j->x[4], j->x[5]};
     const double m_tot = p->np * M[0] + p->nn * M[1];
@@ -774,8 +773,8 @@ M04_FN void M05_F(box_rot)(void *vctx, long e, void *scratch) {
     cd A[2][M04_MAXN * M04_MAXN][3];
     double pv[2][M04_MAXN][9];
     if (tan) {
-        M05_F(projectors)(p->np, j->zp_v + (size_t)e * p->np * 6, nc, pv[0]);
-        M05_F(projectors)(p->nn, j->zn_v + (size_t)e * p->nn * 6, nc, pv[1]);
+        ILK_F(projectors)(p->np, j->zp_v + (size_t)e * p->np * 6, nc, pv[0]);
+        ILK_F(projectors)(p->nn, j->zn_v + (size_t)e * p->nn * 6, nc, pv[1]);
     }
     for (int s = 0; s < 2; s++) {
         int n = p->sp[s].na;
@@ -829,7 +828,7 @@ M04_FN void M05_F(box_rot)(void *vctx, long e, void *scratch) {
         }
         cd t2 = {0.0, 0.0};
         for (long u = 0; u < c->nquad; u++) {
-            const M05_F(q4) *z = &c->quads[u];
+            const ILK_F(q4) *z = &c->quads[u];
             double w = c->w4[u];
             if (w == 0.0) continue;
             int sa = z->type == 1, sb = z->type != 0;
@@ -841,22 +840,22 @@ M04_FN void M05_F(box_rot)(void *vctx, long e, void *scratch) {
             else
                 pdot = cscl(cadd(dot3(A[sa][at], pi[sb][bt]), dot3(pi[sa][at], A[sb][bt])), 0.5);
             cd bb = cscl(cmul(b->mn[sa].braw[at], b->mn[sb].braw[bt]), w);
-            cmac(&t2, M05_F(raw)(b, z), cmul(pdot, bb));
+            cmac(&t2, ILK_F(raw)(b, z), cmul(pdot, bb));
         }
         cacc(&total, cadd(one, cscl(t2, sc[part])));
     }
     ((cd *)j->out)[e] = total;
 }
 
-static M05_ATTR int M05_F(box)(m04_job *j) {
+static ILK_ATTR int ILK_F(box)(m04_job *j) {
     if (m04_check(j) || j->nc < 1) return 1;
-    M05_F(ctx) *c = (M05_F(ctx) *)calloc(1, sizeof *c);
+    ILK_F(ctx) *c = (ILK_F(ctx) *)calloc(1, sizeof *c);
     if (!c) return 2;
     c->job = j;
     int rc = 2;
     if (m04_plan_init(&c->plan, j) < 0) goto done;
     m04_plan *p = &c->plan;
-    if (M05_F(quads)(c, 0)) goto done;
+    if (ILK_F(quads)(c, 0)) goto done;
     c->w4 = (double *)malloc(sizeof(double) * (size_t)c->nquad);
     if (!c->w4) goto done;
     const int nc = (int)j->nc;
@@ -864,7 +863,7 @@ static M05_ATTR int M05_F(box)(m04_job *j) {
     const double m_tot = p->np * M[0] + p->nn * M[1];
     const double *zu[2] = {j->zp_u, j->zn_u}, *zv0[2] = {j->zp_v0, j->zn_v0};
     for (long u = 0; u < c->nquad; u++) {
-        const M05_F(q4) *z = &c->quads[u];
+        const ILK_F(q4) *z = &c->quads[u];
         int sa = z->type == 1, sb = z->type != 0;
         double g4 = (double)(z->i < nc && z->k < nc && z->jj < nc && z->l < nc);
         double du = 0.0, dv = 0.0;
@@ -885,12 +884,12 @@ static M05_ATTR int M05_F(box)(m04_job *j) {
         c->w4[u] = w;
     }
     if (j->flags) {
-        M05_F(projectors)(p->np, j->zp_u, nc, c->pu[0]);
-        M05_F(projectors)(p->nn, j->zn_u, nc, c->pu[1]);
+        ILK_F(projectors)(p->np, j->zp_u, nc, c->pu[0]);
+        ILK_F(projectors)(p->nn, j->zn_u, nc, c->pu[1]);
     }
     j->stats[0] = p->npt;
-    j->stats[5] = M05_VW;
-    rc = m04_each_rotation(j, M05_F(box_rot), c, sizeof(M05_F(base)), c->nquad / 8 + 20);
+    j->stats[5] = ILK_VW;
+    rc = m04_each_rotation(j, ILK_F(box_rot), c, sizeof(ILK_F(base)), c->nquad / 8 + 20);
 done:
     free(c->quads);
     free(c->w4);
@@ -901,13 +900,13 @@ done:
 
 /* ---- delta_t_gordon_perp (raw_g; the caller applies f_bar) and r2_ilam_cov */
 
-M04_FN void M05_F(gordon_rot)(void *vctx, long e, void *scratch) {
-    M05_F(ctx) *c = (M05_F(ctx) *)vctx;
+M04_FN void ILK_F(gordon_rot)(void *vctx, long e, void *scratch) {
+    ILK_F(ctx) *c = (ILK_F(ctx) *)vctx;
     const m04_job *j = c->job;
     const m04_plan *p = &c->plan;
-    M05_F(base) *b = (M05_F(base) *)scratch;
+    ILK_F(base) *b = (ILK_F(base) *)scratch;
     cd *S = (cd *)((char *)scratch + ((sizeof *b + 63) / 64) * 64); /* [npair][6] */
-    M05_F(base_eval)(c, e, b);
+    ILK_F(base_eval)(c, e, b);
     const int rot_only = j->flags != 0;
     const double hb2 = j->x[0];
     for (int q = 0; q < p->npair; q++) {
@@ -918,12 +917,12 @@ M04_FN void M05_F(gordon_rot)(void *vctx, long e, void *scratch) {
             cd d = csub(b->pts.m[x][m], b->pts.m[y][m]);
             cmac(&dm2, d, d);
         }
-        M05_F(expsum)(dm2, c->real, c->ng, tj, tj + c->ng, c->ng, 6, S + 6 * (size_t)q);
+        ILK_F(expsum)(dm2, c->real, c->ng, tj, tj + c->ng, c->ng, 6, S + 6 * (size_t)q);
     }
     cd like[2] = {{0, 0}, {0, 0}}, pn = {0, 0};
     const cd *zv[2] = {(const cd *)j->zp_v + (size_t)e * p->np * 3, (const cd *)j->zn_v + (size_t)e * p->nn * 3};
     for (long u = 0; u < c->nquad; u++) {
-        const M05_F(q4) *z = &c->quads[u];
+        const ILK_F(q4) *z = &c->quads[u];
         int sa = z->type == 1, sb = z->type != 0;
         int na = p->sp[sa].na, nb = p->sp[sb].na;
         int x = p->pt[sa][sa][z->i][z->k], y = p->pt[sb][sb][z->jj][z->l];
@@ -946,7 +945,7 @@ M04_FN void M05_F(gordon_rot)(void *vctx, long e, void *scratch) {
         double b4 = (0.5 * (bi * bi + bj * bj)) * (0.5 * (bk * bk + bl * bl));
         cd gt = cscl(cmul(cmul(b->pts.ov[x], b->pts.ov[y]), sum), hb2 / (2.0 * b4));
         cd id = cmul(b->o[sa][z->i * na + z->k], b->o[sb][z->jj * nb + z->l]);
-        cd v = cmul(M05_F(raw)(b, z), cmul(id, gt));
+        cd v = cmul(ILK_F(raw)(b, z), cmul(id, gt));
         if (z->type < 2)
             cacc(&like[z->type], v);
         else
@@ -955,13 +954,13 @@ M04_FN void M05_F(gordon_rot)(void *vctx, long e, void *scratch) {
     ((cd *)j->out)[e] = cadd(cadd(like[0], like[1]), pn);
 }
 
-M04_FN void M05_F(r2_rot)(void *vctx, long e, void *scratch) {
-    M05_F(ctx) *c = (M05_F(ctx) *)vctx;
+M04_FN void ILK_F(r2_rot)(void *vctx, long e, void *scratch) {
+    ILK_F(ctx) *c = (ILK_F(ctx) *)vctx;
     const m04_job *j = c->job;
     const m04_plan *p = &c->plan;
-    M05_F(base) *b = (M05_F(base) *)scratch;
+    ILK_F(base) *b = (ILK_F(base) *)scratch;
     cd *L = (cd *)((char *)scratch + ((sizeof *b + 63) / 64) * 64); /* [npair][3] */
-    M05_F(base_eval)(c, e, b);
+    ILK_F(base_eval)(c, e, b);
     const double MP = j->x[0], MN = j->x[1];
     for (int q = 0; q < p->npair; q++) {
         int x = p->pa[q], y = p->pb[q];
@@ -971,11 +970,11 @@ M04_FN void M05_F(r2_rot)(void *vctx, long e, void *scratch) {
             cd d = csub(b->pts.m[x][m], b->pts.m[y][m]);
             cmac(&dm2, d, d);
         }
-        M05_F(expsum)(dm2, c->real, M04_NG5, tj, tj + M04_NG5, M04_NG5, 3, L + 3 * (size_t)q);
+        ILK_F(expsum)(dm2, c->real, M04_NG5, tj, tj + M04_NG5, M04_NG5, 3, L + 3 * (size_t)q);
     }
     cd sr[3] = {{0, 0}, {0, 0}, {0, 0}}, il[3] = {{0, 0}, {0, 0}, {0, 0}};
     for (long u = 0; u < c->nquad; u++) {
-        const M05_F(q4) *z = &c->quads[u];
+        const ILK_F(q4) *z = &c->quads[u];
         int sa = z->type == 1, sb = z->type != 0;
         int na = p->sp[sa].na, nb = p->sp[sb].na;
         int x = p->pt[sa][sa][z->i][z->k], y = p->pt[sb][sb][z->jj][z->l];
@@ -986,7 +985,7 @@ M04_FN void M05_F(r2_rot)(void *vctx, long e, void *scratch) {
         }
         cd ov = cmul(b->pts.ov[x], b->pts.ov[y]);
         cd id = cmul(b->o[sa][z->i * na + z->k], b->o[sb][z->jj * nb + z->l]);
-        cd w = cmul(cmul(M05_F(raw)(b, z), id), ov);
+        cd w = cmul(cmul(ILK_F(raw)(b, z), id), ov);
         int t = z->type;
         cmac(&sr[t], w, cadd(dm2, cmk(1.5 * (p->sig[x] + p->sig[y]), 0.0)));
         cmac(&il[t], w, L[3 * (size_t)z->pair + t]);
@@ -1000,16 +999,16 @@ M04_FN void M05_F(r2_rot)(void *vctx, long e, void *scratch) {
 }
 
 /* gordon: tab = gam[ng] wts[3][ng]; r2: tab = al5[5] l[3][5] */
-static M05_ATTR int M05_F(gaussquads)(m04_job *j, int gordon) {
+static ILK_ATTR int ILK_F(gaussquads)(m04_job *j, int gordon) {
     if (m04_check(j) || (gordon && (j->nc < 1 || j->nc > M04_MAXGAM))) return 1;
-    M05_F(ctx) *c = (M05_F(ctx) *)calloc(1, sizeof *c);
+    ILK_F(ctx) *c = (ILK_F(ctx) *)calloc(1, sizeof *c);
     if (!c) return 2;
     c->job = j;
     int rc = 2;
     if (m04_plan_init(&c->plan, j) < 0) goto done;
     m04_plan *p = &c->plan;
-    if (M05_F(quads)(c, 1)) goto done;
-    c->real = M05_F(allreal)(j);
+    if (ILK_F(quads)(c, 1)) goto done;
+    c->real = ILK_F(allreal)(j);
     int nin = gordon ? (int)j->nc : 5;
     c->ng = gordon ? M04_PAD(nin) : M04_NG5;
     int nw = gordon ? 6 : 3;
@@ -1035,9 +1034,9 @@ static M05_ATTR int M05_F(gaussquads)(m04_job *j, int gordon) {
     }
     j->stats[0] = p->npt;
     j->stats[1] = p->npair;
-    j->stats[5] = M05_VW;
-    size_t scratch = ((sizeof(M05_F(base)) + 63) / 64) * 64 + sizeof(cd) * (size_t)p->npair * nw;
-    rc = m04_each_rotation(j, gordon ? M05_F(gordon_rot) : M05_F(r2_rot), c, scratch, p->npair + c->nquad / 8 + 20);
+    j->stats[5] = ILK_VW;
+    size_t scratch = ((sizeof(ILK_F(base)) + 63) / 64) * 64 + sizeof(cd) * (size_t)p->npair * nw;
+    rc = m04_each_rotation(j, gordon ? ILK_F(gordon_rot) : ILK_F(r2_rot), c, scratch, p->npair + c->nquad / 8 + 20);
 done:
     free(c->quads);
     free(c->tj);
@@ -1048,11 +1047,11 @@ done:
 
 /* ---- q2_slater_batch: flags = number of nu; tab = nu x C2 matrix [3,3]c, sig_u[np], sig_v[np] */
 
-M04_FN void M05_F(q2_rot)(void *vctx, long e, void *scratch) {
-    M05_F(ctx) *c = (M05_F(ctx) *)vctx;
+M04_FN void ILK_F(q2_rot)(void *vctx, long e, void *scratch) {
+    ILK_F(ctx) *c = (ILK_F(ctx) *)vctx;
     const m04_job *j = c->job;
     const m04_plan *p = &c->plan;
-    M05_F(base) *b = (M05_F(base) *)scratch;
+    ILK_F(base) *b = (ILK_F(base) *)scratch;
     m04_points_eval(p, j, e, &b->pts);
     m04_spins(p->np, j->sp_u, j->sp_v, e, b->o[0], NULL);
     m04_spins(p->nn, j->sn_u, j->sn_v, e, b->o[1], NULL);
@@ -1133,16 +1132,16 @@ M04_FN void M05_F(q2_rot)(void *vctx, long e, void *scratch) {
     }
 }
 
-static M05_ATTR int M05_F(q2)(m04_job *j) {
+static ILK_ATTR int ILK_F(q2)(m04_job *j) {
     if (m04_check(j) || j->flags < 1 || j->flags > 5) return 1;
-    M05_F(ctx) *c = (M05_F(ctx) *)calloc(1, sizeof *c);
+    ILK_F(ctx) *c = (ILK_F(ctx) *)calloc(1, sizeof *c);
     if (!c) return 2;
     c->job = j;
     int rc = 2;
     if (m04_plan_init(&c->plan, j) >= 0) {
         j->stats[0] = c->plan.npt;
-        j->stats[5] = M05_VW;
-        rc = m04_each_rotation(j, M05_F(q2_rot), c, sizeof(M05_F(base)), 60);
+        j->stats[5] = ILK_VW;
+        rc = m04_each_rotation(j, ILK_F(q2_rot), c, sizeof(ILK_F(base)), 60);
     }
     m04_plan_free(&c->plan);
     free(c);

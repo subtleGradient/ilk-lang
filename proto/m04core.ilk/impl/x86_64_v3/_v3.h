@@ -1,11 +1,12 @@
 /* the 4-lane AVX2 instantiation, once per translation unit */
+#include "_vexp4.h"
 #ifndef M04_VEC_V3
 #define M04_VEC_V3
-#define M05_VW 4
-#define M05_F(x) m04_v3_##x
-#define M05_ATTR __attribute__((target("avx2")))
+#define ILK_VW 4
+#define ILK_F(x) ilkv4_##x
+#define ILK_ATTR __attribute__((target("avx2")))
 #include "../c99/_m04vec.h"
-#undef M05_VW
-#undef M05_F
-#undef M05_ATTR
+#undef ILK_VW
+#undef ILK_F
+#undef ILK_ATTR
 #endif

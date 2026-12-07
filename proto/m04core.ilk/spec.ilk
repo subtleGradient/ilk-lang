@@ -4,11 +4,12 @@
         slater_ie_covariant, delta_t_box_unified, delta_t_gordon_perp, r2_ilam_cov and q2_slater_batch, in C. The physics and the
         formulas are B. T. Bair-Mosheh's; this package only re-arranges the arithmetic. Passing here is fidelity to
         that Python, not physical accuracy.
+@uses   common.ilk vexp parfor
 
 == primitives
 -- col vsincos : out i32 w[2*n,2] · in f32 x[n] · int n
 \in     sin and cos of n inputs (widened to binary64) by the kernel's own vector polynomials; w holds the n
-        binary64 sines, then the n cosines. The vector exp these kernels also use is m05core's column vexp.
+        binary64 sines, then the n cosines. The vector exp these kernels also use is column vexp, from common.ilk.
 \law    w.astype(np.int32).view(np.float64)[:, 0] = sincos64(x)
 \ev     rand 8: n ∈ {1, 2, 3, 5, 64, 1000, 4096, 65537}; x ~ U(-1, 1) · tol abs 2.3e-16, rel 0
         rand 6: n ∈ {5, 64, 1000, 4096, 4097, 65537}; x ~ U(-1000, 1000) · tol abs 2.3e-16, rel 0
@@ -38,7 +39,8 @@
         Hamiltonian (V_LS vanishes identically in spin-saturated calls, where both return rounding noise).
 \ev     golden 19: calls of the upstream main(): the 4He checks, 2H, 6Li, 7Li, 7Be, 8Be (32 and 576 rotations), 9Be, 10B, 12C, 13C, 14C and both 14N bases · tol abs 0, rel 1e-9
 \cap    1 <= protons, neutrons <= 8, nrot >= 1. All arrays binary64 or complex128, C-contiguous, readable for the
-        call; out and stats written. Creates and joins up to 256 pthreads; allocates the tables and, per thread, up
+        call; out and stats written. Runs on common.ilk's pool of up to 255 pthreads, which stay for the life of the
+        library; allocates the tables and, per thread, up
         to a few tens of MB of scratch. binary64 round-to-nearest ties-to-even, no FP contraction.
 
 -- col box : ptr job -> int

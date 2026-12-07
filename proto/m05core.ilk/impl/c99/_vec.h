@@ -1,7 +1,8 @@
-/* m05core: the vector part of the kernel. A template: include it after defining
- *   M05_VW    lanes per vector (2: NEON / SSE2; 4: AVX2)
- *   M05_F(x)  the instantiation's name for x
- *   M05_ATTR  a function attribute (the target ISA), or empty
+/* m05core: the vector part of the kernel. A template: include common.ilk's _vexp2.h or _vexp4.h (the vector
+ * types and exp, under the same names), then include this after defining
+ *   ILK_VW    lanes per vector (2: NEON / SSE2; 4: AVX2)
+ *   ILK_F(x)  the instantiation's name for x
+ *   ILK_ATTR  a function attribute (the target ISA), or empty
  * It uses GNU C vector extensions (gcc and clang), not intrinsics, so one source serves arm64 and x86-64.
  * Built with -ffp-contract=off: no fused multiply-add.
  *
@@ -11,74 +12,23 @@
  *   - Python forms K @ M_exchange (quadruples x na^2 x na^2) and reads 4 entries per row. Here only those entries
  *     are formed, as X = G T^t G with T = K o B;
  *   - the 28-Gaussian sums are contracted with their weight vectors first;
- *   - exp is the 13th-order polynomial below (column vexp checks it), and d^2 is |M - m|^2 directly.
+ *   - exp is common.ilk's table-and-polynomial exp (column vexp checks it), and d^2 is |M - m|^2 directly.
  */
 #include "_proj.h"
 
-typedef double M05_F(vd) __attribute__((vector_size(8 * M05_VW), may_alias));
-typedef int64_t M05_F(vi) __attribute__((vector_size(8 * M05_VW), may_alias));
-
-#define VD M05_F(vd)
-#define VI M05_F(vi)
-#define M05_INL static inline __attribute__((always_inline)) M05_ATTR
-
-M05_INL VD M05_F(set1)(double x) {
-#if M05_VW == 2
-    return (VD){x, x};
-#else
-    return (VD){x, x, x, x};
-#endif
-}
-
-M05_INL double M05_F(hsum)(VD x) {
-#if M05_VW == 2
-    return x[0] + x[1];
-#else
-    return (x[0] + x[2]) + (x[1] + x[3]);
-#endif
-}
-
-/* exp(x) for x <= 709; 0 below -708 (no subnormal results). x = k ln2/64 + r, |r| <= ln2/128;
- * exp(x) = 2^(k>>6) * 2^((k&63)/64) * (1 + r + r^2/2 + ... + r^5/120). Truncation error < 4e-17. */
-M05_INL VD M05_F(exp)(VD x) {
-    const double shift = 6755399441055744.0; /* 1.5 * 2^52: rounds to nearest integer in the low bits */
-    const double invln = 92.332482616893656877;                                  /* 64 / ln2 */
-    const double lnhi = 6.93147180369123816490e-01 / 64.0, lnlo = 1.90821492927058770002e-10 / 64.0;
-    const VD shv = M05_F(set1)(shift);
-    VI keep = (VI)(x >= M05_F(set1)(-708.0));
-    VD t = x * invln + shift;
-    VD kd = t - shift;
-    VD r = (x - kd * lnhi) - kd * lnlo;
-    VI ki = (VI)t - (VI)shv;
-    VI jj = ki & 63;
-    VI tab;
-    for (int l = 0; l < M05_VW; l++) tab[l] = (int64_t)m05_exp2_64[jj[l]];
-    VD sc = (VD)(tab + ((ki - jj) << 46));
-    VD r2 = r * r;
-    VD p = (0.5 + r * (1.0 / 6.0)) + r2 * (1.0 / 24.0 + r * (1.0 / 120.0));
-    VD y = sc + sc * (r + r2 * p);
-    return (VD)((VI)y & keep);
-}
-
-M05_INL VD M05_F(load)(const double *p) { return *(const VD *)p; }
-M05_INL void M05_F(store)(double *p, VD x) { *(VD *)p = x; }
-
-/* dot of two vectors of n lanes (n a multiple of M05_VW, both aligned) */
-M05_INL double M05_F(dot)(const double *a, const double *b, long n) {
-    VD s = M05_F(set1)(0.0);
-    for (long i = 0; i < n; i += M05_VW) s += M05_F(load)(a + i) * M05_F(load)(b + i);
-    return M05_F(hsum)(s);
-}
+#define VD ILK_F(vd)
+#define VI ILK_F(vi)
+#define M05_INL static inline __attribute__((always_inline)) ILK_ATTR
 
 /* The 11 Gaussian functionals at squared distance dm2, times ov4. */
-M05_INL void M05_F(jfun)(const m05_consts *k, double dm2, double ov4, double *out) {
+M05_INL void ILK_F(jfun)(const m05_consts *k, double dm2, double ov4, double *out) {
     double e[M05_NG] __attribute__((aligned(32)));
-    for (int g = 0; g < M05_NG; g += M05_VW) M05_F(store)(e + g, M05_F(exp)(M05_F(load)(k->jrate + g) * dm2));
-    for (int q = 0; q < M05_NJ; q++) out[q] = ov4 * M05_F(dot)(k->jw[q], e, M05_NG);
+    for (int g = 0; g < M05_NG; g += ILK_VW) ILK_F(store)(e + g, ILK_F(exp)(ILK_F(load)(k->jrate + g) * dm2));
+    for (int q = 0; q < M05_NJ; q++) out[q] = ov4 * ILK_F(dot)(k->jw[q], e, M05_NG);
 }
 
 /* sum(ginv o 0.5 (Fu K + K Fv)) */
-M05_INL double M05_F(sym_trace)(int na, const double *ginv, const double *fu, const double *k, const double *fv) {
+M05_INL double ILK_F(sym_trace)(int na, const double *ginv, const double *fu, const double *k, const double *fv) {
     double s = 0.0;
     for (int a = 0; a < na; a++)
         for (int c = 0; c < na; c++) {
@@ -90,7 +40,7 @@ M05_INL double M05_F(sym_trace)(int na, const double *ginv, const double *fu, co
 }
 
 /* One representative rotation: n_eff and the (unweighted) h_c3, h_locv and r^2 terms. */
-static M05_ATTR void M05_F(rep)(void *vctx, long item, void *scratch) {
+static ILK_ATTR void ILK_F(rep)(void *vctx, long item, void *scratch) {
     m05_repctx *ctx = (m05_repctx *)vctx;
     const m05_job *j = ctx->job;
     const m05_consts *k = ctx->k;
@@ -158,10 +108,10 @@ static M05_ATTR void M05_F(rep)(void *vctx, long item, void *scratch) {
     m05_congruence(na, j->u.c, raw, j->v.c, korb, tmp);
     const double mt = k->m_tot, mp = j->m_p, mn = j->m_n, hc2 = j->hbar_c * j->hbar_c;
     double t1v = 2.0 * hc2 *
-        ((1.0 / (2.0 * mp) - 1.0 / (2.0 * mt)) * M05_F(sym_trace)(na, ginv, j->u.fp, korb, j->v.fp) +
-         (1.0 / (2.0 * mn) - 1.0 / (2.0 * mt)) * M05_F(sym_trace)(na, ginv, j->u.fn, korb, j->v.fn) +
-         ((0.25 - mp / mt) / (2.0 * mp)) * M05_F(sym_trace)(na, ginv, j->u.dfp, korb, j->v.dfp) +
-         ((0.25 - mn / mt) / (2.0 * mn)) * M05_F(sym_trace)(na, ginv, j->u.dfn, korb, j->v.dfn));
+        ((1.0 / (2.0 * mp) - 1.0 / (2.0 * mt)) * ILK_F(sym_trace)(na, ginv, j->u.fp, korb, j->v.fp) +
+         (1.0 / (2.0 * mn) - 1.0 / (2.0 * mt)) * ILK_F(sym_trace)(na, ginv, j->u.fn, korb, j->v.fn) +
+         ((0.25 - mp / mt) / (2.0 * mp)) * ILK_F(sym_trace)(na, ginv, j->u.dfp, korb, j->v.dfp) +
+         ((0.25 - mn / mt) / (2.0 * mn)) * ILK_F(sym_trace)(na, ginv, j->u.dfn, korb, j->v.dfn));
 
     /* pi_orb[m] = c_u^T (0.5/b^2 dz_m B) c_v */
     for (int m = 0; m < 3; m++) {
@@ -217,8 +167,8 @@ static M05_ATTR void M05_F(rep)(void *vctx, long item, void *scratch) {
         }
     m05_congruence(na, j->u.c, raw, j->v.c, korb, tmp);
     double dt_tan = 2.0 * hc2 *
-        (((0.25 - mp / mt) / (2.0 * mp)) * M05_F(sym_trace)(na, ginv, j->u.dtp, korb, j->v.dtp) +
-         ((0.25 - mn / mt) / (2.0 * mn)) * M05_F(sym_trace)(na, ginv, j->u.dtn, korb, j->v.dtn));
+        (((0.25 - mp / mt) / (2.0 * mp)) * ILK_F(sym_trace)(na, ginv, j->u.dtp, korb, j->v.dtp) +
+         ((0.25 - mn / mt) / (2.0 * mn)) * ILK_F(sym_trace)(na, ginv, j->u.dtn, korb, j->v.dtn));
     double pbar[9];
     for (int q = 0; q < 9; q++) {
         double a = 0.0, c = 0.0;
@@ -281,41 +231,41 @@ static M05_ATTR void M05_F(rep)(void *vctx, long item, void *scratch) {
                         cm[m] = 0.25 * ((ptsu[i * 3 + m] + ptsu[jj * 3 + m]) + (ptsv[kk * 3 + m] + ptsv[ll * 3 + m]));
 
                     /* K for the three pocket channels at every midpoint, T = K o B, u = sum T o G */
-                    VD cx = M05_F(set1)(cm[0]), cy = M05_F(set1)(cm[1]), cz = M05_F(set1)(cm[2]);
-                    VD u0v = M05_F(set1)(0.0), u1v = u0v, u2v = u0v;
-                    for (long q = 0; q < nl; q += M05_VW) {
-                        VD dx = cx - M05_F(load)(mx + q);
-                        VD dy = cy - M05_F(load)(my + q);
-                        VD dz = cz - M05_F(load)(mz + q);
+                    VD cx = ILK_F(set1)(cm[0]), cy = ILK_F(set1)(cm[1]), cz = ILK_F(set1)(cm[2]);
+                    VD u0v = ILK_F(set1)(0.0), u1v = u0v, u2v = u0v;
+                    for (long q = 0; q < nl; q += ILK_VW) {
+                        VD dx = cx - ILK_F(load)(mx + q);
+                        VD dy = cy - ILK_F(load)(my + q);
+                        VD dz = cz - ILK_F(load)(mz + q);
                         VD d2 = dx * dx + dy * dy + dz * dz;
-                        VD k0 = M05_F(set1)(0.0), k1 = k0, k2 = k0;
+                        VD k0 = ILK_F(set1)(0.0), k1 = k0, k2 = k0;
                         for (int a = 0; a < M05_NA5; a++) {
-                            VD ex = M05_F(exp)(d2 * k->rate3[a]);
+                            VD ex = ILK_F(exp)(d2 * k->rate3[a]);
                             k0 += ex * k->chan[a][0];
                             k1 += ex * k->chan[a][1];
                             k2 += ex * k->chan[a][2];
                         }
-                        VD bv = M05_F(load)(bl_ + q), gv = M05_F(load)(glane + q);
+                        VD bv = ILK_F(load)(bl_ + q), gv = ILK_F(load)(glane + q);
                         VD a0 = k0 * bv, a1 = k1 * bv, a2 = k2 * bv;
-                        M05_F(store)(t0 + q, a0);
-                        M05_F(store)(t1 + q, a1);
-                        M05_F(store)(t2 + q, a2);
+                        ILK_F(store)(t0 + q, a0);
+                        ILK_F(store)(t1 + q, a1);
+                        ILK_F(store)(t2 + q, a2);
                         u0v += a0 * gv;
                         u1v += a1 * gv;
                         u2v += a2 * gv;
                     }
-                    double u0 = M05_F(hsum)(u0v), u1 = M05_F(hsum)(u1v), u2 = M05_F(hsum)(u2v);
+                    double u0 = ILK_F(hsum)(u0v), u1 = ILK_F(hsum)(u1v), u2 = ILK_F(hsum)(u2v);
 
                     /* x[ch][a][b] = (G T^t G)[i'][k'], i' in {i,j}, k' in {k,l}: first Y[i'][m] = sum_n T[m,n] G[i',n]
                      * for all m (six independent accumulators), then X = Y . G[:,k'] */
                     double x[3][2][2];
                     const int ks[2] = {kk, ll};
-                    for (long mc = 0; mc < ls; mc += M05_VW) {
-                        VD ya0 = M05_F(set1)(0.0), ya1 = ya0, ya2 = ya0, yb0 = ya0, yb1 = ya0, yb2 = ya0;
+                    for (long mc = 0; mc < ls; mc += ILK_VW) {
+                        VD ya0 = ILK_F(set1)(0.0), ya1 = ya0, ya2 = ya0, yb0 = ya0, yb1 = ya0, yb2 = ya0;
                         for (int n = 0; n < na; n++) {
                             long q = (long)n * ls + mc;
                             double ga = g[i * na + n], gb = g[jj * na + n];
-                            VD a0 = M05_F(load)(t0 + q), a1 = M05_F(load)(t1 + q), a2 = M05_F(load)(t2 + q);
+                            VD a0 = ILK_F(load)(t0 + q), a1 = ILK_F(load)(t1 + q), a2 = ILK_F(load)(t2 + q);
                             ya0 += a0 * ga;
                             ya1 += a1 * ga;
                             ya2 += a2 * ga;
@@ -323,18 +273,18 @@ static M05_ATTR void M05_F(rep)(void *vctx, long item, void *scratch) {
                             yb1 += a1 * gb;
                             yb2 += a2 * gb;
                         }
-                        M05_F(store)(y + mc, ya0);
-                        M05_F(store)(y + ls + mc, ya1);
-                        M05_F(store)(y + 2 * ls + mc, ya2);
-                        M05_F(store)(y + 3 * ls + mc, yb0);
-                        M05_F(store)(y + 4 * ls + mc, yb1);
-                        M05_F(store)(y + 5 * ls + mc, yb2);
+                        ILK_F(store)(y + mc, ya0);
+                        ILK_F(store)(y + ls + mc, ya1);
+                        ILK_F(store)(y + 2 * ls + mc, ya2);
+                        ILK_F(store)(y + 3 * ls + mc, yb0);
+                        ILK_F(store)(y + 4 * ls + mc, yb1);
+                        ILK_F(store)(y + 5 * ls + mc, yb2);
                     }
                     for (int ia = 0; ia < 2; ia++)
                         for (int ib = 0; ib < 2; ib++) {
                             const double *gc = gcol + (long)ks[ib] * ls;
                             for (int ch = 0; ch < 3; ch++)
-                                x[ch][ia][ib] = M05_F(dot)(y + (size_t)(3 * ia + ch) * ls, gc, ls);
+                                x[ch][ia][ib] = ILK_F(dot)(y + (size_t)(3 * ia + ch) * ls, gc, ls);
                         }
                     const double u_hp = 0.5 * (u1 + u0), u_hn = 0.5 * (u2 + u0);
                     double s_loc = r_sig * fmax(u_hp + u_hn, 1e-12);
@@ -357,7 +307,7 @@ static M05_ATTR void M05_F(rep)(void *vctx, long item, void *scratch) {
                         /* class 0: (i,j,k,l) and (j,i,l,k); class 1: (j,i,k,l) and (i,j,l,k) */
                         int cls = (i == jj || kk == ll) ? 0 : ((I == i) != (K == kk));
                         if (!have[cls]) {
-                            M05_F(jfun)(k, dm2, ov, jv[cls]);
+                            ILK_F(jfun)(k, dm2, ov, jv[cls]);
                             wv[cls] = ov * k->den_co_pref * exp(k->co_rate * dm2);
                             have[cls] = 1;
                         }
@@ -463,16 +413,6 @@ static M05_ATTR void M05_F(rep)(void *vctx, long item, void *scratch) {
     ctx->res[item][3] = (r2_1b / (double)na) - ((1.5 * b2) / (double)(4 * na));
     __atomic_fetch_add(&ctx->centres, centres, __ATOMIC_RELAXED);
     __atomic_fetch_add(&ctx->rows, rows, __ATOMIC_RELAXED);
-}
-
-/* exp of n floats widened to double (column vexp) */
-static M05_ATTR void M05_F(exp_array)(double *out, const float *x, long n) {
-    for (long i = 0; i < n; i += M05_VW) {
-        VD v = M05_F(set1)(0.0);
-        for (int l = 0; l < M05_VW && i + l < n; l++) v[l] = (double)x[i + l];
-        VD y = M05_F(exp)(v);
-        for (int l = 0; l < M05_VW && i + l < n; l++) out[i + l] = y[l];
-    }
 }
 
 #undef VD

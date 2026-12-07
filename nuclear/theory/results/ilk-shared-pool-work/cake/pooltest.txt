@@ -1,0 +1,2 @@
+threads before and after load/unload: -1 -1
+pooltest: ok

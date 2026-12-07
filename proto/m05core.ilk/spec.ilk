@@ -4,17 +4,9 @@
         trefoil_05_supernucleon_periodic_ladder.py) in C: n, H_C3, H_LOCV4 and r^2 accumulators over a rotation
         quadrature. The physics and the formulas are B. T. Bair-Mosheh's; this package only re-arranges the
         arithmetic. Passing here is fidelity to that Python, not physical accuracy.
+@uses   common.ilk vexp parfor
 
 == primitives
--- col vexp : out i32 w[n,2] · in f32 x[n] · int n
-\in     exp of n inputs (widened to binary64) by the kernel's own vector polynomial; w holds the n binary64 results.
-        Below -708 the result is 0 (no subnormals).
-\law    w.astype(np.int32).view(np.float64)[:, 0] = np.exp(x)
-\ev     rand 8: n ∈ {1, 2, 3, 5, 64, 1000, 4096, 65537}; x ~ U(-700, 0) · tol abs 0, rel 4.5e-16
-        rand 4: n ∈ {64, 1000, 4096, 65537}; x ~ U(-745, -700) · tol abs 4e-304, rel 4.5e-16
-        rand 4: n ∈ {64, 1000, 4096, 65537}; x ~ U(-1, 1) · tol abs 0, rel 4.5e-16
-\cap    x finite and at most 709. n*2 writable i32s, 8-byte aligned.
-
 -- col svd : out i32 w[n+1,2] · in f32 a[n,n] · int n
 \in     |det a| by LU with partial pivoting, then the singular values of a (one-sided Jacobi), descending, as
         binary64. These are the screen's det and the Jacobi factors the kernel builds ginv from.
@@ -33,5 +25,6 @@
         evidence tolerance, the representative count exact.
 \ev     golden 20: the nine printed core winners on euler_grid_o3(6,6,6) and (16,16,16), and two bra≠ket pairs (the GCM path) on (6,6,6) · tol abs 0, rel 1e-9
 \cap    2 <= na <= 32, nrot >= 1. All arrays binary64, C-contiguous, readable for the call; out and stats written.
-        Creates and joins up to 256 pthreads; allocates about 130 bytes per rotation. binary64
+        Runs on common.ilk's pool of up to 255 pthreads, which stay for the life of the library; allocates about
+        130 bytes per rotation. binary64
         round-to-nearest ties-to-even, no FP contraction.

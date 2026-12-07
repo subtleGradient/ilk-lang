@@ -12,8 +12,8 @@ Drop-in use, from any code that has imported the upstream module as `m04`:
 
 Standalone: with no ilk and no prebuilt library, the binding compiles impl/<tier>/*.c with $CC (default cc) into a
 cache directory ($M04CORE_CACHE, default ~/.cache/m04core). It needs NumPy, a C compiler with GNU vector
-extensions (gcc or clang), pthreads, and the folder m05core.ilk beside this one (the vector exp and the thread
-pool are shared with it).
+extensions (gcc or clang), pthreads, and the folder common.ilk beside this one (the vector exp and the thread
+pool).
 
     python3 m04core.py replay [REFERENCE.txt]   run the upstream main() with the kernels installed; with a
                                                 reference printout, diff against it (times are ignored)
@@ -37,7 +37,7 @@ from numpy.polynomial.legendre import leggauss
 
 PKG = Path(__file__).resolve().parent
 ROOT = PKG.parents[1]
-M05CORE = PKG.parent / "m05core.ilk"
+COMMON = PKG.parent / "common.ilk/impl"      # the vector exp and the thread pool
 UPSTREAM = ROOT / "repos/asymmetric-tensor/Nuclear Geometry/trefoil_04_part2_quantum_gcm_z3_to_z7.py"
 SHA256 = "7d8d41dd90788d25c5709f00ed635a2996aa0190c2a3ebb18595f24c7285582f"
 CFLAGS = ["-O2", "-ffp-contract=off", "-fno-math-errno"]
@@ -74,10 +74,12 @@ def build_library(tier=None):
     tier takes the c99 one."""
     tier = tier or os.environ.get("M04CORE_TIER") or ("x86_64_v3" if _has_avx2() else "c99")
     cc = os.environ.get("CC", "cc")
+    if not (COMMON / "c99/_par.h").exists():
+        raise RuntimeError(f"m04core needs the folder common.ilk beside {PKG.name}: no {COMMON}")
     own = {c: PKG / "impl" / tier / f"{c}.c" for c in COLUMNS}
     srcs = [own[c] if own[c].exists() else PKG / "impl/c99" / f"{c}.c" for c in COLUMNS]
     deps = (srcs + sorted((PKG / "impl" / tier).glob("_*.h")) + sorted((PKG / "impl/c99").glob("_*.h")) +
-            [M05CORE / "impl/c99/_proj.h", M05CORE / "impl/c99/_vec.h"])
+            [COMMON / "c99" / f for f in ("_par.h", "_vexp.h", "_vexp2.h")] + [COMMON / "x86_64_v3/_vexp4.h"])
     version = subprocess.run([cc, "--version"], capture_output=True, text=True, check=True).stdout
     key = hashlib.sha256(b"".join(f.read_bytes() for f in deps) + version.encode() + platform.machine().encode())
     cache = Path(os.environ.get("M04CORE_CACHE") or Path.home() / ".cache/m04core")
@@ -89,7 +91,8 @@ def build_library(tier=None):
             unit.write_text("".join(f'#include "{s}"\n' for s in srcs))
             out = Path(tmp) / lib.name
             shared = ["-dynamiclib"] if sys.platform == "darwin" else ["-shared", "-fPIC"]
-            subprocess.run([cc, *CFLAGS, *shared, "-o", out, unit, "-lm", "-pthread"], check=True)
+            inc = [f"-I{COMMON / d}" for d in ("c99", "x86_64_v3")]
+            subprocess.run([cc, *CFLAGS, *shared, *inc, "-o", out, unit, "-lm", "-pthread"], check=True)
             os.replace(out, lib)
     return lib, tier
 

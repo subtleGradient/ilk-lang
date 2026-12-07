@@ -2,7 +2,8 @@
  *
  * Ports su4_proj_alphasq of Nuclear Geometry/trefoil_05_supernucleon_periodic_ladder.py (upstream 03af72a,
  * B. T. Bair-Mosheh). The physics is the author's; this file only re-arranges the arithmetic. This header holds
- * the argument struct, the small linear algebra, the rotation screen and deduplication, and the thread pool.
+ * the argument struct, the small linear algebra, and the rotation screen and deduplication.
+ * The thread pool is common.ilk's _par.h.
  * _vec.h holds the per-rotation Hamiltonian kernel, instantiated once per vector width.
  *
  * All arrays are C-contiguous binary64. Matrices are na x na unless noted. Self-contained: needs only libc,
@@ -12,35 +13,15 @@
 #define M05_PROJ_COMMON_H
 
 #include <math.h>
-#include <pthread.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
-#include <unistd.h>
+
+#include "_par.h"
 
 #define M05_NG 28     /* Gaussians of the two-body expansion (eng.betas) */
 #define M05_NA5 5     /* Gaussians of the pocket-depth expansion (eng.al5) */
 #define M05_MAX_NA 32 /* alpha clusters; the author's largest core has 14 */
-
-/* bits of 2^(j/64), j = 0..63, correctly rounded (generated with 40-digit decimal arithmetic) */
-static const uint64_t m05_exp2_64[64] = {
-    0x3ff0000000000000ull, 0x3ff02c9a3e778061ull, 0x3ff059b0d3158574ull, 0x3ff0874518759bc8ull,
-    0x3ff0b5586cf9890full, 0x3ff0e3ec32d3d1a2ull, 0x3ff11301d0125b51ull, 0x3ff1429aaea92de0ull,
-    0x3ff172b83c7d517bull, 0x3ff1a35beb6fcb75ull, 0x3ff1d4873168b9aaull, 0x3ff2063b88628cd6ull,
-    0x3ff2387a6e756238ull, 0x3ff26b4565e27cddull, 0x3ff29e9df51fdee1ull, 0x3ff2d285a6e4030bull,
-    0x3ff306fe0a31b715ull, 0x3ff33c08b26416ffull, 0x3ff371a7373aa9cbull, 0x3ff3a7db34e59ff7ull,
-    0x3ff3dea64c123422ull, 0x3ff4160a21f72e2aull, 0x3ff44e086061892dull, 0x3ff486a2b5c13cd0ull,
-    0x3ff4bfdad5362a27ull, 0x3ff4f9b2769d2ca7ull, 0x3ff5342b569d4f82ull, 0x3ff56f4736b527daull,
-    0x3ff5ab07dd485429ull, 0x3ff5e76f15ad2148ull, 0x3ff6247eb03a5585ull, 0x3ff6623882552225ull,
-    0x3ff6a09e667f3bcdull, 0x3ff6dfb23c651a2full, 0x3ff71f75e8ec5f74ull, 0x3ff75feb564267c9ull,
-    0x3ff7a11473eb0187ull, 0x3ff7e2f336cf4e62ull, 0x3ff82589994cce13ull, 0x3ff868d99b4492edull,
-    0x3ff8ace5422aa0dbull, 0x3ff8f1ae99157736ull, 0x3ff93737b0cdc5e5ull, 0x3ff97d829fde4e50ull,
-    0x3ff9c49182a3f090ull, 0x3ffa0c667b5de565ull, 0x3ffa5503b23e255dull, 0x3ffa9e6b5579fdbfull,
-    0x3ffae89f995ad3adull, 0x3ffb33a2b84f15fbull, 0x3ffb7f76f2fb5e47ull, 0x3ffbcc1e904bc1d2ull,
-    0x3ffc199bdd85529cull, 0x3ffc67f12e57d14bull, 0x3ffcb720dcef9069ull, 0x3ffd072d4a07897cull,
-    0x3ffd5818dcfba487ull, 0x3ffda9e603db3285ull, 0x3ffdfc97337b9b5full, 0x3ffe502ee78b3ff6ull,
-    0x3ffea4afa2a490daull, 0x3ffefa1bee615a27ull, 0x3fff50765b6e4540ull, 0x3fffa7c1819e90d8ull,
-};
 
 /* One side (bra u or ket v) of a configuration: the fields of prep_su4_cfg the kernel reads. */
 typedef struct {
@@ -73,57 +54,6 @@ typedef struct {
     double out[4];              /* n_acc, h_c3_acc, h_locv_acc, r_acc */
     int64_t stats[8];           /* nrot, active, representatives, centres, rows, centre lanes, vector width, threads */
 } m05_job;
-
-/* ---------------------------------------------------------------- thread pool ------------------------------- */
-
-typedef void (*m05_item_fn)(void *ctx, long item, void *scratch);
-
-typedef struct {
-    m05_item_fn fn;
-    void *ctx;
-    long n, grain;
-    long next;
-    size_t scratch_bytes;
-    int failed;
-} m05_pool;
-
-static void *m05_worker(void *arg) {
-    m05_pool *p = (m05_pool *)arg;
-    void *scratch = NULL;
-    if (p->scratch_bytes && posix_memalign(&scratch, 64, p->scratch_bytes)) {
-        __atomic_store_n(&p->failed, 1, __ATOMIC_RELAXED);
-        return NULL;
-    }
-    for (;;) {
-        long i0 = __atomic_fetch_add(&p->next, p->grain, __ATOMIC_RELAXED);
-        if (i0 >= p->n) break;
-        long i1 = i0 + p->grain < p->n ? i0 + p->grain : p->n;
-        for (long i = i0; i < i1; i++) p->fn(p->ctx, i, scratch);
-    }
-    free(scratch);
-    return NULL;
-}
-
-/* Run fn(ctx, i) for i in [0,n). Every item writes only its own slot, so results do not depend on the thread
- * count or the schedule. Returns 0, or 1 on allocation failure. */
-static int m05_parallel(long nthreads, long n, long grain, size_t scratch_bytes, m05_item_fn fn, void *ctx) {
-    m05_pool p = {fn, ctx, n, grain, 0, scratch_bytes, 0};
-    pthread_t tid[256];
-    long started = 0;
-    if (nthreads > 256) nthreads = 256;
-    if (nthreads > (n + grain - 1) / grain) nthreads = (n + grain - 1) / grain;
-    for (long t = 1; t < nthreads; t++)
-        if (pthread_create(&tid[started], NULL, m05_worker, &p) == 0) started++;
-    m05_worker(&p);
-    for (long t = 0; t < started; t++) pthread_join(tid[t], NULL);
-    return p.failed || (p.next < n);
-}
-
-static long m05_threads(long requested) {
-    if (requested > 0) return requested > 256 ? 256 : requested;
-    long n = sysconf(_SC_NPROCESSORS_ONLN);
-    return n > 0 ? (n > 256 ? 256 : n) : 1;
-}
 
 /* ---------------------------------------------------------------- small linear algebra ---------------------- */
 
@@ -336,11 +266,11 @@ static long m05_representatives(const m05_job *j, long nth, long *rep_e, double 
     while (cap < 2 * (size_t)n) cap *= 2;
     long *slot = (long *)malloc(cap * sizeof(long));
     if (!sc.wdet || !sc.ok || !sc.key || !slot) goto done;
-    if (m05_parallel(nth, n, 64, 0, m05_screen_det, &sc)) goto done;
+    if (par_run(nth, n, 64, 0, m05_screen_det, &sc)) goto done;
     sc.wmax = sc.wdet[0];
     for (long e = 1; e < n; e++)
         if (sc.wdet[e] > sc.wmax) sc.wmax = sc.wdet[e];
-    if (m05_parallel(nth, n, 64, 0, m05_screen_key, &sc)) goto done;
+    if (par_run(nth, n, 64, 0, m05_screen_key, &sc)) goto done;
     for (size_t i = 0; i < cap; i++) slot[i] = -1;
     nrep = 0;
     *n_active = 0;
@@ -444,13 +374,13 @@ typedef struct {
     int64_t centres, rows;
 } m05_repctx;
 
-typedef int (*m05_kernel_fn)(m05_item_fn rep_fn, size_t scratch, m05_job *j, long vw);
+typedef int (*m05_kernel_fn)(par_item_fn rep_fn, size_t scratch, m05_job *j, long vw);
 
 /* The whole projection, for one instantiation of the per-representative kernel. 0 ok, 1 bad size, 2 memory. */
-static int m05_run(m05_job *j, long vw, m05_item_fn rep_fn) {
+static int m05_run(m05_job *j, long vw, par_item_fn rep_fn) {
     long na = (long)j->na, nrot = (long)j->nrot;
     if (na < 2 || na > M05_MAX_NA || nrot < 1) return 1;
-    long nth = m05_threads((long)j->nthreads);
+    long nth = par_threads((long)j->nthreads);
     m05_consts k __attribute__((aligned(32)));
     m05_constants(j, vw, &k);
     long *rep_e = (long *)malloc((size_t)nrot * sizeof(long));
@@ -468,7 +398,7 @@ static int m05_run(m05_job *j, long vw, m05_item_fn rep_fn) {
     long ls = k.stride_lanes;
     /* scratch: mx,my,mz,B,G_lanes,T0,T1,T2 (na*ls each), Gcol (na*ls), K (3*na*ls), small matrices */
     size_t scratch = sizeof(double) * ((size_t)12 * na * ls + (size_t)40 * na * na + (size_t)64 * na + 64);
-    if (m05_parallel(nth, nrep, 1, scratch, rep_fn, &ctx)) goto done;
+    if (par_run(nth, nrep, 1, scratch, rep_fn, &ctx)) goto done;
     double acc[4] = {0, 0, 0, 0};
     for (long r = 0; r < nrep; r++) {
         double wn = rep_w[r] * res[r][0];

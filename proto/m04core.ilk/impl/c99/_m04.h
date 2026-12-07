@@ -6,14 +6,19 @@
  * algebra, the per-call plan (pair points and pair-point pairs) and the per-rotation geometry and minors. _vec.h
  * holds the four kernels, instantiated once per vector width.
  *
- * The vector exp and the thread pool are imported from the M05 package, not copied.
+ * The vector exp (_vexp.h) and the thread pool (_par.h) are common.ilk's.
  *
  * All arrays are C-contiguous binary64; complex numbers are (re, im) pairs, NumPy's complex128.
  */
 #ifndef M04_COMMON_H
 #define M04_COMMON_H
 
-#include "../../../m05core.ilk/impl/c99/_proj.h"
+#include <math.h>
+#include <stdint.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include "_par.h"
 
 #define M04_MAXN 8                  /* protons or neutrons per side; the author's largest block is 14C, N = 8 */
 #define M04_MAXPT (4 * M04_MAXN * M04_MAXN)
@@ -524,14 +529,14 @@ static int m04_check(const m04_job *j) {
 }
 
 /* Rotations are independent items; each writes only its own outputs, so results do not depend on the thread count.
- * `work` is a rough size of one item: a call gets one thread per 1e5 of it, since starting a thread for less costs
- * more than it saves (the pool starts its threads anew each call). */
-static int m04_each_rotation(m04_job *j, m05_item_fn fn, void *ctx, size_t scratch, long work) {
-    long nth = m05_threads((long)j->nthreads);
+ * `work` is a rough size of one item: a call gets one thread per 1e5 of it, since a thread given less costs
+ * more than it saves. */
+static int m04_each_rotation(m04_job *j, par_item_fn fn, void *ctx, size_t scratch, long work) {
+    long nth = par_threads((long)j->nthreads);
     long worth = 1 + work * (long)j->nrot / 100000;
     if (nth > worth) nth = worth;
     j->stats[4] = nth < j->nrot ? nth : j->nrot;
-    return m05_parallel(nth, (long)j->nrot, 1, scratch, fn, ctx) ? 2 : 0;
+    return par_run(nth, (long)j->nrot, 1, scratch, fn, ctx) ? 2 : 0;
 }
 
 #endif
