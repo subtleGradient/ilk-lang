@@ -134,10 +134,10 @@ def sine_dvr(L, N):
         diag = (np.pi ** 2 / (2 * L ** 2)) * ((2 * (N + 1) ** 2 + 1) / 3.0
                                               - 1.0 / np.sin(np.pi * i / (N + 1)) ** 2)
     t[np.diag_indices(N)] = diag
-    return x, -2.0 * t   # t is -1/2 d2/dx2
+    return x, -t   # t is -d2/dx2 (Colbert-Miller with hbar^2/2m = 1)
 
 
-def solve_phem(n, vbo, kmax_k, L, h, m_alpha, nphi=400, emax=None):
+def build_phem(n, vbo, kmax_k, L, h, m_alpha, nphi=400):
     D, phi, w, P, f2 = phem_basis(n, kmax_k, nphi)
     keep = [k for k in range(kmax_k + 1) if f2[k] > 1e-8]
     P, f = P[keep], np.sqrt(f2[keep])
@@ -159,6 +159,13 @@ def solve_phem(n, vbo, kmax_k, L, h, m_alpha, nphi=400, emax=None):
             H[idx * nc + c, idx * nc + c2] += vkk[:, c, c2]
         H[idx * nc + c, idx * nc + c] += hb * Lk[c] * (Lk[c] + 1) / rho ** 2
     adiab0 = vkk[:, 0, 0] + hb * Lk[0] * (Lk[0] + 1) / rho ** 2
+    return H, rho, nc, {"D": D, "K": Ks.tolist(), "f2": f2[keep].tolist(), "rho": rho, "U00": adiab0}
+
+
+def solve_phem(n, vbo, kmax_k, L, h, m_alpha, nphi=400, emax=None):
+    H, rho, nc, info = build_phem(n, vbo, kmax_k, L, h, m_alpha, nphi)
+    N = len(rho)
+    adiab0 = info["U00"]
     if emax is None:
         emax = max(barrier({"rho": rho, "U00": adiab0})[0], 0.0) + 1.0
     ev, vec = eigh(H, subset_by_value=[-np.inf, emax])
@@ -168,7 +175,7 @@ def solve_phem(n, vbo, kmax_k, L, h, m_alpha, nphi=400, emax=None):
         dens = np.sum(u ** 2, axis=1)
         out.append({"E": float(ev[j]), "rho": rho, "dens": dens,
                     "chan_w": (np.sum(u ** 2, axis=0)).tolist()})
-    return out, {"D": D, "K": Ks.tolist(), "f2": f2[keep].tolist(), "rho": rho, "U00": adiab0}
+    return out, info
 
 
 def barrier(info):
@@ -216,19 +223,90 @@ def states_with_stabilization(n, vbo, kmax_k, boxes, h, m_alpha):
                     "boxes": list(boxes), "h": h}
 
 
+def cap_resonances(n, vbo, kmax_k, h, m_alpha, extra=25.0, etas=None, nphi=400):
+    """Complex absorbing potential -i eta (rho - rho_c)^2 beyond rho_c = barrier + 3 fm.
+    For each eta keep eigenvalues with Re E below barrier top + 1 MeV; follow the localized
+    ones (inner c-norm fraction > 0.5) and pick, per trajectory, the eta that minimizes
+    |eta dE/deta| (Riss-Meyer). Returns list of {E_R, Gamma, rms_rho_inside, eta}."""
+    from scipy.linalg import eig
+    # barrier from a quick real build
+    H0, rho0, nc0, info0 = build_phem(n, vbo, kmax_k, 40.0, h, m_alpha, nphi)
+    btop, rtop, _, _ = barrier(info0)
+    rc = rtop + 3.0
+    L = rc + extra
+    H, rho, nc, info = build_phem(n, vbo, kmax_k, L, h, m_alpha, nphi)
+    W = np.repeat(np.where(rho > rc, (rho - rc) ** 2, 0.0), nc)
+    inside = np.repeat(rho <= rtop, nc)
+    etas = etas if etas is not None else np.geomspace(1e-4, 3e-1, 18)
+    emax = max(btop, 0.0) + 1.0
+    traj = []          # per eta: list of (E, rms, pin)
+    for eta in etas:
+        ev, vr = eig(H - 1j * eta * np.diag(W))
+        sel = np.where((ev.real < emax) & (ev.real > -60.0))[0]
+        found = []
+        for j in sel:
+            v = vr[:, j]
+            cn = np.sum(v * v)
+            pin = abs(np.sum(v[inside] ** 2) / cn)
+            if pin < 0.5 or pin > 2.0:
+                continue
+            r2 = np.sum((v[inside] ** 2) * np.repeat(rho[rho <= rtop], nc) ** 2) / np.sum(v[inside] ** 2)
+            found.append((ev[j], float(np.sqrt(abs(r2))), pin))
+        traj.append(found)
+    # link trajectories by nearest energy from eta to eta
+    res = []
+    seeds = traj[len(traj) // 2]
+    for e0, _, _ in seeds:
+        path = []
+        for k, found in enumerate(traj):
+            if not found:
+                path.append(None)
+                continue
+            best = min(found, key=lambda t: abs(t[0] - e0))
+            path.append(best if abs(best[0] - e0) < 0.3 else None)
+        pts = [(etas[k], p) for k, p in enumerate(path) if p is not None]
+        if len(pts) < 3:
+            continue
+        vel = []
+        for i in range(1, len(pts) - 1):
+            (ea, pa), (eb, pb), (ec, pc) = pts[i - 1], pts[i], pts[i + 1]
+            d = abs(eb * (pc[0] - pa[0]) / (ec - ea))
+            vel.append((d, eb, pb))
+        d, eb, pb = min(vel, key=lambda t: t[0])
+        res.append({"E_R": float(pb[0].real), "Gamma": float(-2 * pb[0].imag),
+                    "rms_rho_inside": pb[1], "p_inside": pb[2], "eta": float(eb),
+                    "eta_velocity": float(d)})
+    # dedupe
+    out = []
+    for r in sorted(res, key=lambda r: r["E_R"]):
+        if not out or abs(r["E_R"] - out[-1]["E_R"]) > 1e-3:
+            out.append(r)
+    return out, {"barrier_top": btop, "barrier_rho": rtop, "rho_c": rc, "L": L, "h": h,
+                 "K": info["K"], "f2": info["f2"], "D": info["D"]}
+
+
 # ---------------------------------------------------------------- NG replica (n = 3)
 
-def ng_replica(vbo15, m_alpha, e_alpha):
+def ng_replica(vbo15, m_alpha, e_alpha, L=12.5, factors="ng3", ks=(0, 2, 4, 6), dr=12.5 / 180.0):
+    """Module 04 L3174-3203 recipe. Variants (ours, for attribution only): box L, and
+    factors='phem' replaces the uniform 3x (which keeps a non-symmetric K=2 channel) by the
+    symmetric-state weights f_k f_k'."""
     xg, wg = leggauss(40)
     th, dw = 0.25 * np.pi * (xg + 1.0), 0.25 * np.pi * wg
-    km = (0, 2, 4, 6)
+    km = tuple(ks)
     phik = np.array([np.sin(2.0 * (k // 2 + 1) * th) /
                      np.sqrt(float(np.sum(dw * np.sin(2.0 * (k // 2 + 1) * th) ** 2))) for k in km])
     cas = np.array([(k + 1.5) * (k + 2.5) for k in km])
-    nr, dr = 180, 12.5 / 180.0
+    nr = int(round(L / dr))
     rg = (np.arange(nr) + 0.5) * dr
-    vp = 3.0 * vbo15(np.sqrt(2.0) * rg[:, None] * np.sin(th)[None, :])
+    vp = vbo15(np.sqrt(2.0) * rg[:, None] * np.sin(th)[None, :])
     vkk = np.einsum("ai,ri,bi,i->rab", phik, vp, phik, dw)
+    if factors == "ng3":
+        vkk = 3.0 * vkk
+    else:
+        f2 = phem_basis(3, max(km) // 2)[4]
+        f = np.sqrt(np.array([max(f2[k // 2], 0.0) for k in km]))
+        vkk = vkk * f[None, :, None] * f[None, None, :]
     hb = HBAR_C ** 2 / (2.0 * m_alpha)
     nk = len(km)
     H = np.zeros((nr * nk, nr * nk))
@@ -242,7 +320,8 @@ def ng_replica(vbo15, m_alpha, e_alpha):
             H[b1:b1 + nk, b0:b0 + nk] = off
     ev = eigh(H, eigvals_only=True, subset_by_index=[0, 5])
     e_h = 3.0 * e_alpha + ev[1]
-    return {"eig_rel_3a": ev[:4].tolist(), "E_0plus2": e_h, "Ex_vs_literal": e_h - NG_HOYLE_REF}
+    return {"L": L, "factors": factors, "K": list(km), "eig_rel_3a": ev[:4].tolist(),
+            "E_0plus2": e_h, "Ex_vs_literal": e_h - NG_HOYLE_REF, "Ex_internal": ev[1] - ev[0]}
 
 
 # ---------------------------------------------------------------- 8Be resonance (n = 2)
@@ -252,6 +331,8 @@ def be8_resonance(vbo, m_alpha, e_lo=0.02, e_hi=1.5, rmax=None, h=0.01):
     k2fac = 2.0 * mu / HBAR_C ** 2
 
     def ratio(E):
+        if E <= 1e-4:
+            return 0.0
         # outward Numerov for u'' = k2fac (V - E) u, s-wave; interior prob / outer amplitude^2
         r_out = VC / E
         R = max(rmax or 0.0, 1.6 * r_out + 30.0)
@@ -272,6 +353,12 @@ def be8_resonance(vbo, m_alpha, e_lo=0.02, e_hi=1.5, rmax=None, h=0.01):
         amp2 = np.mean(u[tail] ** 2 + du[tail] ** 2 / kk[tail] ** 2) * np.mean(kk[tail])
         return p_in / amp2
 
+    # bound? (real DVR in 60 fm box)
+    r_, d2_ = sine_dvr(60.0, 599)
+    hb2mu = HBAR_C ** 2 / (2 * mu)
+    e0 = eigh(-hb2mu * d2_ + np.diag(vbo(r_)), eigvals_only=True, subset_by_index=[0, 0])[0]
+    if e0 < 0.0:
+        return {"E_R": float(e0), "Gamma": 0.0, "bound": True}
     Es = np.geomspace(e_lo, e_hi, 120)
     lr = np.array([math.log(ratio(E)) for E in Es])
     i = int(np.argmax(lr))
@@ -330,12 +417,15 @@ def run(vbo_doc, kmax_list, boxes, h, conv, nmax=7, nmin=3, r_m=12.42):
         for km in kmax_list:
             t0 = time.time()
             st, meta = states_with_stabilization(n, vbo, km, boxes, h, m_alpha)
+            cap, cmeta = cap_resonances(n, vbo, km, h, m_alpha)
             meta["seconds"] = round(time.time() - t0, 2)
-            per[str(km)] = {"meta": meta, "states": st}
-            print(f"[{conv}] n={n} kmax_k={km} K={meta['K']} barrier={meta['barrier_top']:.3f}"
-                  f"@{meta['barrier_rho']:.1f}  E={[round(s['E'], 3) for s in st[:6]]}"
-                  f"  stable={[s['stable'] for s in st[:6]]} ({meta['seconds']} s)",
-                  file=sys.stderr, flush=True)
+            per[str(km)] = {"meta": meta, "states": st, "cap": cap, "cap_meta": cmeta}
+            loc = [(round(s["E"], 3), round(s["p_inside"], 2)) for s in st if s["p_inside"] > 0.3]
+            print(f"[{conv}] n={n} kmax_k={km} K<={meta['K'][-1]} barrier={meta['barrier_top']:.3f}"
+                  f"@{meta['barrier_rho']:.1f} pocketU={meta['pocket_U']:.3f}@{meta['pocket_rho']:.1f}"
+                  f"\n   box-localized(E,pin)={loc[:6]}"
+                  f"\n   CAP={[(round(c['E_R'], 3), round(c['Gamma'], 4), round(c['rms_rho_inside'], 2)) for c in cap]}"
+                  f" ({meta['seconds']} s)", file=sys.stderr, flush=True)
         res["n"][str(n)] = per
     return res
 
@@ -360,6 +450,17 @@ def main(argv=None):
         m_alpha = 2 * M_P + 2 * M_N + doc["e_4he"]
         out["ng_replica"] = ng_replica(v15, m_alpha, doc["e_4he"])
         print("NG replica:", out["ng_replica"], file=sys.stderr)
+        vt = VBO(doc, conv="text")
+        var = []
+        for conv, vv in (("ng15", v15), ("text", vt)):
+            for L in (12.5, 20.0, 30.0, 40.0):
+                for fac in ("ng3", "phem"):
+                    r = ng_replica(vv, m_alpha, doc["e_4he"], L=L, factors=fac)
+                    r["conv"] = conv
+                    var.append(r)
+                    print(f"  replica-variant conv={conv:5s} L={L:5.1f} {fac:5s} eig={np.round(r['eig_rel_3a'], 3)}"
+                          f" Ex(lit)={r['Ex_vs_literal']:.3f} Ex(int)={r['Ex_internal']:.3f}", file=sys.stderr)
+        out["ng_replica_variants"] = var
     out["run"] = run(doc, [int(x) for x in a.kmax.split(",")],
                      [float(x) for x in a.boxes.split(",")], a.h, a.conv, a.nmax, a.nmin, a.rm)
     json.dump(out, open(a.out, "w"), indent=1, default=float)

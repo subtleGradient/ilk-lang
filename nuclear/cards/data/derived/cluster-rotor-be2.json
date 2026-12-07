@@ -1,0 +1,195 @@
+{
+ "machine": "cluster-rotor-be2",
+ "property": "be2_2plus_to_0plus",
+ "upstream_rev": "d2bda8d83b861568d0b79c8ab5d3c7d25769c766",
+ "assumptions": [
+  "A1",
+  "A8",
+  "A11",
+  "A13",
+  "A27",
+  "A28",
+  "A29",
+  "A-CR-1",
+  "A-CR-2",
+  "A-CR-3",
+  "A-CR-4",
+  "A-CR-5",
+  "A-CR-6"
+ ],
+ "label": "derived",
+ "inputs": {
+  "alpha_bond_geometry_sha256": "d8eeadfb3c49e196f010098e5913da66807ead81b0ba2f73b255680dedc22bad",
+  "variant": "raw geometry, Plebanski Sigma_bar=0.240, lowest symmetry-allowed J=2 rotor state",
+  "prereg": "nuclear/theory/results/cluster-rotor-prereg.md"
+ },
+ "audit": {
+  "split": "calibration A <= 28 (abs ln ratio), held-out A > 28",
+  "n_calibration": 3,
+  "abs_lnratio_q68": 0.6294696922469216,
+  "unc_note": "unc = (exp(q68) - 1) * value; the error is multiplicative",
+  "held_out_coverage": {
+   "n_held_out": 11,
+   "covered": 1
+  },
+  "residuals_abs_lnratio": {
+   "nuc-6-6": 0.9992991416801374,
+   "nuc-10-10": 0.42144062694073753,
+   "nuc-12-12": 0.3205627954018285
+  },
+  "no_2plus_in_ground_band": [
+   "nuc-8-8",
+   "nuc-26-26",
+   "nuc-38-38"
+  ]
+ },
+ "values": {
+  "nuc-4-4": {
+   "value": 20.6128,
+   "unc": 18.1,
+   "unit": "e2fm4",
+   "in_fit": false,
+   "unc_calibrated": false
+  },
+  "nuc-6-6": {
+   "value": 20.6128,
+   "unc": 18.1,
+   "unit": "e2fm4",
+   "in_fit": false,
+   "unc_calibrated": true
+  },
+  "nuc-10-10": {
+   "value": 99.7743,
+   "unc": 87.5,
+   "unit": "e2fm4",
+   "in_fit": false,
+   "unc_calibrated": true
+  },
+  "nuc-12-12": {
+   "value": 119.3854,
+   "unc": 105.0,
+   "unit": "e2fm4",
+   "in_fit": false,
+   "unc_calibrated": true
+  },
+  "nuc-14-14": {
+   "value": 0.0,
+   "unc": 7.77e-07,
+   "unit": "e2fm4",
+   "in_fit": false,
+   "unc_calibrated": false
+  },
+  "nuc-16-16": {
+   "value": 147.519,
+   "unc": 129.0,
+   "unit": "e2fm4",
+   "in_fit": false,
+   "unc_calibrated": false
+  },
+  "nuc-18-18": {
+   "value": 294.1783,
+   "unc": 258.0,
+   "unit": "e2fm4",
+   "in_fit": false,
+   "unc_calibrated": false
+  },
+  "nuc-20-20": {
+   "value": 75.0578,
+   "unc": 65.8,
+   "unit": "e2fm4",
+   "in_fit": false,
+   "unc_calibrated": false
+  },
+  "nuc-22-22": {
+   "value": 38.6652,
+   "unc": 33.9,
+   "unit": "e2fm4",
+   "in_fit": false,
+   "unc_calibrated": false
+  },
+  "nuc-24-24": {
+   "value": 0.0,
+   "unc": 2.45e-06,
+   "unit": "e2fm4",
+   "in_fit": false,
+   "unc_calibrated": false
+  },
+  "nuc-28-28": {
+   "value": 284.4276,
+   "unc": 249.0,
+   "unit": "e2fm4",
+   "in_fit": false,
+   "unc_calibrated": false
+  },
+  "nuc-30-30": {
+   "value": 11.0736,
+   "unc": 9.71,
+   "unit": "e2fm4",
+   "in_fit": false,
+   "unc_calibrated": false
+  },
+  "nuc-32-32": {
+   "value": 11.5924,
+   "unc": 10.2,
+   "unit": "e2fm4",
+   "in_fit": false,
+   "unc_calibrated": false
+  },
+  "nuc-34-34": {
+   "value": 366.2298,
+   "unc": 321.0,
+   "unit": "e2fm4",
+   "in_fit": false,
+   "unc_calibrated": false
+  },
+  "nuc-36-36": {
+   "value": 367.4515,
+   "unc": 322.0,
+   "unit": "e2fm4",
+   "in_fit": false,
+   "unc_calibrated": false
+  },
+  "nuc-40-40": {
+   "value": 669.7586,
+   "unc": 587.0,
+   "unit": "e2fm4",
+   "in_fit": false,
+   "unc_calibrated": false
+  },
+  "nuc-42-42": {
+   "value": 1827.5239,
+   "unc": 1600.0,
+   "unit": "e2fm4",
+   "in_fit": false,
+   "unc_calibrated": false
+  },
+  "nuc-44-44": {
+   "value": 3387.1,
+   "unc": 2970.0,
+   "unit": "e2fm4",
+   "in_fit": false,
+   "unc_calibrated": false
+  },
+  "nuc-46-46": {
+   "value": 2609.9838,
+   "unc": 2290.0,
+   "unit": "e2fm4",
+   "in_fit": false,
+   "unc_calibrated": false
+  },
+  "nuc-48-48": {
+   "value": 2434.7039,
+   "unc": 2130.0,
+   "unit": "e2fm4",
+   "in_fit": false,
+   "unc_calibrated": false
+  },
+  "nuc-50-50": {
+   "value": 901.7159,
+   "unc": 790.0,
+   "unit": "e2fm4",
+   "in_fit": false,
+   "unc_calibrated": false
+  }
+ }
+}

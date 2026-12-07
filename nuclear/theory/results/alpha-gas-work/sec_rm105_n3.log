@@ -1,0 +1,3 @@
+[text] n=3 kmax_k=6 K<=12 barrier=1.213@11.5 pocketU=0.099@5.0
+   box-localized(E,pin)=[(0.566, 0.77)]
+   CAP=[(0.566, 0.0002, 6.66)] (256.48 s)

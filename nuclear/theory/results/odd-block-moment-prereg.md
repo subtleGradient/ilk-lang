@@ -134,7 +134,7 @@ the q68.
 ## 7. Outputs
 
 - `nuclear/theory/machines/odd_block_moment.py` (stdlib).
-- `nuclear/theory/results/odd-block-moment.md`, `odd-block-moment-residuals.csv`,
+- [`nuclear/theory/results/odd-block-moment.md`](odd-block-moment.md), `odd-block-moment-residuals.csv`,
   optional `odd-block-moment-residuals.png`.
 - `nuclear/cards/data/derived/odd-block-moment.json` (schema §7), property
   `magnetic_moment`, unit `mu_N`, label `derived`, assumptions
