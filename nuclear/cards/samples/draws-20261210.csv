@@ -1,0 +1,16 @@
+# sampler: nuclear/cards/samples/sample.py --seed 20261210 --n 10 --strata existence:0.6,expensive:0.4
+# input ground-states.csv sha256=c942d8c12143c3454fc7f84e731ae28b9561646903fe8e60643f3d0f47227135
+# input nubase_4.mas20.txt sha256=1585a5eea86c5e17e90307c7e6e786d060049c4039e392a261ff6db977df9859
+# p_draw = probability of this card on a single draw under these strata (before de-duplication)
+# expensive_tags = every 'expensive' subclass the card belongs to, whichever stratum drew it
+draw,card_id,stratum,category,label,weight_in_category,p_draw,expensive_tags,note
+1,nuc-5-3,expensive,halo,8B,0.8,0.00348,halo,halo/Borromean (hand list)
+2,nuc-93-148,expensive,fission,241Np,0.441525,0.000261,abinitio_heavy|heavy_odd|fission,evaluated_finite 13.9 m; mass evaluated_non_extrapolated
+3,nuc-12-20,expensive,shape_isomer,32Mg,1,0.00119,shape_isomer,shape coexistence / isomer (hand list)
+4,nuc-60-64,expensive,dripline,124Nd,0.161092,0.000112,abinitio_heavy|dripline,estimated 500# ms; mass estimated
+5,nuc-63-119,existence,nuclide_beyond,182Eu,0.00694444,1.27e-06,,neutron-rich +12 past NUBASE2020
+6,nuc-107-156,expensive,superheavy,263Bh,0.153723,0.000226,abinitio_heavy|heavy_odd|fission|superheavy,estimated 200# ms; mass estimated
+7,nuc-56-61,existence,nuclide_known,117Ba,0.342335,0.000111,abinitio_heavy|heavy_odd,evaluated_finite 1.75 s; mass evaluated_non_extrapolated
+8,nuc-41-37,existence,nuclide_beyond,78Nb,1,0.000404,dripline,proton-rich -1 past NUBASE2020
+9,nuc-50-71,existence,nuclide_known,121Sn,0.51808,0.000168,abinitio_heavy|heavy_odd,evaluated_finite 27.03 h; mass evaluated_non_extrapolated
+10,atom-55-78-ryd777,existence,excited_atom,133Cs Rydberg n=777,9.17385e-05,2.62e-07,,Rydberg

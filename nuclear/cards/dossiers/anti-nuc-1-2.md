@@ -1,6 +1,7 @@
 # anti-nuc-1-2 — antitriton (t̄: one antiproton, two antineutrons)
 
 Draw 4 of [seed 20261206](../samples/draws-20261206.csv) · stratum `existence` · category `antimatter` · p(draw) ≈ 7.1e-3
+Value kinds ([provenance](../notes/provenance.md)): 🍌 measured · 🥝 systematics · 🍋 semi-empirical · 🍊 theory-calc quoted by a data source · 🍎 conventional model (named) · 🍏 Binyamin-derived · 🍍 fitted. Where "Who / when" names an evaluation (NUBASE2020, ENSDF, AME2020), the value is the evaluators' adopted one; the underlying measurements were not traced unless a paper is named.
 
 **Verdict: exists; observed since 1974 in accelerator collisions. In matter it annihilates almost at once. In perfect vacuum, CPT symmetry says it would β⁺-decay with the triton's 12.32-year half-life, but that half-life has never been measured for the antitriton.**
 
@@ -16,7 +17,7 @@ Yes. CPT invariance requires the antitriton to have the same mass, binding and l
 ## Look away and look back
 
 - **In matter (any detector or gas):** it annihilates with a nucleus. The ALICE paper measures exactly this inelastic probability. Products are mostly pions and nuclear fragments. On the timescale of nanoseconds or shorter it is gone. That timescale is our inference from flight paths of order 1 m; the paper gives no time constant.
-- **In ideal vacuum, assuming CPT:** t̄ → ³He̅ + e⁺ + ν_e with the triton half-life of 12.32(2) y ([NUBASE2020](https://www-nds.iaea.org/amdc/ame2020/nubase_4.mas20.txt)). After 1 ns or 1 s it would still be an antitriton; after 1 year, about 5 % would have become antihelium-3. These numbers are derived from the triton half-life, so they are **not measured for t̄**.
+- **In ideal vacuum, assuming CPT:** t̄ → ³He̅ + e⁺ + ν_e with the triton half-life of 🍌 12.32(2) y ([NUBASE2020](https://www-nds.iaea.org/amdc/ame2020/nubase_4.mas20.txt)). After 1 ns or 1 s it would still be an antitriton; after 1 year, about 5 % would have become antihelium-3. These numbers are derived from the triton half-life, so they are **not measured for t̄**.
 
 ## How to make one
 
@@ -25,7 +26,7 @@ Yes. CPT invariance requires the antitriton to have the same mass, binding and l
 
 ## Measured properties
 
-| Property | Value | Source |
+| Property | Value | Who / when |
 |---|---|---|
 | inelastic cross section on detector material | measured over 0.8–2.4 GeV/c (values in paper, not transcribed) | ALICE 2024 |
 | mass | blank: no direct t̄ mass measurement found (triton atomic mass 3.01604928132(8) u, [AME2020](https://www-nds.iaea.org/amdc/ame2020/mass_1.mas20.txt)) | — |

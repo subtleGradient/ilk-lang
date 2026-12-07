@@ -85,8 +85,11 @@ Each dossier drawn by this stratum, and every dossier with a specific tag, has a
 |---|---|---|---|
 | 20261206 | 16 | existence only (drawn before stratum 2 existed; replays with `--strata existence`) | [draws-20261206.csv](draws-20261206.csv) |
 | 20261207 | 10 | 60/40 (3 expensive draws: ¹⁸⁵Po, ²⁸⁰Ds, ¹⁶O 0⁺₂) | [draws-20261207.csv](draws-20261207.csv) |
+| 20261208 | 10 | 60/40 (3 expensive: ¹⁹C, ²⁸¹Cn, ⁶⁰Sc) | [draws-20261208.csv](draws-20261208.csv) |
+| 20261209 | 10 | 60/40 (3 expensive: ²⁴²ᶠAm, "⁴Be", ¹⁴⁹Lu) | [draws-20261209.csv](draws-20261209.csv) |
+| 20261210 | 10 | 60/40 (5 expensive: ⁸B, ²⁴¹Np, ³²Mg, ¹²⁴Nd, ²⁶³Bh) | [draws-20261210.csv](draws-20261210.csv) |
 
-All 26 dossiers are in [`../dossiers/`](../dossiers/). Oddities found along the way are in [weird.md](weird.md).
+All 56 dossiers are in [`../dossiers/`](../dossiers/). Oddities found along the way are in [weird.md](weird.md).
 
 ## Dossier template
 
@@ -112,31 +115,47 @@ Rules:
 - Web search returned HTTP 402 for the whole session. Research used direct fetches instead: the IAEA Live Chart API (ENSDF), the local NUBASE2020/AME2020 files, FRIB Discovery-of-Nuclides PDF abstracts, the INSPIRE and arXiv APIs (abstracts only), the PDG 2026 API, the NIST ASD ionization-energy table, and Wikipedia isotope tables (used only for leads and "lightest known isotope", and always labelled as such).
 - Papers were read at abstract level. Values inside papers that are not in the abstract are marked "not transcribed".
 
-## Notes wanted (for the measured-layer worker's `../notes/`)
+## Value kinds (fruit) in dossiers
 
-Dossiers link to these names; none exist yet:
+Every value in a dossier carries the fruit of its kind, as defined in [schema.md §2](../schema.md#2-labels-and-kinds) and [notes/provenance.md](../notes/provenance.md):
+- 🍌 measured
+- 🥝 systematics (AME/NUBASE `#`)
+- 🍋 semi-empirical (ASD `[ ]`)
+- 🍊 theory-calc quoted by a data source (ASD `( )`)
+- 🍎 conventional model, always named (e.g. the hydrogenic Rydberg formula)
+- 🍏 Binyamin-derived, never used in dossiers (the theory section is a placeholder)
+- 🍍 fitted
 
-| Note | Content |
+Conventions:
+- **Who / when:** each table carries a "Who / when" column. FRIB discovery abstracts give NSR keys (e.g. 2010El06), and those are quoted. Where an evaluation (NUBASE2020, ENSDF, AME2020) is named, the value is the evaluators' adopted one and the underlying measurement was not traced.
+- **Arithmetic:** "Our arithmetic" from 🍌 inputs (decayed fractions, Q from mass differences) keeps 🍌 and says so in the text.
+- **Retrofit:** the 26 batch-1/2 dossiers were retrofitted by script (`#` → 🥝, ASD-theory values → 🍊, Rydberg-formula table → 🍎, other values with an uncertainty → 🍌), then reviewed by hand.
+
+## Notes
+
+The shared notes these dossiers link to now exist in [`../notes/`](../notes/). I wrote these new files; I did not edit any existing note:
+
+| Note | Topic |
 |---|---|
-| `half-life.md` | half-life vs mean life, asymmetric errors, limits |
-| `nubase-ame.md` | how NUBASE/AME evaluate; what `#` means; `non-exist` rows |
-| `evaluation-disagreements.md` | NUBASE vs ENSDF vs single experiments, and which one cards should show |
-| `mass-measurement.md` | Penning trap, storage ring, MR-TOF, reaction Q-values |
-| `drip-lines.md` | proton and neutron drip lines; resonances vs bound states |
-| `invariant-mass-spectroscopy.md` | how unbound nuclei like ¹⁵Ne are "seen" |
-| `decay-modes.md` | α, β±, EC, IT, SF, p/2p, βn, cluster |
-| `isomers.md` | spin-gap, K, shape and seniority isomers; Weisskopf scaling |
-| `shape-coexistence.md` | |
-| `cluster-radioactivity.md` | |
-| `alpha-clustering.md` | |
-| `double-beta-decay.md` | 2νββ, 0νββ, ECEC, resonant 0νECEC |
-| `superheavy-synthesis.md` | hot and cold fusion, ⁴⁸Ca, separators, genetic correlation |
-| `fission.md` | barriers, scission, SF systematics |
-| `r-process.md`, `p-process.md` | |
-| `hypernuclei.md` | B_Λ, ΔB_ΛΛ, notation (A counts hyperons), production reactions |
-| `exotic-atoms.md` | muonic, pionic, kaonic, antiprotonic; cascade; strong shifts |
-| `antimatter-production.md` | coalescence, traps, CPT tests |
-| `highly-charged-ions.md` | EBIT, ECR, storage rings, isoelectronic sequences |
-| `rydberg-atoms.md` | scaling laws, blackbody, field ionization |
-| `charge-radius.md`, `nuclear-moments.md` | laser spectroscopy, muonic atoms, electron scattering |
-| `ab-initio-methods.md` | NCSM, CC, IMSRG, lattice EFT, QMC; their cost and reach |
+| [drip-lines](../notes/drip-lines.md) | where binding ends |
+| [invariant-mass-spectroscopy](../notes/invariant-mass-spectroscopy.md) | how unbound nuclei are seen |
+| [shape-coexistence](../notes/shape-coexistence.md) | coexisting nuclear shapes |
+| [cluster-radioactivity](../notes/cluster-radioactivity.md) | emission of heavier fragments than α |
+| [double-beta-decay](../notes/double-beta-decay.md) | double-β and double-EC |
+| [superheavy-synthesis](../notes/superheavy-synthesis.md) | how superheavies are made and identified |
+| [fission](../notes/fission.md) | barriers and fission isomers |
+| [r-process](../notes/r-process.md) | rapid neutron capture |
+| [p-process](../notes/p-process.md) | p-nuclei and the γ-process |
+| [hypernuclei](../notes/hypernuclei.md) | nuclei with hyperons |
+| [antimatter-production](../notes/antimatter-production.md) | making antinuclei and antiatoms |
+| [highly-charged-ions](../notes/highly-charged-ions.md) | HCI and isoelectronic sequences |
+| [rydberg-atoms](../notes/rydberg-atoms.md) | high-n atoms |
+| [evaluation-disagreements](../notes/evaluation-disagreements.md) | when sources disagree |
+
+Dossier links to "isomers" now point at the existing [isomers-and-states](../notes/isomers-and-states.md).
+
+Still wanted:
+- `exotic-atoms.md` (muonic, pionic, kaonic, antiprotonic; cascade; strong shifts)
+- `alpha-clustering.md`
+- `ab-initio-methods.md` (NCSM, CC, IMSRG, lattice EFT, QMC: cost and reach)
+- `nuclear-moments.md`

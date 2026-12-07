@@ -1,6 +1,7 @@
 # exotic-lambda-nuc-82-126 — Λ hypernucleus with a ²⁰⁸Pb core (²⁰⁹ΛPb: 82 p, 126 n, 1 Λ)
 
 Draw 9 of [seed 20261207](../samples/draws-20261207.csv) · stratum `existence` · category `hypernucleus` · tags `exotic_hyper` · p(draw) ≈ 3.1e-3
+Value kinds ([provenance](../notes/provenance.md)): 🍌 measured · 🥝 systematics · 🍋 semi-empirical · 🍊 theory-calc quoted by a data source · 🍎 conventional model (named) · 🍏 Binyamin-derived · 🍍 fitted. Where "Who / when" names an evaluation (NUBASE2020, ENSDF, AME2020), the value is the evaluators' adopted one; the underlying measurements were not traced unless a paper is named.
 
 **Verdict: this exact system (doubly-magic ²⁰⁸Pb core plus a Λ) has not been observed, as far as I found. Its neighbour ²⁰⁸ΛPb (²⁰⁷Pb core plus Λ) has been measured by (π⁺,K⁺) spectroscopy. The sampler's v1 hand list mislabelled this entry as "observed".**
 
@@ -25,7 +26,7 @@ Yes; a Λ binds to essentially any nucleus. In the heaviest systems the Λ 1s bi
 
 ## Measured properties
 
-| Property | Value | Source |
+| Property | Value | Who / when |
 |---|---|---|
 | ²⁰⁹ΛPb anything | blank | — |
 | ²⁰⁸ΛPb Λ single-particle levels | observed shell structure (energies not transcribed) | Hasegawa 1996 |

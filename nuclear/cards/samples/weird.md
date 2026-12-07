@@ -1,79 +1,153 @@
 # Weird things found while sampling
 
-Measured values that disagree with each other or with models, or bookkeeping that doesn't add up. Each entry links its dossier and its sources. "Weird" means worth a second look; it does not mean wrong.
+Measured values that disagree with each other or with models, and bookkeeping that doesn't add up. Each entry links its dossier and sources, and ends with one line:
+
+**likely cause:** `measurement`, `evaluation`, `model` or `unknown`, with the reasoning.
+
+"Weird" means worth a second look; it does not mean wrong. See also [evaluation disagreements](../notes/evaluation-disagreements.md).
 
 ## Tensions between measurements or evaluations
 
 1. **²⁸⁰Ds half-life: NUBASE2020 says 25(20) ms; the only firm event (2021) fissioned at 518 µs.**
-   - NUBASE2020 lists T½ = 25(20) ms, SF, discovery year 1999.
-   - Såmark-Roth et al. ([PRL 126, 032503 (2021)](https://doi.org/10.1103/PhysRevLett.126.032503)) report one ²⁸⁴Cn → ²⁸⁰Ds decay followed by fission after 518 µs.
-   - The FRIB discovery database credits 2021, calling earlier RIKEN reports "tentative" or "uncertain".
+   - NUBASE2020: T½ = 🍌 25(20) ms, SF, discovery year 1999.
+   - Såmark-Roth et al. ([PRL 126, 032503 (2021)](https://doi.org/10.1103/PhysRevLett.126.032503)): one ²⁸⁴Cn → ²⁸⁰Ds decay followed by fission after 518 µs.
+   - The FRIB database credits 2021 and calls the earlier RIKEN reports "tentative" or "uncertain".
    - Wikipedia gives 360 (+172 −16) µs, with a derivation I could not trace.
-   - A factor of about 50 separates the evaluated value from the event. The deck should not show the NUBASE2020 value alone.
+   - About a factor of 50 separates the evaluated value from the event, so the deck should not show the NUBASE2020 value alone.
    - → [nuc-110-170](../dossiers/nuc-110-170.md)
 
+   **likely cause:** evaluation. NUBASE2020 predates the 2021 paper and seems to rest on the earlier tentative assignment; few-event statistics make every value soft.
+
 2. **²³¹Pa cluster decay: two experiments differ by 2.2×, and the only ²³F event sits above every model.**
-   - Price et al. ([PRC 46, 1939 (1992)](https://doi.org/10.1103/PhysRevC.46.1939)) measured B(²⁴Ne/α) = (13.4 ± 1.7) × 10⁻¹², which is 2.2 times the earlier Tretyakova et al. value (252 events).
-   - Their single ²³F event gives B(Ne/F) = 1347 (+6440 −940), while models predict 3–400. The abstract calls this a "4σ deviation" (truncated in our copy).
+   - Price et al. ([PRC 46, 1939 (1992)](https://doi.org/10.1103/PhysRevC.46.1939)) measured B(²⁴Ne/α) = (13.4 ± 1.7) × 10⁻¹², 2.2 times the earlier Tretyakova et al. value (252 events).
+   - Their single ²³F event gives B(Ne/F) = 1347 (+6440 −940), where models predict 3–400. The abstract mentions a "4σ deviation" (truncated in our copy).
    - NUBASE2020 adopts Price.
    - → [nuc-91-140](../dossiers/nuc-91-140.md)
 
+   **likely cause:** measurement for the 2.2× (track-detector efficiency or charge-identification systematics in one of the two experiments), plus unknown for the one ²³F event, which rests on Poisson statistics of a single count.
+
 3. **²⁷³Hs: three half-lives in three places.**
    - NUBASE2020: 1.06(50) s.
-   - ENSDF (Live Chart, 2021 cut-off): 0.51 (+0.30 −0.13) s, with α 100 % *and* SF 12.5 %.
-   - Wikipedia, citing a 2025 TASCA workshop talk: 0.68 (+0.30 −0.16) s.
-   - They are statistically compatible (few events), but the ENSDF branches sum to 112.5 %.
+   - ENSDF (Live Chart, 2021): 0.51 (+0.30 −0.13) s, with α 100 % *and* SF 12.5 %.
+   - Wikipedia, citing a 2025 TASCA talk: 0.68 (+0.30 −0.16) s.
    - → [nuc-108-165](../dossiers/nuc-108-165.md)
 
+   **likely cause:** evaluation and measurement. Few-event statistics combined differently, and the dataset grows with each new chain. The 112.5 % branch sum is a separate export issue (see item 14).
+
 4. **⁸⁴As: the half-life drifted and an isomer was retracted.**
-   - 5.8(5) s in the 1968 discovery, 4.2(5) s with Jπ (3⁻) in ENSDF, 3.16(58) s with (2⁻) in NUBASE2020.
-   - NUBASE2020 keeps ⁸⁴ᵐAs (650 ms) flagged `non-exist`.
-   - 16 NUBASE2020 rows carry that flag: ⁷⁶ᵐCu, ⁸⁴ᵐGa, ⁸⁴ᵐAs, ⁸⁵ⁿNb, ⁸⁶ⁿNb, ¹¹⁷ᵐLa, ¹³⁸ᵐPm, ¹⁴²ᵐNd, ¹⁴⁴ⁿCs, ¹⁵²ⁿPm, ¹⁷⁴ᵐW, ¹⁷⁴ⁿW, ¹⁸¹ᵐPb, ¹⁹⁰ⁿTl, ¹⁹⁶ᵐPb, ¹⁹⁷ⁿBi.
-   - The sampler originally treated these as real isomers. It now rejects them.
+   - 5.8(5) s (1968) → 4.2(5) s with Jπ (3⁻) (ENSDF) → 3.16(58) s with (2⁻) (NUBASE2020).
+   - NUBASE2020 keeps ⁸⁴ᵐAs (650 ms) flagged `non-exist`. Sixteen NUBASE2020 rows carry that flag: ⁷⁶ᵐCu, ⁸⁴ᵐGa, ⁸⁴ᵐAs, ⁸⁵ⁿNb, ⁸⁶ⁿNb, ¹¹⁷ᵐLa, ¹³⁸ᵐPm, ¹⁴²ᵐNd, ¹⁴⁴ⁿCs, ¹⁵²ⁿPm, ¹⁷⁴ᵐW, ¹⁷⁴ⁿW, ¹⁸¹ᵐPb, ¹⁹⁰ⁿTl, ¹⁹⁶ᵐPb, ¹⁹⁷ⁿBi.
    - → [nuc-33-51](../dossiers/nuc-33-51.md)
 
-5. **A = 4 hypernuclei: charge-symmetry breaking is large, at the 150–230 keV scale, and it flips sign with spin.** (I did not gather a sourced comparison with the strong-interaction CSB in ordinary mirror nuclei.)
+   **likely cause:** measurement. Early fission-product chemistry mixed activities, including the phantom isomer, which lengthened the apparent half-life. Later isotope-separated measurements cleaned this up.
+
+5. **A = 4 hypernuclei: charge-symmetry breaking is large (150–230 keV) and flips sign with spin; experiments disagree on the 1⁺ state.**
    - STAR 2026: ΔB_Λ(0⁺) = +0.15 ± 0.05 ± 0.04 MeV and ΔB_Λ(1⁺) = −0.17 ± 0.05 ± 0.04 MeV ([arXiv:2606.06873](https://arxiv.org/abs/2606.06873)).
-   - J-PARC E13 had found CSB large in 0⁺ and vanishing in 1⁺ ([PRL 115, 222501 (2015)](https://doi.org/10.1103/PhysRevLett.115.222501)).
-   - The two results disagree on the 1⁺ state (STAR: −0.17 MeV; E13: about 0). Not reconciled here.
-   - B_Λ(⁴ΛH): MAMI 2.12 ± 0.09 MeV vs STAR 2.24 ± 0.045 MeV, a 1.2σ difference.
+   - J-PARC E13 found the 1⁺ CSB "vanishingly small" ([PRL 115, 222501 (2015)](https://doi.org/10.1103/PhysRevLett.115.222501)).
+   - B_Λ(⁴ΛH): MAMI 2.12 ± 0.09 MeV vs STAR 2.24 ± 0.045 MeV.
    - → [exotic-lambda-nuc-1-2](../dossiers/exotic-lambda-nuc-1-2.md)
+
+   **likely cause:** unknown. Partly measurement (different B_Λ inputs for ⁴ΛH: emulsion, MAMI, STAR). The sign flip itself is physics that theory has to explain.
 
 6. **⁴ΛH and ³ΛH live about 17 % shorter than a free Λ.**
-   - STAR τ = 218 ± 14 ps and 221 ± 24 ps, vs τ_Λ = 261.7 ± 1.0 ps (PDG 2026).
-   - For the very loosely bound hypertriton, ALICE and STAR historically disagreed (the "hypertriton lifetime puzzle", [arXiv:2006.16718](https://arxiv.org/abs/2006.16718)).
+   - STAR: 218 ± 14 ps and 221 ± 24 ps, vs τ_Λ = 261.7 ± 1.0 ps (PDG 2026).
+   - The hypertriton "lifetime puzzle": ALICE and STAR historically disagreed ([arXiv:2006.16718](https://arxiv.org/abs/2006.16718)).
    - → [exotic-lambda-nuc-1-2](../dossiers/exotic-lambda-nuc-1-2.md)
 
+   **likely cause:** model. A shorter lifetime than the free Λ is expected from Pauli and binding effects plus non-mesonic channels, but calculations disagree on its size. The ALICE–STAR spread is a measurement issue.
+
 7. **ΛΛ⁶He: the headline number moved by 0.34 MeV because the Ξ⁻ mass changed.**
-   - ΔB_ΛΛ went from 1.01 MeV (2001) to 0.67 ± 0.17 MeV (2013, [PRC 88, 014003](https://doi.org/10.1103/PhysRevC.88.014003)).
-   - A "measured" hypernuclear binding depends on an external particle-mass input, so cards need to record such dependencies.
+   - ΔB_ΛΛ: 1.01 MeV (2001) → 0.67 ± 0.17 MeV (2013, [PRC 88, 014003](https://doi.org/10.1103/PhysRevC.88.014003)).
    - → [exotic-lambda-lambda-nuc-2-2](../dossiers/exotic-lambda-lambda-nuc-2-2.md)
+
+   **likely cause:** evaluation. An external input (the PDG Ξ⁻ mass) was updated; the event itself didn't change.
+
+8. **A claimed four-proton resonance about 137 MeV above threshold.**
+   - Olimov et al. report pppp invariant-mass peaks at 3890 and 3920 MeV, each with >4σ significance and widths of about 1.2–1.3 MeV, in ¹²C¹²C collisions at 3.37 GeV/nucleon ([IJMPE 35, 2550054 (2026)](https://doi.org/10.1142/S0218301325500545)). That is a narrow state far above any nuclear binding scale.
+   - → [nuc-4-0](../dossiers/nuc-4-0.md)
+
+   **likely cause:** unknown, leaning measurement. A single experiment; the significance claimed in an invariant-mass spectrum depends on the background model; no theoretical expectation exists; not confirmed elsewhere.
+
+9. **²⁰²Pb: the first ground-state half-life (1954, "∼3 × 10⁵ y") was about 6× the modern 🍌 52.5(2.8) ky.**
+   - → [nuc-82-120](../dossiers/nuc-82-120.md)
+
+   **likely cause:** measurement. Early specific-activity determinations of very long electron-capture half-lives depended on poorly known sample masses and X-ray efficiencies.
 
 ## Bookkeeping that doesn't add up
 
-8. **⁹¹ᵐY branches:** ENSDF lists IT 100 % and β⁻ 1.5 % (sum 101.5 %). NUBASE2020 lists "IT ~100; B- ?". → [nuc-39-52-m1](../dossiers/nuc-39-52-m1.md)
-9. **Discovery years disagree** between NUBASE2020 and the FRIB database:
-   - ¹²¹ⁿSn: 1995 vs 1992
-   - ⁴⁴ᵐS: 2005 vs 2010
-   - ²⁸⁰Ds: 1999 vs 2021
+10. **⁹¹ᵐY branches:** ENSDF lists IT 100 % and β⁻ 1.5 % (sum 101.5 %). NUBASE2020 lists "IT ~100; B- ?". → [nuc-39-52-m1](../dossiers/nuc-39-52-m1.md)
 
-   → [nuc-50-71-m2](../dossiers/nuc-50-71-m2.md), [nuc-16-28-m1](../dossiers/nuc-16-28-m1.md)
-10. **Ground-state half-lives, NUBASE2020 vs older ENSDF:**
+    **likely cause:** evaluation. "IT 100" is probably a rounded "≈ 100" stored next to an upper-limit-like β⁻ value.
+
+11. **Discovery years disagree** between NUBASE2020 and the FRIB database:
+    - ¹²¹ⁿSn: 1995 vs 1992
+    - ⁴⁴ᵐS: 2005 vs 2010
+    - ²⁸⁰Ds: 1999 vs 2021
+
+    → [nuc-50-71-m2](../dossiers/nuc-50-71-m2.md), [nuc-16-28-m1](../dossiers/nuc-16-28-m1.md), [nuc-110-170](../dossiers/nuc-110-170.md)
+
+    **likely cause:** evaluation. Different criteria for what counts as discovery (first hint vs first firm assignment).
+
+12. **Ground-state half-lives, NUBASE2020 vs older ENSDF:**
     - ⁴⁴S: 100(1) ms vs 117(6) ms (2.8σ)
     - ¹²⁷Ag: 89(2) ms vs 109(25) ms
-    - ¹²⁷Xe: 36.342(3) d vs 36.346(3) d (0.9σ)
+    - ¹²⁷Xe: 36.342(3) d vs 36.346(3) d
+    - ¹¹⁷Ag: 73.6(1.4) s vs 72.8 (+2.0 −0.7) s
 
-    These are mostly ENSDF lag, but cards that pull from the Live Chart API will silently show the older value.
-11. **Phantom isomer:** NUBASE2020's ¹²⁷ᵐAg is entirely systematics (20# keV, 20# ms), so the only observed isomer has the "n" label. → [nuc-47-80-m2](../dossiers/nuc-47-80-m2.md)
+    **likely cause:** evaluation (cut-off lag). Cards that pull from the Live Chart API will silently show the older value.
+
+13. **Phantom isomer:** NUBASE2020's ¹²⁷ᵐAg is entirely systematics (20# keV, 20# ms), so the only observed isomer carries the "n" label (`-m2`). → [nuc-47-80-m2](../dossiers/nuc-47-80-m2.md)
+
+    **likely cause:** evaluation. Evaluators insert expected-but-unseen states from systematics.
+
+14. **Identical "SF 12.5 %" next to "α 100 %" on two superheavies.** The Live Chart API shows exactly α 100 % *and* SF 12.5 % for both ²⁷³Hs and ²⁸¹Cn (same evaluator, cut-off 2021-09-14). NUBASE2020 has "SF ?" for both. → [nuc-108-165](../dossiers/nuc-108-165.md), [nuc-112-169](../dossiers/nuc-112-169.md)
+
+    **likely cause:** evaluation or export. The identical figure on two different nuclides suggests a template or field-mapping artefact in the ENSDF→API export rather than two measurements. Not verified against the ENSDF file itself.
+
+15. **¹¹⁷Ba β⁺p:** NUBASE2020 has 13(3) %; the Live Chart API row shows 0 % for both β⁺p and β⁺α. → [nuc-56-61](../dossiers/nuc-56-61.md)
+
+    **likely cause:** evaluation or export. A "?" or an unquantified branch is probably being written as 0.
+
+16. **"Known" and "beyond" are relative to 2020.** NUBASE2020 contains 218 ground states with no discovery year, i.e. systematics placeholders ([existence](../notes/existence.md)). Examples drawn:
+    - ²⁶³Bh is a gap inside the observed ²⁶⁰–²⁷⁴Bh range.
+    - ⁷⁹–⁸¹Nb; the lightest observed Nb is ⁸²Nb.
+    - ⁶⁰Sc has only a lifetime lower limit.
+    - ¹²⁴Nd was then still undiscovered.
+
+    Meanwhile ¹⁴⁹Lu (2022), ¹²⁴Nd (2025) and ²⁰⁰Re (2026) were discovered after the cut-off. → [nuc-107-156](../dossiers/nuc-107-156.md), [nuc-41-37](../dossiers/nuc-41-37.md), [nuc-60-64](../dossiers/nuc-60-64.md), [nuc-71-78](../dossiers/nuc-71-78.md), [nuc-75-125](../dossiers/nuc-75-125.md)
+
+    **likely cause:** evaluation (cut-off and convention), not physics. The sampler's `nuclide_known`/`nuclide_beyond` split inherits this.
+
+17. **Wikipedia's niobium lead says "⁸²Nb to ¹¹⁰Nb"; NUBASE2020 runs to ¹¹⁶Nb.** → [nuc-41-37](../dossiers/nuc-41-37.md)
+
+    **likely cause:** evaluation (stale secondary source). Not resolved.
+
+## Theory-only oddities worth measuring
+
+18. **Xe-like ions with no 5p⁶.** NIST ASD's (theoretical, 🍊) ground configurations are:
+    - Nd⁶⁺: 4f²5p⁴
+    - Bi²⁹⁺: [Kr]4d¹⁰4f⁸
+    - Dy¹⁰⁺ (Ba-like): 4f⁸
+
+    Every one has outer shells emptied before 4f. → [ion-60-82-q6](../dossiers/ion-60-82-q6.md), [ion-83-126-q29](../dossiers/ion-83-126-q29.md), [ion-66-98-q10](../dossiers/ion-66-98-q10.md)
+
+    **likely cause:** model. These are real orbital-ordering effects in principle, but the specific configurations are calculations nobody seems to have checked spectroscopically.
 
 ## Historical (resolved) puzzles
 
-12. **Kaonic helium 2p shift.**
+19. **Kaonic helium 2p shift.**
     - Old experiments reportedly gave about −40 eV. That figure is from memory of the review literature and **not re-checked**.
     - KEK E570 and SIDDHARTA found 0 ± 6 ± 2 eV ([PLB 681, 310 (2009)](https://doi.org/10.1016/j.physletb.2009.10.052)).
     - → [exotic-kaonic-nuc-2-2](../dossiers/exotic-kaonic-nuc-2-2.md)
-13. **²⁷³Hs was "discovered" in 1999 and retracted in 2002** (Ninov et al.) before its real 2010 discovery. → [nuc-108-165](../dossiers/nuc-108-165.md)
 
-## Mine (sampler errors caught)
+    **likely cause:** measurement. Older liquid-target experiments suffered from Compton background and energy-calibration problems; this is the commonly given explanation, not verified here.
 
-- The v1 hypernucleus hand list mixed id conventions and marked ²⁰⁹ΛPb "observed". Only ²⁰⁸ΛPb has been measured ([PRC 53, 1210 (1996)](https://doi.org/10.1103/PhysRevC.53.1210)). Ids and labels are fixed; weights are kept so seeds replay. → [exotic-lambda-nuc-82-126](../dossiers/exotic-lambda-nuc-82-126.md)
+20. **Retracted discoveries.** The 1999 Berkeley chain (element 118 → ²⁸¹Cn → ²⁷³Hs) was retracted in 2002 before the real 2010 discoveries. Early ²²⁵Ac, ²⁴¹Np, ¹⁹⁸Pb and ²⁰²Pb half-life assignments were also wrong (FRIB abstracts). → [nuc-108-165](../dossiers/nuc-108-165.md), [nuc-112-169](../dossiers/nuc-112-169.md)
+
+    **likely cause:** measurement for the early half-life misassignments (activities assigned before isotope separation). For the 1999 chain, our sources cite only the 2002 retraction, so the cause there is unknown from what we read.
+
+## Mine (sampler and dossier errors caught)
+
+- **Hypernucleus ids and status.** The v1 hand list mixed id conventions and marked ²⁰⁹ΛPb "observed"; only ²⁰⁸ΛPb has been measured ([PRC 53, 1210 (1996)](https://doi.org/10.1103/PhysRevC.53.1210)). Fixed, with weights kept. → [exotic-lambda-nuc-82-126](../dossiers/exotic-lambda-nuc-82-126.md)
+- **Four-proton emission.** The first version of [nuc-10-4](../dossiers/nuc-10-4.md) said 4p emission had never been observed. ¹⁸Mg → ¹⁴O + 4p was observed in 2021 ([PRL 127, 262502](https://doi.org/10.1103/PhysRevLett.127.262502)). Corrected.
+- **A typo caught before commit.** While drafting [nuc-12-20](../dossiers/nuc-12-20.md) I typed a ³²Si half-life from memory (153 y). NUBASE2020 gives 157(7) y. Corrected; it is the reason every number is now copied from a fetched source.

@@ -1,13 +1,14 @@
 # nuc-8-8-L1 — oxygen-16, first excited 0⁺ state (6.049 MeV)
 
 Draw 10 of [seed 20261207](../samples/draws-20261207.csv) · stratum **`expensive`** · subclass `cluster_state` · p(draw) ≈ 6.7e-3
+Value kinds ([provenance](../notes/provenance.md)): 🍌 measured · 🥝 systematics · 🍋 semi-empirical · 🍊 theory-calc quoted by a data source · 🍎 conventional model (named) · 🍏 Binyamin-derived · 🍍 fitted. Where "Who / when" names an evaluation (NUBASE2020, ENSDF, AME2020), the value is the evaluators' adopted one; the underlying measurements were not traced unless a paper is named.
 (Id per [schema.md](../schema.md): `-L1` is ENSDF adopted level 1; the sampler's first id was `nuc-8-8-x6049`.)
 
-**Verdict: exists; well known since early nuclear spectroscopy. T½ = 67(5) ps. Because it is 0⁺ → 0⁺, it cannot emit a single γ ray and decays by e⁺e⁻ pair emission (E0). Lattice EFT pictures it as a square of four α clusters.**
+**Verdict: exists; well known since early nuclear spectroscopy. T½ = 🍌 67(5) ps. Because it is 0⁺ → 0⁺, it cannot emit a single γ ray and decays by e⁺e⁻ pair emission (E0). Lattice EFT pictures it as a square of four α clusters.**
 
 ## Observed?
 
-Yes, a long-established state. The evaluated value is E* = 6049.4(10) keV, Jπ = 0⁺₂, T½ = 67(5) ps ([ENSDF via IAEA Live Chart levels](https://nds.iaea.org/relnsd/v1/data?fields=levels&nuclides=16o), evaluators Kelley, Tilley, Weller & Cheves, cut-off 1992-12-31). The first observation was not traced in this pass.
+Yes, a long-established state. The evaluated value is E* = 🍌 6049.4(10) keV, Jπ = 0⁺₂, T½ = 🍌 67(5) ps ([ENSDF via IAEA Live Chart levels](https://nds.iaea.org/relnsd/v1/data?fields=levels&nuclides=16o), evaluators Kelley, Tilley, Weller & Cheves, cut-off 1992-12-31). The first observation was not traced in this pass.
 
 ## Look away and look back
 
@@ -24,13 +25,13 @@ Yes, a long-established state. The evaluated value is E* = 6049.4(10) keV, Jπ =
 
 ## Measured properties
 
-| Property | Value | Source |
+| Property | Value | Who / when |
 |---|---|---|
-| E* | 6049.4(10) keV | ENSDF (Live Chart) |
-| T½ | 67(5) ps | ENSDF (Live Chart) |
-| Jπ | 0⁺ | ENSDF |
+| E* | 🍌 6049.4(10) keV | ENSDF (Live Chart) |
+| T½ | 🍌 67(5) ps | ENSDF (Live Chart) |
+| Jπ | 🍌 0⁺ | ENSDF |
 | E0 strength ρ² | blank (not gathered) | — |
-| next level | 3⁻ at 6129.89(4) keV, T½ 18.4(5) ps, μ = 1.668(12) μN | ENSDF (Live Chart) |
+| next level | 🍌 3⁻ at 6129.89(4) keV, T½ 18.4(5) ps, μ = 1.668(12) μN | ENSDF (Live Chart) |
 
 ## Why conventional theory finds this hard / expensive
 

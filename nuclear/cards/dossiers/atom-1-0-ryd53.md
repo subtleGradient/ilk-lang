@@ -1,6 +1,7 @@
 # atom-1-0-ryd53 — hydrogen atom in a Rydberg state with n = 53
 
 Draw 6 of [seed 20261206](../samples/draws-20261206.csv) · stratum `existence` · category `excited_atom` · p(draw) ≈ 2.0e-5
+Value kinds ([provenance](../notes/provenance.md)): 🍌 measured · 🥝 systematics · 🍋 semi-empirical · 🍊 theory-calc quoted by a data source · 🍎 conventional model (named) · 🍏 Binyamin-derived · 🍍 fitted. Where "Who / when" names an evaluation (NUBASE2020, ENSDF, AME2020), the value is the evaluators' adopted one; the underlying measurements were not traced unless a paper is named.
 
 **Verdict: exists. Hydrogen Rydberg states this high are made in the lab and occur in interstellar ionized gas. Lifetime: microseconds to milliseconds depending on angular momentum, shortened further by blackbody radiation.**
 
@@ -11,14 +12,14 @@ Draw 6 of [seed 20261206](../samples/draws-20261206.csv) · stratum `existence` 
 
 ## Theoretically possible?
 
-Yes. It is an exact bound eigenstate of hydrogen. Conventional values from the Bohr/Schrödinger formula with reduced mass, using CODATA 2018 R∞ = 10 973 731.568 160(21) m⁻¹ and m_e/m_p = 1/1836.152 673 43 (our arithmetic, labelled *conventional*):
+Yes. It is an exact bound eigenstate of hydrogen. Conventional values from the Bohr/Schrödinger formula with reduced mass, using CODATA 2018 R∞ = 🍌 10 973 731.568 160(21) m⁻¹ and m_e/m_p = 1/1836.152 673 43 (our arithmetic, labelled *conventional*):
 
 | Quantity | Value |
 |---|---|
-| binding energy R_H/n² | 39.0451 cm⁻¹ = 4.841 meV |
-| transition 54 → 53 (H53α) | 42.952 GHz |
-| transition 53 → 52 | 45.454 GHz |
-| length scale n² a₀ (reduced-mass corrected) | 148.7 nm (the mean radius for low ℓ is about 1.5 times this) |
+| binding energy R_H/n² | 🍎 39.0451 cm⁻¹ = 4.841 meV |
+| transition 54 → 53 (H53α) | 🍎 42.952 GHz |
+| transition 53 → 52 | 🍎 45.454 GHz |
+| length scale n² a₀ (reduced-mass corrected) | 🍎 148.7 nm (the mean radius for low ℓ is about 1.5 times this) |
 
 Fine-structure, Lamb-shift and hyperfine corrections are ignored; at this n they are far below the 4.8 meV binding energy.
 
@@ -35,7 +36,7 @@ Two-photon or three-photon laser excitation from a supersonic H beam (as in Seil
 
 ## Measured properties
 
-| Property | Value | Source |
+| Property | Value | Who / when |
 |---|---|---|
 | level energy, n = 53 | blank: no direct measurement found; conventional 39.0451 cm⁻¹ binding from R∞ (CODATA) | — |
 | lifetime | blank for n = 53 | — |

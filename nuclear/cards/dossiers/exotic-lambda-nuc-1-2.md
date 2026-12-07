@@ -1,17 +1,18 @@
 # exotic-lambda-nuc-1-2 — hyperhydrogen-4 (⁴ΛH: 1 proton, 2 neutrons, 1 Λ)
 
 Draw 13 of [seed 20261206](../samples/draws-20261206.csv) · stratum `existence` · category `hypernucleus` · tags `exotic_hyper` · p(draw) ≈ 6.1e-3
+Value kinds ([provenance](../notes/provenance.md)): 🍌 measured · 🥝 systematics · 🍋 semi-empirical · 🍊 theory-calc quoted by a data source · 🍎 conventional model (named) · 🍏 Binyamin-derived · 🍍 fitted. Where "Who / when" names an evaluation (NUBASE2020, ENSDF, AME2020), the value is the evaluators' adopted one; the underlying measurements were not traced unless a paper is named.
 (Earlier sampler ids were `exotic-hyp-L-1-3` and `exotic-hyp-L-1-2`; now in [schema.md](../schema.md) form.)
 
-**Verdict: exists and is well measured. Lifetime τ = 218 ± 6 ± 13 ps, shorter than the free Λ's 261.7 ps. It is the anchor of the A = 4 charge-symmetry-breaking puzzle.**
+**Verdict: exists and is well measured. Lifetime τ = 🍌 218 ± 6 ± 13 ps, shorter than the free Λ's 261.7 ps. It is the anchor of the A = 4 charge-symmetry-breaking puzzle.**
 
 ## Observed?
 
 Yes. It has been known since the emulsion era; the first observation was not traced in this pass. Modern measurements:
-- **MAMI (A1), decay-pion spectroscopy:** a monochromatic π⁻ peak at p_π ≈ 133 MeV/c from stopped ⁴ΛH → ⁴He + π⁻, giving **B_Λ = 2.12 ± 0.01 (stat) ± 0.09 (syst) MeV** ([Esser et al., PRL 114, 232501 (2015)](https://doi.org/10.1103/PhysRevLett.114.232501)).
-- **STAR, Au+Au at √s_NN = 3 GeV:** **B_Λ(⁴ΛH) = 2.24 ± 0.02 ± 0.04 MeV** and B_Λ(⁴ΛHe) = 2.39 ± 0.05 ± 0.05 MeV. The ground-state charge-symmetry breaking (CSB) is **0.15 ± 0.05 ± 0.04 MeV**; in the 1⁺ excited states it is **−0.17 ± 0.05 ± 0.04 MeV** ([STAR, arXiv:2606.06873 (2026)](https://arxiv.org/abs/2606.06873), preprint).
-- **J-PARC E13:** ⁴ΛHe 1⁺→0⁺ γ-ray spacing of 1406 ± 2 ± 2 keV. Compared with ⁴ΛH, this shows CSB that is large in the 0⁺ state and vanishingly small in 1⁺, i.e. spin-dependent ([Yamamoto et al., PRL 115, 222501 (2015)](https://doi.org/10.1103/PhysRevLett.115.222501)).
-- **Lifetime (STAR):** τ(⁴ΛH) = 218 ± 6 ± 13 ps, alongside τ(³ΛH) = 221 ± 15 ± 19 ps ([STAR, PRL 128, 202301 (2022)](https://doi.org/10.1103/PhysRevLett.128.202301)).
+- **MAMI (A1), decay-pion spectroscopy:** a monochromatic π⁻ peak at p_π ≈ 133 MeV/c from stopped ⁴ΛH → ⁴He + π⁻, giving **B_Λ = 🍌 2.12 ± 0.01 (stat) ± 0.09 (syst) MeV** ([Esser et al., PRL 114, 232501 (2015)](https://doi.org/10.1103/PhysRevLett.114.232501)).
+- **STAR, Au+Au at √s_NN = 3 GeV:** **B_Λ(⁴ΛH) = 🍌 2.24 ± 0.02 ± 0.04 MeV** and B_Λ(⁴ΛHe) = 🍌 2.39 ± 0.05 ± 0.05 MeV. The ground-state charge-symmetry breaking (CSB) is **🍌 0.15 ± 0.05 ± 0.04 MeV**; in the 1⁺ excited states it is **🍌 −0.17 ± 0.05 ± 0.04 MeV** ([STAR, arXiv:2606.06873 (2026)](https://arxiv.org/abs/2606.06873), preprint).
+- **J-PARC E13:** ⁴ΛHe 1⁺→0⁺ γ-ray spacing of 🍌 1406 ± 2 ± 2 keV. Compared with ⁴ΛH, this shows CSB that is large in the 0⁺ state and vanishingly small in 1⁺, i.e. spin-dependent ([Yamamoto et al., PRL 115, 222501 (2015)](https://doi.org/10.1103/PhysRevLett.115.222501)).
+- **Lifetime (STAR):** τ(⁴ΛH) = 🍌 218 ± 6 ± 13 ps, alongside τ(³ΛH) = 🍌 221 ± 15 ± 19 ps ([STAR, PRL 128, 202301 (2022)](https://doi.org/10.1103/PhysRevLett.128.202301)).
 - **Antimatter partner:** antihyperhydrogen-4 (Λ̄ + p̄ + 2n̄) was observed by STAR, with 15.6 candidates over an estimated background of 6.4 ([Nature 632, 1026 (2024)](https://doi.org/10.1038/s41586-024-07823-0)).
 
 ## Look away and look back
@@ -28,12 +29,12 @@ Yes. It has been known since the emulsion era; the first observation was not tra
 
 ## Measured properties
 
-| Property | Value | Source |
+| Property | Value | Who / when |
 |---|---|---|
-| B_Λ (0⁺) | 2.12 ± 0.01 ± 0.09 MeV (MAMI); 2.24 ± 0.02 ± 0.04 MeV (STAR) | Esser 2015; STAR 2026 |
-| lifetime | 218 ± 6 ± 13 ps | STAR 2022 |
-| CSB ΔB_Λ(0⁺) vs ⁴ΛHe | 0.15 ± 0.05 ± 0.04 MeV (STAR 2026); earlier compilation 230 ± 90 keV | STAR 2026; [Gazda & Gal, NPA 954, 161 (2016)](https://doi.org/10.1016/j.nuclphysa.2016.05.015) |
-| CSB ΔB_Λ(1⁺) | −0.17 ± 0.05 ± 0.04 MeV | STAR 2026 |
+| B_Λ (0⁺) | 🍌 2.12 ± 0.01 ± 0.09 MeV (MAMI); 2.24 ± 0.02 ± 0.04 MeV (STAR) | Esser 2015; STAR 2026 |
+| lifetime | 🍌 218 ± 6 ± 13 ps | STAR 2022 |
+| CSB ΔB_Λ(0⁺) vs ⁴ΛHe | 🍌 0.15 ± 0.05 ± 0.04 MeV (STAR 2026); earlier compilation 230 ± 90 keV | STAR 2026; [Gazda & Gal, NPA 954, 161 (2016)](https://doi.org/10.1016/j.nuclphysa.2016.05.015) |
+| CSB ΔB_Λ(1⁺) | 🍌 −0.17 ± 0.05 ± 0.04 MeV | STAR 2026 |
 | Jπ | 0⁺ ground, 1⁺ excited | E13; STAR |
 
 ## Open questions / why it's interesting
