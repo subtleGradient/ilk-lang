@@ -1,7 +1,7 @@
 ---
 id: task-nuclear-gap-loop-correlated-states
 level: low
-status: in-progress
+status: done
 blocked_by: []
 ---
 
@@ -38,3 +38,9 @@ from the code, not by fitting. Renormalize. Label the result an extension.
 
 Done when committed in that order with a verdict, or with a documented stop if the correlation
 operator cannot be extracted from M04 without our own choices (list them).
+
+## Evidence
+
+- **Documented stop:** [source audit and missing choices](../nuclear/theory/results/corr-states-audit.md) and [gap-loop verdict](../nuclear/gap-loop/lap-corr-states.md) committed in `01e542c` (claim `adca783`). M04 fixes radial channel solutions, not a unique action on a projected many-body ket. No fix, observable calculation, validation exposure, or lockbox opening.
+- `sha256sum 'repos/asymmetric-tensor/Nuclear Geometry/trefoil_04_part2_quantum_gcm_z3_to_z7.py'` on gold matched the existing exporter's SHA-256. The audit follows lines 291–469 from radial amplitudes to energy coefficients, and lines 1043–1352 into the Slater energy and norm kernels.
+- Import/pin check on `tosh` using `tools/ilk-remote --no-merge tosh --lane corr-states --rm --`, `OPENBLAS_NUM_THREADS=1`, `PYTHONPATH=nuclear/theory/machines`, and `ilk-python -B`: imported `a3_moments`, `c14_gt`, `c14_gt_states`, `gt_matrix`, `gt_matrix_locv`, `he4_ff`, `trinucleon_ff`, and `trinucleon_ff_locv`; asserted the synced M04 digest equaled `trinucleon_ff_locv.SHA_M04`. Pin `03af72a68c705d12448070b69044686253d787eb`; 0.136 s wall and 32,732 KiB peak RSS for imports and digest. Lane removed. The state exports and operators were not modified.
