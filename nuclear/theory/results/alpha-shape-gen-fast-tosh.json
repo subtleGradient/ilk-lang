@@ -1,0 +1,486 @@
+{
+  "qualified": true,
+  "fingerprint": {
+    "library": "9eb1da6708b7791f2cfbeff2320f25853b4b2f455555a5db07019671c2a3a692",
+    "binding": "a5159c562722aaa8da1e1cdbd70f73e15dc78dc99a998b9e86ef695cab8398fb",
+    "symbol": "ilk_proj__x86_64_v3",
+    "platform": "Linux-7.3.6-11-omarchy-x86_64-with-glibc2.44"
+  },
+  "cases": [
+    {
+      "count": 4,
+      "grid": 6,
+      "restart": 0,
+      "reference": "alpha-shape-gen-pilot.jsonl",
+      "evaluation": {
+        "E_LOCV4": -131.21669414691593,
+        "E_C3": -130.15255462147334,
+        "rE": 2.6320716057953524,
+        "norm": 0.1067275230987171,
+        "reps": 24,
+        "s": 0.008
+      },
+      "relative_errors": {
+        "E_C3": 6.206146707654625e-14,
+        "E_LOCV4": 3.297362383136715e-14,
+        "norm": 1.4432899320127035e-15,
+        "rE": 2.220446049250313e-16
+      },
+      "match": true
+    },
+    {
+      "count": 4,
+      "grid": 6,
+      "restart": 1,
+      "reference": "alpha-shape-gen-pilot.jsonl",
+      "evaluation": {
+        "E_LOCV4": -103.50506732142274,
+        "E_C3": -102.07677302518611,
+        "rE": 2.7244231658053653,
+        "norm": 0.011199263005273033,
+        "reps": 239,
+        "s": 0.022
+      },
+      "relative_errors": {
+        "E_C3": 1.7108536809473662e-13,
+        "E_LOCV4": 1.6009416015094757e-13,
+        "norm": 0.0,
+        "rE": 2.220446049250313e-16
+      },
+      "match": true
+    },
+    {
+      "count": 5,
+      "grid": 6,
+      "restart": 0,
+      "reference": "alpha-shape-gen-pilot.jsonl",
+      "evaluation": {
+        "E_LOCV4": -163.1764161243545,
+        "E_C3": -161.5094373415461,
+        "rE": 2.8728988050350526,
+        "norm": 0.008154681442697346,
+        "reps": 222,
+        "s": 0.053
+      },
+      "relative_errors": {
+        "E_C3": 1.0325074129013956e-13,
+        "E_LOCV4": 4.285460875053104e-14,
+        "norm": 2.220446049250313e-16,
+        "rE": 3.3306690738754696e-16
+      },
+      "match": true
+    },
+    {
+      "count": 5,
+      "grid": 6,
+      "restart": 1,
+      "reference": "alpha-shape-gen-pilot.jsonl",
+      "evaluation": {
+        "E_LOCV4": -147.96330327407605,
+        "E_C3": -147.3077138101118,
+        "rE": 3.0805761825403697,
+        "norm": 0.007017925901322921,
+        "reps": 229,
+        "s": 0.034
+      },
+      "relative_errors": {
+        "E_C3": 1.474376176702208e-13,
+        "E_LOCV4": 1.0147438445073931e-13,
+        "norm": 3.3306690738754696e-16,
+        "rE": 1.1102230246251565e-16
+      },
+      "match": true
+    },
+    {
+      "count": 6,
+      "grid": 6,
+      "restart": 0,
+      "reference": "alpha-shape-gen-pilot.jsonl",
+      "evaluation": {
+        "E_LOCV4": -191.84692371623618,
+        "E_C3": -189.3979623852407,
+        "rE": 2.9954597306328434,
+        "norm": 0.008964616581205996,
+        "reps": 29,
+        "s": 0.012
+      },
+      "relative_errors": {
+        "E_C3": 1.9018120411828932e-13,
+        "E_LOCV4": 8.992806499463768e-14,
+        "norm": 1.5543122344752192e-15,
+        "rE": 2.220446049250313e-16
+      },
+      "match": true
+    },
+    {
+      "count": 6,
+      "grid": 6,
+      "restart": 1,
+      "reference": "alpha-shape-gen-pilot.jsonl",
+      "evaluation": {
+        "E_LOCV4": -188.62704263162428,
+        "E_C3": -186.24972045629062,
+        "rE": 2.9555215613479033,
+        "norm": 0.012881382513778811,
+        "reps": 232,
+        "s": 0.088
+      },
+      "relative_errors": {
+        "E_C3": 1.80855330711438e-13,
+        "E_LOCV4": 9.325873406851315e-14,
+        "norm": 4.440892098500626e-16,
+        "rE": 1.1102230246251565e-16
+      },
+      "match": true
+    },
+    {
+      "count": 7,
+      "grid": 6,
+      "restart": 0,
+      "reference": "alpha-shape-gen-pilot.jsonl",
+      "evaluation": {
+        "E_LOCV4": -234.45137384486097,
+        "E_C3": -230.88889908390237,
+        "rE": 3.1048103584726485,
+        "norm": 0.003314321101019068,
+        "reps": 61,
+        "s": 0.043
+      },
+      "relative_errors": {
+        "E_C3": 2.509104035652854e-13,
+        "E_LOCV4": 2.928768338961163e-13,
+        "norm": 6.661338147750939e-16,
+        "rE": 2.220446049250313e-16
+      },
+      "match": true
+    },
+    {
+      "count": 7,
+      "grid": 6,
+      "restart": 1,
+      "reference": "alpha-shape-gen-pilot.jsonl",
+      "evaluation": {
+        "E_LOCV4": -217.84346497392255,
+        "E_C3": -216.1790889039076,
+        "rE": 3.313513171187873,
+        "norm": 0.0012094519754587473,
+        "reps": 179,
+        "s": 0.118
+      },
+      "relative_errors": {
+        "E_C3": 6.232792060245629e-13,
+        "E_LOCV4": 5.558886684298159e-13,
+        "norm": 4.440892098500626e-16,
+        "rE": 2.220446049250313e-16
+      },
+      "match": true
+    },
+    {
+      "count": 8,
+      "grid": 6,
+      "restart": 0,
+      "reference": "alpha-shape-gen-pilot.jsonl",
+      "evaluation": {
+        "E_LOCV4": -277.57769883543335,
+        "E_C3": -272.6329382679027,
+        "rE": 3.166886000413434,
+        "norm": 0.0015222809654461809,
+        "reps": 61,
+        "s": 0.088
+      },
+      "relative_errors": {
+        "E_C3": 1.8074430840897548e-13,
+        "E_LOCV4": 2.657873920952625e-13,
+        "norm": 2.886579864025407e-15,
+        "rE": 0.0
+      },
+      "match": true
+    },
+    {
+      "count": 8,
+      "grid": 6,
+      "restart": 1,
+      "reference": "alpha-shape-gen-pilot.jsonl",
+      "evaluation": {
+        "E_LOCV4": -250.04942014464686,
+        "E_C3": -245.1766501918153,
+        "rE": 3.2459459301458193,
+        "norm": 0.0005975076390236049,
+        "reps": 133,
+        "s": 0.184
+      },
+      "relative_errors": {
+        "E_C3": 1.163513729807164e-13,
+        "E_LOCV4": 5.548894677076532e-13,
+        "norm": 7.771561172376096e-16,
+        "rE": 2.220446049250313e-16
+      },
+      "match": true
+    },
+    {
+      "count": 9,
+      "grid": 6,
+      "restart": 0,
+      "reference": "alpha-shape-gen-pilot.jsonl",
+      "evaluation": {
+        "E_LOCV4": -311.4081791045137,
+        "E_C3": -305.21481396894643,
+        "rE": 3.310377566096403,
+        "norm": 0.00045675940643359625,
+        "reps": 32,
+        "s": 0.11
+      },
+      "relative_errors": {
+        "E_C3": 1.0698109065288008e-12,
+        "E_LOCV4": 1.0837997166390778e-12,
+        "norm": 1.1102230246251565e-15,
+        "rE": 2.220446049250313e-16
+      },
+      "match": true
+    },
+    {
+      "count": 9,
+      "grid": 6,
+      "restart": 1,
+      "reference": "alpha-shape-gen-pilot.jsonl",
+      "evaluation": {
+        "E_LOCV4": -294.3948078851507,
+        "E_C3": -286.3024906858593,
+        "rE": 3.3387082384011517,
+        "norm": 0.0003822228255880761,
+        "reps": 145,
+        "s": 0.398
+      },
+      "relative_errors": {
+        "E_C3": 1.361799562005217e-12,
+        "E_LOCV4": 1.2471135235614383e-12,
+        "norm": 4.440892098500626e-16,
+        "rE": 0.0
+      },
+      "match": true
+    },
+    {
+      "count": 10,
+      "grid": 6,
+      "restart": 0,
+      "reference": "alpha-shape-gen-pilot.jsonl",
+      "evaluation": {
+        "E_LOCV4": -351.52882990300736,
+        "E_C3": -343.7085875357163,
+        "rE": 3.396379775489529,
+        "norm": 0.0005269618367105132,
+        "reps": 16,
+        "s": 0.09
+      },
+      "relative_errors": {
+        "E_C3": 4.551914400963142e-14,
+        "E_LOCV4": 1.163513729807164e-13,
+        "norm": 7.771561172376096e-16,
+        "rE": 0.0
+      },
+      "match": true
+    },
+    {
+      "count": 10,
+      "grid": 6,
+      "restart": 1,
+      "reference": "alpha-shape-gen-pilot.jsonl",
+      "evaluation": {
+        "E_LOCV4": -355.67802202869285,
+        "E_C3": -348.8870036055996,
+        "rE": 3.422037993681847,
+        "norm": 0.0015602196357817147,
+        "reps": 208,
+        "s": 0.897
+      },
+      "relative_errors": {
+        "E_C3": 8.373302051722931e-13,
+        "E_LOCV4": 7.291944825738028e-13,
+        "norm": 1.7763568394002505e-15,
+        "rE": 0.0
+      },
+      "match": true
+    },
+    {
+      "count": 13,
+      "grid": 6,
+      "restart": 0,
+      "reference": "alpha-shape-gen-pilot.jsonl",
+      "evaluation": {
+        "E_LOCV4": -496.67066616106695,
+        "E_C3": -483.44505979632817,
+        "rE": 3.607892186507339,
+        "norm": 1.8110920087259824e-05,
+        "reps": 65,
+        "s": 1.153
+      },
+      "relative_errors": {
+        "E_C3": 2.2162272017567375e-12,
+        "E_LOCV4": 2.1536106231678787e-12,
+        "norm": 2.4424906541753444e-15,
+        "rE": 0.0
+      },
+      "match": true
+    },
+    {
+      "count": 13,
+      "grid": 6,
+      "restart": 1,
+      "reference": "alpha-shape-gen-pilot.jsonl",
+      "evaluation": {
+        "E_LOCV4": -459.1113654737454,
+        "E_C3": -442.031083606397,
+        "rE": 3.6052954514264233,
+        "norm": 3.8071382747423926e-05,
+        "reps": 47,
+        "s": 0.856
+      },
+      "relative_errors": {
+        "E_C3": 3.092637257395836e-12,
+        "E_LOCV4": 4.22262225185932e-12,
+        "norm": 3.1086244689504383e-15,
+        "rE": 2.220446049250313e-16
+      },
+      "match": true
+    },
+    {
+      "count": 14,
+      "grid": 6,
+      "restart": 0,
+      "reference": "alpha-shape-gen-pilot.jsonl",
+      "evaluation": {
+        "E_LOCV4": -544.1313904026176,
+        "E_C3": -528.7313684042832,
+        "rE": 3.663034997019986,
+        "norm": 2.258184175037269e-05,
+        "reps": 15,
+        "s": 0.459
+      },
+      "relative_errors": {
+        "E_C3": 3.1963320878958257e-12,
+        "E_LOCV4": 3.1752378504279477e-12,
+        "norm": 4.440892098500626e-16,
+        "rE": 0.0
+      },
+      "match": true
+    },
+    {
+      "count": 14,
+      "grid": 6,
+      "restart": 1,
+      "reference": "alpha-shape-gen-pilot.jsonl",
+      "evaluation": {
+        "E_LOCV4": -487.72065359807135,
+        "E_C3": -459.34269991448224,
+        "rE": 3.469114308422047,
+        "norm": 2.529842685568629e-05,
+        "reps": 70,
+        "s": 1.796
+      },
+      "relative_errors": {
+        "E_C3": 3.5763614292250168e-12,
+        "E_LOCV4": 8.676392937445598e-13,
+        "norm": 3.3306690738754696e-15,
+        "rE": 0.0
+      },
+      "match": true
+    },
+    {
+      "count": 4,
+      "grid": 6,
+      "restart": 0,
+      "reference": "alpha-shape-gen-oxygen.jsonl",
+      "evaluation": {
+        "E_LOCV4": -132.96317198595688,
+        "E_C3": -131.50369490484266,
+        "rE": 2.572896213506125,
+        "norm": 0.09687744656234436,
+        "reps": 252,
+        "s": 0.014
+      },
+      "relative_errors": {
+        "E_C3": 8.388534311620788e-11,
+        "E_LOCV4": 7.533007551074888e-11,
+        "norm": 4.440892098500626e-15,
+        "rE": 5.551115123125783e-16
+      },
+      "match": true
+    },
+    {
+      "count": 4,
+      "grid": 10,
+      "restart": 0,
+      "reference": "alpha-shape-gen-oxygen.jsonl",
+      "evaluation": {
+        "E_LOCV4": -132.61384022786746,
+        "E_C3": -131.10402372374563,
+        "rE": 2.562530767499808,
+        "norm": 0.11333665088578304,
+        "reps": 1100,
+        "s": 0.084
+      },
+      "relative_errors": {
+        "E_C3": 8.233957959902227e-11,
+        "E_LOCV4": 7.393119449972119e-11,
+        "norm": 3.885780586188048e-15,
+        "rE": 4.440892098500626e-16
+      },
+      "match": true
+    },
+    {
+      "count": 4,
+      "grid": 14,
+      "restart": 0,
+      "reference": "alpha-shape-gen-oxygen.jsonl",
+      "evaluation": {
+        "E_LOCV4": -132.60079721797882,
+        "E_C3": -131.08149428044342,
+        "rE": 2.560971118753391,
+        "norm": 0.11436785603271521,
+        "reps": 2940,
+        "s": 0.275
+      },
+      "relative_errors": {
+        "E_C3": 8.219047664681511e-11,
+        "E_LOCV4": 7.37543359718984e-11,
+        "norm": 2.220446049250313e-16,
+        "rE": 2.220446049250313e-16
+      },
+      "match": true
+    },
+    {
+      "count": 4,
+      "grid": 20,
+      "restart": 0,
+      "reference": "alpha-shape-gen-oxygen.jsonl",
+      "evaluation": {
+        "E_LOCV4": -132.6005638787323,
+        "E_C3": -131.0812625059461,
+        "rE": 2.5609716238691096,
+        "norm": 0.11436816127144225,
+        "reps": 8400,
+        "s": 0.488
+      },
+      "relative_errors": {
+        "E_C3": 8.218759006695109e-11,
+        "E_LOCV4": 7.376432797912003e-11,
+        "norm": 6.661338147750939e-16,
+        "rE": 2.220446049250313e-16
+      },
+      "match": true
+    }
+  ],
+  "environment": {
+    "pin": "03af72a",
+    "sha256": "f49585c12193a5d1c3b29949edcc0bf976c6e8d425407f8e97ee23587b0b94ff",
+    "host": "tosh",
+    "platform": "Linux-7.3.6-11-omarchy-x86_64-with-glibc2.44",
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "cpu_count": 8,
+    "time_utc": "2026-12-07T17:23:20Z"
+  },
+  "wall_s": 10.086155466007767,
+  "peak_rss_MiB": 87.49609375
+}

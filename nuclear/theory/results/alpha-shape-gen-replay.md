@@ -57,6 +57,43 @@ continuous scale minimization alone gains only 0.01433 MeV.
 controls](alpha-shape-gen-oxygen-control.json), cake, 21.7 s / 153.0 MiB.
 Both runs used upstream Python unchanged.
 
+## Cost on the nine exposed cores
+
+[Python timing fixture](alpha-shape-gen-pilot.jsonl): at Euler order 6, one
+lattice cut and one randomly displaced cut per exposed core, tosh, 532.9 s /
+849.1 MiB. These 18 initial energies are **not** minimized energies.
+[Native rotation counts](alpha-shape-gen-workboard.jsonl): cake, 12.7 s /
+1561.3 MiB. The counts are read immediately before the upstream Hamiltonian
+loop; no representative was sampled or dropped.
+
+The compiled [`m05core`](../../../proto/m05core.ilk/m05core.py) at `219889c` was
+checked *before* using it for optimization. Compared with the 18 starts plus
+the four ¹⁶O free-shape fits (Euler orders 6, 10, 14, 20), the representative
+counts matched exactly in all 22 cases. Worst relative differences over norm,
+both energy columns and radius: \(8.39\times10^{-11}\) on
+[tosh](alpha-shape-gen-fast-tosh.json), \(7.54\times10^{-10}\) on
+[cake](alpha-shape-gen-fast-cake.json). Receipts record the library and binding
+hashes. Both used two native threads; cake used GCC 16.2 because this revision
+did not compile with Apple Clang.
+
+| Core | Displaced start: representatives at order 28 | Order 6, Python tosh (s) | Order 6, C cake (s) |
+|---|---:|---:|---:|
+| ¹⁶O | 20,658 | 0.752 | 0.012 |
+| ²⁰Ne | 20,528 | 1.141 | 0.025 |
+| ²⁴Mg | 19,728 | 4.014 | 0.041 |
+| ²⁸Si | 15,177 | 6.172 | 0.061 |
+| ³²S | 11,317 | 10.586 | 0.082 |
+| ³⁶Ar | 9,825 | 23.375 | 0.176 |
+| ⁴⁰Ca | 18,886 | 64.799 | 0.385 |
+| ⁵²Fe | 1,389 | 76.926 | 0.368 |
+| ⁵⁶Ni | 1,809 | 179.512 | 0.767 |
+
+For the displaced ⁵⁶Ni start the [native board](alpha-shape-gen-nickel-work.jsonl)
+has 8,456 representatives at order 48, versus just 70 at order 6. At the
+measured order-6 rate that implies about **93 seconds per energy and one hour
+per 39-component forward-difference gradient** on two cake threads. This is
+an extrapolation at one geometry, not a measured search time.
+
 ## For Binyamin
 
 The scale-collapse fix survives this ¹⁶O replay. Releasing all four α centres
