@@ -71,3 +71,4 @@ neutron, “I just need some space.” The neutron compares the confessionals.
 - [ ] Write and storyboard one vertical short with a confessional and a reunion cutaway.
 - [ ] Build the characters and villa set, then animate, voice, caption and render the pilot.
 - [ ] Reuse the cast for a follow-up in which somebody responds to the first episode.
+- [ ] Run [competing gag rooms and account auditions](../log/2026/12/2026-12-07-1125-particle-villa-gag-derby/2026-12-07-1125-particle-villa-gag-derby.md). Keep Tom's picks as detachable bits, build mini and medium arcs inside the winning feeds, and earn a mixed-style crossover at the end of a larger arc.
