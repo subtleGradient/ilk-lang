@@ -756,6 +756,31 @@ Measured values that disagree with each other or with models, and bookkeeping th
 
     **likely cause:** evaluation.
 
+## Added in round 21 (seed 20261248, `--no-repeat`)
+
+112. **²⁷¹Hs: discovered (2008, six chains) but no adopted half-life.** NUBASE2020 has only an estimate, 10# s, and the Live Chart has none. The same pattern as ¹⁴⁰Dy (item 109), here for a superheavy. → [nuc-108-163](../dossiers/nuc-108-163.md)
+
+    **likely cause:** evaluation (chains measured through chemistry, with lifetimes perhaps not separable from transport time; not checked).
+
+113. **Live Chart export oddities, two more.**
+    - ¹⁰²Y's ground-state Jπ is exported as the string "HIGH J".
+    - ²⁶⁹Sg's half-life is "1.3E2" s with uncertainty "+10 −4", which reads as 130 (+100 −40) s only if uncertainties are in last-digit units. ⁹¹Nb's "6.8E+2 ± 13" y fits that reading (680(130) y in NUBASE).
+    - → [nuc-39-63](../dossiers/nuc-39-63.md), [nuc-106-163](../dossiers/nuc-106-163.md)
+
+    **likely cause:** evaluation export.
+
+114. **Dy charge radii with ± 0.24 fm uncertainties, a second case.** ¹⁴⁹Dy 5.0567(2394) fm, after ¹⁵²Dy's 5.0950(2482) fm (item 110). → [nuc-66-83](../dossiers/nuc-66-83.md)
+
+    **likely cause:** measurement (a common, poorly constrained method for neutron-deficient Dy; source not checked).
+
+115. **More isomer discovery-year disagreements.**
+    - ¹⁷⁵Hf 19/2⁺ (1.10 µs): NUBASE 1990, FRIB 1980.
+    - ¹⁹⁷Pb 21/2⁻ (1.15 µs): NUBASE 1978, FRIB 1977.
+    - ¹⁹⁷Tl: NUBASE dates its isomer (1953) before the ground state (1955).
+    - → [nuc-72-103-m1](../dossiers/nuc-72-103-m1.md), [nuc-82-115-m2](../dossiers/nuc-82-115-m2.md), [nuc-81-116](../dossiers/nuc-81-116.md)
+
+    **likely cause:** evaluation.
+
 ## Mine (sampler and dossier errors caught)
 
 - **Hypernucleus ids and status.** The v1 hand list mixed id conventions and marked ²⁰⁹ΛPb "observed"; only ²⁰⁸ΛPb has been measured ([PRC 53, 1210 (1996)](https://doi.org/10.1103/PhysRevC.53.1210)). Fixed, with weights kept. → [exotic-lambda-nuc-82-126](../dossiers/exotic-lambda-nuc-82-126.md)
@@ -847,3 +872,6 @@ Measured values that disagree with each other or with models, and bookkeeping th
   - **Memory-typed details replaced.** Production details for ²⁷⁸Nh (naming claim, cross-section scale) were typed from memory. They are replaced with FRIB's text.
   - **Unchecked claims removed or verified.** Pd's "only element with no s electrons" was not checked and is removed. ³He being the only stable Z > N nuclide besides ¹H was verified by scanning NUBASE. ²⁷¹Sg's "among the longest-lived" was verified and narrowed to "second-longest, after ²⁶⁹Sg".
   - **Wrong holes in my reports.** For several rounds I reported the coverage holes as "Z 0–8 and Z 9–20 far p-rich". `coverage.py` lists Z 104–118 and Z 9–20 far p-rich (Z 0–8 far p-rich has 0.0 % of sampler weight, so it is not counted). I had read the bold zeros in the table instead of the "Biggest undrawn regions" line. This round filled Z 104–118, leaving only Z 9–20.
+- **Round 21.**
+  - **Wrong discovery paper.** The FRIB helper picked the wrong paper on two of seven ambiguity flags: ²⁷¹Hs (2006 → FRIB's 2008Dv02) and ¹⁶⁸Tm (1948 → 1949Wi03). Both are corrected.
+  - **Memory-typed claims replaced.** "HsO₄ gas-phase chemistry" for ²⁷¹Hs is replaced by FRIB's COMPACT wording. A "third minimum" remark on ²³²Th's fission barrier is removed.
