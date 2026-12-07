@@ -25,3 +25,5 @@ Pairs 1–2 are the open bracket matches (Q3, Q4) and keep their partners. Pairs
 19. Two Fingers | two-fingers.png | Odd Earring | odd-earring.png
 20. Pink Brooch | pink-brooch.png | One Ticket | one-ticket.png
 21. Blue Flame | blue-flame.png | Tower Grip | tower-grip.png
+22. Pinned Letter | pinned-letter.png | Spare Vial | spare-vial.png
+23. Spice Tin | spice-tin.png | Widow's Ring | widows-ring.png
