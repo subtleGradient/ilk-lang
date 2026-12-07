@@ -1,0 +1,2 @@
+# matrix dumps of fullrun.py (about 1.5 MB each); the comparisons made from them are the compare-*.json files
+*.npz
