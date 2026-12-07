@@ -1,7 +1,7 @@
 ---
 id: task-nuclear-corr-states-variants
 level: low
-status: in-progress
+status: done
 blocked_by: []
 ---
 
@@ -45,6 +45,4 @@ Done when committed in order with a verdict. Add any forecast for something unme
 4. [⁶Li](../nuclear/theory/results/corr-variants-6Li.json) and [¹²C](../nuclear/theory/results/corr-variants-12C.json) raw estimates `eaefca3`; all 8 states × 8 replicate means per isotope checked for completeness and finiteness before committing.
 5. [Score, commands and resources](../nuclear/theory/results/corr-variants-score.md): no validation credit (0/3 primary rows). Numerical gates failed for both nuclei. Used Python on cake and tosh, cleaned both `corr-var` lanes. No M04 ¹⁶O packet, no unmeasured forecast, no holdout or lockbox score. No new author state prescription on #105/#106 during the run.
 
-## Status
-
-Reopened for the requested numerical precision rerun. Diagnose with uncorrelated norms only; commit deviations before rerunning validation.
+6. Requested precision rerun: [diagnosis and frozen numerical deviations](../nuclear/theory/results/corr-variants-precision-deviations.md) `1cfb6c7`; raw arrays `94c14e6`; [separate score and reproduction](../nuclear/theory/results/corr-variants-precision.md). Both identity norms passed (⁶Li 3.0713 ± 0.0370 vs 3.0516; ¹²C 0.9898 ± 0.0060 vs 1.0042). All three primary validation rows now pass the numerical gates and fail the physics comparisons. No forecast; both remote lanes cleaned.
