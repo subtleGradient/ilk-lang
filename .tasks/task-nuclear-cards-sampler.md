@@ -21,3 +21,9 @@ anomalies in `samples/weird.md` (e.g. 280Ds NUBASE 25(20) ms vs 2021 event at 51
 ENSDF branches sum to 112.5%; 16 NUBASE `non-exist` rows now rejected). Web search returned
 HTTP 402 all session; research used IAEA Live Chart, NUBASE/AME, FRIB, INSPIRE, arXiv, PDG, NIST.
 Task stays in progress: sampling continues.
+
+## Closeout order (2026-12-07)
+
+The user paused dataset growth: no new seeds. Finish only the open batch
+(`samples/draws-20261256.csv`), attach the block-bond v2 verdict already written into existing
+dossiers, update coverage, commit, and close. Anything else is deferred, not done.
