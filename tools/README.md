@@ -25,6 +25,34 @@ tools/ilk-remote ls tosh                                                # lane d
 tools/ilk-remote clean tosh [LANE|--all]                                # remove lane dirs
 ```
 
+### Long runs: `--detach`
+
+A foreground run is tied to the shell that launched it. If SSH drops, or the local shell times out and kills the
+launcher (exit 143), the receipt is lost and the remote process can keep running as an orphan. Run anything longer
+than a few minutes detached:
+
+```sh
+tools/ilk-remote tosh --lane my-lane --detach -- ilk-python nuclear/x.py   # sync, start, print the JOB id, return
+tools/ilk-remote status tosh JOB                    # running (with PIDs) / exited rc=N / died, and the log's tail
+tools/ilk-remote fetch tosh JOB --fetch nuclear/out.json   # full log, ledger merge, outputs; exits with CMD's rc
+tools/ilk-remote kill tosh JOB                      # end the job's whole process group, then fetch it
+tools/ilk-remote ps tosh [LANE]                     # every process working in a lane dir, orphans included
+```
+
+- **Survival.** The command runs in its own session (`setsid nohup`; Perl's `setsid` on macOS), so it does not
+  depend on any SSH connection. It does not survive a host reboot; `status` then says `died`. `systemd-run --user`
+  is not used, because without linger (tosh) its units end with the last login.
+- **Files.** The lane's `.ilk-remote/<job>.{log,rc}` hold stdout and stderr together, and the exit code.
+- **One unfetched job per lane.** Until a finished or dead job is fetched, syncing into its lane (foreground or
+  detached) and cleaning it are refused with exit 73, and `clean --all` skips it. Use another `--lane` meanwhile.
+- **Outputs.** A later sync never deletes a file a job wrote; `clean` does. A sync can still *overwrite* a file the
+  job changed if the worktree has the same path (for example, a tracked results file), so `--fetch` those first.
+  `fetch` lists what the job wrote, and can be repeated until the lane is synced or cleaned.
+- **`fetch` exit codes.** CMD's own; 76 while still running (copies what exists, does not mark it fetched); 70 if
+  the job died without an exit code; 1 if a copy failed (run it again).
+- **Orphans.** `kill` covers detached jobs. For a dropped foreground run, find it with `ps HOST LANE` and `kill` the
+  PIDs over SSH. Check the lane name first: other lanes belong to other workers.
+
 - **Sync.** The script sends the worktree as git sees it: every tracked file (including uncommitted changes and
   tracked files that an ignore rule matches, such as `nuclear/cards/data/models/rms.csv`), plus untracked files
   that git does not ignore. Git builds the list (`git ls-files -co --exclude-standard`), so `!` negations and
