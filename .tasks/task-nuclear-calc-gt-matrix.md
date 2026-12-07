@@ -1,7 +1,7 @@
 ---
 id: task-nuclear-calc-gt-matrix
 level: low
-status: in-progress
+status: done
 blocked_by: []
 ---
 
@@ -29,3 +29,24 @@ M05 Stage 4B's β half-lives (n, ³H, ¹⁵O, ¹⁷F, ³⁹Ca, ⁴¹Sc; ratios 0
 
 Done when ³H prereg, computation and score are committed in order, plus the Stage 4B
 substitution table and the ¹⁴C feasibility note.
+
+## Evidence
+
+- `7f5bb7e` [preregistered operator, sources and tolerances](../nuclear/theory/results/gt-matrix-prereg.md);
+  `f0c7484` [M03 contraction](../nuclear/theory/results/gt-matrix-m03.json);
+  `95de471` [M04 contraction](../nuclear/theory/results/gt-matrix-locv.json)
+  from the LOCV worker's `0156457` export; `e50c190`
+  [score, Stage 4B table and ¹⁴C feasibility](../nuclear/theory/results/gt-matrix.md).
+- Computed tritium \(B_{\rm GT}\): 2.89437 (M03), 2.99526 (LOCV). Both
+  fail both frozen comparisons. Stage 4B T½ at Σ = 0.18 / 0:
+  14.088 / 12.296 y (M03), 13.701 / 11.949 y (LOCV).
+- Cake, lane `gt-matrix`. Model runs using `ilk-python` and one BLAS thread:
+  M03 6.39 s / 194.4 MiB peak RSS; LOCV 0.40 s / 126.6 MiB.
+  Score 0.046 s / 88.4 MiB (driver timer). Each receipt fetched before resync;
+  `tools/ilk-remote clean cake gt-matrix` removed the lane.
+
+```sh
+tools/ilk-remote cake --lane gt-matrix --no-merge --fetch nuclear/theory/results/gt-matrix-m03.json -- env VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1 ilk-python nuclear/theory/machines/gt_matrix.py --out nuclear/theory/results/gt-matrix-m03.json
+tools/ilk-remote cake --lane gt-matrix --no-merge --fetch nuclear/theory/results/gt-matrix-locv.json -- env VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1 ilk-python nuclear/theory/machines/gt_matrix_locv.py --out nuclear/theory/results/gt-matrix-locv.json
+tools/ilk-remote cake --lane gt-matrix --no-merge --fetch nuclear/theory/results/gt-matrix-score.json -- ilk-python nuclear/theory/machines/gt_matrix_score.py
+```
