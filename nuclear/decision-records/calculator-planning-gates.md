@@ -98,9 +98,32 @@ of possible repairs, not a reason to delay the first form-factor calculation.
 
 - **Odd-A spins at anchors ± 1 (M05 `03af72a` Stage 3A): no credit** (prereg `26d4228`, score `2ed5025`, [score](../theory/results/odd-spins-score.md)). Replay: 6/8 ground-state spins; ¹⁷O *and* ¹⁷F come out 1/2⁺ instead of 5/2⁺ (the ¹⁷F inversion is not printed upstream). Spin–orbit splittings are 30–40% small. Forecast on ⁵⁵Ni/⁵⁷Ni/⁵⁵Co/⁵⁷Cu: spins 4/6, tied with Universal Woods–Saxon (Dudek 1982). Energies lose clearly: ground-state-orbital error 7.10 vs 1.10 MeV, excitation error 2.96 vs 1.42 MeV. The f splitting is about 11–12 vs 7.2–7.5 MeV measured. Overbinding of 5.8–8 MeV around ⁵⁶Ni.
 
+- **Final M05 audit (`03af72a`, `5ec5b55`, [results](../theory/results/m05-final-audit.md)).**
+  - **Held up:**
+    - exact replay
+    - the scale-collapse fix works (every candidate shape has an interior minimum)
+    - ¹⁶O passes every check (true minimum, converged grid, −130.94 MeV)
+    - the tournament selects by model energy only
+    - Σ_crit(2n) = 0.0698 is stable
+    - Stage 3 levels and the WKB α are converged
+  - **Not yet final:**
+    - the Euler grids are unconverged for 8 of 9 cores (+4 to +26 MeV); converged, ²⁰Ne and ²⁸Si change winner
+    - 7 of 9 winners sit on the edge of a hand-typed scale grid; at the true minima, radii come out 0.10–0.34 fm small
+    - the shape lists are hand-written
+  - **Typed in rather than computed:** the β |M_GT|² and per-transition Σ values, the α-decay constants, and the BOUND/UNBOUND labels.
+  - **Comparators on exposed nuclei:**
+
+    | Observable | M05 | Comparator |
+    |---|---|---|
+    | masses | 19.6–24.3 MeV rms | 2.2–3.4 MeV (liquid drop) |
+    | α half-lives | 0.62 dex | 0.27 (Viola–Seaborg), 0.32 (Royer) |
+    | β half-lives | 0.93–1.11 (with the typed Σ) | 0.71–1.01 (standard f, same matrix elements) |
+  - **Extension to unseen N = Z:** needs either his frozen shape lists or a preregistered judgment-free generator such as free α-centre minimisation. Asked on #105 (this was today's one post, [comment](https://github.com/lilalittle/asymmetric-tensor/issues/105#issuecomment-7488724074)).
+  - **M04 at `03af72a`, confirmed by a full run** (2,179 s, 6.2 GiB): Hoyle 2.80 MeV *below* the model's 3α threshold (Ex 4.758 vs 7.654 MeV); the model's ¹³C is neutron-unbound (S_n = −1.474 MeV), so ¹²C(n,γ₀) prints −1,473.9 keV.
+
 ## Queued for the next digest to Binyamin (one post per day)
 
-- **M04 at `03af72a` (storyboard worker, first stage only, tosh):** the Hoyle block gives −87.530 MeV, 2.80 MeV *below* the model's own 3α threshold. That is Ex ≈ 4.76 MeV against 7.654 MeV measured; the docstring still says 7.466. M04 also prints the ¹²C(n,γ₀) capture line as −1,473.9 keV against 4,946.1 measured. Both are unverified single runs: confirm with a full run before posting, and frame them as code output to check.
+- *(Posted on #105 by the audit, 2026-12-07; no repeat needed.)* **M04 at `03af72a` (storyboard worker, first stage only, tosh):** the Hoyle block gives −87.530 MeV, 2.80 MeV *below* the model's own 3α threshold. That is Ex ≈ 4.76 MeV against 7.654 MeV measured; the docstring still says 7.466. M04 also prints the ¹²C(n,γ₀) capture line as −1,473.9 keV against 4,946.1 measured. Both are unverified single runs: confirm with a full run before posting, and frame them as code output to check.
 - The ¹²B decay dataset's 3,216.9 keV Hoyle → 2⁺ line implies a Hoyle energy of 7,657.8 keV, which TUNL calls "in poor agreement" with the adopted 7,654.07 keV. Context for his 3,215 keV, not an error on his part.
 - Storyboards for him: [¹²B → ¹²C cascade](../cards/viz/stories/b12-c12-cascade.html), [¹²C paternity special](../cards/viz/stories/c12-paternity.html), [¹³C House](../cards/viz/stories/c13-cascade.html) with his state labels.
 - **¹¹C paper template ready for his review** (`853a867`): [`nuclear/papers/c11.md`](../papers/c11.md) and [`template.md`](../papers/template.md). Theory cells are empty slots listing exactly what his M04 Full-K ¹¹B/¹¹C run must supply. Data notes to share gently:
@@ -109,3 +132,4 @@ of possible repairs, not a reason to delay the first form-factor calculation.
   - His 99.75/0.25 β⁺/EC split rounds ENSDF's 99.7669/0.233.
   - The decay feeds only the ¹¹B ground state (Q_EC 1,981.7 keV < 2,124.7 keV).
 - Odd-spin forecast: M05 Stage 3A ties Woods–Saxon on ⁵⁶Ni ± 1 spins but overbinds by 6–8 MeV, with an f splitting of about 11–12 vs 7.2–7.5 MeV; ¹⁷F is also inverted (1/2⁺ below 5/2⁺), not only ¹⁷O. Lead with the spins and N = 28 gap (6.74 vs 6.40) that hold up.
+- Today's post budget was used by the audit comment on #105. Send the rest (¹¹C template, odd-spins, storyboards) as one digest on 2026-12-08.
