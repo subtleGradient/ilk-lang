@@ -6,6 +6,8 @@ Source: [Particle Villa](../../../../.tasks/task-particle-villa.md). This is a f
 
 ## How the queue runs
 
+The [six waiting challengers](challengers.md) cover a silent bedside short, basement sumo, municipal-access TV, a salt-district parade, probate farce and a live-radio stunt. They do not need six decisions today.
+
 Eight distinct pilots enter four opening pairs. Compare winners in two semifinals and a final. Compare the two losing semifinalists for the third slot. **Eight decisions total give a lead pilot and two other commissions.** This is a fast bracket, not an assertion that an early loser could never beat a finalist. Pairs, not a ranked menu, are the default presentation. Swap left/right display order on alternating ballots; keep the IDs unchanged.
 
 Record only Tom's actual votes with [`ballot.py`](ballot.py), run from any directory. Without arguments it prints the open pair; `python3 ballot.py vote Q1 B` illustrates the syntax, **not a recorded vote**. The script creates a sibling `votes.tsv`. Commit the receipt after each vote and return the next pair. If a slot is redealt, keep a dated replacement note so that the slot's vote always has a traceable version.
