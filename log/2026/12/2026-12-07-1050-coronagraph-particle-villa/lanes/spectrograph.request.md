@@ -1,0 +1,1 @@
+Read the adjacent bundle frame and merged 02-catalog.md. Build 8–16 independent binary slices reflecting assumptions; place every catalog star. Write 03-slices.md and sky.toml using coronagraph scripts/example-sky.toml. Check orientation with darkness.py; save initial report to 04-mask-r1.md. Concise response in lanes/spectrograph.response.md linking outputs, no commit.
