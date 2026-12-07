@@ -1,0 +1,16 @@
+# sampler: nuclear/cards/samples/sample.py --seed 20261207 --n 10 --strata existence:0.6,expensive:0.4
+# input ground-states.csv sha256=c942d8c12143c3454fc7f84e731ae28b9561646903fe8e60643f3d0f47227135
+# input nubase_4.mas20.txt sha256=1585a5eea86c5e17e90307c7e6e786d060049c4039e392a261ff6db977df9859
+# p_draw = probability of this card on a single draw under these strata (before de-duplication)
+# expensive_tags = every 'expensive' subclass the card belongs to, whichever stratum drew it
+draw,card_id,stratum,category,label,weight_in_category,p_draw,expensive_tags,note
+1,nuc-84-101,expensive,dripline,185Po,0.5,0.000404,dripline,proton-rich -1 past NUBASE2020
+2,nuc-50-71-m2,existence,isomer,121Sn-m2,0.137936,6.16e-05,shape_isomer,isomer E*=1998.68 keV T1/2=5.3 us
+3,nuc-65-83,existence,nuclide_known,148Tb,0.465048,0.000151,abinitio_heavy|heavy_odd,evaluated_finite 60 m; mass evaluated_non_extrapolated
+4,nuc-41-52-m1,existence,isomer,93Nb-m1,0.655795,7.23e-05,,isomer E*=30.760 keV T1/2=16.12 y
+5,nuc-16-28-m1,existence,isomer,44S-m1,0.126598,5.65e-05,shape_isomer,isomer E*=1365.0 keV T1/2=2.619 us
+6,nuc-33-51,existence,nuclide_known,84As,0.35184,0.000226,abinitio_heavy|rprocess,evaluated_finite 3.16 s; mass evaluated_non_extrapolated
+7,exotic-kaonic-nuc-2-2,existence,exotic_atom,kaonic helium-4,1,0.00385,exotic_hyper,observed
+8,nuc-110-170,expensive,superheavy,280Ds,0.136999,0.000192,abinitio_heavy|fission|superheavy,evaluated_finite 25 ms; mass estimated
+9,exotic-lambda-nuc-82-126,existence,hypernucleus,Lambda 209Pb (208Pb core + Lambda),0.6,0.00312,exotic_hyper,v1 status said observed; corrected: only Lambda 208Pb (207Pb core) measured
+10,nuc-8-8-L1,expensive,cluster_state,16O first excited 0+ (6.049 MeV),1,0.00667,cluster_state,alpha-cluster state (hand list)

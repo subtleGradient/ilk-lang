@@ -1,0 +1,22 @@
+# sampler: nuclear/cards/samples/sample.py --seed 20261206 --n 16 --strata existence
+# input ground-states.csv sha256=c942d8c12143c3454fc7f84e731ae28b9561646903fe8e60643f3d0f47227135
+# input nubase_4.mas20.txt sha256=1585a5eea86c5e17e90307c7e6e786d060049c4039e392a261ff6db977df9859
+# p_draw = probability of this card on a single draw under these strata (before de-duplication)
+# expensive_tags = every 'expensive' subclass the card belongs to, whichever stratum drew it
+draw,card_id,stratum,category,label,weight_in_category,p_draw,expensive_tags,note
+1,nuc-10-4,existence,nuclide_beyond,14Ne,1,0.000306,dripline,proton-rich -1 past NUBASE2020
+2,ion-66-98-q10,existence,ion,164Dy +10,0.0194851,1.56e-05,,charge state +10 of 66 electrons
+3,nuc-82-116,existence,nuclide_known,198Pb,0.47913,0.000178,abinitio_heavy,evaluated_finite 2.4 h; mass evaluated_non_extrapolated
+4,anti-nuc-1-2,existence,antimatter,antitriton,1,0.00714,,observed
+5,nuc-54-73,existence,nuclide_known,127Xe,0.57396,0.000213,abinitio_heavy|heavy_odd,evaluated_finite 36.342 d; mass evaluated_non_extrapolated
+6,atom-1-0-ryd53,existence,excited_atom,1H Rydberg n=53,0.00429129,2.04e-05,,Rydberg
+7,nuc-44-52,existence,nuclide_known,96Ru,1,0.000371,abinitio_heavy,stable stbl; mass evaluated_non_extrapolated
+8,nuc-43-50-m1,existence,isomer,93Tc-m1,0.459876,8.45e-05,,isomer E*=391.84 keV T1/2=43.5 m
+9,nuc-91-140,existence,nuclide_known,231Pa,0.778259,0.000289,abinitio_heavy|heavy_odd|fission,evaluated_finite 32.65 ky; mass evaluated_non_extrapolated
+10,exotic-lambda-lambda-nuc-2-2,existence,hypernucleus,Lambda-Lambda 6He (Nagara),0.6,0.00368,exotic_hyper,observed 2001
+11,nuc-88-112,existence,nuclide_beyond,200Ra,1,0.000306,dripline,proton-rich -1 past NUBASE2020
+12,nuc-33-36,existence,nuclide_known,69As,0.442963,0.000165,abinitio_heavy,evaluated_finite 15.2 m; mass evaluated_non_extrapolated
+13,exotic-lambda-nuc-1-2,existence,hypernucleus,Lambda 4H (hyperhydrogen-4),1,0.00613,exotic_hyper,observed
+14,nuc-39-52-m1,existence,isomer,91Y-m1,0.462022,8.49e-05,,isomer E*=555.58 keV T1/2=49.71 m
+15,nuc-47-80-m2,existence,isomer,127Ag-m2,0.289974,5.33e-05,shape_isomer,isomer E*=1938 keV T1/2=67.5 ms
+16,nuc-108-165,existence,nuclide_known,273Hs,0.167135,6.21e-05,abinitio_heavy|heavy_odd|fission|superheavy,evaluated_finite 1060 ms; mass estimated
