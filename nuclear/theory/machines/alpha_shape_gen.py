@@ -1,9 +1,9 @@
 """Free alpha-centre search on M05 at 03af72a. No masses, radii or shape lists as inputs."""
 
 import argparse
+import inspect
 import itertools
 import json
-import inspect
 import sys
 import time
 from pathlib import Path
@@ -95,6 +95,7 @@ def main():
     parser.add_argument("output", type=Path)
     parser.add_argument("--counts", default="4,5,6,7,8,9,10,13,14")
     parser.add_argument("--grids", default="6,10,14,20,28,40,48,56")
+    parser.add_argument("--first-restart", type=int, default=0)
     parser.add_argument("--restarts", type=int, default=8)
     parser.add_argument("--iterations", type=int, default=100)
     args = parser.parse_args()
@@ -104,8 +105,10 @@ def main():
         parser.error("replay only; target access remains closed")
     if not grids or sorted(set(grids)) != grids or min(grids) < 2:
         parser.error("use increasing, distinct Euler orders >= 2")
-    if args.mode == "search" and len(grids) < 2:
-        parser.error("search requires at least two grid orders")
+    if args.mode == "search" and len(grids) < 3:
+        parser.error("search requires two optimization grids and a finer check")
+    if args.first_restart < 0 or args.restarts < 1 or args.iterations < 1:
+        parser.error("use a nonnegative start index and positive restart and iteration budgets")
 
     begin = time.monotonic()
     audit._init()
@@ -115,9 +118,9 @@ def main():
             print(json.dumps(data, allow_nan=False), file=out)
 
         write(environment=env_info(), mode=args.mode, counts=counts, grids=grids,
-              restarts=args.restarts, iterations=args.iterations)
+              first_restart=args.first_restart, restarts=args.restarts, iterations=args.iterations)
         for count in counts:
-            for restart in range(args.restarts):
+            for restart in range(args.first_restart, args.first_restart + args.restarts):
                 points = start_points(count, restart)
                 for index, grid in enumerate(grids):
                     metadata = dict(count=count, restart=restart, grid=grid)
@@ -127,12 +130,20 @@ def main():
                     if args.mode == "pilot":
                         write(**metadata, points=points.tolist(), evaluation=evaluate(points, grid))
                         continue
-                    points, fit = search(points, grid, args.iterations)
-                    current = evaluate(points, grid)
+                    try:
+                        points, fit = search(points, grid, args.iterations)
+                        current = evaluate(points, grid)
+                    except (ArithmeticError, np.linalg.LinAlgError) as error:
+                        write(**metadata, failure=str(error))
+                        break
                     write(**metadata, fit=fit, points=points.tolist(), evaluation=current)
                     if index + 1 == len(grids):
                         break
-                    finer = evaluate(points, grids[index + 1])
+                    try:
+                        finer = evaluate(points, grids[index + 1])
+                    except (ArithmeticError, np.linalg.LinAlgError) as error:
+                        write(**metadata, checked_grid=grids[index + 1], failure=str(error))
+                        break
                     energy_change = abs(finer["E_LOCV4"] - current["E_LOCV4"])
                     radius_change = abs(finer["rE"] - current["rE"])
                     # Reoptimize on the finer grid. Agreement of energies at
