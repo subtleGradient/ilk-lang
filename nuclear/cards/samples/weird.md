@@ -565,6 +565,26 @@ Measured values that disagree with each other or with models, and bookkeeping th
 
     **likely cause:** evaluation (ENSDF data set older).
 
+## Added in round 13 (seed 20261240, `--no-repeat`)
+
+82. **⁴⁵P: a lower limit exported as a value.** NUBASE2020 has T½ "10# ms" with "> 200 ns" (in-flight identification), but Live Chart exports `half_life = 200, unit = ns`. This is the same operator-drop pattern as items 46 and 68. → [nuc-15-30](../dossiers/nuc-15-30.md)
+
+    **likely cause:** evaluation export.
+
+83. **Isomer discovery years, the largest gaps yet** (extends items 52, 58, 64, 70, 73, 80).
+
+    | Isomer | FRIB | NUBASE2020 | Gap |
+    |---|---|---|---|
+    | ¹³⁹ⁿNd (276.8 ns) | 2008 | 1980 | 28 years |
+    | ¹⁵⁷ᵐLu | 1991 ("isomerism first established") | 1972 | — |
+    | ²¹⁵ᵐRa | 1988 | 1983 | — |
+    | ²⁵⁰ⁿBk | 1966 | 1972 | — |
+
+    - For ¹⁵⁷Lu, NUBASE also dates the isomer (1972) *before* the ground state (1977).
+    - → [nuc-60-79-m2](../dossiers/nuc-60-79-m2.md), [nuc-71-86-m1](../dossiers/nuc-71-86-m1.md), [nuc-88-127-m1](../dossiers/nuc-88-127-m1.md), [nuc-97-153-m2](../dossiers/nuc-97-153-m2.md)
+
+    **likely cause:** evaluation (what counts as "first observed": the activity vs the established isomeric assignment).
+
 ## Mine (sampler and dossier errors caught)
 
 - **Hypernucleus ids and status.** The v1 hand list mixed id conventions and marked ²⁰⁹ΛPb "observed"; only ²⁰⁸ΛPb has been measured ([PRC 53, 1210 (1996)](https://doi.org/10.1103/PhysRevC.53.1210)). Fixed, with weights kept. → [exotic-lambda-nuc-82-126](../dossiers/exotic-lambda-nuc-82-126.md)
@@ -626,3 +646,6 @@ Measured values that disagree with each other or with models, and bookkeeping th
   - **First key is not always the discovery.** Checking each card's Sources against the name in FRIB's first sentence showed that the first NSR key in the PDF text is not always the discovery paper: for ²⁶¹Rf (1970Gh01, not 2021Ko07) and ²⁸⁴Cn (2004Og07, not a 2007 review) the PDF layout put another key first. Both are fixed.
   - **²⁸⁶Rg.** Its first draft took NUBASE's discovery year as proof of existence (item 76).
   - **Named rule removed.** I removed a named spin-coupling rule I had typed from memory on ²⁴²Np.
+- **Round 13.**
+  - **Discovery-key selection.** The FRIB helper's choice of discovery key needed two fixes. NSR keys with letter suffixes ("1949KeZZ") were not matched, so ²³⁸Np would have cited a compilation. Selection now uses the discoverer FRIB names in its text and flags ambiguous cases; none were ambiguous this round.
+  - **Broken sibling link.** A He Rydberg "sibling" link pointed to a non-existent card; fixed.

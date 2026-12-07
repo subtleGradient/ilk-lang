@@ -117,8 +117,9 @@ Each dossier drawn by this stratum, and every dossier with a specific tag, has a
 | 20261237 | 30 | default weights + `--no-repeat`; 30 new, including the ³⁹K Rydberg and Yb⁺ ²F₇/₂ holes | [draws-20261237.csv](draws-20261237.csv) |
 | 20261238 | 30 | default weights + `--no-repeat`; 30 new | [draws-20261238.csv](draws-20261238.csv) |
 | 20261239 | 30 | default weights + `--no-repeat`; 30 new, including the last cluster-state hole (¹⁰Be) | [draws-20261239.csv](draws-20261239.csv) |
+| 20261240 | 30 | default weights + `--no-repeat`; 30 new | [draws-20261240.csv](draws-20261240.csv) |
 
-All 386 dossiers are in [`../dossiers/`](../dossiers/). Oddities found along the way are in [weird.md](weird.md).
+All 416 dossiers are in [`../dossiers/`](../dossiers/). Oddities found along the way are in [weird.md](weird.md).
 
 ## Dossier template
 
