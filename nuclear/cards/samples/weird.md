@@ -696,6 +696,30 @@ Measured values that disagree with each other or with models, and bookkeeping th
 
     **likely cause:** evaluation.
 
+## Added in round 18 (seed 20261245, `--no-repeat`)
+
+102. **The Live Chart's "ground state" is NUBASE's isomer, three more times** (extends item 96, ¹⁴⁶La).
+
+    | Nuclide | NUBASE2020 ground | NUBASE2020 isomer | Live Chart "ground" |
+    |---|---|---|---|
+    | ⁷⁰Co | (1⁺) 508 ms | (7⁻) 112 ms | (6⁻ 7⁻), 112 ms |
+    | ²⁵⁶Es | 7⁺# 7.6 h | 0⁺# 25.4 min | (1⁺ 0⁻), 25.4 min |
+    | ¹⁶⁵Ta | (1/2⁺,3/2⁺) 31.0 s | (9/2⁻) 30# s | (9/2⁻), 31.0 s (mixes the two) |
+
+    - All three are flagged "*&" or "*" (order uncertain) in NUBASE.
+    - For ²⁵⁶Es, FRIB says explicitly that NUBASE2020 reassigned the 25 min activity (the 1981 discovery) to an isomer, with the 7.6 h ground state measured in 1989.
+    - → [nuc-27-43](../dossiers/nuc-27-43.md), [nuc-99-157](../dossiers/nuc-99-157.md), [nuc-73-92](../dossiers/nuc-73-92.md)
+
+    **likely cause:** evaluation (ENSDF and NUBASE resolve uncertain level order differently).
+
+103. **FRIB "not discovered yet" records that NUBASE lists with discovery years.** FRIB's ²⁸³Rg record says it "has not been discovered yet" (only proposed as a decay-path member in 2017). FRIB's ²⁸⁶Rg record likewise says "not discovered yet" (a proposed reassignment), yet NUBASE2020 gives ²⁸⁶Rg a discovery year of 2016. → [nuc-111-172](../dossiers/nuc-111-172.md)
+
+    **likely cause:** evaluation (what counts as a discovery).
+
+104. **²⁶⁰Sg half-life.** 4.95(33) ms (NUBASE2020) vs 3.6(9) ms (ENSDF via Live Chart), 1.4σ apart. The ENSDF evaluation dates from 1999. → [nuc-106-154](../dossiers/nuc-106-154.md)
+
+    **likely cause:** evaluation age.
+
 ## Mine (sampler and dossier errors caught)
 
 - **Hypernucleus ids and status.** The v1 hand list mixed id conventions and marked ²⁰⁹ΛPb "observed"; only ²⁰⁸ΛPb has been measured ([PRC 53, 1210 (1996)](https://doi.org/10.1103/PhysRevC.53.1210)). Fixed, with weights kept. → [exotic-lambda-nuc-82-126](../dossiers/exotic-lambda-nuc-82-126.md)
@@ -776,3 +800,6 @@ Measured values that disagree with each other or with models, and bookkeeping th
   - **Wrong discovery paper, again.** The FRIB helper picked an earlier paper by the same author on two of eight ambiguity flags: ⁶⁹Zn (1936 → FRIB's 1937He05) and ²¹²Bi (1903 Rutherford & Soddy → FRIB's 1905Ru03). Corrected. The helper's tie-break favours the earliest key, so ambiguous cases still need the manual read.
   - **Overreach and memory-typed detail.** I first called ²⁵²Rf the "shortest-lived superheavy nucleus known", which overreads its paper's title; reworded. A memory-typed orbital configuration for ²¹²Bi's 18⁻ isomer was removed.
   - **Truncated quote.** An abbreviated FRIB quote for ¹¹⁶La cut off mid-sentence; replaced with the full sentence.
+- **Round 18.**
+  - **Wrong discovery paper.** The FRIB helper picked the wrong discovery paper for ²⁵⁶Es: a 1976 conference report instead of FRIB's 1981Lo15. This is the third round running with such an error, all on flagged cases. Corrected.
+  - **Memory-typed claims removed.** Three claims were typed from memory: ²⁶⁷Bh "first bohrium chemistry", ¹⁰⁹Pd as a medical source, and ²⁰⁶Bi "among the highest isomers in the deck" (never surveyed). All are removed or replaced with FRIB wording. The ²⁴⁴Np half-life I typed was then checked against NUBASE and is correct.
