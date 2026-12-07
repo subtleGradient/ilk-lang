@@ -72,11 +72,48 @@ H=$(target "$HOST"); reachable "$H"
 CMD=$(printf '%q ' "$@")
 REMOTE=ilk-lanes/$LANE
 
-# 1. sync: the working tree as it is (tracked, modified and untracked files, minus what git ignores), never .git
-#    or venvs. build/ on the host is excluded from --delete, so incremental builds stay warm between runs.
-ssh "${SSH_OPTS[@]}" "$H" "mkdir -p ~/$REMOTE"
-rsync -az --delete -e "ssh ${SSH_OPTS[*]}" --exclude=.git --exclude='.venv*' --exclude=/.ilk-remote/ \
-  --filter=':- .gitignore' ./ "$H:$REMOTE/" || { echo "ilk-remote: rsync to $H failed" >&2; exit 1; }
+# 1. sync: exactly the files git counts as the worktree, by git's own rules (tracked files even when an ignore
+#    rule matches them, `!` negations, info/exclude), plus untracked files that are not ignored; never .git or
+#    venvs. rsync's own .gitignore parsing gets negations and tracked files wrong, so git builds the list.
+#    Stale files are deleted from this lane only: a lane file is removed when it is not in the list and git would
+#    not ignore it here. Ignored files on the host (proto/build/, run outputs) stay, so builds stay incremental.
+syncdir=$(mktemp -d)
+git ls-files -z -co --exclude-standard | while IFS= read -r -d '' f; do
+  case /$f/ in */.git/*|*/.venv*) continue ;; esac
+  { [ -e "$f" ] || [ -L "$f" ]; } && printf '%s\0' "$f"       # skip tracked files deleted in the worktree
+done > "$syncdir/list"
+ssh "${SSH_OPTS[@]}" "$H" "mkdir -p ~/$REMOTE && cd ~/$REMOTE && find . \( -name .git -o -name '.venv*' -o -path ./.ilk-remote \) -prune -o ! -type d -print0" \
+  > "$syncdir/remote" || { echo "ilk-remote: listing $H:$REMOTE failed" >&2; rm -rf "$syncdir"; exit 1; }
+"$(local_python)" - "$syncdir" <<'PY' || { echo "ilk-remote: computing stale files failed" >&2; rm -rf "$syncdir"; exit 1; }
+import os, subprocess, sys
+d = sys.argv[1]
+read = lambda n: [p for p in open(os.path.join(d, n), 'rb').read().split(b'\0') if p]
+keep = set(read('list'))
+extra = [p[2:] if p.startswith(b'./') else p for p in read('remote')]
+extra = [p for p in extra if p not in keep]
+ignored = set()
+if extra:
+    out = subprocess.run(['git', 'check-ignore', '-z', '--stdin'], input=b'\0'.join(extra) + b'\0',
+                         stdout=subprocess.PIPE, check=False).stdout
+    ignored = {p for p in out.split(b'\0') if p}
+stale = [p for p in extra if p not in ignored]
+parents = set()
+for p in stale:
+    q = os.path.dirname(p)
+    while q: parents.add(q); q = os.path.dirname(q)
+with open(os.path.join(d, 'stale'), 'wb') as f: f.write(b''.join(p + b'\0' for p in stale))
+with open(os.path.join(d, 'dirs'), 'wb') as f:
+    f.write(b''.join(p + b'\0' for p in sorted(parents, key=lambda q: (-q.count(b'/'), q))))
+if stale: print(f"== removing {len(stale)} stale file(s) from the lane")
+PY
+if [ -s "$syncdir/stale" ]; then
+  { ssh "${SSH_OPTS[@]}" "$H" "cd ~/$REMOTE && xargs -0 rm -f --" < "$syncdir/stale" &&
+    ssh "${SSH_OPTS[@]}" "$H" "cd ~/$REMOTE && xargs -0 rmdir 2>/dev/null; true" < "$syncdir/dirs"; } ||
+    { echo "ilk-remote: removing stale files on $H failed" >&2; rm -rf "$syncdir"; exit 1; }
+fi
+rsync -az --from0 --files-from="$syncdir/list" -e "ssh ${SSH_OPTS[*]}" ./ "$H:$REMOTE/" ||
+  { echo "ilk-remote: rsync to $H failed" >&2; rm -rf "$syncdir"; exit 1; }
+rm -rf "$syncdir"
 
 # 2. run, under nice, with `ilk` on PATH. The script goes over stdin; CMD reads /dev/null.
 ssh "${SSH_OPTS[@]}" "$H" bash -s <<EOF

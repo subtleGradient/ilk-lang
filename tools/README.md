@@ -25,9 +25,13 @@ tools/ilk-remote ls tosh                                                # lane d
 tools/ilk-remote clean tosh [LANE|--all]                                # remove lane dirs
 ```
 
-- **Sync.** The script rsyncs the worktree as it is, including uncommitted and untracked files. It skips what
-  `.gitignore` ignores, `.git`, and venvs. Each lane gets its own directory, `~/ilk-lanes/<branch>`. The host's
-  `proto/build/` survives between runs, so rebuilds there are incremental.
+- **Sync.** The script sends the worktree as git sees it: every tracked file (including uncommitted changes and
+  tracked files that an ignore rule matches, such as `nuclear/cards/data/models/rms.csv`), plus untracked files
+  that git does not ignore. Git builds the list (`git ls-files -co --exclude-standard`), so `!` negations and
+  `.git/info/exclude` behave as they do in git. It never sends `.git` or venvs. Each lane gets its own directory,
+  `~/ilk-lanes/<branch>`. A lane file that is not in the list and that git would not ignore is deleted, so
+  local deletions reach the host. Ignored files on the host, such as `proto/build/` and run outputs, survive
+  between runs, so rebuilds there are incremental. Other lanes are never touched.
   **Several workers on one branch must each pass `--lane NAME`** (e.g. `--lane alpha-gas`). Otherwise they
   share `~/ilk-lanes/<branch>`, and each sync deletes files another worker's run is still using
   (seen 2026-12-07 on lane/nuclear). Clean those lanes with `clean HOST NAME` when done.
