@@ -1,7 +1,7 @@
 ---
 id: task-nuclear-m04-fast-kernel
 level: low
-status: pending
+status: in-progress
 blocked_by: []
 ---
 
