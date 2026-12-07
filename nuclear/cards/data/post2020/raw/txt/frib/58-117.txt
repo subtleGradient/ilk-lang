@@ -1,0 +1,27 @@
+                                         117 Ce
+
+
+
+    The discovery of 117 Ce was reported by Suzuki et al. in “Discovery of Proton-
+Rich Radioactive Isotopes in the Z = 57 and 72 Regions Produced by the Projectile
+Fragmentation of a 345-MeV/Nucleon 208 Pb Beam” (2026Su24). The experiment was
+performed at the RIKEN RI-Beam Factory in Japan with a 345 MeV/nucleon 208 Pb
+beam impinging on 1, 2, and 3 mm thick Be targets. Projectile fragmentation products
+were separated and identified with the large-acceptance two-stage BigRIPS separator.
+“A single event is obtained at each of the locations 113    117        122
+                                                     56 Ba, 58 Ce, and 60 Nd in addition
+                                                       118       120
+to the events of the previously identified isotopes of 58 Ce and 59 Pr.”
+
+2026Su24      H. Suzuki, S. Michimasa, N. Fukuda, Y. Shimizu et al., Prog. Theor.
+              Exp. Phys. 2026, 093D01 (2026).
+
+
+Please cite this abstract as: “FRIB Nuclear Data Group, Discovery of Nuclides Project,
+Isotope Database, doi:10.11578/frib/2279152”
+
+
+
+
+                                           1
+

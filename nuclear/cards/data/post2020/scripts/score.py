@@ -61,6 +61,119 @@ def load_models():
     return me, rch, fit
 
 
+P_TOL = 2000.0  # keV: a barrier-held proton emitter can live >100 ns with S_p (or S_2p) down to about -2 MeV (149Lu: Q_p = 1.92 MeV)
+
+
+def sep(tab, Z, N, dz, dn):
+    """S_(dz p, dn n) from a mass table (keV); None if a nucleus is missing."""
+    a, b = tab.get(f"nuc-{Z}-{N}"), tab.get(f"nuc-{Z-dz}-{N-dn}")
+    if a is None or b is None:
+        return None
+    return b + dz * DH + dn * DN - a
+
+
+def neutron_rich(Z, N):
+    A = Z + N
+    return N - Z > 0.4 * A * A / (A + 200.0)  # Green's valley of stability
+
+
+def dripline(me):
+    """Existence test on the sampler's post-2020 discoveries.
+
+    bound observations: should be bound. n-rich side: S_n > 0 and S_2n > 0. p-rich side: strict = S_p > 0 and
+      S_2p > 0; tolerant = both > -P_TOL (Coulomb-barrier-held proton emitters are observed).
+    unbound resonances: should be unbound; the model "hits" if any computable S_xn (n-rich) or S_xp (p-rich),
+      x = 1..4, is < 0. Also scores the measured separation energies of post2020_other.csv (s_n, s_p, s_3n, ...).
+    """
+    disc = os.path.join(HERE, "..", "..", "samples", "post-2020-discoveries.csv")
+    if not os.path.exists(disc):
+        return []
+    D = list(csv.DictReader(open(disc)))
+    frib = os.path.join(HERE, "raw", "txt", "frib")
+    skip = {}
+    for r in D:
+        f = os.path.join(frib, r["source_url"].split("/abstracts/")[-1].replace("/", "-")[:-4] + ".txt")
+        if os.path.exists(f) and "has not been observed" in open(f, errors="replace").read():
+            skip[r["card_id"]] = "FRIB abstract: has not been observed (only a lifetime limit)"
+    # measured separation energies of unbound resonances
+    meas = []
+    for r in csv.DictReader(open(os.path.join(HERE, "post2020_other.csv"))):
+        if r["property"].startswith("s_"):
+            ch = r["property"][2:]
+            k = int(ch[0]) if ch[0].isdigit() else 1
+            dz, dn = (k, 0) if ch.endswith("p") else (0, k)
+            meas.append((r, dz, dn))
+    # AME2020 itself (measured + '#') as one more table
+    srcs = dict(me)
+    ame = {}
+    for r in csv.DictReader(open(NUC)):
+        if r["kind"] == "ground" and r["mass_excess_keV"]:
+            ame[r["card_id"]] = float(r["mass_excess_keV"])
+    srcs["AME2020 (incl. #)"] = ame
+    out = []
+    for m in sorted(srcs):
+        tab = srcs[m]
+        b_n = b_strict = b_tol = 0
+        u_n = u_hit = 0
+        miss_b, miss_u, na = [], [], []
+        for r in D:
+            c = r["card_id"]
+            if c in skip:
+                continue
+            _, z, n = c.split("-")[:3]
+            Z, N = int(z), int(n)
+            nr = neutron_rich(Z, N)
+            unbound = r["observation"].startswith("unbound")
+            if unbound:
+                chans = [(0, k) for k in range(1, 5)] if nr else [(k, 0) for k in range(1, 5)]
+                ss = [sep(tab, Z, N, dz, dn) for dz, dn in chans]
+                ss = [x for x in ss if x is not None]
+                if not ss:
+                    na.append(r["nuclide"])
+                    continue
+                u_n += 1
+                if min(ss) < 0:
+                    u_hit += 1
+                else:
+                    miss_u.append(f"{r['nuclide']}(minS={min(ss):.0f})")
+            else:
+                chans = [(0, 1), (0, 2)] if nr else [(1, 0), (2, 0)]
+                ss = [sep(tab, Z, N, dz, dn) for dz, dn in chans]
+                if any(x is None for x in ss):
+                    na.append(r["nuclide"])
+                    continue
+                b_n += 1
+                ok_strict = min(ss) > 0
+                ok_tol = ok_strict if nr else min(ss) > -P_TOL
+                b_strict += ok_strict
+                b_tol += ok_tol
+                if not ok_tol:
+                    miss_b.append(f"{r['nuclide']}(minS={min(ss):.0f})")
+                elif not ok_strict:
+                    miss_b.append(f"{r['nuclide']}*(minS={min(ss):.0f})")
+        d = []
+        for r, dz, dn in meas:
+            _, z, n = r["card_id"].split("-")[:3]
+            s_ = sep(tab, int(z), int(n), dz, dn)
+            if s_ is not None:
+                d.append(s_ - float(r["value"]))
+        out.append(dict(source=m, n_bound=b_n, bound_ok_strict=b_strict, bound_ok_tolerant=b_tol,
+                        frac_bound_ok_tolerant=fmt(b_tol / b_n, 3) if b_n else "",
+                        n_unbound=u_n, unbound_predicted_unbound=u_hit, n_not_computable=len(na),
+                        n_sep_measured=len(d), rms_sep_keV=fmt(rms(d)) if d else "", mean_sep_keV=fmt(st.mean(d)) if d else "",
+                        list_bound_misses=" ".join(miss_b), list_unbound_misses=" ".join(miss_u),
+                        list_not_computable=" ".join(na)))
+    with open(os.path.join(HERE, "scores_dripline.csv"), "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(out[0].keys()))
+        w.writeheader()
+        w.writerows(out)
+    with open(os.path.join(HERE, "scores_dripline_skipped.csv"), "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["card_id", "reason"])
+        w.writerows(sorted(skip.items()))
+    return out
+
+
 def rms(xs):
     return math.sqrt(sum(x * x for x in xs) / len(xs)) if xs else float("nan")
 
@@ -147,39 +260,18 @@ def main():
         w.writeheader()
         w.writerows(rout)
 
-    # drip line: post-2020 discoveries (sampler list) predicted bound?
-    disc = os.path.join(HERE, "..", "..", "samples", "post-2020-discoveries.csv")
-    dout = []
-    if os.path.exists(disc):
-        D = list(csv.DictReader(open(disc)))
-        for m in sorted(me):
-            tab = me[m]
-            n = nb = nmiss = 0
-            unbound = []
-            for r in D:
-                _, z, nn = r["card_id"].split("-")[:3]
-                Z, N = int(z), int(nn)
-                c = r["card_id"]
-                # in-flight identification needs a lifetime >~ 100 ns: bound to 1n/2n (n-rich) or 1p (p-rich)
-                if N > Z * 1.25:
-                    k1, k2 = f"nuc-{Z}-{N-1}", f"nuc-{Z}-{N-2}"
-                    if c in tab and k1 in tab and k2 in tab:
-                        s1 = tab[k1] + DN - tab[c]
-                        s2 = tab[k2] + 2 * DN - tab[c]
-                        n += 1
-                        if s1 > 0 and s2 > 0:
-                            nb += 1
-                        else:
-                            unbound.append(f"{r['nuclide']}(Sn={s1:.0f},S2n={s2:.0f})")
-                    else:
-                        nmiss += 1
-            if n:
-                dout.append(dict(source=m, n_neutron_rich_discoveries=n, predicted_bound=nb, frac_bound=fmt(nb / n, 2),
-                                 n_not_in_table=nmiss, predicted_unbound=" ".join(unbound)))
-        with open(os.path.join(HERE, "scores_dripline.csv"), "w", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=list(dout[0].keys()))
+    dout = dripline(me)
+    # half-lives vs NUBASE2020 (mostly '#' estimates): log10(prior / new)
+    hl = []
+    for r in csv.DictReader(open(os.path.join(HERE, "post2020_other.csv"))):
+        if r["property"] == "half_life" and r["prior_value"]:
+            hl.append(dict(nuclide=r["nuclide"], new_s=r["value"], prior_s=r["prior_value"], prior_source=r["prior_source"],
+                           log10_prior_over_new=fmt(math.log10(float(r["prior_value"]) / float(r["value"])), 2)))
+    if hl:
+        with open(os.path.join(HERE, "scores_halflives.csv"), "w", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=list(hl[0].keys()))
             w.writeheader()
-            w.writerows(dout)
+            w.writerows(hl)
     # print summary
     print("source,subset,n,rms_keV,mean_keV,median_abs,rms_z,n_in_fit")
     for o in out:
@@ -187,6 +279,8 @@ def main():
             print(o["source"], o["subset"], o["n"], o["rms_keV"], o["mean_keV"], o["median_abs_keV"], o["rms_z"], o["frac_within_1sigma"], o["n_in_fit_base"], sep=",")
     for o in rout:
         print(o["source"], o["subset"], o["n"], o["rms_fm"], o["mean_fm"], sep=",")
+    for o in dout:
+        print({k: v for k, v in o.items() if not k.startswith("list_")})
 
 
 if __name__ == "__main__":

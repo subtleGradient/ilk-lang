@@ -1,0 +1,28 @@
+                                         98 Sn
+
+
+
+     The discovery of 98 Sn was reported for the first time in “Discovery of 98 Sn Pro-
+duced by the Projectile Fragmentation of a 345-MeV/Nucleon 124 Xe Beam” by Suzuki
+et al. in 2025 (2025Su07). The primary 345-MeV/nucleon 124 Xe beam was delivered
+by the RI Beam Factory at RIKEN and projectile fragments were separated using the
+Bρ − E − Bρ method with the BigRIPS separator. Neutron deficient isotopes around
+100 Sn were identified by T OF − Bρ − E. “Figure 3 (a) shows that three of the four
+
+events at 98 Sn in the Z versus A/q plots were located in the F3X systematics shown by
+the pink line; thus, we concluded that the new isotope of 98 Sn was surely observed.”
+Previously, the observation of 98 Sn had been reported in a thesis (2013CeZZ).
+
+2013CeZZ      I. Celikovic, Thesis, Univ. Caen (2013).
+2025Su07      H. Suzuki, N. Fukuda, H. Takeda, Y. Shimizu et al., Prog. Theor. Exp.
+              Phys. 2025, 053 (2025).
+
+
+Please cite this abstract as: “FRIB Nuclear Data Group, Discovery of Nuclides Project,
+Isotope Database, doi:10.11578/frib/2279152”
+
+
+
+
+                                          1
+

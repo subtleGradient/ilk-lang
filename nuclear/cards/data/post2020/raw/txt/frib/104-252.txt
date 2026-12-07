@@ -1,0 +1,27 @@
+                                         252 Rf
+
+
+   252 Rf was discovered by Khuyagbaatar et al.       in the 2025 article “Stepping into
+the Sea of Instability: The New Sub-µs Superheavy Nucleus 252 Rf” (2025Kh01). The
+UNIversal LInear ACcelerator (UNILAC) at GSI delivered 50 Ti beams of ∼240 MeV
+onto 0.5−0.8 mg/cm2 thick enriched 204 PbS targets and 252 Rf was formed in 2n fusion-
+evaporation reactions. The gas-filled separator TASCA was separated the evaporatio
+residues and a double-sided silicon strip detector recorded the implantations and decay
+of the residues. “...we identified the new isotope 252 Rf and have observed its ground-
+state decay as well as the decay of a high-K isomeric state with half-lives of 60+90
+                                                                                  −30 ns
+and 13+4
+       −3 µs, respectively.”
+
+2025Kh01      J. Khuyagbaatar, P. Mosat, J. Ballof, R. A. Cantemir et al., Phys. Rev.
+              Lett. 134, 022501 (2025).
+
+
+Please cite this abstract as: “FRIB Nuclear Data Group, Discovery of Nuclides Project,
+Isotope Database, doi:10.11578/frib/2279152”
+
+
+
+
+                                           1
+

@@ -433,3 +433,5 @@
 2406.05273 | 95Tc | 39 | −86015.95 | | |
 @ 2502.04490 | JYFLTRAP (IGISOL, Jyväskylä) | Penning trap PI-ICR | 97Tc
 2502.04490 | 97Tc | 243 | -87219.88 | | |
+@ frib/21-37 | S800 (NSCL/MSU), FRIB discovery abstract | invariant mass (36Ca + p) | N. Dronchi et al., Phys. Rev. C 110, L031302 (2024)
+frib/21-37 | 37Sc | 13 | 3500 | | unbound_resonance | mass excess of a proton-unbound ground-state resonance

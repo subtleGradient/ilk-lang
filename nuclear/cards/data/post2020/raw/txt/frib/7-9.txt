@@ -1,0 +1,32 @@
+                                          9N
+
+
+
+     In the 2023 paper “Strong evidence for 9 N and the limits of existence of atomic
+nuclei” Charity et al. reported the first observation of 9 N (2023Ch46). The Coupled
+Cyclotron Facility at the National Superconducting Cyclotron Laboratory at Michigan
+State University was used to produce a secondary 68.5 MeV 13 O beam which impinged
+on a 1-mm thick 9 Be target. Charged particles from the reactions were measured with
+the high resolution array HiRA covering angles between 2.1◦ –12.4◦ , and invariant mass
+spectra of events containing five protons and one α particle were reconstructed. “We
+have found strong evidence for the exotic nuclide 9 N produced in the fragmentation of
+a 13 O beam. The invariant-mass spectrum of detected 5p + α events, each containing
+an 8 C(g.s.) intermediate state, contains a structure which cannot be explained at the
+∼5σ level by statistical fluctuations of the expected background from other coincident
+protons liberated in the fragmentation event.”
+
+Adapted from reference (2024Th02)
+
+2023Ch46      R. J. Charity, J. Wylie, S. M. Wang, T. B. Webb et al., Phys. Rev. Lett.
+              131, 172501 (2023).
+2024Th02      M. Thoennessen, Int. J. Mod. Phys. E 33, 2430001 (2024).
+
+
+Please cite this abstract as: “FRIB Nuclear Data Group, Discovery of Nuclides Project,
+Isotope Database, doi:10.11578/frib/2279152”
+
+
+
+
+                                          1
+

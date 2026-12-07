@@ -1,0 +1,39 @@
+                                            126 Nd
+
+
+
+    Suzuki et al. discovered 126 Nd in “Discovery of Proton-Rich Radioactive Isotopes
+in the Z = 60 Region Produced by the Projectile Fragmentation of a 345-MeV/Nucleon
+238 U Beam” (2025Su21). The RI Beam Factory at RIKEN delivered the 345-MeV/ Nu-
+
+cleon primary 238 U Beam to a 1-mm thick beryllium production target. The fast frag-
+ments were separated with the BigRIPS in-flight separator and identified by the mea-
+surements of time of flight (TOF), the magnetic rigidities before and after a degrader,
+and the energy loss. “The new isotopes observed in our present study were 13 nuclides
+in total: 118,119
+          57      La, 119,120
+                      58
+                                  122,123
+                              Ce, 59      Pr, 123,124,126
+                                              60
+                                                              125,126,127
+                                                          Nd, 61          Pm, and 128
+                                                                                  62 Sm.” Previ-
+                                126
+ously, the identification of Nd in the fragmentation reaction of a 30 MeV/nucleon
+197 Au had only been reported in a conference proceedings contribution (2000So11).
+
+
+2000So11       G. A. Souliotis, Phys. Scr. T 88, 153 (2000).
+2025Su21       H. Suzuki, N. Fukuda, H. Takeda, Y. Shimizu et al., Prog. Theor. Exp.
+               Phys. 2025, 113 (2025).
+
+
+Please cite this abstract as: “FRIB Nuclear Data Group, Discovery of Nuclides Project,
+Isotope Database, doi:10.11578/frib/2279152”
+
+
+
+
+                                               1
+

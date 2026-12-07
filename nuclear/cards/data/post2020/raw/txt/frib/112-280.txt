@@ -1,0 +1,34 @@
+                                         280 Cn
+
+
+   280 Cn was first reported in 2025 by Oganessian et al. in “Investigation of reactions
+
+with 50 Ti and 54 Cr for the synthesis of new elements” (2025Og03). A 267.7 MeV
+50 Ti beam from the DC280 cyclotron at the SHE Factory at the Flerov Laboratory
+
+for Nuclear Reactions (FLNR) of the Joint Institute for Nuclear Research (JINR) in
+Dubna, Russia impinged on rotating 0.73 mg/cm2 242 Pu targets. Evaporation residues
+from the reaction 242 Pu(50 Ti,4n) were separated with the gas filled separator DGFRS-
+2 and identified by their correlated α-particle emission and subsequent fission in two
+double-sided strip detectors. “In the 242 Pu+50 Ti reaction, leading to the same com-
+pound nucleus 292 Lv as the 238 U+54 Cr reaction, we registered two decay chains (Fig.
+3) in which the decay properties of the mother nucleus coincide with the properties of
+288 Lv in the first chain shown in Fig. 1. However, in both cases, after 1-2 ms, we reg-
+
+istered α decay of the daughter nucleus, which was followed by spontaneous fission of
+the granddaughter nucleus over a period of 10-20 µs... Thus, in this work, we observed
+for the first time the branch for α decay of 284 Fl which resulted in the production of a
+new isotope 280 Cn.”
+
+2025Og03      Yu. Ts. Oganessian, V. K. Utyonkov, F. Sh. Abdullin, S. N. Dmitriev et
+              al., Phys. Rev. C 112, 014603 (2025).
+
+
+Please cite this abstract as: “FRIB Nuclear Data Group, Discovery of Nuclides Project,
+Isotope Database, doi:10.11578/frib/2279152”
+
+
+
+
+                                           1
+

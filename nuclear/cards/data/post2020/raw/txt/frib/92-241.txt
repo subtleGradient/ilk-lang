@@ -1,0 +1,31 @@
+                                          241 U
+
+
+
+     The first observation of 241 U was reported by Niwase et al. in the 2023 paper “Dis-
+covery of New Isotope 241 U and Systematic High-Precision Atomic Mass Measure-
+ments of Neutron-Rich Pa-Pu Nuclei Produced via Multinucleon Transfer Reactions”
+(2023Ni04). The RIKEN Ring Cyclotron accelerated 238 U ions to 10.75 MeV/nucleon
+which were then focussed on a rotating 12.5 mg/cm2 enriched 198 Pt target. 241 U was
+produced in the multinucleon transfer reaction 198 Pt(238 U,241 U) and identified with the
+KEK Isotope Separation System (KISS). The mass of 241 U was measured with a mul-
+tireflection time-of-flight mass spectrograph (MRTOF MS). “The first identification of
+241 U, produced by an MNT reaction in the 238 U + 198 Pt system, was made by mass
+92                                             92     78
+spectrometry.”
+
+Adapted from reference (2024Th02)
+
+2023Ni04      T. Niwase, Y. X. Watanabe, Y. Hirayama, M. Mukai et al., Phys. Rev.
+              Lett. 130, 132502 (2023).
+2024Th02      M. Thoennessen, Int. J. Mod. Phys. E 33, 2430001 (2024).
+
+
+Please cite this abstract as: “FRIB Nuclear Data Group, Discovery of Nuclides Project,
+Isotope Database, doi:10.11578/frib/2279152”
+
+
+
+
+                                            1
+

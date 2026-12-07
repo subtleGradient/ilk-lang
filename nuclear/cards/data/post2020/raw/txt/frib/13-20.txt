@@ -1,0 +1,28 @@
+                                        20 Al
+
+
+
+    Xu et al. discovered 20 Al in the 2025 paper “Isospin Symmetry Breaking Dis-
+closed in the Decay of Three-Proton Emitter 20 Al” (2025Xu03). A 591 AMeV 24 Mg
+beam from the SIS-FRS facility was used to produce a 450 AMeV 20 Mg secondary
+beam which impinged on a 2 g/cm2 9 Be target located at the middle focal plane of the
+FRS. 20 Al produced in a charge-exchange reaction decayed in-flight and was identified
+by the 17 Ne + 3p fragments measured by an array of double-sided silicon microstrip
+detectors. “The 3p-decay energy of the 20 Al ground state has been determined to be
+1.93+0.12
+     −0.10 MeV through a detailed study of angular correlations of its decay products,
+17 Ne +p + p + p”.
+
+
+2025Xu03      X. D. Xu, I. Mukha, J. G. Li, S. M. Wang et al., Phys. Rev. Lett. 135,
+              022502 (2025).
+
+
+Please cite this abstract as: “FRIB Nuclear Data Group, Discovery of Nuclides Project,
+Isotope Database, doi:10.11578/frib/2279152”
+
+
+
+
+                                          1
+

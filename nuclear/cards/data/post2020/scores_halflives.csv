@@ -1,0 +1,10 @@
+nuclide,new_s,prior_s,prior_source,log10_prior_over_new
+112Rh,2.22,3.4,nubase2020,0.19
+116La,0.05,0.01,nubase2020 (estimate #),-0.70
+227Pu,0.78,2,nubase2020 (estimate #),0.41
+231Am,75,60,nubase2020 (estimate #),-0.10
+264Lr,17640,36000,nubase2020 (estimate #),0.31
+268Sg,13,120,nubase2020 (estimate #),0.97
+272Hs,0.16,10,nubase2020 (estimate #),1.80
+275Ds,0.00043,0.01,nubase2020 (estimate #),1.37
+276Ds,0.00015,0.016,nubase2020 (estimate #),2.03

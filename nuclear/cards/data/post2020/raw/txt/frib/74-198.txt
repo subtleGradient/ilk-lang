@@ -1,0 +1,30 @@
+                                             198 W
+
+
+
+    Fukuda et al. reported the discovery of 198 W in the 2026 article “First Observation
+of Twenty-two Exotic Isotopes Using a 208 Pb Primary Beam at RIBF” (2026Fu06). A
+345-MeV/nucleon 208 Pb from the RI Beam Factory at RIKEN in Japan, impinged on
+2−5 mm think Be targets and resulting fragments were separated and identified with
+the large-acceptance two-stage BigRIPS separator “Consequently, a total of 17 new
+                                                                                      181,182
+neutron-rich isotopes were identified for the first time in this study: 179    67 Ho, 68      Er,
+184−186     188,189     191 Lu, 193,194 Hf, 195,196 Ta, 198,199 W, and 200,201 Re.” Prior to the
+69      Tm, 70      Yb, 71      72          73          74             75
+publication, Pietri et al. submitted their independent observation of 198 W (2026Pi09)
+acknowledging the results by Fukuda et al.
+
+2026Fu06       N. Fukuda, S. Michimasa, H. Suzuki, Y. Shimizu et al., Prog. Theor.
+               Exp. Phys. 2026, 061D01 (2026).
+2026Pi09       S. Pietri, H. A. Rosch-Kabaday, J. Enders, T. Grahn et al., Phys. Lett. B
+               880, 140729 (2026).
+
+
+Please cite this abstract as: “FRIB Nuclear Data Group, Discovery of Nuclides Project,
+Isotope Database, doi:10.11578/frib/2279152”
+
+
+
+
+                                               1
+

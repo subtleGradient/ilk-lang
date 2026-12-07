@@ -1,0 +1,34 @@
+                                        280 Ds
+
+
+
+    The first observation of 280 Ds was reported in 2021 by Såmark-Roth et al. in
+“Spectroscopy Along Flerovium Decay Chains: Discovery of 280 Ds and an Excited
+State in 282 Cn” (2021Sa01). A 48 Ca beam accelerated to 6.021(2) MeV/nucleon by
+the Universal Linear Accelerator (UNILAC) at the GSI Helmholtzzentrum für Schw-
+erionenforschung, in Darmstadt, Germany, was delivered to a rotating target wheel of
+enriched 244 Pu deposited on titanium foils. Reaction products were separated by the
+recoil separator TASCA and identified in the TASISpec decay station. “In one case, a
+Qα = 9.46(1)-MeV decay from 284 Cn into 280 Ds was observed, with 280 Ds fissioning
+after only 518 µs.” The spontaneous fission of 280 Ds had previously been reported as
+tentative (2014MoZU) or uncertain (2017Ka66).
+
+Adapted from reference (2023Th03)
+
+2014MoZU K. Morita, K. Morimoto, D. Kaji, H. Haba et al., RIKEN Accelerator
+         Progress v. 47, p. XI (2014).
+2017Ka66 D. Kaji, K. Morita, K. Morimoto, H. Haba et al., J. Phys. Soc. Jap. 86,
+         034201 (2017).
+2021Sa01 A. Samark-Roth, D. M. Cox, D. Rudolph, L. G. Sarmiento et al., Phys.
+         Rev. Lett. 126, 032503 (2021).
+2023Th03 M. Thoennessen, Int. J. Mod. Phys. E 32, 2330001 (2023).
+
+
+Please cite this abstract as: “FRIB Nuclear Data Group, Discovery of Nuclides Project,
+Isotope Database, doi:10.11578/frib/2279152”
+
+
+
+
+                                          1
+

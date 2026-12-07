@@ -1,0 +1,26 @@
+                                         85 Cu
+
+
+
+    In the 2026 paper “Exploration of neutron-rich isotopes around N = 50 via the
+in-flight fission of a 345-MeV/nucleon 238 U beam” Shimizu et al. reported the first
+observation of 85 Cu (2026Sh11). The 345-MeV/nucleon 238 U beam was accelerated
+by the RIBF accelerator complex and impinged on a 4 mm thick beryllium target. The
+resulting fragments were separated and identified with the large acceptance two-stage
+separator BigRIPS. “The current analysis conclusively demonstrates that the following
+eight isotopes were experimentally confirmed for the first time: 72 Cr, 74,75 Mn, 77 Fe,
+79,80 Co, 85 Cu, and 90 Ga.” One event of 85 Cu was observed.
+
+
+2026Sh11      Y. Shimizu, K. P. Rykaczewski, N. Fukuda, N. T. Brewer et al., Prog.
+              Theor. Exp. Phys. 2026, 033 (2026).
+
+
+Please cite this abstract as: “FRIB Nuclear Data Group, Discovery of Nuclides Project,
+Isotope Database, doi:10.11578/frib/2279152”
+
+
+
+
+                                           1
+

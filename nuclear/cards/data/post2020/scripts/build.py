@@ -27,6 +27,7 @@ if os.path.exists(extra):
         papers.setdefault(r["arxiv"], r)
 
 
+FRIB = "https://www.nndc.bnl.gov/discovery/abstracts/"
 MANIFEST = {r["file"]: r["sha256"] for r in csv.DictReader(open(os.path.join(HERE, "raw/manifest.csv")))}
 
 
@@ -74,8 +75,9 @@ def find(aid, line, val):
             dec = len(target.split(".")[1]) if "." in target else 0
             unc = int(par) * 10 ** (-dec)
     prev = lines[i - 1].strip() if i > 0 else ""
-    quote = " ".join((prev + " / " + lines[i].strip()).split())
-    return i + 1, unc, quote[:400]
+    nxt = lines[i + 1].strip() if i + 1 < len(lines) else ""
+    quote = " ".join((prev + " / " + lines[i].strip() + (" / " + nxt if aid.startswith("frib/") else "")).split())
+    return i + 1, unc, quote[:500]
 
 
 def read_curated(path):
@@ -130,6 +132,8 @@ def main():
             fl.append("not_in_ame2020")
         pm = papers.get(aid, {})
         mt = meta.get(aid, {})
+        if aid.startswith("frib/"):
+            pm = dict(journal_ref=mt.get("topic", ""), published=mt.get("topic", "")[-5:-1])
         out.append(dict(card_id=card, nuclide=nucl, Z=Z, N=N, A=A, property="mass_excess", value=fmt(v), unc=fmt(unc),
                         unit="keV", ame2020_value=fmt(am[0]) if am else "", ame2020_unc=fmt(am[1]) if am else "",
                         ame2020_estimated=("1" if am[2] else "0") if am else "",
@@ -191,16 +195,31 @@ def other():
             errors.append(f"NO UNC {aid} {nucl} L{line} {val}")
             continue
         v = float(norm(val))
+        fl = [x for x in flags.split(";") if x]
+        scale = {"raw_unit=ms": 1e-3, "raw_unit=us": 1e-6, "raw_unit=ns": 1e-9, "raw_unit=h": 3600.0,
+                 "raw_unit=min": 60.0, "raw_unit=MeV": 1000.0}
+        k = 1.0
+        for t in fl:
+            k *= scale.get(t, 1.0)
+        neg = -1.0 if "negated_decay_energy" in fl else 1.0
+        v = neg * v * k
+        unc = unc * k
+        fl = [f"{t.split('=')[0]}={float(t.split('=')[1]) * k:.6g}" if t.startswith(("unc_plus=", "unc_minus=")) else t for t in fl]
+        flags = ";".join(fl)
         g = gs.get((Z, N), {})
         if prop == "charge_radius":
             ref = radii.get((Z, N))
             refv, refu, refsrc = (ref[0], ref[1], "radii-angeli-marinova-2013") if ref else ("", "", "")
         elif prop == "half_life":
             refv, refu, refsrc = g.get("half_life_s", ""), g.get("half_life_unc_s", ""), "nubase2020"
+            if refv != "" and g.get("half_life_label") != "measured":
+                refsrc = "nubase2020 (estimate #)"
         else:
             refv = refu = refsrc = ""
         pm = papers.get(aid, {})
         mt = meta.get(aid, {})
+        if aid.startswith("frib/"):
+            pm = dict(journal_ref=mt.get("topic", ""), published=mt.get("topic", "")[-5:-1])
         out.append(dict(card_id=f"nuc-{Z}-{N}", nuclide=nucl, Z=Z, N=N, A=A, property=prop, value=fmt(v), unc=fmt(unc),
                         unit=unit, prior_value=fmt(float(refv)) if refv != "" else "", prior_unc=fmt(float(refu)) if refu != "" else "",
                         prior_source=refsrc if refv != "" else "",
@@ -224,10 +243,11 @@ def long_format(masses, others):
             "ref", "ref_url", "ref_year"]
     rows, sources = [], {}
     for r in masses + others:
-        sid = "post2020:arXiv:" + r["arxiv"]
+        frib = r["arxiv"].startswith("frib/")
+        sid = ("post2020:frib-discovery:" + r["arxiv"][5:]) if frib else "post2020:arXiv:" + r["arxiv"]
         pen = "Penning" in r["technique"]
         note = {"mass_excess": "penning-trap-mass" if pen else "", "charge_radius": "charge-radius",
-                "half_life": "half-life"}[r["property"]]
+                "half_life": "half-life"}.get(r["property"], "separation-energies" if r["property"].startswith("s_") else "")
         fl = ["post_ame2020", "facility=" + re.sub(r"[;,]", " ", r["facility"]).strip()]
         fl += [x for x in r["flags"].split(";") if x]
         if r["property"] == "mass_excess":
@@ -237,15 +257,20 @@ def long_format(masses, others):
         fl = [x for x in fl if x]
         rows.append(dict(card_id=r["card_id"], property=r["property"], value=r["value"], unc=r["unc"], unit=r["unit"],
                          label="measured", source_id=sid, note_id=note, flags=";".join(fl), raw=r["quote"][-160:],
-                         ref=("doi:" + r["doi"]) if r["doi"] else "arXiv:" + r["arxiv"],
-                         ref_url=("https://doi.org/" + r["doi"]) if r["doi"] else "https://arxiv.org/abs/" + r["arxiv"],
+                         ref=(r["journal_ref"] if frib else ("doi:" + r["doi"]) if r["doi"] else "arXiv:" + r["arxiv"]),
+                         ref_url=(FRIB + r["arxiv"][5:].replace("-", "/") + ".pdf" if frib else
+                                  ("https://doi.org/" + r["doi"]) if r["doi"] else "https://arxiv.org/abs/" + r["arxiv"]),
                          ref_year=(r["journal_ref"] and re.findall(r"\((\d{4})\)", r["journal_ref"])[-1:] or [r["published"][:4]])[0]))
         if sid not in sources:
             sha = MANIFEST.get("pdf/" + r["arxiv"] + ".pdf", "")
-            p = papers.get(r["arxiv"], {})
+            if frib:
+                p = dict(title="FRIB Discovery of Nuclides Project abstract (quotes " + r["journal_ref"] + ")",
+                         journal_ref=r["journal_ref"], published=r["published"])
+            p = p if frib else papers.get(r["arxiv"], {})
             sources[sid] = dict(source_id=sid,
                                 citation=f"{p.get('title', '')} ({r['facility']}); {p.get('journal_ref', '') or 'arXiv preprint'}",
-                                url="https://arxiv.org/abs/" + r["arxiv"], edition=p.get("published", ""),
+                                url=(FRIB + r["arxiv"][5:].replace("-", "/") + ".pdf") if frib else "https://arxiv.org/abs/" + r["arxiv"],
+                                edition=p.get("published", ""),
                                 retrieved="2026-12-07", sha256=sha, notes=f"raw/pdf/{r['arxiv']}.pdf; doi {p.get('doi', '')}")
     with open(os.path.join(HERE, "properties_long.csv"), "w", newline="") as fo:
         w = csv.DictWriter(fo, fieldnames=cols)

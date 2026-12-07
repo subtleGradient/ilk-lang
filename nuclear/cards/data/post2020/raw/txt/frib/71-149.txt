@@ -1,0 +1,34 @@
+                                         149 Lu
+
+
+
+    In 2022, Auranen et al. announced the discovery of 149 Lu in “Nanosecond-Scale
+Proton Emission from Strongly Oblate-Deformed 149 Lu” (2022Au01). The University
+of Jyväskylä K130 cyclotron provided 58 Ni beams of 310 and 320 MeV which were
+focused on 170 µg/cm2 thick enriched 96 Ru evaporated on an aluminum foil. Evap-
+oration residues were separated with the Mass Analyzing Recoil Apparatus (MARA)
+and deposited in a double-sided silicon strip detector (DSSD) located behind a multi-
+wire proportional counter. Emitted protons were measured by recording a long wave
+form sample of each event from one side of the DSSD. “Using the fusion-evaporation
+reaction 96 Ru(58 Ni,p4n)149 Lu and the MARA vacuum-mode recoil separator, a new
+proton-emitting isotope 149 Lu has been identified. The measured decay Q value of
+1920(20) keV is the highest measured for a ground-state proton decay, and it naturally
+leads to the shortest directly measured half-life of 450+170
+                                                        −100 ns for a ground-state proton
+emitter.”
+
+Adapted from reference (2023Th03)
+
+2022Au01      K. Auranen, A. D. Briscoe, L. S. Ferreira, T. Grahn et al., Phys. Rev.
+              Lett. 128, 112501 (2022).
+2023Th03      M. Thoennessen, Int. J. Mod. Phys. E 32, 2330001 (2023).
+
+
+Please cite this abstract as: “FRIB Nuclear Data Group, Discovery of Nuclides Project,
+Isotope Database, doi:10.11578/frib/2279152”
+
+
+
+
+                                           1
+
