@@ -60,6 +60,8 @@ You are one of several parallel workers on the nuclear project, in the git workt
   - set `done` with an `## Evidence` section (commands, files, commits, hosts, numbers) when its
     "Done when" holds
   - otherwise leave a `## Status` section
+- **Forecasts:** every committed prediction for something not yet measured gets a row in
+  [forecasts/README.md](forecasts/README.md), citing its commit.
 - **Classify what you find.**
   - A physics *edge case* that needs the author's decision goes in a short draft at
     `nuclear/edge-cases/<slug>.md`, in the format of
