@@ -1,6 +1,6 @@
 # Card schema: ids, properties, file formats
 
-Status: v1.1, 2026-12-06. This file is the contract for everything under `nuclear/cards/data/`.
+Status: v1.2, 2026-12-06 (kinds/fruit, sureness, models). This file is the contract for everything under `nuclear/cards/data/`.
 The [cards README](README.md) says why the cards exist; this file says how the data is shaped.
 
 **The data is the deliverable:** the CSV and JSON tables, with explicit columns, units, 1σ uncertainties, source ids and labels. The `site/` directory is a minimal viewer generated from them and is not committed (see §9).
@@ -38,9 +38,24 @@ Rules:
 - **`-m<i>` and `-L<k>` may name the same physical state.** The ENSDF data links them with the property `same_state_as`, whose value is the other id (flag `delta_keV=` records the energy difference).
 - A card exists if any of these exists: a row in `data/measured/properties.csv`, a key in a `data/derived/*.json`, or a dossier `dossiers/<card_id>.md`.
 
-## 2. Labels
+## 2. Labels and kinds
 
-The labels are those of the [cards README](README.md#labels-on-every-value):
+Each row has a coarse **`label`**, written by the producer, and a fine **`kind`**, computed by the build. Kinds exist so that measured values, evaluator systematics, semi-empirical values, quoted calculations, conventional models, Binyamin-derived values and fitted values never look alike, in the data or in any chart. Every displayed value is prefixed with its fruit. Charts give each kind its own mark shape, and never put two kinds on one colour scale (see [notes/provenance.md](notes/provenance.md)).
+
+| fruit | `kind` | chart mark | rule (first match wins, `build.py:kind_of`) |
+|---|---|---|---|
+| 🍏 | `binyamin-derived` | hollow square | `source_id` starts `derived:` and the label is `derived`, with no fit flag |
+| 🍍 | `fitted` | cross | `label = fitted`, **or** flag `exp_in_fit_base`/`in_fit`/`fitted` on a `derived:` or `model:` row |
+| 🍎 | `conventional-model` | ring | `source_id` starts `model:` (the `model` column shows the name) |
+| 🍌 | `measured` | filled square | `label = measured` without flag `estimated` |
+| 🥝 | `systematics` | filled diamond | `label = measured` + `estimated` (should not occur), or `label = conventional` with flags `estimated`, `jp_systematics`, `systematics`, `nubase_jp_systematics`, `not_in_nubase` or `not_observed_nubase2020` |
+| 🍋 | `semi-empirical` | filled triangle | `label = conventional` + flag `semiempirical` (ASD `[ ]`) |
+| 🍊 | `theory-calc` | filled circle | `label = conventional` + flag `theoretical` (ASD `( )`) or `asd_largest_eigenvector_component` |
+| ❓ | `unclassified` | dot | nothing matched. The build prints a warning; this is a mapping bug to fix. |
+
+A Binyamin machine that uses measured values only to set its *uncertainty* keeps 🍏, but its calibration-set cards get the flag `unc_calibrated_on_card` and a warning. The build reads that set from the JSON `audit` block (§7).
+
+The producer labels are those of the [cards README](README.md#labels-on-every-value):
 
 | label | meaning |
 |---|---|
@@ -64,7 +79,32 @@ Every producer of card data writes this format, one file per producer, under its
 | `data/atomic/*.csv` | atomic-data worker |
 | `data/derived/*.json` | property machines (JSON shape in §7, flattened by the build) |
 
-`build/build.py` merges every CSV in those directories whose header starts with the 9 columns below (the directory list is `LONG_DIRS`). The result is the master table **`data/measured/properties.csv`**: the same columns plus `raw` and `origin` (the file each row came from). CSVs in those directories with a different header are ignored.
+| `data/models/*.csv` | models worker (published conventional model tables; regenerated from `data/models/raw/` by `data/models/scripts/build.py`, which `build.py` runs when the CSVs are missing) |
+
+`build/build.py` merges every CSV in those directories whose header starts with the 9 columns below (the directory list is `LONG_DIRS`). CSVs in those directories with a different header are ignored. There are two outputs:
+
+- the master table **`data/measured/properties.csv`**, with everything except models;
+- **`data/measured/properties-models.csv.gz`**, with the model rows (about 0.9 M, kept apart for size).
+
+Both have these output columns:
+
+`card_id,property,value,unc,unit,label,source_id,note_id,flags,raw,kind,fruit,model,warning,ref,ref_url,ref_year,discovery_year,rel_unc,sureness,origin`
+
+| added column | content |
+|---|---|
+| `kind`, `fruit` | §2 |
+| `model` | model or machine name (`source_id` without `model:` / `derived:`) |
+| `warning` | human-readable caution. Rows that get one: `*-HFB-meanfield` tables (not the published mass models); `odd_entry_provenance_unverified`; `+RBF` local corrections trained on measured masses; `unc_calibrated_on_card`. |
+| `ref` | reference key. Producers may supply a `ref` column or a flag `nsr=<key>`. ASD `asd_ref=` becomes `ASD-bib:<id>`. |
+| `ref_url` | `https://www.nndc.bnl.gov/nsr/nsrlink.jsp?<key>` when `ref` is an NSR keynumber (e.g. `2018Ka15`) |
+| `ref_year` | producer `ref_year` column, or the year of an NSR key |
+| `discovery_year` | NUBASE discovery year of that card (state-specific for isomers) |
+| `rel_unc`, `sureness` | §4b |
+| `origin` | file the row came from |
+
+**References for NUBASE/AME rows are blank on purpose.** The NUBASE2020 ASCII files (`nubase_1…4.mas20.txt`, all checked 2026-12-06) carry no NSR keys. The key columns of the printed Table I are not in the machine-readable release. `ensdf_year` (year of the ENSDF file NUBASE consulted) is a property, not a reference year.
+
+When `data/measured/properties.csv` exceeds about 50 MB, the build git-ignores it and writes a reproducible `properties.csv.gz` (gzip mtime 0) to commit instead.
 
 CSV rules:
 
@@ -165,6 +205,57 @@ Canonical units are in §5.
 | `atomic_level_energy[k]`, `atomic_level_designation[k]` (k = 1 is the ground level) | `atom-Z` | cm-1 / text |
 | `isotopic_abundance` | `atom-Z-N` | % |
 
+**From the models worker** (`data/models/`, all 🍎/🍍, ground states only; conventions in [data/models/README.md](data/models/README.md)). Shared keys are `mass_excess`, `binding_energy_per_nucleon` (AME convention, electron binding included), `s_n`, `s_p`, `s_2n`, `s_2p`, `q_alpha`, `q_beta_minus`, `charge_radius` and `spin_parity`. New keys:
+
+| key | unit | meaning |
+|---|---|---|
+| `nuclear_binding_energy` | keV | DFT *nuclear* binding energy, verbatim (no electron term) |
+| `deformation_beta2`, `_beta3`, `_beta4`, `_beta6`, `_beta30`, `_beta32` | 1 | model shape parameters; **not interchangeable across models** |
+| `deformation_epsilon2`, `_epsilon3`, `_epsilon4`, `_epsilon6` | 1 | FRDM Nilsson parameters |
+| `deformation_gamma` | deg | BSkG3 triaxiality |
+| `shell_correction`, `shell_plus_pairing_correction`, `microscopic_energy`, `deformation_energy` | keV | model energy terms |
+| `charge_radius_r4` | fm | ⟨r_c⁴⟩^¼ (BSkG3) |
+| `rms_point_proton_radius`, `rms_point_neutron_radius`, `neutron_skin` | fm | point-nucleon radii, r_n − r_p |
+| `partial_half_life[<mode>]` | s | partial (not total) half-life, modes `B-`, `B+/EC`, `A` |
+| `beta_delayed_neutron_probability[PJn]` | % | exactly J neutrons emitted after β⁻ |
+| `beta_delayed_neutron_mean_energy` | keV | |
+| `beta_delayed_neutron_multiplicity` | 1 | |
+| `pairing_gap_p[LN]`, `pairing_gap_n[LN]` | keV | Lipkin–Nogami Δ + λ₂ |
+
+Model flags:
+
+| flag | meaning |
+|---|---|
+| `exp_in_fit_base` | the nuclide's measured mass was in the model's fit set → 🍍 fitted |
+| `q_from_ame2012`, `q_from_frdm2012` | which masses fed a model Q value |
+| `deformed_assignment`, `spherical_assignment`, `parity_not_good_quantum_number` | FRDM J^π rule |
+| `odd_entry_provenance_unverified` | BMEX odd-A/odd-odd entries not tied to a paper (→ `warning`) |
+
+## 4b. `rel_unc` and `sureness`
+
+Both are computed by the build **only from what the source states**. Nothing is inferred about the number of experiments, methods or labs.
+
+`rel_unc` = `unc` / |value|. The one exception is `mass_excess`, which is an offset quantity: there `rel_unc` = `unc` / (A·u·c² + Δ), the relative uncertainty of the whole atomic mass, with u·c² = 931 494.10372 keV (CODATA 2022). `rel_unc` is blank when either number is missing. For other offset quantities near zero (Q-values, separation energies), a large `rel_unc` says the value is small, not that it is poorly measured. Read `unc` itself for those.
+
+`sureness` is the first matching rule:
+
+| grade | rule |
+|---|---|
+| `unknown` | value is `?` (branch intensity unknown or mode not observed) |
+| `limit` | flag `upper_limit`, `lower_limit` or `interval_bound` |
+| `systematics` | kind 🥝 |
+| `tentative` | flag `tentative` or `jp_bracketed` |
+| `stated` | text value without the flags above |
+| `no-unc` | number with no stated uncertainty |
+| `exact` | stated uncertainty 0 (e.g. ¹²C mass, a definition) |
+| `A` | rel_unc ≤ 1e-6 |
+| `B` | rel_unc ≤ 1e-4 |
+| `C` | rel_unc ≤ 1e-2 |
+| `D` | rel_unc ≤ 1e-1 |
+| `E` | rel_unc > 1e-1 |
+
+The bands are a reading aid fixed in advance, not a quality judgement on the experiments.
+
 ## 5. Units
 
 | quantity | units |
@@ -214,9 +305,23 @@ Measured-layer ids:
 - `value` may be a string for text properties (e.g. spin-parity).
 - `property` may carry a qualifier (`branch[A]`).
 
+- Optional per value: `"in_fit": true` when this card's measured value of the property was used to set the value. The row becomes 🍍 fitted.
+- Optional `audit` block. If `audit.split` reads `calibration A <= K, …` and `audit.rel_unc_q68` is set, the cards with A ≤ K that are listed in `audit.residuals` had their **uncertainty** calibrated on their own measured value. If `audit.n_calibration` is present, the build checks that count against those cards. Those rows get the flag `unc_calibrated_on_card`, a warning, and a note in comparisons (z is not independent there). Other audit forms are reported, not interpreted.
+
 The build flattens each file into long-format rows with `source_id = derived:<machine>` and flags `upstream_rev=…;assumption=…`.
 
-**Comparisons** (`data/measured/comparison.csv`) are made when a card has an observed (`measured` or `conventional`) and a derived/fitted value of the same property, in convertible units. Each row gives diff = observed − derived (in the observed unit) and z = diff / √(σ_obs² + σ_der²); z is blank when the denominator is 0. The `observed_label` column says whether the comparison is against experiment or against systematics. Text properties are compared for equality.
+**Comparisons.** For every theory row (🍏, 🍍, 🍎) of a card, the build pairs the row with the card's best observed value of the same property, preferring 🍌 > 🥝 > 🍋 > 🍊.
+
+- If the card has no observed value, the build falls back to the element-level card (`atom-Z-N` → `atom-Z`, `ion-Z-N-qc` → `ion-Z-qc`). The note then says *observed value is element-level (isotope unspecified)*.
+- Each row gives diff = observed − theory, in the observed unit, and z = diff / √(σ_obs² + σ_th²). z is blank when that is 0.
+- The `observed_fruit`/`observed_kind` and `theory_fruit`/`theory_kind` columns say exactly what was compared with what.
+- Text properties are compared for equality.
+
+Outputs:
+
+- `comparison.csv`: Binyamin machines.
+- `comparison-models.csv.gz`: models.
+- `apples-summary.csv`: per theory source × property, **against 🍌 measured only, never pooled across sources**. Columns: n, rms, median |Δ|, mean Δ, the same split into in-fit (🍍) and out-of-fit, rms z where z exists, text agreement, and warnings.
 
 **`stability_class`** (coarse, for maps): `stable`, `t_ge_1y`, `t_1s_1y`, `t_1ms_1s`, `t_lt_1ms`, `particle_unstable` (NUBASE `p-unst`), `limit_only` (only a bound), `estimated` (only a `#` value), `no_value`.
 
@@ -234,12 +339,13 @@ Cells absent from the tables have no card and are drawn as unknown. No drip line
 | `ame-nubase-radii.csv` | measured layer, long format (`build/measured.py`) |
 | `nuclides.csv` | wide summary, one row per NUBASE2020 state: ids, Z, N, A, main values, uncertainties and labels |
 | `sources.csv` | measured-layer sources (§6) |
-| `properties.csv` | **master table**: all producers plus derived, long format plus `origin` (`build/build.py`) |
+| `properties.csv` | **master table**: all producers plus derived (no models), output columns of §3 (`build/build.py`). Git-ignored with a `.gz` copy if > 50 MB |
+| `properties-models.csv.gz` | model rows, same columns |
 | `all-sources.csv` | merged sources of all producers |
 | `aliases.csv` | duplicate rows stored once (§3) |
-| `coverage.csv` | card × property matrix. A cell holds `M` (measured), `C` (conventional), `D` (derived), `F` (fitted), joined with `+`; blank means gap. `scope` is `gs`, `state` or `other`. Properties are base names: `branch[B-]` counts as `branch`. |
-| `coverage-summary.csv` | per scope and property: cards, measured, conventional_only, derived, fitted, observed_and_derived, observed_only, derived_only, neither |
-| `comparison.csv` | observed vs derived, diff, z (§7) |
+| `coverage.csv` | card × property matrix. A cell lists the kinds present as letters `M` 🍌, `S` 🥝, `E` 🍋, `T` 🍊, `D` 🍏, `F` 🍍, `C` 🍎, joined with `+`; blank means gap. `scope` is `gs`, `state` or `other`. Properties are base names: `branch[B-]` counts as `branch`. |
+| `coverage-summary.csv` | per scope and property: cards, the count per kind, measured_and_binyamin, no_measured, no_value_of_any_kind |
+| `comparison.csv`, `comparison-models.csv.gz`, `apples-summary.csv` | §7 |
 
 ## 9. Rebuild
 
@@ -249,4 +355,4 @@ python3 -B nuclear/cards/build/build.py     # measured layer (if raw present) + 
 python3 -B nuclear/cards/build/build.py --no-site
 ```
 
-The build uses only the Python standard library and runs offline once `build/raw/` is filled. Without `build/raw/` it reuses the committed `ame-nubase-radii.csv`. The site (`site/index.html`, `site/card/<id>.html`, `site/notes/`) is generated, about 80 MB, and git-ignored. It works from `file://`.
+The build uses only the Python standard library and runs offline once `build/raw/` is filled. Without `build/raw/` it reuses the committed `ame-nubase-radii.csv`. The models' CSVs are regenerated from `data/models/raw/` by `data/models/scripts/build.py` when missing (the build runs it). The site (`site/index.html`, `site/card/<id>.html`, `site/notes/`) is generated, about 350 MB with model rows on every card, and git-ignored. It works from `file://`; the chart state is in the URL hash (`index.html#prop=s_n&view=diff&vs=WS4`).

@@ -1,4 +1,4 @@
-"""Merge all card data, compute coverage, generate the static viewer. Stdlib only.
+"""Merge all card data with explicit provenance, compute coverage, generate the viewer. Stdlib only.
 
     python3 -B nuclear/cards/build/build.py            # rebuild everything
     python3 -B nuclear/cards/build/build.py --no-site  # data only
@@ -6,30 +6,64 @@
 Steps
  1. If build/raw/ holds the pinned AME/NUBASE files, regenerate data/measured/ame-nubase-radii.csv
     (measured.py). Otherwise reuse the committed copy.
- 2. Merge long-format CSVs: data/measured/ame-nubase-radii.csv, every data/<dir>/*.csv for dir in
-    LONG_DIRS (other workers' outputs) whose header starts with the schema columns, and every
-    data/derived/*.json flattened -> data/measured/properties.csv (+ origin column);
-    duplicates flagged same_value_as= -> data/measured/aliases.csv.
- 3. Coverage: data/measured/coverage.csv (card x property), coverage-summary.csv,
-    comparison.csv (observed - derived, z).
+ 2. Merge long-format producers (schema.md section 3): data/measured/ame-nubase-radii.csv,
+    data/{ensdf,atomic}/*.csv, data/derived/*.json  -> data/measured/properties.csv
+    data/models/*.csv (conventional models, ~1M rows)  -> data/measured/properties-models.csv.gz
+    Every row gets kind + fruit (schema.md section 2), ref/ref_url/ref_year, discovery_year,
+    rel_unc and sureness (section 4b). Duplicates flagged same_value_as= -> aliases.csv.
+ 3. Coverage: coverage.csv (card x property, one letter per kind), coverage-summary.csv,
+    comparison.csv (observed vs Binyamin machines), comparison-models.csv.gz (observed vs models).
  4. Site: site/index.html, site/grid.js, site/card/<id>.html, site/notes/<id>.html.
 """
-import csv, hashlib, html, json, math, re, sys
-from collections import defaultdict
+import csv, gzip, hashlib, html, io, json, math, re, sys
+from collections import defaultdict, Counter
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+from mdlite import md  # noqa: E402
+
 CARDS = HERE.parent
 DATA = CARDS / 'data'
 MEAS = DATA / 'measured'
 SITE = CARDS / 'site'
 LONG = ['card_id', 'property', 'value', 'unc', 'unit', 'label', 'source_id', 'note_id', 'flags']
-LONG_DIRS = ['ensdf', 'atomic']          # producer directories merged when they exist
+EXTRA_IN = ['raw', 'ref', 'ref_year']                      # optional producer columns kept by the merge
+OUT = LONG + ['raw', 'kind', 'fruit', 'model', 'warning', 'ref', 'ref_url', 'ref_year', 'discovery_year',
+              'rel_unc', 'sureness', 'origin']
+LONG_DIRS = ['ensdf', 'atomic', 'models']   # 'models' rows go to properties-models.csv.gz (size)
+MODEL_DIR = 'models'
 LABELS = ('measured', 'conventional', 'derived', 'fitted')
-LETTER = {'measured': 'M', 'conventional': 'C', 'derived': 'D', 'fitted': 'F'}
 
-# properties every card of a scope should eventually have: absent ones are shown as GAP
+# kind, fruit, coverage letter, chart shape. Order = precedence for "best available".
+KINDS = [
+    ('measured', '🍌', 'M', 'square'),
+    ('systematics', '🥝', 'S', 'diamond'),
+    ('semi-empirical', '🍋', 'E', 'triangle'),
+    ('theory-calc', '🍊', 'T', 'circle'),
+    ('binyamin-derived', '🍏', 'D', 'hollow-square'),
+    ('fitted', '🍍', 'F', 'cross'),
+    ('conventional-model', '🍎', 'C', 'ring'),
+    ('unclassified', '❓', 'U', 'dot'),
+]
+FRUIT = {k: f for k, f, _, _ in KINDS}
+LETTER = {k: l for k, _, l, _ in KINDS}
+SHAPE = {k: s for k, _, _, s in KINDS}
+KIND_DESC = {
+    'measured': 'experiment or evaluation of experiments (AME/NUBASE without #, ENSDF evaluated, ASD plain, radii table)',
+    'systematics': 'evaluator estimate from trends of neighbours (AME/NUBASE #, NUBASE # J^pi, ENSDF values flagged as NUBASE systematics or unobserved)',
+    'semi-empirical': 'semi-empirical value quoted by a data source (ASD [ ])',
+    'theory-calc': 'first-principles calculation quoted by a data source (ASD ( ), including QED-grade values; ASD level names)',
+    'binyamin-derived': "computed by a property machine from Binyamin's theory, without this card's measured value",
+    'fitted': "theory value that used this card's measured value of the same property, or whose fit set contained it",
+    'conventional-model': 'published conventional model (FRDM2012, HFB-24, WS4, ...); the model name is always shown',
+    'unclassified': 'no rule matched: a bug in the mapping, reported by the build',
+}
+OBS_KINDS = ('measured', 'systematics', 'semi-empirical', 'theory-calc')
+THEORY_KINDS = ('binyamin-derived', 'fitted', 'conventional-model')
+FIT_FLAGS = {'exp_in_fit_base', 'in_fit', 'fitted', 'in_fit_set'}
+
 CORE = {
     'gs': ['mass_excess', 'atomic_mass', 'binding_energy_per_nucleon', 's_n', 's_p', 's_2n', 's_2p',
            'q_alpha', 'q_beta_minus', 'q_ec', 'half_life', 'stability_class', 'spin_parity', 'decay_modes',
@@ -37,12 +71,14 @@ CORE = {
     'state': ['excitation_energy', 'mass_excess', 'half_life', 'stability_class', 'spin_parity',
               'decay_modes', 'discovery_year'],
 }
-# numeric properties offered in the map selector (base names)
-MAP_PROPS = ['mass_excess', 'binding_energy_per_nucleon', 's_n', 's_p', 's_2n', 's_2p', 'q_alpha',
+MAP_PROPS = ['binding_energy_per_nucleon', 'mass_excess', 's_n', 's_p', 's_2n', 's_2p', 'q_alpha',
              'q_beta_minus', 'q_ec', 'half_life', 'charge_radius', 'natural_abundance', 'discovery_year']
 UNITS = {'eV': ('E', Decimal('1e-3')), 'keV': ('E', Decimal(1)), 'MeV': ('E', Decimal(1000)),
          'u': ('M', Decimal(10) ** 6), 'micro-u': ('M', Decimal(1)),
          'fm': ('L', Decimal(1)), 'm': ('L', Decimal('1e15')), 's': ('T', Decimal(1))}
+U_KEV = Decimal('931494.10372')        # CODATA 2022 atomic mass constant (nuclear/data/refs.toml codata22.u_MeV)
+NSR = re.compile(r'^(\d{4})[A-Z][a-zA-Z][A-Z0-9.]{1,3}$')
+SURENESS_BANDS = [(Decimal('1e-6'), 'A'), (Decimal('1e-4'), 'B'), (Decimal('1e-2'), 'C'), (Decimal('1e-1'), 'D')]
 
 
 def base(p):
@@ -59,13 +95,13 @@ def scope(cid):
 
 def num(s):
     try:
-        return Decimal(s)
-    except (InvalidOperation, TypeError):
+        d = Decimal(s)
+        return d if d.is_finite() else None
+    except (InvalidOperation, TypeError, ValueError):
         return None
 
 
 def to_unit(v, u, target):
-    """Decimal v in unit u -> target unit, or None if incompatible."""
     if u == target:
         return v
     a, b = UNITS.get(u), UNITS.get(target)
@@ -74,9 +110,111 @@ def to_unit(v, u, target):
     return None
 
 
+def flagset(f):
+    return {t.split('=', 1)[0] for t in f.split(';') if t}
+
+
+# ------------------------------------------------------------------ provenance
+def kind_of(r):
+    src, lab, fl = r['source_id'], r['label'], flagset(r['flags'])
+    if src.startswith('derived:'):
+        return 'fitted' if lab == 'fitted' or fl & FIT_FLAGS else 'binyamin-derived'
+    if src.startswith('model:'):
+        return 'fitted' if lab == 'fitted' or fl & FIT_FLAGS else 'conventional-model'
+    if lab == 'fitted':
+        return 'fitted'
+    if lab == 'derived':
+        return 'binyamin-derived'
+    if lab == 'measured':
+        return 'systematics' if 'estimated' in fl else 'measured'
+    # conventional from a data source
+    if 'semiempirical' in fl:
+        return 'semi-empirical'
+    if 'theoretical' in fl or 'asd_largest_eigenvector_component' in fl:
+        return 'theory-calc'
+    if fl & {'estimated', 'jp_systematics', 'systematics', 'nubase_jp_systematics',
+             'not_in_nubase', 'not_observed_nubase2020'}:
+        return 'systematics'
+    return 'unclassified'
+
+
+def card_A(cid):
+    m = re.match(r'(?:nuc|atom|ion)-(\d+)-(\d+)', cid)
+    return int(m.group(1)) + int(m.group(2)) if m else None
+
+
+def rel_unc(r):
+    v, u = num(r['value']), num(r['unc'])
+    if v is None or u is None:
+        return None
+    if r['property'] == 'mass_excess' and r['unit'] == 'keV' and card_A(r['card_id']):
+        den = card_A(r['card_id']) * U_KEV + v        # relative to the whole atomic mass
+    else:
+        den = abs(v)
+    return (u / abs(den)) if den else None
+
+
+def sureness(r, kind, ru):
+    fl = flagset(r['flags'])
+    if r['value'] == '?':
+        return 'unknown'
+    if fl & {'upper_limit', 'lower_limit', 'interval_bound'}:
+        return 'limit'
+    if kind == 'systematics':
+        return 'systematics'
+    if fl & {'tentative', 'jp_bracketed'}:
+        return 'tentative'
+    v = num(r['value'])
+    if v is None:
+        return 'stated'
+    u = num(r['unc'])
+    if u is None:
+        return 'no-unc'
+    if u == 0:
+        return 'exact'
+    if ru is None:
+        return 'no-unc'
+    for lim, g in SURENESS_BANDS:
+        if ru <= lim:
+            return g
+    return 'E'
+
+
+def enrich(r, discovery):
+    kind = kind_of(r)
+    r['kind'], r['fruit'] = kind, FRUIT[kind]
+    r['model'] = r['source_id'][6:] if r['source_id'].startswith('model:') else (
+        r['source_id'][8:] if r['source_id'].startswith('derived:') else '')
+    ref = r.get('ref', '') or ''
+    if not ref:
+        m = re.search(r'(?:^|;)nsr=([^;]+)', r['flags'])
+        ref = m.group(1) if m else ''
+    if not ref:
+        m = re.search(r'(?:^|;)asd_ref=([^;]+)', r['flags'])
+        ref = f'ASD-bib:{m.group(1)}' if m else ''
+    r['ref'] = ref
+    m = NSR.match(ref)
+    r['ref_url'] = f'https://www.nndc.bnl.gov/nsr/nsrlink.jsp?{ref}' if m else ''
+    r['ref_year'] = r.get('ref_year', '') or (m.group(1) if m else '')
+    r['discovery_year'] = discovery.get(r['card_id'], '')
+    warn = []
+    if 'meanfield' in r['source_id']:
+        warn.append('mean-field HFB energies, NOT the published mass model (data/models/README.md section 4)')
+    if 'odd_entry_provenance_unverified' in r['flags']:
+        warn.append('odd-A/odd-odd entry whose source paper could not be identified')
+    if r['source_id'].endswith('+RBF'):
+        warn.append('local correction trained on measured masses: near data this is an interpolation')
+    if 'unc_calibrated_on_card' in r['flags']:
+        warn.append("uncertainty calibrated on this card's measured value")
+    r['warning'] = '; '.join(warn)
+    ru = rel_unc(r)
+    r['rel_unc'] = f'{float(ru):.3g}' if ru is not None else ''
+    r['sureness'] = sureness(r, kind, ru)
+    return r
+
+
 # ------------------------------------------------------------------ step 1
 def regen_measured():
-    sys.path.insert(0, str(HERE))
     import measured
     raw = HERE / 'raw'
     ok = all((raw / n).exists() and hashlib.sha256((raw / n).read_bytes()).hexdigest() == p
@@ -89,30 +227,101 @@ def regen_measured():
 
 
 # ------------------------------------------------------------------ step 2
-def read_long(path, origin):
-    with path.open(newline='') as f:
-        r = csv.reader(f)
-        head = next(r, [])
-        if head[:len(LONG)] != LONG:
-            return None
-        out = []
-        for row in r:
-            d = dict(zip(head, row))
-            d = {k: d.get(k, '') for k in LONG + ['raw']}
-            if not d['card_id'] or not d['property'] or d['value'] == '':
+def iter_long(path, origin):
+    """Yield row dicts from a long-format CSV, or return None if the header does not match."""
+    f = path.open(newline='')
+    r = csv.reader(f)
+    head = next(r, [])
+    if head[:len(LONG)] != LONG:
+        f.close()
+        return None
+
+    def gen():
+        with f:
+            for row in r:
+                d = dict(zip(head, row))
+                d = {k: d.get(k, '') for k in LONG + EXTRA_IN}
+                if not d['card_id'] or not d['property'] or d['value'] == '':
+                    continue
+                if d['label'] not in LABELS:
+                    print(f'{origin}: bad label {d["label"]!r} for {d["card_id"]} {d["property"]}')
+                    continue
+                d['origin'] = origin
+                yield d
+    return gen()
+
+
+def derived_rows(sources, machines, measured_by_prop):
+    rows = []
+    ddir = DATA / 'derived'
+    for p in sorted(ddir.glob('*.json')) if ddir.is_dir() else []:
+        try:
+            j = json.loads(p.read_text())
+            machine, prop, label = j['machine'], j['property'], j.get('label', 'derived')
+            assert label in ('derived', 'fitted')
+        except Exception as e:  # noqa: BLE001
+            print(f'skip {p.name}: {e}')
+            continue
+        audit = j.get('audit') or {}
+        calib, note = unc_calibration_set(audit, j.get('values', {}), measured_by_prop.get(prop, set()))
+        machines[machine] = dict(file=p.name, property=prop, upstream_rev=j.get('upstream_rev', ''),
+                                 assumptions=j.get('assumptions', []), label=label,
+                                 n=len(j.get('values', {})), calibration=note)
+        sources[f'derived:{machine}'] = dict(source_id=f'derived:{machine}', citation=f'property machine {machine}',
+                                             url=f'data/derived/{p.name}', edition=j.get('upstream_rev', ''),
+                                             retrieved='', sha256=hashlib.sha256(p.read_bytes()).hexdigest(),
+                                             notes='assumptions: ' + ' '.join(j.get('assumptions', [])))
+        fl0 = [f'upstream_rev={j.get("upstream_rev", "")}'] + [f'assumption={a}' for a in j.get('assumptions', [])]
+        for cid, v in j.get('values', {}).items():
+            if not isinstance(v, dict) or v.get('value') is None:
                 continue
-            if d['label'] not in LABELS:
-                print(f'{origin}: bad label {d["label"]!r} for {d["card_id"]} {d["property"]}')
-                continue
-            d['origin'] = origin
-            out.append(d)
-        return out
+            fl = list(fl0)
+            if v.get('in_fit') or v.get('fitted'):
+                fl.append('in_fit')
+            if cid in calib:
+                fl.append('unc_calibrated_on_card')
+            rows.append(dict(card_id=cid, property=prop, value=str(v['value']),
+                             unc='' if v.get('unc') is None else str(v['unc']), unit=v.get('unit', ''),
+                             label=label, source_id=f'derived:{machine}', note_id='', flags=';'.join(fl),
+                             raw='', ref='', ref_year='', origin=f'data/derived/{p.name}'))
+        print(f'derived {machine}: {prop}, {machines[machine]["n"]} values; {note}')
+    return rows
+
+
+def unc_calibration_set(audit, values, measured_cards):
+    """Cards whose own measured value set the machine's *uncertainty* (not its value).
+
+    Recognised: audit.split == 'calibration A <= K, ...' with rel_unc_q68 present; checked against
+    n_calibration when audit.residuals lists the scored cards. Anything else: empty set + a note."""
+    if not isinstance(audit, dict):
+        return set(), 'no audit block'
+    if isinstance(audit.get('unc'), str) and re.search(r'over all measured', audit['unc']):
+        cal = set(values) & measured_cards
+        return cal, f'unc calibrated on all {len(cal)} cards with a measured value ("{audit["unc"][:60]}..."); fitted_parameters={audit.get("fitted_parameters")}'
+    if any(k.startswith('unc_q68') for k in audit) and not audit.get('split'):
+        cal = set(values) & measured_cards
+        return cal, (f'unc from q68 bands of measured residuals, calibration set not stated: flagged on all {len(cal)} '
+                     f'cards with a measured value; fitted_parameters={audit.get("fitted_parameters")}')
+    if 'fitted_parameters' in audit and not audit.get('split'):
+        return set(), f'fitted_parameters={audit["fitted_parameters"]}; no per-card calibration split given'
+    split = audit.get('split', '')
+    m = re.match(r'calibration A <= (\d+)', split)
+    if m and audit.get('rel_unc_q68') is not None:
+        k = int(m.group(1))
+        cal = {c for c in values if (card_A(c) or 10 ** 9) <= k}
+        res = audit.get('residuals') or {}
+        scored = {c for c in res if (card_A(c) or 10 ** 9) <= k}
+        if res and len(scored) != audit.get('n_calibration'):
+            return cal, f'unc calibration split NOT verified ({len(scored)} vs n_calibration={audit.get("n_calibration")})'
+        return scored or cal, f'unc calibrated on {len(scored or cal)} cards (A <= {k}); values use no measured input'
+    bands = audit.get('bands')
+    if isinstance(bands, dict) and not any((b or {}).get('rel_unc_q68') is not None for b in bands.values()):
+        return set(), 'no uncertainty calibration in this run (audit bands empty)'
+    return set(), f'audit split not machine-readable here: {split!r}'
 
 
 def merge():
-    rows = read_long(MEAS / 'ame-nubase-radii.csv', 'data/measured/ame-nubase-radii.csv')
-    skipped = []
-    sources = {}
+    sources, machines = {}, {}
 
     def add_sources(p):
         if not p.exists():
@@ -123,8 +332,11 @@ def merge():
                 if k in sources and sources[k] != s:
                     sys.exit(f'source_id {k} defined twice with different content ({p})')
                 sources[k] = s
+    rows = list(iter_long(MEAS / 'ame-nubase-radii.csv', 'data/measured/ame-nubase-radii.csv'))
     add_sources(MEAS / 'sources.csv')
     for d in LONG_DIRS:
+        if d == MODEL_DIR:
+            continue
         dd = DATA / d
         if not dd.is_dir():
             continue
@@ -133,41 +345,23 @@ def merge():
         for p in sorted(dd.glob('*.csv')):
             if p.name == 'sources.csv':
                 continue
-            got = read_long(p, str(p.relative_to(CARDS)))
-            if got is None:
+            it = iter_long(p, str(p.relative_to(CARDS)))
+            if it is None:
                 skipped.append(p.name)
                 continue
+            got = list(it)
             print(f'merged {len(got)} rows from {p.relative_to(CARDS)}')
             rows += got
         if skipped:
             print(f'  {d}/: not long format, ignored: {" ".join(skipped)}')
-    machines = {}
-    ddir = DATA / 'derived'
-    for p in sorted(ddir.glob('*.json')) if ddir.is_dir() else []:
-        try:
-            j = json.loads(p.read_text())
-            machine, prop, label = j['machine'], j['property'], j.get('label', 'derived')
-            assert label in ('derived', 'fitted')
-        except Exception as e:  # noqa: BLE001
-            print(f'skip {p.name}: {e}')
-            continue
-        machines[machine] = dict(file=p.name, property=prop, upstream_rev=j.get('upstream_rev', ''),
-                                 assumptions=j.get('assumptions', []), label=label, n=len(j.get('values', {})))
-        sources[f'derived:{machine}'] = dict(source_id=f'derived:{machine}', citation=f'property machine {machine}',
-                                             url=f'data/derived/{p.name}', edition=j.get('upstream_rev', ''),
-                                             retrieved='', sha256=hashlib.sha256(p.read_bytes()).hexdigest(),
-                                             notes='assumptions: ' + ' '.join(j.get('assumptions', [])))
-        fl = [f'upstream_rev={j.get("upstream_rev", "")}'] + [f'assumption={a}' for a in j.get('assumptions', [])]
-        for cid, v in j.get('values', {}).items():
-            if not isinstance(v, dict) or v.get('value') is None:
-                continue
-            rows.append(dict(card_id=cid, property=prop, value=str(v['value']),
-                             unc='' if v.get('unc') is None else str(v['unc']), unit=v.get('unit', ''),
-                             label=label, source_id=f'derived:{machine}', note_id='', flags=';'.join(fl),
-                             raw='', origin=f'data/derived/{p.name}'))
-        print(f'derived {machine}: {prop}, {machines[machine]["n"]} values')
-    # dedupe: a row flagged same_value_as=<card>:<property> whose target row exists with the same
-    # value/unc/unit is stored once (the target); the duplicate becomes an alias record.
+    meas = defaultdict(set)
+    for r in rows:
+        if r['label'] == 'measured' and 'estimated' not in r['flags']:
+            meas[r['property']].add(r['card_id'])
+    rows += derived_rows(sources, machines, meas)
+    discovery = {r['card_id']: r['value'] for r in rows if r['property'] == 'discovery_year'}
+
+    # dedupe same_value_as
     idx = {(r['card_id'], r['property']): r for r in rows}
     kept, aliases = [], []
     for r in rows:
@@ -178,18 +372,119 @@ def merge():
                                 same_as_property=t['property'], origin=r['origin']))
         else:
             kept.append(r)
-    rows = kept
+    rows = [enrich(r, discovery) for r in kept]
+    unc = Counter(r['origin'] for r in rows if r['kind'] == 'unclassified')
+    if unc:
+        print('WARNING unclassified rows (fix kind_of):', dict(unc))
     with (MEAS / 'properties.csv').open('w', newline='') as f:
-        w = csv.DictWriter(f, LONG + ['raw', 'origin'], lineterminator='\n'); w.writeheader(); w.writerows(rows)
-    with (MEAS / 'all-sources.csv').open('w', newline='') as f:
-        cols = 'source_id citation url edition retrieved sha256 notes'.split()
-        w = csv.DictWriter(f, cols, lineterminator='\n', extrasaction='ignore'); w.writeheader()
-        w.writerows(sources[k] for k in sorted(sources))
+        w = csv.DictWriter(f, OUT, lineterminator='\n', extrasaction='ignore'); w.writeheader(); w.writerows(rows)
+    size_policy(MEAS / 'properties.csv')
     with (MEAS / 'aliases.csv').open('w', newline='') as f:
         w = csv.DictWriter(f, ['card_id', 'property', 'same_as_card', 'same_as_property', 'origin'], lineterminator='\n')
         w.writeheader(); w.writerows(aliases)
-    print(f'properties.csv: {len(rows)} rows; {len(aliases)} duplicate rows stored as aliases (aliases.csv)')
-    return rows, sources, machines, aliases, idx
+    print(f'properties.csv: {len(rows)} rows by kind {dict(Counter(r["fruit"] + r["kind"] for r in rows))}; '
+          f'{len(aliases)} duplicates -> aliases.csv')
+
+    # models: streamed, compact in memory
+    models = defaultdict(lambda: defaultdict(list))   # card -> prop -> [row dict (small)]
+    md_dir = DATA / MODEL_DIR
+    n_models = Counter()
+    ensure_models(md_dir)
+    if md_dir.is_dir():
+        add_sources(md_dir / 'sources.csv')
+        with gzip.open(MEAS / 'properties-models.csv.gz', 'wt', newline='', compresslevel=6) as gz:
+            w = csv.DictWriter(gz, OUT, lineterminator='\n', extrasaction='ignore'); w.writeheader()
+            for p in sorted(md_dir.glob('*.csv')):
+                if p.name == 'sources.csv':
+                    continue
+                it = iter_long(p, str(p.relative_to(CARDS)))
+                if it is None:
+                    continue
+                for r in it:
+                    enrich(r, discovery)
+                    w.writerow(r)
+                    n_models[r['fruit'] + r['kind']] += 1
+                    models[r['card_id']][r['property']].append(
+                        {k: r[k] for k in ('card_id', 'property', 'value', 'unc', 'unit', 'source_id', 'flags',
+                                           'kind', 'fruit', 'model', 'warning', 'sureness', 'rel_unc', 'note_id',
+                                           'ref', 'ref_url')})
+        print(f'properties-models.csv.gz: {sum(n_models.values())} rows by kind {dict(n_models)}')
+    with (MEAS / 'all-sources.csv').open('w', newline='') as f:
+        w = csv.DictWriter(f, 'source_id citation url edition retrieved sha256 notes'.split(), lineterminator='\n',
+                           extrasaction='ignore'); w.writeheader()
+        w.writerows(sources[k] for k in sorted(sources))
+    return rows, models, sources, machines, aliases, idx
+
+
+def size_policy(path, limit=50 * 2 ** 20):
+    """Over ~50 MB: git-ignore the CSV and keep a gzipped copy (deterministic: mtime 0) for the repo."""
+    gi = path.parent / '.gitignore'
+    lines = [l for l in (gi.read_text().splitlines() if gi.exists() else []) if l.strip() != path.name]
+    gz = path.with_name(path.name + '.gz')
+    if path.stat().st_size > limit:
+        with path.open('rb') as src, open(gz, 'wb') as raw, gzip.GzipFile(fileobj=raw, mode='wb', mtime=0) as dst:
+            dst.write(src.read())
+        lines.append(path.name)
+        print(f'{path.name} > 50 MB: git-ignored, committed copy is {gz.name}')
+    elif gz.exists():
+        gz.unlink()
+    if lines:
+        gi.write_text('\n'.join(lines) + '\n')
+    elif gi.exists():
+        gi.unlink()
+
+
+def ensure_models(md_dir):
+    """data/models CSVs are git-ignored; regenerate them from their sha256-checked raw/ when missing."""
+    script = md_dir / 'scripts' / 'build.py'
+    if not script.exists():
+        return
+    have = [p for p in md_dir.glob('*.csv') if p.name not in ('sources.csv', 'rms.csv')]
+    if have:
+        return
+    import subprocess
+    print('data/models CSVs missing: running data/models/scripts/build.py')
+    subprocess.run([sys.executable, '-I', 'scripts/build.py'], cwd=md_dir, check=True)
+
+
+def apples_summary(comps):
+    """Per theory source x property, residuals vs MEASURED (banana) values only; never pooled across sources."""
+    groups = defaultdict(list)
+    for x in comps:
+        if x['observed_kind'] != 'measured':
+            continue
+        groups[(x['theory_source'], base(x['property']), x['unit'])].append(x)
+    out = []
+
+    def stats(xs):
+        d = [float(x['diff']) for x in xs if x['diff'] != '']
+        if not d:
+            return '', '', ''
+        a = sorted(abs(v) for v in d)
+        med = a[len(a) // 2] if len(a) % 2 else (a[len(a) // 2 - 1] + a[len(a) // 2]) / 2
+        return len(d), f'{math.sqrt(sum(v * v for v in d) / len(d)):.6g}', f'{med:.6g}'
+    for (src, prop, unit), xs in sorted(groups.items()):
+        kinds = Counter(x['theory_kind'] for x in xs)
+        inf = [x for x in xs if x['theory_kind'] == 'fitted']
+        oof = [x for x in xs if x['theory_kind'] != 'fitted']
+        n, rms, med = stats(xs)
+        text = [x for x in xs if x['diff'] == '' and x['note'].startswith('text values')]
+        d = [float(x['diff']) for x in xs if x['diff'] != '']
+        zs = [float(x['z']) for x in xs if x['z'] != '']
+        out.append(dict(
+            theory_fruit=''.join(FRUIT[k] for k in kinds), theory_source=src, property=prop, unit=unit,
+            n_compared=len(xs), n_numeric=n, rms=rms, median_abs=med,
+            mean=f'{sum(d) / len(d):.6g}' if d else '',
+            n_in_fit=stats(inf)[0], rms_in_fit=stats(inf)[1], median_abs_in_fit=stats(inf)[2],
+            n_out_of_fit=stats(oof)[0], rms_out_of_fit=stats(oof)[1], median_abs_out_of_fit=stats(oof)[2],
+            n_z=len(zs), rms_z=f'{math.sqrt(sum(z * z for z in zs) / len(zs)):.4g}' if zs else '',
+            text_agree=f'{sum(x["note"] == "text values equal" for x in text)}/{len(text)}' if text else '',
+            n_element_level=sum('element-level' in x['note'] for x in xs),
+            warning='; '.join(sorted({x['theory_warning'] for x in xs if x['theory_warning']}))[:300]))
+    with (MEAS / 'apples-summary.csv').open('w', newline='') as f:
+        w = csv.DictWriter(f, list(out[0]) if out else ['theory_source'], lineterminator='\n')
+        w.writeheader(); w.writerows(out)
+    print(f'apples-summary.csv: {len(out)} (source x property) rows')
 
 
 # ------------------------------------------------------------------ step 3
@@ -200,243 +495,242 @@ def card_sort(c):
     return (1, 0, 0, '', 0, c)
 
 
-def coverage(rows, dossiers, aliases=(), idx=None):
+def element_card(cid):
+    """atom-Z-N -> atom-Z, ion-Z-N-qc -> ion-Z-qc (element-level observed values, isotope unspecified)."""
+    m = re.fullmatch(r'atom-(\d+)-\d+', cid)
+    if m:
+        return f'atom-{m.group(1)}'
+    m = re.fullmatch(r'ion-(\d+)-\d+-(qm?\d+)', cid)
+    if m:
+        return f'ion-{m.group(1)}-{m.group(2)}'
+    return None
+
+
+def best_obs(rows):
+    for k in OBS_KINDS:
+        for r in rows:
+            if r['kind'] == k:
+                return r
+    return None
+
+
+def compare(o, t, card, prop, cross):
+    row = dict(card_id=card, property=prop, observed_fruit=o['fruit'], observed_kind=o['kind'], observed=o['value'],
+               observed_unc=o['unc'], observed_sureness=o['sureness'], observed_source=o['source_id'],
+               observed_card=o['card_id'], theory_fruit=t['fruit'], theory_kind=t['kind'], theory=t['value'],
+               theory_unc=t['unc'], theory_source=t['source_id'], theory_warning=t.get('warning', ''),
+               unit=o['unit'], diff='', z='', note='')
+    notes = []
+    if cross:
+        notes.append('observed value is element-level (isotope unspecified)')
+    if 'unc_calibrated_on_card' in t['flags']:
+        notes.append("theory uncertainty was calibrated on this card's measured value: z not independent")
+    ov, tv = num(o['value']), num(t['value'])
+    if ov is not None and tv is not None:
+        tvc = to_unit(tv, t['unit'], o['unit'])
+        if tvc is None:
+            notes.append(f'units differ: {o["unit"]} vs {t["unit"]}')
+        else:
+            diff = ov - tvc
+            uo = num(o['unc']) or Decimal(0)
+            ut = to_unit(num(t['unc']) or Decimal(0), t['unit'], o['unit']) or Decimal(0)
+            den = (uo * uo + ut * ut).sqrt()
+            row['diff'] = f'{float(diff):.6g}'
+            if num(t['unc']) is None:
+                notes.append('theory states no uncertainty: no z')
+            elif den > 0:
+                row['z'] = f'{float(diff / den):.3f}'
+            if flagset(o['flags']) & {'upper_limit', 'lower_limit'}:
+                notes.append('observed value is a limit')
+    else:
+        notes.append('text values ' + ('equal' if o['value'] == t['value'] else 'differ'))
+    row['note'] = '; '.join(notes)
+    return row
+
+
+COMP_COLS = ('card_id property observed_fruit observed_kind observed observed_unc observed_sureness observed_source '
+             'observed_card theory_fruit theory_kind theory theory_unc theory_source theory_warning unit diff z note').split()
+
+
+def coverage(rows, models, dossiers, aliases, idx):
     by = defaultdict(lambda: defaultdict(list))
     for r in rows:
         by[r['card_id']][r['property']].append(r)
-    for a in aliases:   # show the stored value on the alias card too, marked as such
+    for a in aliases:
         t = dict(idx[(a['same_as_card'], a['same_as_property'])])
         t['flags'] = ';'.join(x for x in (t['flags'], f"alias_of={a['same_as_card']}:{a['same_as_property']}") if x)
         by[a['card_id']][a['property']].append(t)
-    cards = sorted(set(by) | set(dossiers), key=card_sort)
-    props = sorted({base(r['property']) for r in rows} | set(CORE['gs']) | set(CORE['state']))
+    cards = sorted(set(by) | set(models) | set(dossiers), key=card_sort)
+    props = sorted({base(p) for c in by for p in by[c]} | {base(p) for c in models for p in models[c]}
+                   | set(CORE['gs']) | set(CORE['state']))
     cov = {}
     for c in cards:
-        cell = {}
-        for p in props:
-            labs = {r['label'] for q, rs in by[c].items() if base(q) == p for r in rs}
-            cell[p] = '+'.join(LETTER[l] for l in LABELS if l in labs)
+        cell = defaultdict(set)
+        for src in (by.get(c, {}), models.get(c, {})):
+            for q, rs in src.items():
+                for r in rs:
+                    cell[base(q)].add(r['kind'])
         cov[c] = cell
+    order = [k for k, *_ in KINDS]
     with (MEAS / 'coverage.csv').open('w', newline='') as f:
         w = csv.writer(f, lineterminator='\n'); w.writerow(['card_id', 'scope'] + props)
         for c in cards:
-            w.writerow([c, scope(c)] + [cov[c][p] for p in props])
+            w.writerow([c, scope(c)] + ['+'.join(LETTER[k] for k in order if k in cov[c][p]) for p in props])
     summ = []
     for sc in ('gs', 'state', 'other'):
         cs = [c for c in cards if scope(c) == sc]
-        if not cs:
-            continue
         for p in props:
             cells = [cov[c][p] for c in cs]
-            obs = [('M' in x or 'C' in x) for x in cells]
-            der = [('D' in x or 'F' in x) for x in cells]
-            if not any(obs) and not any(der) and p not in CORE.get(sc, []):
+            if not any(cells) and p not in CORE.get(sc, []):
                 continue
-            summ.append(dict(scope=sc, property=p, cards=len(cs),
-                             measured=sum('M' in x for x in cells), conventional_only=sum(x == 'C' for x in cells),
-                             derived=sum('D' in x for x in cells), fitted=sum('F' in x for x in cells),
-                             observed_and_derived=sum(a and b for a, b in zip(obs, der)),
-                             observed_only=sum(a and not b for a, b in zip(obs, der)),
-                             derived_only=sum(b and not a for a, b in zip(obs, der)),
-                             neither=sum(not a and not b for a, b in zip(obs, der))))
+            d = dict(scope=sc, property=p, cards=len(cs))
+            for k in order:
+                d[f'{FRUIT[k]} {k}'] = sum(k in x for x in cells)
+            d['measured_and_binyamin'] = sum('measured' in x and bool(x & {'binyamin-derived', 'fitted'}) for x in cells)
+            d['no_measured'] = sum('measured' not in x for x in cells)
+            d['no_value_of_any_kind'] = sum(not x for x in cells)
+            summ.append(d)
     with (MEAS / 'coverage-summary.csv').open('w', newline='') as f:
         w = csv.DictWriter(f, list(summ[0]), lineterminator='\n'); w.writeheader(); w.writerows(summ)
-    # comparisons
-    comp = []
+
+    comp, compm = [], []
     for c in cards:
-        for q, rs in by[c].items():
-            obs = [r for r in rs if r['label'] in ('measured', 'conventional')]
-            ders = [r for r in rs if r['label'] in ('derived', 'fitted')]
-            if not obs or not ders:
+        theo = defaultdict(list)
+        for q, rs in by.get(c, {}).items():
+            theo[q] += [r for r in rs if r['kind'] in THEORY_KINDS]
+        for q, rs in models.get(c, {}).items():
+            theo[q] += rs
+        for q, ts in theo.items():
+            if not ts:
                 continue
-            o = obs[0]
-            for d in ders:
-                ov, dv = num(o['value']), num(d['value'])
-                row = dict(card_id=c, property=q, observed=o['value'], observed_unc=o['unc'], observed_label=o['label'],
-                           observed_source=o['source_id'], derived=d['value'], derived_unc=d['unc'],
-                           derived_label=d['label'], machine=d['source_id'], unit=o['unit'], diff='', z='', note='')
-                if ov is not None and dv is not None:
-                    dvc = to_unit(dv, d['unit'], o['unit'])
-                    if dvc is None:
-                        row['note'] = f'units differ: {o["unit"]} vs {d["unit"]}'
-                    else:
-                        diff = ov - dvc
-                        uo = num(o['unc']) or Decimal(0)
-                        ud = to_unit(num(d['unc']) or Decimal(0), d['unit'], o['unit'])
-                        den = (uo * uo + ud * ud).sqrt()
-                        row['diff'] = f'{float(diff):.6g}'
-                        row['z'] = f'{float(diff / den):.3f}' if den > 0 else ''
-                        if 'upper_limit' in o['flags'] or 'lower_limit' in o['flags']:
-                            row['note'] = 'observed value is a limit'
-                elif o['value'] != d['value']:
-                    row['note'] = 'text values differ'
-                else:
-                    row['note'] = 'text values equal'
-                comp.append(row)
-    cols = 'card_id property observed observed_unc observed_label observed_source derived derived_unc derived_label machine unit diff z note'.split()
+            o = best_obs(by.get(c, {}).get(q, []))
+            cross = False
+            if o is None and element_card(c):
+                o = best_obs(by.get(element_card(c), {}).get(q, []))
+                cross = o is not None
+            if o is None:
+                continue
+            for t in ts:
+                (comp if t['source_id'].startswith('derived:') else compm).append(compare(o, t, c, q, cross))
     with (MEAS / 'comparison.csv').open('w', newline='') as f:
-        w = csv.DictWriter(f, cols, lineterminator='\n'); w.writeheader(); w.writerows(comp)
-    return by, cards, props, summ, comp
-
-
-# ------------------------------------------------------------------ markdown
-def inline(s):
-    s = html.escape(s, quote=False)
-    s = re.sub(r'`([^`]+)`', r'<code>\1</code>', s)
-    s = re.sub(r'\*\*([^*]+)\*\*', r'<b>\1</b>', s)
-    s = re.sub(r'(?<![*\w])\*([^*\s][^*]*)\*(?!\w)', r'<i>\1</i>', s)
-
-    def link(m):
-        # sources live in cards/notes/ or cards/dossiers/, pages in cards/site/notes/ or site/card/:
-        # one directory deeper, so relative links into the repo gain a '../'.
-        t, u = m.group(1), m.group(2)
-        if u.startswith(('http:', 'https:', 'mailto:', '#', '/')):
-            pass
-        elif re.match(r'^\.\./notes/[\w.-]+\.md', u):
-            u = re.sub(r'^\.\./notes/([\w.-]+)\.md', r'../notes/\1.html', u)
-        elif re.match(r'^[\w.-]+\.md(#.*)?$', u) and not u.startswith('..'):
-            u = re.sub(r'\.md(#.*)?$', r'.html\1', u)
-        else:
-            u = '../' + u
-        return f'<a href="{html.escape(u)}">{t}</a>'
-    return re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', link, s)
-
-
-def md(text):
-    out, para, lst, tbl, code = [], [], None, [], None
-
-    def flush():
-        nonlocal para, lst, tbl
-        if para:
-            out.append('<p>' + inline(' '.join(para)) + '</p>'); para = []
-        if lst:
-            out.append(f'<{lst[0]}>' + ''.join(f'<li>{inline(x)}</li>' for x in lst[1]) + f'</{lst[0]}>'); lst = None
-        if tbl:
-            rows = [[c.strip() for c in t.strip().strip('|').split('|')] for t in tbl if not re.fullmatch(r'\|?[\s:|-]+\|?', t.strip())]
-            h = ''.join(f'<th>{inline(c)}</th>' for c in rows[0])
-            b = ''.join('<tr>' + ''.join(f'<td>{inline(c)}</td>' for c in r) + '</tr>' for r in rows[1:])
-            out.append(f'<table><tr>{h}</tr>{b}</table>'); tbl = []
-    for line in text.splitlines():
-        if code is not None:
-            if line.startswith('```'):
-                out.append('<pre>' + html.escape('\n'.join(code)) + '</pre>'); code = None
-            else:
-                code.append(line)
-            continue
-        if line.startswith('```'):
-            flush(); code = []; continue
-        if not line.strip():
-            flush(); continue
-        m = re.match(r'^(#{1,6})\s+(.*)', line)
-        if m:
-            flush(); n = len(m.group(1)); out.append(f'<h{n}>{inline(m.group(2))}</h{n}>'); continue
-        if line.lstrip().startswith('|'):
-            if para or lst:
-                flush()
-            tbl.append(line); continue
-        m = re.match(r'^\s*([-*]|\d+\.)\s+(.*)', line)
-        if m:
-            kind = 'ol' if m.group(1)[0].isdigit() else 'ul'
-            if para or tbl:
-                flush()
-            if lst is None or lst[0] != kind:
-                flush(); lst = (kind, [])
-            lst[1].append(m.group(2)); continue
-        if lst and line.startswith('  '):
-            lst[1][-1] += ' ' + line.strip(); continue
-        if tbl:
-            flush()
-        para.append(line.strip())
-    if code is not None:
-        out.append('<pre>' + html.escape('\n'.join(code)) + '</pre>')
-    flush()
-    return '\n'.join(out)
+        w = csv.DictWriter(f, COMP_COLS, lineterminator='\n'); w.writeheader(); w.writerows(comp)
+    with gzip.open(MEAS / 'comparison-models.csv.gz', 'wt', newline='') as f:
+        w = csv.DictWriter(f, COMP_COLS, lineterminator='\n'); w.writeheader(); w.writerows(compm)
+    print(f'comparisons: {len(comp)} vs Binyamin machines, {len(compm)} vs models')
+    apples_summary(comp + compm)
+    return by, cards, props, summ, comp, compm
 
 
 # ------------------------------------------------------------------ site
-CSS = """body{background:#111;color:#ddd;font:14px/1.45 system-ui,sans-serif;margin:1.2em auto;max-width:1100px;padding:0 1em}
+CSS = """body{background:#111;color:#ddd;font:14px/1.45 system-ui,sans-serif;margin:1.2em auto;max-width:1200px;padding:0 1em}
 a{color:#8cf}table{border-collapse:collapse;margin:.6em 0}td,th{border:1px solid #333;padding:2px 6px;vertical-align:top;text-align:left}
 th{background:#1c1c1c}code,pre{background:#1a1a1a;font-size:12px}pre{padding:.5em;overflow:auto}
-.gap{color:#f0f;font-weight:bold}.conv{color:#fb5}.meas{color:#7e7}.der{color:#7cf}.small{color:#888;font-size:12px}
-.z{font-weight:bold}"""
+.gap{color:#f0f;font-weight:bold}.small{color:#999;font-size:12px}.v{color:#fff}.z{font-weight:bold}
+.legend td{border:none;padding:1px 8px}"""
+
+
+def legend_html():
+    rows = ''.join(f'<tr><td>{f}</td><td><b>{k}</b></td><td class="small">chart mark: {s}</td>'
+                   f'<td class="small">{html.escape(KIND_DESC[k])}</td></tr>' for k, f, _, s in KINDS[:-1])
+    return (f'<table class="legend">{rows}<tr><td class="gap">■</td><td class="gap">GAP</td><td></td>'
+            f'<td class="small">no value of that kind; nobody has measured or derived it</td></tr></table>')
 
 
 def page(title, body, depth=1):
     up = '../' * depth
     return (f'<!doctype html><meta charset="utf-8"><title>{html.escape(title)}</title>'
-            f'<style>{CSS}</style><p class="small"><a href="{up}index.html">deck index</a></p>{body}')
+            f'<style>{CSS}</style><p class="small"><a href="{up}index.html">deck index</a> · '
+            f'<a href="{up}notes/provenance.html">provenance legend</a></p>{body}')
+
+
+def fmt_model(r):
+    v = html.escape(r['value'])
+    unc = f' ± {html.escape(r["unc"])}' if r['unc'] else ''
+    warn = f' <span class="gap" title="{html.escape(r["warning"])}">⚠</span>' if r.get('warning') else ''
+    fit = ' <span class="small">in fit</span>' if r['kind'] == 'fitted' else ''
+    return (f'<span title="{html.escape(r["kind"] + " · " + r["source_id"] + " · " + r["flags"])}">{r["fruit"]} '
+            f'<b>{html.escape(r.get("model") or r["source_id"])}</b> {v}{unc} {html.escape(r["unit"])}{fit}{warn}</span>')
 
 
 def fmt(r):
-    if r is None:
-        return '<span class="gap">GAP</span>'
     v = html.escape(r['value'])
     fl = r['flags']
     pre = '&lt; ' if 'upper_limit' in fl else '&gt; ' if 'lower_limit' in fl else '~ ' if 'approx' in fl else ''
     unc = f' ± {html.escape(r["unc"])}' if r['unc'] else ''
-    cls = {'measured': 'meas', 'conventional': 'conv'}.get(r['label'], 'der')
-    s = f'<span class="{cls}">{pre}{v}{unc} {html.escape(r["unit"])}</span>'
-    s += f'<br><span class="small">{r["label"]} · {html.escape(r["source_id"])}'
-    if r['note_id']:
+    who = r.get('model') or r['source_id']
+    s = f'{r["fruit"]} <span class="v">{pre}{v}{unc} {html.escape(r["unit"])}</span> <span class="small">{r["kind"]}'
+    s += f' · <b>{html.escape(who)}</b> · sureness {r["sureness"]}'
+    if r.get('rel_unc'):
+        s += f' (rel {r["rel_unc"]})'
+    if r.get('warning'):
+        s += f' · <span class="gap">⚠ {html.escape(r["warning"])}</span>'
+    if r.get('ref'):
+        s += ' · ref ' + (f'<a href="{r["ref_url"]}">{html.escape(r["ref"])}</a>' if r.get('ref_url') else html.escape(r['ref']))
+    if r.get('note_id'):
         s += f' · <a href="../notes/{r["note_id"]}.html">how</a>'
-    if fl:
-        s += f' · {html.escape(fl)}'
+    shown = ';'.join(t for t in fl.split(';') if t and not t.startswith(('upstream_rev=', 'assumption=')))
+    hidden = ';'.join(t for t in fl.split(';') if t.startswith(('upstream_rev=', 'assumption=')))
+    if shown:
+        s += f' · {html.escape(shown)}'
+    if hidden:
+        s += f' · <span title="{html.escape(hidden)}">[rev/assumptions]</span>'
     if r.get('raw'):
         s += f' · raw <code>{html.escape(r["raw"])}</code>'
     return s + '</span>'
 
 
-def card_pages(by, cards, comp, dossiers, sources):
+def card_pages(by, models, cards, comp, compm, dossiers):
     (SITE / 'card').mkdir(parents=True, exist_ok=True)
-    cmap = {(c['card_id'], c['property'], c['machine']): c for c in comp}
+    cm = defaultdict(list)
+    for x in comp + compm:
+        cm[(x['card_id'], x['property'])].append(x)
     states = defaultdict(list)
     for c in cards:
         m = re.match(r'(nuc-\d+-\d+)-', c)
         if m:
             states[m.group(1)].append(c)
     keep = set()
+    gap = '<span class="gap">GAP</span>'
     for c in cards:
         props = by.get(c, {})
+        mprops = models.get(c, {})
         sc = scope(c)
-        names = sorted(props, key=lambda p: (base(p) not in CORE.get(sc, []), CORE.get(sc, []).index(base(p)) if base(p) in CORE.get(sc, []) else 0, p))
-        names += [p for p in CORE.get(sc, []) if not any(base(q) == p for q in props)]
-        m = re.match(r'nuc-(\d+)-(\d+)', c)
-        title = c
-        if m:
-            z, n = int(m.group(1)), int(m.group(2))
-            title = f'{c}  (Z={z}, N={n}, A={z + n})'
+        core = CORE.get(sc, [])
+        names = sorted(set(props) | set(mprops),
+                       key=lambda p: (base(p) not in core, core.index(base(p)) if base(p) in core else 0, p))
+        names += [p for p in core if not any(base(q) == p for q in names)]
         rows = []
         for p in names:
             rs = props.get(p, [])
-            obs = [r for r in rs if r['label'] in ('measured', 'conventional')]
-            der = [r for r in rs if r['label'] in ('derived', 'fitted')]
-            for i in range(max(1, len(obs), len(der))):
-                o = obs[i] if i < len(obs) else None
-                d = der[i] if i < len(der) else None
-                dz = ''
-                if o and d:
-                    cc = cmap.get((c, p, d['source_id']))
-                    if cc and cc['diff']:
-                        dz = f'{cc["diff"]} {html.escape(o["unit"])}' + (f'<br><span class="z">z = {cc["z"]}</span>' if cc['z'] else '')
-                    elif cc:
-                        dz = html.escape(cc['note'])
-                else:
-                    dz = '<span class="gap">—</span>'
-                if o is None and d is None and i:
-                    continue
-                rows.append(f'<tr><th>{html.escape(p)}</th><td>{fmt(o)}</td><td>{fmt(d)}</td><td>{dz}</td></tr>')
+            obs = [r for r in rs if r['kind'] in OBS_KINDS]
+            bin_ = [r for r in rs if r['kind'] in ('binyamin-derived', 'fitted')]
+            mods = mprops.get(p, []) + [r for r in rs if r['kind'] == 'conventional-model']
+            cmp_ = cm.get((c, p), [])
+            dz = '<br>'.join(f'{x["observed_fruit"]}−{x["theory_fruit"]} {html.escape(x["theory_source"].split(":", 1)[-1])}: '
+                             f'{x["diff"] or "—"}' + (f' <span class="z">z={x["z"]}</span>' if x['z'] else '')
+                             + (f' <span class="small">{html.escape(x["note"])}</span>' if x['note'] else '')
+                             for x in cmp_ if x['theory_source'].startswith('derived:'))
+            nm = [x for x in cmp_ if not x['theory_source'].startswith('derived:') and x['diff']]
+            if nm:
+                dz += ('<br>' if dz else '') + f'<span class="small">{len(nm)} model residuals: data/measured/comparison-models.csv.gz</span>'
+            rows.append(f'<tr><th>{html.escape(p)}</th><td>{"<br>".join(fmt(r) for r in obs) or gap}</td>'
+                        f'<td>{"<br>".join(fmt(r) for r in bin_) or gap}</td>'
+                        f'<td>{"<br>".join(fmt_model(r) for r in sorted(mods, key=lambda r: (r.get("model") or "").lower())) or "<span class=small>none</span>"}</td>'
+                        f'<td>{dz or "<span class=small>—</span>"}</td></tr>')
+        m = re.match(r'nuc-(\d+)-(\d+)', c)
+        title = f'{c}  (Z={int(m.group(1))}, N={int(m.group(2))}, A={card_A(c)})' if m else c
         body = f'<h1>{html.escape(title)}</h1>'
-        sib = states.get(re.sub(r'^(nuc-\d+-\d+).*', r'\1', c), [])
-        if sib or scope(c) == 'state':
-            g = re.sub(r'^(nuc-\d+-\d+).*', r'\1', c)
-            links = [g] + sib
-            body += '<p>States of this nuclide: ' + ' · '.join(
-                f'<a href="{x}.html">{x}</a>' if x != c else f'<b>{x}</b>' for x in links) + '</p>'
+        g = re.sub(r'^(nuc-\d+-\d+).*', r'\1', c)
+        sib = states.get(g, [])
+        if sib:
+            body += '<p>States: ' + ' · '.join(f'<a href="{x}.html">{x}</a>' if x != c else f'<b>{x}</b>'
+                                               for x in [g] + sib) + '</p>'
+        if not props and mprops:
+            body += '<p class="gap">Only conventional models have values for this card: nothing measured, nothing derived.</p>'
         if c in dossiers:
-            body += f'<p>Dossier: <a href="#dossier">below</a> (from <code>dossiers/{c}.md</code>)</p>'
-        body += ('<table><tr><th>property</th><th>measured / conventional</th><th>derived / fitted</th>'
-                 '<th>observed − derived</th></tr>' + ''.join(rows) + '</table>')
-        body += '<p class="small">Labels and gap rules: <a href="../notes/labels.html">labels</a> · ids: <a href="../notes/card-ids.html">card ids</a></p>'
+            body += '<p>Dossier: <a href="#dossier">below</a></p>'
+        body += ('<table><tr><th>property</th><th>observed / quoted (🍌🥝🍋🍊)</th><th>Binyamin (🍏🍍)</th>'
+                 '<th>conventional models (🍎🍍)</th><th>observed − theory</th></tr>' + ''.join(rows) + '</table>')
         if c in dossiers:
             body += f'<hr id="dossier">{md(dossiers[c])}'
         (SITE / 'card' / f'{c}.html').write_text(page(c, body))
@@ -447,116 +741,155 @@ def card_pages(by, cards, comp, dossiers, sources):
     return len(keep)
 
 
-def grid_js(by, cards):
-    gs = {}
-    for c in cards:
-        m = re.fullmatch(r'nuc-(\d+)-(\d+)', c)
-        if not m:
-            continue
-        props = by.get(c, {})
-        rec = {'z': int(m.group(1)), 'n': int(m.group(2))}
-        st = props.get('stability_class', [])
-        rec['s'] = st[0]['value'] if st else 'no_value'
-        ex = props.get('existence', [])
-        rec['e'] = ex[0]['value'] if ex else ''
-        rec['k'] = 0
-        vals = {}
-        for p in MAP_PROPS:
-            rs = props.get(p, [])
-            o = next((r for r in rs if r['label'] in ('measured', 'conventional')), None)
-            d = next((r for r in rs if r['label'] in ('derived', 'fitted')), None)
-            e = []
-            if o and num(o['value']) is not None:
-                e = [float(o['value']), 'M' if o['label'] == 'measured' else 'C']
-            else:
-                e = [None, '']
-            if d and num(d['value']) is not None:
-                dv = to_unit(num(d['value']), d['unit'], o['unit'] if o else d['unit'])
-                e += [float(dv) if dv is not None else None]
-                if o and dv is not None:
-                    uo = num(o['unc']) or Decimal(0)
-                    ud = to_unit(num(d['unc']) or Decimal(0), d['unit'], o['unit']) or Decimal(0)
-                    den = math.hypot(float(uo), float(ud))
-                    e += [(float(o['value']) - float(dv)) / den if den else None]
-            if e != [None, '']:
-                vals[p] = e
-        rec['v'] = vals
-        gs[c] = rec
-    for c in cards:
-        m = re.match(r'(nuc-\d+-\d+)-', c)
-        if m and m.group(1) in gs:
-            gs[m.group(1)]['k'] += 1
-    (SITE / 'grid.js').write_text('const PROPS=' + json.dumps(MAP_PROPS) + ';\nconst CELLS=' +
-                                  json.dumps(list(gs.values()), separators=(',', ':')) + ';\n')
-    return gs
+def grid_js(by, models, cards):
+    gs = [c for c in cards if scope(c) == 'gs']
+    pos = {c: i for i, c in enumerate(gs)}
+    cells = []
+    for c in gs:
+        z, n = map(int, c.split('-')[1:3])
+        p = by.get(c, {})
+        st = p.get('stability_class', [])
+        ex = p.get('existence', [])
+        cells.append([z, n, st[0]['value'] if st else ('model_only' if c not in by else 'no_value'),
+                      ex[0]['value'] if ex else ('model_only' if c not in by else '')])
+    layers, li, vals = [], {}, {p: {} for p in MAP_PROPS}
+
+    def layer(key, kind, label):
+        if key not in li:
+            li[key] = len(layers)
+            layers.append(dict(key=key, kind=kind, fruit=FRUIT[kind], shape=SHAPE[kind], label=label))
+        return li[key]
+    for c in gs:
+        i = pos[c]
+        for src in (by.get(c, {}), models.get(c, {})):
+            for p in MAP_PROPS:
+                for r in src.get(p, []):
+                    v = num(r['value'])
+                    if v is None:
+                        continue
+                    k = r['kind']
+                    key = k if k in OBS_KINDS else f"{r['source_id']}|{k}"
+                    lab = k if k in OBS_KINDS else (r.get('model') or r['source_id']) + (' (in fit)' if k == 'fitted' else '')
+                    if k not in OBS_KINDS and re.search(r'meanfield|\+RBF$', r['source_id']):
+                        lab += ' ⚠'   # source-level warning; row-level warnings travel per cell
+                    L = layer(key, k, lab)
+                    u = num(r['unc'])
+                    target = 'keV' if r['unit'] in ('eV', 'MeV', 'keV') else r['unit']
+                    vv, uu = to_unit(v, r['unit'], target), (to_unit(u, r['unit'], target) if u is not None else None)
+                    if vv is None:
+                        continue
+                    lim = 1 if flagset(r['flags']) & {'upper_limit', 'lower_limit'} else 0
+                    vals[p].setdefault(L, {})[i] = [float(f'{float(vv):.7g}'),
+                                                    float(f'{float(uu):.3g}') if uu is not None else None, lim,
+                                                    1 if r['kind'] == 'fitted' else 0, 1 if r.get('warning') else 0]
+    vals = {p: {str(L): d for L, d in v.items()} for p, v in vals.items() if v}
+    (SITE / 'grid.js').write_text(
+        'const PROPS=' + json.dumps(list(vals)) + ';\nconst LAYERS=' + json.dumps(layers, ensure_ascii=False) +
+        ';\nconst CELLS=' + json.dumps(cells, separators=(',', ':')) +
+        ';\nconst VALS=' + json.dumps(vals, separators=(',', ':')) + ';\n', encoding='utf-8')
 
 
 INDEX_JS = r"""
-const S=7, pad=30, maxN=Math.max(...CELLS.map(c=>c.n))+4, maxZ=Math.max(...CELLS.map(c=>c.z))+2;
-const svg=document.getElementById('chart'); svg.setAttribute('viewBox',`0 0 ${pad+maxN*S+10} ${pad+maxZ*S+10}`);
-const SC={stable:'#000',t_ge_1y:'#3a3a8c',t_1s_1y:'#2c7fb8',t_1ms_1s:'#41b6c4',t_lt_1ms:'#a1dab4',particle_unstable:'#ffe08a',limit_only:'#888',estimated:'#555',no_value:'#333'};
-const have=new Set(CELLS.map(c=>c.z+','+c.n));
-const ns='http://www.w3.org/2000/svg';
-function rect(x,y,fill,stroke,title,href){const r=document.createElementNS(ns,'rect');r.setAttribute('x',pad+x*S);r.setAttribute('y',pad+(maxZ-y)*S);r.setAttribute('width',S-.6);r.setAttribute('height',S-.6);r.setAttribute('fill',fill);if(stroke){r.setAttribute('stroke',stroke);r.setAttribute('stroke-width',.8)}const t=document.createElementNS(ns,'title');t.textContent=title;r.appendChild(t);if(href){const a=document.createElementNS(ns,'a');a.setAttribute('href',href);a.appendChild(r);return a}return r}
-// unknown frontier: cells absent from AME/NUBASE2020 within 3 neutrons of a tabulated cell
-const unknown=[];for(const c of CELLS)for(let d=-3;d<=3;d++){const n=c.n+d;if(n>=0&&!have.has(c.z+','+n)){have.add(c.z+','+n);unknown.push([c.z,n])}}
-function color(v,lo,hi){if(v==null)return null;let t=(v-lo)/(hi-lo);t=Math.max(0,Math.min(1,t));return `hsl(${240-240*t},70%,${30+30*t}%)`}
-function zcol(z){if(z==null)return '#fff';const a=Math.min(1,Math.abs(z)/5);return z>0?`rgba(255,80,60,${.25+.75*a})`:`rgba(60,140,255,${.25+.75*a})`}
+const S=7,pad=30,maxN=Math.max(...CELLS.map(c=>c[1]))+4,maxZ=Math.max(...CELLS.map(c=>c[0]))+2,ns='http://www.w3.org/2000/svg';
+const svg=document.getElementById('chart');svg.setAttribute('viewBox',`0 0 ${pad+maxN*S+10} ${pad+maxZ*S+20}`);
+const SC={stable:'#000',t_ge_1y:'#3a3a8c',t_1s_1y:'#2c7fb8',t_1ms_1s:'#41b6c4',t_lt_1ms:'#a1dab4',particle_unstable:'#ffe08a',limit_only:'#888',estimated:'#555',no_value:'#333',model_only:'#151515'};
+const have=new Set(CELLS.map(c=>c[0]+','+c[1]));const unknown=[];
+for(const c of CELLS)for(let d=-3;d<=3;d++){const n=c[1]+d;if(n>=0&&!have.has(c[0]+','+n)){have.add(c[0]+','+n);unknown.push([c[0],n])}}
+function el(t,a){const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);return e}
+// one mark per kind: shape carries provenance, colour carries only the value of ONE layer
+function mark(shape,x,y,fill,s){s=s||S-.8;const cx=x+S/2,cy=y+S/2,h=s/2;
+ switch(shape){
+  case 'square':return el('rect',{x:cx-h,y:cy-h,width:s,height:s,fill});
+  case 'diamond':return el('polygon',{points:`${cx},${cy-h} ${cx+h},${cy} ${cx},${cy+h} ${cx-h},${cy}`,fill});
+  case 'triangle':return el('polygon',{points:`${cx},${cy-h} ${cx+h},${cy+h} ${cx-h},${cy+h}`,fill});
+  case 'circle':return el('circle',{cx,cy,r:h,fill});
+  case 'ring':return el('circle',{cx,cy,r:h-.8,fill:'none',stroke:fill,'stroke-width':1.6});
+  case 'hollow-square':return el('rect',{x:cx-h+.8,y:cy-h+.8,width:s-1.6,height:s-1.6,fill:'none',stroke:fill,'stroke-width':1.6});
+  case 'cross':{const g=el('g',{});g.appendChild(el('line',{x1:cx-h,y1:cy-h,x2:cx+h,y2:cy+h,stroke:fill,'stroke-width':1.6}));g.appendChild(el('line',{x1:cx-h,y1:cy+h,x2:cx+h,y2:cy-h,stroke:fill,'stroke-width':1.6}));return g}
+  default:return el('circle',{cx,cy,r:1.2,fill})}}
+function color(v,lo,hi){let t=(v-lo)/(hi-lo||1);t=Math.max(0,Math.min(1,t));return `hsl(${240-240*t},75%,${35+25*t}%)`}
+function zcol(z){const a=Math.min(1,Math.abs(z)/5);return z>0?`rgba(255,90,60,${.3+.7*a})`:`rgba(70,150,255,${.3+.7*a})`}
+const KORD=['measured','systematics','semi-empirical','theory-calc','binyamin-derived','fitted','conventional-model'];
+const SHP={};for(const L of LAYERS)SHP[L.kind]=L.shape;
+const prop=document.getElementById('prop'),view=document.getElementById('view'),lay=document.getElementById('layer'),vs=document.getElementById('vs');
+function layersFor(p){return Object.keys(VALS[p]||{}).map(Number).sort((a,b)=>KORD.indexOf(LAYERS[a].kind)-KORD.indexOf(LAYERS[b].kind)||LAYERS[a].label.localeCompare(LAYERS[b].label))}
+function fillSel(sel,ids,keep){const old=sel.value;sel.innerHTML='';for(const i of ids){const o=document.createElement('option');o.value=i;o.textContent=LAYERS[i].fruit+' '+LAYERS[i].label;sel.appendChild(o)}if(keep&&ids.map(String).includes(old))sel.value=old}
+function refreshSel(){const p=prop.value;if(p==='stability')return;const ids=layersFor(p);fillSel(lay,ids,true);fillSel(vs,ids.filter(i=>!['measured','systematics','semi-empirical','theory-calc'].includes(LAYERS[i].kind)),true)}
+function tip(e,t){const ti=el('title',{});ti.textContent=t;e.appendChild(ti);return e}
+function link(e,c){const a=el('a',{href:`card/nuc-${c[0]}-${c[1]}.html`});a.appendChild(e);return a}
 function draw(){
- const p=document.getElementById('prop').value, mode=document.getElementById('mode').value;
  while(svg.firstChild)svg.removeChild(svg.firstChild);
- let lo=Infinity,hi=-Infinity;const tf=x=>p==='half_life'&&x!=null?Math.log10(Math.max(x,1e-30)):x;
- if(p!=='stability'){for(const c of CELLS){const e=c.v[p];if(!e)continue;const x=tf(mode==='derived'?e[2]:e[0]);if(x!=null){lo=Math.min(lo,x);hi=Math.max(hi,x)}}}
- let counts={};const inc=k=>counts[k]=(counts[k]||0)+1;
- for(const [z,n] of unknown)svg.appendChild(rect(n,z,'url(#hatch)',null,`Z=${z} N=${n}: not in AME2020/NUBASE2020 — unknown`));
- for(const c of CELLS){
-  const e=c.v[p]; let fill, stroke=null, tip=`Z=${c.z} N=${c.n} A=${c.z+c.n} ${c.e}`;
-  if(p==='stability'){fill=SC[c.s]||'#333';tip+=' '+c.s;inc(c.s)}
-  else if(mode==='measured'){if(e&&e[0]!=null){fill=color(tf(e[0]),lo,hi);if(e[1]==='C'){stroke='#fb5';inc('conventional')}else inc('measured');tip+=` ${p}=${e[0]} (${e[1]==='C'?'conventional':'measured'})`}else{fill='#f0f';inc('gap');tip+=` ${p}: GAP`}}
-  else if(mode==='derived'){if(e&&e[2]!=null){fill=color(tf(e[2]),lo,hi);inc('derived');tip+=` derived ${p}=${e[2]}`}else{fill='#f0f';inc('gap');tip+=` ${p}: not derived (GAP)`}}
-  else if(mode==='gap'){const o=e&&e[0]!=null,d=e&&e.length>2&&e[2]!=null;const k=o&&d?'both':o?'observed only':d?'derived only':'neither';fill={both:'#3c3','observed only':'#357','derived only':'#7cf',neither:'#f0f'}[k];inc(k);tip+=' '+k}
-  else {if(e&&e.length>3&&e[3]!=null){fill=zcol(e[3]);inc('z');tip+=` z=${e[3].toFixed(2)}`}else if(e&&e.length>2){fill='#ccc';inc('diff, no z');tip+=' diff without uncertainty'}else{fill='#222';stroke='#f0f';inc('no comparison');tip+=' no comparison possible'}}
-  svg.appendChild(rect(c.n,c.z,fill,stroke,tip+(c.k?` · ${c.k} other state(s)`:''),`card/nuc-${c.z}-${c.n}.html`));
- }
- for(let z=0;z<=maxZ;z+=10){const t=document.createElementNS(ns,'text');t.setAttribute('x',4);t.setAttribute('y',pad+(maxZ-z)*S+S);t.textContent=z;t.setAttribute('fill','#888');t.setAttribute('font-size',8);svg.appendChild(t)}
- for(let n=0;n<=maxN;n+=10){const t=document.createElementNS(ns,'text');t.setAttribute('x',pad+n*S);t.setAttribute('y',pad+maxZ*S+S+9);t.textContent=n;t.setAttribute('fill','#888');t.setAttribute('font-size',8);svg.appendChild(t)}
- const defs=document.createElementNS(ns,'defs');defs.innerHTML='<pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#200020"/><line x1="0" y1="0" x2="0" y2="3" stroke="#f0f" stroke-width="1.2"/></pattern>';svg.appendChild(defs);
- document.getElementById('legend').textContent=(p==='stability'?'':(isFinite(lo)?`range ${p==='half_life'?'log10 s ':''}${lo.toPrecision(4)} … ${hi.toPrecision(4)} (blue→red). `:''))+Object.entries(counts).map(([k,v])=>`${k}: ${v}`).join(' · ')+` · unknown frontier cells: ${unknown.length}`;
+ const defs=el('defs',{});defs.innerHTML='<pattern id="hatch" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3" height="3" fill="#200020"/><line x1="0" y1="0" x2="0" y2="3" stroke="#f0f" stroke-width="1.2"/></pattern>';svg.appendChild(defs);
+ const p=prop.value,v=view.value,X=n=>pad+n*S,Y=z=>pad+(maxZ-z)*S;const counts={};const inc=k=>counts[k]=(counts[k]||0)+1;let legend='';
+ for(const [z,n] of unknown)svg.appendChild(tip(el('rect',{x:X(n),y:Y(z),width:S-.6,height:S-.6,fill:'url(#hatch)'}),`Z=${z} N=${n}: not in AME2020/NUBASE2020, no card`));
+ document.getElementById('layerbox').style.display=(p==='stability'||v!=='value')?'none':'';
+ document.getElementById('vsbox').style.display=(v==='diff'&&p!=='stability')?'':'none';
+ const P=VALS[p]||{};
+ if(p==='stability'){CELLS.forEach(c=>{svg.appendChild(link(tip(el('rect',{x:X(c[1]),y:Y(c[0]),width:S-.6,height:S-.6,fill:SC[c[2]]||'#333'}),`Z=${c[0]} N=${c[1]} ${c[2]}`),c));inc(c[2])});legend='NUBASE2020 half-life class (🍌/🥝 mixed: this view shows classes, not values). ';}
+ else if(v==='provenance'){CELLS.forEach((c,i)=>{let best=null;for(const L of layersFor(p)){if(P[L][i]&&(best===null||KORD.indexOf(LAYERS[L].kind)<KORD.indexOf(LAYERS[best].kind)))best=L}
+   const t=`Z=${c[0]} N=${c[1]} ${p}: `;
+   if(best===null){svg.appendChild(link(tip(el('rect',{x:X(c[1]),y:Y(c[0]),width:S-.6,height:S-.6,fill:'#f0f'}),t+'GAP: no value of any kind'),c));inc('GAP');return}
+   const k=LAYERS[best].kind;svg.appendChild(link(tip(mark(LAYERS[best].shape,X(c[1]),Y(c[0]),'#ddd'),t+'best available: '+LAYERS[best].fruit+' '+k),c));inc(LAYERS[best].fruit+' '+k)});
+   legend='Mark = best available kind for this property (shape only, no colour scale). ';}
+ else if(v==='value'){const L=+lay.value,D=P[L]||{},Lk=LAYERS[L];let lo=Infinity,hi=-Infinity;const tf=x=>p==='half_life'?Math.log10(Math.max(x,1e-30)):x;
+   for(const i in D){const x=tf(D[i][0]);lo=Math.min(lo,x);hi=Math.max(hi,x)}
+   CELLS.forEach((c,i)=>{const d=D[i],t=`Z=${c[0]} N=${c[1]} ${p} `;
+    if(d){svg.appendChild(link(tip(mark(Lk.shape,X(c[1]),Y(c[0]),color(tf(d[0]),lo,hi)),t+`${Lk.fruit} ${Lk.label}: ${d[0]}${d[1]!=null?' ± '+d[1]:''}${d[2]?' (limit)':''}${d[4]?' ⚠ warning on card':''}`),c));inc(Lk.fruit+' '+Lk.label)}
+    else{const g=el('g',{});g.appendChild(el('rect',{x:X(c[1]),y:Y(c[0]),width:S-.6,height:S-.6,fill:'#f0f'}));let other=null;for(const L2 of layersFor(p))if(P[L2][i]&&(other===null||KORD.indexOf(LAYERS[L2].kind)<KORD.indexOf(LAYERS[other].kind)))other=L2;
+     if(other!==null)g.appendChild(mark(LAYERS[other].shape,X(c[1]),Y(c[0]),'#222',S-2.6));
+     svg.appendChild(link(tip(g,t+`GAP for ${Lk.fruit} ${Lk.label}`+(other!==null?`; has ${LAYERS[other].fruit} ${LAYERS[other].label}`:'; nothing of any kind')),c));inc('GAP for this layer')}});
+   legend=`Colour scale for ${Lk.fruit} ${Lk.label} ONLY: ${isFinite(lo)?lo.toPrecision(4)+' … '+hi.toPrecision(4)+(p==='half_life'?' (log10 s)':''):''} blue→red. Magenta = gap for this layer (small dark mark inside = another kind exists). `;}
+ else{const T=+vs.value,DT=P[T]||{};const obsL=layersFor(p).filter(L=>['measured','systematics','semi-empirical','theory-calc'].includes(LAYERS[L].kind));
+   const useZ=Object.values(DT).some(d=>d[1]!=null);const ds=[];CELLS.forEach((c,i)=>{if(!DT[i])return;for(const L of obsL)if(P[L][i]){ds.push(Math.abs(P[L][i][0]-DT[i][0]));break}});ds.sort((a,b)=>a-b);const dmax=ds.length?(ds[Math.floor(.95*(ds.length-1))]||1):1;
+   CELLS.forEach((c,i)=>{const t=`Z=${c[0]} N=${c[1]} ${p} `;let o=null;for(const L of obsL)if(P[L][i]){o=L;break}
+    const d=DT[i];if(!d||o===null){svg.appendChild(link(tip(el('rect',{x:X(c[1]),y:Y(c[0]),width:S-.6,height:S-.6,fill:d?'#333':'#f0f'}),t+(d?'no observed value to compare':'GAP: no '+LAYERS[T].label+' value')),c));inc(d?'theory only':'gap');return}
+    const ov=P[o][i],den=Math.hypot(ov[1]||0,d[1]||0),z=(useZ&&den)?(ov[0]-d[0])/den:null;
+    const fill=useZ?(z===null?'#ccc':zcol(z)):zcol(5*(ov[0]-d[0])/dmax);const g=el('g',{});g.appendChild(mark(LAYERS[o].shape,X(c[1]),Y(c[0]),fill));if(d[3])g.appendChild(mark('cross',X(c[1]),Y(c[0]),'#fff',S-2));
+    svg.appendChild(link(tip(g,t+`${LAYERS[o].fruit}−${LAYERS[T].fruit}: diff ${(ov[0]-d[0]).toPrecision(4)}${z!==null?' z='+z.toFixed(2):' (no z)'}${d[4]?' ⚠ warning on card':''}`),c));inc(`vs ${LAYERS[o].fruit} ${LAYERS[o].kind}`)});
+   legend=`Shape = kind of the OBSERVED side (square 🍌 measured, diamond 🥝 systematics, ...). `+(useZ?`Colour = z = Δ/σ (red: observed above theory, blue: below; grey: no uncertainty). `:`This theory gives no uncertainty, so no z: colour = Δ = observed − theory, saturating at ±${dmax.toPrecision(3)} (95th percentile |Δ|); red above, blue below. `)+`White X = theory value was fitted to this card. `;}
+ for(let z=0;z<=maxZ;z+=10){const t=el('text',{x:4,y:Y(z)+S,fill:'#888','font-size':8});t.textContent=z;svg.appendChild(t)}
+ for(let n=0;n<=maxN;n+=10){const t=el('text',{x:X(n),y:Y(0)+S+12,fill:'#888','font-size':8});t.textContent=n;svg.appendChild(t)}
+ document.getElementById('legend').textContent=legend+Object.entries(counts).map(([k,v])=>`${k}: ${v}`).join(' · ')+` · hatched (not in tables): ${unknown.length}`;
 }
-const sel=document.getElementById('prop');for(const p of ['stability',...PROPS]){const o=document.createElement('option');o.value=o.textContent=p;sel.appendChild(o)}
-sel.onchange=draw;document.getElementById('mode').onchange=draw;draw();
+for(const p of ['stability',...PROPS]){const o=document.createElement('option');o.value=o.textContent=p;prop.appendChild(o)}
+function save(){location.hash=new URLSearchParams({prop:prop.value,view:view.value,layer:lay.value,vs:vs.value}).toString()}
+function load(){const h=new URLSearchParams(location.hash.slice(1));if(h.get('prop'))prop.value=h.get('prop');if(h.get('view'))view.value=h.get('view');refreshSel();
+ const byLabel=(sel,v)=>{if(v==null)return;for(const o of sel.options)if(o.value===v||LAYERS[+o.value].label===v)sel.value=o.value};byLabel(lay,h.get('layer'));byLabel(vs,h.get('vs'))}
+prop.onchange=()=>{refreshSel();draw();save()};for(const e of [view,lay,vs])e.onchange=()=>{draw();save()};load();draw();
 """
 
 
-def index(cards, summ, machines, sources, gs, by):
+def index(cards, summ, machines, sources):
     others = [c for c in cards if scope(c) == 'other']
-    rows = ''.join(f'<tr><td>{s["scope"]}</td><td>{s["property"]}</td><td>{s["cards"]}</td><td>{s["measured"]}</td>'
-                   f'<td>{s["conventional_only"]}</td><td>{s["derived"]}</td><td>{s["fitted"]}</td><td>{s["observed_and_derived"]}</td>'
-                   f'<td class="{"gap" if s["neither"] else ""}">{s["neither"]}</td></tr>' for s in summ)
-    mach = ''.join(f'<li><code>{html.escape(k)}</code>: {html.escape(v["property"])}, {v["n"]} values, {v["label"]}, rev {html.escape(v["upstream_rev"])}</li>'
-                   for k, v in machines.items()) or '<li class="gap">no property machine output yet (data/derived/ is empty)</li>'
     exo = [c for c in others if not re.fullmatch(r'(atom-\d+(-\d+)?|ion-\d+(-\d+)?-qm?\d+)', c)]
     ai = [c for c in others if c not in exo]
+    cols = list(summ[0])
+    head = ''.join(f'<th>{html.escape(k)}</th>' for k in cols)
+    body_rows = ''.join('<tr>' + ''.join(f'<td>{html.escape(str(s[k]))}</td>' for k in cols) + '</tr>' for s in summ
+                        if s['scope'] != 'other' or s['property'] in ('ionization_energy', 'atomic_weight', 'isotopic_abundance'))
+    mach = ''.join(f'<li>🍏 <code>{html.escape(k)}</code>: {html.escape(v["property"])}, {v["n"]} values, label {v["label"]}, '
+                   f'rev {html.escape(v["upstream_rev"][:10])}. <span class="small">{html.escape(v["calibration"])}</span></li>'
+                   for k, v in machines.items()) or '<li class="gap">no property machine output yet</li>'
     oth = ''.join(f'<li><a href="card/{c}.html">{c}</a></li>' for c in exo) or '<li class="gap">none yet</li>'
-    oth += (f'<li><details><summary>{len(ai)} atom and ion cards (NIST/CIAAW data)</summary>'
+    oth += (f'<li><details><summary>{len(ai)} atom and ion cards</summary>'
             + ' '.join(f'<a href="card/{c}.html">{c}</a>' for c in ai) + '</details></li>')
-    srcs = ''.join(f'<li><code>{html.escape(k)}</code>: {html.escape(v.get("citation", ""))}</li>' for k, v in sources.items())
+    srcs = ''.join(f'<li><code>{html.escape(k)}</code>: {html.escape(v.get("citation", ""))}</li>' for k, v in sorted(sources.items()))
     notes = ''.join(f'<li><a href="notes/{p.stem}.html">{p.stem}</a></li>' for p in sorted((CARDS / 'notes').glob('*.md')))
-    n_states = sum(1 for c in cards if scope(c) == 'state')
+    n_gs = sum(scope(c) == 'gs' for c in cards)
     body = f"""<h1>Card deck: every pattern of nuclear and atomic stuff</h1>
-<p>{len(gs)} nuclide ground states · {n_states} other nuclear states · {len(others)} non-nuclide cards.
-Data: <code>nuclear/cards/data/measured/</code> (<a href="../schema.md">schema</a>). This page is a viewer only.</p>
-<p>Colour by <select id="prop"></select> showing <select id="mode">
-<option value="measured">measured / conventional</option><option value="derived">derived</option>
-<option value="gap">gap: what is known</option><option value="diff">observed − derived (z)</option></select>
-<span class="small">Magenta = GAP. Orange outline = conventional (AME/NUBASE '#', systematics, not measured). Hatched = not in the tables at all.</span></p>
+<p><b>Provenance first.</b> Every value carries one kind; charts never put two kinds on one colour scale.</p>{legend_html()}
+<p>{n_gs} nuclide ground-state cards (including model-only cells) · {sum(scope(c) == 'state' for c in cards)} other nuclear states ·
+{len(others)} non-nuclide cards. Data: <code>nuclear/cards/data/measured/</code> (<a href="../schema.md">schema</a>). This page is a viewer only.</p>
+<p>Property <select id="prop"></select> view <select id="view"><option value="value">values of one layer</option>
+<option value="provenance">provenance (best kind, shapes)</option><option value="diff">observed − theory (z)</option></select>
+<span id="layerbox">layer <select id="layer"></select></span> <span id="vsbox">theory <select id="vs"></select></span></p>
 <svg id="chart" style="width:100%;background:#0a0a0a"></svg><p id="legend" class="small"></p>
-<h2>Coverage per property</h2><table><tr><th>scope</th><th>property</th><th>cards</th><th>measured</th><th>conventional only</th><th>derived</th><th>fitted</th><th>observed &amp; derived</th><th>neither (gap)</th></tr>{rows}</table>
-<h2>Property machines</h2><ul>{mach}</ul>
-<h2>Exotic &amp; non-nuclide cards</h2><ul>{oth}</ul>
-<h2>Notes</h2><ul>{notes}</ul><h2>Sources</h2><ul>{srcs}</ul>
-<script src="grid.js"></script><script>{INDEX_JS}</script>"""
-    (SITE / 'index.html').write_text(page('Card deck', body, depth=0))
+<h2>Coverage per property (cards with a value of each kind)</h2><div style="overflow:auto"><table><tr>{head}</tr>{body_rows}</table></div>
+<p class="small">Full table incl. atomic properties: data/measured/coverage-summary.csv</p>
+<h2>Binyamin property machines</h2><ul>{mach}</ul>
+<h2>Exotic &amp; non-nuclide cards</h2><ul>{oth}</ul><h2>Notes</h2><ul>{notes}</ul><h2>Sources</h2><ul>{srcs}</ul>
+<script src="grid.js" charset="utf-8"></script><script>{INDEX_JS}</script>"""
+    (SITE / 'index.html').write_text(page('Card deck', body, depth=0), encoding='utf-8')
 
 
 def notes_pages():
@@ -567,19 +900,19 @@ def notes_pages():
 
 def main(argv):
     regen_measured()
-    rows, sources, machines, aliases, idx = merge()
+    rows, models, sources, machines, aliases, idx = merge()
     dd = CARDS / 'dossiers'
     dossiers = {p.stem: p.read_text() for p in sorted(dd.glob('*.md'))} if dd.is_dir() else {}
-    by, cards, props, summ, comp = coverage(rows, dossiers, aliases, idx)
+    by, cards, props, summ, comp, compm = coverage(rows, models, dossiers, aliases, idx)
     print(f'cards {len(cards)} (gs {sum(scope(c) == "gs" for c in cards)}, states {sum(scope(c) == "state" for c in cards)}, '
-          f'other {sum(scope(c) == "other" for c in cards)}); merged rows {len(rows)}; dossiers {len(dossiers)}; comparisons {len(comp)}')
+          f'other {sum(scope(c) == "other" for c in cards)}); dossiers {len(dossiers)}')
     if '--no-site' in argv:
         return
     SITE.mkdir(exist_ok=True)
-    gs = grid_js(by, cards)
-    n = card_pages(by, cards, comp, dossiers, sources)
+    grid_js(by, models, cards)
+    n = card_pages(by, models, cards, comp, compm, dossiers)
     notes_pages()
-    index(cards, summ, machines, sources, gs, by)
+    index(cards, summ, machines, sources)
     print(f'site: {n} card pages -> {SITE.relative_to(CARDS.parent.parent)}/index.html')
 
 
