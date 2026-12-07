@@ -736,7 +736,7 @@ Measured values that disagree with each other or with models, and bookkeeping th
 
 ## Added in round 20 (seed 20261247, `--no-repeat`)
 
-108. **Second blind-test hit: ¹⁴⁷Yb.** Drawn from the `dripline` stratum, it was discovered in 2026 (FRIB text: "3 events"). The post-2020 list row now links the dossier. The same paper ran a "¹⁴⁶Yb setting", yet [¹⁴⁶Yb](../dossiers/nuc-70-76.md) is still unobserved. → [nuc-70-77](../dossiers/nuc-70-77.md)
+108. **Blind-test hit: ¹⁴⁷Yb.** Drawn from the `dripline` stratum, it was discovered in 2026 (FRIB text: "3 events"). The post-2020 list row now links the dossier. The same paper ran a "¹⁴⁶Yb setting", yet [¹⁴⁶Yb](../dossiers/nuc-70-76.md) is still unobserved. → [nuc-70-77](../dossiers/nuc-70-77.md)
 
     **likely cause:** discovery after the NUBASE2020 cut-off.
 
@@ -848,7 +848,7 @@ Measured values that disagree with each other or with models, and bookkeeping th
 
      **likely cause:** evaluation export.
 
-127. **Third blind-test hit: ⁹⁸Sn (2025).** Drawn as "beyond NUBASE", it is the lightest tin known, two neutrons below ¹⁰⁰Sn. FRIB notes an earlier thesis report (2013). The post-2020 list row now links the dossier. → [nuc-50-48](../dossiers/nuc-50-48.md)
+127. **Blind-test hit: ⁹⁸Sn (2025).** Drawn as "beyond NUBASE", it is the lightest tin known, two neutrons below ¹⁰⁰Sn. FRIB notes an earlier thesis report (2013). The post-2020 list row now links the dossier. → [nuc-50-48](../dossiers/nuc-50-48.md)
 
      **likely cause:** discovery after the NUBASE2020 cut-off.
 
@@ -880,7 +880,7 @@ Measured values that disagree with each other or with models, and bookkeeping th
 
 ## Added in round 26 (seed 20261253, `--no-repeat`)
 
-132. **Fourth blind-test hit: ¹⁹⁰At (2023).** Drawn as "beyond NUBASE", it was found by α decay: E_α = 7750(20) keV, T½ ≈ 1 ms. The FRIB abstract has an internal inconsistency: it says "natural tin target" but names the reaction ¹⁰⁹Ag(⁸⁴Sr,3n). The post-2020 list row now links the dossier. → [nuc-85-105](../dossiers/nuc-85-105.md)
+132. **Blind-test hit: ¹⁹⁰At (2023).** Drawn as "beyond NUBASE", it was found by α decay: E_α = 7750(20) keV, T½ ≈ 1 ms. The FRIB abstract has an internal inconsistency: it says "natural tin target" but names the reaction ¹⁰⁹Ag(⁸⁴Sr,3n). The post-2020 list row now links the dossier. → [nuc-85-105](../dossiers/nuc-85-105.md)
 
      **likely cause:** discovery after the cut-off (the nuclide); typo (FRIB target).
 
@@ -901,6 +901,27 @@ Measured values that disagree with each other or with models, and bookkeeping th
      - ¹¹⁵Ru spin: (1/2⁺) vs (3/2⁺).
      - ²⁷⁰Bh half-life: 3.8 min vs 1.0 min.
      - → [nuc-82-116-m1](../dossiers/nuc-82-116-m1.md), [nuc-44-71](../dossiers/nuc-44-71.md), [nuc-107-163](../dossiers/nuc-107-163.md)
+
+     **likely cause:** evaluation.
+
+## Added in round 27 (seed 20261254, `--no-repeat`)
+
+136. **Two blind-test hits in one seed: ¹⁸Mg and ¹⁵⁸La.**
+     - ¹⁸Mg (2021): drawn from the `dripline` stratum, a four-proton-unbound resonance decaying to ¹⁴O + 4p, with E_T = 4.865(34) MeV.
+     - ¹⁵⁸La (2026): drawn as "beyond NUBASE", identified from one event.
+     - 13 post-2020 list rows now link dossiers. Six were drawn from round 17 on (²⁵²Rf, ¹⁴⁷Yb, ⁹⁸Sn, ¹⁹⁰At, ¹⁸Mg, ¹⁵⁸La); seven were linked in earlier rounds (¹²⁴Nd, ¹²⁶Nd, ¹⁸¹Er, ¹⁴⁹Lu, ¹⁵⁴Ta, ²⁰⁰Re, ²⁸⁰Ds). Counted from the list's `dossier` column. Both new rows now link their dossiers.
+     - → [nuc-12-6](../dossiers/nuc-12-6.md), [nuc-57-101](../dossiers/nuc-57-101.md)
+
+     **likely cause:** discoveries after the NUBASE2020 cut-off.
+
+137. **Uncertainty mismatches.**
+     - ⁹⁷Ru: NUBASE2020 has 2.8370(14) d; the Live Chart has 2.83(23) d, an uncertainty about 160 times larger. That looks like a last-digit-units mismatch (cf. item 113).
+     - ¹⁵⁷Tb: charge radius ± 0.15 fm, a third large rare-earth radius uncertainty after ¹⁵²Dy and ¹⁴⁹Dy (items 110, 114).
+     - → [nuc-44-53](../dossiers/nuc-44-53.md), [nuc-65-92](../dossiers/nuc-65-92.md)
+
+     **likely cause:** evaluation export (⁹⁷Ru); measurement method (¹⁵⁷Tb, not checked).
+
+138. **⁴³Cl spin: (3/2⁺) in NUBASE2020 vs (1/2⁺) in ENSDF.** → [nuc-17-26](../dossiers/nuc-17-26.md)
 
      **likely cause:** evaluation.
 
@@ -1028,3 +1049,7 @@ Measured values that disagree with each other or with models, and bookkeeping th
     - ¹⁰⁶Ru: the "2017 European airborne release";
     - ³⁷Cl: the experiment name;
     - ²⁷⁴Bh: the "candidate for chemistry" speculation.
+- **Round 27.**
+  - **Discovery flags.** All five FRIB ambiguity flags were correct.
+  - **Memory-typed details replaced.** "GSI cold fusion" for ²⁶⁶Mt is replaced by FRIB's text, which confirms ⁵⁸Fe + ²⁰⁹Bi. An "s₁/₂–d₃/₂ inversion" remark on ⁴³Cl is removed.
+  - **Wrong ordinals.** Since round 17 I had numbered blind-test hits "second", "third" and "fourth" (¹⁴⁷Yb, ⁹⁸Sn, ¹⁹⁰At) without checking the post-2020 list. Seven rows already linked dossiers from earlier rounds. The ordinals are removed from the dossiers, from items 108/127/132 and from the README rows, and item 136 now gives the counted total (13).

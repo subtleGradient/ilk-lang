@@ -1,0 +1,36 @@
+# sampler: nuclear/cards/samples/sample.py --seed 20261254 --n 30 --strata existence:0.6,expensive:0.4 --no-repeat
+# input ground-states.csv sha256=c942d8c12143c3454fc7f84e731ae28b9561646903fe8e60643f3d0f47227135
+# input nubase_4.mas20.txt sha256=1585a5eea86c5e17e90307c7e6e786d060049c4039e392a261ff6db977df9859
+# p_draw = probability of this card on a single draw under these strata (before de-duplication)
+# expensive_tags = every 'expensive' subclass the card belongs to, whichever stratum drew it
+draw,card_id,stratum,category,label,weight_in_category,p_draw,expensive_tags,note
+1,ion-12-12-q7,existence,ion,24Mg +7,0.054063,3.21e-05,,charge state +7 of 12 electrons
+2,nuc-109-157,existence,nuclide_known,266Mt,0.233371,0.000609,abinitio_heavy|heavy_odd|fission|superheavy,evaluated_finite 2.0 ms; mass evaluated_non_extrapolated
+3,nuc-44-54,existence,nuclide_known,98Ru,1,0.000375,abinitio_heavy,stable stbl; mass evaluated_non_extrapolated
+4,nuc-33-26,expensive,dripline,59As,0.5,0.000728,dripline,proton-rich -1 past NUBASE2020
+5,nuc-46-72,expensive,rprocess,118Pd,0.343658,0.000361,abinitio_heavy|rprocess,evaluated_finite 1.9 s; mass evaluated_non_extrapolated
+6,nuc-120-170,expensive,superheavy,290E120,0.040224,7.51e-05,superheavy,"superheavy, unnamed element"
+7,nuc-29-60,existence,nuclide_beyond,89Cu,0.04,1.07e-05,,neutron-rich +5 past NUBASE2020
+8,nuc-113-171,expensive,abinitio_heavy,284Nh,0.166422,0.000435,abinitio_heavy|heavy_odd|fission|superheavy,evaluated_finite 0.97 s; mass estimated
+9,nuc-12-6,expensive,dripline,18Mg,0.5,0.000728,dripline,proton-rich -1 past NUBASE2020
+10,ion-59-82-q4,existence,ion,141Pr +4,0.0325798,1.94e-05,,charge state +4 of 59 electrons
+11,nuc-97-149,existence,nuclide_known,246Bk,0.525622,0.000532,abinitio_heavy|heavy_odd|fission,evaluated_finite 1.80 d; mass evaluated_non_extrapolated
+12,nuc-15-26,existence,nuclide_known,41P,0.296456,0.000111,abinitio_heavy,evaluated_finite 101 ms; mass evaluated_non_extrapolated
+13,nuc-35-36,existence,nuclide_known,71Br,0.382608,0.000143,abinitio_heavy,evaluated_finite 21.4 s; mass evaluated_non_extrapolated
+14,nuc-65-69,expensive,dripline,134Tb,0.5,0.000728,dripline,proton-rich -1 past NUBASE2020
+15,nuc-122-179,expensive,superheavy,301E122,0.0783456,0.000146,superheavy,"superheavy, unnamed element"
+16,nuc-60-79,existence,nuclide_known,139Nd,0.453737,0.000223,abinitio_heavy|heavy_odd,evaluated_finite 29.7 m; mass evaluated_non_extrapolated
+17,nuc-17-26,existence,nuclide_known,43Cl,0.351687,0.000132,abinitio_heavy,evaluated_finite 3.13 s; mass evaluated_non_extrapolated
+18,nuc-126-186,existence,nuclide_beyond,312E126,0.0317646,5.93e-05,superheavy,"superheavy, unnamed element"
+19,nuc-65-92,expensive,abinitio_heavy,157Tb,0.679643,0.000334,abinitio_heavy|heavy_odd,evaluated_finite 71 y; mass evaluated_non_extrapolated
+20,nuc-71-104,existence,nuclide_known,175Lu,1,0.000491,abinitio_heavy|heavy_odd,stable stbl; mass evaluated_non_extrapolated
+21,ion-13-14-q5,existence,ion,27Al +5,0.0615273,3.66e-05,,charge state +5 of 13 electrons
+22,nuc-73-84,existence,nuclide_known,157Ta,0.259419,0.000127,abinitio_heavy|heavy_odd,evaluated_finite 10.1 ms; mass evaluated_non_extrapolated
+23,nuc-10-11,existence,nuclide_known,21Ne,1,0.00032,,stable stbl; mass evaluated_non_extrapolated
+24,nuc-50-63-m1,existence,isomer,113Sn-m1,0.448465,6.32e-05,,isomer E*=77.389 keV T1/2=21.4 m
+25,nuc-44-53,existence,nuclide_known,97Ru,0.53294,0.0002,abinitio_heavy,evaluated_finite 2.8370 d; mass evaluated_non_extrapolated
+26,nuc-38-59,expensive,rprocess,97Sr,0.319833,0.000336,abinitio_heavy|rprocess,evaluated_finite 432 ms; mass evaluated_non_extrapolated
+27,ion-5-6-q4,existence,ion,11B +4,0.195157,0.000116,,charge state +4 of 5 electrons
+28,nuc-57-94,existence,nuclide_known,151La,0.321017,0.000374,abinitio_heavy|heavy_odd|rprocess,evaluated_finite 465 ms; mass evaluated_non_extrapolated
+29,nuc-78-97,existence,nuclide_known,175Pt,0.347615,0.000171,abinitio_heavy|heavy_odd,evaluated_finite 2.43 s; mass evaluated_non_extrapolated
+30,nuc-57-101,existence,nuclide_beyond,158La,1,0.000268,,neutron-rich +1 past NUBASE2020
