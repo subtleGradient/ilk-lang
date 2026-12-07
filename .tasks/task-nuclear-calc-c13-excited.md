@@ -1,7 +1,7 @@
 ---
 id: task-nuclear-calc-c13-excited
 level: low
-status: pending
+status: done
 blocked_by: []
 ---
 
@@ -26,3 +26,9 @@ snapshot.
 
 Done when there is either a documented stop decision, or prereg, run and score committed in
 order.
+
+## Evidence
+
+- Step 1: [stop decision](../nuclear/theory/results/c13-excited-stop.md), commit `6c002a4`. With S_n = −1.474 MeV in the [M04 replay](../nuclear/theory/results/m05-final-audit-work/m04/m04-full-cake.txt), all positive excitations from the published 1/2⁻ reference lie in the open neutron channel.
+- Read `gh issue view 110 -R lilalittle/asymmetric-tensor --json comments --jq '.comments[].body'` and checked M04 lines 2230–2248 against the [Full‑K recommendation](https://github.com/lilalittle/asymmetric-tensor/issues/110#issuecomment-7477591227). The ¹³C block already uses Full‑K; its finite basis does not identify continuum poles.
+- Used the existing cake run (`5ec5b55`, 2178.6 s, 6.18 GiB peak RSS). No new model run, remote lane, or ENSDF comparison.
