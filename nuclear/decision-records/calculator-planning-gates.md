@@ -80,3 +80,9 @@ does not supply a scale-selection rule for an unseen nucleus. Do not wait on
 the already answered #106, restart chart-wide fitting, or silently substitute
 new M04 for the old Hamiltonian. The earlier three-cluster gates remain tests
 of possible repairs, not a reason to delay the first form-factor calculation.
+
+## Outcomes so far
+
+- **³H/³He form factor (rank 1): STOP.** Preregistered in `a739ac9` and scored in `76d1a29` ([results](../theory/results/trinucleon-ff.md)). Median errors are 23.9% / 25.6%, against 9.8% / 18.4% for a same-radius dipole and 2.9% / 4.5% for Argonne densities. The M03 wavefunctions at `d2bda8d` are the cause. Reported upstream as [#111](https://github.com/lilalittle/asymmetric-tensor/issues/111). A V3.4/LOCV A=3 export would need a new prereg.
+- **M05 crossing:** replayed exactly, but box-limited (Σ_crit 0.162 → 0.091 from 22 to 88 fm) ([results](../theory/results/m05-crossing.md), `4ccd4ab`).
+- **hlike ILK port:** bit-exact control, about 100× faster per call, no practical gain (`090a302`).
