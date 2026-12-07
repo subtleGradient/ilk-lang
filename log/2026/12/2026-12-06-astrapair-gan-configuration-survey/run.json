@@ -1,0 +1,40 @@
+{
+ "question": "nuclear/questions/configuration-survey.md",
+ "sides": {
+  "A": "openai/gpt-6.2-astra",
+  "B": "openai/gpt-6.2-astra"
+ },
+ "effort": "high",
+ "rounds": [],
+ "calls": [
+  {
+   "name": "00-astra-B-proposal",
+   "side": "B",
+   "model": "openai/gpt-6.2-astra#high",
+   "role": "propose",
+   "session": "ses_db1918aecffertK5fd2rZhnwiU",
+   "seconds": 123,
+   "tokens": {
+    "input": 28701,
+    "output": 2379,
+    "reasoning": 907
+   },
+   "rc": 0
+  },
+  {
+   "name": "00-astra-A-proposal",
+   "side": "A",
+   "model": "openai/gpt-6.2-astra#high",
+   "role": "propose",
+   "session": "ses_db1918b02ffeemMFcpLPaCBUSh",
+   "seconds": 141,
+   "tokens": {
+    "input": 33935,
+    "output": 2364,
+    "reasoning": 708
+   },
+   "rc": 0
+  }
+ ],
+ "started": "2026-12-06T21:56:31"
+}

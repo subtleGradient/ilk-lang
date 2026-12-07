@@ -1,0 +1,16 @@
+---
+id: task-nuclear-cards
+level: medium
+status: pending
+blocked_by: ["task-nuclear-cards-measured", "task-nuclear-cards-theory-map", "task-nuclear-cards-sampler"]
+---
+
+# A deck of cards for every pattern of stuff, measured vs derived
+
+See [the card contract](../nuclear/cards/README.md). Breadth first: a full
+proton×neutron map plus atoms, ions, antimatter, exotic atoms and states; random
+weighted sampling for deep dossiers; one property machine per property filling
+derived values from Binyamin's theory. Show gaps and observed−derived differences.
+Done when the site renders the full map with measured values and gaps, at least
+one property machine fills derived values chart-wide with calibration error, and
+sampled dossiers exist. Further machines get their own low tasks as they start.
