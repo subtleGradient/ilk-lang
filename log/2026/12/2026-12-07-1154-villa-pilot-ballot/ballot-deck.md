@@ -21,3 +21,5 @@ Pairs 1–2 are the open bracket matches (Q3, Q4) and keep their partners. Pairs
 15. Seat F12 | seat-f12.png | Empty Chairs | empty-chairs.png
 16. Long Runner | long-runner-crop.png | Top Step | top-step.png
 17. Ninth Girl | ninth-girl.png | Hard Hat | hard-hat.png
+18. Upturned Cup | upturned-cup.png | Wrong Hand | wrong-hand.png
+19. Two Fingers | two-fingers.png | Odd Earring | odd-earring.png
