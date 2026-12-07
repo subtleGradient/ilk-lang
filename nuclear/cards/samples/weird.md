@@ -878,6 +878,32 @@ Measured values that disagree with each other or with models, and bookkeeping th
 
      **likely cause:** typo in the compilation.
 
+## Added in round 26 (seed 20261253, `--no-repeat`)
+
+132. **Fourth blind-test hit: ¹⁹⁰At (2023).** Drawn as "beyond NUBASE", it was found by α decay: E_α = 7750(20) keV, T½ ≈ 1 ms. The FRIB abstract has an internal inconsistency: it says "natural tin target" but names the reaction ¹⁰⁹Ag(⁸⁴Sr,3n). The post-2020 list row now links the dossier. → [nuc-85-105](../dossiers/nuc-85-105.md)
+
+     **likely cause:** discovery after the cut-off (the nuclide); typo (FRIB target).
+
+133. **A 2025 isomer FRIB records and NUBASE2020 cannot.** FRIB "257Db-2" is a 0.71 ms isomer of ²⁵⁷Db, first observed in 2025. This is the second post-2020 isomer in the log, after ²⁰⁷At (item 94). → [nuc-105-152-m1](../dossiers/nuc-105-152-m1.md)
+
+     **likely cause:** discovery after the cut-off.
+
+134. **Format oddities.**
+     - NUBASE2020 gives a ²⁵²Md level the Jπ field "am", with no half-life.
+     - The Live Chart writes ²⁵⁵Lr's spin as "[1/2-]", with square brackets.
+     - FRIB's ¹⁷⁶Tm text says "Takashi et al." while its reference line says "Takahashi".
+     - → [nuc-101-151](../dossiers/nuc-101-151.md), [nuc-103-152](../dossiers/nuc-103-152.md), [nuc-69-107](../dossiers/nuc-69-107.md)
+
+     **likely cause:** export or typo (the meaning of "am" is not checked).
+
+135. **More NUBASE-vs-FRIB/ENSDF splits.**
+     - ¹⁹⁸Pb 9⁻ isomer: discovered 1989 (NUBASE) vs 1973 (FRIB).
+     - ¹¹⁵Ru spin: (1/2⁺) vs (3/2⁺).
+     - ²⁷⁰Bh half-life: 3.8 min vs 1.0 min.
+     - → [nuc-82-116-m1](../dossiers/nuc-82-116-m1.md), [nuc-44-71](../dossiers/nuc-44-71.md), [nuc-107-163](../dossiers/nuc-107-163.md)
+
+     **likely cause:** evaluation.
+
 ## Mine (sampler and dossier errors caught)
 
 - **Hypernucleus ids and status.** The v1 hand list mixed id conventions and marked ²⁰⁹ΛPb "observed"; only ²⁰⁸ΛPb has been measured ([PRC 53, 1210 (1996)](https://doi.org/10.1103/PhysRevC.53.1210)). Fixed, with weights kept. → [exotic-lambda-nuc-82-126](../dossiers/exotic-lambda-nuc-82-126.md)
@@ -995,3 +1021,10 @@ Measured values that disagree with each other or with models, and bookkeeping th
     - ²²³Fr as "the only Fr isotope in nature";
     - a femtobarn cross-section figure on the Z = 119/120 cards;
     - a vague ²⁰C table row.
+- **Round 26.**
+  - **Wrong discovery paper.** The FRIB helper picked the wrong paper on one of nine ambiguity flags: ⁵⁹Fe (1937 → FRIB's 1938Li06). Corrected.
+  - **Wrong physics statement.** ¹⁴F: "five protons past ¹⁴N's isospin mirror" made no sense (¹⁴F's mirror is ¹⁴B); removed.
+  - **Memory-typed claims removed.** Three claims were removed:
+    - ¹⁰⁶Ru: the "2017 European airborne release";
+    - ³⁷Cl: the experiment name;
+    - ²⁷⁴Bh: the "candidate for chemistry" speculation.
