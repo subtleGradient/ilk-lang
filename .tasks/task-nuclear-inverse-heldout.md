@@ -1,8 +1,8 @@
 ---
 id: task-nuclear-inverse-heldout
 level: low
-status: pending
-blocked_by: ["task-needs-attention-2026-12-06"]
+status: stale
+blocked_by: []
 ---
 
 # Obtain and register one measured validation group for the optical inverse case
@@ -27,3 +27,7 @@ at `f6fdf0b` is still runnable on synthetic and exposed catalogue inputs.
 ## Human decision
 
 [GitHub issue #3](https://github.com/subtleGradient/ilk-lang/issues/3) tracks the open decision for this task. Record the resolution here before clearing the human blocker.
+
+## Resolution
+
+Narrowed (2026-12-06, issue #3 closed): no measured holdout claimed; synthetic + catalogue results stand with their labels. Work moved to the card deck.

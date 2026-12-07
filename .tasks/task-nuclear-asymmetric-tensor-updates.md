@@ -1,8 +1,8 @@
 ---
 id: task-nuclear-asymmetric-tensor-updates
 level: low
-status: pending
-blocked_by: ["task-nuclear-asymmetric-tensor-import", "task-needs-attention-2026-12-06"]
+status: done
+blocked_by: ["task-nuclear-asymmetric-tensor-import"]
 ---
 
 # Pull asymmetric-tensor subtree updates regularly
@@ -38,3 +38,7 @@ Manual pull `37cc9ff` on gold at 20:52 UTC imported `d2bda8d83b861568d0b79c8ab5d
 ## Human decision
 
 [GitHub issue #2](https://github.com/subtleGradient/ilk-lang/issues/2) tracks the open decision for this task. Record the resolution here before clearing the human blocker.
+
+## Resolution
+
+Decided (2026-12-06, issue #2 closed): no recurring job. Check upstream when a property machine starts; pin the revision on each derived value. Procedure `tools/subtree-pull` already verified.

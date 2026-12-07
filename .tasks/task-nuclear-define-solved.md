@@ -1,8 +1,8 @@
 ---
 id: task-nuclear-define-solved
 level: low
-status: in-progress
-blocked_by: ["task-needs-attention-2026-12-06"]
+status: done
+blocked_by: []
 ---
 
 # Define what “solved” means for an atomic or nuclear problem
@@ -57,3 +57,7 @@ Question at `9f54f93`; `tools/gan nuclear/questions/define-solved.md --context .
 ## Human decision
 
 [GitHub issue #1](https://github.com/subtleGradient/ilk-lang/issues/1) tracks the open decision for this task. Record the resolution here before clearing the human blocker.
+
+## Resolution
+
+Decided by the agent under Tom's delegation (2026-12-06): per-value labels measured / conventional / derived / fitted, leave-out calibration error bars, no blanket "solved". Issue #1 closed. Contract: [card README](../nuclear/cards/README.md).
