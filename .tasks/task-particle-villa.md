@@ -8,7 +8,9 @@ blocked_by: []
 # Particle Villa: make 3D reality-TV shorts with a particle cast
 
 Creative side quest alongside the [physics tasks](task-nuclear-physics.md).
-The nucleus is the villa. Its residents are the characters; whole atoms aren't cast members.
+The setting is a college town. Each nucleus is a house, its protons and
+neutrons are the residents, and its proton count determines the house's
+element affiliation. Whole atoms aren't cast members.
 Use the [asymmetric metric tensor research](../repos/asymmetric-tensor/) and
 continuum mechanics as the show's physical premise. When a resident acts,
 let the audience see how the surrounding material moves or deforms. Use
@@ -25,6 +27,13 @@ nitrogen-14, and an electron and an electron antineutrino leave. The villa
 holds a memorial; the missing resident walks back in wearing the rival jersey.
 The jersey is wardrobe, not a literal color charge. Don't assign this decay
 to the helium-4 pilot.
+
+Campus fallout: nobody moves out of Carbon House 14, but one resident's
+switch makes the *whole address* Nitrogen 14. Carbon takes back its banner;
+Nitrogen shows up with a matching one before the memorial is even over.
+Neighboring houses now have to revisit their chemistry with this house:
+use a specific bonding partner when writing the episode. The campus-wide
+scandal can spread much farther than the physical effect of a single decay.
 
 Foreshadow with a trefoil knot in the coat cord or a toroidal vortex in the
 steam above a mug. If a later reveal interprets those shapes as internal
