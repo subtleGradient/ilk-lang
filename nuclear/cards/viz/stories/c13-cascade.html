@@ -5,161 +5,339 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The ¹³C House — variants, sub-architectures and gamma cascades</title>
 <style>
-  :root { --bg:#0e1116; --panel:#161b22; --ink:#e6edf3; --dim:#8b949e; --line:#30363d; --a:#f2b84b; --n:#7aa2f7; --p:#f7768e; --g:#e0af68; --e:#9ece6a; --nu:#bb9af7 }
+  :root { --bg:#0e1116; --panel:#161b22; --ink:#e6edf3; --dim:#8b949e; --line:#30363d; --a:#f2b84b; --n:#7aa2f7; --p:#f7768e; --g:#ffd166; --e:#9ece6a; --nu:#bb9af7; --pos:#ff79c6 }
   * { box-sizing:border-box } body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, sans-serif }
-  header { padding:1.2rem 1.5rem .3rem } h1 { margin:0; font-size:1.5rem } header p { margin:.2rem 0; color:var(--dim) }
-  main { display:grid; grid-template-columns: 1.15fr 1fr; gap:1rem; padding:1rem 1.5rem } @media (max-width:950px){ main { grid-template-columns:1fr } }
+  header { padding:1.1rem 1.5rem .2rem } h1 { margin:0; font-size:1.5rem } header p { margin:.2rem 0; color:var(--dim) }
+  main { display:grid; grid-template-columns: 1.2fr 1fr; gap:1rem; padding:.8rem 1.5rem } @media (max-width:980px){ main { grid-template-columns:1fr } }
+  .left { display:flex; flex-direction:column; gap:.8rem; min-width:0 }
   .panel { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:1rem }
-  svg { width:100%; height:auto; display:block }
+  #stage3d { position:relative; height:480px; border:1px solid var(--line); border-radius:10px; overflow:hidden; background:#0e1116 }
+  #stage3d canvas { width:100%; height:100%; display:block; touch-action:none; cursor:grab }
+  .lbls { position:absolute; inset:0; pointer-events:none; overflow:hidden }
+  .lbl { position:absolute; transform:translate(-50%,-50%); font-size:12px; font-weight:600; white-space:nowrap; text-shadow:0 0 3px #000, 0 0 6px #000, 0 0 10px #000 }
+  .lbl.big { font-size:15px } .lbl.dimmed { color:var(--dim); font-weight:400 }
+  .cap { position:absolute; left:10px; top:8px; right:10px; font-size:12.5px; color:var(--ink); pointer-events:none; text-shadow:0 0 4px #000, 0 0 8px #000 }
+  .cap i { color:var(--a) } .cap .sm { color:var(--dim); font-size:11px }
+  .hint { position:absolute; left:10px; bottom:6px; font-size:11px; color:var(--dim); pointer-events:none }
+  .nogl { position:absolute; inset:40% 10% auto 10%; text-align:center; color:var(--dim) }
+  .levels { padding:.5rem } .levels svg { width:100%; height:300px; display:block }
   .ep { color:var(--dim); font-size:.85rem; text-transform:uppercase; letter-spacing:.08em } h2 { margin:.1rem 0 .6rem; font-size:1.25rem }
-  .line { margin:.45rem 0 } .who { font-weight:700 }
-  .facts { margin-top:.8rem; padding:.6rem .8rem; border-left:3px solid var(--g); background:#1c2128; font-size:.9rem } .facts b { color:var(--g) }
+  .line { margin:.42rem 0 } .who { font-weight:700 } .stagedir { color:var(--dim); font-style:italic }
+  .wah { margin-top:.8rem; padding:.55rem .8rem; border-left:3px solid var(--e); background:#18221c; font-size:.92rem } .wah b { color:var(--e) }
+  .wah.dec { border-left-color:var(--nu); background:#1d1a26; margin-top:.5rem } .wah.dec b { color:var(--nu) }
+  .facts { margin-top:.6rem; padding:.6rem .8rem; border-left:3px solid var(--g); background:#1c2128; font-size:.88rem } .facts b { color:var(--g) }
   table { border-collapse:collapse; font-size:.85rem; margin-top:.4rem } td, th { padding:.15rem .5rem; border-bottom:1px solid var(--line); text-align:right } th:first-child, td:first-child { text-align:left }
   nav { display:flex; gap:.5rem; align-items:center; padding:0 1.5rem 1rem; flex-wrap:wrap }
-  button { background:#21262d; color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:.45rem .9rem; cursor:pointer }
+  button { background:#21262d; color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:.45rem .9rem; cursor:pointer } button:hover { border-color:var(--dim) }
   .dots span { display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--line); margin:0 3px; cursor:pointer } .dots span.on { background:var(--g) }
-  footer { padding:0 1.5rem 2rem; color:var(--dim); font-size:.8rem }
-  .ray { stroke-dasharray:6 6; animation: dash 1.2s linear infinite } @keyframes dash { to { stroke-dashoffset:-24 } }
-  .glow { animation: glow 1.8s ease-in-out infinite } @keyframes glow { 50% { opacity:.35 } }
-  .orbit { transform-box: view-box; animation: orb 6s linear infinite } @keyframes orb { to { transform: rotate(360deg) } }
+  .cast { padding:0 1.5rem 1rem; color:var(--dim); font-size:.88rem } .cast b { color:var(--ink) }
+  footer { padding:0 1.5rem 2rem; color:var(--dim); font-size:.8rem } footer p { margin:.35rem 0 }
+  .disclaimer { margin:.4rem 0; padding:.4rem .7rem; border:1px dashed var(--dim); border-radius:6px; color:var(--dim); font-size:.82rem }
+  .lvdash { stroke-dasharray:4 4 } .glow { animation: glow 1.8s ease-in-out infinite } @keyframes glow { 50% { opacity:.35 } }
   @media (prefers-reduced-motion: reduce) { * { animation:none !important } }
+
 </style>
+<script src="../vendor/three.min.js"></script>
 </head>
 <body>
 <header>
-  <h1>The ¹³C House <span style="color:var(--dim);font-weight:400">— variants, sub-architectures and the gamma cascades between them</span></h1>
-  <p>Carbon-13 has four bound "variants": the ground state and three excited states below the neutron threshold. Each one is the same 3α Trio with one extra neutron in a different orbit. Each scene follows who arrives, where they settle, and which gamma rays carry the extra energy out.</p>
+  <h1>The ¹³C House 🏠🔥 <span style="color:var(--dim);font-weight:400">— four roommates, one neutron, and the gamma rays between them</span></h1>
+  <p>Carbon-13 has four bound "variants": the ground state and three excited states below the neutron threshold. Each one is the same 3α Trio with one extra neutron in a different place. Each scene follows who moves in, where they settle, and which gamma rays carry the extra energy out. Every number is sourced in the fact box; the drama exaggerates tone, never physics.</p>
 </header>
 <main>
-  <section class="panel"><svg id="svg" viewBox="0 0 800 470" role="img" aria-label="level scheme"></svg></section>
+  <div class="left">
+    <div id="stage3d"><div class="lbls"></div><div class="cap"></div><div class="hint">drag to orbit · scroll to zoom · Trio ring from M02 (fm); neutron paths, ball sizes and photon paths schematic</div></div>
+    <section class="panel levels"><svg id="lv" viewBox="0 0 440 270" role="img" aria-label="level scheme"></svg></section>
+  </div>
   <section class="panel" id="script"></section>
 </main>
 <nav><button id="prev">◀ Prev</button><button id="next">Next ▶</button><button id="play">▶ Auto-play</button><span class="dots" id="dots"></span></nav>
+<div class="cast"><b>Cast.</b>
+  <b style="color:var(--a)">The Trio</b> (three α clusters, the ¹²C core) ·
+  <b style="color:var(--n)">Homer</b> (ground state, 1/2⁻) · <b style="color:var(--n)">Drifter</b> (3,089 keV, 1/2⁺) · <b style="color:var(--n)">Max</b> (3,684 keV, 3/2⁻) · <b style="color:var(--n)">Lin</b> (3,854 keV, 5/2⁺) · <b style="color:var(--n)">Newcomer</b> (the capture state at the neutron threshold) ·
+  <b>¹³B</b> (the frantic relative) · <b style="color:var(--pos)">¹³N</b> (the relative who sends no gifts) ·
+  <b style="color:var(--g)">Gamma</b> (photon; finally has lines) · <b style="color:var(--e)">Bea</b> (β electron) · <b style="color:var(--nu)">Ghost</b> (antineutrino) · <b>Narrator</b>.</div>
 <footer>
-  <b>Data.</b> ¹³C adopted levels and γ branchings: ENSDF via the IAEA LiveChart snapshot of 2026-12-07 (<code>nuclear/cards/data/ensdf</code>). ¹³B and ¹³N decay feeding: IAEA LiveChart <code>decay_rads</code> (ENSDF cut-off 1 Aug 2024, Kelley, Sheu &amp; Purcell; saved in <code>nuclear/cards/data/reference/iaea-decay_rads-13*.csv</code>). S<sub>n</sub>, Q values and half-lives: AME2020 and NUBASE2020.
-  Branch percentages within a level are adopted photon intensities normalised to 100% (conversion is negligible at these energies).
-  <b>Data conflict, not resolved here:</b> the ¹³B decay dataset lists 3,854 / 764 / 169 keV photon intensities of 0.5 / 0.3 / 0.009 per 100 decays, while the adopted branching from the 3,854 state is 100 : 1.92 : 58.1. The cascades drawn here use the adopted branching.
-  <b>Architecture.</b> The 3α core plus an orbiting neutron follows Binyamin Tsadik's <i>Nuclear Geometry</i> vocabulary. Only the ground state ("3D surface shell", M04 <code>01ada1f</code>) and the ¹²C(n,γ₀) capture line are computed in his code. The orbit labels on the excited states (s, d, core-excited) are our sketch, using conventional single-particle labels; they are not his results.
+  <p><b>Data.</b> ¹³C adopted levels and γ branchings: ENSDF via the IAEA LiveChart snapshot of 2026-12-07 (<code>nuclear/cards/data/ensdf</code>). ¹³B and ¹³N decay feeding: IAEA LiveChart <code>decay_rads</code> (ENSDF cut-off 1 Aug 2024, Kelley, Sheu &amp; Purcell; saved in <code>nuclear/cards/data/reference/iaea-decay_rads-13*.csv</code>). S<sub>n</sub>, Q values and half-lives: AME2020 and NUBASE2020.
+  Branch percentages within a level are adopted photon intensities normalised to 100% (conversion is negligible at these energies).</p>
+  <p><b>Data conflict, not resolved here:</b> the ¹³B decay dataset lists 3,854 / 764 / 169 keV photon intensities of 0.5 / 0.3 / 0.009 per 100 decays, while the adopted branching from the 3,854 state is 100 : 1.92 : 58.1. The cascades drawn here use the adopted branching.</p>
+  <p><b>Architecture.</b> The 3α core plus one neutron follows Binyamin Tsadik's <i>Nuclear Geometry</i> vocabulary. The state descriptions in quotes are his labels (from his proposal for these storyboards), attributed to him: 4,946 keV 1/2⁺ "s-wave capture halo on 3α ring"; 3,854 keV 5/2⁺ "equatorial 0d5/2 valence orbit"; 3,685 keV 3/2⁻ "p3/2 core-spin flip"; 3,089 keV 1/2⁺ "2s1/2 axial polar halo"; 0 keV 1/2⁻ "sealed 0p1/2 pocket". His code (M04 at <code>01ada1f</code>; unchanged for these rows at <code>03af72a</code>) computes only the ground state ("3D surface shell") and the ¹²C(n,γ₀) capture line; the excited-state labels are descriptions, not computed results. The neutron paths in the 3D view are our drawings of those descriptions. The Trio ring is M02's closed three-α ring from the atlas export (<code>catalog.js</code>, upstream pin <code>d2bda8d</code>).</p>
 </footer>
 <script>
-const C = { a:'#f2b84b', n:'#7aa2f7', p:'#f7768e', g:'#e0af68', e:'#9ece6a', nu:'#bb9af7', dim:'#8b949e', ink:'#e6edf3', line:'#30363d' };
+// ---- 3D stage engine (ours; same code inlined in each story page). three.js r160 vendored, no other deps. ----
+const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), lerp = (a, b, u) => a + (b - a) * u;
+const ease = u => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u)), seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+const COL = { p:0xf7768e, n:0x7aa2f7, a:0xf2b84b, e:0x9ece6a, nu:0xbb9af7, pos:0xff79c6, g:0xffd166, ink:0xe6edf3, dim:0x8b949e, det:0x5c6773 };
+const hex = c => '#' + c.toString(16).padStart(6, '0');
+const Stage = (() => {
+  const wrap = document.getElementById('stage3d'), lblLayer = wrap.querySelector('.lbls'), capEl = wrap.querySelector('.cap');
+  const api = {}; let R = null;
+  if (typeof THREE === 'undefined') { wrap.insertAdjacentHTML('beforeend', '<div class="nogl">three.js did not load (../vendor/three.min.js); the script, facts and level scheme still work.</div>'); return { load: sc => { capEl.innerHTML = sc.cap || ''; } }; }
+  const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z); api.V = V;
+  const canvas = document.createElement('canvas'); wrap.prepend(canvas);
+  try { R = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true }); R.setPixelRatio(Math.min(2, window.devicePixelRatio || 1)); }
+  catch (e) { wrap.insertAdjacentHTML('beforeend', '<div class="nogl">WebGL is not available here; the script, facts and level scheme still work.</div>'); }
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0e1116);
+  const cam = new THREE.PerspectiveCamera(40, 1.6, 0.05, 2000);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.65));
+  const d1 = new THREE.DirectionalLight(0xffffff, 1.0); d1.position.set(6, 10, 8); scene.add(d1);
+  const d2 = new THREE.DirectionalLight(0x8899ff, 0.4); d2.position.set(-8, -4, -6); scene.add(d2);
+  let root = new THREE.Group(); scene.add(root);
+  const view = { r:16, th:0.4, ph:1.15, tgt:V(), spin:0.06 }; let user = false, drag = false, lx = 0, ly = 0, tick = null, loop = 10, still = 6, t0 = performance.now(), labels = [];
+  canvas.addEventListener('pointerdown', e => { drag = true; lx = e.clientX; ly = e.clientY; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', e => { if (!drag) return; view.th -= (e.clientX - lx) * 0.008; view.ph = clamp(view.ph - (e.clientY - ly) * 0.008, 0.12, 3.02); lx = e.clientX; ly = e.clientY; user = true; if (RM) draw(still); });
+  canvas.addEventListener('pointerup', () => { drag = false; });
+  canvas.addEventListener('wheel', e => { e.preventDefault(); view.r = clamp(view.r * Math.exp(e.deltaY * 0.001), 2, 400); user = true; if (RM) draw(still); }, { passive: false });
+  const geoS = new THREE.SphereGeometry(1, 24, 16), geoC = new THREE.CylinderGeometry(1, 1, 1, 10, 1), geoB = new THREE.BoxGeometry(1, 1, 1), mats = {};
+  const mat = (c, o = 1, emi = 0) => { const k = c + '|' + o + '|' + emi; return mats[k] || (mats[k] = new THREE.MeshStandardMaterial({ color:c, roughness:0.45, metalness:0.05, transparent:o < 1, opacity:o, emissive:c, emissiveIntensity:emi, depthWrite:o >= 1 })); };
+  const add = (o, parent) => { (parent || root).add(o); return o; };
+  const ball = (c, r, o = 1, emi = 0, parent) => { const m = new THREE.Mesh(geoS, mat(c, o, emi)); m.scale.setScalar(r); return add(m, parent); };
+  const group = (pos, parent) => { const g = new THREE.Group(); if (pos) g.position.copy(pos); return add(g, parent); };
+  const label = (obj, html, o = {}) => { const d = document.createElement('div'); d.className = 'lbl ' + (o.cls || ''); d.innerHTML = html; if (o.color) d.style.color = o.color; lblLayer.appendChild(d); const L = { obj, d, dy:o.dy ?? -20, dx:o.dx ?? 0, show:true }; labels.push(L); return L; };
+  const TET = [[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]].map(v => V(...v).normalize().multiplyScalar(0.45));
+  // alpha cluster: 2 protons + 2 neutrons (schematic sizes) inside a faint halo
+  const alpha = (name, pos, o = {}) => { const g = group(pos, o.parent); ['p','n','p','n'].forEach((k, i) => { const b = ball(COL[k], 0.36, 1, 0.08, g); b.position.copy(TET[i]); }); g.userData.halo = ball(COL.a, 1.15, 0.13, 0.2, g); if (name) g.userData.L = label(g, name, { color:'#f2b84b', dy:o.dy ?? -30 }); return g; };
+  const nucleon = (k, pos, name, parent) => { const b = ball(COL[k], 0.36, 1, 0.1, parent); if (pos) b.position.copy(pos); if (name) b.userData.L = label(b, name, { color:hex(COL[k]), dy:-16 }); return b; };
+  const lump = (kinds, pos, name, o = {}) => { const g = group(pos, o.parent); const n = kinds.length; kinds.forEach((k, i) => { const a = i / n * Math.PI * 2; const b = ball(COL[k], 0.36, 1, 0.08, g); b.position.set(Math.cos(a) * 0.42 * (n > 1), Math.sin(a) * 0.42 * (n > 1), (i % 2 ? 0.18 : -0.18) * (n > 2)); }); if (name) g.userData.L = label(g, name, { color:o.color || '#e6edf3', dy:o.dy ?? -24 }); return g; };
+  // moving particle with a trail
+  const up = V(0, 1, 0), tmpQ = new THREE.Quaternion();
+  const particle = (kind, name, o = {}) => {
+    const c = COL[kind], ghost = kind === 'nu';
+    const head = ball(c, o.r ?? (kind === 'g' ? 0.2 : 0.22), ghost ? 0.45 : 1, kind === 'g' || kind === 'pos' ? 1.0 : 0.6);
+    const tail = add(new THREE.Mesh(geoC, mat(c, ghost ? 0.18 : 0.6, 0.8)));
+    const w = o.w ?? (kind === 'g' ? 0.085 : 0.045);
+    const P = { head, tail, L:null,
+      set(p, dir, len) { head.visible = true; head.position.copy(p); if (len > 0.01) { tail.visible = true; tmpQ.setFromUnitVectors(up, dir.clone().normalize()); tail.quaternion.copy(tmpQ); tail.position.copy(p).addScaledVector(dir, -len / 2); tail.scale.set(w, len, w); } else tail.visible = false; },
+      hide() { head.visible = false; tail.visible = false; },
+      fly(t, ta, from, dir, speed, trail = 3, tb = Infinity) { if (t < ta || t > tb) return P.hide(); const d = dir.clone().normalize(), s = speed * (t - ta); P.set(from.clone().addScaledVector(d, s), d, Math.min(trail, s)); } };
+    if (name) P.L = label(head, name, { color:hex(c), dy:o.dy ?? -16, cls:o.cls });
+    P.hide(); return P;
+  };
+  const flash = (c = 0xffffff) => { const f = ball(c, 1, 0.8, 1.5); f.visible = false; return { m:f, at(t, ta, dur, pos, rmax = 1.2) { const u = (t - ta) / dur; if (u < 0 || u > 1) { f.visible = false; return; } f.visible = true; f.position.copy(pos); f.scale.setScalar(0.1 + rmax * Math.sin(u * Math.PI)); } }; };
+  const box = (c, sx, sy, sz, pos, o = 1) => { const m = add(new THREE.Mesh(geoB, mat(c, o, 0.15))); m.scale.set(sx, sy, sz); if (pos) m.position.copy(pos); return m; };
+  const cyl = (c, r, h, pos, o = 1) => { const m = add(new THREE.Mesh(geoC, mat(c, o, 0.1))); m.scale.set(r, h, r); if (pos) m.position.copy(pos); return m; };
+  const ring = (r, c = 0x30363d, o = 0.9, parent) => { const pts = []; for (let i = 0; i <= 96; i++) { const a = i / 96 * Math.PI * 2; pts.push(V(Math.cos(a) * r, 0, Math.sin(a) * r)); } const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color:c, transparent:true, opacity:o })); return add(l, parent); };
+  const line = (pts, c = 0x8b949e, o = 0.8) => { const l = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color:c, transparent:true, opacity:o })); return add(l); };
+  Object.assign(api, { ball, group, label, alpha, nucleon, lump, particle, flash, box, cyl, ring, line, add, three:THREE });
+  const tmp = V();
+  function draw(t) {
+    if (!R) return; const w = wrap.clientWidth, h = wrap.clientHeight;
+    if (canvas.width !== Math.floor(w * R.getPixelRatio()) || canvas.height !== Math.floor(h * R.getPixelRatio())) { R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); }
+    if (tick) tick(t);
+    const { r, th, ph, tgt } = view; cam.position.set(tgt.x + r * Math.sin(ph) * Math.sin(th), tgt.y + r * Math.cos(ph), tgt.z + r * Math.sin(ph) * Math.cos(th)); cam.lookAt(tgt);
+    R.render(scene, cam);
+    for (const L of labels) { let vis = L.show, o = L.obj; while (o && vis) { if (!o.visible) vis = false; o = o.parent; } if (!vis) { L.d.style.display = 'none'; continue; }
+      const p = L.obj.getWorldPosition(tmp).project(cam); if (p.z > 1 || Math.abs(p.x) > 1.1 || Math.abs(p.y) > 1.1) { L.d.style.display = 'none'; continue; }
+      L.d.style.display = ''; L.d.style.left = ((p.x + 1) / 2 * w + L.dx) + 'px'; L.d.style.top = ((1 - p.y) / 2 * h + L.dy) + 'px'; }
+  }
+  let prev = performance.now(); const FIXQ = new URLSearchParams(location.search).get('t'), FIX = FIXQ == null ? null : parseFloat(FIXQ); // ?t=SECONDS freezes the clock (for render checks)
+  function frame(now) { requestAnimationFrame(frame); const dt = Math.min(0.1, (now - prev) / 1000); prev = now; if (RM) return; if (!user) view.th += view.spin * dt; draw(FIX != null ? FIX : ((now - t0) / 1000) % loop); }
+  requestAnimationFrame(frame);
+  function load(sc) {
+    scene.remove(root); root = new THREE.Group(); scene.add(root); labels.forEach(L => L.d.remove()); labels = [];
+    const c = sc.cam || {}; view.r = (c.r ?? 16) * 0.85; view.th = c.th ?? 0.4; view.ph = c.ph ?? 1.15; view.tgt.set(c.tx ?? 0, c.ty ?? 0, c.tz ?? 0); view.spin = c.spin ?? 0.06; user = false;
+    capEl.innerHTML = sc.cap || '';
+    tick = sc.three ? sc.three(api) : null; loop = sc.loop || 10; still = sc.still ?? loop * 0.55; t0 = performance.now();
+    if (RM) draw(FIX != null ? FIX : still);
+  }
+  return { load, api };
+})();
+// shared scene helpers
+const ringPos = (r, a0 = Math.PI / 2) => [0, 1, 2].map(k => [Math.cos(a0 + k * 2 * Math.PI / 3) * r, Math.sin(a0 + k * 2 * Math.PI / 3) * r, 0]);
+// story controller: EP[], svg level panel, script panel
+function story(EP, levels) {
+  let i = 0, timer = null;
+  const svg = document.getElementById('lv'), script = document.getElementById('script'), dots = document.getElementById('dots');
+  EP.forEach((_, k) => { const s = document.createElement('span'); s.title = EP[k].t; s.onclick = () => show(k); dots.appendChild(s); });
+  function show(k) { i = (k + EP.length) % EP.length; const e = EP[i];
+    svg.innerHTML = levels(e.lv || {});
+    script.innerHTML = `<div class="ep">Scene ${i} of ${EP.length - 1}</div><h2>${e.t}</h2>` +
+      e.lines.map(([w, l]) => w === 'stage' ? `<div class="line stagedir">${l}</div>` : `<div class="line"><span class="who">${w}:</span> ${l}</div>`).join('') +
+      `<div class="wah"><b>What actually happened.</b> ${e.wah}</div>` + (e.dec ? `<div class="wah dec"><b>Decoder.</b> ${e.dec}</div>` : '') + `<div class="facts">${e.facts}</div>`;
+    [...dots.children].forEach((d, n) => d.classList.toggle('on', n === i));
+    Stage.load(e); if (location.hash !== '#' + i) history.replaceState(null, '', '#' + i); }
+  document.getElementById('prev').onclick = () => show(i - 1); document.getElementById('next').onclick = () => show(i + 1);
+  document.getElementById('play').onclick = ev => { if (timer) { clearInterval(timer); timer = null; ev.target.textContent = '▶ Auto-play'; } else { timer = setInterval(() => show(i + 1), 16000); ev.target.textContent = '⏸ Pause'; } };
+  document.addEventListener('keydown', ev => { if (ev.key === 'ArrowRight') show(i + 1); if (ev.key === 'ArrowLeft') show(i - 1); });
+  window.addEventListener('hashchange', () => { const k = parseInt(location.hash.slice(1)); if (!isNaN(k) && k !== i) show(k); });
+  show(parseInt(location.hash.slice(1)) || 0);
+}
+
 // Levels (keV) and adopted branchings (photon intensity, normalised per level)
-const L = { gs:{E:0, jp:'1/2⁻', name:'Homer', role:'ground state', hl:'stable', orbit:'p'},
-            s: {E:3089.451, jp:'1/2⁺', name:'Drifter', role:'s-orbit neutron', hl:'0.98 fs', orbit:'s'},
-            c: {E:3684.496, jp:'3/2⁻', name:'Max', role:'core-excited', hl:'1.13 fs', orbit:'p*'},
-            d: {E:3853.796, jp:'5/2⁺', name:'Lin', role:'d-orbit neutron', hl:'8.6 ps', orbit:'d'},
-            cap:{E:4946.33, jp:'1/2⁺', name:'Newcomer', role:'capture state at S_n', hl:'—', orbit:'n at door'} };
+const L = { gs:{E:0, jp:'1/2⁻', name:'Homer', hl:'stable', his:'sealed 0p1/2 pocket'},
+            s: {E:3089.451, jp:'1/2⁺', name:'Drifter', hl:'0.98 fs', his:'2s1/2 axial polar halo'},
+            c: {E:3684.496, jp:'3/2⁻', name:'Max', hl:'1.13 fs', his:'p3/2 core-spin flip'},
+            d: {E:3853.796, jp:'5/2⁺', name:'Lin', hl:'8.6 ps', his:'equatorial 0d5/2 valence orbit'},
+            cap:{E:4946.33, jp:'1/2⁺', name:'Newcomer', hl:'—', his:'s-wave capture halo on 3α ring'} };
 const T = [ // from, to, Egamma, mult, relI (adopted, within level)
   ['s','gs',3089.049,'E1',100],
   ['c','gs',3684.01,'M1+E2',100], ['c','s',595.22,'E1',0.75],
   ['d','gs',3854,'E3+M2',100], ['d','c',169.3,'E1',58.1], ['d','s',764.316,'E2',1.92],
   ['cap','gs',4945.32,'E1',100], ['cap','c',1261.74,'',47.96], ['cap','s',1856.89,'',0.24] ];
 const frac = {}; for (const k in L) { const tot = T.filter(t => t[0]===k).reduce((s,t)=>s+t[4],0); T.filter(t=>t[0]===k).forEach(t => frac[t.join()] = tot ? t[4]/tot : 0); }
-const y = E => E < 3000 ? 430 - E/3000*100 : E < 4000 ? 330 - (E-3000)/1000*230 : 100 - (E-4000)/1000*50, X0 = 230, X1 = 560; // axis stretched between 3 and 4 MeV
 const pct = v => v >= 0.1 ? (v*100).toFixed(v>=0.995?0:1)+'%' : (v*100).toFixed(2)+'%';
-
-function scheme(active=[], glow=[], extra='') {
-  let s = `<rect width="800" height="470" fill="#0e1116"/><text x="${X0+4}" y="345" fill="${C.dim}" font-size="10">energy axis stretched above 3 MeV ⇡</text>`;
-  // threshold
-  s += `<line x1="${X0}" x2="${X1}" y1="${y(4946.31)}" y2="${y(4946.31)}" stroke="${C.nu}" stroke-dasharray="4 4"/><text x="${X1+8}" y="${y(4946.31)+4}" fill="${C.nu}" font-size="11">S_n = 4,946.31 keV: ¹²C + n</text>`;
-  for (const [k,l] of Object.entries(L)) { if (k==='cap') continue;
-    const g = glow.includes(k);
-    s += `<line x1="${X0}" x2="${X1}" y1="${y(l.E)}" y2="${y(l.E)}" stroke="${g?C.g:C.ink}" stroke-width="${g?3:1.5}" class="${g?'glow':''}"/>`;
-    s += `<text x="${X0-8}" y="${y(l.E)+4}" fill="${g?C.g:C.ink}" font-size="12" text-anchor="end">${l.jp} ${Math.round(l.E)}</text>`;
-    s += `<text x="${X1+8}" y="${y(l.E)+4}" fill="${C.dim}" font-size="11">${l.name} · ${l.role} · ${l.hl}</text>`; }
-  if (glow.includes('cap')) s += `<circle cx="${X0+20}" cy="${y(4946.33)}" r="6" fill="${C.n}" class="glow"/>`;
-  // transitions
-  const xs = {}; let i = 0;
-  for (const t of T) { const [f,to,Eg,m] = t; if (!active.includes(f)) continue;
-    const x = X0 + 45 + (xs[f] = (xs[f]||0)+1)*48 + (['s','c','d','cap'].indexOf(f))*70;
-    const w = 1 + 6*Math.sqrt(frac[t.join()]);
-    s += `<line x1="${x}" x2="${x}" y1="${y(L[f].E)}" y2="${y(L[to].E)-4}" stroke="${C.g}" stroke-width="${w}" class="ray"/>`;
-    s += `<text x="${x+5}" y="${(y(L[f].E)+y(L[to].E))/2}" fill="${C.g}" font-size="10">${Eg.toFixed(Eg<1000?1:0)} ${m}</text>`;
-    s += `<text x="${x+5}" y="${(y(L[f].E)+y(L[to].E))/2+12}" fill="${C.dim}" font-size="10">${pct(frac[t.join()])}</text>`; }
-  return s + extra;
+function levels(o) {
+  const on = o.on || [], act = o.act || [], y = E => E < 3000 ? 250 - E / 3000 * 60 : E < 4000 ? 190 - (E - 3000) / 1000 * 140 : 50 - (E - 4000) / 1000 * 30, X0 = 120, X1 = 270;
+  const C = { g:'#ffd166', ink:'#e6edf3', dim:'#8b949e', nu:'#bb9af7', e:'#9ece6a', p:'#ff79c6' };
+  let s = `<text x="8" y="266" fill="${C.dim}" font-size="10">¹³C level scheme (keV) · axis stretched above 3 MeV</text>`;
+  s += `<line x1="${X0}" x2="${X1}" y1="${y(4946.31)}" y2="${y(4946.31)}" stroke="${C.nu}" class="lvdash"/><text x="${X1 + 6}" y="${y(4946.31) + 4}" fill="${C.nu}" font-size="10">S_n = 4,946.31: ¹²C + n</text>`;
+  for (const [k, l] of Object.entries(L)) { if (k === 'cap') continue; const g = on.includes(k);
+    s += `<line x1="${X0}" x2="${X1}" y1="${y(l.E)}" y2="${y(l.E)}" stroke="${g ? C.g : C.ink}" stroke-width="${g ? 3 : 1.4}" class="${g ? 'glow' : ''}"/><text x="${X0 - 5}" y="${y(l.E) + 4}" fill="${g ? C.g : C.ink}" font-size="10" text-anchor="end">${l.jp} ${Math.round(l.E)}</text><text x="${X1 + 6}" y="${y(l.E) + (k === 'd' ? -2 : k === 'c' ? 9 : 4)}" fill="${C.dim}" font-size="9.5">${l.name} · ${l.hl}</text>`; }
+  if (on.includes('cap')) s += `<circle cx="${X0 + 12}" cy="${y(4946.33)}" r="5" fill="#7aa2f7" class="glow"/>`;
+  let idx = 0; const sp = act.length > 1 ? 15 : 34, txt = act.length <= 1;
+  for (const t of T) { const [f, to, Eg] = t; if (!act.includes(f)) continue;
+    const x = X0 + 16 + (idx++) * (act.length === 1 ? 34 : sp) + (act.length > 1 ? 0 : 0);
+    const w = 1 + 4 * Math.sqrt(frac[t.join()]);
+    s += `<line x1="${x}" x2="${x}" y1="${y(L[f].E)}" y2="${y(L[to].E) - 3}" stroke="${C.g}" stroke-width="${w}"/>`;
+    if (txt) s += `<text x="${x + 4}" y="${(y(L[f].E) + y(L[to].E)) / 2 - 2}" fill="${C.g}" font-size="9">${Math.round(Eg)}</text><text x="${x + 4}" y="${(y(L[f].E) + y(L[to].E)) / 2 + 9}" fill="${C.dim}" font-size="8.5">${pct(frac[t.join()])}</text>`; }
+  if (o.extra) s += o.extra(y, C);
+  return s;
 }
-// architecture inset: Trio + neutron orbit
-function arch(kind, x=110, yy=120) {
-  const trio = `<circle cx="${x}" cy="${yy-14}" r="13" fill="${C.a}"/><circle cx="${x-14}" cy="${yy+10}" r="13" fill="${C.a}"/><circle cx="${x+14}" cy="${yy+10}" r="13" fill="${C.a}"/>`;
-  const R = {p:38, 's':62, 'p*':38, d:50, 'n at door':80}[kind] || 40;
-  const orbit = kind==='d' ? `<ellipse cx="${x}" cy="${yy}" rx="${R}" ry="${R*0.55}" fill="none" stroke="${C.line}"/>` : `<circle cx="${x}" cy="${yy}" r="${R}" fill="none" stroke="${C.line}" ${kind==='s'?'stroke-dasharray="3 3"':''}/>`;
-  const core = kind==='p*' ? `<g class="glow">${trio}</g>` : trio;
-  return `${orbit}${core}<g class="orbit" style="transform-origin:${x}px ${yy}px"><circle cx="${x+R}" cy="${yy}" r="7" fill="${C.n}"/></g><text x="${x}" y="${yy+R+20}" fill="${C.dim}" font-size="11" text-anchor="middle">3α + n (${kind})</text>`;
+// ---------- 3D: the Trio ring (M02) plus one neutron on his described path ----------
+const GS = ringPos(1.42);
+function house(A, kind, pos, o = {}) { // kind: gs | s | c | d | cap
+  const g = A.group(pos), core = A.group(A.V(), g); GS.forEach((p, k) => A.alpha('', A.V(...p), { parent:core }));
+  const n = A.nucleon('n', A.V(), o.name ? '' : '', g);
+  const R = { gs:2.3, s:4.6, c:2.3, d:3.6, cap:6.5 }[kind];
+  if (kind === 's' || kind === 'cap') { const h = A.ball(COL.n, R, 0.07, 0.2, g); }
+  else { const r = A.ring(R, 0x7aa2f7, 0.5, g); if (kind === 'gs' || kind === 'c') r.rotation.x = 0.9; else r.rotation.x = Math.PI / 2; }
+  if (o.name) A.label(g, o.name, { color:'#7aa2f7', dy:o.dy ?? -95, cls:'big' });
+  const H = { g, core, n, kind, R,
+    tick(t) { const w = 2.2;
+      if (kind === 'gs' || kind === 'c') { const a = t * w; n.position.set(Math.cos(a) * R, Math.sin(a) * R * Math.cos(0.9), Math.sin(a) * R * Math.sin(0.9)); }
+      else if (kind === 'd') { const a = t * w * 0.8; n.position.set(Math.cos(a) * R, Math.sin(a) * R, 0); } // equatorial: in the ring plane
+      else if (kind === 's') { n.position.set(0.3 * Math.sin(t * 3), 0.3 * Math.cos(t * 3), R * 0.85 * Math.sin(t * 1.6)); } // axial: along the ring's symmetry axis
+      else { const u = (t % 4) / 4; n.position.set(R * (1 - u) * Math.cos(t * 2), R * (1 - u) * Math.sin(t * 2), 0.2); }
+      core.rotation.z = t * 0.25; if (kind === 'c') core.rotation.x = Math.sin(t * 2.5) * 1.2; } };
+  return H;
 }
-
+const gamma = (A, keV) => A.particle('g', `γ ${keV} keV`);
 const EP = [
-{ t:'Meet the house', svg: () => scheme([], ['gs','s','c','d']) + arch('p'),
-  lines:[['Narrator','Same family, four moods. Every variant of carbon-13 is the Trio, three α clusters, plus one neutron. What changes is where that neutron lives and how the house is arranged.'],
-   ['Homer (ground, 1/2⁻)','I am the baseline. Neutron snug in a p-orbit on the Trio\'s surface. I go nowhere: stable, forever.'],
-   ['Drifter (3,089, 1/2⁺)','I keep my neutron in a wide s-orbit, out on the edge of the house. I don\'t stay long.'],
-   ['Max (3,684, 3/2⁻)','I\'m the busy one. Most of the action in this house goes through me.'],
-   ['Lin (3,854, 5/2⁺)','I\'m the one who can\'t just go home. You\'ll see.']],
-  facts:'<b>Bound variants of ¹³C</b> (ENSDF adopted): 0 keV 1/2⁻ stable; 3,089.451 keV 1/2⁺, 0.98 fs; 3,684.496 keV 3/2⁻, 1.13 fs; 3,853.796 keV 5/2⁺, 8.6 ps. Everything above S<sub>n</sub> = 4,946.31 keV can shed a neutron instead of a photon.' },
+{ t:'Previously on… meet the house 🏠🎬', cam:{ r:44, ph:1.25 }, loop:10,
+  cap:'Four roommates, one Trio each, one neutron each. <span class="sm">Neutron paths: our drawings of Binyamin\'s descriptions (in quotes in each scene).</span>',
+  three: A => { const H = [['gs', 'Homer 🛋️', -15], ['s', 'Drifter 🎈', -5], ['c', 'Max 🔄', 5], ['d', 'Lin 💃', 15]].map(([k, nm, x]) => house(A, k, A.V(x, 0, 0), { name:nm, dy:-110 })); return t => H.forEach(h => h.tick(t)); },
+  lv:{ on:['gs', 's', 'c', 'd'] },
+  lines:[['Narrator', '📺 <i>Previously on Nuclear Reality…</i> carbon-14 waited 5,700 years and Gamma never got a line. 😭 Tonight: the ¹³C House. Same family, four moods. 🏠'],
+   ['Homer (ground, 1/2⁻) 🛋️', 'I\'m the baseline. Neutron tucked in tight. I go nowhere. Stable. Forever. 😌'],
+   ['Drifter (3,089, 1/2⁺) 🎈', 'My neutron hangs out way off the poles. I don\'t stay long. ✌️'],
+   ['Max (3,684, 3/2⁻) 🔄', 'Everything in this house goes through me. EVERYTHING. 💅'],
+   ['Lin (3,854, 5/2⁺) 💃', 'I\'m the one who can\'t just go home. You\'ll see. 👀'],
+   ['Gamma (confessional) 🎤', 'Four excited roommates? I am going to be SO busy. 🥹']],
+  wah:'Carbon-13 is carbon-12 plus one extra neutron. It has a stable ground state and three excited states below 4,946 keV (above that it can simply eject the neutron). In each state the neutron moves differently around the carbon-12 core. Going from a higher state to a lower one releases a gamma ray with exactly the energy difference.',
+  dec:'"Roommates" are not four separate nuclei living together: they are four possible states of the same nucleus. A given ¹³C is in one state at a time.',
+  facts:'<b>Bound variants of ¹³C</b> (ENSDF adopted): 0 keV 1/2⁻ stable; 3,089.451 keV 1/2⁺, 0.98 fs; 3,684.496 keV 3/2⁻, 1.13 fs; 3,853.796 keV 5/2⁺, 8.6 ps. Everything above S<sub>n</sub> = 4,946.31 keV can shed a neutron instead of a photon. <b>Binyamin\'s labels:</b> Homer "sealed 0p1/2 pocket", Drifter "2s1/2 axial polar halo", Max "p3/2 core-spin flip", Lin "equatorial 0d5/2 valence orbit".' },
 
-{ t:'Ep 1: A neutron at the door (¹²C + n)', svg: () => scheme(['cap'], ['cap','gs','c','s']) + arch('n at door'),
-  lines:[['Narrator','A slow neutron wanders up to a carbon-12 nucleus and is captured. The new ¹³C arrives with exactly 4,946 keV too much energy: the price of admission, paid back as light.'],
-   ['Newcomer','Two ways down. Straight home in one big 4,945 keV flash, or stop at Max\'s place on the way.'],
-   ['Narrator','About two thirds of the time it goes straight home. About a third, it emits 1,262 keV, lands on Max, and Max emits 3,684 keV. Very rarely it detours through the Drifter.'],
-   ['Narrator (Binyamin\'s voice)','This capture line is in his M04 table: "¹²C(n,γ₀)¹³C, E1, 3D surface shell".']],
-  facts:'<b>Thermal capture cascade</b> from the capture state (adopted relative intensities 100 : 47.96 : 0.24): 4,945.3 keV direct 67.5%; 1,261.7 keV to 3/2⁻ 32.4%; 1,856.9 keV to 1/2⁺ 0.16%. In stars, ¹²C(n,γ)¹³C competes for neutrons in the s-process.' },
+{ t:'Ep 1: a neutron at the door 🚪 (¹²C + n)', cam:{ r:26, ph:1.2 }, loop:12,
+  cap:'Newcomer, in Binyamin\'s words: <i>"s-wave capture halo on 3α ring"</i> (4,946 keV, 1/2⁺). <span class="sm">First pass: straight home. Second pass: via Max.</span>',
+  three: A => { const H = house(A, 'cap', A.V()); const g1 = gamma(A, '4,945'), g2 = gamma(A, '1,262'), g3 = gamma(A, '3,684'); const lab = A.group(A.V(0, 9, 0)); const Lr = A.label(lab, '', { color:'#ffd166', cls:'big' });
+    return t => { const u = t % 6; H.tick(Math.min(u, 3.9)); H.n.visible = u < 3.9; const pass2 = t >= 6;
+      g1.fly(t, 4, A.V(), A.V(1, 0.3, 0.3), 5, 3, 6); g2.fly(t, 9.9, A.V(), A.V(-1, 0.4, 0.2), 4, 2); g3.fly(t, 10.3, A.V(), A.V(1, -0.2, 0.4), 5, 3);
+      Lr.d.innerHTML = !pass2 ? (u > 4 ? '🏠 straight home: 67.5%' : '') : (u > 3.9 ? '🔄 via Max: 32.4%' : ''); }; },
+  lv:{ on:['cap', 'gs', 'c', 's'], act:['cap'] },
+  lines:[['Narrator', '🚪 Ding-dong. A slow neutron wanders up to a carbon-12 and moves RIGHT in. The new ¹³C arrives with 4,946 keV of baggage. 🧳'],
+   ['Newcomer 😅', 'Two ways down. Straight home in one big 4,945 keV flash 💥, or crash at Max\'s place on the way. 🛋️'],
+   ['Narrator', 'Two times in three: straight home. One time in three: 1,262 keV to Max, then Max does 3,684. One in 600: the Drifter detour. 🎈'],
+   ['Lin 💃', 'And me? 🥺'], ['Narrator', 'Never, Lin. Not from this door. Your guests come from ¹³B. 💔'],
+   ['Narrator (Binyamin\'s voice)', 'This capture line is in his M04 table: "¹²C(n,γ₀)¹³C, E1, 3D surface shell".']],
+  wah:'A slow neutron can be captured by carbon-12, making carbon-13 with 4,946 keV of extra energy. It gets rid of that energy as gamma rays: usually one 4,945 keV photon straight to the ground state, and about a third of the time two photons via the 3,684 keV state.',
+  dec:'A slow neutron arrives with zero orbital angular momentum ("s-wave"), so the capture state is 1/2⁺. That is why the capture gamma rays favour some states and skip others: the 5/2⁺ state (Lin) is too far in spin from 1/2⁺ to be reached in one dipole step.',
+  facts:'<b>Thermal capture cascade</b> from the capture state (adopted relative intensities 100 : 47.96 : 0.24): 4,945.3 keV direct 67.5%; 1,261.7 keV to 3/2⁻ 32.4%; 1,856.9 keV to 1/2⁺ 0.16%. <b>Per the adopted ENSDF intensities, thermal capture feeds the ground state 67.5%, 3,684 keV 32.4% and 3,089 keV 0.16%, and not 3,854 keV</b>, which is fed in ¹³B decay instead (next scene). In stars, ¹²C(n,γ)¹³C competes for neutrons in the s-process.' },
 
-{ t:'Ep 2: The hyperactive parent (¹³B → ¹³C)', svg: () => scheme(['c','s','d'], ['gs','s','c','d'], `<text x="120" y="60" fill="${C.p}" font-size="13" text-anchor="middle">¹³B</text><text x="120" y="78" fill="${C.dim}" font-size="11" text-anchor="middle">T½ ≈ 17 ms, Q = 13,437 keV</text>` + [['gs',92.1],['c',7.6],['d',0.7],['s',0.7]].map(([k,p],j)=>`<path d="M140 ${90+j*4} Q 200 ${y(L[k].E)-30} ${X0} ${y(L[k].E)}" stroke="${C.e}" stroke-width="${1+Math.sqrt(p)/2}" fill="none" class="ray"/><text x="${X0-60}" y="${y(L[k].E)-8}" fill="${C.e}" font-size="10">${p}%</text>`).join('')),
-  lines:[['Narrator','Boron-13 is the frantic relative. It lives about 17 milliseconds, then one of its neutrons turns into a proton and it becomes carbon-13 with up to 13 MeV to spare.'],
-   ['¹³B','Ninety-two times out of a hundred I land Homer directly. No drama. Just an electron and an antineutrino.'],
-   ['Max','Seven or eight times in a hundred, I get the house. That\'s why my 3,684 keV line is what you see in a detector.'],
-   ['Narrator','A tiny slice lands above the neutron threshold. Those decays spit a neutron out instead (0.266%), leaving carbon-12.']],
+{ t:'Ep 2: the hyperactive parent (¹³B → ¹³C) 😵💨', cam:{ r:30, ph:1.2, tx:2 }, loop:11,
+  cap:'¹³B β⁻ decay. <span class="sm">¹³B drawn as a schematic blob of 5 p + 8 n, not an architecture.</span>',
+  three: A => { const blob = A.group(A.V(-1, 0, 0)); for (let k = 0; k < 13; k++) { const a = k * 2.399, z = 1 - 2 * (k + 0.5) / 13, r = Math.sqrt(1 - z * z); A.nucleon(k < 5 ? 'p' : 'n', A.V(Math.cos(a) * r * 1.3, Math.sin(a) * r * 1.3, z * 1.3), '', blob); } A.label(blob, '¹³B · 17 ms ⏳', { color:'#f7768e', dy:-55, cls:'big' });
+    const H = house(A, 'c', A.V(-1, 0, 0), { name:'Max 🔄 (7.6%)', dy:-110 }); const bea = A.particle('e', 'Bea e⁻ 💨'), gh = A.particle('nu', 'Ghost 👻'), g = gamma(A, '3,684');
+    return t => { const born = t > 2.5; blob.visible = !born; H.g.visible = born; blob.rotation.y = t * 2; blob.position.x = -1 + 0.08 * Math.sin(t * 20); H.tick(t);
+      bea.fly(t, 2.5, A.V(-1, 0, 0), A.V(1, 0.6, 0.2), 6, 3); gh.fly(t, 2.5, A.V(-1, 0, 0), A.V(-1, -0.3, 0.4), 6, 3); g.fly(t, 4.5, A.V(-1, 0, 0), A.V(1, -0.4, 0.5), 6, 3); }; },
+  lv:{ on:['gs', 'c', 'd', 's'], act:['c', 'd', 's'], extra:(y, C) => `<text x="8" y="18" fill="${C.p}" font-size="11">¹³B · T½ 17 ms · Q 13,437 keV</text>` + [['gs', 92.1, 0], ['c', 7.6, 1], ['d', 0.7, 2], ['s', 0.7, 3]].map(([k, p, j]) => `<path d="M30 24 C 30 ${y(L[k].E)}, 70 ${y(L[k].E)}, 120 ${y(L[k].E)}" stroke="${C.e}" stroke-width="${1 + Math.sqrt(p) / 3}" fill="none"/><text x="34" y="${y(L[k].E) + (k === 'd' ? -4 : k === 'c' ? 11 : -3)}" fill="${C.e}" font-size="9">${p}%</text>`).join('') },
+  lines:[['Narrator', '😵💨 Boron-13 is the frantic relative. Seventeen milliseconds of chaos, then one of its neutrons turns into a proton and it\'s carbon-13 with up to 13 MeV to spare. 💸'],
+   ['¹³B', 'Ninety-two times out of a hundred I land Homer directly. No drama. Just Bea and Ghost leaving. 🚪'],
+   ['Max 🔄', 'Seven or eight times in a hundred, I get the house. 🏠 That\'s why MY 3,684 keV line is what you see in a detector. 💅'],
+   ['Lin 💃', 'And I get visitors here! 0.7%! FINALLY! 🥳'],
+   ['Narrator', 'A tiny slice lands above the neutron threshold. Those decays spit a neutron out instead (0.266%), leaving carbon-12. 🚪🏃']],
+  wah:'Boron-13 has too many neutrons; within about 17 milliseconds one neutron becomes a proton, emitting an electron and an antineutrino, and the nucleus becomes carbon-13. Most decays go straight to the ground state; about 7.6% land in the 3,684 keV state, which then emits its gamma ray.',
+  dec:'"Frantic" just means short-lived: the decay is random, with a fixed 17 ms half-life. Which state is reached is also random, with the fixed odds listed below.',
   facts:'<b>¹³B β⁻ feeding</b> (decay_rads): ground 92.1%, 3,684 keV 7.6(8)%, 3,854 keV 0.7%, 3,089 keV 0.7%, plus 0.28% total to unbound levels at 7,547, 8,866 and 9,895 keV. β-delayed neutron emission is 0.266(36)% (NUBASE2020). Half-life 17.16(18) ms in NUBASE2020; the decay dataset quotes 17.30(17) ms.' },
 
-{ t:'Ep 3: Max (3,684 keV, 3/2⁻)', svg: () => scheme(['c'], ['c','gs','s']) + arch('p*'),
-  lines:[['Max','I\'m the same neutron orbit as Homer, but the Trio itself is riled up: in the shell model the core is excited.'],
-   ['Narrator','Max calms down in about a femtosecond. Nearly always in one 3,684 keV step: a magnetic flip with some quadrupole mixed in.'],
-   ['Max','Once in a hundred and thirty times, I hand off to the Drifter first: 595 keV, then the Drifter does 3,089.'],
-   ['Drifter','Thanks, I guess.']],
-  facts:'<b>Branches from 3,684.5 keV:</b> 3,684.0 keV M1+E2 to ground 99.3%; 595.2 keV E1 to 1/2⁺ 0.74%. Adopted strengths of the main line: B(M1) = 0.384 W.u., B(E2) = 3.5 W.u.; the decay dataset lists mixing ratio δ = −0.094(9). Multipolarities in brackets in ENSDF are assumed, not measured. The "core-excited" description is the conventional shell-model reading, labelled ours.' },
+{ t:'Ep 3: Max 🔄 (3,684 keV, 3/2⁻)', cam:{ r:22, ph:1.2 }, loop:9,
+  cap:'Max, in Binyamin\'s words: <i>"p3/2 core-spin flip"</i>. <span class="sm">Drawn as the Trio flipping while the neutron keeps its tight orbit.</span>',
+  three: A => { const H = house(A, 'c', A.V(), { name:'Max 🔄', dy:-100 }); const g = gamma(A, '3,684'), g2 = gamma(A, '595'), g3 = gamma(A, '3,089');
+    return t => { H.tick(t); g.fly(t, 2, A.V(), A.V(1, 0.3, 0.3), 5, 3, 5); g2.fly(t, 6, A.V(), A.V(-1, 0.4, 0), 4, 2); g3.fly(t, 6.6, A.V(), A.V(-0.3, -1, 0.4), 5, 3); }; },
+  lv:{ on:['c', 'gs', 's'], act:['c'] },
+  lines:[['Max 🔄', 'Same neutron orbit as Homer, but the Trio itself is RILED UP. 😤 The core flipped. 🙃'],
+   ['Narrator', 'Max calms down in about a femtosecond. Nearly always in one 3,684 keV step home. ⚡'],
+   ['Max', 'Once in a hundred and thirty times, I hand off to the Drifter first: 595 keV, then the Drifter does 3,089. 🤝'],
+   ['Drifter 🎈', 'Thanks, I guess. 🙄']],
+  wah:'The 3,684 keV state lives about a femtosecond, then almost always emits one 3,684 keV gamma ray to the ground state. In about 1 in 130 decays it first emits 595 keV to reach the 3,089 keV state, which then emits 3,089 keV.',
+  dec:'"Core flip" is Binyamin\'s description of what changes; the conventional shell-model reading is a neutron in the p3/2 rather than the p1/2 orbit (or an excited core). Either way, the measured facts are the energy, spin 3/2⁻, lifetime and branches.',
+  facts:'<b>Branches from 3,684.5 keV:</b> 3,684.0 keV M1+E2 to ground 99.3%; 595.2 keV E1 to 1/2⁺ 0.74%. Adopted strengths of the main line: B(M1) = 0.384 W.u., B(E2) = 3.5 W.u.; the decay dataset lists mixing ratio δ = −0.094(9). Multipolarities in brackets in ENSDF are assumed, not measured. Binyamin\'s 3,685 keV label rounds the adopted 3,684.496 keV.' },
 
-{ t:'Ep 4: Lin can\'t just go home (3,854 keV, 5/2⁺)', svg: () => scheme(['d'], ['d','gs','c','s']) + arch('d'),
-  lines:[['Narrator','Lin\'s neutron is in a d-orbit with two units of angular momentum, and Homer\'s door only fits photons that change spin by a little. To go straight home, Lin needs a high-multipole photon. That is <i>slow</i>.'],
-   ['Lin','So I wait. 8.6 picoseconds. That\'s eight thousand times longer than Max or the Drifter.'],
-   ['Narrator','Lin still makes it home directly most of the time. But over a third of the time Lin takes a tiny 169 keV step down to Max\'s place first, and Max does the rest.'],
-   ['Lin','The long way round is often the fast way.']],
-  facts:'<b>Branches from 3,853.8 keV</b> (adopted): 3,854 keV E3+M2 to ground 62.5%; 169.3 keV E1 to 3/2⁻ 36.3%; 764.3 keV E2 to 1/2⁺ 1.2%. Half-life 8.6(2) ps, against about 1 fs for its neighbours: the hindered direct decay is why.' },
+{ t:'Ep 4: Lin can\'t just go home 💃💔 (3,854 keV, 5/2⁺)', cam:{ r:24, ph:0.9 }, loop:12,
+  cap:'Lin, in Binyamin\'s words: <i>"equatorial 0d5/2 valence orbit"</i>. <span class="sm">Neutron drawn in the ring\'s plane.</span>',
+  three: A => { const H = house(A, 'd', A.V(), { name:'Lin 💃', dy:-100 }); const g1 = gamma(A, '3,854'), g2 = gamma(A, '169'), g3 = gamma(A, '3,684'); const w = A.group(A.V(0, 0, 6)); const Lw = A.label(w, '⏳ 8.6 ps… (8,000× longer than Max)', { color:'#bb9af7' });
+    return t => { H.tick(t); Lw.show = t < 3; g1.fly(t, 3, A.V(), A.V(1, 0.2, 0.5), 5, 3, 6.5); g2.fly(t, 7, A.V(), A.V(-1, 0.3, 0.5), 3, 1.5); g3.fly(t, 7.6, A.V(), A.V(0.2, -1, 0.6), 5, 3); }; },
+  lv:{ on:['d', 'gs', 'c', 's'], act:['d'] },
+  lines:[['Narrator', 'Lin\'s neutron swings around the equator with two units of orbital spin. 💃 And Homer\'s door only fits photons that change spin by a little. 🚪📏'],
+   ['Lin 😩', 'So I WAIT. 8.6 picoseconds. That\'s eight thousand times longer than Max or the Drifter. ⏳💔'],
+   ['Narrator', 'Lin still makes it home directly most of the time. But over a third of the time Lin takes a tiny 169 keV step down to Max\'s place first, and Max does the rest. 🛋️'],
+   ['Max 🔄 (confessional)', 'She always comes back to me. 💅'], ['Lin 💃', 'The long way round is often the fast way. 🙄']],
+  wah:'The 3,854 keV state has spin 5/2, far from the ground state\'s 1/2, so a direct photon must carry away a lot of angular momentum. Such photons are emitted slowly, so this state lives 8.6 picoseconds, thousands of times longer than its neighbours. About 36% of the time it instead emits a small 169 keV photon to the 3,684 keV state, which then emits 3,684 keV.',
+  dec:'"Waiting" is not patience: high-multipole photon emission is intrinsically slow, so the state survives longer on average, and the faster-per-energy E1 hop to Max takes a big share.',
+  facts:'<b>Branches from 3,853.8 keV</b> (adopted): 3,854 keV E3+M2 to ground 62.5%; 169.3 keV E1 to 3/2⁻ 36.3%; 764.3 keV E2 to 1/2⁺ 1.2%. Half-life 8.6(2) ps, against about 1 fs for its neighbours: the hindered direct decay is why. (See the data conflict on the ¹³B-decay intensities in the footer.)' },
 
-{ t:'Ep 5: The Drifter (3,089 keV, 1/2⁺)', svg: () => scheme(['s'], ['s','gs']) + arch('s'),
-  lines:[['Drifter','My neutron goes in a wide s-orbit, with no centrifugal barrier to hold it in. I\'m loosely bound and spread out.'],
-   ['Narrator','One way out: a 3,089 keV electric-dipole photon straight to Homer. Under a femtosecond.'],
-   ['Narrator','Why is a positive-parity s-state sitting <i>below</i> the d-state at all? That kind of parity inversion near the edge of binding is what Binyamin flagged in #108 for loosely bound orbits (¹¹Be is the famous case).']],
+{ t:'Ep 5: the Drifter 🎈 (3,089 keV, 1/2⁺)', cam:{ r:26, ph:1.35 }, loop:8,
+  cap:'Drifter, in Binyamin\'s words: <i>"2s1/2 axial polar halo"</i>. <span class="sm">Neutron drawn swinging along the ring\'s axis inside a faint halo.</span>',
+  three: A => { const H = house(A, 's', A.V(), { name:'Drifter 🎈', dy:-110 }); const g = gamma(A, '3,089'); return t => { H.tick(t); g.fly(t, 4, A.V(), A.V(1, 0.4, 0.2), 5, 3); }; },
+  lv:{ on:['s', 'gs'], act:['s'] },
+  lines:[['Drifter 🎈', 'My neutron has no centrifugal barrier holding it in. I\'m loosely bound and spread OUT. Boundaries? Never heard of them. 🌬️'],
+   ['Narrator', 'One way out: a 3,089 keV electric-dipole photon straight to Homer. Under a femtosecond. ⚡'],
+   ['Narrator', 'Why is a positive-parity s-state sitting <i>below</i> Lin\'s d-state at all? 🤔 That kind of parity inversion near the edge of binding is what Binyamin flagged in #108 for loosely bound orbits (¹¹Be is the famous case).']],
+  wah:'In the 3,089 keV state the extra neutron has no orbital angular momentum, so nothing pushes it outward or holds it in a shell: it spreads far from the core. It decays in under a femtosecond by one 3,089 keV gamma ray to the ground state.',
+  dec:'"Halo" means the neutron\'s probability cloud extends unusually far, not that it orbits like a planet. The axial path in the 3D view is our drawing of his "axial polar" description.',
   facts:'<b>Branch from 3,089.5 keV:</b> 3,089.0 keV E1 to ground, 100%. Half-life 0.98(9) fs. The low-lying 1/2⁺ s-wave state in ¹³C is a classic example of a weakly bound, spatially extended neutron orbit.' },
 
-{ t:'Ep 6: The relative who sends no gifts (¹³N → ¹³C)', svg: () => scheme([], ['gs'], `<text x="120" y="60" fill="${C.p}" font-size="13" text-anchor="middle">¹³N</text><text x="120" y="78" fill="${C.dim}" font-size="11" text-anchor="middle">T½ = 9.97 min, Q_EC = 2,220 keV</text><path d="M140 90 Q 200 300 ${X0} ${y(0)}" stroke="${C.e}" stroke-width="3" fill="none" class="ray"/><text x="160" y="250" fill="${C.e}" font-size="11">100% to ground</text><text x="420" y="${y(2220)+4}" fill="${C.nu}" font-size="11" text-anchor="middle">⟵ ¹³N's budget stops here (2,220 keV)</text><line x1="${X0}" x2="${X1}" y1="${y(2220)}" y2="${y(2220)}" stroke="${C.nu}" stroke-dasharray="2 5"/><text x="120" y="300" fill="${C.g}" font-size="22" text-anchor="middle" class="glow">511 + 511</text><text x="120" y="318" fill="${C.dim}" font-size="10" text-anchor="middle">annihilation photons</text>`),
-  lines:[['Narrator','Nitrogen-13, the PET-scan isotope, also becomes carbon-13. A proton turns into a neutron and a positron flies off.'],
-   ['¹³N','I only have 2,220 keV. The Drifter\'s floor is at 3,089. I can\'t even reach the cheapest excited room.'],
-   ['Narrator','So every decay lands on Homer. No nuclear gamma at all. The only light comes from the positron meeting an electron: two 511 keV photons, back to back.'],
-   ['Homer','Visitors who never make a mess. My favourite.']],
+{ t:'Ep 6: the relative who sends no gifts 🎁🚫 (¹³N → ¹³C)', cam:{ r:30, ph:1.2, tx:3 }, loop:10,
+  cap:'¹³N β⁺ decay, 100% to Homer. <span class="sm">Positron path and the atom it meets are schematic.</span>',
+  three: A => { const H = house(A, 'gs', A.V(), { name:'Homer 🛋️', dy:-95 }); const ps = A.particle('pos', 'e⁺ 💗'), g1 = A.particle('g', '511'), g2 = A.particle('g', '511'); const fl = A.flash(); const hit = A.V(9, 1, -1), D = A.V(0.2, 1, 0.4).normalize();
+    const no = A.group(A.V(0, -6, 0)); A.label(no, '❌ no nuclear γ: 2,220 keV budget < 3,089 keV', { color:'#f7768e' });
+    return t => { H.tick(t); const ta = 1, tb = ta + hit.length() / 4; ps.fly(t, ta, A.V(), hit, 4, 3, tb); fl.at(t, tb, 0.6, hit, 1.2); g1.fly(t, tb, hit, D, 5, 3); g2.fly(t, tb, hit, D.clone().negate(), 5, 3); }; },
+  lv:{ on:['gs'], extra:(y, C) => `<text x="30" y="${y(2220) - 30}" fill="${C.p}" font-size="11">¹³N</text><line x1="120" x2="270" y1="${y(2220)}" y2="${y(2220)}" stroke="${C.nu}" stroke-dasharray="2 5"/><text x="275" y="${y(2220) + 4}" fill="${C.nu}" font-size="9.5">budget 2,220</text><path d="M50 ${y(2220) - 25} C 80 ${y(2220)}, 90 ${y(0)}, 120 ${y(0)}" stroke="${C.p}" stroke-width="2.5" fill="none"/><text x="56" y="${y(800)}" fill="${C.p}" font-size="9.5">100% to ground</text>` },
+  lines:[['Narrator', 'Nitrogen-13, the PET-scan isotope 🏥, also becomes carbon-13. A proton turns into a neutron and a positron flies off. 💗'],
+   ['¹³N 🙄', 'I only have 2,220 keV. The Drifter\'s floor is at 3,089. I can\'t even afford the CHEAPEST room. 💸'],
+   ['Narrator', 'So every decay lands on Homer. No nuclear gamma at all. 🚫 The only light: the positron meets an electron 💥, two 511 keV photons, back to back. ↔️'],
+   ['Gamma (confessional) 😑', 'Not me. Those are annihilation photons. Different union. 🪪'],
+   ['Homer 🛋️', 'Visitors who never make a mess. My favourite. 😌']],
+  wah:'Nitrogen-13 turns a proton into a neutron, emitting a positron and a neutrino, and becomes carbon-13. It has only 2,220 keV available, less than the lowest excited state (3,089 keV), so it always lands in the ground state and no nuclear gamma ray is emitted. The positron later annihilates with an electron into two 511 keV photons, which is what PET scanners detect.',
   facts:'<b>¹³N decay</b> (decay_rads; NUBASE2020): β⁺ 99.803%, electron capture 0.197%, all to the ¹³C ground state; T½ = 597.9(2) s; Q<sub>EC</sub> = 2,220.47 keV, below the first excited state at 3,089 keV. 511 keV annihilation photons: 199.6 per 100 decays.' },
 
-{ t:'Ep 7: What a detector sees', svg: () => scheme(['s','c','d','cap'], ['gs','s','c','d','cap']),
-  lines:[['Narrator','Put each source in front of a germanium detector and these are the nuclear lines, in keV:'],
-   ['stage','<table><tr><th>Source</th><th>Lines (relative)</th></tr><tr><td>¹²C + n capture</td><td>4,945 (67), 3,684 (32), 1,262 (32), 3,089 / 1,857 (≈0.2)</td></tr><tr><td>¹³B β⁻ decay</td><td>3,684 (7.6 per 100 decays) + weaker 3,089, 3,854, 764, 595, 169</td></tr><tr><td>¹³N β⁺ decay</td><td>511 only (199.6 per 100)</td></tr></table>'],
-   ['Narrator','Same house, three different light shows. Which rooms light up tells you who came to visit.']],
-  facts:'<b>Why this matters for spectroscopy.</b> The pattern of lines, not any single line, identifies how a nucleus was made and which states were reached. This is the kind of pattern test the project wants Binyamin\'s theory to predict (see the gamma-pattern question in the repo).' },
+{ t:'Reunion special 📺: what a detector sees 📜', cam:{ r:44, th:0.15, ph:1.3, tx:3, spin:0.02 }, loop:12, still:10,
+  cap:'Three sources, three light shows. <span class="sm">Bars: log₁₀ of photons per 100 events; schematic.</span>',
+  three: A => { const det = A.cyl(COL.det, 2.2, 4, A.V(-8, 0, 0), 0.95); det.rotation.z = Math.PI / 2; A.label(det, 'Ge detector 🔍', { color:'#8b949e', dy:-55 });
+    const bars = [['n-capture 4,945 · 67.5%', 67.5, 0xffd166], ['n-capture 3,684 · 32.4%', 32.4, 0xffd166], ['n-capture 1,262 · 32.4%', 32.4, 0xffd166], ['¹³B 3,684 · 7.6/100', 7.6, 0xf7768e], ['¹³N 511 · 199.6/100', 199.6, 0xff79c6]];
+    const B = bars.map(([txt, I, c], i) => { const h = 2 + Math.log10(I) * 2.2, m = A.box(c, 1.4, 1, 1.4, A.V(-1 + i * 4.4, 0, -3)); const L = A.label(m, txt, { color:hex(c), dy:-30 - (i % 3) * 30 }); return { m, h, L, t0:1 + i * 1.6 }; });
+    return t => B.forEach(o => { const u = ease((t - o.t0) / 1); o.m.scale.y = Math.max(0.01, o.h * u); o.m.position.y = -3 + o.h * u / 2; o.L.show = u > 0.6; }); },
+  lv:{ on:['gs', 's', 'c', 'd'], act:['s', 'c', 'd', 'cap'] },
+  lines:[['Narrator', '📺 The whole house is back for the REUNION SPECIAL. 🛋️🛋️🛋️ Put each visitor in front of a germanium detector, and… the results. 📜'],
+   ['stage', '<table><tr><th>Source</th><th>Lines (relative)</th></tr><tr><td>¹²C + n capture</td><td>4,945 (67), 3,684 (32), 1,262 (32), 3,089 / 1,857 (≈0.2)</td></tr><tr><td>¹³B β⁻ decay</td><td>3,684 (7.6 per 100 decays) + weaker 3,089, 3,854, 764, 595, 169</td></tr><tr><td>¹³N β⁺ decay</td><td>511 only (199.6 per 100)</td></tr></table>'],
+   ['Max 🔄', 'I\'m in TWO of the three shows. 👑 Just saying.'], ['Lin 💃', 'I\'m in one. And only because of ¹³B. 😤'],
+   ['Narrator', 'Same house, three different light shows. Which rooms light up tells you who came to visit. 🔎']],
+  wah:'Each way of making carbon-13 lights up a different set of gamma-ray energies. Neutron capture gives a strong 4,945 keV line plus the 1,262 / 3,684 keV pair; ¹³B decay mostly gives 3,684 keV; ¹³N decay gives only the 511 keV annihilation line. The pattern identifies the source.',
+  dec:'Bar heights are logarithmic and mix two different normalisations (per capture, per decay), so compare within a source rather than across sources.',
+  facts:'<b>Why this matters for spectroscopy.</b> The pattern of lines, not any single line, identifies how a nucleus was made and which states were reached. This is the kind of pattern test the project wants Binyamin\'s theory to predict (see the gamma-pattern question in the repo). Values from the earlier scenes: capture branches (adopted ENSDF intensities), ¹³B feeding and ¹³N 511 keV yield (decay_rads).' },
 
-{ t:'Post-credits: what the continuum has to say', svg: () => scheme([], ['gs','s','c','d']) + arch('p'),
-  lines:[['Narrator','Binyamin\'s code builds Homer (the ground state) and the capture line. It has not yet built the Drifter, Max or Lin.'],
-   ['Narrator','So here is a clean, unseen test: freeze its predictions for the three excited energies and Lin\'s three branches, then compare. Lin\'s 8.6 ps hindrance and the Drifter sitting below Lin are especially sharp tests of where the neutron\'s orbits sit.'],
-   ['Lin','Make me a forecast. I\'ll wait.']],
-  facts:'<b>Status.</b> M04 (<code>01ada1f</code>) computes the ¹³C ground state and ¹²C(n,γ₀). Excited ¹³C states are not in M04 or M05 output, so they would be a model-unseen, publicly evaluated benchmark (the data are public). Committed predictions before comparison, as in the project\'s other tests.' },
+{ t:'Post-credits: what the continuum has to say 🎬👀', cam:{ r:22, ph:1.2 }, loop:10,
+  cap:'Homer, in Binyamin\'s words: <i>"sealed 0p1/2 pocket"</i>. <span class="sm">The only ¹³C state his code builds.</span>',
+  three: A => { const H = house(A, 'gs', A.V(), { name:'Homer 🛋️', dy:-95 }); const q = A.group(A.V(0, 4.2, 0)); A.label(q, '❓ Drifter · Max · Lin: no forecast yet', { color:'#ffd166' }); return t => H.tick(t); },
+  lv:{ on:['gs', 's', 'c', 'd'] },
+  lines:[['Narrator', 'Binyamin\'s code builds Homer (the ground state) and the capture line. It has not yet built the Drifter, Max or Lin. 🤷'],
+   ['Narrator', 'So here is a clean, unseen test 📩: freeze its predictions for the three excited energies and Lin\'s three branches, then compare. Lin\'s 8.6 ps hindrance and the Drifter sitting below Lin are especially sharp tests of where the neutron\'s orbits sit.'],
+   ['Lin 💃', 'Make me a forecast. I\'ll wait. ⏳ (8.6 picoseconds.)']],
+  wah:'The theory describes all five states in words but computes numbers only for the ground state and the capture gamma ray. The excited-state energies and branchings are measured and public, and the theory has not been fitted to them, so predicting them first and comparing afterwards would be a fair test.',
+  dec:'His printed capture line is currently far off: the run gives S<sub>n</sub> = −1.474 MeV (¹³C slightly unbound in the model) against +4.946 MeV measured. That is reported as a code output to check, not as a verdict.',
+  facts:'<b>Status.</b> M04 (<code>01ada1f</code>; these rows unchanged at <code>03af72a</code>) computes the ¹³C ground state ("3D surface shell") and ¹²C(n,γ₀): its run prints E(¹³C) = −90.814 MeV against −97.108 MeV measured, and the capture line at −1,473.9 keV against 4,946.1 keV (<code>nuclear/theory/results/m04-work/run-01ada1f-cake.log</code>). Excited ¹³C states are not in M04 or M05 output, so they would be a model-unseen, publicly evaluated benchmark (the data are public). Committed predictions before comparison, as in the project\'s other tests.' },
 ];
-
-let i = 0, timer = null;
-const svg = document.getElementById('svg'), script = document.getElementById('script'), dots = document.getElementById('dots');
-EP.forEach((_, k) => { const s = document.createElement('span'); s.onclick = () => show(k); dots.appendChild(s); });
-function show(k) { i = (k + EP.length) % EP.length; const e = EP[i]; svg.innerHTML = e.svg();
-  script.innerHTML = `<div class="ep">Scene ${i} of ${EP.length-1}</div><h2>${e.t}</h2>` + e.lines.map(([w,l]) => w==='stage' ? `<div class="line">${l}</div>` : `<div class="line"><span class="who">${w}:</span> ${l}</div>`).join('') + `<div class="facts">${e.facts}</div>`;
-  [...dots.children].forEach((d,n) => d.classList.toggle('on', n===i)); }
-document.getElementById('prev').onclick = () => show(i-1); document.getElementById('next').onclick = () => show(i+1);
-document.getElementById('play').onclick = ev => { if (timer) { clearInterval(timer); timer=null; ev.target.textContent='▶ Auto-play'; } else { timer=setInterval(()=>show(i+1), 10000); ev.target.textContent='⏸ Pause'; } };
-document.addEventListener('keydown', ev => { if (ev.key==='ArrowRight') show(i+1); if (ev.key==='ArrowLeft') show(i-1); });
-show(parseInt(location.hash.slice(1)) || 0);
+story(EP, levels);
 </script>
 </body>
 </html>
