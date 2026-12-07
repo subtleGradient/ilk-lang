@@ -1,0 +1,19 @@
+# Which pilot gets your attention?
+
+Source: [Particle Villa](../../../../.tasks/task-particle-villa.md). This is a funding audition, not a vote on which hypothesis is true.
+
+**One glance, one decision:** which of these two would you spend your *own* next production session making? Reply with a letter. Optional: quote the one frame or line you'd keep from the loser. No scores, explanations or homework. If both bore you, say **redeal**. Replace the two slots before voting and keep both rejected versions on the back burner. If both work, pick the first you'd fund; keep the other available for a later season.
+
+## How the queue runs
+
+Eight distinct pilots enter four opening pairs. Compare winners in two semifinals and a final. Compare the two losing semifinalists for the third slot. **Eight decisions total give a lead pilot and two other commissions.** This is a fast bracket, not an assertion that an early loser could never beat a finalist. Pairs, not a ranked menu, are the default presentation. Swap left/right display order on alternating ballots; keep the IDs unchanged.
+
+Record only Tom's actual votes with [`ballot.py`](ballot.py), run from any directory. Without arguments it prints the open pair; `python3 ballot.py vote Q1 B` illustrates the syntax, **not a recorded vote**. The script creates a sibling `votes.tsv`. Commit the receipt after each vote and return the next pair. If a slot is redealt, keep a dated replacement note so that the slot's vote always has a traceable version.
+
+Produce full visual boards for the first pair. Keep later entrants as compact timed text boards until they reach the front, then spend image or editorial gas where it helps the choice. Before *each* reveal, strip the pitch to the arresting frame, the reversal, and the main production expense. Use competing rooms to refill between seasons and vary camera, tone, physics scale, cast and emotional payoff—not just wardrobe. Keep any line Tom salvages independent of its pilot's fate.
+
+## When the third slot is settled
+
+Freeze **one dated brief per winning pilot**, in funding order, before production. Each is the seed for its own parent thread: immutable winning board/version, exact bit Tom backed, intended audience and emotional payoff, physical claim and its limits, first-frame hook, runtime/cost ceiling, one attention prediction and one rival explanation, what result would count against the hypothesis. Link the board, vote and [release/feedback plan](../2026-12-07-1125-particle-villa-gag-derby/pilot-season.md). Capture subsequent edits as deviations; don't rewrite the prediction to match the result.
+
+No episode production or public posting at the ballot stage. After Tom produces and publishes, pair the frozen brief with the actual post and age-matched reach/hold/completion, shares, comments and evidence of confusion or curiosity. Distinguish little distribution from distribution followed by rapid abandonment. Compare predictions to observations and feed the next rooms one thing to keep, one to change, and one direction still unexplored.
