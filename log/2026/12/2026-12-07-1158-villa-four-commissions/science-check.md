@@ -1,0 +1,10 @@
+# Backstage science check
+
+| Pilot | One check at the cut |
+|---|---|
+| [I Know My Own Headboard](daytime.md) | **Dorm replay:** Start the bed rolling away from Dot as the floor puckers, rather than sending a traveling ridge across the partition to hit the casters. The rubber floor is a stage cue for repulsion between the two protons; the loose paw is the literal source of the *meow*. |
+| [The dungeon boss comes when I whistle](isekai.md) | **Collar close-up:** Keep the hammer blow, tail snap and fracture front on the same drop-shaped clasp: the hammer rebounds from its bulb; the crack runs from the broken tail toward that bulb. The rest of the collar can fall open intact. Fragmentation is glass physics; remelting the pieces in her hands is the wish. |
+| [Nobody Parks Upstairs](motorpool.md) | **Sight-tube shot:** Start the fat piston rising while the red oil marker is still traveling through the tube. Pressure acts through the already full line; no particular slug of oil has to reach the truck to start the lift. The jack is literal shop equipment. |
+| [The beetle gets a solo](friendship.md) | **“Down an octave”:** Leave the ribbon still when Clack sounds the reference note; let the single broad loop appear on Pip’s first bow stroke at the lower note. Pip drives the ribbon’s fundamental. The moving midpoint belongs to the recital prop, not to Helium-4. |
+| [A · Ten / Hundred](../2026-12-07-1154-villa-pilot-ballot/A.md) | **Badge flip:** Put both outgoing arrows and the bench’s opposite recoil on the flip, then let Odd tug his lapel to look. The flip, emissions and recoil depict one spontaneous beta-minus decay; the tug is his reaction. |
+| [C · Loose Board](../2026-12-07-1154-villa-pilot-ballot/challengers.md#c--the-squeak-test--silent-night-nurse-short) | **Second heel lift:** Keep the sock touching the slat as it rises; let the slat settle without the first lift’s audible vibration. That reads as cloth damping the board itself. The floor is ordinary furniture physics, not an analogy for a neutron settling in a nucleus. |
