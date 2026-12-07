@@ -648,6 +648,24 @@ Measured values that disagree with each other or with models, and bookkeeping th
 
     **likely cause:** evaluation.
 
+## Added in round 16 (seed 20261243, `--no-repeat`)
+
+91. **²⁴¹Cf: evaluations 2σ apart.** NUBASE2020 has T½ = 2.35(18) min; ENSDF via Live Chart has 3.78(70) min (2.0σ, our arithmetic). → [nuc-98-143](../dossiers/nuc-98-143.md)
+
+    **likely cause:** evaluation (different data selection).
+
+92. **²⁷⁹Rg: half-life and decay mode differ between evaluations.** NUBASE2020 gives 170(110) ms with α = 100 %; ENSDF via Live Chart gives 0.09 (+0.17 −0.04) s and also lists SF. → [nuc-111-168](../dossiers/nuc-111-168.md)
+
+    **likely cause:** measurement (few-event statistics) plus evaluation.
+
+93. **An ion NIST lists with no ionization energy.** NIST ASD has a Mt XX (Th-like) row with ground configuration [Rn]5f⁴ ⁵I₄ but a blank ionization energy. Its neighbour Mt XIX has a calculated (445 ± 3) eV. → [ion-109-157-q19](../dossiers/ion-109-157-q19.md)
+
+    **likely cause:** compilation gap (no calculation entered).
+
+94. **A post-2020 isomer.** FRIB's "207At-2", a 3.5 µs isomer of ²⁰⁷At first observed in 2023, is absent from NUBASE2020. The FRIB "207At-1" (108 ns) is dated 1978 against NUBASE's 1981. → [nuc-85-122](../dossiers/nuc-85-122.md)
+
+    **likely cause:** discovery after the evaluation cut-off (the isomer); evaluation (the year).
+
 ## Mine (sampler and dossier errors caught)
 
 - **Hypernucleus ids and status.** The v1 hand list mixed id conventions and marked ²⁰⁹ΛPb "observed"; only ²⁰⁸ΛPb has been measured ([PRC 53, 1210 (1996)](https://doi.org/10.1103/PhysRevC.53.1210)). Fixed, with weights kept. → [exotic-lambda-nuc-82-126](../dossiers/exotic-lambda-nuc-82-126.md)
@@ -720,3 +738,7 @@ Measured values that disagree with each other or with models, and bookkeeping th
   - **Unchecked mirror claim (⁴³Ti).** A mirror-isomer claim typed from memory is removed.
   - **Wrong neutron-hole count (²⁰⁵Tl).** I wrote "three neutron holes" for N = 124, which has two; fixed.
   - **Dead link (⁹⁵Nb).** A link to a non-existent ⁹⁵Zr card is now plain text.
+- **Round 16.**
+  - **Wrong discovery paper.** The FRIB helper chose the wrong paper on two of its five ambiguity flags: ¹²²Sb (1937 paper; FRIB credits 1939Li05) and ²¹³Ra (1952 paper; FRIB credits 1955Mo68, Momyer and Hyde). Both are corrected from FRIB's reference lines. The flag worked as intended.
+  - **Memory-typed details removed.** A named moment value (¹⁷O), metre-definition years (⁸⁶Kr) and a specific parent nuclide (²⁷⁹Rg) were all typed from memory. They are removed or replaced with FRIB-sourced wording.
+  - **Superheavy titles.** The Z = 122 and 126 card titles first came out garbled; fixed.
