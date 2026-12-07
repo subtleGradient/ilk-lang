@@ -35,3 +35,9 @@ which ambiguity a spectroscopy measurement could actually resolve, without
 using the eventual comparison spectrum to choose tolerances.
 
 Asked upstream in [asymmetric-tensor #110](https://github.com/lilalittle/asymmetric-tensor/issues/110).
+
+## Context added 2026-12-07, before the design debate
+
+- Binyamin's [#110 reply](https://github.com/lilalittle/asymmetric-tensor/issues/110) proposes ¹¹B/¹¹C bound states (presence or absence of companion lines; primary) and ¹⁰B 1⁺ vs 2⁺ (relative intensity, with a double-escape trap; secondary). It also supplies an exposure ledger. A=11 is in our ENSDF snapshot (76 gamma rows), so label it model-unseen, not blind. The evaluated J^π are public.
+- The [A=7 replay](../theory/results/gamma-a7-replay.md) found ⁷Li computed at 454.65 vs 477.595 keV, mirror shift 24.1 vs 48.5 keV. B(M1) comes from a closed form, not a wavefunction matrix element. Any branching prediction therefore needs a transition operator acting on computed states, which may be our addition.
+- The [gap-loop rules](../gap-loop/README.md) apply: committed forecasts are the real test.
