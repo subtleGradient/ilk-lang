@@ -88,7 +88,7 @@ def read_shapes(wheel, ids):
             for c, fs in fits.items()}
 
 
-def score(split, wheel):
+def score(split, wheel, panel_keys):
     box = lockbox()
     digest = sha256(("\n".join(sorted(box))+"\n").encode()).hexdigest()
     all_ids = {c for pair in PAIRS for c in pair}
@@ -120,9 +120,11 @@ def score(split, wheel):
     if any(set(rows) != active for rows in predictions.values()):
         raise ValueError("Incomplete forecast")
     keys = {v: k for k, v in PROPS.items()}
+    wanted = {"B": ids, "rE": ids, "S2p": pairs}
     truth = read_table(DATA/"measured/ame-nubase-radii.csv",
-                       {"B": ids, "rE": ids, "S2p": pairs}, keys, measured=True)
-    truth.update(read_shapes(wheel, ids))
+                       {k: v for k, v in wanted.items() if k in panel_keys}, keys, measured=True)
+    if "R4_R2" in panel_keys:
+        truth.update(read_shapes(wheel, ids))
     models = {}
     for name, filename in MODELS.items():
         table = read_table(DATA/f"models/{filename}.csv", {"B": active, "rE": ids, "R4": ids},
@@ -136,7 +138,7 @@ def score(split, wheel):
                 values["S2p", c] = values["B", c]-values["B", d]
         models[name] = values
     panels = {}
-    for key in ("B", "rE", "S2p", "R4_R2"):
+    for key in panel_keys:
         rows = {}
         for (k, c), ref in sorted(truth.items()):
             if k != key:
@@ -169,5 +171,10 @@ if __name__ == "__main__":
     path = RESULTS/f"lap2-{args.split}-score.json"
     # Reserve before joining. An existing receipt prevents a second holdout opening.
     with path.open("x") as f:
-        json.dump(score(args.split, args.wheel), f, indent=2, allow_nan=False)
+        if args.split == "dev":
+            result = score("dev", args.wheel, ("B", "rE"))
+        else:
+            result = score("holdout", args.wheel, ("B", "rE", "S2p", "R4_R2"))
+            result["dev_second_observables"] = score("dev", args.wheel, ("S2p", "R4_R2"))["panels"]
+        json.dump(result, f, indent=2, allow_nan=False)
         f.write("\n")
