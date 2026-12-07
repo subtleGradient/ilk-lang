@@ -12,6 +12,8 @@ The [six waiting challengers](challengers.md) cover a silent bedside short, base
 
 **Next audition rule:** show an opening image or an unresolved beat per candidate, then stop. Keep the full board and answer backstage unless Tom asks. Listen for the question he spontaneously asks, not the one the pitch tells him to ask. “I want to know why she did that” and “I can't tell what any of this means” are different outcomes. No curiosity-fixing recap after a vote.
 
+**Tom's display preference supersedes the earlier exception:** show exactly two separate pictures with neutral labels and ask “Which one, and why?” No pitch text, interpretation, vote recap or plot answers during the audition, even if curiosity makes him ask. Record his reactions backstage.
+
 Eight distinct pilots enter four opening pairs. Compare winners in two semifinals and a final. Compare the two losing semifinalists for the third slot. **Eight decisions total give a lead pilot and two other commissions.** This is a fast bracket, not an assertion that an early loser could never beat a finalist. Pairs, not a ranked menu, are the default presentation. Swap left/right display order on alternating ballots; keep the IDs unchanged.
 
 Record only Tom's actual votes with [`ballot.py`](ballot.py), run from any directory. Without arguments it prints the open pair; `python3 ballot.py vote Q1 B` illustrates the syntax, **not a recorded vote**. The script creates a sibling `votes.tsv`. Commit the receipt after each vote and return the next pair. If a slot is redealt, keep a dated replacement note so that the slot's vote always has a traceable version.
