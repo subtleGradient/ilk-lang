@@ -101,3 +101,8 @@ of possible repairs, not a reason to delay the first form-factor calculation.
 - **M04 at `03af72a` (storyboard worker, first stage only, tosh):** the Hoyle block gives −87.530 MeV, 2.80 MeV *below* the model's own 3α threshold. That is Ex ≈ 4.76 MeV against 7.654 MeV measured; the docstring still says 7.466. M04 also prints the ¹²C(n,γ₀) capture line as −1,473.9 keV against 4,946.1 measured. Both are unverified single runs: confirm with a full run before posting, and frame them as code output to check.
 - The ¹²B decay dataset's 3,216.9 keV Hoyle → 2⁺ line implies a Hoyle energy of 7,657.8 keV, which TUNL calls "in poor agreement" with the adopted 7,654.07 keV. Context for his 3,215 keV, not an error on his part.
 - Storyboards for him: [¹²B → ¹²C cascade](../cards/viz/stories/b12-c12-cascade.html), [¹²C paternity special](../cards/viz/stories/c12-paternity.html), [¹³C House](../cards/viz/stories/c13-cascade.html) with his state labels.
+- **¹¹C paper template ready for his review** (`853a867`): [`nuclear/papers/c11.md`](../papers/c11.md) and [`template.md`](../papers/template.md). Theory cells are empty slots listing exactly what his M04 Full-K ¹¹B/¹¹C run must supply. Data notes to share gently:
+  - ¹¹N's proton emission gives ¹⁰C, not ¹¹C (NUBASE2020), so ¹¹C has no radioactive parent.
+  - The half-life is 20.3402(53) min in NUBASE2020 versus his ENSDF 20.364(14) min.
+  - His 99.75/0.25 β⁺/EC split rounds ENSDF's 99.7669/0.233.
+  - The decay feeds only the ¹¹B ground state (Q_EC 1,981.7 keV < 2,124.7 keV).
