@@ -1,0 +1,54 @@
+{
+ "tool": "nuclear/theory/machines/mirror_timing_pool.py",
+ "tag": "tosh-p1-t1",
+ "workers": 1,
+ "threads_per_worker": 1,
+ "exit_codes": [
+  0
+ ],
+ "host": {
+  "hostname": "tosh",
+  "system": "Linux",
+  "machine": "x86_64",
+  "python": "3.12.16",
+  "cpu_count": 8,
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "cpu": "Intel(R) Core(TM) i7-7700K CPU @ 4.20GHz",
+  "mem_gib": 31.283599853515625,
+  "loadavg_start": [
+   4.35986328125,
+   5.8125,
+   5.98779296875
+  ],
+  "threads_env": {
+   "OMP_NUM_THREADS": "1",
+   "OPENBLAS_NUM_THREADS": "1",
+   "VECLIB_MAXIMUM_THREADS": "1",
+   "MKL_NUM_THREADS": "1"
+  }
+ },
+ "loadavg_start": [
+  4.35986328125,
+  5.8125,
+  5.98779296875
+ ],
+ "loadavg_end": [
+  9.19287109375,
+  6.65380859375,
+  6.2353515625
+ ],
+ "pool_wall_s": 166.32050228118896,
+ "timed_tiles": 12,
+ "mean_worker_tile_s": 11.920183008331756,
+ "min_worker_tile_s": 10.223423793999245,
+ "max_worker_tile_s": 14.925282330004848,
+ "aggregate_s_per_tile": 11.920183008331756,
+ "worker_peak_rss_mib": [
+  1638.95703125
+ ],
+ "sum_peak_rss_mib": 1638.95703125,
+ "worker_timed_window_s": [
+  143.04219609998108
+ ]
+}
