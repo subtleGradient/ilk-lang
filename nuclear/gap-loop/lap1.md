@@ -143,7 +143,7 @@ lap1-work/m05-e32-p88-s18.txt --drop-unconverged`). Only M05 rows change. Diff a
 Clusters A, C and D have no numerical fix. They need the theory changes in
 [lap1-proposals.md](lap1-proposals.md).
 
-## Choice for lap 2 (provisional; confirmed after the holdout commit)
+## Choice for lap 2 (provisional; the confirmed choice is in [lap1-holdout.md](lap1-holdout.md))
 
 Every proposal adds 0 free numbers except T1-B3, so pick by validation reach (cards each can move):
 

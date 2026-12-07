@@ -1,0 +1,94 @@
+cls,who,kind,unit,n,rms,med,mean,note
+"B total (MeV), all",BB2-0 (k=0),ours,MeV,394,288.48102113174747,228.20749999999998,239.192230964467,
+"B total (MeV), all",block-bond v1 BB-0 (k=0),ours,MeV,394,45.126568836544514,24.545,16.255025380710663,
+"B total (MeV), all",BB2-fit split-H oos (k=5),ours-fitted,MeV,394,27.482380019441457,21.2695,-11.147527918781726,
+"B total (MeV), all",Geant4 liquid drop (k=0 here),conventional,MeV,394,14.92625198109176,12.877,12.67756345177665,
+"B total (MeV), all",LD-refit split-H oos (k=5),conventional,MeV,394,3.372872353227663,1.9525000000000001,0.09256598984771575,
+"B total (MeV), all",best published: WS4+RBF,conventional,MeV,383,0.16097250685769918,0.11157299999999999,-0.010512349869451697,on 383/394 same cards
+"B total (MeV), A 2-19",BB2-0 (k=0),ours,MeV,12,18.72729178899074,4.6625,11.59025,
+"B total (MeV), A 2-19",block-bond v1 BB-0 (k=0),ours,MeV,12,5.203644291904152,3.5645,2.27525,
+"B total (MeV), A 2-19",BB2-fit split-H oos (k=5),ours-fitted,MeV,12,13.232910658657074,6.311999999999999,7.5231666666666674,
+"B total (MeV), A 2-19",Geant4 liquid drop (k=0 here),conventional,MeV,12,10.732351990593674,4.3345,-7.112916666666667,
+"B total (MeV), A 2-19",LD-refit split-H oos (k=5),conventional,MeV,12,8.289899969239677,4.6265,-4.318833333333333,
+"B total (MeV), A 2-19",best published: UNEDF2,conventional,MeV,11,7.542564388621907,7.226534000000001,-7.1491015454545455,on 11/12 same cards
+"B total (MeV), A 20-59",BB2-0 (k=0),ours,MeV,40,25.39504988181752,19.5595,21.2974,
+"B total (MeV), A 20-59",block-bond v1 BB-0 (k=0),ours,MeV,40,14.832717213983418,12.904,-13.147049999999998,
+"B total (MeV), A 20-59",BB2-fit split-H oos (k=5),ours-fitted,MeV,40,16.674398184042506,13.044,-11.984399999999999,
+"B total (MeV), A 20-59",Geant4 liquid drop (k=0 here),conventional,MeV,40,4.877679953112955,4.476,3.600675,
+"B total (MeV), A 20-59",LD-refit split-H oos (k=5),conventional,MeV,40,3.546192556813575,2.758,2.6271999999999998,
+"B total (MeV), A 20-59",best published: WS4+RBF,conventional,MeV,39,0.24272602846570474,0.1253514,-0.06160252051282051,on 39/40 same cards
+"B total (MeV), A 60-119",BB2-0 (k=0),ours,MeV,108,113.80223339884334,106.6815,106.96593518518519,
+"B total (MeV), A 60-119",block-bond v1 BB-0 (k=0),ours,MeV,108,25.279419554620286,21.402,-18.681166666666666,
+"B total (MeV), A 60-119",BB2-fit split-H oos (k=5),ours-fitted,MeV,108,31.58340881726541,29.3375,-27.97661111111111,
+"B total (MeV), A 60-119",Geant4 liquid drop (k=0 here),conventional,MeV,108,8.729248976541134,8.66,8.328101851851851,
+"B total (MeV), A 60-119",LD-refit split-H oos (k=5),conventional,MeV,108,2.8384451713465846,2.1975,1.1265462962962962,
+"B total (MeV), A 60-119",best published: WS4+RBF,conventional,MeV,108,0.15729895353179227,0.1221051,0.004169499074074074,on 108/108 same cards
+"B total (MeV), A 120-199",BB2-0 (k=0),ours,MeV,151,292.74032125690513,279.322,284.9011986754967,
+"B total (MeV), A 120-199",block-bond v1 BB-0 (k=0),ours,MeV,151,40.31848243039495,25.726,18.58591390728477,
+"B total (MeV), A 120-199",BB2-fit split-H oos (k=5),ours-fitted,MeV,151,27.972152275560642,21.905,-11.180807947019867,
+"B total (MeV), A 120-199",Geant4 liquid drop (k=0 here),conventional,MeV,151,15.300587933559376,15.783,14.697682119205297,
+"B total (MeV), A 120-199",LD-refit split-H oos (k=5),conventional,MeV,151,2.4239531815796416,0.795,-1.0341920529801325,
+"B total (MeV), A 120-199",best published: WS4+RBF,conventional,MeV,151,0.15642682951077916,0.1140297,-0.006153305298013245,on 151/151 same cards
+"B total (MeV), A 200+",BB2-0 (k=0),ours,MeV,83,471.09528204802007,477.471,466.00431325301207,
+"B total (MeV), A 200+",block-bond v1 BB-0 (k=0),ours,MeV,83,75.9469731111582,75.514,73.66448192771084,
+"B total (MeV), A 200+",BB2-fit split-H oos (k=5),ours-fitted,MeV,83,26.543475218492,18.664,8.515036144578314,
+"B total (MeV), A 200+",Geant4 liquid drop (k=0 here),conventional,MeV,83,22.459249990964224,22.348,21.897626506024096,
+"B total (MeV), A 200+",LD-refit split-H oos (k=5),conventional,MeV,83,4.102925525459837,3.1,0.2133132530120482,
+"B total (MeV), A 200+",best published: WS4+RBF,conventional,MeV,83,0.12163652819704186,0.08658239999999999,-0.01601880843373494,on 83/83 same cards
+B: slope of gap vs I^2 A (A>=20),BB2-0,ours,MeV per unit I^2A,382,,,41.577467794905,mean column holds the slope
+B: slope of gap vs I^2 A (A>=20),Geant4 LD,conventional,MeV per unit I^2A,382,,,1.451432716757169,mean column holds the slope
+B: slope of gap vs I^2 A (A>=20),LD-refit oos,conventional,MeV per unit I^2A,382,,,-0.07010943004630531,mean column holds the slope
+"B total, alpha-conjugate N=Z",BB2-0,ours,MeV,2,3.7826088880559667,3.0309999999999997,3.0309999999999997,cards: nuc-14-14 nuc-20-20
+"B total, alpha-conjugate N=Z",best published: WS4+RBF,conventional,MeV,2,0.0768928593953951,0.06514500000000001,-0.040849,
+"charge radius (fm), all",BB2-0,ours,fm,178,1.2738805510166276,1.29595,1.2076342696629214,
+"charge radius (fm), all",block-bond v1,ours,fm,178,0.8716969733311036,0.90895,0.8631668539325843,
+"charge radius (fm), all",best published: WS*-rch,conventional,fm,176,0.020392049475670214,0.010249999999999999,-0.0012511363636363638,on 176/178 same cards
+"charge radius (fm), all","r = 1.2 A^(1/3) (textbook, k=0)",conventional,fm,178,1.25924579079007,1.2985672742284082,1.2258767423414687,
+"charge radius (fm), A 2-19",BB2-0,ours,fm,3,0.36506818541198577,0.3968,0.35579999999999995,
+"charge radius (fm), A 2-19",block-bond v1,ours,fm,3,0.5536150618134108,0.5441,0.5532333333333334,
+"charge radius (fm), A 2-19","r = 1.2 A^(1/3) (textbook, k=0)",conventional,fm,3,0.2612065667882624,0.2511005876622847,0.2528536592410788,
+"charge radius (fm), A 20-59",BB2-0,ours,fm,21,0.6344111915784588,0.5935,0.611895238095238,
+"charge radius (fm), A 20-59",block-bond v1,ours,fm,21,0.688705754433979,0.6927,0.6878952380952381,
+"charge radius (fm), A 20-59",best published: WS*-rch,conventional,fm,21,0.011928976326176366,0.0074,0.005052380952380952,on 21/21 same cards
+"charge radius (fm), A 20-59","r = 1.2 A^(1/3) (textbook, k=0)",conventional,fm,21,0.7397099078084318,0.7298319738637398,0.7321075739149328,
+"charge radius (fm), A 60+",BB2-0,ours,fm,154,1.3484033416908745,1.3716,1.3054655844155845,
+"charge radius (fm), A 60+",block-bond v1,ours,fm,154,0.8986794146911402,0.9254,0.8931051948051947,
+"charge radius (fm), A 60+",best published: WS*-rch,conventional,fm,154,0.021061938651042066,0.0106,-0.0018370129870129868,on 154/154 same cards
+"charge radius (fm), A 60+","r = 1.2 A^(1/3) (textbook, k=0)",conventional,fm,154,1.325473012495004,1.3372335968167497,1.312163896797692,
+"magnetic moment (mu_N), all",odd-block (hub g_l = Z/A),ours,mu_N,122,2.1180576952334667,1.21855,-0.4417190163934426,
+"magnetic moment (mu_N), all","Schmidt, free g (k=0)",conventional,mu_N,122,1.4246571600443294,1.2229,-0.13353704918032788,
+"magnetic moment (mu_N), all","Schmidt, g_s x0.7 (fitted)",conventional,mu_N,122,0.9094634969522002,0.5474999999999999,-0.08739032786885241,
+"magnetic moment (mu_N), J = l+1/2",odd-block (hub g_l = Z/A),ours,mu_N,71,1.2223231257000444,1.0136,0.0891139436619718,
+"magnetic moment (mu_N), J = l+1/2","Schmidt, free g (k=0)",conventional,mu_N,71,1.550640714632067,1.295,-0.0314367605633803,
+"magnetic moment (mu_N), J = l+1/2","Schmidt, g_s x0.7 (fitted)",conventional,mu_N,71,0.9670066112850595,0.5998,-0.11367901408450698,
+"magnetic moment (mu_N), J = l-1/2",odd-block (hub g_l = Z/A),ours,mu_N,51,2.9413659070738,2.8643,-1.1807217647058823,
+"magnetic moment (mu_N), J = l-1/2","Schmidt, free g (k=0)",conventional,mu_N,51,1.2279307354970928,0.9409,-0.2756766666666667,
+"magnetic moment (mu_N), J = l-1/2","Schmidt, g_s x0.7 (fitted)",conventional,mu_N,51,0.8226795430011306,0.4304000000000001,-0.05079235294117643,
+"magnetic moment (mu_N), odd proton (p/t)",odd-block (hub g_l = Z/A),ours,mu_N,63,2.5500476522320064,1.5955000000000004,-1.1638698412698414,
+"magnetic moment (mu_N), odd proton (p/t)","Schmidt, free g (k=0)",conventional,mu_N,63,1.4532911800745711,1.2324700000000002,0.24997460317460315,
+"magnetic moment (mu_N), odd proton (p/t)","Schmidt, g_s x0.7 (fitted)",conventional,mu_N,63,0.8373764647596285,0.5049999999999999,0.10668412698412705,
+"magnetic moment (mu_N), odd neutron (n/h)",odd-block (hub g_l = Z/A),ours,mu_N,59,1.5273758044658807,1.039,0.329391186440678,
+"magnetic moment (mu_N), odd neutron (n/h)","Schmidt, free g (k=0)",conventional,mu_N,59,1.3934324032305556,1.1737000000000002,-0.5430494915254238,
+"magnetic moment (mu_N), odd neutron (n/h)","Schmidt, g_s x0.7 (fitted)",conventional,mu_N,59,0.9806047193752521,0.5998,-0.2946223728813559,
+E(2+) ln(model/meas),cluster-rotor raw,ours,ln,2,2.032392572521553,1.9106379658642005,-1.9106379658642005,no conventional E(2+) table in repo
+B(E2) ln(model/meas),cluster-rotor raw,ours,ln,1,1.4347547005809704,1.4347547005809704,1.4347547005809704,1 more measured cards where the rotor gives B=0 or no state (absent)
+B(E2) ln(model/meas),beta2 table: FRDM2012,conventional,ln,1,0.2503215629943544,0.2503215629943544,-0.2503215629943544,beta2=0 cards excluded
+B(E2) ln(model/meas),beta2 table: HFB-24,conventional,ln,2,1.9825040204023519,1.6815934877983167,-1.6815934877983167,beta2=0 cards excluded
+B(E2) ln(model/meas),beta2 table: BSkG3,conventional,ln,1,0.6315622822116538,0.6315622822116538,-0.6315622822116538,beta2=0 cards excluded
+n-alpha 0+ E - E_thr (MeV),alpha-gas D1 (pairwise V_BO),ours,MeV,0,,,,
+n-alpha 0+ E - E_thr (MeV),Yamada-Schuck point-alpha (cited),conventional,MeV,0,,,,same cards
+M05 Stage 2 core B (MeV),M05 E_C3,ours-replay,MeV,2,40.12815478786419,35.754515000000026,-35.754515000000026,"cards: nuc-14-14 nuc-20-20 (scales named per nucleus: replay, not prediction)"
+M05 Stage 2 core B (MeV),M05 E_IE4,ours-replay,MeV,2,31.30531031213056,26.73451500000003,-26.73451500000003,"cards: nuc-14-14 nuc-20-20 (scales named per nucleus: replay, not prediction)"
+M05 Stage 2 core B (MeV),best published: WS4+RBF,conventional,MeV,2,0.0768928593953951,0.06514500000000001,-0.040849,
+M05 Stage 2 core charge radius (fm),M05 rE,ours-replay,fm,2,0.07801640853051373,0.06600000000000006,0.06600000000000006,
+M05 Stage 2 core charge radius (fm),best published: WS*-rch,conventional,fm,2,0.006794115100585211,0.004999999999999999,-0.004999999999999999,on 2/2 cards
+"M05 Stage 3A s.p./hole energy, ground states (MeV)",M05,ours-replay,MeV,1,1.315999999999999,1.315999999999999,1.315999999999999,39Ca 0d_3/2^-1 +1.32
+"M05 Stage 3A s.p./hole energy, ground states (MeV)",BSkG3 separation energy,conventional,MeV,1,0.27501299999999995,0.27501299999999995,0.27501299999999995,same cards; E = -S
+M05 Stage 3A excited s.p. levels (MeV),M05,ours-replay,MeV,0,,,,no conventional level table in repo
+M05 Stage 3B 56Fe B (MeV),M05,ours-replay,MeV,1,32.8608000000022,32.8608000000022,32.8608000000022,from printed M/A; built on the 56Ni core
+M05 Stage 3B 56Fe B (MeV),best published: DZ28+RBF,conventional,MeV,1,0.0189448,0.0189448,-0.0189448,
+"M05 Stage 4 half-life log10(model/meas), alpha + n",M05,ours-replay,dex,0,,,,no conventional half-life table for these in repo
+"M05 Stage 4 half-life log10(model/meas), beta",M05,ours-replay,dex,1,0.021649300601088554,0.021649300601088554,-0.021649300601088554,
+"H-like IE rel. gap (ppm), Z 1-10","hydrogenic-1s (Dirac x mu, no QED)",ours,ppm,32,151.72723555757344,64.59784208160795,93.5870943449712,"comparator = NIST ASD, itself bound-state QED; gap is out of scope per #109"
+"H-like IE rel. gap (ppm), Z 11-50","hydrogenic-1s (Dirac x mu, no QED)",ours,ppm,259,649.8536450119312,612.4770890977532,595.6220890797639,"comparator = NIST ASD, itself bound-state QED; gap is out of scope per #109"
+"H-like IE rel. gap (ppm), Z 51+","hydrogenic-1s (Dirac x mu, no QED)",ours,ppm,395,3086.8500628302227,1909.5692191444564,2548.5858897618964,"comparator = NIST ASD, itself bound-state QED; gap is out of scope per #109"

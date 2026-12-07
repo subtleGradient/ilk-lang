@@ -1,7 +1,7 @@
 ---
 id: task-nuclear-gap-loop-lap1
 level: low
-status: in-progress
+status: done
 blocked_by: []
 ---
 
@@ -16,3 +16,9 @@ theory changes for review. Score holdout and a second observable in a separate l
 
 Done when the lap-1 ledger, hypotheses and fixes are committed in that order with holdout scores,
 and the next lap's choice is written down.
+
+## Evidence
+
+- Dev ledger (gaps before): [lap1-ledger.md](../nuclear/gap-loop/lap1-ledger.md), commit `8434053`.
+- Clusters, hypotheses, numerical fixes, dev after: [lap1.md](../nuclear/gap-loop/lap1.md), and theory-change drafts in [lap1-proposals.md](../nuclear/gap-loop/lap1-proposals.md), commit `d9599a0`.
+- Holdout (random split only; lockbox not opened), second observable and lap-2 choice: [lap1-holdout.md](../nuclear/gap-loop/lap1-holdout.md), in the commit that closes this task.
