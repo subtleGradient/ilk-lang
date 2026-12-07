@@ -44,6 +44,9 @@ You are one of several parallel workers on the nuclear project, in the git workt
     it doesn't know about
   - clean your lane when done
   - record host, wall time and peak memory
+  - start any remote run longer than about 20 minutes as a *background* shell, or detached on
+    the host. A foreground local shell times out and kills its launcher (exit 143), while the
+    remote solver keeps running as an orphan. Check for orphans with `pgrep -af` in your own lane.
 - **Commits:**
   - Several workers share the worktree. Modify only the paths your task assigns, plus your task
     file.
