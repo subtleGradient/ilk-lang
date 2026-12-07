@@ -123,6 +123,8 @@ of possible repairs, not a reason to delay the first form-factor calculation.
 
 - **³H/³He form factor on M04 LOCV states (`03af72a`): PASS** (prereg `0fc79a9`, pre-output axis fix `a7b0064` disclosed, export `0156457`, score `eb016f5`, [results](../theory/results/trinucleon-ff-locv.md)). Median error 23.9% → 12.1% (³H), 25.6% → 5.3% (³He). Slope radii 1.70 / 1.78 fm. It beats the same-slope Gaussian by only 0.07 / 0.19 percentage points, so the gain is mostly radius; Argonne still wins (2.9% / 4.5%). This earns ⁴He transfer (`task-nuclear-calc-he4-ff`); no practical promotion.
 
+- **³H GT from the theory's own states: fails the prereg** (prereg `7f5bb7e`, score `e50c190`, [results](../theory/results/gt-matrix.md)). |M_GT|² = 2.894 (M03) / 2.995 (M04 LOCV; his typed value is 3); corrected ft 5.15% / 7.80% below experiment; both exceed the published one-body benchmark. Post hoc and uncredited: with the computed matrix element and Σ = 0, Stage 4B gives T½ 12.30 / 11.95 y against 12.32 measured, while his typed Σ = 0.18 makes it worse (14.09 / 13.70 y). ¹⁴C hindrance test opened (`task-nuclear-calc-c14-gt`).
+
 ## Queued for the next digest to Binyamin (one post per day)
 
 - *(Posted on #105 by the audit, 2026-12-07; no repeat needed.)* **M04 at `03af72a` (storyboard worker, first stage only, tosh):** the Hoyle block gives −87.530 MeV, 2.80 MeV *below* the model's own 3α threshold. That is Ex ≈ 4.76 MeV against 7.654 MeV measured; the docstring still says 7.466. M04 also prints the ¹²C(n,γ₀) capture line as −1,473.9 keV against 4,946.1 measured. Both are unverified single runs: confirm with a full run before posting, and frame them as code output to check.
