@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carbon Fourteen — a nuclear reality drama</title>
+<style>
+  :root { --bg:#0e1116; --panel:#161b22; --ink:#e6edf3; --dim:#8b949e; --alpha:#f2b84b; --n:#7aa2f7; --p:#f7768e;
+          --e:#9ece6a; --nu:#bb9af7; --g:#e0af68; --line:#30363d; }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, sans-serif }
+  header { padding:1.2rem 1.5rem .4rem } h1 { margin:0; font-size:1.5rem } header p { margin:.2rem 0; color:var(--dim) }
+  main { display:grid; grid-template-columns: minmax(320px, 1fr) minmax(320px, 1fr); gap:1rem; padding:1rem 1.5rem }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr } }
+  .stage, .script { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:1rem }
+  svg { width:100%; height:auto; display:block }
+  .ep { color:var(--dim); font-size:.85rem; text-transform:uppercase; letter-spacing:.08em }
+  h2 { margin:.1rem 0 .6rem; font-size:1.25rem }
+  .line { margin:.45rem 0 } .who { font-weight:700 } .stagedir { color:var(--dim); font-style:italic }
+  .facts { margin-top:.8rem; padding:.6rem .8rem; border-left:3px solid var(--g); background:#1c2128; font-size:.9rem }
+  .facts b { color:var(--g) }
+  nav { display:flex; gap:.5rem; align-items:center; padding:0 1.5rem 1rem; flex-wrap:wrap }
+  button { background:#21262d; color:var(--ink); border:1px solid var(--line); border-radius:6px; padding:.45rem .9rem; cursor:pointer }
+  button:hover { border-color:var(--dim) }
+  .dots span { display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--line); margin:0 3px; cursor:pointer }
+  .dots span.on { background:var(--g) }
+  .cast { padding:0 1.5rem 1.5rem; color:var(--dim); font-size:.88rem }
+  .cast b { color:var(--ink) }
+  footer { padding:0 1.5rem 2rem; color:var(--dim); font-size:.8rem }
+  /* animation helpers */
+  .pulse { animation: pulse 2.4s ease-in-out infinite } @keyframes pulse { 50% { opacity:.45 } }
+  .spin { transform-box: fill-box; transform-origin:center; animation: spin 14s linear infinite } @keyframes spin { to { transform: rotate(360deg) } }
+  .wobble { transform-box: fill-box; transform-origin:center; animation: wob 3s ease-in-out infinite } @keyframes wob { 50% { transform: translateY(-3px) } }
+  .fly-in { animation: flyin 2.5s ease-in forwards } @keyframes flyin { from { transform: translate(-260px,-120px) } to { transform: translate(0,0) } }
+  .fly-out-ur { animation: outur 3s ease-out forwards } @keyframes outur { to { transform: translate(260px,-150px); opacity:.2 } }
+  .fly-out-r { animation: outr 2.6s ease-out forwards } @keyframes outr { to { transform: translate(300px,40px); opacity:.0 } }
+  .fly-out-dl { animation: outdl 3.4s linear forwards } @keyframes outdl { to { transform: translate(-280px,170px); opacity:.1 } }
+  .recoil { animation: recoil 1.2s ease-out forwards } @keyframes recoil { to { transform: translate(-14px,6px) } }
+  .flip { transform-box: fill-box; transform-origin:center; animation: flip 2s ease-in-out forwards } @keyframes flip { to { transform: rotate(180deg) } }
+  .morph { animation: morph 2.5s ease-in-out forwards } @keyframes morph { to { fill: var(--p) } }
+  .fade-in { opacity:0; animation: fadein 1.5s 1.2s forwards } @keyframes fadein { to { opacity:1 } }
+  .wait { animation: waitbar 6s linear infinite } @keyframes waitbar { from { stroke-dashoffset: 300 } to { stroke-dashoffset: 0 } }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Carbon Fourteen <span style="color:var(--dim);font-weight:400">— a nuclear reality drama in ten scenes</span></h1>
+  <p>The life of one ¹⁴C atom, from birth in the upper atmosphere to its quiet rebirth as nitrogen. Every number on screen is a measured value or a calculation from one, with its source in the fact box.</p>
+</header>
+<main>
+  <section class="stage"><svg id="svg" viewBox="0 0 520 360" role="img" aria-label="episode animation"></svg></section>
+  <section class="script" id="script"></section>
+</main>
+<nav>
+  <button id="prev">◀ Prev</button><button id="next">Next ▶</button><button id="play">▶ Auto-play</button>
+  <span class="dots" id="dots"></span>
+</nav>
+<div class="cast">
+  <b>Cast.</b>
+  <b style="color:var(--alpha)">The Trio</b> (Ada, Bo &amp; Cy, three α clusters forming the ¹²C core; together since a red giant's Hoyle state) ·
+  <b style="color:var(--n)">Nia</b> (a cosmic-ray neutron who moves in) &amp; <b style="color:var(--n)">Nico</b> (the neutron already living there) ·
+  <b style="color:var(--p)">Pip</b> (proton) ·
+  <b style="color:var(--e)">Bea</b> (the β electron) ·
+  <b style="color:var(--nu)">Ghost</b> (the antineutrino) ·
+  <b style="color:var(--g)">Gamma</b> (a photon waiting for his call) ·
+  <b>The Shell family</b> (six atomic electrons: 1s², 2s², 2p²) ·
+  <b>Narrator</b>.
+</div>
+<footer>
+  How the nuclei are drawn follows Binyamin Tsadik's <i>Nuclear Geometry</i> (asymmetric-tensor, M04 at <code>01ada1f</code>). ¹⁴C is an equatorial 3α core plus a ¹S₀ neutron pair ("cis-bevel 1S0 2n"). ¹⁴N is the same core plus a ³S₁ proton–neutron pair. The conventional shell model describes both as p-shell configurations; the measured numbers are the same either way.
+  Data: AME2020 masses; NUBASE2020 half-life; ENSDF ¹⁴N levels (2.3128 MeV first excited state) from our IAEA LiveChart snapshot, 2026-12-07.
+  Derived here: Q, the ¹⁴N(n,p) Q value, the maximum recoil energy, and the mean β energy (allowed spectrum shape with a point-nucleus relativistic Fermi function, an approximation; evaluated spectra give about 49 keV as well).
+</footer>
+<script>
+const C = { a:'#f2b84b', n:'#7aa2f7', p:'#f7768e', e:'#9ece6a', nu:'#bb9af7', g:'#e0af68', dim:'#8b949e', ink:'#e6edf3' };
+const ball = (x,y,r,f,label,cls='') => `<g class="${cls}"><circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>${label?`<text x="${x}" y="${y+4}" text-anchor="middle" font-size="${r>14?11:9}" fill="#0e1116" font-weight="700">${label}</text>`:''}</g>`;
+const trio = (cx,cy,cls='spin') => `<g class="${cls}">${ball(cx,cy-22,17,C.a,'Ada')}${ball(cx-20,cy+13,17,C.a,'Bo')}${ball(cx+20,cy+13,17,C.a,'Cy')}</g>`;
+const arrow = (x,y,up) => `<text x="${x}" y="${y}" font-size="13" fill="${C.ink}" text-anchor="middle">${up?'↑':'↓'}</text>`;
+const label = (x,y,t,c=C.dim,s=12) => `<text x="${x}" y="${y}" font-size="${s}" fill="${c}" text-anchor="middle">${t}</text>`;
+const shells = (cx,cy,n,cls='') => { let s=`<g class="${cls}"><circle cx="${cx}" cy="${cy}" r="95" fill="none" stroke="#30363d"/><circle cx="${cx}" cy="${cy}" r="140" fill="none" stroke="#30363d"/>`;
+  const pos=[[95,0],[95,180],[140,30],[140,210],[140,110],[140,290]]; for(let i=0;i<n;i++){const [r,d]=pos[i];const t=d*Math.PI/180;s+=ball(cx+r*Math.cos(t),cy+r*Math.sin(t),6,C.e)} return s+'</g>'; };
+const gammaGuy = (x,y,txt) => `<g class="wobble"><text x="${x}" y="${y}" font-size="22" fill="${C.g}" text-anchor="middle">γ</text>${label(x,y+16,txt,C.g,10)}</g>`;
+
+const EP = [
+{ t:'Cold open: meet the cast', svg: () => `${trio(260,170)}${ball(260,115,12,C.n,'Nia')}${arrow(275,112,true)}${ball(260,225,12,C.n,'Nico')}${arrow(275,229,false)}${label(260,30,'¹⁴C nucleus: six protons, eight neutrons',C.ink,14)}${label(260,330,'Binyamin\'s architecture: 3α core + ¹S₀ neutron pair')}${gammaGuy(470,80,'Gamma')}`,
+  lines:[['Narrator','Every carbon atom you are made of has a story. This one has a deadline.'],
+   ['Ada','We three have been together since a red giant squeezed us through the Hoyle state. We are the Trio. We do not break up.'],
+   ['Nia','Nico and I sit with the Trio. Opposite spins, total spin zero. Very balanced. Very calm.'],
+   ['Gamma','Hi. Gamma. I show up whenever a nucleus has energy to drop between levels. I am <i>sure</i> I am in this show.'],
+   ['Narrator','He is not. Keep watching.']],
+  facts:'<b>Architecture.</b> In Binyamin\'s M04, ¹⁴C is built as an equatorial 3α core with a ¹S₀ neutron pair on top ("cis-bevel 1S0 2n"). The conventional view calls it a p-shell nucleus with ground state J<sup>π</sup> = 0⁺. Measured charge radius 2.5025(87) fm (Angeli &amp; Marinova 2013).' },
+
+{ t:'Ep 1: Arrival (15 km up)', svg: () => `${trio(300,180)}${ball(300,125,12,C.p,'Pip','fly-out-ur')}${ball(300,235,12,C.n,'Nico')}<g class="fly-in">${ball(230,120,12,C.n,'Nia')}</g>${label(260,30,'¹⁴N + n → ¹⁴C + p   (Q = +625.9 keV)',C.ink,14)}${label(260,330,'A slow cosmic-ray neutron moves in; the proton is evicted')}${gammaGuy(470,80,'not needed')}`,
+  lines:[['Narrator','High in the atmosphere, a cosmic ray has shattered something, and a stray neutron is drifting through nitrogen.'],
+   ['Nia','I have been bouncing off air molecules for ages. This place looks cozy.'],
+   ['Pip','Excuse me? I <i>live</i> here. Nico and I are a pair. We sit on the Trio together.'],
+   ['Narrator','Nia moves in. Pip is shown the door with 626 keV to share between them. The nitrogen is now carbon-14.'],
+   ['Gamma','Energy changing hands! That is my cue, right?'],
+   ['Narrator','The new nucleus lands in its ground state. No excited level to drop from. No gamma.']],
+  facts:'<b>Reaction.</b> ¹⁴N(n,p)¹⁴C. Q = +625.87 keV, computed from AME2020 atomic masses. With slow neutrons it leaves ¹⁴C in its ground state; the lowest excited ¹⁴C level is at 6,093.8 keV, far out of reach. This is how nearly all natural radiocarbon is made.' },
+
+{ t:'Ep 2: Settling in', svg: () => `${shells(260,180,6,'spin')}${trio(260,180,'')}${ball(260,150,7,C.n)}${ball(260,210,7,C.n)}${label(260,30,'A neutral ¹⁴C atom: 6 electrons, 1s² 2s² 2p²',C.ink,14)}${label(260,345,'Soon: CO₂ → a leaf → you')}`,
+  lines:[['Narrator','A nucleus needs a household. Six electrons move in: the Shell family.'],
+   ['Shell family (1s pair)','We take the inner room. Two of us, opposite spins. House rules.'],
+   ['Shell family (2p pair)','We take the outer rooms and handle all the socializing. Oxygen is calling.'],
+   ['Narrator','The atom joins two oxygens as CO₂, drifts down, and is breathed in by a leaf. It might end up in a tree, a bread roll, or you.'],
+   ['Nico','Life is good. Nothing will ever change.']],
+  facts:'<b>Atomic architecture.</b> Carbon ground configuration 1s² 2s² 2p². Chemically, ¹⁴C behaves almost exactly like ¹²C, which is why living things take it up and why radiocarbon dating works.' },
+
+{ t:'Ep 3: The long wait', svg: () => `${trio(260,175)}${ball(260,120,12,C.n,'Nia','pulse')}${ball(260,230,12,C.n,'Nico')}<path d="M60 320 H460" stroke="${C.g}" stroke-width="4" stroke-dasharray="300" class="wait"/>${label(260,30,'Half-life: 5,700 ± 30 years',C.ink,14)}${label(260,345,'Half of all ¹⁴C atoms decay in 5,700 years; nobody can say when this one will')}${gammaGuy(470,80,'still waiting')}`,
+  lines:[['Narrator','Every second, Nia has a tiny chance to change who she is. The chance is so small that half of all carbon-14 lasts 5,700 years.'],
+   ['Nia','Sometimes I feel like I could be a proton. But not today.'],
+   ['Gamma','Is it today? I have been in makeup for three thousand years.'],
+   ['Narrator','Here is the mystery of the season. By the rules of β decay this change is <i>allowed</i>: it should happen far faster. Something is holding Nia back.'],
+   ['Narrator','Hold that thought until the post-credits scene.']],
+  facts:'<b>Half-life.</b> 5.70(3) ky (NUBASE2020), 100% β⁻. Its log ft value (about 9) makes it one of the slowest "allowed" β decays known. Typical allowed decays are thousands of times faster. That anomaly drives the post-credits scene.' },
+
+{ t:'Ep 4: The turn', svg: () => `${trio(260,185)}<g class="flip">${ball(260,128,13,C.n,'Nia','morph')}</g>${ball(260,242,12,C.n,'Nico')}<g class="fade-in">${ball(300,110,7,C.e,'')}${ball(225,105,7,C.nu,'')}</g>${label(260,30,'n → p + e⁻ + ν̄ₑ   inside the nucleus',C.ink,14)}${label(260,330,'Q = 156.476 keV to share among three')}`,
+  lines:[['Narrator','Today. A down quark in Nia flips to an up quark. Nia, who arrived as a cosmic-ray neutron 5,700-odd years ago, becomes a proton: she takes over the seat Pip left.'],
+   ['Narrator (Standard Model voice)','The weak force does it through a fleeting W⁻ boson, which instantly becomes an electron and an antineutrino.'],
+   ['Narrator (Binyamin\'s voice)','In the asymmetric-tensor picture it is a cavitation event in the continuum, with an activation scale of 2·O<sub>np</sub>·M<sub>n</sub>/α ≈ 250 GeV (M05 Stage 4B).'],
+   ['Nia','I am… Pia now? And my spin wants to line up with Nico\'s.'],
+   ['Bea','Hi! I was born half a second ago. I am an electron and I am <i>leaving</i>.'],
+   ['Ghost','…']],
+  facts:'<b>Energy budget.</b> Q(β⁻) = 156.476 keV, from AME2020 masses. ¹⁴C (0⁺) decays 100% to the ¹⁴N ground state (1⁺): a Gamow–Teller transition, in which the pair\'s total spin goes from 0 to 1.' },
+
+{ t:'Ep 5: Exits', svg: () => `${trio(260,185)}${ball(260,128,13,C.p,'Pia')}${ball(260,242,12,C.n,'Nico')}<g class="fly-out-r">${ball(300,110,7,C.e,'')}${label(300,95,'Bea',C.e,11)}</g><g class="fly-out-dl">${ball(225,105,7,C.nu,'')}${label(225,92,'Ghost',C.nu,11)}</g>${label(260,30,'β electron: up to 156.5 keV, about 49 keV on average',C.ink,14)}${gammaGuy(460,250,'2,313 keV needed')}`,
+  lines:[['Bea','I got 49 keV this time, about average. Some of my sisters get almost all 156; some get nearly nothing. It depends how Ghost and I split it.'],
+   ['Ghost','I will pass through the entire Earth without touching anything. Do not wait up.'],
+   ['Gamma','OK, OK, <i>now</i> the nitrogen drops a level and I fly out. Right?'],
+   ['Narrator','The cheapest excited level in nitrogen-14 sits at 2,313 keV. The whole budget was 156. The nucleus was born straight into its ground state.'],
+   ['Gamma','…So I am not in this episode.'],
+   ['Narrator','You are not in this <i>show</i>. Carbon-14 is a pure β emitter. That is why it is hard to detect from outside a sample.']],
+  facts:'<b>No gamma rays.</b> The first excited ¹⁴N state is at 2,312.798 keV (ENSDF), far above Q = 156.476 keV, so every decay lands in the ground state. The electron energy spectrum is continuous up to 156.5 keV; the mean is about 49 keV (our allowed-shape calculation, consistent with evaluations). The rest goes to the antineutrino.' },
+
+{ t:'Ep 6: The recoil', svg: () => `<g class="recoil">${trio(260,185,'')}${ball(260,128,13,C.p,'Pia')}${ball(260,242,12,C.n,'Nico')}</g>${label(260,30,'Kick: at most 7.07 eV to the new nucleus',C.ink,14)}${label(260,330,'A few eV is the scale of a chemical bond')}${label(120,110,'O',C.p,16)}${label(400,110,'O',C.p,16)}`,
+  lines:[['Narrator','When Bea and Ghost left, they pushed back. The nucleus recoils, like a cannon firing.'],
+   ['Ada','That was a bump. Everyone okay?'],
+   ['Narrator','At most 7 eV of kinetic energy. Tiny on the nuclear scale, but the same size as the bonds holding the atom in its molecule. The CO₂ it lived in may well come apart.']],
+  facts:'<b>Recoil.</b> The maximum recoil energy is p²/2M with p from the full 156.476 keV endpoint: 7.07 eV, computed from AME2020 masses. Recoil chemistry after β decay is an active research field; the exact fate of the molecule depends on its environment.' },
+
+{ t:'Ep 7: Household in crisis', svg: () => `${shells(260,180,6,'')}${trio(260,180,'')}${ball(260,150,7,C.p)}${ball(260,210,7,C.n)}${label(260,30,'7 protons, 6 electrons: a positive N⁺ ion',C.ink,14)}${label(260,345,'The electron cloud must reorganise around a new charge',C.dim)}`,
+  lines:[['Shell family (1s pair)','Why is the nucleus pulling harder? Who changed the rules?'],
+   ['Narrator','The nucleus now has seven protons, but the household still has six electrons: carbon\'s set. The atom is suddenly a positive nitrogen ion.'],
+   ['Shell family (2p pair)','Everybody squeeze in closer. Nitrogen houses are smaller.'],
+   ['Narrator','The electrons settle into nitrogen orbitals. Occasionally the sudden change shakes one of them out of the atom entirely. Eventually the ion picks up an electron from its surroundings.'],
+   ['Gamma','If any light comes out of this it will be soft ultraviolet from the electrons, not me. I am a <i>nuclear</i> photon.']],
+  facts:'<b>Atomic aftermath.</b> The daughter starts as ¹⁴N⁺ with carbon\'s six-electron configuration and relaxes into nitrogen ion states. Sudden-charge-change "shake-off" sometimes ejects an extra electron. Any photons come from electron relaxation, at eV scale: not nuclear gamma rays.' },
+
+{ t:'Ep 8: Reunion', svg: () => `${trio(260,185)}${ball(260,128,13,C.p,'Pia')}${arrow(276,125,true)}${ball(260,242,12,C.n,'Nico')}${arrow(276,246,true)}${label(260,30,'¹⁴N ground state, J^π = 1⁺, stable',C.ink,14)}${label(260,330,'Binyamin\'s architecture: 3α core + ³S₁ proton–neutron pair')}`,
+  lines:[['Narrator','The nucleus is now nitrogen-14, the same species Nia moved into at the start. It is stable and will stay this way.'],
+   ['Pia','Nico and I are spin-aligned now. Total spin one. It is a different kind of pair.'],
+   ['Nico','Honestly, it suits us.'],
+   ['Ada','The Trio is unchanged. We always are.'],
+   ['Narrator','The cycle is closed: nitrogen became carbon became nitrogen. The difference: one electron and one antineutrino loose in the world.']],
+  facts:'<b>Daughter.</b> The ¹⁴N ground state is J<sup>π</sup> = 1⁺. In Binyamin\'s M04 it is the 3α core with a ³S₁ proton–neutron pair (its proton–neutron separation energy is printed as S_d). It is stable: 99.6% of natural nitrogen.' },
+
+{ t:'Post-credits: why so slow?', svg: () => `${trio(260,185)}${ball(260,128,12,C.n,'?','pulse')}${ball(260,242,12,C.n,'')}${label(260,30,'The open question of this season',C.ink,14)}${label(260,330,'Allowed, yet thousands of times slower than its peers')}${gammaGuy(470,80,'see you in ¹⁴N*')}`,
+  lines:[['Narrator','Why did Nia wait 5,700 years for something the rules allow to happen fast?'],
+   ['Narrator (Conventional voice)','Ab initio calculations trace it to three-nucleon forces. They cause a near-perfect cancellation in the transition matrix element (Maris et al., 2011).'],
+   ['Narrator (Binyamin\'s voice)','His theory already has a β-decay formula: it gets the free neutron to 5% and five other decays to within 11% (M05 Stage 4B). Carbon-14 is not in its table yet.'],
+   ['Narrator','So next season\'s cliffhanger: can the continuum picture explain that cancellation from its own geometry, before anyone tells it the answer?'],
+   ['Gamma','And can I please get a role?']],
+  facts:'<b>Sources.</b> P. Maris et al., "Origin of the anomalous long lifetime of ¹⁴C", Phys. Rev. Lett. 106, 202502 (2011), arXiv:1101.5124. Binyamin\'s β half-lives are from <code>trefoil_05_Output.txt</code> (upstream <code>03af72a</code>), Stage 4B. Our audit of which inputs there are computed is in progress. ¹⁴C would be a strong, unseen test for that formula.' },
+];
+
+let i = 0, timer = null;
+const svg = document.getElementById('svg'), script = document.getElementById('script'), dots = document.getElementById('dots');
+EP.forEach((_, k) => { const s = document.createElement('span'); s.onclick = () => show(k); dots.appendChild(s); });
+function show(k) {
+  i = (k + EP.length) % EP.length; const e = EP[i];
+  svg.innerHTML = `<rect width="520" height="360" fill="#0e1116"/>` + e.svg();
+  script.innerHTML = `<div class="ep">Episode ${i} of ${EP.length - 1}</div><h2>${e.t}</h2>` +
+    e.lines.map(([w, l]) => w === 'stage' ? `<div class="line stagedir">${l}</div>` : `<div class="line"><span class="who">${w}:</span> ${l}</div>`).join('') +
+    `<div class="facts">${e.facts}</div>`;
+  [...dots.children].forEach((d, n) => d.classList.toggle('on', n === i));
+}
+document.getElementById('prev').onclick = () => show(i - 1);
+document.getElementById('next').onclick = () => show(i + 1);
+document.getElementById('play').onclick = (ev) => {
+  if (timer) { clearInterval(timer); timer = null; ev.target.textContent = '▶ Auto-play'; }
+  else { timer = setInterval(() => show(i + 1), 9000); ev.target.textContent = '⏸ Pause'; }
+};
+document.addEventListener('keydown', ev => { if (ev.key === 'ArrowRight') show(i + 1); if (ev.key === 'ArrowLeft') show(i - 1); });
+show(parseInt(location.hash.slice(1)) || 0);
+</script>
+</body>
+</html>
