@@ -6,6 +6,10 @@ Start with the [episode menu](episode-menu.md) for shootable shorts, [campus pet
 
 ## What the search turned up
 
+**Final collection: 96 original pitch specimens; 38 retained for their distance from the surveyed examples.** The [combined finder chart](finder-chart.md) gives all 38 with scenes and punchlines. Read the [second editorial review](06-decay-r2.md) for physics and staging corrections. The [Room 214 subscription-generated still](codex-room-214.png) is the screen-look test.
+
+One to table-read first: **The Hem That Filed for Divorce**. A wedding sponsor prints its tipping QR code in iodine-starch on the bride's train. A dab of ascorbate clears enough of the pattern to stop it scanning. When the groom's mother pulls out a checkbook and insists she's the *anonymous* benefactor, the bride hands her the invoice: “Perfect. We can skip the logo.” Test the print at phone distance before the shoot: a QR code can survive damage to a few squares.
+
 The unit is a 20–45-second social reversal you can follow visually. The [brief](00-frame.md) called for two rounds of independently prompted observers; no external judge or named ranking model. A story's distance from the closest surveyed example measures difference on these particular dimensions, not artistic merit or worldwide novelty.
 
 The first [catalog](02-catalog.md) had 57 examples across [13 dimensions](03-slices.md), with no entirely unvisited side. The [first mask](04-mask-r1.md) surfaced 17 unexpectedly empty or thin pairings (10 displayed). In particular, rivals rarely needed to compare a *sequence* of actions to decide a romantic question. That's how we got Duke's three breakfast headshots.
