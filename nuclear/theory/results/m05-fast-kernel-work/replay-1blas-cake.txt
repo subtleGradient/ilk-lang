@@ -1,0 +1,16 @@
+## kernel installed
+== m05core replay: ilk_proj__c99, main() 16.7 s wall, 130.4 s cpu; kernel 99 calls, 0.8 s wall, 3.3 s cpu; peak RSS 150 MiB; load (48.662109375, 36.5263671875, 28.40576171875)
+--- trefoil_05_Output.txt
++++ with m05core
+@@ -163,2 +163 @@
+-=== MODULE 05 COMPLETE (Elapsed: 555.70 s) ===
+-** Process exited - Return Code: 0 **
++=== MODULE 05 COMPLETE (Elapsed: 16.68 s) ===
+real 17.59
+user 125.18
+sys 11.12
+## upstream Python
+=== MODULE 05 COMPLETE (Elapsed: 51.30 s) ===
+real 51.89
+user 146.96
+12:50  up 5 days, 10 mins, 2 users, load averages: 36.54 35.60 28.59

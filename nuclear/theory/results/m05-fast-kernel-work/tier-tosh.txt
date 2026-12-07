@@ -1,0 +1,8 @@
+ilk_proj__c99 28Si 32 1 thread 3.75 s wall 3.7 s cpu load 11.5 -2.2216295586774315
+ilk_proj__c99 56Ni 32 1 thread 7.48 s wall 7.39 s cpu load 11.3 -2.661529142815387
+ilk_proj__x86_64_v3 28Si 32 1 thread 2.67 s wall 2.61 s cpu load 11.2 -2.2216295586775687
+ilk_proj__x86_64_v3 56Ni 32 1 thread 5.48 s wall 5.43 s cpu load 11.5 -2.6615291428152306
+ilk_proj__c99 28Si 32 1 thread 3.79 s wall 3.72 s cpu load 11.4 -2.2216295586774315
+ilk_proj__c99 56Ni 32 1 thread 7.49 s wall 7.34 s cpu load 11.1 -2.661529142815387
+ilk_proj__x86_64_v3 28Si 32 1 thread 2.63 s wall 2.61 s cpu load 10.8 -2.2216295586775687
+ilk_proj__x86_64_v3 56Ni 32 1 thread 5.56 s wall 5.49 s cpu load 11.1 -2.6615291428152306
