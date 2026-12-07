@@ -1,7 +1,7 @@
 ---
 id: task-nuclear-calc-a3-moments
 level: low
-status: pending
+status: in-progress
 blocked_by: []
 ---
 
@@ -24,3 +24,8 @@ They test the spin structure (S, S′ and D-state mixing), not the size.
    diagnostics.
 
 Done when prereg, compute and score are committed in order.
+
+## Status
+
+The [IA operator, sourced comparators and pass rule](../nuclear/theory/results/a3-moments-prereg.md)
+are frozen before running the moment drivers.
