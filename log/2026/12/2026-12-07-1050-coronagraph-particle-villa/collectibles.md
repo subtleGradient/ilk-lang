@@ -1,5 +1,9 @@
 # What fans actually collect
 
+![The three illustrated cast auditions](cast-auditions.jpg)
+
+Full-size boards: [Laundry Club](laundry-club.png) · [Trophy Club](trophy-club.png) · [Jacket Club](jacket-club.png). Editable artwork: [Laundry](laundry-club.svg), [Trophy](trophy-club.svg), [Jacket](jacket-club.svg). The [campus adoption cards](campus-pets.md) extend the same wardrobe and habitat idea to pets.
+
 The first purchase is a favorite little asshole, not a diagram. Give each resident a silhouette, an expression and one belonging they'd deny under oath. Keep those three legible in clay, on a shirt and in sixteen pixels. Proton/neutron is a role; a reversible jacket carries the current affiliation. A jersey change shouldn't make somebody's favorite toy obsolete.
 
 | Visual audition | Tell you can recognize across a room | First physical release | On-screen payoff |
