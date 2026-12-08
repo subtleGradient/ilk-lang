@@ -54,6 +54,23 @@ On the lattice the quartic term is written |D_i n × D_j n|², not (n·(D_i n ×
 
 2. The loop's first table is below.
 
+3. **The §4.1 energy T₀₀ does not hold a charge-1 knot in any run so far** (2026-12-08). T₀₀ = P_c(1 − α_s²) is selected by `prm[3]`, or `-t1`/`-t2` in a theory name:
+
+   | form | density | status |
+   |---|---|---|
+   | `t1` | min(s, 1/ζ) | The paper's T₀₀ under T1. It has no vorticity term, so Derrick scaling leaves no static knot of finite size at γ = 0. |
+   | `t2` | min(s, 1/ζ) + Σ\|D_i n × D_j n\|² | Ours (T3): T₀₀ plus the vorticity energy. |
+
+   - T₀₀ contains no A_ij term. The vorticity enters it only through the load, which T1 writes as s. That is why both forms exist.
+   - A cavitated cell costs a finite 1/ζ, so the cavitation protection of finding 1 is gone: on a lattice a knot can unwind through links that cost a finite amount.
+   - At ζ = 0.04, γ = 0, every knot of both forms ends at Q ≈ 0 (A = 1–6, h = 0.203), and at A = 1 on h = 0.125 too. The Lagrangian control in the same batches keeps its charge.
+   - No charge-1 knot survived at ζ = 0.005–0.1 or γ = 0–1 (not every combination was run). So E(1), b(A) and an E(A) exponent are undefined for T₀₀.
+   - With γ > 0, some multi-charge initial fields (seed 1) keep part of their charge.
+   - Many configurations end with dt = 0: the arrested flow jams at the kink of min. Their leftover energies are not converged minima.
+   - Not tested: whether `t2` has a continuum knot that a much finer lattice would hold. The unwinding seen here goes through lattice-scale links.
+
+   Runs (steady states only, `--no-score`): `runs/20261208-114827` (the main run), `-115344` (ζ and γ), `-115455` (h = 0.125), `-115957` (larger γ).
+
 ## Running
 
 ```sh
