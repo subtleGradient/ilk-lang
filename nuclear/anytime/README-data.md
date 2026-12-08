@@ -29,3 +29,8 @@ From the repository root, run `python3 nuclear/anytime/data.py` (standard librar
   **spent**: any future assessment needs a newly reserved fold.
 - 2026-12-08 (AMT chart worker): a `head -3 dev.csv` showed the header and the first two rows, both fold −1
   (Z = 8). Nothing was used; fold −1 was already spent. `amt_chart.py compare` skips fold −1 rows unread.
+- 2026-12-08 (chart-coverage worker): a second `head dev.csv` showed the same two fold −1 rows (both
+  oxygen). Fold −1 was already spent; nothing was used. **Lesson:** `head` of the file shows reserved
+  rows because they sort first. Any future reserved fold goes in a separate file, never in `dev.csv`.
+- The 52 lockbox cells in `amt_chart.csv` (`f1a218b`) carry model values only, flagged and never compared.
+  Committing them before any lockbox opening makes them frozen predictions, which is allowed.
