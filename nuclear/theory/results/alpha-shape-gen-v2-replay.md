@@ -34,3 +34,18 @@ hits in a single family are not confirmation.
 
 Numerical comparisons use [the v2 reporting driver](../machines/alpha_shape_gen_v2_report.py).
 No timing above was obtained on a forecast target.
+
+## Kernel identity
+
+The [`07f6c56` / `bcd87c1` refactor on cake](alpha-shape-gen-fast-cake-refactor.json)
+passed all 22 original fidelity fixtures against M05 `03af72a` (maximum
+relative error \(7.54\times10^{-10}\)). On the same machine it was bit-identical
+to the previously qualified C build on all 22 fixture outputs and all four
+accepted ³⁶Ar endpoints, including representative counts. Wall time 93.9 s,
+peak 131.8 MiB. New SHA-256 identities:
+
+- `ilk_proj__c99` library: `48503baa20192607c6d62ea06c0c6b29efbf43f3abe8eae008bafe0c8fe97ef4`
+- Python binding: `512f20c89eb37676302a28bbb320f395ca0699589ece437b032d21dcf85cd007`
+
+This qualifies the new cake build for v2; the older tosh panels retain their
+recorded library and binding identities.
