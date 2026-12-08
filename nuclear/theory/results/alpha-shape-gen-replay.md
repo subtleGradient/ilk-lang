@@ -12,7 +12,7 @@ local-grid runs.
 | 6 | 8 | tosh C | 4,948.3 s | 618.5 s | [restart-confirmed](alpha-shape-gen-magnesium-confirmation.json), 8/8; no second basin observed |
 | 7 | 8 | cake C | 5,888.8 s | 736.1 s | [best observed once](alpha-shape-gen-checkpoint-initial.json); 4.24834 MeV to next basin; extend |
 | 8 | 1 | tosh C | 5,998.5 s | 5,998.5 s | [exploratory seed zero only](alpha-shape-gen-sulfur-start0.jsonl) |
-| 9 | 1 | cake C | 1,273.0 s | 1,273.0 s | [exploratory seed zero only](alpha-shape-gen-argon-start0.jsonl) |
+| 9 | 4 | cake C | 20,538.6 s | 5,134.6 s | [seeds 1–3](alpha-shape-gen-argon-seeds1-3.jsonl) give a lower basin than [seed zero](alpha-shape-gen-argon-start0.jsonl); below the eight-start checkpoint |
 
 Times are elapsed per sequential search worker (C with two threads). The
 qualification runs and independent controls are itemized separately below.
@@ -26,8 +26,12 @@ hit rate, a second-basin gap, or a validated model result.
 
 ³⁶Ar seed zero was above the tournament winner: −316.29877 MeV, or
 +7.67673 MeV against the audit's scale-minimized mesh. It passed the local
-grid test at orders 28/40. This is one trial energy, not a validated mass,
-radius or survey of the basins.
+grid test at orders 28/40. Each of three independently displaced starts
+instead reached about −336.861 MeV. The best (start 3, orders 28/40) is
+−336.86193 MeV, **20.56316 MeV below seed zero** and 12.88643 MeV below the
+audit mesh. These starts took 19,265.5 s / 97.4 MiB. With four total starts
+there is no frozen checkpoint; −336.86193 is an exploratory upper bound
+and a benchmark for v2, not a validated mass.
 
 **¹⁶O: a free shape lies below the best regular tetrahedron.** On M05 at `03af72a`,
 one compact lattice start gives \(E_\mathrm{LOCV4}=-132.600564\) MeV and
