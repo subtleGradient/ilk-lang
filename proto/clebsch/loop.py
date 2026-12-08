@@ -60,6 +60,18 @@ def strokes(th: dict) -> dict:
             "total": len(TWEAKS) + free + len(DICTIONARY) + int(terms)}
 
 
+def code_strokes() -> int:
+    """the GPU code's size in tokens (comments and the generated headers excluded): every vulkan kernel and its shared
+    _amt.glsl. One number for the engine; theories that need new kernel code add to it."""
+    import re
+    root = HERE.parent / "clebsch.ilk" / "impl" / "vulkan"
+    n = 0
+    for f in sorted(root.glob("*.comp")) + sorted(root.glob("_*.glsl")):
+        text = re.sub(r"//[^\n]*|/\*.*?\*/", " ", f.read_text(), flags=re.S)
+        n += len(re.findall(r"[A-Za-z_]\w*|\d+\.?\d*(?:e[-+]?\d+)?|\S", text))
+    return n
+
+
 # ------------------------------------------------------------------------------------------------- reality
 
 def reality(amax: int) -> dict:
@@ -224,6 +236,7 @@ def main():
         print(f"  {r['theory']:12s} A={r['A']} seed={r['seed']}  E/NORM {r['E_norm']:.4f}  Q {r['Q']:+.3f}  r {r['r_rms']:.3f}"
               f"  load {r['load_max']:.2f}  edge {r['edge']:.4f}")
     print("\nreality:", {A: (v["nuclide"], f"b={v['b']:.5f}", f"rho={v['rho']:.3f}" if v["rho"] else "rho=-") for A, v in real.items()})
+    print(f"\nGPU code: {code_strokes()} tokens (every theory below runs the same kernels)")
     print(f"\n{'theory':14s} {'strokes':>7s} {'loss':>7s}  per A: b (pred/real), rho (pred/real)")
     for name, s in sorted(sc.items(), key=lambda kv: (kv[1]["loss"], kv[1]["strokes"]["total"])):
         if name == "_null":
