@@ -13,6 +13,7 @@ import ast
 import csv
 import hashlib
 import json
+import re
 import struct
 import zipfile
 from pathlib import Path
@@ -31,6 +32,8 @@ FAMILIES = {
     "fastsearch": "Faster shape search",
     "diffseed": "Diffusion-seeded shapes",
 }
+# Some lanes report under theory/results rather than beside this file.
+REPORTS = {"scale_": "*scale-sensitivity*.md", "fastsearch": "*fast*search*.md", "diffseed": "*diff*seed*.md"}
 RECEIPT_SUFFIXES = {".json", ".jsonl", ".md", ".csv", ".txt", ".log"}
 
 
@@ -79,6 +82,8 @@ def tonight():
     for prefix, title in FAMILIES.items():
         paths = sorted(HERE.glob(prefix + "*"))
         files = [read_receipt(p) for p in paths if p.is_file() and p.suffix in RECEIPT_SUFFIXES]
+        if prefix in REPORTS:
+            files = [read_receipt(p) for p in sorted((HERE.parent / "theory/results").glob(REPORTS[prefix]))] + files
         # Raw run directories are work in progress: count them, don't present them as results.
         raw = [f"{len(list(p.rglob('*')))} raw files in {p.name}/" for p in paths if p.is_dir()]
         found[prefix] = dict(title=title, files=files, raw=", ".join(raw))
@@ -87,7 +92,12 @@ def tonight():
 
 def read_receipt(path):
     """Show a receipt of unknown schema without interpreting it."""
-    item = dict(name=str(path.relative_to(HERE)), text=path.read_text(errors="replace"), facts=[])
+    name = path.name if path.parent == HERE else f"{path.parent.name}/{path.name}"
+    item = dict(name=name, text=path.read_text(errors="replace"), facts=[])
+    if path.suffix == ".md":
+        short = re.search(r"^## In short\n(.*?)(?=^## |\Z)", item["text"], re.M | re.S)
+        item["short"] = short.group(1).strip() if short else ""
+        item["draft"] = "PLACEHOLDER" in item["text"]
     if path.suffix == ".json":
         try:
             item["data"] = json.loads(item["text"])
@@ -171,7 +181,7 @@ def summary(t, g, new, e):
                    f"     {1000 * r['projected_s']:9.2f}  {r['projected_err']:.1e}  {r['reference_s']:7.3f}"
                    f"  {r['speedup']:6.0f}x" + ("  held out" if r["held_out"] else ""))
     if t["quadrature"]:
-        out += ["", f"Caveat: 'exact' means exact to HIS grid. His grid differs from a 48^3 grid by up to"
+        out += ["", f"Caveat: 'exact' means exact to HIS grid. At the printed winners his grid differs from a 48^3 grid by up to"
                     f" {max(t['quadrature'].values()):.4f} fm (compiled kernel, cake)."]
     out += ["Fixed geometries only: no shape or scale search, no energies, no claim about experiment."]
     if g:
@@ -184,6 +194,14 @@ def summary(t, g, new, e):
         names = ", ".join(f["name"] for f in item["files"])
         state = names or (f"pending ({item['raw']}, no report yet)" if item["raw"] else "pending")
         out.append(f"  {item['title']:26} {state}")
+        for f in item["files"]:
+            if f.get("short"):
+                out.append(f"      {f['name']}{' (DRAFT, unfinished)' if f['draft'] else ''} says:")
+                out += [f"        - {claim}" for claim in re.findall(r"^\d+\. \*\*(.+?)\*\*", f["short"], re.M)]
+        for host, device, na, orders, cpu_s, gpu_s, energy, gradient in demo.search_rows(item["files"]):
+            if orders == "14,14,14":
+                out.append(f"      {device}: gradient for {na} alphas {1000 * gpu_s:.0f} ms vs CPU adjoint"
+                           f" {1000 * cpu_s:.0f} ms ({cpu_s / gpu_s:.1f}x), max error {gradient:.1e} MeV/fm")
         for device, precision, n, err, rate, cpu, host in demo.gpu_projection_rows(item["files"]):
             out.append(f"      {device} {precision}: {n} jittered geometries, worst {err:.1e} fm vs our CPU projection;"
                        f" {rate:,.0f}/s vs {cpu:,.0f}/s NumPy on {host} ({rate / cpu:.0f}x)")

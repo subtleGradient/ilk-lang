@@ -46,7 +46,7 @@ def curve(t, g):
         level = max(t["quadrature"].values())
         _, y = xy(1, level)
         marks.append(f'<path d="M{X0} {y}H{X1}" stroke="{BLUE}" stroke-dasharray="6 4"/>'
-                     + text(X1, y - 7, f"his own grid vs a 48³ grid: up to {level:.3f} fm", "end", BLUE))
+                     + text(X1, y - 7, f"his grid vs a 48³ grid, printed winners: up to {level:.3f} fm", "end", BLUE))
     for r in sorted(t["rows"], key=lambda r: r["held_out"]):
         pts = [xy(r["preview_s"], r["preview_err"]), xy(r["projected_s"], r["projected_err"]),
                xy(r["reference_s"], 0)]
@@ -165,6 +165,24 @@ def gpu_energy_table(run):
                      for k, c in run["cores"].items()]))
 
 
+def search_rows(files):
+    """(host, device, alphas, grid, CPU adjoint s, GPU finite-difference s, |dE| MeV, max gradient error)."""
+    rows = []
+    for f in files:
+        data = f.get("data")
+        if f["name"].startswith("fastsearch_gpu_compare") and isinstance(data, dict):
+            rows += [(data["host"], data["device"], r["na"], ",".join(map(str, r["orders"])), r["cpu_adjoint_s"],
+                      r["gpu_fd_s"], abs(r["E_error_MeV"]), r["max_gradient_error"]) for r in data["rows"]]
+    return rows
+
+
+def search_table(rows):
+    return ("<h4>One energy gradient: GPU finite differences against the CPU adjoint</h4>"
+            + table(("Device", "Alphas", "Grid", "CPU adjoint ms", "GPU ms", "Ratio", "|ΔE| MeV", "Max gradient error"),
+                    [(d, n, o, f"{c*1e3:.0f}", f"{g*1e3:.0f}", f"{c/g:.1f}×", f"{e:.1e}", f"{gr:.1e}")
+                     for _, d, n, o, c, g, e, gr in rows]))
+
+
 def tonight_section(new):
     out = ["<h2>Tonight’s other lanes</h2><p>Shown as their receipts state them; this page does not check them.</p>"]
     for item in new.values():
@@ -177,12 +195,18 @@ def tonight_section(new):
         if projections:
             out.append(gpu_projection_table(projections))
         out += [gpu_energy_table(run) for run in gpu_energy_runs(item["files"])]
+        if search_rows(item["files"]):
+            out.append(search_table(search_rows(item["files"])))
+        for f in item["files"]:
+            if f.get("short"):
+                draft = " <small>draft, unfinished</small>" if f["draft"] else ""
+                out.append(f"<h4>{escape(f['name'])}{draft}</h4><div class='report'>{escape(f['short'])}</div>")
         for f in item["files"]:
             body = ""
             if f["facts"]:
                 body += table(("Field", "Value"), [(k, v) for k, v in f["facts"][:60]])
             body += f"<pre>{escape(f['text'][:20000])}</pre>"
-            out.append(f"<details{' open' if f['name'].endswith('.md') else ''}><summary>{escape(f['name'])}"
+            out.append(f"<details><summary>{escape(f['name'])}"
                        f"</summary>{body}</details>")
     return "".join(out)
 
@@ -264,6 +288,7 @@ small{font-weight:400;color:#6d6d64} figure{margin:1rem 0} svg{width:100%;height
 .scroll{overflow-x:auto} table{border-collapse:collapse;font-size:.85rem;white-space:nowrap}
 th,td{text-align:right;padding:.2rem .55rem;border-bottom:1px solid #25292118} th:first-child,td:first-child{text-align:left}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem;max-height:30rem;overflow:auto}
+.report{white-space:pre-wrap;max-width:75ch}
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(20rem,1fr));gap:1rem}
 .pair img{width:100%;image-rendering:pixelated} figcaption{font-size:.85rem;color:#55564e}
 """
