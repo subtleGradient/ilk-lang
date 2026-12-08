@@ -2,7 +2,7 @@
 id: task-nuclear-upstream
 level: medium
 status: pending
-blocked_by: ["task-nuclear-asymmetric-tensor-import", "task-nuclear-asymmetric-tensor-updates", "task-nuclear-upstream-internalize-646c679", "task-nuclear-upstream-internalize-92d3f2a", "task-nuclear-upstream-internalize-17b29b2", "task-nuclear-upstream-internalize-ba1cddc", "task-nuclear-upstream-internalize-7548590"]
+blocked_by: ["task-nuclear-asymmetric-tensor-import", "task-nuclear-asymmetric-tensor-updates", "task-nuclear-upstream-internalize-646c679", "task-nuclear-upstream-internalize-92d3f2a", "task-nuclear-upstream-internalize-17b29b2", "task-nuclear-upstream-internalize-ba1cddc", "task-nuclear-upstream-internalize-7548590", "task-nuclear-upstream-internalize-274105f"]
 ---
 
 # Keep the asymmetric-tensor source current and traceable
