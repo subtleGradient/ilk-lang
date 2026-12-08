@@ -53,7 +53,8 @@ Done when the validation, prereg, run and score are committed in order, with a v
 - [V2 validation and per-count costs](../nuclear/theory/results/alpha-shape-gen-v2-replay.md):
   ¹⁶O, ²⁰Ne and ²⁴Mg each confirmed in 8/8 starts; ²⁸Si's −245.42231 MeV
   basin confirmed in 5/8 starts across two families, 4.24840 MeV below
-  the next observed basin. Five exposed cores remain.
+  the next observed basin. ³²S confirmed in 3/8 starts across compact and
+  mixed families, 5.71607 MeV below the next basin. Four exposed cores remain.
 - Build provenance: active panels retain the qualified pre-refactor library
   and binding. On the next sync after each finishes, requalify `07f6c56` /
   `bcd87c1` against the 22 upstream fixtures and that host's prior compiled

@@ -13,6 +13,7 @@ remains the historical comparison.
 | [²⁰Ne](alpha-shape-gen-v2-neon/checkpoint-08.json) | 8/8, all three families | −165.762191 | −0.000014 | −3.947525 | Matches confirmed v1; no second basin observed |
 | [²⁴Mg](alpha-shape-gen-v2-magnesium/checkpoint-08.json) | 8/8, all three families | −200.646170 | −0.000081 | −13.335293 | Matches confirmed v1; no second basin observed |
 | [²⁸Si](alpha-shape-gen-v2-silicon/checkpoint-08.json) | 5/8, vertex and mixed | −245.422309 | −0.000134 | −16.617262 | Confirms v1's singleton; second basin 4.248405 MeV higher |
+| [³²S](alpha-shape-gen-v2-sulfur/checkpoint-08.json) | 3/8, compact and mixed | −285.358466 | −0.000242 | −12.855769 | Confirms exploratory v1 energy; second basin 5.716068 MeV higher |
 
 ## Cost by α count
 
@@ -25,6 +26,7 @@ Peak memory is per process; it is not summed over starts.
 | 5 | tosh / 3 | 805.8 | 100.7 | 4.2 | 130.2 / 95.3 |
 | 6 | tosh / 3 | 3,032.7 | 379.1 | 0.1 | 131.2 / 79.2 |
 | 7 | tosh / 3 (4 starts), cake / 6 (4 starts) | 3,379.7 + 798.5 | 844.9 tosh; 199.6 cake | 5.1 | 134.4 / 126.2 |
+| 8 | tosh / 3 | 12,182.3 | 1,522.8 | 21.4 | 131.2 / 123.8 |
 
 ## Silicon development test
 
