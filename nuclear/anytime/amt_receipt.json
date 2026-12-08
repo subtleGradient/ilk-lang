@@ -1,0 +1,274 @@
+{
+  "host": "tosh",
+  "platform": "Linux-7.3.6-11-omarchy-x86_64-with-glibc2.44",
+  "numpy": "2.5.5",
+  "python": "3.12.16",
+  "pin": "03af72a",
+  "first_preview_fm": 2.617322193435838,
+  "first_query_s": 0.3036352100025397,
+  "first_ref_fm": 2.5808546157895207,
+  "first_reference_s": 0.19532986500416882,
+  "batch_queries": [
+    [
+      "20Ne",
+      0.96
+    ],
+    [
+      "20Ne",
+      0.98
+    ],
+    [
+      "20Ne",
+      1.02
+    ],
+    [
+      "20Ne",
+      1.04
+    ],
+    [
+      "40Ca",
+      0.96
+    ],
+    [
+      "40Ca",
+      0.98
+    ],
+    [
+      "40Ca",
+      1.02
+    ],
+    [
+      "40Ca",
+      1.04
+    ]
+  ],
+  "batch_values_fm_and_seconds": {
+    "preview": [
+      [
+        2.9899936912939764,
+        3.0187974829546436,
+        3.0781165434596414,
+        3.10860272633391,
+        3.324758069323768,
+        3.356464423091183,
+        3.421938643820904,
+        3.4556881309694627
+      ],
+      0.014656607003416866
+    ],
+    "projected": [
+      [
+        2.95504073325422,
+        2.982660734152629,
+        3.0396565098955692,
+        3.0690050365328374,
+        3.3028212050708277,
+        3.333858972013332,
+        3.3979558160038024,
+        3.4309967688733702
+      ],
+      0.07020742297754623
+    ],
+    "reference": [
+      [
+        2.9550407332542203,
+        2.9826607341526294,
+        3.0396565098955683,
+        3.069005036532837,
+        3.302821205070827,
+        3.3338589720133314,
+        3.397955816003802,
+        3.4309967688733702
+      ],
+      21.736748150986386
+    ]
+  },
+  "held_out": [
+    "20Ne",
+    "40Ca"
+  ],
+  "rows": [
+    {
+      "core": "16O",
+      "factor": 1.0,
+      "scale_fm": 1.6,
+      "arch": "T_d Tetrahedron",
+      "rotations": 432,
+      "preview_fm": 2.5945297726797665,
+      "projected_fm": 2.5584304452404085,
+      "reference_fm": 2.5584304452404085,
+      "prep_s": 0.0007828969974070787,
+      "preview_s": 0.00017085199942812324,
+      "projected_s": 0.0031839790171943605,
+      "reference_s": 0.054899394017411396
+    },
+    {
+      "core": "24Mg",
+      "factor": 1.0,
+      "scale_fm": 1.98,
+      "arch": "D_2h Prolate Bitetrahedron",
+      "rotations": 360,
+      "preview_fm": 2.968085791878554,
+      "projected_fm": 2.9462802824786247,
+      "reference_fm": 2.9462802824786247,
+      "prep_s": 0.0010457619791850448,
+      "preview_s": 0.00016577800852246583,
+      "projected_s": 0.004367909015854821,
+      "reference_s": 0.12563779798801988
+    },
+    {
+      "core": "28Si",
+      "factor": 1.0,
+      "scale_fm": 2.35,
+      "arch": "D_5h Pentagonal Bipyramid",
+      "rotations": 360,
+      "preview_fm": 3.24272042291939,
+      "projected_fm": 3.217606355771163,
+      "reference_fm": 3.2176063557711636,
+      "prep_s": 0.0013467140088323504,
+      "preview_s": 0.00018289798754267395,
+      "projected_s": 0.005492664000485092,
+      "reference_s": 0.4732073819905054
+    },
+    {
+      "core": "32S",
+      "factor": 1.0,
+      "scale_fm": 2.05,
+      "arch": "D_2d Bisdisphenoid",
+      "rotations": 432,
+      "preview_fm": 3.1429312630160733,
+      "projected_fm": 3.119671232175354,
+      "reference_fm": 3.1196712321753544,
+      "prep_s": 0.001667656993959099,
+      "preview_s": 0.00020303597557358444,
+      "projected_s": 0.00784507198841311,
+      "reference_s": 1.3823702890076675
+    },
+    {
+      "core": "36Ar",
+      "factor": 1.0,
+      "scale_fm": 2.18,
+      "arch": "D_3h Tricapped Prism",
+      "rotations": 360,
+      "preview_fm": 3.355513344235215,
+      "projected_fm": 3.3252372522463465,
+      "reference_fm": 3.3252372522463465,
+      "prep_s": 0.0021314399782568216,
+      "preview_s": 0.000199721020180732,
+      "projected_s": 0.008262585994089022,
+      "reference_s": 0.6106985599908512
+    },
+    {
+      "core": "52Fe",
+      "factor": 1.0,
+      "scale_fm": 2.55,
+      "arch": "I_h Icosahedral 1a+12a",
+      "rotations": 432,
+      "preview_fm": 3.6670169344805483,
+      "projected_fm": 3.6475770107829852,
+      "reference_fm": 3.6475770107829857,
+      "prep_s": 0.006007340009091422,
+      "preview_s": 0.00022880500182509422,
+      "projected_s": 0.018038477981463075,
+      "reference_s": 13.570990994980093
+    },
+    {
+      "core": "56Ni",
+      "factor": 1.0,
+      "scale_fm": 2.68,
+      "arch": "O_h FCC Cage (6a+8a)",
+      "rotations": 432,
+      "preview_fm": 3.744564329114278,
+      "projected_fm": 3.7337380402336997,
+      "reference_fm": 3.7337380402337,
+      "prep_s": 0.009245371009455994,
+      "preview_s": 0.00023326498921960592,
+      "projected_s": 0.01596026899642311,
+      "reference_s": 5.800690261996351
+    },
+    {
+      "core": "20Ne",
+      "factor": 1.0,
+      "scale_fm": 1.7,
+      "arch": "C_3v Stretched Pin (4a+a)",
+      "rotations": 360,
+      "preview_fm": 3.048176555445167,
+      "projected_fm": 3.010870420189613,
+      "reference_fm": 3.010870420189613,
+      "prep_s": 0.000990402011666447,
+      "preview_s": 0.00018419499974697828,
+      "projected_s": 0.003189509006915614,
+      "reference_s": 0.06770839702221565
+    },
+    {
+      "core": "20Ne",
+      "factor": 0.97,
+      "scale_fm": 1.649,
+      "arch": "C_3v Stretched Pin (4a+a)",
+      "rotations": 360,
+      "preview_fm": 3.004322795846985,
+      "projected_fm": 2.9687762226814574,
+      "reference_fm": 2.968776222681457,
+      "prep_s": 0.0009364039869979024,
+      "preview_s": 0.0001778830192051828,
+      "projected_s": 0.0031412600073963404,
+      "reference_s": 0.06717165699228644
+    },
+    {
+      "core": "20Ne",
+      "factor": 1.03,
+      "scale_fm": 1.751,
+      "arch": "C_3v Stretched Pin (4a+a)",
+      "rotations": 360,
+      "preview_fm": 3.093292291760292,
+      "projected_fm": 3.0542613653223922,
+      "reference_fm": 3.054261365322392,
+      "prep_s": 0.0008679520105943084,
+      "preview_s": 0.00016848399536684155,
+      "projected_s": 0.0032102600089274347,
+      "reference_s": 0.06752519399742596
+    },
+    {
+      "core": "40Ca",
+      "factor": 1.0,
+      "scale_fm": 2.32,
+      "arch": "D_4d Bicapped Antiprism",
+      "rotations": 432,
+      "preview_fm": 3.388860866086588,
+      "projected_fm": 3.365573416651318,
+      "reference_fm": 3.3655734166513187,
+      "prep_s": 0.002625420020194724,
+      "preview_s": 0.0001967799908015877,
+      "projected_s": 0.011067429004469886,
+      "reference_s": 5.537567927007331
+    },
+    {
+      "core": "40Ca",
+      "factor": 0.97,
+      "scale_fm": 2.2504,
+      "arch": "D_4d Bicapped Antiprism",
+      "rotations": 432,
+      "preview_fm": 3.3405244724806256,
+      "projected_fm": 3.3182549856582533,
+      "reference_fm": 3.318254985658252,
+      "prep_s": 0.0031688330054748803,
+      "preview_s": 0.00020505799329839647,
+      "projected_s": 0.011996653978712857,
+      "reference_s": 5.53390344500076
+    },
+    {
+      "core": "40Ca",
+      "factor": 1.03,
+      "scale_fm": 2.3895999999999997,
+      "arch": "D_4d Bicapped Antiprism",
+      "rotations": 432,
+      "preview_fm": 3.4387300586769842,
+      "projected_fm": 3.4143945867849053,
+      "reference_fm": 3.4143945867849053,
+      "prep_s": 0.003200571023626253,
+      "preview_s": 0.00021093199029564857,
+      "projected_s": 0.011316115007502958,
+      "reference_s": 5.547132586012594
+    }
+  ]
+}
