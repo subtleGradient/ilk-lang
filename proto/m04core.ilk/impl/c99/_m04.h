@@ -529,11 +529,13 @@ static int m04_check(const m04_job *j) {
 }
 
 /* Rotations are independent items; each writes only its own outputs, so results do not depend on the thread count.
- * `work` is a rough size of one item: a call gets one thread per 1e5 of it, since a thread given less costs
- * more than it saves. */
+ * `work` is a rough size of one item: a call gets one thread per M04_THREAD_WORK of it, since a thread given too little
+ * costs more than it saves. 1e5 until 2026-12-07; 2000 makes a full main() 16 to 20% faster on cake and tosh
+ * (nuclear/theory/results/ilk-shared-pool.md). */
+#define M04_THREAD_WORK 2000
 static int m04_each_rotation(m04_job *j, par_item_fn fn, void *ctx, size_t scratch, long work) {
     long nth = par_threads((long)j->nthreads);
-    long worth = 1 + work * (long)j->nrot / 100000;
+    long worth = 1 + work * (long)j->nrot / M04_THREAD_WORK;
     if (nth > worth) nth = worth;
     j->stats[4] = nth < j->nrot ? nth : j->nrot;
     return par_run(nth, (long)j->nrot, 1, scratch, fn, ctx) ? 2 : 0;

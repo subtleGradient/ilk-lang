@@ -1,0 +1,8 @@
+before-100000  wall 68.5 s cpu 220 s load 3.1 | slater 43.2 delta 7.0 gordon 3.3 r2 5.4 q2 3.8
+after-100000   wall 68.7 s cpu 220 s load 6.8 | slater 43.1 delta 7.1 gordon 3.3 r2 5.4 q2 3.8
+before-2000    wall 59.8 s cpu 239 s load 7.8 | slater 40.6 delta 3.8 gordon 3.1 r2 2.9 q2 1.5
+after-2000     wall 56.9 s cpu 235 s load 9.4 | slater 40.3 delta 3.4 gordon 2.7 r2 2.8 q2 1.4
+before-100000  wall 69.6 s cpu 224 s load 9.0 | slater 43.8 delta 7.2 gordon 3.3 r2 5.6 q2 3.8
+after-100000   wall 68.7 s cpu 223 s load 8.3 | slater 43.4 delta 7.1 gordon 3.3 r2 5.3 q2 3.8
+before-2000    wall 60.2 s cpu 241 s load 8.6 | slater 40.9 delta 3.8 gordon 3.2 r2 2.9 q2 1.5
+after-2000     wall 57.8 s cpu 238 s load 8.7 | slater 40.8 delta 3.4 gordon 2.8 r2 2.8 q2 1.4

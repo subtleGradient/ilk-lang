@@ -2,7 +2,8 @@
 # Before and after, interleaved, on one host, from the repository root:  speed.sh OUTDIR [REPS]
 #   before   the packages in before/ (3f4041b: threads started on every call)
 #   after    the working tree (persistent pool)
-#   grain    after, with m04core's one-thread-per-1e5-work cap lowered to 2e4 (M04 only; not committed code)
+#   grain    after, with m04core's one-thread-per-1e5-work cap lowered to 2e4 (M04 only)
+# Measured before the cap changed: this script reproduces its receipt at the commit that recorded it.
 # Each arm: all nine M05 cores at N = 48 (all CPUs, one thread) and one full M04 main() (all CPUs, one thread).
 set -euo pipefail
 D=$(mkdir -p "$1" && cd "$1" && pwd)
@@ -41,7 +42,7 @@ for rep in $(seq 1 "$REPS"); do
     done
 done
 echo "== M04 full main(): every recorded matrix, spectrum and B(E2) result against before-1/c"
-for p in "$D"/*/m04/c "$D"/*/m04/c-1t; do
-    if [ -f "$p.npz" ]; then ilk-python nuclear/theory/results/m04-fast-kernel-work/bits.py "$D/before-1/m04/c" "$p"; fi
+for f in "$D"/*/m04/*.npz; do
+    ilk-python nuclear/theory/results/m04-fast-kernel-work/bits.py "$D/before-1/m04/c" "${f%.npz}"
 done | sed "s|$D/||g" | tee "$D/m04-bits.txt"
 ilk-python $W/speed_table.py "$D" | tee "$D/tables.md"
