@@ -5696,7 +5696,7 @@
     "rand 8: B ∈ {1, 3}; N ∈ {6, 9}; hq ∈ {256}; steps ∈ {1}; n ~ N(0, 0.01); v ~ N(0, 0.01); na ~ N(0, 0.01); ga ~ N(0, 0.01); st ~ U(0.001, 0.002); prm ~ U(2.5, 5.5) · tol abs 5e-3, rel 2e-3  [4 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-08 12:10",
+   "checked": "2026-12-08 12:11",
    "toolchain": "9d6fbe5cb257"
   }
  },
@@ -7784,6 +7784,45 @@
    "unit": "e9fec69cfcac0246",
    "platform": "linux-x86_64-x86_64_v3",
    "toolchain": "9e0dda8329d4"
+  },
+  {
+   "at": "2026-12-08 12:07:01",
+   "cmd": "check",
+   "package": "clebsch",
+   "only": [
+    "relax"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-08 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "998799fbb3bbf600",
+   "platform": "linux-x86_64-x86_64_v3",
+   "toolchain": "9e0dda8329d4"
+  },
+  {
+   "at": "2026-12-08 12:07:36",
+   "cmd": "check",
+   "package": "clebsch",
+   "only": [
+    "relax"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-08 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "998799fbb3bbf600",
+   "platform": "linux-x86_64-x86_64_v3",
+   "toolchain": "9e0dda8329d4"
+  },
+  {
+   "at": "2026-12-08 12:11:32",
+   "cmd": "check",
+   "package": "clebsch",
+   "only": [
+    "relax"
+   ],
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-08 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "d7edc9a4cb2d5d14",
+   "platform": "darwin-arm64-aarch64_amx-aarch64",
+   "toolchain": "9d6fbe5cb257"
   }
  ],
  "bud": {

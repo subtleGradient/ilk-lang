@@ -7,6 +7,7 @@ bin/ folder: the loop runs right after a check, and the check is what makes thos
 from __future__ import annotations
 
 import ctypes
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -19,7 +20,8 @@ _libs: dict = {}
 
 def _lib(tier: str):
     if tier not in _libs:
-        path = SCRATCH / ("libclebsch.so" if tier == "c99" else f"libclebsch_{tier}.so")
+        ext = ".dylib" if sys.platform == "darwin" else ".so"
+        path = SCRATCH / (f"libclebsch{ext}" if tier == "c99" else f"libclebsch_{tier}{ext}")
         if not path.exists():
             raise RuntimeError(f"no {path}: run ilk check first")
         if tier != "c99":
