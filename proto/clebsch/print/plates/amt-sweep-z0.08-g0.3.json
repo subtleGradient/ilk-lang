@@ -1,0 +1,36 @@
+{
+ "id": "amt-sweep-z0.08-g0.3",
+ "label": "AMT knot sweep, zeta 0.08, gamma 0.3",
+ "family": "continuum",
+ "strokes": 7,
+ "strokes_breakdown": {
+  "tweaks": 2,
+  "free": 2,
+  "dictionary": 2,
+  "terms": 1
+ },
+ "fitted_on": "none",
+ "axes": "A",
+ "compute_s": 198.7393937110901,
+ "provenance": {
+  "script": "proto/clebsch/print/plates_amt.py",
+  "run": "proto/clebsch/runs/20261208-011151.json",
+  "theory": "z0.08-g0.3",
+  "constants": {
+   "zeta": 0.08,
+   "gamma": 0.3
+  },
+  "lattice": {
+   "N": 64,
+   "hq": 208,
+   "seeds": 2,
+   "laps": 20,
+   "steps": 400,
+   "tol": 2e-05,
+   "tier": "vulkan"
+  },
+  "value": "(1 - E(A)/(A*E(1))) * 938918.7 keV, lowest-energy steady state per A (loop.py score() filter)",
+  "compute_s": "wall_s of the one batch shared by all 16 sweep variants",
+  "selection": "No constant was fitted by an optimizer. But loop.py scored the zeta x gamma sweep against A = 2-4 before judge v0 was frozen, and A = 2 and A = 4 are judge-v0 A-axis lockbox cells, so those cells are not unseen by whoever chose theory constants."
+ }
+}
