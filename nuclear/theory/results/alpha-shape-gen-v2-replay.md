@@ -12,6 +12,7 @@ remains the historical comparison.
 | [¹⁶O](alpha-shape-gen-v2-oxygen/checkpoint-08.json) | 8/8, all three families | −132.600757 | +0.0000005 | −0.171114 | Matches confirmed v1; no second basin observed |
 | [²⁰Ne](alpha-shape-gen-v2-neon/checkpoint-08.json) | 8/8, all three families | −165.762191 | −0.000014 | −3.947525 | Matches confirmed v1; no second basin observed |
 | [²⁴Mg](alpha-shape-gen-v2-magnesium/checkpoint-08.json) | 8/8, all three families | −200.646170 | −0.000081 | −13.335293 | Matches confirmed v1; no second basin observed |
+| [²⁸Si](alpha-shape-gen-v2-silicon/checkpoint-08.json) | 5/8, vertex and mixed | −245.422309 | −0.000134 | −16.617262 | Confirms v1's singleton; second basin 4.248405 MeV higher |
 
 ## Cost by α count
 
@@ -23,6 +24,7 @@ Peak memory is per process; it is not summed over starts.
 | 4 | tosh / 3 | 86.1 | 10.8 | 1.8 | 98.1 / 95.3 |
 | 5 | tosh / 3 | 805.8 | 100.7 | 4.2 | 130.2 / 95.3 |
 | 6 | tosh / 3 | 3,032.7 | 379.1 | 0.1 | 131.2 / 79.2 |
+| 7 | tosh / 3 (4 starts), cake / 6 (4 starts) | 3,379.7 + 798.5 | 844.9 tosh; 199.6 cake | 5.1 | 134.4 / 126.2 |
 
 ## Silicon development test
 
@@ -30,7 +32,12 @@ Peak memory is per process; it is not summed over starts.
 tosh (three threads; 131.2 MiB peak). Both vertex starts reached −245.422 MeV
 without being seeded from the v1 result. The compact and mixed starts reached
 −240.985 and −226.638 MeV. Four starts are not a frozen checkpoint, and two
-hits in a single family are not confirmation.
+hits in a single family did not confirm it. At the completed
+[eight-start checkpoint](alpha-shape-gen-v2-silicon/checkpoint-08.json), all
+four vertex starts (0, 2, 4, 6) and mixed start 7 reproduced the basin.
+The best, start 4, gave \(r_\mathrm{ch}=3.07184\) fm. The mixed-family hit
+was 0.000804 MeV above the best and passed the full shape test. Thus v2
+resolved this exposed development case at its first eligible checkpoint.
 
 Numerical comparisons use [the v2 reporting driver](../machines/alpha_shape_gen_v2_report.py).
 No timing above was obtained on a forecast target.

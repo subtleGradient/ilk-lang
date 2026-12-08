@@ -49,7 +49,11 @@ Done when the validation, prereg, run and score are committed in order, with a v
   descent from Euler order 10, and three independent hits spanning at least
   two seed families. Revalidate on all nine exposed cores. V1 receipts stay
   separate and set the energy benchmarks. V2 has no forecast credit until
-  it confirms or beats the low ²⁸Si basin and its costs are measured.
+  the exposed-core validation and cost assessment finish.
+- [V2 validation and per-count costs](../nuclear/theory/results/alpha-shape-gen-v2-replay.md):
+  ¹⁶O, ²⁰Ne and ²⁴Mg each confirmed in 8/8 starts; ²⁸Si's −245.42231 MeV
+  basin confirmed in 5/8 starts across two families, 4.24840 MeV below
+  the next observed basin. Five exposed cores remain.
 - Build provenance: active panels retain the qualified pre-refactor library
   and binding. On the next sync after each finishes, requalify `07f6c56` /
   `bcd87c1` against the 22 upstream fixtures and that host's prior compiled
