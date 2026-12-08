@@ -41,6 +41,7 @@ The unit holds this worktree's path and bun's path, so edit both if either moves
 | `/` | the poster as a canvas, with the side panel. `?ink=` picks the ink; `#nuc-26-30` is the selection |
 | `/nuclide/<id>/` | one nuclide, standalone. `/nuclide/56Fe`, `Fe56` and `Fe-56` redirect to it |
 | `/chart.svg?ink=…` or `/chart-<ink>.svg` | the poster alone (`chart-residual-<plate>.svg`) |
+| `/3d` | the paper's proton and neutron trefoils in WebGL, drag to rotate ([`viewer3d.ts`](viewer3d.ts)). Not yet on the poster |
 | `/paper/<id>.txt` | the paper from [nuclear/papers](../../../nuclear/papers/README.md), if the file exists here |
 
 | `ink` | Colour of a square |
