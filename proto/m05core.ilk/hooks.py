@@ -14,7 +14,10 @@ ROOT = PKG.parents[1]
 BINDING = PKG / "m05core.py"
 PREP = PKG / "m05prep.py"
 COMMON = ROOT / "nuclear/theory/machines/m05final_common.py"
-UPSTREAM = ROOT / "repos/asymmetric-tensor/Nuclear Geometry/trefoil_05_supernucleon_periodic_ladder.py"
+_PIN_SPEC = importlib.util.spec_from_file_location("upstream_pin", ROOT / "nuclear/theory/machines/upstream_pin.py")
+_PIN = importlib.util.module_from_spec(_PIN_SPEC)
+_PIN_SPEC.loader.exec_module(_PIN)
+UPSTREAM = _PIN.path("trefoil_05_supernucleon_periodic_ladder.py")   # 03af72a: the vendored file if it is the pin, else nuclear/upstream-pins/03af72a
 
 
 def _load(path, name):

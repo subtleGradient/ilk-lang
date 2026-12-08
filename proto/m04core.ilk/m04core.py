@@ -38,7 +38,6 @@ from numpy.polynomial.legendre import leggauss
 PKG = Path(__file__).resolve().parent
 ROOT = PKG.parents[1]
 COMMON = PKG.parent / "common.ilk/impl"      # the vector exp and the thread pool
-UPSTREAM = ROOT / "repos/asymmetric-tensor/Nuclear Geometry/trefoil_04_part2_quantum_gcm_z3_to_z7.py"
 SHA256 = "7d8d41dd90788d25c5709f00ed635a2996aa0190c2a3ebb18595f24c7285582f"
 CFLAGS = ["-O2", "-ffp-contract=off", "-fno-math-errno"]
 COLUMNS = ("slater", "box", "gordon", "r2", "q2")
@@ -50,6 +49,18 @@ POINTERS = ("zp_u", "bp_u", "sp_u", "cp_u", "zn_u", "bn_u", "sn_u", "cn_u",
             "zp_v0", "bp_v", "cp_v", "zn_v0", "bn_v", "cn_v", "zp_v", "sp_v", "zn_v", "sn_v")
 STAT_NAMES = ("points", "pairs", "centres", "third_points", "threads", "vector_width")
 
+
+
+def _pinned(name):
+    """03af72a file `name` via nuclear/theory/machines/upstream_pin.py (vendored copy if it is the pin, else the
+    pinned copy). repos/ moved to 22b2b43 on 2026-12-08."""
+    spec = importlib.util.spec_from_file_location("upstream_pin", ROOT / "nuclear/theory/machines/upstream_pin.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.path(name)
+
+
+UPSTREAM = _pinned("trefoil_04_part2_quantum_gcm_z3_to_z7.py")
 
 class Job(ctypes.Structure):
     _fields_ = ([(n, ctypes.c_int64) for n in ("np", "nn", "nrot", "nthreads", "flags", "nc")] +

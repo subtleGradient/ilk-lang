@@ -55,10 +55,13 @@ except ImportError:      # `lookup` needs only the standard library
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-UP = ROOT / "repos/asymmetric-tensor/Nuclear Geometry"
-M03_PATH = UP / "trefoil_03_part2_fewbody_quantum_a1_to_a5.py"
+_PIN_SPEC = importlib.util.spec_from_file_location("upstream_pin", ROOT / "nuclear/theory/machines/upstream_pin.py")
+_PIN = importlib.util.module_from_spec(_PIN_SPEC)
+_PIN_SPEC.loader.exec_module(_PIN)    # 03af72a files: vendored if it is the pin, else nuclear/upstream-pins/03af72a
+M03_PATH = _PIN.path("trefoil_03_part2_fewbody_quantum_a1_to_a5.py")
+M05_PATH = _PIN.path("trefoil_05_supernucleon_periodic_ladder.py")
 M03_SHA = "6cdebff4e825d0caae28c0acb7830b6dbe7b209b3e99e884c962ec2b550fdd6a"
-M04_PATH = UP / "trefoil_04_part2_quantum_gcm_z3_to_z7.py"
+M04_PATH = _PIN.path("trefoil_04_part2_quantum_gcm_z3_to_z7.py")
 M04_SHA = "7d8d41dd90788d25c5709f00ed635a2996aa0190c2a3ebb18595f24c7285582f"
 M04_RECEIPT = ROOT / "nuclear/theory/results/m04-fast-kernel-work/runs/cake/c.txt"
 VARIANT = ROOT / "nuclear/theory/results/m05-final-audit-work/variant-cake.txt"
@@ -109,7 +112,7 @@ def run_m03():
     if sha(M03_PATH) != M03_SHA:
         raise SystemExit("M03 sha256 changed")
     t0 = time.time()
-    out = subprocess.run([sys.executable, M03_PATH.name], cwd=UP, capture_output=True, text=True, check=True).stdout
+    out = subprocess.run([sys.executable, M03_PATH.name], cwd=M03_PATH.parent, capture_output=True, text=True, check=True).stdout
     rows = {}
     m = re.search(r"E_d=([-+0-9.]+) MeV, r_E=([0-9.]+) fm", out)
     rows[(1, 1)] = (float(m.group(1)), float(m.group(2)))
@@ -554,7 +557,7 @@ def build(args):
         "env": {"host": socket.gethostname(), "platform": platform.platform(), "python": platform.python_version(),
                 "numpy": np.__version__, "scipy": scipy.__version__, "cpu_count": os.cpu_count(),
                 "time_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                "m05_sha256": sha(UP / "trefoil_05_supernucleon_periodic_ladder.py"), "m04_sha256": sha(M04_PATH),
+                "m05_sha256": sha(M05_PATH), "m04_sha256": sha(M04_PATH),
                 "m03_sha256": sha(M03_PATH), "amt_chart_sha256": sha(__file__), "m04_source": m04_src,
                 "m05core_tier": os.environ.get("M05CORE_TIER", "auto"), "peak_rss_mib": peak_rss_mib()},
         "timing": timing, "cells": len(rows), "counts": counts, "lockbox_cells_with_value": counts_lockbox,

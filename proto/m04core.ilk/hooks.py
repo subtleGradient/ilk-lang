@@ -12,7 +12,10 @@ from pathlib import Path
 PKG = Path(__file__).resolve().parent
 ROOT = PKG.parents[1]
 BINDING = PKG / "m04core.py"
-UPSTREAM = ROOT / "repos/asymmetric-tensor/Nuclear Geometry/trefoil_04_part2_quantum_gcm_z3_to_z7.py"
+_PIN_SPEC = importlib.util.spec_from_file_location("upstream_pin", ROOT / "nuclear/theory/machines/upstream_pin.py")
+_PIN = importlib.util.module_from_spec(_PIN_SPEC)
+_PIN_SPEC.loader.exec_module(_PIN)
+UPSTREAM = _PIN.path("trefoil_04_part2_quantum_gcm_z3_to_z7.py")   # 03af72a: the vendored file if it is the pin, else nuclear/upstream-pins/03af72a
 
 # Golden cases: column -> indices into that kernel's calls in main(), in order (m04core.call_list).
 CASES = {

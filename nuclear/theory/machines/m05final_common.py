@@ -15,9 +15,19 @@ import sys
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
-M05_PATH = os.path.join(ROOT, "repos", "asymmetric-tensor", "Nuclear Geometry",
-                        "trefoil_05_supernucleon_periodic_ladder.py")
-OUT_PATH = os.path.join(ROOT, "repos", "asymmetric-tensor", "Nuclear Geometry", "trefoil_05_Output.txt")
+def _pinned(name):
+    """03af72a file `name` via nuclear/theory/machines/upstream_pin.py (vendored copy if it is the pin, else the
+    pinned copy). repos/ moved to 22b2b43 on 2026-12-08."""
+    import importlib.util as _u
+    spec = _u.spec_from_file_location("upstream_pin", os.path.join(ROOT, "nuclear", "theory", "machines",
+                                                                   "upstream_pin.py"))
+    mod = _u.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return str(mod.path(name))
+
+
+M05_PATH = _pinned("trefoil_05_supernucleon_periodic_ladder.py")
+OUT_PATH = _pinned("trefoil_05_Output.txt")
 PIN = "03af72a"
 SHA256 = "f49585c12193a5d1c3b29949edcc0bf976c6e8d425407f8e97ee23587b0b94ff"
 
