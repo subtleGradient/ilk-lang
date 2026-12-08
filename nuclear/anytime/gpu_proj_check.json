@@ -1,0 +1,88 @@
+{
+ "provenance": "OURS-numerics",
+ "device": "NVIDIA GeForce GTX 1080",
+ "upstream_python": {
+  "16O": {
+   "c3_MeV": 1.5660361896152608e-11,
+   "locv_MeV": 1.5347723092418164e-12
+  },
+  "20Ne": {
+   "c3_MeV": 1.247713043994736e-11,
+   "locv_MeV": 4.206412995699793e-12
+  },
+  "24Mg": {
+   "c3_MeV": 6.392042450897861e-11,
+   "locv_MeV": 4.0188297134591267e-11
+  },
+  "28Si": {
+   "c3_MeV": 2.1827872842550278e-11,
+   "locv_MeV": 1.0402345651527867e-11
+  }
+ },
+ "gradient": {
+  "32S": {
+   "coordinates": 24,
+   "rms_gradient_MeV_per_fm": 3.2258795081447222,
+   "cpu_central_2threads_s": 17.66263966402039,
+   "gpu": {
+    "0.1": {
+     "max_err_MeV_per_fm": 0.052500499176062476,
+     "rms_err_MeV_per_fm": 0.018971162476990162,
+     "gpu_pipeline_s": 0.2561408850015141
+    },
+    "0.03": {
+     "max_err_MeV_per_fm": 0.005426749163461864,
+     "rms_err_MeV_per_fm": 0.0017556705373935127,
+     "gpu_pipeline_s": 0.19205526800942607
+    },
+    "0.01": {
+     "max_err_MeV_per_fm": 0.0029663627856280073,
+     "rms_err_MeV_per_fm": 0.001190201225705862,
+     "gpu_pipeline_s": 0.1869715110224206
+    },
+    "0.003": {
+     "max_err_MeV_per_fm": 0.008863871263050438,
+     "rms_err_MeV_per_fm": 0.0039069154779389215,
+     "gpu_pipeline_s": 0.18827188402065076
+    },
+    "0.001": {
+     "max_err_MeV_per_fm": 0.034764564674105713,
+     "rms_err_MeV_per_fm": 0.013285667567067902,
+     "gpu_pipeline_s": 0.1865400020033121
+    }
+   }
+  },
+  "40Ca": {
+   "coordinates": 30,
+   "rms_gradient_MeV_per_fm": 4.71464428465258,
+   "cpu_central_2threads_s": 79.84030321100727,
+   "gpu": {
+    "0.1": {
+     "max_err_MeV_per_fm": 0.059399757654432506,
+     "rms_err_MeV_per_fm": 0.019752673622622296,
+     "gpu_pipeline_s": 0.6674489070137497
+    },
+    "0.03": {
+     "max_err_MeV_per_fm": 0.00432898721006314,
+     "rms_err_MeV_per_fm": 0.0017079766153424898,
+     "gpu_pipeline_s": 0.5683519849844743
+    },
+    "0.01": {
+     "max_err_MeV_per_fm": 0.003984652397548416,
+     "rms_err_MeV_per_fm": 0.0016013151797268864,
+     "gpu_pipeline_s": 0.5686498470022343
+    },
+    "0.003": {
+     "max_err_MeV_per_fm": 0.015870043588013694,
+     "rms_err_MeV_per_fm": 0.006114380293916893,
+     "gpu_pipeline_s": 0.5783793969894759
+    },
+    "0.001": {
+     "max_err_MeV_per_fm": 0.047386096440504843,
+     "rms_err_MeV_per_fm": 0.018408609785693288,
+     "gpu_pipeline_s": 0.5698007410101127
+    }
+   }
+  }
+ }
+}
