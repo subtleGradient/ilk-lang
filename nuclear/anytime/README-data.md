@@ -20,3 +20,10 @@ From the repository root, run `python3 nuclear/anytime/data.py` (standard librar
 1. Start from the 1,471 published `fit_ids` in the [heavy-anchor control manifest](../theory/results/anchor-forecast-ld-fit.json): ground-state, measured-mass development cards with `Z,N >= 8`. Only their IDs establish eligibility; their mass values, fit coefficients, and residuals are not inputs.
 2. Recheck the [frozen card split](../gap-loop/holdout.py) and subtract the [lockbox memberships](../gap-loop/lockbox.py), derived from mass coverage metadata and post-2020 IDs. Subtract the twelve heavy-anchor forecast endpoints, all identities in the [upstream observations](../atlas/upstream/observations.csv), the eight [lap-2 endpoints](../gap-loop/lap2-prereg.md), the five [exposed alpha parents](../theory/results/alpha-chartwide-prereg.md), and the pending [⁴²Si forecast](../forecasts/README.md). These exclusions apply to the entire card. The source table, allowlist manifest, and forecast registry are checksum-pinned: a changed edition or pending forecast requires a custody review.
 3. For each line of the frozen radius table, parse the ID prefix and discard ineligible lines before parsing the measurement fields. For surviving IDs retain only a nonblank published `radius_val`. Assign the fold from `Z` alone. No split or inclusion decision depends on a residual.
+
+## Custody incidents
+
+- 2026-12-08 (scale-sensitivity worker): two fold −1 rows of `dev.csv` were displayed in a worker's
+  terminal output. They were not used for fitting or tuning. Fold −1 had already been consumed by the
+  one-time final assessment (`180f33b`, before the exposure), so that score stands. Treat fold −1 as
+  **spent**: any future assessment needs a newly reserved fold.
