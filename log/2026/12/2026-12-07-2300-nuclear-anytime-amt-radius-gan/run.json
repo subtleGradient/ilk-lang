@@ -1,0 +1,68 @@
+{
+ "question": null,
+ "sides": {
+  "A": "openai/gpt-6.2-astra",
+  "B": "claude-agent/opus"
+ },
+ "effort": "high",
+ "rounds": [],
+ "calls": [
+  {
+   "name": "00-gpt-6.2-astra-proposal",
+   "side": "A",
+   "model": "openai/gpt-6.2-astra#high",
+   "role": "propose",
+   "session": "ses_dac2a5dcfffdlOKO6u4CFsT2mZ",
+   "seconds": 131,
+   "tokens": {
+    "input": 72173,
+    "output": 3322,
+    "reasoning": 23
+   },
+   "rc": 0
+  },
+  {
+   "name": "00-opus-proposal",
+   "side": "B",
+   "model": "claude-agent/opus#high",
+   "role": "propose",
+   "session": "ses_dac2a5dcfffeaGgwWrfpSHdY1E",
+   "seconds": 193,
+   "tokens": {
+    "input": 32,
+    "output": 8390,
+    "reasoning": 10298
+   },
+   "rc": 0
+  },
+  {
+   "name": "01a-gpt-6.2-astra-attacks-opus",
+   "side": "A",
+   "model": "openai/gpt-6.2-astra#high",
+   "role": "attack",
+   "session": "ses_dac274339ffeDBAbZnZsQfYPTC",
+   "seconds": 11,
+   "tokens": {
+    "input": 19106,
+    "output": 101,
+    "reasoning": 0
+   },
+   "rc": 1
+  },
+  {
+   "name": "01a-opus-attacks-gpt-6.2-astra",
+   "side": "B",
+   "model": "claude-agent/opus#high",
+   "role": "attack",
+   "session": "ses_dac276b22ffeS47Y7aR6naKeCL",
+   "seconds": 146,
+   "tokens": {
+    "input": 22,
+    "output": 5837,
+    "reasoning": 8745
+   },
+   "rc": 0
+  }
+ ],
+ "started": "2026-12-07T23:07:19"
+}

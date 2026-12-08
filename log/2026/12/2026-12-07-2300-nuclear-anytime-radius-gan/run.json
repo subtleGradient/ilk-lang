@@ -1,0 +1,135 @@
+{
+ "question": null,
+ "sides": {
+  "A": "openai/gpt-6.2-astra",
+  "B": "claude-agent/opus"
+ },
+ "effort": "high",
+ "rounds": [
+  {
+   "round": 1,
+   "verdict_on": {
+    "A": "BLOCKING",
+    "B": "BLOCKING"
+   }
+  }
+ ],
+ "calls": [
+  {
+   "name": "00-opus-proposal",
+   "side": "B",
+   "model": "claude-agent/opus#high",
+   "role": "propose",
+   "session": "ses_dac2d9395ffeA8diWmHzE1acLy",
+   "seconds": 115,
+   "tokens": {
+    "input": 18,
+    "output": 5117,
+    "reasoning": 5526
+   },
+   "rc": 0
+  },
+  {
+   "name": "00-gpt-6.2-astra-proposal",
+   "side": "A",
+   "model": "openai/gpt-6.2-astra#high",
+   "role": "propose",
+   "session": "ses_dac2d9395ffdp7rkIa772QrG64",
+   "seconds": 129,
+   "tokens": {
+    "input": 25447,
+    "output": 2260,
+    "reasoning": 77
+   },
+   "rc": 0
+  },
+  {
+   "name": "01a-gpt-6.2-astra-attacks-opus",
+   "side": "A",
+   "model": "openai/gpt-6.2-astra#high",
+   "role": "attack",
+   "session": "ses_dac2b9b36ffeTXBSocEhw5rx1K",
+   "seconds": 88,
+   "tokens": {
+    "input": 36914,
+    "output": 2214,
+    "reasoning": 52
+   },
+   "rc": 0
+  },
+  {
+   "name": "01a-opus-attacks-gpt-6.2-astra",
+   "side": "B",
+   "model": "claude-agent/opus#high",
+   "role": "attack",
+   "session": "ses_dac2b9b05ffeJunBnhhzwI5ey6",
+   "seconds": 110,
+   "tokens": {
+    "input": 18,
+    "output": 5209,
+    "reasoning": 5933
+   },
+   "rc": 0
+  },
+  {
+   "name": "01b-gpt-6.2-astra-revision",
+   "side": "A",
+   "model": "openai/gpt-6.2-astra#high",
+   "role": "revise",
+   "session": "ses_dac29eebcffe4Ye5BSdz2dA1jO",
+   "seconds": 91,
+   "tokens": {
+    "input": 38961,
+    "output": 2349,
+    "reasoning": 110
+   },
+   "rc": 0
+  },
+  {
+   "name": "01b-opus-revision",
+   "side": "B",
+   "model": "claude-agent/opus#high",
+   "role": "revise",
+   "session": "ses_dac29eed5ffec8eEUlcRa2OLp8",
+   "seconds": 124,
+   "tokens": {
+    "input": 12,
+    "output": 6982,
+    "reasoning": 5798
+   },
+   "rc": 0
+  },
+  {
+   "name": "90-synthesis",
+   "side": "A",
+   "model": "openai/gpt-6.2-astra#high",
+   "role": "synthesize",
+   "session": "ses_dac280863ffePDTd9mRuF1n6Qx",
+   "seconds": 72,
+   "tokens": {
+    "input": 42292,
+    "output": 2282,
+    "reasoning": 64
+   },
+   "rc": 0
+  },
+  {
+   "name": "91-audit",
+   "side": "B",
+   "model": "claude-agent/opus#high",
+   "role": "audit",
+   "session": "ses_dac26ee73ffexpAfAtTVgrXzLt",
+   "seconds": 144,
+   "tokens": {
+    "input": 14,
+    "output": 4581,
+    "reasoning": 10575
+   },
+   "rc": 0
+  }
+ ],
+ "started": "2026-12-07T23:03:48",
+ "converged": false,
+ "final_audit_ok": true,
+ "finished": "2026-12-07T23:13:28"
+}
