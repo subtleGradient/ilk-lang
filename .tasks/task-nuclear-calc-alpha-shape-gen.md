@@ -50,3 +50,9 @@ Done when the validation, prereg, run and score are committed in order, with a v
   two seed families. Revalidate on all nine exposed cores. V1 receipts stay
   separate and set the energy benchmarks. V2 has no forecast credit until
   it confirms or beats the low ²⁸Si basin and its costs are measured.
+- Build provenance: active panels retain the qualified pre-refactor library
+  and binding. On the next sync after each finishes, requalify `07f6c56` /
+  `bcd87c1` against the 22 upstream fixtures and that host's prior compiled
+  outputs. The [fidelity driver](../nuclear/theory/machines/alpha_shape_gen_fast.py)
+  now also compares saved accepted endpoints and fine-grid checks
+  bit-for-bit. Record the new fingerprints in the replay ledger before use.
