@@ -154,3 +154,53 @@ Capture this stuff in @dated-log-notes
 On the same nuclear lane worktree we’ve been working on already.
 
 But this is our new direction, so after capturing my exact words and your final thoughts on them then I’ll decide what work we’ll do first
+
+[The assistant wrote this bundle (commit 94b964a on lane/continuum).]
+
+## 27
+
+lane/nuclear Is our one long lived branch we keep pushing. It has a lot of stuff we may want or need for our lane/continuum work.
+
+I guess squash merge lane/nuclear into main and rebase on top of it.
+
+[The assistant squash-merged lane/nuclear (fb99942) into master as b975f15 and rebased lane/continuum onto it. Then the session switched to Plan mode.]
+
+## 28
+
+Ok now I want to capture .tasks/ for stuff as a blocker graph. Starting with each high level goal and working backwards.
+
+Let’s first clarify this multi-channel “picture” I’ve been talking about. And identify all the different “channels” (it’s not RGB nor CMYK, it’s as if it has many specific Pantone channels that overprint).
+
+Then we’ll need to figure out the looping process for rendering multiple alternative blurry pictures using different methods and keep whichever is least unfit. We shall golf many dimensions. If one method is 10x faster (without cheating) but only a little bit less accurate, it’s probably easier to make it more accurate than to make the other one faster, but try both!
+
+So yes it feels like a lot of wasted effort to do the same thing twice in two different ways. But it results in a faster loop because it’s easier to judge which method is actually better
+
+## 29
+
+The p So I guess what we're really doing is We have the picture already because, you know, society has already been measuring nuclei and stuff for forever. So let's create this picture with these multiple channels now. One channel is the measured data. A separate channel for all of the inferred or calculated data. Separate channels per measurement process, perhaps, if that makes sense. And then separate channels for all of the different data sources, even if it's the same data, you know, it'll overlap in interesting ways, and the overprint will be interesting. You know, using the print publishing analogy here, because it fits my brain. But then what we're doing is adding additional channels to this existing picture. and seeing how it matches up. If we... Blur the whole picture. At the same kind of resolution of the, the channels that were generating, it should be really easy to identify the, the differences between the entire picture and the individual channels. to spot kind of the patterns of differences, which should tell us, that we've got something screwed up. Maybe the theory itself is flawed in some way or incomplete, or maybe the method that we're using is flawed or incomplete. et cetera. But the faster the iteration speed, the better. So that we can. have multiple attempts and multiple competing methods. And multiple competing theory tweaks, et cetera. And really refine our continuum mechanics. programs and stuff. Because yes, we want the final picture. We want to know how everything works, because ideally, we don't just want to, you know, regenerate one of these existing channels, pixel perfect, exactly the way that it exists already, we want to add additional data to the whole picture, you know, fill in the gaps somewhere, and we don't trust that our data isn't just noise. until it aligns with something else. But once it aligns with something else, if it brings in additional detail or additional nuance or additional channels, Like that's when we start to learn things. But we also want, you know, a better method and a better process for generating these things, but the main goal is to improve the theory itself and the Continuum mechanics concept.
+
+## 30
+
+The overprint is basically, Society is understanding of this entire concept. The overprint and the registration issues and the imperfections are as good as society has so far resolved it. And it is what it is. Like, if it sucks, like, well, that's as good as we've gotten so far. And part of the process, like, part of what we're hoping with, with continual mechanics, is not only can we add to this existing picture, but we should be able to increase the resolution of this print a thousandfold. Because we're not just calculating the individual pixels... using complicated math or whatever, we're deriving the process by which we can get these individual dots of ink or whatever. So that we can dramatically increase the resolution at both scales, both at the micro scale. to see the patterns within the patterns of the fluid dynamics that make up the subatomic fluid dynamic stuff, as well as the intergalactic level, a single picture that includes both the nuclear physics and chemistry. and intergalactic. gravitational physics, and everything in between. We're starting with just this one overprint picture for now, just to get. It had, like, weird... The bugs worked out. But once... we have the pattern working... then we can start to dramatically push societies understanding of reality forward. That's the goal.
+
+## 31
+
+> One that needs a constant per nucleus has only memorized them
+
+Yes, and I want to encourage an evolutionary explosion of different methods and attempts and ideas and stuff. But the strict rule must be anything that begins to approach memorizing should be immediately. seen as unfit, and killed with fire immediately, and a tombstone put up, or, I guess, their body hung from a pike outside of the, the city gates as a warning for all that this kind of behavior is absolutely never tolerated. Because it is not just an existential threat to this project, like boo-hoo, we did bad science. But actively harmful to society. Because it's trying to, um, to bring lies into the process. Which is manipulative and morally bankrupt. It's not just a... an alternative technique. It's, The antithesis of this project.
+
+## 32
+
+> Thousands of variants selected against the same data will produce a winner that fits that data by luck: the population memorizes even when each member is honest.
+
+I’m not convinced that this could possibly be true. Imagine a latent space of all possible solutions. Any method of searching this space should be equally valid. One searcher may randomly teleport around the latent space hoping to stumble upon a better solution. Calling it luck feels belittling and smells like smuggling an unconscious bias for a certain kind of search process
+
+## 33
+
+> it's about measuring the winner, not finding it. Its proper name is selection bias
+
+Ah, okay. Thank you for clarifying, because that makes a lot more sense. So what if we, instead of keeping the one least unfit winner, we eliminate all of the objective losers and keep anything that's, you know, roughly in the same ballpark. as we don't know which one is best because the data that we're using to determine is too dang noisy. So. We can only... reliably invalidate things that are just completely off the mark. or suggest things that we just know aren't true. or something like that. And anything that is within the ballpark is like, Well, we don't know. You know, one of these might be better than the others, but we just don't have any way to reliably pick a winner. So it's a tie, basically. You know, no... You know, you don't want somebody to beat you, saying Bolt, just because he had a pimple on his nose that day, you know? Like, everybody that's within the same, um, kind of like ball park, as you say in Bolt, should share the winner's podium, in my opinion. Like, this is not winner take all. This is like, we want to maximize the population of winners. This is more of a marathon. kind of thing of like, if you finish, you're a winner. The only way of of losing is to cheat or to... not arrive at the finish line. If you arrive at some other destination, you are a loser. Because, like, we don't know who you are. We couldn't write down your name at the end. So... Then it's like, okay, well, these things were all kind of equivalent, but this one takes 100 times more compute to arrive at a, you know, good enough answer. So, like, let's focus on the faster ones. I guess. But even still, I guess we shouldn't, you know, just assume that that is the ground truth until we know better. And then we keep refining the theory and the underlying method. And I guess maybe we have an additional score for elegance and simplicity, like, you know, maybe the most elegant, fastest, least incorrect solution is a more good description of how reality works than all the others. I don't know.
+
+## 34
+
+Okay, cool. Go ahead and update our notes with this refinement to our goals or whatever.

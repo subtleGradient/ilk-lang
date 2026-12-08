@@ -4,6 +4,8 @@ Source: [[proto/clebsch/README|README]]
 
 Lane `lane/continuum`. The user's exact words are in [[log/2026/12/2026-12-08-1023-continuum-engine-new-direction/user-words|user-words]]. This note is the assistant's final read of them: what the project is, what was corrected along the way, the rules it runs by, and the open choices. The user will choose what to build first. Nothing here is ratified.
 
+**Updated later on 2026-12-08** (user's messages 28–34). See [Refinement: the overprint and the podium](#refinement-the-overprint-and-the-podium) at the end. Where it differs from the sections above, the refinement wins, and the superseded rules are marked.
+
 ## The project
 
 **Axiom (for this project).** The universe is one continuum medium. Nuclei, chemistry, electromagnetism and gravity are to be derived from its fluid dynamics: one field read through different lenses, not separate fields, and no imported quantum mechanics. Bair-Mosheh's asymmetric metric tensor is the current candidate. It stays until invalidated; if it falls, the continuum premise does not. Testing the premise itself is a separate project of the user's.
@@ -29,7 +31,7 @@ Lane `lane/continuum`. The user's exact words are in [[log/2026/12/2026-12-08-10
 ## The rules the loop runs by
 
 1. **Severe testing** (Mayo, after Popper). A test is worth running in proportion to how likely it is to expose a flaw that exists. Passing an easy test earns nothing.
-2. **A champion and challengers per channel.** Each channel always keeps its least-unfit method. A challenger takes over only by beating it by more than their combined error bars. Every method stays under attack: held-out readings, precisely measured channels, cross-channel consistency, finer resolution.
+2. **A champion and challengers per channel.** *Superseded by the podium below: everyone indistinguishable from the best shares the win.* Each channel always keeps its least-unfit method. A challenger takes over only by beating it by more than their combined error bars. Every method stays under attack: held-out readings, precisely measured channels, cross-channel consistency, finer resolution.
 3. **Spend where the learning is.** Priority is the expected change in the leaderboard per compute-second. That favours channels where contestants disagree most (query by committee), where reality is measured precisely, and where the champion's gap is largest. Channels where everyone agrees, or where reality is vague, wait at idle priority.
 4. **Breadth-first progressive refinement.** Compute the whole picture at once, coarse, then refine every pixel together, like progressive image loading, not one pixel at a time. Every value carries its stated resolution and error bar. A coarse result answers a different, stated question exactly; it is never passed off as the final answer. Refinement goes in layers ordered by information per unit of compute:
    - **1-bit**: bound or not, stable or not, charge kept or not.
@@ -89,3 +91,157 @@ The atlas keeps two layers apart:
 | **Electric lens (v⊥).** | The chart of nuclides is 2D (Z, N), but the model has only A. This is the gate to chemistry. |
 
 The assistant's recommendation is the invalidation test together with the readings layer and judge: the first is cheap and decisive, and the second is permanent.
+
+## Refinement: the overprint and the podium
+
+### The picture is society's overprint, and we add plates
+
+The picture already exists. A century of measurement has printed it, and its flaws (misregistration, gaps, disagreement between sources) are as good as society has resolved so far. It is taken as it is. Our methods add **plates** to it and read the misregistration.
+
+| Plate family | Examples | Role |
+|---|---|---|
+| Measured, per source and per measurement process | AME2020 masses; NUBASE half-lives; charge radii by extraction technique; ENSDF levels; NIST ASD; post-2020 papers | The picture |
+| Conventional systematics | AME/NUBASE `#` estimates; ASD semi-empirical values | Established guesses, printed separately |
+| Conventional models | FRDM, HFB, BSkG3 (`nuclear/cards/data/models`) | Other theories' plates. Outside the axiom, but show what a mature calculation's misregistration looks like. |
+| Contestant plates | Our continuum methods and theory tweaks | What we add |
+| Mask | Cells with no measurement | Where new detail could appear |
+
+The measured layer is lane/nuclear's `nuclear/cards` (about 200k labelled readings), now on master after the squash merge. It is reused, not rebuilt.
+
+Reading the overprint:
+- **Disagreement between measured plates is the picture's own noise.** That spread is part of the error bar, and a contestant is not penalized inside it.
+- **Blur, then subtract.** The reference is blurred, and projected where needed, to the contestant's resolution. The residual is read as a pyramid:
+  - Large-scale residuals point at theory structure.
+  - Fine scales the level cannot resolve are reported as not yet visible, never as passed.
+- **The blur kernel and projection are preregistered** per resolution level. A blur chosen after seeing the plate could hide anything.
+- **Shared lineage counts once.** AME combines many experiments, and models are fit to AME (the cards flag this as `exp_in_fit_base`), so plates that share a source are not independent confirmation.
+- **Differential diagnosis.** Four patterns:
+  - The residual moves with grid or solver refinement: a method error.
+  - Two methods for the same theory disagree: a method bug.
+  - Independent, converged methods agree with each other but miss reality: **a theory error, the quarry.**
+  - The residual tracks one measured plate's process: a measurement or lens issue.
+
+### The goal: derive the process that prints the ink
+
+The goal is not to repaint society's pixels. It is a process that deposits the ink, so the print can be extended into gaps and to finer and larger scales in one picture: inside nucleons, through atoms and chemistry, out to galactic scales. Start with one overprint, the nuclear chart, to work out the bugs, then push.
+
+- **North-star score: description length.** It is the theory's strokes plus code, plus the bits needed to encode its residuals in σ units, compared with the raw overprint.
+  - A ratio well below 1 means the process was captured.
+  - A ratio near 1 means a lookup table.
+  - Per-ink gaps are the breakdown under that score.
+- **New resolution must be earned.** A value in a masked cell counts as a prediction only when it is:
+  - converged across resolution levels;
+  - reproduced by an independent method;
+  - calibrated on neighbouring measured cells;
+  - and, where possible, confirmed by data that arrived later (the post-2020 plate).
+
+  The honest metric is **trusted new cells**, not grid resolution. "A thousandfold" is the aim, not a deliverable.
+- **Scales: one theory, a zoom stack of tiles.** This works like map software:
+  - Each level's constants are measured from the level below.
+  - Neighbouring levels must register where they overlap.
+  - From nucleus to supercluster is about 39 orders of magnitude, which no single grid spans.
+
+### Memorization is the antithesis of the project: the pike
+
+The project wants an evolutionary explosion of methods, but anything that approaches memorizing is unfit, killed at once, and tombstoned in public. Memorizing brings lies into the record: it is not an alternative technique but the opposite of this project. Every contestant faces these automatically:
+
+| Test | Catches |
+|---|---|
+| Growth test (fit on 10% → 80% of cells; strokes and constants must stay flat) | Model size that grows with the data |
+| Random-label test (shuffled readings must not fit nearly as well) | Capacity to memorize |
+| Train vs held-out gap | Overfitting |
+| Leak canary (perturb held-out readings; predictions must not move) | Reading answers |
+| Sandbox (measured plates unreadable except a declared calibration subset) | Direct access to answers |
+| Identity lint (no branching on Z, N or card ID; no per-cell constants) | Special cases |
+
+Legitimate calibration means a few global constants, each priced as a stroke and fitted on the training split only. A per-cell constant, or a constant count that grows with the data, is memorization by definition.
+
+**The pike** is a `kills/` registry. It is permanent and never deleted. Each record holds:
+- the contestant and its code hash;
+- the killing test, with its evidence;
+- the rule broken and the date;
+- a behaviour signature, so a resurrected copy is flagged on arrival.
+
+The registry judges behaviour, not intent. An accidental leak is tombstoned like a deliberate one, and the record says what happened.
+
+### Selection bias is not memorization (corrected after the user's challenge)
+
+The assistant first claimed that "the population memorizes" and that the winner fits "by luck". The user objected: every way of searching the space of solutions is equally valid, and "luck" smuggles in a bias about search methods. Both phrasings are retracted. The real effect is **selection bias**, the winner's curse:
+- A best-of-many score on the same noisy data overstates the winner, whatever search produced the candidates. Example: of 1,000 equally good candidates, the best observed score sits about 3σ above its true quality.
+- It is a property of the measurement, not a defect in any candidate, so it earns no tombstone.
+
+The fix is method-neutral: **re-score on a lockbox that selection never saw** (plus the post-2020 plate), and log every lockbox look. The proposed "selection costs log₂ V bits" penalty is **dropped**. How large the effect is on our data is an empirical question: run 1,000 random variants and compare the top scorer's training gap with its lockbox gap.
+
+### The podium replaces the champion
+
+The model confidence set (Hansen, Lunde and Nason 2011; Breiman's Rashomon effect) is the method: everyone not reliably worse than the best shares the podium. It is a marathon, not a winner-take-all race.
+
+| Outcome | Rule |
+|---|---|
+| **Finish: on the podium** | Indistinguishable from the best on held-out data, within a band computed in advance from the error bars (measurement σ, spread between measured plates, resolution level). No ranking by accuracy inside it. |
+| **Wrong destination: loses** | Worse than the podium beyond the error bars. Invalidated and logged, not shamed. |
+| **Cheating: the pike** | Memorization, leaks, special cases |
+
+Inside the podium, speed and elegance **steer effort, they do not crown a truth**:
+- **Speed** gets the larger share of refinement compute.
+- **Elegance** (strokes, description length) serves as the Occam prior: a better bet, not proven.
+- **Disagreement** is the most valuable output. These are the unmeasured cells where podium members split, ranked by how cheaply new inks or measurements would separate them.
+
+The podium narrows only honestly: through more inks (cross-channel registration is the strongest tie-breaker), better precision, and new data. Podium members with the same behaviour signature are grouped under one representative, and anything that behaves differently is kept.
+
+### Multiple methods for the same job, on purpose
+
+Doing the same thing twice in two ways is deliberate:
+- Side-by-side pictures are faster to judge.
+- Disagreement between independent implementations is differential testing, the same reason ILK checks c99 against Vulkan.
+- A method 10× faster but slightly less accurate stays alive. Both get challengers: an accuracy attempt on the fast one and a speed attempt on the accurate one. The golf dimensions are gap, speed, complexity, coverage and registration.
+
+### The inks (spot channels) on the card grid
+
+The canvas holds:
+- the chart of nuclides, with excited states;
+- atoms and ions;
+- molecules, later;
+- law panels and cosmology panels.
+
+Each ink refines through the bit, order, magnitude and fine layers.
+
+| Family | Inks |
+|---|---|
+| Nuclear | N1 existence, N2 binding, N3 separation energies, N4 reaction Q-values, N5 charge radius, N6 J^π, N7 moments, N8 lifetimes and branches, N9 excitations, N10 mirror splitting |
+| Particles | P1 particle mass ratios, radii, moments, lifetimes |
+| Atomic | A1 ionization, A2 spectra, A3 configurations, A4 isotope shifts and hyperfine |
+| Chemistry | C1 molecular geometry, C2 thermochemistry |
+| Laws | L1 electric law, L2 gravity law, L3 light |
+| Cosmology | K1 cosmology |
+| Overprint | X1 registration: every ink from the same microstates (simulator only) |
+
+The current engine prints only N1 and N2, for A ≤ 6, on an A axis. Everything else is honestly blank, and coverage counts.
+
+### v0, the first print run
+
+Scope: the nuclear-chart overprint with inks N1–N3, every measured plate separated by source, the model plates as reference, and today's AMT engine plus the T₀₀ variant as the first contestant plates.
+
+Done for v0 means **the pattern works end to end**, not that the theory is right:
+1. The reference overprint renders with plates, tension map, lineage and mask.
+2. Contestant plates register onto it through the preregistered blur and projection.
+3. The residual pyramid and differential diagnosis label each discrepancy as theory, method or measurement.
+4. Description length and trusted new cells are computed per contestant.
+5. Adding or swapping a contestant needs no change to the picture code.
+
+The anti-memorization gate and the podium judge must exist before anything scores on the leaderboard. The picture can render before they do.
+
+### Draft blocker graph (not yet written to `.tasks/`)
+
+**High tasks.** Each waits on the tasks listed after its colon.
+- `task-continuum-picture`: `-reference-plates`, `-tension-map`, `-blur-pyramid`, `-residual-diagnosis`, `-prediction-trust`
+- `task-continuum-loop`: `-picture`, `-anti-memorization`, `-judge`, `-contestants`, `-scheduler`
+- `task-continuum-amt-binding`: its first low, `-linear-ea-test`, is ready now on the current engine
+- `task-continuum-method` (priority 2: fast by default, accurate by law): `-responsive-core`, `-hotspot-tiers`
+
+**Medium tasks and their lows:**
+- `task-continuum-anti-memorization`: `-growth-test`, `-random-label-test`, `-leak-canary`, `-sandbox`, `-identity-lint`, `-lockbox`, `-tombstones`
+- `task-continuum-judge`: `-layer-scoring`, `-baseline-ladder`, `-podium-set`, `-disagreement-map`, `-description-length`, `-selection-bias-measure`
+- `task-continuum-inks`: `-ink-registry`, `-heldout-split`, `-cards-adapter`
+- `task-continuum-contestants`: `-adapter-clebsch`, `-t00-energy`, `-ui-grammar`
+- `task-continuum-scheduler`: `-micro-tasks` (priority classes, cancellation), `-islands`
