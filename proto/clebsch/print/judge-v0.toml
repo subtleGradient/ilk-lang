@@ -1,0 +1,67 @@
+# Judge v0 for the continuum first print. FROZEN: committed before any plate existed.
+# Any change makes a new version (judge-v1.toml) and every plate is re-scored (fair-fight rule 4).
+# The rules are executed by judge.py; this file holds every number and name they use.
+
+version = "judge-v0"
+frozen = "2026-12-08"
+task = ".tasks/task-continuum-judge-v0.md"
+
+[reference]
+# Ground states with A >= 2 and a measured (not AME '#') binding per nucleon.
+file = "nuclear/cards/data/measured/nuclides.csv"
+kind = "ground"
+label_column = "binding_energy_per_nucleon_label"
+label = "measured"
+value_column = "binding_energy_per_nucleon_keV"
+unc_column = "binding_energy_per_nucleon_unc_keV"
+min_A = 2
+ink = "N2 binding per nucleon, keV"
+
+[splits]
+# Imported by path, never copied. Lockbox wins over holdout.py, as lockbox.py's docstring says.
+lockbox_module = "nuclear/gap-loop/lockbox.py"   # lockbox.lockbox() -> set of card IDs
+holdout_module = "nuclear/gap-loop/holdout.py"   # holdout.side(card_id) -> "dev" | "holdout"
+names = ["dev", "holdout", "lockbox"]
+
+[plate]
+dir = "proto/clebsch/print/plates"
+csv_columns = ["card_id", "Z", "N", "A", "value_keV", "unc_keV", "in_fit"]
+json_required = ["id", "label", "family", "strokes", "strokes_breakdown", "fitted_on", "axes", "compute_s", "provenance"]
+axes = ["ZN", "A"]
+# ZN plates: one row per nuclide, matched on (Z, N); A must equal Z + N.
+# A plates: one row per mass number, matched on A; card_id, Z, N may be blank.
+# in_fit is 1/true/yes when the plate's constants were fitted on that cell; anything else is 0.
+
+[projection]
+# An A-axis plate is compared, at each A, with the most-bound measured isobar (largest B/A;
+# ties broken by smaller Z). That isobar's card_id gives the cell its split.
+# ZN plates are also read on the A axis at that same isobar (its (Z, N) cell), so ZN and A
+# plates can share the A podium. A-axis plates never enter the ZN podium.
+a_axis = "most_bound_isobar"
+
+[loss]
+# Squared error of B/A in keV: (value_keV - reference)^2. MSE is its mean over scored cells.
+kind = "squared_error_keV"
+
+[fairness]
+# Cells flagged in_fit are excluded from that plate's holdout, lockbox and podium scores.
+# They still count on dev and in description length (fitted constants are paid as 32-bit strokes).
+in_fit_excluded_from = ["holdout", "lockbox", "podium"]
+
+[podium]
+split = "lockbox"
+min_coverage = 0.90          # scored (covered, not in_fit) lockbox cells / all lockbox cells on that axis
+bootstrap_resamples = 2000
+bootstrap_seed = 0           # Python random.Random(seed), fresh per (plate, best) pair; choices(d, k=n)
+min_probability = 0.05       # P(MSE_plate <= MSE_best) over paired resamples of the cells both scored
+# Best = lowest lockbox MSE among eligible plates (tie: smaller plate id). Run once per axis (ZN, A).
+
+[description_length]
+# DL = 32*k + n*max(0, log2(c*sigma_r / 1 keV)) + uncovered*log2(c*sigma_values / 1 keV)
+#   k        = the plate's "strokes" (total, from its JSON)
+#   n        = covered reference cells on the plate's axis (all splits, in_fit included)
+#   sigma_r  = RMS residual over those n cells, keV
+#   sigma_values = population std of the reference B/A over all cells on that axis, keV
+# raw = all_cells*log2(c*sigma_values / 1 keV); report DL/raw.
+bits_per_constant = 32
+gaussian_c = 4.133           # sqrt(2*pi*e) = 4.1327...; Gaussian code length at 1 keV resolution
