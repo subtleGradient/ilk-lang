@@ -7,7 +7,7 @@ them against reality (AME2020 binding, IAEA charge radii). The rule for initial 
 theory) only: no per-nucleus placements.
 
   python3 proto/clebsch/loop.py [--tier vulkan|c99] [--N 64] [--hq 160] [--amax 4] [--seeds 2] [--laps 12]
-                                [--steps 400] [--theories NAME,...] [--no-check] [--no-score]
+                                [--steps 400] [--theories NAME,...] [--cap-s S] [--no-check] [--no-score]
 
 Dictionary D1 (each rule is a stroke): baryon number A = Hopf charge Q; a nucleus is the lowest steady state of
 charge A; mass = field energy; charge radius is proportional to the energy radius.
@@ -43,12 +43,17 @@ THEORIES = {
 T1 = "T1 Clebsch pair as a point on the sphere"
 TWEAKS = {0: [T1, "T2 static energy = +L"],                      # per energy form
           1: [T1],                                               # T00 is the paper's own energy density
-          2: [T1, "T3 vorticity energy added to T00"]}
+          2: [T1, "T3 vorticity energy added to T00"],
+          # the linear-E(A) test's invariant candidates (preregistered; spec.py docstring)
+          3: [T1, "T2 static energy = +1/4 (S:S - 4)", "T4 the S:S half of U:U alone"],
+          4: [T1, "T2 static energy = +1/4 A:A", "T5 the A:A half of U:U alone"],
+          5: [T1, "T6 static energy = (-det U - 1)/2"]}
 
 
 def theory(name: str) -> dict:
     """a named theory, or one written as z<zeta>-g<gamma>[-t<form>] (e.g. z0.02-g0.1, z0.04-g0-t2): the paper's energy
-    at those constants. form 0 (default) is the Lagrangian, 1 the section 4.1 T00, 2 T00 plus vorticity (spec.py)."""
+    at those constants. form 0 (default) is the Lagrangian, 1 the section 4.1 T00, 2 T00 plus vorticity, 3 SS, 4 AA,
+    5 det (spec.py)."""
     if name in THEORIES:
         return {"form": 0, **THEORIES[name]}
     parts = dict((p[0], float(p[1:])) for p in name.split("-"))
@@ -58,7 +63,7 @@ DICTIONARY = ["A = Hopf charge", "r_charge proportional to r_energy"]
 
 def strokes(th: dict) -> dict:
     """golf strokes: every change to the paper, every free constant, every dictionary rule, every extra term."""
-    free = 1 + (th["gamma"] != 0)                    # zeta always; gamma when present
+    free = (th.get("form", 0) != 4) + (th["gamma"] != 0)   # zeta (not read by form 4, AA); gamma when present
     terms = (th["gamma"] != 0)                       # hyperelastic e^2 is the paper's own C1 term, but it is a term
     tweaks = len(TWEAKS[th.get("form", 0)])
     return {"tweaks": tweaks, "free": free, "dictionary": len(DICTIONARY), "terms": int(terms),
@@ -157,13 +162,17 @@ def run(args):
               flush=True)
         if np.all(rel < args.tol):
             break
+        if args.cap_s and time.time() - t0 > args.cap_s:
+            print(f"capped at {args.cap_s:.0f}s after lap {lap}: unconverged configurations are used as they stand", flush=True)
+            args.capped = True
+            break
     wall = time.time() - t0
     F = bt.fields()
     rows = []
     for j, job in enumerate(jobs):
         th = theory(job["theory"])
         o = S.observe(F[j], h, th["zeta"], th["gamma"], th["form"])
-        rows.append({**job, **o, "steps": (lap + 1) * args.steps})
+        rows.append({**job, **o, "steps": (lap + 1) * args.steps, "rel_dE": float(rel[j]), "dt": float(dts[j])})
     return rows, wall, F, jobs
 
 
@@ -224,10 +233,12 @@ def main():
     ap.add_argument("--steps", type=int, default=400)
     ap.add_argument("--tol", type=float, default=2e-5)
     ap.add_argument("--theories", default="")
+    ap.add_argument("--cap-s", type=float, default=0, help="stop after the lap that passes this wall time (0: none)")
     ap.add_argument("--no-check", action="store_true")
     ap.add_argument("--no-score", action="store_true", help="record the steady states only; read no measured data")
     ap.add_argument("--out", default=str(HERE / "runs"))
     args = ap.parse_args()
+    args.capped = False
     rows, wall, F, jobs = run(args)
     sc, real = (None, None) if args.no_score else score(rows, args.amax)
     stamp = time.strftime("%Y%m%d-%H%M%S")

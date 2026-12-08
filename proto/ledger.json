@@ -5403,129 +5403,131 @@
     "rand 12: R ∈ {1, 64, 256}; L ∈ {1, 17, 96}; ld = (L + 15) // 16 * 16 · tol abs 0, rel 1.2e-7  [9 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-08 11:46",
+   "checked": "2026-12-08 12:06",
    "toolchain": "9e0dda8329d4"
   },
   "clebsch:colscale/vulkan@linux-x86_64": {
    "status": "pass",
-   "hash": "902fc5137aa77252",
+   "hash": "b19090232f69f240",
    "cases": 9,
    "worst_excess": -1.4469876035314238e-12,
    "evidence": [
     "rand 12: R ∈ {1, 64, 256}; L ∈ {1, 17, 96}; ld = (L + 15) // 16 * 16 · tol abs 0, rel 1.2e-7  [9 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-08 11:46",
+   "checked": "2026-12-08 12:06",
    "toolchain": "9e0dda8329d4",
    "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
   },
   "clebsch:cell/c99@linux-x86_64": {
    "status": "pass",
-   "hash": "b5c5e9e806d6c90f",
-   "cases": 36,
+   "hash": "2aa60ab0ea267c80",
+   "cases": 48,
    "worst_excess": -0.00019567864912618327,
    "evidence": [
     "rand 12: B ∈ {1, 3}; N ∈ {4, 7, 10}; hq ∈ {128, 256}; n ~ N(0, 0.1); prm ~ U(0, 0.004) · tol abs 2e-4, rel 2e-5  [12 cases]",
     "rand 12: B ∈ {1, 3}; N ∈ {4, 7, 10}; hq ∈ {128, 256}; n ~ N(0, 0.025); prm ~ U(0.5, 2.5) · tol abs 2e-4, rel 2e-5  [12 cases]",
-    "rand 12: B ∈ {1, 3}; N ∈ {4, 7, 10}; hq ∈ {128, 256}; n ~ N(0, 0.1); prm ~ U(0.5, 2.5) · tol abs 2e-3, rel 2e-5  [12 cases]"
+    "rand 12: B ∈ {1, 3}; N ∈ {4, 7, 10}; hq ∈ {128, 256}; n ~ N(0, 0.1); prm ~ U(0.5, 2.5) · tol abs 2e-3, rel 2e-5  [12 cases]",
+    "rand 12: B ∈ {1, 3}; N ∈ {4, 7, 10}; hq ∈ {128, 256}; n ~ N(0, 0.005); prm ~ U(2.5, 5.5) · tol abs 2e-4, rel 2e-5  [12 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-08 11:46",
+   "checked": "2026-12-08 12:06",
    "toolchain": "9e0dda8329d4"
   },
   "clebsch:cell/vulkan@linux-x86_64": {
    "status": "pass",
-   "hash": "4367941b9dad985a",
-   "cases": 36,
+   "hash": "4805b6882791ac38",
+   "cases": 48,
    "worst_excess": -0.0001968860646388317,
    "evidence": [
     "rand 12: B ∈ {1, 3}; N ∈ {4, 7, 10}; hq ∈ {128, 256}; n ~ N(0, 0.1); prm ~ U(0, 0.004) · tol abs 2e-4, rel 2e-5  [12 cases]",
     "rand 12: B ∈ {1, 3}; N ∈ {4, 7, 10}; hq ∈ {128, 256}; n ~ N(0, 0.025); prm ~ U(0.5, 2.5) · tol abs 2e-4, rel 2e-5  [12 cases]",
-    "rand 12: B ∈ {1, 3}; N ∈ {4, 7, 10}; hq ∈ {128, 256}; n ~ N(0, 0.1); prm ~ U(0.5, 2.5) · tol abs 2e-3, rel 2e-5  [12 cases]"
+    "rand 12: B ∈ {1, 3}; N ∈ {4, 7, 10}; hq ∈ {128, 256}; n ~ N(0, 0.1); prm ~ U(0.5, 2.5) · tol abs 2e-3, rel 2e-5  [12 cases]",
+    "rand 12: B ∈ {1, 3}; N ∈ {4, 7, 10}; hq ∈ {128, 256}; n ~ N(0, 0.005); prm ~ U(2.5, 5.5) · tol abs 2e-4, rel 2e-5  [12 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-08 11:46",
+   "checked": "2026-12-08 12:06",
    "toolchain": "9e0dda8329d4",
    "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
   },
   "clebsch:force/c99@linux-x86_64": {
    "status": "pass",
-   "hash": "cd07aa2b115d8457",
+   "hash": "c4d99d8544c8828e",
    "cases": 12,
    "worst_excess": -9.052022256710856e-05,
    "evidence": [
     "rand 12: B ∈ {1, 3}; N ∈ {4, 7, 10}; hq ∈ {128, 256}; p ~ N(0, 1); n ~ N(0, 1) · tol abs 1e-4, rel 1e-5  [12 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-08 11:46",
+   "checked": "2026-12-08 12:06",
    "toolchain": "9e0dda8329d4"
   },
   "clebsch:force/vulkan@linux-x86_64": {
    "status": "pass",
-   "hash": "f72de2a9e2008cb6",
+   "hash": "feffdb474044430a",
    "cases": 12,
    "worst_excess": -9.4096501253632e-05,
    "evidence": [
     "rand 12: B ∈ {1, 3}; N ∈ {4, 7, 10}; hq ∈ {128, 256}; p ~ N(0, 1); n ~ N(0, 1) · tol abs 1e-4, rel 1e-5  [12 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-08 11:46",
+   "checked": "2026-12-08 12:06",
    "toolchain": "9e0dda8329d4",
    "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
   },
   "clebsch:esum/c99@linux-x86_64": {
    "status": "pass",
-   "hash": "012a7ffda0d03135",
+   "hash": "c1f4e6435a236340",
    "cases": 12,
    "worst_excess": -1.4180677419062704e-06,
    "evidence": [
     "rand 12: B ∈ {1, 2, 5}; N ∈ {3, 10, 33, 64}; hq ∈ {128, 256}; e ~ U(0, 10) · tol abs 1e-6, rel 2e-6  [12 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-08 11:46",
+   "checked": "2026-12-08 12:06",
    "toolchain": "9e0dda8329d4"
   },
   "clebsch:esum/vulkan@linux-x86_64": {
    "status": "pass",
-   "hash": "e5db54308aaf746e",
+   "hash": "c9471089f5fcc179",
    "cases": 12,
    "worst_excess": -1.4180677419062704e-06,
    "evidence": [
     "rand 12: B ∈ {1, 2, 5}; N ∈ {3, 10, 33, 64}; hq ∈ {128, 256}; e ~ U(0, 10) · tol abs 1e-6, rel 2e-6  [12 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-08 11:46",
+   "checked": "2026-12-08 12:06",
    "toolchain": "9e0dda8329d4",
    "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
   },
   "clebsch:arrest/c99@linux-x86_64": {
    "status": "pass",
-   "hash": "85a356eeefdfa286",
+   "hash": "976316d2d80e3b8a",
    "cases": 6,
    "worst_excess": 0.0,
    "evidence": [
     "rand 12: B ∈ {1, 4, 9}; hq ∈ {128, 256}; st ~ N(0, 1); E ~ N(0, 1); prm ~ N(0, 1) · tol abs 0, rel 1e-6  [6 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-08 11:46",
+   "checked": "2026-12-08 12:06",
    "toolchain": "9e0dda8329d4"
   },
   "clebsch:arrest/vulkan@linux-x86_64": {
    "status": "pass",
-   "hash": "946e356668343da4",
+   "hash": "75452273bf1e0c99",
    "cases": 6,
    "worst_excess": 0.0,
    "evidence": [
     "rand 12: B ∈ {1, 4, 9}; hq ∈ {128, 256}; st ~ N(0, 1); E ~ N(0, 1); prm ~ N(0, 1) · tol abs 0, rel 1e-6  [6 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-08 11:46",
+   "checked": "2026-12-08 12:06",
    "toolchain": "9e0dda8329d4",
    "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
   },
   "clebsch:move/c99@linux-x86_64": {
    "status": "pass",
-   "hash": "8a91ad1a3ea9827c",
+   "hash": "5fac53a3555288e5",
    "cases": 12,
    "worst_excess": -1.5376873496351073e-06,
    "evidence": [
@@ -5533,12 +5535,12 @@
     "rand 12: B ∈ {1, 3}; N ∈ {4, 7, 10}; st ~ ints(0, 1); prm ~ U(-1, 1) · tol abs 2e-6, rel 2e-6  [6 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-08 11:46",
+   "checked": "2026-12-08 12:06",
    "toolchain": "9e0dda8329d4"
   },
   "clebsch:move/vulkan@linux-x86_64": {
    "status": "pass",
-   "hash": "3e97770f1732142d",
+   "hash": "af97edd46be3c55c",
    "cases": 12,
    "worst_excess": -1.5038800881555981e-06,
    "evidence": [
@@ -5546,36 +5548,38 @@
     "rand 12: B ∈ {1, 3}; N ∈ {4, 7, 10}; st ~ ints(0, 1); prm ~ U(-1, 1) · tol abs 2e-6, rel 2e-6  [6 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-08 11:46",
+   "checked": "2026-12-08 12:06",
    "toolchain": "9e0dda8329d4",
    "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
   },
   "clebsch:relax/c99@linux-x86_64": {
    "status": "pass",
-   "hash": "bea900f78228c2b7",
-   "cases": 20,
+   "hash": "f5dd3cb2c48206ea",
+   "cases": 24,
    "worst_excess": -0.004999998642912694,
    "evidence": [
     "rand 8: B ∈ {1, 3}; N ∈ {6, 9}; hq ∈ {256}; steps ∈ {1, 3}; n ~ N(0, 0.3); v ~ N(0, 0.01); na ~ N(0, 0.3); ga ~ N(0, 0.01); st ~ U(0.001, 0.002); prm ~ U(-0.002, -0.001) · tol abs 5e-3, rel 2e-3  [8 cases]",
     "rand 8: B ∈ {1, 3}; N ∈ {6, 9}; hq ∈ {256}; steps ∈ {1, 3}; n ~ N(0, 0.3); v ~ N(0, 0.01); na ~ N(0, 0.3); ga ~ N(0, 0.01); st ~ U(0.001, 0.002); prm ~ U(0.0005, 0.001) · tol abs 5e-3, rel 2e-3  [8 cases]",
-    "rand 8: B ∈ {1, 3}; N ∈ {6, 9}; hq ∈ {256}; steps ∈ {1}; n ~ N(0, 0.06); v ~ N(0, 0.01); na ~ N(0, 0.06); ga ~ N(0, 0.01); st ~ U(0.001, 0.002); prm ~ U(0.5, 2.5) · tol abs 5e-3, rel 2e-3  [4 cases]"
+    "rand 8: B ∈ {1, 3}; N ∈ {6, 9}; hq ∈ {256}; steps ∈ {1}; n ~ N(0, 0.06); v ~ N(0, 0.01); na ~ N(0, 0.06); ga ~ N(0, 0.01); st ~ U(0.001, 0.002); prm ~ U(0.5, 2.5) · tol abs 5e-3, rel 2e-3  [4 cases]",
+    "rand 8: B ∈ {1, 3}; N ∈ {6, 9}; hq ∈ {256}; steps ∈ {1}; n ~ N(0, 0.01); v ~ N(0, 0.01); na ~ N(0, 0.01); ga ~ N(0, 0.01); st ~ U(0.001, 0.002); prm ~ U(2.5, 5.5) · tol abs 5e-3, rel 2e-3  [4 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-08 11:46",
+   "checked": "2026-12-08 12:06",
    "toolchain": "9e0dda8329d4"
   },
   "clebsch:relax/vulkan@linux-x86_64": {
    "status": "pass",
-   "hash": "1fe025c8b861aff3",
-   "cases": 20,
+   "hash": "01863ceb4a14dafd",
+   "cases": 24,
    "worst_excess": -0.004745914103226823,
    "evidence": [
     "rand 8: B ∈ {1, 3}; N ∈ {6, 9}; hq ∈ {256}; steps ∈ {1, 3}; n ~ N(0, 0.3); v ~ N(0, 0.01); na ~ N(0, 0.3); ga ~ N(0, 0.01); st ~ U(0.001, 0.002); prm ~ U(-0.002, -0.001) · tol abs 5e-3, rel 2e-3  [8 cases]",
     "rand 8: B ∈ {1, 3}; N ∈ {6, 9}; hq ∈ {256}; steps ∈ {1, 3}; n ~ N(0, 0.3); v ~ N(0, 0.01); na ~ N(0, 0.3); ga ~ N(0, 0.01); st ~ U(0.001, 0.002); prm ~ U(0.0005, 0.001) · tol abs 5e-3, rel 2e-3  [8 cases]",
-    "rand 8: B ∈ {1, 3}; N ∈ {6, 9}; hq ∈ {256}; steps ∈ {1}; n ~ N(0, 0.06); v ~ N(0, 0.01); na ~ N(0, 0.06); ga ~ N(0, 0.01); st ~ U(0.001, 0.002); prm ~ U(0.5, 2.5) · tol abs 5e-3, rel 2e-3  [4 cases]"
+    "rand 8: B ∈ {1, 3}; N ∈ {6, 9}; hq ∈ {256}; steps ∈ {1}; n ~ N(0, 0.06); v ~ N(0, 0.01); na ~ N(0, 0.06); ga ~ N(0, 0.01); st ~ U(0.001, 0.002); prm ~ U(0.5, 2.5) · tol abs 5e-3, rel 2e-3  [4 cases]",
+    "rand 8: B ∈ {1, 3}; N ∈ {6, 9}; hq ∈ {256}; steps ∈ {1}; n ~ N(0, 0.01); v ~ N(0, 0.01); na ~ N(0, 0.01); ga ~ N(0, 0.01); st ~ U(0.001, 0.002); prm ~ U(2.5, 5.5) · tol abs 5e-3, rel 2e-3  [4 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-08 11:46",
+   "checked": "2026-12-08 12:06",
    "toolchain": "9e0dda8329d4",
    "driver": "vulkan: libGLX_nvidia.so.0 (api 1.4.312), nvidia 580.196.11 · 4074ed9c809f0a5a"
   }
@@ -7629,6 +7633,17 @@
    "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-08 · no sampling seed (interactive)",
    "failed": 0,
    "unit": "f269372e71e39021",
+   "platform": "linux-x86_64-x86_64_v3",
+   "toolchain": "9e0dda8329d4"
+  },
+  {
+   "at": "2026-12-08 12:06:30",
+   "cmd": "check",
+   "package": "clebsch",
+   "only": null,
+   "generator": "opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-08 · no sampling seed (interactive)",
+   "failed": 0,
+   "unit": "998799fbb3bbf600",
    "platform": "linux-x86_64-x86_64_v3",
    "toolchain": "9e0dda8329d4"
   }

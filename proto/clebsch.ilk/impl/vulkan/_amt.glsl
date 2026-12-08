@@ -12,10 +12,18 @@ float amt_cell_at(RF32 n, int base, int V, int N, int v, float h, float zeta, fl
   const float eps = zeta * s, al = 1.0 - eps;
   const float inf = uintBitsToFloat(0x7f800000u);
   float g, dg, kq = 1.0;
-  if (form < 0.5) {      // the Lagrangian: infinite past cavitation
+  if (form >= 3.5 && form < 4.5) {          // 4 AA: q alone
+    g = 0.0; dg = 0.0;
+  } else if (form < 0.5 || form >= 2.5) {   // 0 L, 3 SS, 5 det: infinite past cavitation
     if (!(al > 0.0)) { for (int k = 0; k < 9; k++) P[k] = inf; return inf; }
-    g = 0.25 * s * (2.0 - eps) * (3.0 / (al * al) - 1.0);
-    dg = 0.5 * (3.0 / (al * al * al) - al);
+    if (form < 4.5) {
+      g = 0.25 * s * (2.0 - eps) * (3.0 / (al * al) - 1.0);
+      dg = 0.5 * (3.0 / (al * al * al) - al);
+      if (form >= 2.5) kq = 0.0;
+    } else {
+      g = 0.5 * s * (2.0 - eps) / (al * al);
+      dg = 1.0 / (al * al * al);
+    }
   } else {               // T00: min(s, 1/zeta), finite past cavitation; form < 1.5 drops q
     g = eps < 1.0 ? s : 1.0 / zeta;
     dg = eps < 1.0 ? 1.0 : 0.0;

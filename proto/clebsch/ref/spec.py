@@ -37,6 +37,12 @@ In forms 1 and 2 a cavitated cell (a_s = 0, eps clipped at 1) costs a finite P_c
 units: a bag constant. T00 holds no A_ij term; the vorticity enters it only through the load, which T1 writes as s.
 So form 1 is quadratic in D n alone, and by Derrick scaling (E(x -> x/L) = L E) it has no static knot of finite size
 in three dimensions. Form 2 is kept beside it for that reason. Both then take the same gamma e0^2 term as form 0.
+The linear-E(A) invalidation test (.tasks/task-continuum-linear-ea-test.md, preregistered) adds three more U
+invariants, each infinite past cavitation where it holds the load:
+  3  SS   (2.5 <= form < 3.5)  e0 = f(zeta s)/zeta           1/4 (S:S - 4): the symmetric half of L
+  4  AA   (3.5 <= form < 4.5)  e0 = q                        1/4 A:A: the antisymmetric half of L
+  5  det  (form >= 4.5)        e0 = ((1-eps)^-2 - 1)/(2 zeta) + q,  eps = zeta s
+                               (-det U - 1)/2, since det U = -(a_s^-4 + sum_{i<j} A_ij^2); = s + q + O(zeta)
 
 Lattice. N points per axis, spacing h, x = (i - (N-1)/2) h. D_i n(x) = (n(x + e_i) - n(x)) / h on the cells
 [0, N-2]^3; boundary points are held at the vacuum n = (0, 0, 1). The energy is E = h^3 sum_cells e_tot, and
@@ -107,6 +113,20 @@ def load_energy(s, q, zeta, form):
     if form < 0.5:
         g, dg = g_load(s, zeta)
         return g + q, dg, 1.0
+    if form >= 2.5:                  # 3 SS, 4 AA, 5 det (the linear-E(A) test's invariant candidates)
+        if form < 3.5:
+            g, dg = g_load(s, zeta)
+            return g, dg, 0.0
+        if form < 4.5:
+            z = np.zeros_like(np.asarray(s, np.float64))
+            return z + q, z, 1.0
+        eps = zeta * np.asarray(s, np.float64)
+        with np.errstate(divide="ignore", invalid="ignore", over="ignore"):
+            a = 1.0 - eps
+            g = 0.5 * s * (2.0 - eps) / (a * a)          # ((1 - eps)^-2 - 1) / (2 zeta), no cancellation
+            dg = 1.0 / (a * a * a)
+        ok = eps < 1.0
+        return np.where(ok, g, np.inf) + q, np.where(ok, dg, np.inf), 1.0
     k = 0.0 if form < 1.5 else 1.0
     below = zeta * s < 1.0
     with np.errstate(divide="ignore"):

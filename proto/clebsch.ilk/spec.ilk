@@ -18,7 +18,7 @@
 @uses        common.ilk colscale
 @layout      B configurations share one lattice of N points per axis (V = N^3, point v = (i N + j) N + k, h = hq/1024).
              Fields are [B][3][V]; the cell partials p are [B][9][V]; prm is [B][4] = zeta, gamma, damp, form;
-             st is [B][4] = E_acc, dt, flag, -. Every array is float32.
+             st is [B][4] = E_acc, dt, flag, -. Every array is float32. form: 0 L, 1 T00, 2 T00q, 3 SS, 4 AA, 5 det.
 
 == lattice energy
 \in     The energy of a field of unit vectors n (the Clebsch pair as a point on the sphere) and its exact gradient.
@@ -29,16 +29,20 @@
         its partials by each forward difference D_i n. Cells on the far faces have no forward neighbour and are zero.
         That is form (prm[3]) below 0.5, the Lagrangian. In [0.5, 1.5) the density is the preprint's section 4.1
         energy T00 = P_c (1 - a_s^2), here min(s, 1/zeta), with no vorticity term; at 1.5 and above it is
-        min(s, 1/zeta) plus the squared vorticity (ours). Both T00 forms cost a finite 1/zeta past cavitation
+        min(s, 1/zeta) plus the squared vorticity (ours). Both T00 forms cost a finite 1/zeta past cavitation.
+        The linear-E(A) test's invariants: [2.5, 3.5) f(zeta s)/zeta alone (1/4 (S:S - 4)); [3.5, 4.5) the squared
+        vorticity alone (1/4 A:A); 4.5 and above ((1 - zeta s)^-2 - 1)/(2 zeta) plus the squared vorticity
+        ((-det U - 1)/2). Those three are infinite past cavitation, as the Lagrangian
 \law    e = spec.k_cell_out(0, n, prm, B, N, hq)
         p = spec.k_cell_out(1, n, prm, B, N, hq)
 \ev     rand 12: B ∈ {1, 3}; N ∈ {4, 7, 10}; hq ∈ {128, 256}; n ~ N(0, 0.1); prm ~ U(0, 0.004) · tol abs 2e-4, rel 2e-5
         rand 12: B ∈ {1, 3}; N ∈ {4, 7, 10}; hq ∈ {128, 256}; n ~ N(0, 0.025); prm ~ U(0.5, 2.5) · tol abs 2e-4, rel 2e-5
         rand 12: B ∈ {1, 3}; N ∈ {4, 7, 10}; hq ∈ {128, 256}; n ~ N(0, 0.1); prm ~ U(0.5, 2.5) · tol abs 2e-3, rel 2e-5
+        rand 12: B ∈ {1, 3}; N ∈ {4, 7, 10}; hq ∈ {128, 256}; n ~ N(0, 0.005); prm ~ U(2.5, 5.5) · tol abs 2e-4, rel 2e-5
 \cap    leaf · reads n prm · writes e p · no syscalls, no globals
         (the T00 lines draw gamma up to 2.5 against the older lines' 0.004, so float32 cancellation in p is larger:
         hence their abs 2e-3 where fully cavitated, and one relax step, since later steps on random fields are stiff)
-        a load zeta s >= 1 is past cavitation: in the Lagrangian form e is +inf there and p is not specified; in the
+        a load zeta s >= 1 is past cavitation: in the Lagrangian, SS and det forms e is +inf there and p is not specified; in the
         T00 forms e is finite and p is the partial of the capped load (zero from the load term)
 
 -- col force : out g[B * 3 * N * N * N] · in p[B * 9 * N * N * N] · in n[B * 3 * N * N * N] · int B · int N · int hq
@@ -92,5 +96,6 @@
 \ev     rand 8: B ∈ {1, 3}; N ∈ {6, 9}; hq ∈ {256}; steps ∈ {1, 3}; n ~ N(0, 0.3); v ~ N(0, 0.01); na ~ N(0, 0.3); ga ~ N(0, 0.01); st ~ U(0.001, 0.002); prm ~ U(-0.002, -0.001) · tol abs 5e-3, rel 2e-3
         rand 8: B ∈ {1, 3}; N ∈ {6, 9}; hq ∈ {256}; steps ∈ {1, 3}; n ~ N(0, 0.3); v ~ N(0, 0.01); na ~ N(0, 0.3); ga ~ N(0, 0.01); st ~ U(0.001, 0.002); prm ~ U(0.0005, 0.001) · tol abs 5e-3, rel 2e-3
         rand 8: B ∈ {1, 3}; N ∈ {6, 9}; hq ∈ {256}; steps ∈ {1}; n ~ N(0, 0.06); v ~ N(0, 0.01); na ~ N(0, 0.06); ga ~ N(0, 0.01); st ~ U(0.001, 0.002); prm ~ U(0.5, 2.5) · tol abs 5e-3, rel 2e-3
+        rand 8: B ∈ {1, 3}; N ∈ {6, 9}; hq ∈ {256}; steps ∈ {1}; n ~ N(0, 0.01); v ~ N(0, 0.01); na ~ N(0, 0.01); ga ~ N(0, 0.01); st ~ U(0.001, 0.002); prm ~ U(2.5, 5.5) · tol abs 5e-3, rel 2e-3
 \cap    reads prm · rewrites n v na ga st · writes E · the c99 tier runs on up to 64 threads (pthreads) and allocates
         13 B V floats of scratch (e, p, g); the vulkan tier allocates every buffer on the default device per call

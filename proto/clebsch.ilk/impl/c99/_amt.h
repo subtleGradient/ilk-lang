@@ -27,10 +27,18 @@ static inline float amt_cell_at(const float *n, long V, long N, long v, float h,
   const float s = aa + bb + cc, q = (aa * bb - ab * ab) + (bb * cc - bc * bc) + (cc * aa - ca * ca);
   const float eps = zeta * s, al = 1.0f - eps;
   float g, dg, kq = 1.0f;
-  if (form < 0.5f) {
+  if (form >= 3.5f && form < 4.5f) {            /* 4 AA: q alone */
+    g = 0.0f; dg = 0.0f;
+  } else if (form < 0.5f || form >= 2.5f) {     /* 0 L, 3 SS, 5 det: infinite past cavitation */
     if (!(al > 0.0f)) { for (int k = 0; k < 9; k++) P[k] = INFINITY; return INFINITY; }
-    g = 0.25f * s * (2.0f - eps) * (3.0f / (al * al) - 1.0f);
-    dg = 0.5f * (3.0f / (al * al * al) - al);
+    if (form < 4.5f) {
+      g = 0.25f * s * (2.0f - eps) * (3.0f / (al * al) - 1.0f);
+      dg = 0.5f * (3.0f / (al * al * al) - al);
+      if (form >= 2.5f) kq = 0.0f;
+    } else {
+      g = 0.5f * s * (2.0f - eps) / (al * al);
+      dg = 1.0f / (al * al * al);
+    }
   } else {
     g = eps < 1.0f ? s : 1.0f / zeta;
     dg = eps < 1.0f ? 1.0f : 0.0f;
