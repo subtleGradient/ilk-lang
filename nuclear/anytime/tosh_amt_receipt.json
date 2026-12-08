@@ -1,0 +1,93 @@
+{
+  "host": "tosh",
+  "backend": "CUDA Driver API sm_61 PTX fp64",
+  "gpu": "NVIDIA GeForce GTX 1080, GPU-32df0f08-b44d-f448-1e30-ae02ea3cae14, 580.196.11",
+  "fixture_sha256": {
+    "m05final-replay.json": "36246f11ea49b68ca76a7e4ede3e37acdb4cc1d92ee698944be270d82a5546d5",
+    "checks-cake.json": "6c6d0c1b88a6a1daec6258d36848ff36d2333c36b30e6207263478312ca8c0e9"
+  },
+  "upstream_revision": "03af72a",
+  "single_batch_end_to_end_ms": 136.957317,
+  "timings": [
+    {
+      "configs": 9,
+      "distinct": 9,
+      "warm_launches": 30,
+      "median_launch_sync_ms": 0.009441000000000001
+    },
+    {
+      "configs": 9216,
+      "distinct": 9,
+      "warm_launches": 30,
+      "median_launch_sync_ms": 0.024743
+    }
+  ],
+  "cpu_max_abs_fm": 8.881784197001252e-16,
+  "translated_max_abs_fm": 1.9095836023552692e-14,
+  "projection_rmse_fm": 0.11561404468395768,
+  "winners": {
+    "16O": {
+      "arch": "T_d Tetrahedron",
+      "scale_fm": 1.6,
+      "intrinsic_fm": 2.4477000016897064,
+      "projected_fm": 2.5584304452404085,
+      "difference_fm": -0.11073044355070216
+    },
+    "20Ne": {
+      "arch": "C_3v Stretched Pin (4a+a)",
+      "scale_fm": 1.7,
+      "intrinsic_fm": 2.9566574297010315,
+      "projected_fm": 3.0108704201896126,
+      "difference_fm": -0.05421299048858108
+    },
+    "24Mg": {
+      "arch": "D_2h Prolate Bitetrahedron",
+      "scale_fm": 1.98,
+      "intrinsic_fm": 2.8218551441657524,
+      "projected_fm": 2.9462802824786247,
+      "difference_fm": -0.12442513831287227
+    },
+    "28Si": {
+      "arch": "D_5h Pentagonal Bipyramid",
+      "scale_fm": 2.35,
+      "intrinsic_fm": 3.1391055145261877,
+      "projected_fm": 3.2176063557711636,
+      "difference_fm": -0.07850084124497592
+    },
+    "32S": {
+      "arch": "D_2d Bisdisphenoid",
+      "scale_fm": 2.05,
+      "intrinsic_fm": 2.969469628692287,
+      "projected_fm": 3.1196712321753544,
+      "difference_fm": -0.15020160348306755
+    },
+    "36Ar": {
+      "arch": "D_3h Tricapped Prism",
+      "scale_fm": 2.18,
+      "intrinsic_fm": 3.2186032726307974,
+      "projected_fm": 3.3252372522463465,
+      "difference_fm": -0.1066339796155491
+    },
+    "40Ca": {
+      "arch": "D_4d Bicapped Antiprism",
+      "scale_fm": 2.32,
+      "intrinsic_fm": 3.231524612165024,
+      "projected_fm": 3.365573416651318,
+      "difference_fm": -0.13404880448629397
+    },
+    "52Fe": {
+      "arch": "I_h Icosahedral 1a+12a",
+      "scale_fm": 2.55,
+      "intrinsic_fm": 3.5352415769140006,
+      "projected_fm": 3.6475770107829852,
+      "difference_fm": -0.11233543386898459
+    },
+    "56Ni": {
+      "arch": "O_h FCC Cage (6a+8a)",
+      "scale_fm": 2.68,
+      "intrinsic_fm": 3.59613160730853,
+      "projected_fm": 3.7337380402336997,
+      "difference_fm": -0.13760643292516983
+    }
+  }
+}
