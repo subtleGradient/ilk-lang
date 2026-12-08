@@ -21,3 +21,4 @@ __pycache__/
 
 # Wallchart snapshots (proto/clebsch/wallchart)
 /proto/clebsch/wallchart/snapshots/
+/proto/clebsch/wallchart/export/

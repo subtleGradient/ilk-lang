@@ -4,6 +4,8 @@
   "type": "module",
   "scripts": {
     "start": "bun server.ts",
-    "snap": "bun server.ts snap"
+    "snap": "bun server.ts snap",
+    "export": "bun server.ts export",
+    "check": "bun check.ts"
   }
 }

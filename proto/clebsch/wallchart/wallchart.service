@@ -1,0 +1,16 @@
+[Unit]
+Description=Chart of the Nuclides wall poster (proto/clebsch/wallchart)
+After=network.target
+StartLimitIntervalSec=0
+
+[Service]
+WorkingDirectory=/home/tom/Work/tries/2026-12-05-assembly-code-wt/continuum/proto/clebsch/wallchart
+# loopback and the tailnet address only: not the LAN, and no tailscale serve or funnel
+Environment=HOST=127.0.0.1,100.102.4.41 PORT=8793
+ExecStart=/home/tom/.local/share/mise/installs/bun/latest/bin/bun server.ts
+Restart=always
+RestartSec=5
+Nice=10
+
+[Install]
+WantedBy=default.target
