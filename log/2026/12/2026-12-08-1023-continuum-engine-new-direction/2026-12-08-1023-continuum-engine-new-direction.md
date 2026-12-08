@@ -265,6 +265,22 @@ The `hyperslice` skill does this. Empty cells of that grid are where a third, di
 
 **Novelty: keep the race open.** Quality-diversity search (Lehman and Stanley's novelty search; MAP-Elites) and the `coronagraph` skill handle generating ideas. Explorers get a **fixed share of compute that the leaders cannot take**, so the race cannot quietly close. Novelty is measured by **behaviour**, not code: different predictions on unmeasured cells, or a different mechanism visible in the outputs. A renamed winner is not novel. A newcomer still has to finish the race to be a winner; being new earns compute, not a podium place.
 
-**Open decision (asked 2026-12-08).** Black-box judging cannot tell whether a contestant uses the continuum. A conventional table, or a curve fit that passes every memorization test, could reach a per-ink podium. Proposed resolution:
+**Decision (asked 2026-12-08; resolved by message 36, see "A fair fight" below).** Black-box judging cannot tell whether a contestant uses the continuum. A conventional table, or a curve fit that passes every memorization test, could reach a per-ink podium. Proposed resolution:
 - **Per-ink podiums stay method-blind**, so black boxes compete openly as scouts and targets.
-- **The project's podium also requires X1 registration**: every ink printed from the same microstates of one medium, which only a continuum simulator can do.
+- ~~**The project's podium also requires X1 registration**: every ink printed from the same microstates of one medium, which only a continuum simulator can do.~~ **Withdrawn as a rigged rule.** Only a continuum simulator could meet it.
+
+### A fair fight (user's message 36)
+
+Other theories are real contestants on the same podium: status-quo quantum mechanics (nuclear density functionals, chiral effective field theory, ab initio methods), string-inspired models, and empirical formulas. The user prefers the continuum and wants it to win, which is exactly why the game must not be rigged. A rigged win loses by default. **An honest defeat is educational. A dishonest win is worse than useless; it is harmful to society.** Everything is done in public.
+
+Rules:
+1. **One podium per ink, method-blind.** All contestants face the same contract and the same tests.
+2. **A method-neutral consistency rule replaces X1.** A contestant is one frozen configuration (one set of constants, one codebase) answering every ink it claims. A different model per ink is allowed, but description length is charged for every component, so a patchwork pays for its seams. No theory family is named in the rule. The X1 ink stays as a diagnostic, not as an entry requirement.
+3. **Precomputed tables compete fairly.** FRDM, BSkG3 and the like were fitted to AME and cannot take training data as input. They are scored only on measurements published after their fit (the post-2020 plate and the lockbox), and their fitted parameters are priced as strokes.
+4. **The judge is frozen before the favourite plays.** Blur kernels, the podium band, the lockbox and scoring are preregistered and versioned. Any change to the judge is re-run for every contestant.
+5. **Every attempt is public**, the favourite's failures included: the log, the graveyard. Favouritism usually shows up as invisible retries.
+6. **Equal scrutiny.** Bugs are fixed and checks run for every contestant, not only one family.
+7. **Defeat is defined before the game.** Open, for the user to set. A proposed shape:
+   - progress is compared per unit of effort (compute, strokes, calendar time), because the established theories have decades of head start;
+   - **bronze is a real result**: continuum on the podium for at least one ink, on the lockbox, counts as a serious contender;
+   - **explicit defeat**: if, after a budget the user sets, continuum's best description length on the lockbox is still worse than a stated conventional baseline, that is declared and published as an honest defeat of the current formulation, and the continuum premise goes back to theory work.
