@@ -1,0 +1,47 @@
+#!/bin/sh
+# Mirror master, every lane/* branch and the nuclear work in progress to origin,
+# in case this machine's disk dies. Force-pushes: local wins, origin is only a copy.
+# Remote branches whose local branch is gone are kept.
+set -u
+export GIT_TERMINAL_PROMPT=0
+cd "$(dirname "$0")/.." || exit 1
+status=0
+
+git push origin '+refs/heads/master:refs/heads/master' '+refs/heads/lane/*:refs/heads/lane/*' || status=1
+
+# Snapshot uncommitted nuclear work without touching its branch or index. The
+# snapshot is a single commit on top of HEAD, never chained to the previous
+# snapshot, so history removed by a rewrite does not live on in the backup.
+snapshot_nuclear() (
+    set -e
+    dir=$(git worktree list --porcelain |
+        awk '/^worktree /{w=substr($0,10)} $0=="branch refs/heads/lane/nuclear"{print w}')
+    # No worktree on the branch (removed, or mid-rebase): keep the last snapshot.
+    [ -n "$dir" ] || exit 0
+    cd "$dir"
+    ref=refs/heads/backup/nuclear-wip
+    head=$(git rev-parse HEAD)
+    tmp=$(mktemp -d)
+    trap 'rm -f "$tmp/index" "$tmp/index.lock"; rmdir "$tmp"' EXIT
+    export GIT_INDEX_FILE="$tmp/index"
+    git read-tree "$head"
+    git add -A -- :/
+    tree=$(git write-tree)
+    test "$(git rev-parse HEAD)" = "$head"
+    previous=$(git rev-parse --verify -q "$ref" || true)
+    if [ "$tree" = "$(git rev-parse "$head^{tree}")" ]; then
+        snapshot=$head
+    elif [ -n "$previous" ] &&
+         [ "$(git rev-parse "$previous^{tree}")" = "$tree" ] &&
+         [ "$(git rev-parse --verify -q "$previous^" || true)" = "$head" ]; then
+        snapshot=$previous
+    else
+        snapshot=$(git commit-tree "$tree" -p "$head" -m 'Checkpoint nuclear work in progress')
+    fi
+    git update-ref "$ref" "$snapshot"
+    git push origin "+$ref:$ref"
+)
+snapshot_nuclear
+[ $? -eq 0 ] || status=1
+
+exit $status

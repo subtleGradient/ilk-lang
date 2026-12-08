@@ -117,6 +117,14 @@ read-only `gan-debater` agent (`.opencode/agent/`). Override the sides with `GAN
 its side switches to the other model for the rest of the run. The sides still use separate sessions and turn files,
 and `run.json` records the switch. It calls hosted models only, so it doesn't load any machine. See `tools/gan --help`.
 
+## Off-machine backup: `tools/backup-branches`
+
+An OpenCode automation on gold's repo runs this every 15 minutes. It force-pushes `master`, every `lane/*` branch,
+and a snapshot of the uncommitted nuclear work (`backup/nuclear-wip`) to `origin`. The user authorized these pushes
+(2026-12-08); agents still do not push by hand. Local always wins, so a history rewrite reaches `origin` on the next
+run. Remote branches are never deleted. The GitHub repo is public, so anything committed on these branches is
+published within about 15 minutes.
+
 ## Markdown navigation
 
 ```sh
