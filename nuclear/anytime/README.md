@@ -27,6 +27,7 @@ these radius queries. The page compares no M05 radius with a measured one.
 
 ## Behind the numbers
 
+- [amt_chart.md](amt_chart.md): first-draft E and r_E per (Z, N) from Binyamin's equations, with provenance tags
 - [amt_radius.md](amt_radius.md): the radius-only projection and its check
 - [tosh_amt.md](tosh_amt.md): the GPU preview
 - [BENCHMARK.md](BENCHMARK.md): the empirical comparison rules

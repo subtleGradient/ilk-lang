@@ -1,0 +1,344 @@
+{
+ "source": "nuclear/anytime/dev.csv folds 0..4 (fold -1 skipped unread)",
+ "by_tag": {
+  "OURS-ladder-def": {
+   "n": 18,
+   "mean_fm": 0.0205,
+   "rms_fm": 0.1004,
+   "max_abs_fm": 0.1928,
+   "ref_n": 18,
+   "ref_mean_fm": -0.1409,
+   "ref_rms_fm": 0.1679
+  },
+  "OURS-ladder-sph": {
+   "n": 11,
+   "mean_fm": -0.02,
+   "rms_fm": 0.1217,
+   "max_abs_fm": 0.2807,
+   "ref_n": 11,
+   "ref_mean_fm": -0.1877,
+   "ref_rms_fm": 0.245
+  },
+  "UPSTREAM-EXACT": {
+   "n": 2,
+   "mean_fm": -0.0527,
+   "rms_fm": 0.0784,
+   "max_abs_fm": 0.1107,
+   "ref_n": 2,
+   "ref_mean_fm": -0.1667,
+   "ref_rms_fm": 0.1675
+  }
+ },
+ "rows": [
+  {
+   "Z": 9,
+   "N": 10,
+   "fold": 2,
+   "tag": "OURS-ladder-def",
+   "model": 2.8934,
+   "ref_model": 2.7167,
+   "meas": 2.8976,
+   "src": "20Ne (dZ-1,dN+0): p(0d5/2) eps=-2.640"
+  },
+  {
+   "Z": 10,
+   "N": 9,
+   "fold": 4,
+   "tag": "OURS-ladder-def",
+   "model": 3.0128,
+   "ref_model": 2.8244,
+   "meas": 3.0082,
+   "src": "20Ne (dZ+0,dN-1): n(0d5/2) eps=-6.558"
+  },
+  {
+   "Z": 10,
+   "N": 10,
+   "fold": 4,
+   "tag": "UPSTREAM-EXACT",
+   "model": 3.0109,
+   "ref_model": 2.8223,
+   "meas": 3.0055,
+   "src": "M05 Stage 2A"
+  },
+  {
+   "Z": 10,
+   "N": 11,
+   "fold": 4,
+   "tag": "OURS-ladder-def",
+   "model": 3.0156,
+   "ref_model": 2.8266,
+   "meas": 2.9695,
+   "src": "20Ne (dZ+0,dN+1): n(1s1/2) eps=-6.171"
+  },
+  {
+   "Z": 10,
+   "N": 12,
+   "fold": 4,
+   "tag": "OURS-ladder-def",
+   "model": 2.8168,
+   "ref_model": 2.7815,
+   "meas": 2.9525,
+   "src": "24Mg (dZ-2,dN+0): 2p(0d5/2) S=0.193 E_int=+0.347"
+  },
+  {
+   "Z": 10,
+   "N": 13,
+   "fold": 4,
+   "tag": "OURS-ladder-def",
+   "model": 3.0205,
+   "ref_model": 2.8307,
+   "meas": 2.9104,
+   "src": "20Ne (dZ+0,dN+3): 2n(1s1/2) S=0.090 E_int=+0.177 + n(0d5/2) eps=-5.661"
+  },
+  {
+   "Z": 11,
+   "N": 9,
+   "fold": 1,
+   "tag": "OURS-ladder-sph",
+   "model": 3.2525,
+   "ref_model": 3.2525,
+   "meas": 2.9718,
+   "src": "16O (dZ+3,dN+1): 2p(1s1/2) S=0.025 E_int=+0.601 + d(0d5/2,1s1/2) S=0.059 E_int=-2.862"
+  },
+  {
+   "Z": 11,
+   "N": 10,
+   "fold": 1,
+   "tag": "OURS-ladder-def",
+   "model": 3.1733,
+   "ref_model": 2.9751,
+   "meas": 3.0136,
+   "src": "20Ne (dZ+1,dN+0): p(1s1/2) eps=-2.354"
+  },
+  {
+   "Z": 11,
+   "N": 11,
+   "fold": 1,
+   "tag": "OURS-ladder-def",
+   "model": 3.178,
+   "ref_model": 2.9793,
+   "meas": 2.9852,
+   "src": "20Ne (dZ+1,dN+1): d(1s1/2,1s1/2) S=0.077 E_int=-3.053"
+  },
+  {
+   "Z": 11,
+   "N": 12,
+   "fold": 1,
+   "tag": "OURS-ladder-def",
+   "model": 2.8881,
+   "ref_model": 2.8506,
+   "meas": 2.9936,
+   "src": "24Mg (dZ-1,dN+0): p(0d5/2) eps=-7.049"
+  },
+  {
+   "Z": 11,
+   "N": 13,
+   "fold": 1,
+   "tag": "OURS-ladder-def",
+   "model": 3.0578,
+   "ref_model": 2.9201,
+   "meas": 2.9735,
+   "src": "28Si (dZ-3,dN-1): 2p(0d5/2) S=0.182 E_int=+0.365 + d(0d5/2,0d5/2) S=0.188 E_int=-4.296"
+  },
+  {
+   "Z": 11,
+   "N": 14,
+   "fold": 1,
+   "tag": "OURS-ladder-def",
+   "model": 3.0561,
+   "ref_model": 2.9182,
+   "meas": 2.9769,
+   "src": "28Si (dZ-3,dN+0): 2p(0d5/2) S=0.191 E_int=+0.350 + p(0d5/2) eps=-7.280"
+  },
+  {
+   "Z": 12,
+   "N": 12,
+   "fold": 4,
+   "tag": "UPSTREAM-EXACT",
+   "model": 2.9463,
+   "ref_model": 2.9069,
+   "meas": 3.057,
+   "src": "M05 Stage 2A"
+  },
+  {
+   "Z": 12,
+   "N": 13,
+   "fold": 4,
+   "tag": "OURS-ladder-def",
+   "model": 2.9478,
+   "ref_model": 2.9083,
+   "meas": 3.0284,
+   "src": "24Mg (dZ+0,dN+1): n(0d5/2) eps=-10.637"
+  },
+  {
+   "Z": 12,
+   "N": 14,
+   "fold": 4,
+   "tag": "OURS-ladder-def",
+   "model": 3.1199,
+   "ref_model": 2.9593,
+   "meas": 3.0337,
+   "src": "28Si (dZ-2,dN+0): 2p(0d5/2) S=0.197 E_int=+0.340"
+  },
+  {
+   "Z": 13,
+   "N": 14,
+   "fold": 2,
+   "tag": "OURS-ladder-def",
+   "model": 3.1729,
+   "ref_model": 2.9937,
+   "meas": 3.061,
+   "src": "28Si (dZ-1,dN+0): p(0d5/2) eps=-7.280"
+  },
+  {
+   "Z": 14,
+   "N": 15,
+   "fold": 1,
+   "tag": "OURS-ladder-def",
+   "model": 3.2192,
+   "ref_model": 3.024,
+   "meas": 3.1176,
+   "src": "28Si (dZ+0,dN+1): n(1s1/2) eps=-11.000"
+  },
+  {
+   "Z": 15,
+   "N": 16,
+   "fold": 2,
+   "tag": "OURS-ladder-def",
+   "model": 3.0707,
+   "ref_model": 2.9863,
+   "meas": 3.1889,
+   "src": "32S (dZ-1,dN+0): p(1s1/2) eps=-10.971"
+  },
+  {
+   "Z": 16,
+   "N": 18,
+   "fold": 2,
+   "tag": "OURS-ladder-def",
+   "model": 3.2658,
+   "ref_model": 2.991,
+   "meas": 3.2847,
+   "src": "36Ar (dZ-2,dN+0): 2p(0d3/2) S=0.254 E_int=+0.236"
+  },
+  {
+   "Z": 19,
+   "N": 19,
+   "fold": 4,
+   "tag": "OURS-ladder-sph",
+   "model": 3.3495,
+   "ref_model": 3.1965,
+   "meas": 3.4264,
+   "src": "40Ca (dZ-1,dN-1): d(0d3/2,0d3/2) S=0.313 E_int=-5.688"
+  },
+  {
+   "Z": 19,
+   "N": 20,
+   "fold": 4,
+   "tag": "OURS-ladder-sph",
+   "model": 3.3486,
+   "ref_model": 3.1956,
+   "meas": 3.4349,
+   "src": "40Ca (dZ-1,dN+0): p(0d3/2) eps=-9.311"
+  },
+  {
+   "Z": 20,
+   "N": 21,
+   "fold": 3,
+   "tag": "OURS-ladder-sph",
+   "model": 3.3661,
+   "ref_model": 3.2138,
+   "meas": 3.478,
+   "src": "40Ca (dZ+0,dN+1): n(0f7/2) eps=-11.096"
+  },
+  {
+   "Z": 20,
+   "N": 23,
+   "fold": 3,
+   "tag": "OURS-ladder-sph",
+   "model": 3.3667,
+   "ref_model": 3.2142,
+   "meas": 3.4954,
+   "src": "40Ca (dZ+0,dN+3): 2n(0f7/2) S=0.251 E_int=-0.257 + n(0f7/2) eps=-11.096"
+  },
+  {
+   "Z": 20,
+   "N": 24,
+   "fold": 3,
+   "tag": "OURS-ladder-sph",
+   "model": 3.3668,
+   "ref_model": 3.2142,
+   "meas": 3.5179,
+   "src": "40Ca (dZ+0,dN+4): 2n(0f7/2) S=0.251 E_int=-0.257 + 2n(0f7/2) S=0.251 E_int=-0.257"
+  },
+  {
+   "Z": 24,
+   "N": 28,
+   "fold": 3,
+   "tag": "OURS-ladder-sph",
+   "model": 3.7233,
+   "ref_model": 3.5091,
+   "meas": 3.6452,
+   "src": "56Ni (dZ-4,dN+0): 2p(0f7/2) S=0.345 E_int=+0.046 + 2p(0f7/2) S=0.345 E_int=+0.046"
+  },
+  {
+   "Z": 25,
+   "N": 25,
+   "fold": 3,
+   "tag": "OURS-ladder-def",
+   "model": 3.6354,
+   "ref_model": 3.3944,
+   "meas": 3.712,
+   "src": "52Fe (dZ-1,dN-1): d(0f7/2,0f7/2) S=0.331 E_int=-5.890"
+  },
+  {
+   "Z": 25,
+   "N": 26,
+   "fold": 3,
+   "tag": "OURS-ladder-def",
+   "model": 3.6348,
+   "ref_model": 3.3937,
+   "meas": 3.7026,
+   "src": "52Fe (dZ-1,dN+0): p(0f7/2) eps=-10.218"
+  },
+  {
+   "Z": 25,
+   "N": 28,
+   "fold": 3,
+   "tag": "OURS-ladder-sph",
+   "model": 3.7263,
+   "ref_model": 3.5111,
+   "meas": 3.6662,
+   "src": "56Ni (dZ-3,dN+0): 2p(0f7/2) S=0.350 E_int=+0.034 + p(0f7/2) eps=-12.987"
+  },
+  {
+   "Z": 26,
+   "N": 28,
+   "fold": 0,
+   "tag": "OURS-ladder-sph",
+   "model": 3.7289,
+   "ref_model": 3.5129,
+   "meas": 3.6933,
+   "src": "56Ni (dZ-2,dN+0): 2p(0f7/2) S=0.355 E_int=+0.022"
+  },
+  {
+   "Z": 28,
+   "N": 30,
+   "fold": 2,
+   "tag": "OURS-ladder-sph",
+   "model": 3.7339,
+   "ref_model": 3.5161,
+   "meas": 3.7757,
+   "src": "56Ni (dZ+0,dN+2): 2n(1p3/2) S=0.307 E_int=-0.439"
+  },
+  {
+   "Z": 28,
+   "N": 32,
+   "fold": 2,
+   "tag": "OURS-ladder-sph",
+   "model": 3.7339,
+   "ref_model": 3.516,
+   "meas": 3.8118,
+   "src": "56Ni (dZ+0,dN+4): 2n(1p3/2) S=0.307 E_int=-0.439 + 2n(1p3/2) S=0.307 E_int=-0.439"
+  }
+ ]
+}

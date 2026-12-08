@@ -27,3 +27,5 @@ From the repository root, run `python3 nuclear/anytime/data.py` (standard librar
   terminal output. They were not used for fitting or tuning. Fold −1 had already been consumed by the
   one-time final assessment (`180f33b`, before the exposure), so that score stands. Treat fold −1 as
   **spent**: any future assessment needs a newly reserved fold.
+- 2026-12-08 (AMT chart worker): a `head -3 dev.csv` showed the header and the first two rows, both fold −1
+  (Z = 8). Nothing was used; fold −1 was already spent. `amt_chart.py compare` skips fold −1 rows unread.
