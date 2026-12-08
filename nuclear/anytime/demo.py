@@ -147,16 +147,36 @@ def gpu_projection_table(rows):
                      for d, p, n, e, g, c, h in rows]))
 
 
+def gpu_energy_runs(files):
+    return [f["data"] for f in files
+            if isinstance(f.get("data"), dict) and f["name"].startswith("gpu_proj_energy") and "cores" in f["data"]]
+
+
+def gpu_energy_table(run):
+    return (f"<h4>Energies too: {escape(run['device'])}, FP32{', fast math' if run['fast_math'] else ''}</h4>"
+            "<p>His projected energy on batches of jittered geometries, against the compiled double-precision kernel "
+            "(itself checked against his Python). ‘Pipeline’ includes preparation on the host. The CPU column is one "
+            "thread, not the whole CPU.</p>"
+            + table(("Core", "Geometries", "Worst |ΔE_LOCV4| MeV", "GPU only per s", "Pipeline per s",
+                     "C 1 thread per s", "Pipeline ratio"),
+                    [(k, c["configs"], f"{c['max_abs_err_locv_MeV']:.1e}", f"{c['gpu_configs_per_s']:,.0f}",
+                      f"{c['pipeline_configs_per_s']:,.0f}", f"{c['c_1thread_configs_per_s']:,.2f}",
+                      f"{c['pipeline_configs_per_s']/c['c_1thread_configs_per_s']:.0f}×")
+                     for k, c in run["cores"].items()]))
+
+
 def tonight_section(new):
     out = ["<h2>Tonight’s other lanes</h2><p>Shown as their receipts state them; this page does not check them.</p>"]
     for item in new.values():
         if not item["files"]:
-            out.append(f"<h3>{escape(item['title'])} <small>pending</small></h3>")
+            raw = f" ({item['raw']}, no report yet)" if item["raw"] else ""
+            out.append(f"<h3>{escape(item['title'])} <small>pending{escape(raw)}</small></h3>")
             continue
         out.append(f"<h3>{escape(item['title'])}</h3>")
         projections = gpu_projection_rows(item["files"])
         if projections:
             out.append(gpu_projection_table(projections))
+        out += [gpu_energy_table(run) for run in gpu_energy_runs(item["files"])]
         for f in item["files"]:
             body = ""
             if f["facts"]:

@@ -15,7 +15,8 @@ The page, in order:
 1. **Binyamin's M05**: the radius-only projection against his full calculation (fidelity, speedups, the
    speed-against-fidelity curve), then the GPU preview.
 2. **Tonight's other lanes**: any receipt (`.json`, `.jsonl`, `.md`, `.csv`, `.txt`, `.log`) in this folder whose
-   name starts with `gpu_proj`, `scale_`, `fastsearch` or `diffseed`. Absent ones read "pending". Rerun to pick up
+   name starts with `gpu_proj`, `scale_`, `fastsearch` or `diffseed`. Absent ones read "pending"; raw run directories are
+   only counted. GPU projection receipts get their own tables, the rest are shown as written. Rerun to pick up
    new ones; remote results must be fetched into the worktree first.
 3. **Empirical comparators**, which are *not* AMT: gold, tosh and cake cross-validation, the single final-dev
    score, and the frozen model's nuclide chart.

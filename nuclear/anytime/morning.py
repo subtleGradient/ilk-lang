@@ -77,14 +77,11 @@ def gpu():
 def tonight():
     found = {}
     for prefix, title in FAMILIES.items():
-        files = sorted(p for p in HERE.rglob(prefix + "*")
-                       if p.is_file() and p.suffix in RECEIPT_SUFFIXES and "out" not in p.parts)
-        # A directory named like the family also counts.
-        for folder in sorted(HERE.glob(prefix + "*")):
-            if folder.is_dir():
-                files += sorted(p for p in folder.rglob("*")
-                                if p.suffix in RECEIPT_SUFFIXES and p not in files)
-        found[prefix] = dict(title=title, files=[read_receipt(p) for p in files])
+        paths = sorted(HERE.glob(prefix + "*"))
+        files = [read_receipt(p) for p in paths if p.is_file() and p.suffix in RECEIPT_SUFFIXES]
+        # Raw run directories are work in progress: count them, don't present them as results.
+        raw = [f"{len(list(p.rglob('*')))} raw files in {p.name}/" for p in paths if p.is_dir()]
+        found[prefix] = dict(title=title, files=files, raw=", ".join(raw))
     return found
 
 
@@ -185,10 +182,17 @@ def summary(t, g, new, e):
     out += ["", "TONIGHT'S OTHER LANES"]
     for item in new.values():
         names = ", ".join(f["name"] for f in item["files"])
-        out.append(f"  {item['title']:26} {names if names else 'pending'}")
+        state = names or (f"pending ({item['raw']}, no report yet)" if item["raw"] else "pending")
+        out.append(f"  {item['title']:26} {state}")
         for device, precision, n, err, rate, cpu, host in demo.gpu_projection_rows(item["files"]):
             out.append(f"      {device} {precision}: {n} jittered geometries, worst {err:.1e} fm vs our CPU projection;"
                        f" {rate:,.0f}/s vs {cpu:,.0f}/s NumPy on {host} ({rate / cpu:.0f}x)")
+        for run in demo.gpu_energy_runs(item["files"]):
+            cores = run["cores"].values()
+            ratios = [c["pipeline_configs_per_s"] / c["c_1thread_configs_per_s"] for c in cores]
+            out.append(f"      {run['device']} FP32 ENERGY{' fast-math' if run['fast_math'] else ''}: worst"
+                       f" {max(c['max_abs_err_locv_MeV'] for c in cores):.1e} MeV (E_LOCV4) vs C double;"
+                       f" {min(ratios):.0f}x-{max(ratios):.0f}x the 1-thread C kernel, setup included")
     report, final = e["report"], e["final"]
     out += ["", "EMPIRICAL COMPARATORS · fits to measured radii · NOT Binyamin's model, NOT AMT",
             f"Blocked CV, {report['cv_rows']} radii, {report['cv_elements']} elements (RMSE / MAE, fm):"]
