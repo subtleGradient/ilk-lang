@@ -9,7 +9,7 @@ import { INKS, type Ink } from "./cell";
 import { HERE, inputsKey, nuclides, paperPath, plateIds } from "./data";
 import { canvasPage, helpPage, nuclidePage, resolve } from "./pages";
 import { chart } from "./poster";
-import { trefoilPage } from "./viewer3d";
+import { assemblies, assemblyId, assemblyPage, trefoilPage } from "./viewer3d";
 
 const HOSTS = (process.env.HOST ?? "127.0.0.1").split(",").filter(Boolean);
 const PORT = Number(process.env.PORT ?? 8793);
@@ -153,6 +153,14 @@ function handle(req: Request): Response {
     if (path === "/" || path === "/index.html") return reply(req, canvasPage(allChoices()), "text/html");
     if (path === "/help.html") return reply(req, helpPage(), "text/html");
     if (path === "/3d.html" || path === "/3d") return reply(req, trefoilPage(), "text/html");
+    if (path === "/3d/") return redirect("/3d");
+    const asm = path.match(/^\/3d\/([A-Za-z0-9-]+)(\/(?:index\.html)?)?$/);
+    if (asm) {
+      const id = assemblyId(asm[1]);
+      if (!id) return notFound();
+      if (id !== asm[1] || !asm[2]) return redirect(`/3d/${id}/${url.search}`);
+      return reply(req, assemblyPage(id), "text/html");
+    }
 
     const file = path.match(/^\/chart(?:-([A-Za-z0-9._-]+))?\.svg$/);
     if (file) {
@@ -196,6 +204,7 @@ function exportSite(dir: string) {
   put("index.html", canvasPage(choices));
   put("help.html", helpPage());
   put("3d.html", trefoilPage());
+  for (const e of assemblies()?.nuclides ?? []) put(`3d/${e.id}/index.html`, assemblyPage(e.id));
   for (const c of choices) put(`chart-${c}.svg`, rendered(c).svg);
   let papers = 0;
   for (const q of nuclides().list) {

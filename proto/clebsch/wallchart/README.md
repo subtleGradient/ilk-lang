@@ -42,6 +42,7 @@ The unit holds this worktree's path and bun's path, so edit both if either moves
 | `/nuclide/<id>/` | one nuclide, standalone. `/nuclide/56Fe`, `Fe56` and `Fe-56` redirect to it |
 | `/chart.svg?ink=…` or `/chart-<ink>.svg` | the poster alone (`chart-residual-<plate>.svg`) |
 | `/3d` | the paper's proton and neutron trefoils in WebGL, drag to rotate ([`viewer3d.ts`](viewer3d.ts)). Not yet on the poster |
+| `/3d/<nuclide>/` | that nucleus as several trefoils, e.g. `/3d/4He/`; `?v=<key>` picks an architecture, `?medium=1` the in-medium proton. See [Nuclei as trefoils](#nuclei-as-trefoils) |
 | `/paper/<id>.txt` | the paper from [nuclear/papers](../../../nuclear/papers/README.md), if the file exists here |
 
 | `ink` | Colour of a square |
@@ -88,6 +89,26 @@ uv run --no-project --with numpy python proto/clebsch/wallchart/build_knots.py  
 - The model has a topological charge Q = A and no electric charge. All isobars of one A therefore carry the same knot, marked "A=n".
 - Every solution is **rough** (drawn slightly soft, with ⚠): one of two seeds keeps its charge, binding energies are far off, and the paper's own T₀₀ energy has held no knot. UNRATIFIED.
 - [The shape catalogue](data/README.md) (`shapes.json`: α clusters, measured deformation, spheres) is **no longer read or drawn** (2026-12-08, at the user's direction: those are not continuum-mechanics shapes). The files are left in place.
+
+## Nuclei as trefoils
+
+`/3d/<nuclide>/` draws a nucleus as (2,3) trefoil nucleons. Each nucleon is placed exactly where the paper's own code puts it. The placements come from [`data/assemblies.json`](data/assemblies.json), which [`build_assemblies.py`](build_assemblies.py) writes. Each nuclide page links to its 3D view when an assembly exists. UNRATIFIED.
+
+```sh
+tools/ilk-remote tosh --lane wallchart-asm --detach -- ilk-python proto/clebsch/wallchart/build_assemblies.py capture  # ~10 min
+tools/ilk-remote fetch tosh JOB --fetch proto/clebsch/wallchart/data/assemblies_capture.json
+uv run --no-project --with numpy python proto/clebsch/wallchart/build_assemblies.py                                     # seconds
+```
+
+- **Source.** The modules in `repos/asymmetric-tensor/Nuclear Geometry/` (upstream 22b2b43) are imported unchanged. `capture` runs only the sections that place trefoils and records each final optimised placement in [`data/assemblies_capture.json`](data/assemblies_capture.json). It reads the result back out of the modules and copies none of their code:
+  - Module 02 `build_seed_blocks`: p, n, ²H (the coaxial S = 1 block `d`), ³H, ³He, ⁴He and the singlet nn pair. Its sections 11–12 give every listed architecture of ⁶Li, ⁷Li, ⁷Be, ⁹Be, ¹⁰B, ¹¹Li, ¹²C, ¹⁴C and ¹⁴N.
+  - Module 01, sections 8–9: ³H, ⁴He, ⁸Be, ⁹Be, ¹²C, three ¹⁶O and four ¹¹Li.
+  - Module 05, stage 2A: the α centres of the ¹⁶O–⁵⁶Ni cores. Stage 2C gives ⁵⁶Fe.
+- **What the paper fixes.** The curve and both b values (tex l.179–227), the arc lengths L_p and L_n and the tube radius r_t (tex l.306), and each nucleon's frame (spin axis plus a reference axis plus a phase, `frame_from_z_and_ref`). Centres come from exact tube contact plus the optimiser's offset. The JSON lists these with line references, under `specified` and in each variant's `source` and `tex`.
+- **What is ours.** We draw one instant, τ = 0; the code averages each pair over a synchronous spin, τ ∈ [0, 2π/3). We re-centre each assembly and choose the colours. Each variant's `ours` list is shown on the page in amber. For the Module 05 cores we draw Module 02's ⁴He block, unrotated, at each α centre: Module 05 has Gaussian packets there and no trefoils. Module 01 was run with the couplings that Module 02's header gives as Module 01's baseline, not with its own BEM calibration. Its section-6 contact spectrum still matches the published output to about 0.02 MeV.
+- **Default architecture.** Each nuclide defaults to the partition the text names for its ground state (tex l.1253–1276, ★ in the picker): for example, ⁶Li is α + d, not the deuteron ring that Module 02's static ranking prefers. The other architectures stay selectable.
+- **Checks** (per variant, shown in the caption). Every frame must be a proper rotation, so all trefoils have the same handedness. The page reports the Gauss linking number of each pair, the number of pairs closer than tube contact at τ = 0, and the angles between spin axes.
+- **Questions for Binyamin** are in the JSON (`questions`) and on each page in blue. One example: tex l.738 squeezes the in-nucleus proton onto b = √2/3, but the code builds every assembly with √2/6 protons. The page has a toggle for it; the default follows the code.
 
 ## Held-out values
 

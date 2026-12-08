@@ -3,13 +3,193 @@
 // Curve: eq:exact_closed_trefoil in repos/asymmetric-tensor/Cavitation Mechanics/Cavitation Mechanics.tex,
 // r(φ) = (R0 + a cos 3φ) ρ(2φ) + b sin(3φ) d111, with R0 = 3√2/5, a = 2√2/5, b = 2/3 (neutron), 1/3 (proton).
 // Only the centre line comes from the paper. The tube's thickness is a viewing choice with its own slider.
+//
+// /3d/<nuclide>/: a nucleus as several trefoils, from data/assemblies.json (build_assemblies.py), which records
+// where the paper's own code (Modules 01, 02, 05) puts each nucleon. Same curve in the unit-contact form
+// (R0 = 3/5, a = 2/5, b = √2/6 or √2/3), scaled to the paper's arc lengths L_p, L_n in fm.
+import { readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
+
+const ASSEMBLIES = join(import.meta.dir, "data", "assemblies.json");
+type Assemblies = { nuclides: { id: string; label: string; Z: number; N: number; A: number; variants: { key: string; label: string; trefoils: unknown[] }[] }[]; [k: string]: unknown };
+let cache: { mtime: number; data: Assemblies } | undefined;
+export function assemblies(): Assemblies | undefined {
+  try {
+    const mtime = statSync(ASSEMBLIES).mtimeMs;
+    if (cache?.mtime !== mtime) cache = { mtime, data: JSON.parse(readFileSync(ASSEMBLIES, "utf8")) };
+    return cache.data;
+  } catch { return undefined; }
+}
+/** the assembly id ("4He") for a nuclide, if the paper places its trefoils */
+export function assemblyFor(z: number, n: number): string | undefined {
+  return assemblies()?.nuclides.find((e) => e.Z === z && e.N === n)?.id;
+}
+/** "4He", "he4", "He-4", "4he" -> "4He" */
+export function assemblyId(alias: string): string | undefined {
+  const m = alias.match(/^(\d+)-?([A-Za-z]+)$/) ?? alias.match(/^([A-Za-z]+)-?(\d+)$/);
+  if (!m) return undefined;
+  const want = (/\d/.test(m[1]) ? m[1] + m[2] : m[2] + m[1]).toLowerCase();
+  return assemblies()?.nuclides.find((e) => e.id.toLowerCase() === want)?.id;
+}
+const nucLinks = (prefix: string) => (assemblies()?.nuclides ?? []).map((e) => `<a href="${prefix}${e.id}/">${sup(e.id)}</a>`).join(" ");
+const sup = (id: string) => id.replace(/^(\d+)/, "<sup>$1</sup>");
+const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+
+export function assemblyPage(id: string): string {
+  const all = assemblies()!;
+  const nuc = all.nuclides.find((e) => e.id === id)!;
+  const { nuclides, ...meta } = all;
+  const payload = JSON.stringify({ nuc, meta, list: nuclides.map((e) => [e.id, e.variants.length]) }).replace(/</g, "\\u003c");
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(id)} as trefoils · Chart of the Nuclides</title>
+<style>
+html,body{margin:0;height:100%;background:#101216;color:#e8e8ea;font:14px/1.4 system-ui,sans-serif}
+body{display:flex;flex-direction:column}header{padding:8px 14px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+header h1{font-size:20px;margin:0}a{color:#8ab4ff}select,button{font:inherit;background:#2c3038;color:#fff;border:1px solid #555;border-radius:4px;padding:3px 8px}
+#stage{position:relative;flex:1;min-height:240px}canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#legend{position:absolute;left:10px;top:8px;font-size:12px;color:#bbb;pointer-events:none}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 8px;vertical-align:-1px}
+#cap{max-height:38vh;overflow:auto;padding:6px 14px 12px;font-size:12.5px;color:#c9c9cc;border-top:1px solid #333}
+#cap h2{font-size:13px;margin:10px 0 2px;color:#fff}#cap ul{margin:2px 0;padding-left:20px}#cap li{margin:1px 0}
+.ours{color:#ffcf8a}.q{color:#9fd3ff}.nav{font-size:12px;color:#aaa}
+</style></head><body>
+<header><h1>${sup(esc(id))}</h1><select id="nuc" aria-label="nuclide"></select><select id="var" aria-label="architecture"></select>
+<span>drag to rotate, wheel or slider to zoom</span>
+<label>spin <input type="checkbox" id="spin"></label>
+<label title="tube radius as a multiple of the paper's r_t = ħc/(√3 M)">tube × <input type="range" id="tube" min="0.5" max="3" step="0.1" value="1"></label>
+<label>zoom <input type="range" id="zoom" min="0.5" max="3" step="0.05" value="1"></label>
+<label title="tex l.738: inside a nucleus the proton is squeezed onto the neutron's b. The code uses the free proton's b."><input type="checkbox" id="medium"> proton b = √2/3 (tex l.738)</label>
+<a href="../">single nucleons</a></header>
+<div id="stage"><canvas id="c"></canvas><div id="legend"><span class="sw" style="background:#db8c4d"></span>proton<span class="sw" style="background:#8fa8cc"></span>neutron · <span id="count"></span></div></div>
+<div id="cap"></div>
+<script>
+const { nuc, meta, list } = ${payload};
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+for (const [id, n] of list) $("nuc").add(new Option(id + (n > 1 ? " (" + n + ")" : ""), id, false, id === nuc.id));
+$("nuc").onchange = () => (location.href = "../" + $("nuc").value + "/");
+const params = new URLSearchParams(location.search);
+let v = nuc.variants.find((x) => x.key === params.get("v")) || nuc.variants[0];
+for (const x of nuc.variants) $("var").add(new Option((x.default ? "★ " : "") + x.label, x.key, false, x === v));
+$("var").onchange = () => { v = nuc.variants.find((x) => x.key === $("var").value); history.replaceState(null, "", "?v=" + v.key); build(); caption(); draw(); };
+$("medium").checked = params.get("medium") === "1";
+
+const R0 = meta.curve.R0_u, A = meta.curve.a_u;
+const unit = (p) => { const n = Math.hypot(...p); return p.map((x) => x / n); };
+const add = (a, b, s = 1) => a.map((x, i) => x + s * b[i]);
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+function ell(b) { let s = 0; const n = 4000; for (let i = 0; i < n; i++) { const f = 2 * Math.PI * i / n, r = R0 + A * Math.cos(3 * f); s += Math.hypot(-3 * A * Math.sin(3 * f), 2 * r, 3 * b * Math.cos(3 * f)); } return s * 2 * Math.PI / n; }
+function geometry(t) {
+  const med = t.kind === "p" && $("medium").checked, b = med ? meta.curve.b_u.n : t.b_u, lam = med ? t.L_fm / ell(b) : t.scale_fm;
+  return (f) => {
+    const r = R0 + A * Math.cos(3 * f), l = [lam * r * Math.sin(2 * f), -lam * r * Math.cos(2 * f), lam * b * Math.sin(3 * f)];
+    return t.centre.map((c, i) => c + t.frame[i][0] * l[0] + t.frame[i][1] * l[1] + t.frame[i][2] * l[2]);
+  };
+}
+function tube(c, radius, S, N = 300, M = 12) {
+  const p = [], tg = [], nm = [];
+  for (let i = 0; i < N; i++) { const s = 2 * Math.PI * i / N; p.push(c(s).map((x) => x * S)); tg.push(unit(add(c(s + 1e-4), c(s - 1e-4), -1))); }
+  let fr = unit(cross(tg[0], Math.abs(tg[0][2]) < 0.9 ? [0, 0, 1] : [1, 0, 0]));
+  for (let i = 0; i < N; i++) { fr = unit(add(fr, tg[i], -dot(fr, tg[i]))); nm.push(fr); }
+  const last = unit(add(fr, tg[0], -dot(fr, tg[0]))), twist = Math.atan2(dot(cross(last, nm[0]), tg[0]), dot(last, nm[0]));
+  const pos = [], nor = [], idx = [];
+  for (let i = 0; i < N; i++) {
+    const side = cross(tg[i], nm[i]);
+    for (let j = 0; j < M; j++) {
+      const q = 2 * Math.PI * j / M + twist * i / N, out = add(nm[i].map((x) => x * Math.cos(q)), side, Math.sin(q));
+      pos.push(...add(p[i], out, radius * S)); nor.push(...out);
+      const a = i * M + j, cc = ((i + 1) % N) * M + j, a1 = i * M + (j + 1) % M, c1 = ((i + 1) % N) * M + (j + 1) % M;
+      idx.push(a, cc, a1, a1, cc, c1);
+    }
+  }
+  return { pos: new Float32Array(pos), nor: new Float32Array(nor), idx: new Uint16Array(idx) };
+}
+const canvas = $("c"), gl = canvas.getContext("webgl", { antialias: true, preserveDrawingBuffer: true });
+if (!gl) $("stage").textContent = "This browser has WebGL turned off, so the 3D view cannot be drawn.";
+const shader = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+const prog = gl.createProgram();
+gl.attachShader(prog, shader(gl.VERTEX_SHADER, "attribute vec3 p, n; uniform mat3 R; uniform vec2 scale; varying vec3 N; varying float z;" +
+  "void main(){ vec3 q = R * p; N = R * n; z = q.z; float w = 1.0 - q.z / 9.0; gl_Position = vec4(q.xy * scale, -q.z / 6.0 * w, w); }"));
+gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, "precision mediump float; uniform vec3 colour; varying vec3 N; varying float z;" +
+  "void main(){ vec3 n = normalize(N); vec3 L = normalize(vec3(-0.5, 0.6, 0.65)); float diff = max(dot(n, L), 0.0);" +
+  "float spec = pow(max(dot(n, normalize(L + vec3(0.0, 0.0, 1.0))), 0.0), 40.0); float depth = clamp(0.82 + z * 0.14, 0.6, 1.05);" +
+  "gl_FragColor = vec4(colour * (0.28 + 0.75 * diff) * depth + vec3(0.45 * spec), 1.0); }"));
+gl.linkProgram(prog); gl.useProgram(prog); gl.enable(gl.DEPTH_TEST);
+const COLOUR = { p: [0.86, 0.55, 0.3], n: [0.56, 0.66, 0.8] };
+let meshes = [];
+function build() {
+  for (const m of meshes) m.buffers.forEach((b) => gl.deleteBuffer(b));
+  const curves = v.trefoils.map((t) => [t, geometry(t)]);
+  let R = 0;
+  for (const [t, c] of curves) for (let i = 0; i < 64; i++) R = Math.max(R, Math.hypot(...c(2 * Math.PI * i / 64)) + t.r_t_fm);
+  const S = 1.6 / R, k = +$("tube").value;
+  meshes = curves.map(([t, c]) => {
+    const m = tube(c, t.r_t_fm * k, S), buffers = [gl.createBuffer(), gl.createBuffer(), gl.createBuffer()];
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffers[0]); gl.bufferData(gl.ARRAY_BUFFER, m.pos, gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffers[1]); gl.bufferData(gl.ARRAY_BUFFER, m.nor, gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, buffers[2]); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, m.idx, gl.STATIC_DRAW);
+    return { buffers, count: m.idx.length, colour: COLOUR[t.kind] };
+  });
+  const z = v.trefoils.filter((t) => t.kind === "p").length;
+  $("count").textContent = z + " p + " + (v.trefoils.length - z) + " n · " + (2 * R).toFixed(2) + " fm across";
+}
+let yaw = 0.5, pitch = -0.95;
+function draw() {
+  const w = Math.round(canvas.clientWidth * devicePixelRatio), h = Math.round(canvas.clientHeight * devicePixelRatio);
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  gl.viewport(0, 0, w, h); gl.clearColor(0.063, 0.071, 0.086, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+  gl.uniformMatrix3fv(gl.getUniformLocation(prog, "R"), false, [cy, cp * sy, sp * sy, -sy, cp * cy, sp * cy, 0, -sp, cp]);
+  const fit = Math.min(w, h) / 2 / 1.85 * +$("zoom").value;
+  gl.uniform2f(gl.getUniformLocation(prog, "scale"), fit / (w / 2), fit / (h / 2));
+  for (const m of meshes) {
+    ["p", "n"].forEach((name, j) => { const at = gl.getAttribLocation(prog, name); gl.bindBuffer(gl.ARRAY_BUFFER, m.buffers[j]); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 3, gl.FLOAT, false, 0, 0); });
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.buffers[2]); gl.uniform3fv(gl.getUniformLocation(prog, "colour"), m.colour);
+    gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_SHORT, 0);
+  }
+}
+function caption() {
+  const li = (xs, cls = "") => "<ul>" + xs.map((x) => "<li" + (cls ? ' class="' + cls + '"' : "") + ">" + esc(x) + "</li>").join("") + "</ul>";
+  const s = v.source, c = v.checks, e = v.energy ? Object.entries(v.energy).map(([k, x]) => k + " = " + (+x).toFixed(3)).join(", ") : "";
+  $("cap").innerHTML =
+    "<h2>This architecture: " + esc(v.label) + "</h2>" +
+    "<p>Placed by " + esc(s.module) + ", " + esc(s.function) + " (" + esc(s.lines) + "), " + esc(s.upstream) +
+    (v.tex.length ? "; paper " + esc(meta.paper.split("/").pop()) + " " + esc(v.tex.join("; ")) : "") + (e ? ". " + esc(e) : "") + "." +
+    " Checks at τ = 0: every frame a proper rotation; " + c.linked_pairs + " of " + c.pairs + " pairs linked; " +
+    c.pairs_closer_than_contact + " pairs closer than tube contact (min gap / (r_i + r_j) = " + c.min_gap_over_rsum_tau0 + "); spin-axis angles " +
+    esc(c.spin_axis_angles_deg.join("°, ")) + "°" +
+    (c.deuteron_spin_vs_core_axis_deg !== undefined ? "; deuteron spin to core–d axis " + c.deuteron_spin_vs_core_axis_deg + "° (T-bridge: 90°, tex l.977)" : "") + ".</p>" +
+    "<h2>From the paper and its code</h2>" + li(meta.specified) +
+    "<h2 class=ours>Ours (not from the paper)</h2>" + li([...v.ours, ...meta.ours], "ours") +
+    ($("medium").checked ? li(["Proton drawn with b_u = √2/3 and its own L_p (tex l.738), not the code's √2/6."], "ours") : "") +
+    "<h2 class=q>Questions for Binyamin</h2>" + li([...v.questions, ...meta.questions], "q") +
+    "<p class=nav>Nuclei: " + list.map(([id]) => '<a href="../' + id + '/">' + id + "</a>").join(" ") +
+    ' · <a href="../../nuclide/' + nuc.id + '/">nuclide page</a> · UNRATIFIED: this draws what the paper\\'s code proposes; it is not a solution we computed or checked.</p>';
+}
+let from = null;
+canvas.onpointerdown = (e) => { from = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); };
+canvas.onpointerup = canvas.onpointercancel = () => (from = null);
+canvas.onpointermove = (e) => { if (!from) return; yaw += (e.clientX - from[0]) * 0.01; pitch += (e.clientY - from[1]) * 0.01; from = [e.clientX, e.clientY]; draw(); };
+canvas.addEventListener("wheel", (e) => { e.preventDefault(); const z = $("zoom"); z.value = +z.value * Math.exp(-e.deltaY * 0.001); draw(); }, { passive: false });
+$("tube").oninput = () => { build(); draw(); };
+$("medium").onchange = () => { build(); caption(); draw(); };
+$("zoom").oninput = draw;
+function turn() { if ($("spin").checked) { yaw += 0.012; draw(); requestAnimationFrame(turn); } }
+$("spin").onchange = turn;
+addEventListener("resize", draw);
+build(); caption(); draw();
+</script></body></html>
+`;
+}
 
 export const trefoilPage = () => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Proton and neutron trefoils in 3D</title>
 <style>
 html,body{margin:0;height:100%;background:#101216;color:#e8e8ea;font:14px/1.4 system-ui,sans-serif}
-body{display:flex;flex-direction:column}header,footer{padding:8px 14px}footer{font-size:12px;color:#aaa}
+body{display:flex;flex-direction:column}header,footer{padding:8px 14px}footer{font-size:12px;color:#aaa}a{color:#8ab4ff}
 header{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
 button{font:inherit;background:#2c3038;color:#fff;border:1px solid #555;border-radius:4px;padding:4px 10px}
 #stage{position:relative;flex:1;min-height:0}canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
@@ -22,7 +202,8 @@ button{font:inherit;background:#2c3038;color:#fff;border:1px solid #555;border-r
 <label>zoom <input type="range" id="zoom" min="0.5" max="2.5" step="0.05" value="1"></label></header>
 <div id="stage"><canvas id="c"></canvas><div class="name" style="left:0">neutron · b = 2/3</div><div class="name" style="left:50%">proton · b = 1/3</div></div>
 <footer>Centre line: eq. “exact_closed_trefoil” of the asymmetric-tensor repository (Cavitation Mechanics), with its R₀, a and b.
-Tube thickness is not from the paper. This shows what the paper proposes; it is not a solution computed or checked by us. UNRATIFIED.</footer>
+Tube thickness is not from the paper. This shows what the paper proposes; it is not a solution computed or checked by us. UNRATIFIED.
+<br>Nuclei built from trefoils, placed by the paper's code: ${nucLinks("3d/")}</footer>
 <script>
 const R0 = 3 * Math.SQRT2 / 5, A = 2 * Math.SQRT2 / 5;
 const unit = (v) => { const n = Math.hypot(...v); return v.map((x) => x / n); };

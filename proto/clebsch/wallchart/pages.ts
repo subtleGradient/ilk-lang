@@ -4,6 +4,7 @@ import {
 } from "./cell";
 import { GAMMA_LEVELS, UNKNOWN, gammas, nuclides, paperPath, platesFor, post2020, shapes, splits, type Line, type Nuclide, type Shape } from "./data";
 import { elementName, hitMap } from "./poster";
+import { assemblyFor } from "./viewer3d";
 
 // ------------------------------------------------------------------ the canvas (master)
 
@@ -283,6 +284,7 @@ export function nuclidePage(q: Nuclide): string {
   };
   const paper = paperPath(q);
   const isotopes = list.filter((x) => x.z === q.z).length;
+  const asm = assemblyFor(q.z, q.n);
 
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -302,6 +304,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f6f6;padding:8px;f
 <h2>Vortex knot (continuum solution)</h2>
 ${bigShape(shape)}
 ${why(shape, q.a)}
+${asm ? `<p><a href="../../3d/${asm}/">this nucleus as trefoils, in 3D</a> <small>(nucleons placed by the paper's own code; not a continuum solution)</small></p>` : ""}
 <h2>γ spectrum</h2>
 ${lines.length ? `${spectrum(lines)}
 <p><small>ENSDF adopted γ transitions from this nuclide's ${GAMMA_LEVELS} lowest excited levels. This is its level scheme, not the radiation emitted by its decay.
