@@ -1,0 +1,14 @@
+// arrest: the vulkan tier. The contract is in ../../spec.ilk; the grid in arrest.c (x: configurations).
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#include "ilk_arrest.glsl"
+layout(local_size_x = 64, local_size_y = 1, local_size_z = 1) in;
+
+void main() {
+  const int b = int(gl_GlobalInvocationID.x);
+  if (b >= pc.B) return;
+  const float E = pc.E.v[b], damp = pc.prm.v[4 * b + 2], h = float(pc.hq) / 1024.0;
+  if (damp >= 0.0) { pc.st.v[4 * b] = E; pc.st.v[4 * b + 2] = 1.0; }
+  else if (E <= pc.st.v[4 * b]) { pc.st.v[4 * b] = E; pc.st.v[4 * b + 1] = min(pc.st.v[4 * b + 1] * 1.01, h); pc.st.v[4 * b + 2] = 1.0; }
+  else { pc.st.v[4 * b + 1] *= 0.5; pc.st.v[4 * b + 2] = 0.0; }
+}

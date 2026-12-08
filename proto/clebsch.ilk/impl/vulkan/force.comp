@@ -1,0 +1,24 @@
+// force: the vulkan tier. The contract is in ../../spec.ilk; the grid in force.c (x: points, y: configurations).
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#include "ilk_force.glsl"
+#include "_amt.glsl"
+layout(local_size_x = 256, local_size_y = 1, local_size_z = 1) in;
+
+void main() {
+  const int N = pc.N, V = N * N * N, v = int(gl_GlobalInvocationID.x), b = int(gl_GlobalInvocationID.y);
+  if (v >= V) return;
+  const int pb = b * 9 * V, nb = b * 3 * V, gb = b * 3 * V;
+  if (amt_is_edge(v, N)) { pc.g.v[gb + v] = 0.0; pc.g.v[gb + V + v] = 0.0; pc.g.v[gb + 2 * V + v] = 0.0; return; }
+  const float h = float(pc.hq) / 1024.0;
+  const int dx = N * N, dy = N;
+  vec3 g, n;
+  for (int k = 0; k < 3; k++) {
+    const float own = pc.p.v[pb + k * V + v] + pc.p.v[pb + (3 + k) * V + v] + pc.p.v[pb + (6 + k) * V + v];
+    const float back = pc.p.v[pb + k * V + v - dx] + pc.p.v[pb + (3 + k) * V + v - dy] + pc.p.v[pb + (6 + k) * V + v - 1];
+    g[k] = (back - own) / h;
+    n[k] = pc.n.v[nb + k * V + v];
+  }
+  g -= dot(g, n) * n;
+  pc.g.v[gb + v] = g.x; pc.g.v[gb + V + v] = g.y; pc.g.v[gb + 2 * V + v] = g.z;
+}

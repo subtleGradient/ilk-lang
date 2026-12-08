@@ -1,0 +1,24 @@
+// esum: the vulkan tier: one workgroup of 256 per configuration, compensated (Kahan) float32 per invocation over a
+// fixed stride, then a fixed-order tree of the 256 compensated partials. The contract is in ../../spec.ilk; the grid in esum.c.
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#include "ilk_esum.glsl"
+layout(local_size_x = 256, local_size_y = 1, local_size_z = 1) in;
+shared float sh[256];
+
+void main() {
+  const int V = pc.N * pc.N * pc.N, t = int(gl_LocalInvocationID.x), b = int(gl_WorkGroupID.y);
+  float s = 0.0, c = 0.0;
+  for (int i = t; i < V; i += 256) {
+    const float y = pc.e.v[b * V + i] - c, u = s + y;
+    c = (u - s) - y;
+    s = u;
+  }
+  sh[t] = s - c;
+  barrier();
+  for (int w = 128; w > 0; w >>= 1) {
+    if (t < w) sh[t] += sh[t + w];
+    barrier();
+  }
+  if (t == 0) { const float h = float(pc.hq) / 1024.0; pc.E.v[b] = sh[0] * (h * h * h); }
+}

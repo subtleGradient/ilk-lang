@@ -1,0 +1,17 @@
+// cell: the vulkan tier. The contract is in ../../spec.ilk; the grid in cell.c (x: points, y: configurations).
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#include "ilk_cell.glsl"
+#include "_amt.glsl"
+layout(local_size_x = 256, local_size_y = 1, local_size_z = 1) in;
+
+void main() {
+  const int V = pc.N * pc.N * pc.N, v = int(gl_GlobalInvocationID.x), b = int(gl_GlobalInvocationID.y);
+  if (v >= V) return;
+  float P[9] = float[9](0, 0, 0, 0, 0, 0, 0, 0, 0);
+  float e = 0.0;
+  if (amt_is_cell(v, pc.N))
+    e = amt_cell_at(pc.n, b * 3 * V, V, pc.N, v, float(pc.hq) / 1024.0, pc.prm.v[4 * b], pc.prm.v[4 * b + 1], P);
+  pc.e.v[b * V + v] = e;
+  for (int k = 0; k < 9; k++) pc.p.v[(b * 9 + k) * V + v] = P[k];
+}

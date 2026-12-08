@@ -1,0 +1,87 @@
+#! ilk 0.2  (interlinear kernel package: spec.ilk is the contract; impl/<tier>/ holds each tier's code)
+# clebsch.ilk: a Clebsch fluid on a cubic lattice, its energy taken from the asymmetric metric-tensor (AMT) invariant
+# 1/4 (U:U - 4) of B. T. Bair-Mosheh's preprint, relaxed to steady vortex knots or run forward in time. No quantum
+# mechanics: the field, its energy and Newton's second law. The float64 executable spec is proto/clebsch/ref/spec.py
+# (its docstring derives the energy and lists our changes to the paper, T1 and T2); hooks.py reaches it.
+# Tier markers fill an 8-character field. Continuation lines start with 8 spaces.
+# colscale is imported from ../common.ilk only so that the device tiers are joined with common's, whose impl/vulkan
+# holds the Vulkan runtime (_runtime.c): @uses needs at least one column, and the runtime is shared, not copied.
+# EVERYTHING BELOW IS DRAFTED AND UNRATIFIED (2026-12-08, lane/continuum).
+
+@generator   opus-5.5 (claude-opus-5-5) in OpenCode · drafted 2026-12-08 · no sampling seed (interactive)
+@intent      (the user, 2026-12-08) "ILK stuff that uses the asymmetric metric tensor and matmuls or whatever instead
+             of reusing any quantum mechanics stuff other than stuff derived from continuum mechanics itself ...
+             golfing the simplest possible GPU code that results in predictions that are least unlike the reality
+             we live in"; "a fluid dynamics simulation engine with the metric tensor"; animations of states evolving
+             over time, validated at key frames
+@ratified    no
+@uses        common.ilk colscale
+@layout      B configurations share one lattice of N points per axis (V = N^3, point v = (i N + j) N + k, h = hq/1024).
+             Fields are [B][3][V]; the cell partials p are [B][9][V]; prm is [B][4] = zeta, gamma, damp, -;
+             st is [B][4] = E_acc, dt, flag, -. Every array is float32.
+
+== lattice energy
+\in     The energy of a field of unit vectors n (the Clebsch pair as a point on the sphere) and its exact gradient.
+
+-- col cell : out e[B * N * N * N] · out p[B * 9 * N * N * N] · in n[B * 3 * N * N * N] · in prm[B * 4] · int B · int N · int hq
+\in     per lattice cell, the energy density e of the metric-tensor invariant: the shear load s = sum |D_i n|^2 through
+        f(zeta s)/zeta, plus the squared vorticity sum_{i<j} |D_i n x D_j n|^2, plus the hyperelastic gamma e^2; and
+        its partials by each forward difference D_i n. Cells on the far faces have no forward neighbour and are zero
+\law    e = spec.k_cell_out(0, n, prm, B, N, hq)
+        p = spec.k_cell_out(1, n, prm, B, N, hq)
+\ev     rand 12: B ∈ {1, 3}; N ∈ {4, 7, 10}; hq ∈ {128, 256}; n ~ N(0, 0.1); prm ~ U(0, 0.004) · tol abs 2e-4, rel 2e-5
+\cap    leaf · reads n prm · writes e p · no syscalls, no globals
+        a load zeta s >= 1 is past cavitation: e is +inf there and p is not specified
+
+-- col force : out g[B * 3 * N * N * N] · in p[B * 9 * N * N * N] · in n[B * 3 * N * N * N] · int B · int N · int hq
+\in     the exact gradient of the lattice energy at every point, divided by h^3: each point gathers its own cell's
+        partials and those of the three cells behind it; only the part tangent to the sphere is kept, and the
+        boundary (held at the vacuum) gets none
+\law    g = spec.k_force(p, n, B, N, hq)
+\ev     rand 12: B ∈ {1, 3}; N ∈ {4, 7, 10}; hq ∈ {128, 256}; p ~ N(0, 1); n ~ N(0, 1) · tol abs 1e-4, rel 1e-5
+\cap    leaf · reads p n · writes g · no syscalls, no globals
+
+-- col esum : out E[B] · in e[B * N * N * N] · int B · int N · int hq
+\in     each configuration's total energy, h^3 times the sum of its densities
+\law    E = spec.k_esum(e, B, N, hq)
+\ev     rand 12: B ∈ {1, 2, 5}; N ∈ {3, 10, 33, 64}; hq ∈ {128, 256}; e ~ U(0, 10) · tol abs 1e-6, rel 2e-6
+\cap    leaf · reads e · writes E · no syscalls, no globals · compensated float32 sums (order fixed per tier)
+
+== flow
+\in     One step of Newton's second law for the field: arrested (relax to a steady state) or free (animate).
+
+-- col arrest : io st[B * 4] · in E[B] · in prm[B * 4] · int B · int hq
+\in     per configuration: relaxing (damp < 0), keep a step whose energy did not rise and lengthen dt by 1% (at most
+        h); undo any other and halve dt. Running free (damp >= 0), keep every step
+\law    st = spec.k_arrest(st, E, prm, B, hq)
+\ev     rand 12: B ∈ {1, 4, 9}; hq ∈ {128, 256}; st ~ N(0, 1); E ~ N(0, 1); prm ~ N(0, 1) · tol abs 0, rel 1e-6
+\cap    leaf · reads E prm · rewrites st in place · no syscalls, no globals
+
+-- col move : io n[B * 3 * N * N * N] · io v[B * 3 * N * N * N] · io na[B * 3 * N * N * N] · io ga[B * 3 * N * N * N] · in g[B * 3 * N * N * N] · in st[B * 4] · in prm[B * 4] · int B · int N
+\in     the step itself: remember an accepted field and its gradient, or return to the last one at rest; then
+        accelerate down the gradient (with drag damp when running free), step, and put n back on the sphere.
+        The boundary stays at the vacuum, and the velocity stays tangent
+\law    n = spec.k_move_out(0, n, v, na, ga, g, st, prm, B, N)
+        v = spec.k_move_out(1, n, v, na, ga, g, st, prm, B, N)
+        na = spec.k_move_out(2, n, v, na, ga, g, st, prm, B, N)
+        ga = spec.k_move_out(3, n, v, na, ga, g, st, prm, B, N)
+\ev     rand 12: B ∈ {1, 3}; N ∈ {4, 7, 10}; st ~ U(0, 1); prm ~ U(-1, 1) · tol abs 2e-6, rel 2e-6
+        rand 12: B ∈ {1, 3}; N ∈ {4, 7, 10}; st ~ ints(0, 1); prm ~ U(-1, 1) · tol abs 2e-6, rel 2e-6
+\cap    leaf · reads g st prm · rewrites n v na ga in place · no syscalls, no globals
+
+== driver
+\in     Many steps of the flow for every configuration at once, without returning to the host.
+
+-- col relax : io n[B * 3 * N * N * N] · io v[B * 3 * N * N * N] · io na[B * 3 * N * N * N] · io ga[B * 3 * N * N * N] · io st[B * 4] · in prm[B * 4] · out E[B] · int B · int N · int hq · int steps -> long
+\in     steps times: cell, esum, force, arrest, move, for all B configurations. E is the energy of the last trial
+        field. Returns 0, or nonzero when the tier could not run (no memory, no device)
+\law    n = spec.relax_out(0, n, v, na, ga, st, prm, B, N, hq, steps)
+        v = spec.relax_out(1, n, v, na, ga, st, prm, B, N, hq, steps)
+        na = spec.relax_out(2, n, v, na, ga, st, prm, B, N, hq, steps)
+        ga = spec.relax_out(3, n, v, na, ga, st, prm, B, N, hq, steps)
+        st = spec.relax_out(4, n, v, na, ga, st, prm, B, N, hq, steps)
+        E = spec.relax_out(5, n, v, na, ga, st, prm, B, N, hq, steps)
+\ev     rand 8: B ∈ {1, 3}; N ∈ {6, 9}; hq ∈ {256}; steps ∈ {1, 3}; n ~ N(0, 0.3); v ~ N(0, 0.01); na ~ N(0, 0.3); ga ~ N(0, 0.01); st ~ U(0.001, 0.002); prm ~ U(-0.002, -0.001) · tol abs 5e-3, rel 2e-3
+        rand 8: B ∈ {1, 3}; N ∈ {6, 9}; hq ∈ {256}; steps ∈ {1, 3}; n ~ N(0, 0.3); v ~ N(0, 0.01); na ~ N(0, 0.3); ga ~ N(0, 0.01); st ~ U(0.001, 0.002); prm ~ U(0.0005, 0.001) · tol abs 5e-3, rel 2e-3
+\cap    reads prm · rewrites n v na ga st · writes E · the c99 tier runs on up to 64 threads (pthreads) and allocates
+        13 B V floats of scratch (e, p, g); the vulkan tier allocates every buffer on the default device per call

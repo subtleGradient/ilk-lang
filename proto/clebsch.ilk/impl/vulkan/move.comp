@@ -1,0 +1,27 @@
+// move: the vulkan tier. The contract is in ../../spec.ilk; the grid in move.c (x: points, y: configurations).
+#version 450
+#extension GL_GOOGLE_include_directive : require
+#include "ilk_move.glsl"
+#include "_amt.glsl"
+layout(local_size_x = 256, local_size_y = 1, local_size_z = 1) in;
+
+void main() {
+  const int N = pc.N, V = N * N * N, x = int(gl_GlobalInvocationID.x), b = int(gl_GlobalInvocationID.y);
+  if (x >= V) return;
+  const float dt = pc.st.v[4 * b + 1], flag = pc.st.v[4 * b + 2], damp = pc.prm.v[4 * b + 2];
+  const int o = b * 3 * V + x;
+  vec3 m, vv;
+  for (int k = 0; k < 3; k++) {
+    const int i = o + k * V;
+    if (flag != 0.0) { pc.na.v[i] = pc.n.v[i]; pc.ga.v[i] = pc.g.v[i]; }
+    else pc.v.v[i] = 0.0;
+    vv[k] = pc.v.v[i];
+    if (damp >= 0.0) vv[k] *= 1.0 - damp * dt;
+    vv[k] -= dt * pc.ga.v[i];
+    m[k] = pc.na.v[i] + dt * vv[k];
+  }
+  if (amt_is_edge(x, N)) { m = vec3(0.0, 0.0, 1.0); vv = vec3(0.0); }
+  else m *= 1.0 / sqrt(dot(m, m));
+  vv -= dot(vv, m) * m;
+  for (int k = 0; k < 3; k++) { pc.n.v[o + k * V] = m[k]; pc.v.v[o + k * V] = vv[k]; }
+}
