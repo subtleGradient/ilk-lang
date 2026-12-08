@@ -1,0 +1,3 @@
+# Generated per-nuclide papers: rebuilt by make_paper.py, never committed (see README, "Regenerate").
+# c11.md is the committed reference instance used to check the generator is byte-identical.
+/nuc-*.md

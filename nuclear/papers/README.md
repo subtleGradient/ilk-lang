@@ -32,6 +32,11 @@ python3 -I nuclear/papers/spot_check.py > nuclear/papers/spot-check.md
 python3 -I nuclear/papers/make_paper.py 6 5 | diff - nuclear/papers/c11.md   # one paper on stdout
 ```
 
+**The 3,558 generated `nuc-*.md` papers are not committed** (about 87 MB, and they change on every
+wiring round). They are gitignored; regenerate them with the commands above. Only the generator,
+template, the [`c11.md`](c11.md) reference instance, the index and the small data files are tracked (decided
+2026-12-07: no large regenerable output in git; anything large that must be kept goes in git-lfs).
+
 The decay radiation cache (`nuclear/cards/data/raw/decay_rads/`) is gitignored. **Without it the generator
 still runs, but §5 reads "not fetched"**, so fetch before regenerating. The manifest records URL, fetch time,
 status, size and sha256 of every response. A body of `0` means "valid request, no data".
