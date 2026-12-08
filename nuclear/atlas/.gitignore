@@ -1,0 +1,3 @@
+# Regenerate: python3 -B nuclear/atlas/plot_coverage.py (runs join.py first)
+/coverage.csv
+/coverage.svg

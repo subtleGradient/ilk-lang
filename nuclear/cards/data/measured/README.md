@@ -8,7 +8,9 @@ Start with:
 - `properties-models.csv.gz`: published model rows.
 - `apples-summary.csv`: per-model and per-machine residuals against measured values.
 
-Rebuild:
+## Regenerate
+
+Only `ame-nubase-radii.csv`, `nuclides.csv` and `sources.csv` are committed here. On a fresh clone, run `python3 -B nuclear/cards/build/ensure.py` (offline, about 30 s) to get the other tables. A full rebuild of the measured layer also needs the download:
 
 ```sh
 python3 -B nuclear/cards/build/fetch.py   # once, network: 4 pinned AME2020/NUBASE2020 files

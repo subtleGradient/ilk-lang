@@ -105,7 +105,7 @@ Both have these output columns:
 
 **References for NUBASE/AME rows are blank on purpose.** The NUBASE2020 ASCII files (`nubase_1…4.mas20.txt`, all checked 2026-12-06) carry no NSR keys. The key columns of the printed Table I are not in the machine-readable release. `ensdf_year` (year of the ENSDF file NUBASE consulted) is a property, not a reference year.
 
-When `data/measured/properties.csv` exceeds about 50 MB, the build git-ignores it and writes a reproducible `properties.csv.gz` (gzip mtime 0) to commit instead.
+Both are git-ignored, like every other table `build.py` writes (§8). Rebuild them offline with §9.
 
 CSV rules:
 
@@ -348,12 +348,14 @@ Cells absent from the tables have no card and are drawn as unknown. No drip line
 
 ## 8. Generated data files (`data/measured/`)
 
+Only `ame-nubase-radii.csv`, `nuclides.csv` and `sources.csv` are committed: regenerating them needs the downloaded `build/raw/`. Every other file below is git-ignored and rebuilt by `build.py`.
+
 | file | what |
 |---|---|
 | `ame-nubase-radii.csv` | measured layer, long format (`build/measured.py`) |
 | `nuclides.csv` | wide summary, one row per NUBASE2020 state: ids, Z, N, A, main values, uncertainties and labels |
 | `sources.csv` | measured-layer sources (§6) |
-| `properties.csv` | **master table**: all producers plus derived (no models), output columns of §3 (`build/build.py`). Git-ignored with a `.gz` copy if > 50 MB |
+| `properties.csv` | **master table**: all producers plus derived (no models), output columns of §3 (`build/build.py`) |
 | `properties-models.csv.gz` | model rows, same columns |
 | `all-sources.csv` | merged sources of all producers |
 | `aliases.csv` | duplicate rows stored once (§3) |
@@ -368,6 +370,9 @@ Cells absent from the tables have no card and are drawn as unknown. No drip line
 python3 -B nuclear/cards/build/fetch.py     # once: download the 4 pinned AME/NUBASE files to build/raw/ (git-ignored)
 python3 -B nuclear/cards/build/build.py     # measured layer (if raw present) + merge + coverage + site
 python3 -B nuclear/cards/build/build.py --no-site
+python3 -B nuclear/cards/build/ensure.py    # Regenerate only the git-ignored files, if missing or stale (offline)
 ```
 
-The build uses only the Python standard library and runs offline once `build/raw/` is filled. Without `build/raw/` it reuses the committed `ame-nubase-radii.csv`. The models' CSVs are regenerated from `data/models/raw/` by `data/models/scripts/build.py` when missing (the build runs it). The site (`site/index.html`, `site/card/<id>.html`, `site/notes/`) is generated, about 350 MB with model rows on every card, and git-ignored. It works from `file://`; the chart state is in the URL hash (`index.html#prop=s_n&view=diff&vs=WS4`).
+The build uses only the Python standard library and runs offline once `build/raw/` is filled. Without `build/raw/` it reuses the committed `ame-nubase-radii.csv`.
+
+**Regenerate.** The `data/atomic/` CSVs (not `sources.csv`), `data/derived/block-bond-geometry.json` and the tables of §8 are not committed ([list and checks](../decision-records/regenerable-files-2026-12-08.md)). `build.py` rebuilds the first two when missing. Code that reads a built table calls `ensure.tables()` from [`build/ensure.py`](build/ensure.py) first, because `tools/ilk-remote` does not sync ignored files. `ensure.py` leaves tracked files alone; a plain `build.py` run also refreshes the `newest_*` columns of the committed `nuclides.csv`. The models' CSVs are regenerated from `data/models/raw/` by `data/models/scripts/build.py` when missing (the build runs it). The site (`site/index.html`, `site/card/<id>.html`, `site/notes/`) is generated, about 350 MB with model rows on every card, and git-ignored. It works from `file://`; the chart state is in the URL hash (`index.html#prop=s_n&view=diff&vs=WS4`).
