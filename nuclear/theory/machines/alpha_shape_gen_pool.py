@@ -10,17 +10,17 @@ from alpha_shape_gen_replay import same_shape
 from m05final_common import env_info, peak_rss_mib
 
 
-RULE_COMMITS = {"v1": "5a8abb3", "v2": "5d58c8c", "v3": "97842a2"}
+RULE_COMMITS = {"v1": "5a8abb3", "v2": "5d58c8c", "v3": "97842a2", "v4": "56378ae"}
 PANEL = Path(__file__).resolve().parents[1] / "results/alpha-shape-gen-panel.json"
 CERTIFICATE = 0.05  # v3: exact double gradient of an accepted fit (MeV/fm), as BFGS gtol
 
 
 def allowed_counts(method):
-    """Exposed cores always; v3 also the counts of a preregistered forecast panel."""
+    """Exposed cores always; v3/v4 also the counts of a preregistered forecast panel."""
     from alpha_shape_gen import EXPOSED
 
     counts = set(EXPOSED)
-    if method == "v3" and PANEL.exists():
+    if method in ("v3", "v4") and PANEL.exists():
         counts |= set(json.loads(PANEL.read_text())["counts"])
     return counts
 
@@ -50,7 +50,7 @@ def collect(paths, counts, method="v1"):
                 if count not in attempts or start in attempts[count] or not 0 <= start < 4 * count:
                     raise ValueError(f"unexpected or repeated count/start {count}/{start}")
                 endpoint = dict(restart=start, status="local_failure", source=path.name)
-                if method in ("v2", "v3"):
+                if method in ("v2", "v3", "v4"):
                     from alpha_shape_gen_v2 import family
 
                     endpoint["family"] = family(start)
@@ -65,7 +65,7 @@ def collect(paths, counts, method="v1"):
                     (fit["count"], fit["restart"], fit["grid"]) != (count, start, row["grid"]) or
                     not fit["fit"]["success"] or len(fit["points"]) != count):
                 raise ValueError(f"{path}: invalid acceptance at line {i+1}")
-            if method == "v3" and not row["double_max_gradient"] <= CERTIFICATE:
+            if method in ("v3", "v4") and not row["double_max_gradient"] <= CERTIFICATE:
                 continue  # failed certificate: the start stays a local failure
             endpoint.update(status="needs_grid_check", points=fit["points"], fit_grid=fit["grid"],
                             fit=fit["evaluation"], checks=[dict(grid=row["checked_grid"], **row["accepted"])])
@@ -130,7 +130,7 @@ def summarize(count, endpoints, cost_stop=False, method="v1"):
                 result.update(second_basin_gap_MeV=gap, second_basin_restart=endpoint["restart"])
         result["agreeing"].sort()
     diverse = True
-    if method in ("v2", "v3"):
+    if method in ("v2", "v3", "v4"):
         families = sorted({r["family"] for r in checked if r["restart"] in result["agreeing"]})
         result["agreeing_families"] = families
         diverse = len(families) >= 2
@@ -170,7 +170,7 @@ def main():
     parser.add_argument("out", type=Path)
     parser.add_argument("runs", type=Path, nargs="+")
     parser.add_argument("--counts", required=True, help="comma-separated alpha counts")
-    parser.add_argument("--method", choices=("v1", "v2", "v3"), default="v1")
+    parser.add_argument("--method", choices=("v1", "v2", "v3", "v4"), default="v1")
     parser.add_argument("--verify", action="store_true", help="compute any missing fine checks")
     parser.add_argument("--fast-receipt", type=Path)
     parser.add_argument("--stop-for-cost", action="store_true")
