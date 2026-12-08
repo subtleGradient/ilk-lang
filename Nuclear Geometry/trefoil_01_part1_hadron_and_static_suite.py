@@ -1,26 +1,28 @@
 """
 trefoil_01_part1_hadron_and_static_suite.py  [PART I MASTER VERIFICATION SUITE]
 ===============================================================================
-Companion Code (Module 1 of 4) to:
+Companion Code (Module 1 of 5) to:
   B. T. Bair-Mosheh, "Continuum Mechanics and Dynamic Geometry of (2,3) Trefoil
-  Nucleons" (V3.3 Unified Monograph, Part I: Sections 1--13, November 2026)
-  ORCID: 0000-0003-4329-7740 | Reference Anchor: doi:10.5281/zenodo.20466167
+  Nucleons" (V3.4 Deductive Four-Part Monograph, Part I: Sections 1--8,
+  December 2026) | ORCID: 0000-0003-4329-7740 | doi:10.5281/zenodo.20466167
 
-Reproduces all Part I single-nucleon and static contact benchmarks (Flake8-clean):
+Reproduces all Part I single-hadron and static contact benchmarks (Flake8-clean):
   1. Five Universal Constants Only: HBAR_C, ALPHA, M_P, M_N, M_E (zero empirical
      hadronic length inputs). Derives De=1 horizon r_e = 2.8179 fm, spherical
-     Neumann Bessel shells R_1..3 = (0.9437, 1.6225, 2.2901) fm < r_e < R_4, and
-     De=3 Hookean pion scale U_Hooke(r_e/3) = 137.150 MeV (r_pi = 1.43877 fm).
+     Neumann Bessel shells R_1..3 = (0.9437, 1.6225, 2.2901) fm < r_e < R_4,
+     De=3 Hookean pion scale U_Hooke(r_e/3) = 137.150 MeV (r_pi = 1.43877 fm),
+     and 2-lobe spin-0 pion m_pi+-/m_pi0 = 140.05/136.00 MeV, r_E = 0.669 fm.
   2. Divergence-Conserved Inverse-Cube Relaxed Proton: V_tau(p)/V_tau(n) = M_P/M_N
      and V_rc * V_tau^3 = const => jammed 90-deg n0 (L_n = 8.1083 fm) and relaxed
      109.47-deg p+ (L_p = 8.1195 fm, +13.42% open throat clearance).
   3. 540x540 Regularized Kelvin Elastostatic BEM, 1080-Panel Exterior Laplace BEM,
-     Curvature-Binormal Surface Vorticity, Unified Gordon-Sachs Form Factors
-     (G_E, G_M, r_E, r_M), and Cottingham Electromagnetic Self-Energy dU_EM.
-  4. Part I Static Baseline (g_S, g_M, g_B, c_FB): 21 synchronous two-body contact
-     modes, Degree-1 relays, flat-T pure-2N CG baseline (A=2,3,4), exact-contact
-     C_2v 4He disphenoid, 8Be..16O alpha blocks, and 55-pair 11Li cluster ledger.
+     Curvature-Binormal Surface Vorticity, Gordon-Sachs Form Factors (G_E, G_M,
+     r_E, r_M), Cottingham dU_EM, R_1 Optical Penetration, and Virial g_A/g_V.
+  4. Static-Contact & Flat-T0 Pure-2B Reference Baseline (Secs. 4--10): 21 contact
+     modes, Degree-1 relays, flat-T0 pure-2B CG control (A=2,3,4), exact-contact
+     C_2v 4He disphenoid (Sec. 11.1), and 55-pair 11Li cluster ledger (Sec. 15.3).
 """
+
 import time
 import numpy as np
 from numpy.polynomial.legendre import leggauss
@@ -376,9 +378,18 @@ def run_sec1_geometry_and_meson(st_p, st_n, sc, rfoc_n, wr_p, wr_n):
     dl_mes = np.cross(r_mes, dr_mes)
     lz_r, lz_l = float(np.sum(dl_mes[:180, 2])), float(np.sum(dl_mes[180:, 2]))
     l_tot_mes = float(np.linalg.norm(np.sum(dl_mes, axis=0)))
+    l_mes = (2.0 / 3.0) * sc["l_n"]
+    ds_mes_u = np.linalg.norm(dr_mes, axis=1)
+    sc_mes = l_mes / float(np.sum(ds_mes_u))
+    r2_mes_loop = float(np.sum((ds_mes_u / np.sum(ds_mes_u)) *
+                               np.sum((sc_mes * r_mes) ** 2, axis=1)))
+    re_pi_dres = float(np.sqrt(r2_mes_loop + 6.0 * (sc["r_tn"] ** 2)))
+    m_pic = 2.0 * M_E / ALPHA
+    dm2_pi = (9.0 * ALPHA * (HBAR_C ** 2)) / (2.0 * np.pi * (r2_mes_loop + (sc["r_tn"] ** 2) / 3.0))
+    m_pi0 = float(np.sqrt(m_pic ** 2 - dm2_pi))
     gap_pct = 100.0 * (sc["rst_p_jam"] / sc["rst_p_act"] - 1.0)
 
-    print("=== 1. V3.2 INVERSE-CUBE RELAXED PROTON, De=3 RUPTURE, & 2-LOBE MESON ===",
+    print("=== 1. V3.4 INVERSE-CUBE RELAXED PROTON, De=3 RUPTURE, & 2-LOBE PION ===",
           flush=True)
     print(f"  Unit Contact  : |r_n(0)|={np.linalg.norm(rn[0]):.6f}, "
           f"|r_p(0)|={np.linalg.norm(rp[0]):.6f} | "
@@ -400,7 +411,9 @@ def run_sec1_geometry_and_meson(st_p, st_n, sc, rfoc_n, wr_p, wr_n):
           f"j_perp_err={st_p['err_jperp']:.2e}, lag_err={abs(lhs_lag-rhs_lag):.2e}")
     print(f"  2-Lobe Meson  : |Delta(-1)|={det_mes} (B=0), "
           f"Lz_lobes=({lz_r:+.4f},{lz_l:+.4f}) -> "
-          f"|L_tot|={l_tot_mes:.2e}, Wr={wr_mes:+.2e}", flush=True)
+          f"|L_tot|={l_tot_mes:.2e}, Wr={wr_mes:+.2e}")
+    print(f"  2-Lobe Pion   : L_mes={l_mes:.4f} fm, r_E(pi+-)={re_pi_dres:.3f} fm (Exp 0.659) | "
+          f"m_pi+-/0={m_pic:.2f}/{m_pi0:.2f} MeV (dm={m_pic - m_pi0:.2f})", flush=True)
 
 # ======================================================================
 # SECTION 2 & 3: KELVIN BEM, EXTERIOR LAPLACE F_1(Q^2), & GORDON-SACHS

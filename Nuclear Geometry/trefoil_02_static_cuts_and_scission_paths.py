@@ -1,20 +1,23 @@
 """
-trefoil_02_static_cuts_and_scission_paths.py  [STATIC CUTS & SCISSION SUITE]
-============================================================================
-Companion Code (Module 2 of 4) to:
+trefoil_02_static_cuts_and_scission_paths.py  [STATIC CUTS & SCISSION CONTROL]
+==============================================================================
+Companion Code (Module 2 of 5) to:
   B. T. Bair-Mosheh, "Continuum Mechanics and Dynamic Geometry of (2,3) Trefoil
-  Nucleons" (V3.3 Unified Monograph, Section 14.1, November 2026)
-  ORCID: 0000-0003-4329-7740 | Reference Anchor: doi:10.5281/zenodo.20466167
+  Nucleons" (V3.4 Deductive Four-Part Monograph, Secs. 14.2 & 15.3,
+  December 2026) | ORCID: 0000-0003-4329-7740 | doi:10.5281/zenodo.20466167
 
-Evaluates 3D static cluster tournaments, exhaustive 2^(A-1)-1 weakest-link
-graph min-cuts (W_cut), and continuous rearrangement/scission paths:
-  (1) Z = 3 Lithium Ring Tournament (6Li 1+/0+/3+, 7Li, mirror 7Be, 11Li
-      polar vs. outer 2n) and 12C (Closed 3a vs. Hoyle vs. 6d).
-  (2) Z = 4..7 Ring-to-Alpha Crossover (9Be, 10B) and within-family static
-      14C(0+) -> 14N*(trans) -> 14N(1+ cis) rearrangement audit.
-  (3) Continuous 3D Rearrangement & Scission Tracers (14C -> 14N rim climb,
-      10B + n_th -> 4He + 7Li* unfolding, 9Be - n -> 8Be scission) and JSON
-      archive export (`trefoil_part2a_memory.json`).
+Pre-quantum classical 3D static-contact & graph min-cut control suite (zero
+Fermi antisymmetrization, zero kinetic ZPE; uses Module 01 Sec. 4 static
+contact baseline G_S=265.97, G_M=506.16, G_B=21.82, C_FB=+37.92):
+  (1) Within fixed cluster families, static 3D steric contact already selects
+      11Li (3t + polar 2n over outer 2n, Sec. 15.3), 12C (closed C_3 3a over
+      open Hoyle hinge), and 14N (cis 3a + d over unrearranged trans n + p).
+  (2) Control demonstration for Part IV (Table 11, "Margin vs. Nd"): without
+      A!-fermion Slater Pauli antisymmetrization (det B_p det B_n), static
+      pair-counting falsely favors Nd deuteron rings (3d, 4d+n, 5d, 6d, 7d),
+      which Module 04's quantum Slater engine overturns by +18.7 to +34.5 MeV.
+  (3) Evaluates exhaustive 2^(A-1)-1 graph min-cuts (W_cut), continuous 3D
+      scission paths, and exports `trefoil_part2a_memory.json`.
 """
 
 import json
@@ -874,7 +877,11 @@ def main():
 
     with open("trefoil_part2a_memory.json", "w", encoding="utf-8") as fh:
         json.dump(registry, fh, indent=2)
-    print(f"\n=== PART 2A ARCHIVE SAVED (`trefoil_part2a_memory.json`, "
+    print("  [Control Note] Classical static pair-sums (no det B_p det B_n Pauli exclusion) "
+          "overbind Nd rings;")
+    print("                 Module 04's quantum Slater antisymmetrization overturns Nd rings "
+          "by +18.7..+34.5 MeV (Table 11).")
+    print(f"\n=== MODULE 02 STATIC-CONTACT CONTROL SAVED (`trefoil_part2a_memory.json`, "
           f"Elapsed: {time.time() - t0:.2f} s) ===", flush=True)
 
 

@@ -1,0 +1,35 @@
+=== MODULE 03: PART II FEW-BODY QUANTUM SUITE (A = 1..5, ZERO SMUGGL
+ED KNOBS) ===
+  1. A=1 Virial & Pion : gamma_p=1.68417, gamma_n=1.68711 -> eta_CSB
+=1.00175 | f^2/4pi=(9/10)sqrt(a)=0.07688 -> G_M=15.171 MeV/fm
+     2-Lobe Pion Split : m_pi+-=140.05, m_pi0=136.00 MeV (dm_pi=4.05
+ MeV, r_E=0.669 fm vs Exp 0.659)
+  2. A=2 Bound & OPEP  : G_S=144.80, C_FB=+41.61 (G_B=0) | E_d=-2.22
+46 MeV, r_E=2.208 fm | SRG Q_d=+0.2181 fm^2 (Exp +0.2859, P_D=3.72%)
+     1S0 & CIB / Capt  : a_np=-23.74, a_nn=-21.1 (Exp -18.9), a_pp=-
+18.3 (Exp -17.3), r_0s=2.80 fm | E_virt=+66.0 keV, sig_th=321.4 mb
+     3P_012 Avg Flip   : 25 MeV: +30.73 -> -0.34 deg (Exp -0.30) | 5
+0 MeV: +51.21 -> -1.16 deg (Exp -1.20)
+
+  3. Pure Two-Body Depletion-Pocket CG Ledger (Zero 3N Force Loops):
+     3H  (Triton)   : E =   -8.117 MeV (Exp -8.482) | <dT_pocket> = 
+ -3.71 MeV | r_E = 1.821 fm (Exp 1.759)
+     3He (Helion)   : E =   -7.346 MeV (Exp -7.718) | <dT_pocket> = 
+ -3.57 MeV | r_E = 2.006 fm (Exp 1.966)
+     Mirror Split   : dE_gam = +769.2 keV (Exp +763.8 keV) | erf-Cou
+lomb fit err = 3.73e-03 MeV
+     4He (Alpha)    : E =  -25.951 MeV (Exp -28.296) | <dT_pocket> =
+ -12.15 MeV | r_E = 1.646 fm (Exp 1.676)
+
+  4. 12-Permutation 5He Drip-Line Gate (Untuned 12-fm Box vs. E(4He)
+ = -22.42 MeV):
+     Without Pi_ab^+ (Wigner): dE(5He - 4He) =  -7.29 MeV [FALSELY B
+OUND]
+     With    Pi_ab^+ (Active): dE(5He - 4He) =  +0.40 MeV [STRICTLY 
+UNBOUND (>0), Exp +0.80 MeV]
+
+=== MODULE 03 COMPLETE (Elapsed: 68.03 s) ===
+
+
+** Process exited - Return Code: 0 **
+

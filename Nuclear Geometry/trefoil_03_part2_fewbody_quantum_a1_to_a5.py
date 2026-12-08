@@ -1,29 +1,29 @@
 """
 trefoil_03_part2_fewbody_quantum_a1_to_a5.py  [PART II FEW-BODY QUANTUM SUITE]
 ==============================================================================
-Companion Code (Module 3 of 4) to:
+Companion Code (Module 3 of 5) to:
   B. T. Bair-Mosheh, "Continuum Mechanics and Dynamic Geometry of (2,3) Trefoil
-  Nucleons" (V3.3 Unified Monograph, Part II: Sections 14--17, November 2026)
-  ORCID: 0000-0003-4329-7740 | Reference Anchor: doi:10.5281/zenodo.20466167
+  Nucleons" (V3.4 Deductive Four-Part Monograph, Part II: Sections 9--11,
+  December 2026) | ORCID: 0000-0003-4329-7740 | doi:10.5281/zenodo.20466167
 
 Reproduces all Part II A = 1..5 dynamic continuum benchmarks (Flake8-clean):
   (1) Zero-Parameter A = 1 Virial Charge-Symmetry Breaking & Pion Split
-      (Secs. 15.1--16.1): 50% rest-mass exterior cavitation equipartition fixes
-      (gamma_p, gamma_n) and eta_CSB = 1.00175; Rung-1/2 De=3 shear fixes
-      f_piNN^2/(4*pi) = (9/10)*sqrt(alpha) = 0.07688 (G_M = 15.171 MeV/fm);
-      2-lobe Dashen seagull fixes dm_pi = 4.05 MeV (r_E = 0.669 fm).
+      (Secs. 3.2, 9.2, 10.1): 50% rest-mass exterior cavitation equipartition
+      fixes (gamma_p, gamma_n) and eta_CSB = 1.00175 (Eq. 46); Rung-1/2 De=3
+      shear fixes f_piNN^2/(4*pi) = (9/10)*sqrt(alpha) = 0.07688 (G_M = 15.171
+      MeV/fm, Eq. 56); 2-lobe Dashen seagull fixes dm_pi = 4.05 MeV (Eq. 21).
   (2) Shear-Ceiling Spring (G_B == 0), Velocity Overlap, & Magic-Cone Beveling
-      (Secs. 15.2--16.1): Replaces +g_B/d^4 with Hookean shear-ceiling stiffness
+      (Secs. 9.2--10.1): Replaces +g_B/d^4 with Hookean shear-ceiling stiffness
       (Pi_shear = alpha * P_c), Debye range contraction, Bloch magic-angle cone
-      gear-meshing (T_rot = 81.68 MeV), and midpoint parity Pi_ab^+.
-  (3) Live A = 2 Scattering, CIB, Radiative Capture, & 3P_J Flip (Sec. 16.1):
+      gear-meshing (T_rot = 81.68 MeV), and midpoint parity Pi_ab^+ (Eq. 55).
+  (3) Live A = 2 Scattering, CIB, Radiative Capture, & 3P_J Flip (Sec. 10.1):
       Verifies E_d, SRG Q_d, a_np, CIB (a_nn = -21.1, a_pp = -18.3 fm),
       r_0s = 2.80 fm, E_virt = +66.0 keV, thermal 1H(n,g)2H M1 capture
       (321.4 mb), and 3P_012 flip (-0.34 deg at 25 MeV, -1.16 deg at 50 MeV).
-  (4) Pure Two-Body Depletion-Pocket CG Benchmarks Across A = 3, 4, 5 (Sec. 17):
-      Resolves 3H (-8.117 MeV), 3He (-7.346 MeV), the +769.2 keV Nolen-Schiffer
-      mirror split, cooperative 4He binding (-25.951 MeV, zero 3N force loops),
-      and the 12-permutation unbound 5He gate (+0.40 MeV > 0).
+  (4) Pure Two-Body Depletion-Pocket CG Benchmarks Across A = 3, 4, 5 (Sec. 11,
+      Table 8): Resolves 3H (-8.117 MeV), 3He (-7.346 MeV), the +769.2 keV
+      mirror split (+0.71%), cooperative 4He binding (-25.951 MeV in 6-pair CG,
+      zero 3N force loops), and 12-permutation unbound 5He (+0.40 MeV > 0).
 """
 
 import base64
