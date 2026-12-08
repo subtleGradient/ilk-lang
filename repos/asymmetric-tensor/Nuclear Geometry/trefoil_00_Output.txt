@@ -1,1 +1,23 @@
+=== MODULE 00: FIRST-PRINCIPLES PART II BANK BUILDER ===
+  1. Unfolded Strings : (r_t/L)_n = 0.014954337 | L_p = 8.1195 > L_n
+ = 8.1083 fm | T_rot = 81.68 MeV
+  2. A=1 Virial CSB   : gamma_p = 1.68415, gamma_n = 1.68709 -> eta_
+CSB = 1.00175
+  3. A=2 Calibration  : G_S = 144.80, C_FB = +41.61, G_M = 15.2 (G_B
+ == 0) | SOG max RMS = 3.8149 MeV
+     2H SRG-Cone Bank : E_d = -2.2246 MeV, P_D = 0.00%, Q_d = +0.010
+5 fm^2, r_E = 2.208 fm
+     2H Bare Rung-1/2 : P_D = 5.18%, Q_d = +0.3056 fm^2, mu_d = +0.8
+503 u_N (Exp +0.8574)
+     1S0 & M1 Capture : a_np = -23.74 fm, r_0s = 2.80 fm, E_virt = +
+66.0 keV | sigma_th = 321.4 mb (Exp 332.6)
+     3P Parity Flip   : 25 MeV: +33.11 -> -0.34 deg | 50 MeV: +52.63
+ -> -1.15 deg
+
+
+** Process exited - Return Code: 0 **
+
+
+
+
 
