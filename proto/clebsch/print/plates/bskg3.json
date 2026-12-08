@@ -1,0 +1,28 @@
+{
+ "id": "bskg3",
+ "label": "BSkG3 Skyrme-HFB on a 3D mesh (Grams et al. 2023)",
+ "family": "conventional-model",
+ "strokes": 29,
+ "strokes_breakdown": {
+  "skyrme": 17,
+  "pairing": 3,
+  "collective_correction": 5,
+  "wigner": 4
+ },
+ "strokes_source": "Grams, Ryssens, Scamps, Goriely, Chamel, Eur. Phys. J. A 59 (2023) 270, arXiv:2307.14276, sec. 'Optimization procedure': 'formulated in terms of 29 parameters' (mu = 0.5 MeV fixed, not counted).",
+ "fitted_on": "2457 AME2020 masses with Z >= 8 (all have N >= 8), plus five-point pairing gaps, 884 charge radii, 45 actinide fission barriers and nuclear-matter constraints (Grams et al. 2023, arXiv:2307.14276); in_fit = AME2020 non-# masses in the table (cards flag exp_in_fit_base), 2457 flagged. The table's own M_exp column also lists 999 AME2020 '#' values, which were not fitted and are not flagged.",
+ "fit_ambiguity": "none at the cell level. The fit set is every AME2020 measured mass, so every reference cell this plate covers is in_fit: it has no unseen holdout or lockbox cell (fair-fight rule 3: scored only on later data).",
+ "in_fit_cells": 2457,
+ "cells": 8485,
+ "axes": "ZN",
+ "compute_s": 0.0094,
+ "provenance": {
+  "script": "proto/clebsch/print/plates_models.py",
+  "judge": "judge-v0:83fba00d9cc93f05",
+  "table": "nuclear/cards/data/measured/properties-models.csv.gz (regenerable, git-ignored)",
+  "source_id": "model:BSkG3",
+  "sources": "nuclear/cards/data/models/sources.csv",
+  "value": "binding_energy_per_nucleon, AME convention, keV, verbatim from the cards",
+  "unc_keV": "blank: the tables give no per-cell model error"
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "id": "frdm2012",
+ "label": "FRDM(2012) finite-range droplet model (Moller et al. 2016)",
+ "family": "conventional-model",
+ "strokes": 17,
+ "strokes_breakdown": {
+  "macroscopic_constants_current_least_squares": 9,
+  "macroscopic_constants_prior_mass_adjustments": 3,
+  "microscopic_constants_from_mass_like_quantities": 3,
+  "microscopic_constant_previous_least_squares": 1,
+  "microscopic_constant_current_least_squares": 1
+ },
+ "strokes_source": "Moller, Sierk, Ichikawa, Sagawa, At. Data Nucl. Data Tables 109-110 (2016) 1, arXiv:1508.06294, Table 'Constants in the FRDM': 17 constants adjusted to mass-like quantities, 21 from other considerations, 38 in total. The paper notes an alternative count of 20 if three droplet-model primary constants are counted as mass-adjusted; 10 were varied in the 2012 fit itself.",
+ "fitted_on": "2149 AME2003 masses with Z, N >= 8 (16O to 264Hs), Moller et al. 2016 (arXiv:1508.06294) sec. 1; in_fit from the supplement's M_exp column (cards flag exp_in_fit_base), 2149 flagged.",
+ "fit_ambiguity": "Four constants (a3, W, h, r_mic) come from earlier adjustments to mass-like data (FRDM(1992), AME1989 era). AME1989 measured masses with Z, N >= 8 are expected to be (nearly) all inside the AME2003 2149; any that are not are unflagged here because no AME1989 table is in the repo.",
+ "in_fit_cells": 2149,
+ "cells": 9318,
+ "axes": "ZN",
+ "compute_s": 0.0104,
+ "provenance": {
+  "script": "proto/clebsch/print/plates_models.py",
+  "judge": "judge-v0:83fba00d9cc93f05",
+  "table": "nuclear/cards/data/measured/properties-models.csv.gz (regenerable, git-ignored)",
+  "source_id": "model:FRDM2012",
+  "sources": "nuclear/cards/data/models/sources.csv",
+  "value": "binding_energy_per_nucleon, AME convention, keV, verbatim from the cards",
+  "unc_keV": "blank: the tables give no per-cell model error"
+ }
+}

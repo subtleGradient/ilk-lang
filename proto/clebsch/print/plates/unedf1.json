@@ -1,0 +1,25 @@
+{
+ "id": "unedf1",
+ "label": "UNEDF1 Skyrme EDF, HFB mass table (Kortelainen et al. 2012; BMEX table)",
+ "family": "conventional-model",
+ "strokes": 12,
+ "strokes_breakdown": {
+  "edf_parameters_optimized": 12
+ },
+ "strokes_source": "Kortelainen et al., PRC 85 (2012) 024304, arXiv:1111.4344, sec. II.C: 'The same 12 EDF parameters to be optimized' (rho_c, E/A, K, a_sym, L_sym, M_s*, C0/C1 rho-Delta-rho, V0n, V0p, C0/C1 rho-nabla-J). 1/M_v* = 1.249 (from SLy4) and zero tensor terms are fixed and not counted; E/A and K ended at their bounds but are counted.",
+ "fitted_on": "Kortelainen et al. 2012 (arXiv:1111.4344) sec. II.C: the UNEDF0 data set (Kortelainen et al. PRC 82 (2010) 024313, arXiv:1005.5145, Tables I, II, IV: 44 deformed even-even masses from AME2003, 28 spherical masses (caption cites AME1995), 28 proton radii, 8 averaged odd-even staggerings) plus masses of 238U, 240Pu, 242Cm and 4 fission-isomer energies. Transcribed in plates_models.py UNEDF1_FIT: 75 masses plus the N-2..N+2 / Z-2..Z+2 window of each staggering point.",
+ "fit_ambiguity": "No per-row flag exists. Conservative choices: every mass in each odd-even staggering window is flagged (the odd neighbours entered only through the staggering); the AME edition of the spherical masses (1995 vs 2003) is ambiguous but does not change which cells were seen. Radii and fission isomers are not N2 cells. The BMEX table's odd-A and odd-odd rows carry the cards flag odd_entry_provenance_unverified (not tied to a paper); they are kept, outside the fit set.",
+ "in_fit_cells": 97,
+ "cells": 8324,
+ "axes": "ZN",
+ "compute_s": 0.0089,
+ "provenance": {
+  "script": "proto/clebsch/print/plates_models.py",
+  "judge": "judge-v0:83fba00d9cc93f05",
+  "table": "nuclear/cards/data/measured/properties-models.csv.gz (regenerable, git-ignored)",
+  "source_id": "model:UNEDF1",
+  "sources": "nuclear/cards/data/models/sources.csv",
+  "value": "binding_energy_per_nucleon, AME convention, keV, verbatim from the cards",
+  "unc_keV": "blank: the tables give no per-cell model error"
+ }
+}

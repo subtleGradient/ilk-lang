@@ -1,0 +1,30 @@
+{
+ "id": "hfb24",
+ "label": "HFB-24 (Skyrme force BSk24) Skyrme-HFB mass table (Goriely, Chamel, Pearson 2013)",
+ "family": "conventional-model",
+ "strokes": 29,
+ "strokes_breakdown": {
+  "skyrme": 16,
+  "pairing_renormalisation_f_n_minus_f_p_plus_f_p_minus": 3,
+  "pairing_cutoff_eps_lambda": 1,
+  "wigner": 4,
+  "collective_correction": 5
+ },
+ "strokes_source": "No parameter count is stated in the cards README or in the abstract of Goriely, Chamel, Pearson, PRC 88 (2013) 024308 (full text not reachable, not on arXiv). That abstract says BSk22-26 extend the BSk19-21 family by refitting to AME2012 and varying J. The BSk19-21 paper (Goriely, Chamel, Pearson, PRC 82 (2010) 035804, arXiv:1009.3840, Tables I and II) lists 30 parameter rows: 16 Skyrme, 5 pairing, 4 Wigner, 5 collective; f_n^+ = 1 is set by hand (sec. II), leaving 29. Range 27-30 depending on whether t2 (zero in BSk19-21) and the cutoff eps_Lambda (16 MeV in all three) count as fitted. For comparison, BSkG3's own paper states 29 for a closely similar structure.",
+ "strokes_status": "derived, not stated by the model's own paper",
+ "fitted_on": "2353 AME2012 masses with N, Z >= 8 (Goriely, Chamel, Pearson, PRC 88 (2013) 024308, abstract), with J = 30 MeV, M*/M = 0.8 and a neutron-matter EoS imposed; in_fit from the BRUSLIB table's Mexp-Mcal column (cards flag exp_in_fit_base), 2353 flagged.",
+ "fit_ambiguity": "none known at the cell level",
+ "in_fit_cells": 2353,
+ "cells": 8392,
+ "axes": "ZN",
+ "compute_s": 0.0093,
+ "provenance": {
+  "script": "proto/clebsch/print/plates_models.py",
+  "judge": "judge-v0:83fba00d9cc93f05",
+  "table": "nuclear/cards/data/measured/properties-models.csv.gz (regenerable, git-ignored)",
+  "source_id": "model:HFB-24",
+  "sources": "nuclear/cards/data/models/sources.csv",
+  "value": "binding_energy_per_nucleon, AME convention, keV, verbatim from the cards",
+  "unc_keV": "blank: the tables give no per-cell model error"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "id": "ws4",
+ "label": "WS4 Weizsaecker-Skyrme mass formula (Wang, Liu, Wu, Meng 2014)",
+ "family": "conventional-model",
+ "strokes": 18,
+ "strokes_breakdown": {
+  "independent_model_parameters": 18
+ },
+ "strokes_source": "Wang, Liu, Wu, Meng, Phys. Lett. B 734 (2014) 215, arXiv:1405.2616: 'by varying the values of the 18 independent model parameters' (Table I).",
+ "fitted_on": "2353 AME2012 masses with N, Z >= 8, minimal rms (Wang et al. 2014, arXiv:1405.2616); in_fit from the table's E_exp column (cards flag exp_in_fit_base), 2353 flagged. WS4 without the RBF correction.",
+ "fit_ambiguity": "none known at the cell level",
+ "in_fit_cells": 2353,
+ "cells": 10237,
+ "axes": "ZN",
+ "compute_s": 0.0113,
+ "provenance": {
+  "script": "proto/clebsch/print/plates_models.py",
+  "judge": "judge-v0:83fba00d9cc93f05",
+  "table": "nuclear/cards/data/measured/properties-models.csv.gz (regenerable, git-ignored)",
+  "source_id": "model:WS4",
+  "sources": "nuclear/cards/data/models/sources.csv",
+  "value": "binding_energy_per_nucleon, AME convention, keV, verbatim from the cards",
+  "unc_keV": "blank: the tables give no per-cell model error"
+ }
+}
