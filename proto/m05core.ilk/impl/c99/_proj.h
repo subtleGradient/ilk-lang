@@ -189,6 +189,29 @@ static void m05_geometry(const m05_job *j, long e, double *ptsv, double *d2, dou
         }
 }
 
+/* From the raw overlaps b of one rotation: ginv = (b_orb^-1)^T through the Jacobi SVD, and
+ * g = gp_e = c_u ginv c_v^T. orb, tmp, w, vv are na x na scratch, s is na. */
+static void m05_gp(const m05_job *j, const double *b, double *orb, double *tmp, double *w, double *vv, double *s,
+                   double *ginv, double *g) {
+    int na = (int)j->na;
+    m05_congruence(na, j->u.c, b, j->v.c, orb, tmp);
+    m05_jacobi(na, orb, w, vv, s);
+    /* ginv = sum_c (U S)_c V_c^T / s_c^2 */
+    for (int a = 0; a < na; a++)
+        for (int c = 0; c < na; c++) {
+            double t = 0.0;
+            for (int q = 0; q < na; q++) t += w[q * na + a] * vv[q * na + c] / (s[q] * s[q]);
+            ginv[a * na + c] = t;
+        }
+    m05_matmul(na, j->u.c, ginv, tmp);
+    for (int i = 0; i < na; i++)
+        for (int c = 0; c < na; c++) {
+            double t = 0.0;
+            for (int q = 0; q < na; q++) t += tmp[i * na + q] * j->v.c[c * na + q];
+            g[i * na + c] = t;
+        }
+}
+
 static void m05_screen_det(void *ctx, long e, void *scratch) {
     (void)scratch;
     m05_screen *sc = (m05_screen *)ctx;

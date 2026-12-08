@@ -57,7 +57,77 @@ def _reference(label):
     return _REF[label]
 
 
+MERGE_BOUND = 5e-8  # how far upstream's merged accumulators may sit from the sum over all rotations (spec.ilk)
+
+
+def _all_rotations(cfg_u, cfg_v, rm, w0):
+    """(n_acc, r_acc) by upstream's screen and formulas, summed over every active rotation with no merging."""
+    import numpy as np
+    pu, bw, cu = cfg_u[:3]
+    cv = cfg_v[2]
+    na, b2 = len(pu), bw ** 2
+    pv = np.einsum("ic,emc->eim", cfg_v[0], rm)
+    raw = np.exp(-np.sum((pu[None, :, None, :] - pv[:, None, :, :]) ** 2, axis=-1) / (4.0 * b2))
+    u, s, vh = np.linalg.svd(np.einsum("ia,eik,kc->eac", cu, raw, cv, optimize=True))
+    det4 = np.prod(s, axis=-1) ** 4
+    wdet = w0 * det4
+    n_acc = r_acc = 0.0
+    for e in np.where((s.min(axis=-1) > 1e-11) & (wdet > 1e-6 * wdet.max()))[0]:
+        gp = cu @ ((u[e] / s[e]) @ vh[e]) @ cv.T
+        mid = 0.5 * (pu[:, None, :] + pv[e][None, :, :])
+        r2 = np.sum(gp * raw[e] * (np.sum(mid ** 2, -1) + 1.5 * b2)) / na - 1.5 * b2 / (4 * na)
+        n_acc += wdet[e]
+        r_acc += wdet[e] * r2
+    return float(n_acc), float(r_acc)
+
+
+def golden_rproj(lib, symbol, ev) -> dict:
+    """Column rproj. dedup=1 against the upstream Python (n_acc, r_acc, representative count); dedup=0 against the
+    same formulas summed over every rotation, and within MERGE_BOUND of upstream. sig_m is main()'s expression.
+    Neither may depend on the thread count (bitwise)."""
+    b = binding()
+    b.setup()
+    one, many = (b.RadiusKernel(lib=lib, symbol=symbol, nthreads=t) for t in (1, 3))
+    tol = ev["tol"]
+    worst, fails, cases = -math.inf, [], 0
+    seen = {"all vs all-rotation sum": 0.0, "dedup vs upstream": 0.0, "all vs upstream": 0.0,
+            "all vs upstream, r/n": 0.0}
+    for label in b.radius_cases():
+        cfg_u, cfg_v, rm, w0 = b.case(label)
+        (n, _, _, r), nrep = _reference(label)
+        sig = 0.5 * (cfg_u[11] + cfg_u[12])
+        refs = {0: _all_rotations(cfg_u, cfg_v, rm, w0), 1: (n, r)}
+        cases += 1
+        for dedup in (0, 1):
+            *got, stats = many.run(cfg_u, cfg_v, rm, w0, dedup=dedup)
+            key = "dedup vs upstream" if dedup else "all vs all-rotation sum"
+            for name, g, ref in zip(("n", "r", "sig_m"), got, (*refs[dedup], sig)):
+                err = abs(g - ref)
+                exc = err - (tol["abs"] + tol["rel"] * abs(ref))
+                if not math.isfinite(err):
+                    exc = math.inf
+                worst = max(worst, exc)
+                seen[key] = max(seen[key], err / abs(ref) if ref else err)
+                if not (exc <= 0):
+                    fails.append(f"{label} dedup={dedup} {name}: got {g!r} want {ref!r} (rel {err / abs(ref):.2e})")
+            if not dedup:
+                off = max(abs(got[0] / n - 1), abs(got[1] / r - 1))
+                seen["all vs upstream"] = max(seen["all vs upstream"], off)
+                seen["all vs upstream, r/n"] = max(seen["all vs upstream, r/n"], abs((got[1] / got[0]) / (r / n) - 1))
+                if not (off <= MERGE_BOUND):
+                    fails.append(f"{label}: all rotations differ from upstream by {off:.2e}")
+            elif stats[2] != nrep:
+                fails.append(f"{label}: {stats[2]} representatives, Python has {nrep}")
+            if one.run(cfg_u, cfg_v, rm, w0, dedup=dedup)[:3] != tuple(got):
+                fails.append(f"{label} dedup={dedup}: 1 and 3 threads differ")
+    print(f"     golden: {cases} radius projections · max relative difference: " +
+          " · ".join(f"{k} {v:.2e}" for k, v in seen.items()) + f" · failures {len(fails)}")
+    return {"cases": cases, "worst": worst, "fails": fails[:5]}
+
+
 def golden(lib, symbol, handle, ev, weights) -> dict:
+    if symbol.startswith("ilk_rproj"):
+        return golden_rproj(lib, symbol, ev)
     b = binding()
     m05, eng, ie = b.setup()
     kernel = b.Kernel(lib=lib, symbol=symbol)

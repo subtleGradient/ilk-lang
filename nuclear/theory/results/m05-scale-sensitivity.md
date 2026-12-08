@@ -212,8 +212,11 @@ The bar is tested only for these nine architectures over 0.6–1.4× of your gri
 **Speed comparison.** The C kernel from `m05core` computes energy and radius together. With symmetry
 deduplication it took 1.45 s for ⁴⁰Ca on (32,32,32), on cake under load. The NumPy radius-only T4 took 2.7 s
 on tosh. So for large grids the compiled full kernel is already the faster way to get the radius, and the
-radius-only shortcut pays off only on the small, low-latency tiers. A compiled radius-only cell (proposed
-column `rproj` in `m05core`) has not been built.
+radius-only shortcut pays off only on the small, low-latency tiers.
+
+*Later the same night:* the compiled radius-only column `rproj` was built and changes that conclusion. It beats
+both at every tier, including (32,32,32) ([timings](m05-rproj.md)). The tier timings in the table above are
+still the NumPy ones.
 
 ## 6. Questions for you (no pressure; these are where our reading could be wrong)
 

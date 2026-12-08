@@ -9,6 +9,8 @@ OPENBLAS_NUM_THREADS=1 python3 nuclear/anytime/amt_radius.py 20Ne --factor 1.03 
 
 The input is the exposed ²⁰Ne winning architecture at **1.03 × its published scale**. This changes the centers and recomputes orbital overlaps and the charge-size correction. The three answers are the unprojected preview, the radius-only projection, and the optional actual upstream evaluation of the same configuration. Omit `--teacher` on a latency-sensitive path. The supported domain is the nine printed non-GCM winners, with local scale factors from 0.90 to 1.10. An off-scale configuration is a trial state, not a new determination of the ground state.
 
+When a C compiler is present, `radius_only` runs the compiled [`rproj` column of m05core](../../proto/m05core.ilk/README.md) (same sum, [timings](../theory/results/m05-rproj.md)); `AMT_NUMPY=1` forces the NumPy path. The latencies in the CPU receipt below were measured with NumPy.
+
 ### What is being reproduced?
 
 Reference: B. T. Bair-Mosheh, [companion Module 05](../../repos/asymmetric-tensor/Nuclear%20Geometry/trefoil_05_supernucleon_periodic_ladder.py), upstream `03af72a68c705d12448070b69044686253d787eb`; [the loader](../theory/machines/m05final_common.py) verifies the file SHA-256. We use the [public replay board and winning centers](../theory/results/m05-final-audit-work/replay-cake/m05final-replay.json) and the model side of [the replay printout](../theory/results/m05-final-audit-work/replay-cake/m05final-run.txt). The check verifies center coordinates, architecture, scale, diagonal bra/ket, and final grid for every winner.

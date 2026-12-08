@@ -82,23 +82,7 @@ static ILK_ATTR void ILK_F(rep)(void *vctx, long item, void *scratch) {
     const double *ptsu = j->u.pts;
 
     m05_geometry(j, e, ptsv, d2m, b);
-    m05_congruence(na, j->u.c, b, j->v.c, orb, tmp);
-    m05_jacobi(na, orb, w, vv, s);
-    /* ginv = (b_orb^-1)^T = sum_c (U S)_c V_c^T / s_c^2 */
-    for (int a = 0; a < na; a++)
-        for (int c = 0; c < na; c++) {
-            double t = 0.0;
-            for (int q = 0; q < na; q++) t += w[q * na + a] * vv[q * na + c] / (s[q] * s[q]);
-            ginv[a * na + c] = t;
-        }
-    /* gp_e = c_u ginv c_v^T */
-    m05_matmul(na, j->u.c, ginv, tmp);
-    for (int i = 0; i < na; i++)
-        for (int c = 0; c < na; c++) {
-            double t = 0.0;
-            for (int q = 0; q < na; q++) t += tmp[i * na + q] * j->v.c[c * na + q];
-            g[i * na + c] = t;
-        }
+    m05_gp(j, b, orb, tmp, w, vv, s, ginv, g);
     for (int i = 0; i < na; i++)
         for (int c = 0; c < na; c++)
             for (int m = 0; m < 3; m++) mik[(i * na + c) * 3 + m] = 0.5 * (ptsu[i * 3 + m] + ptsv[c * 3 + m]);

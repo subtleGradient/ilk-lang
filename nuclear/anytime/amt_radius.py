@@ -1,8 +1,10 @@
 """Charge radius of a fixed M05 Stage 2A diagonal alpha-cluster configuration."""
 import argparse
 import base64
+import os
 from functools import lru_cache
 from pathlib import Path
+import subprocess
 import sys
 from time import perf_counter
 from types import SimpleNamespace
@@ -55,8 +57,28 @@ def charge_radius(cfg, point_ms):
     return float(np.sqrt(point_ms + dilation * (m05.R2_EP + m05.RE2_N)))
 
 
+@lru_cache(maxsize=1)
+def compiled():
+    """m05core's rproj column, or None (AMT_NUMPY=1, no C compiler, or an m05core without it)."""
+    if os.environ.get("AMT_NUMPY"):
+        return None
+    try:
+        return m05core.radius_kernel()
+    except (AttributeError, OSError, RuntimeError, subprocess.SubprocessError):
+        return None
+
+
 def radius_only(cfg, rotations, weights):
     """M05 one-body contraction; omit the Hamiltonian and symmetry deduplication."""
+    kernel = compiled()
+    if kernel is None:
+        return radius_only_numpy(cfg, rotations, weights)
+    norm, moment, _, _ = kernel.run(cfg, cfg, rotations, weights)
+    return charge_radius(cfg, moment / norm)
+
+
+def radius_only_numpy(cfg, rotations, weights):
+    """The same sum in NumPy: the fallback, and the comparison."""
     pts, width, c = cfg[:3]
     n = len(pts)
     rotated = pts @ rotations.transpose(0, 2, 1)

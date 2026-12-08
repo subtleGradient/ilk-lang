@@ -28,13 +28,36 @@ python3 proto/m05core.ilk/m05core.py replay    # upstream main() with the kernel
 - `setup()` and `case()` in the binding load the upstream file from this repo and check its sha256. `install()`
   and `Kernel` do not, so they work against any checkout of the upstream file.
 
+## Radius only: column `rproj`
+
+```python
+n_acc, r_acc, sig_m = m05core.rproj(cfg_u, cfg_v, rm, w0)   # no Hamiltonian
+point_ms = r_acc / n_acc                                     # charge radius: M05 lines 1210-1212 with sig_m
+```
+
+Only `pts`, the width, `c` and (bra) the two mean pocket eigenvalues of a configuration are read.
+
+- **Default: every rotation, no SVD.** The one-body density factor is `B⁻ᵀ` (B the raw overlaps), so one LU per
+  rotation is enough, run one rotation per vector lane. The author's screen is kept; an SVD runs only when the
+  determinant cannot certify `σ_min > 1e-11`.
+- **`RadiusKernel().run(..., dedup=True)`: the author's arrangement,** with `proj`'s screen, deduplication and
+  `gp_e`. It equals `proj`'s first and fourth accumulators bit for bit. From (6,6,6) up it is 2 to 20 times slower,
+  because the screen's SVDs cost more than the radius.
+- **Where the two differ.** The author's class key rounds four sums to 7 decimals and sometimes merges rotations
+  that are not equivalent (²⁰Ne and ²⁸Si on (16,16,16), ²⁸Si at 0.6 s on (6,6,6)): up to 1.8e-8 in `n_acc`,
+  `r_acc`, and 2.2e-9 in their ratio. The default matches the unmerged sum to 1e-12; `dedup=True` matches the
+  Python to 1e-12.
+
+Timings: [m05-rproj.md](../../nuclear/theory/results/m05-rproj.md).
+
 ## Layout
 
 | path | what |
 |---|---|
-| `spec.ilk` | columns `svd`, `proj`, their laws and evidence; `vexp`, `parfor` from `common.ilk` (`@uses`) |
+| `spec.ilk` | columns `svd`, `proj`, `rproj`, their laws and evidence; `vexp`, `parfor` from `common.ilk` (`@uses`) |
 | `impl/c99/_proj.h` | job struct, linear algebra, rotation screen and deduplication |
 | `impl/c99/_vec.h` | the per-rotation Hamiltonian kernel, instantiated per vector width |
+| `impl/c99/_rproj.h`, `_rvec.h` | `rproj`'s driver and its one-rotation-per-lane kernel |
 | [`../common.ilk/impl/c99/`](../common.ilk/impl/c99/README.md) | `_vexp.h` (vector types and `exp`), `_par.h` (persistent thread pool) |
 | `impl/c99/*.c` | 2-lane cells (NEON, SSE2) |
 | `impl/x86_64_v3/*.c` | the same source at 4 lanes with AVX2, no FMA |

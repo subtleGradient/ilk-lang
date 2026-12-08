@@ -28,3 +28,27 @@
         Runs on common.ilk's pool of up to 255 pthreads, which stay for the life of the library; allocates about
         130 bytes per rotation. binary64
         round-to-nearest ties-to-even, no FP contraction.
+
+== radius
+-- col rproj : ptr job -> int
+\in     job points to the m05_rjob struct of impl/c99/_rproj.h (m05core.py builds it): the pts, width and orbital
+        matrix c of one bra and one ket configuration, the rotations and weights, and the bra's two mean pocket
+        eigenvalues. It writes out = [n_acc, r_acc, sig_m] and eight counters; no Hamiltonian term is formed.
+        sig_m = 0.5 (sig_p + sig_n) is main()'s sig_m (upstream L1210), which only the charge radius uses.
+        dedup = 0 sums every rotation that passes the author's screen, one rotation per vector lane, with
+        gp_e = B^-T (LU of the raw overlaps, no SVD). This differs from the author in arrangement: the Python
+        evaluates one representative per rotation class and weights it. dedup = 1 does that, with column proj's
+        own screen, deduplication and gp_e. Work runs on nthreads threads and is summed in rotation order, so the
+        result does not depend on the thread count; dedup = 0 also gives the same bits at either vector width.
+        Returns 0 ok, 1 bad size, 2 out of memory.
+\law    job.out[2] = 0.5 (cfg_u[11] + cfg_u[12]). With dedup = 1, (job.out[0], job.out[1]) = the first and fourth
+        returns of upstream su4_proj_alphasq on the same arguments, and the representative count is exact. With
+        dedup = 0 they equal that function's screen and formulas summed over every rotation without merging
+        (hooks.py _all_rotations). The two references differ: the Python keys rotation classes on four sums rounded
+        to 7 decimals and so sometimes merges rotations that are not equivalent. In the evidence this moves n_acc and
+        r_acc by up to 1.8e-8 (28Si at 0.6 s) and r_acc/n_acc by up to 2.2e-9; dedup = 0 is bounded to 5e-8 of
+        upstream there. For bra-ket pairs so far apart that n_acc is below about 1e-100 nothing is claimed.
+\ev     golden 33: column proj's 20 projections; eight diagonal ones with a winner's scale times 0.6 or 1.4; four on the identity or a qualifier grid; one far bra-ket pair that takes the screen's SVD fallback; each with dedup 0 and 1 · tol abs 0, rel 1e-12
+\cap    2 <= na <= 32, nrot >= 1; c invertible. All arrays binary64, C-contiguous, readable for the call; out and stats
+        written. Runs on common.ilk's pool of up to 255 pthreads; allocates 16 bytes per rotation (dedup 1: about
+        130) and about 70 KiB of scratch per thread. binary64 round-to-nearest ties-to-even, no FP contraction.

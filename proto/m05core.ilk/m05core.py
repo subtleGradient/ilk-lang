@@ -54,6 +54,17 @@ class Job(ctypes.Structure):
                 [("out", ctypes.c_double * 4), ("stats", ctypes.c_int64 * 8)])
 
 
+class RJob(ctypes.Structure):
+    _fields_ = [("na", ctypes.c_int64), ("nrot", ctypes.c_int64), ("nthreads", ctypes.c_int64),
+                ("dedup", ctypes.c_int64), ("u_pts", _DP), ("u_c", _DP), ("v_pts", _DP), ("v_c", _DP),
+                ("b_w", ctypes.c_double), ("rm", _DP), ("w0", _DP), ("sig_p", ctypes.c_double),
+                ("sig_n", ctypes.c_double), ("out", ctypes.c_double * 3), ("stats", ctypes.c_int64 * 8)]
+
+
+RSTAT_NAMES = ("rotations", "active", "representatives", "solved", "svd_fallbacks", "unused", "vector_width",
+               "threads")
+
+
 # ------------------------------------------------------------------------------------------------ the library
 
 def _has_avx2():
@@ -65,19 +76,20 @@ def _has_avx2():
         return False
 
 
-def build_library(tier=None):
-    """Compile one tier of the proj column into a shared library; return (path, symbol)."""
+def build_library(tier=None, column="proj"):
+    """Compile one tier of a column (proj or rproj) into a shared library; return (path, symbol)."""
     tier = tier or os.environ.get("M05CORE_TIER") or ("x86_64_v3" if _has_avx2() else "c99")
     cc = os.environ.get("CC", "cc")
-    src = PKG / "impl" / tier / "proj.c"
+    src = PKG / "impl" / tier / f"{column}.c"
     if not (COMMON / "c99/_par.h").exists():
         raise RuntimeError(f"m05core needs the folder common.ilk beside {PKG.name}: no {COMMON}")
     shared = [COMMON / "c99" / f for f in ("_par.h", "_vexp.h", "_vexp2.h")] + [COMMON / "x86_64_v3/_vexp4.h"]
-    deps = [src, PKG / "impl/c99/_proj.h", PKG / "impl/c99/_vec.h", *shared]
+    own = ("_proj.h", "_vec.h") if column == "proj" else ("_proj.h", "_rproj.h", "_rvec.h")
+    deps = [src, *(PKG / "impl/c99" / f for f in own), *shared]
     version = subprocess.run([cc, "--version"], capture_output=True, text=True, check=True).stdout
     key = hashlib.sha256(b"".join(f.read_bytes() for f in deps) + version.encode() + platform.machine().encode())
     cache = Path(os.environ.get("M05CORE_CACHE") or Path.home() / ".cache/m05core")
-    lib = cache / f"libm05core-{tier}-{key.hexdigest()[:16]}.{'dylib' if sys.platform == 'darwin' else 'so'}"
+    lib = cache / f"libm05core-{column}-{tier}-{key.hexdigest()[:16]}.{'dylib' if sys.platform == 'darwin' else 'so'}"
     if not lib.exists():
         cache.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=cache) as tmp:
@@ -87,7 +99,7 @@ def build_library(tier=None):
             subprocess.run([cc, *CFLAGS, *kind, *inc, "-o", out, src, "-lm", "-pthread"],
                            check=True)
             os.replace(out, lib)
-    return lib, f"ilk_proj__{tier}"
+    return lib, f"ilk_{column}__{tier}"
 
 
 class Kernel:
@@ -147,6 +159,57 @@ class Kernel:
         return [job.out[i] for i in range(4)], [job.stats[i] for i in range(8)]
 
 
+class RadiusKernel:
+    """Column rproj: (n_acc, r_acc, sig_m) of su4_proj_alphasq's projection, with no Hamiltonian.
+
+    n_acc and r_acc are the first and fourth accumulators of su4_proj_alphasq. sig_m = 0.5 (cfg_u[11] + cfg_u[12])
+    is the bra's pocket mean that main() uses for the charge radius (M05 lines 1210-1212). Of a configuration only
+    pts, width, c and (bra) fields 11, 12 are read. dedup=True merges rotations as the author does (slower)."""
+
+    def __init__(self, lib=None, symbol=None, tier=None, nthreads=None):
+        if lib is None:
+            path, symbol = build_library(tier, "rproj")
+            lib = ctypes.CDLL(str(path))
+        self.fn = getattr(lib, symbol or "ilk_rproj")
+        self.fn.argtypes, self.fn.restype = [ctypes.POINTER(RJob)], ctypes.c_int
+        self.symbol = symbol
+        self.nthreads = int(os.environ.get("M05CORE_THREADS", "0")) if nthreads is None else nthreads
+
+    def run(self, cfg_u, cfg_v, rm_all, w0_all, dedup=False):
+        """-> (n_acc, r_acc, sig_m, [eight counters])"""
+        keep = []
+
+        def arr(a, shape):
+            x = np.ascontiguousarray(a, dtype=np.float64)
+            if x.shape != shape:
+                raise ValueError(f"shape {x.shape} != {shape}")
+            keep.append(x)
+            return x.ctypes.data_as(_DP)
+
+        na, nrot = len(cfg_u[0]), len(w0_all)
+        job = RJob()
+        job.na, job.nrot, job.nthreads, job.dedup = na, nrot, self.nthreads, int(dedup)
+        job.u_pts, job.u_c = arr(cfg_u[0], (na, 3)), arr(cfg_u[2], (na, na))
+        job.v_pts, job.v_c = arr(cfg_v[0], (na, 3)), arr(cfg_v[2], (na, na))
+        job.b_w = float(cfg_u[1])
+        job.rm, job.w0 = arr(rm_all, (nrot, 3, 3)), arr(w0_all, (nrot,))
+        job.sig_p, job.sig_n = float(cfg_u[11]), float(cfg_u[12])
+        rc = self.fn(ctypes.byref(job))
+        if rc:
+            raise RuntimeError(f"m05core rproj failed: {({1: 'bad size', 2: 'out of memory'}).get(rc, rc)}")
+        return job.out[0], job.out[1], job.out[2], [job.stats[i] for i in range(8)]
+
+
+@lru_cache(maxsize=1)
+def radius_kernel():
+    return RadiusKernel()
+
+
+def rproj(cfg_u, cfg_v, rm_all, w0_all):
+    """(n_acc, r_acc, sig_m) through the compiled radius-only column."""
+    return radius_kernel().run(cfg_u, cfg_v, rm_all, w0_all)[:3]
+
+
 def install(m05, kernel=None):
     """Replace m05.su4_proj_alphasq by the C kernel (same arguments, same five returns). Returns the original."""
     kernel = kernel or Kernel()
@@ -203,13 +266,33 @@ def golden_cases():
     return labels + ["16O:gcm@6", "28Si:gcm@6"]
 
 
+def radius_cases():
+    """Column rproj's golden set: column proj's, the ladder's small tiers, off-scale configurations, and a far
+    pair whose determinants are tiny enough to need the SVD fallback of the screen."""
+    return (golden_cases() + [f"{c}*{f}@6" for f in (0.6, 1.4) for c in ("16O", "28Si", "40Ca", "56Ni")] +
+            ["28Si@id", "40Ca@id", "20Ne@3", "56Ni@oh", "16O:far@4"])
+
+
 def case(label):
-    """label = CORE@N or CORE:gcm@N (bra at 0.94 s, ket at 1.06 s, as the author's use_gcm path)."""
-    name, n = label.split("@")
-    rm, w0 = grid(int(n))
+    """label = CORE@G, CORE*F@G (winner's scale times F), CORE:gcm@G (bra 0.94 s, ket 1.06 s, as use_gcm) or
+    CORE:far@G (bra 0.6 s, ket 6 s). G = N for euler(N,N,N), id for the identity, oh for the O_h(48) qualifier."""
+    name, g = label.split("@")
+    if g == "id":
+        rm, w0 = np.eye(3)[None], np.ones(1)
+    elif g == "oh":
+        rm, w0 = setup()[0].fast_qualifier_grid_oh()
+    else:
+        rm, w0 = grid(int(g))
+    if "*" in name:
+        core, factor = name.split("*")
+        cfg = config(core, float(factor))
+        return cfg, cfg, rm, w0
     if name.endswith(":gcm"):
         core = name[:-4]
         return config(core, 0.94), config(core, 1.06), rm, w0
+    if name.endswith(":far"):
+        core = name[:-4]
+        return config(core, 0.6), config(core, 6.0), rm, w0
     cfg = config(name)
     return cfg, cfg, rm, w0
 
