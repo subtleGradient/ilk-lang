@@ -21,7 +21,7 @@ import m04core  # noqa: E402
 
 
 def main(mode, out_path):
-    m04 = m04core.load_upstream(check=False)
+    m04 = m04core.load_upstream(pin="22b2b43")
     if mode == "c":
         kernels = m04core.Kernels(m04)
         m04core.install(m04, kernels)
@@ -32,7 +32,7 @@ def main(mode, out_path):
     wall, cpu = time.perf_counter() - t0, time.process_time() - c0
     Path(out_path).write_text(buf.getvalue())
     rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / (1024 ** 2 if sys.platform == "darwin" else 1024)
-    rec = dict(mode=mode, m04_sha256=hashlib.sha256(m04core.UPSTREAM.read_bytes()).hexdigest(),
+    rec = dict(mode=mode, m04_sha256=hashlib.sha256(m04core.upstream_path("22b2b43").read_bytes()).hexdigest(),
                binding_sha256=hashlib.sha256(Path(m04core.__file__).read_bytes()).hexdigest(),
                wall_s=wall, cpu_s=cpu, peak_rss_mib=rss, load=os.getloadavg(), host=os.uname().nodename,
                env={k: os.environ.get(k) for k in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS",

@@ -43,7 +43,7 @@ def flat(res):
 
 
 def main(out):
-    m04 = m04core.load_upstream(check=False)
+    m04 = m04core.load_upstream(pin="22b2b43")
     listed = m04core.call_list(m04)
     calls = listed + m04core.be2_calls(m04, listed)
     kern = m04core.Kernels(m04)

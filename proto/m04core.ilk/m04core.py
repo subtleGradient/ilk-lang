@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-"""Python binding of the m04core C kernels: drop-ins for five functions of M04 (upstream 03af72a).
+"""Python binding of the m04core C kernels: drop-ins for five functions of M04 (upstream 03af72a and 22b2b43).
 
     slater_ie_covariant   delta_t_box_unified   delta_t_gordon_perp   r2_ilam_cov   q2_slater_batch
 
 The kernels compute Binyamin's formulas; the arithmetic is ours (impl/c99/_m04vec.h lists the differences).
+
+Two upstream pins are served, chosen per call by the configuration the module's prep_config built: 22b2b43 appends
+the proton weight matrices dW_1/2, dW_1 as cfg[13], cfg[14]. With them, q2_slater_batch runs column q2cov (GitHub
+#115) and the box term's df_mats is 22b2b43's; without them, column q2 and 03af72a's df_mats.
 
 Drop-in use, from any code that has imported the upstream module as `m04`:
 
@@ -15,8 +19,10 @@ cache directory ($M04CORE_CACHE, default ~/.cache/m04core). It needs NumPy, a C 
 extensions (gcc or clang), pthreads, and the folder common.ilk beside this one (the vector exp and the thread
 pool).
 
-    python3 m04core.py replay [REFERENCE.txt]   run the upstream main() with the kernels installed; with a
-                                                reference printout, diff against it (times are ignored)
+    python3 m04core.py replay [--pin PIN] [REFERENCE.txt]
+                                                run the upstream main() of PIN (default 03af72a, or 22b2b43)
+                                                with the kernels installed; with a reference printout, diff
+                                                against it (times are ignored)
 """
 import contextlib
 import ctypes
@@ -38,9 +44,13 @@ from numpy.polynomial.legendre import leggauss
 PKG = Path(__file__).resolve().parent
 ROOT = PKG.parents[1]
 COMMON = PKG.parent / "common.ilk/impl"      # the vector exp and the thread pool
-SHA256 = "7d8d41dd90788d25c5709f00ed635a2996aa0190c2a3ebb18595f24c7285582f"
+PINS = {"03af72a": "7d8d41dd90788d25c5709f00ed635a2996aa0190c2a3ebb18595f24c7285582f",
+        "22b2b43": "ed539203bbdc705be709006c1ed7de5b66aadbf9d23dcb0d2e2447221c18e45a"}
+PIN = "03af72a"                              # the default: existing goldens and results are pinned to it
+SHA256 = PINS[PIN]
 CFLAGS = ["-O2", "-ffp-contract=off", "-fno-math-errno"]
-COLUMNS = ("slater", "box", "gordon", "r2", "q2")
+COLUMNS = ("slater", "box", "gordon", "r2", "q2")     # one per upstream function
+CELLS = (*COLUMNS, "q2cov")                           # q2cov: q2_slater_batch as of 22b2b43
 FUNCTIONS = {"slater": "slater_ie_covariant", "box": "delta_t_box_unified", "gordon": "delta_t_gordon_perp",
              "r2": "r2_ilam_cov", "q2": "q2_slater_batch"}
 MAXN = 8
@@ -51,16 +61,25 @@ STAT_NAMES = ("points", "pairs", "centres", "third_points", "threads", "vector_w
 
 
 
-def _pinned(name):
-    """03af72a file `name` via nuclear/theory/machines/upstream_pin.py (vendored copy if it is the pin, else the
+def _pinned(name, pin=PIN):
+    """File `name` at `pin` via nuclear/theory/machines/upstream_pin.py (vendored copy if it is the pin, else the
     pinned copy). repos/ moved to 22b2b43 on 2026-12-08."""
     spec = importlib.util.spec_from_file_location("upstream_pin", ROOT / "nuclear/theory/machines/upstream_pin.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    return mod.path(name)
+    return mod.path(name, pin)
 
 
-UPSTREAM = _pinned("trefoil_04_part2_quantum_gcm_z3_to_z7.py")
+def upstream_path(pin=PIN):
+    return _pinned("trefoil_04_part2_quantum_gcm_z3_to_z7.py", pin)
+
+
+def _covariant(cfg):
+    """A configuration of 22b2b43's prep_config (it carries dW_1/2 and dW_1 at 13 and 14)."""
+    return len(cfg) >= 15
+
+
+UPSTREAM = upstream_path()
 
 class Job(ctypes.Structure):
     _fields_ = ([(n, ctypes.c_int64) for n in ("np", "nn", "nrot", "nthreads", "flags", "nc")] +
@@ -87,8 +106,8 @@ def build_library(tier=None):
     cc = os.environ.get("CC", "cc")
     if not (COMMON / "c99/_par.h").exists():
         raise RuntimeError(f"m04core needs the folder common.ilk beside {PKG.name}: no {COMMON}")
-    own = {c: PKG / "impl" / tier / f"{c}.c" for c in COLUMNS}
-    srcs = [own[c] if own[c].exists() else PKG / "impl/c99" / f"{c}.c" for c in COLUMNS]
+    own = {c: PKG / "impl" / tier / f"{c}.c" for c in CELLS}
+    srcs = [own[c] if own[c].exists() else PKG / "impl/c99" / f"{c}.c" for c in CELLS]
     deps = (srcs + sorted((PKG / "impl" / tier).glob("_*.h")) + sorted((PKG / "impl/c99").glob("_*.h")) +
             [COMMON / "c99" / f for f in ("_par.h", "_vexp.h", "_vexp2.h")] + [COMMON / "x86_64_v3/_vexp4.h"])
     version = subprocess.run([cc, "--version"], capture_output=True, text=True, check=True).stdout
@@ -116,7 +135,7 @@ def _c128(a, shape):
 
 
 class Kernels:
-    """The four columns of one tier. `cells` maps a column name to a loaded C function (ilk's check passes its
+    """The kernel columns of one tier. `cells` maps a column name to a loaded C function (ilk's check passes its
     own build); otherwise the tier is compiled. `m04` is the upstream module (constants and batch_euler_states)."""
 
     def __init__(self, m04, cells=None, tier=None, nthreads=None):
@@ -125,7 +144,7 @@ class Kernels:
         if cells is None:
             path, self.tier = build_library(tier)
             lib = ctypes.CDLL(str(path))
-            cells = {c: getattr(lib, f"ilk_{c}__{self.tier}", None) or getattr(lib, f"ilk_{c}__c99") for c in COLUMNS}
+            cells = {c: getattr(lib, f"ilk_{c}__{self.tier}", None) or getattr(lib, f"ilk_{c}__c99") for c in CELLS}
         else:
             self.tier = tier
         for fn in cells.values():
@@ -180,7 +199,7 @@ class Kernels:
     def _fits(cfg_u):
         return 1 <= len(cfg_u[0]) <= MAXN and 1 <= len(cfg_u[3]) <= MAXN
 
-    # ---- the four drop-ins, with the upstream signatures
+    # ---- the five drop-ins, with the upstream signatures
     def slater_ie_covariant(self, eng, ie, cfg_u, f_u, cfg_v, f_v, al_e, bt_e, gm_e, pr_e, need_c3=True):
         if not self._fits(cfg_u):
             return self.original["slater"](eng, ie, cfg_u, f_u, cfg_v, f_v, al_e, bt_e, gm_e, pr_e, need_c3)
@@ -209,10 +228,12 @@ class Kernels:
         cp_m = (np.arange(n_p) < nc).astype(float)
         cn_m = (np.arange(n_n) < nc).astype(float)
 
-        def df_mats(f_tot, c_mask):  # upstream's nested function of the same name, restated
+        cov = _covariant(cfg_u)
+
+        def df_mats(f_tot, c_mask):  # upstream's nested function of the same name, restated for both pins
             s_orb = np.linalg.inv(f_tot) - np.eye(len(f_tot))
             ev, vc = np.linalg.eigh(0.5 * (s_orb + s_orb.conj().T))
-            if include_tan:
+            if include_tan and not cov:     # 03af72a: every eigenvalue, scaled by the gated fraction
                 s_ext = np.maximum(0.0, ev - sig_a0 * float(np.mean(c_mask)))
                 f_ext = (vc / (1.0 + s_ext)[None, :]) @ vc.conj().T
                 dr_m, dt_m = f_ext - f_tot, np.eye(len(f_tot)) - f_ext
@@ -221,7 +242,12 @@ class Kernels:
             sub[-nc:] = sig_a0
             s_ext = np.maximum(0.0, ev - sub)
             dr_v = (1.0 / (1.0 + s_ext)) - (1.0 / (1.0 + ev))
-            return (vc * dr_v[None, :]) @ vc.conj().T, np.zeros_like(f_tot), float(np.mean(dr_v[-nc:])), 0.0
+            dr_m = (vc * dr_v[None, :]) @ vc.conj().T
+            if not include_tan:
+                return dr_m, np.zeros_like(f_tot), float(np.mean(dr_v[-nc:])), 0.0
+            dt_v = np.zeros_like(ev)        # 22b2b43: the tangential shield on the core eigenvalues only
+            dt_v[-nc:] = 1.0 - (1.0 / (1.0 + s_ext[-nc:]))
+            return dr_m, (vc * dt_v[None, :]) @ vc.conj().T, float(np.mean(dr_v[-nc:])), float(np.mean(dt_v[-nc:]))
 
         d = [df_mats(f_u[0], cp_m), df_mats(f_u[1], cn_m), df_mats(f_v[0], cp_m), df_mats(f_v[1], cn_m)]
         job, keep, _, _, e = self._job(cfg_u, cfg_v, al_e, bt_e, gm_e, pr_e)
@@ -267,10 +293,17 @@ class Kernels:
         m04 = self.m04
         job, keep, n_p, n_n, e = self._job(cfg_u, cfg_v, al_e, bt_e, gm_e, pr_e)
         job.flags = len(nu_list)
+        mats = np.concatenate([np.asarray(m04._C2_MATS[nu], complex).reshape(9) for nu in nu_list])
+        if _covariant(cfg_u):               # 22b2b43 (#115): column q2cov
+            for i, w in enumerate((cfg_u[13], cfg_v[13], cfg_u[14], cfg_v[14])):
+                keep[f"dw{i}"] = _c128(w, (n_p, n_p))
+                job.m[i] = keep[f"dw{i}"].ctypes.data
+            out = self._run("q2cov", job, keep, 3 * len(nu_list), e, tab=mats.view(np.float64),
+                            x=(m04.M_P, m04.M_N))
+            return {nu: (out[3 * i], out[3 * i + 1], out[3 * i + 2]) for i, nu in enumerate(nu_list)}
         m_p, m_n = m04.M_P, m04.M_N
         m_tot = n_p * m_p + n_n * m_n
         al_n = n_p * (m_n ** 2) / (m_tot ** 2)
-        mats = np.concatenate([np.asarray(m04._C2_MATS[nu], complex).reshape(9) for nu in nu_list])
         tab = np.concatenate([mats.view(np.float64), np.real(cfg_u[8]), np.real(cfg_v[8])])
         out = self._run("q2", job, keep, 3 * len(nu_list), e, tab=tab,
                         x=(1.0 - 2.0 * m_p / m_tot + n_p * (m_p ** 2) / (m_tot ** 2), al_n,
@@ -279,7 +312,7 @@ class Kernels:
         return {nu: (out[3 * i], out[3 * i + 1], out[3 * i + 2]) for i, nu in enumerate(nu_list)}
 
     def call(self, column, args):
-        return getattr(self, FUNCTIONS[column])(*args)
+        return getattr(self, FUNCTIONS["q2" if column == "q2cov" else column])(*args)
 
 
 def install(m04, kernels=None):
@@ -292,11 +325,12 @@ def install(m04, kernels=None):
 
 # ------------------------------------------------------------------------------------------------ the cases
 
-def load_upstream(check=True):
-    """A fresh import of the upstream module, sha256 checked."""
-    if check and hashlib.sha256(UPSTREAM.read_bytes()).hexdigest() != SHA256:
-        raise SystemExit("M04 is not the pinned 03af72a file")
-    spec = importlib.util.spec_from_file_location("m04", UPSTREAM)
+def load_upstream(check=True, pin=PIN):
+    """A fresh import of the upstream module of `pin`, sha256 checked."""
+    path = upstream_path(pin)
+    if check and hashlib.sha256(path.read_bytes()).hexdigest() != PINS[pin]:
+        raise SystemExit(f"M04 is not the pinned {pin} file")
+    spec = importlib.util.spec_from_file_location("m04", path)
     mod = importlib.util.module_from_spec(spec)
     dont = sys.dont_write_bytecode
     sys.dont_write_bytecode = True
@@ -366,13 +400,39 @@ def call_list(m04):
     return seen
 
 
-@lru_cache(maxsize=1)
-def setup():
-    """(upstream module, {column: [args of its calls in main(), in order]}; q2: the cases of be2_calls)."""
-    m04 = load_upstream()
-    calls = {c: [] for c in COLUMNS}
+def be2_odd_calls(m04, calls):
+    """q2 calls with unequal proton and neutron numbers (main() makes none): one 3p+4n and one 4p+3n configuration
+    pair on be2_calls' 6Li grid."""
+    betas = m04.clustered_beta_grid(4)[0]
+    az = np.linspace(0.0, 2.0 * np.pi, 6, endpoint=False)
+    grid = np.array([(a, b, g, p) for a in az for g in az for b in betas for p in (1.0, -1.0)]).T
+    out = []
+    for n_p, n_n in ((3, 4), (4, 3)):
+        cfgs = [a[1] for column, a in calls if column == "r2" and len(a[1][0]) == n_p and len(a[1][3]) == n_n]
+        out.append(("q2", (cfgs[0], cfgs[-1], grid[0], grid[1], grid[2], grid[3], [-2, -1, 0, 1, 2])))
+    return out
+
+
+def box_valence_calls(calls):
+    """22b2b43 box calls that main() does not make but where its df_mats differs from 03af72a's: the tangential
+    path with more packets than gated ones. Radial-path calls of such systems, with include_tan switched on."""
+    out = []
+    for column, args in calls:
+        if column == "box" and max(len(args[1][0]), len(args[1][3])) > args[10]:
+            key = (len(args[1][0]), len(args[1][3]), args[10])
+            if key not in [k for k, _ in out]:
+                out.append((key, (*args[:11], True)))
+    return [("box_valence", args) for _, args in out]
+
+
+@lru_cache(maxsize=2)
+def setup(pin=PIN):
+    """(upstream module, {column: [args of its calls in main(), in order]}; q2: the cases of be2_calls, then of
+    be2_odd_calls; box_valence: those of box_valence_calls)."""
+    m04 = load_upstream(pin=pin)
+    calls = {c: [] for c in (*COLUMNS, "box_valence")}
     listed = call_list(m04)
-    for column, args in listed + be2_calls(m04, listed):
+    for column, args in listed + be2_calls(m04, listed) + be2_odd_calls(m04, listed) + box_valence_calls(listed):
         calls[column].append(args)
     return m04, calls
 
@@ -383,12 +443,12 @@ def normalized(text):
     return re.sub(r"Elapsed: [0-9.]+ s", "Elapsed: _ s", text).splitlines()
 
 
-def replay(reference=None):
-    """The upstream main(), unmodified except that the four kernels are the C ones."""
+def replay(reference=None, pin=PIN):
+    """The upstream main() of `pin`, unmodified except that the five kernels are the C ones."""
     import difflib
     import resource
     import time
-    m04 = load_upstream()
+    m04 = load_upstream(pin=pin)
     kernels = Kernels(m04)
     install(m04, kernels)
     buf = io.StringIO()
@@ -398,7 +458,7 @@ def replay(reference=None):
     wall, cpu = time.perf_counter() - t0, time.process_time() - c0
     print(buf.getvalue())
     rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / (1024 ** 2 if sys.platform == "darwin" else 1024)
-    print(f"== m04core replay: tier {kernels.tier}, main() {wall:.1f} s wall, {cpu:.1f} s cpu, "
+    print(f"== m04core replay {pin}: tier {kernels.tier}, main() {wall:.1f} s wall, {cpu:.1f} s cpu, "
           f"peak RSS {rss:.0f} MiB, load {os.getloadavg()}")
     if reference:
         diff = list(difflib.unified_diff(normalized(Path(reference).read_text()), normalized(buf.getvalue()),
@@ -408,7 +468,10 @@ def replay(reference=None):
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["replay"]:
-        replay(*sys.argv[2:3])
+        rest, pin = sys.argv[2:], PIN
+        if rest[:1] == ["--pin"]:
+            pin, rest = rest[1], rest[2:]
+        replay(*rest[:1], pin=pin)
     else:
         print(__doc__)
         raise SystemExit(2)

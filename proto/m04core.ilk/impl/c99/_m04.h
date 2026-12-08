@@ -1,7 +1,8 @@
 /* m04core: shared, width-independent code of the M04 Full-K GCM kernels.
  *
  * Ports slater_ie_covariant, delta_t_box_unified, delta_t_gordon_perp and r2_ilam_cov of
- * Nuclear Geometry/trefoil_04_part2_quantum_gcm_z3_to_z7.py (upstream 03af72a, B. T. Bair-Mosheh). The physics is
+ * Nuclear Geometry/trefoil_04_part2_quantum_gcm_z3_to_z7.py (upstream 03af72a, B. T. Bair-Mosheh), and both forms of q2_slater_batch
+ * (03af72a: q2; 22b2b43: q2cov). The physics is
  * the author's; these files only re-arrange the arithmetic. This header holds the argument struct, complex linear
  * algebra, the per-call plan (pair points and pair-point pairs) and the per-rotation geometry and minors. _vec.h
  * holds the four kernels, instantiated once per vector width.
@@ -64,7 +65,8 @@ typedef struct {
     /* ket, rotated by the upstream batch_euler_states: z [nrot,n,3]c, spin [nrot,n,2]c */
     const double *zp_v, *sp_v, *zn_v, *sn_v;
     const double *m[8];                   /* [n,n]c matrices · slater: fp_u fn_u fp_v fn_v
-                                             box: dr_pu dr_nu dr_pv dr_nv dt_pu dt_nu dt_pv dt_nv */
+                                             box: dr_pu dr_nu dr_pv dr_nv dt_pu dt_nu dt_pv dt_nv
+                                             q2cov: dwh_u dwh_v dwf_u dwf_v (all np x np) */
     const double *tab;                    /* real engine table, layout per kernel */
     double x[8];                          /* real scalars, per kernel */
     double *out;                          /* [nout][nrot] c */

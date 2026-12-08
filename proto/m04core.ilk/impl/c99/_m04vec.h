@@ -1148,5 +1148,126 @@ static ILK_ATTR int ILK_F(q2)(m04_job *j) {
     return rc;
 }
 
+/* ---- q2cov: q2_slater_batch of upstream 22b2b43 (GitHub #115), the covariant AMT weighting. A second kernel beside
+ * q2 (03af72a), which stays as it was. tab = nu x C2 matrix [3,3]c; x = M_P, M_N; the proton weight matrices in the
+ * orbital basis: m[0] dwh_u, m[1] dwh_v, m[2] dwf_u, m[3] dwf_v (all np x np). A weighted operator is the Jordan
+ * product 0.5 (dW_u X + X dW_v) of an orbital operator X; in the mode basis, where the minors live, that is the same
+ * product of U^+ dW_u U, U^+ X V and V^+ dW_v V. */
+
+M04_FN void ILK_F(q2cov_rot)(void *vctx, long e, void *scratch) {
+    ILK_F(ctx) *c = (ILK_F(ctx) *)vctx;
+    const m04_job *j = c->job;
+    const m04_plan *p = &c->plan;
+    ILK_F(base) *b = (ILK_F(base) *)scratch;
+    m04_points_eval(p, j, e, &b->pts);
+    m04_spins(p->np, j->sp_u, j->sp_v, e, b->o[0], NULL);
+    m04_spins(p->nn, j->sn_u, j->sn_v, e, b->o[1], NULL);
+    for (int s = 0; s < 2; s++) m04_minors_eval(p, &b->pts, s, b->o[s], &b->mn[s]);
+    const int nnu = (int)j->flags, np = p->np;
+    const cd *cmats = (const cd *)j->tab;
+    cd r[2][3][M04_MAXN * M04_MAXN], dip[2][3]; /* position operator in modes, and C1 : it */
+    cd raw[M04_MAXN * M04_MAXN];
+    for (int s = 0; s < 2; s++) {
+        int n = p->sp[s].na;
+        for (int m = 0; m < 3; m++) {
+            for (int i = 0; i < n; i++)
+                for (int k = 0; k < n; k++)
+                    raw[i * n + k] = cmul(b->mn[s].braw[i * n + k], b->pts.m[p->pt[s][s][i][k]][m]);
+            m04_tcong(n, b->mn[s].L, raw, b->mn[s].R, r[s][m]);
+            dip[s][m] = m04_c1_dot(&b->mn[s], r[s][m]);
+        }
+    }
+    cd c2rr[2][9];
+    for (int s = 0; s < 2; s++)
+        for (int m = 0; m < 3; m++)
+            for (int q = 0; q < 3; q++) c2rr[s][m * 3 + q] = m04_c2_dot(&b->mn[s], r[s][m], r[s][q]);
+    /* the two weights (half, full): dW in modes, the weighted proton position, and its two-body contractions */
+    cd fu[2][M04_MAXN * M04_MAXN], fv[2][M04_MAXN * M04_MAXN], diph[2][3], c2h[2][9];
+    double tr[2];
+    for (int w = 0; w < 2; w++) {
+        const cd *wu = (const cd *)j->m[2 * w], *wv = (const cd *)j->m[2 * w + 1];
+        m04_to_modes(np, b->mn[0].u, wu, fu[w]);
+        m04_to_modes(np, b->mn[0].v, wv, fv[w]);
+        double t = 0.0;
+        for (int i = 0; i < np; i++) t += wu[i * np + i].re;
+        double tv = 0.0;
+        for (int i = 0; i < np; i++) tv += wv[i * np + i].re;
+        tr[w] = 0.5 * (t + tv);
+        for (int m = 0; m < 3; m++) {
+            cd rh[M04_MAXN * M04_MAXN];
+            m04_symm(np, fu[w], r[0][m], fv[w], rh);
+            diph[w][m] = m04_c1_dot(&b->mn[0], rh);
+            for (int q = 0; q < 3; q++) c2h[w][m * 3 + q] = m04_c2_dot(&b->mn[0], rh, r[0][q]);
+        }
+    }
+    const double MP = j->x[0], MN = j->x[1], m_tot = p->np * MP + p->nn * MN;
+    const double c_1p = 1.0 - 2.0 * MP / m_tot, c_pp = -2.0 * MP / m_tot, c_pn = -2.0 * MN / m_tot;
+    const double k_p = (MP * MP) / (m_tot * m_tot), k_n = (MN * MN) / (m_tot * m_tot);
+    const double k_pn = 2.0 * MP * MN / (m_tot * m_tot);
+    cd *out = (cd *)j->out;
+    for (int v = 0; v < nnu; v++) {
+        const cd *cm = cmats + 9 * v;
+        cd one[2], tmp[M04_MAXN * M04_MAXN] /* the protons' r.C2.r operator in modes */;
+        for (int s = 0; s < 2; s++) {
+            int n = p->sp[s].na;
+            for (int i = 0; i < n; i++)
+                for (int k = 0; k < n; k++) {
+                    const cd *mm = b->pts.m[p->pt[s][s][i][k]];
+                    cd y = {0.0, 0.0};
+                    for (int m = 0; m < 3; m++)
+                        for (int q = 0; q < 3; q++) cmac(&y, cmul(mm[m], cm[m * 3 + q]), mm[q]);
+                    raw[i * n + k] = cmul(b->mn[s].braw[i * n + k], y);
+                }
+            cd orb[M04_MAXN * M04_MAXN], tm[M04_MAXN * M04_MAXN];
+            m04_hcong(n, p->sp[s].cu, raw, p->sp[s].cv, orb);
+            m04_hcong(n, b->mn[s].u, orb, b->mn[s].v, s == 0 ? tmp : tm);
+            one[s] = cmul(b->mn[1 - s].det, m04_c1_dot(&b->mn[s], s == 0 ? tmp : tm));
+        }
+        cd qpp = {0.0, 0.0}, qnn = {0.0, 0.0}, qpn = {0.0, 0.0};
+        for (int m = 0; m < 3; m++)
+            for (int q = 0; q < 3; q++) {
+                cmac(&qpp, cm[m * 3 + q], c2rr[0][m * 3 + q]);
+                cmac(&qnn, cm[m * 3 + q], c2rr[1][m * 3 + q]);
+                cmac(&qpn, cm[m * 3 + q], cmul(dip[0][m], dip[1][q]));
+            }
+        qpp = cmul(b->mn[1].det, qpp);
+        qnn = cmul(b->mn[0].det, qnn);
+        cd rcm2 = cadd(cadd(cscl(cadd(one[0], qpp), k_p), cscl(cadd(one[1], qnn), k_n)), cscl(qpn, k_pn));
+        cd bare = cadd(cadd(cscl(one[0], c_1p), cscl(qpp, c_pp)), cadd(cscl(qpn, c_pn), cscl(rcm2, (double)p->np)));
+        long E = j->nrot;
+        out[(3 * v) * E + e] = bare;
+        for (int w = 0; w < 2; w++) {
+            cd yh[M04_MAXN * M04_MAXN];
+            m04_symm(np, fu[w], tmp, fv[w], yh);
+            cd d1 = cmul(b->mn[1].det, m04_c1_dot(&b->mn[0], yh));
+            cd dpp = {0.0, 0.0}, dpn = {0.0, 0.0};
+            for (int m = 0; m < 3; m++)
+                for (int q = 0; q < 3; q++) {
+                    cmac(&dpp, cm[m * 3 + q], c2h[w][m * 3 + q]);
+                    cmac(&dpn, cm[m * 3 + q], cmul(diph[w][m], dip[1][q]));
+                }
+            dpp = cmul(b->mn[1].det, dpp);
+            cd dq = cadd(cadd(cscl(d1, c_1p), cscl(dpp, c_pp)), cadd(cscl(dpn, c_pn), cscl(rcm2, tr[w])));
+            out[(3 * v + 1 + w) * E + e] = cadd(bare, dq);
+        }
+    }
+}
+
+static ILK_ATTR int ILK_F(q2cov)(m04_job *j) {
+    if (m04_check(j) || j->flags < 1 || j->flags > 5) return 1;
+    ILK_F(ctx) *c = (ILK_F(ctx) *)calloc(1, sizeof *c);
+    if (!c) return 2;
+    c->job = j;
+    int rc = 2;
+    if (m04_plan_init(&c->plan, j) >= 0) {
+        j->stats[0] = c->plan.npt;
+        j->stats[5] = ILK_VW;
+        rc = m04_each_rotation(j, ILK_F(q2cov_rot), c, sizeof(ILK_F(base)), 90);
+    }
+    m04_plan_free(&c->plan);
+    free(c);
+    return rc;
+}
+
 #undef VD
 #undef VI

@@ -46,6 +46,13 @@ PINS = {
                 ("798a9eb06bb519a5f000ea906bb9145a4ea247da560e888e17d9703f204d9953", "e6a8c303f41bb926d71279ca3838d5670a91d68c"),
         },
     },
+    "22b2b43": {
+        "commit": "a6512cc",
+        "files": {
+            "trefoil_04_part2_quantum_gcm_z3_to_z7.py":
+                ("ed539203bbdc705be709006c1ed7de5b66aadbf9d23dcb0d2e2447221c18e45a", "f35f8c74211b771d51ddbe0ee1309a978bc1cfe0"),
+        },
+    },
 }
 
 

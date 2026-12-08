@@ -1,7 +1,7 @@
 """m04core: law helpers and the golden harness for the M04 kernels.
 
-The reference is the upstream Python itself, loaded unmodified from repos/asymmetric-tensor with its sha256
-checked. Nothing here reads a measured value.
+The reference is the upstream Python itself, loaded unmodified with its sha256 checked, at two pins: 03af72a, and
+22b2b43 for the evidence lines that name it. Nothing here reads a measured value.
 """
 import importlib.util
 import math
@@ -15,9 +15,10 @@ BINDING = PKG / "m04core.py"
 _PIN_SPEC = importlib.util.spec_from_file_location("upstream_pin", ROOT / "nuclear/theory/machines/upstream_pin.py")
 _PIN = importlib.util.module_from_spec(_PIN_SPEC)
 _PIN_SPEC.loader.exec_module(_PIN)
-UPSTREAM = _PIN.path("trefoil_04_part2_quantum_gcm_z3_to_z7.py")   # 03af72a: the vendored file if it is the pin, else nuclear/upstream-pins/03af72a
+# the vendored file if it is the pin, else nuclear/upstream-pins/PIN
+UPSTREAM = [_PIN.path("trefoil_04_part2_quantum_gcm_z3_to_z7.py", pin) for pin in ("03af72a", "22b2b43")]
 
-# Golden cases: column -> indices into that kernel's calls in main(), in order (m04core.call_list).
+# Golden cases at 03af72a: column -> indices into that kernel's calls in main(), in order (m04core.call_list).
 CASES = {
     "slater": (0,      # 6p 6n, one rotation (stage 0 checks)
                3,      # 4He
@@ -45,6 +46,17 @@ CASES = {
     "q2": (0, 1, 2, 3, 4, 5),
 }
 
+# Golden cases at 22b2b43, whose main() makes a different list of calls. box_valence (m04core.box_valence_calls) are the
+# calls where 22b2b43's df_mats differs from 03af72a's; q2cov 6, 7 (m04core.be2_odd_calls) have protons != neutrons.
+CASES_22 = {
+    "slater": (0, 5, 7, 113, 512, 170, 341, 2192, 2416, 2774, 2782, 2950, 3028),
+    "box": (0, 3, 508, 2188, 2662, 2877, 2884, 3052, 3130,
+            *(("box_valence", i) for i in range(8))),
+    "gordon": (0, 3, 109, 154, 166, 337, 508, 509),
+    "r2": (0, 1, 92, 149, 320, 491, 2171, 2395, 2645, 2759, 2927, 3005),
+    "q2cov": (0, 1, 2, 3, 4, 5, 6, 7),
+}
+
 
 @lru_cache(maxsize=1)
 def binding():
@@ -60,7 +72,7 @@ def binding():
 
 
 def law_sources():
-    return [UPSTREAM]
+    return list(UPSTREAM)
 
 
 def unit_sources():
@@ -94,33 +106,36 @@ def _flat(res):
 def golden(lib, symbol, handle, ev, weights) -> dict:
     import numpy as np
     b = binding()
-    m04, calls = b.setup()
+    pin = "22b2b43" if "22b2b43" in ev["line"] else "03af72a"
+    m04, calls = b.setup(pin)
     column = symbol.split("__")[0].removeprefix("ilk_")
+    function = "q2" if column == "q2cov" else column         # q2cov: the same upstream function, another pin
     cell = getattr(lib, symbol)
     kernels = b.Kernels(m04, cells={column: cell}, tier=symbol)
     tol = ev["tol"]
     worst, fails, maxrel, cases = -math.inf, [], 0.0, 0
-    for index in CASES[column]:
-        args = calls[column][index]
-        key = (column, index)
+    for case in (CASES if pin == "03af72a" else CASES_22)[column]:
+        source, index = case if isinstance(case, tuple) else (function, case)
+        args = calls[source][index]
+        key = (pin, source, index)
         if key not in _REF:
-            _REF[key] = getattr(m04, b.FUNCTIONS[column])(*args)
+            _REF[key] = getattr(m04, b.FUNCTIONS[function])(*args)
         want = _REF[key]
         got = kernels.call(column, args)
         want = _flat(want)
         got = _flat(got)
         cases += 1
         if len(got) != len(want):
-            fails.append(f"{column} call {index}: {len(got)} arrays, Python returns {len(want)}")
+            fails.append(f"{column} {pin} {source} call {index}: {len(got)} arrays, Python returns {len(want)}")
             continue
         # V_LS vanishes identically in spin-saturated calls (both codes return rounding noise), so an array's scale
         # is floored at 1e-6 of the call's Hamiltonian
         floor = 1e-6 * float(max(np.max(np.abs(want[1])), np.max(np.abs(want[2])))) if column == "slater" else 0.0
-        if column == "q2":  # components of Q_2 that vanish by symmetry: floored at the call's largest amplitude
+        if function == "q2":  # components of Q_2 that vanish by symmetry: floored at the call's largest amplitude
             floor = 1e-6 * float(max(np.max(np.abs(a)) for a in want))
         for n, (g, r) in enumerate(zip(got, want)):
             if g.shape != r.shape:
-                fails.append(f"{column} call {index} array {n}: shape {g.shape} != {r.shape}")
+                fails.append(f"{column} {pin} {source} call {index} array {n}: shape {g.shape} != {r.shape}")
                 continue
             scale = max(float(np.max(np.abs(r))), floor)
             err = float(np.max(np.abs(g - r)))
@@ -130,7 +145,7 @@ def golden(lib, symbol, handle, ev, weights) -> dict:
             worst = max(worst, exc)
             maxrel = max(maxrel, err / scale if scale else err)
             if not (exc <= 0):
-                fails.append(f"{column} call {index} array {n}: max difference {err:.3e} at scale {scale:.3e}")
-    print(f"     golden: {cases} calls · max relative difference {maxrel:.2e} vs upstream Python · "
+                fails.append(f"{column} {pin} {source} call {index} array {n}: max difference {err:.3e} at scale {scale:.3e}")
+    print(f"     golden {pin}: {cases} calls · max relative difference {maxrel:.2e} vs upstream Python · "
           f"failures {len(fails)}")
     return {"cases": cases, "worst": worst, "fails": fails[:5]}

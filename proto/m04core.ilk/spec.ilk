@@ -1,9 +1,11 @@
 #! ilk 0.2
 @ratified no (fidelity port of Binyamin's M04 Full-K GCM kernels; not a physics result)
-@intent M04's five U(N_q)-covariant GCM kernels (upstream 03af72a, trefoil_04_part2_quantum_gcm_z3_to_z7.py):
-        slater_ie_covariant, delta_t_box_unified, delta_t_gordon_perp, r2_ilam_cov and q2_slater_batch, in C. The physics and the
+@intent M04's five U(N_q)-covariant GCM kernels (trefoil_04_part2_quantum_gcm_z3_to_z7.py): slater_ie_covariant,
+        delta_t_box_unified, delta_t_gordon_perp, r2_ilam_cov and q2_slater_batch, in C. The physics and the
         formulas are B. T. Bair-Mosheh's; this package only re-arranges the arithmetic. Passing here is fidelity to
-        that Python, not physical accuracy.
+        that Python, not physical accuracy. Two upstream pins, 03af72a and 22b2b43. Where the function is the same,
+        its column has evidence at both. Where 22b2b43 changed what a cell computes (q2_slater_batch, GitHub #115)
+        there is a second column, q2cov, and q2 keeps the 03af72a contract.
 @uses   common.ilk vexp parfor
 
 == primitives
@@ -38,6 +40,7 @@
         evidence tolerance times the largest magnitude in that array, that magnitude floored at 1e-6 of the call's
         Hamiltonian (V_LS vanishes identically in spin-saturated calls, where both return rounding noise).
 \ev     golden 19: calls of the upstream main(): the 4He checks, 2H, 6Li, 7Li, 7Be, 8Be (32 and 576 rotations), 9Be, 10B, 12C, 13C, 14C and both 14N bases · tol abs 0, rel 1e-9
+        golden 13: 22b2b43, calls of its main() across the nuclei (its three-body form is a rewrite of the same function) · tol abs 0, rel 1e-9
 \cap    1 <= protons, neutrons <= 8, nrot >= 1. All arrays binary64 or complex128, C-contiguous, readable for the
         call; out and stats written. Runs on common.ilk's pool of up to 255 pthreads, which stay for the life of the
         library; allocates the tables and, per thread, up
@@ -46,9 +49,11 @@
 -- col box : ptr job -> int
 \in     the sealed-box inertia per rotation, radial or radial plus tangential (flags), with the nc gated packets
         and the admittance differences the caller computed.
-\law    out = upstream delta_t_box_unified on the same arguments, within the evidence tolerance times the array's
-        largest magnitude.
+\law    out = upstream delta_t_box_unified on the same arguments, of the pin that built the configurations, within
+        the evidence tolerance times the array's largest magnitude. The pins differ only in the admittance
+        differences the binding computes (22b2b43: the tangential shield acts on the core eigenvalues only).
 \ev     golden 12: calls of the upstream main() on both the radial and the tangential path · tol abs 0, rel 1e-9
+        golden 17: 22b2b43, nine calls of its main() and eight tangential calls with more packets than gated ones, where the two admittance differences disagree · tol abs 0, rel 1e-9
 \cap    as slater; protons + neutrons > 4 is the caller's to check (the binding returns zeros otherwise).
 
 -- col gordon : ptr job -> int
@@ -57,6 +62,7 @@
 \law    scaled by the binding's f_bar factors, out = upstream delta_t_gordon_perp on the same arguments, within
         the evidence tolerance times the array's largest magnitude.
 \ev     golden 8: calls of the upstream main() on both paths · tol abs 0, rel 1e-9
+        golden 8: 22b2b43, calls of its main() on both paths · tol abs 0, rel 1e-9
 \cap    as slater; 1 <= quadrature nodes <= 64.
 
 -- col r2 : ptr job -> int
@@ -64,12 +70,24 @@
 \law    (rp2, ilam) = upstream r2_ilam_cov on the same arguments, within the evidence tolerance times each array's
         largest magnitude.
 \ev     golden 13: calls of the upstream main() across the nuclei · tol abs 0, rel 1e-9
+        golden 12: 22b2b43, calls of its main() across the nuclei · tol abs 0, rel 1e-9
 \cap    as slater.
 
 -- col q2 : ptr job -> int
 \in     the centre-of-mass subtracted quadrupole transition amplitudes Q_2,nu per rotation, bare and with the two
-        cavity weights, for up to five nu.
-\law    out = upstream q2_slater_batch on the same arguments, each array within the evidence tolerance times its
+        cavity weights, for up to five nu, as upstream 03af72a weights them: a matrix of per-orbital sigmas on the
+        one-body proton term.
+\law    out = upstream 03af72a q2_slater_batch on the same arguments, each array within the evidence tolerance times its
         largest magnitude, floored at 1e-6 of the call's largest amplitude (components that vanish by symmetry).
 \ev     golden 6: 12C and 6Li configuration pairs on B(E2) rotation grids of main()'s kind, one and five nu · tol abs 0, rel 1e-9
 \cap    as slater; 1 <= nu <= 5.
+
+-- col q2cov : ptr job -> int
+\in     q2 as upstream 22b2b43 defines it (GitHub #115): the weights are the proton matrices dW_1/2 and dW_1 of bra
+        and ket (cfg[13], cfg[14]), applied as Jordan products 0.5 (dW_u X + X dW_v) in the orbital basis to the
+        one-body term and to one proton of the CM-subtracted two-body terms, plus 0.5 tr(dW_u + dW_v) times <R_cm
+        quadrupole>.
+\law    out = upstream 22b2b43 q2_slater_batch on the same arguments, each array within the evidence tolerance times
+        its largest magnitude, floored at 1e-6 of the call's largest amplitude (components that vanish by symmetry).
+\ev     golden 8: 22b2b43, 12C and 6Li configuration pairs on B(E2) rotation grids of main()'s kind (one and five nu), and a 3p+4n and a 4p+3n pair · tol abs 0, rel 1e-9
+\cap    as slater; 1 <= nu <= 5; the weight matrices are np x np.
