@@ -5,7 +5,7 @@ T=$1; R=$2; shift 2
 D=nuclear/anytime/diffseed_runs
 # Shared worktree may carry another worker's uncommitted m05core edits; use the committed,
 # qualified kernel in this lane (the fingerprint check in alpha_shape_gen_fast enforces it).
-[ -f $D/.m05core-HEAD.tar ] && tar xf $D/.m05core-HEAD.tar
+[ -f $D/.m05core-HEAD.tar ] && tar xf $D/.m05core-HEAD.tar  # make with: git archive -o $D/.m05core-HEAD.tar HEAD proto/m05core.ilk
 for job in "$@"; do
   set -- $(echo "$job" | tr ':' ' ')
   case $1 in
