@@ -163,8 +163,14 @@ def hopf_w(X, Y, Z, a, b, R):
 
 
 def n_from_w(W):
-    m = (W * W.conjugate()).real
-    return np.stack([2 * W.real, 2 * W.imag, 1 - m]) / (1 + m)
+    """the unit vector of the stereographic coordinate W: (2W, 1 - |W|^2)/(1 + |W|^2); |W| -> infinity is the south
+    pole (0, 0, -1), also where W is not finite (a pole of the map on a lattice point)."""
+    with np.errstate(over="ignore", invalid="ignore", divide="ignore"):
+        m = (W * W.conjugate()).real
+        n = np.stack([2 * W.real, 2 * W.imag, 1 - m]) / (1 + m)
+    bad = ~np.isfinite(n).all(0) | (m > 1e30)
+    n[:, bad] = np.array([0.0, 0.0, -1.0])[:, None]
+    return n
 
 
 def init(N, h, Q, seed, R=1.0):
