@@ -7,8 +7,10 @@
 /* the energy density of the cell at point v (the cell spans v and its +x, +y, +z neighbours) and its partials by the
    three forward differences, P[0..2] = dE/dD_x n, P[3..5] = dE/dD_y n, P[6..8] = dE/dD_z n. n is one configuration,
    [3][V]. g(s) = f(zeta s)/zeta = 1/4 s (2 - eps) (3/a^2 - 1), g'(s) = 1/2 (3/a^3 - a), a = 1 - eps, eps = zeta s:
-   past cavitation (a <= 0) e is +inf and P is not specified. */
-static inline float amt_cell_at(const float *n, long V, long N, long v, float h, float zeta, float gamma, float P[9])
+   past cavitation (a <= 0) e is +inf and P is not specified. That is form 0. form >= 0.5 takes T00 instead:
+   g = min(s, 1/zeta), g' = 1 or 0, finite past cavitation; form < 1.5 (T00) also drops q and its partials. */
+static inline float amt_cell_at(const float *n, long V, long N, long v, float h, float zeta, float gamma, float form,
+                                float P[9])
 {
   const long dx = N * N, dy = N, dz = 1;
   float a[3], b[3], c[3];
@@ -24,14 +26,21 @@ static inline float amt_cell_at(const float *n, long V, long N, long v, float h,
   const float ca = c[0] * a[0] + c[1] * a[1] + c[2] * a[2];
   const float s = aa + bb + cc, q = (aa * bb - ab * ab) + (bb * cc - bc * bc) + (cc * aa - ca * ca);
   const float eps = zeta * s, al = 1.0f - eps;
-  if (!(al > 0.0f)) { for (int k = 0; k < 9; k++) P[k] = INFINITY; return INFINITY; }
-  const float g = 0.25f * s * (2.0f - eps) * (3.0f / (al * al) - 1.0f);
-  const float dg = 0.5f * (3.0f / (al * al * al) - al);
-  const float ee = g + q, w2 = 2.0f * (1.0f + 2.0f * gamma * ee);
+  float g, dg, kq = 1.0f;
+  if (form < 0.5f) {
+    if (!(al > 0.0f)) { for (int k = 0; k < 9; k++) P[k] = INFINITY; return INFINITY; }
+    g = 0.25f * s * (2.0f - eps) * (3.0f / (al * al) - 1.0f);
+    dg = 0.5f * (3.0f / (al * al * al) - al);
+  } else {
+    g = eps < 1.0f ? s : 1.0f / zeta;
+    dg = eps < 1.0f ? 1.0f : 0.0f;
+    if (form < 1.5f) kq = 0.0f;
+  }
+  const float ee = g + kq * q, w2 = 2.0f * (1.0f + 2.0f * gamma * ee);
   for (int k = 0; k < 3; k++) {
-    P[k] = w2 * (dg * a[k] + a[k] * (bb + cc) - ab * b[k] - ca * c[k]);
-    P[3 + k] = w2 * (dg * b[k] + b[k] * (aa + cc) - ab * a[k] - bc * c[k]);
-    P[6 + k] = w2 * (dg * c[k] + c[k] * (aa + bb) - ca * a[k] - bc * b[k]);
+    P[k] = w2 * (dg * a[k] + kq * (a[k] * (bb + cc) - ab * b[k] - ca * c[k]));
+    P[3 + k] = w2 * (dg * b[k] + kq * (b[k] * (aa + cc) - ab * a[k] - bc * c[k]));
+    P[6 + k] = w2 * (dg * c[k] + kq * (c[k] * (aa + bb) - ca * a[k] - bc * b[k]));
   }
   return ee + gamma * ee * ee;
 }

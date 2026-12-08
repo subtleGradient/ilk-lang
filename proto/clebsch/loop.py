@@ -7,7 +7,7 @@ them against reality (AME2020 binding, IAEA charge radii). The rule for initial 
 theory) only: no per-nucleus placements.
 
   python3 proto/clebsch/loop.py [--tier vulkan|c99] [--N 64] [--hq 160] [--amax 4] [--seeds 2] [--laps 12]
-                                [--steps 400] [--theories NAME,...] [--no-check]
+                                [--steps 400] [--theories NAME,...] [--no-check] [--no-score]
 
 Dictionary D1 (each rule is a stroke): baryon number A = Hopf charge Q; a nucleus is the lowest steady state of
 charge A; mass = field energy; charge radius is proportional to the energy radius.
@@ -40,15 +40,19 @@ THEORIES = {
     "amt-z05": dict(zeta=0.05, gamma=0.0),
     "amt-z03-g1": dict(zeta=0.03, gamma=0.01),
 }
-TWEAKS = ["T1 Clebsch pair as a point on the sphere", "T2 static energy = +L"]
+T1 = "T1 Clebsch pair as a point on the sphere"
+TWEAKS = {0: [T1, "T2 static energy = +L"],                      # per energy form
+          1: [T1],                                               # T00 is the paper's own energy density
+          2: [T1, "T3 vorticity energy added to T00"]}
 
 
 def theory(name: str) -> dict:
-    """a named theory, or one written as z<zeta>-g<gamma> (e.g. z0.02-g0.1): the paper's energy at those constants."""
+    """a named theory, or one written as z<zeta>-g<gamma>[-t<form>] (e.g. z0.02-g0.1, z0.04-g0-t2): the paper's energy
+    at those constants. form 0 (default) is the Lagrangian, 1 the section 4.1 T00, 2 T00 plus vorticity (spec.py)."""
     if name in THEORIES:
-        return THEORIES[name]
+        return {"form": 0, **THEORIES[name]}
     parts = dict((p[0], float(p[1:])) for p in name.split("-"))
-    return {"zeta": parts.get("z", 0.02), "gamma": parts.get("g", 0.0)}
+    return {"zeta": parts.get("z", 0.02), "gamma": parts.get("g", 0.0), "form": int(parts.get("t", 0))}
 DICTIONARY = ["A = Hopf charge", "r_charge proportional to r_energy"]
 
 
@@ -56,8 +60,9 @@ def strokes(th: dict) -> dict:
     """golf strokes: every change to the paper, every free constant, every dictionary rule, every extra term."""
     free = 1 + (th["gamma"] != 0)                    # zeta always; gamma when present
     terms = (th["gamma"] != 0)                       # hyperelastic e^2 is the paper's own C1 term, but it is a term
-    return {"tweaks": len(TWEAKS), "free": free, "dictionary": len(DICTIONARY), "terms": int(terms),
-            "total": len(TWEAKS) + free + len(DICTIONARY) + int(terms)}
+    tweaks = len(TWEAKS[th.get("form", 0)])
+    return {"tweaks": tweaks, "free": free, "dictionary": len(DICTIONARY), "terms": int(terms),
+            "total": tweaks + free + len(DICTIONARY) + int(terms)}
 
 
 def code_strokes() -> int:
@@ -135,7 +140,7 @@ def run(args):
                 n, R = initial(N, h, A, seed, th["zeta"])
                 jobs.append({"theory": name, "A": A, "seed": seed, "R0": R})
                 fields.append(n)
-                prm.append([th["zeta"], th["gamma"], -1.0, 0.0])
+                prm.append([th["zeta"], th["gamma"], -1.0, th["form"]])
     B = len(jobs)
     print(f"batch: {B} configurations on {N}^3 (h={h}), {args.tier}; theories {names}", flush=True)
     bt = CT.Batch(np.stack(fields), np.array(prm), hq)
@@ -157,7 +162,7 @@ def run(args):
     rows = []
     for j, job in enumerate(jobs):
         th = theory(job["theory"])
-        o = S.observe(F[j], h, th["zeta"], th["gamma"])
+        o = S.observe(F[j], h, th["zeta"], th["gamma"], th["form"])
         rows.append({**job, **o, "steps": (lap + 1) * args.steps})
     return rows, wall, F, jobs
 
@@ -220,14 +225,19 @@ def main():
     ap.add_argument("--tol", type=float, default=2e-5)
     ap.add_argument("--theories", default="")
     ap.add_argument("--no-check", action="store_true")
+    ap.add_argument("--no-score", action="store_true", help="record the steady states only; read no measured data")
     ap.add_argument("--out", default=str(HERE / "runs"))
     args = ap.parse_args()
     rows, wall, F, jobs = run(args)
-    sc, real = score(rows, args.amax)
+    sc, real = (None, None) if args.no_score else score(rows, args.amax)
     stamp = time.strftime("%Y%m%d-%H%M%S")
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
-    rec = {"stamp": stamp, "args": vars(args), "wall_s": wall, "rows": rows, "score": sc, "reality": real}
+    rec = {"stamp": stamp, "args": vars(args), "wall_s": wall, "rows": rows}
+    if args.no_score:
+        rec["theories"] = {n: {"theory": theory(n), "strokes": strokes(theory(n))} for n in dict.fromkeys(r["theory"] for r in rows)}
+    else:
+        rec.update(score=sc, reality=real)
     (out / f"{stamp}.json").write_text(json.dumps(rec, indent=1, default=float))
     np.savez_compressed(out / f"{stamp}-fields.npz", fields=F.astype(np.float32), jobs=json.dumps(jobs))
     print(f"\nwall {wall:.1f}s for {len(rows)} configurations · {out / (stamp + '.json')}")
@@ -235,6 +245,8 @@ def main():
     for r in rows:
         print(f"  {r['theory']:12s} A={r['A']} seed={r['seed']}  E/NORM {r['E_norm']:.4f}  Q {r['Q']:+.3f}  r {r['r_rms']:.3f}"
               f"  load {r['load_max']:.2f}  edge {r['edge']:.4f}")
+    if args.no_score:
+        return
     print("\nreality:", {A: (v["nuclide"], f"b={v['b']:.5f}", f"rho={v['rho']:.3f}" if v["rho"] else "rho=-") for A, v in real.items()})
     print(f"\nGPU code: {code_strokes()} tokens (every theory below runs the same kernels)")
     print(f"\n{'theory':14s} {'strokes':>7s} {'loss':>7s}  per A: b (pred/real), rho (pred/real)")

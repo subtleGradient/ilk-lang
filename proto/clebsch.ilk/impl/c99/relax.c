@@ -36,7 +36,7 @@ static void *work(void *x)
     for (long i = lo; i < hi; i++) {                         /* cell */
       const long b = i / V, v = i % V;
       float P[9] = {0}, ee = 0.0f;
-      if (amt_is_cell(v, J->N)) ee = amt_cell_at(J->n + b * 3 * V, V, J->N, v, J->h, J->prm[4 * b], J->prm[4 * b + 1], P);
+      if (amt_is_cell(v, J->N)) ee = amt_cell_at(J->n + b * 3 * V, V, J->N, v, J->h, J->prm[4 * b], J->prm[4 * b + 1], J->prm[4 * b + 3], P);
       J->e[i] = ee;
       my[b] += ee;
       for (int k = 0; k < 9; k++) J->p[(b * 9 + k) * V + v] = P[k];

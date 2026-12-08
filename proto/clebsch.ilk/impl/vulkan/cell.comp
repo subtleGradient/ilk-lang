@@ -11,7 +11,7 @@ void main() {
   float P[9] = float[9](0, 0, 0, 0, 0, 0, 0, 0, 0);
   float e = 0.0;
   if (amt_is_cell(v, pc.N))
-    e = amt_cell_at(pc.n, b * 3 * V, V, pc.N, v, float(pc.hq) / 1024.0, pc.prm.v[4 * b], pc.prm.v[4 * b + 1], P);
+    e = amt_cell_at(pc.n, b * 3 * V, V, pc.N, v, float(pc.hq) / 1024.0, pc.prm.v[4 * b], pc.prm.v[4 * b + 1], pc.prm.v[4 * b + 3], P);
   pc.e.v[b * V + v] = e;
   for (int k = 0; k < 9; k++) pc.p.v[(b * 9 + k) * V + v] = P[k];
 }

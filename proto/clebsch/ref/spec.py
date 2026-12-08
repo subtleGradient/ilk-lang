@@ -28,7 +28,17 @@ Faddeev-Skyrme model (Sutcliffe's normalisation: E/(32 sqrt2 pi^2) >= Q^(3/4) ro
 Lattice. q is F_ij^2 written as |D_i n x D_j n|^2: equal in the continuum (dn is tangent, so the cross product is
 parallel to n), but on the lattice n.(D_i n x D_j n) vanishes when a link flips to the antipode (D_i n parallel to n),
 and knots unzip through such flips at a cost of the gradient term alone (seen 2026-12-08: Q=1 unwound at h=0.125).
-N points per axis, spacing h, x = (i - (N-1)/2) h. D_i n(x) = (n(x + e_i) - n(x)) / h on the cells
+
+Energy forms (prm[3], "form"; added 2026-12-08). Which scalar of U is the static energy:
+  0  L    (form < 0.5)         e0 = f(zeta s)/zeta + q       the Lagrangian above (T1, T2)
+  1  T00  (0.5 <= form < 1.5)  e0 = min(s, 1/zeta)           preprint section 4.1: T00 = P_c (1 - a_s^2) = P_c eps (T1)
+  2  T00q (form >= 1.5)        e0 = min(s, 1/zeta) + q       ours (T3): T00 plus the vorticity energy q of form 0
+In forms 1 and 2 a cavitated cell (a_s = 0, eps clipped at 1) costs a finite P_c per unit volume, 1/zeta in these
+units: a bag constant. T00 holds no A_ij term; the vorticity enters it only through the load, which T1 writes as s.
+So form 1 is quadratic in D n alone, and by Derrick scaling (E(x -> x/L) = L E) it has no static knot of finite size
+in three dimensions. Form 2 is kept beside it for that reason. Both then take the same gamma e0^2 term as form 0.
+
+Lattice. N points per axis, spacing h, x = (i - (N-1)/2) h. D_i n(x) = (n(x + e_i) - n(x)) / h on the cells
 [0, N-2]^3; boundary points are held at the vacuum n = (0, 0, 1). The energy is E = h^3 sum_cells e_tot, and
 grad is its exact gradient, so the flow descends the discrete energy itself.
 """
@@ -92,38 +102,49 @@ def _cr2(u, v):
     return _dot(u, u) * _dot(v, v) - _dot(u, v) ** 2
 
 
-def _pq(a, b, c, dg, w):
+def load_energy(s, q, zeta, form):
+    """(e0, de0/ds, de0/dq) of the energy form (see the module docstring); de0/dq is 0 or 1."""
+    if form < 0.5:
+        g, dg = g_load(s, zeta)
+        return g + q, dg, 1.0
+    k = 0.0 if form < 1.5 else 1.0
+    below = zeta * s < 1.0
+    with np.errstate(divide="ignore"):
+        g = np.where(below, s, np.float64(1.0) / zeta)
+    return g + k * q, np.where(below, 1.0, 0.0), k
+
+
+def _pq(a, b, c, dg, w, k=1.0):
     """the partials of e_tot by D_x n, D_y n, D_z n: w (2 g' D_i n + 2 sum_j (D_i n |D_j n|^2 - (D_i n.D_j n) D_j n))."""
     aa, bb, cc, ab, bc, ca = _dot(a, a), _dot(b, b), _dot(c, c), _dot(a, b), _dot(b, c), _dot(c, a)
-    px = 2 * w * (dg * a + a * (bb + cc) - ab * b - ca * c)
-    py = 2 * w * (dg * b + b * (aa + cc) - ab * a - bc * c)
-    pz = 2 * w * (dg * c + c * (aa + bb) - ca * a - bc * b)
+    px = 2 * w * (dg * a + k * (a * (bb + cc) - ab * b - ca * c))
+    py = 2 * w * (dg * b + k * (b * (aa + cc) - ab * a - bc * c))
+    pz = 2 * w * (dg * c + k * (c * (aa + bb) - ca * a - bc * b))
     return px, py, pz
 
 
-def density(n, h, zeta, gamma):
+def density(n, h, zeta, gamma, form=0.0):
     """the per-cell energy density e_tot on [0, N-2]^3, and its pieces s (gradient load) and q (vorticity^2)."""
     n0, a, b, c = _diffs(n, h)
     s = _dot(a, a) + _dot(b, b) + _dot(c, c)
     q = _cr2(a, b) + _cr2(b, c) + _cr2(c, a)
-    g = g_load(s, zeta)[0]
-    e = g + q
+    e = load_energy(s, q, zeta, form)[0]
     return e + gamma * e * e, s, q
 
 
-def energy(n, h, zeta, gamma):
-    return float(density(n, h, zeta, gamma)[0].sum() * h ** 3)
+def energy(n, h, zeta, gamma, form=0.0):
+    return float(density(n, h, zeta, gamma, form)[0].sum() * h ** 3)
 
 
-def grad(n, h, zeta, gamma):
+def grad(n, h, zeta, gamma, form=0.0):
     """dE/dn at every point (3, N, N, N), exact for the discrete energy, divided by h^3 (a density), zero on the
     boundary, and projected onto the sphere's tangent plane."""
     n0, a, b, c = _diffs(n, h)
     s = _dot(a, a) + _dot(b, b) + _dot(c, c)
     q = _cr2(a, b) + _cr2(b, c) + _cr2(c, a)
-    g, dg = g_load(s, zeta)
-    w = 1.0 + 2.0 * gamma * (g + q)
-    px, py, pz = _pq(a, b, c, dg, w)
+    e0, dg, k = load_energy(s, q, zeta, form)
+    w = 1.0 + 2.0 * gamma * e0
+    px, py, pz = _pq(a, b, c, dg, w, k)
     G = np.zeros_like(n)
     G[:, :-1, :-1, :-1] -= (px + py + pz) / h
     G[:, 1:, :-1, :-1] += px / h
@@ -210,18 +231,18 @@ def _pin(n):
 
 # ------------------------------------------------------------------------------------------------- the flow
 
-def flow(n, v, h, zeta, gamma, dt, steps, E=None):
+def flow(n, v, h, zeta, gamma, dt, steps, E=None, form=0.0):
     """arrested Newton flow (Sutcliffe): n'' = -grad E, with the velocity zeroed whenever the energy would rise.
     A step that would raise the energy (or cross cavitation) is undone and dt halves; each accepted step grows dt
     by 1% (to at most h). Returns (n, v, E, dt)."""
     if E is None:
-        E = energy(n, h, zeta, gamma)
+        E = energy(n, h, zeta, gamma, form)
     for _ in range(steps):
-        v2 = v - dt * grad(n, h, zeta, gamma)
+        v2 = v - dt * grad(n, h, zeta, gamma, form)
         m = n + dt * v2
         m /= np.sqrt(_dot(m, m))
         _pin(m)
-        E2 = energy(m, h, zeta, gamma)
+        E2 = energy(m, h, zeta, gamma, form)
         if not E2 <= E:              # rose, or crossed cavitation (inf/nan): undo, arrest, shorten
             v = np.zeros_like(v)
             dt *= 0.5
@@ -251,8 +272,8 @@ def hopf_charge(n, h):
     return float(-(Ax * Bx + Ay * By + Az * Bz).sum() * h ** 3 / (16 * math.pi ** 2))
 
 
-def observe(n, h, zeta, gamma):
-    e, s, q = density(n, h, zeta, gamma)
+def observe(n, h, zeta, gamma, form=0.0):
+    e, s, q = density(n, h, zeta, gamma, form)
     N = n.shape[1]
     x = (np.arange(N - 1) - (N - 1) / 2 + 0.5) * h
     X, Y, Z = np.meshgrid(x, x, x, indexing="ij")
@@ -282,6 +303,16 @@ if __name__ == "__main__":   # smoke: gradient check, then relax Q = 1
         fd = (energy(n + eps * t, h, zeta, gamma) - energy(n - eps * t, h, zeta, gamma)) / (2 * eps)
         an = float((G * t).sum() * h ** 3)
         print(f"grad check zeta={zeta} gamma={gamma}: fd {fd:.10g} analytic {an:.10g} rel {abs(fd - an) / abs(fd):.2e}")
+    smid = 1.0137 * float(np.median(density(n, h, 0.0, 0.0)[1]))     # no cell sits exactly on the kink of min
+    for form in (1.0, 2.0):          # half the cells cavitated, so both branches of min(s, 1/zeta) are differenced
+        G = grad(n, h, 1.0 / smid, 0.5, form)
+        t = rng.normal(size=n.shape)
+        t -= _dot(t, n) * n
+        t[:, [0, -1]] = 0; t[:, :, [0, -1]] = 0; t[:, :, :, [0, -1]] = 0
+        eps = 1e-7
+        fd = (energy(n + eps * t, h, 1.0 / smid, 0.5, form) - energy(n - eps * t, h, 1.0 / smid, 0.5, form)) / (2 * eps)
+        an = float((G * t).sum() * h ** 3)
+        print(f"grad check form={form} zeta={1.0 / smid:.4g}: fd {fd:.10g} analytic {an:.10g} rel {abs(fd - an) / abs(fd):.2e}")
     N, h = int(sys.argv[1]) if len(sys.argv) > 1 else 40, float(sys.argv[2]) if len(sys.argv) > 2 else 0.18
     for Q in (1, 2):
         n = init(N, h, Q, 0)
@@ -300,7 +331,7 @@ if __name__ == "__main__":   # smoke: gradient check, then relax Q = 1
 #   n, v, na, ga, g [B, 3, V]   the field, its velocity, the last accepted field and its gradient, the gradient
 #   e [B, V]                    energy density per cell (zero where a cell has no forward neighbours)
 #   p [B, 9, V]                 per cell: P_x, P_y, P_z (dE/dD_i n), 3 components each
-#   prm [B, 4]                  zeta, gamma, damp, unused. damp < 0: relax (arrested Newton flow). damp >= 0: real
+#   prm [B, 4]                  zeta, gamma, damp, form (0 L, 1 T00, 2 T00q: load_energy). damp < 0: relax (arrested Newton flow). damp >= 0: real
 #                               time dynamics n'' = -grad E - damp n' (never arrested), for animation.
 #   st [B, 4]                   E_acc (energy of the last accepted field), dt, flag (1 accepted, 0 undone), unused
 #   E [B]                       h^3 sum e
@@ -317,16 +348,15 @@ def k_cell(n, prm, B, N, hq):
     e = np.zeros((B, N, N, N))
     p = np.zeros((B, 9, N, N, N))
     for b in range(B):
-        zeta, gamma = prm[b, 0], prm[b, 1]
+        zeta, gamma, form = prm[b, 0], prm[b, 1], prm[b, 3]
         n0, a, bb, c = _diffs(n[b], h)
         s = _dot(a, a) + _dot(bb, bb) + _dot(c, c)
         q = _cr2(a, bb) + _cr2(bb, c) + _cr2(c, a)
         with np.errstate(over="ignore", invalid="ignore", divide="ignore"):
-            g, dg = g_load(s, zeta)
-            ee = g + q
+            ee, dg, k = load_energy(s, q, zeta, form)
             w = 1.0 + 2.0 * gamma * ee
             e[b, :-1, :-1, :-1] = ee + gamma * ee * ee
-            px, py, pz = _pq(a, bb, c, dg, w)
+            px, py, pz = _pq(a, bb, c, dg, w, k)
             p[b, 0:3, :-1, :-1, :-1], p[b, 3:6, :-1, :-1, :-1], p[b, 6:9, :-1, :-1, :-1] = px, py, pz
     return e.reshape(B * V), p.reshape(B * 9 * V)
 
