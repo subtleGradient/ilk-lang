@@ -1,69 +1,158 @@
-"""Generate a standalone charge-radius chart using only local development data."""
+"""HTML for the morning demo: inline SVG and PNG, no scripts, no network. Run morning.py."""
 
-import argparse
-import ast
 import base64
-import csv
-import hashlib
-import json
 import math
-import re
 import struct
 import zlib
-import zipfile
-from collections import defaultdict
 from html import escape
-from pathlib import Path
-from tempfile import NamedTemporaryFile
-from time import perf_counter
 
-HERE = Path(__file__).resolve().parent
 MAX_Z, MAX_N = 118, 184
 RAMP = [(247, 248, 218), (153, 213, 190), (49, 151, 153), (28, 92, 127), (38, 40, 87)]
-OBSERVED = (26, 96, 86)
-BRACKETED = (224, 172, 85)
-OUTSIDE = (230, 228, 223)
+GREEN, ORANGE, GREY, BLUE = "#17675e", "#b25c23", "#8a8a80", "#3b5ba5"
+X0, X1, Y0, Y1 = 78, 700, 20, 340          # plot box
+LX0, LX1 = -6.3, 1.3                       # log10 seconds
+LY0, LY1 = -17.0, 0.0                      # log10 fm; errors below 1e-17 sit on the floor
 
 
-def first_draft(coords):
-    try:
-        from radius import baseline
-    except ModuleNotFoundError as exc:
-        if exc.name != "numpy":
-            raise
-        # radius.baseline's uniform-sphere expression for standard-library Python.
-        return [math.sqrt(3 / 5) * 1.2 * (z + n)**(1 / 3) for z, n in coords]
-    z, n = zip(*coords)
-    return baseline(z, n).tolist()
+def xy(seconds, error):
+    x = X0 + (X1 - X0) * (math.log10(seconds) - LX0) / (LX1 - LX0)
+    y = Y1 - (Y1 - Y0) * (math.log10(max(error, 10**LY0)) - LY0) / (LY1 - LY0)
+    return round(x, 1), round(y, 1)
 
 
-def receipt_lines(mode):
-    """Report each accelerator's own population and timing scope."""
-    lines = []
-    for host in ("gold", "tosh", "cake"):
-        path = HERE / f"{host}_{mode}.json"
-        if not path.exists():
+def text(x, y, body, anchor="start", color="#252921"):
+    return f'<text x="{x}" y="{y}" text-anchor="{anchor}" fill="{color}">{escape(body)}</text>'
+
+
+def dot(point, color, title, r=3.5, hollow=False):
+    fill = "#faf9f5" if hollow else color
+    return (f'<circle cx="{point[0]}" cy="{point[1]}" r="{r}" fill="{fill}" stroke="{color}">'
+            f"<title>{escape(title)}</title></circle>")
+
+
+def curve(t, g):
+    """Time per query against distance from his full calculation, both logarithmic."""
+    marks = []
+    for decade, label in ((-6, "1 µs"), (-5, "10 µs"), (-4, "100 µs"), (-3, "1 ms"),
+                          (-2, "10 ms"), (-1, "100 ms"), (0, "1 s"), (1, "10 s")):
+        x, _ = xy(10**decade, 1)
+        marks.append(f'<path d="M{x} {Y0}V{Y1}" stroke="#e4e3dd"/>' + text(x, Y1 + 18, label, "middle"))
+    for exponent in (0, -3, -6, -9, -12, -15):
+        _, y = xy(1, 10.0**exponent)
+        marks.append(f'<path d="M{X0} {y}H{X1}" stroke="#e4e3dd"/>'
+                     + text(X0 - 6, y + 4, f"1e{exponent}", "end"))
+    marks.append(text(X0 - 6, Y1 + 4, "0", "end"))
+    if t["quadrature"]:
+        level = max(t["quadrature"].values())
+        _, y = xy(1, level)
+        marks.append(f'<path d="M{X0} {y}H{X1}" stroke="{BLUE}" stroke-dasharray="6 4"/>'
+                     + text(X1, y - 7, f"his own grid vs a 48³ grid: up to {level:.3f} fm", "end", BLUE))
+    for r in sorted(t["rows"], key=lambda r: r["held_out"]):
+        pts = [xy(r["preview_s"], r["preview_err"]), xy(r["projected_s"], r["projected_err"]),
+               xy(r["reference_s"], 0)]
+        name = f"{r['core']} ×{r['factor']:.2f}"
+        marks.append(f'<polyline fill="none" stroke="{GREEN if r["held_out"] else GREY}" stroke-opacity=".45" '
+                     f'points="{" ".join(f"{x},{y}" for x, y in pts)}"/>')
+        marks.append(dot(pts[0], ORANGE, f"{name} preview: {r['preview_s']*1e3:.3f} ms, {r['preview_err']:.4f} fm"))
+        marks.append(dot(pts[1], GREEN, f"{name} projected: {r['projected_s']*1e3:.2f} ms, {r['projected_err']:.1e} fm"))
+        marks.append(dot(pts[2], "#252921", f"{name} his full calculation: {r['reference_s']:.3f} s", hollow=True))
+    if g:
+        per = g["timings"][0]  # the batch of nine distinct geometries
+        seconds = per["median_launch_sync_ms"] / 1e3 / per["configs"]
+        px, py = xy(seconds, g["projection_rmse_fm"])
+        marks.append(f'<path d="M{px} {py - 6}l6 6l-6 6l-6-6z" fill="{BLUE}"><title>GPU preview, warm, amortised: '
+                     f'{seconds*1e6:.2f} µs per geometry, RMSE {g["projection_rmse_fm"]:.3f} fm</title></path>')
+        marks.append(text(px + 10, py - 8, "GPU preview*", color=BLUE))
+    marks += [text(250, 72, "instant preview", color=ORANGE), text(330, 290, "radius-only projection", color=GREEN),
+              text(X1, Y1 - 10, "his full calculation", "end"),
+              text((X0 + X1) / 2, Y1 + 38, "time per query (log)", "middle"),
+              text(12, Y0 - 6, "|difference from his value|, fm (log)")]
+    note = "Each line is one geometry. Green lines: ²⁰Ne and ⁴⁰Ca, held out. Hover a point for numbers."
+    if g:
+        note += (" *GPU diamond: warm launch time for nine geometries, divided by nine; excludes setup and"
+                 " configuration preparation, and uses a cruder formula than the orange previews.")
+    return (f'<figure><svg viewBox="0 0 720 385" role="img" aria-label="Speed against fidelity">{"".join(marks)}</svg>'
+            f"<figcaption>{note}</figcaption></figure>")
+
+
+def table(head, rows):
+    cells = lambda tag, row: "".join(f"<{tag}>{escape(str(c))}</{tag}>" for c in row)
+    body = "".join(f"<tr>{cells('td', row)}</tr>" for row in rows)
+    return f'<div class="scroll"><table><thead><tr>{cells("th", head)}</tr></thead><tbody>{body}</tbody></table></div>'
+
+
+def theory_section(t, g):
+    rows = t["rows"]
+    speeds = [r["speedup"] for r in rows]
+    heavy = max(rows, key=lambda r: r["speedup"])
+    tiles = [(f"{t['max_err']:.0e} fm", "worst difference from his radius"),
+             (f"{max(speeds):.0f}×", f"best speedup ({heavy['core']}); smallest {min(speeds):.0f}×"),
+             (f"{heavy['projected_s']*1e3:.0f} ms", f"instead of {heavy['reference_s']:.1f} s for {heavy['core']}")]
+    out = ["<h2>Speed against fidelity</h2><div class='tiles'>",
+           "".join(f"<div><b>{escape(a)}</b><span>{escape(b)}</span></div>" for a, b in tiles), "</div>",
+           f"<p>His Hamiltonian is not needed for the radius. Integrating only the radius operator on his final "
+           f"Euler grid gives his number. Compared against his unmodified Python (<code>{escape(t['pin'])}</code>) on "
+           f"{escape(t['host'])}, one run per timing.</p>", curve(t, g)]
+    out.append(table(("Core", "Scale", "Preview fm", "Projected fm", "His fm", "Preview |Δ|", "Projected |Δ|",
+                      "Preview ms", "Projected ms", "His s", "Speedup", "With setup"),
+                     [(r["core"] + (" †" if r["held_out"] else ""), f"×{r['factor']:.2f}", f"{r['preview_fm']:.6f}",
+                       f"{r['projected_fm']:.6f}", f"{r['reference_fm']:.6f}", f"{r['preview_err']:.4f}",
+                       f"{r['projected_err']:.1e}", f"{r['preview_s']*1e3:.3f}", f"{r['projected_s']*1e3:.2f}",
+                       f"{r['reference_s']:.3f}", f"{r['speedup']:.0f}×", f"{r['speedup_with_prep']:.0f}×")
+                      for r in rows]))
+    b = t["batch"]
+    out.append(f"<p>† held out. {t['batch_n']} fresh scales in one batch: preview "
+               f"{b['preview']['seconds']*1e3:.1f} ms, projected {b['projected']['seconds']*1e3:.1f} ms, his "
+               f"{b['reference']['seconds']:.2f} s; worst projected difference {t['batch_err']['projected']:.1e} fm.</p>")
+    out.append("<p><strong>What this is not.</strong> The speedup is for the radius of a given geometry. It does not "
+               "choose the shape or scale, compute energies, or test anything against experiment. ×0.97 and ×1.03 are "
+               "trial geometries, not new nuclides. ‘Exact’ means exact to his finite grid, which itself differs from "
+               "a fine grid by the dashed line.</p>")
+    return "".join(out)
+
+
+def gpu_section(g):
+    if not g:
+        return "<h2>GPU preview</h2><p>pending</p>"
+    cold = g["single_batch_end_to_end_ms"]
+    return (f"<h2>GPU preview</h2><p>{escape(g['gpu'].split(',')[0])}, double precision. Direct packet density: no "
+            f"exchange, no projection. It sits {g['min_abs']:.3f}–{g['max_abs']:.3f} fm below his projected radius "
+            f"(RMSE {g['projection_rmse_fm']:.3f} fm). Nine geometries: {cold:.0f} ms cold, "
+            f"{g['timings'][0]['median_launch_sync_ms']*1e3:.1f} µs warm.</p>"
+            + table(("Core", "Preview fm", "Projected fm", "Difference fm"),
+                    [(k, f"{w['intrinsic_fm']:.4f}", f"{w['projected_fm']:.4f}", f"{w['difference_fm']:+.4f}")
+                     for k, w in g["winners"].items()]))
+
+
+def tonight_section(new):
+    out = ["<h2>Tonight’s other lanes</h2><p>Shown as their receipts state them; this page does not check them.</p>"]
+    for item in new.values():
+        if not item["files"]:
+            out.append(f"<h3>{escape(item['title'])} <small>pending</small></h3>")
             continue
-        data = json.loads(path.read_text())
-        if data.get("dataset", data.get("data")) != mode:
-            raise ValueError(f"{path.name}: dataset mismatch")
-        rows = data.get("rows", data.get("eligible_rows"))
-        lines.append(f"{path.name} · {rows} rows")
-        if host == "gold":
-            scores = data["pooled_oof"]
-            lines.append(f"  Out-of-fold RMSE {scores['rmse_fm']:.5f} fm; MAE {scores['mae_fm']:.5f} fm.")
-            lines.append(f"  Dispatch to finish: {float(data['dispatch_finish_seconds'])*1000:.3f} ms.")
-        elif host == "tosh":
-            for name in ("baseline", "residual"):
-                scores = data[f"{name}_scores"]
-                lines.append(f"  {name}: RMSE {scores['rmse_fm']:.5f} fm; MAE {scores['mae_fm']:.5f} fm.")
-            lines.append(f"  Warm synchronized launch median: {data['warm_launch_sync_median_ms']:.3f} ms.")
-        else:
-            for name, rmse in data["rmse_fm"].items():
-                lines.append(f"  {name}: out-of-fold RMSE {rmse:.5f} fm.")
-            elapsed = sum(r["fit_and_predict_wall_ms"] for r in data["receipts"])
-            lines.append(f"  Fit and predict, summed over folds: {elapsed:.3f} ms.")
-    return lines
+        out.append(f"<h3>{escape(item['title'])}</h3>")
+        for f in item["files"]:
+            body = ""
+            if f["facts"]:
+                body += table(("Field", "Value"), [(k, v) for k, v in f["facts"][:60]])
+            body += f"<pre>{escape(f['text'][:20000])}</pre>"
+            out.append(f"<details{' open' if f['name'].endswith('.md') else ''}><summary>{escape(f['name'])}"
+                       f"</summary>{body}</details>")
+    return "".join(out)
+
+
+def png_uri(colors):
+    width = MAX_N + 1
+    pixels = bytes(channel for color in colors for channel in color)
+    stride = 3 * width
+    scanlines = b"".join(b"\0" + pixels[i:i + stride] for i in range(0, len(pixels), stride))
+
+    def chunk(tag, payload):
+        return struct.pack(">I", len(payload)) + tag + payload + struct.pack(">I", zlib.crc32(tag + payload))
+
+    png = (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">2I5B", width, MAX_Z, 8, 2, 0, 0, 0))
+           + chunk(b"IDAT", zlib.compress(scanlines)) + chunk(b"IEND", b""))
+    return "data:image/png;base64," + base64.b64encode(png).decode("ascii")
 
 
 def radius_color(value, low, high):
@@ -72,264 +161,72 @@ def radius_color(value, low, high):
     return tuple(round(a + (b - a) * (pos - i)) for a, b in zip(RAMP[i], RAMP[i + 1]))
 
 
-def png_uri(colors):
-    """Small RGB raster, one pixel per (Z,N); no image library or JS needed."""
-    width = MAX_N + 1
-    pixels = bytes(channel for color in colors for channel in color)
-    stride = 3 * width
-    scanlines = b"".join(b"\0" + pixels[i:i + stride] for i in range(0, len(pixels), stride))
-
-    def chunk(tag, payload):
-        return (struct.pack(">I", len(payload)) + tag + payload
-                + struct.pack(">I", zlib.crc32(tag + payload)))
-
-    png = (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">2I5B", width, MAX_Z, 8, 2, 0, 0, 0))
-           + chunk(b"IDAT", zlib.compress(scanlines)) + chunk(b"IEND", b""))
-    return "data:image/png;base64," + base64.b64encode(png).decode("ascii")
-
-
-def figure(title, caption, colors):
-    return f"""<figure><h3>{escape(title)}</h3>
-    <div class="chart"><span class="top">Z {MAX_Z}</span>
-    <span class="bottom">1</span><img alt="{escape(caption)}" src="{png_uri(colors)}">
-    <div class="axis"><span>0</span><span>Neutrons (N)</span><span>{MAX_N}</span></div></div>
-    <figcaption>{escape(caption)}</figcaption></figure>"""
-
-
-def theory_figure(rows):
-    if not rows:
-        return ""
-    rows = sorted(rows, key=lambda r: r["reference_fm"])
-    low = math.floor(min(r[k] for r in rows for k in ("reference_fm", "preview_fm", "projected_fm")))
-    high = math.ceil(max(r[k] for r in rows for k in ("reference_fm", "preview_fm", "projected_fm")))
+def bars(items):
+    """items: (label, rmse, color)."""
+    top = max(v for _, v, _ in items)
     marks = []
-    for i, row in enumerate(rows):
-        y = 16 + 23*i
-        marks.append(f'<text x="0" y="{y+4}">{escape(row["core"])}</text>')
-        marks.append(f'<path d="M60 {y}h360" stroke="#deded8"/>')
-        for key, color, size in (("preview_fm", "#b25c23", 3), ("reference_fm", "#17675e", 5),
-                                 ("projected_fm", "#faf9f5", 2)):
-            x = 60 + 360*(row[key]-low)/(high-low)
-            marks.append(f'<circle cx="{x:.3f}" cy="{y}" r="{size}" fill="{color}"/>')
-    ticks = 23*len(rows) + 16
-    return f"""<figure class="theory"><h2>Fixed-geometry radius</h2>
-    <svg viewBox="0 0 445 {ticks+12}" role="img" aria-label="Radi i by core, detailed below">
-    {''.join(marks)}<text x="60" y="{ticks}">{low} fm</text>
-    <text x="420" y="{ticks}" text-anchor="end">{high} fm</text></svg>
-    <figcaption>Orange: identity preview. Green: M05 reference. White center: radius-only projection.</figcaption></figure>"""
+    for i, (label, value, color) in enumerate(items):
+        y = 8 + 24 * i
+        width = 400 * value / top
+        marks.append(text(0, y + 12, label)
+                     + f'<rect x="230" y="{y}" width="{width:.1f}" height="16" fill="{color}"/>'
+                     + text(round(236 + width, 1), y + 12, f"{value:.4f}"))
+    return (f'<svg viewBox="0 0 700 {24 * len(items) + 10}" role="img" aria-label="RMSE by model">'
+            f'{"".join(marks)}</svg>')
 
 
-def render(coords, first, calibrated, model, observations, physics, theory_rows, notes, synthetic):
-    series = first + calibrated
-    low, high = min(series), max(series)
-    estimates = figure("First draft", "Uniform charged sphere from radius.baseline, in fm.", (radius_color(v, low, high) for v in first))
-    estimates += figure(model, "Calibrated on nonnegative dev.csv folds, in fm.",
-                        (radius_color(v, low, high) for v in calibrated))
-    ranges = defaultdict(list)
-    for z, n in observations:
-        ranges[z].append(n)
-    bounds = {z: (min(ns), max(ns)) for z, ns in ranges.items()}
-
-    def coverage(z, n):
-        if (z, n) in observations:
-            return OBSERVED
-        if z in bounds and bounds[z][0] < n < bounds[z][1]:
-            return BRACKETED
-        return OUTSIDE
-
-    domain = figure("Development coverage", "Each cell is one proton and neutron count.",
-                    (coverage(z, n) for z, n in coords))
-    gradient = ", ".join(f"rgb{color}" for color in RAMP)
-    legend = " ".join(f'<span><i style="background:rgb{color}"></i>{name}</span>'
-                      for color, name in [(OBSERVED, "Measured in dev"), (BRACKETED, "Gap within chain"),
-                                          (OUTSIDE, "Extrapolation")])
-    return f"""<!doctype html><html lang="en"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Charge radius · Morning chart</title>
-<style>
-*{{box-sizing:border-box}} body{{margin:0;color:#252921;background:#faf9f5;font:16px/1.5 system-ui,sans-serif}}
-main{{max-width:68rem;margin:auto;padding:clamp(1rem,4vw,3rem);font-variant-numeric:tabular-nums}}
-h1,h2,h3{{line-height:1.2;font-weight:600;letter-spacing:-.025em}}h1{{font-size:clamp(2rem,5vw,4rem);margin:.3em 0}}
-section{{margin-top:2rem;border-top:1px solid #25292133;padding-top:.5rem}}p{{max-width:77ch}}
-figure{{margin:0}}.wrap{{container-type:inline-size}}.pair{{display:grid;gap:1.5rem}}
-@container(min-width:42rem){{.pair{{grid-template-columns:1fr 1fr}}}}
-.chart{{display:grid;grid-template-columns:3rem 1fr;grid-template-rows:1fr 1fr auto;column-gap:.5rem}}
-.chart img{{grid-area:1/2/3/3;width:100%;image-rendering:pixelated}}
-.top,.bottom{{text-align:right}}.bottom{{align-self:end}}.axis{{grid-column:2;display:flex;justify-content:space-between}}
-figcaption{{margin-top:.5rem}}.key{{display:flex;flex-wrap:wrap;gap:1rem}}i{{display:inline-block;width:.9rem;height:.9rem;margin-right:.35rem}}
-.scale{{display:inline-block;width:8rem;height:.8rem;background:linear-gradient(to right,{gradient})}}
-.single,.theory{{max-width:33rem}}pre{{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}}
-.matrix{{white-space:pre;overflow:auto}}svg{{width:100%;height:auto;font:13px system-ui}}
-</style><main><header><small>NUCLEAR / ANYTIME</small><h1>Binyamin’s charge radii</h1>
-{theory_figure(theory_rows)}<pre class="matrix" tabindex="0">{escape(physics)}</pre></header>
-<section><h2>Empirical comparators</h2><p>These models fill a rectangular grid. A colored cell does not establish that a nucleus exists or that Binyamin’s theory covers it.</p>
-<p>Shared scale: {low:.2f} <span class="scale"></span> {high:.2f} fm</p>
-<div class="wrap"><div class="pair">{estimates}</div></div></section>
-<section><h2>Where the model has data</h2><p class="key">{legend}</p><div class="single">{domain}</div>
-<p>A gap has a development measurement on either side at the same Z. All remaining unmeasured coordinates are extrapolations.</p></section>
-<section><h2>Development evidence and elapsed time</h2><pre>{escape(notes)}</pre></section>
-<section><h2>Synthetic evidence</h2><p>Each worker used its own invented labels. These scores do not measure experimental accuracy.</p><pre>{escape(synthetic)}</pre></section></main></html>"""
+def empirical_section(e):
+    report, final = e["report"], e["final"]
+    results = report["results"]
+    items = [(f"{host}: {what}", scores["rmse_fm"], ORANGE) for host, what, scores, _ in e["native"]]
+    items += [("CPU: shell + kernel", results["shell_kernel"]["rmse_fm"], GREY),
+              ("CPU: nearest neighbours", results["neighbor"]["rmse_fm"], GREY),
+              ("uniform sphere, 1.2 A^(1/3)", results["baseline"]["rmse_fm"], GREY)]
+    items.sort(key=lambda item: item[1])
+    items.append((f"FINAL dev: frozen {final['winner']}", final["rmse_fm"], GREEN))
+    grid = e["grid"]
+    low, high = min(grid), max(grid)
+    colors, cover = [], []
+    for z in range(MAX_Z, 0, -1):
+        for n in range(MAX_N + 1):
+            value = grid[(z - 1) * (MAX_N + 1) + n]
+            colors.append(radius_color(value, low, high))
+            cover.append((23, 103, 94) if (z, n) in e["observed"] else (230, 228, 223))
+    charts = "".join(
+        f'<figure><img alt="{escape(alt)}" src="{png_uri(c)}"><figcaption>{escape(alt)}</figcaption></figure>'
+        for alt, c in ((f"Frozen {final['winner']} model, {low:.1f} fm (pale) to {high:.1f} fm (dark).", colors),
+                       ("Green: radii in the development folds it learned from. Everything else is extrapolation.", cover)))
+    return (f"<h2>Empirical comparators <small>not AMT, not Binyamin’s model</small></h2>"
+            f"<p><strong>These are fits to measured charge radii.</strong> They exist to give the theory something "
+            f"strong to be compared with later. RMSE in fm: orange and grey are blocked cross-validation "
+            f"({report['cv_rows']} radii, {report['cv_elements']} elements, whole elements held out); green is the "
+            f"single final-dev score ({final['n']} radii, {final['elements']} elements, MAE {final['mae_fm']:.4f} fm)."
+            f"</p>{bars(items)}"
+            + table(("Host", "Model", "CV RMSE fm", "CV MAE fm", "Timing"),
+                    [(h, w, f"{s['rmse_fm']:.5f}", f"{s['mae_fm']:.5f}", tm) for h, w, s, tm in e["native"]])
+            + "<p>Timings measure different things on different machines; do not rank hosts by them.</p>"
+            + f"<div class='pair'>{charts}</div><p>Axes: neutrons 0–{MAX_N} left to right, protons 1–{MAX_Z} bottom "
+              "to top. A coloured cell does not mean the nucleus exists.</p>")
 
 
-def development():
-    with (HERE / "dev.csv").open(newline="") as stream:
-        reader = csv.DictReader(stream)
-        if reader.fieldnames != ["Z", "N", "r_fm", "fold"]:
-            raise ValueError("dev.csv must have Z,N,r_fm,fold")
-        rows = {}
-        for row in reader:
-            fold = int(row["fold"])
-            if fold == -1:
-                continue
-            key = int(row["Z"]), int(row["N"])
-            r = float(row["r_fm"])
-            if fold < 0 or key in rows or not 0 < r < math.inf:
-                raise ValueError("invalid development row")
-            rows[key] = (r, fold)
-    return rows
+STYLE = """
+*{box-sizing:border-box} body{margin:0;color:#252921;background:#faf9f5;font:16px/1.5 system-ui,sans-serif}
+main{max-width:64rem;margin:auto;padding:1.5rem;font-variant-numeric:tabular-nums}
+h1,h2,h3{line-height:1.2;letter-spacing:-.02em} section{border-top:1px solid #25292133;margin-top:2.5rem}
+small{font-weight:400;color:#6d6d64} figure{margin:1rem 0} svg{width:100%;height:auto;font:12px system-ui}
+.tiles{display:flex;flex-wrap:wrap;gap:2rem}.tiles b{display:block;font-size:2.4rem;color:#17675e}
+.scroll{overflow-x:auto} table{border-collapse:collapse;font-size:.85rem;white-space:nowrap}
+th,td{text-align:right;padding:.2rem .55rem;border-bottom:1px solid #25292118} th:first-child,td:first-child{text-align:left}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem;max-height:30rem;overflow:auto}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(20rem,1fr));gap:1rem}
+.pair img{width:100%;image-rendering:pixelated} figcaption{font-size:.85rem;color:#55564e}
+"""
 
 
-def fit_trend(xs, ys):
-    # OLS on the first-draft radii; equivalent to the intercept + A^(1/3) trend.
-    mx, my = sum(xs) / len(xs), sum(ys) / len(ys)
-    slope = sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / sum((x - mx)**2 for x in xs)
-    return my - slope * mx, slope
-
-
-def comparator_errors(values, labels, folds):
-    held = [0.] * len(values)
-    for group in sorted(set(folds)):
-        train = [i for i, fold in enumerate(folds) if fold != group]
-        intercept, slope = fit_trend([values[i] for i in train], [labels[i] for i in train])
-        for i, fold in enumerate(folds):
-            if fold == group:
-                held[i] = intercept + slope * values[i]
-    for name, predictions in (("First draft", values), ("Calibrated trend", held)):
-        errors = [p - r for p, r in zip(predictions, labels)]
-        rmse = math.sqrt(sum(e*e for e in errors) / len(errors))
-        mae = sum(map(abs, errors)) / len(errors)
-        yield f"{name}: RMSE {rmse:.5f} fm; MAE {mae:.5f} fm."
-
-
-def physics_report(observations):
-    # amt_check receipts contain only model outputs, not experimental tables.
-    path = HERE / "amt_receipt.json"
-    if path.exists():
-        data = json.loads(path.read_text())
-        rows = data.get("rows", [])
-        if not rows or not isinstance(rows[0], dict) or "projected_fm" not in rows[0]:
-            raise ValueError("amt_receipt.json missing model results")
-        lines = [f"M05 Stage 2A · {path.name} · host {data['host']}",
-                 "Fixed diagonal alpha-cluster geometries; winner scale × 1.00 only below.",
-                 "Other chart cells have no M05 prediction in this view.",
-                 "", "Core    Preview   Projected   M05 ref.   |Δ ref.|   Δ measured    Project ms",
-                 "              Radii and differences in fm; time is projection only."]
-        for row in rows:
-            if row["factor"] != 1:
-                continue
-            core = row["core"]
-            # Each alpha contributes two protons and two neutrons.
-            mass = int(re.match(r"\d+", core).group())
-            observed = observations.get((mass // 2, mass // 2))
-            value = row["projected_fm"]
-            residual = f"{value-observed[0]:+.5f}" if observed else "—"
-            lines.append(f"{core:6} {row['preview_fm']:8.5f}   {value:8.5f}   {row['reference_fm']:8.5f}"
-                         f"   {abs(value-row['reference_fm']):.1e}   {residual:>10}   {row['projected_s']*1000:10.3f}")
-        lines.extend(["", "|Δ ref.| compares projection with upstream M05 at identical geometry.",
-                      "Δ measured = projection − eligible dev.csv radius; — means no matched measurement.",
-                      "Agreement with M05 measures numerical fidelity, not agreement with experiment."])
-        return "\n".join(lines), [row for row in rows if row["factor"] == 1]
-    return ("M05 Stage 2A fixed-geometry solver: amt_radius.py.\n"
-            "Physics results pending: no local amt_check receipt. Reference-model and experimental errors unavailable."), []
-
-
-def checkpoint_grid(receipt):
-    """Read the single little-endian float grid in benchmark.py's NumPy v1 archive."""
-    path = HERE / "winner.npz"
-    if hashlib.sha256(path.read_bytes()).hexdigest() != receipt["checkpoint_sha256"]:
-        raise ValueError("winner.npz differs from validation.json")
-    with zipfile.ZipFile(path) as archive, archive.open("grid.npy") as stream:
-        if stream.read(8) != b"\x93NUMPY\x01\x00":
-            raise ValueError("unsupported checkpoint grid encoding")
-        size, = struct.unpack("<H", stream.read(2))
-        meta = ast.literal_eval(stream.read(size).decode("ascii").strip())
-        if (meta["shape"] != (MAX_Z, MAX_N + 1) or meta["fortran_order"]
-                or meta["descr"] not in ("<f4", "<f8")):
-            raise ValueError("unexpected checkpoint grid dimensions or dtype")
-        fmt = "f" if meta["descr"] == "<f4" else "d"
-        return struct.unpack(f"<{MAX_Z*(MAX_N+1)}{fmt}", stream.read())
-
-
-def selected_chart(coords, notes):
-    path = HERE / "validation.json"
-    if not path.exists():
-        return None
-    receipt = json.loads(path.read_text())
-    winner = receipt["winner"]
-    result = receipt["results"][winner]
-    notes.extend([f"Selected model: {winner} (validation.json, {receipt['backend']}, {receipt['platform']}).",
-                  f"  Blocked dev RMSE {result['rmse_fm']:.5f} fm; MAE {result['mae_fm']:.5f} fm.",
-                  f"  Recorded fit {result['fit_ms']:.3f} ms; {receipt['grid_rows']:,}-cell inference "
-                  f"{result['chart_inference_ms']:.3f} ms."])
-    try:
-        from benchmark import predict_winner
-    except ModuleNotFoundError as exc:
-        if exc.name != "numpy":
-            raise
-        start = perf_counter()
-        grid = checkpoint_grid(receipt)
-        values = [grid[(z-1)*(MAX_N+1)+n] for z, n in coords]
-    else:
-        start = perf_counter()
-        values = predict_winner(*zip(*coords)).tolist()
-    notes.append(f"  This run: checkpoint verification, load and grid lookup {(perf_counter()-start)*1000:.3f} ms.")
-    return values, f"Selected calibration · {winner}"
-
-
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, help="HTML destination (default: a new temp file)")
-    args = parser.parse_args()
-    if args.output and args.output.suffix.lower() != ".html":
-        parser.error("choose a .html output file")
-    rows = development()
-    physics, theory_rows = physics_report(rows)
-    print(f"Binyamin | rms charge radius (fm)\n{physics}\n", flush=True)
-    coords = [(z, n) for z in range(MAX_Z, 0, -1) for n in range(MAX_N + 1)]
-    start = perf_counter()
-    first = first_draft(coords)
-    elapsed = perf_counter() - start
-    notes = [f"First draft: {len(coords):,} grid estimates in {elapsed*1000:.3f} ms (including model import)."]
-    print(notes[0], flush=True)
-    values = first_draft(list(rows))
-    labels, folds = zip(*rows.values())
-    start = perf_counter()
-    intercept, slope = fit_trend(values, labels)
-    fit_ms = (perf_counter() - start) * 1000
-    start = perf_counter()
-    calibrated = [intercept + slope * v for v in first]
-    predict_ms = (perf_counter() - start) * 1000
-    notes.extend([f"Calibrated trend: fit {fit_ms:.3f} ms; apply to first-draft grid {predict_ms:.3f} ms.",
-                  f"Experimental comparison: {len(rows)} dev.csv rows; {len(set(folds))} held-out development blocks.",
-                  *comparator_errors(values, labels, folds),
-                  "Scores are model discrepancies against measured radii. Measurement uncertainties are unavailable.",
-                  ""])
-    model = "Calibrated linear trend"
-    selected = selected_chart(coords, notes)
-    if selected:
-        calibrated, model = selected
-    notes.extend(["", *receipt_lines("dev")])
-    synthetic = "\n".join(receipt_lines("synthetic")) or "No synthetic receipts available."
-    print("\n".join(notes[1:]), "\n\nSynthetic (invented labels)\n" + synthetic)
-    html = render(coords, first, calibrated, model, rows, physics, theory_rows, "\n".join(notes), synthetic)
-    with NamedTemporaryFile("w", encoding="utf-8", prefix="charge-radius-", suffix=".html",
-                            dir=args.output.parent if args.output else None, delete=False) as out:
-        out.write(html)
-    path = Path(out.name)
-    if args.output:
-        path = path.replace(args.output)
-    print(f"\nChart: {path.resolve().as_uri()}")
-
-
-if __name__ == "__main__":
-    main()
+def render(t, g, new, e):
+    sections = (theory_section(t, g), gpu_section(g), tonight_section(new), empirical_section(e))
+    return ('<!doctype html><html lang="en"><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width,initial-scale=1">'
+            f"<title>Morning · M05 charge radius</title><style>{STYLE}</style><main>"
+            "<h1>Binyamin’s M05, made fast: charge radius</h1>"
+            + "".join(f"<section>{s}</section>" for s in sections) + "</main></html>")
