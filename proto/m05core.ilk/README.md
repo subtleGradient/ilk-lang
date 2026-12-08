@@ -38,13 +38,14 @@ point_ms = r_acc / n_acc                                     # charge radius: M0
 Only `pts`, the width, `c` and (bra) the two mean pocket eigenvalues of a configuration are read.
 
 ```python
-cfg = m05core.radius_prep()(eng, centres)                    # column rprep: only what the radius reads
+cfg = m05prep.radius_prep()(eng, centres)                    # column rprep: only what the radius reads
 n_acc, r_acc, sig_m = m05core.rproj(cfg, cfg, rm, w0)
 ```
 
 `rprep` replaces `prep_su4_cfg` for the radius: the two mean pocket eigenvalues are traces over the distinct
 midpoints, so it needs no eigendecomposition of the pocket matrices and no 4-index transform. Its `c` has the
 Python's `c cᵀ` but not its column basis: do not pass a `rprep` configuration to `proj`.
+Its binding is a module of its own, `m05prep.py`, because a search qualification pins `m05core.py` by hash.
 
 - **Default: every rotation, no SVD.** The one-body density factor is `B⁻ᵀ` (B the raw overlaps), so one LU per
   rotation is enough, run one rotation per vector lane. The author's screen is kept; an SVD runs only when the
@@ -72,7 +73,8 @@ Timings: [m05-rproj.md](../../nuclear/theory/results/m05-rproj.md).
 | `impl/c99/*.c` | 2-lane cells (NEON, SSE2) |
 | `impl/x86_64_v3/*.c` | the same source at 4 lanes with AVX2, no FMA |
 | `hooks.py` | the golden harness: the upstream Python is the reference |
-| `m05core.py` | the binding and the drop-in |
+| `m05core.py` | the binding and the drop-in; its sha256 is pinned by the alpha-shape search qualification |
+| `m05prep.py` | the binding of `rprep` |
 
 The `c99` tier uses GNU vector extensions, so it is not strictly C99; the name is ILK's base-tier name.
 

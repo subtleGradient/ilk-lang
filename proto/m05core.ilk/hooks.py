@@ -12,13 +12,13 @@ from pathlib import Path
 PKG = Path(__file__).resolve().parent
 ROOT = PKG.parents[1]
 BINDING = PKG / "m05core.py"
+PREP = PKG / "m05prep.py"
 COMMON = ROOT / "nuclear/theory/machines/m05final_common.py"
 UPSTREAM = ROOT / "repos/asymmetric-tensor/Nuclear Geometry/trefoil_05_supernucleon_periodic_ladder.py"
 
 
-@lru_cache(maxsize=1)
-def binding():
-    spec = importlib.util.spec_from_file_location("m05core_binding", BINDING)
+def _load(path, name):
+    spec = importlib.util.spec_from_file_location(name, path)
     mod = importlib.util.module_from_spec(spec)
     dont = sys.dont_write_bytecode
     sys.dont_write_bytecode = True
@@ -29,12 +29,22 @@ def binding():
     return mod
 
 
+@lru_cache(maxsize=1)
+def binding():
+    return _load(BINDING, "m05core_binding")
+
+
+@lru_cache(maxsize=1)
+def prep_binding():
+    return _load(PREP, "m05prep_binding")
+
+
 def law_sources():
     return [UPSTREAM, COMMON]
 
 
 def unit_sources():
-    return [BINDING]
+    return [BINDING, PREP]
 
 
 def law_helpers(np):
@@ -128,18 +138,38 @@ def golden_rproj(lib, symbol, ev) -> dict:
 DET8_BOUND = 5e-13  # n_acc, r_acc from the two preparations (spec.ilk, column rprep)
 
 
+def _prep_cases(b):
+    """Column rprep's golden set: every (core, factor) that is a bra or a ket in column rproj's."""
+    out = []
+    for label in b.radius_cases():
+        name = label.split("@")[0]
+        if "*" in name:
+            core, f = name.split("*")
+            pairs = [(core, float(f))]
+        elif name.endswith(":gcm"):
+            pairs = [(name[:-4], 0.94), (name[:-4], 1.06)]
+        elif name.endswith(":far"):
+            pairs = [(name[:-4], 0.6), (name[:-4], 6.0)]
+        else:
+            pairs = [(name, 1.0)]
+        out += [p for p in pairs if p not in out]
+    return out
+
+
 def golden_rprep(lib, symbol, ev) -> dict:
     """Column rprep against the upstream prep_su4_cfg: centred points, c c^T (normwise), |det c|, the two mean pocket
     eigenvalues, and column rproj's accumulators on euler(6,6,6) from each of the two preparations."""
     import numpy as np
     b = binding()
-    _, eng, _ = b.setup()
-    prep, radius = b.RadiusPrep(lib=lib, symbol=symbol), b.RadiusKernel(nthreads=1)
+    m05, eng, _ = b.setup()
+    prep, radius = prep_binding().RadiusPrep(lib=lib, symbol=symbol), b.RadiusKernel(nthreads=1)
     rm, w0 = b.grid(6)
     tol = ev["tol"]
     worst, fails, cases, seen = -math.inf, [], 0, {}
-    for core, factor in b.prep_cases():
-        want, got = b.config(core, factor), prep(eng, b.centres(core, factor))
+    for core, factor in _prep_cases(b):
+        na, arch, sc = b.CORES[core]
+        centres = m05.candidate_architectures(na)[arch][1](factor * sc)
+        want, got = b.config(core, factor), prep(eng, centres)
         p, q = want[2] @ want[2].T, got[2] @ got[2].T
         a, c = radius.run(want, want, rm, w0), radius.run(got, got, rm, w0)
         scale = float(np.abs(want[0]).max())

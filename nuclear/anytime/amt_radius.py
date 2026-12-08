@@ -66,7 +66,7 @@ def _column(load):
         return None
     try:
         return load()
-    except (AttributeError, OSError, RuntimeError, subprocess.SubprocessError):
+    except (AttributeError, ImportError, OSError, RuntimeError, subprocess.SubprocessError):
         return None
 
 
@@ -78,7 +78,11 @@ def compiled():
 @lru_cache(maxsize=1)
 def compiled_prep():
     """Column rprep. Its configurations carry only what the radius reads: not usable by reference()."""
-    return _column(lambda: m05core.radius_prep())
+    def load():
+        import m05prep
+        return m05prep.radius_prep()
+
+    return _column(load)
 
 
 def radius_only(cfg, rotations, weights):

@@ -20,6 +20,7 @@ for _v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
 import numpy as np  # noqa: E402
 
 import amt_radius as A  # noqa: E402
+import m05prep  # noqa: E402  (on sys.path through amt_radius)
 from rproj_bench import best  # noqa: E402
 import scale_common as S  # noqa: E402
 
@@ -42,7 +43,7 @@ def main():
         st = dict(core=core, centres_s=t_centres,
                   prep_su4_cfg_s=best(lambda: m05.prep_su4_cfg(bank, x), most=20)[0])
         for tier in tiers:
-            one = m05core.RadiusPrep(tier=tier)
+            one = m05prep.RadiusPrep(tier=tier)
             st[f"rprep_{tier}_s"] = best(lambda: one(bank, x), budget=0.5, most=500)[0]
         full = m05.prep_su4_cfg(bank, x)
         lean = prep(bank, x)
