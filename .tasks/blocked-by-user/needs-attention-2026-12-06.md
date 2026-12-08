@@ -167,3 +167,17 @@ Blocker ID: `task-needs-attention-2026-12-06`
 - [task-nuclear-inverse-heldout](../task-nuclear-inverse-heldout.md): [GitHub issue #3](https://github.com/subtleGradient/ilk-lang/issues/3).
 
 - 2026-12-06: Tom delegated the three nuclear decisions to the agent; resolved and closed as GitHub issues #1–#3 (see each task).
+
+### Added 2026-12-07 (nuclear)
+
+- [ ] `task-nuclear-papers-wide`: **History cleanup for the generated papers.** Three commits
+  (`5440f8f`, `e274030`, `db0e993`) added about 87 MB of generated `nuclear/papers/nuc-*.md` each
+  time, and they are already on `origin/backup/nuclear-wip`. Since `03fa80a` the papers are
+  untracked and gitignored, so they no longer grow history. Removing the existing blobs needs a
+  history rewrite (e.g. `git filter-repo --path-glob 'nuclear/papers/nuc-*.md' --invert-paths`)
+  plus a force-push of `backup/nuclear-wip`, ideally before anything merges to `master`. Approve
+  the rewrite and force-push, or leave as is?
+- [ ] `task-nuclear-papers-wide`: **Install git-lfs** (system change) if any large artefact must
+  be kept, e.g. the 102 MB decay-radiation cache, which is currently gitignored and needs about
+  1 h to refetch. Approve installing git-lfs and tracking `nuclear/cards/data/raw/decay_rads.tar.zst`
+  with it, or keep the refetch-only approach?
