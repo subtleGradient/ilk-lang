@@ -1,0 +1,47 @@
+{
+ "id": "t00-z0.04-g0-t1",
+ "label": "T00 (paper section 4.1), zeta 0.04, gamma 0",
+ "family": "continuum",
+ "strokes": 4,
+ "strokes_breakdown": {
+  "tweaks": 1,
+  "free": 1,
+  "dictionary": 2,
+  "terms": 0
+ },
+ "fitted_on": "none",
+ "axes": "A",
+ "compute_s": 90.7320613861084,
+ "provenance": {
+  "script": "proto/clebsch/print/plates_runs.py",
+  "run": "proto/clebsch/runs/20261208-114827.json",
+  "run_note": "T00 main run: A = 1-6, h = 0.203, with the Lagrangian control",
+  "theory": "z0.04-g0-t1",
+  "constants": {
+   "zeta": 0.04,
+   "gamma": 0.0,
+   "form": 1
+  },
+  "lattice": {
+   "N": 72,
+   "hq": 208,
+   "amax": 6,
+   "seeds": 2,
+   "laps": 30,
+   "steps": 400,
+   "tol": 1e-05,
+   "tier": "vulkan",
+   "cap_s": null,
+   "capped": null
+  },
+  "value": "(1 - E(A)/(A*E(1))) * 938918.7 keV, lowest-energy steady state per A (|Q - A| < 0.5, edge <= 0.01)",
+  "E_exponent": {
+   "p": null,
+   "A": [],
+   "pass": null,
+   "rule": "least-squares slope of ln E on ln A, A = 1-6; defined with A = 1 and >= 4 A; pass p >= 0.98 (preregistered)"
+  },
+  "compute_s": "wall_s of the whole batch the variant ran in",
+  "selection": "No constant was fitted. The runs read no measured data (--no-score); the constants are the preregistered grid or the T00 follow-ups' hand-picked values."
+ }
+}

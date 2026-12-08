@@ -342,7 +342,7 @@ function drawProgress() {
 function drawGrave() {
   const k = D.kills;
   const by = c => k.filter(x => x.category === c).length;
-  $("grave-sum").textContent = `${k.length} records, permanent: ${by("invalidated")} invalidated (wrong destination, no shame), ${by("cheating")} cheating. ${k.filter(failedAsRun).length} failed as run (no prediction at all).`;
+  $("grave-sum").textContent = `${k.length} records, permanent: ${by("invalidated")} invalidated (wrong destination, no shame), ${by("failed-as-run")} recorded as failed-as-run (not a theory kill), ${by("cheating")} cheating. ${k.filter(failedAsRun).length} failed as run in all (no prediction at all).`;
   $("grave").innerHTML = "<thead><tr>" + ["contestant","family","category","as run?","strokes","commit","test","evidence"].map(x => `<th class="l">${x}</th>`).join("") + "</tr></thead><tbody>"
     + k.map(x => `<tr>${[x.contestant.name, x.contestant.family, x.category, failedAsRun(x) ? "failed as run" : "", x.contestant.strokes, x.commit, x.test].map(v => `<td class="l">${esc(v)}</td>`).join("")}<td class="why">${esc(x.evidence.summary)}</td></tr>`).join("") + "</tbody>";
 }

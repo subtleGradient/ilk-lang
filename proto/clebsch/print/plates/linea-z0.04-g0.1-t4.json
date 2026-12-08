@@ -1,0 +1,47 @@
+{
+ "id": "linea-z0.04-g0.1-t4",
+ "label": "AA = 1/4 A:A, zeta 0.04, gamma 0.1",
+ "family": "continuum",
+ "strokes": 7,
+ "strokes_breakdown": {
+  "tweaks": 3,
+  "free": 1,
+  "dictionary": 2,
+  "terms": 1
+ },
+ "fitted_on": "none",
+ "axes": "A",
+ "compute_s": 395.66437244415283,
+ "provenance": {
+  "script": "proto/clebsch/print/plates_runs.py",
+  "run": "proto/clebsch/runs/20261208-121550.json",
+  "run_note": "linear-E(A) test: SS and AA, tosh vulkan",
+  "theory": "z0.04-g0.1-t4",
+  "constants": {
+   "zeta": 0.04,
+   "gamma": 0.1,
+   "form": 4
+  },
+  "lattice": {
+   "N": 72,
+   "hq": 208,
+   "amax": 6,
+   "seeds": 2,
+   "laps": 30,
+   "steps": 400,
+   "tol": 2e-05,
+   "tier": "vulkan",
+   "cap_s": 1800.0,
+   "capped": false
+  },
+  "value": "(1 - E(A)/(A*E(1))) * 938918.7 keV, lowest-energy steady state per A (|Q - A| < 0.5, edge <= 0.01)",
+  "E_exponent": {
+   "p": null,
+   "A": [],
+   "pass": null,
+   "rule": "least-squares slope of ln E on ln A, A = 1-6; defined with A = 1 and >= 4 A; pass p >= 0.98 (preregistered)"
+  },
+  "compute_s": "wall_s of the whole batch the variant ran in",
+  "selection": "No constant was fitted. The runs read no measured data (--no-score); the constants are the preregistered grid or the T00 follow-ups' hand-picked values."
+ }
+}

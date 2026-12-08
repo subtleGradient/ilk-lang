@@ -1,0 +1,97 @@
+{
+ "id": "2026-12-08-linea-z0.04-g0-t4",
+ "contestant": {
+  "name": "linea-z0.04-g0-t4",
+  "family": "continuum",
+  "constants": {
+   "zeta": 0.04,
+   "gamma": 0.0,
+   "form": 4
+  },
+  "form": "AA = 1/4 A:A",
+  "strokes": 5,
+  "plate": "proto/clebsch/print/plates/linea-z0.04-g0-t4.csv"
+ },
+ "commit": "84fceb9",
+ "category": "failed-as-run",
+ "test": "linear-E(A) test: hold a knot of charge A at A = 1 and at least 4 of A = 1-6",
+ "evidence": {
+  "summary": "No E(A) exponent: no charge-1 knot held (steady states at A = none). A:A alone has no gradient term, so by Derrick scaling a knot lowers its energy by spreading: every configuration lost charge (Q well below A) or reached the box (edge > 0.01).",
+  "run": "proto/clebsch/runs/20261208-121550.json",
+  "run_sha256": "6ff1ab80923974b4d9d44b0c2019deab19312e773102739f32a6396c9eb70998",
+  "run_note": "linear-E(A) test: SS and AA, tosh vulkan",
+  "lattice": {
+   "N": 72,
+   "hq": 208,
+   "amax": 6,
+   "seeds": 2,
+   "laps": 30,
+   "steps": 400,
+   "tier": "vulkan",
+   "cap_s": 1800.0,
+   "capped": false
+  },
+  "E_exponent": {
+   "p": null,
+   "A": [],
+   "E": {}
+  },
+  "preregistration": ".tasks/task-continuum-linear-ea-test.md#preregistration-2026-12-08-committed-before-any-candidate-run",
+  "no_steady_state": {
+   "A": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "text": "no steady state of charge A within the run budget",
+   "rejected_configurations": {
+    "1": [
+     "seed 0: charge lost (Q = 0.058)",
+     "seed 1: charge lost (Q = 0.074)"
+    ],
+    "2": [
+     "seed 0: charge lost (Q = 0.161)",
+     "seed 1: charge lost (Q = 1.236)"
+    ],
+    "3": [
+     "seed 0: charge lost (Q = 0.215)",
+     "seed 1: charge lost (Q = 1.717), touching the box (edge = 0.0232 > 0.01)"
+    ],
+    "4": [
+     "seed 0: charge lost (Q = 0.127)",
+     "seed 1: charge lost (Q = 1.304), touching the box (edge = 0.0242 > 0.01)"
+    ],
+    "5": [
+     "seed 0: charge lost (Q = 0.164)",
+     "seed 1: charge lost (Q = 2.513), touching the box (edge = 0.0412 > 0.01)"
+    ],
+    "6": [
+     "seed 0: charge lost (Q = 0.377)",
+     "seed 1: charge lost (Q = 1.115), touching the box (edge = 0.0281 > 0.01)"
+    ]
+   }
+  }
+ },
+ "rule": "no prediction: failed as run, not a theory kill; a bigger lattice, a finer h or another initial rule would be a new entry, judged on arrival",
+ "date": "2026-12-08",
+ "signature": {
+  "axis": "A",
+  "A": [
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "B_per_A_keV": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ }
+}

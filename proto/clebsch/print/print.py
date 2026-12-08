@@ -22,7 +22,8 @@ import score   # noqa: E402
 # builder -> the plates it owns
 BUILDERS = {"plates_baselines.py": ["null", "semf"],
             "plates_models.py": ["bskg3", "frdm2012", "hfb24", "ws4", "unedf1"],
-            "plates_amt.py": ["amt-z0.04-g0"]}
+            "plates_amt.py": ["amt-z0.04-g0"],
+            "plates_runs.py": ["t00-z0.04-g0-t1", "t00-z0.04-g0-t2", "linea-z0.04-g0-t5"]}
 KILLS = HERE.parent / "kills"
 
 

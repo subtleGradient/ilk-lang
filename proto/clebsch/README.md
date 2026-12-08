@@ -71,6 +71,25 @@ On the lattice the quartic term is written |D_i n × D_j n|², not (n·(D_i n ×
 
    Runs (steady states only, `--no-score`): `runs/20261208-114827` (the main run), `-115344` (ζ and γ), `-115455` (h = 0.125), `-115957` (larger γ).
 
+4. **No Û-invariant energy tried gives near-linear E(A)** (2026-12-08; the linear-E(A) test, preregistered in [the task](../../.tasks/task-continuum-linear-ea-test.md) at `3450cd0` before any run). Forms 3–5 were added to `cell` for it (`prm[3]`): `SS` = ¼(S:S − 4) alone, `AA` = ¼A:A alone, `det` = (−det Û − 1)/2 = ((1 − ζs)⁻² − 1)/(2ζ) + q.
+
+   | energy | ζ = 0.04, γ = 0 | ζ = 0.04, γ = 0.1 | ζ = 0.16 |
+   |---|---|---|---|
+   | L | p = 0.747 | p = 0.757 | failed as run |
+   | det | p = 0.748 | p = 0.751 | failed as run |
+   | SS | p = 0.732 (A = 1–5) | p = 0.777 | failed as run |
+   | AA | failed as run | failed as run | not run (AA does not read ζ) |
+   | T₀₀ t1, t2 | failed as run | failed as run | failed as run |
+
+   - Pass was p ≥ 0.98. Every exponent that could be measured is 0.73–0.78: the Vakulenko–Kapitanski-like Q^¾ of the Faddeev–Skyrme family, whatever the invariant.
+   - **SS holds knots with no quartic term.** The cavitation wall alone stops the Derrick collapse that the quadratic term would otherwise drive. Its E(A) is still about A^¾.
+   - **AA** (no gradient term) spreads and loses charge, as Derrick scaling says it should.
+   - **ζ = 0.16 on h = 0.203:** the initial rule could not bring the peak load under 0.9 for A ≥ 3 before its widening cap, so those fields started past cavitation (nan). Only A = 1–2 held.
+   - **T₀₀** on cake's c99 tier repeats the tosh Vulkan result: no charge-1 knot. One multi-charge state agrees across tiers: t2, γ = 0.1, A = 2 is E/NORM 2.863 on c99 against 2.872 on Vulkan.
+   - Every steady state ends with the arrested flow's dt at 0 or near it: float32 can no longer lower the energy. The L run repeats the 72³ plate's energies (`011343`) to 3–4 digits.
+
+   Runs: `runs/20261208-121648` (L and det, tosh Vulkan, 460 s), `-121550` (SS and AA, tosh Vulkan, 396 s), `-124116` (t1 and t2, cake c99, 30 laps in 1747 s, ended unconverged). None reached the 30-minute cap. Plates `print/plates/linea-*` and `t00-*`; records in `kills/` (see its README).
+
 ## Running
 
 ```sh

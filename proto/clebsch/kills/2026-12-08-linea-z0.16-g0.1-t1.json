@@ -1,0 +1,97 @@
+{
+ "id": "2026-12-08-linea-z0.16-g0.1-t1",
+ "contestant": {
+  "name": "linea-z0.16-g0.1-t1",
+  "family": "continuum",
+  "constants": {
+   "zeta": 0.16,
+   "gamma": 0.1,
+   "form": 1
+  },
+  "form": "T00 (paper section 4.1)",
+  "strokes": 6,
+  "plate": "proto/clebsch/print/plates/linea-z0.16-g0.1-t1.csv"
+ },
+ "commit": "84fceb9",
+ "category": "failed-as-run",
+ "test": "linear-E(A) test: hold a knot of charge A at A = 1 and at least 4 of A = 1-6",
+ "evidence": {
+  "summary": "No E(A) exponent: no charge-1 knot held (steady states at A = none). Knots unwind through cavitated links: in both T00 forms a cavitated cell costs a finite 1/zeta, so the cavitation wall that holds the Lagrangian's knots is gone, and on this lattice the charge leaks through links at that finite cost.",
+  "run": "proto/clebsch/runs/20261208-124116.json",
+  "run_sha256": "ef58e168d9e2bc98f8b15a0847527debfe3201a7e2e197ae15db1b60ee6a5477",
+  "run_note": "linear-E(A) test: t1 and t2, cake c99 (30 laps, 1747 s; ended unconverged)",
+  "lattice": {
+   "N": 72,
+   "hq": 208,
+   "amax": 6,
+   "seeds": 2,
+   "laps": 30,
+   "steps": 400,
+   "tier": "c99",
+   "cap_s": 1800.0,
+   "capped": false
+  },
+  "E_exponent": {
+   "p": null,
+   "A": [],
+   "E": {}
+  },
+  "preregistration": ".tasks/task-continuum-linear-ea-test.md#preregistration-2026-12-08-committed-before-any-candidate-run",
+  "no_steady_state": {
+   "A": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "text": "no steady state of charge A within the run budget",
+   "rejected_configurations": {
+    "1": [
+     "seed 0: charge lost (Q = -0.001)",
+     "seed 1: charge lost (Q = 0.026)"
+    ],
+    "2": [
+     "seed 0: charge lost (Q = 0.002)",
+     "seed 1: charge lost (Q = -0.001)"
+    ],
+    "3": [
+     "seed 0: charge lost (Q = 0.007), touching the box (edge = 0.0111 > 0.01)",
+     "seed 1: charge lost (Q = 0.002)"
+    ],
+    "4": [
+     "seed 0: charge lost (Q = 0.000)",
+     "seed 1: charge lost (Q = 0.012)"
+    ],
+    "5": [
+     "seed 0: charge lost (Q = 0.058), touching the box (edge = 0.0123 > 0.01)",
+     "seed 1: charge lost (Q = 0.044), touching the box (edge = 0.0124 > 0.01)"
+    ],
+    "6": [
+     "seed 0: charge lost (Q = 0.158)",
+     "seed 1: charge lost (Q = 0.086)"
+    ]
+   }
+  }
+ },
+ "rule": "no prediction: failed as run, not a theory kill; a bigger lattice, a finer h or another initial rule would be a new entry, judged on arrival",
+ "date": "2026-12-08",
+ "signature": {
+  "axis": "A",
+  "A": [
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "B_per_A_keV": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ }
+}

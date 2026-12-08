@@ -9,7 +9,7 @@ Permanent and public. One JSON per record, named `<id>.json`. **A record is neve
 | `id` | `<date>-<contestant>`, the file stem |
 | `contestant` | name, family, constants, strokes, plate |
 | `commit` | the commit that holds the run and the code that produced it |
-| `category` | `invalidated`: wrong destination, no shame. `cheating`: the pike (memorization, leaks, special cases). |
+| `category` | `invalidated`: wrong destination, no shame. `failed-as-run` (added 2026-12-08): the run produced no prediction (no knot held in its box and budget); a fact about the run, not a theory kill. `cheating`: the pike (memorization, leaks, special cases). |
 | `test` | the test that killed it |
 | `evidence` | numbers, files and hashes |
 | `rule` | the rule broken |
@@ -29,6 +29,18 @@ All 16 variants of [run 20261208-011151](../runs/20261208-011151.json) (commit `
 | 8 predict nothing (every γ = 0.3 and γ = 3) | no steady state of charge A within the run budget |
 
 Each record also compares the run's own loss with its own null model. That is a different yardstick from the `null` plate: its null is the mean over A = 2–4 alone, and its loss mixes binding with charge radius.
+
+## T₀₀ and the linear-E(A) test (2026-12-08)
+
+Written by [`seed_runs.py`](seed_runs.py) from [`plates_runs.py`](../print/plates_runs.py)'s variants. The runs read no measured data, and neither do the records. The filter is the preregistered one: |Q − A| < 0.5, edge ≤ 0.01.
+
+| Records | Category | Why |
+|---|---|---|
+| 15 `t00-*` (runs `114827`, `115344`, `115455`, `115957`; commit `19f8054`) | `failed-as-run` | No charge-1 knot held. Knots unwind through cavitated links: T₀₀ prices a cavitated cell at a finite 1/ζ, so the Lagrangian's cavitation wall is gone. |
+| 6 `linea-*` at ζ = 0.04: L, det, SS × γ ∈ {0, 0.1} (commit `84fceb9`) | `invalidated` | E(A) ∝ A^p with p = 0.73–0.78, below the preregistered 0.98 |
+| 8 `linea-*` T₀₀ (t1, t2), 2 AA, 6 at ζ = 0.16 (L, det, SS) | `failed-as-run` | No exponent: no charge-1 knot (T₀₀, AA), or only A = 1–2 held (ζ = 0.16, where the initial rule could not keep the start below cavitation) |
+
+The test's preregistration is in the [linear-E(A) task](../../../.tasks/task-continuum-linear-ea-test.md). The L records at ζ = 0.04 cover the same theory as the plate `amt-z0.04-g0`, which has no record of its own; `linea-z0.04-g0` is its rerun in the test's batch.
 
 ## What these kills do not show
 

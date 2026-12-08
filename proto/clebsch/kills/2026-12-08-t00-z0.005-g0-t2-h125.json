@@ -1,0 +1,72 @@
+{
+ "id": "2026-12-08-t00-z0.005-g0-t2-h125",
+ "contestant": {
+  "name": "t00-z0.005-g0-t2-h125",
+  "family": "continuum",
+  "constants": {
+   "zeta": 0.005,
+   "gamma": 0.0,
+   "form": 2
+  },
+  "form": "T00 + vorticity (ours, T3)",
+  "strokes": 5,
+  "plate": "proto/clebsch/print/plates/t00-z0.005-g0-t2-h125.csv"
+ },
+ "commit": "19f8054",
+ "category": "failed-as-run",
+ "test": "hold a charge-1 knot (every prediction needs E(1))",
+ "evidence": {
+  "summary": "No E(A) exponent: no charge-1 knot held (steady states at A = none). Knots unwind through cavitated links: in both T00 forms a cavitated cell costs a finite 1/zeta, so the cavitation wall that holds the Lagrangian's knots is gone, and on this lattice the charge leaks through links at that finite cost.",
+  "run": "proto/clebsch/runs/20261208-115455.json",
+  "run_sha256": "25acfa2feeb664daa0579e379f37fb70b26ef6d72812da646a4a2dd8c1fab912",
+  "run_note": "T00 follow-up: A = 1 at h = 0.125",
+  "lattice": {
+   "N": 112,
+   "hq": 128,
+   "amax": 1,
+   "seeds": 2,
+   "laps": 30,
+   "steps": 400,
+   "tier": "vulkan",
+   "cap_s": null,
+   "capped": null
+  },
+  "E_exponent": {
+   "p": null,
+   "A": [],
+   "E": {}
+  },
+  "preregistration": null,
+  "no_steady_state": {
+   "A": [
+    1
+   ],
+   "text": "no steady state of charge A within the run budget",
+   "rejected_configurations": {
+    "1": [
+     "seed 0: charge lost (Q = -0.000)",
+     "seed 1: charge lost (Q = 0.000)"
+    ]
+   }
+  }
+ },
+ "rule": "no prediction: failed as run, not a theory kill; a bigger lattice, a finer h or another initial rule would be a new entry, judged on arrival",
+ "date": "2026-12-08",
+ "signature": {
+  "axis": "A",
+  "A": [
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "B_per_A_keV": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ }
+}

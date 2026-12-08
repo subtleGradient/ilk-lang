@@ -1,0 +1,75 @@
+{
+ "id": "2026-12-08-linea-z0.04-g0",
+ "contestant": {
+  "name": "linea-z0.04-g0",
+  "family": "continuum",
+  "constants": {
+   "zeta": 0.04,
+   "gamma": 0.0,
+   "form": 0
+  },
+  "form": "L = 1/4(U:U - 4)",
+  "strokes": 5,
+  "plate": "proto/clebsch/print/plates/linea-z0.04-g0.csv"
+ },
+ "commit": "84fceb9",
+ "category": "invalidated",
+ "test": "linear-E(A) test: p >= 0.98 on A = 1-6",
+ "evidence": {
+  "summary": "E(A) grows as A^0.747 on A = [1, 2, 3, 4, 5, 6], below the preregistered p >= 0.98: binding per nucleon grows with A instead of saturating.",
+  "run": "proto/clebsch/runs/20261208-121648.json",
+  "run_sha256": "f9b09757e2e8b4b2181a2ea40484379845d84d2050547a604694135ffc3a7c16",
+  "run_note": "linear-E(A) test: L and det, tosh vulkan",
+  "lattice": {
+   "N": 72,
+   "hq": 208,
+   "amax": 6,
+   "seeds": 2,
+   "laps": 30,
+   "steps": 400,
+   "tier": "vulkan",
+   "cap_s": 1800.0,
+   "capped": false
+  },
+  "E_exponent": {
+   "p": 0.7465121694031553,
+   "A": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "E": {
+    "1": 674.7146639287943,
+    "2": 1263.3684629606678,
+    "3": 1523.5025919380678,
+    "4": 1937.3966410998864,
+    "5": 2329.8196618558395,
+    "6": 2642.3004184243546
+   }
+  },
+  "preregistration": ".tasks/task-continuum-linear-ea-test.md#preregistration-2026-12-08-committed-before-any-candidate-run",
+  "no_steady_state": null
+ },
+ "rule": "an energy whose nuclei never stop binding harder cannot match the measured B/A saturation (linear-E(A) test); wrong destination, not cheating",
+ "date": "2026-12-08",
+ "signature": {
+  "axis": "A",
+  "A": [
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "B_per_A_keV": [
+   59900.0,
+   232000.0,
+   265000.0,
+   290000.0,
+   326000.0
+  ]
+ }
+}

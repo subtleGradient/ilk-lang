@@ -1,0 +1,96 @@
+{
+ "id": "2026-12-08-linea-z0.16-g0.1-t3",
+ "contestant": {
+  "name": "linea-z0.16-g0.1-t3",
+  "family": "continuum",
+  "constants": {
+   "zeta": 0.16,
+   "gamma": 0.1,
+   "form": 3
+  },
+  "form": "SS = 1/4(S:S - 4)",
+  "strokes": 8,
+  "plate": "proto/clebsch/print/plates/linea-z0.16-g0.1-t3.csv"
+ },
+ "commit": "84fceb9",
+ "category": "failed-as-run",
+ "test": "linear-E(A) test: hold a knot of charge A at A = 1 and at least 4 of A = 1-6",
+ "evidence": {
+  "summary": "No E(A) exponent: too few A held (steady states at A = [1]). At zeta = 0.16 on h = 0.203 the initial rule could not bring the peak load under 0.9 for A >= 2 (seed 1) and A >= 3 (both seeds) before its widening cap (R = 3.77), so those fields started past cavitation and were nan from the first step.",
+  "run": "proto/clebsch/runs/20261208-121550.json",
+  "run_sha256": "6ff1ab80923974b4d9d44b0c2019deab19312e773102739f32a6396c9eb70998",
+  "run_note": "linear-E(A) test: SS and AA, tosh vulkan",
+  "lattice": {
+   "N": 72,
+   "hq": 208,
+   "amax": 6,
+   "seeds": 2,
+   "laps": 30,
+   "steps": 400,
+   "tier": "vulkan",
+   "cap_s": 1800.0,
+   "capped": false
+  },
+  "E_exponent": {
+   "p": null,
+   "A": [
+    1
+   ],
+   "E": {
+    "1": 1151.5275350126005
+   }
+  },
+  "preregistration": ".tasks/task-continuum-linear-ea-test.md#preregistration-2026-12-08-committed-before-any-candidate-run",
+  "no_steady_state": {
+   "A": [
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "text": "no steady state of charge A within the run budget",
+   "rejected_configurations": {
+    "2": [
+     "seed 0: touching the box (edge = 0.0112 > 0.01)",
+     "seed 1: nan"
+    ],
+    "3": [
+     "seed 0: nan",
+     "seed 1: nan"
+    ],
+    "4": [
+     "seed 0: nan",
+     "seed 1: nan"
+    ],
+    "5": [
+     "seed 0: nan",
+     "seed 1: nan"
+    ],
+    "6": [
+     "seed 0: nan",
+     "seed 1: nan"
+    ]
+   }
+  }
+ },
+ "rule": "no prediction: failed as run, not a theory kill; a bigger lattice, a finer h or another initial rule would be a new entry, judged on arrival",
+ "date": "2026-12-08",
+ "signature": {
+  "axis": "A",
+  "A": [
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "B_per_A_keV": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ }
+}

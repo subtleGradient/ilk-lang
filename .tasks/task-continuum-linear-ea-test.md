@@ -1,7 +1,7 @@
 ---
 id: task-continuum-linear-ea-test
 level: low
-status: pending
+status: done
 blocked_by: ["task-continuum-t00-energy"]
 ---
 
@@ -48,3 +48,47 @@ Written before the kernel forms below exist and before any of these candidates h
 **Run cap.** About 30 min of wall time per run. A run stopped at the cap is recorded as capped; its partial laps are used as they stand.
 
 **Where.** tosh (Vulkan) and cake (c99), lane `linea`; gold only through `tools/gold-slot`.
+
+### Result (2026-12-08): every candidate fails
+
+**Done.** No Û-invariant energy in the preregistered set reaches p ≥ 0.98. Every exponent that could be measured is 0.73–0.78 (≈ ¾). Details are finding 4 in the [clebsch README](../proto/clebsch/README.md).
+
+| candidate | ζ = 0.04, γ = 0 | ζ = 0.04, γ = 0.1 | ζ = 0.16, γ = 0 / 0.1 |
+|---|---|---|---|
+| L | p = 0.747 · invalidated | p = 0.757 · invalidated | failed as run (A = 1–2 / A = 1 only) |
+| det | p = 0.748 · invalidated | p = 0.751 · invalidated | failed as run (A = 1–2 / A = 1 only) |
+| SS | p = 0.732 on A = 1–5 · invalidated | p = 0.777 · invalidated | failed as run (A = 1–2 / A = 1 only) |
+| AA | failed as run (no knot) | failed as run (no knot) | (ζ not read; not in the grid) |
+| t1 (T₀₀) | failed as run (no knot) | failed as run | failed as run |
+| t2 (T₀₀ + q) | failed as run (no knot) | failed as run (A = 2 only) | failed as run |
+
+**Commits.**
+- `3450cd0`: preregistration.
+- `651aae9`: forms 3–5 (float64 law, c99, Vulkan, evidence lines), `loop.py --cap-s`, and `rel_dE`/`dt` per row.
+- `e265140`: the c99 relax tier's portable barrier.
+- `84fceb9`: the three run JSONs, and `clebsch_ctypes` loading `.dylib` on macOS.
+- The closing commit: plates, kill records, the scored page and these notes.
+
+**Checks.**
+- `ilk check proto/clebsch.ilk`: 14/14 PASS on tosh (x86_64, c99 + Vulkan) after each kernel change, and 9/9 PASS on cake (darwin-arm64, c99 + colscale's metal/aarch64).
+- Float64 finite-difference gradients of forms 3–5, at γ = 0 and 0.5: relative error ≤ 3.3e-8 (`proto/clebsch/tools/gradcheck_forms.py`, on tosh).
+- Not verified: gold (no run there; `gold-slot` was not needed) and cake's GPU (the clebsch package has no Metal tier).
+
+**Runs.** All used the preregistered lattice, `--no-score` and `--cap-s 1800`. Fields `*-fields.npz` stay on disk and are gitignored.
+- `runs/20261208-121648`: L and det, tosh Vulkan, 96 configurations, 460 s, converged.
+- `runs/20261208-121550`: SS and AA, tosh Vulkan, 72 configurations, 396 s, converged.
+- `runs/20261208-124116`: t1 and t2, cake c99, 96 configurations. All 30 laps ran in 1747 s and the run ended unconverged (max rel dE was still large, from configurations that were unwinding). It did not hit the cap.
+
+**Deviations from the preregistration.**
+- The filter, the grid and the pass rule were applied as written.
+- The cake run needed two code fixes before it could start, so there were two failed launches, both public in this log. First, macOS has no `pthread_barrier`, so the c99 relax tier would not build. Second, `clebsch_ctypes` looked for `.so`. Neither fix changes the arithmetic, and both tiers re-passed `ilk check`.
+- The ζ = 0.16 failures come from the initial rule (its widening cap left the start past cavitation), not from the energy. A fixed initial rule would be a new entry.
+
+**Records.** Each candidate has a plate and a record. The record is `invalidated` where p was measured and is below 0.98, and `failed-as-run` where no exponent was defined. No candidate passed, so none is alive without a record.
+- Plates: `proto/clebsch/print/plates/linea-*` (22).
+- Records: `proto/clebsch/kills/2026-12-08-linea-*` (22): 6 `invalidated` and 16 `failed-as-run`.
+
+**What it does not show.**
+- Only one lattice was used (72³, h = 0.203, A ≤ 6), with one initial rule.
+- The fit range is only A = 1–6. Over that range E ∝ A^¾ and E ∝ A already differ by a factor of 6^¼ = 1.57 at A = 6, so the test separates them clearly.
+- The invariants are Û's at T1. A combination outside the preregistered set (other powers, mixed terms) is untested.
