@@ -42,3 +42,6 @@ Manual pull `37cc9ff` on gold at 20:52 UTC imported `d2bda8d83b861568d0b79c8ab5d
 ## Resolution
 
 Decided (2026-12-06, issue #2 closed): no recurring job. Check upstream when a property machine starts; pin the revision on each derived value. Procedure `tools/subtree-pull` already verified.
+
+Superseded 2026-12-08 by the user: pull upstream regularly and add a task for each change. `tools/upstream-sync` (on
+`master`) runs every 15 minutes, pulls into `lane/nuclear`, and adds a `task-nuclear-upstream-internalize-<rev>` task.
