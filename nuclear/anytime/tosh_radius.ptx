@@ -1,0 +1,66 @@
+.version 6.0
+.target sm_61
+.address_size 64
+
+// One warp per query. Rows contain Z, N, residual (fm), fold id.
+.visible .entry radius(.param .u64 rows, .param .u64 queries, .param .u64 out, .param .u32 count)
+{
+    .reg .b32 %i<12>;
+    .reg .b64 %p<6>;
+    .reg .f32 %f<18>;
+    .reg .pred %done, %same;
+    ld.param.u64 %p0,[rows];
+    ld.param.u64 %p1,[out];
+    ld.param.u64 %p5,[queries];
+    ld.param.u32 %i0,[count];
+    mov.u32 %i1,%ctaid.x;
+    mov.u32 %i2,%tid.x;
+    mul.wide.u32 %p2,%i1,16;
+    add.u64 %p2,%p5,%p2;
+    ld.global.v4.f32 {%f0,%f1,%f2,%f3},[%p2];
+    mov.u32 %i3,%i2;
+    mov.f32 %f10,0f00000000;
+    mov.f32 %f11,0f00000000;
+loop:
+    setp.ge.u32 %done,%i3,%i0;
+    @%done bra reduce;
+    mul.wide.u32 %p3,%i3,16;
+    add.u64 %p3,%p0,%p3;
+    ld.global.v4.f32 {%f4,%f5,%f6,%f7},[%p3];
+    setp.eq.f32 %same,%f3,%f7;
+    @%same bra advance;
+    sub.f32 %f4,%f4,%f0;
+    sub.f32 %f5,%f5,%f1;
+    // Gaussian bandwidths: 2 protons, 4 neutrons. Convert to base 2.
+    mul.f32 %f4,%f4,0.5;
+    mul.f32 %f5,%f5,0.25;
+    mul.f32 %f4,%f4,%f4;
+    fma.rn.f32 %f4,%f5,%f5,%f4;
+    mul.f32 %f4,%f4,-0.72134752;
+    ex2.approx.f32 %f4,%f4;
+    add.f32 %f10,%f10,%f4;
+    fma.rn.f32 %f11,%f6,%f4,%f11;
+advance:
+    add.u32 %i3,%i3,32;
+    bra loop;
+reduce:
+    mov.u32 %i4,16;
+step:
+    shfl.sync.down.b32 %f12,%f10,%i4,31,0xffffffff;
+    shfl.sync.down.b32 %f13,%f11,%i4,31,0xffffffff;
+    add.f32 %f10,%f10,%f12;
+    add.f32 %f11,%f11,%f13;
+    shr.u32 %i4,%i4,1;
+    setp.ne.u32 %done,%i4,0;
+    @%done bra step;
+    setp.ne.u32 %done,%i2,0;
+    @%done bra end;
+    // One tenth of a neighbor's weight on zero correction.
+    add.f32 %f10,%f10,0.1;
+    div.rn.f32 %f11,%f11,%f10;
+    mul.wide.u32 %p4,%i1,4;
+    add.u64 %p4,%p1,%p4;
+    st.global.f32 [%p4],%f11;
+end:
+    ret;
+}
