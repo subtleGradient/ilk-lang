@@ -18,6 +18,7 @@ Both identify the same rule. The numerical receipts retain their original bytes.
 | [²⁴Mg](alpha-shape-gen-v2-magnesium/checkpoint-08.json) | 8/8, all three families | −200.646170 | −0.000081 | −13.335293 | Matches confirmed v1; no second basin observed |
 | [²⁸Si](alpha-shape-gen-v2-silicon/checkpoint-08.json) | 5/8, vertex and mixed | −245.422309 | −0.000134 | −16.617262 | Confirms v1's singleton; second basin 4.248405 MeV higher |
 | [³²S](alpha-shape-gen-v2-sulfur/checkpoint-08.json) | 3/8, compact and mixed | −285.358466 | −0.000242 | −12.855769 | Confirms exploratory v1 energy; second basin 5.716068 MeV higher |
+| [³⁶Ar](alpha-shape-gen-v2-argon/checkpoint-08.json) | 3/8, compact and vertex | −336.862879 | −0.000952 | −12.887385 | Matches v1's unconfirmed exploratory energy; second basin 20.563643 MeV higher |
 
 ## Cost by α count
 
@@ -31,6 +32,12 @@ Peak memory is per process; it is not summed over starts.
 | 6 | tosh / 3 | 3,032.7 | 379.1 | 0.1 | 131.2 / 79.2 |
 | 7 | tosh / 3 (4 starts), cake / 6 (4 starts) | 3,379.7 + 798.5 | 844.9 tosh; 199.6 cake | 5.1 | 134.4 / 126.2 |
 | 8 | tosh / 3 | 12,182.3 | 1,522.8 | 21.4 | 131.2 / 123.8 |
+| 9 | cake / 6 | 16,109.3 | 2,013.7 (range 620.9–3,870.4) | 21.8 | 180.3 / 126.8 |
+
+³⁶Ar ran on the [refactored cake build](alpha-shape-gen-fast-cake-refactor.json). Best start 2 gives
+\(r_\mathrm{ch}=3.10110\) fm. Starts 1 and 5 reach the same basin within 0.0044 MeV. The other five
+starts end at −316.30 MeV, which reproduces v1 seed zero, or at −307.90 MeV. Per-start cost varies
+by a factor of 6.2 with the start (OURS, `alpha_shape_gen_v2_report.py`).
 
 ## Silicon development test
 
