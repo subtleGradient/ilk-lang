@@ -1,0 +1,461 @@
+{
+ "host": "cake",
+ "backend": "metal",
+ "real": "float",
+ "cpu_threads": "2",
+ "records": [
+  {
+   "na": 4,
+   "max_rel_error": 2.2044392864619224e-16,
+   "max_logdet_error": 1.4432899320127035e-15
+  },
+  {
+   "na": 6,
+   "max_rel_error": 9.803144430184571e-17,
+   "max_logdet_error": 2.220446049250313e-15
+  },
+  {
+   "na": 8,
+   "max_rel_error": 1.3324413538550574e-16,
+   "max_logdet_error": 3.774758283725532e-15
+  },
+  {
+   "na": 10,
+   "max_rel_error": 1.0610458812445641e-16,
+   "max_logdet_error": 6.217248937900877e-15
+  },
+  {
+   "na": 14,
+   "max_rel_error": 4.759636671429248e-17,
+   "max_logdet_error": 2.220446049250313e-15
+  }
+ ],
+ "rows": [
+  {
+   "shape": "start 4/1",
+   "na": 4,
+   "orders": [
+    10,
+    10,
+    10
+   ],
+   "E_error_MeV": -7.5208963608019985e-06,
+   "max_error_vs_cpu_adjoint": 9.872220844364676e-06,
+   "max_gradient": 4.182718227020899,
+   "gpu_adjoint_s": 0.008888874988770112,
+   "cpu_adjoint_s": 0.04704420798225328,
+   "directional_central_difference": 2.703147225702196,
+   "directional_error": -1.9056763971292412e-06,
+   "gpu_fd_s": 0.08759770801407285,
+   "gpu_fd_error_vs_cpu": 0.000924247068569084,
+   "load": 14.0263671875
+  },
+  {
+   "shape": "start 4/1",
+   "na": 4,
+   "orders": [
+    14,
+    14,
+    14
+   ],
+   "E_error_MeV": -2.291591385983338e-06,
+   "max_error_vs_cpu_adjoint": 8.823435443616745e-06,
+   "max_gradient": 4.271034606305208,
+   "gpu_adjoint_s": 0.011982540978351608,
+   "cpu_adjoint_s": 0.07813841602182947,
+   "load": 14.0263671875
+  },
+  {
+   "shape": "start 5/2",
+   "na": 5,
+   "orders": [
+    10,
+    10,
+    10
+   ],
+   "E_error_MeV": -0.0002769145731633671,
+   "max_error_vs_cpu_adjoint": 0.000566884147527702,
+   "max_gradient": 11.114576781282617,
+   "gpu_adjoint_s": 0.008605125010944903,
+   "cpu_adjoint_s": 0.09019645801163279,
+   "directional_central_difference": 3.017948333194908,
+   "directional_error": 0.0007064226117896588,
+   "gpu_fd_s": 0.08600820897845551,
+   "gpu_fd_error_vs_cpu": 0.0020551652888591843,
+   "load": 14.0263671875
+  },
+  {
+   "shape": "start 5/2",
+   "na": 5,
+   "orders": [
+    14,
+    14,
+    14
+   ],
+   "E_error_MeV": 3.839469138711138e-05,
+   "max_error_vs_cpu_adjoint": 8.231345958797931e-05,
+   "max_gradient": 11.176264934029149,
+   "gpu_adjoint_s": 0.014452708011958748,
+   "cpu_adjoint_s": 0.21778370899846777,
+   "load": 14.0263671875
+  },
+  {
+   "shape": "start 6/1",
+   "na": 6,
+   "orders": [
+    10,
+    10,
+    10
+   ],
+   "E_error_MeV": 0.00025536705604167764,
+   "max_error_vs_cpu_adjoint": 0.0017143238471470923,
+   "max_gradient": 6.324969514933722,
+   "gpu_adjoint_s": 0.01349599999957718,
+   "cpu_adjoint_s": 0.18502924998756498,
+   "directional_central_difference": 2.8365742707592285,
+   "directional_error": 0.0004272982508264356,
+   "gpu_fd_s": 0.11002091600676067,
+   "gpu_fd_error_vs_cpu": 0.002862505437201568,
+   "load": 14.0263671875
+  },
+  {
+   "shape": "start 6/1",
+   "na": 6,
+   "orders": [
+    14,
+    14,
+    14
+   ],
+   "E_error_MeV": 0.00028790868441319617,
+   "max_error_vs_cpu_adjoint": 0.0010752185874265408,
+   "max_gradient": 6.468536677251571,
+   "gpu_adjoint_s": 0.02600725000957027,
+   "cpu_adjoint_s": 0.44882320798933506,
+   "load": 13.62353515625
+  },
+  {
+   "shape": "start 6/3",
+   "na": 6,
+   "orders": [
+    10,
+    10,
+    10
+   ],
+   "E_error_MeV": -6.345654256278976e-05,
+   "max_error_vs_cpu_adjoint": 0.00047827644159470495,
+   "max_gradient": 5.923716314416348,
+   "gpu_adjoint_s": 0.012961833010194823,
+   "cpu_adjoint_s": 0.13558395800646394,
+   "directional_central_difference": 1.8861248207713286,
+   "directional_error": 8.737818596071811e-05,
+   "gpu_fd_s": 0.10204550001071766,
+   "gpu_fd_error_vs_cpu": 0.0029851473397588535,
+   "load": 13.62353515625
+  },
+  {
+   "shape": "start 6/3",
+   "na": 6,
+   "orders": [
+    14,
+    14,
+    14
+   ],
+   "E_error_MeV": -0.0007788579999896683,
+   "max_error_vs_cpu_adjoint": 0.0016806011724224135,
+   "max_gradient": 5.1787053664783445,
+   "gpu_adjoint_s": 0.0214142499899026,
+   "cpu_adjoint_s": 0.3083980410010554,
+   "load": 13.62353515625
+  },
+  {
+   "shape": "start 7/1",
+   "na": 7,
+   "orders": [
+    10,
+    10,
+    10
+   ],
+   "E_error_MeV": -4.4468264945862757e-05,
+   "max_error_vs_cpu_adjoint": 0.0010177119801717538,
+   "max_gradient": 7.100145393514321,
+   "gpu_adjoint_s": 0.02207375000580214,
+   "cpu_adjoint_s": 0.3765090829983819,
+   "directional_central_difference": 3.555541040611842,
+   "directional_error": 0.00038977416810936916,
+   "gpu_fd_s": 0.15922645799582824,
+   "gpu_fd_error_vs_cpu": 0.004018268830227156,
+   "load": 13.62353515625
+  },
+  {
+   "shape": "start 7/1",
+   "na": 7,
+   "orders": [
+    14,
+    14,
+    14
+   ],
+   "E_error_MeV": 4.7874435296080264e-05,
+   "max_error_vs_cpu_adjoint": 0.001466228485051957,
+   "max_gradient": 8.325321083001826,
+   "gpu_adjoint_s": 0.04624745901674032,
+   "cpu_adjoint_s": 0.9210019580204971,
+   "load": 13.2529296875
+  },
+  {
+   "shape": "start 8/1",
+   "na": 8,
+   "orders": [
+    10,
+    10,
+    10
+   ],
+   "E_error_MeV": -4.400481401489742e-05,
+   "max_error_vs_cpu_adjoint": 0.00023181621395984564,
+   "max_gradient": 12.890876530749084,
+   "gpu_adjoint_s": 0.040171291009755805,
+   "cpu_adjoint_s": 0.5449918330123182,
+   "directional_central_difference": 6.185947506764932,
+   "directional_error": 0.0001601760233684857,
+   "gpu_fd_s": 0.21345779200783,
+   "gpu_fd_error_vs_cpu": 0.008287411319070515,
+   "load": 13.2529296875
+  },
+  {
+   "shape": "start 8/1",
+   "na": 8,
+   "orders": [
+    14,
+    14,
+    14
+   ],
+   "E_error_MeV": -0.00010284124437021092,
+   "max_error_vs_cpu_adjoint": 0.0003146271815186452,
+   "max_gradient": 13.19440347650801,
+   "gpu_adjoint_s": 0.07292912501725368,
+   "cpu_adjoint_s": 1.3892860840132926,
+   "load": 12.912109375
+  },
+  {
+   "shape": "start 8/5",
+   "na": 8,
+   "orders": [
+    10,
+    10,
+    10
+   ],
+   "E_error_MeV": 7.463097108484362e-05,
+   "max_error_vs_cpu_adjoint": 0.0002771693869445535,
+   "max_gradient": 8.142271750199818,
+   "gpu_adjoint_s": 0.02691887499531731,
+   "cpu_adjoint_s": 0.36946470898692496,
+   "directional_central_difference": 4.267530954393806,
+   "directional_error": -0.00011705652713800418,
+   "gpu_fd_s": 0.17695404202095233,
+   "gpu_fd_error_vs_cpu": 0.0036818519640213765,
+   "load": 12.912109375
+  },
+  {
+   "shape": "start 8/5",
+   "na": 8,
+   "orders": [
+    14,
+    14,
+    14
+   ],
+   "E_error_MeV": 7.47949892172528e-05,
+   "max_error_vs_cpu_adjoint": 0.0002530489888368237,
+   "max_gradient": 9.7975819630086,
+   "gpu_adjoint_s": 0.04970058301114477,
+   "cpu_adjoint_s": 0.8385546669887844,
+   "load": 12.912109375
+  },
+  {
+   "shape": "v2 best 4",
+   "na": 4,
+   "orders": [
+    10,
+    10,
+    10
+   ],
+   "E_error_MeV": -1.2158691305330649e-05,
+   "max_error_vs_cpu_adjoint": 1.2269851056068148e-05,
+   "max_gradient": 0.06284633664425089,
+   "gpu_adjoint_s": 0.006733875023201108,
+   "cpu_adjoint_s": 0.039270915993256494,
+   "directional_central_difference": 0.02078688083884117,
+   "directional_error": -5.516119599490582e-06,
+   "load": 12.912109375
+  },
+  {
+   "shape": "v2 best 4",
+   "na": 4,
+   "orders": [
+    14,
+    14,
+    14
+   ],
+   "E_error_MeV": -4.920511059935961e-06,
+   "max_error_vs_cpu_adjoint": 1.544317806468319e-05,
+   "max_gradient": 0.009318514194074909,
+   "gpu_adjoint_s": 0.01066904200706631,
+   "cpu_adjoint_s": 0.10598145800759085,
+   "load": 12.912109375
+  },
+  {
+   "shape": "v2 best 4",
+   "na": 4,
+   "orders": [
+    20,
+    20,
+    20
+   ],
+   "E_error_MeV": -5.685657129106403e-06,
+   "max_error_vs_cpu_adjoint": 1.327503838692741e-05,
+   "max_gradient": 0.009658942835172052,
+   "gpu_adjoint_s": 0.02112833398859948,
+   "cpu_adjoint_s": 0.3055525840027258,
+   "load": 12.5185546875
+  },
+  {
+   "shape": "v2 best 5",
+   "na": 5,
+   "orders": [
+    10,
+    10,
+    10
+   ],
+   "E_error_MeV": -2.7484160341373354e-05,
+   "max_error_vs_cpu_adjoint": 9.35646694060141e-05,
+   "max_gradient": 0.6643299257270361,
+   "gpu_adjoint_s": 0.009909292013617232,
+   "cpu_adjoint_s": 0.09602062500198372,
+   "directional_central_difference": -0.037715885525813064,
+   "directional_error": 9.387441608103841e-06,
+   "load": 12.5185546875
+  },
+  {
+   "shape": "v2 best 5",
+   "na": 5,
+   "orders": [
+    14,
+    14,
+    14
+   ],
+   "E_error_MeV": -3.2782594473701465e-05,
+   "max_error_vs_cpu_adjoint": 3.326572344956261e-05,
+   "max_gradient": 0.014460081068196108,
+   "gpu_adjoint_s": 0.016074542014393955,
+   "cpu_adjoint_s": 0.25224425000487827,
+   "load": 12.5185546875
+  },
+  {
+   "shape": "v2 best 5",
+   "na": 5,
+   "orders": [
+    20,
+    20,
+    20
+   ],
+   "E_error_MeV": -3.093390373010152e-05,
+   "max_error_vs_cpu_adjoint": 3.303185439481357e-05,
+   "max_gradient": 0.015125615459282924,
+   "gpu_adjoint_s": 0.041808709007455036,
+   "cpu_adjoint_s": 0.6759262919949833,
+   "load": 12.5185546875
+  },
+  {
+   "shape": "v2 best 6",
+   "na": 6,
+   "orders": [
+    10,
+    10,
+    10
+   ],
+   "E_error_MeV": -3.6733789272602735e-06,
+   "max_error_vs_cpu_adjoint": 0.0001675143627437592,
+   "max_gradient": 2.275001011512662,
+   "gpu_adjoint_s": 0.013099583011353388,
+   "cpu_adjoint_s": 0.154827958001988,
+   "directional_central_difference": 0.45686981451353853,
+   "directional_error": -2.91495516224205e-05,
+   "load": 12.5185546875
+  },
+  {
+   "shape": "v2 best 6",
+   "na": 6,
+   "orders": [
+    14,
+    14,
+    14
+   ],
+   "E_error_MeV": -3.2320691047971195e-05,
+   "max_error_vs_cpu_adjoint": 8.253257181572993e-05,
+   "max_gradient": 0.5994246258242227,
+   "gpu_adjoint_s": 0.027357791987014934,
+   "cpu_adjoint_s": 0.4309966249857098,
+   "load": 12.5185546875
+  },
+  {
+   "shape": "v2 best 6",
+   "na": 6,
+   "orders": [
+    20,
+    20,
+    20
+   ],
+   "E_error_MeV": -1.6091348783220383e-05,
+   "max_error_vs_cpu_adjoint": 5.437333613259737e-05,
+   "max_gradient": 0.02479865554594277,
+   "gpu_adjoint_s": 0.06283700000494719,
+   "cpu_adjoint_s": 1.112308458017651,
+   "load": 12.236328125
+  },
+  {
+   "shape": "v2 best 8",
+   "na": 8,
+   "orders": [
+    10,
+    10,
+    10
+   ],
+   "E_error_MeV": -0.0002212520294051501,
+   "max_error_vs_cpu_adjoint": 0.00026458377777568987,
+   "max_gradient": 2.539935743899588,
+   "gpu_adjoint_s": 0.03643037501024082,
+   "cpu_adjoint_s": 0.5998079999990296,
+   "directional_central_difference": 0.8566380643060255,
+   "directional_error": 8.232108424643947e-05,
+   "load": 12.236328125
+  },
+  {
+   "shape": "v2 best 8",
+   "na": 8,
+   "orders": [
+    14,
+    14,
+    14
+   ],
+   "E_error_MeV": 7.190339636053977e-05,
+   "max_error_vs_cpu_adjoint": 0.0004759192757970987,
+   "max_gradient": 1.155559292594369,
+   "gpu_adjoint_s": 0.07809162500780076,
+   "cpu_adjoint_s": 1.8486534170224331,
+   "load": 13.41845703125
+  },
+  {
+   "shape": "v2 best 8",
+   "na": 8,
+   "orders": [
+    20,
+    20,
+    20
+   ],
+   "E_error_MeV": -0.00015584160047410478,
+   "max_error_vs_cpu_adjoint": 0.0003424958283711928,
+   "max_gradient": 0.04572082222226195,
+   "gpu_adjoint_s": 0.20709387498209253,
+   "cpu_adjoint_s": 4.150504707999062,
+   "load": 12.81884765625
+  }
+ ]
+}

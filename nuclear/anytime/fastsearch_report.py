@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 RESULTS = Path(__file__).resolve().parents[1] / "theory/results"
-CORE = {6: "magnesium", 8: "sulfur", 4: "oxygen", 5: "neon"}
+CORE = {4: "oxygen", 5: "neon", 6: "magnesium", 7: "silicon", 8: "sulfur"}
 
 
 def starts(path):
@@ -19,7 +19,8 @@ def starts(path):
     for row in rows:
         if "count" not in row:
             continue
-        entry = found.setdefault((row["count"], row["restart"]), dict(levels=[], E=None, wall=None))
+        entry = found.setdefault((row["count"], row["restart"]),
+                                 dict(levels=[], E=None, wall=None, begun=row["wall_s"]))
         if "fit" in row:
             entry["levels"].append((row.get("orders", [row["grid"]] * 3), row["fit"]["iterations"],
                                     row["fit"]["evaluations"], row.get("level_s"), row["fit"].get("engine")))
@@ -35,8 +36,14 @@ def starts(path):
 
 def receipt(count, seed):
     path = RESULTS / f"alpha-shape-gen-v2-{CORE[count]}" / f"seeds-{seed:03d}.jsonl"
+    shared = not path.exists()
+    if shared:                                   # 28Si starts 0-3 share one file (tosh)
+        path = RESULTS / f"alpha-shape-gen-v2-{CORE[count]}-seeds0-3.jsonl"
     rows = [json.loads(line) for line in path.read_text().splitlines()]
-    return dict(starts(path)[count, seed], wall=rows[-1]["wall_s"], host=rows[0]["environment"]["host"])
+    found = starts(path)[count, seed]
+    # one start per file: the whole process; shared file: from this start's first row to its acceptance
+    wall = found["wall"] - found["begun"] if shared else rows[-1]["wall_s"]
+    return dict(found, wall=wall, host=rows[0]["environment"]["host"])
 
 
 def spectrum(points):

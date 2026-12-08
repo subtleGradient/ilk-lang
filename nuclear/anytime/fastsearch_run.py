@@ -1,7 +1,9 @@
 """The v2 start ladder with the adjoint gradient (OURS), on exposed counts only.
 
   --engine      cpu: the adjoint in double (fastsearch_adj.c). gpu: FP32 central differences (fastsearch_gpu.py).
-                auto: gpu where it was measured faster on this host. Accepted fits and checks are always CPU double.
+                auto: cpu or gpu, whichever was measured faster on this host. gpu-adj: FP32 reverse mode
+                (fastsearch_gpu_adj.py). cpu, gpu and auto are what the frozen v3 rule names: keep their meaning.
+                Accepted fits and checks are always CPU double.
   --jobs K      K starts at once (one process each; give each fewer kernel threads).
   --mode grad   v2's grids, BFGS options and acceptance rule; only the gradient changes (adjoint, not differences).
   --mode warm   grad + the inverse Hessian carried from one grid to the next.
@@ -60,10 +62,14 @@ def gradient(engine, points, orders):
     if engine == "cpu":
         value, slope, _ = fs.value_and_gradient(points, orders)
         return value, slope
-    if not _GPU:
-        from fastsearch_gpu import Gpu
-        _GPU["gpu"] = Gpu("metal" if sys.platform == "darwin" else "cuda")
-    return _GPU["gpu"].value_and_gradient(points, orders)
+    if engine not in _GPU:
+        backend = "metal" if sys.platform == "darwin" else "cuda"
+        if engine == "gpu":
+            from fastsearch_gpu import Gpu
+        else:
+            from fastsearch_gpu_adj import GpuAdjoint as Gpu
+        _GPU[engine] = Gpu(backend)
+    return _GPU[engine].value_and_gradient(points, orders)
 
 
 def search(points, orders, maxiter, hess_inv0, engine):
@@ -115,7 +121,7 @@ def run_start(count, restart, mode, engine, write):
         try:
             chosen = engine_for(engine, count, orders)
             points, fit, out_inverse = search(points, orders, 100, inverse if mode != "grad" else None, chosen)
-            if chosen == "gpu" and not fit["success"]:          # one restart from where the noise stalled it
+            if chosen.startswith("gpu") and not fit["success"]:          # one restart from where the noise stalled it
                 points, fit, out_inverse = search(points, orders, 100, None, chosen)
             inverse = out_inverse
             current = evaluate(points, orders[0]) if len(set(orders)) == 1 else evaluate_orders(points, orders)
@@ -170,7 +176,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--mode", choices=("grad", "warm", "fast"), required=True)
-    parser.add_argument("--engine", choices=("cpu", "gpu", "auto"), default="cpu")
+    parser.add_argument("--engine", choices=("cpu", "gpu", "gpu-adj", "auto"), default="cpu")
     parser.add_argument("--counts", default="6,8")
     parser.add_argument("--seeds", default="0,1,2,3,4,5,6,7")
     parser.add_argument("--jobs", type=int, default=1)
