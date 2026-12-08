@@ -1,0 +1,74 @@
+{
+ "id": "2026-12-08-amt-sweep-z0.08-g3",
+ "contestant": {
+  "name": "amt-sweep-z0.08-g3",
+  "family": "continuum",
+  "constants": {
+   "zeta": 0.08,
+   "gamma": 3.0
+  },
+  "strokes": 7,
+  "plate": "proto/clebsch/print/plates/amt-sweep-z0.08-g3.csv"
+ },
+ "commit": "12836c6",
+ "category": "invalidated",
+ "test": "worse than the null model on A = 2-4 binding",
+ "evidence": {
+  "summary": "A = [2, 3, 4]: no steady state of charge A within the run budget; the run's own loss is 5.0000 against its null model's 0.6596.",
+  "run": "proto/clebsch/runs/20261208-011151.json",
+  "run_sha256": "c7a4ea2806cfc778b46fb7cd1abd849e5d5f1709dc6ec521230a166cac0ed32d",
+  "commit_before_history_rewrite": "3ad4a26",
+  "run_score": {
+   "loss": 5.0,
+   "null_loss": 0.6595909569365591,
+   "loss_definition": "RMS of ln(pred/real) over b and charge-radius ratio on A = 2-4; an A with no steady state counts 5.0. Not binding alone."
+  },
+  "null_plate": {
+   "path": "proto/clebsch/print/plates/null.csv",
+   "sha256": "c1e310c4e21bb13267205e9ea83890c979182b48b3e8bd078cfcfb558a4d5d32",
+   "judge": "judge-v0:83fba00d9cc93f05",
+   "binding_A2_4": null
+  },
+  "no_steady_state": {
+   "A": [
+    2,
+    3,
+    4
+   ],
+   "text": "no steady state of charge A within the run budget",
+   "rejected_configurations": {
+    "1": [
+     "seed 0: touching the box (edge = 0.0203 > 0.01)",
+     "seed 1: touching the box (edge = 0.0201 > 0.01)"
+    ],
+    "2": [
+     "seed 0: touching the box (edge = 0.0218 > 0.01)",
+     "seed 1: nan"
+    ],
+    "3": [
+     "seed 0: touching the box (edge = 0.0230 > 0.01)",
+     "seed 1: nan"
+    ],
+    "4": [
+     "seed 0: nan",
+     "seed 1: nan"
+    ]
+   }
+  }
+ },
+ "rule": "baseline ladder: a contestant must beat the rung below (direction note 2026-12-08, rule 6); wrong destination, not cheating",
+ "date": "2026-12-08",
+ "signature": {
+  "axis": "A",
+  "A": [
+   2,
+   3,
+   4
+  ],
+  "B_per_A_keV": [
+   null,
+   null,
+   null
+  ]
+ }
+}
