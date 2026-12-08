@@ -1,0 +1,9 @@
+{
+  "name": "clebsch-wallchart",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "bun server.ts",
+    "snap": "bun server.ts snap"
+  }
+}
