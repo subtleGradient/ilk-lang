@@ -11,7 +11,7 @@ const GAMMAS = join(CARDS, "ensdf/gammas.csv.gz");
 const POST2020 = [join(CARDS, "post2020/post2020_masses.csv"), join(CARDS, "post2020/post2020_other.csv")];
 const PRINT = join(ROOT, "proto/clebsch/print");
 const PLATES = join(PRINT, "plates");
-export const SHAPES = process.env.SHAPES ?? join(HERE, "data/shapes.json");
+export const KNOTS = process.env.KNOTS ?? join(HERE, "data/knots.json");
 
 const mtimes = (paths: string[]) => paths.map((p) => (existsSync(p) ? `${p}:${statSync(p).mtimeMs}` : `${p}:-`)).join("|");
 const memo = new Map<string, { key: string; value: unknown }>();
@@ -150,59 +150,45 @@ export function gammas(): Map<string, Line[]> {
   });
 }
 
-// ------------------------------------------------------------------ shapes
+// ------------------------------------------------------------------ shapes: continuum vortex knots only
 
+// The only shapes drawn are vortex lines of solutions of the asymmetric-metric-tensor (Clebsch) fluid, from
+// data/knots.json (build_knots.py). No quantum-mechanical, cluster or deformed-body picture is drawn.
 export const TIERS = ["confirmed", "estimate", "rough", "unknown"] as const;
 export type Tier = (typeof TIERS)[number];
-export interface Centre { x: number; y: number; z: number; r: number }
-export interface Shape {
-  tier: Tier;
-  centres?: Centre[]; beta2?: number; beta3?: number; beta4?: number; gammaDeg?: number;
-  sphere?: boolean; points?: [number, number, number][];
-  unplaced?: { z: number; n: number };
-  entry?: any; // the catalogue entry as written, for the nuclide page
+export type Loop = [number, number, number][];
+export interface Knot {
+  core: Loop[]; link: Loop[]; linking: number; Q: number; E_norm: number; r_rms: number; radius_units: number;
+  row: number; seed: number; seeds_holding_charge: string;
 }
+export interface Shape { tier: Tier; a?: number; knot?: Knot }
 export const UNKNOWN: Shape = { tier: "unknown" };
+export interface KnotSource { run: string; theory: string; lattice_h: number; N: number; fields_sha256: string }
 
-const num = (v: unknown, fallback: number) => (typeof v === "number" && Number.isFinite(v) ? v : fallback);
-
-/** One entry of the shapes-v1 catalogue. Anything that cannot be drawn is `unknown`. */
-function readShape(e: any): Shape {
-  const g = e.geometry ?? {};
-  const shape: Shape = { tier: TIERS.includes(e.tier) ? e.tier : "unknown", entry: e };
-  if (g.kind === "clusters" && g.centres?.length) {
-    shape.centres = g.centres.map(([x, y, z]: number[]) => ({ x: num(x, 0), y: num(y, 0), z: num(z, 0), r: num(g.width_fm, 1.4) }));
-    const blocks: any[] = g.blocks ?? [];
-    if (blocks.length) shape.unplaced = { z: blocks.reduce((a, c) => a + num(c.dZ, 0), 0), n: blocks.reduce((a, c) => a + num(c.dN, 0), 0) };
-  } else if (g.kind === "deformation" && typeof g.beta2 === "number") {
-    Object.assign(shape, { beta2: g.beta2, beta3: num(g.beta3, 0), beta4: num(g.beta4, 0), gammaDeg: num(g.gamma_deg, 0) });
-  } else if (g.kind === "sphere") shape.sphere = true;
-  else if (g.kind === "knot_preimage" && g.points?.length) shape.points = g.points;
-  else shape.tier = "unknown";
-  return shape;
-}
-
-export function shapes(): { map: Map<string, Shape>; definitions: Record<string, string>; status: string } {
-  return cached("shapes", [SHAPES], () => {
-    const map = new Map<string, Shape>();
-    if (!existsSync(SHAPES)) return { map, definitions: {} as Record<string, string>, status: "no shape catalogue yet: every shape is unknown" };
+/** Keyed by card_id. The model has a charge Q = A and no electric charge, so isobars share one knot. */
+export function shapes(): { map: Map<string, Shape>; states: Map<number, Shape>; source?: KnotSource; status: string } {
+  return cached("knots", [KNOTS, CSV], () => {
+    const map = new Map<string, Shape>(), states = new Map<number, Shape>();
+    const none = (status: string) => ({ map: new Map<string, Shape>(), states: new Map<number, Shape>(), status });
+    if (!existsSync(KNOTS)) return none("no knot file: every shape is unknown");
     try {
-      const text = readFileSync(SHAPES, "utf8");
+      const text = readFileSync(KNOTS, "utf8");
       const doc = JSON.parse(text);
-      if (doc.schema !== "shapes-v1") throw new Error(`unknown schema ${doc.schema}`);
-      for (const [id, e] of Object.entries<any>(doc.shapes)) map.set(id, readShape(e));
-      return { map, definitions: (doc.tiers ?? {}) as Record<string, string>, status: `shapes.json sha256 ${createHash("sha256").update(text).digest("hex").slice(0, 12)}… (${map.size} entries)` };
+      if (doc.schema !== "knots-v1") throw new Error(`unknown schema ${doc.schema}`);
+      // Every solution so far is "rough": unverified against measurement, one seed, binding energies far off.
+      for (const [a, knot] of Object.entries<Knot>(doc.states)) states.set(+a, { tier: "rough", a: +a, knot });
+      for (const q of nuclides().list) { const s = states.get(q.a); if (s) map.set(q.id, s); }
+      return { map, states, source: doc.source as KnotSource, status: `knots.json sha256 ${createHash("sha256").update(text).digest("hex").slice(0, 12)}…, run ${doc.source.run}` };
     } catch (e) {
-      // The catalogue may be half-written by its producer; draw unknowns until it parses.
-      console.error(`shapes.json unreadable: ${e}`);
-      return { map: new Map<string, Shape>(), definitions: {} as Record<string, string>, status: "shapes.json unreadable: every shape is unknown" };
+      console.error(`knots.json unreadable: ${e}`);
+      return none("knots.json unreadable: every shape is unknown");
     }
   });
 }
 
 /** Changes whenever any file a chart is drawn from changes. */
 export function inputsKey(plate = ""): string {
-  return mtimes([GAMMAS, SHAPES, ...SPLIT_INPUTS,
+  return mtimes([GAMMAS, KNOTS, ...SPLIT_INPUTS,
     ...(plate ? [join(PLATES, `${plate}.csv`), join(PLATES, `${plate}.json`)] : [])]);
 }
 

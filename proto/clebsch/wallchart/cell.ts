@@ -99,16 +99,14 @@ export function painter(ink: Ink, plate: string): Paint {
 
 export const DEFS = `<defs>
 <marker id="head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z"/></marker>
-<radialGradient id="sph" cx="0.36" cy="0.32" r="0.72" fx="0.32" fy="0.28"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#cfd6df"/><stop offset="1" stop-color="#49536a"/></radialGradient>
-<radialGradient id="sph2" cx="0.36" cy="0.32" r="0.72" fx="0.32" fy="0.28"><stop offset="0" stop-color="#fff7ee"/><stop offset="0.45" stop-color="#e8b48c"/><stop offset="1" stop-color="#7a3d22"/></radialGradient>
 <pattern id="reserved" patternUnits="userSpaceOnUse" width="9" height="9" patternTransform="rotate(45)"><rect width="9" height="9" fill="#dcdcdc"/><rect width="3" height="9" fill="#b4b4b4"/></pattern>
-<filter id="blur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.2"/></filter>
+<filter id="blur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="0.55"/></filter>
 <g id="b-ok"><circle r="9" fill="#1f9d46" stroke="#fff" stroke-width="1.6"/><path d="M-4.6 0.4L-1.4 3.8L4.8 -3.4" fill="none" stroke="#fff" stroke-width="2.6"/></g>
 <g id="b-warn"><path d="M0 -10L10.5 8.5L-10.5 8.5Z" fill="#ffd21f" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/><path d="M0 -4V2.4" stroke="#000" stroke-width="2.4"/><circle cy="5.6" r="1.4"/></g>
 </defs>`;
 
-// Fixed view of every shape: turned 30° about the vertical, then tipped 34° toward the reader.
-const YAW = (30 * Math.PI) / 180, PITCH = (34 * Math.PI) / 180;
+// Fixed view of every shape: turned 30° about the vertical, then tipped 50° toward the reader.
+const YAW = (30 * Math.PI) / 180, PITCH = (50 * Math.PI) / 180;
 /** Model (x, y, z) with z up → screen (right, down) and depth toward the reader. */
 function project(x: number, y: number, z: number): [number, number, number] {
   const u = x * Math.cos(YAW) - y * Math.sin(YAW), v = x * Math.sin(YAW) + y * Math.cos(YAW);
@@ -131,59 +129,38 @@ export function hull(points: Pt[]): Pt[] {
   return [...half(p), ...half([...p].reverse())];
 }
 
-const path = (pts: Pt[], close = true) => `M${pts.map(([x, y]) => `${f(x)} ${f(y)}`).join("L")}${close ? "Z" : ""}`;
-const fitTo = (pts: Pt[], radius: number) => radius / Math.max(...pts.map(([x, y]) => Math.hypot(x, y)), 1e-9);
-
-/** A point of the deformed surface; z is the symmetry axis, as in the catalogue's frame. */
-function surface(s: Shape, theta: number, phi: number): [number, number, number] {
-  const c = Math.cos(theta);
-  const y20 = 0.6308 * 0.5 * (3 * c * c - 1);
-  const y22 = 0.5463 * Math.sin(theta) ** 2 * Math.cos(2 * phi);
-  const y30 = 0.7464 * 0.5 * (5 * c ** 3 - 3 * c);
-  const y40 = 0.1058 * (35 * c ** 4 - 30 * c * c + 3);
-  // The catalogue puts z on the distinct axis: the short one when γ > 30°, which is β₂ negated with γ → 60° − γ.
-  const oblate = s.gammaDeg! > 30;
-  const g = ((oblate ? 60 - s.gammaDeg! : s.gammaDeg!) * Math.PI) / 180, b2 = oblate ? -s.beta2! : s.beta2!;
-  const r = 1 + b2 * (Math.cos(g) * y20 + Math.sin(g) * y22) + s.beta3! * y30 + s.beta4! * y40;
-  return [r * Math.sin(theta) * Math.cos(phi), r * Math.sin(theta) * Math.sin(phi), r * c];
-}
+const TUBES = { core: { r: 2.5, edge: "#101a2e", body: "#8fa6c9", shine: "#eef4ff" },
+  link: { r: 1.5, edge: "#3b1b08", body: "#d98a4e", shine: "#ffe3c8" } };
 
 const glyphCache = new Map<Shape, string>();
-/** The shape centred on (0, 0) and fitted into a circle of radius 20. */
+/**
+ * Two vortex lines of the solution as shaded tubes, centred on (0, 0) in a circle of radius 20. Short pieces are
+ * painted from back to front, so one line passes correctly over or under the other.
+ */
 export function glyph(s: Shape): string {
   let out = glyphCache.get(s);
   if (out !== undefined) return out;
   const R = 20;
-  if (s.centres) {
-    const mean = ["x", "y", "z"].map((k) => s.centres!.reduce((a, c) => a + (c as any)[k], 0) / s.centres!.length);
-    const balls = s.centres.map((c) => ({ p: project(c.x - mean[0], c.y - mean[1], c.z - mean[2]), r: c.r }));
-    const scale = R / Math.max(...balls.map((b) => Math.hypot(b.p[0], b.p[1]) + b.r), 1e-9);
-    out = balls.sort((a, b) => a.p[2] - b.p[2]).map((b) =>
-      `<circle cx="${f(b.p[0] * scale)}" cy="${f(b.p[1] * scale)}" r="${f(b.r * scale)}" fill="url(#sph)" stroke="#1b2233" stroke-width=".6"/>`).join("");
-  } else if (s.beta2 !== undefined) {
-    const pts: Pt[] = [];
-    for (let i = 0; i <= 24; i++)
-      for (let j = 0; j < 36; j++) {
-        const [u, v] = project(...surface(s, (i * Math.PI) / 24, (j * Math.PI) / 18));
-        pts.push([u, v]);
+  const pieces: { d: number; pts: Pt[]; kind: keyof typeof TUBES }[] = [];
+  const all = [...s.knot!.core, ...s.knot!.link].flat().map(([x, y, z]) => project(x, y, z));
+  const scale = (R - 1.5) / Math.max(...all.map((p) => Math.hypot(p[0], p[1])), 1e-9);
+  for (const kind of ["core", "link"] as const)
+    for (const loop of s.knot![kind]) {
+      const p = loop.map(([x, y, z]) => project(x, y, z));
+      for (let i = 0; i < p.length; i += 2) {
+        const run = [0, 1, 2, 3].map((k) => p[(i + k) % p.length]); // overlaps the next piece, which hides the joint
+        pieces.push({ d: run[1][2], pts: run.map(([u, v]) => [u * scale, v * scale] as Pt), kind });
       }
-    const scale = fitTo(pts, R);
-    // the front half of the equator, so the body reads as solid
-    const arc: Pt[] = [];
-    for (let j = 0; j <= 72; j++) {
-      const [u, v, depth] = project(...surface(s, Math.PI / 2, (j * Math.PI) / 36));
-      if (depth >= 0) arc.push([u * scale, v * scale]);
     }
-    arc.sort((a, b) => a[0] - b[0]);
-    out = `<path d="${path(hull(pts).map(([x, y]) => [x * scale, y * scale]))}" fill="url(#sph)" stroke="#1b2233" stroke-width=".9"/>` +
-      `<path d="${path(arc, false)}" fill="none" stroke="#2b3448" stroke-width=".8" opacity=".75"/>`;
-  } else if (s.sphere) {
-    out = `<circle r="${R * 0.85}" fill="url(#sph)" stroke="#1b2233" stroke-width=".9"/>`;
-  } else if (s.points) {
-    const dots = s.points.map(([x, y, z]) => project(x, y, z)).sort((a, b) => a[2] - b[2]);
-    const scale = R / Math.max(...dots.map((d) => Math.hypot(d[0], d[1])), 1e-9);
-    out = dots.map((d) => `<circle cx="${f(d[0] * scale)}" cy="${f(d[1] * scale)}" r="1.7" fill="url(#sph2)"/>`).join("");
-  } else out = "";
+  pieces.sort((a, b) => a.d - b.d);
+  out = pieces.map(({ pts, kind }) => {
+    const t = TUBES[kind], d = `M${pts.map(([x, y]) => `${f(x)} ${f(y)}`).join("L")}`;
+    const stroke = (color: string, width: number, cap = "round", shift = 0) =>
+      `<path d="${d}" stroke="${color}" stroke-width="${f(width)}" stroke-linecap="${cap}"${shift ? ` transform="translate(${f(-shift)} ${f(-shift)})"` : ""}/>`;
+    // the outline stops square at the piece's ends, so it never stripes the neighbouring piece
+    return stroke(t.edge, 2 * t.r + 0.9, "butt") + stroke(t.body, 2 * t.r - 0.2) + stroke(t.shine, t.r * 0.55, "round", t.r * 0.38);
+  }).join("");
+  out = `<g fill="none" stroke-linejoin="round">${out}</g>`;
   glyphCache.set(s, out);
   return out;
 }
@@ -191,11 +168,12 @@ export function glyph(s: Shape): string {
 /** Glyph and confidence badge, glyph centred at (x, y). */
 export function shapeMark(s: Shape, x: number, y: number, color: string): string {
   if (s.tier === "unknown") return text(x, y + 14, "?", 40, `${MID} ${BOLD} fill="${color}" fill-opacity=".72"`);
-  const body = `<g transform="translate(${x} ${y})"${s.tier === "rough" ? ' filter="url(#blur)"' : ""}>${glyph(s)}</g>`;
-  // nucleons the model lists but does not place in space
-  const u = s.unplaced, signed = (v: number, what: string) => (v ? `${v > 0 ? "+" : "−"}${Math.abs(v)}${what}` : "");
-  const extra = u ? [signed(u.z, "p"), signed(u.n, "n")].filter(Boolean) : [];
-  return body + extra.map((t, i) => text(x + 34, y - 9.5 + i * 8, t, 8, `${MID} fill="${color}"`)).join("") + `<use href="#${s.tier === "confirmed" ? "b-ok" : "b-warn"}" x="${x + 32}" y="${y + 6}"/>`;
+  // a pale disc keeps the tubes legible on every ink
+  const body = `<circle cx="${x}" cy="${y}" r="20.5" fill="#fff" fill-opacity=".9"/>` +
+    `<g transform="translate(${x} ${y})"${s.tier === "rough" ? ' filter="url(#blur)"' : ""}>${glyph(s)}</g>`;
+  // the solution belongs to a mass number, not to this element
+  return body + (s.a ? text(x + 33, y - 9, `A=${s.a}`, 9, `${MID} fill="${color}"`) : "") +
+    `<use href="#${s.tier === "confirmed" ? "b-ok" : "b-warn"}" x="${x + 32}" y="${y + 6}"/>`;
 }
 
 // ------------------------------------------------------------------ gamma strip

@@ -13,10 +13,12 @@ bun run check [URL]      # headless-Chromium test of the interactive page (needs
 | File | What |
 |---|---|
 | [`data.ts`](data.ts) | everything that is read, cached by file mtime |
-| [`cell.ts`](cell.ts) | one square: colours, shape glyphs, badges, γ strip |
+| [`cell.ts`](cell.ts) | one square: colours, vortex-knot glyphs, badges, γ strip |
 | [`poster.ts`](poster.ts) | the bands, KEY, Parts A–C, inset placement and the hit map |
 | [`pages.ts`](pages.ts) | the canvas page and the nuclide pages |
 | [`server.ts`](server.ts) | routes, snapshots, export |
+| [`build_knots.py`](build_knots.py) | traces the vortex lines of the solved knots into `data/knots.json` |
+| [`custody.ts`](custody.ts) | test: no value-showing ink depends on a reserved value (`bun run custody`) |
 | [`check.ts`](check.ts) | browser test: click, permalinks, page zoom, phone pinch, drag and tap |
 
 ## Service on gold
@@ -68,32 +70,53 @@ It behaves like a zoomable PDF. The canvas is the SVG at a fixed natural size (9
 - **Magic numbers:** double rules at 8, 20, 28, 50, 82, 126.
 - **Drip lines:** orange (proton) or purple (neutron) where a square with a negative one- or two-nucleon separation energy meets one without. These are AME2020 values, estimates included, and only between observed squares.
 - **Pink corner:** the card appears in `post2020_masses.csv` or `post2020_other.csv`.
-- **Shapes:** from [the shape catalogue](data/README.md). The symmetry axis is upright, the view fixed, and each glyph is scaled to its square, so it shows shape and not size. "+4n −2p" counts the valence blocks the model lists but does not place.
+- **Shapes: continuum solutions only.** See [Vortex knots](#vortex-knots).
 - **γ fingerprint:** ENSDF *adopted* γ transitions from the nuclide's own 8 lowest excited levels ([`gammas.csv.gz`](../../../nuclear/cards/data/ensdf/gammas.csv.gz)). x is log energy, 20 keV – 8 MeV. Height is log intensity relative to the other γs of the same level. Colour is the level group. This is the level scheme, **not** the radiation of the ground state's decay: that needs the decay-radiation cache, which is not committed. ENSDF intensities compare only within one level, so there is no ranking across levels.
+
+## Vortex knots
+
+The chart draws one kind of shape: vortex lines of steady solutions of the asymmetric-metric-tensor (Clebsch) fluid. It draws no cluster, deformed-body or other quantum-mechanical picture.
+
+```sh
+uv run --no-project --with numpy python proto/clebsch/wallchart/build_knots.py   # a few seconds
+```
+
+- Source: [`../runs/`](../README.md) `20261208-011343`, theory `z0.04-g0` (Lagrangian energy, ζ = 0.04, γ = 0, with our changes T1 and T2). The run's fields are not committed; [`data/knots.json`](data/knots.json) is.
+- In this fluid, a curve of constant n is a vortex line. The silver tube is where n = −e₃, the copper tube where n = +e₁. Traced with marching tetrahedra, the pairs link 1.01, 2.01, 3.01, 4.01, 5.01 and 6.01 times for A = 1–6, which checks the tracing against the charge.
+- **Only A = 1–6 have a solution.** Every other square shows "?".
+- The model has a topological charge Q = A and no electric charge. All isobars of one A therefore carry the same knot, marked "A=n".
+- Every solution is **rough** (drawn slightly soft, with ⚠): one of two seeds keeps its charge, binding energies are far off, and the paper's own T₀₀ energy has held no knot. UNRATIFIED.
+- [The shape catalogue](data/README.md) (`shapes.json`: α clusters, measured deformation, spheres) is **no longer read or drawn** (2026-12-08, at the user's direction: those are not continuum-mechanics shapes). The files are left in place.
 
 ## Held-out values
 
-The nuclide pages show no measured mass, B/A, separation energy, plate value or shape-check number for a holdout or lockbox cell. They say the cell is reserved. A dev cell's separation energy is also withheld when it involves a reserved neighbour. No ink prints a binding energy or residual for any cell. Split membership comes from [`judge.py`](../print/judge.py).
+Reserved means holdout or lockbox, as [`judge.py`](../print/judge.py) splits them.
 
-Two limits:
+- In the `ba` and `residual` inks a reserved square is **hatched grey**, whatever it holds, and has no fit dot. Only dev squares are coloured. There is no option to reveal them. `residuals()` in [`data.ts`](data.ts) never returns a reserved residual, and `bun run custody` checks that these charts are byte-identical when every reserved B/A is scrambled.
+- The nuclide pages show no measured mass, B/A, separation energy or plate value for a reserved cell. A dev cell's separation energy is also withheld when it involves a reserved neighbour.
 
-- The `ba` and `residual` inks **colour** holdout and lockbox cells by their value, as any measured chart does. Do not use them while choosing theory constants that must not see held-out cells. The residual colour range is set from dev cells only.
-- Half-lives, decays, γ rays, drip lines and papers are not part of the judge's reference and are shown for every cell. A paper lists measured masses; its link on a reserved page says so.
+What this does not cover:
 
-An A-axis plate is shown on the most-bound measured isobar of each A, the projection the judge uses.
+- An A-axis plate is compared on the most-bound measured isobar of each A (the judge's projection). Which square that is depends on all the isobars, so a hatched or uncoloured column entry says that a reserved isobar is the most bound. That is an ordering, not a value. The custody test does not scramble these plates.
+- The `colour` edition and other inks are unchanged: half-lives, decays, γ rays and drip lines are shown for every cell, and drip lines carry the sign of a separation energy. Papers list measured masses; the link on a reserved page says so.
 
 ## Snapshots
 
-At startup and every `SNAP_MINUTES`, the server checks the input files. When an ink's SVG hash has changed, it writes `snapshots/<YYYYMMDD-HHMMSS>-<ink>.svg`, a PNG made with headless Chromium (natural size for `colour`, half size for the rest) and an entry in `snapshots/index.json`. The folder is gitignored and is not pruned: one full set is about 50 MB. Code changes need a restart.
+The server looks at the input files every `SNAP_MINUTES`. If any ink's SVG hash has changed, it writes a **set**: every ink as `snapshots/<YYYYMMDD-HHMMSS>-<ink>.svg` and `.png`, listed in `snapshots/index.json`.
+
+- At most one set per `RENDER_GAP_MINUTES`; a change inside that window waits for a later check. The window survives restarts.
+- The PNGs of a set are rendered by headless Chromium in one [`tools/gold-slot`](../../../tools/README.md#heavy-work-on-gold-toolsgold-slot) job, so there is one desktop notice per set. `colour` is natural size, the rest half size.
+- After a set, old ones are pruned: the last `KEEP_SETS` stay, plus the first set of each day. Only files named in the index are removed, so crops and test screenshots stay.
+- `bun run snap` writes a set at once, skipping the debounce but not the slot. Code changes need a service restart.
 
 | Variable | Default |
 |---|---|
 | `HOST`, `PORT` | `127.0.0.1` (comma-separated list), `8793` |
-| `SNAP_MINUTES` | `3` |
+| `SNAP_MINUTES`, `RENDER_GAP_MINUTES`, `KEEP_SETS` | `3`, `10`, `10` |
 | `SNAP_PLATES` | `semf,ws4` (plates snapshotted and exported with the residual ink) |
-| `SHAPES` | `data/shapes.json` |
+| `KNOTS`, `SNAP_DIR` | `data/knots.json`, `snapshots` |
 | `CHROMIUM` | `/usr/bin/chromium` |
 
-## Nucleus shapes
+## Nucleus shapes (catalogue, not drawn)
 
-[`data/shapes.json`](data/shapes.json) holds one small 3D shape per nucleus where continuum (AMT) mechanics, or failing that measured deformation, gives one. Each has a tier: confirmed ✓, estimate ⚠, rough (blur + ⚠). A card missing from `shapes` is unknown (?). [`build_shapes.py`](build_shapes.py) builds it. The contract, the tier rules, custody and the counts are in [the shapes README](data/README.md).
+[`data/shapes.json`](data/shapes.json), built by [`build_shapes.py`](build_shapes.py) and described in [the shapes README](data/README.md), collects shapes from cluster models and measured deformation. The chart does not draw it: see [Vortex knots](#vortex-knots).

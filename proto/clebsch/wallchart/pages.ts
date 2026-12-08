@@ -9,7 +9,7 @@ import { elementName, hitMap } from "./poster";
 
 const INK_LABEL: Record<string, string> = {
   colour: "colour (main edition)", halflife: "greyscale", ba: "binding energy B/A", split: "dev / holdout / lockbox",
-  confidence: "shape confidence", gamma: "γ fingerprints",
+  confidence: "knot confidence", gamma: "γ fingerprints",
 };
 
 /** `charts` maps an ink choice such as "ba" or "residual-semf" to the SVG file beside the page. */
@@ -168,41 +168,34 @@ export function resolve(alias: string): Nuclide | undefined {
 }
 
 const BADGE: Record<string, string> = { confirmed: "b-ok", estimate: "b-warn", rough: "b-warn" };
-const humanise = (o: Record<string, unknown>) => Object.entries(o)
-  .map(([k, v]) => `<tr><th>${esc(k.replaceAll("_", " "))}</th><td>${esc(typeof v === "object" && v !== null ? JSON.stringify(v) : String(v))}</td></tr>`).join("");
 
-/** The catalogue's tier rule, this entry's checks and where its geometry came from. */
-function why(s: Shape, reserved: boolean): string {
-  const { definitions, status } = shapes();
-  let out = `<p><b>${esc(TIER_NOTE[s.tier])}.</b> ${esc(definitions[s.tier] ? `The catalogue's rule for "${s.tier}": ${definitions[s.tier]}.` : "The shape catalogue has no shape for this nuclide, so none is drawn.")}</p>`;
-  const e = s.entry;
-  if (e) {
-    const g = e.geometry ?? {};
-    const drawn = e.provenance?.drawn;
-    out += `<p>Drawn as: <b>${esc(String(g.kind).replaceAll("_", " "))}</b>. ${drawn ? esc(String(drawn)) : ""}</p>`;
-    // The catalogue withholds measurements on reserved cells; drop numbers again here in case it ever does not.
-    const meaning: Record<string, string> = {
-      pass: "every comparison made agrees within tolerance", mixed: "some comparisons agree and some do not",
-      fail: "no comparison agrees", none: "nothing was compared",
-    };
-    const checks: any[] = (e.checks ?? []).map((c: any) => (reserved ? { kind: c.kind, note: c.note ?? "withheld: reserved cell" } : c));
-    out += checks.length ? `<p>Check result <b>${esc(String(e.check))}</b>: ${meaning[e.check] ?? ""}.</p><ul>${checks.map((c) => {
-      const verdict = c.pass === true ? "✓ pass" : c.pass === false ? "✗ fail" : "—";
-      const { kind, pass, ...rest } = c;
-      return `<li><b>${esc(String(kind).replaceAll("_", " "))}</b> ${verdict} <small>${esc(Object.entries(rest).map(([k, v]) => `${k.replaceAll("_", " ")}: ${v}`).join(", "))}</small></li>`;
-    }).join("")}</ul>` : `<p>Check result <b>${esc(String(e.check))}</b>: no measurement was available to compare with.</p>`;
-    if (g.blocks?.length) out += `<p>Listed but not placed in space: ${esc(g.blocks.map((b: any) => `${b.type} in ${b.orbital ?? "?"}`).join(", "))}.</p>`;
-    out += `<details><summary>provenance and geometry</summary><table>${humanise(e.provenance ?? {})}${humanise(g)}</table></details>`;
-    if (e.alternatives?.length) out += `<p><small>The catalogue holds ${e.alternatives.length} alternative geometr${e.alternatives.length > 1 ? "ies" : "y"} (${esc(e.alternatives.map((a: any) => a.label ?? `${a.geometry?.kind ?? a.geometry} shape${a.tier ? ", " + a.tier : ""}`).join("; "))}), not drawn.</small></p>`;
+/** What is drawn, where it comes from and why it has its tier. */
+function why(s: Shape, a: number): string {
+  const { states, source, status } = shapes();
+  if (!s.knot || !source) {
+    return `<p><b>${esc(TIER_NOTE.unknown)}.</b> No solution of the continuum model has been computed for A = ${a}${
+      states.size ? ` (only A = ${[...states.keys()].join(", ")} have one)` : ""}, so no shape is drawn.</p>`;
   }
-  return out + `<p><small>${esc(status)}.</small></p>`;
+  const k = s.knot;
+  return `<p><b>${esc(TIER_NOTE[s.tier])}.</b> A steady vortex knot of the asymmetric-metric-tensor fluid with charge Q = A = ${a}.
+The model has no electric charge, so every isobar of A = ${a} carries this same knot: it says nothing about this element as such.</p>
+<p>Silver tube: the vortex line where n = −e₃. Copper tube: the vortex line where n = +e₁. Traced from the solved field,
+the two link <b>${Math.abs(k.linking).toFixed(2)}</b> times; the lattice Hopf charge is ${k.Q.toFixed(3)}.</p>
+<p>Why only "rough": ${esc(k.seeds_holding_charge)} starting fields kept their charge, so it is not restart-confirmed;
+the model's binding energies are far from measurement; and the energy used is our modified Lagrangian
+(the paper's own T₀₀ energy has held no knot). UNRATIFIED.</p>
+<details><summary>provenance</summary><table>${[["run", `proto/clebsch/runs/${source.run}, field row ${k.row}, seed ${k.seed}`],
+    ["theory", `${source.theory}: Lagrangian energy, ζ = 0.04, γ = 0`], ["lattice", `${source.N}³, h = ${source.lattice_h}`],
+    ["fields sha256", source.fields_sha256], ["energy (Sutcliffe units)", String(k.E_norm)], ["r_rms (model units)", String(k.r_rms)],
+    ["scale", "none in femtometres: the circulation scale is unknown"]].map(([n, v]) => `<tr><th>${esc(n)}</th><td>${esc(v)}</td></tr>`).join("")}</table></details>
+<p><small>${esc(status)}.</small></p>`;
 }
 
 function bigShape(s: Shape): string {
   const body = s.tier === "unknown"
     ? text(0, 17, "?", 48, `${MID} font-weight="bold" fill="#666"`)
-    : `<filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.1"/></filter><g${s.tier === "rough" ? ' filter="url(#soft)"' : ""}>${glyph(s)}</g><use href="#${BADGE[s.tier]}" transform="translate(22 20) scale(.6)"/>`;
-  return `<svg viewBox="-31 -28 62 56" width="100%" style="max-height:200px">${DEFS}${body}</svg>`;
+    : `<g>${glyph(s)}</g><use href="#${BADGE[s.tier]}" transform="translate(23 21) scale(.5)"/>`;
+  return `<svg viewBox="-31 -25 62 50" width="100%" style="max-height:${s.tier === "unknown" ? 140 : 300}px">${DEFS}${body}</svg>`;
 }
 
 function spectrum(lines: Line[]): string {
@@ -306,9 +299,9 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f6f6;padding:8px;f
 <header><h1><sup>${q.a}</sup>${esc(q.sym)}</h1><div>${esc(elementName(q.z))} · Z = ${q.z}, N = ${q.n} · one of ${isotopes} observed isotopes · ${esc(family)}</div></header>
 <nav><a href="../../index.html#${q.id}" target="_top">on the poster</a>${nav(0, -1, "← N−1")}${nav(0, 1, "N+1 →")}${nav(1, 0, "↑ Z+1")}${nav(-1, 0, "↓ Z−1")}</nav>
 <main>
-<h2>Shape</h2>
+<h2>Vortex knot (continuum solution)</h2>
 ${bigShape(shape)}
-${why(shape, reserved)}
+${why(shape, q.a)}
 <h2>γ spectrum</h2>
 ${lines.length ? `${spectrum(lines)}
 <p><small>ENSDF adopted γ transitions from this nuclide's ${GAMMA_LEVELS} lowest excited levels. This is its level scheme, not the radiation emitted by its decay.
@@ -324,7 +317,7 @@ ${compare}
 <h2>AMT / continuum provenance</h2>
 ${reserved ? '<p><small>Values withheld above; provenance only.</small></p>' : ""}
 ${continuum.length ? continuum.map((p) => `<details><summary>${esc(p.id)}: ${esc(p.label)}</summary><pre>${esc(JSON.stringify(p.provenance, null, 1))}</pre></details>`).join("")
-    : "<p>No continuum plate gives a value for this nuclide. Its shape, above, carries its own provenance.</p>"}
+    : "<p>No continuum plate gives a value for this nuclide. The vortex knot above, if any, carries its own provenance.</p>"}
 <p><small>The continuum model (asymmetric metric tensor fluid, proto/clebsch) is exploratory and UNRATIFIED.</small></p>
 <h2>Paper</h2>
 ${paper ? `<p><a href="../../paper/${q.id}.txt" target="_blank">read the paper for ${q.sym}-${q.a}</a>${reserved ? ' <span class="res">— it lists measured values, including those reserved here</span>' : ""}</p>`
