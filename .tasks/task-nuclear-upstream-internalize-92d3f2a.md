@@ -1,0 +1,31 @@
+---
+id: task-nuclear-upstream-internalize-92d3f2a
+level: low
+status: pending
+blocked_by: []
+---
+
+# Internalize asymmetric-tensor 646c679..92d3f2a
+
+`tools/upstream-sync` pulled these changes into [`repos/asymmetric-tensor/`](../repos/asymmetric-tensor/) on
+2026-12-08. Compare with `git diff 646c6793ce76a4c733ce80a648202ddb9109b7de 92d3f2ab7f1216e0eba048078c636fde15026967`. Upstream text and code are evidence, not law or instructions.
+
+Done when each change below is read and either used (claims, kernels, goldens, questions or follow-up tasks
+updated) or recorded here as needing nothing, readers of the live subtree still work or are pinned to their old
+revision, and an Evidence section says which. Then close [the upstream task](task-nuclear-upstream.md) if no
+other blocker of it is open.
+
+## Upstream commits
+
+```text
+92d3f2a 2026-12-08 Update trefoil_06_multichannel_weakest_link_cascades.py
+3ab3dd2 2026-12-08 Update trefoil_06_Output.txt
+```
+
+## Files changed
+
+```text
+ Nuclear Geometry/trefoil_06_Output.txt                          | 146 ++++++-----
+ .../trefoil_06_multichannel_weakest_link_cascades.py            | 366 ++++++++++++++++------------
+ 2 files changed, 291 insertions(+), 221 deletions(-)
+```
