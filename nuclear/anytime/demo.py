@@ -124,6 +124,29 @@ def gpu_section(g):
                      for k, w in g["winners"].items()]))
 
 
+def gpu_projection_rows(files):
+    """(device, precision, geometries, worst fm, GPU/s, CPU NumPy/s, reference host) from gpu_proj_*.json."""
+    rows = []
+    for f in files:
+        data = f.get("data")
+        if not isinstance(data, dict) or "runs" not in data:
+            continue
+        for precision, run in data["runs"].items():
+            rows.append((data.get("device", data["host"]), {"float": "FP32", "double": "FP64"}.get(precision, precision),
+                         run["configs"], run["max_abs_err_fm"], run["configs_per_s"],
+                         run["cpu_numpy_configs_per_s"], data["reference_host"]))
+    return rows
+
+
+def gpu_projection_table(rows):
+    return ("<p>The full radius projection, batched on a GPU, over jittered copies of the nine winners (our trial "
+            "geometries). Difference is against our CPU radius-only projection, not a fresh run of his code. The CPU "
+            "rate is single-process NumPy on the reference host, so for other devices the ratio crosses machines.</p>"
+            + table(("Device", "Precision", "Geometries", "Worst |Δ| fm", "GPU per s", "CPU per s", "Ratio", "CPU host"),
+                    [(d, p, n, f"{e:.1e}", f"{g:,.0f}", f"{c:,.0f}", f"{g/c:.0f}×", h)
+                     for d, p, n, e, g, c, h in rows]))
+
+
 def tonight_section(new):
     out = ["<h2>Tonight’s other lanes</h2><p>Shown as their receipts state them; this page does not check them.</p>"]
     for item in new.values():
@@ -131,6 +154,9 @@ def tonight_section(new):
             out.append(f"<h3>{escape(item['title'])} <small>pending</small></h3>")
             continue
         out.append(f"<h3>{escape(item['title'])}</h3>")
+        projections = gpu_projection_rows(item["files"])
+        if projections:
+            out.append(gpu_projection_table(projections))
         for f in item["files"]:
             body = ""
             if f["facts"]:

@@ -93,7 +93,8 @@ def read_receipt(path):
     item = dict(name=str(path.relative_to(HERE)), text=path.read_text(errors="replace"), facts=[])
     if path.suffix == ".json":
         try:
-            item["facts"] = list(scalars(json.loads(item["text"])))
+            item["data"] = json.loads(item["text"])
+            item["facts"] = list(scalars(item["data"]))
         except ValueError:
             item["facts"] = [("status", "unreadable JSON (still being written?)")]
     return item
@@ -185,6 +186,9 @@ def summary(t, g, new, e):
     for item in new.values():
         names = ", ".join(f["name"] for f in item["files"])
         out.append(f"  {item['title']:26} {names if names else 'pending'}")
+        for device, precision, n, err, rate, cpu, host in demo.gpu_projection_rows(item["files"]):
+            out.append(f"      {device} {precision}: {n} jittered geometries, worst {err:.1e} fm vs our CPU projection;"
+                       f" {rate:,.0f}/s vs {cpu:,.0f}/s NumPy on {host} ({rate / cpu:.0f}x)")
     report, final = e["report"], e["final"]
     out += ["", "EMPIRICAL COMPARATORS · fits to measured radii · NOT Binyamin's model, NOT AMT",
             f"Blocked CV, {report['cv_rows']} radii, {report['cv_elements']} elements (RMSE / MAE, fm):"]
