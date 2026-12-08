@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>First print</title>
+<style>
+  :root { --bg:#fbfaf7; --fg:#1b1b1b; --dim:#666; --line:#ddd8cc; --card:#fff; --mask:#d9d6cd; }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:24px; background:var(--bg); color:var(--fg); font:14px/1.45 system-ui,sans-serif; }
+  main { max-width:1440px; margin:0 auto; }
+  h1 { margin:0 0 4px; font-size:26px; }
+  h2 { margin:36px 0 6px; font-size:18px; border-bottom:2px solid var(--fg); padding-bottom:3px; }
+  h3 { margin:0; font-size:13px; }
+  p { margin:6px 0; max-width:100ch; }
+  .dim { color:var(--dim); }
+  code { font:12px ui-monospace,monospace; }
+  .caveats { border:1px solid #c9a227; background:#fff8df; padding:8px 16px; margin-top:12px; }
+  .caveats li { margin:3px 0; }
+  .card { background:var(--card); border:1px solid var(--line); padding:10px; }
+  .two { display:grid; grid-template-columns:repeat(auto-fit,minmax(520px,1fr)); gap:12px; }
+  .plates { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:10px; }
+  canvas, svg { display:block; width:100%; height:auto; }
+  .scroll { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; font-size:12.5px; background:var(--card); }
+  th, td { border:1px solid var(--line); padding:3px 6px; text-align:right; vertical-align:top; }
+  th { cursor:pointer; background:#f1eee5; white-space:nowrap; }
+  td.l, th.l { text-align:left; }
+  td.why { text-align:left; min-width:230px; font-size:11.5px; color:var(--dim); }
+  .podium { font-weight:700; color:#0a6b2d; }
+  .key { display:inline-block; width:12px; height:12px; vertical-align:-1px; margin:0 3px 0 10px; border:1px solid #0002; }
+  .legend { display:flex; flex-wrap:wrap; gap:2px 14px; font-size:12px; margin-top:6px; }
+  .legend span { cursor:pointer; user-select:none; }
+  .legend span.off { opacity:.3; }
+  .controls label { margin-right:16px; }
+  #tip { position:fixed; display:none; pointer-events:none; background:#111; color:#fff; padding:5px 8px;
+         font:12px ui-monospace,monospace; white-space:pre; z-index:9; border-radius:3px; }
+</style>
+</head>
+<body>
+<main>
+<h1>The First print</h1>
+<p class="dim" id="stamp"></p>
+<div class="caveats"><b>Read before believing anything here</b><ul id="caveats"></ul></div>
+
+<h2>Scoreboard</h2>
+<p class="dim">RMS gaps are in keV of binding energy per nucleon (B/A). Under each is n, cells scored / cells in the split; cells a plate was fitted on are excluded from holdout, lockbox and podium. DL/raw below 1 compresses the measurements; above 1 is worse than printing nothing. A-axis and ZN plates have different cell sets, so compare DL and RMS only within one axis. Click a header to sort. DL counts every covered cell, fitted ones included (their constants are paid as strokes), so a fitted plate’s DL is not an out-of-sample score.</p>
+<div class="scroll"><table id="board"></table></div>
+
+<h2>Progress: the continuum’s best score</h2>
+<p class="dim">One point per scoring of a changed set of inputs. Lowest DL/raw among continuum plates that cover at least one cell. The dashed line is 1: printing nothing.</p>
+<div class="card" id="progress"></div>
+
+<h2>The chart of nuclides: measured binding per nucleon (ink N2)</h2>
+<p class="dim">Z up, N across. <span class="key" style="background:var(--mask)"></span>listed nuclide with no measured B/A (masked). <span id="ba-key"></span></p>
+<div class="two">
+  <div class="card"><h3 id="chart-title"></h3><canvas id="measured"></canvas></div>
+  <div class="card"><h3 id="post-title"></h3><canvas id="post"></canvas></div>
+</div>
+
+<h2>Binding curve on the A axis, every plate overlaid</h2>
+<p class="dim">At each A, the most-bound measured isobar; every ZN plate is read at that same (Z, N). Click a legend entry to hide it.</p>
+<div class="card"><h3>Everything (vertical scale compressed: asinh)</h3><svg id="curve-all"></svg></div>
+<div class="card"><h3>Zoom: 5 to 9.2 MeV per nucleon, linear (plates outside this range are clipped)</h3><svg id="curve-zoom"></svg></div>
+<div class="legend" id="legend"></div>
+
+<h2>Residual maps, one per plate, one shared colour scale</h2>
+<p class="controls">
+  <label><input type="radio" name="unit" value="sigma" checked> in σ (measured uncertainty)</label>
+  <label><input type="radio" name="unit" value="kev"> in keV</label>
+  <label><input type="checkbox" id="fit" checked> show cells the plate was fitted on (faded)</label>
+</p>
+<p class="dim" id="res-key"></p>
+<div id="maps"></div>
+
+<h2>The graveyard</h2>
+<p class="dim" id="grave-sum"></p>
+<div class="scroll"><table id="grave"></table></div>
+</main>
+<div id="tip"></div>
+
+<script type="application/json" id="data">__DATA__</script>
+<script>
+"use strict";
+const D = JSON.parse(document.getElementById("data").textContent);
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num = (x, d = 0) => x == null ? "–" : x.toLocaleString("en-US", {maximumFractionDigits:d, minimumFractionDigits:d});
+const SPLITS = ["dev", "holdout", "lockbox"];
+const board = D.board;
+const families = [...new Set(board.map(b => b.family))].sort((a, b) => (b === D.favourite) - (a === D.favourite) || a.localeCompare(b));
+
+/* ---------------- header and caveats: everything here is read from the data */
+$("stamp").innerHTML = `Judge <code>${esc(D.judge)}</code> · scored ${esc(D.scored_at)} · ${board.length} plates · inputs <code>${esc(D.inputs)}</code>`;
+function caveats() {
+  const out = [
+    "Only ink <b>N2</b> (binding energy per nucleon) is printed. Nothing here says anything about radii, spins, lifetimes or any other observable.",
+    "Judge v0 has <b>no anti-memorization gate</b> yet: a plate that memorized the answers and did not declare it would not be caught.",
+    "σ is the measured uncertainty alone (no model error, no spread between sources), so σ residuals are very large. Podiums use keV, not σ."];
+  const names = bs => bs.map(b => `<code>${esc(b.id)}</code>`).join(", ");
+  const fitted = board.filter(b => b.cells.some(c => c[4]));
+  if (fitted.length) {
+    const none = fitted.filter(b => b.splits.lockbox.scored === 0 && b.splits.holdout.scored === 0);
+    out.push(`Fitted plates (${names(fitted)}) are scored on holdout and lockbox <b>only on cells they were not fitted on</b>. How many remain differs widely (see n), and the published tables’ leftovers are not typical (often newer, more exotic nuclides).`
+      + (none.length ? ` <b>${names(none)} has none left</b>: it has no holdout or lockbox score at all.` : ""));
+  }
+  const seen = new Map();
+  for (const b of board) { const s = b.meta.provenance && b.meta.provenance.selection; if (s) seen.set(s, [...(seen.get(s) || []), b]); }
+  for (const [s, bs] of seen) out.push(`${bs.length} plate(s) of family <b>${esc(bs[0].family)}</b>: ${esc(s)}`);
+  for (const b of board) if (b.meta.strokes_status) out.push(`<code>${esc(b.id)}</code> strokes (${b.strokes}) are <b>${esc(b.meta.strokes_status)}</b>.`);
+  const asRun = D.kills.filter(failedAsRun).length;
+  if (asRun) out.push(`<b>${asRun} of the ${D.kills.length} kills failed as run</b>: no steady state within that run’s box and budget. That is a fact about the run, not proof about the theory at those constants.`);
+  const split = new Map(D.chart.measured.map(c => [c[0] + "," + c[1], c[4]]));
+  const box = b => new Map(b.cells.filter(c => !c[4] && split.get(c[0] + "," + c[1]) === D.podium_rule.split).map(c => [c[0] + "," + c[1], c[2]]));
+  for (const b of board) {
+    const r = b.podium.ZN;
+    if (!r || !r.on_podium || r.best === b.id) continue;
+    const best = board.find(x => x.id === r.best), mine = box(b), theirs = box(best);
+    const shared = [...mine.keys()].filter(k => theirs.has(k));
+    if (shared.length === mine.size) continue;
+    const rms = m => Math.sqrt(shared.reduce((t, k) => t + m.get(k) ** 2, 0) / shared.length);
+    out.push(`<code>${esc(b.id)}</code> shares the ZN podium with <code>${esc(best.id)}</code> although its table lockbox RMS is ${num(b.splits.lockbox.rms_keV, 1)} vs ${num(best.splits.lockbox.rms_keV, 1)} keV. Judge v0 compares only the <b>${shared.length} cells both score</b> (${num(rms(mine), 1)} vs ${num(rms(theirs), 1)} keV); the ${mine.size - shared.length} cells <code>${esc(best.id)}</code> leaves out do not count against either.`);
+  }
+  out.push("“compute” is what each plate’s JSON records. For published tables it is the time to convert the table, <b>not</b> the cost of running the model, so it cannot be compared across families.");
+  out.push("Post-2020 cells sit in the lockbox, but judge v0 scores them against the AME2020 reference value (where there is one), not against the newer measurement drawn in the post-2020 plate.");
+  $("caveats").innerHTML = out.map(x => `<li>${x}</li>`).join("");
+}
+function failedAsRun(k) { return !!(k.evidence.no_steady_state && !(k.evidence.null_plate || {}).binding_A2_4); }
+
+/* ---------------- scoreboard */
+const podiumCell = (b, ax) => {
+  const r = b.podium[ax];
+  if (r && r.on_podium) return {v:r.p_le_best, h:`<span class="podium">★ ${r.best === b.id ? "best" : "p=" + r.p_le_best.toFixed(2)}</span>`};
+  return {v: r && r.eligible ? r.p_le_best - 1 : -2, h: r && r.eligible ? "off" : "inel."};
+};
+const cols = [
+  ["plate", b => ({v:b.id, h:`<span title="${esc(b.label)}">${esc(b.id)}</span>`}), "l"],
+  ["family", b => ({v:b.family, h:esc(b.family)}), "l"],
+  ["axis", b => ({v:b.axes, h:b.axes}), "l"],
+  ["strokes", b => ({v:b.strokes, h:b.strokes + (b.meta.strokes_status ? "*" : "")})],
+  ["compute s", b => ({v:b.compute_s, h:num(b.compute_s, b.compute_s < 1 ? 3 : 1)})],
+  ["DL bits", b => ({v:b.description_length.bits, h:num(b.description_length.bits)})],
+  ["DL/raw", b => ({v:b.description_length.ratio, h:b.description_length.ratio.toFixed(3)})],
+  ["covered", b => { const d = b.description_length; return {v:d.n / (d.n + d.uncovered), h:`${d.n}/${d.n + d.uncovered}`}; }],
+  ...SPLITS.map(s => [s + " RMS · n", b => ({v:b.splits[s].rms_keV,
+    h:`${num(b.splits[s].rms_keV, 1)}<br><small class="dim">${b.splits[s].scored}/${b.splits[s].cells}</small>`})]),
+  ["podium ZN", b => podiumCell(b, "ZN")],
+  ["podium A", b => podiumCell(b, "A")],
+  ["why not on a podium", b => ({v:null, h:["ZN", "A"].filter(a => b.why_not[a]).map(a => `<b>${a}:</b> ${esc(b.why_not[a])}`).join("<br>")}), "why"],
+];
+let sortCol = 6, sortDir = 1;
+function drawBoard() {
+  const rows = board.map(b => cols.map(c => c[1](b)));
+  rows.sort((x, y) => {
+    const a = x[sortCol].v, b = y[sortCol].v;
+    if (a == null || b == null) return (a == null) - (b == null);
+    return sortDir * (a < b ? -1 : a > b ? 1 : 0);
+  });
+  $("board").innerHTML = "<thead><tr>" + cols.map((c, i) => `<th class="${c[2] ? "l" : ""}" data-i="${i}">${c[0]}${i === sortCol ? (sortDir > 0 ? " ▲" : " ▼") : ""}</th>`).join("")
+    + "</tr></thead><tbody>" + rows.map(r => "<tr>" + r.map((v, i) => `<td class="${cols[i][2] || ""}">${v.h}</td>`).join("") + "</tr>").join("") + "</tbody>";
+}
+$("board").addEventListener("click", e => {
+  const th = e.target.closest("th"); if (!th) return;
+  const i = +th.dataset.i;
+  sortDir = i === sortCol ? -sortDir : 1; sortCol = i; drawBoard();
+});
+
+/* ---------------- chart canvases */
+const all = [...D.chart.measured, ...D.chart.masked, ...D.chart.post2020];
+const maxZ = Math.max(...all.map(c => c[0])), maxN = Math.max(...all.map(c => c[1]));
+const PAD = 24;
+const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+function ramp(stops, x) {
+  if (x <= stops[0][0]) return stops[0][1];
+  for (let i = 1; i < stops.length; i++)
+    if (x <= stops[i][0]) return mix(stops[i-1][1], stops[i][1], (x - stops[i-1][0]) / (stops[i][0] - stops[i-1][0]));
+  return stops[stops.length-1][1];
+}
+const BA = [[1000,[40,10,70]],[5000,[66,60,130]],[7000,[40,110,142]],[7600,[32,150,138]],[8100,[85,190,100]],[8500,[180,215,50]],[8800,[253,231,37]]];
+const rgb = (c, a = 1) => `rgba(${c[0]},${c[1]},${c[2]},${a})`;
+$("ba-key").innerHTML = BA.map(s => `<span class="key" style="background:${rgb(s[1])}"></span>${s[0] / 1000}`).join("") + " MeV";
+
+/* cells: [Z, N, colour, tip text, alpha, outline] */
+function drawChart(canvas, cells, {scale = 5, backdrop = "masked", big = false} = {}) {
+  canvas.width = (maxN + 1) * scale + PAD; canvas.height = (maxZ + 1) * scale + PAD;
+  const g = canvas.getContext("2d");
+  const X = N => PAD + N * scale, Y = Z => (maxZ - Z) * scale;
+  g.fillStyle = "#888"; g.font = "13px system-ui";
+  for (const m of [2, 8, 20, 28, 50, 82, 126]) {
+    g.fillStyle = "#0000000f";
+    if (m <= maxN) g.fillRect(X(m), 0, scale, canvas.height - PAD);
+    if (m <= maxZ) g.fillRect(PAD, Y(m), canvas.width - PAD, scale);
+    g.fillStyle = "#888";
+    if (m >= 8 && m <= maxN) g.fillText(m, X(m) - 7, canvas.height - 8);
+    if (m >= 8 && m <= maxZ) g.fillText(m, 0, Y(m) + 6);
+  }
+  g.fillStyle = backdrop === "measured" ? "#c4c0b5" : "#d9d6cd";
+  for (const [Z, N] of D.chart[backdrop]) g.fillRect(X(N), Y(Z), scale, scale);
+  const hit = new Map();
+  for (const [Z, N, colour, tip, alpha = 1, outline] of cells) {
+    const s = big ? scale * 4.5 : scale, off = (s - scale) / 2;
+    g.fillStyle = rgb(colour, alpha); g.fillRect(X(N) - off, Y(Z) - off, s, s);
+    if (outline) { g.fillStyle = "#000"; g.fillRect(X(N) + 1.5, Y(Z) + 1.5, scale - 3, scale - 3); }
+    if (big) { g.strokeStyle = "#000"; g.lineWidth = 1; g.strokeRect(X(N) - off + .5, Y(Z) - off + .5, s - 1, s - 1); }
+    hit.set(Z + "," + N, tip);
+  }
+  canvas.onmousemove = e => {
+    const r = canvas.getBoundingClientRect();
+    const N = Math.floor(((e.clientX - r.left) * canvas.width / r.width - PAD) / scale);
+    const Z = maxZ - Math.floor((e.clientY - r.top) * canvas.height / r.height / scale);
+    tip(e, hit.get(Z + "," + N));
+  };
+  canvas.onmouseleave = () => tip();
+}
+function tip(e, text) {
+  const t = $("tip");
+  if (!text) { t.style.display = "none"; return; }
+  t.textContent = text; t.style.display = "block";
+  t.style.left = Math.min(e.clientX + 14, innerWidth - t.offsetWidth - 8) + "px"; t.style.top = e.clientY + 14 + "px";
+}
+function drawMeasured() {
+  const m = D.chart.measured, p = D.chart.post2020;
+  $("chart-title").textContent = `Reference (AME2020 measured, ${m.length} nuclides, A ≥ 2)`;
+  drawChart($("measured"), m.map(([Z, N, v, u, s]) => [Z, N, ramp(BA, v), `Z=${Z} N=${N} A=${Z+N}\nB/A ${v} keV ± ${u ?? "?"}\n${s}`]));
+  const fresh = p.filter(c => c[3]).length;
+  $("post-title").textContent = `Post-2020 measurements (${p.length} nuclides; ${fresh} with a black dot: no measured value in the reference)`;
+  drawChart($("post"), [
+    ...m.map(([Z, N]) => [Z, N, [190,186,176], null]),
+    ...p.map(([Z, N, v, n]) => [Z, N, ramp(BA, v), `Z=${Z} N=${N} A=${Z+N}\npost-2020 B/A ${v} keV${n ? "\nnew: not measured in AME2020" : ""}`, 1, n])]);
+}
+
+/* ---------------- residual maps */
+const DIVERGE = {neg:[[0,[236,233,225]],[.5,[90,150,215]],[1,[20,30,110]]], pos:[[0,[236,233,225]],[.5,[230,120,70]],[1,[110,10,20]]]};
+const UNITS = {
+  sigma:{pick:c => c[3], lo:1, decades:6, marks:[1,10,100,1e3,1e4,1e5,1e6], label:"σ"},
+  kev:{pick:c => c[2], lo:10, decades:4, marks:[10,100,1000,1e4,1e5], label:"keV"},
+};
+const resColour = (x, u) => ramp(x < 0 ? DIVERGE.neg : DIVERGE.pos, Math.min(1, Math.max(0, Math.log10(Math.abs(x) / u.lo) / u.decades)));
+function drawMaps() {
+  const u = UNITS[document.querySelector("input[name=unit]:checked").value], showFit = $("fit").checked;
+  $("res-key").innerHTML = "plate − measured. Logarithmic. Blue: plate binds too little. Red: too much. "
+    + u.marks.slice().reverse().map(m => `<span class="key" style="background:${rgb(resColour(-m, u))}"></span>−${num(m)}`).join("")
+    + u.marks.slice(1).map(m => `<span class="key" style="background:${rgb(resColour(m, u))}"></span>+${num(m)}`).join("")
+    + ` ${u.label} (ends saturate). Grey: measured, but the plate says nothing there (or the cell is hidden). A-axis plates are drawn, enlarged, on the isobar they are compared with.`;
+  const root = $("maps"); root.innerHTML = "";
+  for (const fam of families) {
+    const members = board.filter(b => b.family === fam);
+    root.insertAdjacentHTML("beforeend", `<h3 style="margin:12px 0 4px">${esc(fam)} (${members.length})</h3>`);
+    const grid = document.createElement("div"); grid.className = "plates"; root.appendChild(grid);
+    for (const b of members) {
+      const shown = b.cells.filter(c => showFit || !c[4]);
+      const nfit = b.cells.filter(c => c[4]).length;
+      const card = document.createElement("div"); card.className = "card";
+      let note = b.cells.length ? `${b.cells.length} cells, ${b.cells.length - nfit} not fitted` : "<b>predicts nothing</b>";
+      if (b.cells.length && b.cells.length < 12)
+        note += "<br>" + b.cells.map(c => `A=${c[0] + c[1]}: ${c[2] > 0 ? "+" : ""}${num(c[2])} keV`).join(", ");
+      card.innerHTML = `<h3 title="${esc(b.label)}">${esc(b.id)}</h3><div class="dim" style="font-size:12px">${note}</div><canvas></canvas>`;
+      grid.appendChild(card);
+      drawChart(card.querySelector("canvas"), shown.map(c => {
+        const x = u.pick(c);
+        return [c[0], c[1], x == null ? [0,0,0] : resColour(x, u),
+          `${b.id}\nZ=${c[0]} N=${c[1]} A=${c[0]+c[1]}\n${c[2] > 0 ? "+" : ""}${c[2]} keV\n${c[3] == null ? "no σ" : c[3] + " σ"}${c[4] ? "\nin its fit" : ""}`,
+          c[4] ? .25 : 1];
+      }), {scale:3, backdrop:"measured", big:b.cells.length > 0 && b.cells.length < 12});
+    }
+  }
+}
+document.querySelectorAll("input[name=unit], #fit").forEach(el => el.addEventListener("change", drawMaps));
+
+/* ---------------- binding curve */
+const PALETTE = ["#d62828","#00798c","#e08a00","#1f5fd0","#8c6d1f","#2e933c","#00a8e8","#777777"];
+const series = [];
+{
+  let i = 0;
+  for (const b of board) {
+    const fav = b.family === D.favourite;
+    series.push({id:b.id, pts:b.curve.map(c => [c[0], c[1]]), fav, hidden:false,
+      colour: fav ? `hsl(${265 + (series.filter(s => s.fav).length * 23) % 60} 70% 45%)` : PALETTE[i++ % PALETTE.length]});
+  }
+}
+series.push({id:"measured", pts:D.a_curve.map(c => [c[0], c[1]]), colour:"#000", width:2.2, hidden:false});
+function drawCurve(id, {f, ticks, ymin, ymax, H}) {
+  const W = 1200, L = 56, R = 10, T = 8, B = 26;
+  const maxA = Math.max(...D.a_curve.map(c => c[0]));
+  const X = A => L + (A / maxA) * (W - L - R), Y = v => T + (1 - (f(v) - f(ymin)) / (f(ymax) - f(ymin))) * (H - T - B);
+  let s = `<clipPath id="${id}-c"><rect x="${L}" y="${T}" width="${W-L-R}" height="${H-T-B}"/></clipPath>`;
+  for (const t of ticks) s += `<line x1="${L}" x2="${W-R}" y1="${Y(t)}" y2="${Y(t)}" stroke="#eee"/><text x="${L-5}" y="${Y(t)+4}" text-anchor="end" font-size="11" fill="#666">${t / 1000}</text>`;
+  for (let A = 0; A <= maxA; A += 20) s += `<text x="${X(A)}" y="${H-10}" text-anchor="middle" font-size="11" fill="#666">${A}</text>`;
+  s += `<text x="${W-R}" y="${H-1}" text-anchor="end" font-size="11" fill="#666">A</text><text x="4" y="${T+10}" font-size="11" fill="#666">MeV</text><g clip-path="url(#${id}-c)">`;
+  for (const q of series) {
+    if (q.hidden || !q.pts.length) continue;
+    let d = "", prev = null;
+    for (const [A, v] of q.pts) { d += `${prev !== null && A - prev <= 2 ? "L" : "M"}${X(A).toFixed(1)} ${Y(v).toFixed(1)}`; prev = A; }
+    s += `<path d="${d}" fill="none" stroke="${q.colour}" stroke-width="${q.width || (q.fav ? 1.6 : 1)}"><title>${esc(q.id)}</title></path>`;
+    if (q.pts.length < 12) for (const [A, v] of q.pts) s += `<circle cx="${X(A)}" cy="${Y(v)}" r="2.6" fill="${q.colour}"><title>${esc(q.id)} A=${A}: ${num(v)} keV</title></circle>`;
+  }
+  const svg = $(id); svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = s + "</g>";
+}
+function drawCurves() {
+  const values = series.flatMap(s => s.pts.map(p => p[1]));
+  const lo = Math.min(0, ...values), hi = Math.max(10000, ...values);
+  const asinh = v => Math.asinh(v / 4000);
+  drawCurve("curve-all", {f:asinh, ymin:lo * 1.1, ymax:hi * 1.1, H:360,
+    ticks:[-1e6,-1e5,-1e4,0,4000,8000,2e4,5e4,1e5,2e5,5e5,1e6].filter(t => t >= lo * 1.1 && t <= hi * 1.1)});
+  drawCurve("curve-zoom", {f:v => v, ymin:5000, ymax:9200, H:360, ticks:[5000,6000,7000,8000,9000]});
+}
+function drawLegend() {
+  $("legend").innerHTML = series.map((s, i) => `<span data-i="${i}" class="${s.hidden ? "off" : ""}"><i class="key" style="background:${s.colour}"></i>${esc(s.id)}${s.pts.length ? "" : " (nothing)"}</span>`).join("");
+}
+$("legend").addEventListener("click", e => {
+  const el = e.target.closest("span[data-i]"); if (!el) return;
+  series[+el.dataset.i].hidden = !series[+el.dataset.i].hidden; drawLegend(); drawCurves();
+});
+
+/* ---------------- progress */
+function drawProgress() {
+  const h = D.history.filter(e => e.best);
+  if (!h.length) { $("progress").textContent = "No continuum score yet."; return; }
+  const W = 1200, H = 220, L = 56, R = 220, T = 30, B = 30;
+  const t = h.map(e => Date.parse(e.time)), t0 = Math.min(...t), t1 = Math.max(...t);
+  const ys = h.map(e => e.best.dl_ratio);
+  const y0 = Math.min(0.95, ...ys) - .02, y1 = Math.max(1.05, ...ys) + .02;
+  const X = x => t1 === t0 ? L + (W - L - R) / 2 : L + (x - t0) / (t1 - t0) * (W - L - R);
+  const Y = y => T + (1 - (y - y0) / (y1 - y0)) * (H - T - B);
+  let s = `<line x1="${L}" x2="${W-R}" y1="${Y(1)}" y2="${Y(1)}" stroke="#444" stroke-dasharray="5 4"/>`;
+  for (const v of [y0, 1, y1]) s += `<text x="${L-6}" y="${Y(v)+4}" text-anchor="end" font-size="11" fill="#666">${v.toFixed(2)}</text>`;
+  s += `<text x="4" y="11" font-size="11" fill="#666">DL/raw (lower is better)</text>`;
+  s += `<path d="${h.map((e, i) => `${i ? "L" : "M"}${X(t[i])} ${Y(ys[i])}`).join("")}" fill="none" stroke="#6a1b9a" stroke-width="2"/>`;
+  h.forEach((e, i) => {
+    s += `<circle cx="${X(t[i])}" cy="${Y(ys[i])}" r="4" fill="#6a1b9a"><title>${esc(e.time)} ${esc(e.judge)}\n${esc(e.best.id)} DL/raw ${ys[i].toFixed(4)}, ${e.best.cells} cells</title></circle>`;
+  });
+  const last = h[h.length - 1];
+  s += `<text x="${X(t[t.length-1]) + 8}" y="${Y(ys[ys.length-1]) - 6}" font-size="12">${ys[ys.length-1].toFixed(3)} ${esc(last.best.id)} (${last.best.cells} cells)</text>`;
+  s += `<text x="${X(t0)}" y="${H-8}" text-anchor="middle" font-size="11" fill="#666">${esc(h[0].time.slice(0, 16))}Z</text>`;
+  if (t1 !== t0) s += `<text x="${X(t1)}" y="${H-8}" text-anchor="middle" font-size="11" fill="#666">${esc(last.time.slice(0, 16))}Z</text>`;
+  $("progress").innerHTML = `<svg viewBox="0 0 ${W} ${H}">${s}</svg>`
+    + (last.best.dl_ratio > 1 ? `<p><b>No progress to claim yet: the best is still above 1.</b> Every scored continuum plate is worse than printing nothing, and a plate that is wrong on fewer cells pays less. The best one here covers only ${last.best.cells} of ${last.best.cells + last.best.uncovered} cells.</p>` : "");
+}
+
+/* ---------------- graveyard */
+function drawGrave() {
+  const k = D.kills;
+  const by = c => k.filter(x => x.category === c).length;
+  $("grave-sum").textContent = `${k.length} records, permanent: ${by("invalidated")} invalidated (wrong destination, no shame), ${by("cheating")} cheating. ${k.filter(failedAsRun).length} failed as run (no prediction at all).`;
+  $("grave").innerHTML = "<thead><tr>" + ["contestant","family","category","as run?","strokes","commit","test","evidence"].map(x => `<th class="l">${x}</th>`).join("") + "</tr></thead><tbody>"
+    + k.map(x => `<tr>${[x.contestant.name, x.contestant.family, x.category, failedAsRun(x) ? "failed as run" : "", x.contestant.strokes, x.commit, x.test].map(v => `<td class="l">${esc(v)}</td>`).join("")}<td class="why">${esc(x.evidence.summary)}</td></tr>`).join("") + "</tbody>";
+}
+
+caveats(); drawBoard(); drawProgress(); drawMeasured(); drawLegend(); drawCurves(); drawMaps(); drawGrave();
+</script>
+</body>
+</html>

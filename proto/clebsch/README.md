@@ -62,3 +62,11 @@ tools/ilk-remote --no-merge --fetch proto/clebsch/runs/ tosh -- ~/ilk-lanes/.ven
 ```
 
 The loop runs `ilk check --col relax` first and refuses to run unverified cells. `--tier c99` uses every CPU core instead of the GPU. On gold, run it under `tools/gold-slot`.
+
+### The First print
+
+```sh
+python3 proto/clebsch/print/print.py      # writes proto/clebsch/print/out/index.html
+```
+
+Plates are `print/plates/<id>.{csv,json}`; adding one needs no code change. [`judge.py`](print/judge.py) with `judge-v0.toml` is frozen. A set of inputs is scored once ([`score.py`](print/score.py)), and each scoring appends to [`print/out/history.jsonl`](print/out/history.jsonl), which is tracked. Everything else in `out/` is regenerated.
