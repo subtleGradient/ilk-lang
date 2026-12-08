@@ -1,5 +1,8 @@
 # V2 validation on exposed M05 cores
 
+> **Handoff:** the lane is paused. Current state, what is validated, the next step and how to resume are in
+> the [v4 replay](alpha-shape-gen-v4-replay.md#handoff-paused-2026-12-08).
+
 The [frozen v2 rule](alpha-shape-gen-search-rule-v2.md) requires the best
 basin to recur at least three times across at least two independently seeded
 families. Passing a local Euler-grid check alone supplies only an upper
