@@ -59,3 +59,10 @@ Done when the validation, prereg, run and score are committed in order, with a v
   The [ledger](../nuclear/theory/results/alpha-shape-gen-v2-replay.md#kernel-identity)
   records the hashes, upstream comparisons and bit-identical endpoint
   replays. Later runs pin the corresponding refactored host receipt.
+- ⁴⁰Ca (`n=10`) recovery: the SSH connection to tosh dropped and the
+  output copy failed (exit 255). `tools/ilk-remote ps tosh alpha-shape`
+  cannot currently reach the host. The solver may still be running; there
+  is no local checkpoint or calcium verdict. Before any new sync, check
+  for a surviving process and copy the remote `alpha-shape-gen-v2-calcium`
+  directory back. Resume from the completed seeds only if the solver is
+  no longer active. The separate ³⁶Ar panel on cake is still running.
