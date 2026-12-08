@@ -1,0 +1,28 @@
+{
+ "id": "semf",
+ "label": "Semi-empirical mass formula (Bethe-Weizsaecker)",
+ "family": "baseline",
+ "strokes": 5,
+ "strokes_breakdown": {
+  "fitted_constants": 5
+ },
+ "fitted_on": "1518 dev cells of judge-v0; in_fit = 1 on exactly those",
+ "axes": "ZN",
+ "compute_s": 0.2062,
+ "provenance": {
+  "script": "proto/clebsch/print/plates_baselines.py",
+  "judge": "judge-v0:83fba00d9cc93f05",
+  "reference": "nuclear/cards/data/measured/nuclides.csv",
+  "unc_keV": "dev RMS residual of B/A, same for every cell"
+ },
+ "formula": "B = aV A - aS A^(2/3) - aC Z(Z-1)/A^(1/3) - aA (N-Z)^2/A + aP d/A^(1/2); d = +1 even-even, -1 odd-odd, 0 odd A; value = B/A",
+ "fit": "unweighted least squares on dev total binding energy (keV)",
+ "constants_keV": {
+  "a_volume": 15574.510355543182,
+  "a_surface": 17413.90849979095,
+  "a_coulomb": 704.8634836366235,
+  "a_asymmetry": 22814.496156060046,
+  "a_pairing": 12883.79399785889
+ },
+ "dev_rms_keV": 113.24556833453775
+}

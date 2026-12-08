@@ -1,0 +1,23 @@
+{
+ "id": "null",
+ "label": "Null model: constant B/A",
+ "family": "baseline",
+ "strokes": 1,
+ "strokes_breakdown": {
+  "fitted_constants": 1
+ },
+ "fitted_on": "1518 dev cells of judge-v0; in_fit = 1 on exactly those",
+ "axes": "ZN",
+ "compute_s": 0.1989,
+ "provenance": {
+  "script": "proto/clebsch/print/plates_baselines.py",
+  "judge": "judge-v0:83fba00d9cc93f05",
+  "reference": "nuclear/cards/data/measured/nuclides.csv",
+  "unc_keV": "dev RMS residual of B/A, same for every cell"
+ },
+ "formula": "B/A = mean of dev B/A",
+ "constants_keV": {
+  "mean_B_per_A": 8110.042371870883
+ },
+ "dev_rms_keV": 514.0900171013421
+}
