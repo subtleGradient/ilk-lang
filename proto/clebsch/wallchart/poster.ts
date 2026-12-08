@@ -1,6 +1,6 @@
 // The poster: three diagonal bands, the insets that fit around them, and the hit map of the squares.
 import {
-  BA_STOPS, BOLD, DEFS, END, FAMILIES, G_MAX, G_MIN, GREYS, HL_BINS, LEVEL_INK, MID, SPLIT_FILL, STABLE_FILL,
+  BA_STOPS, BOLD, DEFS, END, FAMILIES, G_MAX, G_MIN, GREYS, HL_BINS, LEVEL_INK, MID, RESERVED, SPLIT_FILL, STABLE_FILL,
   TIER_FILL, TIER_NOTE, cell, cellData, divStops, esc, f, gammaX, hull, line, mix, painter, rect, shapeMark, strip, text,
   type Ink, type Paint,
 } from "./cell";
@@ -163,7 +163,8 @@ function overview(w: number, h: number, list: Nuclide[], paint: Paint, ink: Ink)
   let out = box(w, h, "PART A:", "the whole chart, Z against N");
   for (const q of list) {
     const fill = paint(q);
-    out += rect(X(q.n), Y(q.z + 1), s + 0.3, s + 0.3, ` fill="${fill === "#ffffff" ? "#dddddd" : fill}"`);
+    // too small to hatch here: reserved squares are a flat grey
+    out += rect(X(q.n), Y(q.z + 1), s + 0.3, s + 0.3, ` fill="${fill === RESERVED ? "#9a9a9a" : fill === "#ffffff" ? "#dddddd" : fill}"`);
   }
   out += line(px, py, px + nMax * s, py) + line(px, py, px, py - zMax * s);
   for (let n = 0; n <= nMax; n += 10) out += line(X(n), py, X(n), py + 7) + text(X(n), py + 26, String(n), 15, MID);
@@ -249,6 +250,8 @@ function key(ink: Ink, plate: string): string {
     out += head(24, "COLOUR: measured B/A, MeV");
     out += scale(BA_STOPS, [1000, 3000, 5000, 7000, 8000, 8800], (v) => (v / 1000).toFixed(v % 1000 ? 1 : 0));
     out += swatch(40, 220, "#ffffff", "no measured value (AME2020 # left out)");
+    out += swatch(40, 268, RESERVED, "hatched: reserved (holdout or lockbox)");
+    out += text(40, 340, "Only dev cells are coloured.", 18) + text(40, 366, splits().judge, 16);
   } else if (ink === "split") {
     out += head(24, "COLOUR: judge membership");
     SPLIT_FILL.forEach(([, fill, s], i) => (out += swatch(40, 130 + i * 46, fill, s)));
@@ -262,9 +265,10 @@ function key(ink: Ink, plate: string): string {
     const r = residuals(plate), c = r.clip;
     out += head(24, `COLOUR: “${plate.slice(0, 22)}” − measured B/A, keV`);
     out += scale(divStops(c), [-c, -c / 2, 0, c / 2, c], (v) => `${v > 0 ? "+" : ""}${v}`);
-    ["Blue: plate too low. Red: too high.", "Ends are clipped.", "Black dot: square was in the plate's fit.", "White: not covered.",
+    out += swatch(40, 214, RESERVED, "hatched: reserved (holdout or lockbox)");
+    ["Blue: plate too low. Red: too high.", "Ends are clipped.", "Black dot: square was in the plate's fit.", "White: not covered.", "Only dev cells are coloured.",
       ...(r.axes === "A" ? ["A-axis plate: drawn on the most-bound", "isobar of each A."] : [])]
-      .forEach((s, i) => (out += text(40, 232 + i * 28, s, 18)));
+      .forEach((s, i) => (out += text(40, 276 + i * 28, s, 18)));
   }
 
   // Column 2: shapes and confidence.

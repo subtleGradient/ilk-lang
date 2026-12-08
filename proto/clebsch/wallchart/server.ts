@@ -1,9 +1,9 @@
 // Chart of the Nuclides: live poster, nuclide pages and snapshots. See README.md.
 //   bun server.ts                serve and snapshot on change
-//   bun server.ts snap           one snapshot of every ink, then exit
+//   bun server.ts snap           one snapshot set now (skips the debounce), then exit
 //   bun server.ts export [DIR]   write a static copy of the site (default ./export)
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve as abs } from "node:path";
 import { INKS, type Ink } from "./cell";
 import { HERE, inputsKey, nuclides, paperPath, plateIds } from "./data";
@@ -15,7 +15,10 @@ const PORT = Number(process.env.PORT ?? 8793);
 const SNAP_MINUTES = Number(process.env.SNAP_MINUTES ?? 3);
 const SNAP_PLATES = (process.env.SNAP_PLATES ?? "semf,ws4").split(",").filter(Boolean);
 const CHROMIUM = process.env.CHROMIUM ?? "/usr/bin/chromium";
-const SNAPS = join(HERE, "snapshots");
+const RENDER_GAP_MINUTES = Number(process.env.RENDER_GAP_MINUTES ?? 10);
+const KEEP_SETS = Number(process.env.KEEP_SETS ?? 10);
+const SNAPS = process.env.SNAP_DIR ?? join(HERE, "snapshots");
+const GOLD_SLOT = join(HERE, "../../../tools/gold-slot");
 
 /** "ba" or "residual-<plate>". */
 type Choice = string;
@@ -43,54 +46,85 @@ function rendered(choice: Choice) {
 
 // ------------------------------------------------------------------ snapshots
 
-interface Entry { time: string; ink: Choice; sha256: string; svg: string; png: string | null }
+// A set is every ink, rendered together. `set` is its start time; entries written before sets had none.
+interface Entry { set?: string; time: string; ink: Choice; sha256: string; svg: string; png: string | null }
 const INDEX = join(SNAPS, "index.json");
 const readIndex = (): Entry[] => (existsSync(INDEX) ? JSON.parse(readFileSync(INDEX, "utf8")) : []);
+function writeIndex(entries: Entry[]) {
+  writeFileSync(INDEX + ".tmp", JSON.stringify(entries, null, 1) + "\n");
+  renameSync(INDEX + ".tmp", INDEX);
+}
+const setOf = (e: Entry) => e.set ?? e.svg.slice(0, 13);
 
 function stamp(d = new Date()): string {
   const p = (v: number) => String(v).padStart(2, "0");
   return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}`;
 }
 
-/** The main edition is shot at natural size, the other inks at half size. */
-async function screenshot(svgPath: string, pngPath: string, svg: string, scale: number): Promise<boolean> {
-  const [, w, h] = svg.match(/width="(\d+)" height="(\d+)"/)!;
-  const proc = Bun.spawn(["nice", "-n", "15", CHROMIUM, "--headless=new", "--disable-gpu", "--force-gpu-mem-available-mb=4096",
-    "--hide-scrollbars", `--force-device-scale-factor=${scale}`, `--window-size=${w},${h}`, `--screenshot=${pngPath}`, `file://${svgPath}`],
-    { stdout: "ignore", stderr: "ignore", timeout: 180_000 });
-  return (await proc.exited) === 0 && existsSync(pngPath);
+/** Keep the last KEEP_SETS sets and the first set of each day. Only files the index names are ever removed. */
+function prune() {
+  const entries = readIndex();
+  const sets = [...new Set(entries.map(setOf))].sort();
+  const keep = new Set(sets.slice(-KEEP_SETS));
+  const days = new Set<string>();
+  for (const s of sets) if (!days.has(s.slice(0, 8))) { days.add(s.slice(0, 8)); keep.add(s); }
+  const dropped = entries.filter((e) => !keep.has(setOf(e)));
+  if (!dropped.length) return;
+  for (const e of dropped) for (const file of [e.svg, e.png]) if (file) rmSync(join(SNAPS, file), { force: true });
+  writeIndex(entries.filter((e) => keep.has(setOf(e))));
+  console.log(`pruned ${new Set(dropped.map(setOf)).size} old snapshot set(s)`);
 }
 
-const seen = new Map<Choice, string>();
-let snapping = false;
-/** Write a snapshot for each ink whose SVG hash differs from its last one (all of them if force). */
+/** Runs inside gold-slot: PNGs for the SVGs of one set. The main edition is shot at natural size, the rest at half. */
+async function renderSet(set: string) {
+  for (const entry of readIndex().filter((e) => e.set === set)) {
+    const svgPath = join(SNAPS, entry.svg), pngPath = svgPath.replace(/\.svg$/, ".png");
+    const [, w, h] = readFileSync(svgPath, "utf8").match(/width="(\d+)" height="(\d+)"/)!;
+    const proc = Bun.spawn([CHROMIUM, "--headless=new", "--disable-gpu", "--force-gpu-mem-available-mb=4096", "--hide-scrollbars",
+      `--force-device-scale-factor=${entry.ink === "colour" ? 1 : 0.5}`, `--window-size=${w},${h}`, `--screenshot=${pngPath}`, `file://${svgPath}`],
+      { stdout: "ignore", stderr: "ignore", timeout: 180_000 });
+    const ok = (await proc.exited) === 0 && existsSync(pngPath);
+    writeIndex(readIndex().map((e) => (e.svg === entry.svg ? { ...e, png: ok ? entry.svg.replace(/svg$/, "png") : null } : e)));
+    console.log(`snapshot ${svgPath}${ok ? " + png" : " (png FAILED)"}`);
+  }
+}
+
+const lastSetTime = () => Math.max(0, ...readIndex().map((e) => Date.parse(e.time)));
+let checkedKey = "", snapping = false;
+/** Write a new set if any ink has changed, at most one per RENDER_GAP_MINUTES (`force` skips both tests). */
 async function snapshot(force = false): Promise<void> {
   if (snapping) return;
   snapping = true;
   try {
     mkdirSync(SNAPS, { recursive: true });
-    for (const choice of snapChoices()) {
-      try {
-        const key = inputsKey(parseChoice(choice)[1]);
-        if (!force && seen.get(choice) === key) continue;
-        const { svg } = rendered(choice);
-        const sha256 = createHash("sha256").update(svg).digest("hex");
-        const last = readIndex().findLast((e) => e.ink === choice);
-        if (!force && last?.sha256 === sha256 && last.png) { seen.set(choice, key); continue; }
-        const base = `${stamp()}-${choice}`;
-        const svgPath = join(SNAPS, `${base}.svg`), pngPath = join(SNAPS, `${base}.png`);
-        writeFileSync(svgPath, svg);
-        const ok = await screenshot(svgPath, pngPath, svg, choice === "colour" ? 1 : 0.5);
-        const entry: Entry = { time: new Date().toISOString(), ink: choice, sha256, svg: `${base}.svg`, png: ok ? `${base}.png` : null };
-        // Re-read: `bun run snap` may run beside the server.
-        writeFileSync(INDEX + ".tmp", JSON.stringify([...readIndex(), entry], null, 1) + "\n");
-        renameSync(INDEX + ".tmp", INDEX);
-        seen.set(choice, key);
-        console.log(`snapshot ${svgPath}${ok ? " + png" : " (png FAILED)"}`);
-      } catch (e) {
-        console.error(`snapshot ${choice}: ${e}`);
-      }
-    }
+    const choices = snapChoices();
+    const key = choices.map((c) => `${c}=${inputsKey(parseChoice(c)[1])}`).join();
+    if (!force && key === checkedKey) return;
+    const svgs = choices.map((ink) => {
+      const { svg } = rendered(ink);
+      return { ink, svg, sha256: createHash("sha256").update(svg).digest("hex") };
+    });
+    const index = readIndex();
+    const changed = svgs.some(({ ink, sha256 }) => {
+      const last = index.findLast((e) => e.ink === ink);
+      return !last?.png || last.sha256 !== sha256;
+    });
+    if (!force && !changed) { checkedKey = key; return; }
+    if (!force && Date.now() - lastSetTime() < RENDER_GAP_MINUTES * 60_000) return; // a later tick takes it
+    const set = stamp(), time = new Date().toISOString();
+    const entries: Entry[] = svgs.map(({ ink, svg, sha256 }) => {
+      writeFileSync(join(SNAPS, `${set}-${ink}.svg`), svg);
+      return { set, time, ink, sha256, svg: `${set}-${ink}.svg`, png: null };
+    });
+    writeIndex([...readIndex(), ...entries]);
+    // One slot, and so one desktop notice, for the whole set. It may wait here until gold has a free slot.
+    const job = Bun.spawn([GOLD_SLOT, process.execPath, join(HERE, "server.ts"), "render", set],
+      { cwd: HERE, env: { ...process.env, GOLD_SLOT_ETA: "~30 s" }, stdout: "inherit", stderr: "inherit" });
+    const code = await job.exited;
+    if (code !== 0) console.error(`snapshot set ${set}: gold-slot exited ${code}`);
+    prune();
+  } catch (e) {
+    console.error(`snapshot: ${e}`);
   } finally {
     snapping = false;
   }
@@ -173,13 +207,15 @@ function exportSite(dir: string) {
 
 const command = process.argv[2];
 if (command === "snap") await snapshot(true);
+else if (command === "render") await renderSet(process.argv[3]); // used by snapshot(), under gold-slot
+else if (command === "prune") prune();
 else if (command === "export") exportSite(abs(process.argv[3] ?? join(HERE, "export")));
 else {
   for (const hostname of HOSTS) {
     const server = Bun.serve({ hostname, port: PORT, fetch: handle });
     console.log(`wallchart on http://${server.hostname}:${server.port}/`);
   }
-  console.log(`snapshots every ${SNAP_MINUTES} min on change`);
+  console.log(`checking every ${SNAP_MINUTES} min; at most one snapshot set per ${RENDER_GAP_MINUTES} min`);
   rendered("colour"); // warm the main edition before the first visitor
   await snapshot();
   setInterval(snapshot, SNAP_MINUTES * 60_000);

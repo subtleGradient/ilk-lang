@@ -202,7 +202,7 @@ export function shapes(): { map: Map<string, Shape>; definitions: Record<string,
 
 /** Changes whenever any file a chart is drawn from changes. */
 export function inputsKey(plate = ""): string {
-  return mtimes([CSV, GAMMAS, SHAPES, ...POST2020, join(PRINT, "judge.py"), join(PRINT, "judge-v0.toml"),
+  return mtimes([GAMMAS, SHAPES, ...SPLIT_INPUTS,
     ...(plate ? [join(PLATES, `${plate}.csv`), join(PLATES, `${plate}.json`)] : [])]);
 }
 
@@ -246,11 +246,11 @@ sys.path.insert(0, sys.argv[1])
 import judge
 print(json.dumps({"judge": judge.identity(), "split": {c["card_id"]: c["split"] for c in judge.load_reference()}}))
 `;
+const SPLIT_INPUTS = [CSV, join(PRINT, "judge.py"), join(PRINT, "judge-v0.toml"),
+  join(ROOT, "nuclear/gap-loop/lockbox.py"), join(ROOT, "nuclear/gap-loop/holdout.py"),
+  join(CARDS, "measured/ame-nubase-radii.csv"), ...POST2020];
 export function splits(): { judge: string; split: Record<string, string> } {
-  const inputs = [CSV, join(PRINT, "judge.py"), join(PRINT, "judge-v0.toml"),
-    join(ROOT, "nuclear/gap-loop/lockbox.py"), join(ROOT, "nuclear/gap-loop/holdout.py"),
-    join(CARDS, "measured/ame-nubase-radii.csv"), ...POST2020];
-  return cached("splits", inputs, () => {
+  return cached("splits", SPLIT_INPUTS, () => {
     const p = Bun.spawnSync(["python3", "-B", "-c", SPLIT_PY, PRINT]);
     if (!p.success) throw new Error(`judge split failed: ${p.stderr.toString()}`);
     return JSON.parse(p.stdout.toString());
@@ -263,7 +263,7 @@ export interface Residuals { label: string; axes: string; res: Map<string, numbe
 export function residuals(id: string): Residuals {
   if (!plateIds().includes(id)) throw new RangeError(`unknown plate '${id}'`);
   const csv = join(PLATES, `${id}.csv`), json = join(PLATES, `${id}.json`);
-  return cached(`plate:${id}`, [CSV, csv, json], () => {
+  return cached(`plate:${id}`, [csv, json, ...SPLIT_INPUTS], () => {
     const meta = JSON.parse(readFileSync(json, "utf8"));
     const ref = nuclides().list.filter((x) => x.ba !== null);
     // An A-axis plate is compared with the most-bound measured isobar, as judge.py does.
@@ -275,17 +275,17 @@ export function residuals(id: string): Residuals {
         if (!best || x.ba! > best.ba! || (x.ba === best.ba && x.z < best.z)) targets.set(`${x.a}`, x);
       }
     }
+    // Custody: only dev cells get a residual, so nothing downstream can draw or summarise a reserved one.
+    const side = splits().split;
     const res = new Map<string, number>(), inFit = new Set<string>();
     for (const row of parseCsv(readFileSync(csv, "utf8"))) {
       if (!row.value_keV) continue;
       const hit = targets.get(meta.axes === "A" ? `${+row.A}` : `${+row.Z},${+row.N}`);
-      if (!hit) continue;
+      if (!hit || side[hit.id] !== "dev") continue;
       res.set(hit.id, +row.value_keV - hit.ba!);
       if (["1", "true", "yes", "y", "t"].includes(row.in_fit.trim().toLowerCase())) inFit.add(hit.id);
     }
-    // Colour range from dev cells only, so no held-out value sets a number on the page.
-    const side = splits().split;
-    const dev = [...res].filter(([k]) => side[k] === "dev").map(([, v]) => Math.abs(v)).sort((a, b) => a - b);
+    const dev = [...res.values()].map(Math.abs).sort((a, b) => a - b);
     const p95 = dev.length ? dev[Math.floor(0.95 * (dev.length - 1))] : 1000;
     const mag = 10 ** Math.floor(Math.log10(p95 || 1));
     const clip = [1, 2, 2.5, 5, 10].map((k) => k * mag).find((v) => v >= p95) ?? 10 * mag;

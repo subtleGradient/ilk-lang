@@ -6,6 +6,7 @@
     "start": "bun server.ts",
     "snap": "bun server.ts snap",
     "export": "bun server.ts export",
-    "check": "bun check.ts"
+    "check": "bun check.ts",
+    "custody": "bun custody.ts"
   }
 }

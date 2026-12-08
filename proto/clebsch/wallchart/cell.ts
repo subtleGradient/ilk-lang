@@ -27,7 +27,10 @@ export function mix(stops: [number, string][], v: number): string {
   }
   return stops[stops.length - 1][1];
 }
+/** The fill of a holdout or lockbox square in the inks that show values: neutral, and the same whatever it holds. */
+export const RESERVED = "url(#reserved)";
 export const inkOn = (fill: string) => {
+  if (fill === RESERVED) return "#000000";
   const [r, g, b] = [1, 3, 5].map((i) => parseInt(fill.slice(i, i + 2), 16));
   return 0.299 * r + 0.587 * g + 0.114 * b < 135 ? "#ffffff" : "#000000";
 };
@@ -69,7 +72,18 @@ export function painter(ink: Ink, plate: string): Paint {
   const mode: Paint = (q) => (q.stable ? STABLE_FILL : FAMILIES.find(([k]) => k === q.family)![2][hlBin(q)]);
   if (ink === "colour") return mode;
   if (ink === "halflife") return (q) => (q.stable ? "#4a4a4a" : GREYS[hlBin(q)]);
-  if (ink === "ba") return (q) => (q.ba === null ? "#ffffff" : mix(BA_STOPS, q.ba));
+  if (ink === "ba" || ink === "residual") {
+    // Custody: a value is coloured only for a cell the judge calls dev. Anything else with a value is hatched.
+    const { split } = splits();
+    const value = ink === "ba" ? (q: Nuclide) => q.ba : (q: Nuclide) => residuals(plate).res.get(q.id) ?? null;
+    const stops = ink === "ba" ? BA_STOPS : divStops(residuals(plate).clip);
+    return (q) => {
+      const side = split[q.id];
+      if (side === "holdout" || side === "lockbox" || (side !== "dev" && ink === "ba" && q.ba !== null)) return RESERVED;
+      const v = side === "dev" ? value(q) : null;
+      return v === null ? "#ffffff" : mix(stops, v);
+    };
+  }
   if (ink === "split") {
     const { split } = splits();
     return (q) => SPLIT_FILL.find(([k]) => k === (split[q.id] ?? "none"))![1];
@@ -78,9 +92,7 @@ export function painter(ink: Ink, plate: string): Paint {
     const { map } = shapes();
     return (q) => TIER_FILL[(map.get(q.id) ?? UNKNOWN).tier];
   }
-  if (ink === "gamma") return (q) => (q.stable ? "#3a3a3a" : mix([[0, "#ffffff"], [1, mode(q)]], 0.45));
-  const r = residuals(plate), stops = divStops(r.clip);
-  return (q) => (r.res.has(q.id) ? mix(stops, r.res.get(q.id)!) : "#ffffff");
+  return (q) => (q.stable ? "#3a3a3a" : mix([[0, "#ffffff"], [1, mode(q)]], 0.45)); // gamma
 }
 
 // ------------------------------------------------------------------ shape glyphs
@@ -89,6 +101,7 @@ export const DEFS = `<defs>
 <marker id="head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z"/></marker>
 <radialGradient id="sph" cx="0.36" cy="0.32" r="0.72" fx="0.32" fy="0.28"><stop offset="0" stop-color="#ffffff"/><stop offset="0.45" stop-color="#cfd6df"/><stop offset="1" stop-color="#49536a"/></radialGradient>
 <radialGradient id="sph2" cx="0.36" cy="0.32" r="0.72" fx="0.32" fy="0.28"><stop offset="0" stop-color="#fff7ee"/><stop offset="0.45" stop-color="#e8b48c"/><stop offset="1" stop-color="#7a3d22"/></radialGradient>
+<pattern id="reserved" patternUnits="userSpaceOnUse" width="9" height="9" patternTransform="rotate(45)"><rect width="9" height="9" fill="#dcdcdc"/><rect width="3" height="9" fill="#b4b4b4"/></pattern>
 <filter id="blur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.2"/></filter>
 <g id="b-ok"><circle r="9" fill="#1f9d46" stroke="#fff" stroke-width="1.6"/><path d="M-4.6 0.4L-1.4 3.8L4.8 -3.4" fill="none" stroke="#fff" stroke-width="2.6"/></g>
 <g id="b-warn"><path d="M0 -10L10.5 8.5L-10.5 8.5Z" fill="#ffd21f" stroke="#000" stroke-width="1.4" stroke-linejoin="round"/><path d="M0 -4V2.4" stroke="#000" stroke-width="2.4"/><circle cy="5.6" r="1.4"/></g>
