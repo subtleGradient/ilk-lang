@@ -263,7 +263,7 @@ Training data must be an **input** to the contract, never baked into the contest
 
 The `hyperslice` skill does this. Empty cells of that grid are where a third, different winner could come from.
 
-**Novelty: keep the race open.** Quality-diversity search (Lehman and Stanley's novelty search; MAP-Elites) and the `coronagraph` skill handle generating ideas. Explorers get a **fixed share of compute that the leaders cannot take**, so the race cannot quietly close. Novelty is measured by **behaviour**, not code: different predictions on unmeasured cells, or a different mechanism visible in the outputs. A renamed winner is not novel. A newcomer still has to finish the race to be a winner; being new earns compute, not a podium place.
+**Novelty: keep the race open.** Quality-diversity search (Lehman and Stanley's novelty search; MAP-Elites) and the `coronagraph` skill handle generating ideas. Explorers get a **fixed share of compute that the leaders cannot take**, so the race cannot quietly close. Novelty is measured by **behaviour**, not code: different predictions on unmeasured cells, or a different mechanism visible in the outputs. A renamed winner is not *scientifically* novel, but it can be novel as an implementation; see "Two kinds of novelty" below. A newcomer still has to finish the race to be a winner; being new earns compute, not a podium place.
 
 **Decision (asked 2026-12-08; resolved by message 36, see "A fair fight" below).** Black-box judging cannot tell whether a contestant uses the continuum. A conventional table, or a curve fit that passes every memorization test, could reach a per-ink podium. Proposed resolution:
 - **Per-ink podiums stay method-blind**, so black boxes compete openly as scouts and targets.
@@ -284,3 +284,16 @@ Rules:
    - progress is compared per unit of effort (compute, strokes, calendar time), because the established theories have decades of head start;
    - **bronze is a real result**: continuum on the podium for at least one ink, on the lockbox, counts as a serious contender;
    - **explicit defeat**: if, after a budget the user sets, continuum's best description length on the lockbox is still worse than a stated conventional baseline, that is declared and published as an honest defeat of the current formulation, and the continuum premise goes back to theory work.
+
+### Two kinds of novelty (user's message 37)
+
+The assistant had said that a renamed copy of a winner is not novel. The user corrected this: implementation variants are valid and important novelty along their own hyperslice dimensions. Novelty comes in two kinds, kept on separate axes of the archive.
+
+| Axis | Novelty means | Lives there |
+|---|---|---|
+| **What it predicts** (science) | A different mechanism, or different predictions on unmeasured cells | Podium membership, disagreement maps. Implementations of one theory agreeing count as **one** vote (lineage rule). |
+| **How it computes** (implementation) | The same behaviour by a different route: Rust, C++, Zig, assembly, GPU, NPU, a different algorithm | A Pareto front over speed, cost, energy, code size, hardware reach and ease of change |
+
+This is ILK's own model. A contestant's science is a **column** with one `\law`; its implementations are **tiers**, each checked against that law and judged on its budget. Implementation variety therefore gives two things for free:
+- **Differential testing:** implementations must agree, and any disagreement is a bug.
+- **A speed race** inside a winner that never changes its podium status.

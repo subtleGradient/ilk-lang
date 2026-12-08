@@ -216,3 +216,11 @@ So I think one thing that I'm going to want to include in the process, once we h
 ## 36
 
 Because, like, we need real contestants based on other theories, like, maybe string theory is better than continuum mechanics, or maybe, you know, regular status quo, quantum mechanics is better. Like, I personally prefer continuum mechanics. I want it to win, but... in order for it to actually win, I need it to be a fair fight. Because... if I wanted to win, and I allow any kind of confirmation bias, to creep in, then it's not fair, and then it loses by default. Because it's a rigged game. So I need it to not be a rigged game, but I also want it to win. So I want to keep the game going until it either wins fairly. Or at least can, you know, take the bronze or whatever and be considered, you know, part of the the game and a serious contender, or else we conclusively prove that, okay, no amount of effort seems to be giving me the result I want. I guess I have to just declare that my favorite is just not as good as the others yet. And we need to, you know, go back to the theory or go back to formula or, or something. But that, too, is a very strong and valid result that I'm willing to, not willing to publish, because I'm doing all of this in the public. But, you know, an honest defeat is extremely educational, but a dishonest win is worse than useless. It is actively harmful to society.
+
+[The assistant recorded message 36 and the fair-fight rules (commit 7025cba).]
+
+## 37
+
+> a renamed copy of a winner counts as "novel"
+
+This is still valid, though. Because this allows us to experiment with different implementation strategies, like maybe rust code is good enough, or maybe C +plus or zig or assembly code or whatever. We want to be able to say, okay, these different implementations of a winner might give us more variety within these hyperslice categories, even if it doesn't give us more variety within these others. And that's still valid and important.
