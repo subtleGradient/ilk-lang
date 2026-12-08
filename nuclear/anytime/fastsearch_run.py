@@ -1,14 +1,19 @@
 """The v2 start ladder with the adjoint gradient (OURS), on exposed counts only.
 
+  --engine      cpu: the adjoint in double (fastsearch_adj.c). gpu: FP32 central differences (fastsearch_gpu.py).
+                auto: gpu where it was measured faster on this host. Accepted fits and checks are always CPU double.
+  --jobs K      K starts at once (one process each; give each fewer kernel threads).
   --mode grad   v2's grids, BFGS options and acceptance rule; only the gradient changes (adjoint, not differences).
   --mode warm   grad + the inverse Hessian carried from one grid to the next.
   --mode fast   warm + long axis on z and unequal (coprime) Euler orders for the optimization levels; the final
                 fit and its check run on v2's isotropic grids.
-Writes JSONL rows shaped like alpha_shape_gen.py's, one file per run.
+Writes JSONL rows shaped like alpha_shape_gen.py's, one file per run (per start with --jobs > 1).
 """
 import argparse
 import json
+import multiprocessing
 import os
+import sys
 import time
 from pathlib import Path
 
@@ -39,15 +44,35 @@ def evaluate_orders(points, orders):
     return {key: record[key] for key in ("E_LOCV4", "E_C3", "rE", "norm", "reps", "s")}
 
 
-def search(points, orders, maxiter, hess_inv0, count_calls):
+_GPU = {}
+
+
+def engine_for(engine, count, orders):
+    if engine != "auto":
+        return engine
+    if sys.platform != "darwin":
+        return "gpu"                                  # tosh: faster at every level measured
+    return "gpu" if count >= 8 and orders[1] >= 14 else "cpu"     # cake: Metal pays a process start per call
+
+
+def gradient(engine, points, orders):
+    if engine == "cpu":
+        value, slope, _ = fs.value_and_gradient(points, orders)
+        return value, slope
+    if not _GPU:
+        from fastsearch_gpu import Gpu
+        _GPU["gpu"] = Gpu("metal" if sys.platform == "darwin" else "cuda")
+    return _GPU["gpu"].value_and_gradient(points, orders)
+
+
+def search(points, orders, maxiter, hess_inv0, engine):
     basis = helmert(len(points))
 
     def both(params):
-        value, gradient, reps = fs.value_and_gradient(basis.T @ params.reshape(-1, 3), orders)
-        if not np.isfinite(value) or not np.isfinite(gradient).all():
+        value, slope = gradient(engine, basis.T @ params.reshape(-1, 3), orders)
+        if not np.isfinite(value) or not np.isfinite(slope).all():
             raise ArithmeticError("invalid projected energy or gradient")
-        count_calls.append(orders)
-        return value, (basis @ gradient).ravel()
+        return value, (basis @ slope).ravel()
 
     options = dict(gtol=0.05, maxiter=maxiter)
     if hess_inv0 is not None:
@@ -58,12 +83,14 @@ def search(points, orders, maxiter, hess_inv0, count_calls):
         np.linalg.cholesky(inverse)
     except np.linalg.LinAlgError:
         inverse = None
+    largest = float(np.max(np.abs(result.jac)))
+    # FP32 energy noise can stall the line search below the gradient tolerance; the tolerance is the criterion
     return basis.T @ result.x.reshape(-1, 3), dict(
-        success=bool(result.success), message=result.message, evaluations=result.nfev, iterations=result.nit,
-        max_gradient=float(np.max(np.abs(result.jac)))), inverse
+        success=bool(result.success) or largest <= 0.05, message=result.message, engine=engine,
+        evaluations=result.nfev, iterations=result.nit, max_gradient=largest), inverse
 
 
-def run_start(count, restart, mode, write):
+def run_start(count, restart, mode, engine, write):
     points = start_points(count, restart)
     write(count=count, restart=restart, family=family(restart), initial_points=points.tolist())
     if mode == "fast":
@@ -73,7 +100,6 @@ def run_start(count, restart, mode, write):
     inverse = previous = None
     previous_success = False
     for index, orders in enumerate(schedule):
-        calls = []
         if mode == "fast":
             rotated = long_axis_z(points)
             if inverse is not None:
@@ -86,7 +112,10 @@ def run_start(count, restart, mode, write):
         meta = dict(count=count, restart=restart, grid=orders[1] if mode == "fast" else orders[0], orders=orders)
         started = time.monotonic()
         try:
-            points, fit, out_inverse = search(points, orders, 100, inverse if mode != "grad" else None, calls)
+            chosen = engine_for(engine, count, orders)
+            points, fit, out_inverse = search(points, orders, 100, inverse if mode != "grad" else None, chosen)
+            if chosen == "gpu" and not fit["success"]:          # one restart from where the noise stalled it
+                points, fit, out_inverse = search(points, orders, 100, None, chosen)
             inverse = out_inverse
             current = evaluate(points, orders[0]) if len(set(orders)) == 1 else evaluate_orders(points, orders)
         except (ArithmeticError, np.linalg.LinAlgError) as error:
@@ -112,33 +141,47 @@ def run_start(count, restart, mode, write):
     return None
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("output", type=Path)
-    parser.add_argument("--mode", choices=("grad", "warm", "fast"), required=True)
-    parser.add_argument("--counts", default="6,8")
-    parser.add_argument("--seeds", default="0,1,2,3,4,5,6,7")
-    args = parser.parse_args()
-    counts = list(map(int, args.counts.split(",")))
-    if not set(counts) <= EXPOSED:
-        parser.error("exposed counts only")
+def run_file(task):
+    path, cases, mode, engine = task
     fs.setup()
     begin = time.monotonic()
-    with args.output.open("x", buffering=1) as out:
+    with path.open("x", buffering=1) as out:
         def write(**data):
             data.update(wall_s=time.monotonic() - begin, rss_MiB=peak_rss_mib())
             print(json.dumps(data, allow_nan=False), file=out)
 
-        write(environment=env_info(), mode=args.mode, threads=os.getenv("M05CORE_THREADS"),
+        write(environment=env_info(), mode=mode, engine=engine, threads=os.getenv("M05CORE_THREADS"),
               load=os.getloadavg(), provenance="OURS optimizer on UPSTREAM-EXACT E_LOCV4")
-        for count in counts:
-            for restart in map(int, args.seeds.split(",")):
-                started, cpu = time.monotonic(), time.process_time()
-                best = run_start(count, restart, args.mode, write)
-                write(count=count, restart=restart, start_s=time.monotonic() - started,
-                      start_cpu_s=time.process_time() - cpu, result=best, load=os.getloadavg())
-                print(count, restart, round(time.monotonic() - started, 1), best and best["E_LOCV4"], flush=True)
+        for count, restart in cases:
+            started, cpu = time.monotonic(), time.process_time()
+            best = run_start(count, restart, mode, engine, write)
+            write(count=count, restart=restart, start_s=time.monotonic() - started,
+                  start_cpu_s=time.process_time() - cpu, result=best, load=os.getloadavg())
+            print(count, restart, round(time.monotonic() - started, 1), best and best["E_LOCV4"], flush=True)
         write(complete=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("output", type=Path)
+    parser.add_argument("--mode", choices=("grad", "warm", "fast"), required=True)
+    parser.add_argument("--engine", choices=("cpu", "gpu", "auto"), default="cpu")
+    parser.add_argument("--counts", default="6,8")
+    parser.add_argument("--seeds", default="0,1,2,3,4,5,6,7")
+    parser.add_argument("--jobs", type=int, default=1)
+    args = parser.parse_args()
+    counts = list(map(int, args.counts.split(",")))
+    if not set(counts) <= EXPOSED:
+        parser.error("exposed counts only")
+    cases = [(n, int(s)) for n in counts for s in args.seeds.split(",")]
+    if args.jobs == 1:
+        run_file((args.output, cases, args.mode, args.engine))
+        return
+    tasks = [(args.output.with_suffix(f".{n}-{s}.jsonl"), [(n, s)], args.mode, args.engine) for n, s in cases]
+    started = time.monotonic()
+    with multiprocessing.get_context("spawn").Pool(args.jobs, maxtasksperchild=1) as pool:
+        pool.map(run_file, tasks, chunksize=1)
+    print("batch", len(tasks), "starts", round(time.monotonic() - started, 1), "s with", args.jobs, "at once")
 
 
 if __name__ == "__main__":
