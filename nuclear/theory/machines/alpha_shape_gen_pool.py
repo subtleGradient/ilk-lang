@@ -27,7 +27,8 @@ def allowed_counts(method):
 
 def matches_rule(commit, method):
     # Same rule tree on either side of the generated-papers history rewrite.
-    return commit == RULE_COMMITS[method] or (method == "v2" and commit == "b1ce2c4")
+    # v3 receipts carry 97842a2; the 2026-12-08 regenerable-files rewrite renamed that commit d5ce678.
+    return commit == RULE_COMMITS[method] or (method, commit) in (("v2", "b1ce2c4"), ("v3", "d5ce678"))
 
 
 def collect(paths, counts, method="v1"):
