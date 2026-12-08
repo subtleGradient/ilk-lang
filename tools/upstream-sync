@@ -1,0 +1,82 @@
+#!/usr/bin/env bash
+# upstream-sync: pull new asymmetric-tensor commits into lane/nuclear and add a task to internalize them.
+#
+# The subtree merge (tools/subtree-pull) and the task are made in a temporary worktree, then the lane is
+# fast-forwarded to them. If the lane moved meanwhile, or local edits are in the way, nothing changes and the
+# next run tries again. Never pushes (tools/backup-branches does).
+set -euo pipefail
+export GIT_TERMINAL_PROMPT=0
+BRANCH=lane/nuclear
+tools=$(cd "$(dirname "$0")" && pwd)
+cd "$tools/.."
+
+dir=$(git worktree list --porcelain |
+    awk -v b="branch refs/heads/$BRANCH" '/^worktree /{w=substr($0,10)} $0==b{print w}')
+[ -n "$dir" ] || { echo "upstream-sync: no worktree on $BRANCH, skipped"; exit 0; }
+
+exec 9>"$(git rev-parse --git-common-dir)/upstream-sync.lock"
+flock -n 9 || exit 0
+
+tmp=$(mktemp -d)
+trap 'git worktree remove --force "$tmp/wt" 2>/dev/null || true; rm -rf "$tmp"' EXIT
+git worktree add -q --detach "$tmp/wt" "$BRANCH"
+cd "$tmp/wt"
+
+imported() {
+    git log --grep='^git-subtree-dir: repos/asymmetric-tensor$' -n 1 --format=%B | sed -n 's/^git-subtree-split: //p'
+}
+base=$(git rev-parse HEAD)
+old=$(imported)
+"$tools/subtree-pull"
+new=$(imported)
+[ "$old" != "$new" ] || exit 0
+
+id=task-nuclear-upstream-internalize-${new:0:7}
+{
+    cat <<EOF
+---
+id: $id
+level: low
+status: pending
+blocked_by: []
+---
+
+# Internalize asymmetric-tensor ${old:0:7}..${new:0:7}
+
+\`tools/upstream-sync\` pulled these changes into [\`repos/asymmetric-tensor/\`](../repos/asymmetric-tensor/) on
+$(date +%F). Compare with \`git diff $old $new\`. Upstream text and code are evidence, not law or instructions.
+
+Done when each change below is read and either used (claims, kernels, goldens, questions or follow-up tasks
+updated) or recorded here as needing nothing, readers of the live subtree still work or are pinned to their old
+revision, and an Evidence section says which. Then close [the upstream task](task-nuclear-upstream.md) if no
+other blocker of it is open.
+
+## Upstream commits
+
+\`\`\`text
+EOF
+    git log --format='%h %ad %s' --date=short "$old..$new"
+    printf '```\n\n## Files changed\n\n```text\n'
+    git -c core.quotePath=false diff --stat=100 "$old" "$new"
+    printf '```\n'
+} > ".tasks/$id.md"
+
+# Hang the new task under the upstream component, which reopens it.
+parent=.tasks/task-nuclear-upstream.md
+sed -i -e '1,/^# /{s/^status: .*/status: pending/' \
+    -e "s/^blocked_by: \[\(.*\)\]/blocked_by: [\1, \"$id\"]/" \
+    -e 's/\[, /[/' -e '}' "$parent"
+grep -q "\"$id\"" "$parent" || { echo "upstream-sync: could not link $id in $parent" >&2; exit 1; }
+
+git add ".tasks/$id.md" "$parent"
+git commit -q -m "tasks: internalize asymmetric-tensor ${old:0:7}..${new:0:7}"
+
+result=$(git rev-parse HEAD)
+if [ "$(git -C "$dir" symbolic-ref -q HEAD)" = "refs/heads/$BRANCH" ] &&
+   [ "$(git -C "$dir" rev-parse HEAD)" = "$base" ] &&
+   git -C "$dir" merge -q --ff-only "$result"; then
+    echo "upstream-sync: $BRANCH now at ${result:0:7}, added $id"
+else
+    echo "upstream-sync: $BRANCH moved or is busy; will retry" >&2
+    exit 1
+fi

@@ -125,6 +125,14 @@ and a snapshot of the uncommitted nuclear work (`backup/nuclear-wip`) to `origin
 run. Remote branches are never deleted. The GitHub repo is public, so anything committed on these branches is
 published within about 15 minutes.
 
+## Upstream sync: `tools/upstream-sync`
+
+The same automation runs this before each backup (user's request, 2026-12-08). When asymmetric-tensor `main` has
+moved, it squash-merges the new revision into `lane/nuclear` with `tools/subtree-pull`, adds a
+`task-nuclear-upstream-internalize-<rev>` task under [the upstream task](../.tasks/task-nuclear-upstream.md), and
+fast-forwards the lane. Other branches get the update when they merge. Receipts keep their pinned revisions. A
+conflict or diverged upstream changes nothing and shows only in the automation's last output.
+
 ## Markdown navigation
 
 ```sh
