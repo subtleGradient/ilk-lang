@@ -10,7 +10,19 @@ from alpha_shape_gen_replay import same_shape
 from m05final_common import env_info, peak_rss_mib
 
 
-RULE_COMMITS = {"v1": "5a8abb3", "v2": "5d58c8c"}
+RULE_COMMITS = {"v1": "5a8abb3", "v2": "5d58c8c", "v3": "97842a2"}
+PANEL = Path(__file__).resolve().parents[1] / "results/alpha-shape-gen-panel.json"
+CERTIFICATE = 0.05  # v3: exact double gradient of an accepted fit (MeV/fm), as BFGS gtol
+
+
+def allowed_counts(method):
+    """Exposed cores always; v3 also the counts of a preregistered forecast panel."""
+    from alpha_shape_gen import EXPOSED
+
+    counts = set(EXPOSED)
+    if method == "v3" and PANEL.exists():
+        counts |= set(json.loads(PANEL.read_text())["counts"])
+    return counts
 
 
 def matches_rule(commit, method):
@@ -37,7 +49,7 @@ def collect(paths, counts, method="v1"):
                 if count not in attempts or start in attempts[count] or not 0 <= start < 4 * count:
                     raise ValueError(f"unexpected or repeated count/start {count}/{start}")
                 endpoint = dict(restart=start, status="local_failure", source=path.name)
-                if method == "v2":
+                if method in ("v2", "v3"):
                     from alpha_shape_gen_v2 import family
 
                     endpoint["family"] = family(start)
@@ -52,6 +64,8 @@ def collect(paths, counts, method="v1"):
                     (fit["count"], fit["restart"], fit["grid"]) != (count, start, row["grid"]) or
                     not fit["fit"]["success"] or len(fit["points"]) != count):
                 raise ValueError(f"{path}: invalid acceptance at line {i+1}")
+            if method == "v3" and not row["double_max_gradient"] <= CERTIFICATE:
+                continue  # failed certificate: the start stays a local failure
             endpoint.update(status="needs_grid_check", points=fit["points"], fit_grid=fit["grid"],
                             fit=fit["evaluation"], checks=[dict(grid=row["checked_grid"], **row["accepted"])])
     for count, runs in attempts.items():
@@ -115,7 +129,7 @@ def summarize(count, endpoints, cost_stop=False, method="v1"):
                 result.update(second_basin_gap_MeV=gap, second_basin_restart=endpoint["restart"])
         result["agreeing"].sort()
     diverse = True
-    if method == "v2":
+    if method in ("v2", "v3"):
         families = sorted({r["family"] for r in checked if r["restart"] in result["agreeing"]})
         result["agreeing_families"] = families
         diverse = len(families) >= 2
@@ -155,15 +169,15 @@ def main():
     parser.add_argument("out", type=Path)
     parser.add_argument("runs", type=Path, nargs="+")
     parser.add_argument("--counts", required=True, help="comma-separated alpha counts")
-    parser.add_argument("--method", choices=("v1", "v2"), default="v1")
+    parser.add_argument("--method", choices=("v1", "v2", "v3"), default="v1")
     parser.add_argument("--verify", action="store_true", help="compute any missing fine checks")
     parser.add_argument("--fast-receipt", type=Path)
     parser.add_argument("--stop-for-cost", action="store_true")
     args = parser.parse_args()
     counts = list(map(int, args.counts.split(",")))
-    from alpha_shape_gen import EXPOSED, evaluate
-    if not set(counts) <= EXPOSED or counts != sorted(set(counts)):
-        parser.error("replay only: use increasing distinct exposed counts")
+    from alpha_shape_gen import evaluate
+    if not set(counts) <= allowed_counts(args.method) or counts != sorted(set(counts)):
+        parser.error("use increasing distinct exposed (or, v3, preregistered) counts")
     if args.fast_receipt and not args.verify:
         parser.error("--fast-receipt requires --verify")
     start = time.monotonic()
