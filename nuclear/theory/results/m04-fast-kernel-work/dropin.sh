@@ -11,7 +11,7 @@ SCRIPT=trefoil_04_part2_quantum_gcm_z3_to_z7.py
 DIR=$(mktemp -d)
 trap 'rm -rf "$DIR"' EXIT
 cp "$ROOT/repos/asymmetric-tensor/Nuclear Geometry/$SCRIPT" "$DIR/"
-cp -R "$ROOT/proto/m04core.ilk" "$ROOT/proto/m05core.ilk" "$DIR/"
+cp -R "$ROOT/proto/m04core.ilk" "$ROOT/proto/m05core.ilk" "$ROOT/proto/common.ilk" "$DIR/"  # common.ilk is required since bcd87c1
 "$PYTHON" - "$DIR/$SCRIPT" <<'PY'
 import sys
 path = sys.argv[1]
