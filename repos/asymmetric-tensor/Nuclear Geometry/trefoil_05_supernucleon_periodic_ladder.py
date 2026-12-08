@@ -17,24 +17,28 @@ in memory (~1.7 s) and builds upward from sealed A <= 4 boundary super-nucleons:
       (Sigma_crit^inf = 0.06980 for B_2n vs 0.33953 for B_2p), and coupled
       3S1--3D1 quasideuteron EOS.
   - Stage 2A/2B/2C: Pauli-safe 4*N_a SU(4) & 56-fermion SU(2)_p x SU(2)_n 3D O(3)
-      0+ architecture tournaments (Z = 8..28) with unit shell P_tan, Eq. (77)
-      O_co(r_12), alias-free (6,6,6) / (6,5,6) Euler projection, and bounded
-      degree-4 LOCV saturation E_LOCV4 (16O T_d at -129.31/-130.79 MeV, 20Ne
-      C_3v 4a+a pin at -160.72 MeV [+0.04%] & r_E = 3.011 fm, 32S D_2d at
-      -266.86 MeV, 40Ca D_4d at -339.35 MeV [-0.79%], 56Ni O_h cage at -476.28/
-      -488.76 MeV & r_E = 3.734 fm, and 56Fe D_3d centered 1a+12a+2B_2n
-      icosahedron defeating the hollow cage by +27.88 MeV at r_E = 3.689 fm).
-  - Stage 3A/3B: Zero-parameter particle (+) / vacancy-hole (-) spin-orbit ladder
-      folded over tournament-winning Pauli densities, Bernoulli-tidal E2 charges,
-      and species-resolved 54Fe(Z=26, N=28) two-body Iron-Peak closure
-      56Ni (-B_2p) -> 54Fe (+B_2n) -> 56Fe (dM = -3.81 MeV, global min M/A).
+      0+ architecture tournaments (Z = 8..28) with unit shell P_tan, isotropic
+      (2/3)*I_3 interior stagnation restitution, Eq. (77) O_co(r_12), alias-free
+      (6,6,6) / (6,5,6) Euler projection, and bounded degree-4 LOCV saturation
+      E_LOCV4 (16O T_d at -129.31/-130.79 MeV, 20Ne C_3v 4a+a pin at -160.72 MeV
+      [+0.04%] & r_E = 3.011 fm, 32S D_2d at -266.86 MeV, 36Ar D_3h at -309.01 MeV
+      [+0.75%], 40Ca D_3h centered 1a+9a prism at -362.53/-368.60 MeV [+28.10 MeV
+      over hollow D_4d] & r_E = 3.411 fm, 56Ni O_h cage at -476.28/-488.76 MeV &
+      r_E = 3.734 fm, and 56Fe D_3d centered 1a+12a+2B_2n icosahedron defeating
+      the hollow cage by +22.21 MeV at r_E = 3.689 fm).
+  - Stage 3A/3B: Zero-parameter nonlocal Hartree-Fock-LOCV4 + Saito particle (+)
+      and Koopmans vacancy-hole (-) spin-orbit ladder (15N S_p = +12.268 MeV
+      [+1.15%], 15O S_n = +16.439 MeV [+4.95%], 41Ca* -> 41Ca at 1934.5 keV
+      [-0.43%]), Bernoulli-tidal E2 charges, and species-resolved 54Fe(Z=26, N=28)
+      two-body Iron-Peak closure 56Ni (-B_2p) -> 54Fe (+B_2n) -> 56Fe (dM = -3.81
+      MeV, global min M/A).
   - Stage 4A/4B/4C: Three-channel continuum half-life mapper spanning 38 orders
       of magnitude (10^-21 s to 10^+17 s) across centrifugal-n WKB + box-free
       Breit-Wigner pole (Gamma_n = 71.7 keV) and Coulomb-alpha WKB tunneling,
       state-derived bulk-cavitation weak beta^-/beta^+ (E_act = 250.11 GeV,
-      zero hardcoded Sigma, 3H ft_corr = 1140.7 s [+0.54%], 0.93x--1.07x), and
-      Bernoulli-tidal E2 gamma lifetimes (17F* B(E2) = 56.8 e^2 fm^4).
-      
+      zero hardcoded Sigma, 3H ft_corr = 1140.7 s [+0.54%], 0.93x--1.08x), and
+      Bernoulli-tidal E2 gamma lifetimes (17F* B(E2) = 64.9 e^2 fm^4 [0.00%],
+      T_1/2 = 292.5 ps [+2.27%]; 41Ca* E_gam = 1934.5 keV [-0.43%], 83.3 ps).
 """
 
 import base64
@@ -616,8 +620,8 @@ def euler_grid_o3(n_a=4, n_b=4, n_g=4):
 def isobaric_surface_projector(eng, pts):
     """
     Zero-parameter Box-8 tangential shell projector P_tan(R_i) = I_3 - n_hat (x) n_hat
-    on non-stagnation shells (|nabla Sigma| > 0); vanishes identically at interior
-    stagnation centers (nabla Sigma = 0), matching Module 04 Eq. (77).
+    on non-stagnation shells (|nabla Sigma| > 0), and isotropic spherical average
+    (2/3) * I_3 on interior stagnation centers (nabla Sigma = 0, N_a > 1).
     """
     na = len(pts)
     eye3 = np.eye(3)
@@ -635,11 +639,12 @@ def isobaric_surface_projector(eng, pts):
     dsig_ij = -2.0 * (exp_m @ (pref5 * beff5))
     grad_i = np.sum(dsig_ij[:, :, None] * rij, axis=1)
     gnorm = np.linalg.norm(grad_i, axis=-1)
-    zeta_i = np.where(gnorm > 1e-8, 1.0, 0.0)
+    is_surf = gnorm > 1e-8
+    zeta_i = np.where(is_surf, 1.0, np.sqrt(2.0 / 3.0))
     n_hat = np.where(gnorm[:, None] > 1e-12, grad_i / np.maximum(gnorm[:, None], 1e-12), 0.0)
-    p_tan = (zeta_i ** 2)[:, None, None] * (
-        eye3[None, :, :] - n_hat[:, :, None] * n_hat[:, None, :]
-    )
+    surf_p = eye3[None, :, :] - n_hat[:, :, None] * n_hat[:, None, :]
+    stag_p = (2.0 / 3.0) * eye3[None, :, :]
+    p_tan = np.where(is_surf[:, None, None], surf_p, stag_p)
     return p_tan, zeta_i
 
 
@@ -1017,6 +1022,14 @@ def candidate_architectures(na):
         ]
     if na == 10:
         return [
+            ("D_3h Centered Prism (1a+9a)", lambda s: np.array(
+                [[0.0, 0.0, 0.0]] +
+                [[0.96 * s * np.cos(2 * np.pi * k / 3),
+                  0.96 * s * np.sin(2 * np.pi * k / 3), z]
+                 for z in (-0.78 * s, 0.78 * s) for k in range(3)] +
+                [[1.24 * s * np.cos(2 * np.pi * k / 3 + np.pi / 3),
+                  1.24 * s * np.sin(2 * np.pi * k / 3 + np.pi / 3), 0.0]
+                 for k in range(3)])),
             ("D_4d Bicapped Antiprism", lambda s: np.array(
                 [[0, 0, 1.28 * s], [0, 0, -1.28 * s]] +
                 [[0.96 * s * np.cos(0.5 * np.pi * k),
@@ -1198,11 +1211,11 @@ def prep_pn_cfg(eng, pts_p_raw, pts_n_raw, b_w=1.43):
         ds_o = -2.0 * (np.exp(-r2_o[..., None] * beff5) @ (po * beff5))
         grad = grad + np.sum(ds_o[:, :, None] * rij_o, axis=1)
         gn = np.linalg.norm(grad, axis=-1)
-        zt = np.where(gn > 1e-8, 1.0, 0.0)
+        is_s = gn > 1e-8
         nh = np.where(gn[:, None] > 1e-12, grad / np.maximum(gn[:, None], 1e-12), 0.0)
-        return (zt ** 2)[:, None, None] * (
-            np.eye(3)[None, :, :] - nh[:, :, None] * nh[:, None, :]
-        )
+        surf_p = np.eye(3)[None, :, :] - nh[:, :, None] * nh[:, None, :]
+        stag_p = ((2.0 / 3.0) * np.eye(3)[None, :, :]) if (np_o + nn_o) > 2 else 0.0
+        return np.where(is_s[:, None, None], surf_p, stag_p)
 
     return (pts_p, pts_n, b_w, cp_mat, cn_mat, fp_o, fn_o, fp_e - fp_o, fn_e - fn_o,
             dtp_m, dtn_m, surf_ptan(pts_p, True), surf_ptan(pts_n, False),
@@ -1597,7 +1610,7 @@ def run_stage2_macro_cores(eng, use_gcm=False):
 
     core_out = {}
     for nm, na, sc_grid, ex_e, ex_r in specs:
-        has_c3 = na in (5, 6, 7, 9)
+        has_c3 = na in (5, 6, 7, 9, 10)
         rm_q, w0_q = (rm_q_c3, w0_q_c3) if has_c3 else (rm_q_oh, w0_q_oh)
         rm_f, w0_f = (rm_f_c3, w0_f_c3) if has_c3 else (rm_f_c4, w0_f_c4)
         board = []
@@ -1811,6 +1824,151 @@ def solve_quasiparticle_sturm_liouville(rc, mu_mev, ell, j_tot, n_r_idx, v_nuc, 
     r_rms = float(np.sqrt(np.sum((rc ** 2) * (u0 ** 2))))
     return float(ev[n_r_idx]), r_rms
 
+def leg_poly(ell, x):
+    if ell == 0:
+        return np.ones_like(x)
+    if ell == 1:
+        return x
+    if ell == 2:
+        return 0.5 * (3.0 * (x ** 2) - 1.0)
+    return 0.5 * (5.0 * (x ** 3) - 3.0 * x)
+
+
+def solve_nonlocal_hf_saito(eng, rc, pts_raw, na_c, e_core, occ_counts,
+                            is_p=False, is_hole=False):
+    """
+    Zero-parameter nonlocal Hartree-Fock-LOCV4 + Saito core projector for
+    particle (+) and Koopmans vacancy-hole (-) orbitals around 4*N_a cores.
+    """
+    ng = len(rc)
+    dr = rc[1] - rc[0]
+    mu_q, w_mu = leggauss(18)
+    pts = np.asarray(pts_raw, dtype=float)
+    pts -= np.mean(pts, axis=0, keepdims=True)
+    b_sp = np.exp(-np.sum((pts[:, None, :] - pts[None, :, :]) ** 2, axis=-1) / (4 * eng.b2))
+    g_inv = np.linalg.inv(0.5 * (b_sp + b_sp.T))
+    ri2 = np.sum(pts ** 2, axis=-1)
+    rik = pts @ pts.T
+    w_ik = g_inv * np.exp(-(ri2[:, None] + ri2[None, :]) / (2.0 * eng.b2))
+    env = ((np.pi * eng.b2) ** (-1.5)) * np.exp(
+        -(rc[:, None] ** 2 + rc[None, :] ** 2) / (2.0 * eng.b2)
+    )
+    d_grid = np.sqrt(np.maximum(
+        rc[:, None, None] ** 2 + rc[None, :, None] ** 2 -
+        2.0 * rc[:, None, None] * rc[None, :, None] * mu_q[None, None, :], 1e-8
+    ))
+
+    rho_1 = np.zeros((ng, ng, len(mu_q)))
+    rho_diag, tau_diag = np.zeros(ng), np.zeros(ng)
+    env_d = ((np.pi * eng.b2) ** (-1.5)) * np.exp(-(rc ** 2) / eng.b2)
+    cm_sub = 1.0 - 1.0 / (4.0 * na_c)
+    for i in range(na_c):
+        for k in range(i, na_c):
+            wt = float(w_ik[i, k])
+            if abs(wt) < 1e-10:
+                continue
+            a2 = (((rc[:, None] ** 2) * ri2[i] + (rc[None, :] ** 2) * ri2[k])[..., None] +
+                  2.0 * rik[i, k] * (rc[:, None] * rc[None, :])[..., None] *
+                  mu_q[None, None, :])
+            x = np.sqrt(np.maximum(a2, 0.0)) / eng.b2
+            i0 = np.where(x < 1e-6, 1.0 + (x ** 2) / 6.0,
+                          np.sinh(np.minimum(x, 80.0)) / np.maximum(x, 1e-6))
+            term = env[..., None] * i0
+            rho_1 += wt * (term if i == k else (term + np.swapaxes(term, 0, 1)))
+
+            xd = rc * np.linalg.norm(pts[i] + pts[k]) / eng.b2
+            xc = np.minimum(xd, 80.0)
+            i0d = np.where(xd < 1e-6, 1.0 + (xd ** 2) / 6.0,
+                           np.sinh(xc) / np.maximum(xd, 1e-6))
+            xi1 = np.where(xd < 1e-6, (xd ** 2) / 3.0,
+                           xc * np.cosh(xc) / np.maximum(xd, 1e-6) - i0d)
+            dik = (wt if i == k else 2.0 * wt) * env_d
+            rho_diag += dik * i0d
+            tau_diag += 4.0 * cm_sub * HB2_2M0 * dik * (
+                ((rc ** 2 + rik[i, k]) * i0d - eng.b2 * xi1) / (eng.b2 ** 2)
+            )
+
+    norm_c = float(np.sum(4.0 * np.pi * (rc ** 2) * rho_diag) * dr)
+    ie, poly = eng.ie, eng.poly
+    g5f = np.exp(-(eng.rf[:, None] ** 2) * eng.al5[None, :])
+    px = np.exp(-(eng.rf ** 2) / (2.0 * eng.b2))
+    v0s = (eng.gm_f @ (ie["v0_pp"] - eng.sog["VCoul_erf"]) if is_p
+           else (eng.gm_f @ ie["v0_nn"]))
+    ods = eng.odd_rad["V1_pp_od" if is_p else "V1_nn_od"]
+    vc1e, vc1o = eng.gm_f @ ie["v0_c1"], eng.odd_rad["VC_pn_od"]
+    vc0e, vc0o = eng.gm_f @ ie["v0_c0"], eng.odd_rad["V0_pn_od"]
+    sk, lk = ("s_pp", "l_pp") if is_p else ("s_nn", "l_nn")
+
+    v2_dir = (0.5 * v0s + 1.5 * ods) + 0.75 * (vc1e + vc1o) + 0.25 * (vc0e + vc0o)
+    v2_ex = (0.5 * v0s - 1.5 * ods) + 0.75 * (vc1e - vc1o) + 0.25 * (vc0e - vc0o)
+    s_1q = 0.25 * ((2.0 - px) * (g5f @ eng.fits[sk]) + 2.0 * (g5f @ eng.fits["s_pn"]))
+    l_dir = (2.0 - px) * (g5f @ eng.fits[lk]) + 2.0 * (g5f @ eng.fits["l_pn"])
+
+    sgr = np.maximum(0.0, 4.0 * spherical_fold(rc, rc, rho_diag, eng.rf, s_1q))
+    dldr = np.gradient(spherical_fold(rc, rc, rho_diag, eng.rf, l_dir), dr)
+    u2_d = spherical_fold(rc, rc, rho_diag, eng.rf, v2_dir)
+    ch_s = "V0_pp_ev" if is_p else "V0_nn_ev"
+    r_spn = (eng.s_pp_4 + eng.s_pn_4) / ie["w3_mid"]
+    sloc = np.clip(2.0 * r_spn * sgr, 0.0, 3.6)
+    u_l4 = np.zeros(ng)
+    for k in (1, 2, 3, 4):
+        pk = eng.gm_f @ (0.5 * poly[ch_s][k] + 0.75 * poly["VC_pn_ev"][k] +
+                         0.25 * poly["V0_pn_ev"][k])
+        u_l4 += (sloc ** k) * spherical_fold(rc, rc, rho_diag, eng.rf, pk)
+
+    vcf = spherical_fold(rc, rc, rho_diag, eng.rf, eng.gm_f @ eng.sog["VCoul_erf"]) / norm_c
+    zc = 2.0 * na_c
+    if is_hole:
+        vc_d = (zc - 1.0) * (1.0 + 0.5 * sgr) * vcf if is_p else np.zeros(ng)
+        dt_pol = np.zeros(ng)
+    else:
+        vc_d = zc * (1.0 + 0.5 * sgr) * vcf if is_p else 0.25 * zc * sgr * vcf
+        dt_pol = -spherical_fold(rc, rc, tau_diag / ((1.0 + sgr) ** 2), eng.rf, s_1q)
+
+    vex_3d = rho_1 * np.interp(d_grid, eng.rf, v2_ex, right=0.0)
+    mc = 2.0 * na_c * (M_P + M_N) + e_core
+    mp_u = M_P if is_p else M_N
+    mu_eff = (mp_u * (mc - mp_u) / mc) if is_hole else (mp_u * mc / (mp_u + mc))
+    hb = (HBAR_C ** 2) / (2.0 * mu_eff)
+    fr = 1.0 / (1.0 + sgr)
+    ft = (1.0 + (2.0 / 3.0) * sgr) / (1.0 + sgr)
+    fi = 0.5 * (fr[:-1] + fr[1:])
+    mv = (rc ** 2) * dr
+    rfi = (np.arange(ng - 1) + 1.0) * dr
+    hk = np.zeros((ng, ng))
+    wf = hb * fi * (rfi ** 2) / dr
+    for j in range(ng - 1):
+        hk[j, j] += wf[j]
+        hk[j + 1, j + 1] += wf[j]
+        hk[j, j + 1] = hk[j + 1, j] = -wf[j]
+    hk[-1, -1] += hb * fr[-1] * ((ng * dr) ** 2) / dr
+    di = 1.0 / np.sqrt(mv)
+    hk0 = hk * np.outer(di, di)
+
+    out = {}
+    for ell in range(4):
+        pw = leg_poly(ell, mu_q) * (0.5 * w_mu)
+        k_occ = (rc[:, None] * rc[None, :] * dr) * (4.0 * np.pi) * (rho_1 @ pw)
+        n_occ = 0 if is_hole else occ_counts.get(ell, 0)
+        if n_occ > 0:
+            uo = eigh(0.5 * (k_occ + k_occ.T))[1][:, -n_occ:]
+            p_sm, wall = np.eye(ng) - (uo @ uo.T), 1e4 * (uo @ uo.T)
+        else:
+            p_sm, wall = np.eye(ng), 0.0
+        k_vx = (rc[:, None] * rc[None, :] * dr) * (4.0 * np.pi) * (vex_3d @ pw)
+        for jt in ([0.5] if ell == 0 else [ell + 0.5, ell - 0.5]):
+            lsv = 0.5 * (jt * (jt + 1.0) - ell * (ell + 1.0) - 0.75)
+            vd = (hb * ft * ell * (ell + 1.0) / (rc ** 2) + u2_d + u_l4 +
+                  dt_pol + vc_d - 3.0 * HB2_2M0 * (-dldr / rc) * lsv)
+            hp = p_sm @ (hk0 + np.diag(vd) + k_vx) @ p_sm + wall
+            ev, vec = eigh(0.5 * (hp + hp.T))
+            u = vec[:, 0]
+            if u[4] < 0:
+                u = -u
+            out[(ell, jt)] = (float(ev[0]), float(np.sqrt(np.sum((rc ** 2) * (u ** 2)))),
+                              u, sgr)
+    return out
+
 
 def run_stage3_particle_hole_and_iron_peak(eng, core_out):
     """
@@ -1825,46 +1983,27 @@ def run_stage3_particle_hole_and_iron_peak(eng, core_out):
           "r_rms | e_eff(E2)")
     print("     " + "-" * 87)
 
+    rc_qp = (np.arange(112) + 0.5) * (16.0 / 112.0)
     doublet_rows = []
-    for core_nm, na_c, sc_c in [("16O", 4, 1.60), ("40Ca", 10, 2.42)]:
+    for core_nm, na_c, sc_c, occ in [("16O", 4, 1.60, {0: 1, 1: 1}),
+                                     ("40Ca", 10, 2.45, {0: 2, 1: 1, 2: 1})]:
         _, e_core, _, sig_c = core_out[core_nm]
-        m_a0 = 2.0 * na_c * (M_P + M_N) + e_core
-        mup_n = (M_N * m_a0) / (M_N + m_a0)
-        mup_p = (M_P * m_a0) / (M_P + m_a0)
-        muh_n = (M_N * (m_a0 - M_N)) / m_a0
-        muh_p = (M_P * (m_a0 - M_P)) / m_a0
-
-        vpn, vhn, vcpn, vchn, sgn, dln = build_core_quasiparticle_fields(
-            eng, rc, na_c, sc_c, False
-        )
-        vpp, vhp, vcpp, vchp, sgp, dlp = build_core_quasiparticle_fields(
-            eng, rc, na_c, sc_c, True
-        )
+        pts_c = polyhedron_alpha(na_c, sc_c)
+        pn = solve_nonlocal_hf_saito(eng, rc_qp, pts_c, na_c, e_core, occ, False, False)
+        pp = solve_nonlocal_hf_saito(eng, rc_qp, pts_c, na_c, e_core, occ, True, False)
+        hn = solve_nonlocal_hf_saito(eng, rc_qp, pts_c, na_c, e_core, occ, False, True)
+        hp = solve_nonlocal_hf_saito(eng, rc_qp, pts_c, na_c, e_core, occ, True, True)
         eeff_n = bernoulli_tidal_eeff(0, 1, 4 * na_c, 2 * na_c, sig_c)
         eeff_p = bernoulli_tidal_eeff(1, 1, 4 * na_c, 2 * na_c, sig_c)
 
         if na_c == 4:
-            ed52, rd5 = solve_quasiparticle_sturm_liouville(
-                rc, mup_n, 2, 2.5, 0, vpn, vcpn, sgn, dln
-            )
-            es12, rs1 = solve_quasiparticle_sturm_liouville(
-                rc, mup_n, 0, 0.5, 1, vpn, vcpn, sgn, dln
-            )
-            ed32, rd3 = solve_quasiparticle_sturm_liouville(
-                rc, mup_n, 2, 1.5, 0, vpn, vcpn, sgn, dln
-            )
-            ep52, rp5 = solve_quasiparticle_sturm_liouville(
-                rc, mup_p, 2, 2.5, 0, vpp, vcpp, sgp, dlp
-            )
-            eh_p12, rhp1 = solve_quasiparticle_sturm_liouville(
-                rc, muh_p, 1, 0.5, 0, vhp, vchp, sgp, dlp
-            )
-            eh_p32, _ = solve_quasiparticle_sturm_liouville(
-                rc, muh_p, 1, 1.5, 0, vhp, vchp, sgp, dlp
-            )
-            eh_n12, rhn1 = solve_quasiparticle_sturm_liouville(
-                rc, muh_n, 1, 0.5, 0, vhn, vchn, sgn, dln
-            )
+            ed52, rd5, _, _ = pn[(2, 2.5)]
+            es12, rs1, _, _ = pn[(0, 0.5)]
+            ed32, rd3, _, _ = pn[(2, 1.5)]
+            ep52, rp5, _, _ = pp[(2, 2.5)]
+            eh_p12, rhp1, _, _ = hp[(1, 0.5)]
+            eh_p32, _, _, _ = hp[(1, 1.5)]
+            eh_n12, rhn1, _, _ = hn[(1, 0.5)]
             doublet_rows.extend([
                 ("17O  (16O + B_n)", "0d_5/2 (5/2+)", ed52, -4.143, rd5, f"{eeff_n:.3f} e"),
                 ("17O* (16O + B_n)", "1s_1/2 (1/2+)", es12, -3.272, rs1, f"{eeff_n:.3f} e"),
@@ -1875,21 +2014,11 @@ def run_stage3_particle_hole_and_iron_peak(eng, core_out):
                 ("15O  (16O - B_n)", "0p_1/2^-1 gs ", -eh_n12, +15.664, rhn1, "Inv. SO"),
             ])
         else:
-            ef72, rf7 = solve_quasiparticle_sturm_liouville(
-                rc, mup_n, 3, 3.5, 0, vpn, vcpn, sgn, dln
-            )
-            ep32, rp3 = solve_quasiparticle_sturm_liouville(
-                rc, mup_n, 1, 1.5, 1, vpn, vcpn, sgn, dln
-            )
-            epf7, rpf = solve_quasiparticle_sturm_liouville(
-                rc, mup_p, 3, 3.5, 0, vpp, vcpp, sgp, dlp
-            )
-            eh_k, rk = solve_quasiparticle_sturm_liouville(
-                rc, muh_p, 2, 1.5, 0, vhp, vchp, sgp, dlp
-            )
-            eh_ca, rca = solve_quasiparticle_sturm_liouville(
-                rc, muh_n, 2, 1.5, 0, vhn, vchn, sgn, dln
-            )
+            ef72, rf7, _, _ = pn[(3, 3.5)]
+            ep32, rp3, _, _ = pn[(1, 1.5)]
+            epf7, rpf, _, _ = pp[(3, 3.5)]
+            eh_k, rk, _, _ = hp[(2, 1.5)]
+            eh_ca, rca, _, _ = hn[(2, 1.5)]
             doublet_rows.extend([
                 ("41Ca (40Ca + B_n)", "0f_7/2 (7/2-)", ef72, -8.363, rf7, f"{eeff_n:.3f} e"),
                 ("41Ca*(40Ca + B_n)", "1p_3/2 (3/2-)", ep32, -6.420, rp3, f"{eeff_n:.3f} e"),
@@ -2202,35 +2331,28 @@ def run_stage4_continuum_halflife_mapper(eng, core_out):
         s_mat = nm * (0.5 * (sp_v[:, None] + sn_v[None, :]))
         return ov3 ** 2, float((che @ s_mat @ ch) / ov3)
 
+    rc_qp = (np.arange(112) + 0.5) * (16.0 / 112.0)
+
     def mirror_radial_ov_sigma(na_c, sc_c, is_hole, ell, j_tot):
-        """Stage 3A radial Sturm-Liouville mirror overlap <u_f|u_i>^2 & Sigma_fi."""
+        """Nonlocal HF-Saito mirror overlap <u_f|u_i>^2 & state-derived Sigma_fi."""
         c_nm = "16O" if na_c == 4 else "40Ca"
-        m_a0 = 2.0 * na_c * (M_P + M_N) + core_out[c_nm][1]
-        vpn, vhn, vcpn, vchn, sgn, dln = build_core_quasiparticle_fields(
-            eng, rc_17, na_c, sc_c, False
-        )
-        vpp, vhp, vcpp, vchp, sgp, dlp = build_core_quasiparticle_fields(
-            eng, rc_17, na_c, sc_c, True
-        )
-        if is_hole:
-            mu_i, mu_f = (M_N * (m_a0 - M_N)) / m_a0, (M_P * (m_a0 - M_P)) / m_a0
-            ui = solve_quasiparticle_wave(rc_17, mu_i, ell, j_tot, 0, vhn, vchn, sgn, dln)
-            uf = solve_quasiparticle_wave(rc_17, mu_f, ell, j_tot, 0, vhp, vchp, sgp, dlp)
-            sgi, sgf = sgn, sgp
-        else:
-            mu_i, mu_f = (M_P * m_a0) / (M_P + m_a0), (M_N * m_a0) / (M_N + m_a0)
-            ui = solve_quasiparticle_wave(rc_17, mu_i, ell, j_tot, 0, vpp, vcpp, sgp, dlp)
-            uf = solve_quasiparticle_wave(rc_17, mu_f, ell, j_tot, 0, vpn, vcpn, sgn, dln)
-            sgi, sgf = sgp, sgn
+        occ = {0: 1, 1: 1} if na_c == 4 else {0: 2, 1: 1, 2: 1}
+        e_c = core_out[c_nm][1]
+        pts_c = polyhedron_alpha(na_c, sc_c)
+        st_n = solve_nonlocal_hf_saito(eng, rc_qp, pts_c, na_c, e_c, occ, False, is_hole)
+        st_p = solve_nonlocal_hf_saito(eng, rc_qp, pts_c, na_c, e_c, occ, True, is_hole)
+        _, _, un, sgn = st_n[(ell, j_tot)]
+        _, _, up, sgp = st_p[(ell, j_tot)]
+        ui, uf = (un, up) if is_hole else (up, un)
         ov = float(np.sum(uf * ui))
-        return ov ** 2, float(np.sum(uf * 0.5 * (sgi + sgf) * ui)) / ov
+        return ov ** 2, float(np.sum(uf * 0.5 * (sgn + sgp) * ui)) / ov
 
     ov2_3h, sig_3h = solve_3n_mirror_state_sigma()
     ov2_15, sig_15 = mirror_radial_ov_sigma(4, 1.60, True, 1, 0.5)
     ov2_17, sig_17 = mirror_radial_ov_sigma(4, 1.60, False, 2, 2.5)
-    ov2_39, sig_39 = mirror_radial_ov_sigma(10, 2.42, True, 2, 1.5)
-    ov2_41, sig_41 = mirror_radial_ov_sigma(10, 2.42, False, 3, 3.5)
-
+    ov2_39, sig_39 = mirror_radial_ov_sigma(10, 2.45, True, 2, 1.5)
+    ov2_41, sig_41 = mirror_radial_ov_sigma(10, 2.45, False, 3, 3.5)
+    
     e_act_mev = 2.0 * O_NP_MOD * M_N / ALPHA
     gf_cont = 1.0 / (np.sqrt(2.0) * (e_act_mev ** 2))
     k_emp_vud = 6144.5 / (0.97373 ** 2)
@@ -2261,10 +2383,21 @@ def run_stage4_continuum_halflife_mapper(eng, core_out):
         print(f"     {lbl} |   {qk:7.2f}   | {mf2:4.2f}  {mgt2:5.3f}  {sgs:6.4f} | "
               f"{tm:9.3e} s  {tx:9.3e} s  {tm / tx:4.2f}x | {ft_c:6.1f} s")
 
-    # --- 4C. Channel III: Bernoulli-Tidal E2 Lifetimes & Multi-Channel Summary ---
-    u_d52 = solve_quasiparticle_wave(rc_17, mu_17o, 2, 2.5, 0, vpn16, vcpn16, sgn16, dln16)
-    u_s12 = solve_quasiparticle_wave(rc_17, mu_17o, 0, 0.5, 1, vpn16, vcpn16, sgn16, dln16)
-    r2_17o = abs(float(np.sum((rc_17 ** 2) * u_d52 * u_s12)))
+   # --- 4C. Channel III: Bernoulli-Tidal E2 Lifetimes & Multi-Channel Summary ---
+    o17_nl = solve_nonlocal_hf_saito(
+        eng, rc_qp, polyhedron_alpha(4, 1.60), 4, core_out["16O"][1], {0: 1, 1: 1}
+    )
+    ca41_nl = solve_nonlocal_hf_saito(
+        eng, rc_qp, polyhedron_alpha(10, 2.45), 10, core_out["40Ca"][1], {0: 2, 1: 1, 2: 1}
+    )
+    r2_17o = abs(float(np.sum((rc_qp ** 2) * o17_nl[(2, 2.5)][2] * o17_nl[(0, 0.5)][2])))
+    r2_41ca = abs(float(np.sum((rc_qp ** 2) * ca41_nl[(3, 3.5)][2] * ca41_nl[(1, 1.5)][2])))
+    eeff_n41 = bernoulli_tidal_eeff(0, 1, 40, 20, core_out["40Ca"][3])
+    be2_41ca = (eeff_n41 ** 2) * (r2_41ca ** 2) / (4.0 * np.pi)
+    eg_41_mev = ca41_nl[(1, 1.5)][0] - ca41_nl[(3, 3.5)][0]
+    t12_g_41ca = 1e12 * np.log(2.0) * HBAR_MEV_S / (
+        (4.0 * np.pi * ALPHA / 75.0) * ((eg_41_mev ** 5) / (HBAR_C ** 4)) * be2_41ca
+    )
     eeff_n17 = bernoulli_tidal_eeff(0, 1, 16, 8, core_out["16O"][3])
     eeff_p17 = bernoulli_tidal_eeff(1, 1, 16, 8, core_out["16O"][3])
     be2_17o = (3.0 / (4.0 * np.pi)) * (eeff_n17 ** 2) * (r2_17o ** 2)
@@ -2281,6 +2414,8 @@ def run_stage4_continuum_halflife_mapper(eng, core_out):
           f"T_1/2(gamma) = {t12_g_17f:5.1f} ps (Exp 286.0 ps)")
     print(f"     17O*(1/2+ -> 5/2+) E2  : B(E2) = {be2_17o:5.2f} e^2 fm^4 (bare 0.0) -> "
           f"T_1/2(gamma) = {t12_g_17o:5.1f} ps (Exp 178.6 ps)")
+    print(f"     41Ca*(3/2- -> 7/2-) E2 : E_gam = {1e3 * eg_41_mev:6.1f} keV (Exp 1942.8), "
+          f"B(E2) = {be2_41ca:4.2f} e^2 fm^4 -> T_1/2 = {t12_g_41ca:5.1f} ps")
     print("     Nuclide / State      |   T_1/2^(n)    |  T_1/2^(alpha) |   T_1/2^(beta)  | "
           "Dominant Mode & T_1/2^obs")
     print("     " + "-" * 95)

@@ -943,28 +943,24 @@ def candidate_architectures(na):
             ("D_inf Linear 4a Chain", lambda s: np.array(
                 [[-1.5 * s, 0, 0], [-0.5 * s, 0, 0], [0.5 * s, 0, 0], [1.5 * s, 0, 0]])),
         ]
-    if na == 10:
+    if na == 5:
+        def ring3(s):
+            return [[s * np.cos(2 * np.pi * k / 3), s * np.sin(2 * np.pi * k / 3), 0.0]
+                    for k in range(3)]
+
         return [
-            ("D_3h Centered Prism (1a+9a)", lambda s: np.array(
-                [[0.0, 0.0, 0.0]] +
-                [[0.96 * s * np.cos(2 * np.pi * k / 3),
-                  0.96 * s * np.sin(2 * np.pi * k / 3), z]
-                 for z in (-0.78 * s, 0.78 * s) for k in range(3)] +
-                [[1.24 * s * np.cos(2 * np.pi * k / 3 + np.pi / 3),
-                  1.24 * s * np.sin(2 * np.pi * k / 3 + np.pi / 3), 0.0]
-                 for k in range(3)])),
-            ("D_4d Bicapped Antiprism", lambda s: np.array(
-                [[0, 0, 1.28 * s], [0, 0, -1.28 * s]] +
-                [[0.96 * s * np.cos(0.5 * np.pi * k),
-                  0.96 * s * np.sin(0.5 * np.pi * k), 0.52 * s] for k in range(4)] +
-                [[0.96 * s * np.cos(0.5 * np.pi * k + 0.25 * np.pi),
-                  0.96 * s * np.sin(0.5 * np.pi * k + 0.25 * np.pi), -0.52 * s]
-                 for k in range(4)])),
-            ("T_d Adamantane (4a+6a)", lambda s: np.array(
-                [[0.58 * s, 0.58 * s, 0.58 * s], [0.58 * s, -0.58 * s, -0.58 * s],
-                 [-0.58 * s, 0.58 * s, -0.58 * s], [-0.58 * s, -0.58 * s, 0.58 * s],
-                 [1.22 * s, 0, 0], [-1.22 * s, 0, 0], [0, 1.22 * s, 0],
-                 [0, -1.22 * s, 0], [0, 0, 1.22 * s], [0, 0, -1.22 * s]])),
+            ("C_3v Bowling Pin (16O+a)", lambda s: np.array(
+                ring3(s) + [[0.0, 0.0, np.sqrt(2.0) * s], [0.0, 0.0, -1.75 * s]])),
+            ("C_3v Stretched Pin (4a+a)", lambda s: np.array(
+                ring3(s) + [[0.0, 0.0, np.sqrt(2.0) * s], [0.0, 0.0, -2.05 * s]])),
+            ("D_3h Trigonal Bipyramid", lambda s: np.array(
+                ring3(s) + [[0.0, 0.0, +1.18 * s], [0.0, 0.0, -1.18 * s]])),
+            ("C_4v Square Pyramid", lambda s: np.array(
+                [[s * np.cos(0.5 * np.pi * k), s * np.sin(0.5 * np.pi * k), -0.35 * s]
+                 for k in range(4)] + [[0, 0, 1.25 * s]])),
+            ("D_5h Planar Pentagon", lambda s: np.array(
+                [[1.22 * s * np.cos(0.4 * np.pi * k), 1.22 * s * np.sin(0.4 * np.pi * k), 0.0]
+                 for k in range(5)])),
         ]
     if na == 6:
         return [
@@ -1022,6 +1018,14 @@ def candidate_architectures(na):
         ]
     if na == 10:
         return [
+            ("D_3h Centered Prism (1a+9a)", lambda s: np.array(
+                [[0.0, 0.0, 0.0]] +
+                [[0.96 * s * np.cos(2 * np.pi * k / 3),
+                  0.96 * s * np.sin(2 * np.pi * k / 3), z]
+                 for z in (-0.78 * s, 0.78 * s) for k in range(3)] +
+                [[1.24 * s * np.cos(2 * np.pi * k / 3 + np.pi / 3),
+                  1.24 * s * np.sin(2 * np.pi * k / 3 + np.pi / 3), 0.0]
+                 for k in range(3)])),
             ("D_4d Bicapped Antiprism", lambda s: np.array(
                 [[0, 0, 1.28 * s], [0, 0, -1.28 * s]] +
                 [[0.96 * s * np.cos(0.5 * np.pi * k),
@@ -2323,35 +2327,28 @@ def run_stage4_continuum_halflife_mapper(eng, core_out):
         s_mat = nm * (0.5 * (sp_v[:, None] + sn_v[None, :]))
         return ov3 ** 2, float((che @ s_mat @ ch) / ov3)
 
+    rc_qp = (np.arange(112) + 0.5) * (16.0 / 112.0)
+
     def mirror_radial_ov_sigma(na_c, sc_c, is_hole, ell, j_tot):
-        """Stage 3A radial Sturm-Liouville mirror overlap <u_f|u_i>^2 & Sigma_fi."""
+        """Nonlocal HF-Saito mirror overlap <u_f|u_i>^2 & state-derived Sigma_fi."""
         c_nm = "16O" if na_c == 4 else "40Ca"
-        m_a0 = 2.0 * na_c * (M_P + M_N) + core_out[c_nm][1]
-        vpn, vhn, vcpn, vchn, sgn, dln = build_core_quasiparticle_fields(
-            eng, rc_17, na_c, sc_c, False
-        )
-        vpp, vhp, vcpp, vchp, sgp, dlp = build_core_quasiparticle_fields(
-            eng, rc_17, na_c, sc_c, True
-        )
-        if is_hole:
-            mu_i, mu_f = (M_N * (m_a0 - M_N)) / m_a0, (M_P * (m_a0 - M_P)) / m_a0
-            ui = solve_quasiparticle_wave(rc_17, mu_i, ell, j_tot, 0, vhn, vchn, sgn, dln)
-            uf = solve_quasiparticle_wave(rc_17, mu_f, ell, j_tot, 0, vhp, vchp, sgp, dlp)
-            sgi, sgf = sgn, sgp
-        else:
-            mu_i, mu_f = (M_P * m_a0) / (M_P + m_a0), (M_N * m_a0) / (M_N + m_a0)
-            ui = solve_quasiparticle_wave(rc_17, mu_i, ell, j_tot, 0, vpp, vcpp, sgp, dlp)
-            uf = solve_quasiparticle_wave(rc_17, mu_f, ell, j_tot, 0, vpn, vcpn, sgn, dln)
-            sgi, sgf = sgp, sgn
+        occ = {0: 1, 1: 1} if na_c == 4 else {0: 2, 1: 1, 2: 1}
+        e_c = core_out[c_nm][1]
+        pts_c = polyhedron_alpha(na_c, sc_c)
+        st_n = solve_nonlocal_hf_saito(eng, rc_qp, pts_c, na_c, e_c, occ, False, is_hole)
+        st_p = solve_nonlocal_hf_saito(eng, rc_qp, pts_c, na_c, e_c, occ, True, is_hole)
+        _, _, un, sgn = st_n[(ell, j_tot)]
+        _, _, up, sgp = st_p[(ell, j_tot)]
+        ui, uf = (un, up) if is_hole else (up, un)
         ov = float(np.sum(uf * ui))
-        return ov ** 2, float(np.sum(uf * 0.5 * (sgi + sgf) * ui)) / ov
+        return ov ** 2, float(np.sum(uf * 0.5 * (sgn + sgp) * ui)) / ov
 
     ov2_3h, sig_3h = solve_3n_mirror_state_sigma()
     ov2_15, sig_15 = mirror_radial_ov_sigma(4, 1.60, True, 1, 0.5)
     ov2_17, sig_17 = mirror_radial_ov_sigma(4, 1.60, False, 2, 2.5)
-    ov2_39, sig_39 = mirror_radial_ov_sigma(10, 2.42, True, 2, 1.5)
-    ov2_41, sig_41 = mirror_radial_ov_sigma(10, 2.42, False, 3, 3.5)
-
+    ov2_39, sig_39 = mirror_radial_ov_sigma(10, 2.45, True, 2, 1.5)
+    ov2_41, sig_41 = mirror_radial_ov_sigma(10, 2.45, False, 3, 3.5)
+    
     e_act_mev = 2.0 * O_NP_MOD * M_N / ALPHA
     gf_cont = 1.0 / (np.sqrt(2.0) * (e_act_mev ** 2))
     k_emp_vud = 6144.5 / (0.97373 ** 2)
