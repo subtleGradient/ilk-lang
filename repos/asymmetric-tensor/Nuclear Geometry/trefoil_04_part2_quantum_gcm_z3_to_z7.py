@@ -10,23 +10,28 @@ Evaluates the U(N_q)-covariant 2B+3B+4B inclusion-exclusion Hamiltonian, sealed-
 continuum inertia, and super-nucleon Jacobi closures across Z = 1..7 (A = 2..14)
 with zero retuned Hamiltonian, spin-orbit, or effective-charge parameters:
   (1) U(N_q)-Covariant Exterior Minors & LOCV Healing (Secs. 12.3 & 13.1):
-      Verifies division-free SVD minors C^(1), C^(2), C^(3) (~3e-15), U(N_q)
-      unitary orbital invariance (~7e-14 MeV), reverse-Euler Hermiticity
-      (~3e-14 MeV), 35 fm 3-alpha size-extensivity, and Neumann zero-slope LOCV
-      healing d_LOCV(3S1) = 2.364 fm (~R_3 = 2.290 fm).
+      Verifies division-free SVD minors C^(1,2) (7.16e-13) & C^(3) (7.93e-15),
+      U(N_q) unitary orbital invariance (3.07e-14 MeV), reverse-Euler Hermiticity
+      (3.47e-14 MeV), Q_2 CM-shift invariance (1.51e-14), 35 fm 3-alpha size-
+      extensivity (ZPE = +25.0847 MeV), and Neumann zero-slope LOCV healing
+      d_LOCV(3S1) = 2.364 fm (~R_3 = 2.290 fm).
   (2) Additive 12C Rotor Budget, Plebanski B(E2), 8Be WKB Width, & Jacobi Hoyle
       (Secs. 13.3 & 14.1): Reproduces 12C E_0 = -92.288 MeV (+0.14%), additive
-      2+_1 rotational stiffness, Plebanski cavity B(E2 down) = 7.73 e^2 fm^4
-      (-0.90%), pure-Helmholtz 8Be sub-barrier resonance
-      with zero-parameter WKB tunneling width Gamma_WKB = 18.9 eV (R_out = 62.7 fm),
-      and S_3-symmetric coupled-K (0,4,6) 3-alpha Jacobi Hoyle 0+_2 (Ex = 7.466 MeV, -2.46%).
+      2+_1 rotational stiffness (Pocket 1692.0 + Box_rad +1714.8 + Box_tan +748.4
+      - 0.8 recoil = 4154.5 keV), Plebanski cavity B(E2 down) = 6.61 e^2 fm^4
+      (bare 7.93, reciprocity 1.69e-14), pure-Helmholtz 8Be sub-barrier resonance
+      (-56.226 MeV, S_weak = -0.261 MeV) with zero-parameter WKB tunneling width
+      Gamma_WKB = 17.8 eV (R_out = 62.72 fm), and S_3-symmetric coupled-K (0,4,6)
+      3-alpha Jacobi Hoyle 0+_2 (E = -83.917 MeV, Ex = 8.371 MeV, +9.37%).
   (3) Converged Z = 2..7 Ground States, Seam Cleavage, & Lab Gamma-Ray Ledgers
-      (Tables 10, 11, & 12): Reproduces T-bridge 6Li (2119.8 keV, SU(2) phase-locked
-      B(E2) = 8.90--10.29 e^2 fm^4), A = 7 mirror M1 lines (474.1 & 430.5 keV,
-      tau = 107.1 fs, B(M1; 7Be*) = 3.628 u_N^2), pi_{3/2}+V-hinge 9Be (-57.608 MeV),
-      alias-free Full-K 10B (716.7 keV, -0.22%), 13C/14C capture cascades, 14N C_3
-      ground state (-104.693 MeV, S_d = +10.261 MeV), and single-matrix orthogonal
-      14N*(1+_2 -> 1+_1) M1 doorway (4179.0 keV, +5.86%).
+      (Tables 10, 11, & 12): Reproduces T-bridge 6Li (-31.404 MeV, 2119.8 keV,
+      SU(2) phase-locked B(E2) = 8.97--11.15 e^2 fm^4, reciprocity 1.23e-13),
+      A = 7 mirror M1 lines (454.6 & 430.5 keV [+0.33%], tau = 107.1 fs,
+      B(M1; 7Be*) = 3.628 u_N^2), pi_{3/2}+V-hinge 9Be (-57.608 MeV, S_n = +1.382
+      MeV), alias-free Full-K 10B (716.7 keV, -0.22%), core-matched 13C/14C
+      capture cascades (S_2n = +11.121 MeV, 11115.8 keV 2-step E1 sum), 14N C_3
+      ground state (-103.433 MeV [-1.17%], S_d = +9.000 MeV), and single-matrix
+      orthogonal 14N*(1+_2 -> 1+_1) M1 doorway (3931.0 keV vs 3947.5 exp, -0.42%).
 """
 
 import base64
