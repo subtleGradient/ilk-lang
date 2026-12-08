@@ -40,3 +40,35 @@ panel's search wall clock (blocks of four concurrent starts). Fine checks are se
 
 ³⁶Ar is the like-for-like host comparison. v2 used 6 threads per start, one start at a time: 16,109 s of
 search wall clock. v3 took 622 s elapsed, **26× faster**, with roughly the same number of cores in use.
+
+## 10, 13 and 14 α: v3 fails its own certificate
+
+These counts are replay-only: v2 has no checkpoint for them.
+
+- **[⁴⁰Ca](alpha-shape-gen-v3-calcium/checkpoint-08.json) (10 α): unresolved, numerical failure.** This ran on
+  the tosh GTX 1080 with the FP32 GPU gradient, 4 starts at a time with 2 kernel threads each: 2,226 s of
+  elapsed search, and 7,392 s summed over the eight starts.
+  - Start 4 (vertex) passed v2's acceptance at −349.855 MeV, but its double certificate was 0.061 MeV/fm,
+    above the 0.05 limit.
+  - The best checked energy, −396.112216 MeV (\(r_\mathrm{ch}=3.13909\) fm), has two members: starts 0 and 5.
+  - Start 2 reached −396.108379 MeV, 0.0038 MeV higher, with a different shape. So even without the
+    failure this would have needed more than 8 starts.
+
+  Per the rule, the best energy is an upper bound only.
+- **[⁵²Fe](alpha-shape-gen-v3-iron/) (13 α): stopped. The outcome was already fixed as unresolved
+  (numerical failure).** It ran on the same tosh setup.
+  - Six starts finished, taking 2,738–4,185 s each.
+  - Starts 0 and 2 accepted at −440.11 MeV with certificates of 0.088 and 0.092 MeV/fm.
+  - Starts 1, 3, 6 and 7 accepted at −503.040 MeV.
+  - Two unfinished starts were already lower, at −507.38 MeV (orders 20 and 28).
+
+  The job was killed when v4 replaced v3, and no checkpoint was pooled.
+- **[⁵⁶Ni](alpha-shape-gen-v3-nickel/) (14 α): stopped.** This ran on cake with 4 starts at a time, using
+  `auto` (Metal GPU at orders ≥ 14).
+  - One start finished, start 3: 2,188 s, −528.462 MeV, certificate 0.022.
+  - The others were still running after 2.5 h, at −542 to −544.5 MeV (orders 28–40).
+
+  The job was killed when v4 replaced v3.
+
+In every certificate failure, the fit had been found with FP32 GPU differences. The CPU-adjoint fits at
+4–9 α all passed. This is the reason for the [v4 rule](alpha-shape-gen-search-rule-v4.md).
