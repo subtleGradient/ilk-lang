@@ -1,0 +1,20 @@
+{
+ "mode": "py",
+ "m04_sha256": "ed539203bbdc705be709006c1ed7de5b66aadbf9d23dcb0d2e2447221c18e45a",
+ "binding_sha256": "1f7cc2a692389ff57b391c3b78f3cd2202504e44c59b8ecef65a3dfa7043df52",
+ "wall_s": 2518.046192000009,
+ "cpu_s": 2516.571095,
+ "peak_rss_mib": 5464.25,
+ "load": [
+  3.28759765625,
+  3.72998046875,
+  4.158203125
+ ],
+ "host": "cake",
+ "env": {
+  "OPENBLAS_NUM_THREADS": "1",
+  "OMP_NUM_THREADS": "1",
+  "VECLIB_MAXIMUM_THREADS": "1",
+  "M04CORE_THREADS": "1"
+ }
+}

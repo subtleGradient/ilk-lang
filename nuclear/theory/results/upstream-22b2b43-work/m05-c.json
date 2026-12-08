@@ -1,0 +1,24 @@
+{
+ "m05_sha256": "6eb12f395f74c3ac0bd34929a8a74955773b8b895e16489929a1267abb64dfcf",
+ "ref_sha256": "6d32e6e1fa3fb38e5f02b8c21d967d6867830e30a70730c9cf6ffa001d8a8f9f",
+ "binding_sha256": "4bde8ae7251af7ef3bc7680a443f6eae0b3dd9d9b3064e721322e3f065244bf7",
+ "symbol": "ilk_proj__c99",
+ "wall_s": 12.065908082993701,
+ "cpu_s": 12.048112,
+ "peak_rss_mib": 201.890625,
+ "load": [
+  4.013671875,
+  3.7568359375,
+  3.6376953125
+ ],
+ "host": "cake",
+ "env": {
+  "OPENBLAS_NUM_THREADS": "1",
+  "OMP_NUM_THREADS": "1",
+  "VECLIB_MAXIMUM_THREADS": "1",
+  "M05CORE_THREADS": "1"
+ },
+ "identical_wrapped": true,
+ "identical_squashed": true,
+ "diff": []
+}

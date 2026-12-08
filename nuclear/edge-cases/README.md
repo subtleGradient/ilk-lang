@@ -30,12 +30,13 @@ The tone is curious and concise. Lead with what held up; gaps are milestones, no
 | File | Issue | Status |
 |---|---|---|
 | [LOCV correlated states](locv-correlated-states.md) | [#111 comment](https://github.com/lilalittle/asymmetric-tensor/issues/111#issuecomment-7491709481) | commented 2026-12-07 |
-| [¹⁴C GT hindrance](c14-gt-hindrance.md) | [#113](https://github.com/lilalittle/asymmetric-tensor/issues/113) | posted 2026-12-07 |
-| [M04 Hoyle and ¹³C thresholds](m04-thresholds.md) | [#105 audit comment](https://github.com/lilalittle/asymmetric-tensor/issues/105#issuecomment-7488724074) | already reported |
+| [¹⁴C GT hindrance](c14-gt-hindrance.md) | [#113](https://github.com/lilalittle/asymmetric-tensor/issues/113) | posted 2026-12-07; answered 2026-12-08 ([replies](../theory/upstream-replies-2026-12-08.md)) |
+| [M04 Hoyle and ¹³C thresholds](m04-thresholds.md) | [#105 audit comment](https://github.com/lilalittle/asymmetric-tensor/issues/105#issuecomment-7488724074) | already reported; changed in `22b2b43` (Hoyle Ex 8.371, ¹³C S_n +2.516; [impact](../theory/results/upstream-22b2b43-impact.md)) |
 | [Single-particle spectrum](single-particle-spectrum.md) | [#108 comment](https://github.com/lilalittle/asymmetric-tensor/issues/108#issuecomment-7491709425) | commented 2026-12-07 |
-| [Tritium β Σ](tritium-beta-sigma.md) | [#114](https://github.com/lilalittle/asymmetric-tensor/issues/114) | posted 2026-12-07 |
+| [Tritium β Σ](tritium-beta-sigma.md) | [#114](https://github.com/lilalittle/asymmetric-tensor/issues/114) | posted 2026-12-07; answered 2026-12-08, rule in `22b2b43` ([replies](../theory/upstream-replies-2026-12-08.md)) |
 | [Odd-parent α hindrance](alpha-odd-hindrance.md) | [#107 comment](https://github.com/lilalittle/asymmetric-tensor/issues/107#issuecomment-7491709357) | commented 2026-12-07 |
 | [A=7 mirror lines](a7-mirror-lines.md) | [#110 replay comment](https://github.com/lilalittle/asymmetric-tensor/issues/110#issuecomment-7478254392) | already asked |
 | [Free α shapes](free-alpha-shapes.md) | [#105 comment](https://github.com/lilalittle/asymmetric-tensor/issues/105#issuecomment-7491709415) | commented 2026-12-07 |
 | [Heavy-anchor stress response](heavy-anchor-stress.md) | [#105 comment](https://github.com/lilalittle/asymmetric-tensor/issues/105#issuecomment-7497986637) | commented 2026-12-07 |
-| [M04 AMT charge-operator basis](m04-be2-amt-basis.md) | [#115](https://github.com/lilalittle/asymmetric-tensor/issues/115) | posted 2026-12-07 |
+| [M04 AMT charge-operator basis](m04-be2-amt-basis.md) | [#115](https://github.com/lilalittle/asymmetric-tensor/issues/115) | posted 2026-12-07; answered and fixed in `22b2b43` (2026-12-08) |
+| [M05 unit P_tan step](m05-unit-ptan-step.md) | — | draft 2026-12-08 (`22b2b43`), not posted |
