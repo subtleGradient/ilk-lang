@@ -18,10 +18,17 @@ You are one of several parallel workers on the nuclear project, in the git workt
     result so far
   - [upstream replies](theory/upstream-replies-2026-12-07.md): Binyamin's answers
   - [gap-loop rules](gap-loop/README.md): frozen holdout and lockbox
-- **Upstream theory:** `repos/asymmetric-tensor/` is at upstream `03af72a`. Older pins are
-  readable through local commits:
-  - `d2bda8d` via `8ae18a7`
-  - `01ada1f` via `37fbc6d`
+- **Upstream theory:** `repos/asymmetric-tensor/` is at upstream `22b2b43` (pulled 2026-12-08;
+  [impact](theory/results/upstream-22b2b43-impact.md)). Most of our results, kernels and goldens
+  are pinned to `03af72a`. Load pinned files with `nuclear/theory/machines/upstream_pin.py`,
+  which serves the sha-checked copy in `nuclear/upstream-pins/03af72a/` when the vendored file
+  has moved on. Older pins are readable through local commits:
+  - `03af72a` via `39e97a1`
+  - `d2bda8d` via `e013323`
+  - `01ada1f` via `b58a7ff`
+
+  Hashes changed in the 2026-12-07 and 2026-12-08 history rewrites; see
+  `decision-records/history-rewrite-2026-12-0{7,8}.md`.
 
   Never edit anything under `repos/`. Patch through your own drivers.
 - **Rules of evidence:**
