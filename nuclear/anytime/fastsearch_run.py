@@ -27,6 +27,7 @@ from alpha_shape_gen_v2 import family, start_points
 from m05final_common import env_info, peak_rss_mib
 
 LADDER = (10, 14, 20, 28, 40, 48, 56)
+RESULTS_DIR = fs.ROOT / "nuclear/theory/results"
 
 
 def long_axis_z(points):
@@ -126,17 +127,21 @@ def run_start(count, restart, mode, engine, write):
             # unequal orders count as an earlier level for the agreement test, never as the accepted fit
             previous, previous_success = current, fit["success"]
             continue
-        finer_order = schedule[index + 1][0]
-        started = time.monotonic()
-        finer = evaluate(points, finer_order)
-        energy_change = abs(finer["E_LOCV4"] - current["E_LOCV4"])
-        radius_change = abs(finer["rE"] - current["rE"])
-        # v2's acceptance: the previous level must also be an isotropic, successful fit
+        # v2's acceptance; the finer energy is computed only when the other conditions leave it able to accept
+        # (v2 computes it at every level and discards it otherwise)
         if previous is not None and fit["success"] and previous_success and (
-                abs(previous["E_LOCV4"] - current["E_LOCV4"]) < 0.1 and abs(previous["rE"] - current["rE"]) < 0.001
-                and energy_change < 0.1 and radius_change < 0.001):
-            write(**meta, checked_grid=finer_order, accepted=finer, check_s=time.monotonic() - started)
-            return dict(finer, grid=finer_order, points=points.tolist())
+                abs(previous["E_LOCV4"] - current["E_LOCV4"]) < 0.1 and abs(previous["rE"] - current["rE"]) < 0.001):
+            finer_order = schedule[index + 1][0]
+            started = time.monotonic()
+            finer = evaluate(points, finer_order)
+            if abs(finer["E_LOCV4"] - current["E_LOCV4"]) < 0.1 and abs(finer["rE"] - current["rE"]) < 0.001:
+                # certificate in double: the adjoint gradient of the accepted fit on its own grid
+                _, slope, _ = fs.value_and_gradient(points, orders)
+                helm = helmert(count)
+                certificate = float(np.max(np.abs(helm @ (slope - slope.mean(axis=0)))))
+                write(**meta, checked_grid=finer_order, accepted=finer, double_max_gradient=certificate,
+                      check_s=time.monotonic() - started)
+                return dict(finer, grid=finer_order, points=points.tolist(), double_max_gradient=certificate)
         previous, previous_success = current, fit["success"]
     return None
 

@@ -1,8 +1,10 @@
 """Compare fastsearch runs with the frozen v2 receipts. Stdlib only.
 
-  python3 fastsearch_report.py [--levels] RUN.jsonl...
+  python3 fastsearch_report.py [--levels | --summary] RUN.jsonl...
 """
 import json
+import math
+import statistics
 import sys
 from pathlib import Path
 
@@ -22,7 +24,9 @@ def starts(path):
             entry["levels"].append((row.get("orders", [row["grid"]] * 3), row["fit"]["iterations"],
                                     row["fit"]["evaluations"], row.get("level_s"), row["fit"].get("engine")))
         if "accepted" in row:
-            entry.update(E=row["accepted"]["E_LOCV4"], rE=row["accepted"]["rE"], grid=row["checked_grid"])
+            entry.update(E=row["accepted"]["E_LOCV4"], rE=row["accepted"]["rE"], grid=row["checked_grid"],
+                         certificate=row.get("double_max_gradient"),
+                         points=next(r["points"] for r in reversed(rows[:rows.index(row)]) if "fit" in r))
             entry["wall"] = row["wall_s"]                  # v2 files hold one start each
         if "start_s" in row:
             entry.update(wall=row["start_s"], load=row["load"][0])
@@ -35,7 +39,33 @@ def receipt(count, seed):
     return dict(starts(path)[count, seed], wall=rows[-1]["wall_s"], host=rows[0]["environment"]["host"])
 
 
+def spectrum(points):
+    """Sorted centre-centre distances (fm): equal for congruent shapes under any relabelling."""
+    return sorted(math.dist(a, b) for i, a in enumerate(points) for b in points[:i])
+
+
+def summary(files):
+    """One line over several run files: basin agreement and summed wall time."""
+    found = {}
+    for name in files:
+        found.update({k: v for k, v in starts(name).items() if v["wall"] is not None})
+    pairs = [(v, receipt(*k)) for k, v in sorted(found.items())]
+    ok = [(v, o) for v, o in pairs if v["E"] is not None]
+    total, reference = sum(v["wall"] for v, _ in pairs), sum(o["wall"] for _, o in pairs)
+    distance = max(max(abs(a - b) for a, b in zip(spectrum(v["points"]), spectrum(o["points"]))) for v, o in ok)
+    certificates = [v["certificate"] for v, _ in ok if v["certificate"] is not None]
+    print(f"starts {len(pairs)}, accepted {len(ok)}, within 0.01 MeV {sum(abs(v['E']-o['E']) < .01 for v, o in ok)}, "
+          f"max |dE| {max(abs(v['E']-o['E']) for v, o in ok):.5f} MeV, max |dr| "
+          f"{max(abs(v['rE']-o['rE']) for v, o in ok):.5f} fm, max sorted-distance difference {distance:.3f} fm, "
+          f"max double gradient {max(certificates) if certificates else float('nan'):.3f}, "
+          f"summed start wall {total:.0f} s vs {reference:.0f} s: x{reference/total:.1f}, median per start "
+          f"x{statistics.median(o['wall']/v['wall'] for v, o in pairs):.1f}")
+
+
 def main():
+    if "--summary" in sys.argv:
+        summary([a for a in sys.argv[1:] if a != "--summary"])
+        return
     levels = "--levels" in sys.argv
     for name in (a for a in sys.argv[1:] if a != "--levels"):
         print(f"== {Path(name).name}")
