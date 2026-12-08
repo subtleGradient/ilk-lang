@@ -7,6 +7,10 @@ bound. All model energies below are \(E_\mathrm{LOCV4}\) in MeV; a negative
 energy difference favours v2. The [v1 replay](alpha-shape-gen-replay.md)
 remains the historical comparison.
 
+The v2 rule is commit `5d58c8c` (`b1ce2c4` in receipts produced by drivers
+synced before the [generated-papers history rewrite](../../decision-records/history-rewrite-2026-12-07.md)).
+Both identify the same rule. The numerical receipts retain their original bytes.
+
 | Exposed core | Starts in best basin / tried | V2 best | Δ vs best v1 | Δ vs audit mesh | Verdict |
 |---|---:|---:|---:|---:|---|
 | [¹⁶O](alpha-shape-gen-v2-oxygen/checkpoint-08.json) | 8/8, all three families | −132.600757 | +0.0000005 | −0.171114 | Matches confirmed v1; no second basin observed |

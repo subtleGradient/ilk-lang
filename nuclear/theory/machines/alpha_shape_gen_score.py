@@ -11,6 +11,7 @@ from pathlib import Path
 
 from m05final_checks import LD_G4, ld_binding
 from m05final_common import ROOT
+from alpha_shape_gen_pool import RULE_COMMITS
 
 
 BASE = Path(ROOT)
@@ -54,7 +55,7 @@ def read_cards(path, ids, label):
 
 def score(forecast, panel, open_lockbox):
     cores = forecast["cores"]
-    if (forecast.get("rule_commit") != "b1ce2c4" or forecast.get("method") != "v2" or not panel or
+    if (forecast.get("rule_commit") != RULE_COMMITS["v2"] or forecast.get("method") != "v2" or not panel or
             panel != sorted(set(panel)) or not set(panel) <= {11, 12, 15, 16, 17} or
             [r["count"] for r in cores] != panel):
         raise ValueError("incomplete or different forecast panel")

@@ -6,12 +6,12 @@ from collections import defaultdict
 from pathlib import Path
 
 from alpha_shape_gen import EXPOSED
-from alpha_shape_gen_pool import RULE_COMMITS
+from alpha_shape_gen_pool import RULE_COMMITS, matches_rule
 from alpha_shape_gen_replay import REFERENCE
 
 
 def comparisons(checkpoint, history):
-    if checkpoint["rule_commit"] != RULE_COMMITS["v2"] or checkpoint["method"] != "v2":
+    if not matches_rule(checkpoint["rule_commit"], "v2") or checkpoint["method"] != "v2":
         raise ValueError("expected a frozen v2 checkpoint")
     audit = json.loads(REFERENCE.read_text())["results"]
     raw, refined = defaultdict(dict), defaultdict(dict)

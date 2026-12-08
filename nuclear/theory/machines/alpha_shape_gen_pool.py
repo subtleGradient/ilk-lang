@@ -10,7 +10,12 @@ from alpha_shape_gen_replay import same_shape
 from m05final_common import env_info, peak_rss_mib
 
 
-RULE_COMMITS = {"v1": "5a8abb3", "v2": "b1ce2c4"}
+RULE_COMMITS = {"v1": "5a8abb3", "v2": "5d58c8c"}
+
+
+def matches_rule(commit, method):
+    # Same rule tree on either side of the generated-papers history rewrite.
+    return commit == RULE_COMMITS[method] or (method == "v2" and commit == "b1ce2c4")
 
 
 def collect(paths, counts, method="v1"):

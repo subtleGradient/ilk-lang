@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 
 from alpha_shape_gen import EXPOSED
-from alpha_shape_gen_pool import RULE_COMMITS, collect
+from alpha_shape_gen_pool import collect, matches_rule
 
 
 HERE = Path(__file__).resolve().parent
@@ -38,7 +38,7 @@ def main():
                                 *runs, "--counts", str(n), "--method", args.method, "--verify", *backend], check=True)
             result = json.loads(checkpoint.read_text())
             # A saved checkpoint is usable only for the same immutable inputs.
-            if (result["sources"] != collect(runs, [n], args.method)[1] or result["rule_commit"] != RULE_COMMITS[args.method]
+            if (result["sources"] != collect(runs, [n], args.method)[1] or not matches_rule(result["rule_commit"], args.method)
                     or result.get("method", "v1") != args.method):
                 raise ValueError(f"stale or different inputs for {checkpoint}")
             core, = result["cores"]
