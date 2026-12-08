@@ -1,17 +1,108 @@
 # Faster free α-centre search on Binyamin's M05
 
-Binyamin: the free-shape search over your M05 α centres is now more than 10× faster and lands in the same minima.
-On tosh, the machine that recorded our v2 runs, it is 16–19× faster using its GPU. On cake, CPU only and compared
-back to back, it is 12.6× faster. The energy is yours
+Binyamin: the free-shape search over your M05 α centres is now more than 10× faster. It lands in the same minima
+in all but one benchmarked start (a ²⁸Si start that now ends lower; see
+[the exception](#one-start-ends-somewhere-else-si-seed-1)). On tosh, the machine that recorded most of our v2 runs,
+the newest version is 28× faster on 6–8 α using its GPU. The energy is yours
 ([Module 05](../../repos/asymmetric-tensor/Nuclear%20Geometry/trefoil_05_supernucleon_periodic_ladder.py),
 `03af72a`). The gradient, the quadrature frame and the search schedule are ours.
 
 **Provenance: OURS (optimizer and numerics) on UPSTREAM-EXACT `E_LOCV4`.** Accepted fits and their finer-grid
 checks are evaluated in double by [m05core](../../proto/m05core.ilk/README.md). Only exposed counts were run
-(4, 5, 6, 8 α). No measured value was read and nothing is fitted. The frozen
+(4–8 α). No measured value was read and nothing is fitted. The frozen
 [v2 search](../theory/machines/alpha_shape_gen.py) is unchanged.
 
-## Benchmark against the v2 receipts
+## Interface (stable)
+
+The [v3 search rule](../theory/results/alpha-shape-gen-search-rule-v3.md) and its
+[driver](../theory/machines/alpha_shape_gen_v3.py) depend on these names. Their meaning does not change; anything
+new gets a new name.
+
+| name | contract |
+|---|---|
+| `fastsearch.setup()` | loads the sha-checked M05 and installs the m05core kernel |
+| `fastsearch_run.LADDER` | `(10, 14, 20, 28, 40, 48, 56)` |
+| `fastsearch_run.run_start(count, seed, mode, engine, write)` | one start; `write(**row)` gets JSONL rows shaped like `alpha_shape_gen.py`'s; returns the accepted record (with `points`, `double_max_gradient`) or `None` |
+| `--mode` | `grad`: v2's optimizer, exact-gradient numerics. `warm`: also carries the inverse Hessian between grids (v3). `fast`: also long-axis frame and unequal orders (not in v3) |
+| `--engine cpu` | reverse-mode gradient in double ([fastsearch_adj.c](fastsearch_adj.c)) |
+| `--engine gpu` | FP32 central differences, h = 0.02 fm ([fastsearch_gpu.py](fastsearch_gpu.py), byte-identical to `96dd072`) |
+| `--engine auto` | `cpu` or `gpu` by the fixed table `engine_for` |
+| `--engine gpu-adj` | **new**, FP32 reverse mode ([fastsearch_gpu_adj.py](fastsearch_gpu_adj.py)). Not part of v3: adopting it there needs a rule amendment |
+
+Each fit row records the engine it used. Accepted energies, the finer-grid energy and the certificate gradient are
+CPU double for every engine. No file here changes `proto/m05core.ilk/`; the bindings only import it.
+
+**Syncs ship uncommitted files.** `tools/ilk-remote` sends the working tree. Do in-progress work on these files in
+a separate worktree. (An uncommitted edit of `fastsearch_gpu.py` sat in the shared tree on the night of
+2026-12-08, from about 01:10 to 08:23. It was then reverted.)
+
+## GPU reverse mode (`gpu-adj`)
+
+[fastsearch_gpu_adj.h](fastsearch_gpu_adj.h) differentiates the
+[batched energy kernel](gpu_proj.md) by hand, one body for CUDA and Metal. One forward and one backward pass
+replace 6(Nα−1)+1 energies. [fastsearch_records.py](fastsearch_records.py) rebuilds the kernel's per-configuration
+input for many nearby shapes at once (agrees with upstream `prep_su4_cfg` to 3e-16 relative), which chains the
+gradient to the centres. On cake, [fastsearch_metal.m](fastsearch_metal.m) is a long-lived server, so Metal no
+longer starts a process per call.
+
+**Fidelity**, 26 cases: v2 seed starts of 4–8 α and v2 best shapes of 4, 5, 6 and 8 α, grids 10³ to 20³. Receipts:
+[tosh FP32](fastsearch_gpu_check_tosh.json), [tosh FP64](fastsearch_gpu_check_tosh_fp64.json),
+[cake FP32](fastsearch_gpu_check_cake.json).
+
+| max error | tosh FP32 | cake FP32 | tosh FP64 |
+|---|---|---|---|
+| energy vs m05core (MeV) | 7.6e-4 | 7.8e-4 | 7.2e-4 |
+| gradient vs CPU adjoint (MeV/fm) | 1.7e-3 | 1.7e-3 | 1.7e-3 |
+| directional derivative vs central differences of m05core (MeV/fm) | 7.2e-4 | 7.1e-4 | 7.2e-4 |
+
+FP64 is no closer than FP32, so rounding is not what limits it. The likely cause is the tabulated potentials
+(not isolated). For comparison, GPU central differences are within 6e-3 MeV/fm. The search tolerance is 0.05.
+
+**One gradient**, seconds, while other jobs shared both machines:
+
+| Nα, grid | tosh `gpu-adj` | tosh `gpu` | tosh `cpu`, 3 threads | cake `gpu-adj` | cake `cpu`, 2 threads |
+|---|---|---|---|---|---|
+| 6, 10³ | 0.057 | 0.18 | 0.23 | 0.013 | 0.19 |
+| 7, 10³ | 0.15 | 0.54 | 0.41 | 0.022 | 0.38 |
+| 8, 10³ | 0.20 | 0.75 | 0.52 | 0.040 | 0.55 |
+| 8, 20³ | 0.95 | — | 4.5 | 0.21 | 4.2 |
+
+## Benchmark with ²⁸Si, `gpu-adj` against v3's engines
+
+²⁴Mg, ²⁸Si and ³²S, seeds 0–7, `warm` mode. Each start ran under `gpu-adj` and then under the engine v3 uses on
+that host, back to back, one start at a time. The v3 panels were running on both machines throughout.
+
+| host, engine, kernel threads | ²⁴Mg wall (s) | ²⁸Si wall (s) | ³²S wall (s) | total | vs v2 receipts | same minimum |
+|---|---|---|---|---|---|---|
+| v2 receipts | 3,033 | 4,178 | 12,182 | 19,393 | 1 | — |
+| tosh `gpu-adj`, 3 | 149 | 225 | 308 | 682 | **28.4×** | 23/24 |
+| tosh `gpu`, 3 | 224 | 435 | 662 | 1,322 | 14.7× | 23/24 |
+| cake `gpu-adj`, 2 | 70 | 160 | 272 | 502 | 38.6× (mostly other host) | 23/24 |
+| cake `auto`, 2 | 147 | 387 | 672 | 1,207 | 16.1× (mostly other host) | 23/24 |
+
+- **Paired gain of `gpu-adj`:** 1.9× on tosh and 2.4× on cake. By count (tosh): 1.5× at 6 α, 1.9× at 7, 2.2× at 8.
+- **Not 10×, as we had guessed.** The gradient got several times cheaper, but each start also computes CPU double
+  energies at every grid, the finer-grid check and the certificate. On tosh, optimization levels (which include one
+  of those energies each) are now 325 s of 682 s.
+- **Matched starts:** all 24 accepted by every engine, |ΔE| ≤ 0.0007 MeV where the minimum matches, certificate
+  gradient ≤ 0.049 MeV/fm.
+- **²⁸Si receipts** are from two hosts: seeds 0–3 on tosh (one shared file; per-start time taken from its rows),
+  seeds 4–7 on cake with 6 threads.
+
+### One start ends somewhere else: ²⁸Si seed 1
+
+The v2 receipt ends at −240.9851 MeV. All four rows above end at −241.1739 MeV, 0.189 MeV lower, which is the
+minimum v2's seed 5 found. [Diagnosis](fastsearch_basin_7_1.json) with the exact CPU gradient
+([script](fastsearch_basin.py)):
+
+- `grad` mode (fresh Hessian at every grid, as v2) reproduces v2: −240.9850.
+- `warm` mode goes elsewhere: at 14³ it takes 37 iterations instead of 8 and leaves the valley.
+- v2's point is stationary to within tolerance (max gradient 0.016 MeV/fm on 28³ and 40³).
+
+So **carrying the Hessian can change which minimum a start reaches.** The cause is `warm`, not the gradient engine.
+v3 uses `warm`, so its starts need not match v2's one for one. The confirmed ²⁸Si best (−245.4223) is not affected.
+
+## Earlier benchmark against the v2 receipts (²⁴Mg, ³²S)
 
 Sixteen starts: ²⁴Mg and ³²S, v2 seeds 0–7. The reference is the wall time in each
 [recorded v2 receipt](../theory/results/alpha-shape-gen-v2-replay.md) (tosh, 3 threads, 15,215 s summed).
@@ -83,8 +174,8 @@ The GPU gradient is central differences at h = 0.02 fm through the
 
 - GPU against the adjoint: energy within 3.1e-4 MeV, gradient within 0.0083 MeV/fm.
 - Both hosts were loaded by other CPU jobs.
-- The Metal host starts a process and compiles the kernel on every call. A persistent host would move cake's
-  crossover down.
+- The Metal host of `gpu` starts a process and compiles the kernel on every call. `gpu-adj` does not: it keeps
+  one server.
 - **Transpose pairing.** For a diagonal state, rotations R and Rᵀ contribute equally. The GPU driver evaluates
   one of each pair with the summed weight, which halves the work.
 
@@ -99,7 +190,7 @@ The GPU gradient is central differences at h = 0.02 fm through the
 | 5. Many starts in parallel | Works, and every start is independent. See the table above. |
 
 We also skip v2's finer-grid energy at levels where the rule cannot accept anyway. This applies to the batch runs
-and later, not to the first table.
+and later, not to the earlier ²⁴Mg/³²S table.
 
 ### Quadrature frame
 
@@ -120,9 +211,9 @@ your fixed-grid tables, an elongated core is more accurate with its long axis on
 
 ## Limits
 
-- Only 4, 5, 6 and 8 α benchmarked. 7, 9, 10, 13 and 14 α are untested here.
-- Eight seeds per count. Same basin on these does not guarantee it on every start: a different gradient can send
-  a start elsewhere.
+- Only 4–8 α benchmarked. 9, 10, 13 and 14 α are untested here, for `gpu-adj` included.
+- Eight seeds per count. Same minimum on these does not guarantee it on every start (see ²⁸Si seed 1).
+- `gpu-adj` has not been run to a v3 pooled checkpoint, and is not preregistered.
 - Timings are on shared, loaded machines. Treat single ratios as ±50%.
 - The pooled fine-grid checks of the frozen rule (`alpha_shape_gen_pool.py`) were not rerun on these endpoints,
   and these run files are not in its input format for a frozen checkpoint.
@@ -144,13 +235,19 @@ tools/ilk-remote cake --lane fastsearch --detach -- $R/fastsearch_gpu.sh 1 NAME 
 python3 $R/fastsearch_report.py --summary $R/fastsearch_runs/NAME*.jsonl
 ```
 
+Gradient check and paired benchmark of `gpu-adj`:
+
+```sh
+tools/ilk-remote tosh --lane fastsearch -- $R/gpu_proj_run.sh $R/fastsearch_gpu_check.py cuda $R/OUT.json
+tools/ilk-remote tosh --lane fastsearch --detach -- $R/fastsearch_bench.sh 3 TAG "gpu-adj gpu" "6 7 8" "0 1 2 3 4 5 6 7"
+```
+
 tosh needs the NVRTC venv described in [gpu_proj.md](gpu_proj.md). `--engine cpu` needs no GPU.
 
 ## Next
 
-1. A GPU adjoint. The GPU spends 2·dim+1 energies per gradient; reverse mode would spend about 2, so roughly
-   another 10× at 8 α and more at larger counts.
-2. A persistent Metal host on cake.
-3. Move the finer-grid checks to the GPU too, keeping one double confirmation per winner. They are now a large part
-   of each start (³²S seed 1 on the tosh GPU: levels 115 s of 232 s total, one kernel thread).
-4. Amend the frozen rule (a new preregistered version) before using this for forecast-target counts.
+1. Cut the CPU double work per start, which now dominates: for example, run the intermediate-grid energies on the
+   GPU and keep double for the accepted fit, its finer check and the certificate. That changes how acceptance is
+   computed, so it needs a rule amendment.
+2. Report `gpu-adj` timings at 10–14 α, where the gradient is a larger share and the gain should be larger.
+3. Batch several starts into one GPU call.
