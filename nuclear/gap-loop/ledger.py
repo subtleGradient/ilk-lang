@@ -31,6 +31,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import holdout  # noqa: E402
 import lockbox  # noqa: E402
+sys.path.insert(0, str(HERE.parent / "cards/build"))
+import ensure  # noqa: E402
 
 NUC = HERE.parent
 RES = NUC / "theory/results"
@@ -440,6 +442,7 @@ def main(argv=None):
     ap.add_argument("--csv")
     ap.add_argument("--json")
     a = ap.parse_args(argv)
+    ensure.tables()
     global DROP_UNCONVERGED
     DROP_UNCONVERGED = a.drop_unconverged
     L = Ledger(a.split)

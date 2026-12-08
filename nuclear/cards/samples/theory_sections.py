@@ -26,6 +26,9 @@ CHECK = "--check" in sys.argv
 IDS = [a for a in sys.argv[1:] if not a.startswith("--")]
 PRINT_ONLY = bool(IDS)
 DER = os.path.join(CARDS, "data", "derived")
+sys.path.insert(0, os.path.join(CARDS, "build"))
+import ensure  # noqa: E402
+ensure.tables()  # properties.csv is git-ignored
 
 # Only committed (git-tracked) machine outputs are used, so dossiers are reproducible from the
 # committed state and work in progress in another session is not published early. Files without
@@ -38,7 +41,7 @@ except Exception:
 SKIPPED_UNTRACKED = []
 der = {}
 for f in sorted(os.listdir(DER)):
-    if f.endswith(".json"):
+    if f.endswith(".json") and f != ensure.GEOMETRY.name:  # git-ignored, regenerated, unused here
         if TRACKED is not None and f not in TRACKED:
             SKIPPED_UNTRACKED.append(f)
             continue

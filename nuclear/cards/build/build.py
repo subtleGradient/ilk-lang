@@ -2,6 +2,7 @@
 
     python3 -B nuclear/cards/build/build.py            # rebuild everything
     python3 -B nuclear/cards/build/build.py --no-site  # data only
+    python3 -B nuclear/cards/build/ensure.py           # only the git-ignored files, if missing or stale
 
 Steps
  1. If build/raw/ holds the pinned AME/NUBASE files, regenerate data/measured/ame-nubase-radii.csv
@@ -9,6 +10,7 @@ Steps
  2. Merge long-format producers (schema.md section 3): data/measured/ame-nubase-radii.csv,
     data/{ensdf,atomic}/*.csv, data/derived/*.json  -> data/measured/properties.csv
     data/models/*.csv (conventional models, ~1M rows)  -> data/measured/properties-models.csv.gz
+    Missing git-ignored inputs (data/atomic CSVs, block-bond geometry, data/models CSVs) are rebuilt first.
     Every row gets kind + fruit (schema.md section 2), ref/ref_url/ref_year, discovery_year,
     rel_unc and sureness (section 4b). Duplicates flagged same_value_as= -> aliases.csv.
  3. Coverage: coverage.csv (card x property, one letter per kind), coverage-summary.csv,
@@ -22,6 +24,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import ensure  # noqa: E402
 from mdlite import md  # noqa: E402
 
 CARDS = HERE.parent
@@ -321,6 +324,9 @@ def unc_calibration_set(audit, values, measured_cards):
 
 
 def merge():
+    ensure.models()
+    ensure.atomic()
+    ensure.geometry()                                    # git-ignored inputs, rebuilt when missing
     sources, machines = {}, {}
 
     def add_sources(p):
@@ -378,7 +384,6 @@ def merge():
         print('WARNING unclassified rows (fix kind_of):', dict(unc))
     with (MEAS / 'properties.csv').open('w', newline='') as f:
         w = csv.DictWriter(f, OUT, lineterminator='\n', extrasaction='ignore'); w.writeheader(); w.writerows(rows)
-    size_policy(MEAS / 'properties.csv')
     with (MEAS / 'aliases.csv').open('w', newline='') as f:
         w = csv.DictWriter(f, ['card_id', 'property', 'same_as_card', 'same_as_property', 'origin'], lineterminator='\n')
         w.writeheader(); w.writerows(aliases)
@@ -389,7 +394,6 @@ def merge():
     models = defaultdict(lambda: defaultdict(list))   # card -> prop -> [row dict (small)]
     md_dir = DATA / MODEL_DIR
     n_models = Counter()
-    ensure_models(md_dir)
     if md_dir.is_dir():
         add_sources(md_dir / 'sources.csv')
         with gz_text(MEAS / 'properties-models.csv.gz') as gz:
@@ -420,37 +424,6 @@ def gz_text(path):
     """Reproducible gzip text writer (header mtime 0), so unchanged data gives unchanged bytes."""
     return io.TextIOWrapper(gzip.GzipFile(filename='', fileobj=open(path, 'wb'), mode='wb', mtime=0, compresslevel=6),
                             encoding='utf-8', newline='')
-
-
-def size_policy(path, limit=50 * 2 ** 20):
-    """Over ~50 MB: git-ignore the CSV and keep a gzipped copy (deterministic: mtime 0) for the repo."""
-    gi = path.parent / '.gitignore'
-    lines = [l for l in (gi.read_text().splitlines() if gi.exists() else []) if l.strip() != path.name]
-    gz = path.with_name(path.name + '.gz')
-    if path.stat().st_size > limit:
-        with path.open('rb') as src, open(gz, 'wb') as raw, gzip.GzipFile(fileobj=raw, mode='wb', mtime=0) as dst:
-            dst.write(src.read())
-        lines.append(path.name)
-        print(f'{path.name} > 50 MB: git-ignored, committed copy is {gz.name}')
-    elif gz.exists():
-        gz.unlink()
-    if lines:
-        gi.write_text('\n'.join(lines) + '\n')
-    elif gi.exists():
-        gi.unlink()
-
-
-def ensure_models(md_dir):
-    """data/models CSVs are git-ignored; regenerate them from their sha256-checked raw/ when missing."""
-    script = md_dir / 'scripts' / 'build.py'
-    if not script.exists():
-        return
-    have = [p for p in md_dir.glob('*.csv') if p.name not in ('sources.csv', 'rms.csv')]
-    if have:
-        return
-    import subprocess
-    print('data/models CSVs missing: running data/models/scripts/build.py')
-    subprocess.run([sys.executable, '-I', 'scripts/build.py'], cwd=md_dir, check=True)
 
 
 def apples_summary(sets):
@@ -620,7 +593,7 @@ COMP_COLS = ('card_id property observed_fruit observed_kind observed observed_un
              'observed_card theory_fruit theory_kind theory theory_unc theory_source theory_warning unit diff z note').split()
 
 
-def coverage(rows, models, dossiers, aliases, idx):
+def coverage(rows, models, dossiers, aliases, idx, on_demand=False):
     by = defaultdict(lambda: defaultdict(list))
     for r in rows:
         by[r['card_id']][r['property']].append(r)
@@ -707,7 +680,8 @@ def coverage(rows, models, dossiers, aliases, idx):
                     ('blind_post2020', 'blind', blind),
                     ('blind_post2020', 'blind_clean', [x for x in blind if x['clean']]),
                     ('blind_post2020', 'was_estimate_in_ame2020', [x for x in blind if x['was_estimate_in_ame2020']])])
-    newest_columns(by)
+    if not on_demand:
+        newest_columns(by)                               # rewrites the tracked nuclides.csv
     return by, cards, props, summ, comp, compm
 
 
@@ -1021,14 +995,16 @@ def notes_pages():
 
 
 def main(argv):
-    regen_measured()
+    on_demand = '--on-demand' in argv                    # ensure.py: write only git-ignored files
+    if not on_demand:
+        regen_measured()
     rows, models, sources, machines, aliases, idx = merge()
     dd = CARDS / 'dossiers'
     dossiers = {p.stem: p.read_text() for p in sorted(dd.glob('*.md'))} if dd.is_dir() else {}
-    by, cards, props, summ, comp, compm = coverage(rows, models, dossiers, aliases, idx)
+    by, cards, props, summ, comp, compm = coverage(rows, models, dossiers, aliases, idx, on_demand)
     print(f'cards {len(cards)} (gs {sum(scope(c) == "gs" for c in cards)}, states {sum(scope(c) == "state" for c in cards)}, '
           f'other {sum(scope(c) == "other" for c in cards)}); dossiers {len(dossiers)}')
-    if '--no-site' in argv:
+    if on_demand or '--no-site' in argv:
         return
     SITE.mkdir(exist_ok=True)
     grid_js(by, models, cards)

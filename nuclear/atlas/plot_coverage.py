@@ -1,8 +1,9 @@
 """Generate a no-dependency reference-coverage map (not a residual plot)."""
-import csv,html
+import csv,html,runpy
 from pathlib import Path
 from collections import Counter
 p=Path(__file__).resolve().parent
+runpy.run_path(str(p/'join.py'))  # coverage.csv is git-ignored; rebuild it from the committed inputs
 with (p/'coverage.csv').open() as f: rows=list(csv.DictReader(f))
 with (p/'charge-radii/coverage.csv').open() as f: radii={(int(r['Z']),int(r['A'])):bool(r['rms_fm']) for r in csv.DictReader(f)}
 parts=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 705" role="img" aria-labelledby="title desc"><title id="title">Ground-state reference coverage</title><desc id="desc">Nuclide chart with neutron number across and proton number up. Evaluated reference types determine fill; red outlines indicate indexed upstream output of any type, not a successful prediction.</desc><rect width="1010" height="705" fill="white"/><g font-family="sans-serif" fill="#152334"><text x="55" y="35" font-size="24">Ground-state reference coverage · 3,558 entries</text>']

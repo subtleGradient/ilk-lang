@@ -23,6 +23,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # python3 -I drops the script's directory
 import theory_wiring as tw
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "cards/build"))
+import ensure
 
 NUC = Path(__file__).resolve().parents[1]
 CARDS = NUC / "cards"
@@ -120,6 +122,7 @@ def num(s):
 
 @functools.cache
 def data():
+    ensure.tables()  # properties-models.csv.gz is git-ignored
     nuc = {r["card_id"]: r for r in rd(CARDS / "data/measured/nuclides.csv") if re.fullmatch(r"nuc-\d+-\d+", r["card_id"])}
     levels, gammas, mods, feeders = {}, {}, {}, {}
     for r in rd(CARDS / "data/ensdf/levels.csv.gz"):

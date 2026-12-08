@@ -1,3 +1,20 @@
-
-# Master table: regenerated offline by build/build.py from committed inputs (decided 2026-12-08: no large regenerable output in git).
+# No trivially regenerable output in git (decided 2026-12-08).
+# List: nuclear/decision-records/regenerable-files-2026-12-08.md
+# Rebuild all of these: python3 -B nuclear/cards/build/ensure.py
 /data/measured/properties.csv
+/data/measured/properties-models.csv.gz
+/data/measured/coverage.csv
+/data/measured/coverage-summary.csv
+/data/measured/comparison.csv
+/data/measured/comparison-models.csv.gz
+/data/measured/comparison-blind.csv
+/data/measured/apples-summary.csv
+/data/measured/aliases.csv
+/data/measured/all-sources.csv
+/data/atomic/properties_long.csv
+/data/atomic/atomic_weights.csv
+/data/atomic/ionization_energies.csv
+/data/atomic/isotopic_compositions.csv
+/data/atomic/neutral_atom_levels.csv
+/data/atomic/parse_errors.csv
+/data/derived/block-bond-geometry.json

@@ -2,7 +2,9 @@
 
 Measured atomic-physics data for the card deck, pulled from NIST and CIAAW on
 2026-12-06. Ids, labels, and the long format follow the [card schema](../../schema.md).
-Everything here is regenerated from the cached raw responses:
+## Regenerate
+
+The CSVs here, except `sources.csv`, are git-ignored. `parse.py` rebuilds them byte-identically from the committed cached raw responses (under 1 s); only `fetch.py` needs the network.
 
 ```sh
 python3 -I scripts/fetch.py all     # network: about 120 requests, 1.5 s apart, generic User-Agent
