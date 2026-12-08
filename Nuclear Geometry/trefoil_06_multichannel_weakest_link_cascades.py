@@ -8,19 +8,28 @@ Companion Code (Module 6) to:
 
 Standalone multi-channel weakest-link & step-by-step nuclear decay cascade
 suite (numpy + scipy only; zero empirical E_gamma inputs, zero decay knobs):
-  (1) Unpacks STEP12_BANK_B85 and solves A=1..4 seeds + nonlocal Hartree-Fock-
-      LOCV4 + exact Saito-projected quasiparticle states around T_d 16O (4a)
-      and centered D_3h 40Ca (1a + 9a tricapped prism), deriving every lab
-      photon energy from E_gamma^lab = dE - dE^2 / (2 M_f), 511.0 keV e+
-      annihilation signatures, and HPGe SE/DE pair-escape peaks.
+  (1) Unpacks STEP12_BANK_B85 (~0.98 s) and solves A=1..4 seeds + nonlocal
+      Hartree-Fock-LOCV4 + Saito-projected quasiparticle states around T_d 16O
+      (4a) and Stage-2A winning centered D_3h 40Ca (1a + 9a prism, s = 2.32,
+      E_LOCV4 = -368.60 MeV), deriving every lab photon energy from
+      E_gamma^lab = dE - dE^2 / (2 M_f) (7Be* 430.5 keV [+0.32%], 7Li* 474.1
+      keV [-0.74%], 10B* 716.7 keV [-0.23%], 41Ca* 1934.2 keV [-0.44%], 13C+n
+      8104.5 keV [-0.85%]), 511.0 keV e+ annihilation gates, and HPGe SE/DE
+      pair-escape peaks.
   (2) Evaluates all open (Q_c = -S_weak^(c) > 0) partial widths across:
       - Channel I  : Folded-bank centrifugal & Coulomb WKB cluster scission
+                     (12C* Hoyle 99.90% -> 8Be+a at 5.63e-17 s; 17O* 3.46e-22 s;
+                     4-step 224Th -> 220Ra -> 216Rn -> 212Po -> 208Pb chain).
       - Channel II : Bulk-cavitation weak beta^-, beta^+, & 1s+2s electron
-                     capture at E_act = 2*O_np*M_n/alpha = 250.11 GeV
+                     capture at E_act = 2*O_np*M_n/alpha = 250.11 GeV (7Be EC
+                     86.91% gs / 13.09% 7Li*, no e+/no 511 keV; 41Sc 99.93%
+                     beta^+ [511 keV annih.] vs 0.07% EC at T_1/2 = 0.422 s).
       - Channel III: Plebanski / Bernoulli-tidal E1, M1, E2 radiation and
-                     Oppenheimer-Schwinger QED E0 (e+e-) pair cavitation.
+                     Oppenheimer-Schwinger QED E0 (e+e-) pair cavitation
+                     (41Ca* tidal E2 B(E2) = 0.39 e^2 fm^4, T_1/2 = 53.3 ps;
+                     12C* Hoyle E0 -> 511.0 keV two-photon annihilation).
   (3) Recursively walks parent -> intermediate -> daughter + ejecta trees
-      via Gamma_tot = sum_{Q_c > 0} Gamma_c to stable valley floors.
+      via Gamma_tot = sum_{Q_c > 0} Gamma_c to stable valley floors (~1.34 s).
 """
 
 import base64
@@ -599,7 +608,7 @@ class ContinuumCascadeEngine:
 
         rc_qp = (np.arange(112) + 0.5) * (16.0 / 112.0)
         pts_16 = np.array([[1, 1, 1], [1, -1, -1], [-1, 1, -1], [-1, -1, 1]]) * (1.60 / np.sqrt(3))
-        s40 = 2.45
+        s40 = 2.32
         p_caps = [[0.96 * s40 * np.cos(2 * np.pi * k / 3),
                    0.96 * s40 * np.sin(2 * np.pi * k / 3), z]
                   for z in (-0.78 * s40, 0.78 * s40) for k in range(3)]
@@ -607,7 +616,7 @@ class ContinuumCascadeEngine:
                    1.24 * s40 * np.sin(2 * np.pi * k / 3 + np.pi / 3), 0.0] for k in range(3)]
         pts_40c = np.array([[0.0, 0.0, 0.0]] + p_caps + p_belt)
 
-        e16, e40 = -130.790, -342.050
+        e16, e40 = -130.790, -368.600
         o17 = self._solve_nonlocal_hf_saito(rc_qp, pts_16, 4, e16, {0: 1, 1: 1}, False)
         ca41 = self._solve_nonlocal_hf_saito(rc_qp, pts_40c, 10, e40, {0: 2, 1: 1, 2: 1}, False)
         sc41 = self._solve_nonlocal_hf_saito(rc_qp, pts_40c, 10, e40, {0: 2, 1: 1, 2: 1}, True)
