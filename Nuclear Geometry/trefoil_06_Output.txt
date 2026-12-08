@@ -1,0 +1,89 @@
+=== MODULE 06: MULTI-CHANNEL WEAKEST-LINK & STEP-BY-STEP DECAY CASCADES ===
+  [Live Bank Unpack & State Solve: 0.44 s | E_act = 250.11 GeV | Zero Empirical E_gamma]
+
+  1. Continuum-Derived Cascade Gamma-Ray Lines (E_gam^lab = dE - dE^2 / 2 M_f):
+     ----------------------------------------------------------------------------------------
+     7Be*(1/2-)     -> 7Be(3/2-)   [Mirror M1] :   430.5 /   429.1 keV ( +0.32%) | < 2m_e c^2
+     7Li*(1/2-)     -> 7Li(3/2-)   [EC->g  M1] :   474.1 /   477.6 keV ( -0.74%) | < 2m_e c^2
+     10B*(1+_1)     -> 10B(3+_gs)  [Full-K E2] :   716.7 /   718.3 keV ( -0.23%) | < 2m_e c^2
+     6Li*(3+_1)     -> 6Li(1+_gs)  [T-brdg E2] :  2121.4 /  2185.8 keV ( -2.95%) | SE 1610 / DE 1099
+     12C*(2+_1)     -> 12C(0+_1)   [3a St2 E2] :  4272.5 /  4438.0 keV ( -3.73%) | SE 3761 / DE 3250
+     12C + n_th     -> 13C(1/2-)   [Capt 1 E1] :  4822.0 /  4946.1 keV ( -2.51%) | SE 4311 / DE 3800
+     13C + n_th     -> 14C(0+_1)   [Capt 2 E1] :  8104.5 /  8173.9 keV ( -0.85%) | SE 7593 / DE 7082
+     41Ca*(1p_3/2)  -> 41Ca(0f_7/2)[Tidal  E2] :   930.6 /  1942.8 keV (-52.10%) | < 2m_e c^2
+
+  2. Automated Multi-Channel Step-by-Step Decay Cascade Trees:
+     ----------------------------------------------------------------------------------------
+
+   [Cascade A: 3-Gen 7Be*(1/2-) -> 430.5 keV M1 -> 7Be(1s+2s EC) -> 474.1 keV M1 -> 7Li]
+     * 7Be* (1/2-, E=-36.263 MeV, B_alpha + B_h (1/2-)) => T_1/2^obs = 1.362e-13 s
+       |-- [100.0000%] EM-M1       -> 7Be + gamma        (T_1/2^(c)=1.36e-13 s | E_gam=430.5 keV (< 2m_e c^2), B(M1)=
+3.63)
+           * 7Be (3/2-, E=-36.693 MeV, B_alpha + B_h) => T_1/2^obs = 3.817e+06 s
+             |-- [ 86.9079%] Weak-EC(1s) -> 7Li + nu_e         (T_1/2^(c)=4.39e+06 s | Q_EC=975.7 keV (b+ CLOSED), B_
+GT=1.600)
+                 [STABLE FLOOR] 7Li (3/2-, B_alpha + B_t) -> T_1/2 = inf (all Q_c <= 0)
+             |-- [ 13.0921%] Weak-EC(1s) -> 7Li* + nu_e        (T_1/2^(c)=2.92e+07 s | Q_EC=501.6 keV (b+ CLOSED), B_
+GT=1.280)
+                 * 7Li* (1/2-, E=-37.977 MeV, B_alpha + B_t (1/2-)) => T_1/2^obs = 7.590e-14 s
+                   |-- [100.0000%] EM-M1       -> 7Li + gamma        (T_1/2^(c)=7.59e-14 s | E_gam=474.1 keV (< 2m_e 
+c^2), B(M1)=4.87)
+                       [STABLE FLOOR] 7Li (3/2-, B_alpha + B_t) -> T_1/2 = inf (all Q_c <= 0)
+
+   [Cascade B: 12C*(0+_2 Hoyle) 3-Branch Competition (8Be+a WKB / E2 / E0 e+e-)]
+     * 12C_Hoyle (0+, E=-84.232 MeV, 3a Hoyle) => T_1/2^obs = 5.629e-17 s
+       |-- [ 99.8989%] Strong-WKB  -> 8Be + 4He          (T_1/2^(c)=5.63e-17 s | l=0, V_max=1.24 MeV, 2S/hb=12.32)
+           * 8Be (0+, E=-56.271 MeV, 2 B_alpha (0+)) => T_1/2^obs = 2.924e-20 s
+             |-- [100.0000%] Strong-WKB  -> 4He + 4He          (T_1/2^(c)=2.92e-20 s | l=0, V_max=0.76 MeV, 2S/hb=5.1
+2)
+                 [STABLE FLOOR] 4He (0+, B_alpha (C_2v)) -> T_1/2 = inf (all Q_c <= 0)
+       |-- [  0.1001%] EM-E2       -> 12C* + gamma       (T_1/2^(c)=5.62e-14 s | E_gam=3782.1 keV (SE 3271 / DE 2760)
+, B(E2)=13.00)
+           * 12C* (2+, E=-88.015 MeV, 3 B_alpha (2+_1)) => T_1/2^obs = 5.141e-14 s
+             |-- [100.0000%] EM-E2       -> 12C + gamma        (T_1/2^(c)=5.14e-14 s | E_gam=4272.5 keV (SE 3761 / DE
+ 3250), B(E2)=7.73)
+                 [STABLE FLOOR] 12C (0+, 3 B_alpha (AQCM)) -> T_1/2 = inf (all Q_c <= 0)
+       |-- [  0.0010%] EM-E0(e+e-) -> 12C + e+e-         (T_1/2^(c)=5.74e-12 s | dE=8056.0 keV -> 2x511 keV pair (|M0
+0|=5.48 fm^2))
+           [STABLE FLOOR] 12C (0+, 3 B_alpha (AQCM)) -> T_1/2 = inf (all Q_c <= 0)
+
+   [Cascade C: Neutral-Valence Bernoulli-Tidal E2 in 41Ca*(1p_3/2 -> 0f_7/2)]
+     * 41Ca* (3/2-, E=-348.718 MeV, 40Ca+B_n(p3/2)) => T_1/2^obs = 1.614e-09 s
+       |-- [100.0000%] EM-E2       -> 41Ca + gamma       (T_1/2^(c)=1.61e-09 s | E_gam=930.6 keV (< 2m_e c^2), B(E2)=
+0.50)
+           [STABLE FLOOR] 41Ca (7/2-, 40Ca + B_n (0f_7/2)) -> T_1/2 = inf (all Q_c <= 0)
+
+   [Cascade D: 17O*(0d_3/2) Centrifugal n-Tunneling + Subsequent Free-n Beta-]
+     * 17O_res (3/2+, E=-130.210 MeV, 16O+B_n(d3/2)) => T_1/2^obs = 7.526e-21 s
+       |-- [ 99.9983%] Strong-WKB  -> 16O + n            (T_1/2^(c)=7.53e-21 s | l=2, V_max=3.15 MeV, 2S/hb=4.48)
+           [STABLE FLOOR] 16O (0+, 4 B_alpha (T_d)) -> T_1/2 = inf (all Q_c <= 0)
+           * n (1/2+, E=+0.000 MeV, B_n (90-deg cube)) => T_1/2^obs = 6.417e+02 s
+             |-- [100.0000%] Weak-beta-  -> p + e- + nubar     (T_1/2^(c)=6.42e+02 s | Q_b-=782.3 keV, B_GT=3, Sig=0.
+000)
+                 [STABLE FLOOR] p (1/2+, B_p (109.5-deg tet)) -> T_1/2 = inf (all Q_c <= 0)
+
+   [Cascade E: 14C -> 14N Jancovici-Talmi Tensor-Hindered Beta- Decay]
+     * 14C (0+, E=-105.218 MeV, 3 B_alpha + B_2n) => T_1/2^obs = 4.098e+10 s
+       |-- [100.0000%] Weak-beta-  -> 14N + e- + nubar   (T_1/2^(c)=4.10e+10 s | Q_b-=257.3 keV, B_GT=3.46e-06, Sig=0
+.250)
+           [STABLE FLOOR] 14N (1+, 3 B_alpha + B_d) -> T_1/2 = inf (all Q_c <= 0)
+
+   [Cascade F: 4-Step Heavy Alpha Chain (224Th -> 220Ra -> 216Rn -> 212Po -> 208Pb)]
+     * 224Th (0+, E=-1717.375 MeV, 220Ra+a) => T_1/2^obs = 6.171e-01 s
+       |-- [100.0000%] Strong-WKB  -> 220Ra + 4He        (T_1/2^(c)=6.17e-01 s | l=0, V_max=20.61 MeV, 2S/hb=48.92)
+           * 220Ra (0+, E=-1696.430 MeV, 216Rn+a) => T_1/2^obs = 8.284e-03 s
+             |-- [100.0000%] Strong-WKB  -> 216Rn + 4He        (T_1/2^(c)=8.28e-03 s | l=0, V_max=20.18 MeV, 2S/hb=44
+.61)
+                 * 216Rn (0+, E=-1675.773 MeV, 212Po+a) => T_1/2^obs = 1.517e-05 s
+                   |-- [100.0000%] Strong-WKB  -> 212Po + 4He        (T_1/2^(c)=1.52e-05 s | l=0, V_max=19.75 MeV, 2S
+/hb=38.29)
+                       * 212Po (0+, E=-1655.725 MeV, 208Pb+a) => T_1/2^obs = 2.416e-08 s
+                         |-- [100.0000%] Strong-WKB  -> 208Pb + 4He        (T_1/2^(c)=2.42e-08 s | l=0, V_max=19.32 M
+eV, 2S/hb=31.84)
+                             [STABLE FLOOR] 208Pb (0+, B_208Pb (magic)) -> T_1/2 = inf (all Q_c <= 0)
+
+=== MODULE 06 COMPLETE (Elapsed: 0.82 s) ===
+
+
+** Process exited - Return Code: 0 **
+
