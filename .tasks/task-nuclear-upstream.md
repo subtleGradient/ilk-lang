@@ -1,8 +1,8 @@
 ---
 id: task-nuclear-upstream
 level: medium
-status: done
-blocked_by: ["task-nuclear-asymmetric-tensor-import", "task-nuclear-asymmetric-tensor-updates"]
+status: pending
+blocked_by: ["task-nuclear-asymmetric-tensor-import", "task-nuclear-asymmetric-tensor-updates", "task-nuclear-upstream-internalize-646c679"]
 ---
 
 # Keep the asymmetric-tensor source current and traceable
