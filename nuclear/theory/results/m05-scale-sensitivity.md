@@ -236,3 +236,76 @@ still the NumPy ones.
 - While locating those rows, a `head` command displayed the first two rows of `dev.csv`, which are fold −1
   (closed). We did not use or record them; we note the slip here.
 - The grid tuples were copied without the E_exp / r_exp fields that share their source line.
+
+
+## Addendum, 2026-12-08: the same tables at upstream `22b2b43`
+
+Everything above is at `03af72a` and stays as written. On 2026-12-08 Binyamin pushed `22b2b43`
+([impact note](upstream-22b2b43-impact.md)). Its Stage 2A changes one thing that matters here: the tangential shell
+projector P_tan becomes a unit step, which makes every core less bound (+1.6 MeV for ¹⁶O up to +32.4 MeV for ⁵⁶Ni at
+the printed picks). The scale grids, the pick rule, the winners and the radius are unchanged. The radius function
+does not read P_tan: at every scale the two sweeps share, r² agrees **exactly** (difference 0.0 on the final grid,
+and on euler(32) for ¹⁶O–⁴⁰Ca). So all r_E values below come from the `03af72a` sweep.
+
+Source: [`scale22-cake.json`](upstream-22b2b43-work/scale22-cake.json) from
+[`scale22.py`](upstream-22b2b43-work/scale22.py). cake, 1 thread, 892 s, 90 MB. Same 41 sweep scales plus his
+three points, on his final grid and euler(32,32,32). Provenance: `UPSTREAM-EXACT` at the picks (the final-grid
+values reproduce his 22b2b43 printout), `OURS` elsewhere. **Not swept:** the qualifier grids. **Caveat:** ⁵²Fe and
+⁵⁶Ni use euler(32) here but euler(40) above; the [audit](m05-final-audit.md) puts N = 32 within a few tenths of an
+MeV for them.
+
+### What changes in the reading
+
+- **Still true:** each curve has exactly one interior minimum on both grids. The same seven picks sit on a grid
+  edge, and the printed r_E is unchanged.
+- **Every minimum moved outward,** by 0.02–0.12 fm. The unit P_tan stiffens compact configurations most.
+- **More minima now fall inside his grid.** ²⁸Si's final-grid and converged minima (2.14, 2.01) are inside
+  2.00–2.35, and ³²S's final-grid minimum (2.08) is just inside 2.05–2.35. The ²⁸Si pick is still 2.35, set by its (3,3,3)
+  qualifier.
+- **Smaller radius shifts:** moving from the pick to the converged minimum now changes r_E by 0.00 to −0.24 fm
+  (was −0.01 to −0.27).
+- **Grid gap at the picks:** his final grid still sits below euler(32) at the same scale. The gap is 0.0 MeV for ¹⁶O,
+  6.4 for ²⁰Ne and 21.2 for ⁴⁰Ca. So his new paper's ²⁰Ne +0.04 % and ⁴⁰Ca −0.8 % against his E_exp column are grid
+  effects. At the converged minimum they are −158.7 and −320.3 MeV.
+
+### §2 at 22b2b43: edge or interior (energies are E_LOCV4 in MeV, scales in fm)
+
+| core | pick (unchanged) | final-grid E at his 3 points | final-grid min 03af72a → 22b2b43 | converged min 03af72a → 22b2b43 | converged E at min |
+|---|---|---|---|---|---|
+| ¹⁶O | 1.60 interior | -129.90 / -130.79 / -129.84 | 1.58 → 1.60 | 1.58 → 1.60 | -130.8 |
+| ²⁰Ne | 1.70 lower edge | -160.72 / -158.28 / -154.78 | 1.52 → 1.55 | 1.44 → 1.47 | -158.7 |
+| ²⁴Mg | 1.98 interior | -184.12 / -186.22 / -186.29 | 2.01 → 2.07 | 1.91 → 1.96 | -181.9 |
+| ²⁸Si | 2.35 upper edge | -219.07 / -220.26 / -218.12 | 2.08 → 2.14 | 1.95 → 2.01 | -213.2 |
+| ³²S | 2.05 lower edge | -266.86 / -266.09 / -261.72 | 2.00 → 2.08 | 1.92 → 1.98 | -259.7 |
+| ³⁶Ar | 2.18 lower edge | -309.01 / -303.74 / -295.42 | 1.91 → 2.00 | 1.79 → 1.85 | -305.7 |
+| ⁴⁰Ca | 2.32 lower edge | -339.35 / -337.48 / -332.19 | 2.20 → 2.30 | 2.09 → 2.18 | -320.3 |
+| ⁵²Fe | 2.55 lower edge | -486.34 / -477.65 / -464.03 | 2.31 → 2.39 | 2.21 → 2.28 | -471.7 |
+| ⁵⁶Ni | 2.68 lower edge | -488.76 / -484.97 / -477.50 | 2.41 → 2.53 | 2.37 → 2.48 | -482.8 |
+
+### §3 at 22b2b43: converged E_LOCV4 / r_E against scale (bold: lowest of the nine columns)
+
+| core | 0.6× | 0.7× | 0.8× | 0.9× | 1.0× | 1.1× | 1.2× | 1.3× | 1.4× |
+|---|---|---|---|---|---|---|---|---|---|
+| ¹⁶O | -117.4 / 2.338 | -122.6 / 2.380 | -126.9 / 2.431 | -129.8 / 2.490 | **-130.8** / 2.558 | -129.7 / 2.636 | -126.6 / 2.724 | -121.9 / 2.820 | -116.1 / 2.925 |
+| ²⁰Ne | -146.9 / 2.603 | -155.5 / 2.705 | **-158.7** / 2.827 | -156.3 / 2.968 | -149.4 / 3.129 | -140.1 / 3.305 | -130.1 / 3.494 | -120.8 / 3.694 | -112.8 / 3.901 |
+| ²⁴Mg | -144.9 / 2.601 | -160.8 / 2.669 | -172.7 / 2.749 | -179.9 / 2.844 | **-181.9** / 2.952 | -179.0 / 3.075 | -172.1 / 3.211 | -162.4 / 3.360 | -151.6 / 3.519 |
+| ²⁸Si | -175.5 / 2.691 | -195.2 / 2.774 | -207.9 / 2.873 | **-213.0** / 2.987 | -211.0 / 3.118 | -203.0 / 3.264 | -190.8 / 3.425 | -176.7 / 3.599 | -162.4 / 3.783 |
+| ³²S | -212.8 / 2.748 | -238.1 / 2.839 | -253.9 / 2.946 | **-259.7** / 3.071 | -256.2 / 3.213 | -245.4 / 3.371 | -229.8 / 3.544 | -211.9 / 3.730 | -194.0 / 3.926 |
+| ³⁶Ar | -273.5 / 2.845 | -298.0 / 2.963 | **-305.7** / 3.104 | -298.4 / 3.267 | -280.8 / 3.449 | -258.1 / 3.649 | -233.8 / 3.863 | -210.3 / 4.091 | -189.1 / 4.328 |
+| ⁴⁰Ca | -255.5 / 2.900 | -293.2 / 3.013 | -314.5 / 3.147 | **-320.3** / 3.301 | -312.7 / 3.474 | -295.2 / 3.666 | -271.5 / 3.874 | -245.3 / 4.096 | -219.7 / 4.329 |
+| ⁵²Fe | -377.6 / 3.064 | -438.0 / 3.202 | -468.1 / 3.366 | **-468.4** / 3.555 | -443.7 / 3.767 | -401.6 / 4.001 | -351.3 / 4.252 | -300.9 / 4.517 | -256.6 / 4.793 |
+| ⁵⁶Ni | -336.2 / 3.094 | -418.7 / 3.232 | -467.1 / 3.396 | **-482.8** / 3.584 | -471.3 / 3.795 | -440.4 / 4.025 | -398.5 / 4.272 | -352.4 / 4.533 | -307.6 / 4.804 |
+
+### §4 at 22b2b43: radius at the minimum
+
+| core | pick (fm) | r_E at pick, converged | converged min, 22b2b43 (fm) | r_E there | shift pick → minimum, 03af72a → 22b2b43 |
+|---|---|---|---|---|---|
+| ¹⁶O | 1.60 | 2.558 | 1.599 | 2.558 | -0.008 → -0.000 |
+| ²⁰Ne | 1.70 | 3.021 | 1.466 | 2.834 | -0.206 → -0.187 |
+| ²⁴Mg | 1.98 | 2.952 | 1.961 | 2.941 | -0.037 → -0.011 |
+| ²⁸Si | 2.35 | 3.231 | 2.006 | 3.012 | -0.250 → -0.219 |
+| ³²S | 2.05 | 3.126 | 1.985 | 3.085 | -0.079 → -0.041 |
+| ³⁶Ar | 2.18 | 3.337 | 1.851 | 3.100 | -0.272 → -0.237 |
+| ⁴⁰Ca | 2.32 | 3.380 | 2.180 | 3.284 | -0.151 → -0.096 |
+| ⁵²Fe | 2.55 | 3.662 | 2.280 | 3.459 | -0.251 → -0.203 |
+| ⁵⁶Ni | 2.68 | 3.739 | 2.485 | 3.591 | -0.226 → -0.148 |
