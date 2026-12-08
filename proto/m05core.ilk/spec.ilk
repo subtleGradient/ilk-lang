@@ -52,3 +52,18 @@
 \cap    2 <= na <= 32, nrot >= 1; c invertible. All arrays binary64, C-contiguous, readable for the call; out and stats
         written. Runs on common.ilk's pool of up to 255 pthreads; allocates 16 bytes per rotation (dedup 1: about
         130) and about 70 KiB of scratch per thread. binary64 round-to-nearest ties-to-even, no FP contraction.
+-- col rprep : ptr job -> int
+\in     job points to the m05_pjob struct of impl/c99/_rprep.h (m05core.py builds it): na uncentred alpha centres,
+        the packet width, and the engine's al5 and s_pp, s_nn, s_pn. It writes what the radius reads of
+        prep_su4_cfg: the centred pts, an orbital matrix c, and the means sig_p, sig_n of the pocket eigenvalues
+        (fields 11, 12), as traces: no eigendecomposition of the pocket matrices and no 4-index transform.
+        c = V / sqrt(max(ev, 1e-10)) from a one-sided Jacobi of the self overlaps. Its column order, signs and
+        bases within degenerate eigenvalues differ from the Python's, so it must not be mixed with the Python's
+        other matrices. One thread. Returns 0 ok, 1 bad size, 2 out of memory.
+\law    (job.pts, job.c job.c^T, job.sig_p, job.sig_n) = upstream prep_su4_cfg's (pts, c c^T, field 11, field 12).
+        Shown for self-overlap condition numbers up to 150 (where the 1e-10 floor never acts).
+        Column rproj's r_acc/n_acc from either preparation agree to the same tolerance. Its raw n_acc and r_acc go
+        as det(c)^8 on a diagonal pair, which amplifies the rounding of det c on both sides: bounded by 5e-13.
+\ev     golden 22: every bra and ket configuration of column rproj's golden set; pts, c c^T (normwise), |det c|, sig_p, sig_n, and rproj's r_acc/n_acc on euler(6,6,6) (raw accumulators within 5e-13) · tol abs 0, rel 1e-13
+\cap    2 <= na <= 32. All arrays binary64, C-contiguous; pts and c are written. Allocates about 24 U^2 bytes,
+        U = na(na+1)/2 (7 MiB at na = 32). binary64 round-to-nearest ties-to-even, no FP contraction.

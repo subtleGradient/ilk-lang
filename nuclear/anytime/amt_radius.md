@@ -9,7 +9,7 @@ OPENBLAS_NUM_THREADS=1 python3 nuclear/anytime/amt_radius.py 20Ne --factor 1.03 
 
 The input is the exposed ²⁰Ne winning architecture at **1.03 × its published scale**. This changes the centers and recomputes orbital overlaps and the charge-size correction. The three answers are the unprojected preview, the radius-only projection, and the optional actual upstream evaluation of the same configuration. Omit `--teacher` on a latency-sensitive path. The supported domain is the nine printed non-GCM winners, with local scale factors from 0.90 to 1.10. An off-scale configuration is a trial state, not a new determination of the ground state.
 
-When a C compiler is present, `radius_only` runs the compiled [`rproj` column of m05core](../../proto/m05core.ilk/README.md) (same sum, [timings](../theory/results/m05-rproj.md)); `AMT_NUMPY=1` forces the NumPy path. The latencies in the CPU receipt below were measured with NumPy.
+When a C compiler is present, `configuration` and `radius_only` run the compiled [`rprep` and `rproj` columns of m05core](../../proto/m05core.ilk/README.md) (same formulas, [timings](../theory/results/m05-rproj.md)); `AMT_NUMPY=1` forces upstream's `prep_su4_cfg` and the NumPy sum. The latencies in the CPU receipt below were measured with NumPy.
 
 ### What is being reproduced?
 
@@ -17,7 +17,7 @@ Reference: B. T. Bair-Mosheh, [companion Module 05](../../repos/asymmetric-tenso
 
 * The board’s `r2` is the normalized point mean-square radius in fm², **not** the printed charge radius. The one-body kernel uses Gaussian midpoint squares, the packet width `b = 1.43 fm`, antisymmetrized overlaps, and the center-of-mass subtraction `1.5 b²/(4 Nα)` (M05 lines 920–925).
 * In the diagonal calculation, if `B` is the raw Gaussian overlap between bra centers and rotated ket centers, the density factor is elementwise `B × B⁻ᵀ`. This follows by canceling the invertible orthonormalizing matrices in lines 769–773. The projection uses the upstream singular-value and overlap-weight screens and fourth-power determinant weights. We sum all surviving rotations rather than grouping symmetry-equivalent ones.
-* The printed `rE Mod` is `sqrt(r2 + λ (0.8195² − 0.11699))` in fm. M05 lines 1210–1212 determine `λ` from the configuration’s mean proton and neutron pocket strengths. We call upstream `prep_su4_cfg` with just the needed fields of its frozen packet bank. No radius, dilation or overlap is cached by nuclide.
+* The printed `rE Mod` is `sqrt(r2 + λ (0.8195² − 0.11699))` in fm. M05 lines 1210–1212 determine `λ` from the configuration’s mean proton and neutron pocket strengths. We call upstream `prep_su4_cfg`, or compute the fields of it that the radius reads, with just the needed fields of its frozen packet bank. No radius, dilation or overlap is cached by nuclide.
 
 ### Checks and scope
 

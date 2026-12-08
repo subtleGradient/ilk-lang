@@ -37,6 +37,15 @@ point_ms = r_acc / n_acc                                     # charge radius: M0
 
 Only `pts`, the width, `c` and (bra) the two mean pocket eigenvalues of a configuration are read.
 
+```python
+cfg = m05core.radius_prep()(eng, centres)                    # column rprep: only what the radius reads
+n_acc, r_acc, sig_m = m05core.rproj(cfg, cfg, rm, w0)
+```
+
+`rprep` replaces `prep_su4_cfg` for the radius: the two mean pocket eigenvalues are traces over the distinct
+midpoints, so it needs no eigendecomposition of the pocket matrices and no 4-index transform. Its `c` has the
+Python's `c cᵀ` but not its column basis: do not pass a `rprep` configuration to `proj`.
+
 - **Default: every rotation, no SVD.** The one-body density factor is `B⁻ᵀ` (B the raw overlaps), so one LU per
   rotation is enough, run one rotation per vector lane. The author's screen is kept; an SVD runs only when the
   determinant cannot certify `σ_min > 1e-11`.
@@ -54,10 +63,11 @@ Timings: [m05-rproj.md](../../nuclear/theory/results/m05-rproj.md).
 
 | path | what |
 |---|---|
-| `spec.ilk` | columns `svd`, `proj`, `rproj`, their laws and evidence; `vexp`, `parfor` from `common.ilk` (`@uses`) |
+| `spec.ilk` | columns `svd`, `proj`, `rproj`, `rprep`, their laws and evidence; `vexp`, `parfor` from `common.ilk` (`@uses`) |
 | `impl/c99/_proj.h` | job struct, linear algebra, rotation screen and deduplication |
 | `impl/c99/_vec.h` | the per-rotation Hamiltonian kernel, instantiated per vector width |
 | `impl/c99/_rproj.h`, `_rvec.h` | `rproj`'s driver and its one-rotation-per-lane kernel |
+| `impl/c99/_rprep.h`, `_rprepvec.h` | `rprep` and its midpoint kernel table |
 | [`../common.ilk/impl/c99/`](../common.ilk/impl/c99/README.md) | `_vexp.h` (vector types and `exp`), `_par.h` (persistent thread pool) |
 | `impl/c99/*.c` | 2-lane cells (NEON, SSE2) |
 | `impl/x86_64_v3/*.c` | the same source at 4 lanes with AVX2, no FMA |

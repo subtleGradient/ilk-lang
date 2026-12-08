@@ -39,8 +39,11 @@ def configuration(core, factor):
         raise ValueError("use a local scale factor between 0.90 and 1.10")
     m05 = module()
     na, arch, scale = m05core.CORES[core]
-    builder = m05.candidate_architectures(na)[arch][1]
-    return m05.prep_su4_cfg(packet_bank(), builder(scale * factor))
+    centres = m05.candidate_architectures(na)[arch][1](scale * factor)
+    prep = compiled_prep()
+    if prep is None:
+        return m05.prep_su4_cfg(packet_bank(), centres)
+    return prep(packet_bank(), centres)
 
 
 @lru_cache
@@ -57,15 +60,25 @@ def charge_radius(cfg, point_ms):
     return float(np.sqrt(point_ms + dilation * (m05.R2_EP + m05.RE2_N)))
 
 
-@lru_cache(maxsize=1)
-def compiled():
-    """m05core's rproj column, or None (AMT_NUMPY=1, no C compiler, or an m05core without it)."""
+def _column(load):
+    """A compiled m05core column, or None (AMT_NUMPY=1, no C compiler, or an m05core without it)."""
     if os.environ.get("AMT_NUMPY"):
         return None
     try:
-        return m05core.radius_kernel()
+        return load()
     except (AttributeError, OSError, RuntimeError, subprocess.SubprocessError):
         return None
+
+
+@lru_cache(maxsize=1)
+def compiled():
+    return _column(lambda: m05core.radius_kernel())
+
+
+@lru_cache(maxsize=1)
+def compiled_prep():
+    """Column rprep. Its configurations carry only what the radius reads: not usable by reference()."""
+    return _column(lambda: m05core.radius_prep())
 
 
 def radius_only(cfg, rotations, weights):
@@ -102,6 +115,7 @@ def preview(cfg):
 
 
 def reference(cfg, quadrature):
+    """The full projection kernel; cfg must come from prep_su4_cfg (m05core.config), not configuration()."""
     m05, eng, ie = m05core.setup()
     norm, _, _, moment, _ = m05.su4_proj_alphasq(eng, ie, cfg, cfg, *quadrature)
     return charge_radius(cfg, moment / norm)
@@ -118,7 +132,8 @@ if __name__ == "__main__":
     stages = [("identity preview", lambda: preview(cfg)),
               ("radius-only projection", lambda: radius_only(cfg, *grid(args.core)))]
     if args.teacher:
-        stages.append(("M05 reference", lambda: reference(cfg, grid(args.core))))
+        stages.append(("M05 reference", lambda: reference(m05core.config(args.core, args.factor),
+                                                         grid(args.core))))
     for name, calc in stages:
         print(f"{args.core} x{args.factor:g} {name}: {calc():.9f} fm "
               f"({perf_counter()-t:.6f} s cumulative since query)", flush=True)

@@ -125,7 +125,52 @@ def golden_rproj(lib, symbol, ev) -> dict:
     return {"cases": cases, "worst": worst, "fails": fails[:5]}
 
 
+DET8_BOUND = 5e-13  # n_acc, r_acc from the two preparations (spec.ilk, column rprep)
+
+
+def golden_rprep(lib, symbol, ev) -> dict:
+    """Column rprep against the upstream prep_su4_cfg: centred points, c c^T (normwise), |det c|, the two mean pocket
+    eigenvalues, and column rproj's accumulators on euler(6,6,6) from each of the two preparations."""
+    import numpy as np
+    b = binding()
+    _, eng, _ = b.setup()
+    prep, radius = b.RadiusPrep(lib=lib, symbol=symbol), b.RadiusKernel(nthreads=1)
+    rm, w0 = b.grid(6)
+    tol = ev["tol"]
+    worst, fails, cases, seen = -math.inf, [], 0, {}
+    for core, factor in b.prep_cases():
+        want, got = b.config(core, factor), prep(eng, b.centres(core, factor))
+        p, q = want[2] @ want[2].T, got[2] @ got[2].T
+        a, c = radius.run(want, want, rm, w0), radius.run(got, got, rm, w0)
+        scale = float(np.abs(want[0]).max())
+        diffs = {"pts": float(np.abs(got[0] - want[0]).max()) / scale,
+                 "c c^T": float(np.abs(q - p).max() / np.abs(p).max()),
+                 "|det c|": abs(abs(np.linalg.det(got[2])) / abs(np.linalg.det(want[2])) - 1),
+                 "mean_p": abs(got[11] / want[11] - 1), "mean_n": abs(got[12] / want[12] - 1),
+                 "r_acc/n_acc": abs((c[1] / c[0]) / (a[1] / a[0]) - 1)}
+        # the raw accumulators go as det(c)^8 on a diagonal pair, so they amplify both sides' rounding of det c
+        for name, i in (("n_acc", 0), ("r_acc", 1)):
+            err = abs(c[i] / a[i] - 1)
+            seen[name] = max(seen.get(name, 0.0), err)
+            if not (err <= DET8_BOUND):
+                fails.append(f"{core} x{factor} {name}: relative difference {err:.2e}")
+        cases += 1
+        for name, err in diffs.items():
+            exc = err - (tol["abs"] + tol["rel"])
+            if not math.isfinite(err):
+                exc = math.inf
+            worst = max(worst, exc)
+            seen[name] = max(seen.get(name, 0.0), err)
+            if not (exc <= 0):
+                fails.append(f"{core} x{factor} {name}: relative difference {err:.2e}")
+    print(f"     golden: {cases} preparations · max relative difference vs prep_su4_cfg: " +
+          " · ".join(f"{k} {v:.1e}" for k, v in seen.items()) + f" · failures {len(fails)}")
+    return {"cases": cases, "worst": worst, "fails": fails[:5]}
+
+
 def golden(lib, symbol, handle, ev, weights) -> dict:
+    if symbol.startswith("ilk_rprep"):
+        return golden_rprep(lib, symbol, ev)
     if symbol.startswith("ilk_rproj"):
         return golden_rproj(lib, symbol, ev)
     b = binding()

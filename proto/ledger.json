@@ -5160,35 +5160,35 @@
     "rand 4: n ∈ {64, 1000, 4096, 65537}; x ~ U(-1, 1) · tol abs 0, rel 4.5e-16  [4 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-08 00:50",
+   "checked": "2026-12-08 01:08",
    "toolchain": "9d6fbe5cb257"
   },
   "m05core:svd/c99@darwin-arm64": {
    "status": "pass",
-   "hash": "59fa8c2bdd3a94fa",
+   "hash": "5d5772aec4998cfb",
    "cases": 12,
    "worst_excess": -7.673412799744563e-12,
    "evidence": [
     "rand 12: n ∈ {2, 4, 5, 6, 7, 8, 9, 10, 13, 14, 20, 32}; a ~ N(0, 1) · tol abs 1e-12, rel 1e-10  [12 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-08 00:50",
+   "checked": "2026-12-08 01:08",
    "toolchain": "9d6fbe5cb257"
   },
   "m05core:proj/c99@darwin-arm64": {
    "status": "pass",
-   "hash": "99b529a698b16b23",
+   "hash": "5471ce88ffc1ead8",
    "cases": 20,
    "worst_excess": -9.955476211615536e-13,
    "evidence": [
     "golden 20: the nine printed core winners on euler_grid_o3(6,6,6) and (16,16,16), and two bra≠ket pairs (the GCM path) on (6,6,6) · tol abs 0, rel 1e-9"
    ],
    "fails": [],
-   "checked": "2026-12-08 00:52",
+   "checked": "2026-12-08 01:09",
    "toolchain": "9d6fbe5cb257",
    "units": {
     "darwin-arm64": "2f66da05d8934089",
-    "darwin-arm64-aarch64_amx-aarch64": "c77288e984b98e37"
+    "darwin-arm64-aarch64_amx-aarch64": "e9daecf31a7ba584"
    }
   },
   "m05core:parfor/c99@darwin-arm64": {
@@ -5200,22 +5200,37 @@
     "rand 60: n ∈ {1, 2, 7, 64, 1000, 4096}; grain ∈ {1, 3, 64}; nthreads ∈ {0, 1, 2, 5, 16, 300}; rounds ∈ {1, 2, 5, 16} · tol abs 0, rel 0  [60 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-08 00:50",
+   "checked": "2026-12-08 01:08",
    "toolchain": "9d6fbe5cb257"
   },
   "m05core:rproj/c99@darwin-arm64": {
    "status": "pass",
-   "hash": "6ee3f38c5cee8faa",
+   "hash": "673f5e840ad42d8a",
    "cases": 33,
    "worst_excess": -9.447066504572538e-75,
    "evidence": [
     "golden 33: column proj's 20 projections; eight diagonal ones with a winner's scale times 0.6 or 1.4; four on the identity or a qualifier grid; one far bra-ket pair that takes the screen's SVD fallback; each with dedup 0 and 1 · tol abs 0, rel 1e-12"
    ],
    "fails": [],
-   "checked": "2026-12-08 00:52",
+   "checked": "2026-12-08 01:10",
    "toolchain": "9d6fbe5cb257",
    "units": {
-    "darwin-arm64-aarch64_amx-aarch64": "c77288e984b98e37"
+    "darwin-arm64-aarch64_amx-aarch64": "e9daecf31a7ba584"
+   }
+  },
+  "m05core:rprep/c99@darwin-arm64": {
+   "status": "pass",
+   "hash": "4bfe6f8811a65202",
+   "cases": 22,
+   "worst_excess": -8.046007476659725e-14,
+   "evidence": [
+    "golden 22: every bra and ket configuration of column rproj's golden set; pts, c c^T (normwise), |det c|, sig_p, sig_n, and rproj's r_acc/n_acc on euler(6,6,6) (raw accumulators within 5e-13) · tol abs 0, rel 1e-13"
+   ],
+   "fails": [],
+   "checked": "2026-12-08 01:10",
+   "toolchain": "9d6fbe5cb257",
+   "units": {
+    "darwin-arm64-aarch64_amx-aarch64": "e9daecf31a7ba584"
    }
   },
   "m05core:vexp/x86_64_v3@linux-x86_64": {
@@ -5229,7 +5244,7 @@
     "rand 4: n ∈ {64, 1000, 4096, 65537}; x ~ U(-1, 1) · tol abs 0, rel 4.5e-16  [4 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-08 00:47",
+   "checked": "2026-12-08 01:10",
    "toolchain": "9e0dda8329d4"
   },
   "m05core:vexp/c99@linux-x86_64": {
@@ -5243,49 +5258,49 @@
     "rand 4: n ∈ {64, 1000, 4096, 65537}; x ~ U(-1, 1) · tol abs 0, rel 4.5e-16  [4 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-08 00:47",
+   "checked": "2026-12-08 01:10",
    "toolchain": "9e0dda8329d4"
   },
   "m05core:svd/c99@linux-x86_64": {
    "status": "pass",
-   "hash": "c9556757a9d6951e",
+   "hash": "ecd51cc86fc445ce",
    "cases": 12,
    "worst_excess": -7.673523822047014e-12,
    "evidence": [
     "rand 12: n ∈ {2, 4, 5, 6, 7, 8, 9, 10, 13, 14, 20, 32}; a ~ N(0, 1) · tol abs 1e-12, rel 1e-10  [12 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-08 00:47",
+   "checked": "2026-12-08 01:10",
    "toolchain": "9e0dda8329d4"
   },
   "m05core:proj/x86_64_v3@linux-x86_64": {
    "status": "pass",
-   "hash": "5bc5d2685e579de8",
+   "hash": "b20cc71566a32ea6",
    "cases": 20,
    "worst_excess": -9.955467537998384e-13,
    "evidence": [
     "golden 20: the nine printed core winners on euler_grid_o3(6,6,6) and (16,16,16), and two bra≠ket pairs (the GCM path) on (6,6,6) · tol abs 0, rel 1e-9"
    ],
    "fails": [],
-   "checked": "2026-12-08 00:56",
+   "checked": "2026-12-08 01:15",
    "toolchain": "9e0dda8329d4",
    "units": {
-    "linux-x86_64-x86_64_v3": "64464e284c5fbe54"
+    "linux-x86_64-x86_64_v3": "9ebc6a0d11e2eec9"
    }
   },
   "m05core:proj/c99@linux-x86_64": {
    "status": "pass",
-   "hash": "aec3dd2957ca3d61",
+   "hash": "f8dcc5350fb371a7",
    "cases": 20,
    "worst_excess": -9.955467537998384e-13,
    "evidence": [
     "golden 20: the nine printed core winners on euler_grid_o3(6,6,6) and (16,16,16), and two bra≠ket pairs (the GCM path) on (6,6,6) · tol abs 0, rel 1e-9"
    ],
    "fails": [],
-   "checked": "2026-12-08 00:56",
+   "checked": "2026-12-08 01:15",
    "toolchain": "9e0dda8329d4",
    "units": {
-    "linux-x86_64-x86_64_v3": "64464e284c5fbe54"
+    "linux-x86_64-x86_64_v3": "9ebc6a0d11e2eec9"
    }
   },
   "m05core:parfor/c99@linux-x86_64": {
@@ -5297,37 +5312,67 @@
     "rand 60: n ∈ {1, 2, 7, 64, 1000, 4096}; grain ∈ {1, 3, 64}; nthreads ∈ {0, 1, 2, 5, 16, 300}; rounds ∈ {1, 2, 5, 16} · tol abs 0, rel 0  [60 cases]"
    ],
    "fails": [],
-   "checked": "2026-12-08 00:47",
+   "checked": "2026-12-08 01:10",
    "toolchain": "9e0dda8329d4"
   },
   "m05core:rproj/x86_64_v3@linux-x86_64": {
    "status": "pass",
-   "hash": "fb24466f4a791c70",
+   "hash": "4dd6a6b88767c139",
    "cases": 33,
    "worst_excess": -9.482690699862402e-75,
    "evidence": [
     "golden 33: column proj's 20 projections; eight diagonal ones with a winner's scale times 0.6 or 1.4; four on the identity or a qualifier grid; one far bra-ket pair that takes the screen's SVD fallback; each with dedup 0 and 1 · tol abs 0, rel 1e-12"
    ],
    "fails": [],
-   "checked": "2026-12-08 00:58",
+   "checked": "2026-12-08 01:16",
    "toolchain": "9e0dda8329d4",
    "units": {
-    "linux-x86_64-x86_64_v3": "64464e284c5fbe54"
+    "linux-x86_64-x86_64_v3": "9ebc6a0d11e2eec9"
    }
   },
   "m05core:rproj/c99@linux-x86_64": {
    "status": "pass",
-   "hash": "bcdca12e8ec7b698",
+   "hash": "a2f045b6198bdeec",
    "cases": 33,
    "worst_excess": -9.482690699862402e-75,
    "evidence": [
     "golden 33: column proj's 20 projections; eight diagonal ones with a winner's scale times 0.6 or 1.4; four on the identity or a qualifier grid; one far bra-ket pair that takes the screen's SVD fallback; each with dedup 0 and 1 · tol abs 0, rel 1e-12"
    ],
    "fails": [],
-   "checked": "2026-12-08 00:58",
+   "checked": "2026-12-08 01:16",
    "toolchain": "9e0dda8329d4",
    "units": {
-    "linux-x86_64-x86_64_v3": "64464e284c5fbe54"
+    "linux-x86_64-x86_64_v3": "9ebc6a0d11e2eec9"
+   }
+  },
+  "m05core:rprep/x86_64_v3@linux-x86_64": {
+   "status": "pass",
+   "hash": "b4897a1393947fc1",
+   "cases": 22,
+   "worst_excess": -7.357669201392128e-14,
+   "evidence": [
+    "golden 22: every bra and ket configuration of column rproj's golden set; pts, c c^T (normwise), |det c|, sig_p, sig_n, and rproj's r_acc/n_acc on euler(6,6,6) (raw accumulators within 5e-13) · tol abs 0, rel 1e-13"
+   ],
+   "fails": [],
+   "checked": "2026-12-08 01:16",
+   "toolchain": "9e0dda8329d4",
+   "units": {
+    "linux-x86_64-x86_64_v3": "9ebc6a0d11e2eec9"
+   }
+  },
+  "m05core:rprep/c99@linux-x86_64": {
+   "status": "pass",
+   "hash": "f8d3d5d222000f85",
+   "cases": 22,
+   "worst_excess": -7.357669201392128e-14,
+   "evidence": [
+    "golden 22: every bra and ket configuration of column rproj's golden set; pts, c c^T (normwise), |det c|, sig_p, sig_n, and rproj's r_acc/n_acc on euler(6,6,6) (raw accumulators within 5e-13) · tol abs 0, rel 1e-13"
+   ],
+   "fails": [],
+   "checked": "2026-12-08 01:16",
+   "toolchain": "9e0dda8329d4",
+   "units": {
+    "linux-x86_64-x86_64_v3": "9ebc6a0d11e2eec9"
    }
   }
  },
@@ -7226,6 +7271,39 @@
    "generator": null,
    "failed": 0,
    "unit": "64464e284c5fbe54",
+   "platform": "linux-x86_64-x86_64_v3",
+   "toolchain": "9e0dda8329d4"
+  },
+  {
+   "at": "2026-12-08 01:08:06",
+   "cmd": "check",
+   "package": "m05core",
+   "only": null,
+   "generator": null,
+   "failed": 1,
+   "unit": "6a28e8efa3e4635b",
+   "platform": "darwin-arm64-aarch64_amx-aarch64",
+   "toolchain": "9d6fbe5cb257"
+  },
+  {
+   "at": "2026-12-08 01:10:00",
+   "cmd": "check",
+   "package": "m05core",
+   "only": null,
+   "generator": null,
+   "failed": 0,
+   "unit": "e9daecf31a7ba584",
+   "platform": "darwin-arm64-aarch64_amx-aarch64",
+   "toolchain": "9d6fbe5cb257"
+  },
+  {
+   "at": "2026-12-08 01:16:35",
+   "cmd": "check",
+   "package": "m05core",
+   "only": null,
+   "generator": null,
+   "failed": 0,
+   "unit": "9ebc6a0d11e2eec9",
    "platform": "linux-x86_64-x86_64_v3",
    "toolchain": "9e0dda8329d4"
   }

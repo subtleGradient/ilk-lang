@@ -61,6 +61,12 @@ class RJob(ctypes.Structure):
                 ("sig_n", ctypes.c_double), ("out", ctypes.c_double * 3), ("stats", ctypes.c_int64 * 8)]
 
 
+class PJob(ctypes.Structure):
+    _fields_ = [("na", ctypes.c_int64), ("centres", _DP), ("b_w", ctypes.c_double), ("al5", _DP), ("s_pp", _DP),
+                ("s_nn", _DP), ("s_pn", _DP), ("pts", _DP), ("c", _DP), ("sig_p", ctypes.c_double),
+                ("sig_n", ctypes.c_double)]
+
+
 RSTAT_NAMES = ("rotations", "active", "representatives", "solved", "svd_fallbacks", "unused", "vector_width",
                "threads")
 
@@ -77,14 +83,15 @@ def _has_avx2():
 
 
 def build_library(tier=None, column="proj"):
-    """Compile one tier of a column (proj or rproj) into a shared library; return (path, symbol)."""
+    """Compile one tier of a column (proj, rproj or rprep) into a shared library; return (path, symbol)."""
     tier = tier or os.environ.get("M05CORE_TIER") or ("x86_64_v3" if _has_avx2() else "c99")
     cc = os.environ.get("CC", "cc")
     src = PKG / "impl" / tier / f"{column}.c"
     if not (COMMON / "c99/_par.h").exists():
         raise RuntimeError(f"m05core needs the folder common.ilk beside {PKG.name}: no {COMMON}")
     shared = [COMMON / "c99" / f for f in ("_par.h", "_vexp.h", "_vexp2.h")] + [COMMON / "x86_64_v3/_vexp4.h"]
-    own = ("_proj.h", "_vec.h") if column == "proj" else ("_proj.h", "_rproj.h", "_rvec.h")
+    own = {"proj": ("_vec.h",), "rproj": ("_rproj.h", "_rvec.h"), "rprep": ("_rprep.h", "_rprepvec.h")}[column]
+    own = ("_proj.h", *own)
     deps = [src, *(PKG / "impl/c99" / f for f in own), *shared]
     version = subprocess.run([cc, "--version"], capture_output=True, text=True, check=True).stdout
     key = hashlib.sha256(b"".join(f.read_bytes() for f in deps) + version.encode() + platform.machine().encode())
@@ -200,6 +207,44 @@ class RadiusKernel:
         return job.out[0], job.out[1], job.out[2], [job.stats[i] for i in range(8)]
 
 
+class RadiusPrep:
+    """Column rprep: what the radius reads of prep_su4_cfg(eng, centres, b_w), without the rest.
+
+    Returns a 13-field tuple laid out like prep_su4_cfg's, for RadiusKernel only: pts, b_w, c, and fields 11 and 12
+    (mean pocket eigenvalues); every other field is None. c satisfies c c^T = the Python's, but its columns differ
+    in order, sign and basis within degenerate eigenvalues: do not mix it with the Python's other matrices. `eng`
+    needs only al5 and fits."""
+
+    def __init__(self, lib=None, symbol=None, tier=None):
+        if lib is None:
+            path, symbol = build_library(tier, "rprep")
+            lib = ctypes.CDLL(str(path))
+        self.fn = getattr(lib, symbol or "ilk_rprep")
+        self.fn.argtypes, self.fn.restype = [ctypes.POINTER(PJob)], ctypes.c_int
+        self.symbol = symbol
+
+    def __call__(self, eng, centres, b_w=1.43):
+        x = np.ascontiguousarray(centres, dtype=np.float64)
+        na = len(x)
+        if x.shape != (na, 3):
+            raise ValueError(f"shape {x.shape} != ({na}, 3)")
+        bank = [np.ascontiguousarray(a, dtype=np.float64) for a in
+                (eng.al5, eng.fits["s_pp"], eng.fits["s_nn"], eng.fits["s_pn"])]
+        if any(a.shape != (5,) for a in bank):
+            raise ValueError("engine bank: expected five coefficients")
+        pts, c = np.empty((na, 3)), np.empty((na, na))
+        job = PJob(na, x.ctypes.data_as(_DP), b_w, *(a.ctypes.data_as(_DP) for a in (*bank, pts, c)), 0.0, 0.0)
+        rc = self.fn(ctypes.byref(job))
+        if rc:
+            raise RuntimeError(f"m05core rprep failed: {({1: 'bad size', 2: 'out of memory'}).get(rc, rc)}")
+        return (pts, b_w, c, *(None,) * 8, job.sig_p, job.sig_n)
+
+
+@lru_cache(maxsize=1)
+def radius_prep():
+    return RadiusPrep()
+
+
 @lru_cache(maxsize=1)
 def radius_kernel():
     return RadiusKernel()
@@ -249,11 +294,15 @@ def setup():
     return m05, eng, m05.build_ie4_ext(eng)
 
 
+def centres(core, factor=1.0):
+    na, arch, sc = CORES[core]
+    return setup()[0].candidate_architectures(na)[arch][1](factor * sc)
+
+
 @lru_cache(maxsize=None)
 def config(core, factor=1.0):
     m05, eng, _ = setup()
-    na, arch, sc = CORES[core]
-    return m05.prep_su4_cfg(eng, m05.candidate_architectures(na)[arch][1](factor * sc))
+    return m05.prep_su4_cfg(eng, centres(core, factor))
 
 
 @lru_cache(maxsize=None)
@@ -271,6 +320,24 @@ def radius_cases():
     pair whose determinants are tiny enough to need the SVD fallback of the screen."""
     return (golden_cases() + [f"{c}*{f}@6" for f in (0.6, 1.4) for c in ("16O", "28Si", "40Ca", "56Ni")] +
             ["28Si@id", "40Ca@id", "20Ne@3", "56Ni@oh", "16O:far@4"])
+
+
+def prep_cases():
+    """Column rprep's golden set: every (core, factor) that is a bra or a ket in radius_cases()."""
+    out = []
+    for label in radius_cases():
+        name = label.split("@")[0]
+        if "*" in name:
+            core, f = name.split("*")
+            pairs = [(core, float(f))]
+        elif name.endswith(":gcm"):
+            pairs = [(name[:-4], 0.94), (name[:-4], 1.06)]
+        elif name.endswith(":far"):
+            pairs = [(name[:-4], 0.6), (name[:-4], 6.0)]
+        else:
+            pairs = [(name, 1.0)]
+        out += [p for p in pairs if p not in out]
+    return out
 
 
 def case(label):
