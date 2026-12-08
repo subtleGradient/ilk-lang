@@ -56,5 +56,13 @@ peak 131.8 MiB. New SHA-256 identities:
 - `ilk_proj__c99` library: `48503baa20192607c6d62ea06c0c6b29efbf43f3abe8eae008bafe0c8fe97ef4`
 - Python binding: `512f20c89eb37676302a28bbb320f395ca0699589ece437b032d21dcf85cd007`
 
-This qualifies the new cake build for v2; the older tosh panels retain their
-recorded library and binding identities.
+The [refactored tosh build](alpha-shape-gen-fast-tosh-refactor.json) likewise
+passed all 22 upstream fixtures (maximum relative error \(8.39\times10^{-11}\)).
+Against its previous binary, every output was bit-identical on all 22
+fixtures, **36 previously accepted v2 endpoints** (α counts 4–8) and **six
+additional fine checks**. Wall time 201.3 s / 132.3 MiB. The new
+`ilk_proj__x86_64_v3` library SHA-256 is
+`120c1a687f44d86619f011a08fb5ef7194f5756a13398a21cd35414161408738`;
+the Python binding hash is the same as cake's above. All earlier v2
+validation endpoints on these hosts now either ran with the refactored
+build or were replayed with it.

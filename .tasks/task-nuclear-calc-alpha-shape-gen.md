@@ -55,9 +55,7 @@ Done when the validation, prereg, run and score are committed in order, with a v
   basin confirmed in 5/8 starts across two families, 4.24840 MeV below
   the next observed basin. ³²S confirmed in 3/8 starts across compact and
   mixed families, 5.71607 MeV below the next basin. Four exposed cores remain.
-- Build provenance: active panels retain the qualified pre-refactor library
-  and binding. On the next sync after each finishes, requalify `07f6c56` /
-  `bcd87c1` against the 22 upstream fixtures and that host's prior compiled
-  outputs. The [fidelity driver](../nuclear/theory/machines/alpha_shape_gen_fast.py)
-  now also compares saved accepted endpoints and fine-grid checks
-  bit-for-bit. Record the new fingerprints in the replay ledger before use.
+- Build provenance: `07f6c56` / `bcd87c1` requalified on both hosts.
+  The [ledger](../nuclear/theory/results/alpha-shape-gen-v2-replay.md#kernel-identity)
+  records the hashes, upstream comparisons and bit-identical endpoint
+  replays. Later runs pin the corresponding refactored host receipt.
