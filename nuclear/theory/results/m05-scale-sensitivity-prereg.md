@@ -21,3 +21,6 @@ N = 48 reference. Run on tosh:
 **Pass.** For each of T2, T3 and T4, |r(T_k) − r(REF)| ≤ bar(T_k) in ≥ 95 % of the 144 fresh
 configurations. A tier below 90 % is withdrawn from the ladder. No refitting of the bar after this
 commit.
+
+**Outcome** (added after the run, in a later commit). T2 143/144 (99.3 %), T3 144/144, T4 144/144: pass.
+See [m05-scale-sensitivity.md §5](m05-scale-sensitivity.md#5-the-anytime-radius-ladder).
