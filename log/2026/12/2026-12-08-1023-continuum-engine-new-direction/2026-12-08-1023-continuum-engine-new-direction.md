@@ -245,3 +245,26 @@ The anti-memorization gate and the podium judge must exist before anything score
 - `task-continuum-inks`: `-ink-registry`, `-heldout-split`, `-cards-adapter`
 - `task-continuum-contestants`: `-adapter-clebsch`, `-t00-energy`, `-ui-grammar`
 - `task-continuum-scheduler`: `-micro-tasks` (priority classes, cancellation), `-islands`
+
+### Once there are winners: black boxes, hyperslicing, novelty (user's message 35)
+
+**One contract for every contestant**, regardless of theory, process or method:
+- **Inputs:** the requested cells, inks and resolution level; the training readings; a compute budget.
+- **Outputs:** values with error bars, the compute actually spent, and optionally microstates.
+
+Training data must be an **input** to the contract, never baked into the contestant. The black-box memorization tests all work by varying the inputs and watching the outputs: the growth test, shuffled labels and the leak canary. A contestant that can't be fed its training set can't be tested, so it can't enter.
+
+**Hyperslicing the podium.** Slice the winners along dimensions they were not selected on:
+- method family;
+- speed;
+- strokes;
+- extrapolation behaviour;
+- the unmeasured cells they disagree on.
+
+The `hyperslice` skill does this. Empty cells of that grid are where a third, different winner could come from.
+
+**Novelty: keep the race open.** Quality-diversity search (Lehman and Stanley's novelty search; MAP-Elites) and the `coronagraph` skill handle generating ideas. Explorers get a **fixed share of compute that the leaders cannot take**, so the race cannot quietly close. Novelty is measured by **behaviour**, not code: different predictions on unmeasured cells, or a different mechanism visible in the outputs. A renamed winner is not novel. A newcomer still has to finish the race to be a winner; being new earns compute, not a podium place.
+
+**Open decision (asked 2026-12-08).** Black-box judging cannot tell whether a contestant uses the continuum. A conventional table, or a curve fit that passes every memorization test, could reach a per-ink podium. Proposed resolution:
+- **Per-ink podiums stay method-blind**, so black boxes compete openly as scouts and targets.
+- **The project's podium also requires X1 registration**: every ink printed from the same microstates of one medium, which only a continuum simulator can do.

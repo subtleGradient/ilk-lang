@@ -204,3 +204,9 @@ Ah, okay. Thank you for clarifying, because that makes a lot more sense. So what
 ## 34
 
 Okay, cool. Go ahead and update our notes with this refinement to our goals or whatever.
+
+[The assistant appended messages 27–34 here and added the refinement section to the index (commit 22cebf4).]
+
+## 35
+
+So I think one thing that I'm going to want to include in the process, once we have at least a few winners. Regardless of what theories and process and method they're using, like, that should all be a black box. They should all get the same inputs, and require the same outputs. And then we want to distinguish them within the winner's circle with hyperslicing across all other arbitrary dimensions, and then we'll have an additional process to seek novelty. So, like, okay, we have two winners. Now we want a third winner. Because maybe some completely different way of doing it. is at least equally as valid, but maybe in the long run, is the truth, and we don't want to prematurely crown two winners, or a tie. We want to keep the race open. kind of forever, but, you know, until we get bored, at least.
