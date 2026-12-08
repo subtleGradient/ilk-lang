@@ -39,6 +39,22 @@ Peak memory is per process; it is not summed over starts.
 starts end at −316.30 MeV, which reproduces v1 seed zero, or at −307.90 MeV. Per-start cost varies
 by a factor of 6.2 with the start (OURS, `alpha_shape_gen_v2_report.py`).
 
+## ⁴⁰Ca: v2 stopped for cost
+
+The 10 α panel ran on tosh with 5 kernel threads, alongside other workers'
+jobs (load 10–12 on 8 cores). It started at 02:00 UTC on 2026-12-08 and was
+killed at about 06:09 UTC, during start 0. By then
+[start 0](alpha-shape-gen-v2-calcium/partial-000.jsonl) had finished two levels:
+
+- order 10: 2,240 energies, 2,464 s, −396.576 MeV
+- order 14: 532 energies, 2,160 s, −396.018 MeV
+
+It then spent about 2.5 h at order 20 without finishing. At that rate the
+eight-start checkpoint would need more than 30 h. The panel was stopped once
+the [v3 rule](alpha-shape-gen-search-rule-v3.md), which changes only the
+numerics, made it redundant. Stopping it also freed tosh for GPU work. The
+partial is not an accepted endpoint, and v2 has **no** ⁴⁰Ca result.
+
 ## Silicon development test
 
 [Starts 0–3](alpha-shape-gen-v2-silicon-seeds0-3.jsonl) took 3,379.7 s on
