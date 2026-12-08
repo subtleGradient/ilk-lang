@@ -1,0 +1,13 @@
+{
+  "radius_only": true,
+  "empirical": true,
+  "amt_prediction": false,
+  "winner": "gold",
+  "checkpoint_sha256": "f48520277303d83bc61cc6b3f0ef9cce53157b5358a8908f243b9ea56a178474",
+  "validation_sha256": "515176d1b2ffbade4c7cf5478d38a49ea7f22df31dd1973a4c8c50ae229ac672",
+  "elements": 13,
+  "n": 101,
+  "rmse_fm": 0.033304025168578284,
+  "mae_fm": 0.0220206067872755,
+  "p90_fm": 0.04645287488706806
+}
