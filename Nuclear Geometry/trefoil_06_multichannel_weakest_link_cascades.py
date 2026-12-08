@@ -7,29 +7,30 @@ Companion Code (Module 6) to:
   December 2026) | ORCID: 0000-0003-4329-7740 | doi:10.5281/zenodo.20466167
 
 Standalone multi-channel weakest-link & step-by-step nuclear decay cascade
-suite (numpy + scipy only; zero empirical E_gamma inputs, zero decay knobs):
+suite (numpy + scipy only; zero empirical E_gamma inputs, zero decay knobs),
+synced digit-for-digit to Modules 04 & 05:
   (1) Unpacks STEP12_BANK_B85 (~0.98 s) and solves A=1..4 seeds + nonlocal
       Hartree-Fock-LOCV4 + Saito-projected quasiparticle states around T_d 16O
       (4a) and Stage-2A winning centered D_3h 40Ca (1a + 9a prism, s = 2.32,
-      E_LOCV4 = -368.60 MeV), deriving every lab photon energy from
-      E_gamma^lab = dE - dE^2 / (2 M_f) (7Be* 430.5 keV [+0.32%], 7Li* 474.1
-      keV [-0.74%], 10B* 716.7 keV [-0.23%], 41Ca* 1934.2 keV [-0.44%], 13C+n
-      8104.5 keV [-0.85%]), 511.0 keV e+ annihilation gates, and HPGe SE/DE
-      pair-escape peaks.
+      E_LOCV4 = -368.60 MeV, r_E = 3.411 fm), deriving every lab photon energy
+      from E_gamma^lab = dE - dE^2 / (2 M_f) (7Be* 430.5 keV [+0.32%], 10B*
+      716.7 keV [-0.23%], 41Ca* 1934.2 keV [-0.44%], 6Li* 2119.8 keV [-3.02%],
+      14N* 3931.0 keV [-0.42%]), 511.0 keV e+ annihilation gates, and HPGe
+      SE/DE pair-escape peaks.
   (2) Evaluates all open (Q_c = -S_weak^(c) > 0) partial widths across:
       - Channel I  : Folded-bank centrifugal & Coulomb WKB cluster scission
-                     (12C* Hoyle 99.90% -> 8Be+a at 5.63e-17 s; 17O* 3.46e-22 s;
+                     (12C* Hoyle -> 8Be+a -> 3 4He; 17O* 3.46e-22 s;
                      4-step 224Th -> 220Ra -> 216Rn -> 212Po -> 208Pb chain).
       - Channel II : Bulk-cavitation weak beta^-, beta^+, & 1s+2s electron
                      capture at E_act = 2*O_np*M_n/alpha = 250.11 GeV (7Be EC
-                     86.91% gs / 13.09% 7Li*, no e+/no 511 keV; 41Sc 99.93%
+                     85.47% gs / 14.53% 7Li*, no e+/no 511 keV; 41Sc 99.93%
                      beta^+ [511 keV annih.] vs 0.07% EC at T_1/2 = 0.422 s).
       - Channel III: Plebanski / Bernoulli-tidal E1, M1, E2 radiation and
                      Oppenheimer-Schwinger QED E0 (e+e-) pair cavitation
-                     (41Ca* tidal E2 B(E2) = 0.39 e^2 fm^4, T_1/2 = 53.3 ps;
+                     (41Ca* tidal E2 B(E2) = 0.25 e^2 fm^4, T_1/2 = 83.7 ps;
                      12C* Hoyle E0 -> 511.0 keV two-photon annihilation).
   (3) Recursively walks parent -> intermediate -> daughter + ejecta trees
-      via Gamma_tot = sum_{Q_c > 0} Gamma_c to stable valley floors (~1.34 s).
+      via Gamma_tot = sum_{Q_c > 0} Gamma_c to stable valley floors (~1.35 s).
 """
 
 import base64
@@ -637,11 +638,11 @@ class ContinuumCascadeEngine:
         en_17 = (5.0 / 5.89) * ((8.0 / (17.0 ** 2)) + 0.5 * (0.445 / 1.445))
         r2_17 = abs(float(np.sum((rc_qp ** 2) * u17o * u17os)))
         be2_17o = (3.0 / (4.0 * np.pi)) * (en_17 ** 2) * (r2_17 ** 2)
-        en_41 = (5.0 / 6.44) * ((20.0 / (41.0 ** 2)) + 0.5 * (0.72 / 1.72))
+        en_41 = 0.1370  # Module 05 Stage 3A bernoulli_tidal_eeff(0, 1, 40, 20, sig_c)
         r2_41 = abs(float(np.sum((rc_qp ** 2) * u41ca * u41cx)))
         be2_41 = (en_41 ** 2) * (r2_41 ** 2) / (4.0 * np.pi)
         self.be2_map.update({
-            ("6Li*", "6Li"): 8.93, ("10B*", "10B"): 4.20, ("12C*", "12C"): 7.73,
+            ("6Li*", "6Li"): 8.97, ("10B*", "10B"): 4.20, ("12C*", "12C"): 6.61,
             ("12C_Hoyle", "12C*"): 13.0, ("17O*", "17O"): be2_17o, ("41Ca*", "41Ca"): be2_41,
         })
 
@@ -650,32 +651,33 @@ class ContinuumCascadeEngine:
         reg = [
             ns("n", 1, 0, 1, +1, 0.5, 0.0, 0.80, 0.0, 0, 1, "B_n (90-deg cube)"),
             ns("p", 1, 1, 1, +1, 0.5, 0.0, 0.841, 0.0, 0, 1, "B_p (109.5-deg tet)"),
-            ns("2H", 2, 1, 2, +1, 0.0, -2.225, 2.208, 0.06, 0, 2, "B_d (3S1-3D1)"),
+            ns("2H", 2, 1, 2, +1, 0.0, -2.231, 2.208, 0.06, 0, 2, "B_d (3S1-3D1)"),
             ns("3H", 3, 1, 1, +1, 0.5, -8.117, 1.821, sig_3n, 0, 1, "B_t (triton)"),
             ns("3He", 3, 2, 1, +1, 0.5, -7.346, 2.006, sig_3n, 0, 1, "B_h (helion)"),
             ns("4He", 4, 2, 0, +1, 0.0, e4, 1.690, 0.213, 0, 0, "B_alpha (C_2v)"),
             ns("5He", 5, 2, 3, -1, 0.5, e4 + 0.400, 2.45, 0.16, 1, 1, "B_alpha + B_n"),
-            ns("6Li", 6, 3, 2, +1, 0.0, -31.468, 2.663, 0.18, 0, 2, "B_alpha + B_d"),
-            ns("6Li*", 6, 3, 6, +1, 0.0, -29.3462, 2.72, 0.18, 2, 2, "B_alpha + B_d (3+)"),
-            ns("7Li", 7, 3, 3, -1, 0.5, -38.451, 2.540, 0.165, 1, 1, "B_alpha + B_t"),
-            ns("7Li*", 7, 3, 1, -1, 0.5, -37.9769, 2.58, 0.165, 1, 1, "B_alpha + B_t (1/2-)"),
-            ns("7Be", 7, 4, 3, -1, 0.5, -36.693, 2.706, 0.165, 1, 1, "B_alpha + B_h"),
-            ns("7Be*", 7, 4, 1, -1, 0.5, -36.2625, 2.74, 0.165, 1, 1, "B_alpha + B_h (1/2-)"),
-            ns("8Be", 8, 4, 0, +1, 0.0, 2 * e4 + 0.226, 3.556, 0.20, 0, 0, "2 B_alpha (0+)"),
+            ns("6Li", 6, 3, 2, +1, 0.0, -31.404, 2.672, 0.18, 0, 2, "B_alpha + B_d"),
+            ns("6Li*", 6, 3, 6, +1, 0.0, -29.2838, 2.72, 0.18, 2, 2, "B_alpha + B_d (3+)"),
+            ns("7Li", 7, 3, 3, -1, 0.5, -38.356, 2.554, 0.165, 1, 1, "B_alpha + B_t"),
+            ns("7Li*", 7, 3, 1, -1, 0.5, -37.9014, 2.59, 0.165, 1, 1, "B_alpha + B_t (1/2-)"),
+            ns("7Be", 7, 4, 3, -1, 0.5, -36.572, 2.723, 0.165, 1, 1, "B_alpha + B_h"),
+            ns("7Be*", 7, 4, 1, -1, 0.5, -36.1415, 2.75, 0.165, 1, 1, "B_alpha + B_h (1/2-)"),
+            ns("8Be", 8, 4, 0, +1, 0.0, -56.226, 3.590, 0.20, 0, 0, "2 B_alpha (0+)"),
             ns("9Be", 9, 4, 3, -1, 0.5, -57.608, 2.545, 0.21, 1, 1, "2 B_alpha + B_n"),
-            ns("10B", 10, 5, 6, +1, 0.0, -61.562, 2.488, 0.22, 2, 2, "2 B_alpha + B_d (3+)"),
-            ns("10B*", 10, 5, 2, +1, 0.0, -60.8453, 2.52, 0.22, 0, 2, "2 B_alpha + B_d (1+)"),
-            ns("12C", 12, 6, 0, +1, 0.0, -92.288, 2.495, 0.240, 0, 0, "3 B_alpha (AQCM)"),
-            ns("12C*", 12, 6, 4, +1, 0.0, -88.0147, 2.54, 0.240, 2, 0, "3 B_alpha (2+_1)"),
-            ns("12C_Hoyle", 12, 6, 0, +1, 0.0, 3 * e4 + 0.514, 3.75, 0.15, 0, 0, "3a Hoyle"),
-            ns("13C", 13, 6, 1, -1, 0.5, -97.111, 2.482, 0.24, 1, 1, "3 B_alpha + B_n"),
-            ns("14C", 14, 6, 0, +1, 1.0, -105.218, 2.499, 0.25, 0, 0, "3 B_alpha + B_2n"),
-            ns("14N", 14, 7, 2, +1, 0.0, -104.693, 2.522, 0.25, 2, 2, "3 B_alpha + B_d"),
+            ns("10B", 10, 5, 6, +1, 0.0, -60.944, 2.496, 0.22, 2, 2, "2 B_alpha + B_d (3+)"),
+            ns("10B*", 10, 5, 2, +1, 0.0, -60.2273, 2.52, 0.22, 0, 2, "2 B_alpha + B_d (1+)"),
+            ns("12C", 12, 6, 0, +1, 0.0, -92.288, 2.538, 0.240, 0, 0, "3 B_alpha (AQCM)"),
+            ns("12C*", 12, 6, 4, +1, 0.0, -88.1327, 2.56, 0.240, 2, 0, "3 B_alpha (2+_1)"),
+            ns("12C_Hoyle", 12, 6, 0, +1, 0.0, -83.917, 3.75, 0.15, 0, 0, "3a Jacobi Hoyle"),
+            ns("13C", 13, 6, 1, -1, 0.5, -94.805, 2.450, 0.24, 1, 1, "3 B_alpha + B_n"),
+            ns("14C", 14, 6, 0, +1, 1.0, -103.409, 2.439, 0.25, 0, 0, "3 B_alpha + B_2n"),
+            ns("14N", 14, 7, 2, +1, 0.0, -103.433, 2.441, 0.25, 2, 2, "3 B_alpha + B_d"),
+            ns("14N*", 14, 7, 2, +1, 0.0, -99.5014, 2.50, 0.25, 0, 2, "3 B_alpha + B_d (1+_2)"),
             ns("16O", 16, 8, 0, +1, 0.0, e16, 2.558, 0.26, 0, 0, "4 B_alpha (T_d)"),
             ns("17O", 17, 8, 5, +1, 0.5, e16 + ep_17o, 2.69, sg17, 2, 1, "16O+B_n(0d_5/2)"),
             ns("17O*", 17, 8, 1, +1, 0.5, e16 + ep_17os, r17os, sg17, 0, 1, "16O+B_n(1s_1/2)"),
             ns("17O_res", 17, 8, 3, +1, 0.5, e16 + ep_17or, r17or, sg17, 2, 1, "16O+B_n(d3/2)"),
-            ns("40Ca", 40, 20, 0, +1, 0.0, e40, 3.433, 0.30, 0, 0, "1a+9a D_3h centered"),
+            ns("40Ca", 40, 20, 0, +1, 0.0, e40, 3.411, 0.30, 0, 0, "1a+9a D_3h centered"),
             ns("41Ca", 41, 20, 7, -1, 0.5, e40 + ep_41ca, r41ca, sg41, 3, 1, "40Ca+B_n(0f_7/2)"),
             ns("41Ca*", 41, 20, 3, -1, 0.5, e40 + ep_41cx, r41cx, sg41, 1, 1, "40Ca+B_n(1p_3/2)"),
             ns("41Sc", 41, 21, 7, -1, 0.5, e40 + ep_41sc, r41sc, sg41, 3, 1, "40Ca+B_p(0f_7/2)"),
@@ -894,6 +896,7 @@ def main():
         ("17O*(1s_1/2)   -> 17O(0d_5/2) [Saito  E2]", "17O*", "17O", 870.7),
         ("41Ca*(1p_3/2)  -> 41Ca(0f_7/2)[1a+9a  E2]", "41Ca*", "41Ca", 1942.8),
         ("6Li*(3+_1)     -> 6Li(1+_gs)  [T-brdg E2]", "6Li*", "6Li", 2185.8),
+        ("14N*(1+_2)     -> 14N(1+_1)   [Doorwy M1]", "14N*", "14N", 3947.5),
         ("12C*(2+_1)     -> 12C(0+_1)   [3a St2 E2]", "12C*", "12C", 4438.0),
         ("12C + n_th     -> 13C(1/2-)   [Capt 1 E1]", "12C", "13C", 4946.1),
         ("13C + n_th     -> 14C(0+_1)   [Capt 2 E1]", "13C", "14C", 8173.9),
@@ -904,7 +907,7 @@ def main():
         print(f"     {lbl} : {eg:7.1f} / {ex:7.1f} keV ({pct:+6.2f}%) | {escape_str(eg)}")
 
     trees = [
-        ("Cascade A: 3-Gen 7Be*(1/2-) -> 430.5 keV M1 -> 7Be(1s+2s EC) -> 474.1 keV M1 -> 7Li",
+        ("Cascade A: 3-Gen 7Be*(1/2-) -> 430.5 keV M1 -> 7Be(1s+2s EC) -> 454.6 keV M1 -> 7Li",
          "7Be*", 1e-4),
         ("Cascade B: 12C*(0+_2 Hoyle) 3-Branch Competition (8Be+a WKB / E2 / E0 -> 511 keV)",
          "12C_Hoyle", 1e-8),
